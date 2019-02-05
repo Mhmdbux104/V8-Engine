@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d28bcb1_2f65a323",
+        "filename": "test/mozilla/testcfg.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-05T10:11:43Z",
+      "side": 1,
+      "message": "Why this change in https://chromium-review.googlesource.com/c/v8/v8/+/1445881/13..17 ? I liked the patchset 13 version. Maybe with the EXCLUDED added as well but use {}.",
+      "range": {
+        "startLine": 61,
+        "startChar": 11,
+        "endLine": 61,
+        "endChar": 25
+      },
+      "revId": "a5a535c6b2d9a21bacca3ea3682e2f7c2a3730e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f81b13d3_8dc731bf",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-05T10:11:43Z",
+      "side": 1,
+      "message": "Why not just return: [\n  self.suite.test_root,\n  self.suite.local_test_root,\n]\nInstead of the refactoring TODO below. It also reduces duplication further.",
+      "range": {
+        "startLine": 107,
+        "startChar": 6,
+        "endLine": 108,
+        "endChar": 64
+      },
+      "revId": "a5a535c6b2d9a21bacca3ea3682e2f7c2a3730e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6c5dab4_540d8106",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-05T10:11:43Z",
+      "side": 1,
+      "message": "Why this change in https://chromium-review.googlesource.com/c/v8/v8/+/1445881/13..17 ? This was a previous improvement IMO.",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 123,
+        "endChar": 30
+      },
+      "revId": "a5a535c6b2d9a21bacca3ea3682e2f7c2a3730e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
