@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f1453b9_c93de8d1",
+        "filename": "src/torque/csa-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-05T07:44:57Z",
+      "side": 1,
+      "message": "Side note: Can we add a TODO for a refactor in types.h or keep track of smaller stuff in the backlog. Our future selves might be grateful.",
+      "range": {
+        "startLine": 720,
+        "startChar": 0,
+        "endLine": 724,
+        "endChar": 40
+      },
+      "revId": "5b826fc1c3fa35a7d6c51cc7c042c33127b138fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "904c0e11_61856bba",
+        "filename": "test/torque/test-torque.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-05T07:44:57Z",
+      "side": 1,
+      "message": "qq: Is the CSA code for macros still only generated but never actually called during mksnapshot time if the macro doesn\u0027t have a call-site? If not, nit: Add a call in test-torque.cc :)",
+      "range": {
+        "startLine": 786,
+        "startChar": 2,
+        "endLine": 788,
+        "endChar": 19
+      },
+      "revId": "5b826fc1c3fa35a7d6c51cc7c042c33127b138fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
