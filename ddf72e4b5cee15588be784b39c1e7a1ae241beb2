@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5afbf399_144b8103",
+        "filename": "src/label.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-02-05T10:35:59Z",
+      "side": 0,
+      "message": "We really should keep these DCHECKs around, they can be extremely useful at times. But as your change shows it might be helpful to wrap the entire destructor in an \"#ifdef DEBUG\" so that the C++ compiler helps us in finding dead labels. I like that part.\n\nAs for the actual issue of preventing this DCHECK to fire on some bailout path of the {ConstantPoolBuilder}, I think we should explicitly {Unuse} the label in question. We do similar things in other places, e.g. the destructor of {RegExpMacroAssemblerPPC} also \"unuses\" a bunch of labels for example.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 3
+      },
+      "revId": "ddf72e4b5cee15588be784b39c1e7a1ae241beb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
