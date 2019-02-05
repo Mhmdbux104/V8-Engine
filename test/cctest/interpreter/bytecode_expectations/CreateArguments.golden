@@ -51,16 +51,19 @@ snippet: "
   function f() { 'use strict'; return arguments; }
   f();
 "
-frame size: 1
+frame size: 2
 parameter count: 1
-bytecode array length: 5
+bytecode array length: 10
 bytecodes: [
+                B(CreateFunctionContext), U8(0), U8(0),
+                B(PushContext), R(1),
                 B(CreateUnmappedArguments),
                 B(Star), R(0),
   /*   10 E> */ B(StackCheck),
   /*   46 S> */ B(Return),
 ]
 constant pool: [
+  SCOPE_INFO_TYPE,
 ]
 handlers: [
 ]
@@ -124,16 +127,19 @@ snippet: "
   function f(a, b, c) { 'use strict'; return arguments; }
   f();
 "
-frame size: 1
+frame size: 2
 parameter count: 4
-bytecode array length: 5
+bytecode array length: 10
 bytecodes: [
+                B(CreateFunctionContext), U8(0), U8(0),
+                B(PushContext), R(1),
                 B(CreateUnmappedArguments),
                 B(Star), R(0),
   /*   10 E> */ B(StackCheck),
   /*   53 S> */ B(Return),
 ]
 constant pool: [
+  SCOPE_INFO_TYPE,
 ]
 handlers: [
 ]

@@ -52,7 +52,6 @@ bool OperatorProperties::NeedsExactContext(const Operator* op) {
     case IrOpcode::kJSLoadGlobal:
     case IrOpcode::kJSLoadMessage:
     case IrOpcode::kJSStackCheck:
-    case IrOpcode::kJSStoreGlobal:
     case IrOpcode::kJSStoreMessage:
       return false;
 
@@ -85,6 +84,7 @@ bool OperatorProperties::NeedsExactContext(const Operator* op) {
     case IrOpcode::kJSStoreNamed:
     case IrOpcode::kJSStoreNamedOwn:
     case IrOpcode::kJSStoreProperty:
+    case IrOpcode::kJSStoreGlobal:
       return true;
 
     case IrOpcode::kJSAsyncFunctionEnter:
