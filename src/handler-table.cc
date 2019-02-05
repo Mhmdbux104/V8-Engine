@@ -13,8 +13,13 @@
 namespace v8 {
 namespace internal {
 
+// TODO(jgruber,v8:8758): Refactor to pass offset and size to the HandlerTable
+// constructor to avoid this special-casing for Code objects without a handler
+// table.
 HandlerTable::HandlerTable(Code code)
-    : HandlerTable(code->InstructionStart(), code->handler_table_offset()) {}
+    : HandlerTable(code->InstructionStart(), code->has_handler_table()
+                                                 ? code->handler_table_offset()
+                                                 : 0) {}
 
 HandlerTable::HandlerTable(BytecodeArray bytecode_array)
     : HandlerTable(bytecode_array->handler_table()) {}
