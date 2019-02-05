@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1452807_ee642601",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-02-05T13:20:31Z",
+      "side": 1,
+      "message": "nit: As discussed, it looks like this is only safe as long as {DeregisterTask} and its callers are being called on the Isolate\u0027s foreground thread. Could we add a similar comment to the one we have in {Cancel} explaining why no synchronization is needed.",
+      "range": {
+        "startLine": 61,
+        "startChar": 7,
+        "endLine": 61,
+        "endChar": 21
+      },
+      "revId": "591e4dee6bdf36ec571963cbf039a25c16db7a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
