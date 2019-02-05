@@ -2973,6 +2973,8 @@ class ReadOnlySpace : public PagedSpace {
 
   explicit ReadOnlySpace(Heap* heap);
 
+  ~ReadOnlySpace() override { TearDown(); }
+
   bool writable() const { return !is_marked_read_only_; }
 
   void ClearStringPaddingIfNeeded();
@@ -2985,6 +2987,8 @@ class ReadOnlySpace : public PagedSpace {
  private:
   void MarkAsReadWrite();
   void SetPermissionsForPages(PageAllocator::Permission access);
+  // Make space's pages writable before PagedSpace TearDown.
+  void TearDown();
 
   bool is_marked_read_only_ = false;
   //
