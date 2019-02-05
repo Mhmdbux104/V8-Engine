@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05dc0491_f92cc3e2",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-02-05T05:57:35Z",
+      "side": 1,
+      "message": "Doing the same HasProperty multiple times here will inline quite a lot of generated code into the resulting builtin. Ideally we should only do this once. How about having three labels return_true, return_false and return_lookup that implement the interesting cases, and you dispatch to that?\n\nAnother option could be to tail-call into HasProperty builtin.",
+      "revId": "6852d2a2cf5fad1f2d27c3f018770e60fcd6bbb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3ba2625_4af08d4f",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2846,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-02-05T05:57:35Z",
+      "side": 1,
+      "message": "Nit: Can you rename the runtime function to kKeyedHasIC_Miss?",
+      "revId": "6852d2a2cf5fad1f2d27c3f018770e60fcd6bbb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6306efc9_5ab2dfe4",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3810,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-02-05T05:57:35Z",
+      "side": 1,
+      "message": "Nit: Also do the renaming here.",
+      "revId": "6852d2a2cf5fad1f2d27c3f018770e60fcd6bbb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfce89ff_a8d132da",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-02-05T05:57:35Z",
+      "side": 1,
+      "message": "We should probably rename this to LoadOrHasIC to make it clear that this is used for both.\n\nverwaest@ WDYT?",
+      "revId": "6852d2a2cf5fad1f2d27c3f018770e60fcd6bbb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd9a9e9a_3e102f01",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2945,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-02-05T05:57:35Z",
+      "side": 1,
+      "message": "Nit: Rename to Runtime_KeyedHasIC_Miss",
+      "revId": "6852d2a2cf5fad1f2d27c3f018770e60fcd6bbb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34ceb1e7_4ef3e79c",
+        "filename": "src/objects-printer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1117,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-02-05T05:57:35Z",
+      "side": 1,
+      "message": "Nit: alpha-sort? :D",
+      "revId": "6852d2a2cf5fad1f2d27c3f018770e60fcd6bbb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7403656_29ee4268",
+        "filename": "test/mjsunit/has-property-ic.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-02-05T05:57:35Z",
+      "side": 1,
+      "message": "Please also add tests for proxies and module exports. Ideally also make sure that we have some cctest coverage for the interceptor case.",
+      "revId": "6852d2a2cf5fad1f2d27c3f018770e60fcd6bbb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
