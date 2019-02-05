@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c08690bc_dfd249c7",
+        "filename": "src/base/ieee754.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2708,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-05T08:37:12Z",
+      "side": 1,
+      "message": "Is this still needed, with the explicit zero-checks in the method?",
+      "revId": "7cf99cbdd3096decbec5b424c0eab2f7ef026aa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
