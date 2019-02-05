@@ -51,9 +51,10 @@ class TestLoader(testsuite.TestLoader):
       print cmd
       print output.stdout
       print output.stderr
-      return []
+      return
 
-    return output.stdout.strip().split()
+    for filename in sorted(output.stdout.strip().split()):
+      yield filename
 
 
 class TestSuite(testsuite.TestSuite):
