@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a6a978a_afd6e90c",
+        "filename": "src/handler-table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-02-05T10:19:49Z",
+      "side": 1,
+      "message": "As discussed offline: This constructor should eventually take the handler table size in addition to the offset. That way the {HandlerTable} class remains independent of how the offset/size is encoded in the various code objects. This could even allow us to change the encoding to no longer expect the \"number of entries\" in the beginning.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 55
+      },
+      "revId": "9a7cad9fb18576c934f7bf2d2b2490a09705660a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adcc1a20_fa3e16ab",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1206,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-02-05T10:19:49Z",
+      "side": 1,
+      "message": "nit: Lets use \"CHECK_IMPLIES(has_safepoint_table(), IsAligned(safepoint_table_offset(), static_cast\u003cunsigned\u003e(kIntSize)))\" for readability.",
+      "range": {
+        "startLine": 1205,
+        "startChar": 0,
+        "endLine": 1206,
+        "endChar": 78
+      },
+      "revId": "9a7cad9fb18576c934f7bf2d2b2490a09705660a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
