@@ -1256,6 +1256,17 @@ class V8_EXPORT Location {
   int column_number_;
 };
 
+/*
+ * Representation of a single requested module from an HTML Module
+ */
+class Module;
+class V8_EXPORT HTMLModuleScriptEntry {
+ public:
+  bool GetIsInline() const;
+  Local<Module> GetModuleRecord() const;
+  Local<String> GetSourceName() const;
+};
+
 /**
  * A compiled JavaScript module.
  */
@@ -1282,6 +1293,13 @@ class V8_EXPORT Module {
    */
   Status GetStatus() const;
 
+  enum Type { kScript, kHTML };
+
+  /**
+   * Returns the module's type.
+   */
+  Type GetType() const;
+
   /**
    * For a module in kErrored status, this returns the corresponding exception.
    */
@@ -1305,6 +1323,16 @@ class V8_EXPORT Module {
   Location GetModuleRequestLocation(int i) const;
 
   /**
+   * Returns the number of HTMLModuleScriptEntries for this HTML module
+   */
+  int GetScriptEntriesLength() const;
+
+  /**
+   * Returns the ith HTMLModuleScriptEntry for this HTML module
+   */
+  Local<HTMLModuleScriptEntry> GetScriptEntry(int i) const;
+
+  /**
    * Returns the identity hash for this object.
    */
   int GetIdentityHash() const;
@@ -1326,12 +1354,11 @@ class V8_EXPORT Module {
   /**
    * Evaluates the module and its dependencies.
    *
-   * If status is kInstantiated, run the module's code. On success, set status
-   * to kEvaluated and return the completion value; on failure, set status to
-   * kErrored and propagate the thrown exception (which is then also available
-   * via |GetException|).
+   * If status is kInstantiated, run the module's code. On success,
+   * return true; on failure, return false
+   * (where the thrown exception is available via |GetException|).
    */
-  V8_WARN_UNUSED_RESULT MaybeLocal<Value> Evaluate(Local<Context> context);
+  V8_WARN_UNUSED_RESULT bool Evaluate(Local<Context> context);
 
   /**
    * Returns the namespace object of this module.
@@ -9550,6 +9577,15 @@ class V8_EXPORT Unwinder {
    * (but not necessarily) be successful.
    */
   static bool PCIsInV8(const UnwindState& unwind_state, void* pc);
+};
+
+class V8_EXPORT Factory {
+ public:
+  static Local<Module> CreateNewHTMLModule(
+      Isolate* isolate, Local<Value> document,
+      const std::vector<bool>& is_inline,
+      const std::vector<Local<String>>& source_urls,
+      const std::vector<Local<Module>>& v8_modules);
 };
 
 // --- Implementation ---

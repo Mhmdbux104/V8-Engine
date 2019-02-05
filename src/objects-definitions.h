@@ -104,6 +104,7 @@ namespace internal {
   V(INTERCEPTOR_INFO_TYPE)                                         \
   V(INTERPRETER_DATA_TYPE)                                         \
   V(MODULE_INFO_ENTRY_TYPE)                                        \
+  V(HTML_MODULE_SCRIPT_ENTRY_TYPE)                                 \
   V(MODULE_TYPE)                                                   \
   V(OBJECT_TEMPLATE_INFO_TYPE)                                     \
   V(PROMISE_CAPABILITY_TYPE)                                       \
@@ -329,6 +330,8 @@ namespace internal {
   V(_, INTERCEPTOR_INFO_TYPE, InterceptorInfo, interceptor_info)              \
   V(_, INTERPRETER_DATA_TYPE, InterpreterData, interpreter_data)              \
   V(_, MODULE_INFO_ENTRY_TYPE, ModuleInfoEntry, module_info_entry)            \
+  V(_, HTML_MODULE_SCRIPT_ENTRY_TYPE, HTMLModuleScriptEntry,                  \
+    html_module_script_entry)                                                 \
   V(_, MODULE_TYPE, Module, module)                                           \
   V(_, OBJECT_TEMPLATE_INFO_TYPE, ObjectTemplateInfo, object_template_info)   \
   V(_, PROMISE_CAPABILITY_TYPE, PromiseCapability, promise_capability)        \

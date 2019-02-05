@@ -16,6 +16,7 @@
 namespace v8 {
 namespace internal {
 
+class Factory;
 template <typename T>
 class Handle;
 class Isolate;
@@ -39,6 +40,14 @@ class Module : public Struct {
   // a ModuleInfo, depending on the state (status) the module is in. See
   // Module::ModuleVerify() for the precise invariant.
   DECL_ACCESSORS(code, Object)
+
+  // If this is an HTMLModule, this is the Document for the module.
+  // For a ScriptModule, this is unused.
+  DECL_ACCESSORS(document, Object)
+
+  // Used for HTML Modules.  Each HTMLScriptElement in the module's document has
+  // a corresponding script entry in this array.
+  DECL_ACCESSORS(script_entries, FixedArray)
 
   // Arrays of cells corresponding to regular exports and regular imports.
   // A cell's position in the array is determined by the cell index of the
@@ -66,6 +75,9 @@ class Module : public Struct {
     kEvaluated,
     kErrored
   };
+
+  DECL_INT_ACCESSORS(type)
+  enum Type { kScript, kHTML };
 
   // The exception in the case {status} is kErrored.
   Object GetException();
@@ -102,8 +114,9 @@ class Module : public Struct {
       v8::Module::ResolveCallback callback);
 
   // Implementation of spec operation ModuleEvaluation.
-  static V8_WARN_UNUSED_RESULT MaybeHandle<Object> Evaluate(
-      Isolate* isolate, Handle<Module> module);
+  // Returns false if an exception occured during evaluation, true otherwise.
+  static V8_WARN_UNUSED_RESULT bool Evaluate(Isolate* isolate,
+                                             Handle<Module> module);
 
   Cell GetCell(int cell_index);
   static Handle<Object> LoadVariable(Isolate* isolate, Handle<Module> module,
@@ -128,6 +141,8 @@ class Module : public Struct {
 // Layout description.
 #define MODULE_FIELDS(V)                  \
   V(kCodeOffset, kTaggedSize)             \
+  V(kDocumentOffset, kTaggedSize)         \
+  V(kScriptEntriesOffset, kTaggedSize)    \
   V(kExportsOffset, kTaggedSize)          \
   V(kRegularExportsOffset, kTaggedSize)   \
   V(kRegularImportsOffset, kTaggedSize)   \
@@ -135,6 +150,7 @@ class Module : public Struct {
   V(kModuleNamespaceOffset, kTaggedSize)  \
   V(kRequestedModulesOffset, kTaggedSize) \
   V(kStatusOffset, kTaggedSize)           \
+  V(kTypeOffset, kTaggedSize)             \
   V(kDfsIndexOffset, kTaggedSize)         \
   V(kDfsAncestorIndexOffset, kTaggedSize) \
   V(kExceptionOffset, kTaggedSize)        \
@@ -148,6 +164,8 @@ class Module : public Struct {
 
  private:
   friend class Factory;
+  friend class HTMLModule;
+  friend class ScriptModule;
 
   DECL_ACCESSORS(exception, Object)
 
@@ -181,21 +199,14 @@ class Module : public Struct {
       int module_request, MessageLocation loc, bool must_resolve,
       ResolveSet* resolve_set);
 
-  static V8_WARN_UNUSED_RESULT MaybeHandle<Cell> ResolveExportUsingStarExports(
-      Isolate* isolate, Handle<Module> module, Handle<String> module_specifier,
-      Handle<String> export_name, MessageLocation loc, bool must_resolve,
-      ResolveSet* resolve_set);
-
   static V8_WARN_UNUSED_RESULT bool PrepareInstantiate(
       Isolate* isolate, Handle<Module> module, v8::Local<v8::Context> context,
       v8::Module::ResolveCallback callback);
   static V8_WARN_UNUSED_RESULT bool FinishInstantiate(
       Isolate* isolate, Handle<Module> module,
       ZoneForwardList<Handle<Module>>* stack, unsigned* dfs_index, Zone* zone);
-  static V8_WARN_UNUSED_RESULT bool RunInitializationCode(
-      Isolate* isolate, Handle<Module> module);
 
-  static V8_WARN_UNUSED_RESULT MaybeHandle<Object> Evaluate(
+  static V8_WARN_UNUSED_RESULT bool Evaluate(
       Isolate* isolate, Handle<Module> module,
       ZoneForwardList<Handle<Module>>* stack, unsigned* dfs_index);
 
@@ -349,6 +360,47 @@ class ModuleInfoEntry : public Struct {
 #undef MODULE_INFO_FIELDS
 
   OBJECT_CONSTRUCTORS(ModuleInfoEntry, Struct);
+};
+
+// HTMLModuleScriptEntry represents a ScriptEntry as defined at
+// https://github.com/w3c/webcomponents/blob/gh-pages/proposals/html-module-spec-changes.md
+// Each inline script element in an HTML module corresponds to a single
+// ScriptEntry in the HTML module record's ScriptEntries array, in document
+// order.
+class HTMLModuleScriptEntry : public Struct {
+ public:
+  NEVER_READ_ONLY_SPACE
+  DECL_CAST(HTMLModuleScriptEntry)
+  DECL_PRINTER(HTMLModuleScriptEntry)
+  DECL_VERIFIER(HTMLModuleScriptEntry)
+
+  // [flags] Bit field
+  DECL_INT_ACCESSORS(bit_field)
+
+  DECL_BOOLEAN_ACCESSORS(is_inline)
+  DECL_ACCESSORS(module_record, Object)
+  DECL_ACCESSORS(source_name, Object)
+
+  // Bit positions in |flags|.
+  static const int kIsInlineBit = 0;
+
+  static Handle<HTMLModuleScriptEntry> New(Isolate* isolate, bool is_inline,
+                                           Handle<Module> module_record,
+                                           Handle<String> source_name);
+
+#define HTML_MODULE_SCRIPT_ENTRY_FIELDS(V) \
+  V(kBitFieldOffset, kTaggedSize)          \
+  V(kModuleRecordOffset, kTaggedSize)      \
+  V(kSourceNameOffset, kTaggedSize)        \
+  /* Total size. */                        \
+  V(kSize, 0)
+
+  DEFINE_FIELD_OFFSET_CONSTANTS(Struct::kHeaderSize,
+                                HTML_MODULE_SCRIPT_ENTRY_FIELDS)
+#undef HTML_MODULE_SCRIPT_ENTRY_FIELDS
+
+ private:
+  OBJECT_CONSTRUCTORS(HTMLModuleScriptEntry, Struct);
 };
 
 }  // namespace internal

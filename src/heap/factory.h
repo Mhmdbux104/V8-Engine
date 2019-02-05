@@ -663,6 +663,10 @@ class V8_EXPORT_PRIVATE Factory {
   Handle<JSModuleNamespace> NewJSModuleNamespace();
 
   Handle<Module> NewModule(Handle<SharedFunctionInfo> code);
+  Handle<Module> NewHTMLModule(
+      Handle<Object> document, const std::vector<bool>& is_inline,
+      const std::vector<Local<v8::String>>& source_urls,
+      const std::vector<Local<v8::Module>>& v8_modules);
 
   Handle<JSArrayBuffer> NewJSArrayBuffer(SharedFlag shared,
                                          PretenureFlag pretenure = NOT_TENURED);
