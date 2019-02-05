@@ -6229,6 +6229,23 @@ bool BytecodeArray::IsOld() const {
   return bytecode_age() >= kIsOldBytecodeAge;
 }
 
+bool BytecodeArray::IsBytecodeEqual(const BytecodeArray other) const {
+  if (length() != other->length()) return false;
+
+  for (int i = 0; i < length(); ++i) {
+    if (get(i) != other->get(i)) return false;
+  }
+
+  return true;
+}
+
+void BytecodeArray::CompileSourcePositionTable(Isolate* isolate,
+                                               SharedFunctionInfo shared_info) {
+  if (!HasSourcePositionTable()) {
+    Compiler::CollectSourcePositions(handle(shared_info, isolate));
+  }
+}
+
 // static
 void JSArray::Initialize(Handle<JSArray> array, int capacity, int length) {
   DCHECK_GE(capacity, 0);
@@ -9051,8 +9068,16 @@ int JSGeneratorObject::source_position() const {
   // The stored bytecode offset is relative to a different base than what
   // is used in the source position table, hence the subtraction.
   code_offset -= BytecodeArray::kHeaderSize - kHeapObjectTag;
-  AbstractCode code =
-      AbstractCode::cast(function()->shared()->GetBytecodeArray());
+  Isolate* isolate = GetIsolate();
+  Handle<BytecodeArray> bytecode =
+      handle(function()->shared()->GetBytecodeArray(), isolate);
+  if (FLAG_enable_lazy_source_positions &&
+      !bytecode->HasSourcePositionTable()) {
+    // TODO(v8:8510): This forces regeneration by accessing the table accessor
+    // directly. This should be moved to SourcePosition directly.
+    bytecode->CompileSourcePositionTable(isolate, function()->shared());
+  }
+  AbstractCode code = AbstractCode::cast(*bytecode);
   return code->SourcePosition(code_offset);
 }
 
