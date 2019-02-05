@@ -991,7 +991,9 @@ Handle<FixedArray> RegExpParser::CreateCaptureNameMap() {
   for (int i = 0; i < named_captures_->length(); i++) {
     RegExpCapture* capture = named_captures_->at(i);
     MaybeHandle<String> name = factory->NewStringFromTwoByte(capture->name());
-    array->set(i * 2, *name.ToHandleChecked());
+    // CSA code in ConstructNewResultFromMatchInfo requires these strings to be
+    // internalized so they can be used as property names in the 'exec' results.
+    array->set(i * 2, *factory->InternalizeString(name.ToHandleChecked()));
     array->set(i * 2 + 1, Smi::FromInt(capture->index()));
   }
 
