@@ -38,24 +38,6 @@ namespace compiler {
   V(Debugger)                     \
   V(Jump)                         \
   V(JumpConstant)                 \
-  V(JumpIfFalse)                  \
-  V(JumpIfFalseConstant)          \
-  V(JumpIfJSReceiver)             \
-  V(JumpIfJSReceiverConstant)     \
-  V(JumpIfNotNull)                \
-  V(JumpIfNotNullConstant)        \
-  V(JumpIfNotUndefined)           \
-  V(JumpIfNotUndefinedConstant)   \
-  V(JumpIfNull)                   \
-  V(JumpIfNullConstant)           \
-  V(JumpIfToBooleanTrueConstant)  \
-  V(JumpIfToBooleanFalseConstant) \
-  V(JumpIfToBooleanTrue)          \
-  V(JumpIfToBooleanFalse)         \
-  V(JumpIfTrue)                   \
-  V(JumpIfTrueConstant)           \
-  V(JumpIfUndefined)              \
-  V(JumpIfUndefinedConstant)      \
   V(JumpLoop)                     \
   V(PushContext)                  \
   V(PopContext)                   \
@@ -84,6 +66,26 @@ namespace compiler {
   V(LdaKeyedProperty)               \
   V(LdaNamedProperty)               \
   V(LdaNamedPropertyNoFeedback)
+
+#define CONDITIONAL_JUMPS_LIST(V) \
+  V(JumpIfFalse)                  \
+  V(JumpIfFalseConstant)          \
+  V(JumpIfJSReceiver)             \
+  V(JumpIfJSReceiverConstant)     \
+  V(JumpIfNotNull)                \
+  V(JumpIfNotNullConstant)        \
+  V(JumpIfNotUndefined)           \
+  V(JumpIfNotUndefinedConstant)   \
+  V(JumpIfNull)                   \
+  V(JumpIfNullConstant)           \
+  V(JumpIfToBooleanTrueConstant)  \
+  V(JumpIfToBooleanFalseConstant) \
+  V(JumpIfToBooleanTrue)          \
+  V(JumpIfToBooleanFalse)         \
+  V(JumpIfTrue)                   \
+  V(JumpIfTrueConstant)           \
+  V(JumpIfUndefined)              \
+  V(JumpIfUndefinedConstant)
 
 #define SUPPORTED_BYTECODE_LIST(V) \
   V(CallAnyReceiver)               \
@@ -114,13 +116,19 @@ namespace compiler {
   V(Star)                          \
   V(Wide)                          \
   CLEAR_ENVIRONMENT_LIST(V)        \
-  CLEAR_ACCUMULATOR_LIST(V)
+  CLEAR_ACCUMULATOR_LIST(V)        \
+  CONDITIONAL_JUMPS_LIST(V)
 
 class JSHeapBroker;
 
 struct FunctionBlueprint {
   Handle<SharedFunctionInfo> shared;
   Handle<FeedbackVector> feedback_vector;
+
+#ifdef OBJECT_PRINT
+  friend std::ostream& operator<<(std::ostream& out,
+                                  const FunctionBlueprint& blueprint);
+#endif
 };
 
 class CompilationSubject {
@@ -153,6 +161,10 @@ class Hints {
 
   void Clear();
   bool IsEmpty() const;
+
+#ifdef OBJECT_PRINT
+  friend std::ostream& operator<<(std::ostream& out, const Hints& hints);
+#endif
 
  private:
   ZoneVector<Handle<Object>> constants_;
@@ -192,6 +204,8 @@ class SerializerForBackgroundCompilation {
   void ProcessCallVarArgs(interpreter::BytecodeArrayIterator* iterator,
                           ConvertReceiverMode receiver_mode,
                           bool with_spread = false);
+  void ProcessConditionalJump(interpreter::BytecodeArrayIterator* iterator);
+  void MergeAfterJump(interpreter::BytecodeArrayIterator* iterator);
 
   Hints RunChildSerializer(CompilationSubject function,
                            base::Optional<Hints> new_target,
@@ -204,6 +218,7 @@ class SerializerForBackgroundCompilation {
   JSHeapBroker* const broker_;
   Zone* const zone_;
   Environment* const environment_;
+  std::unordered_map<int, Environment*> stashed_environments_;
 };
 
 }  // namespace compiler
