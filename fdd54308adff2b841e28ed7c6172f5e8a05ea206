@@ -381,6 +381,30 @@
       "revId": "fdd54308adff2b841e28ed7c6172f5e8a05ea206",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb3daec6_3788ecbf",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-02-05T10:39:50Z",
+      "side": 1,
+      "message": "dirname is the absolute path of the directory, it gives a different result",
+      "parentUuid": "ccdbe97d_0fd7178f",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 68
+      },
+      "revId": "fdd54308adff2b841e28ed7c6172f5e8a05ea206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
