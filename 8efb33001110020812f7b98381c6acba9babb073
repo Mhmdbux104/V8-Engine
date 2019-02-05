@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c5bddd32_af108a80",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-05T08:37:13Z",
+      "side": 1,
+      "message": "Ah yes thanks, this is a typo. It should be CHECK_LE like all the other checks below.",
+      "parentUuid": "7ff18ad3_23a020ea",
+      "range": {
+        "startLine": 1205,
+        "startChar": 30,
+        "endLine": 1205,
+        "endChar": 31
+      },
+      "revId": "8efb33001110020812f7b98381c6acba9babb073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf29e9c8_f535d4f6",
         "filename": "src/objects/code-inl.h",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "8efb33001110020812f7b98381c6acba9babb073",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8421a6fc_73643cc7",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-05T08:37:13Z",
+      "side": 1,
+      "message": "Right, this is what\u0027s failing on the bots. I removed the DCHECK and the follow-up CL will turn this into a standard INT_ACCESSORS field.",
+      "parentUuid": "bf29e9c8_f535d4f6",
+      "revId": "8efb33001110020812f7b98381c6acba9babb073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
