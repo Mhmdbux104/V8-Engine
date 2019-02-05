@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8ddb77dd_f27cb04a",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-02-05T09:41:36Z",
+      "side": 1,
+      "message": "If the stub is useful for other users we should probably do both.",
+      "parentUuid": "05dc0491_f92cc3e2",
+      "revId": "6852d2a2cf5fad1f2d27c3f018770e60fcd6bbb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a3ba2625_4af08d4f",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 8
