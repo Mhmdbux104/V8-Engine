@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0e850dab_59829346",
+        "filename": "test/mozilla/testcfg.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-02-05T10:37:27Z",
+      "side": 1,
+      "message": "Had a hard-to-debug error even after your suggestion. Had to re-start.",
+      "parentUuid": "2d28bcb1_2f65a323",
+      "range": {
+        "startLine": 61,
+        "startChar": 11,
+        "endLine": 61,
+        "endChar": 25
+      },
+      "revId": "a5a535c6b2d9a21bacca3ea3682e2f7c2a3730e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f81b13d3_8dc731bf",
         "filename": "test/test262/testcfg.py",
         "patchSetId": 17
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e06692af_af0d2200",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-02-05T10:37:27Z",
+      "side": 1,
+      "message": "Will address in a follow-up",
+      "parentUuid": "f81b13d3_8dc731bf",
+      "range": {
+        "startLine": 107,
+        "startChar": 6,
+        "endLine": 108,
+        "endChar": 64
+      },
+      "revId": "a5a535c6b2d9a21bacca3ea3682e2f7c2a3730e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6c5dab4_540d8106",
         "filename": "tools/testrunner/local/testsuite.py",
         "patchSetId": 17
@@ -68,6 +116,30 @@
       "revId": "a5a535c6b2d9a21bacca3ea3682e2f7c2a3730e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4583d4d5_dd64940d",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-02-05T10:37:27Z",
+      "side": 1,
+      "message": "Had a hard-to-debug error even after your suggestion. Had to re-start.",
+      "parentUuid": "f6c5dab4_540d8106",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 123,
+        "endChar": 30
+      },
+      "revId": "a5a535c6b2d9a21bacca3ea3682e2f7c2a3730e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
