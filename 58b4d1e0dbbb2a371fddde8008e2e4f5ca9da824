@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b9a778a9_9ce85b52",
+        "filename": "src/compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-02-05T17:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "955353e2_a0fc0079",
+      "revId": "58b4d1e0dbbb2a371fddde8008e2e4f5ca9da824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a10c501c_6bd7f323",
         "filename": "src/compiler.cc",
         "patchSetId": 13
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "b6ea71f4_6c7d0804",
+        "filename": "src/compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-02-05T17:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a10c501c_6bd7f323",
+      "revId": "58b4d1e0dbbb2a371fddde8008e2e4f5ca9da824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2711c62a_d371ba20",
         "filename": "src/compiler.h",
         "patchSetId": 13
@@ -50,6 +86,24 @@
       "revId": "58b4d1e0dbbb2a371fddde8008e2e4f5ca9da824",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ceec364f_aa5f1945",
+        "filename": "src/compiler.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-02-05T17:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2711c62a_d371ba20",
+      "revId": "58b4d1e0dbbb2a371fddde8008e2e4f5ca9da824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "481f0e01_8456edc2",
+        "filename": "src/frames.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-02-05T17:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d17e67c7_bb40c942",
+      "range": {
+        "startLine": 1286,
+        "startChar": 4,
+        "endLine": 1286,
+        "endChar": 44
+      },
+      "revId": "58b4d1e0dbbb2a371fddde8008e2e4f5ca9da824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15e21d9b_52246aa3",
         "filename": "src/objects.cc",
         "patchSetId": 13
@@ -87,6 +165,24 @@
       "writtenOn": "2019-01-25T11:33:36Z",
       "side": 1,
       "message": "I don\u0027t think you need a handle for this, if you just call:\n\nfunction()-\u003eshared()-\u003eGetBytecodeArray()-\u003eSourcePositionTable(..)\n\nIn fact, once you change the API to check for source positions instead you can call:\n\nif (FLAG_enable_lazy_source_positions \u0026\u0026 !function()-\u003eshared()-\u003ehas_source_position_table()) {\n  Compiler::CollectSourcePositions(function()-\u003eshared());\n}",
+      "revId": "58b4d1e0dbbb2a371fddde8008e2e4f5ca9da824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "443a1041_304f4472",
+        "filename": "src/objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 19100,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-02-05T17:22:17Z",
+      "side": 1,
+      "message": "Now that I look at it, isn\u0027t there a bigger problem that \"this\" could move as a result of calling CollectSourcePositions due to allocations causing GCs. That means that function() would be unsafe in this context.\n\nSo I think my original code would have avoided that, but the method name and the fact it\u0027s marked as const, suggests this needs reworking or consumers of this function could have problems. WDYT?",
+      "parentUuid": "15e21d9b_52246aa3",
       "revId": "58b4d1e0dbbb2a371fddde8008e2e4f5ca9da824",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -110,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "e3f0f760_56b80ca4",
+        "filename": "src/objects/code.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-02-05T17:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60a9777f_b8003982",
+      "revId": "58b4d1e0dbbb2a371fddde8008e2e4f5ca9da824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b0da253_91514088",
         "filename": "src/unoptimized-compilation-info.cc",
         "patchSetId": 13
@@ -130,6 +244,30 @@
       "revId": "58b4d1e0dbbb2a371fddde8008e2e4f5ca9da824",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec213e69_14e69f56",
+        "filename": "src/unoptimized-compilation-info.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-02-05T17:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b0da253_91514088",
+      "range": {
+        "startLine": 58,
+        "startChar": 26,
+        "endLine": 58,
+        "endChar": 78
+      },
+      "revId": "58b4d1e0dbbb2a371fddde8008e2e4f5ca9da824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
