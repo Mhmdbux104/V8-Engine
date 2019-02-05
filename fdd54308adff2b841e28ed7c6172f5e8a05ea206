@@ -357,6 +357,30 @@
       "revId": "fdd54308adff2b841e28ed7c6172f5e8a05ea206",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ccdbe97d_0fd7178f",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-02-05T10:36:53Z",
+      "side": 1,
+      "message": "But wouldn\u0027t you get the same result from\n\n  os.path.join(dirname, filename)\n\n?",
+      "parentUuid": "3c2409ec_905caa0c",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 68
+      },
+      "revId": "fdd54308adff2b841e28ed7c6172f5e8a05ea206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
