@@ -22,6 +22,30 @@
       "revId": "8408dbafc5a71bab0c9b226852a176ea69fe71c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13426d0f_f40ef872",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1919,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-02-06T15:36:26Z",
+      "side": 0,
+      "message": "Do we maybe omit write barriers somehwere?",
+      "parentUuid": "a0cac781_6b461351",
+      "range": {
+        "startLine": 1919,
+        "startChar": 1,
+        "endLine": 1919,
+        "endChar": 45
+      },
+      "revId": "8408dbafc5a71bab0c9b226852a176ea69fe71c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
