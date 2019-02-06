@@ -6801,12 +6801,12 @@ double v8::Date::ValueOf() const {
   return jsdate->value()->Number();
 }
 
-
-void v8::Date::DateTimeConfigurationChangeNotification(Isolate* isolate) {
+void v8::Date::DateTimeConfigurationChangeNotification(
+    Isolate* isolate, bool redetect_time_zone) {
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   LOG_API(i_isolate, Date, DateTimeConfigurationChangeNotification);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
-  i_isolate->date_cache()->ResetDateCache();
+  i_isolate->date_cache()->ResetDateCache(redetect_time_zone);
 #ifdef V8_INTL_SUPPORT
   i_isolate->clear_cached_icu_object(
       i::Isolate::ICUObjectCacheType::kDefaultSimpleDateFormat);
@@ -6816,7 +6816,6 @@ void v8::Date::DateTimeConfigurationChangeNotification(Isolate* isolate) {
       i::Isolate::ICUObjectCacheType::kDefaultSimpleDateFormatForDate);
 #endif  // V8_INTL_SUPPORT
 }
-
 
 MaybeLocal<v8::RegExp> v8::RegExp::New(Local<Context> context,
                                        Local<String> pattern, Flags flags) {
