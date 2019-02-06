@@ -1363,14 +1363,11 @@ void Parser::DeclareUnboundVariable(const AstRawString* name, VariableMode mode,
 VariableProxy* Parser::DeclareBoundVariable(const AstRawString* name,
                                             VariableMode mode, int pos) {
   DCHECK_NOT_NULL(name);
-  VariableProxy* proxy =
-      factory()->NewVariableProxy(name, NORMAL_VARIABLE, position());
   bool was_added;
   Variable* var = DeclareVariable(name, NORMAL_VARIABLE, mode,
                                   Variable::DefaultInitializationFlag(mode),
                                   scope(), &was_added, pos, end_position());
-  proxy->BindTo(var);
-  return proxy;
+  return GetProxyForVariable(var, pos);
 }
 
 void Parser::DeclareAndBindVariable(VariableProxy* proxy, VariableKind kind,
@@ -1526,7 +1523,7 @@ void Parser::DeclareLabel(ZonePtrList<const AstRawString>** labels,
   // Remove the "ghost" variable that turned out to be a label
   // from the top scope. This way, we don't try to resolve it
   // during the scope processing.
-  scope()->DeleteUnresolved(var);
+  if (!var->is_resolved()) scope()->DeleteUnresolved(var);
 }
 
 bool Parser::ContainsLabel(ZonePtrList<const AstRawString>* labels,
@@ -2755,10 +2752,14 @@ void Parser::DeclareClassVariable(const AstRawString* name,
 // allocate a slot directly on the context. We should just store this
 // index in the AST, instead of storing the variable.
 Variable* Parser::CreateSyntheticContextVariable(const AstRawString* name) {
-  VariableProxy* proxy =
-      DeclareBoundVariable(name, VariableMode::kConst, kNoSourcePosition);
-  proxy->var()->ForceContextAllocation();
-  return proxy->var();
+  bool was_added;
+  Variable* var =
+      DeclareVariable(name, NORMAL_VARIABLE, VariableMode::kConst,
+                      Variable::DefaultInitializationFlag(VariableMode::kConst),
+                      scope(), &was_added, kNoSourcePosition);
+  var->set_is_used();
+  var->ForceContextAllocation();
+  return var;
 }
 
 void Parser::DeclareClassField(ClassLiteralProperty* property,

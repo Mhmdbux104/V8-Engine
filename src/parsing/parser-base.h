@@ -716,6 +716,37 @@ class ParserBase {
                                   begin_pos, kind);
   }
 
+  VariableProxy* GetProxyForVariable(Variable* var, int pos) {
+    // We will try to get a canonical proxy for the variable if there is one,
+    // and otherwise maybe canonicalize the one we create.
+    //
+    // Canonical proxies shouldn't have a position, since they are re-used.
+    // Because of this, we don't want to canonicalize dynamic variables, as
+    // there the expression position is important. We also don't want to
+    // canonicalize proxies for variables without an initializer position, as
+    // the proxy could later end up in the variable's TDZ. Otherwise, if the
+    // variable does have an initializer position, the source visitation order
+    // should guarantee that the position of the requested proxy is after the
+    // variable's initializer position.
+
+    if (var->has_canonical()) {
+      DCHECK(!var->is_dynamic());
+      DCHECK_GE(pos, var->initializer_position());
+      DCHECK_EQ(var->canonical()->position(), kNoSourcePosition);
+      return var->canonical();
+    }
+    bool canonicalize =
+        !var->is_dynamic() && var->initializer_position() != kNoSourcePosition;
+    VariableProxy* result =
+        NewRawVariable(var->raw_name(), canonicalize ? kNoSourcePosition : pos);
+    result->BindTo(var);
+    if (canonicalize) {
+      DCHECK_GE(pos, var->initializer_position());
+      var->set_canonical(result);
+    }
+    return result;
+  }
+
   Scanner* scanner() const { return scanner_; }
   AstValueFactory* ast_value_factory() const { return ast_value_factory_; }
   int position() const { return scanner_->location().beg_pos; }
