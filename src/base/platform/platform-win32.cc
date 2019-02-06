@@ -113,7 +113,7 @@ class WindowsTimezoneCache : public TimezoneCache {
 
   ~WindowsTimezoneCache() override {}
 
-  void Clear() override { initialized_ = false; }
+  void Clear(bool /*redetect_time_zone*/) override { initialized_ = false; }
 
   const char* LocalTimezone(double time) override;
 
