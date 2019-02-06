@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4220d2bb_6529469e",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-06T13:45:59Z",
+      "side": 1,
+      "message": "IIUC we should read the flag before ReadObject in both cases. It applies to the object we are about to read, but it looks like ReadObject may change its value. Does something break if you change it?",
+      "revId": "94a36e33ca06125b0dd2434c677cafa8d750c4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e13d23d6_73fd9ab8",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-06T13:45:59Z",
+      "side": 1,
+      "message": "Perhaps let\u0027s do positive checks:\n\n within \u003d\u003d kStartOfObject \u0026\u0026 how \u003d\u003d kPlain",
+      "revId": "94a36e33ca06125b0dd2434c677cafa8d750c4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
