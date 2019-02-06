@@ -1178,6 +1178,9 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   // ---------------------------------------------------------------------------
   // Pointer compresstion Support
 
+  void LoadTaggedPointerField(Register destination,
+                              const MemOperand& field_operand);
+
   void DecompressTaggedSigned(const Register& destination,
                               const MemOperand& field_operand);
   void DecompressTaggedPointer(const Register& destination,

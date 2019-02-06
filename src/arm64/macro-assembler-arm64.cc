@@ -2726,6 +2726,9 @@ void MacroAssembler::CompareRoot(const Register& obj, RootIndex index) {
   Cmp(obj, temp);
 }
 
+void TurboAssembler::LoadTaggedPointerField(Register destination,
+                                            const MemOperand& field_operand);
+
 void MacroAssembler::JumpIfRoot(const Register& obj, RootIndex index,
                                 Label* if_equal) {
   CompareRoot(obj, index);
