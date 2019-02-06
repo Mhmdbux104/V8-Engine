@@ -14,7 +14,7 @@ namespace base {
 class PosixTimezoneCache : public TimezoneCache {
  public:
   double DaylightSavingsOffset(double time_ms) override;
-  void Clear() override {}
+  void Clear(bool /*redetect_time_zone*/) override {}
   ~PosixTimezoneCache() override = default;
 
  protected:
