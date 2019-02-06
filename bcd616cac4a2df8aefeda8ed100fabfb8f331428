@@ -34,6 +34,24 @@
       "revId": "bcd616cac4a2df8aefeda8ed100fabfb8f331428",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cd45df7_b4882ab3",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-02-06T07:57:33Z",
+      "side": 1,
+      "message": "A rather drastic way to figure out might be to just put UNREACHABLE here, i.e.\n\n```\nBIND(\u0026call_handler);\nUnreachable();\n```\n\nand see what crashes :-D",
+      "parentUuid": "7ffd5e3a_def48ca8",
+      "revId": "bcd616cac4a2df8aefeda8ed100fabfb8f331428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
