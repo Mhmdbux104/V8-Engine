@@ -2019,6 +2019,7 @@ class Heap {
   friend class IncrementalMarking;
   friend class IncrementalMarkingJob;
   friend class LargeObjectSpace;
+  friend class NewLargeObjectSpace;
   template <FixedArrayVisitationMode fixed_array_mode,
             TraceRetainingPathMode retaining_path_mode, typename MarkingState>
   friend class MarkingVisitor;
