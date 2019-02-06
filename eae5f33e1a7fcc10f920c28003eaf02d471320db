@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9dd02089_8363d56a",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2011,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-02-06T14:13:47Z",
+      "side": 1,
+      "message": "this could hoisted out of the for loop in the caller.",
+      "range": {
+        "startLine": 2009,
+        "startChar": 0,
+        "endLine": 2011,
+        "endChar": 56
+      },
+      "revId": "eae5f33e1a7fcc10f920c28003eaf02d471320db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc8774da_a9a190e6",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2014,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-02-06T14:13:47Z",
+      "side": 1,
+      "message": "would this be cleaner as \"for(; scope!\u003dend; scope \u003d scope-\u003eouter_scope_)\" ?",
+      "range": {
+        "startLine": 2014,
+        "startChar": 2,
+        "endLine": 2014,
+        "endChar": 7
+      },
+      "revId": "eae5f33e1a7fcc10f920c28003eaf02d471320db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bc5499d_a2b88ac2",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2034,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-02-06T14:13:47Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 2034,
+        "startChar": 2,
+        "endLine": 2034,
+        "endChar": 7
+      },
+      "revId": "eae5f33e1a7fcc10f920c28003eaf02d471320db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa81b13e_5e26b0c6",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2046,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-02-06T14:13:47Z",
+      "side": 1,
+      "message": "if you move this back into ResolveVariablesRecursively and hoist out ResolveVariablesRecursively, you can avoid passing info into here entirely.",
+      "range": {
+        "startLine": 2041,
+        "startChar": 0,
+        "endLine": 2046,
+        "endChar": 15
+      },
+      "revId": "eae5f33e1a7fcc10f920c28003eaf02d471320db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2faca8d3_c267d3c6",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2057,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-02-06T14:13:47Z",
+      "side": 1,
+      "message": "nit: ResolvePreparsedVariable or similar, since there\u0027s no Variable* returned. Also for symmetry with below.",
+      "range": {
+        "startLine": 2057,
+        "startChar": 11,
+        "endLine": 2057,
+        "endChar": 34
+      },
+      "revId": "eae5f33e1a7fcc10f920c28003eaf02d471320db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
