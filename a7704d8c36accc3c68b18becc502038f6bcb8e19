@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "1447b166_5759b1e9",
+        "filename": "src/builtins/string-endswith.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-06T10:22:43Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be \"String.prototype.endsWith\"?",
+      "revId": "a7704d8c36accc3c68b18becc502038f6bcb8e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5f9adc11_1fdb9229",
         "filename": "src/builtins/string-endswith.tq",
         "patchSetId": 1
@@ -30,6 +47,64 @@
       "writtenOn": "2019-02-06T09:11:56Z",
       "side": 1,
       "message": "q: is this possible?\n\n pos: Number \u003d (endPosition !\u003d Undefined) ? ToInteger_Inline(...) : len;",
+      "revId": "a7704d8c36accc3c68b18becc502038f6bcb8e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d67dc4f_bf19f3c2",
+        "filename": "src/builtins/string-endswith.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-06T10:22:43Z",
+      "side": 1,
+      "message": "Yes, but I would invert the check so it reads the same as the spec, i.e.\nconst pos: Number \u003d (endPosition \u003d\u003d Undefined) len : ....\nBut no strong opinion.",
+      "parentUuid": "5f9adc11_1fdb9229",
+      "revId": "a7704d8c36accc3c68b18becc502038f6bcb8e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d412c52_37268710",
+        "filename": "src/builtins/string-endswith.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-06T10:22:43Z",
+      "side": 1,
+      "message": "nit: I am in favor of extracting the code inside this \"try\" into a macro and call it \"TryFastStringEndsWith\" or similar.",
+      "revId": "a7704d8c36accc3c68b18becc502038f6bcb8e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a992027e_7537a3b4",
+        "filename": "src/builtins/string-endswith.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-06T10:22:43Z",
+      "side": 1,
+      "message": "nit: Type declaration could be removed. We see directly from the Convert\u003c\u003e that its a intptr.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 72
+      },
       "revId": "a7704d8c36accc3c68b18becc502038f6bcb8e19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
