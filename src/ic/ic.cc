@@ -1276,7 +1276,9 @@ MaybeHandle<Object> KeyedLoadIC::Load(Handle<Object> object,
 }
 
 bool StoreIC::LookupForWrite(LookupIterator* it, Handle<Object> value,
-                             StoreOrigin store_origin) {
+                             StoreOrigin store_origin,
+                             bool& globalStoreException) {
+  globalStoreException = false;
   // Disable ICs for non-JSObjects for now.
   Handle<Object> object = it->GetReceiver();
   if (object->IsJSProxy()) return true;
@@ -1296,10 +1298,15 @@ bool StoreIC::LookupForWrite(LookupIterator* it, Handle<Object> value,
           Handle<JSObject> holder = it->GetHolder<JSObject>();
           InterceptorInfo info = holder->GetNamedInterceptor();
           if (it->HolderIsReceiverOrHiddenPrototype()) {
-            return !info->non_masking() && receiver.is_identical_to(holder) &&
-                   !info->setter()->IsUndefined(isolate());
+            bool res = !info->non_masking() &&
+                       receiver.is_identical_to(holder) &&
+                       !info->setter()->IsUndefined(isolate());
+            return res;
           } else if (!info->getter()->IsUndefined(isolate()) ||
                      !info->query()->IsUndefined(isolate())) {
+            if (IsStoreGlobalIC() && !info->getter()->IsUndefined(isolate())) {
+              globalStoreException = true;
+            }
             return false;
           }
           break;
@@ -1458,7 +1465,8 @@ void StoreIC::UpdateCaches(LookupIterator* lookup, Handle<Object> value,
   }
 
   MaybeObjectHandle handler;
-  if (LookupForWrite(lookup, value, store_origin)) {
+  bool globalStoreException = false;
+  if (LookupForWrite(lookup, value, store_origin, globalStoreException)) {
     if (IsStoreGlobalIC()) {
       if (lookup->state() == LookupIterator::DATA &&
           lookup->GetReceiver().is_identical_to(lookup->GetHolder<Object>())) {
@@ -1471,6 +1479,18 @@ void StoreIC::UpdateCaches(LookupIterator* lookup, Handle<Object> value,
     }
     handler = ComputeHandler(lookup);
   } else {
+    if (globalStoreException && state() == UNINITIALIZED && IsStoreGlobalIC()) {
+      // This is the first time we execute this inline cache. Transition
+      // to premonomorphic state to delay setting the monomorphic state.
+      //
+      // TODO(mvstanton): I guess there should be a StoreGlobalIC_Premonomorphic
+      // counter.
+      TRACE_HANDLER_STATS(isolate(), StoreIC_Premonomorphic);
+      ConfigureVectorState(receiver_map());
+      TraceIC("StoreGlobalIC", lookup->name());
+      return;
+    }
+
     set_slow_stub_reason("LookupForWrite said 'false'");
     // TODO(marja): change slow_stub to return MaybeObjectHandle.
     handler = MaybeObjectHandle(slow_stub());

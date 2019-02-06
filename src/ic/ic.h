@@ -294,7 +294,7 @@ class StoreIC : public IC {
       StoreOrigin store_origin = StoreOrigin::kNamed);
 
   bool LookupForWrite(LookupIterator* it, Handle<Object> value,
-                      StoreOrigin store_origin);
+                      StoreOrigin store_origin, bool& globalStoreException);
 
  protected:
   // Stub accessors.
