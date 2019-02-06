@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59b6014f_88a27948",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-06T09:11:56Z",
+      "side": 1,
+      "message": "nit: sort before string-startswith",
+      "revId": "a7704d8c36accc3c68b18becc502038f6bcb8e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f9adc11_1fdb9229",
+        "filename": "src/builtins/string-endswith.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-06T09:11:56Z",
+      "side": 1,
+      "message": "q: is this possible?\n\n pos: Number \u003d (endPosition !\u003d Undefined) ? ToInteger_Inline(...) : len;",
+      "revId": "a7704d8c36accc3c68b18becc502038f6bcb8e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
