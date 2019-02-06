@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0fc3ffab_96668966",
+        "filename": "test/mjsunit/es6/string-endswith.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-06T14:56:39Z",
+      "side": 1,
+      "message": "nit: If the error is not thrown, this test still passes. Either wrap it in a assertThrows or use a boolean flag that gets set inside the catch block.",
+      "range": {
+        "startLine": 421,
+        "startChar": 0,
+        "endLine": 426,
+        "endChar": 1
+      },
+      "revId": "d15029bec6536d0c250e21b674de4e0d372af3b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
