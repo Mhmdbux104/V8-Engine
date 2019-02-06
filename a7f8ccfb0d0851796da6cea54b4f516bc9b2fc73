@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1d9cae01_9c8d90d0",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-02-06T15:59:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fabbe4b7_05c62285",
+      "revId": "a7f8ccfb0d0851796da6cea54b4f516bc9b2fc73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f6b53f6_6af3b332",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 4
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "b4a81648_4889d04e",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-02-06T15:59:34Z",
+      "side": 1,
+      "message": "Moved it to the place where the actual enforcement is made.",
+      "parentUuid": "7f6b53f6_6af3b332",
+      "range": {
+        "startLine": 101,
+        "startChar": 54,
+        "endLine": 103,
+        "endChar": 13
+      },
+      "revId": "a7f8ccfb0d0851796da6cea54b4f516bc9b2fc73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07b0446d_3f63e057",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 4
@@ -56,6 +98,24 @@
       "revId": "a7f8ccfb0d0851796da6cea54b4f516bc9b2fc73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f3d01de_8db20aec",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-02-06T15:59:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07b0446d_3f63e057",
+      "revId": "a7f8ccfb0d0851796da6cea54b4f516bc9b2fc73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +153,24 @@
     },
     {
       "key": {
+        "uuid": "5ea08d55_8908e8d7",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-02-06T15:59:34Z",
+      "side": 1,
+      "message": "If you mean the default copy constructor, then not on 100%, because of the layout similarity checks. Other than that, the copying itself should be the same, unless we start allocating Environments more precisely zone-wise.",
+      "parentUuid": "2903e801_0e952249",
+      "revId": "a7f8ccfb0d0851796da6cea54b4f516bc9b2fc73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "794b2d99_a9b86309",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 4
@@ -110,6 +188,24 @@
     },
     {
       "key": {
+        "uuid": "2e43c0a6_cfd774f0",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-02-06T15:59:34Z",
+      "side": 1,
+      "message": "Right, porting it here from the other CL.",
+      "parentUuid": "794b2d99_a9b86309",
+      "revId": "a7f8ccfb0d0851796da6cea54b4f516bc9b2fc73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c893b1da_0523a4de",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 4
@@ -121,6 +217,24 @@
       "writtenOn": "2019-02-06T10:47:17Z",
       "side": 1,
       "message": "When we\u0027re using a zone container, the erase can be skipped.",
+      "revId": "a7f8ccfb0d0851796da6cea54b4f516bc9b2fc73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f552473_5a3f0e69",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-02-06T15:59:34Z",
+      "side": 1,
+      "message": "It\u0027s here more for validity reasons, i.e. to make sure once processed, the stash is cleaned up.",
+      "parentUuid": "c893b1da_0523a4de",
       "revId": "a7f8ccfb0d0851796da6cea54b4f516bc9b2fc73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -144,6 +258,24 @@
     },
     {
       "key": {
+        "uuid": "ceceaae4_e5fbda3b",
+        "filename": "src/compiler/serializer-for-background-compilation.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-02-06T15:59:34Z",
+      "side": 1,
+      "message": "Good catch, it\u0027s not.",
+      "parentUuid": "e5ffc3e8_c6491e5e",
+      "revId": "a7f8ccfb0d0851796da6cea54b4f516bc9b2fc73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7eb41c2a_bb2a4e22",
         "filename": "src/compiler/serializer-for-background-compilation.h",
         "patchSetId": 4
@@ -158,6 +290,24 @@
       "revId": "a7f8ccfb0d0851796da6cea54b4f516bc9b2fc73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4777099e_b09d931e",
+        "filename": "src/compiler/serializer-for-background-compilation.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-02-06T15:59:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7eb41c2a_bb2a4e22",
+      "revId": "a7f8ccfb0d0851796da6cea54b4f516bc9b2fc73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -178,6 +328,24 @@
     },
     {
       "key": {
+        "uuid": "b465ee1a_e75256e7",
+        "filename": "src/compiler/serializer-for-background-compilation.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-02-06T15:59:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a57998a_6e4d0e25",
+      "revId": "a7f8ccfb0d0851796da6cea54b4f516bc9b2fc73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31ac8b84_91313572",
         "filename": "test/cctest/compiler/serializer-tester.cc",
         "patchSetId": 4
@@ -192,6 +360,24 @@
       "revId": "a7f8ccfb0d0851796da6cea54b4f516bc9b2fc73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "643c4809_44694e05",
+        "filename": "test/cctest/compiler/serializer-tester.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-02-06T15:59:34Z",
+      "side": 1,
+      "message": "Will try removing it in a separate PS.",
+      "parentUuid": "31ac8b84_91313572",
+      "revId": "a7f8ccfb0d0851796da6cea54b4f516bc9b2fc73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -212,6 +398,24 @@
     },
     {
       "key": {
+        "uuid": "d1d63e2b_3afa53be",
+        "filename": "test/cctest/compiler/serializer-tester.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-02-06T15:59:34Z",
+      "side": 1,
+      "message": "Yes. As discussed offline, modified it.",
+      "parentUuid": "174361cf_2dfeb6f4",
+      "revId": "a7f8ccfb0d0851796da6cea54b4f516bc9b2fc73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c45580ba_5b1d1f2a",
         "filename": "test/cctest/compiler/serializer-tester.cc",
         "patchSetId": 4
@@ -226,6 +430,24 @@
       "revId": "a7f8ccfb0d0851796da6cea54b4f516bc9b2fc73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25871b28_5ed2cdef",
+        "filename": "test/cctest/compiler/serializer-tester.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-02-06T15:59:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c45580ba_5b1d1f2a",
+      "revId": "a7f8ccfb0d0851796da6cea54b4f516bc9b2fc73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
