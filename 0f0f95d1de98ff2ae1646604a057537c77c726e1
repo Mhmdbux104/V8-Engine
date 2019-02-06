@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89763460_fea4dd46",
+        "filename": "test/mjsunit/wasm/errors.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-02-06T15:34:16Z",
+      "side": 1,
+      "message": "nit: what about a helper that converts strings to Uint8Array? E.g. there is the bytes() helper in wasm-module-builder.cc",
+      "revId": "0f0f95d1de98ff2ae1646604a057537c77c726e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
