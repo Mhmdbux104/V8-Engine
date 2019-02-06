@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de175d63_40a2fa96",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-06T10:47:47Z",
+      "side": 1,
+      "message": "nit: Can we please rename this? Maybe \"called_sig\"? Otherwise it\u0027s hard to distinguish \"sig\" and \"sig_\" below.",
+      "range": {
+        "startLine": 926,
+        "startChar": 39,
+        "endLine": 926,
+        "endChar": 42
+      },
+      "revId": "606409162a904ff663cd95f3d493c99e0bb4da0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a614d2f7_72646c4a",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1382,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-06T10:47:47Z",
+      "side": 1,
+      "message": "I still think that this immediate should be dropped; it\u0027s unused.",
+      "revId": "606409162a904ff663cd95f3d493c99e0bb4da0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41200a10_2fd65166",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1395,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-06T10:47:47Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "606409162a904ff663cd95f3d493c99e0bb4da0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44fef11c_678480f5",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1547,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-06T10:47:47Z",
+      "side": 1,
+      "message": "This name is not describing what the test does IMO. It current contains calls with wrong parameters on the stack. That should be tested of course, but we should also have tests where the parameters are correct, but the return type does not match.",
+      "revId": "606409162a904ff663cd95f3d493c99e0bb4da0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
