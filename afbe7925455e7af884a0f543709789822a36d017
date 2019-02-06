@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21d426c0_d86cbf05",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-06T15:38:50Z",
+      "side": 1,
+      "message": "To avoid producing insane amounts of output we should do ShortPrint here and elsewhere (or Brief(*x) when using \u003c\u003c and the broker\u0027s Trace).",
+      "revId": "afbe7925455e7af884a0f543709789822a36d017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80aa6fce_e27ff3db",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-06T15:38:50Z",
+      "side": 1,
+      "message": "As discussed offline, this operation should filter out duplicates. Perhaps we could even make that part of Add.",
+      "revId": "afbe7925455e7af884a0f543709789822a36d017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
