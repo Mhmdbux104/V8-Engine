@@ -34,6 +34,24 @@
       "revId": "faae9fe694bd19823585c048e4f5c61e40ed948d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a2ff42a_b9cda8f2",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-06T16:27:19Z",
+      "side": 0,
+      "message": "\u003e Interesting, thanks. Once a CSA/Torque CreateDataProperty exists, would you expect the simplicity of using it from here to outweigh the extra runtime cost of the additional checks it performs? If so, what would you recommend I do in the short term? I could update this TODO comment to something like \"For maintainability, we should call a CSA/Torque implementation of CreateDataProperty instead. See https://crbug.com/v8/8213.\" Or we could just leave the runtime call for now.\n\nYes that sgtm. If the perf impact is fairly minor I think it\u0027s better to keep the implementation in a single place (\u003d in CreateDataProperty). Short-term I\u0027m fine with your current solution if Sathya is happy with NameDictionary usage.\n\n\u003e Relatedly, what\u0027s the status of 8213? Is it under active development? I\u0027d be happy to try implementing it but I don\u0027t want to step on anybody\u0027s toes. Am I correct to assume that a CSA/Torque builtin would still call into the runtime in some complicated cases, such as resizing a dictionary or dealing with Proxy interceptors?\n\nThat was my impression; we\u0027d handle common cases in CSA/TQ and call into runtime as a fallback. I haven\u0027t looked into details though. Perhaps comment on the bug? AFAIK Michael isn\u0027t actively working on this.",
+      "parentUuid": "c0770180_1f81d28f",
+      "revId": "faae9fe694bd19823585c048e4f5c61e40ed948d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
