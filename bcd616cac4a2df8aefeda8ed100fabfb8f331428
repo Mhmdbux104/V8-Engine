@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9195d94_7dea037d",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-02-06T07:22:48Z",
+      "side": 1,
+      "message": "I missed this in the first round, but I don\u0027t think this is correct/intended: For Code handlers, you always want to call them. Going to do the generic HasProperty lookup instead sounds like a performance footgun. \n\nWhat kind of Code handlers do we still use for Load/KeyedLoadIC anyways? Toon? Igor?",
+      "revId": "bcd616cac4a2df8aefeda8ed100fabfb8f331428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
