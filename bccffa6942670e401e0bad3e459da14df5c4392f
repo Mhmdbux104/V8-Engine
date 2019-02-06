@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c0b0bf2_f54ffa49",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-02-06T10:38:28Z",
+      "side": 1,
+      "message": "nit: No trailing underscore for struct members.",
+      "range": {
+        "startLine": 151,
+        "startChar": 61,
+        "endLine": 151,
+        "endChar": 71
+      },
+      "revId": "bccffa6942670e401e0bad3e459da14df5c4392f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7c16e8f_48adf3f4",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-02-06T10:38:28Z",
+      "side": 1,
+      "message": "nit: No trailing underscore for struct members.",
+      "range": {
+        "startLine": 95,
+        "startChar": 7,
+        "endLine": 95,
+        "endChar": 17
+      },
+      "revId": "bccffa6942670e401e0bad3e459da14df5c4392f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
