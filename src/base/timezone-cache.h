@@ -24,7 +24,7 @@ class TimezoneCache {
   virtual double LocalTimeOffset(double time_ms, bool is_utc) = 0;
 
   // Called when the local timezone changes
-  virtual void Clear() = 0;
+  virtual void Clear(bool redetect_time_zone) = 0;
 
   // Called when tearing down the isolate
   virtual ~TimezoneCache() = default;
