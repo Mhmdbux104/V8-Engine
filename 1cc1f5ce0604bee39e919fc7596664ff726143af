@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6afac6e_c57826c4",
+        "filename": "src/parsing/expression-scope.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-02-06T15:29:03Z",
+      "side": 1,
+      "message": "I think this may be broken in the case\n\nvar x; (x, y\u003dx)\u003d\u003e{} since the third x will not be a declaration but is parsed while the ArrowHeadParsingScope still has a pending scope and hence parser_-\u003escope() is still the outer scope. This will make x reference the \"var x\" instead of the preceding parameter. It\u0027ll only fail in exactly this weird combo, so there\u0027s likely no test...",
+      "revId": "1cc1f5ce0604bee39e919fc7596664ff726143af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
