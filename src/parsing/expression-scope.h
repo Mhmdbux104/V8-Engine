@@ -46,21 +46,31 @@ class ExpressionScope {
 
   VariableProxy* NewVariable(const AstRawString* name,
                              int pos = kNoSourcePosition) {
-    VariableProxy* result = parser_->NewRawVariable(name, pos);
     if (CanBeExpression()) {
-      AsExpressionParsingScope()->TrackVariable(result);
-    } else {
-      Variable* var = Declare(name, pos);
-      if (IsVarDeclaration() && !parser()->scope()->is_declaration_scope()) {
-        // Make sure we'll properly resolve the variable since we might be in a
-        // with or catch scope. In those cases the proxy isn't guaranteed to
-        // refer to the declared variable, so consider it unresolved.
-        parser()->scope()->AddUnresolved(result);
-      } else if (var) {
-        result->BindTo(var);
+      if (!CanBeDeclaration()) {
+        // If we're certainly an expression, we can possibly grab the variable
+        // immediately.
+        Variable* var = parser_->scope()->LookupLocal(name);
+        if (var && var->has_canonical()) {
+          return var->canonical();
+        }
       }
+      VariableProxy* result = parser_->NewRawVariable(name, pos);
+      AsExpressionParsingScope()->TrackVariable(result);
+      return result;
     }
-    return result;
+
+    Variable* var = Declare(name, pos);
+    if (IsVarDeclaration() && !parser()->scope()->is_declaration_scope()) {
+      // Make sure we'll properly resolve the variable since we might be in a
+      // with or catch scope. In those cases the proxy isn't guaranteed to
+      // refer to the declared variable, so consider it unresolved.
+      return parser()->NewUnresolved(name, pos);
+    }
+
+    if (!var) return parser_->NewRawVariable(name, pos);
+
+    return parser_->GetProxyForVariable(var, pos);
   }
 
   Variable* Declare(const AstRawString* name, int pos = kNoSourcePosition) {
