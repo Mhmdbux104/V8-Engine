@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "e1b54dcf_e0523a45",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3865,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-06T10:34:52Z",
+      "side": 1,
+      "message": "Would be fine for me, but please name it \"IsAnyWasm\" or similar, to make it clear that it also handles non-native-wasm frames.",
+      "parentUuid": "703345a3_b9889350",
+      "revId": "7bf5424d0d0cbd936f30bb67d12f57c0e351b4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3b3d86f2_71bed2e4",
         "filename": "src/heap/factory.cc",
         "patchSetId": 2
@@ -47,6 +65,47 @@
       "writtenOn": "2019-02-06T09:11:15Z",
       "side": 1,
       "message": "Did you find out what the negative line and column nrs were?",
+      "revId": "7bf5424d0d0cbd936f30bb67d12f57c0e351b4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12dd7532_b5775170",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3872,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-06T10:34:52Z",
+      "side": 1,
+      "message": "Argh, I remember that this was a pain when I implemented it back then. Some representations were 0-based, some were 1-based.\nI don\u0027t know why we would produce negative line numbers though...",
+      "parentUuid": "3b3d86f2_71bed2e4",
+      "revId": "7bf5424d0d0cbd936f30bb67d12f57c0e351b4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9c001c2_f78468d0",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3879,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-06T10:34:52Z",
+      "side": 1,
+      "message": "nit: a ternary operator would read nicer IMO and would omit the unneeded GetColumnNumber call.",
+      "range": {
+        "startLine": 3877,
+        "startChar": 1,
+        "endLine": 3879,
+        "endChar": 0
+      },
       "revId": "7bf5424d0d0cbd936f30bb67d12f57c0e351b4d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
