@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b6a5622_2374459e",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3875,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-02-06T12:22:44Z",
+      "side": 1,
+      "message": "const int",
+      "range": {
+        "startLine": 3875,
+        "startChar": 2,
+        "endLine": 3875,
+        "endChar": 5
+      },
+      "revId": "8679ab03444eaa3d10659786ecdd15d86f14fb9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
