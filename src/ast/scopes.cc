@@ -2004,6 +2004,48 @@ void Scope::ResolveTo(ParseInfo* info, VariableProxy* proxy, Variable* var) {
   proxy->BindTo(var);
 }
 
+bool Scope::LookupPreparsedVariable(ParseInfo* info, VariableProxy* proxy,
+                                    Scope* scope) {
+  Scope* end = info->scope();
+  // Resolve in all parsed scopes except for the script scope.
+  if (!end->is_script_scope()) end = end->outer_scope();
+
+  // Resolve the variable in all parsed scopes to force context allocation.
+  while (scope != end) {
+    Variable* var = scope->LookupLocal(proxy->raw_name());
+    if (var != nullptr) {
+      var->set_is_used();
+      if (!var->is_dynamic()) {
+        var->ForceContextAllocation();
+        if (proxy->is_assigned()) var->set_maybe_assigned();
+      }
+      return true;
+    }
+    scope = scope->outer_scope_;
+  }
+
+  if (!proxy->IsPrivateName()) return true;
+
+  // If we're resolving a private name, throw an exception of we didn't manage
+  // to resolve. In case of eval, also look in all outer scope-info backed
+  // scopes except for the script scope. Don't throw an exception if a reference
+  // was found.
+  Scope* start = scope;
+  while (!scope->is_script_scope()) {
+    if (scope->LookupInScopeInfo(proxy->raw_name(), start) != nullptr) {
+      return true;
+    }
+    scope = scope->outer_scope_;
+  }
+
+  info->pending_error_handler()->ReportMessageAt(
+      proxy->position(), proxy->position() + 1,
+      MessageTemplate::kInvalidPrivateFieldResolution, proxy->raw_name(),
+      kSyntaxError);
+  DCHECK(proxy->IsPrivateName());
+  return false;
+}
+
 bool Scope::ResolveVariablesRecursively(ParseInfo* info) {
   DCHECK(info->script_scope()->is_script_scope());
   // Lazy parsed declaration scopes are already partially analyzed. If there are
@@ -2012,20 +2054,7 @@ bool Scope::ResolveVariablesRecursively(ParseInfo* info) {
   if (WasLazilyParsed(this)) {
     DCHECK_EQ(variables_.occupancy(), 0);
     for (VariableProxy* proxy : unresolved_list_) {
-      Variable* var = Lookup<kParsedScope>(proxy, outer_scope(), nullptr);
-      if (var == nullptr) {
-        info->pending_error_handler()->ReportMessageAt(
-            proxy->position(), proxy->position() + 1,
-            MessageTemplate::kInvalidPrivateFieldResolution, proxy->raw_name(),
-            kSyntaxError);
-        DCHECK(proxy->IsPrivateName());
-        return false;
-      }
-      var->set_is_used();
-      if (!var->is_dynamic()) {
-        var->ForceContextAllocation();
-        if (proxy->is_assigned()) var->set_maybe_assigned();
-      }
+      if (!LookupPreparsedVariable(info, proxy, outer_scope())) return false;
     }
   } else {
     // Resolve unresolved variables for this scope.
