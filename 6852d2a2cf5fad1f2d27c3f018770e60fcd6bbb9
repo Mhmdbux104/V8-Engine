@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "12ea9d50_fa5bd178",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1322312
+      },
+      "writtenOn": "2019-02-06T06:09:16Z",
+      "side": 1,
+      "message": "That makes sense. I thought the C++ was a little cleaner duplicating just the label bindings instead of the goto conditions, but I was assuming the redundant labels would get optimized. I forgot the entry point into turbofan is at the very end.\n\nI left in the special casing for \"normal\" and \"global\", but if you don\u0027t think those are neccessary I can remove those.",
+      "parentUuid": "8ddb77dd_f27cb04a",
+      "revId": "6852d2a2cf5fad1f2d27c3f018770e60fcd6bbb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a3ba2625_4af08d4f",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 8
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "a9b819cc_8913df19",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2846,
+      "author": {
+        "id": 1322312
+      },
+      "writtenOn": "2019-02-06T06:09:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3ba2625_4af08d4f",
+      "revId": "6852d2a2cf5fad1f2d27c3f018770e60fcd6bbb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6306efc9_5ab2dfe4",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 8
@@ -68,6 +104,24 @@
       "revId": "6852d2a2cf5fad1f2d27c3f018770e60fcd6bbb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2048310c_abebd089",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3810,
+      "author": {
+        "id": 1322312
+      },
+      "writtenOn": "2019-02-06T06:09:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6306efc9_5ab2dfe4",
+      "revId": "6852d2a2cf5fad1f2d27c3f018770e60fcd6bbb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "863f66ea_ea503177",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2945,
+      "author": {
+        "id": 1322312
+      },
+      "writtenOn": "2019-02-06T06:09:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd9a9e9a_3e102f01",
+      "revId": "6852d2a2cf5fad1f2d27c3f018770e60fcd6bbb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34ceb1e7_4ef3e79c",
         "filename": "src/objects-printer.cc",
         "patchSetId": 8
@@ -122,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "0b22bde9_fbb46b1c",
+        "filename": "src/objects-printer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1117,
+      "author": {
+        "id": 1322312
+      },
+      "writtenOn": "2019-02-06T06:09:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34ceb1e7_4ef3e79c",
+      "revId": "6852d2a2cf5fad1f2d27c3f018770e60fcd6bbb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7403656_29ee4268",
         "filename": "test/mjsunit/has-property-ic.js",
         "patchSetId": 8
@@ -136,6 +226,24 @@
       "revId": "6852d2a2cf5fad1f2d27c3f018770e60fcd6bbb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "035db536_11e3bbd7",
+        "filename": "test/mjsunit/has-property-ic.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1322312
+      },
+      "writtenOn": "2019-02-06T06:09:16Z",
+      "side": 1,
+      "message": "Good call with the cctests for interceptors. I wasn\u0027t really familiar with what they were or how to test them, and it turns out the interceptor handling in this CL was not correct.\n\nThere is already some testing of proxies in here, but I\u0027ve added some module export tests.",
+      "parentUuid": "b7403656_29ee4268",
+      "revId": "6852d2a2cf5fad1f2d27c3f018770e60fcd6bbb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
