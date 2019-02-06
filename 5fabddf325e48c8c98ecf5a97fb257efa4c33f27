@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3b5af45_013c4d38",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-06T13:19:35Z",
+      "side": 1,
+      "message": "Is the problem pointed out by this comment fixed? In any case, the comment should be updated.",
+      "revId": "5fabddf325e48c8c98ecf5a97fb257efa4c33f27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
