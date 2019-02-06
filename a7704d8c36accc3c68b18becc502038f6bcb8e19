@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "291457be_13137c2f",
+        "filename": "src/builtins/string-endswith.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-06T12:37:32Z",
+      "side": 1,
+      "message": "Yep sounds like a good idea. Maybe in string-endswith.js.",
+      "parentUuid": "4a1fd99f_d801ea26",
+      "revId": "a7704d8c36accc3c68b18becc502038f6bcb8e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f9adc11_1fdb9229",
         "filename": "src/builtins/string-endswith.tq",
         "patchSetId": 1
