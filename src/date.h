@@ -47,8 +47,7 @@ class DateCache {
 
 
   // Clears cached timezone information and increments the cache stamp.
-  void ResetDateCache();
-
+  void ResetDateCache(bool redetect_time_zone);
 
   // Computes floor(time_ms / kMsPerDay).
   static int DaysFromTime(int64_t time_ms) {
