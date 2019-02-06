@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9037297_fce1adc2",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-06T08:50:34Z",
+      "side": 1,
+      "message": "nit: slight preference for `WordSar(names_length, 1)` here. (That\u0027s what we convert it to internally, but having it here at the callsite makes it immediately clear what code is produced.)",
+      "revId": "47e6d9f9397e34f209d5e527a8ad6c04c42dbafa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79dede60_6e2065d9",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-06T08:50:34Z",
+      "side": 1,
+      "message": "nit: might be worth making this label deferred and binding it after line 313 below. With that we probably don\u0027t need the dictionary_property_added label.",
+      "revId": "47e6d9f9397e34f209d5e527a8ad6c04c42dbafa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8faa630_0efafb65",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-06T08:50:34Z",
+      "side": 1,
+      "message": "nit: we could use Factory::InternalizeTwoByteString instead of NewStringFromTwoByte above.",
+      "revId": "47e6d9f9397e34f209d5e527a8ad6c04c42dbafa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

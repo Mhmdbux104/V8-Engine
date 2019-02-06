@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d86b9ace_0a190b53",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-06T08:50:34Z",
+      "side": 0,
+      "message": "See also: https://crbug.com/v8/8213. A CSA/Torque CreateDataProperty could be nice to have for other callsites as well.",
+      "revId": "faae9fe694bd19823585c048e4f5c61e40ed948d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
