@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "4cfae890_26895a4b",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3865,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-06T12:18:04Z",
+      "side": 1,
+      "message": "Added to FrameArray as IsAnyWasmFrame.",
+      "parentUuid": "e1b54dcf_e0523a45",
+      "revId": "7bf5424d0d0cbd936f30bb67d12f57c0e351b4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b3d86f2_71bed2e4",
         "filename": "src/heap/factory.cc",
         "patchSetId": 2
@@ -89,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "fee12c0a_8e2cc851",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3872,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-06T12:18:04Z",
+      "side": 1,
+      "message": "I didn\u0027t look into it, but the negative line number was some arbitrary negative number, not -1 to signal an error or anything.",
+      "parentUuid": "12dd7532_b5775170",
+      "revId": "7bf5424d0d0cbd936f30bb67d12f57c0e351b4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a9c001c2_f78468d0",
         "filename": "src/heap/factory.cc",
         "patchSetId": 2
@@ -109,6 +145,30 @@
       "revId": "7bf5424d0d0cbd936f30bb67d12f57c0e351b4d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1304a3d_c2af99ac",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3879,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-06T12:18:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9c001c2_f78468d0",
+      "range": {
+        "startLine": 3877,
+        "startChar": 1,
+        "endLine": 3879,
+        "endChar": 0
+      },
+      "revId": "7bf5424d0d0cbd936f30bb67d12f57c0e351b4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
