@@ -51,7 +51,7 @@ class TestLoader(testsuite.TestLoader):
       print cmd
       print output.stdout
       print output.stderr
-      return []
+      return
 
     return output.stdout.strip().split()
 
