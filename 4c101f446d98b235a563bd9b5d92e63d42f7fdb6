@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "296ddd2c_35b3a12a",
+        "filename": "src/snapshot/serializer-common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-06T13:01:50Z",
+      "side": 1,
+      "message": "nit: not EncodeFixedRepeatCount for consistency? Or DecodeFixedRepeat() below.",
+      "revId": "4c101f446d98b235a563bd9b5d92e63d42f7fdb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
