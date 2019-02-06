@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08993eda_778dde65",
+        "filename": "test/cctest/testcfg.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-06T12:08:33Z",
+      "side": 1,
+      "message": "nit: No real point having a generator, since this is in memory already, e.g. like unittests.",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 20
+      },
+      "revId": "121e2089a4c1f4d23429165b17d37267aa8e3083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e55bd729_a5971a13",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-06T12:08:33Z",
+      "side": 1,
+      "message": "nit: are expected to be sorted and deterministic",
+      "range": {
+        "startLine": 95,
+        "startChar": 14,
+        "endLine": 95,
+        "endChar": 17
+      },
+      "revId": "121e2089a4c1f4d23429165b17d37267aa8e3083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f858afd5_69a48160",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-06T12:08:33Z",
+      "side": 1,
+      "message": "How about some code that verifies the sorting property? E.g. remember the last filename and compare to the current in each iteration and assert them to monotonically increase. That\u0027d also detect duplicates. Like that we would prevent future test suites from forgetting to sort and from violating this property. Maybe add a TODO for a follow up?",
+      "range": {
+        "startLine": 123,
+        "startChar": 20,
+        "endLine": 123,
+        "endChar": 47
+      },
+      "revId": "121e2089a4c1f4d23429165b17d37267aa8e3083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec967eae_2037236f",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-06T12:08:33Z",
+      "side": 1,
+      "message": "Please also sort these test_dirs.",
+      "range": {
+        "startLine": 180,
+        "startChar": 25,
+        "endLine": 180,
+        "endChar": 34
+      },
+      "revId": "121e2089a4c1f4d23429165b17d37267aa8e3083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dd1faf3_b30721fa",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-06T12:08:33Z",
+      "side": 1,
+      "message": "Is this change actually needed? Wouldn\u0027t the code on the left just pass the generator on?",
+      "range": {
+        "startLine": 236,
+        "startChar": 4,
+        "endLine": 237,
+        "endChar": 16
+      },
+      "revId": "121e2089a4c1f4d23429165b17d37267aa8e3083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
