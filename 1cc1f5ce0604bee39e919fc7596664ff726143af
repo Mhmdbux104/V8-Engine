@@ -16,6 +16,24 @@
       "revId": "1cc1f5ce0604bee39e919fc7596664ff726143af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdfe245d_8bf2bf8f",
+        "filename": "src/parsing/expression-scope.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-02-06T15:34:21Z",
+      "side": 1,
+      "message": "$ d8 -e \"print((function foo() { var x \u003d 1; return ((x,y\u003dx)\u003d\u003ey)(2); })())\"\n2\n\n¯\\_(ツ)_/¯",
+      "parentUuid": "f6afac6e_c57826c4",
+      "revId": "1cc1f5ce0604bee39e919fc7596664ff726143af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
