@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c577f325_4e87d5be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-06T09:11:15Z",
+      "side": 1,
+      "message": "inspector",
+      "revId": "7bf5424d0d0cbd936f30bb67d12f57c0e351b4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "703345a3_b9889350",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3865,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-06T09:11:15Z",
+      "side": 1,
+      "message": "Would it make sense to add this as FrameArray::IsWasm() or similar?",
+      "revId": "7bf5424d0d0cbd936f30bb67d12f57c0e351b4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b3d86f2_71bed2e4",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3872,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-06T09:11:15Z",
+      "side": 1,
+      "message": "Did you find out what the negative line and column nrs were?",
+      "revId": "7bf5424d0d0cbd936f30bb67d12f57c0e351b4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
