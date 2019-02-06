@@ -52,6 +52,24 @@
       "revId": "1cc1f5ce0604bee39e919fc7596664ff726143af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e3bced5_e1f56ffc",
+        "filename": "src/parsing/expression-scope.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-02-06T16:30:48Z",
+      "side": 1,
+      "message": "Fixed the canonicalisation, this issue, and confirmed with PrintF that we do actually do it now :)",
+      "parentUuid": "3fc9c9d0_8c16cc45",
+      "revId": "1cc1f5ce0604bee39e919fc7596664ff726143af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
