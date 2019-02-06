@@ -16,6 +16,24 @@
       "revId": "bcd616cac4a2df8aefeda8ed100fabfb8f331428",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ffd5e3a_def48ca8",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1322312
+      },
+      "writtenOn": "2019-02-06T07:38:55Z",
+      "side": 1,
+      "message": "I went with generic HasProperty lookup here because I couldn\u0027t figure out under what circumstances the path would actually be hit, so a generic lookup was the only way I could be sure of correctness. StoreHandler uses code objects in some cases, but I don\u0027t see any places where LoadHandler does.\n\nHopefully someone can clarify if/how this path is hit.",
+      "parentUuid": "c9195d94_7dea037d",
+      "revId": "bcd616cac4a2df8aefeda8ed100fabfb8f331428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
