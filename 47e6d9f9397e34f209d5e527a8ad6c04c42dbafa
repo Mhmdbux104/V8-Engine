@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d2de1ed4_ba406159",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-02-06T22:02:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9037297_fce1adc2",
+      "revId": "47e6d9f9397e34f209d5e527a8ad6c04c42dbafa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79dede60_6e2065d9",
         "filename": "src/builtins/builtins-regexp-gen.cc",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "b5c1f471_5f18c959",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-02-06T22:02:15Z",
+      "side": 1,
+      "message": "Good point, thanks",
+      "parentUuid": "79dede60_6e2065d9",
+      "revId": "47e6d9f9397e34f209d5e527a8ad6c04c42dbafa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8faa630_0efafb65",
         "filename": "src/regexp/regexp-parser.cc",
         "patchSetId": 2
@@ -50,6 +86,24 @@
       "revId": "47e6d9f9397e34f209d5e527a8ad6c04c42dbafa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6257625_74ab2078",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-02-06T22:02:15Z",
+      "side": 1,
+      "message": "Neat, I didn\u0027t notice that option. Much nicer to only allocate once. Thanks!",
+      "parentUuid": "d8faa630_0efafb65",
+      "revId": "47e6d9f9397e34f209d5e527a8ad6c04c42dbafa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
