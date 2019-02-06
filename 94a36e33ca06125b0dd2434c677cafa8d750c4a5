@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ce3d2424_cad2b19e",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-02-06T14:46:36Z",
+      "side": 1,
+      "message": "Thanks! It looks like we should always process this weakness flag before reading the object.",
+      "parentUuid": "4220d2bb_6529469e",
+      "revId": "94a36e33ca06125b0dd2434c677cafa8d750c4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e13d23d6_73fd9ab8",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "94a36e33ca06125b0dd2434c677cafa8d750c4a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cecdaf0_7119170d",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-02-06T14:46:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e13d23d6_73fd9ab8",
+      "revId": "94a36e33ca06125b0dd2434c677cafa8d750c4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
