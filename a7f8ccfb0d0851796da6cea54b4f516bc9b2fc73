@@ -1,0 +1,231 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fabbe4b7_05c62285",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-06T10:47:17Z",
+      "side": 1,
+      "message": "I don\u0027t see any private parts of Hints being used, so no need to make it a friend function in Hints.",
+      "revId": "a7f8ccfb0d0851796da6cea54b4f516bc9b2fc73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f6b53f6_6af3b332",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-06T10:47:17Z",
+      "side": 1,
+      "message": "I think this part is hard to understand, I\u0027d drop it.",
+      "range": {
+        "startLine": 101,
+        "startChar": 54,
+        "endLine": 103,
+        "endChar": 13
+      },
+      "revId": "a7f8ccfb0d0851796da6cea54b4f516bc9b2fc73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07b0446d_3f63e057",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-06T10:47:17Z",
+      "side": 1,
+      "message": "This should be in the Serializer, not in the Environment. But ideally you would just use the broker\u0027s Trace().",
+      "revId": "a7f8ccfb0d0851796da6cea54b4f516bc9b2fc73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f122359_49fdf859",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-06T10:47:17Z",
+      "side": 1,
+      "message": "Let\u0027s remove the isolate argument instead.",
+      "revId": "a7f8ccfb0d0851796da6cea54b4f516bc9b2fc73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2903e801_0e952249",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-06T10:47:17Z",
+      "side": 1,
+      "message": "Isn\u0027t this just reimplementing the copy constructor?",
+      "revId": "a7f8ccfb0d0851796da6cea54b4f516bc9b2fc73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "794b2d99_a9b86309",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-06T10:47:17Z",
+      "side": 1,
+      "message": "We should do this only for forward jumps.",
+      "revId": "a7f8ccfb0d0851796da6cea54b4f516bc9b2fc73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c893b1da_0523a4de",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-06T10:47:17Z",
+      "side": 1,
+      "message": "When we\u0027re using a zone container, the erase can be skipped.",
+      "revId": "a7f8ccfb0d0851796da6cea54b4f516bc9b2fc73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5ffc3e8_c6491e5e",
+        "filename": "src/compiler/serializer-for-background-compilation.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-06T10:47:17Z",
+      "side": 1,
+      "message": "Is that necessary given that FunctionBlueprint is a struct?",
+      "revId": "a7f8ccfb0d0851796da6cea54b4f516bc9b2fc73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7eb41c2a_bb2a4e22",
+        "filename": "src/compiler/serializer-for-background-compilation.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-06T10:47:17Z",
+      "side": 1,
+      "message": "Please move the the private part below, so that someone who cares only about the interface doesn\u0027t need to read it.",
+      "revId": "a7f8ccfb0d0851796da6cea54b4f516bc9b2fc73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a57998a_6e4d0e25",
+        "filename": "src/compiler/serializer-for-background-compilation.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-06T10:47:17Z",
+      "side": 1,
+      "message": "In line with all the other containers in the serializer, let\u0027s use the Zone version here.",
+      "revId": "a7f8ccfb0d0851796da6cea54b4f516bc9b2fc73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31ac8b84_91313572",
+        "filename": "test/cctest/compiler/serializer-tester.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-06T10:47:17Z",
+      "side": 1,
+      "message": "Why has this become necessary?",
+      "revId": "a7f8ccfb0d0851796da6cea54b4f516bc9b2fc73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "174361cf_2dfeb6f4",
+        "filename": "test/cctest/compiler/serializer-tester.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-06T10:47:17Z",
+      "side": 1,
+      "message": "I think this test would pass even without the changes in this CL.",
+      "revId": "a7f8ccfb0d0851796da6cea54b4f516bc9b2fc73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c45580ba_5b1d1f2a",
+        "filename": "test/cctest/compiler/serializer-tester.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-06T10:47:17Z",
+      "side": 1,
+      "message": "Dito.",
+      "revId": "a7f8ccfb0d0851796da6cea54b4f516bc9b2fc73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
