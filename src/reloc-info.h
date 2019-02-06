@@ -5,8 +5,8 @@
 #ifndef V8_RELOC_INFO_H_
 #define V8_RELOC_INFO_H_
 
+#include "src/flush-instruction-cache.h"
 #include "src/globals.h"
-#include "src/objects.h"
 #include "src/objects/code.h"
 
 namespace v8 {
@@ -278,7 +278,23 @@ class RelocInfo {
   V8_INLINE void WipeOut();
 
   template <typename ObjectVisitor>
-  inline void Visit(ObjectVisitor* v);
+  void Visit(ObjectVisitor* visitor) {
+    RelocInfo::Mode mode = rmode();
+    if (mode == RelocInfo::EMBEDDED_OBJECT) {
+      visitor->VisitEmbeddedPointer(host(), this);
+      FlushInstructionCache(pc_, sizeof(Address));
+    } else if (RelocInfo::IsCodeTargetMode(mode)) {
+      visitor->VisitCodeTarget(host(), this);
+    } else if (mode == RelocInfo::EXTERNAL_REFERENCE) {
+      visitor->VisitExternalReference(host(), this);
+    } else if (mode == RelocInfo::INTERNAL_REFERENCE) {
+      visitor->VisitInternalReference(host(), this);
+    } else if (RelocInfo::IsRuntimeEntry(mode)) {
+      visitor->VisitRuntimeEntry(host(), this);
+    } else if (RelocInfo::IsOffHeapTarget(mode)) {
+      visitor->VisitOffHeapTarget(host(), this);
+    }
+  }
 
   // Check whether the given code contains relocation information that
   // either is position-relative or movable by the garbage collector.
@@ -379,7 +395,7 @@ class RelocIterator : public Malloced {
   explicit RelocIterator(Vector<byte> instructions,
                          Vector<const byte> reloc_info, Address const_pool,
                          int mode_mask = -1);
-  RelocIterator(RelocIterator&&) = default;
+  RelocIterator(RelocIterator&&) V8_NOEXCEPT = default;
 
   // Iteration
   bool done() const { return done_; }
