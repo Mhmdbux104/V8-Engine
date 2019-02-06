@@ -44,7 +44,10 @@ class ElementAccessInfo final {
                     ElementsKind elements_kind);
 
   ElementsKind elements_kind() const { return elements_kind_; }
-  MapHandles const& receiver_maps() const { return receiver_maps_; }
+  MapHandles const& receiver_maps() const {
+    DCHECK_IMPLIES(receiver_maps_.size() > 1, transitions_.empty());
+    return receiver_maps_;
+  }
   MapTransitionList& transitions() { return transitions_; }
   MapTransitionList const& transitions() const { return transitions_; }
 
