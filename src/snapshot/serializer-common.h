@@ -262,7 +262,6 @@ class SerializerDeserializer : public RootVisitor {
   static const int kNumberOfFixedRepeat = 0x10;
   // 0xe0..0xef
   static const int kFixedRepeat = 0xe0;
-  static const int kFixedRepeatStart = kFixedRepeat - 1;
 
   // 8 hot (recently seen or back-referenced) objects with optional skip.
   static const int kNumberOfHotObjects = 8;
