@@ -22,6 +22,30 @@
       "revId": "44ffcca48804d8d39d7e28fd1c3adce1eed593c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b42cc642_c5618841",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 13855,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-06T08:06:04Z",
+      "side": 1,
+      "message": "The comments in ToDirectStringAssembler are a bit misleading, `value` is not actually modified. The TDSA does things like\n\n 1. is `value` a cons string?\n 2. is the second field of the cons string empty?\n 3. then load the first field. if it is a sequential string, return it.\n\nSo in this cast, we ignore the returned values and just check whether it is possible to extract a \u0027direct\u0027 string from `value`. We then return the unmodified `value`. Somewhat similar to Cast\u003cPositiveSmi\u003e and Cast\u003cFastJSArray\u003e. \n\n(Yes, String handling in CSA is complicated.)",
+      "parentUuid": "5bef3200_3ac36b7b",
+      "range": {
+        "startLine": 13854,
+        "startChar": 0,
+        "endLine": 13855,
+        "endChar": 32
+      },
+      "revId": "44ffcca48804d8d39d7e28fd1c3adce1eed593c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
