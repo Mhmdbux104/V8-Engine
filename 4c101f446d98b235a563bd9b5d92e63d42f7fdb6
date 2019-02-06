@@ -16,6 +16,24 @@
       "revId": "4c101f446d98b235a563bd9b5d92e63d42f7fdb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e83be777_cc9df9e7",
+        "filename": "src/snapshot/serializer-common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-02-06T13:32:44Z",
+      "side": 1,
+      "message": "My motivation was that this method returns a bytecode while the other methods return decoded or encoded repeat count.",
+      "parentUuid": "296ddd2c_35b3a12a",
+      "revId": "4c101f446d98b235a563bd9b5d92e63d42f7fdb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
