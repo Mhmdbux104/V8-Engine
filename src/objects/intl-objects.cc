@@ -1714,9 +1714,9 @@ MaybeHandle<String> Intl::Normalize(Isolate* isolate, Handle<String> string,
 // functionality in a straightforward way.
 class ICUTimezoneCache : public base::TimezoneCache {
  public:
-  ICUTimezoneCache() : timezone_(nullptr) { Clear(); }
+  ICUTimezoneCache() : timezone_(nullptr) { ClearInternal(); }
 
-  ~ICUTimezoneCache() override { Clear(); };
+  ~ICUTimezoneCache() override { ClearInternal(); };
 
   const char* LocalTimezone(double time_ms) override;
 
@@ -1727,6 +1727,8 @@ class ICUTimezoneCache : public base::TimezoneCache {
   void Clear() override;
 
  private:
+  void ClearInternal();
+
   icu::TimeZone* GetTimeZone();
 
   bool GetOffsets(double time_ms, bool is_utc, int32_t* raw_offset,
@@ -1797,11 +1799,16 @@ double ICUTimezoneCache::LocalTimeOffset(double time_ms, bool is_utc) {
   return raw_offset + dst_offset;
 }
 
-void ICUTimezoneCache::Clear() {
+void ICUTimezoneCache::ClearInternal() {
   delete timezone_;
   timezone_ = nullptr;
   timezone_name_.clear();
   dst_timezone_name_.clear();
+}
+
+void ICUTimezoneCache::Clear() {
+  ClearInternal();
+  icu::TimeZone::adoptDefault(icu::TimeZone::detectHostTimeZone());
 }
 
 base::TimezoneCache* Intl::CreateTimeZoneCache() {
