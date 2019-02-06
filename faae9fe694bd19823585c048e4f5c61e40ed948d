@@ -16,6 +16,24 @@
       "revId": "faae9fe694bd19823585c048e4f5c61e40ed948d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0770180_1f81d28f",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-02-06T15:54:09Z",
+      "side": 0,
+      "message": "Interesting, thanks. Once a CSA/Torque CreateDataProperty exists, would you expect the simplicity of using it from here to outweigh the extra runtime cost of the additional checks it performs? If so, what would you recommend I do in the short term? I could update this TODO comment to something like \"For maintainability, we should call a CSA/Torque implementation of CreateDataProperty instead. See https://crbug.com/v8/8213.\" Or we could just leave the runtime call for now.\n\nRelatedly, what\u0027s the status of 8213? Is it under active development? I\u0027d be happy to try implementing it but I don\u0027t want to step on anybody\u0027s toes. Am I correct to assume that a CSA/Torque builtin would still call into the runtime in some complicated cases, such as resizing a dictionary or dealing with Proxy interceptors?",
+      "parentUuid": "d86b9ace_0a190b53",
+      "revId": "faae9fe694bd19823585c048e4f5c61e40ed948d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
