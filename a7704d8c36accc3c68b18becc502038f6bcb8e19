@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "790bfac3_f6bd33c9",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2019-02-06T12:09:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59b6014f_88a27948",
+      "revId": "a7704d8c36accc3c68b18becc502038f6bcb8e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1447b166_5759b1e9",
         "filename": "src/builtins/string-endswith.tq",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "a7704d8c36accc3c68b18becc502038f6bcb8e19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a1fd99f_d801ea26",
+        "filename": "src/builtins/string-endswith.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2019-02-06T12:09:52Z",
+      "side": 1,
+      "message": "Yes, this was one of the cleanup things that I was thinking about, since I\u0027d previously sloppily copy\u003dpasted the code from startsWith.\n\n@jgruber on a second thought: why did no tests fail? They should have, right? Do I add more tests to cover this case?",
+      "parentUuid": "1447b166_5759b1e9",
+      "revId": "a7704d8c36accc3c68b18becc502038f6bcb8e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "17d2aa37_760afb22",
+        "filename": "src/builtins/string-endswith.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2019-02-06T12:09:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d67dc4f_bf19f3c2",
+      "revId": "a7704d8c36accc3c68b18becc502038f6bcb8e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d412c52_37268710",
         "filename": "src/builtins/string-endswith.tq",
         "patchSetId": 1
@@ -85,6 +139,24 @@
       "revId": "a7704d8c36accc3c68b18becc502038f6bcb8e19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4424bf0c_2dd5afd9",
+        "filename": "src/builtins/string-endswith.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2019-02-06T12:09:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d412c52_37268710",
+      "revId": "a7704d8c36accc3c68b18becc502038f6bcb8e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -108,6 +180,30 @@
       "revId": "a7704d8c36accc3c68b18becc502038f6bcb8e19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b79ad062_8e83d93d",
+        "filename": "src/builtins/string-endswith.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2019-02-06T12:09:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a992027e_7537a3b4",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 72
+      },
+      "revId": "a7704d8c36accc3c68b18becc502038f6bcb8e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
