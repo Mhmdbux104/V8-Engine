@@ -16,6 +16,24 @@
       "revId": "5fabddf325e48c8c98ecf5a97fb257efa4c33f27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d785a80_702aa436",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-02-06T14:14:18Z",
+      "side": 1,
+      "message": "I think this whole comment is outdated. I don\u0027t see any problems with this change especially given that the next thing we do after we return from this function is UnalignedCopy().\nI removed the comment.",
+      "parentUuid": "e3b5af45_013c4d38",
+      "revId": "5fabddf325e48c8c98ecf5a97fb257efa4c33f27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
