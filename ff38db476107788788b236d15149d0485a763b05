@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ad75496_f4b64052",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-06T15:25:02Z",
+      "side": 1,
+      "message": "2019\n\nThe rest is pure copy\u0026paste from objects.cc?",
+      "revId": "ff38db476107788788b236d15149d0485a763b05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
