@@ -50,6 +50,7 @@ namespace internal {
   V(FrameDropperTrampoline)           \
   V(GetProperty)                      \
   V(GrowArrayElements)                \
+  V(InternalArrayConstructor)         \
   V(InterpreterCEntry1)               \
   V(InterpreterCEntry2)               \
   V(InterpreterDispatch)              \
@@ -921,6 +922,14 @@ class ArraySingleArgumentConstructorDescriptor
                          MachineType::AnyTagged())  // kArraySizeSmiParameter
   DECLARE_DESCRIPTOR(ArraySingleArgumentConstructorDescriptor,
                      ArrayNArgumentsConstructorDescriptor)
+};
+
+class InternalArrayConstructorDescriptor : public CallInterfaceDescriptor {
+ public:
+  DEFINE_PARAMETERS(kArgumentsCount)
+  DEFINE_PARAMETER_TYPES(MachineType::Int32())  // kArgumentsCount
+  DECLARE_DESCRIPTOR(InternalArrayConstructorDescriptor,
+                     CallInterfaceDescriptor)
 };
 
 class CompareDescriptor : public CallInterfaceDescriptor {

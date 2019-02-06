@@ -303,7 +303,7 @@ namespace internal {
   TFC(ArraySingleArgumentConstructor_HoleyDouble_DisableAllocationSites,       \
       ArraySingleArgumentConstructor, 1)                                       \
   TFC(ArrayNArgumentsConstructor, ArrayNArgumentsConstructor, 1)               \
-  ASM(InternalArrayConstructor, Dummy)                                         \
+  ASM(InternalArrayConstructor, InternalArrayConstructor)                      \
   ASM(InternalArrayConstructorImpl, Dummy)                                     \
   TFC(InternalArrayNoArgumentConstructor_Packed, ArrayNoArgumentConstructor,   \
       1)                                                                       \
