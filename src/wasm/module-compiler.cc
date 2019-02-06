@@ -248,7 +248,7 @@ class CompilationStateImpl {
   // the foreground thread.
   std::vector<CompilationState::callback_t> callbacks_;
 
-  const int max_background_tasks_ = 0;
+  const int max_background_tasks_;
 };
 
 CompilationStateImpl* Impl(CompilationState* compilation_state) {
@@ -534,30 +534,6 @@ void CompileInParallel(Isolate* isolate, NativeModule* native_module) {
   compilation_state->PublishDetectedFeatures(isolate, detected_features);
 }
 
-void CompileSequentially(Isolate* isolate, NativeModule* native_module,
-                         ErrorThrower* thrower) {
-  DCHECK(!thrower->error());
-
-  ModuleWireBytes wire_bytes(native_module->wire_bytes());
-  const WasmModule* module = native_module->module();
-  WasmFeatures detected = kNoWasmFeatures;
-  auto* comp_state = Impl(native_module->compilation_state());
-  ExecutionTier tier =
-      WasmCompilationUnit::GetDefaultExecutionTier(native_module->module());
-  for (const WasmFunction& func : module->functions) {
-    if (func.imported) continue;  // Imports are compiled at instantiation time.
-
-    // Compile the function.
-    WasmCompilationUnit::CompileWasmFunction(isolate, native_module, &detected,
-                                             &func, tier);
-    if (comp_state->failed()) {
-      thrower->CompileFailed(comp_state->GetCompileError());
-      break;
-    }
-  }
-  UpdateFeatureUseCounts(isolate, detected);
-}
-
 void ValidateSequentially(Isolate* isolate, NativeModule* native_module,
                           ErrorThrower* thrower) {
   DCHECK(!thrower->error());
@@ -613,18 +589,7 @@ void CompileNativeModule(Isolate* isolate, ErrorThrower* thrower,
 
     native_module->SetLazyBuiltin(BUILTIN_CODE(isolate, WasmCompileLazy));
   } else {
-    size_t funcs_to_compile =
-        wasm_module->functions.size() - wasm_module->num_imported_functions;
-    bool compile_parallel =
-        !FLAG_trace_wasm_decoder && FLAG_wasm_num_compilation_tasks > 0 &&
-        funcs_to_compile > 1 &&
-        V8::GetCurrentPlatform()->NumberOfWorkerThreads() > 0;
-
-    if (compile_parallel) {
-      CompileInParallel(isolate, native_module);
-    } else {
-      CompileSequentially(isolate, native_module, thrower);
-    }
+    CompileInParallel(isolate, native_module);
     auto* compilation_state = Impl(native_module->compilation_state());
     if (compilation_state->failed()) {
       thrower->CompileFailed(compilation_state->GetCompileError());
@@ -1458,9 +1423,9 @@ CompilationStateImpl::CompilationStateImpl(
                         ? CompileMode::kTiering
                         : CompileMode::kRegular),
       async_counters_(std::move(async_counters)),
-      max_background_tasks_(std::max(
-          1, std::min(FLAG_wasm_num_compilation_tasks,
-                      V8::GetCurrentPlatform()->NumberOfWorkerThreads()))) {}
+      max_background_tasks_(std::min(
+          std::max(0, FLAG_wasm_num_compilation_tasks),
+          std::max(1, V8::GetCurrentPlatform()->NumberOfWorkerThreads()))) {}
 
 CompilationStateImpl::~CompilationStateImpl() {
   CompilationError* error = compile_error_.load(std::memory_order_acquire);
