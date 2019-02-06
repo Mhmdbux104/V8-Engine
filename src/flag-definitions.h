@@ -434,12 +434,11 @@ DEFINE_BOOL(trace_turbo_loop, false, "trace TurboFan's loop optimizations")
 DEFINE_BOOL(trace_alloc, false, "trace register allocator")
 DEFINE_BOOL(trace_all_uses, false, "trace all use positions")
 DEFINE_BOOL(trace_representation, false, "trace representation types")
-DEFINE_BOOL(turbo_verify, DEBUG_BOOL, "verify TurboFan graphs at each phase")
+DEFINE_BOOL(turbo_verify, false, "verify TurboFan graphs at each phase")
 DEFINE_STRING(turbo_verify_machine_graph, nullptr,
               "verify TurboFan machine graph before instruction selection")
 #ifdef ENABLE_VERIFY_CSA
-DEFINE_BOOL(verify_csa, DEBUG_BOOL,
-            "verify TurboFan machine graph of code stubs")
+DEFINE_BOOL(verify_csa, false, "verify TurboFan machine graph of code stubs")
 #else
 // Define the flag as read-only-false so that code still compiles even in the
 // non-ENABLE_VERIFY_CSA configuration.
