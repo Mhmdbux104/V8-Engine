@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01e95c88_c6ba17fb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-06T11:47:46Z",
+      "side": 1,
+      "message": "Nit: \n\n:set tw\u003d70\nggVGgw:wq\n\n😉",
+      "revId": "d4f9ccdf9056597e4b8504dd5ae2c1f55bf6c388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49358f77_0b27ee50",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-06T11:47:46Z",
+      "side": 1,
+      "message": "suggestion for clarification: \u0027to a location outside the JS heap, so we pass NEW_SPACE to avoid triggering write barriers.\u0027",
+      "revId": "d4f9ccdf9056597e4b8504dd5ae2c1f55bf6c388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bd250cb_1df45ebd",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-06T11:47:46Z",
+      "side": 1,
+      "message": "Same here",
+      "revId": "d4f9ccdf9056597e4b8504dd5ae2c1f55bf6c388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e21fa1aa_6c471572",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-06T11:47:46Z",
+      "side": 1,
+      "message": "Please use the new named constant here and below. Perhaps even {Encode,Decode}{VariableFixed}Repeats helpers to collect the logic in one spot?",
+      "revId": "d4f9ccdf9056597e4b8504dd5ae2c1f55bf6c388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca253f4e_75082b2d",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-06T11:47:46Z",
+      "side": 1,
+      "message": "Let\u0027s please extract this to a PutRepeat helper (similar to Serializer::PutNextChunk) and add a named constant for the 2 since it\u0027s also used in the deserializer.",
+      "revId": "d4f9ccdf9056597e4b8504dd5ae2c1f55bf6c388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
