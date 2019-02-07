@@ -287,7 +287,7 @@ GarbageCollector Heap::SelectGarbageCollector(AllocationSpace space,
 
   // Over-estimate the new space size using capacity to allow some slack.
   if (!CanExpandOldGeneration(new_space_->TotalCapacity() +
-                              new_lo_space()->Size())) {
+                              new_lo_space()->SizeOfObjects())) {
     isolate_->counters()
         ->gc_compactor_caused_by_oldspace_exhaustion()
         ->Increment();
@@ -1277,7 +1277,7 @@ bool Heap::CollectGarbage(AllocationSpace space,
   is_current_gc_forced_ = gc_callback_flags & v8::kGCCallbackFlagForced;
 
   if (!CanExpandOldGeneration(new_space()->Capacity() +
-                              new_lo_space()->Size())) {
+                              new_lo_space()->SizeOfObjects())) {
     InvokeNearHeapLimitCallback();
   }
 
@@ -1687,7 +1687,7 @@ bool Heap::PerformGarbageCollection(
   EnsureFromSpaceIsCommitted();
 
   size_t start_young_generation_size =
-      Heap::new_space()->Size() + new_lo_space()->Size();
+      Heap::new_space()->Size() + new_lo_space()->SizeOfObjects();
 
   {
     Heap::SkipStoreBufferScope skip_store_buffer_scope(store_buffer_);
@@ -1711,7 +1711,7 @@ bool Heap::PerformGarbageCollection(
       case SCAVENGER:
         if ((fast_promotion_mode_ &&
              CanExpandOldGeneration(new_space()->Size() +
-                                    new_lo_space()->Size()))) {
+                                    new_lo_space()->SizeOfObjects()))) {
           tracer()->NotifyYoungGenerationHandling(
               YoungGenerationHandling::kFastPromotionDuringScavenge);
           EvacuateYoungGeneration();
@@ -1955,8 +1955,8 @@ void Heap::EvacuateYoungGeneration() {
   ConcurrentMarking::PauseScope pause_scope(concurrent_marking());
   if (!FLAG_concurrent_marking) {
     DCHECK(fast_promotion_mode_);
-    DCHECK(
-        CanExpandOldGeneration(new_space()->Size() + new_lo_space()->Size()));
+    DCHECK(CanExpandOldGeneration(new_space()->Size() +
+                                  new_lo_space()->SizeOfObjects()));
   }
 
   mark_compact_collector()->sweeper()->EnsureIterabilityCompleted();
