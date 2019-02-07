@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5293ff6_37d2078b",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-02-07T11:44:48Z",
+      "side": 1,
+      "message": "Sorry, I hate to be a stickler here, but I don\u0027t see the new code as an improvement. It uses more APIs and abstractions, lambdas, etc, making it significantly harder to understand (e.g. how am I supposed to know what this weird Array constructor overload does? The array is a garbage intermediate value, since it is just fed to the Uint8Array constructor...). It\u0027s shorter by at most one line.\n\nI would suggest to keep the original version and just add a special case above it:\n\n  if (arguments.length \u003d\u003d 1 \u0026\u0026 typeof arguments[0] \u003d\u003d \u0027string\u0027) {\n      let len \u003d str.length;\n      let buffer \u003d new ArrayBuffer(len);\n      let view \u003d new Uint8Array(buffer);\n      for (let i \u003d 0; i \u003c len; i++) view[i] \u003d str.charCodeAt(i);\n      return buffer;\n  }\n\nI prefer this dumb straightforward code as it is easy to understand and certainly faster than all the closure creation and map() calls.",
+      "revId": "bc8543f146dd8133acd9dcd61773456751cf51c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
