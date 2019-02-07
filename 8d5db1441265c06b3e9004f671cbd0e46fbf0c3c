@@ -87,6 +87,24 @@
       "revId": "8d5db1441265c06b3e9004f671cbd0e46fbf0c3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb5d6d35_5c267c7b",
+        "filename": "src/snapshot/embedded-file-writer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-02-07T08:58:44Z",
+      "side": 1,
+      "message": "I think that since you have the \";\" comment character, the change doesn\u0027t fix the TODO, correct?  Which is just fine, I\u0027d just like to have a little note.",
+      "parentUuid": "69af019d_81e51daa",
+      "revId": "8d5db1441265c06b3e9004f671cbd0e46fbf0c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
