@@ -301,7 +301,7 @@ class TestCase(object):
     )
 
   def __str__(self):
-    return self.suite.name + '/' + self.name
+    return self.suite.name + '/' + self.name + '-' +  self.variant
 
 
 class D8TestCase(TestCase):
