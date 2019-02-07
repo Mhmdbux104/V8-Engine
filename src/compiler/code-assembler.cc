@@ -971,8 +971,10 @@ TNode<Object> CodeAssembler::LoadRoot(RootIndex root_index) {
   Node* isolate_root =
       ExternalConstant(ExternalReference::isolate_root(isolate()));
   int offset = IsolateData::root_slot_offset(root_index);
-  return UncheckedCast<Object>(
-      Load(MachineType::AnyTagged(), isolate_root, IntPtrConstant(offset)));
+  // Roots are always uncompressed full pointers, so we load value as system
+  // pointer.
+  return UncheckedCast<Object>(BitcastWordToTagged(
+      Load(MachineType::Pointer(), isolate_root, IntPtrConstant(offset))));
 }
 
 Node* CodeAssembler::Store(Node* base, Node* value) {
@@ -1041,8 +1043,11 @@ Node* CodeAssembler::StoreRoot(RootIndex root_index, Node* value) {
   Node* isolate_root =
       ExternalConstant(ExternalReference::isolate_root(isolate()));
   int offset = IsolateData::root_slot_offset(root_index);
-  return StoreNoWriteBarrier(MachineRepresentation::kTagged, isolate_root,
-                             IntPtrConstant(offset), value);
+  // Roots are always uncompressed full pointers, so we store value as
+  // system pointer.
+  return StoreNoWriteBarrier(MachineType::PointerRepresentation(), isolate_root,
+                             IntPtrConstant(offset),
+                             BitcastTaggedToWord(value));
 }
 
 Node* CodeAssembler::Retain(Node* value) {

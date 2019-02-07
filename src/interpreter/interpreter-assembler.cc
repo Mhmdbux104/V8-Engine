@@ -236,13 +236,19 @@ Node* InterpreterAssembler::RegisterFrameOffset(Node* index) {
 }
 
 Node* InterpreterAssembler::LoadRegister(Node* reg_index) {
-  return Load(MachineType::AnyTagged(), GetInterpretedFramePointer(),
-              RegisterFrameOffset(reg_index), LoadSensitivity::kCritical);
+  // Interpreter registers are located on the stack and therefore are always
+  // uncompressed full pointers, so we load value as system pointer.
+  return BitcastWordToTagged(
+      Load(MachineType::Pointer(), GetInterpretedFramePointer(),
+           RegisterFrameOffset(reg_index), LoadSensitivity::kCritical));
 }
 
 Node* InterpreterAssembler::LoadRegister(Register reg) {
-  return Load(MachineType::AnyTagged(), GetInterpretedFramePointer(),
-              IntPtrConstant(reg.ToOperand() * kSystemPointerSize));
+  // Interpreter registers are located on the stack and therefore are always
+  // uncompressed full pointers, so we load value as system pointer.
+  return BitcastWordToTagged(
+      Load(MachineType::Pointer(), GetInterpretedFramePointer(),
+           IntPtrConstant(reg.ToOperand() * kSystemPointerSize)));
 }
 
 Node* InterpreterAssembler::LoadAndUntagRegister(Register reg) {
@@ -296,15 +302,20 @@ Node* InterpreterAssembler::RegisterLocationInRegisterList(
 }
 
 void InterpreterAssembler::StoreRegister(Node* value, Register reg) {
-  StoreNoWriteBarrier(
-      MachineRepresentation::kTagged, GetInterpretedFramePointer(),
-      IntPtrConstant(reg.ToOperand() * kSystemPointerSize), value);
+  // Interpreter registers are located on the stack and therefore are always
+  // uncompressed full pointers, so we store value as system pointer.
+  StoreNoWriteBarrier(MachineType::PointerRepresentation(),
+                      GetInterpretedFramePointer(),
+                      IntPtrConstant(reg.ToOperand() * kSystemPointerSize),
+                      BitcastTaggedToWord(value));
 }
 
 void InterpreterAssembler::StoreRegister(Node* value, Node* reg_index) {
-  StoreNoWriteBarrier(MachineRepresentation::kTagged,
-                      GetInterpretedFramePointer(),
-                      RegisterFrameOffset(reg_index), value);
+  // Interpreter registers are located on the stack and therefore are always
+  // uncompressed full pointers, so we store value as system pointer.
+  StoreNoWriteBarrier(
+      MachineType::PointerRepresentation(), GetInterpretedFramePointer(),
+      RegisterFrameOffset(reg_index), BitcastTaggedToWord(value));
 }
 
 void InterpreterAssembler::StoreAndTagRegister(Node* value, Register reg) {
