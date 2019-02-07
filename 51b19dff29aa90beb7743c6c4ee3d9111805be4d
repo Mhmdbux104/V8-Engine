@@ -34,6 +34,24 @@
       "revId": "51b19dff29aa90beb7743c6c4ee3d9111805be4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "987e9df6_4d4ce507",
+        "filename": "src/interface-descriptors.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-02-07T18:23:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1d289a1f_9322fef2",
+      "revId": "51b19dff29aa90beb7743c6c4ee3d9111805be4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
