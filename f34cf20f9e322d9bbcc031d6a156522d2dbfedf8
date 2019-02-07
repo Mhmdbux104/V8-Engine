@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a986500_b6341a8c",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-07T16:01:04Z",
+      "side": 1,
+      "message": "Does this actually catch overflows? Wouldn\u0027t the sub just overflow into the other direction and the condition evaluate to true?",
+      "revId": "f34cf20f9e322d9bbcc031d6a156522d2dbfedf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
