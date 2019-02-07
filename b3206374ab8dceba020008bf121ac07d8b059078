@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ad39495_fd557ab0",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-07T12:55:05Z",
+      "side": 1,
+      "message": "nit: Revising what I suggested earlier a bit: How about always print variant and just use\ntest.variant or \u0027default\u0027",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 20
+      },
+      "revId": "b3206374ab8dceba020008bf121ac07d8b059078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
