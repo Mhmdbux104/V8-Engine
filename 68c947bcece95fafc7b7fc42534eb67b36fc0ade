@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28f972b1_0c9194f1",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 10
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-02-07T15:44:19Z",
+      "side": 1,
+      "message": "Sergiy, this recipe doesn\u0027t exist yet (soon to be created). It\u0027ll error out, but it\u0027s okay since this is an experimental bot.",
+      "range": {
+        "startLine": 1201,
+        "startChar": 15,
+        "endLine": 1201,
+        "endChar": 34
+      },
+      "revId": "68c947bcece95fafc7b7fc42534eb67b36fc0ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
