@@ -1687,7 +1687,7 @@ bool Heap::PerformGarbageCollection(
   EnsureFromSpaceIsCommitted();
 
   size_t start_young_generation_size =
-      Heap::new_space()->Size() + new_lo_space()->Size();
+      Heap::new_space()->Size() + new_lo_space()->SizeOfObjects();
 
   {
     Heap::SkipStoreBufferScope skip_store_buffer_scope(store_buffer_);
@@ -1711,7 +1711,7 @@ bool Heap::PerformGarbageCollection(
       case SCAVENGER:
         if ((fast_promotion_mode_ &&
              CanExpandOldGeneration(new_space()->Size() +
-                                    new_lo_space()->Size()))) {
+                                    new_lo_space()->SizeOfObjects()))) {
           tracer()->NotifyYoungGenerationHandling(
               YoungGenerationHandling::kFastPromotionDuringScavenge);
           EvacuateYoungGeneration();
