@@ -52,6 +52,24 @@
       "revId": "bcd616cac4a2df8aefeda8ed100fabfb8f331428",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0208dc9_226e00ba",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1322312
+      },
+      "writtenOn": "2019-02-07T06:22:00Z",
+      "side": 1,
+      "message": "Drastic but effective. It seems code handlers are still used in plenty of caces, but they all come directly from LoadIC instead of through LoadHandler. \n\nIn most cases the load stubs are not correct for HasProperty lookups, so I\u0027ve updating all the relevant places I can find in the IC code and making sure they are all hit by unit tests because it looks like none of them are covered by the tests I\u0027ve already added.\n\nI still need to add cctest coverage for Indexed interceptors, but I think I everything else is now covered.\n\nThanks for pointing me in the right direction",
+      "parentUuid": "4cd45df7_b4882ab3",
+      "revId": "bcd616cac4a2df8aefeda8ed100fabfb8f331428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
