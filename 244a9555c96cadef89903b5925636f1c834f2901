@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e4c0fce_55020593",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-07T07:58:33Z",
+      "side": 1,
+      "message": "Do call-sites ensure that we don\u0027t pass values larger than kSmiMaxValue? Could this be exploited somehow? I\u0027m not sure if we should make the assert a check.",
+      "range": {
+        "startLine": 1116,
+        "startChar": 0,
+        "endLine": 1119,
+        "endChar": 1
+      },
+      "revId": "244a9555c96cadef89903b5925636f1c834f2901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea8f34d4_054133c3",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-07T07:58:33Z",
+      "side": 1,
+      "message": "Is the bitwise operator intentional here?\n\nI don\u0027t like that the second check implicitly ensures that Convert\u003cSmi\u003e(newLength) later won\u0027t fail, but I am not sure how to solve it other then changing the assert to a check in the Convert\u003cSmi\u003e macro.",
+      "revId": "244a9555c96cadef89903b5925636f1c834f2901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cd2a704_1f93e8ea",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-07T07:58:33Z",
+      "side": 1,
+      "message": "nit: Why not rename it to CalculateMaxElementCount or similar?",
+      "revId": "244a9555c96cadef89903b5925636f1c834f2901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "602b9d7a_7dc47211",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-07T07:58:33Z",
+      "side": 1,
+      "message": "nit: Maybe add a comment similar to \"Shift is safe as sizeLog2 can be 3 at most\".",
+      "revId": "244a9555c96cadef89903b5925636f1c834f2901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d7de807_16b6d957",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5697,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-07T07:58:33Z",
+      "side": 1,
+      "message": "Yes, lets move this to Torque in a followup CL.",
+      "revId": "244a9555c96cadef89903b5925636f1c834f2901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "410e2591_2ae5fd53",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1937,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-07T07:58:33Z",
+      "side": 1,
+      "message": "I had a quick look and the only use-site of this macro is in \"AttachBuffer\". With the recent addition of non-tagged class fields we should be able to port AttachBuffer to Torque, and in turn move these two also to Torque.\n\nJust an idea for a follow up CL.",
+      "revId": "244a9555c96cadef89903b5925636f1c834f2901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
