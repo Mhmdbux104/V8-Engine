@@ -70,6 +70,132 @@
       "revId": "bcd616cac4a2df8aefeda8ed100fabfb8f331428",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "549381d1_3f3913ad",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-02-07T12:50:19Z",
+      "side": 1,
+      "message": "You can search for BUILTIN_CODE(... in ic.cc.\nIt seems we install code handlers for string[wrapper] length, function prototype and actually slow cases.\n\nStrong +1 for adding interceptor cctests.",
+      "parentUuid": "f0208dc9_226e00ba",
+      "revId": "bcd616cac4a2df8aefeda8ed100fabfb8f331428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b31ee953_45d674d7",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-02-07T12:50:19Z",
+      "side": 1,
+      "message": "kHas case?",
+      "revId": "bcd616cac4a2df8aefeda8ed100fabfb8f331428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92644fd9_adcee368",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-02-07T12:50:19Z",
+      "side": 1,
+      "message": "kHas case or just Goto(\u0026return_undefined);",
+      "revId": "bcd616cac4a2df8aefeda8ed100fabfb8f331428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9b2ce9b_198d5774",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-02-07T12:50:19Z",
+      "side": 1,
+      "message": "It seems that \"then\" and \"else\" cases are different enough to be put into separate functions.\nMaybe something like HandleLoadICSmiHandlerLoadNamedCase vs HandleLoadICSmiHandlerHasNamedCase.",
+      "revId": "bcd616cac4a2df8aefeda8ed100fabfb8f331428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0a40651_1dc662f3",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-02-07T12:50:19Z",
+      "side": 1,
+      "message": "Please replace this comment with respective CSA_ASSERT in return_lookup block.",
+      "revId": "bcd616cac4a2df8aefeda8ed100fabfb8f331428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32976cd0_8f67a637",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2761,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-02-07T12:50:19Z",
+      "side": 1,
+      "message": "How about LoadAccessMode (kLoad vs kHas)? Because this argument applies to both named loads and indexed loads.",
+      "range": {
+        "startLine": 2761,
+        "startChar": 36,
+        "endLine": 2761,
+        "endChar": 46
+      },
+      "revId": "bcd616cac4a2df8aefeda8ed100fabfb8f331428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73885b4d_25ea1b1a",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3844,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-02-07T12:50:19Z",
+      "side": 1,
+      "message": "Given that you can now reinterpret load handlers with the kHas semantics, another option here could be to also try to query megamorphic stub cache for existing load handler and reinterpret it.\nPlease add a TODO.",
+      "revId": "bcd616cac4a2df8aefeda8ed100fabfb8f331428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

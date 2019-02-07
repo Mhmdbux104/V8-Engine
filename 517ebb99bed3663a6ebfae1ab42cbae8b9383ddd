@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33e6ffb0_84ca6ad9",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 10128,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-02-07T12:50:19Z",
+      "side": 1,
+      "message": "Please add\n  else {\n    DCHECK(mode \u003d\u003d kLoad || mode \u003d\u003d kHas);\n  }",
+      "revId": "517ebb99bed3663a6ebfae1ab42cbae8b9383ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdb1b59f_f0cc160d",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 10147,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-02-07T12:50:19Z",
+      "side": 1,
+      "message": "Maybe\n  CSA_ASSERT(this, Word32BinaryNot(IsTheHole(LoadContextElement(the_context, mapped_index_intptr))));\nfor consistency.",
+      "revId": "517ebb99bed3663a6ebfae1ab42cbae8b9383ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edf2d55f_556e1a7f",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 10169,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-02-07T12:50:19Z",
+      "side": 1,
+      "message": "The hole check seems to be missing:\n  Node* result \u003d LoadFixedArrayElement(backing_store, key);\n  var_result.Bind(SelectBooleanConstant(WordNotEqual(result, TheHoleConstant())));\nSo the kHas case is similar to kLoad implementation.",
+      "revId": "517ebb99bed3663a6ebfae1ab42cbae8b9383ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34dcd18f_dc88ae7f",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-02-07T12:50:19Z",
+      "side": 1,
+      "message": "Maybe\n  (mode \u003d\u003d kLoad || mode \u003d\u003d kHas) \u0026\u0026",
+      "revId": "517ebb99bed3663a6ebfae1ab42cbae8b9383ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db1bc3ad_9b4b3c81",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1723,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-02-07T12:50:19Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we do something similar in case of kHas here as well?",
+      "revId": "517ebb99bed3663a6ebfae1ab42cbae8b9383ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48ddce14_ce087b46",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2422,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-02-07T12:50:19Z",
+      "side": 1,
+      "message": "Definitely not!",
+      "revId": "517ebb99bed3663a6ebfae1ab42cbae8b9383ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "740cc151_865bf042",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2690,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-02-07T12:50:19Z",
+      "side": 1,
+      "message": "Why do we skip bounds check for kHas case?",
+      "revId": "517ebb99bed3663a6ebfae1ab42cbae8b9383ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
