@@ -16,6 +16,24 @@
       "revId": "bc8543f146dd8133acd9dcd61773456751cf51c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffff46fe_f165e9a7",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-07T13:07:02Z",
+      "side": 1,
+      "message": "Not sure I agree. JavaScript provides functional interfaces because they often make the code *more* readable (mostly because it\u0027s more concise).\nWent back to the old version, even though I liked the new one better. Don\u0027t know about performance, maybe the old code is indeed faster, but then we only call it with strings of maximum size 7, so it all does not matter anyway.\nThe latest patchset (old code with addition and slight improvement to allocate the Uint8Array directly) is 5 more lines now.\nI am not blocked on this, so feel free to take another look. Otherwise I will land later today.",
+      "parentUuid": "f5293ff6_37d2078b",
+      "revId": "bc8543f146dd8133acd9dcd61773456751cf51c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
