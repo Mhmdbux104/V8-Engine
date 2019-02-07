@@ -16,6 +16,24 @@
       "revId": "0f0f95d1de98ff2ae1646604a057537c77c726e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b62d1c94_6555e79d",
+        "filename": "test/mjsunit/wasm/errors.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-07T10:48:01Z",
+      "side": 1,
+      "message": "Good idea! In fact I could integrate this nicely into the existing bytes function. I refactored that a bit on the way. Can you take a look at the new changes in wasm-module-builder.js?",
+      "parentUuid": "89763460_fea4dd46",
+      "revId": "0f0f95d1de98ff2ae1646604a057537c77c726e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
