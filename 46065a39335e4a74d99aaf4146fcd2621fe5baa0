@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "409bd87f_f9aa6e31",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-07T12:25:50Z",
+      "side": 1,
+      "message": "I\u0027m afraid that changing the string representation of the test might have many more implications, e.g. here:\nhttps://cs.chromium.org/chromium/src/v8/tools/testrunner/testproc/progress.py?q\u003dprogress.py\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d283\n\nThis again is used by the infrastructure for various things. E.g. to rerun this test case for flake detection. But there\u0027s no logic to parse out the variant again.\n\nCould you instead rather just change this place for the sake of this CL?\nhttps://cs.chromium.org/chromium/src/v8/tools/testrunner/testproc/progress.py?q\u003dprogress.py\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d116\n\nAnd maybe format it a bit differently so that it says:\nDone running test name (variant name): PASS\n\nPlease also check if variant is None and don\u0027t add it in this case. E.g. in numfuzz it might be None.",
+      "revId": "46065a39335e4a74d99aaf4146fcd2621fe5baa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
