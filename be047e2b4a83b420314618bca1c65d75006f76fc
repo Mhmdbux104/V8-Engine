@@ -16,6 +16,24 @@
       "revId": "be047e2b4a83b420314618bca1c65d75006f76fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c5bf9c5_b32e6679",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-02-07T16:15:20Z",
+      "side": 1,
+      "message": "Done. Removed",
+      "parentUuid": "00f74355_971c1e67",
+      "revId": "be047e2b4a83b420314618bca1c65d75006f76fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
