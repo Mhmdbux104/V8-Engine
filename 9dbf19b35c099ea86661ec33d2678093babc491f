@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7785ee0_9d2cee9b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 34
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-07T18:08:02Z",
+      "side": 1,
+      "message": "Nit: As mentioned before, could you please add a tag to the commit title to indicate the part of the code that is changed by this CL? In this case I would suggest \"[wasm]\". These tags make it much easier for e.g. Stability Sheriffs to find suspicious CLs.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "9dbf19b35c099ea86661ec33d2678093babc491f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80863574_47b07481",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 2853,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-07T18:08:02Z",
+      "side": 1,
+      "message": "For BuildImportCall you use this IsReturnCall parameter, but for BuildWasmCall you don\u0027t. It looks somehow inconsistent. I wonder if it is worth to add an IsReturnCall parameter to BuildWasmCall as well. What do you think?",
+      "range": {
+        "startLine": 2853,
+        "startChar": 64,
+        "endLine": 2853,
+        "endChar": 75
+      },
+      "revId": "9dbf19b35c099ea86661ec33d2678093babc491f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2461f41_54ccdc75",
+        "filename": "src/ia32/assembler-ia32.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 1686,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-07T18:08:02Z",
+      "side": 1,
+      "message": "It is a bit surprising that this change is only needed for ia32. It would therefore be good to mention in the CL description that for whatever reason, this change is only needed for ia32 and not for other platforms.",
+      "revId": "9dbf19b35c099ea86661ec33d2678093babc491f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3848e7da_859a516d",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 1367,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-07T18:08:02Z",
+      "side": 1,
+      "message": "I think you forgot to copy this comment together with the code it described.",
+      "range": {
+        "startLine": 1367,
+        "startChar": 4,
+        "endLine": 1367,
+        "endChar": 70
+      },
+      "revId": "9dbf19b35c099ea86661ec33d2678093babc491f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5d2fa73_aa3a3a93",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 2666,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-07T18:08:02Z",
+      "side": 1,
+      "message": "This code here is exactly the same as in `kExprCallFunction`. Maybe you could extract it into a `CallImportedFunction` function.",
+      "range": {
+        "startLine": 2644,
+        "startChar": 0,
+        "endLine": 2666,
+        "endChar": 13
+      },
+      "revId": "9dbf19b35c099ea86661ec33d2678093babc491f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de3b875e_693d4d24",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 2692,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-07T18:08:02Z",
+      "side": 1,
+      "message": "Is the code for this case exactly the same as for kExprReturnCall?",
+      "range": {
+        "startLine": 2692,
+        "startChar": 17,
+        "endLine": 2692,
+        "endChar": 45
+      },
+      "revId": "9dbf19b35c099ea86661ec33d2678093babc491f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "335c2f98_9a80729b",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 2720,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-07T18:08:02Z",
+      "side": 1,
+      "message": "This code looks the same as above. If you extract a `CallImportedFunction` function, I guess you could also call it here.",
+      "range": {
+        "startLine": 2696,
+        "startChar": 16,
+        "endLine": 2720,
+        "endChar": 17
+      },
+      "revId": "9dbf19b35c099ea86661ec33d2678093babc491f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
