@@ -69,7 +69,9 @@ class X64OperandGenerator final : public OperandGenerator {
       case kX64Push:
       case kX64Cmp:
       case kX64Test:
-        return rep == MachineRepresentation::kWord64 || IsAnyTagged(rep);
+        // When pointer compression is enabled we can't use 64-bit o
+        return rep == MachineRepresentation::kWord64 ||
+               (!COMPRESS_POINTERS_BOOL && IsAnyTagged(rep));
       case kX64And32:
       case kX64Or32:
       case kX64Xor32:
@@ -77,7 +79,8 @@ class X64OperandGenerator final : public OperandGenerator {
       case kX64Sub32:
       case kX64Cmp32:
       case kX64Test32:
-        return rep == MachineRepresentation::kWord32;
+        return rep == MachineRepresentation::kWord32 ||
+               (COMPRESS_POINTERS_BOOL && IsAnyTagged(rep));
       case kX64Cmp16:
       case kX64Test16:
         return rep == MachineRepresentation::kWord16;
@@ -280,6 +283,9 @@ ArchOpcode GetStoreOpcode(StoreRepresentation store_rep) {
     case MachineRepresentation::kTaggedSigned:   // Fall through.
     case MachineRepresentation::kTaggedPointer:  // Fall through.
     case MachineRepresentation::kTagged:         // Fall through.
+#ifdef V8_COMPRESS_POINTERS
+      return kX64MovqCompressTagged;
+#endif
     case MachineRepresentation::kWord64:
       return kX64Movq;
       break;
@@ -1692,6 +1698,13 @@ InstructionCode TryNarrowOpcodeSize(InstructionCode opcode, Node* left,
           return kX64Cmp16;
         }
         break;
+#ifdef V8_COMPRESS_POINTERS
+      case MachineRepresentation::kTaggedSigned:
+      case MachineRepresentation::kTaggedPointer:
+      case MachineRepresentation::kTagged:
+        if (opcode == kX64Cmp) return kX64Cmp32;
+        break;
+#endif
       default:
         break;
     }
