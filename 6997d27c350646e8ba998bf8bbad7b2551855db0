@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "6b1e8a60_970b8297",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-07T14:09:21Z",
+      "side": 1,
+      "message": "Nit: As mentioned before, could you please add a tag to the commit title to indicate the part of the code that is changed by this CL? In this case I would suggest \"[wasm]\". These tags make it much easier for e.g. Stability Sheriffs to find suspicious CLs.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "6997d27c350646e8ba998bf8bbad7b2551855db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ee3d4510_fbc28f0d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 6
@@ -30,6 +53,92 @@
       "writtenOn": "2019-02-07T13:19:12Z",
       "side": 1,
       "message": "To follow the existing style, please add a newline above and remove the one below this method.",
+      "revId": "6997d27c350646e8ba998bf8bbad7b2551855db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d26c10ab_0deecb1b",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-07T14:09:21Z",
+      "side": 1,
+      "message": "Nit: It\u0027s ReturnCall everywhere now. I think you could just also call it `CanReturnCall` here as well.",
+      "range": {
+        "startLine": 926,
+        "startChar": 17,
+        "endLine": 926,
+        "endChar": 21
+      },
+      "revId": "6997d27c350646e8ba998bf8bbad7b2551855db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f384070_547e37ca",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-07T14:09:21Z",
+      "side": 1,
+      "message": "I have to admit that I don\u0027t like abbreviations in variable names too much. In my opinion, `target_sig` would be much nicer. However, this is bikeshedding I guess, so do as you prefer.",
+      "range": {
+        "startLine": 926,
+        "startChar": 39,
+        "endLine": 926,
+        "endChar": 46
+      },
+      "revId": "6997d27c350646e8ba998bf8bbad7b2551855db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24e76f3a_9432d82c",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2150,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-07T14:09:21Z",
+      "side": 1,
+      "message": "Is there a reason why `this-\u003eCanTailCall` is not called from `this-\u003eValidate`?",
+      "range": {
+        "startLine": 2150,
+        "startChar": 21,
+        "endLine": 2150,
+        "endChar": 32
+      },
+      "revId": "6997d27c350646e8ba998bf8bbad7b2551855db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fc5113c_9bd0d078",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1514,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-07T14:09:21Z",
+      "side": 1,
+      "message": "Could you please also add tests for WASM_RETURN_CALL_INDIRECT?",
       "revId": "6997d27c350646e8ba998bf8bbad7b2551855db0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
