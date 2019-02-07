@@ -16,6 +16,24 @@
       "revId": "25adcb8b82c5f2b17c0610c7876c0eda41d82e95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b10eeea_964efed3",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-07T10:56:31Z",
+      "side": 1,
+      "message": "I wanted to reuse the existing logic to turn single-char-strings in charcodes (below).\nWill rework this to transform strings directly.",
+      "parentUuid": "8cf4aa9d_2efaf9c7",
+      "revId": "25adcb8b82c5f2b17c0610c7876c0eda41d82e95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
