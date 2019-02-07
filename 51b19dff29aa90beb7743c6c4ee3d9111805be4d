@@ -16,6 +16,24 @@
       "revId": "51b19dff29aa90beb7743c6c4ee3d9111805be4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d289a1f_9322fef2",
+        "filename": "src/interface-descriptors.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-02-07T13:05:51Z",
+      "side": 1,
+      "message": "I think we don\u0027t need to add a new descriptor for InternalArrayConstructor builtin. Given that we install the builtin as a JSFunction\u0027s code object it\u0027s calling convention must be exactly JSTrampolineDescriptor.\n\nAnd given that we just jump from InternalArrayConstructor to InternalArrayConstructorImpl the latter must also have a JSTrampolineDescriptor.",
+      "parentUuid": "ad2dd5ff_ce61e762",
+      "revId": "51b19dff29aa90beb7743c6c4ee3d9111805be4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
