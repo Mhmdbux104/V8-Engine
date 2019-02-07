@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8cf4aa9d_2efaf9c7",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-02-07T10:51:49Z",
+      "side": 1,
+      "message": "This looks like it might be pretty inefficient. My understanding is that String.split() returns an array of substrings--i.e. an array of strings of length 1. That\u0027s really inefficient if true.\n\nCan we do some good \u0027ole loops here? That way this doesn\u0027t blow up for huge inputs.",
+      "revId": "25adcb8b82c5f2b17c0610c7876c0eda41d82e95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
