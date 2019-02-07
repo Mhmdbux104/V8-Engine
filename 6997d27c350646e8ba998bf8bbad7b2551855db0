@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee3d4510_fbc28f0d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-07T13:19:12Z",
+      "side": 1,
+      "message": "Please make this a full sentence (including period) and wrap at 72 lines (80 is also acceptable).\nFor more guidance on commit messages, see http://go/chromium-commit-messages.",
+      "revId": "6997d27c350646e8ba998bf8bbad7b2551855db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41e5e077_ecb8d0cb",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1847,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-07T13:19:12Z",
+      "side": 1,
+      "message": "To follow the existing style, please add a newline above and remove the one below this method.",
+      "revId": "6997d27c350646e8ba998bf8bbad7b2551855db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
