@@ -288,12 +288,10 @@ bool AccessInfoFactory::ComputeElementAccessInfos(
   MapHandles possible_transition_targets;
   possible_transition_targets.reserve(maps.size());
   for (Handle<Map> map : maps) {
-    if (Map::TryUpdate(isolate(), map).ToHandle(&map)) {
-      if (CanInlineElementAccess(map) &&
-          IsFastElementsKind(map->elements_kind()) &&
-          GetInitialFastElementsKind() != map->elements_kind()) {
-        possible_transition_targets.push_back(map);
-      }
+    if (CanInlineElementAccess(map) &&
+        IsFastElementsKind(map->elements_kind()) &&
+        GetInitialFastElementsKind() != map->elements_kind()) {
+      possible_transition_targets.push_back(map);
     }
   }
 
@@ -302,18 +300,16 @@ bool AccessInfoFactory::ComputeElementAccessInfos(
   receiver_maps.reserve(maps.size());
   MapTransitionList transitions(maps.size());
   for (Handle<Map> map : maps) {
-    if (Map::TryUpdate(isolate(), map).ToHandle(&map)) {
-      // Don't generate elements kind transitions from stable maps.
-      Map transition_target = map->is_stable()
-                                  ? Map()
-                                  : map->FindElementsKindTransitionedMap(
-                                        isolate(), possible_transition_targets);
-      if (transition_target.is_null()) {
-        receiver_maps.push_back(map);
-      } else {
-        transitions.push_back(
-            std::make_pair(map, handle(transition_target, isolate())));
-      }
+    // Don't generate elements kind transitions from stable maps.
+    Map transition_target = map->is_stable()
+                                ? Map()
+                                : map->FindElementsKindTransitionedMap(
+                                      isolate(), possible_transition_targets);
+    if (transition_target.is_null()) {
+      receiver_maps.push_back(map);
+    } else {
+      transitions.push_back(
+          std::make_pair(map, handle(transition_target, isolate())));
     }
   }
 
@@ -568,21 +564,19 @@ bool AccessInfoFactory::ComputePropertyAccessInfos(
     MapHandles const& maps, Handle<Name> name, AccessMode access_mode,
     ZoneVector<PropertyAccessInfo>* access_infos) {
   for (Handle<Map> map : maps) {
-    if (Map::TryUpdate(isolate(), map).ToHandle(&map)) {
-      PropertyAccessInfo access_info;
-      if (!ComputePropertyAccessInfo(map, name, access_mode, &access_info)) {
-        return false;
-      }
-      // Try to merge the {access_info} with an existing one.
-      bool merged = false;
-      for (PropertyAccessInfo& other_info : *access_infos) {
-        if (other_info.Merge(&access_info, access_mode, zone())) {
-          merged = true;
-          break;
-        }
-      }
-      if (!merged) access_infos->push_back(access_info);
+    PropertyAccessInfo access_info;
+    if (!ComputePropertyAccessInfo(map, name, access_mode, &access_info)) {
+      return false;
     }
+    // Try to merge the {access_info} with an existing one.
+    bool merged = false;
+    for (PropertyAccessInfo& other_info : *access_infos) {
+      if (other_info.Merge(&access_info, access_mode, zone())) {
+        merged = true;
+        break;
+      }
+    }
+    if (!merged) access_infos->push_back(access_info);
   }
   return true;
 }
@@ -613,18 +607,9 @@ Maybe<ElementsKind> GeneralizeElementsKind(ElementsKind this_kind,
 bool AccessInfoFactory::ConsolidateElementLoad(MapHandles const& maps,
                                                ElementAccessInfo* access_info) {
   if (maps.empty()) return false;
-
-  MapHandles updated_maps;
-  updated_maps.reserve(maps.size());
+  InstanceType instance_type = maps.front()->instance_type();
+  ElementsKind elements_kind = maps.front()->elements_kind();
   for (Handle<Map> map : maps) {
-    if (Map::TryUpdate(isolate(), map).ToHandle(&map)) {
-      updated_maps.push_back(map);
-    }
-  }
-
-  InstanceType instance_type = updated_maps.front()->instance_type();
-  ElementsKind elements_kind = updated_maps.front()->elements_kind();
-  for (Handle<Map> map : updated_maps) {
     if (!CanInlineElementAccess(map) || map->instance_type() != instance_type) {
       return false;
     }
@@ -633,7 +618,7 @@ bool AccessInfoFactory::ConsolidateElementLoad(MapHandles const& maps,
       return false;
     }
   }
-  *access_info = ElementAccessInfo(updated_maps, elements_kind);
+  *access_info = ElementAccessInfo(maps, elements_kind);
   return true;
 }
 

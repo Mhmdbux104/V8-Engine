@@ -699,6 +699,19 @@ Reduction JSNativeContextSpecialization::ReduceJSPromiseResolve(Node* node) {
   return Replace(promise);
 }
 
+namespace {
+void TryUpdateThenDropDeprecated(Isolate* isolate, MapHandles* maps) {
+  for (auto it = maps->begin(); it != maps->end();) {
+    if (Map::TryUpdate(isolate, *it).ToHandle(&*it)) {
+      DCHECK(!(*it)->is_deprecated());
+      ++it;
+    } else {
+      it = maps->erase(it);
+    }
+  }
+}
+}  // namespace
+
 // ES section #sec-promise-resolve-functions
 Reduction JSNativeContextSpecialization::ReduceJSResolvePromise(Node* node) {
   DCHECK_EQ(IrOpcode::kJSResolvePromise, node->opcode());
@@ -725,12 +738,15 @@ Reduction JSNativeContextSpecialization::ReduceJSResolvePromise(Node* node) {
   }
 
   // Compute property access info for "then" on {resolution}.
+  MapHandles updated_resolution_maps(resolution_maps.begin(),
+                                     resolution_maps.end());
+  TryUpdateThenDropDeprecated(isolate(), &updated_resolution_maps);
   PropertyAccessInfo access_info;
   AccessInfoFactory access_info_factory(
       broker(), dependencies(), native_context().object(), graph()->zone());
   if (!access_info_factory.ComputePropertyAccessInfo(
-          MapHandles(resolution_maps.begin(), resolution_maps.end()),
-          factory()->then_string(), AccessMode::kLoad, &access_info)) {
+          updated_resolution_maps, factory()->then_string(), AccessMode::kLoad,
+          &access_info)) {
     return NoChange();
   }
 
@@ -1337,6 +1353,7 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccessFromNexus(
     return NoChange();
   }
   DCHECK(!nexus.IsUninitialized());
+  TryUpdateThenDropDeprecated(isolate(), &receiver_maps);
 
   // Try to lower the named access based on the {receiver_maps}.
   return ReduceNamedAccess(node, value, receiver_maps, name, access_mode);
@@ -1744,6 +1761,7 @@ Reduction JSNativeContextSpecialization::ReduceKeyedAccess(
     return NoChange();
   }
   DCHECK(!nexus.IsUninitialized());
+  TryUpdateThenDropDeprecated(isolate(), &receiver_maps);
 
   // Optimize access for constant {index}.
   HeapObjectMatcher mindex(index);
@@ -2427,6 +2445,7 @@ Reduction JSNativeContextSpecialization::ReduceJSStoreInArrayLiteral(
   }
   DCHECK(!nexus.IsUninitialized());
   DCHECK_EQ(ELEMENT, nexus.GetKeyType());
+  TryUpdateThenDropDeprecated(isolate(), &receiver_maps);
 
   if (nexus.ic_state() == MEGAMORPHIC) return NoChange();
 
