@@ -113,7 +113,13 @@ class VerboseProgressIndicator(SimpleProgressIndicator):
         outcome = 'FAIL'
     else:
       outcome = 'pass'
-    self._print('Done running %s: %s' % (test, outcome))
+
+    if test.variant:
+      out_string = 'Done running %s %s: %s' % (test, test.variant, outcome)
+    else:
+      out_string = 'Done running %s: %' % (test, outcome)
+
+    self._print(out_string)
 
   def _on_heartbeat(self):
     if time.time() - self._last_printed_time > 30:
