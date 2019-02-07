@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f66ef962_af66f707",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-07T19:15:07Z",
+      "side": 1,
+      "message": "delete this...",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "ab6074ec44c66d3998d7f8811f7c8ed23e22f0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f694ec9_b127ed0e",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 13
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-07T19:15:07Z",
+      "side": 1,
+      "message": "Why? I thought the idea is to use chromium_trybot, not?",
+      "range": {
+        "startLine": 233,
+        "startChar": 11,
+        "endLine": 233,
+        "endChar": 23
+      },
+      "revId": "ab6074ec44c66d3998d7f8811f7c8ed23e22f0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1848341d_aea1d0da",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 13
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-07T19:15:07Z",
+      "side": 1,
+      "message": "Need to add it here as well.",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 1
+      },
+      "revId": "ab6074ec44c66d3998d7f8811f7c8ed23e22f0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
