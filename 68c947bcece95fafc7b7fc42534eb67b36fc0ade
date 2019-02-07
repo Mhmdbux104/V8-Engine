@@ -22,6 +22,47 @@
       "revId": "68c947bcece95fafc7b7fc42534eb67b36fc0ade",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da60e481_1e33d6b1",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 10
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-02-07T15:50:46Z",
+      "side": 1,
+      "message": "That\u0027s fine, but you should still create the mixin referenced here.",
+      "parentUuid": "28f972b1_0c9194f1",
+      "range": {
+        "startLine": 1201,
+        "startChar": 15,
+        "endLine": 1201,
+        "endChar": 34
+      },
+      "revId": "68c947bcece95fafc7b7fc42534eb67b36fc0ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d724c2e1_aca8ba26",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 10
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-02-07T15:50:46Z",
+      "side": 1,
+      "message": "If you haven\u0027t created the recipe yet, I see little value in having it triggered for each V8 commit atm. It\u0027ll just continuously waste resources. It\u0027s fine to leave the job config below, but please remove this line.",
+      "revId": "68c947bcece95fafc7b7fc42534eb67b36fc0ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
