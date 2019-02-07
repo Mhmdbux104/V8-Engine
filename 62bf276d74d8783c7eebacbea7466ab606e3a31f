@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "244f43d2_03e8fb52",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-02-07T16:59:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8a5d976_5754ce59",
+      "revId": "62bf276d74d8783c7eebacbea7466ab606e3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef3a3511_f93dac54",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "62bf276d74d8783c7eebacbea7466ab606e3a31f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "137ed556_994b1cf5",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-02-07T16:59:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef3a3511_f93dac54",
+      "revId": "62bf276d74d8783c7eebacbea7466ab606e3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d6eff688_6115488d",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-02-07T16:59:54Z",
+      "side": 1,
+      "message": "Ah, true! I was a bit too aggressive trying to remove code :)",
+      "parentUuid": "ebcd8b08_0dcb6040",
+      "revId": "62bf276d74d8783c7eebacbea7466ab606e3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06dbdd7f_737a0843",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 4
@@ -67,6 +121,24 @@
       "revId": "62bf276d74d8783c7eebacbea7466ab606e3a31f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8c4d06a_e1de88b4",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-02-07T16:59:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "06dbdd7f_737a0843",
+      "revId": "62bf276d74d8783c7eebacbea7466ab606e3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "c957fc57_2d352ceb",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-02-07T16:59:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a462e25e_20322957",
+      "revId": "62bf276d74d8783c7eebacbea7466ab606e3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d963d222_0e137a14",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 4
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "97f697e3_6df91a4f",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-02-07T16:59:54Z",
+      "side": 1,
+      "message": "In the follow-up CLs I\u0027m removing HowToCode and WhereToPoint suffixes.",
+      "parentUuid": "d963d222_0e137a14",
+      "revId": "62bf276d74d8783c7eebacbea7466ab606e3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8471a9d2_8efa0252",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 4
@@ -118,6 +226,24 @@
       "revId": "62bf276d74d8783c7eebacbea7466ab606e3a31f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9346b8de_c186f781",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-02-07T16:59:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8471a9d2_8efa0252",
+      "revId": "62bf276d74d8783c7eebacbea7466ab606e3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
