@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "82d0e8f9_d189fbc5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 34
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-07T18:40:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a7785ee0_9d2cee9b",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "9dbf19b35c099ea86661ec33d2678093babc491f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80863574_47b07481",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 34
@@ -36,6 +60,30 @@
       "writtenOn": "2019-02-07T18:08:02Z",
       "side": 1,
       "message": "For BuildImportCall you use this IsReturnCall parameter, but for BuildWasmCall you don\u0027t. It looks somehow inconsistent. I wonder if it is worth to add an IsReturnCall parameter to BuildWasmCall as well. What do you think?",
+      "range": {
+        "startLine": 2853,
+        "startChar": 64,
+        "endLine": 2853,
+        "endChar": 75
+      },
+      "revId": "9dbf19b35c099ea86661ec33d2678093babc491f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83c599d4_3f0c089e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 2853,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-07T18:40:41Z",
+      "side": 1,
+      "message": "generally, I do not like this pattern very much. I was kind of forced to in this case because of the complexity of the BuildImportCall code.\nIf you have functions with different natural argument patterns for different cases, then it should be different functions (instead of, for example, passing nullptr to a function, create a new function).",
+      "parentUuid": "80863574_47b07481",
       "range": {
         "startLine": 2853,
         "startChar": 64,
@@ -62,6 +110,24 @@
       "revId": "9dbf19b35c099ea86661ec33d2678093babc491f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e312ea22_19eeecb9",
+        "filename": "src/ia32/assembler-ia32.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 1686,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-07T18:40:41Z",
+      "side": 1,
+      "message": "I can do that. Other platforms handle relocation differently; mostly its ia32 that seems to be the exception: the jmp instruction tries to avoid setting up a relocation if it can, x64 always relocates and so does arm (as far as I can tell)",
+      "parentUuid": "d2461f41_54ccdc75",
+      "revId": "9dbf19b35c099ea86661ec33d2678093babc491f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -122,6 +188,30 @@
       "writtenOn": "2019-02-07T18:08:02Z",
       "side": 1,
       "message": "Is the code for this case exactly the same as for kExprReturnCall?",
+      "range": {
+        "startLine": 2692,
+        "startChar": 17,
+        "endLine": 2692,
+        "endChar": 45
+      },
+      "revId": "9dbf19b35c099ea86661ec33d2678093babc491f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb324bd8_8d48db2e",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 2692,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-07T18:40:41Z",
+      "side": 1,
+      "message": "The big issue is that the code not not well formed from a control pov. It has multiple exits: continue, return and break. This means that any encapsulation function would need to return a special enum that you then test.\nIMO, this is also not good style.\nThere are other subtle for essential differences to do with the actual semantics of return call which will result in internal branching code within that encapsulated function.",
+      "parentUuid": "de3b875e_693d4d24",
       "range": {
         "startLine": 2692,
         "startChar": 17,
