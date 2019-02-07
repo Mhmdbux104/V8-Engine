@@ -303,8 +303,8 @@ namespace internal {
   TFC(ArraySingleArgumentConstructor_HoleyDouble_DisableAllocationSites,       \
       ArraySingleArgumentConstructor, 1)                                       \
   TFC(ArrayNArgumentsConstructor, ArrayNArgumentsConstructor, 1)               \
-  ASM(InternalArrayConstructor, Dummy)                                         \
-  ASM(InternalArrayConstructorImpl, Dummy)                                     \
+  ASM(InternalArrayConstructor, JSTrampoline)                                  \
+  ASM(InternalArrayConstructorImpl, JSTrampoline)                              \
   TFC(InternalArrayNoArgumentConstructor_Packed, ArrayNoArgumentConstructor,   \
       1)                                                                       \
   CPP(ArrayConcat)                                                             \
