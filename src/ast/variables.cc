@@ -17,7 +17,7 @@ namespace internal {
 Variable::Variable(Variable* other)
     : scope_(other->scope_),
       name_(other->name_),
-      local_if_not_shadowed_(nullptr),
+      canonical_(nullptr),
       next_(nullptr),
       index_(other->index_),
       initializer_position_(other->initializer_position_),

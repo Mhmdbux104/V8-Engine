@@ -12,6 +12,8 @@
 namespace v8 {
 namespace internal {
 
+class VariableProxy;
+
 // The AST refers to variables via VariableProxies - placeholders for the actual
 // variables. Variables themselves are never directly referred to from the AST,
 // they are maintained by scopes, and referred to from VariableProxies and Slots
@@ -23,7 +25,7 @@ class Variable final : public ZoneObject {
            MaybeAssignedFlag maybe_assigned_flag = kNotAssigned)
       : scope_(scope),
         name_(name),
-        local_if_not_shadowed_(nullptr),
+        canonical_(nullptr),
         next_(nullptr),
         index_(-1),
         initializer_position_(kNoSourcePosition),
@@ -70,6 +72,21 @@ class Variable final : public ZoneObject {
   }
   void set_maybe_assigned() {
     bit_field_ = MaybeAssignedFlagField::update(bit_field_, kMaybeAssigned);
+  }
+
+  bool has_canonical() const {
+    return mode() != VariableMode::kDynamicLocal &&
+           initializer_position_ != kNoSourcePosition && canonical_ != nullptr;
+  }
+
+  VariableProxy* canonical() const {
+    DCHECK(has_canonical());
+    return canonical_;
+  }
+
+  void set_canonical(VariableProxy* proxy) {
+    DCHECK(!is_dynamic());
+    canonical_ = proxy;
   }
 
   int initializer_position() { return initializer_position_; }
@@ -148,6 +165,7 @@ class Variable final : public ZoneObject {
   }
 
   void set_local_if_not_shadowed(Variable* local) {
+    DCHECK_EQ(mode(), VariableMode::kDynamicLocal);
     local_if_not_shadowed_ = local;
   }
 
@@ -198,11 +216,17 @@ class Variable final : public ZoneObject {
   Scope* scope_;
   const AstRawString* name_;
 
-  // If this field is set, this variable references the stored locally bound
-  // variable, but it might be shadowed by variable bindings introduced by
-  // sloppy 'eval' calls between the reference scope (inclusive) and the
-  // binding scope (exclusive).
-  Variable* local_if_not_shadowed_;
+  union {
+    // Only valid when mode != VariableMode::kDynamicLocal
+    // A single 'canonical' proxy for simple accesses to this variable.
+    VariableProxy* canonical_;
+    // Only valid when mode == VariableMode::kDynamicLocal
+    // If this field is set, this variable references the stored locally bound
+    // variable, but it might be shadowed by variable bindings introduced by
+    // sloppy 'eval' calls between the reference scope (inclusive) and the
+    // binding scope (exclusive).
+    Variable* local_if_not_shadowed_;
+  };
   Variable* next_;
   int index_;
   int initializer_position_;

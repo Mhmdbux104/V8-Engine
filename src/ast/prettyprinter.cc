@@ -750,11 +750,10 @@ void AstPrinter::PrintLiteralWithModeIndented(const char* info, Variable* var,
     PrintLiteralIndented(info, value, true);
   } else {
     EmbeddedVector<char, 256> buf;
-    int pos =
-        SNPrintF(buf, "%s (%p) (mode = %s, assigned = %s", info,
-                 reinterpret_cast<void*>(var), VariableMode2String(var->mode()),
-                 var->maybe_assigned() == kMaybeAssigned ? "true" : "false");
-    SNPrintF(buf + pos, ")");
+    SNPrintF(buf, "%s (%p) (mode = %s, assigned = %s, init = %d)", info,
+             reinterpret_cast<void*>(var), VariableMode2String(var->mode()),
+             var->maybe_assigned() == kMaybeAssigned ? "true" : "false",
+             var->initializer_position());
     PrintLiteralIndented(buf.start(), value, true);
   }
 }
@@ -1195,29 +1194,41 @@ void AstPrinter::VisitVariableProxy(VariableProxy* node) {
   int pos = SNPrintF(buf, "VAR PROXY");
 
   if (!node->is_resolved()) {
-    SNPrintF(buf + pos, " unresolved");
+    pos += SNPrintF(buf + pos, " unresolved");
+    if (node->position() != kNoSourcePosition) {
+      SNPrintF(buf + pos, " at %d", node->position());
+    }
     PrintLiteralWithModeIndented(buf.start(), nullptr, node->raw_name());
   } else {
     Variable* var = node->var();
     switch (var->location()) {
       case VariableLocation::UNALLOCATED:
-        SNPrintF(buf + pos, " unallocated");
+        pos += SNPrintF(buf + pos, " unallocated");
         break;
       case VariableLocation::PARAMETER:
-        SNPrintF(buf + pos, " parameter[%d]", var->index());
+        pos += SNPrintF(buf + pos, " parameter[%d]", var->index());
         break;
       case VariableLocation::LOCAL:
-        SNPrintF(buf + pos, " local[%d]", var->index());
+        pos += SNPrintF(buf + pos, " local[%d]", var->index());
         break;
       case VariableLocation::CONTEXT:
-        SNPrintF(buf + pos, " context[%d]", var->index());
+        pos += SNPrintF(buf + pos, " context[%d]", var->index());
         break;
       case VariableLocation::LOOKUP:
-        SNPrintF(buf + pos, " lookup");
+        pos += SNPrintF(buf + pos, " lookup");
         break;
       case VariableLocation::MODULE:
-        SNPrintF(buf + pos, " module");
+        pos += SNPrintF(buf + pos, " module");
         break;
+    }
+    if (node->position() != kNoSourcePosition) {
+      pos += SNPrintF(buf + pos, " at %d", node->position());
+    }
+    if (var->has_canonical() && node == var->canonical()) {
+      SNPrintF(buf + pos, " (canonical)");
+    }
+    if (node->hole_check_mode() == HoleCheckMode::kRequired) {
+      SNPrintF(buf + pos, " (hole check)");
     }
     PrintLiteralWithModeIndented(buf.start(), var, node->raw_name());
   }

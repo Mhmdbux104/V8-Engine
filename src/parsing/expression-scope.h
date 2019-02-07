@@ -46,20 +46,33 @@ class ExpressionScope {
 
   VariableProxy* NewVariable(const AstRawString* name,
                              int pos = kNoSourcePosition) {
-    VariableProxy* result = parser_->NewRawVariable(name, pos);
     if (CanBeExpression()) {
-      AsExpressionParsingScope()->TrackVariable(result);
-    } else {
-      Variable* var = Declare(name, pos);
-      if (IsVarDeclaration() && !parser()->scope()->is_declaration_scope()) {
-        // Make sure we'll properly resolve the variable since we might be in a
-        // with or catch scope. In those cases the proxy isn't guaranteed to
-        // refer to the declared variable, so consider it unresolved.
-        parser()->scope()->AddUnresolved(result);
-      } else if (var) {
-        result->BindTo(var);
+      if (!CanBeDeclaration() && !is_possible_arrow_head_ &&
+          !has_possible_parameter_in_scope_chain_) {
+        // If we're certainly an expression, we can possibly grab the variable
+        // immediately.
+        Variable* var = parser_->scope()->LookupLocal(name);
+        if (var) {
+          VariableProxy* result = parser_->GetProxyForVariable(var, pos);
+          AsExpressionParsingScope()->TrackVariable(result);
+          return result;
+        }
       }
+      VariableProxy* result = parser_->NewRawVariable(name, pos);
+      AsExpressionParsingScope()->TrackVariable(result);
+      return result;
     }
+
+    Variable* var = Declare(name, pos);
+    if (IsVarDeclaration() && !parser()->scope()->is_declaration_scope()) {
+      // Make sure we'll properly resolve the variable since we might be in a
+      // with or catch scope. In those cases the proxy isn't guaranteed to
+      // refer to the declared variable, so consider it unresolved.
+      return parser()->NewUnresolved(name, pos);
+    }
+
+    VariableProxy* result = parser_->NewRawVariable(name, pos);
+    if (var) result->BindTo(var);
     return result;
   }
 
@@ -201,7 +214,9 @@ class ExpressionScope {
         type_(type),
         has_possible_parameter_in_scope_chain_(
             CanBeParameterDeclaration() ||
-            (parent_ && parent_->has_possible_parameter_in_scope_chain_)) {
+            (parent_ && parent_->has_possible_parameter_in_scope_chain_)),
+        is_possible_arrow_head_(IsArrowHeadParsingScope() ||
+                                (parent_ && parent_->is_possible_arrow_head_)) {
     parser->expression_scope_ = this;
   }
 
@@ -275,7 +290,8 @@ class ExpressionScope {
   ParserT* parser_;
   ExpressionScope<Types>* parent_;
   ScopeType type_;
-  bool has_possible_parameter_in_scope_chain_;
+  bool has_possible_parameter_in_scope_chain_ : 1;
+  bool is_possible_arrow_head_ : 1;
 
   DISALLOW_COPY_AND_ASSIGN(ExpressionScope);
 };
@@ -478,7 +494,8 @@ class ExpressionParsingScope : public ExpressionScope<Types> {
 
   void TrackVariable(VariableProxy* variable) {
     if (!this->CanBeDeclaration()) {
-      this->parser()->scope()->AddUnresolved(variable);
+      if (!variable->is_resolved())
+        this->parser()->scope()->AddUnresolved(variable);
     }
     variable_list_.Add(variable);
   }
