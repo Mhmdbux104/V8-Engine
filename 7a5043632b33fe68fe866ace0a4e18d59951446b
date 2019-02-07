@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f1eb1e1_c8f7c4b4",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-02-07T12:42:45Z",
+      "side": 1,
+      "message": "I don\u0027t think that we should check the enabled features here in this immediate, since table indexes can also occur in bulk-memory ops, e.g. table.copy.",
+      "revId": "7a5043632b33fe68fe866ace0a4e18d59951446b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f52da52_79ffafdc",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-02-07T12:42:45Z",
+      "side": 1,
+      "message": "Same here. The enabled features should be checked in the bytecode cases and it should not be necessary in the immediates.",
+      "revId": "7a5043632b33fe68fe866ace0a4e18d59951446b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
