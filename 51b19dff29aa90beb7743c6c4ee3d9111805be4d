@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad2dd5ff_ce61e762",
+        "filename": "src/interface-descriptors.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-07T11:44:55Z",
+      "side": 1,
+      "message": "argc is passed in a register, that should be part of the descriptor. I *think* in this case it should be fine to reuse existing mechanisms we already have, see other uses of DECLARE_JS_COMPATIBLE_DESCRIPTOR. That will end up using registers defined in https://cs.chromium.org/chromium/src/v8/src/x64/register-x64.h?l\u003d201\u0026rcl\u003d69a830d35c1947dcc8d5570bbb023263651e1e46. You\u0027d still need to check that the registers defined there match what\u0027s actually going on (for all platforms).",
+      "revId": "51b19dff29aa90beb7743c6c4ee3d9111805be4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
