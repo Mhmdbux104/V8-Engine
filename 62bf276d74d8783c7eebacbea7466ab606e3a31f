@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8a5d976_5754ce59",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-07T15:25:17Z",
+      "side": 1,
+      "message": "Please describe what the code object looks like at this point. Do I understand correctly that the map, *and* everything following kDataStart has already been deserialized? So we just need to go through an deserialize tagged header fields plus things described by the relocinfo?",
+      "revId": "62bf276d74d8783c7eebacbea7466ab606e3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef3a3511_f93dac54",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-07T15:25:17Z",
+      "side": 1,
+      "message": "The comment seems incomplete",
+      "revId": "62bf276d74d8783c7eebacbea7466ab606e3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebcd8b08_0dcb6040",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-07T15:25:17Z",
+      "side": 1,
+      "message": "Is deserialization_set_special_target_at no longer necessary, or do we just not reach that case by accident? E.g. on the mipses and ppc IsCodedSpecially is constant true. \n\nIt\u0027s probably easiest to expose these kinds of assumptions by building noembed debug builds on all architectures.",
+      "revId": "62bf276d74d8783c7eebacbea7466ab606e3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06dbdd7f_737a0843",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-07T15:25:17Z",
+      "side": 1,
+      "message": "+1",
+      "revId": "62bf276d74d8783c7eebacbea7466ab606e3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a462e25e_20322957",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-07T15:25:17Z",
+      "side": 1,
+      "message": "leftover?",
+      "revId": "62bf276d74d8783c7eebacbea7466ab606e3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d963d222_0e137a14",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-07T15:25:17Z",
+      "side": 1,
+      "message": "Do we have TODOs to remove these bytecodes somewhere?",
+      "revId": "62bf276d74d8783c7eebacbea7466ab606e3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8471a9d2_8efa0252",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-07T15:25:17Z",
+      "side": 1,
+      "message": "What does this verify / why + kTaggedSize? Please duplicate the comment from the DCHECK above.",
+      "revId": "62bf276d74d8783c7eebacbea7466ab606e3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
