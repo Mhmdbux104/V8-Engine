@@ -52,6 +52,11 @@ public:
         return m_vector.size();
     }
 
+    bool empty() const noexcept
+    {
+        return m_vector.empty();
+    }
+
     T* get(size_t index)
     {
         return m_vector[index].get();
@@ -63,6 +68,29 @@ public:
         for (auto& item : m_vector)
             result->pushValue(ValueConversions<T>::toValue(item));
         return result;
+    }
+
+    using iterator = typename std::vector<std::unique_ptr<T>>::iterator;
+    using const_iterator = typename std::vector<std::unique_ptr<T>>::const_iterator;
+
+    iterator begin() noexcept
+    {
+        return m_vector.begin();
+    }
+
+    iterator end() noexcept
+    {
+        return m_vector.end();
+    }
+
+    const_iterator cbegin() const noexcept
+    {
+        return m_vector.cbegin();
+    }
+
+    const_iterator cend() const noexcept
+    {
+        return m_vector.cend();
     }
 
 private:
