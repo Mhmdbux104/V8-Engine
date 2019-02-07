@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4e85922_f264cb4d",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-02-07T13:08:02Z",
+      "side": 0,
+      "message": "Is it true that the anyref feature enables multiple tables? \nIf so, I think we should still check this, but probably in the corresponding Validate() method of the function body decoder.",
+      "revId": "bb2ee0468c74a91abdfa9710f2f2aab22c3fcadc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
