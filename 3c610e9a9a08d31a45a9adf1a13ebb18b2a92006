@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40d36064_58e849f0",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-07T09:15:33Z",
+      "side": 1,
+      "message": "q: is this overload needed to disambiguate between the above when both sides are TaggedWithIdentity?",
+      "revId": "3c610e9a9a08d31a45a9adf1a13ebb18b2a92006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
