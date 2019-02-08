@@ -921,10 +921,14 @@ class DateFormatCache {
       return static_cast<icu::SimpleDateFormat*>(it->second->clone());
     }
 
+    std::unique_ptr<icu::SimpleDateFormat> prototype =
+        CreateICUDateFormat(icu_locale, skeleton, generator);
+    if (prototype.get() == nullptr) return nullptr;
+
     if (map_.size() > 8) {  // Cache at most 8 DateFormats.
       map_.clear();
     }
-    map_[key] = CreateICUDateFormat(icu_locale, skeleton, generator);
+    map_[key].reset(prototype.release());
     return static_cast<icu::SimpleDateFormat*>(map_[key]->clone());
   }
 
