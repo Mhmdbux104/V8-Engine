@@ -16,6 +16,24 @@
       "revId": "e6cddd3715e3210c651594a0bdacce540c419feb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dec5d55c_1e26fe6b",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3586,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-02-08T23:39:07Z",
+      "side": 1,
+      "message": "NormalizedMapCacheVerify was previously only called in IsNormalizedMapCache, i.e. only manually (interactively), never automatically. I think heap verification is a good fit for it :-)",
+      "parentUuid": "2f41ce01_84f502a3",
+      "revId": "e6cddd3715e3210c651594a0bdacce540c419feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
