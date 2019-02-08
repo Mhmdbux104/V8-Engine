@@ -53,8 +53,18 @@ TNode<Map> TypedArrayBuiltinsAssembler::LoadMapForType(
 // need to convert the float heap number to an intptr.
 TNode<UintPtrT> TypedArrayBuiltinsAssembler::CalculateExternalPointer(
     TNode<UintPtrT> backing_store, TNode<Number> byte_offset) {
-  return Unsigned(
-      IntPtrAdd(backing_store, ChangeNonnegativeNumberToUintPtr(byte_offset)));
+  TNode<Number> backing_store_num = ChangeUintPtrToTagged(backing_store);
+  TNode<Number> external_pointer_num =
+      NumberAdd(backing_store_num, byte_offset);
+  TNode<UintPtrT> external_pointer =
+      ChangeNonnegativeNumberToUintPtr(external_pointer_num);
+  CSA_ASSERT(this, IsNumberEqual(ChangeUintPtrToTagged(external_pointer),
+                                 external_pointer_num));
+
+  // return Unsigned(
+  //     IntPtrAdd(backing_store,
+  //     ChangeNonnegativeNumberToUintPtr(byte_offset)));
+  return external_pointer;
 }
 
 // Setup the TypedArray which is under construction.
