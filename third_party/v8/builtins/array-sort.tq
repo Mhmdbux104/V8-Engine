@@ -13,7 +13,7 @@
 //
 // https://github.com/python/cpython/blob/master/Objects/listsort.txt
 
-namespace array {
+namespace array_sort {
   // All accessors bail to the GenericElementsAccessor if assumptions checked
   // by "CanUseSameAccessor<>" are violated:
   //  Generic <- FastPackedSmi
@@ -62,19 +62,19 @@ namespace array {
           const elementsKind: ElementsKind = map.elements_kind;
           this.accessor = kFastElementsAccessorId;
           if (IsDoubleElementsKind(elementsKind)) {
-            this.loadFn = Load<FastDoubleElements>;
-            this.storeFn = Store<FastDoubleElements>;
-            this.canUseSameAccessorFn = CanUseSameAccessor<FastDoubleElements>;
+            this.loadFn = Load<array::FastDoubleElements>;
+            this.storeFn = Store<array::FastDoubleElements>;
+            this.canUseSameAccessorFn = CanUseSameAccessor<array::FastDoubleElements>;
           } else if (elementsKind == PACKED_SMI_ELEMENTS) {
-            this.loadFn = Load<FastPackedSmiElements>;
-            this.storeFn = Store<FastPackedSmiElements>;
+            this.loadFn = Load<array::FastPackedSmiElements>;
+            this.storeFn = Store<array::FastPackedSmiElements>;
             this.canUseSameAccessorFn =
-                CanUseSameAccessor<FastPackedSmiElements>;
+                CanUseSameAccessor<array::FastPackedSmiElements>;
           } else {
-            this.loadFn = Load<FastSmiOrObjectElements>;
-            this.storeFn = Store<FastSmiOrObjectElements>;
+            this.loadFn = Load<array::FastSmiOrObjectElements>;
+            this.storeFn = Store<array::FastSmiOrObjectElements>;
             this.canUseSameAccessorFn =
-                CanUseSameAccessor<FastSmiOrObjectElements>;
+                CanUseSameAccessor<array::FastSmiOrObjectElements>;
           }
           return;
         }
@@ -83,18 +83,18 @@ namespace array {
         if (map.elements_kind == DICTIONARY_ELEMENTS && IsExtensibleMap(map) &&
             !IsCustomElementsReceiverInstanceType(map.instance_type)) {
           this.accessor = kFastElementsAccessorId;
-          this.loadFn = Load<DictionaryElements>;
-          this.storeFn = Store<DictionaryElements>;
-          this.canUseSameAccessorFn = CanUseSameAccessor<DictionaryElements>;
+          this.loadFn = Load<array::DictionaryElements>;
+          this.storeFn = Store<array::DictionaryElements>;
+          this.canUseSameAccessorFn = CanUseSameAccessor<array::DictionaryElements>;
         } else {
           goto Generic;
         }
       }
       label Generic {
         this.accessor = kGenericElementsAccessorId;
-        this.loadFn = Load<GenericElementsAccessor>;
-        this.storeFn = Store<GenericElementsAccessor>;
-        this.canUseSameAccessorFn = CanUseSameAccessor<GenericElementsAccessor>;
+        this.loadFn = Load<array::GenericElementsAccessor>;
+        this.storeFn = Store<array::GenericElementsAccessor>;
+        this.canUseSameAccessorFn = CanUseSameAccessor<array::GenericElementsAccessor>;
       }
     }
 
@@ -187,14 +187,14 @@ namespace array {
     return GetProperty(sortState.receiver, index);
   }
 
-  Load<FastPackedSmiElements>(
+  Load<array::FastPackedSmiElements>(
       context: Context, sortState: SortState, index: Smi): Object {
     const object = UnsafeCast<JSObject>(sortState.receiver);
     const elements = UnsafeCast<FixedArray>(object.elements);
     return elements[index];
   }
 
-  Load<FastSmiOrObjectElements>(
+  Load<array::FastSmiOrObjectElements>(
       context: Context, sortState: SortState, index: Smi): Object {
     const object = UnsafeCast<JSObject>(sortState.receiver);
     const elements = UnsafeCast<FixedArray>(object.elements);
@@ -208,7 +208,7 @@ namespace array {
     return result;
   }
 
-  Load<FastDoubleElements>(context: Context, sortState: SortState, index: Smi):
+  Load<array::FastDoubleElements>(context: Context, sortState: SortState, index: Smi):
       Object {
     try {
       const object = UnsafeCast<JSObject>(sortState.receiver);
@@ -224,7 +224,7 @@ namespace array {
     }
   }
 
-  Load<DictionaryElements>(context: Context, sortState: SortState, index: Smi):
+  Load<array::DictionaryElements>(context: Context, sortState: SortState, index: Smi):
       Object {
     try {
       const object = UnsafeCast<JSObject>(sortState.receiver);
@@ -251,7 +251,7 @@ namespace array {
     return kSuccess;
   }
 
-  Store<FastPackedSmiElements>(
+  Store<array::FastPackedSmiElements>(
       context: Context, sortState: SortState, index: Smi, value: Object): Smi {
     const object = UnsafeCast<JSObject>(sortState.receiver);
     const elements = UnsafeCast<FixedArray>(object.elements);
@@ -259,7 +259,7 @@ namespace array {
     return kSuccess;
   }
 
-  Store<FastSmiOrObjectElements>(
+  Store<array::FastSmiOrObjectElements>(
       context: Context, sortState: SortState, index: Smi, value: Object): Smi {
     const object = UnsafeCast<JSObject>(sortState.receiver);
     const elements = UnsafeCast<FixedArray>(object.elements);
@@ -267,7 +267,7 @@ namespace array {
     return kSuccess;
   }
 
-  Store<FastDoubleElements>(
+  Store<array::FastDoubleElements>(
       context: Context, sortState: SortState, index: Smi, value: Object): Smi {
     const object = UnsafeCast<JSObject>(sortState.receiver);
     const elements = UnsafeCast<FixedDoubleArray>(object.elements);
@@ -278,7 +278,7 @@ namespace array {
     return kSuccess;
   }
 
-  Store<DictionaryElements>(
+  Store<array::DictionaryElements>(
       context: Context, sortState: SortState, index: Smi, value: Object): Smi {
     const object = UnsafeCast<JSObject>(sortState.receiver);
     const dictionary = UnsafeCast<NumberDictionary>(object.elements);
@@ -378,14 +378,14 @@ namespace array {
     return True;
   }
 
-  CanUseSameAccessor<GenericElementsAccessor>(
+  CanUseSameAccessor<array::GenericElementsAccessor>(
       context: Context, receiver: JSReceiver, initialReceiverMap: Object,
       initialReceiverLength: Number): Boolean {
     // Do nothing. We are already on the slow path.
     return True;
   }
 
-  CanUseSameAccessor<DictionaryElements>(
+  CanUseSameAccessor<array::DictionaryElements>(
       context: Context, receiver: JSReceiver, initialReceiverMap: Object,
       initialReceiverLength: Number): Boolean {
     let obj: JSReceiver = UnsafeCast<JSReceiver>(receiver);
