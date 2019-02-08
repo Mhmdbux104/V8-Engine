@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "7c052553_8341b79b",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-08T14:02:45Z",
+      "side": 1,
+      "message": "Ah, I missed the \"NE\" in the check :)",
+      "parentUuid": "bac13ab8_f8044f40",
+      "revId": "531951d854eb16f1499c32587528959b73797ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc470a70_65754b8e",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 2
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Yes, the intention was to still create copies in the fallback version and just store the {instruction_start} of those copies in the table.",
       "parentUuid": "cc470a70_65754b8e",
+      "revId": "531951d854eb16f1499c32587528959b73797ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42e303b3_0d9978c2",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-08T14:02:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0bed54a2_c254f618",
       "revId": "531951d854eb16f1499c32587528959b73797ae1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
