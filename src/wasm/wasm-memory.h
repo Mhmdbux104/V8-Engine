@@ -38,6 +38,8 @@ class WasmMemoryTracker {
   void RegisterAllocation(Isolate* isolate, void* allocation_base,
                           size_t allocation_length, void* buffer_start,
                           size_t buffer_length);
+  void RegisterAllocationAsSharedMemory(Isolate* isolate,
+                                        const void* buffer_start);
 
   struct AllocationData {
     void* allocation_base = nullptr;
@@ -77,6 +79,34 @@ class WasmMemoryTracker {
   // Free memory allocated with TryAllocateBackingStoreForTesting.
   V8_EXPORT_PRIVATE void FreeBackingStoreForTesting(base::AddressRegion memory,
                                                     void* buffer_start);
+  struct SharedMemoryObjectState {
+    Handle<WasmMemoryObject> memory_object;
+    Isolate* isolate;
+
+    SharedMemoryObjectState() = default;
+    SharedMemoryObjectState(Handle<WasmMemoryObject> memory_object,
+                            Isolate* isolate)
+        : memory_object(memory_object), isolate(isolate) {}
+  };
+
+  struct MemoryBufferHandOffState {
+    Isolate* isolate_;
+    // uint32_t pages;
+    void* old_backing_store;
+    void* new_backing_store;
+    size_t old_size, new_size;
+
+    MemoryBufferHandOffState() = default;
+    MemoryBufferHandOffState(Isolate* isolate, void* old_backing_store,
+                             void* new_backing_store, size_t old_size,
+                             size_t new_size)
+        : isolate_(isolate),
+          //     pages(pages),
+          old_backing_store(old_backing_store),
+          new_backing_store(new_backing_store),
+          old_size(old_size),
+          new_size(new_size) {}
+  };
 
   // Decreases the amount of reserved address space.
   void ReleaseReservation(size_t num_bytes);
@@ -85,6 +115,7 @@ class WasmMemoryTracker {
   AllocationData ReleaseAllocation(Isolate* isolate, const void* buffer_start);
 
   bool IsWasmMemory(const void* buffer_start);
+  bool IsWasmSharedMemory(const void* buffer_start);
 
   // Returns whether the given buffer is a Wasm memory with guard regions large
   // enough to safely use trap handlers.
@@ -94,10 +125,41 @@ class WasmMemoryTracker {
   // buffer is not tracked.
   const AllocationData* FindAllocationData(const void* buffer_start);
 
+  void UpdateSharedMemoryAllocationOnGrow(const void* old_buffer_start,
+                                          const void* new_buffer_start);
+
+  void AddSharedBufferToIsolate(Isolate* isolate, const void* backing_store);
+
+  void RemoveSharedBufferState(const void* backing_store);
+
+  void RemoveSharedBufferState(Isolate* isolate, const void* backing_store);
+
+  bool FreeExternalizedMemory(const void* backing_store);
+
+  bool FreeSharedMemory(Isolate* isolate, const void* backing_store);
   // Checks if a buffer points to a Wasm memory and if so does any necessary
   // work to reclaim the buffer. If this function returns false, the caller must
   // free the buffer manually.
+  void FreeMemoryIfNotShared(Isolate* isolate, const void* backing_store);
+
   bool FreeMemoryIfIsWasmMemory(Isolate* isolate, const void* buffer_start);
+
+  void RegisterWasmMemoryAsShared(Handle<WasmMemoryObject> object,
+                                  Isolate* isolate);
+  void SetPendingUpdateOnGrow(Isolate* isolate,
+                              Handle<JSArrayBuffer> old_buffer,
+                              Handle<JSArrayBuffer> new_buffer);
+
+  void SwapBufferStates(const void* old_backing_store,
+                        const void* new_baking_store);
+
+  void UpdateBuffersPerIsolateOnGrow(Isolate* isolate,
+                                     const void* old_backing_store,
+                                     const void* new_backing_store);
+  void UpdateSharedMemoryInstanceObjects(
+      MemoryBufferHandOffState* buffers_state);
+
+  void CleanupSharedDataOnIsolateTearDown(Isolate* isolate);
 
   // Allocation results are reported to UMA
   //
@@ -115,6 +177,13 @@ class WasmMemoryTracker {
 
  private:
   void AddAddressSpaceSample(Isolate* isolate);
+
+  // Internal method to setup an ArrayBuffer, that sets the is_wasm_buffer flag,
+  // instead of checking for the allocation. Checking the allocation is not
+  // possible when acquiring the mutex.
+  Handle<JSArrayBuffer> SetupArrayBuffer(
+      Isolate*, void* backing_store, size_t size, bool is_external,
+      SharedFlag shared = SharedFlag::kNotShared);
 
   // Clients use a two-part process. First they "reserve" the address space,
   // which signifies an intent to actually allocate it. This determines whether
@@ -136,18 +205,29 @@ class WasmMemoryTracker {
   // buffer, rather than by the start of the allocation.
   std::unordered_map<const void*, AllocationData> allocations_;
 
+  // Track shared memory allocations, will always be a subset of allocations_.
+  // This is only populated on postMessage of a memory_object.
+  std::unordered_map<const void*, AllocationData> shared_allocations_;
+
+  std::unordered_map<const void*,
+                     std::vector<WasmMemoryTracker::SharedMemoryObjectState>>
+      shared_memory_map_;
+  std::vector<WasmMemoryTracker::MemoryBufferHandOffState> grow_update_vector_;
+  std::unordered_map<Isolate*, std::unordered_set<const void*>>
+      buffers_per_isolate_;
+
   DISALLOW_COPY_AND_ASSIGN(WasmMemoryTracker);
 };
+
+Handle<JSArrayBuffer> SetupArrayBuffer(
+    Isolate*, void* backing_store, size_t size, bool is_external,
+    SharedFlag shared = SharedFlag::kNotShared);
 
 // Attempts to allocate an array buffer with guard regions suitable for trap
 // handling. If address space is not available, it will return a buffer with
 // mini-guards that will require bounds checks.
 MaybeHandle<JSArrayBuffer> NewArrayBuffer(
     Isolate*, size_t size, SharedFlag shared = SharedFlag::kNotShared);
-
-Handle<JSArrayBuffer> SetupArrayBuffer(
-    Isolate*, void* backing_store, size_t size, bool is_external,
-    SharedFlag shared = SharedFlag::kNotShared);
 
 void DetachMemoryBuffer(Isolate* isolate, Handle<JSArrayBuffer> buffer,
                         bool free_memory);

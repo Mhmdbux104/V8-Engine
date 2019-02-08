@@ -7508,7 +7508,7 @@ v8::ArrayBuffer::Contents::Contents(void* data, size_t byte_length,
 void WasmMemoryDeleter(void* buffer, size_t lenght, void* info) {
   internal::wasm::WasmEngine* engine =
       reinterpret_cast<internal::wasm::WasmEngine*>(info);
-  CHECK(engine->memory_tracker()->FreeMemoryIfIsWasmMemory(nullptr, buffer));
+  engine->memory_tracker()->FreeMemoryIfIsWasmMemory(nullptr, buffer);
 }
 
 void ArrayBufferDeleter(void* buffer, size_t length, void* info) {
@@ -7775,16 +7775,18 @@ v8::SharedArrayBuffer::Contents::Contents(
 
 v8::SharedArrayBuffer::Contents v8::SharedArrayBuffer::GetContents() {
   i::Handle<i::JSArrayBuffer> self = Utils::OpenHandle(this);
+  i::wasm::WasmEngine* wasm_engine = self->GetIsolate()->wasm_engine();
+  const bool is_wasm_memory =
+      wasm_engine->memory_tracker()->IsWasmMemory(self->backing_store());
   Contents contents(
       self->backing_store(), self->byte_length(), self->allocation_base(),
       self->allocation_length(),
-      self->is_wasm_memory()
-          ? ArrayBuffer::Allocator::AllocationMode::kReservation
-          : ArrayBuffer::Allocator::AllocationMode::kNormal,
-      self->is_wasm_memory()
+      is_wasm_memory ? ArrayBuffer::Allocator::AllocationMode::kReservation
+                     : ArrayBuffer::Allocator::AllocationMode::kNormal,
+      is_wasm_memory
           ? reinterpret_cast<Contents::DeleterCallback>(WasmMemoryDeleter)
           : reinterpret_cast<Contents::DeleterCallback>(ArrayBufferDeleter),
-      self->is_wasm_memory()
+      is_wasm_memory
           ? static_cast<void*>(self->GetIsolate()->wasm_engine())
           : static_cast<void*>(self->GetIsolate()->array_buffer_allocator()),
       self->is_growable());
