@@ -224,6 +224,30 @@
     },
     {
       "key": {
+        "uuid": "d9e12d19_f80a6edf",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 2692,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-08T11:53:32Z",
+      "side": 1,
+      "message": "That\u0027s true, it would exceed the scope of this CL. Could you add a TODO here to remind us the clean up function calls here in the interpreter? I think we already built up some technical dept here which we should clean up eventually.",
+      "parentUuid": "fb324bd8_8d48db2e",
+      "range": {
+        "startLine": 2692,
+        "startChar": 17,
+        "endLine": 2692,
+        "endChar": 45
+      },
+      "revId": "9dbf19b35c099ea86661ec33d2678093babc491f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "335c2f98_9a80729b",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 34
@@ -244,6 +268,30 @@
       "revId": "9dbf19b35c099ea86661ec33d2678093babc491f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da1e0d77_b6531700",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 2720,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-08T11:53:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "335c2f98_9a80729b",
+      "range": {
+        "startLine": 2696,
+        "startChar": 16,
+        "endLine": 2720,
+        "endChar": 17
+      },
+      "revId": "9dbf19b35c099ea86661ec33d2678093babc491f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
