@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1522746c_550bc664",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-02-08T00:38:28Z",
+      "side": 0,
+      "message": "Moved to heap.cc.",
+      "range": {
+        "startLine": 297,
+        "startChar": 5,
+        "endLine": 297,
+        "endChar": 31
+      },
+      "revId": "e6cddd3715e3210c651594a0bdacce540c419feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95bfd607_e36c72da",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-02-08T00:38:28Z",
+      "side": 0,
+      "message": "Moved to separate header file.",
+      "range": {
+        "startLine": 556,
+        "startChar": 9,
+        "endLine": 556,
+        "endChar": 23
+      },
+      "revId": "e6cddd3715e3210c651594a0bdacce540c419feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efb878db_31df8732",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-02-08T00:38:28Z",
+      "side": 0,
+      "message": "Dead code.",
+      "range": {
+        "startLine": 117,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 27
+      },
+      "revId": "e6cddd3715e3210c651594a0bdacce540c419feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "435c3339_dfc835e7",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-02-08T00:38:28Z",
+      "side": 0,
+      "message": "Inlined into its only use site.",
+      "range": {
+        "startLine": 119,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 29
+      },
+      "revId": "e6cddd3715e3210c651594a0bdacce540c419feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36447e07_ee3c1cca",
+        "filename": "src/isolate-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-02-08T00:38:28Z",
+      "side": 0,
+      "message": "Moved to heap-write-barrier-inl.h",
+      "range": {
+        "startLine": 24,
+        "startChar": 14,
+        "endLine": 24,
+        "endChar": 36
+      },
+      "revId": "e6cddd3715e3210c651594a0bdacce540c419feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bb2b42e_a5c0acdc",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-02-08T00:38:28Z",
+      "side": 0,
+      "message": "Rarely used. Moved to objects.cc.",
+      "range": {
+        "startLine": 84,
+        "startChar": 17,
+        "endLine": 84,
+        "endChar": 27
+      },
+      "revId": "e6cddd3715e3210c651594a0bdacce540c419feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "049b4373_e391a9fb",
+        "filename": "src/globals.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-02-08T00:38:28Z",
+      "side": 1,
+      "message": "There\u0027s an assert in isolate.cc that guards this constant\u0027s correctness.",
+      "range": {
+        "startLine": 687,
+        "startChar": 40,
+        "endLine": 687,
+        "endChar": 45
+      },
+      "revId": "12bd558b388be1f1e29f15d198f118762a01869b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
