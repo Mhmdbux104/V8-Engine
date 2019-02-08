@@ -146,6 +146,7 @@ class V8_EXPORT_PRIVATE WasmEngine {
   // Manage the set of Isolates that use this WasmEngine.
   void AddIsolate(Isolate* isolate);
   void RemoveIsolate(Isolate* isolate);
+  void RemoveNativeModulesOnIsolate(Isolate* isolate);
 
   template <typename T, typename... Args>
   std::unique_ptr<T> NewBackgroundCompileTask(Args&&... args) {
@@ -175,6 +176,24 @@ class V8_EXPORT_PRIVATE WasmEngine {
       std::shared_ptr<const WasmModule> module);
 
   void FreeNativeModule(NativeModule*);
+
+  // When WebAssembly.Memory is transferred over PostMessage, register the
+  // allocation as shared and track the memory objects that will need
+  // updating if memory is resized.
+  void RegisterWasmMemoryAsShared(Handle<WasmMemoryObject> object,
+                                  Isolate* isolate);
+
+  // This method is called when the underlying backing store is grown, but
+  // instances that share the backing_store have not yet been updated. Save
+  // state so the memory properties can be updated on instances that share
+  // the WebAssembly.Memory across isolates.
+  void SetPendingUpdateOnGrow(Isolate* isolate,
+                              Handle<JSArrayBuffer> old_buffer,
+                              Handle<JSArrayBuffer> new_buffer);
+
+  // Interrupt handler for GROW_SHARED_MEMORY interrupt. Update instances with
+  // the new memory parameters after a Grow call.
+  void UpdateSharedMemoryInstances();
 
   // Call on process start and exit.
   static void InitializeOncePerProcess();
@@ -223,6 +242,8 @@ class V8_EXPORT_PRIVATE WasmEngine {
   // NativeModule. The isolate sets currently only grow, they never shrink.
   std::unordered_map<NativeModule*, std::unordered_set<Isolate*>>
       isolates_per_native_module_;
+
+  std::vector<WasmMemoryTracker::MemoryBufferHandOffState> grow_update_vector_;
 
   // End of fields protected by {mutex_}.
   //////////////////////////////////////////////////////////////////////////////
