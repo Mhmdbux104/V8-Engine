@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55605e2a_cc15b9ee",
+        "filename": "src/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-02-08T14:50:32Z",
+      "side": 1,
+      "message": "fprintf(stderr, ?",
+      "range": {
+        "startLine": 486,
+        "startChar": 6,
+        "endLine": 486,
+        "endChar": 12
+      },
+      "revId": "dcecddc474ba2f1a85a489a5b6094ac49814be93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
