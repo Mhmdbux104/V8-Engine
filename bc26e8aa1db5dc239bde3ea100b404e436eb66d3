@@ -223,6 +223,75 @@
     },
     {
       "key": {
+        "uuid": "547a1474_093173df",
+        "filename": "test/cctest/wasm/test-run-wasm-interpreter.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-08T21:17:32Z",
+      "side": 1,
+      "message": "nit: returnCallFactorial",
+      "range": {
+        "startLine": 147,
+        "startChar": 14,
+        "endLine": 147,
+        "endChar": 18
+      },
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fa625a3_b2c7a5bc",
+        "filename": "test/cctest/wasm/test-run-wasm-interpreter.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-08T21:17:32Z",
+      "side": 1,
+      "message": "What exactly is the purpose of this test? Should it test that return-calls do not cause a stack overflow, then test_values should contain a value which causes a stack overflow for normal calls. If it should just test if return-calls work in general, then I think it would be better to have a more targeted test, e.g. different return types, different parameters. You can add return-calls to the wasm-compile fuzzer in test/fuzzer/wasm-compile.cc if you want to test a wider variety of scenarios.",
+      "range": {
+        "startLine": 149,
+        "startChar": 6,
+        "endLine": 149,
+        "endChar": 17
+      },
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3b54d05_1263e4f8",
+        "filename": "test/cctest/wasm/test-run-wasm-interpreter.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-08T21:17:32Z",
+      "side": 1,
+      "message": "What is the purpose of this function? Why do you not just call fact_fn directly? This would have the benefit that you pass in `v` as a parameter, so that you don\u0027t have to compile new functions for every `v` but reuse the same compilation result.",
+      "range": {
+        "startLine": 156,
+        "startChar": 4,
+        "endLine": 156,
+        "endChar": 73
+      },
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "29ec069b_37c2bd3b",
         "filename": "test/cctest/wasm/test-run-wasm-interpreter.cc",
         "patchSetId": 36
@@ -302,6 +371,92 @@
       "writtenOn": "2019-02-08T11:58:29Z",
       "side": 1,
       "message": "Just to clarify: Is it legal to return call an imported JS function? What\u0027s the semantics of that?",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef96dfaa_5241a586",
+        "filename": "test/cctest/wasm/test-run-wasm-js.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-08T21:17:32Z",
+      "side": 1,
+      "message": "Could you do an early return here, e.g.\nif (tier \u003d\u003d ExecutionTier::kInterpreter) return;\n?",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fd62ad2_d4de926e",
+        "filename": "test/cctest/wasm/test-run-wasm-js.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-08T21:17:32Z",
+      "side": 1,
+      "message": "nit: I guess this `else` here is not necessary.",
+      "range": {
+        "startLine": 490,
+        "startChar": 60,
+        "endLine": 490,
+        "endChar": 64
+      },
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5477abe6_bb5b0637",
+        "filename": "test/cctest/wasm/test-run-wasm-js.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-08T21:17:32Z",
+      "side": 1,
+      "message": "Could you pass in `which` as a parameter instead of an embedded constant in the wasm code? In that case you could just call rc_fn twice, instead of compiling the whole wasm function twice.",
+      "range": {
+        "startLine": 515,
+        "startChar": 56,
+        "endLine": 515,
+        "endChar": 72
+      },
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1afbc54d_63808bf2",
+        "filename": "test/cctest/wasm/test-run-wasm-js.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-08T21:17:32Z",
+      "side": 1,
+      "message": "I think it would be good to give the test a name which describes it. Maybe \"Run_ReturnCallImportedFunction\" and \"Run_ReturnCallIndirectImportedFunction\"?",
+      "range": {
+        "startLine": 530,
+        "startChar": 15,
+        "endLine": 530,
+        "endChar": 30
+      },
       "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -438,6 +593,24 @@
       "writtenOn": "2019-02-08T11:58:29Z",
       "side": 1,
       "message": "Isn\u0027t this always 0?",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69c90b68_b3169968",
+        "filename": "test/cctest/wasm/wasm-run-utils.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-08T21:17:32Z",
+      "side": 1,
+      "message": "I think it\u0027s good to have a name for this index. If it\u0027s really 0 in all cases, then we can add a CHECK for that here and then define a constant somewhere.",
+      "parentUuid": "8d0f200e_2b5b81ad",
       "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
