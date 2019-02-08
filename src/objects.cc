@@ -6229,6 +6229,23 @@ bool BytecodeArray::IsOld() const {
   return bytecode_age() >= kIsOldBytecodeAge;
 }
 
+bool BytecodeArray::IsBytecodeEqual(const BytecodeArray other) const {
+  if (length() != other->length()) return false;
+
+  for (int i = 0; i < length(); ++i) {
+    if (get(i) != other->get(i)) return false;
+  }
+
+  return true;
+}
+
+void BytecodeArray::CompileSourcePositionTable(Isolate* isolate,
+                                               SharedFunctionInfo shared_info) {
+  if (!HasSourcePositionTable()) {
+    Compiler::CollectSourcePositions(handle(shared_info, isolate));
+  }
+}
+
 // static
 void JSArray::Initialize(Handle<JSArray> array, int capacity, int length) {
   DCHECK_GE(capacity, 0);
@@ -9042,9 +9059,20 @@ void PropertyCell::SetValueWithInvalidation(Isolate* isolate,
   }
 }
 
+void JSGeneratorObject::CollectSourcePositions() {
+  BytecodeArray bytecode = function()->shared()->GetBytecodeArray();
+  if (FLAG_enable_lazy_source_positions &&
+      !bytecode->HasSourcePositionTable()) {
+    bytecode->CompileSourcePositionTable(GetIsolate(), function()->shared());
+  }
+}
+
 int JSGeneratorObject::source_position() const {
   CHECK(is_suspended());
   DCHECK(function()->shared()->HasBytecodeArray());
+  DCHECK_IMPLIES(
+      FLAG_enable_lazy_source_positions,
+      function()->shared()->GetBytecodeArray()->HasSourcePositionTable());
 
   int code_offset = Smi::ToInt(input_or_debug_pos());
 

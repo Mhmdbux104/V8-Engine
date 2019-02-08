@@ -513,6 +513,7 @@ int ScopeIterator::GetSourcePosition() {
     return frame_inspector_->GetSourcePosition();
   } else {
     DCHECK(!generator_.is_null());
+    generator_->CollectSourcePositions();
     return generator_->source_position();
   }
 }
