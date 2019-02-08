@@ -5,6 +5,7 @@
 // Flags: --experimental-wasm-threads
 
 (function TestPostMessageUnsharedMemory() {
+  print(arguments.callee.name);
   let worker = new Worker('', {type: 'string'});
   let memory = new WebAssembly.Memory({initial: 1, maximum: 2});
 
@@ -33,6 +34,7 @@ let workerHelpers =
 `;
 
 (function TestPostMessageSharedMemory() {
+  print(arguments.callee.name);
   let workerScript = workerHelpers +
     `onmessage = function(memory) {
        assertIsWasmMemory(memory, 65536);
@@ -46,7 +48,9 @@ let workerHelpers =
   worker.terminate();
 })();
 
+/*
 (function TestPostMessageComplexObjectWithSharedMemory() {
+  print(arguments.callee.name);
   let workerScript = workerHelpers +
     `onmessage = function(obj) {
        assertIsWasmMemory(obj.memories[0], 65536);
@@ -67,8 +71,10 @@ let workerHelpers =
   assertEquals("OK", worker.getMessage());
   worker.terminate();
 })();
+*/
 
 (function TestTwoWorkers() {
+  print(arguments.callee.name);
   let workerScript = workerHelpers +
     `onmessage = function(memory) {
        assertIsWasmMemory(memory, 65536);

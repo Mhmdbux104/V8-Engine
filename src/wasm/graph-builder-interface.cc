@@ -385,6 +385,7 @@ class WasmGraphBuildingInterface {
 
   void MemoryGrow(FullDecoder* decoder, const Value& value, Value* result) {
     result->node = BUILD(MemoryGrow, value.node);
+    builder_->PatchInStackCheckIfNeeded();
     // Always reload the instance cache after growing memory.
     LoadContextIntoSsa(ssa_env_);
   }

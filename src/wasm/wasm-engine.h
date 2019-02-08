@@ -143,6 +143,7 @@ class V8_EXPORT_PRIVATE WasmEngine {
   // for tearing down an isolate, or to clean it up to be reused.
   void DeleteCompileJobsOnIsolate(Isolate* isolate);
 
+  void RemoveNativeModulesOnIsolateTearDown(Isolate* isolate);
   // Manage the set of Isolates that use this WasmEngine.
   void AddIsolate(Isolate* isolate);
   void RemoveIsolate(Isolate* isolate);
@@ -176,6 +177,14 @@ class V8_EXPORT_PRIVATE WasmEngine {
 
   void FreeNativeModule(NativeModule*);
 
+  // Track memory shared on PostMessage
+  void RegisterWasmMemoryAsShared(Handle<WasmMemoryObject> object,
+                                  Isolate* isolate);
+  void SetPendingUpdateOnGrow(Isolate* isolate,
+                              Handle<JSArrayBuffer> old_buffer,
+                              Handle<JSArrayBuffer> new_buffer);
+  void UpdateSharedMemoryInstances();
+
   // Call on process start and exit.
   static void InitializeOncePerProcess();
   static void GlobalTearDown();
@@ -205,6 +214,8 @@ class V8_EXPORT_PRIVATE WasmEngine {
   // fields that are initialized lazily on the first access.
   base::Mutex mutex_;
 
+  // This maps the buffer start address of the shared memory with all the memory
+  // objects associated with it.
   //////////////////////////////////////////////////////////////////////////////
   // Protected by {mutex_}:
 
@@ -223,6 +234,14 @@ class V8_EXPORT_PRIVATE WasmEngine {
   // NativeModule. The isolate sets currently only grow, they never shrink.
   std::unordered_map<NativeModule*, std::unordered_set<Isolate*>>
       isolates_per_native_module_;
+
+  std::vector<WasmMemoryTracker::MemoryBufferHandOffState> grow_update_vector_;
+  /*
+  std::unordered_map<const void*,
+                     std::vector<WasmMemoryTracker::SharedMemoryObjectState>>
+      shared_memory_map_;
+  std::unordered_map<Isolate*, std::vector<const void*>> buffers_per_isolate_;
+  */
 
   // End of fields protected by {mutex_}.
   //////////////////////////////////////////////////////////////////////////////

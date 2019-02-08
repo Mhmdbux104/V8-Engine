@@ -453,6 +453,11 @@ void WasmEngine::AddIsolate(Isolate* isolate) {
 }
 
 void WasmEngine::RemoveIsolate(Isolate* isolate) {
+  RemoveNativeModulesOnIsolateTearDown(isolate);
+  memory_tracker_.CleanupSharedDataOnIsolateTearDown(isolate);
+}
+
+void WasmEngine::RemoveNativeModulesOnIsolateTearDown(Isolate* isolate) {
   base::MutexGuard guard(&mutex_);
   auto it = isolates_.find(isolate);
   DCHECK_NE(isolates_.end(), it);
@@ -515,6 +520,35 @@ void WasmEngine::FreeNativeModule(NativeModule* native_module) {
     isolates_per_native_module_.erase(it);
   }
   code_manager_.FreeNativeModule(native_module);
+}
+void WasmEngine::RegisterWasmMemoryAsShared(Handle<WasmMemoryObject> object,
+                                            Isolate* isolate) {
+  memory_tracker_.RegisterWasmMemoryAsShared(object, isolate);
+  memory_tracker_.RegisterAllocationAsSharedMemory(
+      isolate, object->array_buffer()->backing_store());
+  memory_tracker_.AddSharedBufferToIsolate(
+      isolate, object->array_buffer()->backing_store());
+}
+
+void WasmEngine::SetPendingUpdateOnGrow(Isolate* isolate,
+                                        Handle<JSArrayBuffer> old_buffer,
+                                        Handle<JSArrayBuffer> new_buffer) {
+  base::MutexGuard guard(&mutex_);
+  grow_update_vector_.push_back(WasmMemoryTracker::MemoryBufferHandOffState(
+      isolate, old_buffer->backing_store(), new_buffer->backing_store(),
+      old_buffer->byte_length(), new_buffer->byte_length()));
+}
+
+void WasmEngine::UpdateSharedMemoryInstances() {
+  base::MutexGuard guard(&mutex_);
+  while (!grow_update_vector_.empty()) {
+    // * Pop values from the stack
+    auto& buffers_state = grow_update_vector_.back();
+    memory_tracker_.UpdateSharedMemoryInstanceObjects(&buffers_state);
+    memory_tracker_.SwapBufferStates(buffers_state.old_backing_store,
+                                     buffers_state.new_backing_store);
+    grow_update_vector_.pop_back();
+  }
 }
 
 namespace {

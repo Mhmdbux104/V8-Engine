@@ -5258,6 +5258,12 @@ class V8_EXPORT SharedArrayBuffer : public Object {
   bool IsExternal() const;
 
   /**
+   * Returns true if SharedArrayBuffer is externalized, that is, does not
+   * own its memory block.
+   */
+  bool IsGrowable() const;
+
+  /**
    * Make this SharedArrayBuffer external. The pointer to underlying memory
    * block and byte length are returned as |Contents| structure. After
    * SharedArrayBuffer had been externalized, it does no longer own the memory
