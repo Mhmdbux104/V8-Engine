@@ -925,6 +925,7 @@ class DateFormatCache {
       map_.clear();
     }
     map_[key] = CreateICUDateFormat(icu_locale, skeleton, generator);
+    if (map_[key].get() == nullptr) return nullptr;
     return static_cast<icu::SimpleDateFormat*>(map_[key]->clone());
   }
 
