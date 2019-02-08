@@ -9663,6 +9663,7 @@ debug::Location debug::GeneratorObject::SuspendedLocation() {
   if (!maybe_script->IsScript()) return debug::Location();
   i::Handle<i::Script> script(i::Script::cast(maybe_script), obj->GetIsolate());
   i::Script::PositionInfo info;
+  obj->CollectSourcePositions();
   i::Script::GetPositionInfo(script, obj->source_position(), &info,
                              i::Script::WITH_OFFSET);
   return debug::Location(info.line, info.column);

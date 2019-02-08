@@ -50,6 +50,10 @@ class JSGeneratorObject : public JSObject {
   inline bool is_executing() const;
   inline bool is_suspended() const;
 
+  // Force collection of source positions for the generator object if they have
+  // not already been collected.
+  void CollectSourcePositions();
+
   // For suspended generators: the source position at which the generator
   // is suspended.
   int source_position() const;
