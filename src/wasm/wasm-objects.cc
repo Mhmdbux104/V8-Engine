@@ -1326,9 +1326,8 @@ Handle<WasmInstanceObject> WasmInstanceObject::New(
       module->elem_segments.size());
   instance->set_managed_native_allocations(*native_allocations);
 
-  Handle<FixedArray> imported_function_refs =
-      isolate->factory()->NewFixedArray(num_imported_functions);
-  instance->set_imported_function_refs(*imported_function_refs);
+  instance->set_imported_function_refs(
+      *isolate->factory()->NewFixedArray(num_imported_functions));
 
   Handle<Code> centry_stub = CodeFactory::CEntry(isolate);
   instance->set_centry_stub(*centry_stub);
