@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5d47dac_be2ec0e6",
+        "filename": "src/globals.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-02-08T09:11:19Z",
+      "side": 1,
+      "message": "Please add a comment that this is CHECK_EQ\u0027d in isolate.cc. Do we make sure that check breaks early? Can we have a static assert maybe?",
+      "revId": "d56792c80be06d950c9bf1784b09020db724623a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "caede209_2e09faaf",
+        "filename": "src/hash-seed-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-02-08T09:11:19Z",
+      "side": 1,
+      "message": "Please add a comment why this is here and not on top of the file.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 26
+      },
+      "revId": "d56792c80be06d950c9bf1784b09020db724623a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf7e1b1e_f3ab9d87",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-02-08T09:11:19Z",
+      "side": 1,
+      "message": "This is a strong measure, but for the 3,000,000 XLoC improvement it seems acceptable to me.",
+      "revId": "d56792c80be06d950c9bf1784b09020db724623a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6872cd69_c50a403d",
+        "filename": "src/roots-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-02-08T09:11:19Z",
+      "side": 1,
+      "message": "This is risky. Is there a way to keep the check? Maybe by calling a function that is defined in another .cc file (only in debug mode)?",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 30
+      },
+      "revId": "d56792c80be06d950c9bf1784b09020db724623a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
