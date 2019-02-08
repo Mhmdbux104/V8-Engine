@@ -3338,6 +3338,68 @@ bool LinearScanAllocator::BlockOrImmediatePredecessorIsDeferred(
   return pred_is_splinter;
 }
 
+void LinearScanAllocator::DoSpillBacksWhereNeeded(
+    ZoneVector<LiveRange*>& header_state, LifetimePosition from,
+    LifetimePosition to) {
+  for (LiveRange* range : header_state) {
+    // Fast check whether it was actually spilled.
+    if (range->TopLevel()->HasNoSpillType()) continue;
+    // Non-caching version of FindChildCovers.
+    LifetimePosition final_end = LifetimePosition::Invalid();
+    for (auto it = range; it != nullptr; it = it->next()) {
+      final_end = it->End();
+    }
+    if (final_end < to) continue;
+    bool found = false;
+    for (LiveRange* live : active_live_ranges()) {
+      if (live->TopLevel() == range->TopLevel()) {
+        found = true;
+        break;
+      }
+    }
+    if (found) continue;
+    // It is live at the loop header but not live at the back edge. This will
+    // trigger a reload, so try to spill it all the way back to the header to
+    // avoid this.
+    bool needs_register = false;
+    for (LiveRange* finger = range->TopLevel(); finger != nullptr;
+         finger = finger->next()) {
+      UsePosition* required_use = finger->NextRegisterPosition(finger->Start());
+      if (required_use != nullptr) {
+        needs_register = true;
+        break;
+      }
+    }
+    if (needs_register) continue;
+    // There is no register use inside the loop up until here. So spill all the
+    // ranges from start onwards. Note that this liverange already has a spilled
+    // tail, as it is not in active_ranges.
+    while (range != nullptr && range->End() <= from) {
+      range = range->next();
+    }
+    // Range ended too early. We have no actual value.
+    if (range == nullptr) {
+      continue;
+    }
+    if (range->Start() != from) {
+      // This value starts outside of the loop. We need to split off at the loop
+      // entry.
+      LiveRange* split = range->SplitAt(from, data()->allocation_zone());
+      DCHECK_NE(split, range);
+      split->Spill();
+      range = split;
+    }
+    for (LiveRange* finger = range; finger != nullptr && finger->Start() < to;
+         finger = finger->next()) {
+      if (finger->spilled()) continue;
+      DCHECK(finger->HasRegisterAssigned());
+      TRACE("Spill back %d:%d from %d to %d\n", finger->TopLevel()->vreg(),
+            finger->relative_id(), from.value(), to.value());
+      finger->Spill();
+    }
+  }
+}
+
 void LinearScanAllocator::AllocateRegisters() {
   DCHECK(unhandled_live_ranges().empty());
   DCHECK(active_live_ranges().empty());
@@ -3391,6 +3453,10 @@ void LinearScanAllocator::AllocateRegisters() {
               ->InstructionBlockAt(last_block)
               ->last_instruction_index())
           .NextFullStart();
+
+  // TODO(herhut): Store this somewhere else maybe?
+  std::unordered_map<int, ZoneVector<LiveRange*>> block_states;
+
   // Process all ranges. We also need to ensure that we have seen all block
   // boundaries. Linear scan might have assigned and spilled ranges before
   // reaching the last block and hence we would ignore control flow effects for
@@ -3419,14 +3485,33 @@ void LinearScanAllocator::AllocateRegisters() {
         LifetimePosition end_of_block = next_block_boundary.PrevStart().End();
         ForwardStateTo(end_of_block);
 
-        // Remember this state.
-        InstructionBlock* current_block = data()->code()->GetInstructionBlock(
-            next_block_boundary.ToInstructionIndex());
+        // If this block has a back-edge to a loop-header, consider spilling.
+        InstructionBlock* last_block_block =
+            data()->code()->InstructionBlockAt(last_block);
+        for (auto succ : last_block_block->successors()) {
+          if (succ < last_block) {
+            // Back edge.
+            auto found = block_states.find(succ.ToInt());
+            if (found == block_states.end()) continue;
+            auto& state = (*found).second;
+            InstructionBlock* succ_block =
+                data()->code()->InstructionBlockAt(succ);
+            // Ignore back edges from deferred code.
+            if (succ_block->IsDeferred() != last_block_block->IsDeferred())
+              continue;
+            LifetimePosition from = LifetimePosition::GapFromInstructionIndex(
+                succ_block->first_instruction_index());
+            DoSpillBacksWhereNeeded(state, from, end_of_block);
+          }
+        }
 
         // Store current spill state (as the state at end of block). For
         // simplicity, we store the active ranges, e.g., the live ranges that
         // are not spilled.
         data()->RememberSpillState(last_block, active_live_ranges());
+
+        InstructionBlock* current_block = data()->code()->GetInstructionBlock(
+            next_block_boundary.ToInstructionIndex());
 
         bool fallthrough = (current_block->PredecessorCount() == 1) &&
                            current_block->predecessors()[0].IsNext(
@@ -3452,6 +3537,14 @@ void LinearScanAllocator::AllocateRegisters() {
           // reactivate inactive ranges so that they get rescheduled for
           // allocation if they were not live at the predecessors.
           ForwardStateTo(next_block_boundary);
+
+          // If this is a loop header, remember the state for later backedge
+          // processing.
+          if (current_block->IsLoopHeader()) {
+            block_states.emplace(std::make_pair(
+                current_block->rpo_number().ToInt(), active_live_ranges()));
+          }
+
           RangeWithRegisterSet to_be_live(data()->allocation_zone());
 
           // If we end up deciding to use the state of the immediate
@@ -3622,8 +3715,8 @@ void LinearScanAllocator::AddToUnhandled(LiveRange* range) {
 
 ZoneVector<LiveRange*>::iterator LinearScanAllocator::ActiveToHandled(
     const ZoneVector<LiveRange*>::iterator it) {
-  TRACE("Moving live range %d:%d from active to handled\n",
-        (*it)->TopLevel()->vreg(), (*it)->relative_id());
+  TRACE("Moving live range %d:%d from active to handled [ended %d]\n",
+        (*it)->TopLevel()->vreg(), (*it)->relative_id(), (*it)->End().value());
   return active_live_ranges().erase(it);
 }
 
@@ -3631,8 +3724,9 @@ ZoneVector<LiveRange*>::iterator LinearScanAllocator::ActiveToInactive(
     const ZoneVector<LiveRange*>::iterator it, LifetimePosition position) {
   LiveRange* range = *it;
   inactive_live_ranges().push_back(range);
-  TRACE("Moving live range %d:%d from active to inactive\n",
-        (range)->TopLevel()->vreg(), range->relative_id());
+  TRACE("Moving live range %d:%d from active to inactive [ended %d]\n",
+        (range)->TopLevel()->vreg(), range->relative_id(),
+        range->End().value());
   next_inactive_ranges_change_ =
       std::min(next_inactive_ranges_change_, range->NextStartAfter(position));
   return active_live_ranges().erase(it);
@@ -3640,8 +3734,8 @@ ZoneVector<LiveRange*>::iterator LinearScanAllocator::ActiveToInactive(
 
 ZoneVector<LiveRange*>::iterator LinearScanAllocator::InactiveToHandled(
     ZoneVector<LiveRange*>::iterator it) {
-  TRACE("Moving live range %d:%d from inactive to handled\n",
-        (*it)->TopLevel()->vreg(), (*it)->relative_id());
+  TRACE("Moving live range %d:%d from inactive to handled [ended %d]\n",
+        (*it)->TopLevel()->vreg(), (*it)->relative_id(), (*it)->End().value());
   return inactive_live_ranges().erase(it);
 }
 

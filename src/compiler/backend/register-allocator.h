@@ -1174,6 +1174,9 @@ class LinearScanAllocator final : public RegisterAllocator {
 
   bool BlockOrImmediatePredecessorIsDeferred(const InstructionBlock* block);
 
+  void DoSpillBacksWhereNeeded(ZoneVector<LiveRange*>& header_state,
+                               LifetimePosition from, LifetimePosition to);
+
   struct LiveRangeOrdering {
     bool operator()(const LiveRange* a, const LiveRange* b) const {
       return a->ShouldBeAllocatedBefore(b);
