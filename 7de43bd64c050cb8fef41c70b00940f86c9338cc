@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea268cd9_69ba866f",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3087,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-02-08T13:50:03Z",
+      "side": 1,
+      "message": "Note that this is an instance where turning the macro into a function will actually hide the line number (and line source) from the output in case the test fails. One has to take the additional step of attaching GDB to figure out which specific expectation is being violated. Is there a particular advantage of using a templatized function over a macro in this case to outweigh/offset this disadvantage?",
+      "range": {
+        "startLine": 3087,
+        "startChar": 2,
+        "endLine": 3087,
+        "endChar": 14
+      },
+      "revId": "7de43bd64c050cb8fef41c70b00940f86c9338cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bcc22cf_ecec6fbf",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3182,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-02-08T13:50:03Z",
+      "side": 1,
+      "message": "I like this part of the change!",
+      "range": {
+        "startLine": 3176,
+        "startChar": 0,
+        "endLine": 3182,
+        "endChar": 3
+      },
+      "revId": "7de43bd64c050cb8fef41c70b00940f86c9338cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
