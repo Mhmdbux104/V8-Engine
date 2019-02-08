@@ -1,0 +1,446 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e53fd06_40551d01",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 2691,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-08T11:58:29Z",
+      "side": 1,
+      "message": "The variable name uses wrong style, should be \"use_retpoline\". And this would be a nice place to use \"auto\" IMO:\nauto use_retpoline \u003d untrusted_code_mitigations_ ? kRetpoline : kNoRetpoline;",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27941cd3_9cf02c90",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 2734,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-08T11:58:29Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29188915_8b50952e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 2737,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-08T11:58:29Z",
+      "side": 1,
+      "message": "I think it would be nicer to do this the other way around: Pass the \"continuation\" flag down to \"BuildWasmCall\", and have the switch there at the end.\nDoing this everywhere would unify all the different \"ReturnCall...\" and \"Call...\" methods.\nWDYT?",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5c2ec07_9a5c479a",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 2764,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-08T11:58:29Z",
+      "side": 1,
+      "message": "This name is not right. This returns the node for the instance, not a call node.",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df0c8966_beb93fcc",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 1853,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-08T11:58:29Z",
+      "side": 1,
+      "message": "nit: To match the surrounding style, please remove this newline.",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "307e5859_b3b3f845",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 1859,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-08T11:58:29Z",
+      "side": 1,
+      "message": "nit: To match the surrounding style, please remove this newline.",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8172ef06_2ed0a47b",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 1352,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-08T11:58:29Z",
+      "side": 1,
+      "message": "Missing period.",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dbe1905_206595e8",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 1353,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-08T11:58:29Z",
+      "side": 1,
+      "message": "\"CheckCode\".",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc7d9eb3_1538a54e",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 1489,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-08T11:58:29Z",
+      "side": 1,
+      "message": "Missing period.",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f952465_1e60f467",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 1498,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-08T11:58:29Z",
+      "side": 1,
+      "message": "Missing period.",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff8b9b69_9f2dbcc6",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 1507,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-08T11:58:29Z",
+      "side": 1,
+      "message": "Missing period.",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7a8ac36_4a86b2c4",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 2678,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-08T11:58:29Z",
+      "side": 1,
+      "message": "Nit: \"Do not bump pc.\"",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c119ef9c_467dfe5c",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 2732,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-08T11:58:29Z",
+      "side": 1,
+      "message": "Nit: \"Do not bump pc.\"",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29ec069b_37c2bd3b",
+        "filename": "test/cctest/wasm/test-run-wasm-interpreter.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-08T11:58:29Z",
+      "side": 1,
+      "message": "Why not using the same style as above? I.e., a \"factorial\" function, and just:\nCHECK_EQ(factorial(v), r.Call());\n\nThe factorial function can be defined on int64_t, which should return the correct value mod 2^32 for int32_t values, right?",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99b06e41_08573163",
+        "filename": "test/cctest/wasm/test-run-wasm-interpreter.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-08T11:58:29Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68a2961f_a4de503c",
+        "filename": "test/cctest/wasm/test-run-wasm-interpreter.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-08T11:58:29Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00ae6660_fdcc45c4",
+        "filename": "test/cctest/wasm/test-run-wasm-js.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-08T11:58:29Z",
+      "side": 1,
+      "message": "nit: stray newline (it\u0027s now unbalanced with the opening of this namespace).",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7238bcc_5eb81c42",
+        "filename": "test/cctest/wasm/test-run-wasm-js.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-08T11:58:29Z",
+      "side": 1,
+      "message": "Just to clarify: Is it legal to return call an imported JS function? What\u0027s the semantics of that?",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d90e33cc_3acc8034",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 2338,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-08T11:58:29Z",
+      "side": 1,
+      "message": "nit: please rename to make the semantics more clear. Maybe \"sum_1_to_n\"?",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f927f912_d3ac0583",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 2371,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-08T11:58:29Z",
+      "side": 1,
+      "message": "Two unneeded casts here.\nAlso, \"ex\" can be inlined:\nCHECK_EQ(factorial(i), r.Call(i));",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "191ee55f_68d0b964",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 2404,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-08T11:58:29Z",
+      "side": 1,
+      "message": "Two unneeded casts here.\nAlso, \"ex\" can be inlined:\nCHECK_EQ(factorial(i), r.Call(i));",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b9cc53b_bea2a520",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 2446,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-08T11:58:29Z",
+      "side": 1,
+      "message": "Two unneeded casts here.\nAlso, \"ex\" can be inlined:\nCHECK_EQ(factorial(i), r.Call(i));",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a14d5ea3_b26fafaf",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 2494,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-08T11:58:29Z",
+      "side": 1,
+      "message": "Two unneeded casts here.\nAlso, \"ex\" can be inlined:\nCHECK_EQ(factorial(i), r.Call(i));",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69fe895d_c5c12c96",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 2525,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-08T11:58:29Z",
+      "side": 1,
+      "message": "Two unneeded casts here.\nAlso, \"ex\" can be inlined:\nCHECK_EQ(sum(i), r.Call(i));",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "425792c9_632a060f",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 2584,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-08T11:58:29Z",
+      "side": 1,
+      "message": "Two unneeded casts here.\nAlso, \"ex\" and \"rslt\" (which is a bad name anyway) can be inlined:\nCHECK_EQ(sum(i), r.Call(i));",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d0f200e_2b5b81ad",
+        "filename": "test/cctest/wasm/wasm-run-utils.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-08T11:58:29Z",
+      "side": 1,
+      "message": "Isn\u0027t this always 0?",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

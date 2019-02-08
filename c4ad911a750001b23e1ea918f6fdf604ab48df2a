@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7467ca46_fe98fea5",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 1362,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-08T11:58:29Z",
+      "side": 0,
+      "message": "Why was this removed? It checks that the comment above makes sense.",
+      "revId": "c4ad911a750001b23e1ea918f6fdf604ab48df2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
