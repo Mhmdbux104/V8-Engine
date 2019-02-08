@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b4fc565_13ef3027",
+        "filename": "src/compiler/simplified-operator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-08T14:34:20Z",
+      "side": 1,
+      "message": "nit: keep alpha-sorting.",
+      "range": {
+        "startLine": 815,
+        "startChar": 2,
+        "endLine": 815,
+        "endChar": 42
+      },
+      "revId": "79aec5f656e07daee61e03fd13a79269aace3b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "424b00c9_04817611",
+        "filename": "src/compiler/simplified-operator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-08T14:34:20Z",
+      "side": 1,
+      "message": "(VectorSlotPair feedback \u003d VectorSlotPair())",
+      "range": {
+        "startLine": 874,
+        "startChar": 18,
+        "endLine": 874,
+        "endChar": 20
+      },
+      "revId": "79aec5f656e07daee61e03fd13a79269aace3b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ceb8c68a_d61584f1",
+        "filename": "src/compiler/simplified-operator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-08T14:34:20Z",
+      "side": 1,
+      "message": "feedback",
+      "range": {
+        "startLine": 878,
+        "startChar": 36,
+        "endLine": 878,
+        "endChar": 52
+      },
+      "revId": "79aec5f656e07daee61e03fd13a79269aace3b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50b29f28_3f5ad97a",
+        "filename": "src/compiler/simplified-operator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-08T14:34:20Z",
+      "side": 1,
+      "message": "Name##Operator()",
+      "range": {
+        "startLine": 1215,
+        "startChar": 24,
+        "endLine": 1217,
+        "endChar": 61
+      },
+      "revId": "79aec5f656e07daee61e03fd13a79269aace3b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
