@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "90e8617b_25425970",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1322312
+      },
+      "writtenOn": "2019-02-08T05:41:21Z",
+      "side": 1,
+      "message": "The kHas case should never come here as strings are not valid receivers. I\u0027ll add an Unreachable() for the kHas case to ensure that.",
+      "parentUuid": "b31ee953_45d674d7",
+      "revId": "bcd616cac4a2df8aefeda8ed100fabfb8f331428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92644fd9_adcee368",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 9
@@ -142,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "c6915bf6_86c80cfc",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1322312
+      },
+      "writtenOn": "2019-02-08T05:41:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9b2ce9b_198d5774",
+      "revId": "bcd616cac4a2df8aefeda8ed100fabfb8f331428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0a40651_1dc662f3",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 9
@@ -156,6 +192,24 @@
       "revId": "bcd616cac4a2df8aefeda8ed100fabfb8f331428",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23ecc0aa_e4891737",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1322312
+      },
+      "writtenOn": "2019-02-08T05:41:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0a40651_1dc662f3",
+      "revId": "bcd616cac4a2df8aefeda8ed100fabfb8f331428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -182,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "b3ee97c5_ac69e739",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2761,
+      "author": {
+        "id": 1322312
+      },
+      "writtenOn": "2019-02-08T05:41:21Z",
+      "side": 1,
+      "message": "That\u0027s a much better name.",
+      "parentUuid": "32976cd0_8f67a637",
+      "range": {
+        "startLine": 2761,
+        "startChar": 36,
+        "endLine": 2761,
+        "endChar": 46
+      },
+      "revId": "bcd616cac4a2df8aefeda8ed100fabfb8f331428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73885b4d_25ea1b1a",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 9
@@ -196,6 +274,24 @@
       "revId": "bcd616cac4a2df8aefeda8ed100fabfb8f331428",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e7a9acd_8f92e633",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3844,
+      "author": {
+        "id": 1322312
+      },
+      "writtenOn": "2019-02-08T05:41:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73885b4d_25ea1b1a",
+      "revId": "bcd616cac4a2df8aefeda8ed100fabfb8f331428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
