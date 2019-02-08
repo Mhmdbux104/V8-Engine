@@ -37,7 +37,7 @@
 
 import optparse
 
-
+ 
 def Concatenate(filenames):
   """Concatenate files.
 

@@ -31,7 +31,7 @@ import itertools
 import os
 import re
 import sys
-
+ 
 from testrunner.local import statusfile
 from testrunner.local import testsuite
 from testrunner.local import utils
