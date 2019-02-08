@@ -457,22 +457,15 @@ void Deserializer::VisitExternalReference(Code host, RelocInfo* rinfo) {
 
 void Deserializer::VisitInternalReference(Code host, RelocInfo* rinfo) {
   byte data = source_.Get();
-  CHECK(data == kInternalReference || data == kInternalReferenceEncoded);
+  CHECK_EQ(data, kInternalReference);
 
-  // Internal reference address is not encoded via skip, but by offset
-  // from code entry.
-  int pc_offset = source_.GetInt();
+  // Internal reference target is encoded as an offset from code entry.
   int target_offset = source_.GetInt();
-  DCHECK(0 <= pc_offset && pc_offset <= host->raw_instruction_size());
-  DCHECK(0 <= target_offset && target_offset <= host->raw_instruction_size());
-  Address pc = host->entry() + pc_offset;
-  // TODO(ishell): don't encode pc_offset as it can be taken from the rinfo.
-  DCHECK_EQ(pc, rinfo->pc());
+  DCHECK_LT(static_cast<unsigned>(target_offset),
+            static_cast<unsigned>(host->raw_instruction_size()));
   Address target = host->entry() + target_offset;
   Assembler::deserialization_set_target_internal_reference_at(
-      pc, target,
-      data == kInternalReference ? RelocInfo::INTERNAL_REFERENCE
-                                 : RelocInfo::INTERNAL_REFERENCE_ENCODED);
+      rinfo->pc(), target, rinfo->rmode());
 }
 
 void Deserializer::VisitOffHeapTarget(Code host, RelocInfo* rinfo) {
@@ -608,7 +601,6 @@ bool Deserializer::ReadData(UnalignedSlot current, UnalignedSlot limit,
         break;
       }
 
-      case kInternalReferenceEncoded:
       case kInternalReference:
       case kOffHeapTarget: {
         // These bytecodes are expected only during RelocInfo iteration.
@@ -817,8 +809,8 @@ UnalignedSlot Deserializer::ReadDataCase(Isolate* isolate,
     heap_object = ReadObject(space_number);
     emit_write_barrier = (space_number == NEW_SPACE);
   } else if (where == kBackref) {
+    heap_object = GetBackReferencedObject(space_number);
     emit_write_barrier = (space_number == NEW_SPACE);
-    heap_object = GetBackReferencedObject(data & kSpaceMask);
   } else if (where == kRootArray) {
     int id = source_.GetInt();
     RootIndex root_index = static_cast<RootIndex>(id);
