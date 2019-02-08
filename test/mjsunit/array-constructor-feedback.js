@@ -106,7 +106,7 @@ function assertKind(expected, obj, name_opt) {
   a = bar(10);
   assertKind(elements_kind.fast, a);
   assertOptimized(bar);
-  bar(10000);
+  bar(100);
   assertOptimized(bar);
 
   function barn(one, two, three) {
