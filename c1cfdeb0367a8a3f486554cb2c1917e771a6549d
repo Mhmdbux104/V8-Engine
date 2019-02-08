@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db8a613a_2e78d807",
+        "filename": "src/snapshot/serializer-common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-02-08T13:57:45Z",
+      "side": 1,
+      "message": "I don\u0027t think we need this enum anymore. We only need to reserve 6 byte codes for kNewObject and kBackRef each, because these also encode the space, but for the rest we can just have them as ordinary byte codes and put them below.\n\nAnother way is to move everything below into this enum.",
+      "range": {
+        "startLine": 172,
+        "startChar": 4,
+        "endLine": 172,
+        "endChar": 25
+      },
+      "revId": "c1cfdeb0367a8a3f486554cb2c1917e771a6549d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
