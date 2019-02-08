@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "518c97e6_ee4579fe",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1688,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-02-08T15:07:10Z",
+      "side": 1,
+      "message": "This load does not seem to appear in x64. It appears to compare on the fly (https://cs.chromium.org/chromium/src/v8/src/x64/macro-assembler-x64.cc?type\u003dcs\u0026q\u003dmacro-assembler-x64\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d2147)",
+      "range": {
+        "startLine": 1686,
+        "startChar": 4,
+        "endLine": 1688,
+        "endChar": 0
+      },
+      "revId": "cbcd54f7e5d86dd73a31261412a8654d840cd7cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
