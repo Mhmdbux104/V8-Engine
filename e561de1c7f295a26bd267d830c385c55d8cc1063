@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "621298fe_2ffcea5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-08T12:01:24Z",
+      "side": 1,
+      "message": "nit: is",
+      "range": {
+        "startLine": 14,
+        "startChar": 39,
+        "endLine": 14,
+        "endChar": 40
+      },
+      "revId": "e561de1c7f295a26bd267d830c385c55d8cc1063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf65a894_9ea76f6b",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-08T12:01:24Z",
+      "side": 1,
+      "message": "The estimate should incorporate the simple name filters. Maybe make a layer that returns a generator with the filtered tests already?\n\nI don\u0027t know the impact of filter_by_test. How often is that actually used?\n\nFurther: The numbers will be very wrong when e.g. called with\nrun-tests.py mjsunit/regress/*\nI.e. using args filters. Those filters are first applied later in the chain however. Any chance we could incorporate them already in the loader? Otherwise, I\u0027d like to at least detect usage of args filters and disable the progress in that case, as it would be too much off.",
+      "range": {
+        "startLine": 129,
+        "startChar": 14,
+        "endLine": 129,
+        "endChar": 36
+      },
+      "revId": "e561de1c7f295a26bd267d830c385c55d8cc1063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3b5b95a_6d8928b2",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-08T12:01:24Z",
+      "side": 1,
+      "message": "The need for this would go away when calculated in the constructor.",
+      "range": {
+        "startLine": 275,
+        "startChar": 4,
+        "endLine": 276,
+        "endChar": 32
+      },
+      "revId": "e561de1c7f295a26bd267d830c385c55d8cc1063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c23a5cd_69222c45",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-08T12:01:24Z",
+      "side": 1,
+      "message": "Add it to the color version, too? How was it previously?",
+      "range": {
+        "startLine": 246,
+        "startChar": 46,
+        "endLine": 246,
+        "endChar": 60
+      },
+      "revId": "e561de1c7f295a26bd267d830c385c55d8cc1063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
