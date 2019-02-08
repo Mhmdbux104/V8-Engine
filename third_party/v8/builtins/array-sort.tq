@@ -190,15 +190,15 @@ namespace array {
   Load<FastPackedSmiElements>(
       context: Context, sortState: SortState, index: Smi): Object {
     const object = UnsafeCast<JSObject>(sortState.receiver);
-    const elements = UnsafeCast<FixedArray>(object.elements);
-    return elements[index];
+    const fixedArray = UnsafeCast<FixedArray>(object.elements);
+    return fixedArray.elements[index];
   }
 
   Load<FastSmiOrObjectElements>(
       context: Context, sortState: SortState, index: Smi): Object {
     const object = UnsafeCast<JSObject>(sortState.receiver);
-    const elements = UnsafeCast<FixedArray>(object.elements);
-    const result: Object = elements[index];
+    const fixedArray = UnsafeCast<FixedArray>(object.elements);
+    const result: Object = fixedArray.elements[index];
     if (IsTheHole(result)) {
       // The pre-processing step removed all holes by compacting all elements
       // at the start of the array. Finding a hole means the cmp function or
@@ -240,9 +240,9 @@ namespace array {
 
   Load<TempArrayElements>(context: Context, sortState: SortState, index: Smi):
       Object {
-    const elements = sortState.tempArray;
+    const fixedArray = sortState.tempArray;
     assert(IsFixedArray(elements));
-    return elements[index];
+    return fixedArray.elements[index];
   }
 
   transitioning builtin Store<ElementsAccessor: type>(
@@ -262,8 +262,8 @@ namespace array {
   Store<FastSmiOrObjectElements>(
       context: Context, sortState: SortState, index: Smi, value: Object): Smi {
     const object = UnsafeCast<JSObject>(sortState.receiver);
-    const elements = UnsafeCast<FixedArray>(object.elements);
-    elements[index] = value;
+    const fixedArray = UnsafeCast<FixedArray>(object.elements);
+    fixedArray.elements[index] = value;
     return kSuccess;
   }
 
@@ -302,8 +302,8 @@ namespace array {
 
   Store<TempArrayElements>(
       context: Context, sortState: SortState, index: Smi, value: Object): Smi {
-    const elements = sortState.tempArray;
-    elements[index] = value;
+    const fixedArray = sortState.tempArray;
+    fixedArray.elements[index] = value;
     return kSuccess;
   }
 
@@ -424,20 +424,20 @@ namespace array {
 
   macro GetPendingRunBase(implicit context:
                               Context)(pendingRuns: FixedArray, run: Smi): Smi {
-    return UnsafeCast<Smi>(pendingRuns[run << 1]);
+    return UnsafeCast<Smi>(pendingRuns.elements[run << 1]);
   }
 
   macro SetPendingRunBase(pendingRuns: FixedArray, run: Smi, value: Smi) {
-    pendingRuns[run << 1] = value;
+    pendingRuns.elements[run << 1] = value;
   }
 
   macro GetPendingRunLength(implicit context: Context)(
       pendingRuns: FixedArray, run: Smi): Smi {
-    return UnsafeCast<Smi>(pendingRuns[(run << 1) + 1]);
+    return UnsafeCast<Smi>(pendingRuns.elements[(run << 1) + 1]);
   }
 
   macro SetPendingRunLength(pendingRuns: FixedArray, run: Smi, value: Smi) {
-    pendingRuns[(run << 1) + 1] = value;
+    pendingRuns.elements[(run << 1) + 1] = value;
   }
 
   macro PushRun(implicit context:
@@ -558,7 +558,7 @@ namespace array {
 
     while (srcIdx < to) {
       const element = CallLoad(load, srcIdx++) otherwise Bailout;
-      tempArray[dstIdx++] = element;
+      tempArray.elements[dstIdx++] = element;
     }
   }
 
@@ -578,7 +578,7 @@ namespace array {
     let to: Smi = srcPos + length;
     try {
       while (srcIdx < to) {
-        CallStore(store, dstIdx++, tempArray[srcIdx++]) otherwise Bailout;
+        CallStore(store, dstIdx++, tempArray.elements[srcIdx++]) otherwise Bailout;
       }
       return kSuccess;
     }
@@ -1107,7 +1107,7 @@ namespace array {
 
           let elementB = CallLoad(load, cursorB) otherwise Bailout;
           let order =
-              CallCompareFn(elementB, tempArray[cursorTemp]) otherwise Bailout;
+              CallCompareFn(elementB, tempArray.elements[cursorTemp]) otherwise Bailout;
 
           if (order < 0) {
             CopyElement(load, store, cursorB, dest) otherwise Bailout;
@@ -1121,7 +1121,7 @@ namespace array {
             if (lengthB == 0) goto Succeed;
             if (nofWinsB >= minGallop) break;
           } else {
-            CallStore(store, dest, tempArray[cursorTemp]) otherwise Bailout;
+            CallStore(store, dest, tempArray.elements[cursorTemp]) otherwise Bailout;
 
             ++cursorTemp;
             ++dest;
@@ -1169,7 +1169,7 @@ namespace array {
           if (--lengthB == 0) goto Succeed;
 
           nofWinsB =
-              CallGallopLeft(load, tempArray[cursorTemp], cursorB, lengthB, 0)
+              CallGallopLeft(load, tempArray.elements[cursorTemp], cursorB, lengthB, 0)
               otherwise Bailout;
           assert(nofWinsB >= 0);
           if (nofWinsB > 0) {
@@ -1181,7 +1181,7 @@ namespace array {
 
             if (lengthB == 0) goto Succeed;
           }
-          CallStore(store, dest++, tempArray[cursorTemp++]) otherwise Bailout;
+          CallStore(store, dest++, tempArray.elements[cursorTemp++]) otherwise Bailout;
           if (--lengthA == 1) goto CopyB;
         }
         ++minGallop;  // Penalize it for leaving galloping mode
@@ -1197,7 +1197,7 @@ namespace array {
       assert(lengthA == 1 && lengthB > 0);
       // The last element of run A belongs at the end of the merge.
       CallCopyWithinSortArray(cursorB, dest, lengthB) otherwise Bailout;
-      CallStore(store, dest + lengthB, tempArray[cursorTemp]) otherwise Bailout;
+      CallStore(store, dest + lengthB, tempArray.elements[cursorTemp]) otherwise Bailout;
     }
   }
 
@@ -1250,7 +1250,7 @@ namespace array {
 
           let elementA = CallLoad(load, cursorA) otherwise Bailout;
           let order =
-              CallCompareFn(tempArray[cursorTemp], elementA) otherwise Bailout;
+              CallCompareFn(tempArray.elements[cursorTemp], elementA) otherwise Bailout;
 
           if (order < 0) {
             CopyElement(load, store, cursorA, dest) otherwise Bailout;
@@ -1264,7 +1264,7 @@ namespace array {
             if (lengthA == 0) goto Succeed;
             if (nofWinsA >= minGallop) break;
           } else {
-            CallStore(store, dest, tempArray[cursorTemp]) otherwise Bailout;
+            CallStore(store, dest, tempArray.elements[cursorTemp]) otherwise Bailout;
 
             --cursorTemp;
             --dest;
@@ -1292,7 +1292,7 @@ namespace array {
           sortState.minGallop = minGallop;
 
           let k: Smi = CallGallopRight(
-              load, tempArray[cursorTemp], baseA, lengthA, lengthA - 1)
+              load, tempArray.elements[cursorTemp], baseA, lengthA, lengthA - 1)
               otherwise Bailout;
           assert(k >= 0);
           nofWinsA = lengthA - k;
@@ -1306,7 +1306,7 @@ namespace array {
             lengthA = lengthA - nofWinsA;
             if (lengthA == 0) goto Succeed;
           }
-          CallStore(store, dest--, tempArray[cursorTemp--]) otherwise Bailout;
+          CallStore(store, dest--, tempArray.elements[cursorTemp--]) otherwise Bailout;
           if (--lengthB == 1) goto CopyA;
 
           let key = CallLoad(load, cursorA) otherwise Bailout;
@@ -1350,7 +1350,7 @@ namespace array {
       dest = dest - lengthA;
       cursorA = cursorA - lengthA;
       CallCopyWithinSortArray(cursorA + 1, dest + 1, lengthA) otherwise Bailout;
-      CallStore(store, dest, tempArray[cursorTemp]) otherwise Bailout;
+      CallStore(store, dest, tempArray.elements[cursorTemp]) otherwise Bailout;
     }
   }
 

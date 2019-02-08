@@ -746,6 +746,64 @@ void CSAGenerator::EmitInstruction(
   }
 }
 
+void CSAGenerator::EmitInstruction(
+    const LoadArrayElementInstruction& instruction, Stack<std::string>* stack) {
+  auto index = stack->Pop();
+  std::string result_name = FreshNodeName();
+  out_ << "  "
+       << instruction.array_field->name_and_type.type->GetGeneratedTypeName()
+       << " " << result_name << " = ";
+  if (instruction.array_field->name_and_type.type->IsSubtypeOf(
+          TypeOracle::GetTaggedType())) {
+    out_ << "CodeStubAssembler(state_).LoadFixedArrayElement(" << stack->Top()
+         << ", " << index << ");\n";
+  } else if (instruction.array_field->name_and_type.type->IsSubtypeOf(
+                 TypeOracle::GetFloat64Type())) {
+    out_ << "ca_.UncheckedCast<Float64T>(CodeStubAssembler(state_)."
+            "LoadFixedDoubleArrayElement("
+         << stack->Top() << ", " << index << "));\n";
+  } else {
+    ReportError("unsupported result type \"",
+                *instruction.array_field->name_and_type.type,
+                "\" for LoadArrayElementInstruction");
+  }
+  stack->Poke(stack->AboveTop() - 1, result_name);
+}
+
+void CSAGenerator::EmitInstruction(
+    const StoreArrayElementInstruction& instruction,
+    Stack<std::string>* stack) {
+  auto value = stack->Pop();
+  auto index = stack->Pop();
+  auto object = stack->Pop();
+  out_ << "    ";
+  if (instruction.array_field->name_and_type.type->IsSubtypeOf(
+          TypeOracle::GetTaggedType())) {
+    if (instruction.array_field->name_and_type.type ==
+            TypeOracle::GetSmiType() ||
+        instruction.skip_write_barrier) {
+      out_ << "CodeStubAssembler(state_).q(" << object << ", " << index << ", "
+           << value
+           << ", SKIP_WRITE_BARRIER, 0, CodeStubAssembler::SMI_PARAMETERS);\n";
+    } else {
+      out_
+          << "CodeStubAssembler(state_).StoreFixedArrayElement(" << object
+          << ", " << index << ", " << value
+          << ", UPDATE_WRITE_BARRIER, 0, CodeStubAssembler::SMI_PARAMETERS);\n";
+    }
+  } else if (instruction.array_field->name_and_type.type->IsSubtypeOf(
+                 TypeOracle::GetFloat64Type())) {
+    out_ << "CodeStubAssembler(state_)."
+            "StoreFixedDoubleArrayElement("
+         << object << ", " << index << ", " << value << ");\n";
+  } else {
+    ReportError("unsupported result type \"",
+                *instruction.array_field->name_and_type.type,
+                "\" for StoreArrayElementInstruction");
+  }
+  stack->Push(value);
+}
+
 // static
 void CSAGenerator::EmitCSAValue(VisitResult result,
                                 const Stack<std::string>& values,
