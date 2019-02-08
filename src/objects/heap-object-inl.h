@@ -15,6 +15,9 @@
 namespace v8 {
 namespace internal {
 
+OBJECT_CONSTRUCTORS_IMPL(HeapObject, Object)
+CAST_ACCESSOR(HeapObject)
+
 HeapObject::HeapObject(Address ptr, AllowInlineSmiStorage allow_smi)
     : Object(ptr) {
   SLOW_DCHECK(
@@ -32,7 +35,7 @@ Heap* NeverReadOnlySpaceObject::GetHeap(const HeapObject object) {
 }
 
 Isolate* NeverReadOnlySpaceObject::GetIsolate(const HeapObject object) {
-  return GetHeap(object)->isolate();
+  return IsolateFromHeap(GetHeap(object));
 }
 
 }  // namespace internal

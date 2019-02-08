@@ -681,6 +681,23 @@ enum WriteBarrierKind : uint8_t {
   kFullWriteBarrier
 };
 
+// Allow Heap* <-> Isolate* conversions without #including heap-inl.h or
+// isolate.h.
+#if V8_TARGET_ARCH_32_BIT
+static const int kIsolateToHeapOffset = 18220;
+#else
+static const int kIsolateToHeapOffset = 36392;
+#endif
+
+inline Isolate* IsolateFromHeap(Heap* heap) {
+  return reinterpret_cast<Isolate*>(reinterpret_cast<Address>(heap) -
+                                    kIsolateToHeapOffset);
+}
+inline Heap* HeapFromIsolate(Isolate* isolate) {
+  return reinterpret_cast<Heap*>(reinterpret_cast<Address>(isolate) +
+                                 kIsolateToHeapOffset);
+}
+
 inline size_t hash_value(WriteBarrierKind kind) {
   return static_cast<uint8_t>(kind);
 }

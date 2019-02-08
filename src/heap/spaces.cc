@@ -687,6 +687,13 @@ MemoryChunk* MemoryChunk::Initialize(Heap* heap, Address base, size_t size,
 
   chunk->reservation_ = std::move(reservation);
 
+  static_assert(MemoryChunk::kFlagsOffset == offsetof(MemoryChunk, flags_),
+                "Flag offset incorrect");
+  static_assert(MemoryChunk::kHeapOffset == offsetof(MemoryChunk, heap_),
+                "Heap offset incorrect");
+  static_assert(MemoryChunk::kOwnerOffset == offsetof(MemoryChunk, owner_),
+                "Owner offset incorrect");
+
   return chunk;
 }
 
@@ -1463,6 +1470,13 @@ void MemoryChunk::ReleaseMarkingBitmap() {
 
 // -----------------------------------------------------------------------------
 // PagedSpace implementation
+
+void Space::OffsetsAreConsistent() const {
+  static_assert(Space::kIdOffset == heap_internals::Space::kIdOffset,
+                "ID offset inconsistent");
+  static_assert(Space::kIdOffset == offsetof(Space, id_),
+                "ID offset incorrect");
+}
 
 void Space::AddAllocationObserver(AllocationObserver* observer) {
   allocation_observers_.push_back(observer);
