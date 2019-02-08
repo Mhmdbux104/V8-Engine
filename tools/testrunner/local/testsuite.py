@@ -28,6 +28,7 @@
 
 import fnmatch
 import imp
+import itertools
 import os
 from contextlib import contextmanager
 
@@ -89,6 +90,8 @@ class TestLoader(object):
     self.test_config = test_config
     self.test_root = test_root
 
+    self.test_count_estimation = 0
+
   def _list_test_filenames(self):
     """Implemented by the subclassed TestLoaders to list filenames.
 
@@ -121,6 +124,7 @@ class TestLoader(object):
   def list_tests(self):
     """Loads and returns the test objects for a TestSuite"""
     # TODO: detect duplicate tests.
+    self.test_count_estimation = len(list(self._list_test_filenames()))
     for filename in self._list_test_filenames():
       if self._should_filter_by_name(filename):
         continue
@@ -199,6 +203,37 @@ class JSTestLoader(GenericTestLoader):
     return ".js"
 
 
+class TestGenerator(object):
+  def __init__(self, test_count, slow_tests, fast_tests):
+    self.test_count = test_count
+    self.slow_tests = slow_tests
+    self.fast_tests = fast_tests
+    self._rebuild_iterator()
+
+  def _rebuild_iterator(self):
+    self._iterator = itertools.chain(self.slow_tests, self.fast_tests)
+
+  def __len__(self):
+    return self.test_count
+
+  def __iter__(self):
+    return self
+
+  def __next__(self):
+    return self.next()
+
+  def next(self):
+    return next(self._iterator)
+
+  def merge(self, test_generator):
+    self.test_count += test_generator.test_count
+    self.slow_tests = itertools.chain(
+      self.slow_tests, test_generator.slow_tests)
+    self.fast_tests = itertools.chain(
+      self.fast_tests, test_generator.fast_tests)
+    self._rebuild_iterator()
+
+
 @contextmanager
 def _load_testsuite_module(name, root):
   f = None
@@ -236,14 +271,19 @@ class TestSuite(object):
   def ListTests(self):
     return self._test_loader.list_tests()
 
+  def __calculate_test_count(self):
+    # Make sure the lazy test count is populated in the test loader.
+    next(self.ListTests())
+    return self._test_loader.test_count_estimation
+
   def load_tests_from_disk(self, statusfile_variables):
     self.statusfile = statusfile.StatusFile(
       self.status_file(), statusfile_variables)
 
+    test_count = self.__calculate_test_count()
     slow_tests = (test for test in self.ListTests() if test.is_slow)
     fast_tests = (test for test in self.ListTests() if not test.is_slow)
-
-    return slow_tests, fast_tests
+    return TestGenerator(test_count, slow_tests, fast_tests)
 
   def get_variants_gen(self, variants):
     return self._variants_gen_class()(variants)
