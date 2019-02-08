@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f41ce01_84f502a3",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3586,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-02-08T08:15:24Z",
+      "side": 1,
+      "message": "What is the rational to move this here?",
+      "revId": "e6cddd3715e3210c651594a0bdacce540c419feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
