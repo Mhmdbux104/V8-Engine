@@ -316,6 +316,57 @@ void StoreObjectFieldInstruction::TypeInstruction(Stack<const Type*>* stack,
   stack->Push(value);
 }
 
+void LoadArrayElementInstruction::TypeInstruction(Stack<const Type*>* stack,
+                                                  ControlFlowGraph* cfg) const {
+  const Type* index_type = stack->Top();
+  if (!index_type->IsSubtypeOf((*array_field->index)->name_and_type.type)) {
+    ReportError("illegal index type \"", *index_type,
+                "\" for field access (expected ",
+                *((*array_field->index)->name_and_type.type), ")");
+  }
+  stack->Pop();
+  const ClassType* stack_class_type = ClassType::DynamicCast(stack->Top());
+  if (!stack_class_type) {
+    ReportError(
+        "first argument to a LoadObjectFieldInstruction instruction isn't a "
+        "class");
+  }
+  const ClassType* class_type = ClassType::cast(array_field->aggregate);
+  if (stack_class_type != class_type) {
+    ReportError(
+        "first argument to a LoadObjectFieldInstruction doesn't match "
+        "instruction's type");
+  }
+  const Field& field = class_type->LookupField(array_field->name_and_type.name);
+  stack->Poke(stack->AboveTop() - 1, field.name_and_type.type);
+}
+
+void StoreArrayElementInstruction::TypeInstruction(
+    Stack<const Type*>* stack, ControlFlowGraph* cfg) const {
+  auto value = stack->Pop();
+  const Type* index_type = stack->Top();
+  if (!index_type->IsSubtypeOf((*array_field->index)->name_and_type.type)) {
+    ReportError("illegal index type \"", *index_type,
+                "\" for field access (expected ",
+                *((*array_field->index)->name_and_type.type), ")");
+  }
+  stack->Pop();
+  const ClassType* stack_class_type = ClassType::DynamicCast(stack->Top());
+  if (!stack_class_type) {
+    ReportError(
+        "first argument to a StoreObjectFieldInstruction instruction isn't a "
+        "class");
+  }
+  const ClassType* class_type = ClassType::cast(array_field->aggregate);
+  if (stack_class_type != class_type) {
+    ReportError(
+        "first argument to a StoreObjectFieldInstruction doesn't match "
+        "instruction's type");
+  }
+  stack->Pop();
+  stack->Push(value);
+}
+
 bool CallRuntimeInstruction::IsBlockTerminator() const {
   return is_tailcall || runtime_function->signature().return_type ==
                             TypeOracle::GetNeverType();

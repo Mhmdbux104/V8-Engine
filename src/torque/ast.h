@@ -22,6 +22,8 @@ namespace torque {
   V(CallMethodExpression)                \
   V(LoadObjectFieldExpression)           \
   V(StoreObjectFieldExpression)          \
+  V(LoadArrayElementExpression)          \
+  V(StoreArrayElementExpression)         \
   V(IntrinsicCallExpression)             \
   V(StructExpression)                    \
   V(LogicalOrExpression)                 \
@@ -233,6 +235,36 @@ struct StoreObjectFieldExpression : Expression {
         value(std::move(value)) {}
   Expression* base;
   std::string field_name;
+  Expression* value;
+  size_t offset;
+};
+
+struct LoadArrayElementExpression : Expression {
+  DEFINE_AST_NODE_LEAF_BOILERPLATE(LoadArrayElementExpression)
+  LoadArrayElementExpression(SourcePosition pos, Expression* base,
+                             std::string field_name, Expression* index)
+      : Expression(kKind, pos),
+        base(std::move(base)),
+        field_name(std::move(field_name)),
+        index(std::move(index)) {}
+  Expression* base;
+  std::string field_name;
+  Expression* index;
+};
+
+struct StoreArrayElementExpression : Expression {
+  DEFINE_AST_NODE_LEAF_BOILERPLATE(StoreArrayElementExpression)
+  StoreArrayElementExpression(SourcePosition pos, Expression* base,
+                              std::string field_name, Expression* index,
+                              Expression* value)
+      : Expression(kKind, pos),
+        base(std::move(base)),
+        field_name(std::move(field_name)),
+        index(std::move(index)),
+        value(std::move(value)) {}
+  Expression* base;
+  std::string field_name;
+  Expression* index;
   Expression* value;
   size_t offset;
 };
@@ -694,6 +726,7 @@ struct StructFieldExpression {
 
 struct ClassFieldExpression {
   NameAndTypeExpression name_and_type;
+  base::Optional<std::string> index;
   bool weak;
 };
 

@@ -36,7 +36,7 @@ namespace array_join {
       context: Context, receiver: JSReceiver, k: Number): Object {
     const array: JSArray = UnsafeCast<JSArray>(receiver);
     const fixedArray: FixedArray = UnsafeCast<FixedArray>(array.elements);
-    const element: Object = fixedArray[UnsafeCast<Smi>(k)];
+    const element: Object = fixedArray.elements[UnsafeCast<Smi>(k)];
     return element == Hole ? kEmptyString : element;
   }
 
@@ -134,7 +134,7 @@ namespace array_join {
     const length: intptr = fixedArray.length_intptr;
     assert(index <= length);
     if (index < length) {
-      fixedArray[index] = element;
+      fixedArray[Convert<Smi>(index)] = element;
       return fixedArray;
     } else
       deferred {
@@ -142,7 +142,7 @@ namespace array_join {
         assert(index < newLength);
         const newfixedArray: FixedArray =
             ExtractFixedArray(fixedArray, 0, length, newLength, kFixedArrays);
-        newfixedArray[index] = element;
+        newfixedArray[Convert<Smi>(index)] = element;
         return newfixedArray;
       }
   }
@@ -440,8 +440,8 @@ namespace array_join {
   // this indicates a cyclical call and False is returned.
   builtin JoinStackPush(implicit context: Context)(
       stack: FixedArray, receiver: JSReceiver): Boolean {
-    const capacity: intptr = stack.length_intptr;
-    for (let i: intptr = 0; i < capacity; i++) {
+    const capacity: Smi = stack.length;
+    for (let i: Smi = 0; i < capacity; i++) {
       const previouslyVisited: Object = stack[i];
 
       // Add `receiver` to the first open slot
@@ -456,7 +456,7 @@ namespace array_join {
 
     // If no open slots were found, grow the stack and add receiver to the end.
     const newStack: FixedArray =
-        StoreAndGrowFixedArray(stack, capacity, receiver);
+        StoreAndGrowFixedArray(stack, Convert<intptr>(capacity), receiver);
     SetJoinStack(newStack);
     return True;
   }
@@ -490,8 +490,8 @@ namespace array_join {
   // to Heap::kMinJoinStackSize once the stack becomes empty.
   builtin JoinStackPop(implicit context: Context)(
       stack: FixedArray, receiver: JSReceiver): Object {
-    const len: intptr = stack.length_intptr;
-    for (let i: intptr = 0; i < len; i++) {
+    const len: Smi = stack.length;
+    for (let i: Smi = 0; i < len; i++) {
       if (stack[i] == receiver) {
         // Shrink the Join Stack if the stack will be empty and is larger than
         // the minimum size.
@@ -513,7 +513,7 @@ namespace array_join {
   macro JoinStackPopInline(implicit context: Context)(receiver: JSReceiver) {
     const stack: FixedArray = LoadJoinStack()
         otherwise unreachable;
-    const len: intptr = stack.length_intptr;
+    const len: Smi = stack.length;
 
     // Builtin call was not nested (receiver is the first entry) and
     // did not contain other nested arrays that expanded the stack.

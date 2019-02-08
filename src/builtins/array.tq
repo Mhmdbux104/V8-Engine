@@ -47,15 +47,6 @@ namespace array {
     return e == Hole ? Undefined : e;
   }
 
-  macro LoadElementOrUndefined(a: FixedArray, i: intptr): Object {
-    const e: Object = a[i];
-    return e == Hole ? Undefined : e;
-  }
-
-  macro LoadElementOrUndefined(a: FixedArray, i: constexpr int31): Object {
-    return LoadElementOrUndefined(a, Convert<intptr>(i));
-  }
-
   macro LoadElementOrUndefined(a: FixedDoubleArray, i: Smi): NumberOrUndefined {
     try {
       const f: float64 = LoadDoubleWithHoleCheck(a, i) otherwise IfHole;
@@ -64,22 +55,6 @@ namespace array {
     label IfHole {
       return Undefined;
     }
-  }
-
-  macro LoadElementOrUndefined(a: FixedDoubleArray, i: intptr):
-      NumberOrUndefined {
-    try {
-      const f: float64 = LoadDoubleWithHoleCheck(a, i) otherwise IfHole;
-      return AllocateHeapNumberWithValue(f);
-    }
-    label IfHole {
-      return Undefined;
-    }
-  }
-
-  macro LoadElementOrUndefined(a: FixedDoubleArray, i: constexpr int31):
-      NumberOrUndefined {
-    return LoadElementOrUndefined(a, Convert<intptr>(i));
   }
 
   macro StoreArrayHole(elements: FixedDoubleArray, k: Smi): void {
@@ -91,8 +66,9 @@ namespace array {
   }
 
   macro CopyArrayElement(
-      elements: FixedArray, newElements: FixedArray, from: Smi, to: Smi): void {
-    const e: Object = elements[from];
+      fixedArray: FixedArray, newElements: FixedArray, from: Smi,
+      to: Smi): void {
+    const e: Object = fixedArray.elements[from];
     newElements[to] = e;
   }
 

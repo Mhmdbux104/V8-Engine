@@ -65,7 +65,7 @@ namespace array_slice {
           sloppyElements[current + kSloppyArgumentsParameterMapStart];
       const newElement: Object = e != Hole ?
           argumentsContext[UnsafeCast<Smi>(e)] :
-          unmappedElements[current];
+          unmappedElements.elements[current];
       StoreFixedArrayElementSmi(
           resultElements, indexOut++, newElement, SKIP_WRITE_BARRIER);
     }

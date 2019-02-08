@@ -8,28 +8,30 @@ namespace array_reverse {
 
   LoadElement<array::FastPackedSmiElements, Smi>(implicit context: Context)(
       elements: FixedArrayBase, index: Smi): Smi {
-    const elems: FixedArray = UnsafeCast<FixedArray>(elements);
-    return UnsafeCast<Smi>(elems[index]);
+    const fixedArray: FixedArray = UnsafeCast<FixedArray>(elements);
+    return UnsafeCast<Smi>(fixedArray.elements[index]);
   }
 
   LoadElement<array::FastPackedObjectElements, Object>(
       implicit context: Context)(elements: FixedArrayBase, index: Smi): Object {
-    const elems: FixedArray = UnsafeCast<FixedArray>(elements);
-    return elems[index];
+    const fixedArray: FixedArray = UnsafeCast<FixedArray>(elements);
+    return fixedArray.elements[index];
   }
 
   LoadElement<array::FastPackedDoubleElements, float64>(
       implicit context: Context)(elements: FixedArrayBase, index: Smi):
       float64 {
-    const elems: FixedDoubleArray = UnsafeCast<FixedDoubleArray>(elements);
+    const fixedDoubleArray: FixedDoubleArray =
+        UnsafeCast<FixedDoubleArray>(elements);
     // This macro is only used for PACKED_DOUBLE, loading the hole should
     // be impossible.
-    return LoadDoubleWithHoleCheck(elems, index) otherwise unreachable;
+    return LoadDoubleWithHoleCheck(fixedDoubleArray, index)
+        otherwise unreachable;
   }
 
   macro StoreElement<ElementsAccessor: type, T: type>(
       implicit context:
-          Context)(elements: FixedArrayBase, index: Smi, value: T);
+          Context)(fixedArray: FixedArrayBase, index: Smi, value: T);
 
   StoreElement<array::FastPackedSmiElements, Smi>(implicit context: Context)(
       elements: FixedArrayBase, index: Smi, value: Smi) {
