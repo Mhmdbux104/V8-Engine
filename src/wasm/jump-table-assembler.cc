@@ -40,6 +40,11 @@ void JumpTableAssembler::EmitLazyCompileJumpSlot(uint32_t func_index,
   PatchConstPool();  // force patching entries for partial const pool
 }
 
+void JumpTableAssembler::EmitRuntimeStubSlot(Address builtin_target) {
+  movq(kScratchRegister, static_cast<uint64_t>(builtin_target));
+  jmp(kScratchRegister);
+}
+
 void JumpTableAssembler::EmitJumpSlot(Address target) {
   movq(kScratchRegister, static_cast<uint64_t>(target));
   jmp(kScratchRegister);
@@ -55,6 +60,10 @@ void JumpTableAssembler::EmitLazyCompileJumpSlot(uint32_t func_index,
                                                  Address lazy_compile_target) {
   mov(kWasmCompileLazyFuncIndexRegister, func_index);  // 5 bytes
   jmp(lazy_compile_target, RelocInfo::NONE);  // 5 bytes
+}
+
+void JumpTableAssembler::EmitRuntimeStubSlot(Address builtin_target) {
+  jmp(builtin_target, RelocInfo::NONE);
 }
 
 void JumpTableAssembler::EmitJumpSlot(Address target) {
@@ -81,6 +90,10 @@ void JumpTableAssembler::EmitLazyCompileJumpSlot(uint32_t func_index,
   EmitJumpSlot(lazy_compile_target);
 }
 
+void JumpTableAssembler::EmitRuntimeStubSlot(Address builtin_target) {
+  Jump(builtin_target, RelocInfo::NONE);
+}
+
 void JumpTableAssembler::EmitJumpSlot(Address target) {
   // Note that {Move32BitImmediate} emits [ldr, constant] for the relocation
   // mode used below, we need this to allow concurrent patching of this slot.
@@ -101,6 +114,14 @@ void JumpTableAssembler::EmitLazyCompileJumpSlot(uint32_t func_index,
                                                  Address lazy_compile_target) {
   Mov(kWasmCompileLazyFuncIndexRegister.W(), func_index);  // max. 2 instr
   Jump(lazy_compile_target, RelocInfo::NONE);  // 1 instr
+}
+
+void JumpTableAssembler::EmitRuntimeStubSlot(Address builtin_target) {
+  UseScratchRegisterScope temps(this);
+  Register scratch = temps.AcquireX();
+  Ldr(scratch, Operand(builtin_target, RelocInfo::OFF_HEAP_TARGET));
+  Jump(scratch);
+  CheckConstPool(true, false);  // force emit of const pool
 }
 
 void JumpTableAssembler::EmitJumpSlot(Address target) {
