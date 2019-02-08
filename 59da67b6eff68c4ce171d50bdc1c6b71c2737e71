@@ -16,6 +16,24 @@
       "revId": "59da67b6eff68c4ce171d50bdc1c6b71c2737e71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dc0e404_cf58917a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5146,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-02-08T09:53:51Z",
+      "side": 1,
+      "message": "As I mentioned in the other CL, there\u0027s no real place to move it to.",
+      "parentUuid": "2e6ddaa6_54750dce",
+      "revId": "59da67b6eff68c4ce171d50bdc1c6b71c2737e71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
