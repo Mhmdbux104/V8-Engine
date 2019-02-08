@@ -901,6 +901,7 @@ torque_namespaces = [
   "array-of",
   "array-reverse",
   "array-slice",
+  "array-sort",
   "array-splice",
   "array-unshift",
   "array-lastindexof",
