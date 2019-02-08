@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2dacab9_51464ba2",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-08T13:47:32Z",
+      "side": 1,
+      "message": "uh? shouldn\u0027t this be the runtime stub table?",
+      "revId": "531951d854eb16f1499c32587528959b73797ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc470a70_65754b8e",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-08T13:47:32Z",
+      "side": 1,
+      "message": "Do we still need this? Or do you plan to support both embedded and non-embedded builtins, and you still need this table for non-embedded builtins?",
+      "revId": "531951d854eb16f1499c32587528959b73797ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
