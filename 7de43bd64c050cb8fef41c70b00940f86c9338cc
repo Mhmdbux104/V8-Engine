@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "288f8b47_3e808dcb",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3087,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-08T14:08:42Z",
+      "side": 1,
+      "message": "Ack, added printing of the first opcode (as string) plus the full bytes range, for debugging.\nIn this case, there are only slight benefits. Generally, macros can be harder to debug (you can\u0027t step through the code), and they can produce hard-to-debug compile error message.\nI think we agreed that we generally prefer templates over macros.",
+      "parentUuid": "ea268cd9_69ba866f",
+      "range": {
+        "startLine": 3087,
+        "startChar": 2,
+        "endLine": 3087,
+        "endChar": 14
+      },
+      "revId": "7de43bd64c050cb8fef41c70b00940f86c9338cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1bcc22cf_ecec6fbf",
         "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
         "patchSetId": 1
