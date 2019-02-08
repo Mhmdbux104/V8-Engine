@@ -193,19 +193,6 @@ void WasmCode::LogCode(Isolate* isolate) const {
   }
 }
 
-const char* WasmCode::GetRuntimeStubName() const {
-  DCHECK_EQ(WasmCode::kRuntimeStub, kind());
-#define RETURN_NAME(Name)                                               \
-  if (native_module_->runtime_stub_table_[WasmCode::k##Name] == this) { \
-    return #Name;                                                       \
-  }
-#define RETURN_NAME_TRAP(Name) RETURN_NAME(ThrowWasm##Name)
-  WASM_RUNTIME_STUB_LIST(RETURN_NAME, RETURN_NAME_TRAP)
-#undef RETURN_NAME_TRAP
-#undef RETURN_NAME
-  return "<unknown>";
-}
-
 void WasmCode::Validate() const {
 #ifdef DEBUG
   // We expect certain relocation info modes to never appear in {WasmCode}
@@ -220,6 +207,7 @@ void WasmCode::Validate() const {
         WasmCode* code = native_module_->Lookup(target);
         CHECK_NOT_NULL(code);
         CHECK_EQ(WasmCode::kJumpTable, code->kind());
+        CHECK_EQ(native_module()->jump_table_, code);
         CHECK(code->contains(target));
         break;
       }
@@ -227,8 +215,9 @@ void WasmCode::Validate() const {
         Address target = it.rinfo()->wasm_stub_call_address();
         WasmCode* code = native_module_->Lookup(target);
         CHECK_NOT_NULL(code);
-        CHECK_EQ(WasmCode::kRuntimeStub, code->kind());
-        CHECK_EQ(target, code->instruction_start());
+        CHECK_EQ(WasmCode::kJumpTable, code->kind());
+        CHECK_NE(native_module()->jump_table_, code);
+        CHECK(code->contains(target));
         break;
       }
       case RelocInfo::INTERNAL_REFERENCE:
@@ -365,8 +354,6 @@ const char* GetWasmCodeKindAsString(WasmCode::Kind kind) {
       return "wasm-to-js";
     case WasmCode::kLazyStub:
       return "lazy-compile";
-    case WasmCode::kRuntimeStub:
-      return "runtime-stub";
     case WasmCode::kInterpreterEntry:
       return "interpreter entry";
     case WasmCode::kJumpTable:
@@ -508,16 +495,30 @@ void NativeModule::SetLazyBuiltin(Handle<Code> code) {
 }
 
 void NativeModule::SetRuntimeStubs(Isolate* isolate) {
+  // TODO(mstarzinger): Switch this from accessing the {Isolate} to using the
+  // embedded blob directly. This will allow us to do this from the background.
   HandleScope scope(isolate);
-  DCHECK_NULL(runtime_stub_table_[0]);  // Only called once.
-#define COPY_BUILTIN(Name)                                                     \
-  runtime_stub_table_[WasmCode::k##Name] =                                     \
-      AddAnonymousCode(isolate->builtins()->builtin_handle(Builtins::k##Name), \
-                       WasmCode::kRuntimeStub, #Name);
+  DCHECK_EQ(kNullAddress, runtime_stub_table_[0]);  // Only called once.
+  WasmCode* jump_table = CreateEmptyJumpTable(WasmCode::kRuntimeStubCount);
+  Address base = jump_table->instruction_start();
+#define COPY_BUILTIN(Name)                                                \
+  {                                                                       \
+    Handle<Code> builtin_code =                                           \
+        isolate->builtins()->builtin_handle(Builtins::k##Name);           \
+    CHECK(builtin_code->is_off_heap_trampoline());                        \
+    JumpTableAssembler::EmitRuntimeStubSlot(                              \
+        base, WasmCode::k##Name, builtin_code->OffHeapInstructionStart(), \
+        WasmCode::kNoFlushICache);                                        \
+    uint32_t slot_offset =                                                \
+        JumpTableAssembler::SlotIndexToOffset(WasmCode::k##Name);         \
+    runtime_stub_table_[WasmCode::k##Name] = base + slot_offset;          \
+  }
 #define COPY_BUILTIN_TRAP(Name) COPY_BUILTIN(ThrowWasm##Name)
   WASM_RUNTIME_STUB_LIST(COPY_BUILTIN, COPY_BUILTIN_TRAP)
 #undef COPY_BUILTIN_TRAP
 #undef COPY_BUILTIN
+  Assembler::FlushICache(jump_table->instructions().start(),
+                         jump_table->instructions().size());
 }
 
 WasmCode* NativeModule::AddAnonymousCode(Handle<Code> code, WasmCode::Kind kind,
@@ -580,10 +581,9 @@ WasmCode* NativeModule::AddAnonymousCode(Handle<Code> code, WasmCode::Kind kind,
     if (RelocInfo::IsWasmStubCall(mode)) {
       uint32_t stub_call_tag = orig_it.rinfo()->wasm_call_tag();
       DCHECK_LT(stub_call_tag, WasmCode::kRuntimeStubCount);
-      WasmCode* code =
-          runtime_stub(static_cast<WasmCode::RuntimeStubId>(stub_call_tag));
-      it.rinfo()->set_wasm_stub_call_address(code->instruction_start(),
-                                             SKIP_ICACHE_FLUSH);
+      Address entry = runtime_stub_entry(
+          static_cast<WasmCode::RuntimeStubId>(stub_call_tag));
+      it.rinfo()->set_wasm_stub_call_address(entry, SKIP_ICACHE_FLUSH);
     } else {
       it.rinfo()->apply(delta);
     }
@@ -641,10 +641,9 @@ WasmCode* NativeModule::AddCode(
     } else if (RelocInfo::IsWasmStubCall(mode)) {
       uint32_t stub_call_tag = it.rinfo()->wasm_call_tag();
       DCHECK_LT(stub_call_tag, WasmCode::kRuntimeStubCount);
-      WasmCode* code =
-          runtime_stub(static_cast<WasmCode::RuntimeStubId>(stub_call_tag));
-      it.rinfo()->set_wasm_stub_call_address(code->instruction_start(),
-                                             SKIP_ICACHE_FLUSH);
+      Address entry = runtime_stub_entry(
+          static_cast<WasmCode::RuntimeStubId>(stub_call_tag));
+      it.rinfo()->set_wasm_stub_call_address(entry, SKIP_ICACHE_FLUSH);
     } else {
       it.rinfo()->apply(delta);
     }
@@ -908,6 +907,18 @@ void NativeModule::DisableTrapHandler() {
 
   // TODO(clemensh): Actually free the owned code, such that the memory can be
   // recycled.
+}
+
+const char* NativeModule::GetRuntimeStubName(Address runtime_stub_entry) const {
+#define RETURN_NAME(Name)                                             \
+  if (runtime_stub_table_[WasmCode::k##Name] == runtime_stub_entry) { \
+    return #Name;                                                     \
+  }
+#define RETURN_NAME_TRAP(Name) RETURN_NAME(ThrowWasm##Name)
+  WASM_RUNTIME_STUB_LIST(RETURN_NAME, RETURN_NAME_TRAP)
+#undef RETURN_NAME_TRAP
+#undef RETURN_NAME
+  return "<unknown>";
 }
 
 NativeModule::~NativeModule() {

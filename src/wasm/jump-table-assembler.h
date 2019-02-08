@@ -68,6 +68,18 @@ class JumpTableAssembler : public TurboAssembler {
     }
   }
 
+  static void EmitRuntimeStubSlot(Address base, uint32_t slot_index,
+                                  Address builtin_target,
+                                  WasmCode::FlushICache flush_i_cache) {
+    Address slot = base + SlotIndexToOffset(slot_index);
+    JumpTableAssembler jtasm(slot);
+    jtasm.EmitRuntimeStubSlot(builtin_target);
+    jtasm.NopBytes(kJumpTableSlotSize - jtasm.pc_offset());
+    if (flush_i_cache) {
+      Assembler::FlushICache(slot, kJumpTableSlotSize);
+    }
+  }
+
   static void PatchJumpTableSlot(Address base, uint32_t slot_index,
                                  Address new_target,
                                  WasmCode::FlushICache flush_i_cache) {
@@ -101,8 +113,9 @@ class JumpTableAssembler : public TurboAssembler {
   static constexpr int kJumpTableLineSize = 5 * kInstrSize;
   static constexpr int kJumpTableSlotSize = 5 * kInstrSize;
 #elif V8_TARGET_ARCH_ARM64
-  static constexpr int kJumpTableLineSize = 3 * kInstrSize;
-  static constexpr int kJumpTableSlotSize = 3 * kInstrSize;
+  // TODO(mstarzinger): Find a way to not waste space before landing!
+  static constexpr int kJumpTableLineSize = 6 * kInstrSize;
+  static constexpr int kJumpTableSlotSize = 6 * kInstrSize;
 #elif V8_TARGET_ARCH_S390X
   static constexpr int kJumpTableLineSize = 20;
   static constexpr int kJumpTableSlotSize = 20;
@@ -141,6 +154,8 @@ class JumpTableAssembler : public TurboAssembler {
 
   void EmitLazyCompileJumpSlot(uint32_t func_index,
                                Address lazy_compile_target);
+
+  void EmitRuntimeStubSlot(Address builtin_target);
 
   void EmitJumpSlot(Address target);
 
