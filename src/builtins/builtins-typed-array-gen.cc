@@ -53,8 +53,43 @@ TNode<Map> TypedArrayBuiltinsAssembler::LoadMapForType(
 // need to convert the float heap number to an intptr.
 TNode<UintPtrT> TypedArrayBuiltinsAssembler::CalculateExternalPointer(
     TNode<UintPtrT> backing_store, TNode<Number> byte_offset) {
-  return Unsigned(
+  TNode<Number> backing_store_num = ChangeUintPtrToTagged(backing_store);
+  TNode<Number> external_pointer_num =
+      NumberAdd(backing_store_num, byte_offset);
+
+#ifdef DEBUG
+  TNode<UintPtrT> external_pointer =
+      ChangeNonnegativeNumberToUintPtr(external_pointer_num);
+  TNode<Number> external_pointer_num2 = ChangeUintPtrToTagged(external_pointer);
+  CSA_ASSERT(this,
+             IsNumberNotEqual(external_pointer_num2, external_pointer_num),
+             external_pointer_num2, external_pointer_num, backing_store_num,
+             byte_offset);
+#endif  // DEBUG
+
+  TNode<UintPtrT> external_pointer_orig = Unsigned(
       IntPtrAdd(backing_store, ChangeNonnegativeNumberToUintPtr(byte_offset)));
+
+  {
+    Label next(this);
+    GotoIf(IsNumberEqual(ChangeUintPtrToTagged(external_pointer_orig),
+                         external_pointer_num),
+           &next);
+    Print("\n\n\nexternal_pointer_num", external_pointer_num);
+    Print("ChangeUintPtrToTagged(external_pointer_orig)",
+          ChangeUintPtrToTagged(external_pointer_orig));
+    Goto(&next);
+    BIND(&next);
+  }
+
+#ifdef DEBUG
+  CSA_ASSERT(this, IsNumberEqual(ChangeUintPtrToTagged(external_pointer_orig),
+                                 external_pointer_num));
+
+  CSA_ASSERT(this, WordEqual(external_pointer_orig, external_pointer));
+#endif  // DEBUG
+
+  return external_pointer_orig;
 }
 
 // Setup the TypedArray which is under construction.

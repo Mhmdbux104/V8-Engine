@@ -2330,7 +2330,9 @@ void MaybeObject::Print(std::ostream& os) {
 
 #endif  // OBJECT_PRINT
 
-void HeapNumber::HeapNumberPrint(std::ostream& os) { os << value(); }
+void HeapNumber::HeapNumberPrint(std::ostream& os) {
+  os << std::setprecision(32) << value();
+}
 
 void MutableHeapNumber::MutableHeapNumberPrint(std::ostream& os) {
   os << value();
