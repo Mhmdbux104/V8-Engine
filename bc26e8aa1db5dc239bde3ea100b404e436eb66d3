@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "82444b36_d9da8253",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 2691,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-09T00:03:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7e53fd06_40551d01",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27941cd3_9cf02c90",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 36
@@ -33,6 +51,24 @@
       "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e07ef46_31ad49bd",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 2734,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-09T00:03:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "27941cd3_9cf02c90",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "0d92746b_37feae84",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 2737,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-09T00:03:51Z",
+      "side": 1,
+      "message": "I will look at this. But, one thing potentially against this is that the \u0027natural\u0027 call to BuildWasmCall has an extra argument to BuildWasmReturnCall (the return nodes). I don\u0027t much like passing nullptr to a common function to signal a different semantics.",
+      "parentUuid": "29188915_8b50952e",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5c2ec07_9a5c479a",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 36
@@ -64,6 +118,24 @@
       "writtenOn": "2019-02-08T11:58:29Z",
       "side": 1,
       "message": "This name is not right. This returns the node for the instance, not a call node.",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02c8957a_afae3adc",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 2764,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-09T00:03:51Z",
+      "side": 1,
+      "message": "Could use some explanation here. What is an \u0027instance\u0027 in this case?",
+      "parentUuid": "c5c2ec07_9a5c479a",
       "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "3123e841_e81ae5a7",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 1853,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-09T00:03:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "df0c8966_beb93fcc",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "307e5859_b3b3f845",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 36
@@ -101,6 +191,24 @@
       "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "181bf6eb_644e6662",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 1859,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-09T00:03:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "307e5859_b3b3f845",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -138,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "e69bd819_5bb66f55",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 1353,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-09T00:03:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9dbe1905_206595e8",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc7d9eb3_1538a54e",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 36
@@ -152,6 +278,24 @@
       "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30de30b6_535545bc",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 1489,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-09T00:03:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cc7d9eb3_1538a54e",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -172,6 +316,24 @@
     },
     {
       "key": {
+        "uuid": "0590f8ce_b1c8db25",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 1498,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-09T00:03:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6f952465_1e60f467",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff8b9b69_9f2dbcc6",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 36
@@ -186,6 +348,24 @@
       "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6ec28e2_64dcfb1a",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 1507,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-09T00:03:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ff8b9b69_9f2dbcc6",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -206,6 +386,24 @@
     },
     {
       "key": {
+        "uuid": "7819acb6_d643293d",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 2678,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-09T00:03:51Z",
+      "side": 1,
+      "message": "I will change. But, you should know that don\u0027t is perfectly polite English.",
+      "parentUuid": "d7a8ac36_4a86b2c4",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c119ef9c_467dfe5c",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 36
@@ -220,6 +418,24 @@
       "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4807ddd3_9b7c5f7b",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 2732,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-09T00:03:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c119ef9c_467dfe5c",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -246,6 +462,30 @@
     },
     {
       "key": {
+        "uuid": "0d9fdc78_c84e36ef",
+        "filename": "test/cctest/wasm/test-run-wasm-interpreter.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-09T00:03:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "547a1474_093173df",
+      "range": {
+        "startLine": 147,
+        "startChar": 14,
+        "endLine": 147,
+        "endChar": 18
+      },
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8fa625a3_b2c7a5bc",
         "filename": "test/cctest/wasm/test-run-wasm-interpreter.cc",
         "patchSetId": 36
@@ -257,6 +497,30 @@
       "writtenOn": "2019-02-08T21:17:32Z",
       "side": 1,
       "message": "What exactly is the purpose of this test? Should it test that return-calls do not cause a stack overflow, then test_values should contain a value which causes a stack overflow for normal calls. If it should just test if return-calls work in general, then I think it would be better to have a more targeted test, e.g. different return types, different parameters. You can add return-calls to the wasm-compile fuzzer in test/fuzzer/wasm-compile.cc if you want to test a wider variety of scenarios.",
+      "range": {
+        "startLine": 149,
+        "startChar": 6,
+        "endLine": 149,
+        "endChar": 17
+      },
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd7322b2_641850d1",
+        "filename": "test/cctest/wasm/test-run-wasm-interpreter.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-09T00:03:51Z",
+      "side": 1,
+      "message": "Actually, I do want to test stack overflow. This being the entire point of returnCall. But, I wasn\u0027t sure what I needed to set up to do that.",
+      "parentUuid": "8fa625a3_b2c7a5bc",
       "range": {
         "startLine": 149,
         "startChar": 6,
@@ -292,6 +556,30 @@
     },
     {
       "key": {
+        "uuid": "f750db00_ea189a46",
+        "filename": "test/cctest/wasm/test-run-wasm-interpreter.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-09T00:03:51Z",
+      "side": 1,
+      "message": "This was modeled on other tests. But, I have changed it now.",
+      "parentUuid": "c3b54d05_1263e4f8",
+      "range": {
+        "startLine": 156,
+        "startChar": 4,
+        "endLine": 156,
+        "endChar": 73
+      },
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "29ec069b_37c2bd3b",
         "filename": "test/cctest/wasm/test-run-wasm-interpreter.cc",
         "patchSetId": 36
@@ -306,6 +594,24 @@
       "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a737da1_debc6398",
+        "filename": "test/cctest/wasm/test-run-wasm-interpreter.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-09T00:03:51Z",
+      "side": 1,
+      "message": "Actually, I do not think that that is true. I would need convincing that (int32)fact64(n) \u003d\u003d fact32(n) for all n.\nHowever, I have refactored to use a templated factorial.",
+      "parentUuid": "29ec069b_37c2bd3b",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -326,6 +632,24 @@
     },
     {
       "key": {
+        "uuid": "b812e4f7_bce7f564",
+        "filename": "test/cctest/wasm/test-run-wasm-interpreter.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-09T00:03:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99b06e41_08573163",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68a2961f_a4de503c",
         "filename": "test/cctest/wasm/test-run-wasm-interpreter.cc",
         "patchSetId": 36
@@ -340,6 +664,24 @@
       "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4718f900_8dc251e9",
+        "filename": "test/cctest/wasm/test-run-wasm-interpreter.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-09T00:03:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68a2961f_a4de503c",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -360,6 +702,24 @@
     },
     {
       "key": {
+        "uuid": "e2c495a8_1da7bb7a",
+        "filename": "test/cctest/wasm/test-run-wasm-js.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-09T00:03:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00ae6660_fdcc45c4",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7238bcc_5eb81c42",
         "filename": "test/cctest/wasm/test-run-wasm-js.cc",
         "patchSetId": 36
@@ -374,6 +734,24 @@
       "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f613d791_6e1555e1",
+        "filename": "test/cctest/wasm/test-run-wasm-js.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-09T00:03:51Z",
+      "side": 1,
+      "message": "As far as I know, it is legal. The return call itself becomes a jump.",
+      "parentUuid": "f7238bcc_5eb81c42",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -394,6 +772,24 @@
     },
     {
       "key": {
+        "uuid": "1068474b_f80b6065",
+        "filename": "test/cctest/wasm/test-run-wasm-js.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-09T00:03:51Z",
+      "side": 1,
+      "message": "This is where I kind of part company with orthodoxy. \nI prefer the nested approach to this kind of early exit approach. For one thing, it works better with cut\u0027n paste.",
+      "parentUuid": "ef96dfaa_5241a586",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3fd62ad2_d4de926e",
         "filename": "test/cctest/wasm/test-run-wasm-js.cc",
         "patchSetId": 36
@@ -405,6 +801,30 @@
       "writtenOn": "2019-02-08T21:17:32Z",
       "side": 1,
       "message": "nit: I guess this `else` here is not necessary.",
+      "range": {
+        "startLine": 490,
+        "startChar": 60,
+        "endLine": 490,
+        "endChar": 64
+      },
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6aae4922_dc8a98e4",
+        "filename": "test/cctest/wasm/test-run-wasm-js.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-09T00:03:51Z",
+      "side": 1,
+      "message": "see above.",
+      "parentUuid": "3fd62ad2_d4de926e",
       "range": {
         "startLine": 490,
         "startChar": 60,
@@ -440,6 +860,30 @@
     },
     {
       "key": {
+        "uuid": "d0c7a4bd_7a40773c",
+        "filename": "test/cctest/wasm/test-run-wasm-js.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-09T00:03:51Z",
+      "side": 1,
+      "message": "I am not calling the compiler twice, as far as I know.\nThese are two alternative -- but similar -- test functions.",
+      "parentUuid": "5477abe6_bb5b0637",
+      "range": {
+        "startLine": 515,
+        "startChar": 56,
+        "endLine": 515,
+        "endChar": 72
+      },
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1afbc54d_63808bf2",
         "filename": "test/cctest/wasm/test-run-wasm-js.cc",
         "patchSetId": 36
@@ -451,6 +895,30 @@
       "writtenOn": "2019-02-08T21:17:32Z",
       "side": 1,
       "message": "I think it would be good to give the test a name which describes it. Maybe \"Run_ReturnCallImportedFunction\" and \"Run_ReturnCallIndirectImportedFunction\"?",
+      "range": {
+        "startLine": 530,
+        "startChar": 15,
+        "endLine": 530,
+        "endChar": 30
+      },
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb2e56c0_d6dd3a63",
+        "filename": "test/cctest/wasm/test-run-wasm-js.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-09T00:03:51Z",
+      "side": 1,
+      "message": "Will do. However, my own nit: all these tests are prefixed by Run_ in their title. That seems redundant to me.",
+      "parentUuid": "1afbc54d_63808bf2",
       "range": {
         "startLine": 530,
         "startChar": 15,
@@ -480,6 +948,24 @@
     },
     {
       "key": {
+        "uuid": "0f5b2854_54882c12",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 2338,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-09T00:03:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d90e33cc_3acc8034",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f927f912_d3ac0583",
         "filename": "test/cctest/wasm/test-run-wasm.cc",
         "patchSetId": 36
@@ -494,6 +980,24 @@
       "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e68487c_1224ba20",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 2371,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-09T00:03:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f927f912_d3ac0583",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -514,6 +1018,24 @@
     },
     {
       "key": {
+        "uuid": "29a5cb02_b15dfdad",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 2404,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-09T00:03:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "191ee55f_68d0b964",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b9cc53b_bea2a520",
         "filename": "test/cctest/wasm/test-run-wasm.cc",
         "patchSetId": 36
@@ -528,6 +1050,24 @@
       "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a246a52f_9e9a10e8",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 2446,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-09T00:03:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7b9cc53b_bea2a520",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -548,6 +1088,24 @@
     },
     {
       "key": {
+        "uuid": "c7dcd5fd_2e15ad2d",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 2494,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-09T00:03:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a14d5ea3_b26fafaf",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69fe895d_c5c12c96",
         "filename": "test/cctest/wasm/test-run-wasm.cc",
         "patchSetId": 36
@@ -565,6 +1123,24 @@
     },
     {
       "key": {
+        "uuid": "e989d905_9b560a7c",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 2525,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-09T00:03:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "69fe895d_c5c12c96",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "425792c9_632a060f",
         "filename": "test/cctest/wasm/test-run-wasm.cc",
         "patchSetId": 36
@@ -579,6 +1155,24 @@
       "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34fffce7_99d40553",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 2584,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-09T00:03:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "425792c9_632a060f",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -614,6 +1208,24 @@
       "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c39ccaf5_26e409af",
+        "filename": "test/cctest/wasm/wasm-run-utils.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-09T00:03:51Z",
+      "side": 1,
+      "message": "It is NOT always zero. This is why I had to fix this code.\nIn particular, if there is an imported function, the way the test is test up, imported functions precede locally defined functions.",
+      "parentUuid": "69c90b68_b3169968",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
