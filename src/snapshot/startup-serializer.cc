@@ -9,6 +9,7 @@
 #include "src/contexts.h"
 #include "src/deoptimizer.h"
 #include "src/global-handles.h"
+#include "src/heap/heap-inl.h"
 #include "src/objects-inl.h"
 #include "src/objects/foreign-inl.h"
 #include "src/objects/slots.h"
@@ -116,7 +117,7 @@ void StartupSerializer::SerializeObject(HeapObject obj, HowToCode how_to_code,
   CheckRehashability(obj);
 
   // Object has not yet been serialized.  Serialize it here.
-  DCHECK(!isolate()->heap()->read_only_space()->Contains(obj));
+  DCHECK(!isolate()->heap()->InReadOnlySpace(obj));
   ObjectSerializer object_serializer(this, obj, &sink_, how_to_code,
                                      where_to_point);
   object_serializer.Serialize();
