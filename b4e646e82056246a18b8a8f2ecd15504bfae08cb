@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c491c3f_68303bd7",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-02-10T19:36:50Z",
+      "side": 1,
+      "message": "I don\u0027t think we need the prefix? Just \":default_optimization\" should refer to the local one.",
+      "range": {
+        "startLine": 994,
+        "startChar": 21,
+        "endLine": 994,
+        "endChar": 35
+      },
+      "revId": "b4e646e82056246a18b8a8f2ecd15504bfae08cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bb9213d_6e4fcfa9",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-02-10T19:36:50Z",
+      "side": 1,
+      "message": "Could we unify all of this into a new config with a suitable name?",
+      "range": {
+        "startLine": 995,
+        "startChar": 2,
+        "endLine": 998,
+        "endChar": 3
+      },
+      "revId": "b4e646e82056246a18b8a8f2ecd15504bfae08cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "934269ad_b0968242",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 1471,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-02-10T19:36:50Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 1471,
+        "startChar": 21,
+        "endLine": 1471,
+        "endChar": 35
+      },
+      "revId": "b4e646e82056246a18b8a8f2ecd15504bfae08cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
