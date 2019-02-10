@@ -31,6 +31,7 @@ class LocationReference {
     DCHECK(variable.IsOnStack());
     LocationReference result;
     result.variable_ = std::move(variable);
+    result.index_field_ = base::nullopt;
     return result;
   }
   // An unassignable value. {description} is only used for error messages.
@@ -39,6 +40,7 @@ class LocationReference {
     LocationReference result;
     result.temporary_ = std::move(temporary);
     result.temporary_description_ = std::move(description);
+    result.index_field_ = base::nullopt;
     return result;
   }
   static LocationReference ArrayAccess(VisitResult base, VisitResult offset) {
@@ -46,6 +48,7 @@ class LocationReference {
     result.eval_function_ = std::string{"[]"};
     result.assign_function_ = std::string{"[]="};
     result.call_arguments_ = {base, offset};
+    result.index_field_ = base::nullopt;
     return result;
   }
   static LocationReference FieldAccess(VisitResult object,
@@ -54,6 +57,26 @@ class LocationReference {
     result.eval_function_ = "." + fieldname;
     result.assign_function_ = "." + fieldname + "=";
     result.call_arguments_ = {object};
+    result.index_field_ = base::nullopt;
+    return result;
+  }
+  static LocationReference IndexedFieldIndexedAccess(
+      const LocationReference& indexed_field, VisitResult index) {
+    LocationReference result;
+    DCHECK(array_file.IsIndexedFieldAccess());
+    std::string fieldname = *indexed_field.index_field_;
+    result.eval_function_ = "." + fieldname + "[]";
+    result.assign_function_ = "." + fieldname + "[]=";
+    result.call_arguments_ = indexed_field.call_arguments_;
+    result.call_arguments_.push_back(index);
+    result.index_field_ = fieldname;
+    return result;
+  }
+  static LocationReference IndexedFieldAccess(VisitResult object,
+                                              std::string fieldname) {
+    LocationReference result;
+    result.call_arguments_ = {object};
+    result.index_field_ = fieldname;
     return result;
   }
 
@@ -70,6 +93,11 @@ class LocationReference {
     return *temporary_;
   }
 
+  void AddIndex(VisitResult index) {
+    DCHECK(index_field_);
+    call_arguments_.push_back(index);
+  }
+
   const VisitResult& GetVisitResult() const {
     if (IsVariableAccess()) return variable();
     DCHECK(IsTemporary());
@@ -82,6 +110,13 @@ class LocationReference {
     return *temporary_description_;
   }
 
+  bool IsArrayField() const { return index_field_.has_value(); }
+  bool IsIndexedFieldAccess() const {
+    return IsArrayField() && !IsCallAccess();
+  }
+  bool IsIndexedFieldIndexedAccess() const {
+    return IsArrayField() && !IsCallAccess();
+  }
   bool IsCallAccess() const {
     bool is_call_access = eval_function_.has_value();
     DCHECK_EQ(is_call_access, assign_function_.has_value());
@@ -107,6 +142,7 @@ class LocationReference {
   base::Optional<std::string> eval_function_;
   base::Optional<std::string> assign_function_;
   VisitResultVector call_arguments_;
+  base::Optional<std::string> index_field_;
 
   LocationReference() = default;
 };
@@ -251,8 +287,10 @@ class ImplementationVisitor : public FileVisitor {
   VisitResult Visit(CallExpression* expr, bool is_tail = false);
   VisitResult Visit(CallMethodExpression* expr);
   VisitResult Visit(IntrinsicCallExpression* intrinsic);
-  VisitResult Visit(LoadObjectFieldExpression* intrinsic);
-  VisitResult Visit(StoreObjectFieldExpression* intrinsic);
+  VisitResult Visit(LoadObjectFieldExpression* expr);
+  VisitResult Visit(StoreObjectFieldExpression* expr);
+  VisitResult Visit(LoadObjectIndexedFieldExpression* expr);
+  VisitResult Visit(StoreObjectIndexedFieldExpression* expr);
   const Type* Visit(TailCallStatement* stmt);
 
   VisitResult Visit(ConditionalExpression* expr);

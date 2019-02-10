@@ -140,7 +140,7 @@ namespace array_map {
             SmiUntag(length), kAllowLargeObjectAllocation);
         a = new JSArray{map, this.fixedArray};
         for (let i: Smi = 0; i < validLength; i++) {
-          typeswitch (this.fixedArray[i]) {
+          typeswitch (this.fixedArray.elements[i]) {
             case (n: Number): {
               elements[i] = Convert<float64>(n);
             }

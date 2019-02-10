@@ -32,6 +32,8 @@ class RuntimeFunction;
   V(PushBuiltinPointerInstruction)    \
   V(LoadObjectFieldInstruction)       \
   V(StoreObjectFieldInstruction)      \
+  V(LoadArrayElementInstruction)      \
+  V(StoreArrayElementInstruction)     \
   V(CallCsaMacroInstruction)          \
   V(CallIntrinsicInstruction)         \
   V(NamespaceConstantInstruction)     \
@@ -221,6 +223,21 @@ struct StoreObjectFieldInstruction : InstructionBase {
   std::string field_name;
 };
 
+struct LoadArrayElementInstruction : InstructionBase {
+  TORQUE_INSTRUCTION_BOILERPLATE()
+  explicit LoadArrayElementInstruction(const Field* array_field)
+      : array_field(array_field) {}
+  const Field* array_field;
+};
+
+struct StoreArrayElementInstruction : InstructionBase {
+  TORQUE_INSTRUCTION_BOILERPLATE()
+  explicit StoreArrayElementInstruction(const Field* array_field,
+                                        bool skip_write_barrier)
+      : array_field(array_field), skip_write_barrier(skip_write_barrier) {}
+  const Field* array_field;
+  bool skip_write_barrier;
+};
 struct CallIntrinsicInstruction : InstructionBase {
   TORQUE_INSTRUCTION_BOILERPLATE()
   CallIntrinsicInstruction(Intrinsic* intrinsic,

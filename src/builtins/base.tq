@@ -67,10 +67,13 @@ type RootIndex generates 'TNode<Int32T>' constexpr 'RootIndex';
 
 type Map extends HeapObject generates 'TNode<Map>';
 
-type FixedArrayBase extends HeapObject generates 'TNode<FixedArrayBase>';
-type FixedArray extends FixedArrayBase generates 'TNode<FixedArray>';
-type FixedDoubleArray extends FixedArrayBase
-    generates 'TNode<FixedDoubleArray>';
+extern class FixedArrayBase extends HeapObject { length: Smi; }
+
+extern class FixedArray extends FixedArrayBase { elements[length]: Object; }
+
+extern class FixedDoubleArray extends FixedArrayBase {
+  elements[length]: float64;
+}
 
 // These intrinsics should never be called from Torque code. They're used
 // internally by the 'new' operator and only declared here because it's simpler
@@ -176,8 +179,8 @@ type FixedTypedArrayBase extends FixedArrayBase
     generates 'TNode<FixedTypedArrayBase>';
 type FixedTypedArray extends FixedTypedArrayBase
     generates 'TNode<FixedTypedArray>';
-type SloppyArgumentsElements extends FixedArray
-    generates 'TNode<FixedArray>';
+extern class SloppyArgumentsElements extends FixedArray
+    generates 'TNode<FixedArray>' {}
 type NumberDictionary extends HeapObject
     generates 'TNode<NumberDictionary>';
 
@@ -1238,24 +1241,18 @@ extern operator '.elements_kind' macro LoadElementsKind(JSTypedArray):
 extern operator '.length' macro LoadJSTypedArrayLength(JSTypedArray): Smi;
 extern operator '.length' macro LoadFastJSArrayLength(FastJSArray): Smi;
 
-extern operator '.length' macro LoadFixedArrayBaseLength(FixedArrayBase): Smi;
 extern operator '.length_intptr' macro LoadAndUntagFixedArrayBaseLength(
     FixedArrayBase): intptr;
-extern operator '[]' macro LoadFixedArrayElement(FixedArray, intptr): Object;
-extern operator '[]' macro LoadFixedArrayElement(FixedArray, Smi): Object;
-extern operator '[]' macro LoadFixedArrayElement(
-    FixedArray, constexpr int31): Object;
 extern operator '[]=' macro StoreFixedArrayElement(
     FixedArray, intptr, Smi): void;
-extern operator '[]=' macro StoreFixedArrayElement(FixedArray, Smi, Smi): void;
-extern operator '[]=' macro StoreFixedArrayElement(
-    FixedArray, intptr, HeapObject): void;
-extern operator '[]=' macro StoreFixedArrayElement(
-    FixedArray, constexpr int31, Smi): void;
-extern operator '[]=' macro StoreFixedArrayElement(
-    FixedArray, constexpr int31, HeapObject): void;
-extern operator '[]=' macro StoreFixedArrayElementSmi(
-    FixedArray, Smi, Object): void;
+operator '[]=' macro StoreFixedArrayElement1(
+    a: FixedArray, i: Smi, v: Smi): void {
+  a.elements[i] = v;
+}
+operator '[]=' macro StoreFixedArrayElement2(
+    a: FixedArray, i: Smi, v: Object): void {
+  a.elements[i] = v;
+}
 operator '[]=' macro StoreFixedDoubleArrayNumber(
     a: FixedDoubleArray, index: Smi, value: Number): void {
   a[index] = Convert<float64>(value);
@@ -1432,9 +1429,9 @@ LoadElementNoHole<FixedArray>(implicit context: Context)(
     a: JSArray, index: Smi): Object
     labels IfHole {
   try {
-    let elements: FixedArray =
+    let fixedArray: FixedArray =
         Cast<FixedArray>(a.elements) otherwise Unexpected;
-    let e: Object = elements[index];
+    let e: Object = fixedArray.elements[index];
     if (e == Hole) {
       goto IfHole;
     }
