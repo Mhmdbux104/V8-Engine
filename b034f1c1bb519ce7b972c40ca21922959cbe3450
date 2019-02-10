@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "209c7871_55659a40",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-02-10T01:55:52Z",
+      "side": 1,
+      "message": "Peter,\n\nI attempted to add this assert thinking (as a drive-by) this would help guard against a possible overflow.  I assumed we weren\u0027t overflowing to begin with, but after adding this assert, I realized it has been overflowing in this test typedarray-construct-offset-not-smi.js (before this CL and before all my Torque ports)...\n\n  Failure: https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket.appspot.com/8922127422269083376/+/steps/Check_-_isolates/0/logs/typedarray-construct-../0\n  Added assert without this CL: https://chromium-review.googlesource.com/c/v8/v8/+/1459753\n  Added assert and reverting all my ports (just to be sure I didn\u0027t introduce this overflow): https://chromium-review.googlesource.com/c/v8/v8/+/1462022\n\nGiven your method comment, it seems unlikely (or impossible?) to overflow (buffer allocation failure would occur before it hits this code).  The reason it gets hit in the test, is with the MockArrayBufferAllocator fakes a successful allocation.\n\nI was thinking, we could do this assert/check only if the --mock-arraybuffer-allocator is false. \nDo you see any value with this? Or should I just remove the assert?\n\nThanks!",
+      "revId": "b034f1c1bb519ce7b972c40ca21922959cbe3450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
