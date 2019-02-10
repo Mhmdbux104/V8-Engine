@@ -51,8 +51,9 @@ namespace array_splice {
         Convert<intptr>(srcIndex), Convert<intptr>(count));
   }
 
-  macro FastSplice<FixedArrayType: type, ElementType: type>(implicit context:
-                                                                  Context)(
+  macro FastSplice<
+      FixedArrayType: type, FixedArrayElementType: type, ElementType: type>(
+      implicit context: Context)(
       args: constexpr Arguments, a: JSArray, length: Smi, newLength: Smi,
       lengthDelta: Smi, actualStart: Smi, insertCount: Smi,
       actualDeleteCount: Smi): void labels Bailout {
@@ -98,7 +99,8 @@ namespace array_splice {
       for (let e: Object of args [2: ]) {
         // The argument elements were already validated to be an appropriate
         // {ElementType} to store in {FixedArrayType}.
-        typedNewElements[k++] = UnsafeCast<ElementType>(e);
+        typedNewElements.elements[k++] =
+            Convert<FixedArrayElementType>(UnsafeCast<ElementType>(e));
       }
     }
 
@@ -165,11 +167,11 @@ namespace array_splice {
     }
 
     if (IsFastSmiOrTaggedElementsKind(elementsKind)) {
-      FastSplice<FixedArray, Object>(
+      FastSplice<FixedArray, Object, Object>(
           args, a, length, newLength, lengthDelta, actualStart, insertCount,
           actualDeleteCount) otherwise Bailout;
     } else {
-      FastSplice<FixedDoubleArray, Number>(
+      FastSplice<FixedDoubleArray, float64, Number>(
           args, a, length, newLength, lengthDelta, actualStart, insertCount,
           actualDeleteCount) otherwise Bailout;
     }
