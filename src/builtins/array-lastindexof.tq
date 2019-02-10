@@ -10,8 +10,8 @@ namespace array_lastindexof {
   LoadWithHoleCheck<FixedArray>(implicit context: Context)(
       elements: FixedArrayBase, index: Smi): Object
       labels IfHole {
-    const elements: FixedArray = UnsafeCast<FixedArray>(elements);
-    const element: Object = elements[index];
+    const fixedArray: FixedArray = UnsafeCast<FixedArray>(elements);
+    const element: Object = fixedArray.elements[index];
     if (element == Hole) goto IfHole;
     return element;
   }
