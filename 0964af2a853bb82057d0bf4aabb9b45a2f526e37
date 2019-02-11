@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "7e87feef_2cbb0b78",
+        "filename": "src/hash-seed-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-02-11T16:41:31Z",
+      "side": 1,
+      "message": "Absolutely, thanks for catching this. Done.",
+      "parentUuid": "736c5cf6_5c7f2bb8",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 27
+      },
+      "revId": "0964af2a853bb82057d0bf4aabb9b45a2f526e37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b392d03b_e8e212ab",
         "filename": "src/heap/heap-write-barrier-inl.h",
         "patchSetId": 3

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9cb6900e_109bfe6e",
+        "filename": "src/globals.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-02-11T16:41:31Z",
+      "side": 1,
+      "message": "I had to drop this because Windows doesn\u0027t agree with the offset, and having platform-specific constants is uglier than I\u0027m willing to accept.\n\nA static assert is not an option because it would require using {offsetof} instead of OFFSET_OF, and that requires Isolate to have \"standard layout\" which it doesn\u0027t currently have. (I\u0027m unsure about the details; just summarizing compiler error messages here.)",
+      "parentUuid": "f5d47dac_be2ec0e6",
+      "revId": "d56792c80be06d950c9bf1784b09020db724623a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "caede209_2e09faaf",
         "filename": "src/hash-seed-inl.h",
         "patchSetId": 2
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "8325578b_2ca7ecf0",
+        "filename": "src/hash-seed-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-02-11T16:41:31Z",
+      "side": 1,
+      "message": "Done. (The TODO above already summarized this; I\u0027ve made it more explicit.)",
+      "parentUuid": "caede209_2e09faaf",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 26
+      },
+      "revId": "d56792c80be06d950c9bf1784b09020db724623a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf7e1b1e_f3ab9d87",
         "filename": "src/heap/heap.cc",
         "patchSetId": 2
@@ -56,6 +98,24 @@
       "revId": "d56792c80be06d950c9bf1784b09020db724623a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7cfc5f7_d724248a",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-02-11T16:41:31Z",
+      "side": 1,
+      "message": "Ack.\n\nThere are alternatives we can consider. For future header trimming efforts, I\u0027m considering a new small \"heap-internals.h\" header (or somesuch), where these could go. The full heap.h is pretty massive (~50 KLoC including transitive includes).",
+      "parentUuid": "bf7e1b1e_f3ab9d87",
+      "revId": "d56792c80be06d950c9bf1784b09020db724623a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -79,6 +139,30 @@
       "revId": "d56792c80be06d950c9bf1784b09020db724623a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4486a15b_40b534cd",
+        "filename": "src/roots-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-02-11T16:41:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6872cd69_c50a403d",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 30
+      },
+      "revId": "d56792c80be06d950c9bf1784b09020db724623a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
