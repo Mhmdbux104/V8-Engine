@@ -5307,10 +5307,18 @@ class V8_EXPORT Date : public Object {
    * time configuration changes would be reflected in the Date
    * object.
    *
+   * When redetect_time_zone is true, the host time zone is
+   * detected and used to set the default time zone. The host
+   * timezone detection may require file system access or
+   * similar operations unlikely to be available inside a sandbox.
+   * If v8 is run inside a sandbox, the host time zone has to be
+   * detected outside the sandbox before calling this function.
+   *
    * This API should not be called more than needed as it will
    * negatively impact the performance of date operations.
    */
-  static void DateTimeConfigurationChangeNotification(Isolate* isolate);
+  static void DateTimeConfigurationChangeNotification(
+      Isolate* isolate, bool redetect_time_zone = false);
 
  private:
   static void CheckCast(Value* obj);
