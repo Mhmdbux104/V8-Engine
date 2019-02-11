@@ -61,6 +61,9 @@
 #include "src/wasm/wasm-js.h"
 #include "test/cctest/heap/heap-tester.h"
 #include "test/cctest/heap/heap-utils.h"
+#include "test/cctest/wasm/wasm-run-utils.h"
+#include "test/common/wasm/test-signatures.h"
+#include "test/common/wasm/wasm-macro-gen.h"
 
 static const bool kLogThreading = false;
 
@@ -28299,15 +28302,8 @@ void AtomicsWaitCallbackForTesting(
   }
 }
 
-TEST(AtomicsWaitCallback) {
-  LocalContext env;
-  v8::Isolate* isolate = env->GetIsolate();
-  v8::HandleScope scope(isolate);
-
-  Local<Value> sab = CompileRun(
-      "sab = new SharedArrayBuffer(12);"
-      "int32arr = new Int32Array(sab, 4);"
-      "sab");
+// Must be called from within HandleScope
+void AtomicsWaitCallbackCommon(v8::Isolate* isolate, Local<Value> sab) {
   CHECK(sab->IsSharedArrayBuffer());
 
   AtomicsWaitCallbackInfo info;
@@ -28323,7 +28319,7 @@ TEST(AtomicsWaitCallback) {
     info.expected_event = v8::Isolate::AtomicsWaitEvent::kTerminatedExecution;
     info.action = AtomicsWaitCallbackAction::Interrupt;
     info.ncalls = 0;
-    CompileRun("Atomics.wait(int32arr, 0, 0);");
+    CompileRun("wait(0, 0);");
     CHECK_EQ(info.ncalls, 2);
     CHECK(try_catch.HasTerminated());
   }
@@ -28336,7 +28332,7 @@ TEST(AtomicsWaitCallback) {
     info.expected_event = v8::Isolate::AtomicsWaitEvent::kNotEqual;
     info.action = AtomicsWaitCallbackAction::KeepWaiting;
     info.ncalls = 0;
-    CompileRun("Atomics.wait(int32arr, 1, 1);");  // real value is 0 != 1
+    CompileRun("wait(1, 1);");  // real value is 0 != 1
     CHECK_EQ(info.ncalls, 2);
     CHECK(!try_catch.HasCaught());
   }
@@ -28349,7 +28345,7 @@ TEST(AtomicsWaitCallback) {
     info.expected_event = v8::Isolate::AtomicsWaitEvent::kTimedOut;
     info.action = AtomicsWaitCallbackAction::KeepWaiting;
     info.ncalls = 0;
-    CompileRun("Atomics.wait(int32arr, 1, 0, 0.125);");  // timeout
+    CompileRun("wait(1, 0, 0.125);");  // timeout
     CHECK_EQ(info.ncalls, 2);
     CHECK(!try_catch.HasCaught());
   }
@@ -28362,7 +28358,7 @@ TEST(AtomicsWaitCallback) {
     info.expected_event = v8::Isolate::AtomicsWaitEvent::kAPIStopped;
     info.action = AtomicsWaitCallbackAction::StopAndThrowInFirstCall;
     info.ncalls = 0;
-    CompileRun("Atomics.wait(int32arr, 1, 0);");
+    CompileRun("wait(1, 0);");
     CHECK_EQ(info.ncalls, 1);  // Only one extra call
     CHECK(try_catch.HasCaught());
     CHECK(try_catch.Exception()->IsInt32());
@@ -28377,7 +28373,7 @@ TEST(AtomicsWaitCallback) {
     info.expected_event = v8::Isolate::AtomicsWaitEvent::kAPIStopped;
     info.action = AtomicsWaitCallbackAction::StopAndThrowInSecondCall;
     info.ncalls = 0;
-    CompileRun("Atomics.wait(int32arr, 1, 0);");
+    CompileRun("wait(1, 0);");
     CHECK_EQ(info.ncalls, 2);
     CHECK(try_catch.HasCaught());
     CHECK(try_catch.Exception()->IsInt32());
@@ -28395,7 +28391,7 @@ TEST(AtomicsWaitCallback) {
     info.ncalls = 0;
     CompileRun(
         "int32arr[1] = 200;"
-        "Atomics.wait(int32arr, 1, 200);");
+        "wait(1, 200);");
     CHECK_EQ(info.ncalls, 2);
     CHECK(try_catch.HasCaught());
     CHECK(try_catch.Exception()->IsInt32());
@@ -28411,12 +28407,101 @@ TEST(AtomicsWaitCallback) {
     info.expected_event = v8::Isolate::AtomicsWaitEvent::kAPIStopped;
     info.action = AtomicsWaitCallbackAction::StopFromThreadAndThrow;
     info.ncalls = 0;
-    CompileRun("Atomics.wait(int32arr, 0, 0);");
+    CompileRun(
+        "int32arr[1] = 0;"
+        "wait(0, 0);");
     CHECK_EQ(info.ncalls, 2);
     CHECK(try_catch.HasCaught());
     CHECK(try_catch.Exception()->IsInt32());
     CHECK_EQ(try_catch.Exception().As<v8::Int32>()->Value(), 42);
   }
+}
+
+TEST(AtomicsWaitCallback) {
+  LocalContext env;
+  v8::Isolate* isolate = env->GetIsolate();
+  v8::HandleScope scope(isolate);
+  const char* init =
+      "let sab = new SharedArrayBuffer(16);"
+      "let int32arr = new Int32Array(sab, 4);"
+      "let wait = function(id, val, timeout) {"
+      "  if(arguments.length == 2) return Atomics.wait(int32arr, id, val);"
+      "  return Atomics.wait(int32arr, id, val, timeout);"
+      "};"
+      "sab;";
+  AtomicsWaitCallbackCommon(isolate, CompileRun(init));
+}
+
+TEST(WasmI32AtomicWaitCallback) {
+  v8::internal::FlagScope<bool> wasm_threads_flag(
+      &i::FLAG_experimental_wasm_threads, true);
+  LocalContext env;
+  v8::Isolate* isolate = env->GetIsolate();
+  v8::HandleScope scope(isolate);
+  // bytes for a wasm module that imports a shared memory and exports a main
+  // function that calls I32AtomicWait.
+  WasmRunner<int32_t, int32_t, double, int32_t> r(execution_tier);
+  BUILD(r, WASM_ATOMICS_WAIT(kExprI32AtomicWait, WASM_GET_LOCAL(0),
+                             WASM_GET_LOCAL(1),
+                             WASM_I64_SCONVERT_F64(WASM_GET_LOCAL(2))));
+  CHECK(env->Global()
+            ->Set(env.local(), v8_str("wasm_instance"),
+                  r.builder().instance_object())
+            .FromJust());
+  byte* memory = r.builder().AddMemory(kWasmPageSize);
+  r.builder().SetHasSharedMemory();
+  const char* init =
+      "let wasmBytes = new Uint8Array([0x0, 0x61, 0x73, 0x6d, 0x1, 0x0, 0x0,"
+      "  0x0, 0x1, 0x8, 0x1, 0x60, 0x3, 0x7f, 0x7f, 0x7c, 0x1, 0x7f, 0x2, 0xe,"
+      "  0x1, 0x1, 0x6d, 0x6, 0x6d, 0x65, 0x6d, 0x6f, 0x72, 0x79, 0x2, 0x3,"
+      "  0x0, 0x14, 0x3, 0x2, 0x1, 0x0, 0x7, 0x8, 0x1, 0x4, 0x6d, 0x61, 0x69,"
+      "  0x6e, 0x0, 0x0, 0xa, 0xf, 0x1, 0xd, 0x0, 0x20, 0x0, 0x20, 0x1, 0x20,"
+      "  0x2, 0xb0, 0xfe, 0x1, 0x0, 0x4, 0xb, 0x0, 0xe, 0x4, 0x6e, 0x61, 0x6d,"
+      "  0x65, 0x1, 0x7, 0x1, 0x0, 0x4, 0x6d, 0x61, 0x69, 0x6e]);"
+      "let memory ="
+      "    new WebAssembly.Memory({initial: 1, maximum: 1, shared: true});"
+      "let sab = memory.buffer;"
+      "let int32arr = new Int32Array(sab, 4);"
+      "let module = new WebAssembly.Module(wasmBytes.buffer);"
+      "let instance = new WebAssembly.Instance(module, {m: {memory}});"
+      "let wait = function(id, val, timeout) {"
+      "  if(arguments.length === 2)"
+      "    return instance.exports.main(id << 2, val, -1);"
+      "  return instance.exports.main(id << 2, val, timeout*1000000);"
+      "};"
+      "sab;";
+  // AtomicsWaitCallbackCommon(isolate, CompileRun(init));
+}
+
+TEST(WasmI64AtomicWaitCallback) {
+  v8::internal::FlagScope<bool> wasm_threads_flag(
+      &i::FLAG_experimental_wasm_threads, true);
+  LocalContext env;
+  v8::Isolate* isolate = env->GetIsolate();
+  v8::HandleScope scope(isolate);
+  // bytes for a wasm module that imports a shared memory and exports a main
+  // function that calls I64AtomicWait.
+  const char* init =
+      "let wasmBytes = new Uint8Array([0x0, 0x61, 0x73, 0x6d, 0x1, 0x0, 0x0,"
+      "  0x0, 0x1, 0x8, 0x1, 0x60, 0x3, 0x7f, 0x7c, 0x7c, 0x1, 0x7f, 0x2, 0xe,"
+      "  0x1, 0x1, 0x6d, 0x6, 0x6d, 0x65, 0x6d, 0x6f, 0x72, 0x79, 0x2, 0x3,"
+      "  0x0, 0x14, 0x3, 0x2, 0x1, 0x0, 0x7, 0x8, 0x1, 0x4, 0x6d, 0x61, 0x69,"
+      "  0x6e, 0x0, 0x0, 0xa, 0x10, 0x1, 0xe, 0x0, 0x20, 0x0, 0x20, 0x1, 0xb0,"
+      "  0x20, 0x2, 0xb0, 0xfe, 0x2, 0x0, 0x4, 0xb, 0x0, 0xe, 0x4, 0x6e, 0x61,"
+      "  0x6d, 0x65, 0x1, 0x7, 0x1, 0x0, 0x4, 0x6d, 0x61, 0x69, 0x6e]);"
+      "let memory ="
+      "    new WebAssembly.Memory({initial: 1, maximum: 1, shared: true});"
+      "let sab = memory.buffer;"
+      "let int32arr = new Int32Array(sab, 4);"
+      "let module = new WebAssembly.Module(wasmBytes.buffer);"
+      "let instance = new WebAssembly.Instance(module, {m: {memory}});"
+      "let wait = function(id, val, timeout) {"
+      "  if(arguments.length === 2)"
+      "    return instance.exports.main(id << 2, val, -1);"
+      "  return instance.exports.main(id << 2, val, timeout*1000000);"
+      "};"
+      "sab;";
+  AtomicsWaitCallbackCommon(isolate, CompileRun(init));
 }
 
 TEST(BigIntAPI) {
