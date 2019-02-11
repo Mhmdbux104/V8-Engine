@@ -1565,8 +1565,9 @@ class V8_EXPORT ScriptCompiler {
 
   enum CompileOptions {
     kNoCompileOptions = 0,
-    kConsumeCodeCache,
-    kEagerCompile
+    kConsumeCodeCache = 1,
+    kEagerCompile = 2,
+    kAllowCompatibleCpuFeatures = 4
   };
 
   /**
@@ -8553,6 +8554,22 @@ class V8_EXPORT V8 {
   static void SetFlagsFromCommandLine(int* argc,
                                       char** argv,
                                       bool remove_flags);
+
+  /**
+   * Set a script with `undefined` as its source code
+   */
+  static void SetSourcelessScript(Isolate* v8_isolate,
+                                  Local<UnboundScript> script);
+
+  /**
+   * Set cpu features flags to be compatible with sourceless mode
+   */
+  static void EnableCompilationForSourcelessUse();
+
+  /**
+   * Reverse the effects of EnableCompilationForSourcelessUse()
+   */
+  static void DisableCompilationForSourcelessUse();
 
   /** Get the version string. */
   static const char* GetVersion();

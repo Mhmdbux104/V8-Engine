@@ -1722,7 +1722,7 @@ MaybeHandle<SharedFunctionInfo> Compiler::GetSharedFunctionInfoForScript(
       compile_options == ScriptCompiler::kEagerCompile) {
     DCHECK_NULL(cached_data);
   } else {
-    DCHECK(compile_options == ScriptCompiler::kConsumeCodeCache);
+    DCHECK(compile_options & ScriptCompiler::kConsumeCodeCache);
     DCHECK(cached_data);
     DCHECK_NULL(extension);
   }
@@ -1738,7 +1738,7 @@ MaybeHandle<SharedFunctionInfo> Compiler::GetSharedFunctionInfoForScript(
   IsCompiledScope is_compiled_scope;
   if (extension == nullptr) {
     bool can_consume_code_cache =
-        compile_options == ScriptCompiler::kConsumeCodeCache;
+        (compile_options & ScriptCompiler::kConsumeCodeCache) != 0;
     if (can_consume_code_cache) {
       compile_timer.set_consuming_code_cache();
     }
@@ -1760,7 +1760,9 @@ MaybeHandle<SharedFunctionInfo> Compiler::GetSharedFunctionInfoForScript(
                    "V8.CompileDeserialize");
       Handle<SharedFunctionInfo> inner_result;
       if (CodeSerializer::Deserialize(isolate, cached_data, source,
-                                      origin_options)
+                                      origin_options,
+                                      (compile_options & ScriptCompiler::
+                                       kAllowCompatibleCpuFeatures) != 0)
               .ToHandle(&inner_result)) {
         // Promote to per-isolate compilation cache.
         is_compiled_scope = inner_result->is_compiled_scope();
@@ -1817,7 +1819,7 @@ MaybeHandle<JSFunction> Compiler::GetWrappedFunction(
       compile_options == ScriptCompiler::kEagerCompile) {
     DCHECK_NULL(cached_data);
   } else {
-    DCHECK(compile_options == ScriptCompiler::kConsumeCodeCache);
+    DCHECK(compile_options & ScriptCompiler::kConsumeCodeCache);
     DCHECK(cached_data);
   }
 
@@ -1828,7 +1830,7 @@ MaybeHandle<JSFunction> Compiler::GetWrappedFunction(
 
   MaybeHandle<SharedFunctionInfo> maybe_result;
   bool can_consume_code_cache =
-      compile_options == ScriptCompiler::kConsumeCodeCache;
+      (compile_options & ScriptCompiler::kConsumeCodeCache) != 0;
   if (can_consume_code_cache) {
     compile_timer.set_consuming_code_cache();
     // Then check cached code provided by embedder.
@@ -1838,7 +1840,11 @@ MaybeHandle<JSFunction> Compiler::GetWrappedFunction(
     TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                  "V8.CompileDeserialize");
     maybe_result = CodeSerializer::Deserialize(isolate, cached_data, source,
-                                               origin_options);
+                                               origin_options,
+                                               (compile_options &
+                                                ScriptCompiler::
+                                                kAllowCompatibleCpuFeatures)
+                                                != 0);
     if (maybe_result.is_null()) {
       // Deserializer failed. Fall through to compile.
       compile_timer.set_consuming_code_cache_failed();

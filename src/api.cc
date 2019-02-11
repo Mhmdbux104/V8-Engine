@@ -892,6 +892,42 @@ void V8::SetFlagsFromCommandLine(int* argc, char** argv, bool remove_flags) {
   i::FlagList::SetFlagsFromCommandLine(argc, argv, remove_flags);
 }
 
+
+void V8::SetSourcelessScript(Isolate* v8_isolate, Local<UnboundScript> script) {
+  auto isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  auto object = i::Handle<i::HeapObject>::cast(Utils::OpenHandle(*script));
+  i::Handle<i::SharedFunctionInfo> function_info(
+    i::SharedFunctionInfo::cast(*object), object->GetIsolate());
+  auto s = reinterpret_cast<i::Script*>(function_info->script());
+  s->set_source(isolate->heap()->undefined_value());
+}
+
+
+static bool is_sourceless_mode_enabled = false;
+static bool original_flag_lazy = false;
+static bool original_flag_predictable = false;
+
+
+void V8::EnableCompilationForSourcelessUse() {
+  if (is_sourceless_mode_enabled) return;
+  original_flag_lazy = i::FLAG_lazy;
+  original_flag_predictable = i::FLAG_predictable;
+  i::FLAG_lazy = false;
+  i::FLAG_predictable = true;
+  i::CpuFeatures::Reinitialize();
+  i::CpuFeatures::Probe(true);
+}
+
+
+void V8::DisableCompilationForSourcelessUse() {
+  if (!is_sourceless_mode_enabled) return;
+  i::FLAG_lazy = original_flag_lazy;
+  i::FLAG_predictable = original_flag_predictable;
+  i::CpuFeatures::Reinitialize();
+  i::CpuFeatures::Probe(false);
+}
+
+
 RegisteredExtension* RegisteredExtension::first_extension_ = nullptr;
 
 RegisteredExtension::RegisteredExtension(Extension* extension)
@@ -2397,7 +2433,7 @@ MaybeLocal<UnboundScript> ScriptCompiler::CompileUnboundInternal(
                      InternalEscapableScope);
 
   i::ScriptData* script_data = nullptr;
-  if (options == kConsumeCodeCache) {
+  if (options & kConsumeCodeCache) {
     DCHECK(source->cached_data);
     // ScriptData takes care of pointer-aligning the data.
     script_data = new i::ScriptData(source->cached_data->data,
@@ -2415,7 +2451,7 @@ MaybeLocal<UnboundScript> ScriptCompiler::CompileUnboundInternal(
       i::Compiler::GetSharedFunctionInfoForScript(
           isolate, str, script_details, source->resource_options, nullptr,
           script_data, options, no_cache_reason, i::NOT_NATIVES_CODE);
-  if (options == kConsumeCodeCache) {
+  if (options & kConsumeCodeCache) {
     source->cached_data->rejected = script_data->rejected();
   }
   delete script_data;
@@ -2453,7 +2489,7 @@ MaybeLocal<Script> ScriptCompiler::Compile(Local<Context> context,
 MaybeLocal<Module> ScriptCompiler::CompileModule(
     Isolate* isolate, Source* source, CompileOptions options,
     NoCacheReason no_cache_reason) {
-  CHECK(options == kNoCompileOptions || options == kConsumeCodeCache);
+  CHECK(options == kNoCompileOptions || (options & kConsumeCodeCache));
 
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
 
@@ -2501,8 +2537,8 @@ MaybeLocal<Function> ScriptCompiler::CompileFunctionInContext(
                         Function);
   TRACE_EVENT_CALL_STATS_SCOPED(isolate, "v8", "V8.ScriptCompiler");
 
-  DCHECK(options == CompileOptions::kConsumeCodeCache ||
-         options == CompileOptions::kEagerCompile ||
+  DCHECK((options & CompileOptions::kConsumeCodeCache) ||
+         (options & CompileOptions::kEagerCompile) ||
          options == CompileOptions::kNoCompileOptions);
 
   i::Handle<i::Context> context = Utils::OpenHandle(*v8_context);
@@ -2540,7 +2576,7 @@ MaybeLocal<Function> ScriptCompiler::CompileFunctionInContext(
       source->host_defined_options);
 
   i::ScriptData* script_data = nullptr;
-  if (options == kConsumeCodeCache) {
+  if (options & kConsumeCodeCache) {
     DCHECK(source->cached_data);
     // ScriptData takes care of pointer-aligning the data.
     script_data = new i::ScriptData(source->cached_data->data,
@@ -2554,7 +2590,7 @@ MaybeLocal<Function> ScriptCompiler::CompileFunctionInContext(
            script_details, source->resource_options, script_data, options,
            no_cache_reason)
            .ToHandle(&result);
-  if (options == kConsumeCodeCache) {
+  if (options & kConsumeCodeCache) {
     source->cached_data->rejected = script_data->rejected();
   }
   delete script_data;
