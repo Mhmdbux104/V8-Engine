@@ -16,6 +16,24 @@
       "revId": "b034f1c1bb519ce7b972c40ca21922959cbe3450",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c79d6d44_d2d6412d",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-02-11T15:23:41Z",
+      "side": 1,
+      "message": "Thanks for the thorough investigation! Yes I think we should have this check, gated on --mock-arraybuffer-allocator like you suggest. Just to give the fuzzer the best chance. But it still should be impossible on 32-bit platforms without the mock allocator. It is a bit fragile to rely on all this, so I like the assert.",
+      "parentUuid": "209c7871_55659a40",
+      "revId": "b034f1c1bb519ce7b972c40ca21922959cbe3450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
