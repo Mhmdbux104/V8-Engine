@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cfea5e21_a5ce4769",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2198,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-02-11T13:51:27Z",
+      "side": 1,
+      "message": "LoadTaggedPointerField",
+      "revId": "a360bb24ded1fa6c4380760b2262b4f7bcfeb696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
