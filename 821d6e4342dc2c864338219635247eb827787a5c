@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0dc88541_0f335c4f",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-11T08:28:27Z",
+      "side": 1,
+      "message": "So why not move this to the constructor? Mutable structures are always harder to reason about and easier to get wrong.",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 71
+      },
+      "revId": "821d6e4342dc2c864338219635247eb827787a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc9d0dba_2131e62b",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-11T08:28:27Z",
+      "side": 1,
+      "message": "I\u0027m not so happy about using len for something that\u0027s not accurate. It gives only an illusion of readability on the call site IMO. I\u0027d rather make clear _everywhere_ that this is an estimate only. In test suite you called it test_count_estimation. I\u0027d call it like that everywhere.",
+      "range": {
+        "startLine": 216,
+        "startChar": 2,
+        "endLine": 217,
+        "endChar": 26
+      },
+      "revId": "821d6e4342dc2c864338219635247eb827787a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
