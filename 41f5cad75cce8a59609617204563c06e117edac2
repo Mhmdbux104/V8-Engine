@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79e61e7b_22890248",
+        "filename": "src/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1065,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-11T08:51:52Z",
+      "side": 1,
+      "message": "we could inherit from AllStatic",
+      "revId": "41f5cad75cce8a59609617204563c06e117edac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fdd094b_d8164a2f",
+        "filename": "src/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-11T08:51:52Z",
+      "side": 1,
+      "message": "Also here, let\u0027s spell out the type if it isn\u0027t clear from the RHS.",
+      "revId": "41f5cad75cce8a59609617204563c06e117edac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c322a28b_c5f22a58",
+        "filename": "src/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-11T08:51:52Z",
+      "side": 1,
+      "message": "The second part of the condition can be removed / turned into a DCHECK, right?",
+      "revId": "41f5cad75cce8a59609617204563c06e117edac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccf5d493_1cf347c1",
+        "filename": "src/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-11T08:51:52Z",
+      "side": 1,
+      "message": "nit: imo we should not use auto here since readers will have to check the definition of LookupCachedFrame to find out the return type. Borderline okay at this spot since the definition is just a few lines up.",
+      "revId": "41f5cad75cce8a59609617204563c06e117edac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
