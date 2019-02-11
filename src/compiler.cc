@@ -755,6 +755,18 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
     return MaybeHandle<Code>();
   }
 
+  // If code was marked for optimization for testing, delete the global handle
+  // which keeps the bytecode from being flushed between marking and
+  // optimization.
+  if (!isolate->pending_forced_optimization_bytecode_holder().is_null() &&
+      *isolate->pending_forced_optimization_bytecode_holder() ==
+          shared->GetBytecodeArray()) {
+    GlobalHandles::Destroy(
+        isolate->pending_forced_optimization_bytecode_holder().location());
+    isolate->set_pending_forced_optimization_bytecode_holder(
+        Handle<BytecodeArray>());
+  }
+
   Handle<Code> cached_code;
   if (GetCodeFromOptimizedCodeCache(function, osr_offset)
           .ToHandle(&cached_code)) {
@@ -2071,6 +2083,20 @@ void Compiler::PostInstantiation(Handle<JSFunction> function,
     Handle<Script> script(Script::cast(shared->script()), isolate);
     isolate->debug()->OnAfterCompile(script);
   }
+}
+
+void Compiler::MarkFunctionForOptimizationForTesting(
+    Handle<JSFunction> function, ConcurrencyMode concurrency_mode) {
+  CHECK(function->shared()->HasBytecodeArray());
+  Isolate* isolate = function->GetIsolate();
+  function->MarkForOptimization(concurrency_mode);
+
+  // Hold onto the bytecode array between marking and optimization to ensure
+  // it's not flushed.
+  Handle<BytecodeArray> bytecode_handle =
+      Handle<BytecodeArray>::cast(isolate->global_handles()->Create(
+          function->shared()->GetBytecodeArray()));
+  isolate->set_pending_forced_optimization_bytecode_holder(bytecode_handle);
 }
 
 // ----------------------------------------------------------------------------

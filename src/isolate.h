@@ -1514,6 +1514,15 @@ class Isolate final : private HiddenFactory {
     return compiler_dispatcher_;
   }
 
+  void set_pending_forced_optimization_bytecode_holder(
+      Handle<BytecodeArray> bytecode_array) {
+    pending_forced_optimization_bytecode_holder_ = bytecode_array;
+  }
+
+  Handle<BytecodeArray> pending_forced_optimization_bytecode_holder() const {
+    return pending_forced_optimization_bytecode_holder_;
+  }
+
   bool IsInAnyContext(Object object, uint32_t index);
 
   void SetHostImportModuleDynamicallyCallback(
@@ -1806,6 +1815,8 @@ class Isolate final : private HiddenFactory {
   Zone* compiler_zone_ = nullptr;
 
   CompilerDispatcher* compiler_dispatcher_ = nullptr;
+
+  Handle<BytecodeArray> pending_forced_optimization_bytecode_holder_;
 
   typedef std::pair<InterruptCallback, void*> InterruptEntry;
   std::queue<InterruptEntry> api_interrupts_queue_;
