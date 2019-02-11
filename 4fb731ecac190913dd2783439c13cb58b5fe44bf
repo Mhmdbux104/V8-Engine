@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90b4c799_3663776f",
+        "filename": "test/cctest/compiler/codegen-tester.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-02-11T12:28:24Z",
+      "side": 1,
+      "message": "nit: Can we static_assert(sizeof(return_value) \u003c\u003d sizeof(zap_data)) here?",
+      "range": {
+        "startLine": 144,
+        "startChar": 4,
+        "endLine": 144,
+        "endChar": 60
+      },
+      "revId": "4fb731ecac190913dd2783439c13cb58b5fe44bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86d967f2_40d84fef",
+        "filename": "test/cctest/compiler/test-run-load-store.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-02-11T12:28:24Z",
+      "side": 1,
+      "message": "Likewise.",
+      "range": {
+        "startLine": 297,
+        "startChar": 33,
+        "endLine": 297,
+        "endChar": 46
+      },
+      "revId": "4fb731ecac190913dd2783439c13cb58b5fe44bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
