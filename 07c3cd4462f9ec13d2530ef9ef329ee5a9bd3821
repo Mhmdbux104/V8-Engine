@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f2d53b0_edcf923a",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-02-11T11:10:30Z",
+      "side": 1,
+      "message": "nit: Do we need this default argument? It seems all call-site are explicit anyway. I think that\u0027s a good thing and would vote for dropping the default.",
+      "range": {
+        "startLine": 112,
+        "startChar": 37,
+        "endLine": 112,
+        "endChar": 49
+      },
+      "revId": "07c3cd4462f9ec13d2530ef9ef329ee5a9bd3821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
