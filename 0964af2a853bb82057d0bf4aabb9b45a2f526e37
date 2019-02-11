@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "736c5cf6_5c7f2bb8",
+        "filename": "src/hash-seed-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-02-11T16:04:51Z",
+      "side": 1,
+      "message": "It should! We\u0027ve disabled the gn checks that would enforce this some time ago...",
+      "parentUuid": "e14c9601_0c197841",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 27
+      },
+      "revId": "0964af2a853bb82057d0bf4aabb9b45a2f526e37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b392d03b_e8e212ab",
         "filename": "src/heap/heap-write-barrier-inl.h",
         "patchSetId": 3
