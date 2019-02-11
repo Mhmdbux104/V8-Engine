@@ -892,6 +892,17 @@ void V8::SetFlagsFromCommandLine(int* argc, char** argv, bool remove_flags) {
   i::FlagList::SetFlagsFromCommandLine(argc, argv, remove_flags);
 }
 
+
+void V8::SetSourcelessScript(Isolate* v8_isolate, Local<UnboundScript> script) {
+  auto isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  auto object = i::Handle<i::HeapObject>::cast(Utils::OpenHandle(*script));
+  i::Handle<i::SharedFunctionInfo> function_info(
+    i::SharedFunctionInfo::cast(*object), object->GetIsolate());
+  auto s = reinterpret_cast<i::Script*>(function_info->script());
+  s->set_source(isolate->heap()->undefined_value());
+}
+
+
 RegisteredExtension* RegisteredExtension::first_extension_ = nullptr;
 
 RegisteredExtension::RegisteredExtension(Extension* extension)
@@ -2396,6 +2407,17 @@ MaybeLocal<UnboundScript> ScriptCompiler::CompileUnboundInternal(
                      CompileUnbound, MaybeLocal<UnboundScript>(),
                      InternalEscapableScope);
 
+
+  bool original_flag_lazy = i::FLAG_lazy;
+  bool original_flage_predictable = i::FLAG_predictable;
+
+  if ((options & kAllowCompatibleCpuFeatures) != 0) {
+    i::FLAG_lazy = false;
+    i::FLAG_predictable = true;
+    i::CpuFeatures::Reinitialize();
+    i::CpuFeatures::Probe(true);
+  }
+
   i::ScriptData* script_data = nullptr;
   if (options == kConsumeCodeCache) {
     DCHECK(source->cached_data);
@@ -2420,6 +2442,14 @@ MaybeLocal<UnboundScript> ScriptCompiler::CompileUnboundInternal(
   }
   delete script_data;
   has_pending_exception = !maybe_function_info.ToHandle(&result);
+
+  if ((options & kAllowCompatibleCpuFeatures) != 0) {
+    i::FLAG_lazy = original_flag_lazy;
+    i::FLAG_predictable = original_flag_predictable;
+    i::CpuFeatures::Reinitialize();
+    i::CpuFeatures::Probe(false);
+  }
+
   RETURN_ON_FAILED_EXECUTION(UnboundScript);
   RETURN_ESCAPED(ToApiHandle<UnboundScript>(result));
 }
