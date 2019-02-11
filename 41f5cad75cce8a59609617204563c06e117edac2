@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "02454ac0_4d6d9825",
+        "filename": "src/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1065,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-11T09:22:51Z",
+      "side": 1,
+      "message": "Thanks, didn\u0027t know this was a thing.",
+      "parentUuid": "79e61e7b_22890248",
+      "revId": "41f5cad75cce8a59609617204563c06e117edac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1fdd094b_d8164a2f",
         "filename": "src/isolate.cc",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "41f5cad75cce8a59609617204563c06e117edac2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "859263eb_643959ba",
+        "filename": "src/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-11T09:22:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fdd094b_d8164a2f",
+      "revId": "41f5cad75cce8a59609617204563c06e117edac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "13654ba1_4913c352",
+        "filename": "src/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-11T09:22:51Z",
+      "side": 1,
+      "message": "stack_frame_caches are lazily initialized here, so the first time around maybe_cache will not be a dictionary.\nFor the first set operation on a fresh \"cache\", I assume that \"new_cache \u003d\u003d cache\" so both conditions are needed?",
+      "parentUuid": "c322a28b_c5f22a58",
+      "revId": "41f5cad75cce8a59609617204563c06e117edac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ccf5d493_1cf347c1",
         "filename": "src/isolate.cc",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "41f5cad75cce8a59609617204563c06e117edac2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb5060fc_89c3c31f",
+        "filename": "src/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-11T09:22:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccf5d493_1cf347c1",
+      "revId": "41f5cad75cce8a59609617204563c06e117edac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
