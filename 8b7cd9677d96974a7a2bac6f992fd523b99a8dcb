@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6666d88a_843eee1c",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2331,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-02-11T16:25:04Z",
+      "side": 1,
+      "message": "I am not sure if this seems a bit hacky. The only time where the behaviour is different is when we generate handlers for initializing const properties here: https://cs.chromium.org/chromium/src/v8/src/ic/ic.cc?sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d1675. We don\u0027t generate handlers when there is no feedback so it is correct, but not sure if it is clean.\n\nI can change it so the StoreIC and the StoreIC_Uninitialized builtins take an extra parameter to say if we are storing into the Own property or not. That just means an additional register. Let me know if it would be better that way.",
+      "revId": "8b7cd9677d96974a7a2bac6f992fd523b99a8dcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef9c1116_2a742f62",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2339,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-02-11T16:25:04Z",
+      "side": 1,
+      "message": "IIUC, we only call this from StoreIC and StoreIC_Uninitialized both of which are used only for named properties from either bytecode handlers or Turbofan.",
+      "revId": "8b7cd9677d96974a7a2bac6f992fd523b99a8dcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
