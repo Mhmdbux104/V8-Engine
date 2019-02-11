@@ -381,6 +381,24 @@
     },
     {
       "key": {
+        "uuid": "a0efa41a_0d06d491",
+        "filename": "test/cctest/compiler/serializer-tester.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-02-11T12:36:46Z",
+      "side": 1,
+      "message": "As can be seen from the tryjobs on PS10, having the \"jitless\" flag fails the latest tests.",
+      "parentUuid": "643c4809_44694e05",
+      "revId": "a7f8ccfb0d0851796da6cea54b4f516bc9b2fc73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "174361cf_2dfeb6f4",
         "filename": "test/cctest/compiler/serializer-tester.cc",
         "patchSetId": 4
