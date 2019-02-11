@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "e14c9601_0c197841",
+        "filename": "src/hash-seed-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-02-11T15:54:25Z",
+      "side": 1,
+      "message": "nit: Shouldn\u0027t this file be listed in BUILD.gn, even though it is just a header?",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 27
+      },
+      "revId": "0964af2a853bb82057d0bf4aabb9b45a2f526e37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b392d03b_e8e212ab",
         "filename": "src/heap/heap-write-barrier-inl.h",
         "patchSetId": 3
