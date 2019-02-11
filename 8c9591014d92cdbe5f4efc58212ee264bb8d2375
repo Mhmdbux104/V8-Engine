@@ -16,6 +16,24 @@
       "revId": "8c9591014d92cdbe5f4efc58212ee264bb8d2375",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d561318e_3416e1fa",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-02-11T17:26:40Z",
+      "side": 1,
+      "message": "roots is used in the return statement.",
+      "parentUuid": "7dbd5829_96c8073e",
+      "revId": "8c9591014d92cdbe5f4efc58212ee264bb8d2375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
