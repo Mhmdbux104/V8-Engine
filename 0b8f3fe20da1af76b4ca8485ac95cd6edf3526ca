@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4573461d_3e41e548",
+        "filename": "src/torque/implementation-visitor.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-11T15:19:02Z",
+      "side": 1,
+      "message": "nit: This is technically unnecessary, and we don\u0027t do it for any of the other base::Optional fields. Also below.",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 40
+      },
+      "revId": "0b8f3fe20da1af76b4ca8485ac95cd6edf3526ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "139c848e_302438a1",
+        "filename": "src/torque/implementation-visitor.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-11T15:19:02Z",
+      "side": 1,
+      "message": "This seems to be unused.",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 36
+      },
+      "revId": "0b8f3fe20da1af76b4ca8485ac95cd6edf3526ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b14b4a96_e292d3ca",
+        "filename": "src/torque/implementation-visitor.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-11T15:19:02Z",
+      "side": 1,
+      "message": "nit: IsArrayField()",
+      "range": {
+        "startLine": 97,
+        "startChar": 11,
+        "endLine": 97,
+        "endChar": 23
+      },
+      "revId": "0b8f3fe20da1af76b4ca8485ac95cd6edf3526ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2068bf5a_b0ba4d62",
+        "filename": "src/torque/implementation-visitor.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-11T15:19:02Z",
+      "side": 1,
+      "message": "IsCallAccess()?",
+      "range": {
+        "startLine": 118,
+        "startChar": 29,
+        "endLine": 118,
+        "endChar": 44
+      },
+      "revId": "0b8f3fe20da1af76b4ca8485ac95cd6edf3526ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
