@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a5e854b_5da79bb8",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2939,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-02-11T13:54:07Z",
+      "side": 0,
+      "message": "This is just a refactoring.",
+      "range": {
+        "startLine": 2939,
+        "startChar": 1,
+        "endLine": 2939,
+        "endChar": 60
+      },
+      "revId": "3d3872cba8a62d704f3e42dad4c2b7b5dfc4bc5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
