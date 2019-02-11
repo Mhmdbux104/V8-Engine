@@ -339,17 +339,121 @@ bool AccessInfoFactory::ComputeElementAccessInfos(
   return true;
 }
 
+bool AccessInfoFactory::ComputeDataFieldAccessInfo(
+    Handle<Map> receiver_map, Handle<Map> map, MaybeHandle<JSObject> holder,
+    int number, AccessMode access_mode, PropertyAccessInfo* access_info) const {
+  DCHECK_NE(number, DescriptorArray::kNotFound);
+  Handle<DescriptorArray> descriptors(map->instance_descriptors(), isolate());
+  PropertyDetails const details = descriptors->GetDetails(number);
+  int index = descriptors->GetFieldIndex(number);
+  Representation details_representation = details.representation();
+  FieldIndex field_index =
+      FieldIndex::ForPropertyIndex(*map, index, details_representation);
+  Type field_type = Type::NonInternal();
+  MachineRepresentation field_representation = MachineRepresentation::kTagged;
+  MaybeHandle<Map> field_map;
+  if (details_representation.IsSmi()) {
+    field_type = Type::SignedSmall();
+    field_representation = MachineRepresentation::kTaggedSigned;
+  } else if (details_representation.IsDouble()) {
+    field_type = type_cache_->kFloat64;
+    field_representation = MachineRepresentation::kFloat64;
+  } else if (details_representation.IsHeapObject()) {
+    // Extract the field type from the property details (make sure its
+    // representation is TaggedPointer to reflect the heap object case).
+    field_representation = MachineRepresentation::kTaggedPointer;
+    Handle<FieldType> descriptors_field_type(descriptors->GetFieldType(number),
+                                             isolate());
+    if (descriptors_field_type->IsNone()) {
+      // Store is not safe if the field type was cleared.
+      if (access_mode == AccessMode::kStore) return false;
+
+      // The field type was cleared by the GC, so we don't know anything
+      // about the contents now.
+    } else if (descriptors_field_type->IsClass()) {
+      MapRef map_ref(broker(), map);
+      map_ref.SerializeOwnDescriptors();  // TODO(neis): Remove later.
+      dependencies()->DependOnFieldType(map_ref, number);
+      // Remember the field map, and try to infer a useful type.
+      Handle<Map> map(descriptors_field_type->AsClass(), isolate());
+      field_type = Type::For(MapRef(broker(), map));
+      field_map = MaybeHandle<Map>(map);
+    }
+  }
+  *access_info = PropertyAccessInfo::DataField(
+      details.constness(), MapHandles{receiver_map}, field_index,
+      field_representation, field_type, field_map, holder);
+  return true;
+}
+
+bool AccessInfoFactory::ComputeAccessorDescriptorAccessInfo(
+    Handle<Map> receiver_map, Handle<Name> name, Handle<Map> map,
+    MaybeHandle<JSObject> holder, int number, AccessMode access_mode,
+    PropertyAccessInfo* access_info) const {
+  DCHECK_SLOW(number == descriptors->Search(*name, *map));
+  DCHECK_NE(number, DescriptorArray::kNotFound);
+  Handle<DescriptorArray> descriptors(map->instance_descriptors(), isolate());
+  if (map->instance_type() == JS_MODULE_NAMESPACE_TYPE) {
+    DCHECK(map->is_prototype_map());
+    Handle<PrototypeInfo> proto_info(PrototypeInfo::cast(map->prototype_info()),
+                                     isolate());
+    Handle<JSModuleNamespace> module_namespace(
+        JSModuleNamespace::cast(proto_info->module_namespace()), isolate());
+    Handle<Cell> cell(
+        Cell::cast(module_namespace->module()->exports()->Lookup(
+            ReadOnlyRoots(isolate()), name, Smi::ToInt(name->GetHash()))),
+        isolate());
+    if (cell->value()->IsTheHole(isolate())) {
+      // This module has not been fully initialized yet.
+      return false;
+    }
+    *access_info =
+        PropertyAccessInfo::ModuleExport(MapHandles{receiver_map}, cell);
+    return true;
+  }
+  Handle<Object> accessors(descriptors->GetStrongValue(number), isolate());
+  if (!accessors->IsAccessorPair()) return false;
+  Handle<Object> accessor(access_mode == AccessMode::kLoad
+                              ? Handle<AccessorPair>::cast(accessors)->getter()
+                              : Handle<AccessorPair>::cast(accessors)->setter(),
+                          isolate());
+  if (!accessor->IsJSFunction()) {
+    CallOptimization optimization(isolate(), accessor);
+    if (!optimization.is_simple_api_call()) return false;
+    if (optimization.IsCrossContextLazyAccessorPair(*native_context_, *map)) {
+      return false;
+    }
+
+    CallOptimization::HolderLookup lookup;
+    holder = optimization.LookupHolderOfExpectedType(receiver_map, &lookup);
+    if (lookup == CallOptimization::kHolderNotFound) return false;
+    DCHECK_IMPLIES(lookup == CallOptimization::kHolderIsReceiver,
+                   holder.is_null());
+    DCHECK_IMPLIES(lookup == CallOptimization::kHolderFound, !holder.is_null());
+    if (V8_UNLIKELY(FLAG_runtime_stats)) return false;
+  }
+  if (access_mode == AccessMode::kLoad) {
+    Handle<Name> cached_property_name;
+    if (FunctionTemplateInfo::TryGetCachedPropertyName(isolate(), accessor)
+            .ToHandle(&cached_property_name)) {
+      if (ComputePropertyAccessInfo(map, cached_property_name, access_mode,
+                                    access_info)) {
+        return true;
+      }
+    }
+  }
+  *access_info = PropertyAccessInfo::AccessorConstant(MapHandles{receiver_map},
+                                                      accessor, holder);
+  return true;
+}
 
 bool AccessInfoFactory::ComputePropertyAccessInfo(
     Handle<Map> map, Handle<Name> name, AccessMode access_mode,
-    PropertyAccessInfo* access_info) {
+    PropertyAccessInfo* access_info) const {
   CHECK(name->IsUniqueName());
 
   // Check if it is safe to inline property access for the {map}.
   if (!CanInlinePropertyAccess(map)) return false;
-
-  // Compute the receiver type.
-  Handle<Map> receiver_map = map;
 
   // We support fast inline cases for certain JSObject getters.
   if (access_mode == AccessMode::kLoad &&
@@ -357,6 +461,8 @@ bool AccessInfoFactory::ComputePropertyAccessInfo(
     return true;
   }
 
+  // Remember the receiver map. We use {map} as loop variable.
+  Handle<Map> receiver_map = map;
   MaybeHandle<JSObject> holder;
   do {
     // Lookup the named property on the {map}.
@@ -370,62 +476,23 @@ bool AccessInfoFactory::ComputePropertyAccessInfo(
         if (details.IsReadOnly()) {
           return false;
         }
-        // Check for store to data property on a prototype.
         if (details.kind() == kData && !holder.is_null()) {
-          // Store to property not found on the receiver but on a prototype, we
-          // need to transition to a new data property.
-          // Implemented according to ES6 section 9.1.9 [[Set]] (P, V, Receiver)
+          // This is a store to a property not found on the receiver but on a
+          // prototype. According to ES6 section 9.1.9 [[Set]], we need to
+          // create a new data property on the receiver. We can still optimize
+          // if such a transition already exists.
           return LookupTransition(receiver_map, name, holder, access_info);
         }
       }
       if (details.location() == kField) {
         if (details.kind() == kData) {
-          int index = descriptors->GetFieldIndex(number);
-          Representation details_representation = details.representation();
-          FieldIndex field_index =
-              FieldIndex::ForPropertyIndex(*map, index, details_representation);
-          Type field_type = Type::NonInternal();
-          MachineRepresentation field_representation =
-              MachineRepresentation::kTagged;
-          MaybeHandle<Map> field_map;
-          if (details_representation.IsSmi()) {
-            field_type = Type::SignedSmall();
-            field_representation = MachineRepresentation::kTaggedSigned;
-          } else if (details_representation.IsDouble()) {
-            field_type = type_cache_->kFloat64;
-            field_representation = MachineRepresentation::kFloat64;
-          } else if (details_representation.IsHeapObject()) {
-            // Extract the field type from the property details (make sure its
-            // representation is TaggedPointer to reflect the heap object case).
-            field_representation = MachineRepresentation::kTaggedPointer;
-            Handle<FieldType> descriptors_field_type(
-                descriptors->GetFieldType(number), isolate());
-            if (descriptors_field_type->IsNone()) {
-              // Store is not safe if the field type was cleared.
-              if (access_mode == AccessMode::kStore) return false;
-
-              // The field type was cleared by the GC, so we don't know anything
-              // about the contents now.
-            } else if (descriptors_field_type->IsClass()) {
-              MapRef map_ref(broker(), map);
-              map_ref.SerializeOwnDescriptors();  // TODO(neis): Remove later.
-              dependencies()->DependOnFieldType(map_ref, number);
-              // Remember the field map, and try to infer a useful type.
-              Handle<Map> map(descriptors_field_type->AsClass(), isolate());
-              field_type = Type::For(MapRef(broker(), map));
-              field_map = MaybeHandle<Map>(map);
-            }
-          }
-          *access_info = PropertyAccessInfo::DataField(
-              details.constness(), MapHandles{receiver_map}, field_index,
-              field_representation, field_type, field_map, holder);
-          return true;
+          return ComputeDataFieldAccessInfo(receiver_map, map, holder, number,
+                                            access_mode, access_info);
         } else {
           DCHECK_EQ(kAccessor, details.kind());
           // TODO(turbofan): Add support for general accessors?
           return false;
         }
-
       } else {
         DCHECK_EQ(kDescriptor, details.location());
         if (details.kind() == kData) {
@@ -436,70 +503,15 @@ bool AccessInfoFactory::ComputePropertyAccessInfo(
           return true;
         } else {
           DCHECK_EQ(kAccessor, details.kind());
-          if (map->instance_type() == JS_MODULE_NAMESPACE_TYPE) {
-            DCHECK(map->is_prototype_map());
-            Handle<PrototypeInfo> proto_info(
-                PrototypeInfo::cast(map->prototype_info()), isolate());
-            Handle<JSModuleNamespace> module_namespace(
-                JSModuleNamespace::cast(proto_info->module_namespace()),
-                isolate());
-            Handle<Cell> cell(
-                Cell::cast(module_namespace->module()->exports()->Lookup(
-                    ReadOnlyRoots(isolate()), name,
-                    Smi::ToInt(name->GetHash()))),
-                isolate());
-            if (cell->value()->IsTheHole(isolate())) {
-              // This module has not been fully initialized yet.
-              return false;
-            }
-            *access_info = PropertyAccessInfo::ModuleExport(
-                MapHandles{receiver_map}, cell);
-            return true;
-          }
-          Handle<Object> accessors(descriptors->GetStrongValue(number),
-                                   isolate());
-          if (!accessors->IsAccessorPair()) return false;
-          Handle<Object> accessor(
-              access_mode == AccessMode::kLoad
-                  ? Handle<AccessorPair>::cast(accessors)->getter()
-                  : Handle<AccessorPair>::cast(accessors)->setter(),
-              isolate());
-          if (!accessor->IsJSFunction()) {
-            CallOptimization optimization(isolate(), accessor);
-            if (!optimization.is_simple_api_call()) return false;
-            if (optimization.IsCrossContextLazyAccessorPair(*native_context_,
-                                                            *map)) {
-              return false;
-            }
-
-            CallOptimization::HolderLookup lookup;
-            holder =
-                optimization.LookupHolderOfExpectedType(receiver_map, &lookup);
-            if (lookup == CallOptimization::kHolderNotFound) return false;
-            DCHECK_IMPLIES(lookup == CallOptimization::kHolderIsReceiver,
-                           holder.is_null());
-            DCHECK_IMPLIES(lookup == CallOptimization::kHolderFound,
-                           !holder.is_null());
-            if (V8_UNLIKELY(FLAG_runtime_stats)) return false;
-          }
-          if (access_mode == AccessMode::kLoad) {
-            Handle<Name> cached_property_name;
-            if (FunctionTemplateInfo::TryGetCachedPropertyName(isolate(),
-                                                               accessor)
-                    .ToHandle(&cached_property_name)) {
-              if (ComputePropertyAccessInfo(map, cached_property_name,
-                                            access_mode, access_info)) {
-                return true;
-              }
-            }
-          }
-          *access_info = PropertyAccessInfo::AccessorConstant(
-              MapHandles{receiver_map}, accessor, holder);
-          return true;
+          return ComputeAccessorDescriptorAccessInfo(receiver_map, name, map,
+                                                     holder, number,
+                                                     access_mode, access_info);
         }
       }
       UNREACHABLE();
     }
+
+    // The property wasn't found on {map}. Shall we try on its prototype?
 
     // Don't search on the prototype chain for special indices in case of
     // integer indexed exotic objects (see ES6 section 9.4.5).
@@ -508,7 +520,7 @@ bool AccessInfoFactory::ComputePropertyAccessInfo(
       return false;
     }
 
-    // Don't search on the prototype when storing in literals
+    // Don't search on the prototype when storing in literals.
     if (access_mode == AccessMode::kStoreInLiteral) {
       return LookupTransition(receiver_map, name, holder, access_info);
     }
@@ -556,7 +568,7 @@ bool AccessInfoFactory::ComputePropertyAccessInfo(
 
 bool AccessInfoFactory::ComputePropertyAccessInfo(
     MapHandles const& maps, Handle<Name> name, AccessMode access_mode,
-    PropertyAccessInfo* access_info) {
+    PropertyAccessInfo* access_info) const {
   ZoneVector<PropertyAccessInfo> access_infos(zone());
   if (ComputePropertyAccessInfos(maps, name, access_mode, &access_infos) &&
       access_infos.size() == 1) {
@@ -568,7 +580,7 @@ bool AccessInfoFactory::ComputePropertyAccessInfo(
 
 bool AccessInfoFactory::ComputePropertyAccessInfos(
     MapHandles const& maps, Handle<Name> name, AccessMode access_mode,
-    ZoneVector<PropertyAccessInfo>* access_infos) {
+    ZoneVector<PropertyAccessInfo>* access_infos) const {
   ZoneVector<PropertyAccessInfo> infos(zone());
   infos.reserve(maps.size());
   for (Handle<Map> map : maps) {
@@ -618,8 +630,8 @@ Maybe<ElementsKind> GeneralizeElementsKind(ElementsKind this_kind,
 
 }  // namespace
 
-bool AccessInfoFactory::ConsolidateElementLoad(MapHandles const& maps,
-                                               ElementAccessInfo* access_info) {
+bool AccessInfoFactory::ConsolidateElementLoad(
+    MapHandles const& maps, ElementAccessInfo* access_info) const {
   if (maps.empty()) return false;
   InstanceType instance_type = maps.front()->instance_type();
   ElementsKind elements_kind = maps.front()->elements_kind();
@@ -637,7 +649,7 @@ bool AccessInfoFactory::ConsolidateElementLoad(MapHandles const& maps,
 }
 
 bool AccessInfoFactory::LookupSpecialFieldAccessor(
-    Handle<Map> map, Handle<Name> name, PropertyAccessInfo* access_info) {
+    Handle<Map> map, Handle<Name> name, PropertyAccessInfo* access_info) const {
   // Check for String::length field accessor.
   if (map->IsStringMap()) {
     if (Name::Equals(isolate(), name, factory()->length_string())) {
@@ -677,10 +689,9 @@ bool AccessInfoFactory::LookupSpecialFieldAccessor(
   return false;
 }
 
-
-bool AccessInfoFactory::LookupTransition(Handle<Map> map, Handle<Name> name,
-                                         MaybeHandle<JSObject> holder,
-                                         PropertyAccessInfo* access_info) {
+bool AccessInfoFactory::LookupTransition(
+    Handle<Map> map, Handle<Name> name, MaybeHandle<JSObject> holder,
+    PropertyAccessInfo* access_info) const {
   // Check if the {map} has a data transition with the given {name}.
   Map transition =
       TransitionsAccessor(isolate(), map).SearchTransition(*name, kData, NONE);
@@ -735,7 +746,6 @@ bool AccessInfoFactory::LookupTransition(Handle<Map> map, Handle<Name> name,
       field_representation, field_type, field_map, holder, transition_map);
   return true;
 }
-
 
 Factory* AccessInfoFactory::factory() const { return isolate()->factory(); }
 
