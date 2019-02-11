@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70b57d92_32d3f516",
+        "filename": "src/isolate.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1819,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-11T16:12:03Z",
+      "side": 1,
+      "message": "Not super happy with this living on isolate, other ideas are welcome if you can think of something better.",
+      "range": {
+        "startLine": 1819,
+        "startChar": 24,
+        "endLine": 1819,
+        "endChar": 68
+      },
+      "revId": "79c12e47dc19e611a9cccb46568902e6a4e51aa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
