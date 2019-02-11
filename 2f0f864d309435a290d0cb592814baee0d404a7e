@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2c01c07_c9789bfb",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-11T14:42:26Z",
+      "side": 1,
+      "message": "Hmm can\u0027t we use ZoneSet instead?",
+      "revId": "2f0f864d309435a290d0cb592814baee0d404a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11d75e35_4c798c44",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-11T14:42:26Z",
+      "side": 1,
+      "message": "I think these work even when OBJECT_PRINT is not defined.",
+      "revId": "2f0f864d309435a290d0cb592814baee0d404a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e41e02ca_5b735dc8",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-11T14:42:26Z",
+      "side": 1,
+      "message": "I still think this doesn\u0027t belong into the Environment class.",
+      "revId": "2f0f864d309435a290d0cb592814baee0d404a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af875abf_7a8b4479",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-11T14:42:26Z",
+      "side": 1,
+      "message": "I still think we should just use the default copy-constructor.",
+      "revId": "2f0f864d309435a290d0cb592814baee0d404a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac3f6d1a_d34ef091",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-11T14:42:26Z",
+      "side": 1,
+      "message": "Nit: CHECK_EQ",
+      "revId": "2f0f864d309435a290d0cb592814baee0d404a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdcdf89d_667d4453",
+        "filename": "test/cctest/compiler/serializer-tester.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-11T14:42:26Z",
+      "side": 1,
+      "message": "I had a look why the last test requires this but I didn\u0027t get far. It seems that we generate bogus code. Anyways, it makes sense to set it to false.",
+      "revId": "2f0f864d309435a290d0cb592814baee0d404a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
