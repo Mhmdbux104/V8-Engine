@@ -912,15 +912,17 @@ MaybeHandle<JSArrayBuffer> MemoryGrowBuffer(Isolate* isolate,
   CHECK_EQ(0, new_size % wasm::kWasmPageSize);
   size_t old_size = old_buffer->byte_length();
   void* old_mem_start = old_buffer->backing_store();
+  SharedFlag shared =
+      old_buffer->is_shared() ? SharedFlag::kShared : SharedFlag::kNotShared;
   // Reusing the backing store from externalized buffers causes problems with
   // Blink's array buffers. The connection between the two is lost, which can
   // lead to Blink not knowing about the other reference to the buffer and
-  // freeing it too early.
   if (old_buffer->is_external() || new_size > old_buffer->allocation_length()) {
     // We couldn't reuse the old backing store, so create a new one and copy the
     // old contents in.
     Handle<JSArrayBuffer> new_buffer;
-    if (!wasm::NewArrayBuffer(isolate, new_size).ToHandle(&new_buffer)) {
+    if (!wasm::NewArrayBuffer(isolate, new_size, shared)
+             .ToHandle(&new_buffer)) {
       return {};
     }
     wasm::WasmMemoryTracker* const memory_tracker =
@@ -934,9 +936,10 @@ MaybeHandle<JSArrayBuffer> MemoryGrowBuffer(Isolate* isolate,
     }
     if (old_size == 0) return new_buffer;
     memcpy(new_buffer->backing_store(), old_mem_start, old_size);
-    DCHECK(old_buffer.is_null() || !old_buffer->is_shared());
-    constexpr bool free_memory = true;
-    i::wasm::DetachMemoryBuffer(isolate, old_buffer, free_memory);
+    if (!old_buffer->is_shared()) {
+      constexpr bool free_memory = true;
+      i::wasm::DetachMemoryBuffer(isolate, old_buffer, free_memory);
+    }
     return new_buffer;
   } else {
     if (old_size != new_size) {
@@ -956,9 +959,10 @@ MaybeHandle<JSArrayBuffer> MemoryGrowBuffer(Isolate* isolate,
     void* backing_store = old_buffer->backing_store();
     bool is_external = old_buffer->is_external();
     // Disconnect buffer early so GC won't free it.
-    i::wasm::DetachMemoryBuffer(isolate, old_buffer, false);
-    Handle<JSArrayBuffer> new_buffer =
-        wasm::SetupArrayBuffer(isolate, backing_store, new_size, is_external);
+    if (!old_buffer->is_shared())
+      i::wasm::DetachMemoryBuffer(isolate, old_buffer, false);
+    Handle<JSArrayBuffer> new_buffer = wasm::SetupArrayBuffer(
+        isolate, backing_store, new_size, is_external, shared);
     return new_buffer;
   }
 }
@@ -1048,15 +1052,32 @@ void WasmMemoryObject::AddInstance(Isolate* isolate,
   SetInstanceMemory(instance, buffer);
 }
 
+void WasmMemoryObject::update_instances(Isolate* isolate,
+                                        Handle<JSArrayBuffer> buffer) {
+  if (has_instances()) {
+    Handle<WeakArrayList> instances(this->instances(), isolate);
+    for (int i = 0; i < instances->length(); i++) {
+      MaybeObject elem = instances->Get(i);
+      HeapObject heap_object;
+      if (elem->GetHeapObjectIfWeak(&heap_object)) {
+        Handle<WasmInstanceObject> instance(
+            WasmInstanceObject::cast(heap_object), isolate);
+        SetInstanceMemory(instance, buffer);
+      } else {
+        DCHECK(elem->IsCleared());
+      }
+    }
+  }
+  set_array_buffer(*buffer);
+}
+
 // static
 int32_t WasmMemoryObject::Grow(Isolate* isolate,
                                Handle<WasmMemoryObject> memory_object,
                                uint32_t pages) {
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.wasm"), "GrowMemory");
   Handle<JSArrayBuffer> old_buffer(memory_object->array_buffer(), isolate);
-  // TODO(gdeepti): Remove check for is_shared when Growing Shared memory
-  // is supported.
-  if (!old_buffer->is_growable() || old_buffer->is_shared()) return -1;
+  if (!old_buffer->is_growable()) return -1;
 
   // Checks for maximum memory size, compute new size.
   uint32_t maximum_pages = wasm::max_mem_pages();
@@ -1076,28 +1097,28 @@ int32_t WasmMemoryObject::Grow(Isolate* isolate,
   size_t new_size =
       static_cast<size_t>(old_pages + pages) * wasm::kWasmPageSize;
 
-  // Grow the buffer.
+  wasm::WasmMemoryTracker* const memory_tracker =
+      isolate->wasm_engine()->memory_tracker();
+  void* backing_store = old_buffer->backing_store();
+
   Handle<JSArrayBuffer> new_buffer;
   if (!MemoryGrowBuffer(isolate, old_buffer, new_size).ToHandle(&new_buffer)) {
     return -1;
   }
-
   // Update instances if any.
-  if (memory_object->has_instances()) {
-    Handle<WeakArrayList> instances(memory_object->instances(), isolate);
-    for (int i = 0; i < instances->length(); i++) {
-      MaybeObject elem = instances->Get(i);
-      HeapObject heap_object;
-      if (elem->GetHeapObjectIfWeak(&heap_object)) {
-        Handle<WasmInstanceObject> instance(
-            WasmInstanceObject::cast(heap_object), isolate);
-        SetInstanceMemory(instance, new_buffer);
-      } else {
-        DCHECK(elem->IsCleared());
-      }
-    }
+  memory_object->update_instances(isolate, new_buffer);
+
+  // Only trigger a blocking grow if a wasm shared memory allocation is used.
+  if (memory_tracker->IsWasmSharedMemory(backing_store)) {
+    // Failure to allocate should be handled by now, return here.
+    // Memory object and instances will be updated as a part of
+    // the interrupt handler on stack check
+    DCHECK(old_buffer->is_shared());
+    isolate->stack_guard()->RequestGrowSharedMemory();
+    isolate->wasm_engine()->SetPendingUpdateOnGrow(isolate, old_buffer,
+                                                   new_buffer);
   }
-  memory_object->set_array_buffer(*new_buffer);
+
   return static_cast<uint32_t>(old_size / wasm::kWasmPageSize);
 }
 
