@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3105f7fe_886bfaf1",
+        "filename": "test/message/fail/destructuring-object-private-name.out",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2019-02-11T16:36:52Z",
+      "side": 1,
+      "message": "We should probably have a new error unexpected-token error for the private ID case, since identifiers are allowed in this context",
+      "revId": "b9e4f2c26bb3225787442d39d791c06c3a207dd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
