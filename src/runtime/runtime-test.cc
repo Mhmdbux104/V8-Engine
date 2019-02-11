@@ -289,7 +289,7 @@ RUNTIME_FUNCTION(Runtime_OptimizeFunctionOnNextCall) {
   }
 
   JSFunction::EnsureFeedbackVector(function);
-  function->MarkForOptimization(concurrency_mode);
+  Compiler::MarkFunctionForOptimizationForTesting(function, concurrency_mode);
 
   return ReadOnlyRoots(isolate).undefined_value();
 }
