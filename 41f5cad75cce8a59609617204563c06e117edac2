@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "f9d8dbf3_9377e10f",
+        "filename": "src/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-11T10:01:40Z",
+      "side": 1,
+      "message": "Oh I misread the first condition, I was assuming it said \u0027maybe_cache !\u003d new_cache\u0027. With that we could skip the second part and it would be a bit clearer imo.",
+      "parentUuid": "13654ba1_4913c352",
+      "revId": "41f5cad75cce8a59609617204563c06e117edac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ccf5d493_1cf347c1",
         "filename": "src/isolate.cc",
         "patchSetId": 1
