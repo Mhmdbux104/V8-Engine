@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f88432cd_3657fa55",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1741,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-11T12:55:52Z",
+      "side": 1,
+      "message": "Let me know if you prefer to have the is-heap-constant check here, outside the new method.",
+      "revId": "d127b32a31e050d4b644021b3569c57c16094607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
