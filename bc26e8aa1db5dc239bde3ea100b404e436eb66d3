@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "328f06b3_922ffc24",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 2737,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-11T09:40:16Z",
+      "side": 1,
+      "message": "Agreed, but that\u0027s still acceptable IMO. The potential savings in code and complexity might outweigh this.",
+      "parentUuid": "0d92746b_37feae84",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5c2ec07_9a5c479a",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 36
@@ -136,6 +154,24 @@
       "side": 1,
       "message": "Could use some explanation here. What is an \u0027instance\u0027 in this case?",
       "parentUuid": "c5c2ec07_9a5c479a",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c08e8b85_a617a5f9",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 2764,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-11T09:40:16Z",
+      "side": 1,
+      "message": "That\u0027s the TurboFan node representing the WebAssembly.Instance object which is the target of the call. The called code will be executed in the context of that instance (uses its memory, tables, ...).",
+      "parentUuid": "02c8957a_afae3adc",
       "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -404,6 +440,24 @@
     },
     {
       "key": {
+        "uuid": "823ebcaa_1a80d64a",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 2678,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-11T09:40:16Z",
+      "side": 1,
+      "message": "Thanks, noted :)\nI remember that Ben once told me to avoid those abbreviations.\nApart from that, comments should be full sentences, thus capitalized and with proper punctuation.",
+      "parentUuid": "7819acb6_d643293d",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c119ef9c_467dfe5c",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 36
@@ -615,6 +669,24 @@
     },
     {
       "key": {
+        "uuid": "26c9dfca_221533c9",
+        "filename": "test/cctest/wasm/test-run-wasm-interpreter.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-11T09:40:16Z",
+      "side": 1,
+      "message": "Since factorial only executes multiplication, and multiplication is congruent in the modular arithmetic (if that\u0027s how you call it in English), it should be identical.\n\nSee e.g.\nhttps://en.wikipedia.org/wiki/Modular_arithmetic#Properties\nor\nhttps://www.khanacademy.org/computing/computer-science/cryptography/modarithmetic/a/modular-multiplication\n\nIf you agree, I would prefer a single implementation in int64_t, but the template is also nice enough :)",
+      "parentUuid": "8a737da1_debc6398",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "99b06e41_08573163",
         "filename": "test/cctest/wasm/test-run-wasm-interpreter.cc",
         "patchSetId": 36
@@ -749,6 +821,24 @@
       "side": 1,
       "message": "As far as I know, it is legal. The return call itself becomes a jump.",
       "parentUuid": "f7238bcc_5eb81c42",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3a2a5f7_190f3ed8",
+        "filename": "test/cctest/wasm/test-run-wasm-js.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-11T09:40:16Z",
+      "side": 1,
+      "message": "Interesting. We must be careful then about stack walks. We could end up with a JS-to-wasm frame with a JS frame on top. But scanning the code base, I do not see anyone relying on wasm frames on top of JS-to-wasm, so maybe it\u0027s just fine.",
+      "parentUuid": "f613d791_6e1555e1",
       "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1223,6 +1313,24 @@
       "side": 1,
       "message": "It is NOT always zero. This is why I had to fix this code.\nIn particular, if there is an imported function, the way the test is test up, imported functions precede locally defined functions.",
       "parentUuid": "69c90b68_b3169968",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c9dc9f6b_2d32cad8",
+        "filename": "test/cctest/wasm/wasm-run-utils.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-11T09:40:16Z",
+      "side": 1,
+      "message": "Ah, thanks for the explanation. That\u0027s the \"maybe_import\" above, right? Can you add a comment about this?",
+      "parentUuid": "c39ccaf5_26e409af",
       "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

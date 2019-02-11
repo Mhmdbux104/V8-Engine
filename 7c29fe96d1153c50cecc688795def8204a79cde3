@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17150b1e_26199911",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 2680,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-11T09:40:16Z",
+      "side": 1,
+      "message": "nit: Please capitalize (style guide: https://google.github.io/styleguide/cppguide.html#Punctuation,_Spelling_and_Grammar)",
+      "revId": "7c29fe96d1153c50cecc688795def8204a79cde3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f626cd6d_36d2d3a6",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 2734,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-11T09:40:16Z",
+      "side": 1,
+      "message": "nit: Please capitalize (style guide: https://google.github.io/styleguide/cppguide.html#Punctuation,_Spelling_and_Grammar)",
+      "revId": "7c29fe96d1153c50cecc688795def8204a79cde3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
