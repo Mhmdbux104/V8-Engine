@@ -8,6 +8,7 @@
 #include <sstream>
 
 #include "src/base/bits.h"
+#include "src/compiler.h"
 #include "src/deoptimizer.h"
 #include "src/frames-inl.h"
 #include "src/ic/ic-stats.h"
@@ -1303,6 +1304,13 @@ FrameSummary::JavaScriptFrameSummary::JavaScriptFrameSummary(
       parameters_(parameters, isolate) {
   DCHECK(abstract_code->IsBytecodeArray() ||
          Code::cast(abstract_code)->kind() != Code::OPTIMIZED_FUNCTION);
+  // TODO(v8:8510): Move this to the SourcePosition getter.
+  if (FLAG_enable_lazy_source_positions && abstract_code->IsBytecodeArray()) {
+    BytecodeArray bytecode = BytecodeArray::cast(abstract_code);
+    if (!bytecode->HasSourcePositionTable()) {
+      bytecode->CompileSourcePositionTable(isolate, function->shared());
+    }
+  }
 }
 
 bool FrameSummary::JavaScriptFrameSummary::is_subject_to_debugging() const {
