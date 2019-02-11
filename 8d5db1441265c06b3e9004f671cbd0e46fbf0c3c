@@ -105,6 +105,24 @@
       "revId": "8d5db1441265c06b3e9004f671cbd0e46fbf0c3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18387e71_d342ef04",
+        "filename": "src/snapshot/embedded-file-writer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1312654
+      },
+      "writtenOn": "2019-02-11T19:07:34Z",
+      "side": 1,
+      "message": "Sorry, I\u0027m still sussing out the goals of the original change.\n\nMy change emits line number info the same way the compiler does with /P.\n\nFrom the comment in place, it looks like the intent is to emit line number info in the ASM in such a way that it ends up as part of the PDB. That is not done, so if my second round of inference is right then the TODO is, indeed, not addressed. (I\u0027d do it if I knew how, but my research so far hasn\u0027t yielded anything.)",
+      "parentUuid": "bb5d6d35_5c267c7b",
+      "revId": "8d5db1441265c06b3e9004f671cbd0e46fbf0c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
