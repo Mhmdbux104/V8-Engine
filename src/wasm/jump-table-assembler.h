@@ -27,7 +27,7 @@ namespace wasm {
 //
 // The above illustrates jump table lines {Li} containing slots {Si} with each
 // line containing {n} slots and some padding {x} for alignment purposes.
-class JumpTableAssembler : public TurboAssembler {
+class JumpTableAssembler : public MacroAssembler {
  public:
   // Translate an offset into the continuous jump table to a jump table index.
   static uint32_t SlotOffsetToIndex(uint32_t slot_offset) {
@@ -68,6 +68,18 @@ class JumpTableAssembler : public TurboAssembler {
     }
   }
 
+  static void EmitRuntimeStubSlot(Address base, uint32_t slot_index,
+                                  Address builtin_target,
+                                  WasmCode::FlushICache flush_i_cache) {
+    Address slot = base + SlotIndexToOffset(slot_index);
+    JumpTableAssembler jtasm(slot);
+    jtasm.EmitRuntimeStubSlot(builtin_target);
+    jtasm.NopBytes(kJumpTableSlotSize - jtasm.pc_offset());
+    if (flush_i_cache) {
+      FlushInstructionCache(slot, kJumpTableSlotSize);
+    }
+  }
+
   static void PatchJumpTableSlot(Address base, uint32_t slot_index,
                                  Address new_target,
                                  WasmCode::FlushICache flush_i_cache) {
@@ -83,7 +95,7 @@ class JumpTableAssembler : public TurboAssembler {
  private:
   // Instantiate a {JumpTableAssembler} for patching.
   explicit JumpTableAssembler(Address slot_addr, int size = 256)
-      : TurboAssembler(nullptr, JumpTableAssemblerOptions(),
+      : MacroAssembler(nullptr, JumpTableAssemblerOptions(),
                        CodeObjectRequired::kNo,
                        ExternalAssemblerBuffer(
                            reinterpret_cast<uint8_t*>(slot_addr), size)) {}
@@ -101,8 +113,9 @@ class JumpTableAssembler : public TurboAssembler {
   static constexpr int kJumpTableLineSize = 5 * kInstrSize;
   static constexpr int kJumpTableSlotSize = 5 * kInstrSize;
 #elif V8_TARGET_ARCH_ARM64
-  static constexpr int kJumpTableLineSize = 3 * kInstrSize;
-  static constexpr int kJumpTableSlotSize = 3 * kInstrSize;
+  // TODO(mstarzinger): Find a way to not waste space before landing!
+  static constexpr int kJumpTableLineSize = 6 * kInstrSize;
+  static constexpr int kJumpTableSlotSize = 6 * kInstrSize;
 #elif V8_TARGET_ARCH_S390X
   static constexpr int kJumpTableLineSize = 20;
   static constexpr int kJumpTableSlotSize = 20;
@@ -141,6 +154,8 @@ class JumpTableAssembler : public TurboAssembler {
 
   void EmitLazyCompileJumpSlot(uint32_t func_index,
                                Address lazy_compile_target);
+
+  void EmitRuntimeStubSlot(Address builtin_target);
 
   void EmitJumpSlot(Address target);
 

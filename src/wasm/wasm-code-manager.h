@@ -75,7 +75,6 @@ class V8_EXPORT_PRIVATE WasmCode final {
     kFunction,
     kWasmToJsWrapper,
     kLazyStub,
-    kRuntimeStub,
     kInterpreterEntry,
     kJumpTable
   };
@@ -133,8 +132,6 @@ class V8_EXPORT_PRIVATE WasmCode final {
       const {
     return protected_instructions_.as_vector();
   }
-
-  const char* GetRuntimeStubName() const;
 
   void Validate() const;
   void Print(const char* name = nullptr) const;
@@ -286,11 +283,11 @@ class V8_EXPORT_PRIVATE NativeModule final {
 
   bool has_code(uint32_t index) const { return code(index) != nullptr; }
 
-  WasmCode* runtime_stub(WasmCode::RuntimeStubId index) const {
+  Address runtime_stub_entry(WasmCode::RuntimeStubId index) const {
     DCHECK_LT(index, WasmCode::kRuntimeStubCount);
-    WasmCode* code = runtime_stub_table_[index];
-    DCHECK_NOT_NULL(code);
-    return code;
+    Address entry_address = runtime_stub_table_[index];
+    DCHECK_NE(kNullAddress, entry_address);
+    return entry_address;
   }
 
   Address jump_table_start() const {
@@ -363,6 +360,8 @@ class V8_EXPORT_PRIVATE NativeModule final {
   ~NativeModule();
 
   const WasmFeatures& enabled_features() const { return enabled_features_; }
+
+  const char* GetRuntimeStubName(Address runtime_stub_entry) const;
 
  private:
   friend class WasmCode;
@@ -441,7 +440,8 @@ class V8_EXPORT_PRIVATE NativeModule final {
   // {WireBytesStorage}, held by background compile tasks.
   std::shared_ptr<OwnedVector<const uint8_t>> wire_bytes_;
 
-  WasmCode* runtime_stub_table_[WasmCode::kRuntimeStubCount] = {nullptr};
+  // Contains entry points for runtime stub calls via {WASM_STUB_CALL}.
+  Address runtime_stub_table_[WasmCode::kRuntimeStubCount] = {kNullAddress};
 
   // Jump table used to easily redirect wasm function calls.
   WasmCode* jump_table_ = nullptr;
