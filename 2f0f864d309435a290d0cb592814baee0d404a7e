@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "33b832af_c9abe656",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-02-12T09:01:50Z",
+      "side": 1,
+      "message": "We can, but after experimenting, it seems the serialization takes 2x the time and \u003e10x the memory than when using a vector (please see numbers in the comment).",
+      "parentUuid": "d2c01c07_c9789bfb",
+      "revId": "2f0f864d309435a290d0cb592814baee0d404a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11d75e35_4c798c44",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 11
@@ -33,6 +51,24 @@
       "revId": "2f0f864d309435a290d0cb592814baee0d404a7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5294ad8c_1a3a663d",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-02-12T09:01:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11d75e35_4c798c44",
+      "revId": "2f0f864d309435a290d0cb592814baee0d404a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d2c9a923_169b71e8",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-02-12T09:01:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e41e02ca_5b735dc8",
+      "revId": "2f0f864d309435a290d0cb592814baee0d404a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "af875abf_7a8b4479",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 11
@@ -67,6 +121,24 @@
       "revId": "2f0f864d309435a290d0cb592814baee0d404a7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d90babcf_e0fbe0b7",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-02-12T09:01:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af875abf_7a8b4479",
+      "revId": "2f0f864d309435a290d0cb592814baee0d404a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "4e5dd41f_07e60454",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-02-12T09:01:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac3f6d1a_d34ef091",
+      "revId": "2f0f864d309435a290d0cb592814baee0d404a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fdcdf89d_667d4453",
         "filename": "test/cctest/compiler/serializer-tester.cc",
         "patchSetId": 11
@@ -101,6 +191,24 @@
       "revId": "2f0f864d309435a290d0cb592814baee0d404a7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30898ad2_36feb1aa",
+        "filename": "test/cctest/compiler/serializer-tester.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-02-12T09:01:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fdcdf89d_667d4453",
+      "revId": "2f0f864d309435a290d0cb592814baee0d404a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
