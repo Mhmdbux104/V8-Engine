@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "438b9afc_fd9d82e4",
+        "filename": "src/compiler.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1150,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-12T13:08:11Z",
+      "side": 1,
+      "message": "Is this needed? I thought we wouldn\u0027t be lazily collecting source positions for functions with native syntax (in the same way that we don\u0027t lazily compile them, since there is no similar set_allow_natives_syntax in the Compiler::Compile funcition).",
+      "range": {
+        "startLine": 1150,
+        "startChar": 2,
+        "endLine": 1150,
+        "endChar": 71
+      },
+      "revId": "cb4344603ee32e62c92d8f75bc20cbcd9fa5505b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fee724dc_990eae3d",
+        "filename": "src/interpreter/bytecode-array-writer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-12T13:08:11Z",
+      "side": 1,
+      "message": "For functions that we really want to omit source positions (e.g., natives) we want to emit the empty byte array (so that we don\u0027t later try to collect the source positions on an exception) however for lazy source positions we want to emit undefined as the sentinal to do lazy source positions later. Can we make this happen?",
+      "range": {
+        "startLine": 52,
+        "startChar": 7,
+        "endLine": 52,
+        "endChar": 44
+      },
+      "revId": "cb4344603ee32e62c92d8f75bc20cbcd9fa5505b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "415aa46f_c3722953",
+        "filename": "src/objects-printer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-12T13:08:11Z",
+      "side": 1,
+      "message": "Hmm, this is in a DisallowHeapAllocation block, so it will crash if we actually do collect source positions here. I don\u0027t think we can collect source positions at any point in this function since it is dealing with raw pointers and so isn\u0027t really safe to do GCs / allocations.",
+      "range": {
+        "startLine": 785,
+        "startChar": 6,
+        "endLine": 785,
+        "endChar": 31
+      },
+      "revId": "cb4344603ee32e62c92d8f75bc20cbcd9fa5505b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14a0b5ea_72136050",
+        "filename": "src/objects.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 5520,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-12T13:08:11Z",
+      "side": 1,
+      "message": "This function can do GC during it, but has raw tagged pointers (shared_info and this) which could be invalid after Compiler::CollectSourcePositions has run. I think we should make this a static function which takes SFI already as a handle to make this clear to calling code.\n\nAlso, could we move this to SFI, since you are using SFI anyway, I think it would fit better in that class.",
+      "range": {
+        "startLine": 5515,
+        "startChar": 0,
+        "endLine": 5520,
+        "endChar": 1
+      },
+      "revId": "cb4344603ee32e62c92d8f75bc20cbcd9fa5505b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95948df0_d27a99a6",
+        "filename": "src/objects.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 8148,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-12T13:08:11Z",
+      "side": 1,
+      "message": "Same comment for BytecodeArray::CollectSourcePositions. Do we need this function, or could we just directly use (what will become) SFI::CollectSourcePositions(obj-\u003eshared()) directly?",
+      "range": {
+        "startLine": 8142,
+        "startChar": 0,
+        "endLine": 8148,
+        "endChar": 1
+      },
+      "revId": "cb4344603ee32e62c92d8f75bc20cbcd9fa5505b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39833bc1_0d2dbf23",
+        "filename": "src/objects.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 8155,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-12T13:08:11Z",
+      "side": 1,
+      "message": "Just DCHECK(function()-\u003eshared()-\u003eGetBytecodeArray()-\u003eHasSourcePositionTable()) - should be true even without your flag?",
+      "revId": "cb4344603ee32e62c92d8f75bc20cbcd9fa5505b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
