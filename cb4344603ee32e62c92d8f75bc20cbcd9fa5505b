@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a898d105_17327fd3",
+        "filename": "src/compiler.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1150,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-02-12T21:16:13Z",
+      "side": 1,
+      "message": "We don\u0027t collect source positions for native functions, but do for functions that allow native syntax (assuming they\u0027re not actually native functions).\n\nIt\u0027s only for testing. If we don\u0027t we\u0027ll lose lots of test coverage (e.g. nearly 2k js tests that use --allow-natives-syntax). Allowing this definitely uncovered tests that would have been broken otherwise but for their eager source position collection.\n\nWe\u0027re currently not lazily compiling them, although I guess we could fix that in the same way?",
+      "parentUuid": "438b9afc_fd9d82e4",
+      "range": {
+        "startLine": 1150,
+        "startChar": 2,
+        "endLine": 1150,
+        "endChar": 71
+      },
+      "revId": "cb4344603ee32e62c92d8f75bc20cbcd9fa5505b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fee724dc_990eae3d",
         "filename": "src/interpreter/bytecode-array-writer.cc",
         "patchSetId": 21
@@ -45,6 +69,30 @@
       "revId": "cb4344603ee32e62c92d8f75bc20cbcd9fa5505b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "364a3786_6473bcac",
+        "filename": "src/interpreter/bytecode-array-writer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-02-12T21:16:13Z",
+      "side": 1,
+      "message": "Should be possible. We could for instance change the RecordingMode enum to add an extra mode: NEVER/SKIP/RECORD?\n\nFor now I\u0027ll make this a TODO.",
+      "parentUuid": "fee724dc_990eae3d",
+      "range": {
+        "startLine": 52,
+        "startChar": 7,
+        "endLine": 52,
+        "endChar": 44
+      },
+      "revId": "cb4344603ee32e62c92d8f75bc20cbcd9fa5505b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3f7bd61b_4167ddd0",
+        "filename": "src/objects-printer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-02-12T21:16:13Z",
+      "side": 1,
+      "message": "Right. I just added them in all the places JSGeneratorObject::source_position() was called, but I haven\u0027t checked this is exercised. I guess it\u0027s not surprising there isn\u0027t a test that calls Print on such an object.\n\nSince it\u0027s only for debugging, I\u0027ll just check if source positions are available and skip printing line numbers in that case.",
+      "parentUuid": "415aa46f_c3722953",
+      "range": {
+        "startLine": 785,
+        "startChar": 6,
+        "endLine": 785,
+        "endChar": 31
+      },
+      "revId": "cb4344603ee32e62c92d8f75bc20cbcd9fa5505b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14a0b5ea_72136050",
         "filename": "src/objects.cc",
         "patchSetId": 21
@@ -91,6 +163,30 @@
       "revId": "cb4344603ee32e62c92d8f75bc20cbcd9fa5505b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2cf8c69_78d84dfb",
+        "filename": "src/objects.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 5520,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-02-12T21:16:13Z",
+      "side": 1,
+      "message": "I guess I thought it was safe because the CollectSourcePositions is the last line executed, but I guess someone might come along later and add to the function and presumably callers might assume a function that doesn\u0027t take Handles would not do allocation.\n\nDone.",
+      "parentUuid": "14a0b5ea_72136050",
+      "range": {
+        "startLine": 5515,
+        "startChar": 0,
+        "endLine": 5520,
+        "endChar": 1
+      },
+      "revId": "cb4344603ee32e62c92d8f75bc20cbcd9fa5505b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "ca45049e_b1bb6dc8",
+        "filename": "src/objects.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 8148,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-02-12T21:16:13Z",
+      "side": 1,
+      "message": "It\u0027s a convenience function I guess to avoid reaching into the object to get the SFI, but it\u0027s simple enough to skip.",
+      "parentUuid": "95948df0_d27a99a6",
+      "range": {
+        "startLine": 8142,
+        "startChar": 0,
+        "endLine": 8148,
+        "endChar": 1
+      },
+      "revId": "cb4344603ee32e62c92d8f75bc20cbcd9fa5505b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39833bc1_0d2dbf23",
         "filename": "src/objects.cc",
         "patchSetId": 21
@@ -131,6 +251,24 @@
       "revId": "cb4344603ee32e62c92d8f75bc20cbcd9fa5505b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b95e6e4_2de3df0f",
+        "filename": "src/objects.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 8155,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-02-12T21:16:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39833bc1_0d2dbf23",
+      "revId": "cb4344603ee32e62c92d8f75bc20cbcd9fa5505b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
