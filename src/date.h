@@ -45,10 +45,22 @@ class DateCache {
     tz_cache_ = nullptr;
   }
 
+  /**
+   * Time zone redetection indicator for ResetDateCache function.
+   *
+   * kSkip indicates host time zone doesn't have to be redetected.
+   * kRedetect indicates host time zone should be redetected, and used to set
+   * the default time zone.
+   *
+   * The host time zone detection may require file system access or similar
+   * operations unlikely to be available inside a sandbox. If v8 is run inside a
+   * sandbox, the host time zone has to be detected outside the sandbox
+   * separately.
+   */
+  enum class TimeZoneDetection { kSkip, kRedetect };
 
   // Clears cached timezone information and increments the cache stamp.
-  void ResetDateCache();
-
+  void ResetDateCache(TimeZoneDetection time_zone_detection);
 
   // Computes floor(time_ms / kMsPerDay).
   static int DaysFromTime(int64_t time_ms) {
