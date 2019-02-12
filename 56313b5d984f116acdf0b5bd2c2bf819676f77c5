@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9aa309c7_610294ea",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-02-12T13:34:48Z",
+      "side": 1,
+      "message": "Done. Added 8 bit masking, all together: (flag_value \u0026 0xFF) !\u003d 0.\nThanks",
+      "parentUuid": "f5134697_c52f12b1",
+      "revId": "56313b5d984f116acdf0b5bd2c2bf819676f77c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5450a1f7_4f8b033e",
         "filename": "src/builtins/typed-array-createtypedarray.tq",
         "patchSetId": 10
@@ -33,6 +51,24 @@
       "revId": "56313b5d984f116acdf0b5bd2c2bf819676f77c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efdf64c4_0ad66717",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-02-12T13:34:48Z",
+      "side": 1,
+      "message": "Done, renamed to CalculateLength.",
+      "parentUuid": "5450a1f7_4f8b033e",
+      "revId": "56313b5d984f116acdf0b5bd2c2bf819676f77c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "e33bf4b6_b2ebfbdf",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-02-12T13:34:48Z",
+      "side": 1,
+      "message": "Done, inlined difference.",
+      "parentUuid": "b4562d54_e8fe2723",
+      "revId": "56313b5d984f116acdf0b5bd2c2bf819676f77c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e854d37a_afc2ca2e",
         "filename": "src/builtins/typed-array.tq",
         "patchSetId": 10
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "e773e869_ae1d0545",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-02-12T13:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e854d37a_afc2ca2e",
+      "revId": "56313b5d984f116acdf0b5bd2c2bf819676f77c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81c078bf_2eefbfd7",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 10
@@ -84,6 +156,24 @@
       "revId": "56313b5d984f116acdf0b5bd2c2bf819676f77c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cf6db7f_96906136",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 5724,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-02-12T13:34:48Z",
+      "side": 1,
+      "message": "Done, removed extra if_negative_zero branch.",
+      "parentUuid": "81c078bf_2eefbfd7",
+      "revId": "56313b5d984f116acdf0b5bd2c2bf819676f77c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
