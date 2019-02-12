@@ -120,7 +120,8 @@ class SerializedCodeData : public SerializedData {
   static SerializedCodeData FromCachedData(Isolate* isolate,
                                            ScriptData* cached_data,
                                            uint32_t expected_source_hash,
-                                           SanityCheckResult* rejection_result);
+                                           SanityCheckResult* rejection_result,
+                                           bool sourceless);
 
   // Used when producing.
   SerializedCodeData(const std::vector<byte>* payload,
@@ -145,7 +146,8 @@ class SerializedCodeData : public SerializedData {
   }
 
   SanityCheckResult SanityCheck(Isolate* isolate,
-                                uint32_t expected_source_hash) const;
+                                uint32_t expected_source_hash,
+                                bool sourceless) const;
 };
 
 }  // namespace internal
