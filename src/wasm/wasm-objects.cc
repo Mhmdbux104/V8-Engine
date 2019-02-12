@@ -1452,14 +1452,14 @@ bool WasmInstanceObject::CopyTableEntries(Isolate* isolate,
   if (!IsInBounds(src, count, max)) return false;
   if (dst == src) return true;  // no-op
 
-  if (!instance->has_table_object()) {
+  if (instance->tables().length() > 0) {
     // No table object, only need to update this instance.
     CopyTableEntriesImpl(instance, dst, src, count);
     return true;
   }
 
-  Handle<WasmTableObject> table =
-      Handle<WasmTableObject>(instance->table_object(), isolate);
+  Handle<WasmTableObject> table = Handle<WasmTableObject>(
+      WasmTableObject::cast(instance->tables()->get(table_src_index)), isolate);
   // Broadcast table copy operation to all instances that import this table.
   Handle<FixedArray> dispatch_tables(table->dispatch_tables(), isolate);
   for (int i = 0; i < dispatch_tables->length();

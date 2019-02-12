@@ -832,7 +832,8 @@ bool InstanceBuilder::ProcessImportedTable(Handle<WasmInstanceObject> instance,
   const WasmTable& table = module_->tables[table_index];
   TableInstance& table_instance = table_instances_[table_index];
   table_instance.table_object = Handle<WasmTableObject>::cast(value);
-  instance->set_table_object(*table_instance.table_object);
+  instance->tables()->set(table_index, *value,
+                          WriteBarrierMode::UPDATE_WRITE_BARRIER);
   table_instance.js_functions =
       Handle<FixedArray>(table_instance.table_object->elements(), isolate_);
 
@@ -1344,15 +1345,11 @@ void InstanceBuilder::ProcessExports(Handle<WasmInstanceObject> instance) {
       case kExternalTable: {
         // Export a table as a WebAssembly.Table object.
         TableInstance& table_instance = table_instances_[exp.index];
-        const WasmTable& table = module_->tables[exp.index];
         if (table_instance.table_object.is_null()) {
-          uint32_t maximum = table.has_maximum_size ? table.maximum_size
-                                                    : FLAG_wasm_max_table_size;
-          table_instance.table_object =
-              WasmTableObject::New(isolate_, table.initial_size, maximum,
-                                   &table_instance.js_functions);
+          table_instance.table_object = Handle<WasmTableObject>(
+              WasmTableObject::cast(instance->tables()->get(exp.index)),
+              isolate_);
         }
-        instance->set_table_object(*table_instance.table_object);
         desc.set_value(table_instance.table_object);
         break;
       }
@@ -1577,8 +1574,9 @@ bool LoadElemSegment(Isolate* isolate, Handle<WasmInstanceObject> instance,
 
   Handle<WasmTableObject> table_object;
   Handle<FixedArray> js_functions;
-  if (instance->has_table_object()) {
-    table_object = Handle<WasmTableObject>(instance->table_object(), isolate);
+  if (instance->tables()->length() > 0) {
+    table_object = Handle<WasmTableObject>(
+        WasmTableObject::cast(instance->tables()->get(table_index)), isolate);
     js_functions = Handle<FixedArray>(table_object->elements(), isolate);
   }
 
