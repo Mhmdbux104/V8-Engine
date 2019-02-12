@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5134697_c52f12b1",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-12T11:10:14Z",
+      "side": 1,
+      "message": "We ran into issues in similar code before because Load(Uint8,...) did *not* mask to 8 bits. So on some platforms flag_value may contain parts of memory next to the actual flag, and be non-zero even if the flag itself is `false`.\n\nSee https://codereview.chromium.org/2792963002.",
+      "revId": "56313b5d984f116acdf0b5bd2c2bf819676f77c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5450a1f7_4f8b033e",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-12T11:10:14Z",
+      "side": 1,
+      "message": "Is this the only callsite? Something like \u0027CalculateLengthFromByteLength\u0027 or just \u0027CalculateLength\u0027 would be a bit more readable imo.",
+      "revId": "56313b5d984f116acdf0b5bd2c2bf819676f77c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4562d54_e8fe2723",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-12T11:10:14Z",
+      "side": 1,
+      "message": "Apologies if this was answered, but why the bitwise OR here? If it\u0027s there to avoid one branch IMO we could just go for readability instead and use ||.\n\nWhat about inlining `difference`:\n \n if ((bufferByteLength \u003c newByteLength) || (offset \u003e bufferByteLength - newByteLength))",
+      "revId": "56313b5d984f116acdf0b5bd2c2bf819676f77c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e854d37a_afc2ca2e",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-12T11:10:14Z",
+      "side": 1,
+      "message": "divided",
+      "revId": "56313b5d984f116acdf0b5bd2c2bf819676f77c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81c078bf_2eefbfd7",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 5724,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-12T11:10:14Z",
+      "side": 1,
+      "message": "Is this case needed? I\u0027d have expected us to handle negative zeroes correctly with just the branch below. Float64LessThan(-0.0, 0.0) should evaluate to false afaik.",
+      "revId": "56313b5d984f116acdf0b5bd2c2bf819676f77c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
