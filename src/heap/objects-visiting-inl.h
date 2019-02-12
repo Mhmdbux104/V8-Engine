@@ -204,6 +204,20 @@ int NewSpaceVisitor<ConcreteVisitor>::VisitWeakCell(Map map,
   return 0;
 }
 
+template <typename ConcreteVisitor>
+int NewSpaceVisitor<ConcreteVisitor>::VisitEphemeronHashTable(
+    Map map, EphemeronHashTable table) {
+  ConcreteVisitor* visitor = static_cast<ConcreteVisitor*>(this);
+  visitor->AddEphemeronHashTable(table);
+  for (int i = 0; i < table->Capacity(); i++) {
+    ObjectSlot value_slot =
+        table->RawFieldOfElementAt(EphemeronHashTable::EntryToValueIndex(i));
+    visitor->VisitPointer(table, value_slot);
+  }
+
+  return table->SizeFromMap(map);
+}
+
 }  // namespace internal
 }  // namespace v8
 

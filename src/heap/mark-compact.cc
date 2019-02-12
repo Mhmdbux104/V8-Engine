@@ -3925,6 +3925,11 @@ class YoungGenerationMarkingVisitor final
     UNREACHABLE();
   }
 
+  void AddEphemeronHashTable(EphemeronHashTable table) {
+    // TODO(sigurds): implement
+    UNREACHABLE();
+  }
+
  private:
   template <typename TSlot>
   V8_INLINE void VisitPointersImpl(HeapObject host, TSlot start, TSlot end) {
