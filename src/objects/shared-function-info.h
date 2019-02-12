@@ -733,7 +733,7 @@ class SharedFunctionInfoWithID : public SharedFunctionInfo {
 
   static const int kAlignedSize = POINTER_SIZE_ALIGN(kSize);
 
-  OBJECT_CONSTRUCTORS(SharedFunctionInfoWithID, SharedFunctionInfo)
+  OBJECT_CONSTRUCTORS(SharedFunctionInfoWithID, SharedFunctionInfo);
 };
 
 // Printing support.
