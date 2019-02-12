@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0b8494e_03ef0c96",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2895,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-12T14:44:30Z",
+      "side": 1,
+      "message": "Could you move this comment to the relevant branch? (after rewording it along the lines of \"We haven\u0027t found any {receiver_maps} but we can still optimize because ....\").",
+      "revId": "18a049a8e3a688b90efec3bb556bc5077fd1d433",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
