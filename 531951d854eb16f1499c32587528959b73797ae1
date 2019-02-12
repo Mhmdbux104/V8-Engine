@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d69807b1_faba61be",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-02-12T13:36:45Z",
+      "side": 1,
+      "message": "Done. Good call. No particular reason, I just didn\u0027t search long enough to spot this method I guess. I had to switch the base class from {TurboAssembler} to {MacroAssembler} though. I have the inclination to move {JumpToInstructionStream} over to {TurboAssembler} since it is independent of any Isolate and hence long-term fits better into {TurboAssembler} I feel, but that is certainly for another CL. :)",
+      "parentUuid": "e1c89411_a5a42b94",
+      "revId": "531951d854eb16f1499c32587528959b73797ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2dacab9_51464ba2",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 2
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Ah, I missed the \"NE\" in the check :)",
       "parentUuid": "bac13ab8_f8044f40",
+      "revId": "531951d854eb16f1499c32587528959b73797ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70580dc6_6bf6fdc0",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-02-12T13:36:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c052553_8341b79b",
       "revId": "531951d854eb16f1499c32587528959b73797ae1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
