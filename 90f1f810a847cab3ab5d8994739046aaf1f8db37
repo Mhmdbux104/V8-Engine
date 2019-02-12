@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "5abade53_b9e3bc21",
+        "filename": "test/preparser/testcfg.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-12T15:09:00Z",
+      "side": 1,
+      "message": "IC, so this \"path\" here is the actual unique test name used for creating the test below. The right fix would then be to let _list_test_filenames enumerate these real names instead. Is that what you mean with the TODO below?",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 10
+      },
+      "revId": "90f1f810a847cab3ab5d8994739046aaf1f8db37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "323526e3_4f0656a2",
         "filename": "test/preparser/testcfg.py",
         "patchSetId": 9
@@ -131,6 +154,30 @@
       "side": 1,
       "message": "For example, mozilla and test262 modify the test_loader after initialization, the number is 0 for mozilla if I don\u0027t do this.",
       "parentUuid": "63af038a_364158b3",
+      "range": {
+        "startLine": 271,
+        "startChar": 4,
+        "endLine": 271,
+        "endChar": 32
+      },
+      "revId": "90f1f810a847cab3ab5d8994739046aaf1f8db37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44933c42_ea6b2a5b",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-12T15:09:00Z",
+      "side": 1,
+      "message": "So the real problem then is that the test_loader is mutable. The fix could look like this: \n- Move https://cs.chromium.org/chromium/src/v8/tools/testrunner/local/testsuite.py?l\u003d226 into its own method so it\u0027s overwritable and call that method in constructor\n- Overwrite in mozilla and pass the correct test_root in the first place.\n\nOther fixes probably look similar. As soon as the test loader is immutable, this should be removable.",
+      "parentUuid": "3f369bda_a63c31eb",
       "range": {
         "startLine": 271,
         "startChar": 4,
