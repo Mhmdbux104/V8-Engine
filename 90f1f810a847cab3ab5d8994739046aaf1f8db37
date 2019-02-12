@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "323526e3_4f0656a2",
+        "filename": "test/preparser/testcfg.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-12T13:18:10Z",
+      "side": 1,
+      "message": "Why is this necessary? The test loader calls _list_test_filenames in the constructor and initializes test_count_estimation with the length already.",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 57
+      },
+      "revId": "90f1f810a847cab3ab5d8994739046aaf1f8db37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "273040b5_cfeb1835",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-12T13:18:10Z",
+      "side": 1,
+      "message": "nit: inline tests",
+      "range": {
+        "startLine": 624,
+        "startChar": 25,
+        "endLine": 624,
+        "endChar": 30
+      },
+      "revId": "90f1f810a847cab3ab5d8994739046aaf1f8db37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63af038a_364158b3",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-12T13:18:10Z",
+      "side": 1,
+      "message": "Can you point me to the test suites for which this is necessary? Is there any test suite that sets _test_loader.test_count_estimation during listtests?",
+      "range": {
+        "startLine": 271,
+        "startChar": 4,
+        "endLine": 271,
+        "endChar": 32
+      },
+      "revId": "90f1f810a847cab3ab5d8994739046aaf1f8db37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
