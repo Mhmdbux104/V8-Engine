@@ -490,8 +490,6 @@ StackFrame::Type StackFrame::ComputeType(const StackFrameIteratorBase* iterator,
           return WASM_TO_JS;
         case wasm::WasmCode::kLazyStub:
           return WASM_COMPILE_LAZY;
-        case wasm::WasmCode::kRuntimeStub:
-          return STUB;
         case wasm::WasmCode::kInterpreterEntry:
           return WASM_INTERPRETER_ENTRY;
         default:
