@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ff2684c_0ddcd41d",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2927,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-12T11:53:46Z",
+      "side": 1,
+      "message": "Can\u0027t we generalize this to IsJSReceiverMap?",
+      "range": {
+        "startLine": 2927,
+        "startChar": 24,
+        "endLine": 2927,
+        "endChar": 37
+      },
+      "revId": "d470e9cf2fd1b43b43d838e9470a869600f9df97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
