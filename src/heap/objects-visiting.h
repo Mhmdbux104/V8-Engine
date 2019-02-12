@@ -137,6 +137,7 @@ class NewSpaceVisitor : public HeapVisitor<int, ConcreteVisitor> {
 
   V8_INLINE int VisitNativeContext(Map map, NativeContext object);
   V8_INLINE int VisitJSApiObject(Map map, JSObject object);
+  V8_INLINE int VisitEphemeronHashTable(Map map, EphemeronHashTable object);
 
   int VisitBytecodeArray(Map map, BytecodeArray object) {
     UNREACHABLE();

@@ -161,6 +161,19 @@ ResultType HeapVisitor<ResultType, ConcreteVisitor>::VisitFreeSpace(
   return static_cast<ResultType>(object->size());
 }
 
+template <typename ResultType, typename ConcreteVisitor>
+ResultType HeapVisitor<ResultType, ConcreteVisitor>::VisitWeakArray(
+    Map map, HeapObject object) {
+  ConcreteVisitor* visitor = static_cast<ConcreteVisitor*>(this);
+  if (!visitor->ShouldVisit(object)) return ResultType();
+  int size = WeakArrayBodyDescriptor::SizeOf(map, object);
+  if (visitor->ShouldVisitMapPointer()) {
+    visitor->VisitMapPointer(object, object->map_slot());
+  }
+  WeakArrayBodyDescriptor::IterateBody(map, object, size, visitor);
+  return size;
+}
+
 template <typename ConcreteVisitor>
 int NewSpaceVisitor<ConcreteVisitor>::VisitNativeContext(Map map,
                                                          NativeContext object) {
@@ -191,17 +204,18 @@ int NewSpaceVisitor<ConcreteVisitor>::VisitWeakCell(Map map,
   return 0;
 }
 
-template <typename ResultType, typename ConcreteVisitor>
-ResultType HeapVisitor<ResultType, ConcreteVisitor>::VisitWeakArray(
-    Map map, HeapObject object) {
+template <typename ConcreteVisitor>
+int NewSpaceVisitor<ConcreteVisitor>::VisitEphemeronHashTable(
+    Map map, EphemeronHashTable table) {
   ConcreteVisitor* visitor = static_cast<ConcreteVisitor*>(this);
-  if (!visitor->ShouldVisit(object)) return ResultType();
-  int size = WeakArrayBodyDescriptor::SizeOf(map, object);
-  if (visitor->ShouldVisitMapPointer()) {
-    visitor->VisitMapPointer(object, object->map_slot());
+  visitor->AddEphemeronHashTable(table);
+  for (int i = 0; i < table->Capacity(); i++) {
+    ObjectSlot value_slot =
+        table->RawFieldOfElementAt(EphemeronHashTable::EntryToValueIndex(i));
+    visitor->VisitPointer(table, value_slot);
   }
-  WeakArrayBodyDescriptor::IterateBody(map, object, size, visitor);
-  return size;
+
+  return table->SizeFromMap(map);
 }
 
 }  // namespace internal

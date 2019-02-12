@@ -110,7 +110,7 @@ class FullObjectSlot
   // raw value.
   inline bool contains_value(Address raw_value) const;
 
-  inline Object operator*() const;
+  inline const Object operator*() const;
   inline void store(Object value) const;
 
   inline Object Acquire_Load() const;

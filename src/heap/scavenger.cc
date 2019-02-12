@@ -181,9 +181,10 @@ void ScavengerCollector::CollectGarbage() {
   OneshotBarrier barrier(base::TimeDelta::FromMilliseconds(kMaxWaitTimeMs));
   Scavenger::CopiedList copied_list(num_scavenge_tasks);
   Scavenger::PromotionList promotion_list(num_scavenge_tasks);
+  Scavenger::EphemeronList ephemeron_list(num_scavenge_tasks);
   for (int i = 0; i < num_scavenge_tasks; i++) {
     scavengers[i] = new Scavenger(this, heap_, is_logging, &copied_list,
-                                  &promotion_list, i);
+                                  &promotion_list, &ephemeron_list, i);
     job.AddTask(new ScavengingTask(heap_, scavengers[i], &barrier));
   }
 
@@ -252,6 +253,26 @@ void ScavengerCollector::CollectGarbage() {
       for (int i = 0; i < num_scavenge_tasks; i++) {
         scavengers[i]->Finalize();
         delete scavengers[i];
+      }
+
+      {
+        ephemeron_list.Iterate([this](EphemeronHashTable table) {
+          for (int i = 0; i < table->Capacity(); i++) {
+            ObjectSlot key_slot =
+                table->RawFieldOfElementAt(EphemeronHashTable::EntryToIndex(i));
+            Object key = *key_slot;
+            if (key->IsHeapObject()) {
+              HeapObjectSlot key_slot_heap(key_slot);
+              if (IsUnscavengedHeapObject(heap_, key_slot)) {
+                table->RemoveEntry(i);
+              } else {
+                HeapObject forwarded = ForwardingAddress(HeapObject::cast(key));
+                HeapObjectReference::Update(key_slot_heap, forwarded);
+              }
+            }
+          }
+        });
+        ephemeron_list.Clear();
       }
 
       HandleSurvivingNewLargeObjects();
@@ -345,11 +366,12 @@ int ScavengerCollector::NumberOfScavengeTasks() {
 
 Scavenger::Scavenger(ScavengerCollector* collector, Heap* heap, bool is_logging,
                      CopiedList* copied_list, PromotionList* promotion_list,
-                     int task_id)
+                     EphemeronList* ephemeron_list, int task_id)
     : collector_(collector),
       heap_(heap),
       promotion_list_(promotion_list, task_id),
       copied_list_(copied_list, task_id),
+      ephemeron_list_(ephemeron_list, task_id),
       local_pretenuring_feedback_(kInitialLocalPretenuringFeedbackCapacity),
       copied_size_(0),
       promoted_size_(0),
@@ -442,6 +464,11 @@ void Scavenger::Finalize() {
   heap()->IncrementPromotedObjectsSize(promoted_size_);
   collector_->MergeSurvivingNewLargeObjects(surviving_new_large_objects_);
   allocator_.Finalize();
+  ephemeron_list_.FlushToGlobal();
+}
+
+void Scavenger::AddEphemeronHashTable(EphemeronHashTable table) {
+  ephemeron_list_.Push(table);
 }
 
 void RootScavengeVisitor::VisitRootPointer(Root root, const char* description,
