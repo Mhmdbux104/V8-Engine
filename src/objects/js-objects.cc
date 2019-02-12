@@ -5390,6 +5390,11 @@ Handle<String> JSFunction::ToString(Handle<JSFunction> function) {
   if (maybe_class_positions->IsClassPositions()) {
     ClassPositions class_positions =
         ClassPositions::cast(*maybe_class_positions);
+
+    if (Script::cast(shared_info->script())->source()->IsUndefined(isolate)) {
+      return isolate->factory()->NewStringFromAsciiChecked("class {}");
+    }
+
     int start_position = class_positions->start();
     int end_position = class_positions->end();
     Handle<String> script_source(

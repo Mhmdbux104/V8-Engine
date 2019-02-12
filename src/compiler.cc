@@ -1718,6 +1718,11 @@ MaybeHandle<SharedFunctionInfo> Compiler::GetSharedFunctionInfoForScript(
     ScriptCompiler::NoCacheReason no_cache_reason, NativesFlag natives) {
   ScriptCompileTimerScope compile_timer(isolate, no_cache_reason);
 
+  bool sourcelessCodeCache =
+      (compile_options & ScriptCompiler::kSourcelessCodeCache) != 0;
+  compile_options = (ScriptCompiler::CompileOptions)(
+      compile_options & ~ScriptCompiler::kSourcelessCodeCache);
+
   if (compile_options == ScriptCompiler::kNoCompileOptions ||
       compile_options == ScriptCompiler::kEagerCompile) {
     DCHECK_NULL(cached_data);
@@ -1765,8 +1770,12 @@ MaybeHandle<SharedFunctionInfo> Compiler::GetSharedFunctionInfoForScript(
         // Promote to per-isolate compilation cache.
         is_compiled_scope = inner_result->is_compiled_scope();
         DCHECK(is_compiled_scope.is_compiled());
-        compilation_cache->PutScript(source, isolate->native_context(),
-                                     language_mode, inner_result);
+
+        if (!sourcelessCodeCache && !source->IsNullOrUndefined(isolate)) {
+          compilation_cache->PutScript(source, isolate->native_context(),
+                                       language_mode, inner_result);
+        }
+
         Handle<Script> script(Script::cast(inner_result->script()), isolate);
         maybe_result = inner_result;
       } else {
@@ -1793,8 +1802,10 @@ MaybeHandle<SharedFunctionInfo> Compiler::GetSharedFunctionInfoForScript(
     Handle<SharedFunctionInfo> result;
     if (extension == nullptr && maybe_result.ToHandle(&result)) {
       DCHECK(is_compiled_scope.is_compiled());
-      compilation_cache->PutScript(source, isolate->native_context(),
-                                   language_mode, result);
+      if (!sourcelessCodeCache && !source->IsNullOrUndefined(isolate)) {
+        compilation_cache->PutScript(source, isolate->native_context(),
+                                     language_mode, result);
+      }
     } else if (maybe_result.is_null() && natives != EXTENSION_CODE &&
                natives != NATIVES_CODE) {
       isolate->ReportPendingMessages();
