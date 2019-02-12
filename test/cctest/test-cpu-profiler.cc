@@ -2721,6 +2721,25 @@ TEST(CrashReusedProfiler) {
   profiler->StopProfiling("2");
 }
 
+// Tests that samples from different profilers on the same isolate do not share
+// leak samples to each other.
+TEST(MultipleProfilersSampleIndependently) {
+  LocalContext env;
+  i::Isolate* isolate = CcTest::i_isolate();
+  i::HandleScope scope(isolate);
+
+  std::unique_ptr<CpuProfiler> profiler1(new CpuProfiler(CcTest::i_isolate()));
+  std::unique_ptr<CpuProfiler> profiler2(new CpuProfiler(CcTest::i_isolate()));
+  profiler1->StartProfiling("1", true);
+  profiler2->StartProfiling("2", true);
+
+  profiler1->CollectSample();
+
+  auto trace1 = profiler1->StopProfiling("1");
+  auto trace2 = profiler2->StopProfiling("2");
+  CHECK_GT(trace1->samples_count(), trace2->samples_count());
+}
+
 void ProfileSomeCode(v8::Isolate* isolate) {
   v8::Isolate::Scope isolate_scope(isolate);
   v8::HandleScope scope(isolate);
