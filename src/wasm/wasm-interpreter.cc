@@ -1362,7 +1362,7 @@ class ThreadImpl {
   }
 
   // Check if function exists and there is room for its activation.
-  void CheckCode(InterpreterCode* code) {
+  void EnsureCallOk(InterpreterCode* code) {
     DCHECK_NOT_NULL(code);
     DCHECK_NOT_NULL(code->side_table);
     EnsureStackSpace(code->side_table->max_stack_height_ +
@@ -1372,7 +1372,7 @@ class ThreadImpl {
 
   // Push a frame with arguments already on the stack.
   void PushFrame(InterpreterCode* code) {
-    CheckCode(code);
+    EnsureCallOk(code);
 
     ++num_interpreted_calls_;
     size_t arity = code->function->sig->parameter_count();
@@ -1502,7 +1502,7 @@ class ThreadImpl {
   // failed.
   bool DoReturnCall(Decoder* decoder, InterpreterCode* target, pc_t* pc,
                     pc_t* limit) V8_WARN_UNUSED_RESULT {
-    CheckCode(target);
+    EnsureCallOk(target);
 
     ++num_interpreted_calls_;
 
@@ -1517,7 +1517,7 @@ class ThreadImpl {
     *limit = target->end - target->start;
     decoder->Reset(target->start, target->end);
 
-    // Rebuild current frame in new image.
+    // Rebuild current frame to look like a call to callee.
     top->code = target;
     top->pc = 0;
     top->sp = StackHeight() - arity;
@@ -2587,8 +2587,7 @@ class ThreadImpl {
             switch (result.type) {
               case ExternalCallResult::INTERNAL:
                 // The import is a function of this instance. Call it directly.
-                target = result.interpreter_code;
-                DCHECK(!target->function->imported);
+                DCHECK(!result.interpreter_code->function->imported);
                 break;
               case ExternalCallResult::INVALID_FUNC:
               case ExternalCallResult::SIGNATURE_MISMATCH:
@@ -2621,7 +2620,7 @@ class ThreadImpl {
           DCHECK_LE(module()->tables.size(), 1u);
           CommitPc(pc);  // TODO(wasm): Be more disciplined about committing PC.
           ExternalCallResult result =
-              FindIndirectFunction(0, entry_index, imm.sig_index);
+              CallIndirectFunction(0, entry_index, imm.sig_index);
           switch (result.type) {
             case ExternalCallResult::INTERNAL:
               // The import is a function of this instance. Call it directly.
@@ -2656,10 +2655,8 @@ class ThreadImpl {
                 CallImportedFunction(target->function->func_index);
             switch (result.type) {
               case ExternalCallResult::INTERNAL:
-                // The import is a function of this instance. Call it directly.
-                target = result.interpreter_code;
-                DCHECK(!target->function->imported);
-                break;
+                // Cannot import internal functions
+                UNREACHABLE();
               case ExternalCallResult::INVALID_FUNC:
               case ExternalCallResult::SIGNATURE_MISMATCH:
                 // Direct calls are checked statically.
@@ -2680,7 +2677,7 @@ class ThreadImpl {
               continue;
             }
           }
-          // Execute an internal tail call.
+          // Execute an internal return call with found function.
           if (!DoReturnCall(&decoder, target, &pc, &limit)) return;
           code = target;
           PAUSE_IF_BREAK_FLAG(AfterCall);
@@ -2695,8 +2692,10 @@ class ThreadImpl {
           DCHECK_LE(module()->tables.size(), 1u);
           CommitPc(pc);  // TODO(wasm): Be more disciplined about committing PC.
 
+          // TODO(wasm): Calling functions needs some refactoring to avoid
+          // multi-exit code like this.
           ExternalCallResult result =
-              FindIndirectFunction(0, entry_index, imm.sig_index);
+              CallIndirectFunction(0, entry_index, imm.sig_index);
           switch (result.type) {
             case ExternalCallResult::INTERNAL: {
               InterpreterCode* target = result.interpreter_code;
@@ -2707,11 +2706,8 @@ class ThreadImpl {
                     CallImportedFunction(target->function->func_index);
                 switch (result.type) {
                   case ExternalCallResult::INTERNAL:
-                    // The import is a function of this instance. Call it
-                    // directly.
-                    target = result.interpreter_code;
-                    DCHECK(!target->function->imported);
-                    break;
+                    // Cannot import internal functions
+                    UNREACHABLE();
                   case ExternalCallResult::INVALID_FUNC:
                   case ExternalCallResult::SIGNATURE_MISMATCH:
                     // Direct calls are checked statically.
@@ -3280,7 +3276,7 @@ class ThreadImpl {
     return CallExternalWasmFunction(isolate, object_ref, code, sig);
   }
 
-  ExternalCallResult FindIndirectFunction(uint32_t table_index,
+  ExternalCallResult CallIndirectFunction(uint32_t table_index,
                                           uint32_t entry_index,
                                           uint32_t sig_index) {
     if (codemap()->call_indirect_through_module()) {
