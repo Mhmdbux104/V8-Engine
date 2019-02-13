@@ -160,6 +160,10 @@ namespace internal {
                                                                                \
   /* API callback handling */                                                  \
   ASM(CallApiCallback, ApiCallback)                                            \
+  /* This is a frontend to the CallApiCallback builtin above thats a */        \
+  /* FunctionTemplateInfo and does the access and compatible receiver */       \
+  /* checks if necessary. */                                                   \
+  TFC(CallApiCallbackWithChecks, ApiCallbackWithChecks, 1)                     \
   ASM(CallApiGetter, ApiGetter)                                                \
   API(HandleApiCall)                                                           \
   API(HandleApiCallAsFunction)                                                 \
