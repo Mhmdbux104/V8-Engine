@@ -1122,6 +1122,9 @@ void WebAssemblyMemory(const v8::FunctionCallbackInfo<v8::Value>& args) {
       thrower.TypeError(
           "Status of setting SetIntegrityLevel of buffer is false.");
     }
+    if (buffer->allocation_length() < static_cast<size_t>(maximum)) {
+      thrower.RangeError("could not reseve shared memory");
+    }
   }
   i::Handle<i::JSObject> memory_obj = i::WasmMemoryObject::New(
       i_isolate, buffer, static_cast<uint32_t>(maximum));

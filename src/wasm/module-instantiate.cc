@@ -1225,6 +1225,12 @@ Handle<JSArrayBuffer> InstanceBuilder::AllocateMemory(uint32_t num_pages) {
            .ToHandle(&mem_buffer)) {
     thrower_->RangeError("Out of memory: wasm memory");
   }
+  if (is_shared_memory && mem_buffer->allocation_length() < max_mem_pages()) {
+    // If a WebAssembly.Memory is shared, throw an out of memory error if the
+    // memory reservation is smaller than maximum memory.
+    thrower_->RangeError(
+        "Out of memory: Failed to reserve upto maximum for a shared memory");
+  }
   return mem_buffer;
 }
 
