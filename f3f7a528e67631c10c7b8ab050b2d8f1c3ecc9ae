@@ -16,6 +16,24 @@
       "revId": "f3f7a528e67631c10c7b8ab050b2d8f1c3ecc9ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84f90b4f_2d8b271a",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2674,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-13T13:52:05Z",
+      "side": 1,
+      "message": "Yes, I agree. This switch was much smaller initially, and had less exits. It recently grew with the introduction of exception handlers. We should eventually redesign the whole architecture of calling functions. We started with just two (direct and indirect), now we have four, and the new ones are more complex than the old ones.\nAs noted on one of the previous CLs, we are fine with landing this with the nested and duplicated switches, and leave a TODO to refactor this eventually.",
+      "parentUuid": "52ecfc67_5ba1d3b1",
+      "revId": "f3f7a528e67631c10c7b8ab050b2d8f1c3ecc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
