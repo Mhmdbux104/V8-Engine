@@ -22,6 +22,30 @@
       "revId": "dc42ddd85abe0e4a4e67ff014b4c68836654087e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35916a2f_8ebdcf5c",
+        "filename": "src/libsampler/sampler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-02-13T04:35:11Z",
+      "side": 1,
+      "message": "Done, thanks!",
+      "parentUuid": "622f6a1c_6fd4d71b",
+      "range": {
+        "startLine": 82,
+        "startChar": 34,
+        "endLine": 82,
+        "endChar": 39
+      },
+      "revId": "dc42ddd85abe0e4a4e67ff014b4c68836654087e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
