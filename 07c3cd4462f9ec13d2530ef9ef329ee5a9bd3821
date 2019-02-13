@@ -22,6 +22,30 @@
       "revId": "07c3cd4462f9ec13d2530ef9ef329ee5a9bd3821",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1994d32_6c5e678b",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-13T11:57:37Z",
+      "side": 1,
+      "message": "I wanted to keep this for consistency with the ExpectValidates and ExpectFailure methods. With the follow-up cleanup (https://crrev.com/c/1460467), we will have several uses again which use the implicit kAppendEnd.\nWe could remove the implicit kAppendEnd everywhere (and make it explicit in each use), but that would add a lot of code which does not necessarily increase readability.\nWDYT?",
+      "parentUuid": "2f2d53b0_edcf923a",
+      "range": {
+        "startLine": 112,
+        "startChar": 37,
+        "endLine": 112,
+        "endChar": 49
+      },
+      "revId": "07c3cd4462f9ec13d2530ef9ef329ee5a9bd3821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
