@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbf95d55_d21cc96a",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1077,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-02-13T16:37:29Z",
+      "side": 1,
+      "message": "I am actually not sure what kind of equality we want here. SameValue seems to be overkill for strings, word equality is not good for heap numbers. I am reluctant to write my own equality just for this purpose.\n\nSuggestions welcome.",
+      "range": {
+        "startLine": 1077,
+        "startChar": 6,
+        "endLine": 1077,
+        "endChar": 23
+      },
+      "revId": "4e133432282b07698cd394bcc5f19974ced3f611",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
