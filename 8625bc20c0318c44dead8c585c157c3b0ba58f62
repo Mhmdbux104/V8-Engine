@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "25f3d290_79df8c93",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-02-13T20:05:36Z",
+      "side": 1,
+      "message": "Maybe just Has to be uniform.",
+      "revId": "8625bc20c0318c44dead8c585c157c3b0ba58f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d77dd101_0f28fbc1",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-02-13T20:05:36Z",
+      "side": 1,
+      "message": "Note that this may actually happen once we start using load data handlers from megamorphic cache (you can call Runtime_ThrowInvalidInOperatorUse from here).\n\nIf you are not planning to do that then you can replace LoadHandler::kIndexedString check above with respective CSA_ASSERT for kHas case.\n\nAnyway, please add a comment why this may or may not happen.",
+      "revId": "8625bc20c0318c44dead8c585c157c3b0ba58f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "63f59c10_758b2a45",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 16
