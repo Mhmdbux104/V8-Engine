@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "d9c4cdec_b4618469",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1365,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-13T15:58:27Z",
+      "side": 1,
+      "message": "Nit: I think it would be good to give this function a more concrete name. Since it is more or less a wrapper around EnsureStackSpace, what about `EnsureStackSpaceForCall`?",
+      "range": {
+        "startLine": 1365,
+        "startChar": 7,
+        "endLine": 1365,
+        "endChar": 16
+      },
+      "revId": "f3f7a528e67631c10c7b8ab050b2d8f1c3ecc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4feae39b_69cefe69",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2662,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-13T15:58:27Z",
+      "side": 1,
+      "message": "Nit: This is actually dead code, because internal functions cannot be imported. Could you please delete these 4 lines? Thanks.",
+      "range": {
+        "startLine": 2659,
+        "startChar": 0,
+        "endLine": 2662,
+        "endChar": 22
+      },
+      "revId": "f3f7a528e67631c10c7b8ab050b2d8f1c3ecc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "52ecfc67_5ba1d3b1",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 2
@@ -31,6 +77,92 @@
       "side": 1,
       "message": "Yes, I agree. This switch was much smaller initially, and had less exits. It recently grew with the introduction of exception handlers. We should eventually redesign the whole architecture of calling functions. We started with just two (direct and indirect), now we have four, and the new ones are more complex than the old ones.\nAs noted on one of the previous CLs, we are fine with landing this with the nested and duplicated switches, and leave a TODO to refactor this eventually.",
       "parentUuid": "52ecfc67_5ba1d3b1",
+      "revId": "f3f7a528e67631c10c7b8ab050b2d8f1c3ecc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c277f139_ed267fa3",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2683,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-13T15:58:27Z",
+      "side": 1,
+      "message": "nit: \"return call\"",
+      "range": {
+        "startLine": 2683,
+        "startChar": 33,
+        "endLine": 2683,
+        "endChar": 37
+      },
+      "revId": "f3f7a528e67631c10c7b8ab050b2d8f1c3ecc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db90e986_fdef7525",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2709,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-13T15:58:27Z",
+      "side": 1,
+      "message": "Could you please write a test for this case specifically? It seems a bit involved, and if we ever want to refactor the code, it would be good to have a test in place. I think an mjsunit test is most suited for this.\nTo do an indirect call to an internal function, you have to add the function to the function table, see https://cs.chromium.org/chromium/src/v8/test/mjsunit/wasm/indirect-tables.js?q\u003daddElementSegment\u0026dr\u003dC\u0026l\u003d112. The indirect call happens later then: https://cs.chromium.org/chromium/src/v8/test/mjsunit/wasm/indirect-tables.js?q\u003daddElementSegment\u0026dr\u003dC\u0026l\u003d147.\n\nHere is how you can enable the test just for the interpreter: https://cs.chromium.org/chromium/src/v8/test/mjsunit/wasm/interpreter.js?l\u003d5.\n\nIf WebAssembly code is still compiled even with the `--wasm-interpret-all`, then it\u0027s okay for me to add this test later after we added the TurboFan implementation in a separate CL.",
+      "revId": "f3f7a528e67631c10c7b8ab050b2d8f1c3ecc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a581cf0_848552f8",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2712,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-13T15:58:27Z",
+      "side": 1,
+      "message": "nit: It seems unnecessary to re-assign target here. It is not use later other than in the DCHECK.",
+      "range": {
+        "startLine": 2712,
+        "startChar": 20,
+        "endLine": 2712,
+        "endChar": 26
+      },
+      "revId": "f3f7a528e67631c10c7b8ab050b2d8f1c3ecc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67bcd09f_2530ed43",
+        "filename": "test/cctest/wasm/test-run-wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-13T15:58:27Z",
+      "side": 1,
+      "message": "As a reply to a comment in the original CL:\n\nCan you try an input value which causes a stack overflow with normal calls, and then check if it does not overflow with return-calls? I guess if you uses 10x that value, the test should be sufficiently stable so that it is not flaky on the bots. You can also set the stack limit with by changing FLAG_stack_size https://cs.chromium.org/chromium/src/v8/src/flag-definitions.h?q\u003dflag-definitions.h\u0026sq\u003dpackage:chromium\u0026dr\u0026l\u003d960. Please use a FlagScope (e.g. https://cs.chromium.org/chromium/src/v8/test/fuzzer/wasm-async.cc?dr\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d50) to adjust the stack limit.",
+      "range": {
+        "startLine": 179,
+        "startChar": 6,
+        "endLine": 179,
+        "endChar": 17
+      },
       "revId": "f3f7a528e67631c10c7b8ab050b2d8f1c3ecc9ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
