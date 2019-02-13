@@ -6,11 +6,15 @@
 
 """This script is used to analyze GCTracer's NVP output."""
 
+# for py2/py3 compatibility
+from __future__ import print_function
+from __future__ import absolute_import
+
 
 from argparse import ArgumentParser
 from copy import deepcopy
-from gc_nvp_common import split_nvp
-from math import ceil,log
+from .gc_nvp_common import split_nvp
+from math import ceil, log
 from sys import stdin
 
 
