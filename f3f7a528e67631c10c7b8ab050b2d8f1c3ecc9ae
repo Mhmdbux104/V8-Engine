@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "468061b1_5feae9f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-02-13T20:24:28Z",
+      "side": 1,
+      "message": "Some code review-review (sorry for the meta-ness).\n\nI don\u0027t think that focusing on things like the capitalization of \"TurboFan\" is a good use of anyone\u0027s time. Nor is there any agreed style guide for whether to capitalize CL descriptions, so imposing personal preference on that as a reviewer only serves to add friction to the code review process. For what it\u0027s worth, I can find mentions of both \"TurboFan\" and \"Turbofan\" in CLs in the recent past, including by you yourself (Clemens, that is), and they\u0027re also both common in the codebase.\n\nAs for the expanded description request, I too like to see that when it adds value. But \"when it adds value\" is important: when I ask for an expanded description, I try to explain what I would like to see there content-wise, at least at a high level. Is there something you think is important to explain for this CL?\n\nFor more, see https://chromium.googlesource.com/chromium/src/+/master/docs/cr_respect.md (the \"don\u0027t bikeshed\" section I think addresses the first part of this comment, and \"explain why\" addresses the second).",
+      "parentUuid": "0e835eb1_b763f692",
+      "revId": "f3f7a528e67631c10c7b8ab050b2d8f1c3ecc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d9c4cdec_b4618469",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 2
