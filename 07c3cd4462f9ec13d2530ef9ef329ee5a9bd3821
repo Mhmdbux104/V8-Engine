@@ -46,6 +46,30 @@
       "revId": "07c3cd4462f9ec13d2530ef9ef329ee5a9bd3821",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0616f0ec_52842e73",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-02-13T12:05:08Z",
+      "side": 1,
+      "message": "Ack. Fine with me, no strong opinion, as long as the default value is actually used in some places.",
+      "parentUuid": "d1994d32_6c5e678b",
+      "range": {
+        "startLine": 112,
+        "startChar": 37,
+        "endLine": 112,
+        "endChar": 49
+      },
+      "revId": "07c3cd4462f9ec13d2530ef9ef329ee5a9bd3821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
