@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4815a8c9_0af414c1",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-13T16:45:22Z",
+      "side": 1,
+      "message": "I also thought so, but the -\u003d operator doesn\u0027t remove the config if it doesn\u0027t use an absolute path too.",
+      "parentUuid": "0c491c3f_68303bd7",
+      "range": {
+        "startLine": 994,
+        "startChar": 21,
+        "endLine": 994,
+        "endChar": 35
+      },
+      "revId": "b4e646e82056246a18b8a8f2ecd15504bfae08cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4bb9213d_6e4fcfa9",
         "filename": "BUILD.gn",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "b4e646e82056246a18b8a8f2ecd15504bfae08cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cdb4ab3_37ce2dd8",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-13T16:45:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4bb9213d_6e4fcfa9",
+      "range": {
+        "startLine": 995,
+        "startChar": 2,
+        "endLine": 998,
+        "endChar": 3
+      },
+      "revId": "b4e646e82056246a18b8a8f2ecd15504bfae08cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

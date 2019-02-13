@@ -39,6 +39,24 @@
       "revId": "0250671640fe214e9fbb657b53a2b732098480b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8c416ed_5b393ad2",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 3054,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-13T16:45:22Z",
+      "side": 1,
+      "message": "Torque has a serious slowdown if compiled without optimizations, something like 10x, so I don\u0027t think we should disable optimiztions here. Instead, we might consider turning on optimizations even in debug builds. At least for goma-builds, this should speed-up things.",
+      "parentUuid": "41845469_c3fb7680",
+      "revId": "0250671640fe214e9fbb657b53a2b732098480b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
