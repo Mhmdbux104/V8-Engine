@@ -128,6 +128,30 @@
     },
     {
       "key": {
+        "uuid": "7d20990c_8a85bbc3",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2150,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-13T21:36:26Z",
+      "side": 1,
+      "message": "Never mind, we cannot add it to the validation of the generic CallFunctionImmediate.",
+      "parentUuid": "24e76f3a_9432d82c",
+      "range": {
+        "startLine": 2150,
+        "startChar": 21,
+        "endLine": 2150,
+        "endChar": 32
+      },
+      "revId": "6997d27c350646e8ba998bf8bbad7b2551855db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0fc5113c_9bd0d078",
         "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
         "patchSetId": 6
