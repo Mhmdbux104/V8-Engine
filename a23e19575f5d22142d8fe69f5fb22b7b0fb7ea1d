@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46d120f8_e7891af1",
+        "filename": "src/builtins/builtins-api-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-13T18:34:41Z",
+      "side": 1,
+      "message": "depending",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 17
+      },
+      "revId": "a23e19575f5d22142d8fe69f5fb22b7b0fb7ea1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28d0777b_71905bbf",
+        "filename": "src/builtins/builtins-api-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-13T18:34:41Z",
+      "side": 1,
+      "message": "I think the code is self-explanatory.",
+      "revId": "a23e19575f5d22142d8fe69f5fb22b7b0fb7ea1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ae5e8a8_e3e692f6",
+        "filename": "src/builtins/builtins-api-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-13T18:34:41Z",
+      "side": 1,
+      "message": "its",
+      "range": {
+        "startLine": 76,
+        "startChar": 40,
+        "endLine": 76,
+        "endChar": 44
+      },
+      "revId": "a23e19575f5d22142d8fe69f5fb22b7b0fb7ea1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "909fd347_59eec0e8",
+        "filename": "src/builtins/builtins-api-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-13T18:34:41Z",
+      "side": 1,
+      "message": "is",
+      "range": {
+        "startLine": 76,
+        "startChar": 63,
+        "endLine": 76,
+        "endChar": 66
+      },
+      "revId": "a23e19575f5d22142d8fe69f5fb22b7b0fb7ea1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d763ab39_35679ea1",
+        "filename": "src/builtins/builtins-api-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-13T18:34:41Z",
+      "side": 1,
+      "message": "How about saying something like \"otherwise we need to look for a compatible object in {receiver}\u0027s hidden-prototype chain\".",
+      "revId": "a23e19575f5d22142d8fe69f5fb22b7b0fb7ea1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01871197_1e4d54cd",
+        "filename": "src/builtins/builtins-api-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-13T18:34:41Z",
+      "side": 1,
+      "message": "its",
+      "revId": "a23e19575f5d22142d8fe69f5fb22b7b0fb7ea1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b322de0e_c42b18f1",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-13T18:34:41Z",
+      "side": 1,
+      "message": "Please add a short comment saying what the checks are.",
+      "revId": "a23e19575f5d22142d8fe69f5fb22b7b0fb7ea1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
