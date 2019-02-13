@@ -16,6 +16,24 @@
       "revId": "759778070d099d36a168dd8a85551e70f2fba5b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c679390_0c460a2a",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-02-13T16:13:23Z",
+      "side": 1,
+      "message": "Done. Good idea, I was also inclined to hoist it out into a separate function and just generate the calls via the macros, but your suggestion should yield even denser code.",
+      "parentUuid": "fbed974c_0b45b8d5",
+      "revId": "759778070d099d36a168dd8a85551e70f2fba5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
