@@ -120,6 +120,7 @@ consts_misc = [
         'value': 'PropertyDetails::FieldIndexField::kMask' },
     { 'name': 'prop_index_shift',
         'value': 'PropertyDetails::FieldIndexField::kShift' },
+
     { 'name': 'prop_representation_mask',
         'value': 'PropertyDetails::RepresentationField::kMask' },
     { 'name': 'prop_representation_shift',
@@ -144,7 +145,6 @@ consts_misc = [
         'value': 'Representation::Kind::kTagged' },
     { 'name': 'prop_representation_external',
         'value': 'Representation::Kind::kExternal' },
-
     { 'name': 'prop_desc_key',
         'value': 'DescriptorArray::kEntryKeyIndex' },
     { 'name': 'prop_desc_details',
@@ -314,6 +314,7 @@ header = '''
 #include "src/contexts.h"
 #include "src/objects.h"
 #include "src/objects/data-handler.h"
+#include "src/objects/frame-array.h"
 #include "src/objects/js-promise.h"
 #include "src/objects/js-regexp-string-iterator.h"
 
@@ -329,6 +330,11 @@ extern "C" {
 STACK_FRAME_TYPE_LIST(FRAME_CONST)
 
 #undef FRAME_CONST
+
+#define FRAME_ARRAY_OFFSET(value, klass) \
+    int v8dbg_FrameArray_##value##_##klass = FrameArray::k##value##Offset;
+FRAME_ARRAY_FIELD_LIST(FRAME_ARRAY_OFFSET)
+#undef FRAME_ARRAY_OFFSETS
 
 ''' % sys.argv[0];
 
