@@ -125,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "1f46a2ce_f46b551a",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 2737,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-13T17:56:49Z",
+      "side": 1,
+      "message": "This refactor is not recommended because the BuildWasmReturnCall also has another change: invoking TailCall rather than Call.",
+      "parentUuid": "328f06b3_922ffc24",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5c2ec07_9a5c479a",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 36
@@ -175,6 +193,42 @@
       "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2c6327f_d79a0707",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 2764,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-13T17:56:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c08e8b85_a617a5f9",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a6daaec_c3e7cbc6",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 2764,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-13T17:56:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c08e8b85_a617a5f9",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -845,6 +899,24 @@
     },
     {
       "key": {
+        "uuid": "ee542ac1_4cb7c375",
+        "filename": "test/cctest/wasm/test-run-wasm-js.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-13T17:56:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a3a2a5f7_190f3ed8",
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef96dfaa_5241a586",
         "filename": "test/cctest/wasm/test-run-wasm-js.cc",
         "patchSetId": 36
@@ -924,6 +996,30 @@
       "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8365552_b8d0a2ff",
+        "filename": "test/cctest/wasm/test-run-wasm-js.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-13T17:56:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6aae4922_dc8a98e4",
+      "range": {
+        "startLine": 490,
+        "startChar": 60,
+        "endLine": 490,
+        "endChar": 64
+      },
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1018,6 +1114,30 @@
       "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e01f48b_1ba92a83",
+        "filename": "test/cctest/wasm/test-run-wasm-js.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-13T17:56:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bb2e56c0_d6dd3a63",
+      "range": {
+        "startLine": 530,
+        "startChar": 15,
+        "endLine": 530,
+        "endChar": 30
+      },
+      "revId": "bc26e8aa1db5dc239bde3ea100b404e436eb66d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
