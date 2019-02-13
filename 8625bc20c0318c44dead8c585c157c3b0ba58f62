@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63f59c10_758b2a45",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1954,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-13T10:31:59Z",
+      "side": 1,
+      "message": "I\u0027m fine with this being done as a followup CL, but could you move the no_feedback cases into the IC itself and if possible do the generic lookup without falling back to the C++ runtime if possible. You can use this CL as a basis: https://chromium-review.googlesource.com/c/v8/v8/+/1460946",
+      "revId": "8625bc20c0318c44dead8c585c157c3b0ba58f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
