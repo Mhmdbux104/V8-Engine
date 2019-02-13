@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2d1f734_ce194d5d",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2163,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-02-13T19:14:11Z",
+      "side": 1,
+      "message": "This can continue to use factory-\u003eInternalizeUtf8String(\"description\"), there\u0027s no advantage to adding it to heap-symbols.h.",
+      "range": {
+        "startLine": 2163,
+        "startChar": 45,
+        "endLine": 2163,
+        "endChar": 74
+      },
+      "revId": "1033595eb135b2ab3f335ad72422c8023d34ffe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbe25807_5d5e0643",
+        "filename": "src/heap-symbols.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-02-13T19:14:11Z",
+      "side": 1,
+      "message": "Not needed, see above. Putting strings here is only useful if they\u0027re referenced post-bootstrapping (where there\u0027s a runtime performance impact).",
+      "revId": "1033595eb135b2ab3f335ad72422c8023d34ffe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
