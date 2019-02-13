@@ -815,6 +815,9 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   TNode<UintPtrT> Unsigned(TNode<WordT> x) {
     return UncheckedCast<UintPtrT>(x);
   }
+  TNode<RawPtrT> UncheckedCastRawPtr(TNode<WordT> x) {
+    return UncheckedCast<RawPtrT>(x);
+  }
 
   static constexpr int kTargetParameterIndex = -1;
 
