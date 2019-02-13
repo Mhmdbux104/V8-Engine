@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38063233_ce260142",
+        "filename": "test/js-perf-test/Strings/string-toLocaleCase.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-02-13T19:52:58Z",
+      "side": 1,
+      "message": "I think you want to store the result somewhere and return it so that the optimizing doesn\u0027t just dead code eliminate this entire benchmark.",
+      "revId": "54a67b76477563c099af127e42590cd8bc34a936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
