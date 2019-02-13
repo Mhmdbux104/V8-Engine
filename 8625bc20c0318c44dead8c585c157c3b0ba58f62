@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8cf71587_0c0dd704",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1322312
+      },
+      "writtenOn": "2019-02-13T23:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25f3d290_79df8c93",
+      "revId": "8625bc20c0318c44dead8c585c157c3b0ba58f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d77dd101_0f28fbc1",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 16
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "b6260603_10fb2a5c",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1322312
+      },
+      "writtenOn": "2019-02-13T23:50:21Z",
+      "side": 1,
+      "message": "I hadn\u0027t considered the megamorphic cache. I am planning plan to make a follow up CL to use the cache so I changed this to a runtime throw. This has the added advantage of allowing the same handler to be used for both Has and Load in this case.",
+      "parentUuid": "d77dd101_0f28fbc1",
+      "revId": "8625bc20c0318c44dead8c585c157c3b0ba58f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63f59c10_758b2a45",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 16
@@ -50,6 +86,24 @@
       "revId": "8625bc20c0318c44dead8c585c157c3b0ba58f62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41095b34_58c183eb",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1954,
+      "author": {
+        "id": 1322312
+      },
+      "writtenOn": "2019-02-13T23:50:21Z",
+      "side": 1,
+      "message": "Will do as a follow up.",
+      "parentUuid": "63f59c10_758b2a45",
+      "revId": "8625bc20c0318c44dead8c585c157c3b0ba58f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
