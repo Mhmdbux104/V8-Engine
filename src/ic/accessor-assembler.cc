@@ -1065,10 +1065,20 @@ void AccessorAssembler::OverwriteExistingFastDataProperty(
     if (FLAG_track_constant_fields && !do_transitioning_store) {
       // TODO(ishell): Taking the slow path is not necessary if new and old
       // values are identical.
-      GotoIf(Word32Equal(
-                 DecodeWord32<PropertyDetails::ConstnessField>(details),
-                 Int32Constant(static_cast<int32_t>(VariableMode::kConst))),
-             slow);
+      Label non_const(this);
+      GotoIfNot(Word32Equal(
+                    DecodeWord32<PropertyDetails::ConstnessField>(details),
+                    Int32Constant(static_cast<int32_t>(VariableMode::kConst))),
+                &non_const);
+
+      TVARIABLE(Object, var_original_value);
+      LoadPropertyFromFastObject(
+          object, object_map,
+          TNode<DescriptorArray>::UncheckedCast(descriptors),
+          descriptor_name_index, details, &var_original_value);
+      BranchIfSameValue(value, var_original_value.value(), &done, slow);
+
+      BIND(&non_const);
     }
 
     Node* representation =
