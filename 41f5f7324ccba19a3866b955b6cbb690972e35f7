@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "889427eb_b83a8bb9",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-02-13T15:30:13Z",
+      "side": 1,
+      "message": "I\u0027m not sure if there\u0027s a better Torque way of doing this type of conversion.  Suggestions are welcome!",
+      "revId": "41f5f7324ccba19a3866b955b6cbb690972e35f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
