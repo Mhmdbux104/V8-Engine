@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e70621a_064ffeb7",
+        "filename": "test/unittests/wasm/streaming-decoder-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-13T17:52:06Z",
+      "side": 0,
+      "message": "It looks weird to me that you just change the test here. Do you have a good reason for it? I don\u0027t see that the changed test is in any way better than the original test, and therefore I would prefer to just keep the original test unchanged.",
+      "range": {
+        "startLine": 582,
+        "startChar": 0,
+        "endLine": 587,
+        "endChar": 33
+      },
+      "revId": "1534781f3ef463277602f23e494d8a4e7b27720d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
