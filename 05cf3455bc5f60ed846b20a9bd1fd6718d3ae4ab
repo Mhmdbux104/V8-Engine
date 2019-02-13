@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32c952d7_f16b9309",
+        "filename": "src/frames.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1309,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-13T09:14:58Z",
+      "side": 1,
+      "message": "Drop if and bytecode variable since EnsureSourcePositionsAvailable already does this.",
+      "revId": "05cf3455bc5f60ed846b20a9bd1fd6718d3ae4ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61793b31_a02532bc",
+        "filename": "src/interpreter/bytecode-array-writer.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-13T09:14:58Z",
+      "side": 1,
+      "message": "I think we don\u0027t want to log this since it\u0027s not the code line position yet (just do it when we lazy compile it later).",
+      "revId": "05cf3455bc5f60ed846b20a9bd1fd6718d3ae4ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac4b7065_ceca1dd8",
+        "filename": "src/objects-printer.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-13T09:14:58Z",
+      "side": 1,
+      "message": "memory",
+      "revId": "05cf3455bc5f60ed846b20a9bd1fd6718d3ae4ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72bf7ad7_748dd583",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-13T09:14:58Z",
+      "side": 1,
+      "message": "I like the new name, thanks.",
+      "revId": "05cf3455bc5f60ed846b20a9bd1fd6718d3ae4ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e79ded9_5074c673",
+        "filename": "src/unoptimized-compilation-info.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-13T09:14:58Z",
+      "side": 1,
+      "message": "We should also collect source positions if the function isn\u0027t able to be lazily compiled (to ensure we don\u0027t miss cases that can\u0027t lazy parse in the future).",
+      "revId": "05cf3455bc5f60ed846b20a9bd1fd6718d3ae4ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "09036481_37ebb276",
+        "filename": "src/compiler.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1150,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-13T09:14:58Z",
+      "side": 1,
+      "message": "Right, I remember you mentioning that now. I think you are right, we could probably fix them to be able to lazy compile. Either way, I think we should make it so we only lazy collect source positions for functions that can be lazily parsed / compiled, and then have a follow-up CL that makes allow-native-functions lazily compilable and have lazy source positions (that will also have the side effect of increasing lazy parse/compile coverage.",
+      "parentUuid": "a898d105_17327fd3",
+      "range": {
+        "startLine": 1150,
+        "startChar": 2,
+        "endLine": 1150,
+        "endChar": 71
+      },
+      "revId": "cb4344603ee32e62c92d8f75bc20cbcd9fa5505b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fee724dc_990eae3d",
         "filename": "src/interpreter/bytecode-array-writer.cc",
         "patchSetId": 21
