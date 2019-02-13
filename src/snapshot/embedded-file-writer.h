@@ -78,9 +78,10 @@ class EmbeddedFileWriterInterface {
   virtual const char* GetExternallyCompiledFilename(int index) const = 0;
   virtual int GetExternallyCompiledFilenameCount() const = 0;
 
-  // The isolate will call the method below just prior to replacing the
+  // The isolate will call the methods below just prior to replacing the
   // compiled builtin Code objects with trampolines.
   virtual void PrepareBuiltinSourcePositionMap(Builtins* builtins) = 0;
+  virtual void PrepareBuiltinUnwindData(Builtins* builtins) = 0;
 };
 
 // Generates the embedded.S file which is later compiled into the final v8
@@ -120,6 +121,7 @@ class EmbeddedFileWriter : public EmbeddedFileWriterInterface {
   }
 
   void PrepareBuiltinSourcePositionMap(Builtins* builtins) override;
+  void PrepareBuiltinUnwindData(Builtins* builtins) override;
 
   void SetEmbeddedFile(const char* embedded_src_path) {
     embedded_src_path_ = embedded_src_path;
@@ -291,8 +293,13 @@ class EmbeddedFileWriter : public EmbeddedFileWriterInterface {
       w->Newline();
     }
 
+    WriteUnwindInfo(w, blob);
+
     w->FileEpilogue();
   }
+
+  void WriteUnwindInfo(PlatformDependentEmbeddedFileWriter* w,
+                       const i::EmbeddedData* blob) const;
 
 #if defined(_MSC_VER) && !defined(__clang__)
 #define V8_COMPILER_IS_MSVC
@@ -409,6 +416,7 @@ class EmbeddedFileWriter : public EmbeddedFileWriterInterface {
   }
 
   std::vector<byte> source_positions_[Builtins::builtin_count];
+  std::vector<int> unwind_infos_[Builtins::builtin_count];
 
   // In assembly directives, filename ids need to begin with 1.
   static const int kFirstExternalFilenameId = 1;

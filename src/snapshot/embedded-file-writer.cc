@@ -9,6 +9,11 @@
 
 #include "src/objects/code-inl.h"
 
+#if defined(V8_OS_WIN) && defined(V8_TARGET_ARCH_X64)
+//#include "src/x64/assembler-x64.h"
+#include "src/x64/unwinding-info-win.h"
+#endif
+
 namespace v8 {
 namespace internal {
 
@@ -124,6 +129,22 @@ void EmbeddedFileWriter::PrepareBuiltinSourcePositionMap(Builtins* builtins) {
         code->SourcePositionTable()->GetDataStartAddress(),
         code->SourcePositionTable()->GetDataEndAddress());
     source_positions_[i] = data;
+  }
+}
+
+void EmbeddedFileWriter::PrepareBuiltinUnwindData(Builtins* builtins) {
+  for (int i = 0; i < Builtins::builtin_count; i++) {
+    // Retrieve the Unwinding info and copy it.
+    Code code = builtins->builtin(i);
+    // Verify that the code object is still the "real code" and not a
+    // trampoline (which wouldn't have unwinding data).
+    DCHECK(!code->is_off_heap_trampoline());
+    if (code.has_unwinding_info()) {
+      DCHECK_EQ(code->unwinding_info_size() % sizeof(int), 0);
+      size_t num_items = code->unwinding_info_size() / sizeof(int);
+      int* items = reinterpret_cast<int*>(code->unwinding_info_start());
+      unwind_infos_[i] = std::vector<int>(items, items + num_items);
+    }
   }
 }
 
@@ -636,6 +657,78 @@ int PlatformDependentEmbeddedFileWriter::IndentedDataDirective(
 
 #undef SYMBOL_PREFIX
 #undef V8_COMPILER_IS_MSVC
+
+void EmbeddedFileWriter::WriteUnwindInfo(PlatformDependentEmbeddedFileWriter* w,
+                                         const i::EmbeddedData* blob) const {
+#if defined(V8_OS_WIN) && defined(V8_TARGET_ARCH_X64)
+  char embedded_blob_data_symbol[kTemporaryStringLength];
+  i::SNPrintF(i::Vector<char>(embedded_blob_data_symbol),
+              "v8_%s_embedded_blob_data_", embedded_variant_);
+
+  // Emit XDATA
+  w->Comment("xdata for all the code in the embedded blob.");
+  fprintf(w->fp(), ".section .xdata\n");
+  w->DeclareLabel("Builtins_UnwindInfo");
+  Win64UnwindInfo::V8UnwindData xdata;
+  WriteBinaryContentsAsInlineAssembly(w, reinterpret_cast<uint8_t*>(&xdata),
+                                      sizeof(xdata));
+  w->Comment("    ExceptionHandler");
+  fprintf(w->fp(), "  .rva CrashForExceptionInNonABICompliantCodeRange\n");
+
+  // Emit PDATA
+  w->Comment(
+      "pdata for all the code in the embedded blob (structs of type "
+      "RUNTIME_FUNCTION).");
+  w->Comment("    BeginAddress");
+  w->Comment("    EndAddress");
+  w->Comment("    UnwindInfoAddress");
+  fprintf(w->fp(), ".section .pdata\n");
+
+  Address prev_builtin_start = 0;
+  Address prev_builtin_end = 0;
+  for (int i = 0; i < i::Builtins::builtin_count; i++) {
+    if (blob->ContainsBuiltin(i)) {
+      Address builtin_start = blob->InstructionStartOfBuiltin(i) -
+                              reinterpret_cast<Address>(blob->data());
+      uint32_t builtin_size = blob->InstructionSizeOfBuiltin(i);
+
+      const std::vector<int>& xdata_desc = unwind_infos_[i];
+      if (xdata_desc.empty()) {
+        fprintf(w->fp(), "  .rva %s + %llu\n", embedded_blob_data_symbol,
+                std::max(prev_builtin_end,
+                         builtin_start - Win64UnwindInfo::kRbpPrefixLength));
+        fprintf(w->fp(), "  .rva %s + %llu\n", embedded_blob_data_symbol,
+                builtin_start + builtin_size);
+        fprintf(w->fp(), "  .rva Builtins_UnwindInfo\n");
+      } else {
+        if (xdata_desc[0] > 0) {
+          fprintf(w->fp(), "  .rva %s + %llu\n", embedded_blob_data_symbol,
+                  std::max(prev_builtin_end,
+                           builtin_start - Win64UnwindInfo::kRbpPrefixLength));
+          fprintf(w->fp(), "  .rva %s + %llu\n", embedded_blob_data_symbol,
+                  builtin_start + xdata_desc[0]);
+          fprintf(w->fp(), "  .rva Builtins_UnwindInfo\n");
+        }
+
+        for (size_t j = 0; j < xdata_desc.size(); j++) {
+          int chunkStart = xdata_desc[j];
+          int chunkEnd =
+              (j < xdata_desc.size() - 1) ? xdata_desc[j + 1] : builtin_size;
+          fprintf(w->fp(), "  .rva %s + %llu\n", embedded_blob_data_symbol,
+                  builtin_start + chunkStart);
+          fprintf(w->fp(), "  .rva %s + %llu\n", embedded_blob_data_symbol,
+                  builtin_start + chunkEnd);
+          fprintf(w->fp(), "  .rva Builtins_UnwindInfo\n");
+        }
+      }
+      prev_builtin_start = builtin_start;
+      prev_builtin_end = builtin_start + builtin_size;
+      w->Newline();
+    }
+  }
+  w->Newline();
+#endif
+}
 
 }  // namespace internal
 }  // namespace v8
