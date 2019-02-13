@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbed974c_0b45b8d5",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-13T15:52:22Z",
+      "side": 1,
+      "message": "This macro list will generate quite some code.\nWDYT about letting it generate a static array instead, and then just iterate the array to create the stub jump table?\n\nSomething like this:\n\n#define RUNTIME_STUB(Name) {Builtins::k##Name, WasmCode::k##Name},\n#define RUNTIME_STUB_TRAP(Name) RUNTIME_STUB(ThrowWasm##Name)\n  std::pair\u003cBuiltins::Name, WasmCode::RuntimeStubId\u003e wasm_runtime_stubs[] \u003d {\n      WASM_RUNTIME_STUB_LIST(RUNTIME_STUB, RUNTIME_STUB_TRAP)};\n#undef RUNTIME_STUB\n#undef RUNTIME_STUB_TRAP\n  for (auto pair : wasm_runtime_stubs) {\n    [...]\n  }",
+      "revId": "759778070d099d36a168dd8a85551e70f2fba5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
