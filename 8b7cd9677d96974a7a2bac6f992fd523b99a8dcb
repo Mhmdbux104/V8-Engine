@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f8381808_2079a51d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-02-13T11:25:03Z",
+      "side": 1,
+      "message": "Thanks! Done.",
+      "parentUuid": "08624b74_396042b1",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "8b7cd9677d96974a7a2bac6f992fd523b99a8dcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6666d88a_843eee1c",
         "filename": "src/ic/ic.cc",
         "patchSetId": 1
