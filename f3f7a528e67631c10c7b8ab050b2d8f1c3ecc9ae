@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52ecfc67_5ba1d3b1",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2674,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-02-13T01:54:21Z",
+      "side": 1,
+      "message": "As the duplication of this section was a point of discussion on previous iterations of this patch, I wanted to offer my 2 cents to concur with Francis that the three different sorts of exits from this switch statement (break, return, continue) makes it too ugly to be worth extracting this logic into a helper method.\n\nAs an exercise I just tried it locally, and I had to:\n\n- Invent an enum to describe the control flow for the caller to take\n- Handle that enum (with another switch, or a couple if-statements, in each caller)\n- Make {target} an out-param (since it\u0027s mutated inside the switch)\n- Pass six arguments (decoder, code, pc, limit, target, and imm_length)\n\nAnd all of that still didn\u0027t handle the code that immediately follows this (to do that, I\u0027d have also had to pass a bool to decide what behavior to have).\n\nIf other reviewers have concrete ideas for how this could be extracted in a  way that doesn\u0027t have such pitfalls, I\u0027d be interested to hear those ideas!",
+      "revId": "f3f7a528e67631c10c7b8ab050b2d8f1c3ecc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
