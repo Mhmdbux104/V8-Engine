@@ -2398,6 +2398,23 @@ MaybeLocal<UnboundScript> ScriptCompiler::CompileUnboundInternal(
                      CompileUnbound, MaybeLocal<UnboundScript>(),
                      InternalEscapableScope);
 
+  CompileOptions compile_options = options;
+
+  bool sourcelessCodeCache =
+      (options & ScriptCompiler::kSourcelessCodeCache) != 0;
+  options = static_cast<ScriptCompiler::CompileOptions>(
+      options & ~ScriptCompiler::kSourcelessCodeCache);
+
+  bool original_flag_lazy = i::FLAG_lazy;
+  bool original_flag_predictable = i::FLAG_predictable;
+
+  if (sourcelessCodeCache &&
+      options == ScriptCompiler::kNoCompileOptions) {
+    i::FLAG_lazy = false;
+    i::FLAG_predictable = true;
+    i::CpuFeatures::Reinitialize();
+  }
+
   i::ScriptData* script_data = nullptr;
   if (options == kConsumeCodeCache) {
     DCHECK(source->cached_data);
@@ -2416,10 +2433,26 @@ MaybeLocal<UnboundScript> ScriptCompiler::CompileUnboundInternal(
   i::MaybeHandle<i::SharedFunctionInfo> maybe_function_info =
       i::Compiler::GetSharedFunctionInfoForScript(
           isolate, str, script_details, source->resource_options, nullptr,
-          script_data, options, no_cache_reason, i::NOT_NATIVES_CODE);
+          script_data, compile_options, no_cache_reason, i::NOT_NATIVES_CODE);
   if (options == kConsumeCodeCache) {
     source->cached_data->rejected = script_data->rejected();
   }
+
+  if (sourcelessCodeCache &&
+      options == ScriptCompiler::kNoCompileOptions) {
+    i::FLAG_lazy = original_flag_lazy;
+    i::FLAG_predictable = original_flag_predictable;
+    i::CpuFeatures::Reinitialize();
+  }
+
+  if (sourcelessCodeCache &&
+      options == ScriptCompiler::kConsumeCodeCache &&
+      !source->cached_data->rejected) {
+    auto script = reinterpret_cast<i::Script*>(
+        maybe_function_info.ToHandleChecked()->script());
+    script->set_source(isolate->heap()->undefined_value());
+  }
+
   delete script_data;
   has_pending_exception = !maybe_function_info.ToHandle(&result);
   RETURN_ON_FAILED_EXECUTION(UnboundScript);
@@ -2455,6 +2488,11 @@ MaybeLocal<Script> ScriptCompiler::Compile(Local<Context> context,
 MaybeLocal<Module> ScriptCompiler::CompileModule(
     Isolate* isolate, Source* source, CompileOptions options,
     NoCacheReason no_cache_reason) {
+
+  CompileOptions compile_options = options;
+  options = static_cast<CompileOptions>(
+      options & ~CompileOptions::kSourcelessCodeCache);
+
   CHECK(options == kNoCompileOptions || options == kConsumeCodeCache);
 
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
@@ -2463,7 +2501,7 @@ MaybeLocal<Module> ScriptCompiler::CompileModule(
                   "v8::ScriptCompiler::CompileModule",
                   "Invalid ScriptOrigin: is_module must be true");
   auto maybe =
-      CompileUnboundInternal(isolate, source, options, no_cache_reason);
+      CompileUnboundInternal(isolate, source, compile_options, no_cache_reason);
   Local<UnboundScript> unbound;
   if (!maybe.ToLocal(&unbound)) return MaybeLocal<Module>();
 
@@ -2502,6 +2540,9 @@ MaybeLocal<Function> ScriptCompiler::CompileFunctionInContext(
   PREPARE_FOR_EXECUTION(v8_context, ScriptCompiler, CompileFunctionInContext,
                         Function);
   TRACE_EVENT_CALL_STATS_SCOPED(isolate, "v8", "V8.ScriptCompiler");
+
+  options = static_cast<CompileOptions>(
+      options & ~CompileOptions::kSourcelessCodeCache);
 
   DCHECK(options == CompileOptions::kConsumeCodeCache ||
          options == CompileOptions::kEagerCompile ||
@@ -2571,6 +2612,10 @@ ScriptCompiler::ScriptStreamingTask* ScriptCompiler::StartStreamingScript(
   if (!i::FLAG_script_streaming) {
     return nullptr;
   }
+
+  CompileOptions options = static_cast<CompileOptions>(
+      options & ~CompileOptions::kSourcelessCodeCache);
+
   // We don't support other compile options on streaming background compiles.
   // TODO(rmcilroy): remove CompileOptions from the API.
   CHECK(options == ScriptCompiler::kNoCompileOptions);
