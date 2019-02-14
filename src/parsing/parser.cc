@@ -2756,6 +2756,15 @@ void Parser::DeclareClassVariable(const AstRawString* name,
   }
 }
 
+void Parser::DeclareClassBrandVariable(const AstRawString* name,
+                                       ClassInfo* class_info,
+                                       int class_token_pos) {
+  const AstRawString* brand_name =
+      ClassPrivateBrandName(ast_value_factory(), name);
+  class_info->brand = CreateSyntheticContextVariable(brand_name);
+  class_info->brand->set_initializer_position(class_token_pos);
+}
+
 // TODO(gsathya): Ideally, this should just bypass scope analysis and
 // allocate a slot directly on the context. We should just store this
 // index in the AST, instead of storing the variable.
@@ -2799,32 +2808,52 @@ void Parser::DeclareClassField(ClassLiteralProperty* property,
 // following fields of class_info, as appropriate:
 //   - constructor
 //   - properties
-void Parser::DeclareClassProperty(const AstRawString* class_name,
+void Parser::DeclareClassProperty(const AstRawString* property_name,
                                   ClassLiteralProperty* property,
-                                  bool is_constructor, ClassInfo* class_info) {
+                                  ClassLiteralProperty::Kind kind,
+                                  bool is_constructor, bool is_private,
+                                  bool is_static, ClassInfo* class_info) {
+  DCHECK_NE(kind, ClassLiteralProperty::Kind::FIELD);
+
   if (is_constructor) {
     DCHECK(!class_info->constructor);
     class_info->constructor = property->value()->AsFunctionLiteral();
     DCHECK_NOT_NULL(class_info->constructor);
     class_info->constructor->set_raw_name(
-        class_name != nullptr ? ast_value_factory()->NewConsString(class_name)
-                              : nullptr);
+        property_name != nullptr
+            ? ast_value_factory()->NewConsString(property_name)
+            : nullptr);
     return;
   }
 
   class_info->properties->Add(property, zone());
+
+  if (!is_private) {
+    return;
+  }
+
+  DCHECK(allow_harmony_private_methods());
+  if (!is_static) {
+    class_info->instance_methods_or_accessors->Add(property, zone());
+  }
+  Variable* private_name_var =
+      CreateSyntheticContextVariable(ClassPrivateMethodName(
+          ast_value_factory(), property_name, property->kind()));
+  private_name_var->set_initializer_position(property->value()->position());
+  property->set_private_name_var(private_name_var);
 }
 
 FunctionLiteral* Parser::CreateInitializerFunction(
     const char* name, DeclarationScope* scope,
-    ZonePtrList<ClassLiteral::Property>* fields) {
+    ZonePtrList<ClassLiteral::Property>* fields, Variable* brand) {
   DCHECK_EQ(scope->function_kind(),
             FunctionKind::kClassMembersInitializerFunction);
   // function() { .. class fields initializer .. }
   ScopedPtrList<Statement> statements(pointer_buffer());
-  InitializeClassMembersStatement* static_fields =
-      factory()->NewInitializeClassMembersStatement(fields, kNoSourcePosition);
-  statements.Add(static_fields);
+  InitializeClassMembersStatement* stmt =
+      factory()->NewInitializeClassMembersStatement(fields, brand,
+                                                    kNoSourcePosition);
+  statements.Add(stmt);
   return factory()->NewFunctionLiteral(
       ast_value_factory()->GetOneByteString(name), scope, statements, 0, 0, 0,
       FunctionLiteral::kNoDuplicateParameters,
@@ -2865,19 +2894,19 @@ Expression* Parser::RewriteClassLiteral(Scope* block_scope,
   if (class_info->has_static_class_fields) {
     static_fields_initializer = CreateInitializerFunction(
         "<static_fields_initializer>", class_info->static_fields_scope,
-        class_info->static_fields);
+        class_info->static_fields, nullptr);
   }
 
   FunctionLiteral* instance_members_initializer_function = nullptr;
   if (class_info->has_instance_members) {
     instance_members_initializer_function = CreateInitializerFunction(
         "<instance_members_initializer>", class_info->instance_members_scope,
-        class_info->instance_fields);
+        class_info->instance_fields, class_info->brand);
     class_info->constructor->set_requires_instance_members_initializer(true);
   }
 
   ClassLiteral* class_literal = factory()->NewClassLiteral(
-      block_scope, class_info->variable, class_info->extends,
+      block_scope, class_info->variable, class_info->brand, class_info->extends,
       class_info->constructor, class_info->properties,
       static_fields_initializer, instance_members_initializer_function, pos,
       end_pos, class_info->has_name_static_property,
