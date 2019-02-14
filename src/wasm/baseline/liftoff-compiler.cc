@@ -1664,6 +1664,10 @@ class LiftoffCompiler {
     }
 
     __ PushRegister(kWasmI32, result);
+
+    // Add an explicit StackCheck at the end of a MemoryGrow instruction
+    // so that if a shared Grow is triggered, instances are updated correctly.
+    StackCheck(0);
   }
 
   void CallDirect(FullDecoder* decoder,
