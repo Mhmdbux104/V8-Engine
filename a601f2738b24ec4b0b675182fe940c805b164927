@@ -22,6 +22,30 @@
       "revId": "a601f2738b24ec4b0b675182fe940c805b164927",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4921b1ab_a85033ea",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-02-14T18:35:00Z",
+      "side": 1,
+      "message": "Nice catch, it looks like spurious wakeups can happen on win32, yeah. When WaitFor returns false, this means the timeout did elapse (source: https://cs.chromium.org/chromium/src/v8/src/base/platform/condition-variable.cc?q\u003dconditionvariable::waitfor\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d113), so in that case we\u0027re safe.\n\nI\u0027ve added a check for running_ when true is returned from WaitFor, so that we can wait again if we were interrupted prematurely.",
+      "parentUuid": "93ee65fe_60c90a5c",
+      "range": {
+        "startLine": 215,
+        "startChar": 26,
+        "endLine": 215,
+        "endChar": 33
+      },
+      "revId": "a601f2738b24ec4b0b675182fe940c805b164927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
