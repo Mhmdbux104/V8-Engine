@@ -16,6 +16,24 @@
       "revId": "54a67b76477563c099af127e42590cd8bc34a936",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02f66017_a1e58e2c",
+        "filename": "test/js-perf-test/Strings/string-toLocaleCase.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2019-02-14T01:23:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38063233_ce260142",
+      "revId": "54a67b76477563c099af127e42590cd8bc34a936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
