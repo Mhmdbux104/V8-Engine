@@ -924,12 +924,12 @@ class WasmDecoder : public Decoder {
     return true;
   }
 
-  inline bool CanTailCall(FunctionSig* tgt_sig) {
-    if (tgt_sig == nullptr) return false;
+  inline bool CanReturnCall(FunctionSig* target_sig) {
+    if (target_sig == nullptr) return false;
     size_t num_returns = sig_->return_count();
-    if (num_returns != tgt_sig->return_count()) return false;
+    if (num_returns != target_sig->return_count()) return false;
     for (size_t i = 0; i < num_returns; ++i) {
-      if (sig_->GetReturn(i) != tgt_sig->GetReturn(i)) return false;
+      if (sig_->GetReturn(i) != target_sig->GetReturn(i)) return false;
     }
     return true;
   }
