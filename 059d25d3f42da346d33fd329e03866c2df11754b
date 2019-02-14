@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aec69361_542133ee",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1231,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-14T16:01:10Z",
+      "side": 1,
+      "message": "times_system_pointer_size?",
+      "revId": "059d25d3f42da346d33fd329e03866c2df11754b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51d7e6e7_68b50689",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2249,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-14T16:01:10Z",
+      "side": 1,
+      "message": "should this be times_tagged_size?",
+      "revId": "059d25d3f42da346d33fd329e03866c2df11754b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e6064be_9db6d078",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2514,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-14T16:01:10Z",
+      "side": 1,
+      "message": "times_system_ptr",
+      "revId": "059d25d3f42da346d33fd329e03866c2df11754b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
