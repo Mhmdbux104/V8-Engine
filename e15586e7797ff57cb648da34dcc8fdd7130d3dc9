@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df9bb0ec_412e61a6",
+        "filename": "test/js-perf-test/Strings/string-normalize.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2019-02-14T22:49:51Z",
+      "side": 1,
+      "message": "The input is not terribly interesting especially for NFC.  All the characters are already in NFC and pre-scan optimization by ICU would work very well.   \n\nOTOH, I\u0027m not sure what input would be the best for perf measurement. The input made up of Latin letters used in Vietnamese, Hangul (precomposed and not-precomposed), some Indic script letters with NFC!\u003dNFD, polytonic Greek, various math alphabets, etc can be considered, but they\u0027d not be typical.",
+      "range": {
+        "startLine": 22,
+        "startChar": 21,
+        "endLine": 22,
+        "endChar": 46
+      },
+      "revId": "e15586e7797ff57cb648da34dcc8fdd7130d3dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
