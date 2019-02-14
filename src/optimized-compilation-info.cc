@@ -30,6 +30,7 @@ OptimizedCompilationInfo::OptimizedCompilationInfo(
   // more memory consumption.
   if (isolate->NeedsDetailedOptimizedCodeLineInfo()) {
     MarkAsSourcePositionsEnabled();
+    SharedFunctionInfo::EnsureSourcePositionsAvailable(isolate, shared);
   }
 
   SetTracingFlags(shared->PassesFilter(FLAG_trace_turbo_filter));
