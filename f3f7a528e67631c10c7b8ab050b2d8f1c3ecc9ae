@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "06abe235_f4d43213",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-14T23:28:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0e835eb1_b763f692",
+      "revId": "f3f7a528e67631c10c7b8ab050b2d8f1c3ecc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9c4cdec_b4618469",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 2
@@ -48,6 +66,30 @@
       "writtenOn": "2019-02-13T15:58:27Z",
       "side": 1,
       "message": "Nit: I think it would be good to give this function a more concrete name. Since it is more or less a wrapper around EnsureStackSpace, what about `EnsureStackSpaceForCall`?",
+      "range": {
+        "startLine": 1365,
+        "startChar": 7,
+        "endLine": 1365,
+        "endChar": 16
+      },
+      "revId": "f3f7a528e67631c10c7b8ab050b2d8f1c3ecc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "455b03d8_e9517b2e",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1365,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-14T23:28:02Z",
+      "side": 1,
+      "message": "It does a bit more than ensuring space - it validates that the call is ok for example.\nHow about EnsureCallOk?",
+      "parentUuid": "d9c4cdec_b4618469",
       "range": {
         "startLine": 1365,
         "startChar": 7,
@@ -77,6 +119,24 @@
     },
     {
       "key": {
+        "uuid": "63fa3e60_1d82e1c1",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1520,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-14T23:28:02Z",
+      "side": 1,
+      "message": "Colloquialism. It means that the existing frame has been rebuilt to look like a new different frame. It now looks like a call to the new child function.\nI will add a small edit to clarify",
+      "parentUuid": "2ca8999f_36ec7433",
+      "revId": "f3f7a528e67631c10c7b8ab050b2d8f1c3ecc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4feae39b_69cefe69",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 2
@@ -97,6 +157,30 @@
       "revId": "f3f7a528e67631c10c7b8ab050b2d8f1c3ecc9ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8febdb1d_cde60e42",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2662,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-14T23:28:02Z",
+      "side": 1,
+      "message": "Similar code should also be removed from kExprCallFunction \u0026 kExprCallIndirect ?",
+      "parentUuid": "4feae39b_69cefe69",
+      "range": {
+        "startLine": 2659,
+        "startChar": 0,
+        "endLine": 2662,
+        "endChar": 22
+      },
+      "revId": "f3f7a528e67631c10c7b8ab050b2d8f1c3ecc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -135,6 +219,24 @@
     },
     {
       "key": {
+        "uuid": "6934c798_b5222f79",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2674,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-14T23:28:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "84f90b4f_2d8b271a",
+      "revId": "f3f7a528e67631c10c7b8ab050b2d8f1c3ecc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c277f139_ed267fa3",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 2
@@ -158,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "202510bc_e4c74a8a",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2683,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-14T23:28:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c277f139_ed267fa3",
+      "range": {
+        "startLine": 2683,
+        "startChar": 33,
+        "endLine": 2683,
+        "endChar": 37
+      },
+      "revId": "f3f7a528e67631c10c7b8ab050b2d8f1c3ecc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db90e986_fdef7525",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 2
@@ -172,6 +298,24 @@
       "revId": "f3f7a528e67631c10c7b8ab050b2d8f1c3ecc9ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0c942cc_e1116185",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2709,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-14T23:28:02Z",
+      "side": 1,
+      "message": "I have tried to write a test case for some of this.\nThe --wasm-interpret-all flag does not seem to suppress the compiler.\nWould be grateful if you could take a look.",
+      "parentUuid": "db90e986_fdef7525",
+      "revId": "f3f7a528e67631c10c7b8ab050b2d8f1c3ecc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -198,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "1676b91c_f0fcfa52",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2712,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-14T23:28:02Z",
+      "side": 1,
+      "message": "Moot or will do...",
+      "parentUuid": "8a581cf0_848552f8",
+      "range": {
+        "startLine": 2712,
+        "startChar": 20,
+        "endLine": 2712,
+        "endChar": 26
+      },
+      "revId": "f3f7a528e67631c10c7b8ab050b2d8f1c3ecc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "907e8a48_ed63def8",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 2
@@ -212,6 +380,24 @@
       "revId": "f3f7a528e67631c10c7b8ab050b2d8f1c3ecc9ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc6241fb_8b9c79c5",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3283,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-14T23:28:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "907e8a48_ed63def8",
+      "revId": "f3f7a528e67631c10c7b8ab050b2d8f1c3ecc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
