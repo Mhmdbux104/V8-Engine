@@ -61,6 +61,9 @@ namespace internal {
   TFC(CallWithArrayLike, CallWithArrayLike, 1)                                 \
   ASM(CallForwardVarargs, CallForwardVarargs)                                  \
   ASM(CallFunctionForwardVarargs, CallForwardVarargs)                          \
+  /* Calls an API callback via a {FunctionTemplateInfo}, doing appropriate */  \
+  /* access and compatible receiver checks. */                                 \
+  TFC(CallFunctionTemplate, CallFunctionTemplate, 1)                           \
                                                                                \
   /* Construct */                                                              \
   /* ES6 section 9.2.2 [[Construct]] ( argumentsList, newTarget) */            \
