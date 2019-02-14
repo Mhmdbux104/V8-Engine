@@ -22,6 +22,30 @@
       "revId": "4e133432282b07698cd394bcc5f19974ced3f611",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db668415_52458285",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1077,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-02-14T12:52:45Z",
+      "side": 1,
+      "message": "I\u0027d suggest to move this check to the \"else\" parts of all \"if (do_transitioning_store)\" below.\nThat way we will avoid double decoding of details in order to get current value.\n\nAnd I\u0027d suggest to use value equality check instead of BranchIfSameValue() as the latter is too heavy. The only difference would be for string values but I think that\u0027s fine to make field mutable for such stores.\n\nSee AccessorAssembler::StoreNamedField() for details about how IC handle such stores.",
+      "parentUuid": "fbf95d55_d21cc96a",
+      "range": {
+        "startLine": 1077,
+        "startChar": 6,
+        "endLine": 1077,
+        "endChar": 23
+      },
+      "revId": "4e133432282b07698cd394bcc5f19974ced3f611",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
