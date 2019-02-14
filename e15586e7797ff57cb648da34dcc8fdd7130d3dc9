@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "773fc64f_06de11a8",
+        "filename": "test/js-perf-test/Strings/string-normalize.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2019-02-14T22:51:35Z",
+      "side": 1,
+      "message": "Why didn\u0027t you include NFC in the name? Even if it\u0027s the default.",
+      "range": {
+        "startLine": 5,
+        "startChar": 20,
+        "endLine": 5,
+        "endChar": 35
+      },
+      "revId": "e15586e7797ff57cb648da34dcc8fdd7130d3dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "df9bb0ec_412e61a6",
         "filename": "test/js-perf-test/Strings/string-normalize.js",
         "patchSetId": 5
