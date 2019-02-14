@@ -20,6 +20,7 @@ namespace internal {
   V(Allocate)                         \
   V(AllocateHeapNumber)               \
   V(ApiCallback)                      \
+  V(CallFunctionTemplate)             \
   V(ApiGetter)                        \
   V(ArgumentsAdaptor)                 \
   V(ArrayConstructor)                 \
@@ -808,6 +809,14 @@ class CallWithArrayLikeDescriptor : public CallInterfaceDescriptor {
   DEFINE_PARAMETER_TYPES(MachineType::AnyTagged(),  // kTarget
                          MachineType::AnyTagged())  // kArgumentsList
   DECLARE_DESCRIPTOR(CallWithArrayLikeDescriptor, CallInterfaceDescriptor)
+};
+
+class CallFunctionTemplateDescriptor : public CallInterfaceDescriptor {
+ public:
+  DEFINE_PARAMETERS(kFunctionTemplateInfo, kArgumentsCount)
+  DEFINE_PARAMETER_TYPES(MachineType::AnyTagged(),  // kFunctionTemplateInfo
+                         MachineType::IntPtr())     // kArgumentsCount
+  DECLARE_DESCRIPTOR(CallFunctionTemplateDescriptor, CallInterfaceDescriptor)
 };
 
 class ConstructVarargsDescriptor : public CallInterfaceDescriptor {
