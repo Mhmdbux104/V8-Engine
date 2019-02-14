@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b88ba98_bd37ffdc",
+        "filename": "src/builtins/builtins-call-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-02-14T08:34:08Z",
+      "side": 1,
+      "message": "We statically know if FunctionTemplateInfo::kAcceptAnyReceiver since we call this with a known function template. What about just having a version that does ToObject on the incoming value and continues?",
+      "revId": "92939149877bc1ebd98d6f9c59ca951396c74f53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d18af56_7535feef",
+        "filename": "src/builtins/builtins-call-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-02-14T08:34:08Z",
+      "side": 1,
+      "message": "We also statically know whether we have a signature. Same as above.",
+      "revId": "92939149877bc1ebd98d6f9c59ca951396c74f53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ded7c9b_88b15eb7",
+        "filename": "src/builtins/builtins-call-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-02-14T08:34:08Z",
+      "side": 1,
+      "message": "We don\u0027t actually need a holder loop I think now that SetHiddenPrototype is deprecated. We should be fine with just checking kHasHiddenPrototypeBit. In that particular case the template should either be the global proxy or the global object template. Otherwise there is no hidden prototype and we only need to walk the template-chain.",
+      "revId": "92939149877bc1ebd98d6f9c59ca951396c74f53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
