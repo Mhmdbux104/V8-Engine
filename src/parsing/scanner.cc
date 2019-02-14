@@ -1012,11 +1012,15 @@ Token::Value Scanner::ScanIdentifierOrKeywordInnerSlow(bool escaped,
       if (escaped) return Token::ESCAPED_STRICT_RESERVED_WORD;
       return token;
     }
-    if (token == Token::IDENTIFIER) return token;
+
+    if (IsInRange(token, Token::IDENTIFIER, Token::YIELD)) {
+      return token;
+    }
 
     if (!escaped) return token;
 
-    if (token == Token::LET || token == Token::STATIC) {
+    STATIC_ASSERT(Token::LET + 1 == Token::STATIC);
+    if (IsInRange(token, Token::LET, Token::STATIC)) {
       return Token::ESCAPED_STRICT_RESERVED_WORD;
     }
     return Token::ESCAPED_KEYWORD;
