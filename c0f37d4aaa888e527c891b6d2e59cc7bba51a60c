@@ -22,6 +22,30 @@
       "revId": "c0f37d4aaa888e527c891b6d2e59cc7bba51a60c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6e8e866_75b969bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-14T15:20:34Z",
+      "side": 1,
+      "message": "Fixed: \"formatted differently than *the* majority\".",
+      "parentUuid": "c01557dd_9f14ac13",
+      "range": {
+        "startLine": 11,
+        "startChar": 49,
+        "endLine": 11,
+        "endChar": 58
+      },
+      "revId": "c0f37d4aaa888e527c891b6d2e59cc7bba51a60c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

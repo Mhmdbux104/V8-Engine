@@ -22,6 +22,30 @@
       "revId": "1534781f3ef463277602f23e494d8a4e7b27720d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff31372d_31b240cc",
+        "filename": "test/unittests/wasm/streaming-decoder-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-14T15:20:34Z",
+      "side": 0,
+      "message": "It made it shorter, which helped me understand what it\u0027s actually testing. Is there a benefit of having these unused bytes?\nAnyway, your test, so reverted :)",
+      "parentUuid": "5e70621a_064ffeb7",
+      "range": {
+        "startLine": 582,
+        "startChar": 0,
+        "endLine": 587,
+        "endChar": 33
+      },
+      "revId": "1534781f3ef463277602f23e494d8a4e7b27720d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
