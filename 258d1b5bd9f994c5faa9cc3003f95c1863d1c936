@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52b2e9ec_6bc9ec22",
+        "filename": "src/optimized-compilation-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-14T13:23:50Z",
+      "side": 1,
+      "message": "Hmm, I\u0027m not sure we should do this in the OptimizedCompilerInfo constructor, it would be a bit surprising to have parse / compile happening when constructing this. How about we move it to pipeline.cc before we collect the bytecode array, i.e,: PipelineCompilationJob::PrepareJobImpl().\n\nAlso, we probably want to do the same thing for any functions we are inlining during optimization. I think the place to do that would be somewhere around here: \nhttps://cs.chromium.org/chromium/src/v8/src/compiler/js-inlining.cc?l\u003d487",
+      "revId": "258d1b5bd9f994c5faa9cc3003f95c1863d1c936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
