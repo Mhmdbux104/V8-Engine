@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c864deee_2b3f417d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 26
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-02-14T08:38:22Z",
+      "side": 1,
+      "message": "I presume it now also reparses all inner functions? I think this is important to mention.",
+      "revId": "6a52641ab59c081e585db10a7415de1cc7be5426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
