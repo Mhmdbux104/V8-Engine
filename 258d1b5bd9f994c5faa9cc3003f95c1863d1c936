@@ -16,6 +16,24 @@
       "revId": "258d1b5bd9f994c5faa9cc3003f95c1863d1c936",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b33a139_9d14ca48",
+        "filename": "src/optimized-compilation-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-02-14T16:57:45Z",
+      "side": 1,
+      "message": "Moved it To PrepareJobImpl.\n\nI tried adding the same thing to js-inlining.cc, but saw no difference to test failures. Probably we don\u0027t have coverage, but I\u0027ll hold off adding that change until I\u0027ve figured out how to expand that coverage.",
+      "parentUuid": "52b2e9ec_6bc9ec22",
+      "revId": "258d1b5bd9f994c5faa9cc3003f95c1863d1c936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
