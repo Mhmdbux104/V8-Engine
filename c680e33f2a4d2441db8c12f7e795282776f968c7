@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4493ac2_3a58c09b",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-14T11:29:07Z",
+      "side": 1,
+      "message": "imo we could just remove sortState here.",
+      "revId": "c680e33f2a4d2441db8c12f7e795282776f968c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1af4945_94a54186",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-14T11:29:07Z",
+      "side": 1,
+      "message": "Please add a short comment that source/target may be the same and the source/dest ranges may overlap.",
+      "revId": "c680e33f2a4d2441db8c12f7e795282776f968c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52207f1b_2817d309",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-14T11:29:07Z",
+      "side": 1,
+      "message": "Let\u0027s perhaps just make this a function on SortState?",
+      "revId": "c680e33f2a4d2441db8c12f7e795282776f968c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bfd7910_92a3c3aa",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1327,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-14T11:29:07Z",
+      "side": 1,
+      "message": "What about implementing our idea from back then now: in case of a bailout to the slow path, just swap out the load/store function pointer and continue where we left off. Then there would be no dedicated slow path and we wouldn\u0027t need the recursive ArrayTimSort call below. (Fine in a follow-up.)",
+      "revId": "c680e33f2a4d2441db8c12f7e795282776f968c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69a17296_452561bf",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1349,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-14T11:29:07Z",
+      "side": 1,
+      "message": "nit :): for readability i\u0027d suggest putting this next to CheckAccessor in the order they are called.",
+      "revId": "c680e33f2a4d2441db8c12f7e795282776f968c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a86dc412_9ee38918",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1365,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-14T11:29:07Z",
+      "side": 1,
+      "message": "We could add a similar TODO in CopyReceiverElementsToWorkArray above (e.g. use memcpy + a range write barrier or use COW arrays).",
+      "revId": "c680e33f2a4d2441db8c12f7e795282776f968c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84e64077_2f51cbfc",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1413,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-14T11:29:07Z",
+      "side": 1,
+      "message": "nit: this is weird, can we get the formatter to put \u0027new\u0027 on the next line and indent?",
+      "revId": "c680e33f2a4d2441db8c12f7e795282776f968c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
