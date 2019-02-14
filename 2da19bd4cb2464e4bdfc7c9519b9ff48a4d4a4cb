@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bbab835_7fc2c41c",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2277,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-02-14T14:02:33Z",
+      "side": 0,
+      "message": "transform into a DCHECK_NE or a DCHECK_IMPLIES(..., has_error()) ?",
+      "range": {
+        "startLine": 2277,
+        "startChar": 2,
+        "endLine": 2277,
+        "endChar": 4
+      },
+      "revId": "2da19bd4cb2464e4bdfc7c9519b9ff48a4d4a4cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
