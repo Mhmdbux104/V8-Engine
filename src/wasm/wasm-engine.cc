@@ -546,10 +546,7 @@ void WasmEngine::UpdateSharedMemoryInstances() {
   while (!grow_update_vector_.empty()) {
     auto& buffers_state = grow_update_vector_.back();
     memory_tracker_.UpdateSharedMemoryInstanceObjects(&buffers_state);
-    if (buffers_state.old_backing_store != buffers_state.new_backing_store) {
-      memory_tracker_.SwapBufferStates(buffers_state.old_backing_store,
-                                       buffers_state.new_backing_store);
-    }
+    DCHECK(buffers_state.old_backing_store == buffers_state.new_backing_store);
     grow_update_vector_.pop_back();
   }
 }

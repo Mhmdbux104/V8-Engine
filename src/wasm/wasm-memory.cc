@@ -345,12 +345,9 @@ void WasmMemoryTracker::RegisterWasmMemoryAsShared(
 void WasmMemoryTracker::UpdateSharedMemoryInstanceObjects(
     MemoryBufferHandOffState* buffers_state) {
   base::MutexGuard scope_lock(&mutex_);
+  DCHECK_EQ(buffers_state->old_backing_store, buffers_state->new_backing_store);
   void* old_backing_store = buffers_state->old_backing_store;
-  void* new_backing_store = buffers_state->new_backing_store;
   size_t new_size = buffers_state->new_size;
-  if (old_backing_store != new_backing_store) {
-    memcpy(new_backing_store, old_backing_store, buffers_state->old_size);
-  }
   const auto& value = shared_memory_map_.find(old_backing_store);
   for (auto it = value->second.begin(); it != value->second.end(); ++it) {
     DCHECK_NE(it->isolate, nullptr);
@@ -360,52 +357,14 @@ void WasmMemoryTracker::UpdateSharedMemoryInstanceObjects(
     Handle<WasmMemoryObject> memory_object = it->memory_object;
     DCHECK(memory_object->IsWasmMemoryObject());
     DCHECK(memory_object->array_buffer()->is_shared());
-    if (old_backing_store == new_backing_store) {
-      // Permissions adjusted, but create a new buffer with new size
-      // and old attributes. Buffer has already been allocated,
-      // just create a new buffer with same backing store.
-      bool is_external = memory_object->array_buffer()->is_external();
-      Handle<JSArrayBuffer> new_buffer =
-          SetupArrayBuffer(it->isolate, old_backing_store, new_size,
-                           is_external, SharedFlag::kShared);
-      it->memory_object->update_instances(it->isolate, new_buffer);
-    } else {
-      Handle<JSArrayBuffer> new_buffer = SetupArrayBuffer(
-          it->isolate, new_backing_store, new_size, false, SharedFlag::kShared);
-      it->memory_object->update_instances(it->isolate, new_buffer);
-    }
-  }
-}
-
-void WasmMemoryTracker::SwapBufferStates(const void* old_backing_store,
-                                         const void* new_backing_store) {
-  base::MutexGuard scope_lock(&mutex_);
-  const auto& value = shared_memory_map_.find(old_backing_store);
-  // The old_buffer is no longer shared across different workers, so
-  // replace with new_buffer
-  shared_memory_map_.emplace(new_backing_store, value->second);
-  value->second.clear();
-  // Update shared_allocations_ on Grow
-  DCHECK(shared_allocations_.find(old_backing_store) !=
-         shared_allocations_.end());
-  if (shared_allocations_.find(new_backing_store) ==
-      shared_allocations_.end()) {
-    const auto& result = allocations_.find(new_backing_store);
-    if (result != allocations_.end()) {
-      shared_allocations_.emplace(new_backing_store, result->second);
-    }
-  }
-
-  for (auto& isolate_buffers : buffers_per_isolate_) {
-    auto& backing_stores = isolate_buffers.second;
-    for (auto it = backing_stores.begin(); it != backing_stores.end();) {
-      if (*it == old_backing_store) {
-        it = backing_stores.erase(it);
-        backing_stores.emplace(new_backing_store);
-      } else {
-        ++it;
-      }
-    }
+    // Permissions adjusted, but create a new buffer with new size
+    // and old attributes. Buffer has already been allocated,
+    // just create a new buffer with same backing store.
+    bool is_external = memory_object->array_buffer()->is_external();
+    Handle<JSArrayBuffer> new_buffer =
+        SetupArrayBuffer(it->isolate, old_backing_store, new_size, is_external,
+                         SharedFlag::kShared);
+    it->memory_object->update_instances(it->isolate, new_buffer);
   }
 }
 
@@ -477,13 +436,7 @@ void WasmMemoryTracker::RemoveBackingStoreFromIsolate(
   base::MutexGuard scope_lock(&mutex_);
   const auto& buffers = buffers_per_isolate_.find(isolate);
   if (buffers == buffers_per_isolate_.end()) return;
-  for (auto it = buffers->second.begin(); it != buffers->second.end();) {
-    if (*it == backing_store) {
-      it = buffers->second.erase(it);
-    } else {
-      ++it;
-    }
-  }
+  buffers->second.erase(backing_store);
 }
 
 void WasmMemoryTracker::RemoveBackingStoreFromIsolateMap(
@@ -492,13 +445,7 @@ void WasmMemoryTracker::RemoveBackingStoreFromIsolateMap(
   if (buffers_per_isolate_.empty()) return;
   for (auto& isolate_buffers : buffers_per_isolate_) {
     auto& backing_stores = isolate_buffers.second;
-    for (auto it = backing_stores.begin(); it != backing_stores.end();) {
-      if (*it == backing_store) {
-        it = backing_stores.erase(it);
-      } else {
-        ++it;
-      }
-    }
+    backing_stores.erase(backing_store);
   }
 }
 

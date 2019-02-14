@@ -137,9 +137,6 @@ class WasmMemoryTracker {
   void UpdateSharedMemoryInstanceObjects(
       MemoryBufferHandOffState* buffers_state);
 
-  void SwapBufferStates(const void* old_backing_store,
-                        const void* new_baking_store);
-
   void CleanupSharedMemoryDataOnIsolate(Isolate* isolate);
 
   void ValidateSharedMemoryMap();
