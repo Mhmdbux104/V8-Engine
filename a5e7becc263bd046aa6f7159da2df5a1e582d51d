@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d131817_8e4370b7",
+        "filename": "test/js-perf-test/Strings/string-toLocaleCase.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-02-14T19:34:25Z",
+      "side": 1,
+      "message": "nit: I\u0027d adjust these a little too, just like you did for the \"Intl Constructors\" benchmarks.",
+      "range": {
+        "startLine": 5,
+        "startChar": 49,
+        "endLine": 5,
+        "endChar": 52
+      },
+      "revId": "a5e7becc263bd046aa6f7159da2df5a1e582d51d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
