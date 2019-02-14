@@ -1218,6 +1218,14 @@ class PreParser : public ParserBase<PreParser> {
     }
     return PreParserStatement::Default();
   }
+  V8_INLINE void DeclareClassBrandVariable(const PreParserIdentifier& name,
+                                           ClassInfo* class_info,
+                                           int class_token_pos) {
+    bool was_added;
+    const AstRawString* brand_name =
+        ClassPrivateBrandName(ast_value_factory(), name.string_);
+    DeclareVariableName(brand_name, VariableMode::kConst, scope(), &was_added);
+  }
   V8_INLINE void DeclareClassVariable(const PreParserIdentifier& name,
                                       ClassInfo* class_info,
                                       int class_token_pos) {
@@ -1227,10 +1235,20 @@ class PreParser : public ParserBase<PreParser> {
                           &was_added);
     }
   }
-  V8_INLINE void DeclareClassProperty(const PreParserIdentifier& class_name,
+  V8_INLINE void DeclareClassProperty(const PreParserIdentifier& property_name,
                                       const PreParserExpression& property,
-                                      bool is_constructor,
-                                      ClassInfo* class_info) {}
+                                      ClassLiteralProperty::Kind kind,
+                                      bool is_constructor, bool is_private,
+                                      bool is_static, ClassInfo* class_info) {
+    if (is_private) {
+      bool was_added;
+      DCHECK_NE(property_name.string_, nullptr);
+      DCHECK_NE(kind, ClassLiteralProperty::Kind::FIELD);
+      DeclareVariableName(ClassPrivateMethodName(ast_value_factory(),
+                                                 property_name.string_, kind),
+                          VariableMode::kConst, scope(), &was_added);
+    }
+  }
 
   V8_INLINE void DeclareClassField(const PreParserExpression& property,
                                    const PreParserIdentifier& property_name,
