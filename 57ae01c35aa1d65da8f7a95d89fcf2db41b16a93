@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d07fd47_bfbdb645",
+        "filename": "src/objects/fixed-array.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-14T12:22:21Z",
+      "side": 1,
+      "message": "Defining FixedArrayBase::kSize kind of doesn\u0027t make sense.\nI\u0027m fine with landing as-is, but I think we should revisit this.",
+      "range": {
+        "startLine": 104,
+        "startChar": 33,
+        "endLine": 104,
+        "endChar": 38
+      },
+      "revId": "57ae01c35aa1d65da8f7a95d89fcf2db41b16a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e9457ad_45980cf9",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-14T12:22:21Z",
+      "side": 1,
+      "message": "DCHECK(!f.index);",
+      "range": {
+        "startLine": 310,
+        "startChar": 6,
+        "endLine": 310,
+        "endChar": 28
+      },
+      "revId": "57ae01c35aa1d65da8f7a95d89fcf2db41b16a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9940452_82177fb3",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-14T12:22:21Z",
+      "side": 1,
+      "message": "This allows multiple indexed fields. Is this intended?",
+      "range": {
+        "startLine": 572,
+        "startChar": 6,
+        "endLine": 572,
+        "endChar": 32
+      },
+      "revId": "57ae01c35aa1d65da8f7a95d89fcf2db41b16a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02bb59c4_09394dda",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-14T12:22:21Z",
+      "side": 1,
+      "message": "This is always true.",
+      "range": {
+        "startLine": 574,
+        "startChar": 6,
+        "endLine": 574,
+        "endChar": 35
+      },
+      "revId": "57ae01c35aa1d65da8f7a95d89fcf2db41b16a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fde77a2a_fcc6bbfc",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-14T12:22:21Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 588,
+        "startChar": 30,
+        "endLine": 588,
+        "endChar": 31
+      },
+      "revId": "57ae01c35aa1d65da8f7a95d89fcf2db41b16a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4824f3a9_a9f34cc1",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1854,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-14T12:22:21Z",
+      "side": 1,
+      "message": "nit: format this as part of the main if-else chain? Also above.",
+      "range": {
+        "startLine": 1853,
+        "startChar": 4,
+        "endLine": 1854,
+        "endChar": 43
+      },
+      "revId": "57ae01c35aa1d65da8f7a95d89fcf2db41b16a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
