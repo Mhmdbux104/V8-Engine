@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e13835c_48141419",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2964,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-14T11:41:27Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be the negation? Do we have tests that get optimized?",
+      "revId": "9eacaa401de6d60d218d2df529ef7d7162fe3be0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
