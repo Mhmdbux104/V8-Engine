@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93ee65fe_60c90a5c",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-02-14T08:59:07Z",
+      "side": 1,
+      "message": "The comment for ConditionVariable::WaitFor() says that \"It may also be unblocked spuriously\". I don\u0027t know under what conditions that is true, but it doesn\u0027t look like spurious unblocks are handled here. I think what this means is that in the case that WaitFor() returns false, you need to re-check the remaining time and possibly call WaitFor() again.\n\nWDYT?",
+      "range": {
+        "startLine": 215,
+        "startChar": 26,
+        "endLine": 215,
+        "endChar": 33
+      },
+      "revId": "a601f2738b24ec4b0b675182fe940c805b164927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
