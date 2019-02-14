@@ -5582,6 +5582,18 @@ TEST(PrivateMethodsErrors) {
 
     // TODO(joyee): check duplicate accessors
 
+    // TODO(joyee): errors early in the parser base
+    // "#a() {} get #a() {}",
+    // "#a() {} set #a(foo) {}",
+    // "get #a() {} get #a() {}",
+    // "#a() {} async #a() {}",
+    // "#a() {} async #a() {}",
+    // "#a() {} *#a() {}",
+    // "#a() {} async *#a() {}",
+    // "get #a() {} async #a() {}",
+    // "get #a() {} *#a() {}",
+    // "get #a() {} async *#a() {}",
+
     "#a\n#",
     "#a() c",
     "#a() #",
