@@ -123,6 +123,24 @@
       "revId": "8d5db1441265c06b3e9004f671cbd0e46fbf0c3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06bc543c_37e9c591",
+        "filename": "src/snapshot/embedded-file-writer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-02-14T07:46:59Z",
+      "side": 1,
+      "message": "Apologies, I thought the \";\" character was a comment character which meant that anything following was ignored by any and all downstream systems.\n\nPlease leave your CL as is, don\u0027t make any adjustments. LGTM!",
+      "parentUuid": "18387e71_d342ef04",
+      "revId": "8d5db1441265c06b3e9004f671cbd0e46fbf0c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
