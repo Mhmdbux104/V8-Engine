@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c6bc83ee_fe3393e0",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2163,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-02-14T10:01:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2d1f734_ce194d5d",
+      "range": {
+        "startLine": 2163,
+        "startChar": 45,
+        "endLine": 2163,
+        "endChar": 74
+      },
+      "revId": "1033595eb135b2ab3f335ad72422c8023d34ffe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fbe25807_5d5e0643",
         "filename": "src/heap-symbols.h",
         "patchSetId": 3
@@ -39,6 +63,24 @@
       "revId": "1033595eb135b2ab3f335ad72422c8023d34ffe9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ba50002_e51f6a68",
+        "filename": "src/heap-symbols.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-02-14T10:01:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fbe25807_5d5e0643",
+      "revId": "1033595eb135b2ab3f335ad72422c8023d34ffe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
