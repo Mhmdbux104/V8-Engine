@@ -208,7 +208,8 @@ size_t Heap::CommittedMemoryOfUnmapper() {
 size_t Heap::CommittedMemory() {
   if (!HasBeenSetUp()) return 0;
 
-  return new_space_->CommittedMemory() + CommittedOldGenerationMemory();
+  return new_space_->CommittedMemory() + new_lo_space_->Size() +
+         CommittedOldGenerationMemory();
 }
 
 
@@ -555,6 +556,28 @@ void Heap::GarbageCollectionPrologue() {
     AllowHeapAllocation for_the_first_part_of_prologue;
     gc_count_++;
 
+    store_buffer()->MoveAllEntriesToRememberedSet();
+    PagedSpaces spaces(this);
+    for (PagedSpace* space = spaces.next(); space != nullptr;
+         space = spaces.next()) {
+      HeapObjectIterator it(space);
+      for (HeapObject obj = it.Next(); !obj.is_null(); obj = it.Next()) {
+        VerifyRememberedSetFor(obj);
+      }
+    }
+    {
+      LargeObjectIterator it(lo_space());
+      for (HeapObject obj = it.Next(); !obj.is_null(); obj = it.Next()) {
+        VerifyRememberedSetFor(obj);
+      }
+    }
+    {
+      LargeObjectIterator it(code_lo_space());
+      for (HeapObject obj = it.Next(); !obj.is_null(); obj = it.Next()) {
+        VerifyRememberedSetFor(obj);
+      }
+    }
+
 #ifdef VERIFY_HEAP
     if (FLAG_verify_heap) {
       Verify();
@@ -862,6 +885,28 @@ void Heap::GarbageCollectionEpilogue() {
   TRACE_GC(tracer(), GCTracer::Scope::HEAP_EPILOGUE);
   if (Heap::ShouldZapGarbage() || FLAG_clear_free_memory) {
     ZapFromSpace();
+  }
+
+  store_buffer()->MoveAllEntriesToRememberedSet();
+  PagedSpaces spaces(this);
+  for (PagedSpace* space = spaces.next(); space != nullptr;
+       space = spaces.next()) {
+    HeapObjectIterator it(space);
+    for (HeapObject obj = it.Next(); !obj.is_null(); obj = it.Next()) {
+      VerifyRememberedSetFor(obj);
+    }
+  }
+  {
+    LargeObjectIterator it(lo_space());
+    for (HeapObject obj = it.Next(); !obj.is_null(); obj = it.Next()) {
+      VerifyRememberedSetFor(obj);
+    }
+  }
+  {
+    LargeObjectIterator it(code_lo_space());
+    for (HeapObject obj = it.Next(); !obj.is_null(); obj = it.Next()) {
+      VerifyRememberedSetFor(obj);
+    }
   }
 
 #ifdef VERIFY_HEAP
@@ -3577,6 +3622,7 @@ void Heap::Verify() {
 
   // We have to wait here for the sweeper threads to have an iterable heap.
   mark_compact_collector()->EnsureSweepingCompleted();
+  store_buffer()->MoveAllEntriesToRememberedSet();
 
   VerifyPointersVisitor visitor(this);
   IterateRoots(&visitor, VISIT_ONLY_STRONG);
@@ -3605,6 +3651,7 @@ void Heap::Verify() {
   VerifyReadOnlyPointersVisitor read_only_visitor(this);
   read_only_space_->Verify(isolate(), &read_only_visitor);
 }
+#endif
 
 class SlotVerifyingVisitor : public ObjectVisitor {
  public:
@@ -3627,8 +3674,14 @@ class SlotVerifyingVisitor : public ObjectVisitor {
   void VisitPointers(HeapObject host, MaybeObjectSlot start,
                      MaybeObjectSlot end) final {
     for (MaybeObjectSlot slot = start; slot < end; ++slot) {
-      if (ShouldHaveBeenRecorded(host, *slot)) {
-        CHECK_GT(untyped_->count(slot.address()), 0);
+      if (ShouldHaveBeenRecorded(host, *slot) &&
+          untyped_->count(slot.address()) == 0) {
+        printf("Missing write barrier in %zx at %zx (%d)\n",
+               static_cast<size_t>(host.ptr()),
+               static_cast<size_t>(slot.address()),
+               static_cast<int>(slot.address() - host.address()));
+        host->Print();
+        CHECK(false);
       }
     }
   }
@@ -3707,7 +3760,6 @@ void Heap::VerifyRememberedSetFor(HeapObject object) {
   std::set<Address> old_to_new;
   std::set<std::pair<SlotType, Address> > typed_old_to_new;
   if (!InYoungGeneration(object)) {
-    store_buffer()->MoveAllEntriesToRememberedSet();
     CollectSlots<OLD_TO_NEW>(chunk, start, end, &old_to_new, &typed_old_to_new);
     OldToNewSlotVerifyingVisitor visitor(&old_to_new, &typed_old_to_new);
     object->IterateBody(&visitor);
@@ -3715,7 +3767,6 @@ void Heap::VerifyRememberedSetFor(HeapObject object) {
   // TODO(ulan): Add old to old slot set verification once all weak objects
   // have their own instance types and slots are recorded for all weal fields.
 }
-#endif
 
 #ifdef DEBUG
 void Heap::VerifyCountersAfterSweeping() {
