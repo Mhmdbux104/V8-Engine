@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fdb1fb0a_4f5e2c6e",
+        "filename": "test/preparser/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-02-14T12:37:29Z",
+      "side": 1,
+      "message": "nit: please use len(\u0027.pyt\u0027) instead, it\u0027s easier to understand the intent this way",
+      "range": {
+        "startLine": 44,
+        "startChar": 20,
+        "endLine": 44,
+        "endChar": 22
+      },
+      "revId": "baeb4e324d99d07a2a15d756db5eda4d00fff532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de96e7d0_f7662166",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-02-14T12:37:29Z",
+      "side": 1,
+      "message": "This would kill the purpose of the generator, wouldn\u0027t it?",
+      "range": {
+        "startLine": 92,
+        "startChar": 33,
+        "endLine": 92,
+        "endChar": 71
+      },
+      "revId": "baeb4e324d99d07a2a15d756db5eda4d00fff532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8307393d_f2491efd",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-02-14T12:37:29Z",
+      "side": 1,
+      "message": "This method must not be called after iteration has started as it would reset the iterator via call to self._rebuild_iterator below. Perhaps add a comment mentioning that or even better, add\n\n  assert !self._iteration_started\n\nhere,\n\n  self._iteration_started \u003d False\n\nin the constructor and\n\n  self._iteration_started \u003d True\n\nin the next() method.",
+      "revId": "baeb4e324d99d07a2a15d756db5eda4d00fff532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aca1be4b_fa74544f",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-02-14T12:37:29Z",
+      "side": 1,
+      "message": "Doesn\u0027t this lose the test that would otherwise be consumed by the proc pipeline?",
+      "revId": "baeb4e324d99d07a2a15d756db5eda4d00fff532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72e04696_406ddff5",
+        "filename": "tools/testrunner/local/testsuite_unittest.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-02-14T12:37:29Z",
+      "side": 1,
+      "message": "nit: use assertListEquals, it produces nicer error message when assert fails",
+      "range": {
+        "startLine": 81,
+        "startChar": 9,
+        "endLine": 81,
+        "endChar": 21
+      },
+      "revId": "baeb4e324d99d07a2a15d756db5eda4d00fff532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e00544af_613b8791",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-02-14T12:37:29Z",
+      "side": 1,
+      "message": "nice! didn\u0027t know about this operator",
+      "range": {
+        "startLine": 202,
+        "startChar": 53,
+        "endLine": 202,
+        "endChar": 55
+      },
+      "revId": "baeb4e324d99d07a2a15d756db5eda4d00fff532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
