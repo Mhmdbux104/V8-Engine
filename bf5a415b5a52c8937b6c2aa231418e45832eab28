@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff4943c1_0d7f83f3",
+        "filename": "test/js-perf-test/Strings/string-normalize.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-02-14T19:28:58Z",
+      "side": 1,
+      "message": "nit: maybe adjust these a bit to shift the scores into the 2- or 3-digit range?",
+      "range": {
+        "startLine": 5,
+        "startChar": 39,
+        "endLine": 5,
+        "endChar": 42
+      },
+      "revId": "bf5a415b5a52c8937b6c2aa231418e45832eab28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
