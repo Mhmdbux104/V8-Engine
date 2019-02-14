@@ -303,6 +303,8 @@ void ScavengerCollector::CollectGarbage() {
 
   // Update how much has survived scavenge.
   heap_->IncrementYoungSurvivorsCounter(heap_->SurvivedYoungObjectSize());
+
+  heap_->VerifyRememberedSet();
 }
 
 void ScavengerCollector::HandleSurvivingNewLargeObjects() {

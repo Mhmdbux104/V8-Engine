@@ -54,7 +54,6 @@ STATIC_ASSERT(Heap::kMinObjectSizeInTaggedWords >= 2);
 // Verifiers
 // =============================================================================
 
-#ifdef VERIFY_HEAP
 namespace {
 
 class MarkingVerifier : public ObjectVisitor, public RootVisitor {
@@ -172,6 +171,7 @@ class FullMarkingVerifier : public MarkingVerifier {
   void Run() override {
     VerifyRoots(VISIT_ONLY_STRONG);
     VerifyMarking(heap_->new_space());
+    VerifyMarking(heap_->new_lo_space());
     VerifyMarking(heap_->old_space());
     VerifyMarking(heap_->code_space());
     VerifyMarking(heap_->map_space());
@@ -358,7 +358,6 @@ class FullEvacuationVerifier : public EvacuationVerifier {
 };
 
 }  // namespace
-#endif  // VERIFY_HEAP
 
 // =============================================================================
 // MarkCompactCollectorBase, MinorMarkCompactCollector, MarkCompactCollector
@@ -507,6 +506,8 @@ void MarkCompactCollector::CollectGarbage() {
   Evacuate();
 
   Finish();
+  EnsureSweepingCompleted();
+  heap()->VerifyRememberedSet();
 }
 
 #ifdef VERIFY_HEAP
@@ -565,12 +566,10 @@ void MarkCompactCollector::EnsureSweepingCompleted() {
   heap()->code_space()->RefillFreeList();
   heap()->map_space()->RefillFreeList();
 
-#ifdef VERIFY_HEAP
-  if (FLAG_verify_heap && !evacuation()) {
+  if (!evacuation()) {
     FullEvacuationVerifier verifier(heap());
     verifier.Run();
   }
-#endif
 }
 
 void MarkCompactCollector::ComputeEvacuationHeuristics(
@@ -834,12 +833,8 @@ void MarkCompactCollector::FinishConcurrentMarking(
 void MarkCompactCollector::VerifyMarking() {
   CHECK(marking_worklist()->IsEmpty());
   DCHECK(heap_->incremental_marking()->IsStopped());
-#ifdef VERIFY_HEAP
-  if (FLAG_verify_heap) {
-    FullMarkingVerifier verifier(heap());
-    verifier.Run();
-  }
-#endif
+  FullMarkingVerifier verifier(heap());
+  verifier.Run();
 #ifdef VERIFY_HEAP
   if (FLAG_verify_heap) {
     heap()->old_space()->VerifyLiveBytes();
@@ -867,6 +862,7 @@ void MarkCompactCollector::Finish() {
 
   // Clear the marking state of live large objects.
   heap_->lo_space()->ClearMarkingStateOfLiveObjects();
+  heap_->new_lo_space()->ClearMarkingStateOfLiveObjects();
   heap_->code_lo_space()->ClearMarkingStateOfLiveObjects();
 
 #ifdef DEBUG
@@ -1141,7 +1137,7 @@ class RecordMigratedSlotVisitor : public ObjectVisitor {
   inline virtual void RecordMigratedSlot(HeapObject host, MaybeObject value,
                                          Address slot) {
     if (value->IsStrongOrWeak()) {
-      Page* p = Page::FromAddress(value.ptr());
+      MemoryChunk* p = MemoryChunk::FromAddress(value.ptr());
       if (p->InYoungGeneration()) {
         DCHECK_IMPLIES(
             p->IsToPage(),
@@ -3111,6 +3107,11 @@ void MarkCompactCollector::Evacuate() {
   {
     TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_EVACUATE_CLEAN_UP);
 
+    // Since we promote all surviving large objects immediatelly, all remaining
+    // large objects must be dead.
+    // TODO(ulan): Don't free all as soon as we have an intermediate generation.
+    heap()->new_lo_space()->FreeDeadObjects([](HeapObject) { return true; });
+
     for (Page* p : new_space_evacuation_pages_) {
       if (p->IsFlagSet(Page::PAGE_NEW_NEW_PROMOTION)) {
         p->ClearFlag(Page::PAGE_NEW_NEW_PROMOTION);
@@ -4042,16 +4043,16 @@ class YoungGenerationRecordMigratedSlotVisitor final
   inline void RecordMigratedSlot(HeapObject host, MaybeObject value,
                                  Address slot) final {
     if (value->IsStrongOrWeak()) {
-      Page* p = Page::FromAddress(value.ptr());
+      MemoryChunk* p = MemoryChunk::FromAddress(value.ptr());
       if (p->InYoungGeneration()) {
         DCHECK_IMPLIES(
             p->IsToPage(),
             p->IsFlagSet(Page::PAGE_NEW_NEW_PROMOTION) || p->IsLargePage());
         RememberedSet<OLD_TO_NEW>::Insert<AccessMode::NON_ATOMIC>(
-            Page::FromHeapObject(host), slot);
+            MemoryChunk::FromHeapObject(host), slot);
       } else if (p->IsEvacuationCandidate() && IsLive(host)) {
         RememberedSet<OLD_TO_OLD>::Insert<AccessMode::NON_ATOMIC>(
-            Page::FromHeapObject(host), slot);
+            MemoryChunk::FromHeapObject(host), slot);
       }
     }
   }
