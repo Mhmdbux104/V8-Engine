@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "2f33bb8f_9a58c97b",
+        "filename": "src/wasm/jump-table-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2019-02-15T12:52:59Z",
+      "side": 1,
+      "message": "s390 is the 31 bit architecture and is no longer supported by us in V8. We only support the 64 bit architecture referred to as s390X. Hence we decided to remove s390 from the list.",
+      "parentUuid": "4bca6597_c931dc31",
+      "range": {
+        "startLine": 132,
+        "startChar": 6,
+        "endLine": 132,
+        "endChar": 26
+      },
+      "revId": "df700e3e5302921cc1d100fe0b40dc1e9555b33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6023c220_04d1f378",
         "filename": "src/wasm/jump-table-assembler.h",
         "patchSetId": 4
@@ -83,6 +107,30 @@
       "writtenOn": "2019-02-15T12:52:12Z",
       "side": 1,
       "message": "Same reason here. PPC is 32-bit and PPC64 is 64-bit and we already dropped 32-bit PPC support.",
+      "parentUuid": "6023c220_04d1f378",
+      "range": {
+        "startLine": 136,
+        "startChar": 6,
+        "endLine": 136,
+        "endChar": 26
+      },
+      "revId": "df700e3e5302921cc1d100fe0b40dc1e9555b33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c89df34_9b4d1e02",
+        "filename": "src/wasm/jump-table-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2019-02-15T12:52:59Z",
+      "side": 1,
+      "message": "Similar to s390 vs s390x, PPC is the 32 bit architecture which is no longer supported by us in V8. PPC64 is the 64 bit version.",
       "parentUuid": "6023c220_04d1f378",
       "range": {
         "startLine": 136,
