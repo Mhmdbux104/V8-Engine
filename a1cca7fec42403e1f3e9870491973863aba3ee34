@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bccc9213_30882bdf",
+        "filename": "src/compiler/js-inlining.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-15T17:13:07Z",
+      "side": 1,
+      "message": "nit - revert the changes here?",
+      "range": {
+        "startLine": 443,
+        "startChar": 40,
+        "endLine": 444,
+        "endChar": 7
+      },
+      "revId": "a1cca7fec42403e1f3e9870491973863aba3ee34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a472e28f_ccd4fb10",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-15T17:13:07Z",
+      "side": 1,
+      "message": "Any reason you didn\u0027t move this down to line 937? Could we move it there if not?",
+      "revId": "a1cca7fec42403e1f3e9870491973863aba3ee34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
