@@ -22,6 +22,30 @@
       "revId": "f259f2c83e960b49e6eb475f3906f83701c46fd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bd7ab56_23dd0bf6",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2246,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-15T15:43:28Z",
+      "side": 1,
+      "message": "We haven\u0027t done the kSystemPointer / kTaggedPointer changes in arm64 yet (that\u0027s Santiago\u0027s next job) - I\u0027d prefer to do them all together.",
+      "parentUuid": "266ed0a5_d152467c",
+      "range": {
+        "startLine": 2246,
+        "startChar": 51,
+        "endLine": 2246,
+        "endChar": 63
+      },
+      "revId": "f259f2c83e960b49e6eb475f3906f83701c46fd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
