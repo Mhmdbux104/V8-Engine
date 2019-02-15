@@ -88,6 +88,24 @@
       "revId": "78293f9d7dc555db9329778f83efa67bb2ac8322",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b0ce961_e6023a9e",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2019-02-15T20:53:04Z",
+      "side": 1,
+      "message": "I mean, I\u0027ll try :) I was really hoping bmeck or Leo would come up with one before landing these in test262. It\u0027s tricky to do this with regexps.",
+      "parentUuid": "ef560291_357a5090",
+      "revId": "78293f9d7dc555db9329778f83efa67bb2ac8322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
