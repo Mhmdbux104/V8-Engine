@@ -660,6 +660,7 @@ class V8_EXPORT_PRIVATE MoveOperands final
       : source_(source), destination_(destination) {
     DCHECK(!source.IsInvalid() && !destination.IsInvalid());
   }
+  MoveOperands(){ DCHECK(source_.IsInvalid() && destination_.IsInvalid()); }
 
   const InstructionOperand& source() const { return source_; }
   InstructionOperand& source() { return source_; }

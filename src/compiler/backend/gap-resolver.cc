@@ -114,6 +114,7 @@ void GapResolver::Resolve(ParallelMove* moves) {
     for (MoveOperands* move : *moves) {
       assembler_->AssembleMove(&move->source(), &move->destination());
     }
+    assembler_->FinishAssembleMove();
     return;
   }
 
@@ -145,6 +146,7 @@ void GapResolver::Resolve(ParallelMove* moves) {
     auto move = (*moves)[i];
     if (!move->IsEliminated()) PerformMove(moves, move);
   }
+  assembler_->FinishAssembleMove();
 }
 
 void GapResolver::PerformMove(ParallelMove* moves, MoveOperands* move) {

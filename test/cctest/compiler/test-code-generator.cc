@@ -1014,6 +1014,7 @@ class CodeGeneratorTester {
     for (auto move : spill_slots_) {
       generator_->AssembleMove(&move.first, &move.second);
     }
+    generator_->FinishAssembleMove();
   }
 
   ~CodeGeneratorTester() { delete generator_; }
@@ -1097,6 +1098,7 @@ class CodeGeneratorTester {
     int start = generator_->tasm()->pc_offset();
     generator_->AssembleMove(MaybeTranslateSlot(source),
                              MaybeTranslateSlot(destination));
+    generator_->FinishAssembleMove();
     CHECK(generator_->tasm()->pc_offset() > start);
   }
 
@@ -1125,6 +1127,7 @@ class CodeGeneratorTester {
     for (auto move : spill_slots_) {
       generator_->AssembleMove(&move.second, &move.first);
     }
+    generator_->FinishAssembleMove();
 
     InstructionSequence* sequence = generator_->instructions();
 

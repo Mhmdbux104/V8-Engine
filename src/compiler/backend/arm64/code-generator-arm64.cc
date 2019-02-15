@@ -2618,11 +2618,12 @@ void CodeGenerator::AssembleReturn(InstructionOperand* pop) {
 
 void CodeGenerator::FinishCode() { __ CheckConstPool(true, false); }
 
-void CodeGenerator::AssembleMove(InstructionOperand* source,
-                                 InstructionOperand* destination) {
+void CodeGenerator::AssembleMove(InstructionOperand* cur_source,
+                                 InstructionOperand* cur_destination) {
   Arm64OperandConverter g(this, nullptr);
   // Helper function to write the given constant to the dst register.
-  auto MoveConstantToRegister = [&](Register dst, Constant src) {
+  auto MoveConstantToRegister = [&](Register dst, Constant src,
+                                    InstructionOperand* src_op) {
     if (src.type() == Constant::kHeapObject) {
       Handle<HeapObject> src_object = src.ToHeapObject();
       RootIndex index;
@@ -2632,118 +2633,244 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
         __ Mov(dst, src_object);
       }
     } else {
-      __ Mov(dst, g.ToImmediate(source));
+      __ Mov(dst, g.ToImmediate(src_op));
     }
   };
-  switch (MoveType::InferMove(source, destination)) {
-    case MoveType::kRegisterToRegister:
-      if (source->IsRegister()) {
-        __ Mov(g.ToRegister(destination), g.ToRegister(source));
-      } else if (source->IsFloatRegister() || source->IsDoubleRegister()) {
-        __ Mov(g.ToDoubleRegister(destination), g.ToDoubleRegister(source));
-      } else {
-        DCHECK(source->IsSimd128Register());
-        __ Mov(g.ToDoubleRegister(destination).Q(),
-               g.ToDoubleRegister(source).Q());
-      }
-      return;
-    case MoveType::kRegisterToStack: {
-      MemOperand dst = g.ToMemOperand(destination, tasm());
-      if (source->IsRegister()) {
-        __ Str(g.ToRegister(source), dst);
-      } else {
-        VRegister src = g.ToDoubleRegister(source);
-        if (source->IsFloatRegister() || source->IsDoubleRegister()) {
-          __ Str(src, dst);
+
+  // Helper function to emit a move.
+  auto EmitMove = [&](InstructionOperand* source,
+                      InstructionOperand* destination) {
+    switch (MoveType::InferMove(source, destination)) {
+      case MoveType::kRegisterToRegister: {
+        if (source->IsRegister()) {
+          __ Mov(g.ToRegister(destination), g.ToRegister(source));
+        } else if (source->IsFloatRegister() || source->IsDoubleRegister()) {
+          __ Mov(g.ToDoubleRegister(destination), g.ToDoubleRegister(source));
         } else {
           DCHECK(source->IsSimd128Register());
-          __ Str(src.Q(), dst);
+          __ Mov(g.ToDoubleRegister(destination).Q(),
+                 g.ToDoubleRegister(source).Q());
         }
+        return;
       }
-      return;
-    }
-    case MoveType::kStackToRegister: {
-      MemOperand src = g.ToMemOperand(source, tasm());
-      if (destination->IsRegister()) {
-        __ Ldr(g.ToRegister(destination), src);
-      } else {
-        VRegister dst = g.ToDoubleRegister(destination);
-        if (destination->IsFloatRegister() || destination->IsDoubleRegister()) {
-          __ Ldr(dst, src);
+      case MoveType::kRegisterToStack: {
+        MemOperand dst = g.ToMemOperand(destination, tasm());
+        if (source->IsRegister()) {
+          __ Str(g.ToRegister(source), dst);
         } else {
-          DCHECK(destination->IsSimd128Register());
-          __ Ldr(dst.Q(), src);
+          VRegister src = g.ToDoubleRegister(source);
+          if (source->IsFloatRegister() || source->IsDoubleRegister()) {
+            __ Str(src, dst);
+          } else {
+            DCHECK(source->IsSimd128Register());
+            __ Str(src.Q(), dst);
+          }
         }
+        return;
       }
-      return;
-    }
-    case MoveType::kStackToStack: {
-      MemOperand src = g.ToMemOperand(source, tasm());
-      MemOperand dst = g.ToMemOperand(destination, tasm());
-      if (source->IsSimd128StackSlot()) {
-        UseScratchRegisterScope scope(tasm());
-        VRegister temp = scope.AcquireQ();
-        __ Ldr(temp, src);
-        __ Str(temp, dst);
-      } else {
-        UseScratchRegisterScope scope(tasm());
-        Register temp = scope.AcquireX();
-        __ Ldr(temp, src);
-        __ Str(temp, dst);
-      }
-      return;
-    }
-    case MoveType::kConstantToRegister: {
-      Constant src = g.ToConstant(source);
-      if (destination->IsRegister()) {
-        MoveConstantToRegister(g.ToRegister(destination), src);
-      } else {
-        VRegister dst = g.ToDoubleRegister(destination);
-        if (destination->IsFloatRegister()) {
-          __ Fmov(dst.S(), src.ToFloat32());
+      case MoveType::kStackToRegister: {
+        MemOperand src = g.ToMemOperand(source, tasm());
+        if (destination->IsRegister()) {
+          __ Ldr(g.ToRegister(destination), src);
         } else {
-          DCHECK(destination->IsDoubleRegister());
-          __ Fmov(dst, src.ToFloat64().value());
+          VRegister dst = g.ToDoubleRegister(destination);
+          if (destination->IsFloatRegister() ||
+              destination->IsDoubleRegister()) {
+            __ Ldr(dst, src);
+          } else {
+            DCHECK(destination->IsSimd128Register());
+            __ Ldr(dst.Q(), src);
+          }
         }
+        return;
       }
-      return;
-    }
-    case MoveType::kConstantToStack: {
-      Constant src = g.ToConstant(source);
-      MemOperand dst = g.ToMemOperand(destination, tasm());
-      if (destination->IsStackSlot()) {
-        UseScratchRegisterScope scope(tasm());
-        Register temp = scope.AcquireX();
-        MoveConstantToRegister(temp, src);
-        __ Str(temp, dst);
-      } else if (destination->IsFloatStackSlot()) {
-        if (bit_cast<int32_t>(src.ToFloat32()) == 0) {
-          __ Str(wzr, dst);
+      case MoveType::kStackToStack: {
+        MemOperand src = g.ToMemOperand(source, tasm());
+        MemOperand dst = g.ToMemOperand(destination, tasm());
+        if (source->IsSimd128StackSlot()) {
+          UseScratchRegisterScope scope(tasm());
+          VRegister temp = scope.AcquireQ();
+          __ Ldr(temp, src);
+          __ Str(temp, dst);
         } else {
           UseScratchRegisterScope scope(tasm());
-          VRegister temp = scope.AcquireS();
-          __ Fmov(temp, src.ToFloat32());
+          Register temp = scope.AcquireX();
+          __ Ldr(temp, src);
           __ Str(temp, dst);
         }
-      } else {
-        DCHECK(destination->IsDoubleStackSlot());
-        if (src.ToFloat64().AsUint64() == 0) {
-          __ Str(xzr, dst);
-        } else {
-          UseScratchRegisterScope scope(tasm());
-          VRegister temp = scope.AcquireD();
-          __ Fmov(temp, src.ToFloat64().value());
-          __ Str(temp, dst);
-        }
+        return;
       }
+      case MoveType::kConstantToRegister: {
+        Constant src = g.ToConstant(source);
+        if (destination->IsRegister()) {
+          MoveConstantToRegister(g.ToRegister(destination), src, source);
+        } else {
+          VRegister dst = g.ToDoubleRegister(destination);
+          if (destination->IsFloatRegister()) {
+            __ Fmov(dst.S(), src.ToFloat32());
+          } else {
+            DCHECK(destination->IsDoubleRegister());
+            __ Fmov(dst, src.ToFloat64().value());
+          }
+        }
+        return;
+      }
+      case MoveType::kConstantToStack: {
+        Constant src = g.ToConstant(source);
+        MemOperand dst = g.ToMemOperand(destination, tasm());
+        if (destination->IsStackSlot()) {
+          UseScratchRegisterScope scope(tasm());
+          Register temp = scope.AcquireX();
+          MoveConstantToRegister(temp, src, source);
+          __ Str(temp, dst);
+        } else if (destination->IsFloatStackSlot()) {
+          if (bit_cast<int32_t>(src.ToFloat32()) == 0) {
+            __ Str(wzr, dst);
+          } else {
+            UseScratchRegisterScope scope(tasm());
+            VRegister temp = scope.AcquireS();
+            __ Fmov(temp, src.ToFloat32());
+            __ Str(temp, dst);
+          }
+        } else {
+          DCHECK(destination->IsDoubleStackSlot());
+          if (src.ToFloat64().AsUint64() == 0) {
+            __ Str(xzr, dst);
+          } else {
+            UseScratchRegisterScope scope(tasm());
+            VRegister temp = scope.AcquireD();
+            __ Fmov(temp, src.ToFloat64().value());
+            __ Str(temp, dst);
+          }
+        }
+        return;
+      }
+    }
+    UNREACHABLE();
+  };
+
+  // Helper function to check if the move is pairable.
+  auto IsPairableMove = [&](InstructionOperand* src, InstructionOperand* dest,
+                            CodeGenerator::MoveType::Type& move_type) {
+    move_type = CodeGenerator::MoveType::InferMove(src, dest);
+    return move_type == MoveType::kStackToRegister ||
+           move_type == CodeGenerator::MoveType::kRegisterToStack;
+  };
+
+  // Helper function to try to merge moves.
+  auto TryToMergeMoves = [&](InstructionOperand* pre_src,
+                             InstructionOperand* pre_dest,
+                             InstructionOperand* cur_src,
+                             InstructionOperand* cur_dest,
+                             MoveType::Type move_type) {
+    if (move_type != MoveType::InferMove(pre_src, pre_dest)) return false;
+
+    MemOperand pre_memop = move_type == MoveType::kStackToRegister
+                               ? g.ToMemOperand(pre_src, tasm())
+                               : g.ToMemOperand(pre_dest, tasm());
+    MemOperand cur_memop = move_type == MoveType::kStackToRegister
+                               ? g.ToMemOperand(cur_src, tasm())
+                               : g.ToMemOperand(cur_dest, tasm());
+    InstructionOperand* pre_regop =
+        move_type == MoveType::kStackToRegister ? pre_dest : pre_src;
+    InstructionOperand* cur_regop =
+        move_type == MoveType::kStackToRegister ? cur_dest : cur_src;
+
+    if (!pre_regop->IsRegister() || !cur_regop->IsRegister()) return false;
+
+    Register pre_reg = g.ToRegister(pre_regop);
+    Register cur_reg = g.ToRegister(cur_regop);
+
+    if (!pre_reg.IsSameSizeAndType(cur_reg) ||
+        (!pre_reg.IsX() && !pre_reg.IsW()))
+      return false;
+
+    int access_size_log2 = pre_reg.IsX() ? kXRegSizeLog2 : kWRegSizeLog2;
+    MemOperand::PairResult pair_info = MemOperand::AreConsistentForPair(
+        pre_memop, cur_memop, access_size_log2);
+    if (pair_info == MemOperand::kNotPair) return false;
+
+    // Now we know that two moves are mergable.
+    if (move_type == MoveType::kRegisterToStack) {
+      Register& src0 = pair_info == MemOperand::kPairAB ? pre_reg : cur_reg;
+      Register& src1 = pair_info == MemOperand::kPairAB ? cur_reg : pre_reg;
+      MemOperand& dest =
+          pair_info == MemOperand::kPairAB ? pre_memop : cur_memop;
+      __ Stp(src0, src1, dest);
+    } else if (move_type == MoveType::kStackToRegister) {
+      Register& dest0 = pair_info == MemOperand::kPairAB ? pre_reg : cur_reg;
+      Register& dest1 = pair_info == MemOperand::kPairAB ? cur_reg : pre_reg;
+      MemOperand& src =
+          pair_info == MemOperand::kPairAB ? pre_memop : cur_memop;
+      __ Ldp(dest0, dest1, src);
+    } else {
+      UNREACHABLE();
+    }
+    return true;
+  };
+
+  if (disable_delay_) {
+    EmitMove(cur_source, cur_destination);
+    return;
+  }
+
+  CodeGenerator::MoveType::Type move_type;
+  if (IsPairableMove(cur_source, cur_destination, move_type)) {
+    if (delayed_move_.IsEliminated()) {
+      // If this is the first pairable move, delay handling it to be checked if
+      // it's mergable with the next move.
+      delayed_move_.set_source(*cur_source);
+      delayed_move_.set_destination(*cur_destination);
       return;
+    }
+    // If we already have a delayed move, check if the current move can be
+    // merged with the previous move.
+    InstructionOperand& pre_src = delayed_move_.source();
+    InstructionOperand& pre_dest = delayed_move_.destination();
+    if (TryToMergeMoves(&pre_src, &pre_dest, cur_source, cur_destination,
+                        move_type)) {
+      delayed_move_.Eliminate();
+    } else {
+      // If the current move is not mergable with the previous move, handle the
+      // previous move now, and then save the current move to be checked with
+      // the next move.
+      EmitMove(&pre_src, &pre_dest);
+      delayed_move_.set_source(*cur_source);
+      delayed_move_.set_destination(*cur_destination);
+    }
+  } else {
+    // If the current move is not pairable, emit all moves.
+    // TODO: It's possible to continue delaying the previous move as long as
+    // there is no interference between the current and the privous move.
+    if (delayed_move_.IsEliminated()) {
+      EmitMove(cur_source, cur_destination);
+    } else {
+      EmitMove(&delayed_move_.source(), &delayed_move_.destination());
+      EmitMove(cur_source, cur_destination);
+      delayed_move_.Eliminate();
     }
   }
-  UNREACHABLE();
+}
+
+void CodeGenerator::FinishAssembleMove() {
+  // Return if there is no delayed move.
+  if (delayed_move_.IsEliminated()) return;
+
+  disable_delay_ = true;
+  AssembleMove(&delayed_move_.source(), &delayed_move_.destination());
+  disable_delay_ = false;
+  delayed_move_.Eliminate();
 }
 
 void CodeGenerator::AssembleSwap(InstructionOperand* source,
                                  InstructionOperand* destination) {
+  if (!delayed_move_.IsEliminated()) {
+    // Hanlde delayed move first.
+    disable_delay_ = true;
+    AssembleMove(&delayed_move_.source(), &delayed_move_.destination());
+    disable_delay_ = false;
+    delayed_move_.Eliminate();
+  }
   Arm64OperandConverter g(this, nullptr);
   switch (MoveType::InferSwap(source, destination)) {
     case MoveType::kRegisterToRegister:

@@ -24,6 +24,12 @@ class GapResolver final {
     // Assemble swap.
     virtual void AssembleSwap(InstructionOperand* source,
                               InstructionOperand* destination) = 0;
+    // Clean up delayed moves.
+    virtual void FinishAssembleMove() = 0;
+
+   protected:
+    MoveOperands delayed_move_;
+    bool disable_delay_ = false;
   };
 
   explicit GapResolver(Assembler* assembler)

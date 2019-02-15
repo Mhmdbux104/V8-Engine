@@ -320,6 +320,7 @@ class CodeGenerator final : public GapResolver::Assembler {
                     InstructionOperand* destination) final;
   void AssembleSwap(InstructionOperand* source,
                     InstructionOperand* destination) final;
+  void FinishAssembleMove() final;
 
   // ===========================================================================
   // =================== Jump table construction methods. ======================
