@@ -433,6 +433,12 @@ Assembler::Assembler(const AssemblerOptions& options,
   if (CpuFeatures::IsSupported(SSE4_1)) {
     EnableCpuFeature(SSSE3);
   }
+
+#if defined(V8_OS_WIN)
+  if (options.collect_unwind_info) {
+    xdata_encoder_ = std::make_unique<Win64UnwindInfo::XdataEncoder>(*this);
+  }
+#endif
 }
 
 void Assembler::GetCode(Isolate* isolate, CodeDesc* desc,
@@ -469,6 +475,13 @@ void Assembler::GetCode(Isolate* isolate, CodeDesc* desc,
   CodeDesc::Initialize(desc, this, safepoint_table_offset,
                        handler_table_offset2, constant_pool_offset,
                        code_comments_offset, reloc_info_offset);
+
+#if defined(V8_OS_WIN)
+  if (xdata_encoder_) {
+    desc->unwinding_info_size = xdata_encoder_->unwinding_info_size();
+    desc->unwinding_info = xdata_encoder_->unwinding_info();
+  }
+#endif
 }
 
 void Assembler::FinalizeJumpOptimizationInfo() {
@@ -1750,6 +1763,12 @@ void Assembler::emit_mov(Register dst, Register src, int size) {
     emit(0x8B);
     emit_modrm(dst, src);
   }
+
+#if defined(V8_OS_WIN)
+  if (xdata_encoder_ && dst == rbp && src == rsp) {
+    xdata_encoder_->onMovRbpRsp();
+  }
+#endif
 }
 
 void Assembler::emit_mov(Operand dst, Register src, int size) {
@@ -2154,6 +2173,12 @@ void Assembler::pushq(Register src) {
   EnsureSpace ensure_space(this);
   emit_optional_rex_32(src);
   emit(0x50 | src.low_bits());
+
+#if defined(V8_OS_WIN)
+  if (xdata_encoder_ && src == rbp) {
+    xdata_encoder_->onPushRbp();
+  }
+#endif
 }
 
 void Assembler::pushq(Operand src) {

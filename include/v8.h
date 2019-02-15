@@ -7094,6 +7094,13 @@ enum JitCodeEventOptions {
  */
 typedef void (*JitCodeEventHandler)(const JitCodeEvent* event);
 
+/**
+ * Callback function passed to SetUnhandledExceptionCallback.
+ */
+#if defined(V8_OS_WIN)
+typedef int (*UnhandledExceptionCallback)(
+    _EXCEPTION_POINTERS* exception_pointers);
+#endif
 
 /**
  * Interface for iterating through all external resources in the heap.
@@ -8306,6 +8313,37 @@ class V8_EXPORT Isolate {
    * https://code.google.com/p/v8/issues/detail?id=3598
    */
   void GetCodeRange(void** start, size_t* length_in_bytes);
+
+  /**
+   * On x64 Windows, generated functions do not follow that platform's ABI,
+   * which means the OS (by default) cannot walk the stack frames. For this
+   * reason on Win64 embedders are advised to install function table callbacks
+   * for the memory range returned by GetCodeRange, which can potentially
+   * contain jitted code, otherwise default SEH won't be able to unwind through
+   * jitted code: https://code.google.com/p/v8/issues/detail?id=3598.
+   *
+   * But on Windows 8 and above, V8 has the ability to register the correct
+   * unwinding data to enable Windows to correctly walk the stack through V8
+   * frames and reach registered exception handlers; this feature can be
+   * enabled with the '-win64-unwinding-info' flag.
+   * Before installing their own function table callbacks, embedders should
+   * check whether unwinding data is already registered for the jitted code
+   * range.
+   */
+  static bool ShouldInstallFunctionTableCallbacksForStackUnwinding();
+
+#if defined(V8_OS_WIN)
+  /**
+   * On x64 Windows, generated functions do not follow that platform's ABI,
+   * which means the OS cannot always unwind the call stack. During Win64 SEH
+   * this will cause the exception handling to abort, and not even call the
+   * unhandled exception handler.
+   * Embedders can use this function to register a custom unhandled exception
+   * handler that will be called for exceptions that arise in V8-generated code.
+   */
+  static void SetUnhandledExceptionCallback(
+      UnhandledExceptionCallback unhandled_exception_callback);
+#endif
 
   /**
    * Returns the UnwindState necessary for use with the Unwinder API.

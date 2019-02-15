@@ -1539,6 +1539,12 @@ class Isolate final : private HiddenFactory {
   // annotate the builtin blob with debugging information.
   void PrepareBuiltinSourcePositionMap();
 
+  // PrepareBuiltinUnwindData is necessary in order to preserve the unwinding
+  // information before the corresponding code objects are replaced with
+  // trampolines. This data is used to annotate the builtin blob with
+  // unwinding information.
+  void PrepareBuiltinUnwindData();
+
   void SetPrepareStackTraceCallback(PrepareStackTraceCallback callback);
   MaybeHandle<Object> RunPrepareStackTraceCallback(Handle<Context>,
                                                    Handle<JSObject> Error,

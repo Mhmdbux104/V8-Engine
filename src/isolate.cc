@@ -79,6 +79,10 @@
 #include "unicode/uobject.h"
 #endif  // V8_INTL_SUPPORT
 
+#if defined(V8_OS_WIN) && defined(V8_TARGET_ARCH_X64)
+#include "src/x64/unwinding-info-win.h"
+#endif
+
 extern "C" const uint8_t* v8_Default_embedded_blob_;
 extern "C" uint32_t v8_Default_embedded_blob_size_;
 
@@ -3025,6 +3029,15 @@ Isolate::~Isolate() {
   // The entry stack must be empty when we get here.
   DCHECK(entry_stack_ == nullptr || entry_stack_->previous_item == nullptr);
 
+#if defined(V8_OS_WIN) && defined(V8_TARGET_ARCH_X64)
+  if (FLAG_win64_unwinding_info && heap()->memory_allocator()) {
+    const base::AddressRegion& code_range =
+        heap()->memory_allocator()->code_range();
+    void* start = reinterpret_cast<void*>(code_range.begin());
+    Win64UnwindInfo::UnregisterNonABICompliantCodeRange(start);
+  }
+#endif
+
   delete entry_stack_;
   entry_stack_ = nullptr;
 
@@ -3223,6 +3236,7 @@ void Isolate::CreateAndSetEmbeddedBlob() {
   base::MutexGuard guard(current_embedded_blob_refcount_mutex_.Pointer());
 
   PrepareBuiltinSourcePositionMap();
+  PrepareBuiltinUnwindData();
 
   // If a sticky blob has been set, we reuse it.
   if (StickyEmbeddedBlob() != nullptr) {
@@ -3466,6 +3480,16 @@ bool Isolate::Init(StartupDeserializer* des) {
     heap_profiler()->StartSamplingHeapProfiler(sample_interval, stack_depth,
                                                sampling_flags);
   }
+
+#if defined(V8_OS_WIN) && defined(V8_TARGET_ARCH_X64)
+  if (FLAG_win64_unwinding_info) {
+    const base::AddressRegion& code_range =
+        heap()->memory_allocator()->code_range();
+    void* start = reinterpret_cast<void*>(code_range.begin());
+    size_t size_in_bytes = code_range.size();
+    Win64UnwindInfo::RegisterNonABICompliantCodeRange(start, size_in_bytes);
+  }
+#endif
 
   if (des == nullptr && FLAG_profile_deserialization) {
     double ms = timer.Elapsed().InMillisecondsF();
@@ -4274,6 +4298,12 @@ void Isolate::PrepareBuiltinSourcePositionMap() {
   if (embedded_file_writer_ != nullptr) {
     return embedded_file_writer_->PrepareBuiltinSourcePositionMap(
         this->builtins());
+  }
+}
+
+void Isolate::PrepareBuiltinUnwindData() {
+  if (embedded_file_writer_ != nullptr) {
+    return embedded_file_writer_->PrepareBuiltinUnwindData(this->builtins());
   }
 }
 
