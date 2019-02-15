@@ -423,7 +423,13 @@ bool Object::FilterKey(PropertyFilter filter) {
   DCHECK(!IsPropertyCell());
   if (IsSymbol()) {
     if (filter & SKIP_SYMBOLS) return true;
-    if (Symbol::cast(*this)->is_private()) return true;
+
+    Symbol symbol(Symbol::cast(*this));
+    if (symbol->is_private_name() && (filter & PRIVATE_NAMES_ONLY)) {
+      return false;
+    }
+
+    return symbol->is_private();
   } else {
     if (filter & SKIP_STRINGS) return true;
   }

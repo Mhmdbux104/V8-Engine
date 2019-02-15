@@ -71,7 +71,11 @@ void KeyAccumulator::AddKey(Object key, AddKeyConversion convert) {
 void KeyAccumulator::AddKey(Handle<Object> key, AddKeyConversion convert) {
   if (key->IsSymbol()) {
     if (filter_ & SKIP_SYMBOLS) return;
-    if (Handle<Symbol>::cast(key)->is_private()) return;
+
+    Symbol symbol = Symbol::cast(*key);
+    if (symbol->is_private()) {
+      if (!symbol->is_private_name() || filter_ != PRIVATE_NAMES_ONLY) return;
+    }
   } else if (filter_ & SKIP_STRINGS) {
     return;
   }
