@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "56a5e92b_4ab88613",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1322312
+      },
+      "writtenOn": "2019-02-15T18:40:13Z",
+      "side": 1,
+      "message": "Makes sense. \n\nSpeaking of the megamorphic cache, are code stubs ever called from it? I don\u0027t see any obvious/explicit reason why that couldn\u0027t happen but I wasn\u0027t able to find any cases where it did (running tests a CSA_ASSERT). If it is actually possible, it would be a problem for sharing the cache between Has and Load.",
+      "parentUuid": "b3628886_e0c866ff",
+      "revId": "8625bc20c0318c44dead8c585c157c3b0ba58f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63f59c10_758b2a45",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 16
