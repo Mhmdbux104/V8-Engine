@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec28df8a_bc4716f4",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2697,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-15T10:45:48Z",
+      "side": 1,
+      "message": "As discussed over VC, this code here is most likely dead. The target of an internal call cannot be imported. This means that this whole `if` with the ugly switch inside can be removed.",
+      "revId": "7d284731876baf137ee86f35a116e47e1fa82836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ecde3cc_6982e125",
+        "filename": "test/mjsunit/wasm/indirect-calls.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-15T10:45:48Z",
+      "side": 1,
+      "message": "Apparently this flag does not prevent TurboFan compilation yet. There is also a TODO in the code: https://cs.chromium.org/chromium/src/v8/src/wasm/function-compiler.cc?q\u003dfunction-compiler.cc\u0026sq\u003dpackage:chromium\u0026dr\u0026l\u003d176.\n\nAs a small remark: By adding this flag here, you prevent testing of indirect function calls in TurboFan and Liftoff. In general it\u0027s perfectly fine to introduce new test files. You can do this by just creating the new file, there is no need to add the filename to a BUILD file as for cctests and unittests.\n\nThere is also no big disadvantage of having more test files. So if test cases are sufficiently different, e.g. return calls vs normal calls, it\u0027s perfectly fine to just add more test files.",
+      "range": {
+        "startLine": 5,
+        "startChar": 24,
+        "endLine": 5,
+        "endChar": 44
+      },
+      "revId": "7d284731876baf137ee86f35a116e47e1fa82836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -102,6 +102,30 @@
     },
     {
       "key": {
+        "uuid": "15c01396_eaeb36fc",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1365,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-15T10:45:48Z",
+      "side": 1,
+      "message": "It does not really do more than calling EnsureStackSpace. The rest is just DCHECKs, so in a release build that code is not even executed. I think `EnsureStackSpaceForCall` says exactly what this function is doing. `EnsureCallOk` is still a very generic name which promises more than it keeps.\n\nI don\u0027t want to start a bikeshedding discussion here, in case you feel strongly about the name here. However, good function and variable names have a big impact on the readability of the code. We should pick names well.",
+      "parentUuid": "455b03d8_e9517b2e",
+      "range": {
+        "startLine": 1365,
+        "startChar": 7,
+        "endLine": 1365,
+        "endChar": 16
+      },
+      "revId": "f3f7a528e67631c10c7b8ab050b2d8f1c3ecc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2ca8999f_36ec7433",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 2
@@ -172,6 +196,30 @@
       "side": 1,
       "message": "Similar code should also be removed from kExprCallFunction \u0026 kExprCallIndirect ?",
       "parentUuid": "4feae39b_69cefe69",
+      "range": {
+        "startLine": 2659,
+        "startChar": 0,
+        "endLine": 2662,
+        "endChar": 22
+      },
+      "revId": "f3f7a528e67631c10c7b8ab050b2d8f1c3ecc9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19ae3ea0_81cda1a3",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2662,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-15T10:45:48Z",
+      "side": 1,
+      "message": "As discussed over VC: Yes, this code is also dead in kExprCallFunction.",
+      "parentUuid": "8febdb1d_cde60e42",
       "range": {
         "startLine": 2659,
         "startChar": 0,
