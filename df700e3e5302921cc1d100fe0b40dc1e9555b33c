@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "64e24ebd_79bca105",
+        "filename": "src/wasm/jump-table-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-02-15T12:56:15Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the same change be done to the #ifdef\u0027s in the \"jump-table-assembler.cc\" file then?",
+      "parentUuid": "2f33bb8f_9a58c97b",
+      "range": {
+        "startLine": 132,
+        "startChar": 6,
+        "endLine": 132,
+        "endChar": 26
+      },
+      "revId": "df700e3e5302921cc1d100fe0b40dc1e9555b33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6023c220_04d1f378",
         "filename": "src/wasm/jump-table-assembler.h",
         "patchSetId": 4
