@@ -34,6 +34,24 @@
       "revId": "258d1b5bd9f994c5faa9cc3003f95c1863d1c936",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02d2295b_cae2f02a",
+        "filename": "src/optimized-compilation-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-15T08:57:07Z",
+      "side": 1,
+      "message": "I think we should do the two together. It should be relatively easy to concoct a similar test to the one which is failing but requires inlining using the --always-inline flag. Happy to help do this when I get in.",
+      "parentUuid": "3b33a139_9d14ca48",
+      "revId": "258d1b5bd9f994c5faa9cc3003f95c1863d1c936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
