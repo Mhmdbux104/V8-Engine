@@ -52,6 +52,24 @@
       "revId": "258d1b5bd9f994c5faa9cc3003f95c1863d1c936",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4c2ff63c_79f0331b",
+        "filename": "src/optimized-compilation-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-02-15T15:53:31Z",
+      "side": 1,
+      "message": "I\u0027ve created a new test and that failed without the suggested inlining change.",
+      "parentUuid": "02d2295b_cae2f02a",
+      "revId": "258d1b5bd9f994c5faa9cc3003f95c1863d1c936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
