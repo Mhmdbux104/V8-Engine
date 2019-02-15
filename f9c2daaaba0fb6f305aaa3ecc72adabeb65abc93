@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "db52dd7f_182d4b1d",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2787,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-02-15T15:12:28Z",
+      "side": 1,
+      "message": "The problem was that the turbofan CL is not patched in my branch. It will work once I do the rebase. Currently waiting on X64 being merged to do it.",
+      "parentUuid": "f130b50c_252f5529",
+      "revId": "f9c2daaaba0fb6f305aaa3ecc72adabeb65abc93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba7808ba_908b4876",
         "filename": "src/arm64/macro-assembler-arm64.cc",
         "patchSetId": 1
@@ -72,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "647d58b7_2b185ad9",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2794,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-02-15T15:12:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ba7808ba_908b4876",
+      "revId": "f9c2daaaba0fb6f305aaa3ecc72adabeb65abc93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e21301d_0c7fa749",
         "filename": "src/arm64/macro-assembler-arm64.cc",
         "patchSetId": 1
@@ -86,6 +122,24 @@
       "revId": "f9c2daaaba0fb6f305aaa3ecc72adabeb65abc93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd4b924b_714f0177",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2803,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-02-15T15:12:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9e21301d_0c7fa749",
+      "revId": "f9c2daaaba0fb6f305aaa3ecc72adabeb65abc93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
