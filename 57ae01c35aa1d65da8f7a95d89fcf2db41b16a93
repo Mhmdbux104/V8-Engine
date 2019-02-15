@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d38e9093_2c4acd4d",
+        "filename": "src/objects/fixed-array.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-02-15T21:27:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0d07fd47_bfbdb645",
+      "range": {
+        "startLine": 104,
+        "startChar": 33,
+        "endLine": 104,
+        "endChar": 38
+      },
+      "revId": "57ae01c35aa1d65da8f7a95d89fcf2db41b16a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e9457ad_45980cf9",
         "filename": "src/torque/declaration-visitor.cc",
         "patchSetId": 14
@@ -45,6 +69,30 @@
       "revId": "57ae01c35aa1d65da8f7a95d89fcf2db41b16a93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50ff9c64_d15b810a",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-02-15T21:27:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e9457ad_45980cf9",
+      "range": {
+        "startLine": 310,
+        "startChar": 6,
+        "endLine": 310,
+        "endChar": 28
+      },
+      "revId": "57ae01c35aa1d65da8f7a95d89fcf2db41b16a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3ae9a34e_d548ad8d",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-02-15T21:27:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9940452_82177fb3",
+      "range": {
+        "startLine": 572,
+        "startChar": 6,
+        "endLine": 572,
+        "endChar": 32
+      },
+      "revId": "57ae01c35aa1d65da8f7a95d89fcf2db41b16a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02bb59c4_09394dda",
         "filename": "src/torque/declaration-visitor.cc",
         "patchSetId": 14
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "e31992b2_0b69bd76",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-02-15T21:27:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02bb59c4_09394dda",
+      "range": {
+        "startLine": 574,
+        "startChar": 6,
+        "endLine": 574,
+        "endChar": 35
+      },
+      "revId": "57ae01c35aa1d65da8f7a95d89fcf2db41b16a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fde77a2a_fcc6bbfc",
         "filename": "src/torque/declaration-visitor.cc",
         "patchSetId": 14
@@ -114,6 +210,30 @@
       "revId": "57ae01c35aa1d65da8f7a95d89fcf2db41b16a93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "538c5b67_80d5686f",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-02-15T21:27:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fde77a2a_fcc6bbfc",
+      "range": {
+        "startLine": 588,
+        "startChar": 30,
+        "endLine": 588,
+        "endChar": 31
+      },
+      "revId": "57ae01c35aa1d65da8f7a95d89fcf2db41b16a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
