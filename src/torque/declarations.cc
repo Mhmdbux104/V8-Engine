@@ -218,14 +218,26 @@ Macro* Declarations::DeclareMacro(
   return macro;
 }
 
+Method* Declarations::CreateConstructor(AggregateType* container_type,
+                                        Signature signature, bool transitioning,
+                                        Statement* body) {
+  std::string generated_name{
+      container_type->GetGeneratedMethodName(kConstructMethodName)};
+  Method* result = RegisterDeclarable(std::unique_ptr<Method>(
+      new Method(container_type, generated_name, kConstructMethodName,
+                 CurrentNamespace()->ExternalName(), std::move(signature),
+                 transitioning, body)));
+  container_type->RegisterConstructor(result);
+  return result;
+}
+
 Method* Declarations::CreateMethod(AggregateType* container_type,
                                    const std::string& name, Signature signature,
                                    bool transitioning, Statement* body) {
   std::string generated_name{container_type->GetGeneratedMethodName(name)};
-  Method* result = RegisterDeclarable(std::unique_ptr<Method>(
-      new Method(container_type, container_type->GetGeneratedMethodName(name),
-                 name, CurrentNamespace()->ExternalName(), std::move(signature),
-                 transitioning, body)));
+  Method* result = RegisterDeclarable(std::unique_ptr<Method>(new Method(
+      container_type, generated_name, name, CurrentNamespace()->ExternalName(),
+      std::move(signature), transitioning, body)));
   container_type->RegisterMethod(result);
   return result;
 }

@@ -21,7 +21,12 @@ type Smi extends Tagged generates 'TNode<Smi>' constexpr 'Smi';
 // A Smi that is greater than or equal to 0. See TaggedIsPositiveSmi.
 type PositiveSmi extends Smi generates 'TNode<Smi>';
 
-extern class HeapObject extends Tagged { map: Map; }
+extern class HeapObject extends Tagged {
+  constructor(m: Map) {
+    this.map = m;
+  }
+  map: Map;
+}
 
 type Object = Smi | HeapObject;
 type int32 generates 'TNode<Int32T>' constexpr 'int32_t';
@@ -83,6 +88,10 @@ intrinsic %Allocate<Class: type>(size: intptr): Class;
 intrinsic %AllocateInternalClass<Class: type>(slotCount: constexpr intptr): Class;
 
 extern class JSReceiver extends HeapObject {
+  constructor(m: Map, p: FixedArrayBase | Smi) {
+    super(m);
+    this.properties_or_hash = p;
+  }
   properties_or_hash: FixedArrayBase | Smi;
 }
 

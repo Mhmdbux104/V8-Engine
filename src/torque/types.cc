@@ -261,16 +261,40 @@ std::vector<Method*> AggregateType::Methods(const std::string& name) const {
   return result;
 }
 
-std::vector<Method*> AggregateType::Constructors() const {
-  return Methods(kConstructMethodName);
-}
-
 std::string StructType::ToExplicitString() const {
   std::stringstream result;
   result << "struct " << name() << "{";
   PrintCommaSeparatedList(result, fields());
   result << "}";
   return result.str();
+}
+
+ClassType::ClassType(const Type* parent, Namespace* nspace,
+                     const std::string& name, bool is_extern, bool transient,
+                     const std::string& generates)
+    : AggregateType(Kind::kClassType, parent, nspace, name),
+      this_struct_(nullptr),
+      is_extern_(is_extern),
+      transient_(transient),
+      size_(0),
+      has_indexed_field_(false),
+      generates_(generates) {
+  CheckForDuplicateFields();
+  if (parent) {
+    if (const ClassType* super_class = ClassType::DynamicCast(parent)) {
+      if (super_class->HasIndexedField()) {
+        has_indexed_field_ = true;
+        std::cout << "has inherited indexed field " << name << "\n";
+      }
+    }
+  }
+}
+
+bool ClassType::HasIndexedField() const {
+  if (has_indexed_field_) return true;
+  const ClassType* super_class = GetSuperClass();
+  if (super_class) return super_class->HasIndexedField();
+  return false;
 }
 
 std::string ClassType::GetGeneratedTNodeTypeName() const {

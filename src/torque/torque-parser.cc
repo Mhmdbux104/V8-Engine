@@ -258,6 +258,7 @@ Expression* MakeCall(IdentifierExpression* callee,
   // were created.
   Expression* result = nullptr;
   if (target) {
+    DCHECK(callee->name != kSuperMethodName);
     result = MakeNode<CallMethodExpression>(*target, callee, arguments, labels);
   } else {
     result = MakeNode<CallExpression>(callee, arguments, labels);
@@ -282,18 +283,7 @@ base::Optional<ParseResult> MakeCall(ParseResultIterator* child_results) {
   auto args = child_results->NextAs<std::vector<Expression*>>();
   auto otherwise = child_results->NextAs<std::vector<Statement*>>();
   IdentifierExpression* target = IdentifierExpression::cast(callee);
-  if (target->name == kSuperMethodName) {
-    if (target->namespace_qualification.size() != 0) {
-      ReportError(
-          "\"super\" invocation cannot be used with namespace qualification");
-    }
-    target = MakeNode<IdentifierExpression>(kSuperMethodName);
-    return ParseResult{
-        MakeCall(target, MakeNode<IdentifierExpression>(kThisParameterName),
-                 args, otherwise)};
-  } else {
-    return ParseResult{MakeCall(target, base::nullopt, args, otherwise)};
-  }
+  return ParseResult{MakeCall(target, base::nullopt, args, otherwise)};
 }
 
 base::Optional<ParseResult> MakeMethodCall(ParseResultIterator* child_results) {
@@ -303,6 +293,13 @@ base::Optional<ParseResult> MakeMethodCall(ParseResultIterator* child_results) {
   auto otherwise = child_results->NextAs<std::vector<Statement*>>();
   return ParseResult{MakeCall(MakeNode<IdentifierExpression>(callee), this_arg,
                               args, otherwise)};
+}
+
+base::Optional<ParseResult> MakeSuperStatementStatement(
+    ParseResultIterator* child_results) {
+  auto args = child_results->NextAs<std::vector<Expression*>>();
+  Statement* result = MakeNode<CallSuperStatement>(args);
+  return ParseResult{result};
 }
 
 base::Optional<ParseResult> MakeNew(ParseResultIterator* child_results) {
@@ -415,10 +412,14 @@ base::Optional<ParseResult> MakeDebugStatement(
   return ParseResult{result};
 }
 
-base::Optional<ParseResult> MakeVoidType(ParseResultIterator* child_results) {
+TypeExpression* MakeVoidTypeExpression() {
   TypeExpression* result =
       MakeNode<BasicTypeExpression>(std::vector<std::string>{}, false, "void");
-  return ParseResult{result};
+  return result;
+}
+
+base::Optional<ParseResult> MakeVoidType(ParseResultIterator* child_results) {
+  return ParseResult{MakeVoidTypeExpression()};
 }
 
 base::Optional<ParseResult> MakeExternalMacro(
@@ -570,6 +571,19 @@ base::Optional<ParseResult> MakeTypeDeclaration(
   return ParseResult{result};
 }
 
+base::Optional<ParseResult> MakeConstructorDeclaration(
+    ParseResultIterator* child_results) {
+  auto transitioning = child_results->NextAs<bool>();
+  auto args = child_results->NextAs<ParameterList>();
+  auto labels = child_results->NextAs<LabelAndTypesVector>();
+  auto body = child_results->NextAs<Statement*>();
+  MacroDeclaration* macro = MakeNode<TorqueMacroDeclaration>(
+      transitioning, kConstructMethodName, base::nullopt, args,
+      MakeVoidTypeExpression(), labels);
+  Declaration* result = MakeNode<StandardDeclaration>(macro, body);
+  return ParseResult{result};
+}
+
 base::Optional<ParseResult> MakeMethodDeclaration(
     ParseResultIterator* child_results) {
   auto transitioning = child_results->NextAs<bool>();
@@ -599,11 +613,13 @@ base::Optional<ParseResult> MakeClassDeclaration(
   }
   auto extends = child_results->NextAs<base::Optional<std::string>>();
   auto generates = child_results->NextAs<base::Optional<std::string>>();
+  auto constructors = child_results->NextAs<std::vector<Declaration*>>();
   auto methods = child_results->NextAs<std::vector<Declaration*>>();
   auto fields = child_results->NextAs<std::vector<ClassFieldExpression>>();
   Declaration* result = MakeNode<ClassDeclaration>(
       std::move(name), is_extern, transient, std::move(extends),
-      std::move(generates), std::move(methods), fields);
+      std::move(generates), std::move(constructors), std::move(methods),
+      fields);
   return ParseResult{result};
 }
 
@@ -638,10 +654,12 @@ base::Optional<ParseResult> MakeSpecializationDeclaration(
 base::Optional<ParseResult> MakeStructDeclaration(
     ParseResultIterator* child_results) {
   auto name = child_results->NextAs<std::string>();
+  auto constructors = child_results->NextAs<std::vector<Declaration*>>();
   auto methods = child_results->NextAs<std::vector<Declaration*>>();
   auto fields = child_results->NextAs<std::vector<StructFieldExpression>>();
-  Declaration* result = MakeNode<StructDeclaration>(
-      std::move(name), std::move(methods), std::move(fields));
+  Declaration* result =
+      MakeNode<StructDeclaration>(std::move(name), std::move(constructors),
+                                  std::move(methods), std::move(fields));
   return ParseResult{result};
 }
 
@@ -1576,8 +1594,12 @@ struct TorqueGrammar : Grammar {
            MakeIfStatement),
       Rule(
           {
-              Token("typeswitch"), Token("("), expression, Token(")"),
-              Token("{"), NonemptyList<TypeswitchCase>(&typeswitchCase),
+              Token("typeswitch"),
+              Token("("),
+              expression,
+              Token(")"),
+              Token("{"),
+              NonemptyList<TypeswitchCase>(&typeswitchCase),
               Token("}"),
           },
           MakeTypeswitchStatement),
@@ -1587,6 +1609,8 @@ struct TorqueGrammar : Grammar {
       Rule({OneOf({"assert", "check"}), Token("("), &expressionWithSource,
             Token(")"), Token(";")},
            MakeAssertStatement),
+      Rule({Token("super"), &argumentList, Token(";")},
+           MakeSuperStatementStatement),
       Rule({Token("while"), Token("("), expression, Token(")"), &statement},
            MakeWhileStatement),
       Rule({Token("for"), Token("("), &varDeclaration, Token("of"), expression,
@@ -1611,6 +1635,12 @@ struct TorqueGrammar : Grammar {
       Rule({Token(";")}, YieldDefaultValue<base::Optional<Statement*>>)};
 
   // Result: Declaration*
+  Symbol constructor = {
+      Rule({CheckIf(Token("transitioning")), Token("constructor"),
+            &parameterListNoVararg, optionalLabelList, &block},
+           MakeConstructorDeclaration)};
+
+  // Result: Declaration*
   Symbol method = {Rule(
       {CheckIf(Token("transitioning")),
        Optional<std::string>(Sequence({Token("operator"), &externalString})),
@@ -1631,11 +1661,12 @@ struct TorqueGrammar : Grammar {
             Optional<std::string>(Sequence({Token("extends"), &identifier})),
             Optional<std::string>(
                 Sequence({Token("generates"), &externalString})),
-            Token("{"), List<Declaration*>(&method),
+            Token("{"), List<Declaration*>(&constructor),
+            List<Declaration*>(&method),
             List<ClassFieldExpression>(&classField), Token("}")},
            MakeClassDeclaration),
       Rule({Token("struct"), &identifier, Token("{"),
-            List<Declaration*>(&method),
+            List<Declaration*>(&constructor), List<Declaration*>(&method),
             List<StructFieldExpression>(&structField), Token("}")},
            MakeStructDeclaration),
       Rule({CheckIf(Token("transient")), Token("type"), &identifier,

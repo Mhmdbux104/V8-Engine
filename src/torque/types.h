@@ -424,8 +424,9 @@ class AggregateType : public Type {
     return fields_.back();
   }
 
+  void RegisterConstructor(Method* method) { constructors_.push_back(method); }
   void RegisterMethod(Method* method) { methods_.push_back(method); }
-  std::vector<Method*> Constructors() const;
+  std::vector<Method*> Constructors() const { return constructors_; }
   const std::vector<Method*>& Methods() const { return methods_; }
   std::vector<Method*> Methods(const std::string& name) const;
 
@@ -441,6 +442,7 @@ class AggregateType : public Type {
  private:
   Namespace* namespace_;
   std::string name_;
+  std::vector<Method*> constructors_;
   std::vector<Method*> methods_;
   std::vector<Field> fields_;
 };
@@ -478,7 +480,7 @@ class ClassType final : public AggregateType {
   std::string GetGeneratedTNodeTypeName() const override;
   bool IsExtern() const { return is_extern_; }
   bool IsTransient() const override { return transient_; }
-  bool HasIndexedField() const override { return has_indexed_field_; }
+  bool HasIndexedField() const override;
   size_t size() const { return size_; }
   StructType* struct_type() const { return this_struct_; }
   const ClassType* GetSuperClass() const {
@@ -498,23 +500,7 @@ class ClassType final : public AggregateType {
  private:
   friend class TypeOracle;
   ClassType(const Type* parent, Namespace* nspace, const std::string& name,
-            bool is_extern, bool transient, const std::string& generates)
-      : AggregateType(Kind::kClassType, parent, nspace, name),
-        this_struct_(nullptr),
-        is_extern_(is_extern),
-        transient_(transient),
-        size_(0),
-        has_indexed_field_(false),
-        generates_(generates) {
-    CheckForDuplicateFields();
-    if (parent) {
-      if (const ClassType* super_class = ClassType::DynamicCast(parent)) {
-        if (super_class->HasIndexedField()) {
-          has_indexed_field_ = true;
-        }
-      }
-    }
-  }
+            bool is_extern, bool transient, const std::string& generates);
 
   StructType* this_struct_;
   bool is_extern_;
