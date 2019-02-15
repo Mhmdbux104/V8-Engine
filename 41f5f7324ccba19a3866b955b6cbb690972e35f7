@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "22cb1e4d_4f21a656",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-15T07:27:57Z",
+      "side": 1,
+      "message": "Can we clarify/update this comment? byteOffset is passed as an uintptr, which makes this rather confusing.",
+      "range": {
+        "startLine": 236,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 20
+      },
+      "revId": "41f5f7324ccba19a3866b955b6cbb690972e35f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "331e4ecb_2fc46a99",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-15T07:27:57Z",
+      "side": 1,
+      "message": "q for petermarshall: Could we do the pointer arithmetic directly on the RawPtrT without converting to uintptr and back?\n\nOn a second thought: Making pointer arithemtic explicit, may allow us to introduce additional static sanity checks for it in Torque.",
+      "revId": "41f5f7324ccba19a3866b955b6cbb690972e35f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "889427eb_b83a8bb9",
         "filename": "src/builtins/base.tq",
         "patchSetId": 1
