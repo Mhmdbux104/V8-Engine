@@ -22,6 +22,30 @@
       "revId": "0a070fe6970da145403004c9e39acdfa2ed7906d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39849ab1_c1ab5a42",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1493,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-02-15T12:24:48Z",
+      "side": 1,
+      "message": "I actually wrote it this way so it\u0027s clear how this function differs from ParseIdentifier below.",
+      "parentUuid": "c762b243_a7e71cbc",
+      "range": {
+        "startLine": 1493,
+        "startChar": 14,
+        "endLine": 1493,
+        "endChar": 31
+      },
+      "revId": "0a070fe6970da145403004c9e39acdfa2ed7906d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
