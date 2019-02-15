@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "266ed0a5_d152467c",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2246,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-02-15T15:41:41Z",
+      "side": 1,
+      "message": "Why is this kPointerSize? Isn\u0027t it loading from a fixed array?",
+      "range": {
+        "startLine": 2246,
+        "startChar": 51,
+        "endLine": 2246,
+        "endChar": 63
+      },
+      "revId": "f259f2c83e960b49e6eb475f3906f83701c46fd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
