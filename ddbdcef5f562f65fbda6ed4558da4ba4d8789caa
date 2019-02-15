@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69a49491_b5de2d4c",
+        "filename": "src/compiler/js-inlining.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-15T16:01:47Z",
+      "side": 1,
+      "message": "You should use OptimizedCompilationInfo::is_source_positions_enabled for this rather than accessing the isolate. Also, don\u0027t make this an \"else if\", since OptimizedCompilationInfo::is_source_positions_enabled might be different from what Compiler::Compile did regarding source positions.",
+      "range": {
+        "startLine": 451,
+        "startChar": 13,
+        "endLine": 451,
+        "endChar": 60
+      },
+      "revId": "ddbdcef5f562f65fbda6ed4558da4ba4d8789caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b60e07e8_56c195b5",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-15T16:01:47Z",
+      "side": 1,
+      "message": "ditto on using \"data-\u003einfo()-\u003eis_source_positions_enabled()\". Also, could we move this down to line 937 just before we get the start position.",
+      "range": {
+        "startLine": 900,
+        "startChar": 6,
+        "endLine": 900,
+        "endChar": 51
+      },
+      "revId": "ddbdcef5f562f65fbda6ed4558da4ba4d8789caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
