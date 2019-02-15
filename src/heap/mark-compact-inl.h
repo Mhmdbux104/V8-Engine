@@ -266,17 +266,17 @@ int MarkingVisitor<fixed_array_mode, retaining_path_mode,
                    MarkingState>::VisitWeakCell(Map map, WeakCell weak_cell) {
   if (weak_cell->target()->IsHeapObject()) {
     HeapObject target = HeapObject::cast(weak_cell->target());
-    if (marking_state()->IsBlackOrGrey(target)) {
-      // Record the slot inside the WeakCell, since the IterateBody below
-      // won't visit it.
       ObjectSlot slot =
           HeapObject::RawField(weak_cell, WeakCell::kTargetOffset);
       collector_->RecordSlot(weak_cell, slot, target);
-    } else {
-      // WeakCell points to a potentially dead object. We have to process
-      // them when we know the liveness of the whole transitive closure.
-      collector_->AddWeakCell(weak_cell);
-    }
+      if (marking_state()->IsBlackOrGrey(target)) {
+        // Record the slot inside the WeakCell, since the IterateBody below
+        // won't visit it.
+      } else {
+        // WeakCell points to a potentially dead object. We have to process
+        // them when we know the liveness of the whole transitive closure.
+        collector_->AddWeakCell(weak_cell);
+      }
   }
   int size = WeakCell::BodyDescriptor::SizeOf(map, weak_cell);
   WeakCell::BodyDescriptor::IterateBody(map, weak_cell, size, this);
@@ -300,15 +300,29 @@ void MarkingVisitor<fixed_array_mode, retaining_path_mode,
     collector_->RecordSlot(host, HeapObjectSlot(slot), target_object);
     MarkObject(host, target_object);
   } else if (TSlot::kCanBeWeak && object.GetHeapObjectIfWeak(&target_object)) {
+    collector_->RecordSlot(host, HeapObjectSlot(slot), target_object);
     if (marking_state()->IsBlackOrGrey(target_object)) {
       // Weak references with live values are directly processed here to reduce
       // the processing time of weak cells during the main GC pause.
-      collector_->RecordSlot(host, HeapObjectSlot(slot), target_object);
     } else {
       // If we do not know about liveness of values of weak cells, we have to
       // process them when we know the liveness of the whole transitive
       // closure.
       collector_->AddWeakReference(host, HeapObjectSlot(slot));
+    }
+  }
+}
+
+template <FixedArrayVisitationMode fixed_array_mode,
+          TraceRetainingPathMode retaining_path_mode, typename MarkingState>
+void MarkingVisitor<fixed_array_mode, retaining_path_mode,
+                    MarkingState>::VisitCustomWeakPointers(HeapObject host,
+                                                           ObjectSlot start,
+                                                           ObjectSlot end) {
+  for (ObjectSlot slot = start; slot != end; slot++) {
+    Object obj = *slot;
+    if (obj->IsHeapObject()) {
+      collector_->RecordSlot(host, HeapObjectSlot(slot), HeapObject::cast(obj));
     }
   }
 }

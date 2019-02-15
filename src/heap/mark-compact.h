@@ -961,7 +961,7 @@ class MarkingVisitor final
   // Weak list pointers should be ignored during marking. The lists are
   // reconstructed after GC.
   void VisitCustomWeakPointers(HeapObject host, ObjectSlot start,
-                               ObjectSlot end) final {}
+                               ObjectSlot end) final;
 
   V8_INLINE void VisitDescriptors(DescriptorArray descriptors,
                                   int number_of_own_descriptors);

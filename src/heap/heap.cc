@@ -208,7 +208,8 @@ size_t Heap::CommittedMemoryOfUnmapper() {
 size_t Heap::CommittedMemory() {
   if (!HasBeenSetUp()) return 0;
 
-  return new_space_->CommittedMemory() + CommittedOldGenerationMemory();
+  return new_space_->CommittedMemory() + new_lo_space_->Size() +
+         CommittedOldGenerationMemory();
 }
 
 
@@ -549,6 +550,30 @@ void Heap::IncrementDeferredCount(v8::Isolate::UseCounterFeature feature) {
 
 bool Heap::UncommitFromSpace() { return new_space_->UncommitFromSpace(); }
 
+void Heap::VerifyRememberedSet() {
+  store_buffer()->MoveAllEntriesToRememberedSet();
+  PagedSpaces spaces(this);
+  for (PagedSpace* space = spaces.next(); space != nullptr;
+       space = spaces.next()) {
+    HeapObjectIterator it(space);
+    for (HeapObject obj = it.Next(); !obj.is_null(); obj = it.Next()) {
+      VerifyRememberedSetFor(obj);
+    }
+  }
+  {
+    LargeObjectIterator it(lo_space());
+    for (HeapObject obj = it.Next(); !obj.is_null(); obj = it.Next()) {
+      VerifyRememberedSetFor(obj);
+    }
+  }
+  {
+    LargeObjectIterator it(code_lo_space());
+    for (HeapObject obj = it.Next(); !obj.is_null(); obj = it.Next()) {
+      VerifyRememberedSetFor(obj);
+    }
+  }
+}
+
 void Heap::GarbageCollectionPrologue() {
   TRACE_GC(tracer(), GCTracer::Scope::HEAP_PROLOGUE);
   {
@@ -862,6 +887,28 @@ void Heap::GarbageCollectionEpilogue() {
   TRACE_GC(tracer(), GCTracer::Scope::HEAP_EPILOGUE);
   if (Heap::ShouldZapGarbage() || FLAG_clear_free_memory) {
     ZapFromSpace();
+  }
+
+  store_buffer()->MoveAllEntriesToRememberedSet();
+  PagedSpaces spaces(this);
+  for (PagedSpace* space = spaces.next(); space != nullptr;
+       space = spaces.next()) {
+    HeapObjectIterator it(space);
+    for (HeapObject obj = it.Next(); !obj.is_null(); obj = it.Next()) {
+      VerifyRememberedSetFor(obj);
+    }
+  }
+  {
+    LargeObjectIterator it(lo_space());
+    for (HeapObject obj = it.Next(); !obj.is_null(); obj = it.Next()) {
+      VerifyRememberedSetFor(obj);
+    }
+  }
+  {
+    LargeObjectIterator it(code_lo_space());
+    for (HeapObject obj = it.Next(); !obj.is_null(); obj = it.Next()) {
+      VerifyRememberedSetFor(obj);
+    }
   }
 
 #ifdef VERIFY_HEAP
@@ -3577,6 +3624,7 @@ void Heap::Verify() {
 
   // We have to wait here for the sweeper threads to have an iterable heap.
   mark_compact_collector()->EnsureSweepingCompleted();
+  store_buffer()->MoveAllEntriesToRememberedSet();
 
   VerifyPointersVisitor visitor(this);
   IterateRoots(&visitor, VISIT_ONLY_STRONG);
@@ -3605,6 +3653,7 @@ void Heap::Verify() {
   VerifyReadOnlyPointersVisitor read_only_visitor(this);
   read_only_space_->Verify(isolate(), &read_only_visitor);
 }
+#endif
 
 class SlotVerifyingVisitor : public ObjectVisitor {
  public:
@@ -3627,8 +3676,14 @@ class SlotVerifyingVisitor : public ObjectVisitor {
   void VisitPointers(HeapObject host, MaybeObjectSlot start,
                      MaybeObjectSlot end) final {
     for (MaybeObjectSlot slot = start; slot < end; ++slot) {
-      if (ShouldHaveBeenRecorded(host, *slot)) {
-        CHECK_GT(untyped_->count(slot.address()), 0);
+      if (ShouldHaveBeenRecorded(host, *slot) &&
+          untyped_->count(slot.address()) == 0) {
+        printf("Missing write barrier in %zx at %zx (%d)\n",
+               static_cast<size_t>(host.ptr()),
+               static_cast<size_t>(slot.address()),
+               static_cast<int>(slot.address() - host.address()));
+        host->Print();
+        CHECK(false);
       }
     }
   }
@@ -3674,6 +3729,21 @@ class OldToNewSlotVerifyingVisitor : public SlotVerifyingVisitor {
   }
 };
 
+class OldToOldSlotVerifyingVisitor : public SlotVerifyingVisitor {
+ public:
+  OldToOldSlotVerifyingVisitor(std::set<Address>* untyped,
+                               std::set<std::pair<SlotType, Address>>* typed)
+      : SlotVerifyingVisitor(untyped, typed) {}
+
+  bool ShouldHaveBeenRecorded(HeapObject host, MaybeObject target) override {
+    if (!target->IsStrongOrWeak()) return false;
+    return MemoryChunk::FromAddress(target.ptr())->IsEvacuationCandidate();
+  }
+  void VisitCodeTarget(Code host, RelocInfo* rinfo) override {}
+
+  void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) override {}
+};
+
 template <RememberedSetType direction>
 void CollectSlots(MemoryChunk* chunk, Address start, Address end,
                   std::set<Address>* untyped,
@@ -3704,18 +3774,27 @@ void Heap::VerifyRememberedSetFor(HeapObject object) {
       chunk->mutex());
   Address start = object->address();
   Address end = start + object->Size();
-  std::set<Address> old_to_new;
-  std::set<std::pair<SlotType, Address> > typed_old_to_new;
-  if (!InYoungGeneration(object)) {
-    store_buffer()->MoveAllEntriesToRememberedSet();
-    CollectSlots<OLD_TO_NEW>(chunk, start, end, &old_to_new, &typed_old_to_new);
-    OldToNewSlotVerifyingVisitor visitor(&old_to_new, &typed_old_to_new);
+  {
+    std::set<Address> old_to_new;
+    std::set<std::pair<SlotType, Address>> typed_old_to_new;
+    if (!InYoungGeneration(object)) {
+      CollectSlots<OLD_TO_NEW>(chunk, start, end, &old_to_new,
+                               &typed_old_to_new);
+      OldToNewSlotVerifyingVisitor visitor(&old_to_new, &typed_old_to_new);
+      object->IterateBody(&visitor);
+    }
+  }
+
+  if (incremental_marking()->IsMarking() &&
+      incremental_marking()->marking_state()->IsBlack(object) &&
+      !chunk->IsEvacuationCandidate() && !chunk->InYoungGeneration()) {
+    std::set<Address> old_to_old;
+    std::set<std::pair<SlotType, Address>> typed_old_to_old;
+    CollectSlots<OLD_TO_OLD>(chunk, start, end, &old_to_old, &typed_old_to_old);
+    OldToOldSlotVerifyingVisitor visitor(&old_to_old, &typed_old_to_old);
     object->IterateBody(&visitor);
   }
-  // TODO(ulan): Add old to old slot set verification once all weak objects
-  // have their own instance types and slots are recorded for all weal fields.
 }
-#endif
 
 #ifdef DEBUG
 void Heap::VerifyCountersAfterSweeping() {

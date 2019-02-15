@@ -123,11 +123,11 @@ class ConcurrentMarkingVisitor final
     MemoryChunk* chunk = MemoryChunk::FromAddress(heap_object->address());
     CHECK_NOT_NULL(chunk->synchronized_heap());
 #endif
+    MarkCompactCollector::RecordSlot(host, slot, heap_object);
     if (marking_state_.IsBlackOrGrey(heap_object)) {
       // Weak references with live values are directly processed here to
       // reduce the processing time of weak cells during the main GC
       // pause.
-      MarkCompactCollector::RecordSlot(host, slot, heap_object);
     } else {
       // If we do not know about liveness of the value, we have to process
       // the reference when we know the liveness of the whole transitive
@@ -167,7 +167,15 @@ class ConcurrentMarkingVisitor final
   // Weak list pointers should be ignored during marking. The lists are
   // reconstructed after GC.
   void VisitCustomWeakPointers(HeapObject host, ObjectSlot start,
-                               ObjectSlot end) final {}
+                               ObjectSlot end) final {
+    for (ObjectSlot slot = start; slot != end; slot++) {
+      Object obj = slot.Relaxed_Load();
+      if (obj->IsHeapObject()) {
+        MarkCompactCollector::RecordSlot(host, HeapObjectSlot(slot),
+                                         HeapObject::cast(obj));
+      }
+    }
+  }
 
   void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) final {
     DCHECK(rinfo->rmode() == RelocInfo::EMBEDDED_OBJECT);
