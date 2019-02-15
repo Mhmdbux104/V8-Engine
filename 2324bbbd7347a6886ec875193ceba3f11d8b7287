@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a50dda69_2ed6c2ad",
+        "filename": "infra/OWNERS",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-02-15T09:14:08Z",
+      "side": 1,
+      "message": "s/chromoium/chromium",
+      "revId": "2324bbbd7347a6886ec875193ceba3f11d8b7287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
