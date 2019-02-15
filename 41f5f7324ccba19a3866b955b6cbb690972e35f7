@@ -96,6 +96,24 @@
     },
     {
       "key": {
+        "uuid": "8fe8d162_1282276c",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-02-15T14:29:03Z",
+      "side": 1,
+      "message": "Done, added RawPtr \u0027+\u0027 operators.",
+      "parentUuid": "d04d265c_999f7c99",
+      "revId": "41f5f7324ccba19a3866b955b6cbb690972e35f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05badedf_b4029131",
         "filename": "src/builtins/base.tq",
         "patchSetId": 1
@@ -142,6 +160,30 @@
     },
     {
       "key": {
+        "uuid": "1656e049_5dacefa9",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-02-15T14:29:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1aaa518_93a73233",
+      "range": {
+        "startLine": 260,
+        "startChar": 4,
+        "endLine": 260,
+        "endChar": 25
+      },
+      "revId": "41f5f7324ccba19a3866b955b6cbb690972e35f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "889427eb_b83a8bb9",
         "filename": "src/builtins/base.tq",
         "patchSetId": 1
@@ -174,6 +216,24 @@
       "revId": "41f5f7324ccba19a3866b955b6cbb690972e35f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40766deb_1a95a928",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-02-15T14:29:03Z",
+      "side": 1,
+      "message": "As per Simon\u0027s suggestion, added \u0027+\u0027 operators for RawPtrs. As such this has been removed.",
+      "parentUuid": "115f71fb_7beedc8a",
+      "revId": "41f5f7324ccba19a3866b955b6cbb690972e35f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

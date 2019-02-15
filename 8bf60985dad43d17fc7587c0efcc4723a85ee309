@@ -22,6 +22,30 @@
       "revId": "8bf60985dad43d17fc7587c0efcc4723a85ee309",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2078cc06_347b4b7f",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1243,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-02-15T14:29:03Z",
+      "side": 0,
+      "message": "Done.... but...\n\nSomething giving me a bit of heart burn is according to field offset definition, \u0027length\u0027 is suppose to be a `kSystemPointerSize`: https://cs.chromium.org/chromium/src/v8/src/objects/js-array-buffer.h?q\u003d\"kLengthOffset,+kSystemPointerSize\"\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d215\n... but from the helper it\u0027s loading it like `Smi`: https://cs.chromium.org/chromium/src/v8/src/code-stub-assembler.cc?type\u003dcs\u0026q\u003dLoadJSTypedArrayLength\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d13112\n\nSo moving it into the Torque class as \u0027length: Smi\u0027 should be exactly the same as before this CL, but more worried about the existing weirdness of defined as `kSystemPointerSize`, loaded as `Smi`.  Is this okay?\n\nThanks, anything to sooth the burn of this cognitive dissonance would be appreciated :)",
+      "parentUuid": "f8e21050_465f04d6",
+      "range": {
+        "startLine": 1243,
+        "startChar": 32,
+        "endLine": 1243,
+        "endChar": 54
+      },
+      "revId": "8bf60985dad43d17fc7587c0efcc4723a85ee309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
