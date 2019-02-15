@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "06d44df4_cbf1e2fe",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-02-15T12:00:24Z",
+      "side": 1,
+      "message": "Simon, just to be clear, you\u0027re suggesting we add an operator like the following?\n\nextern operator \u0027+\u0027 RawPtrAdd(RawPtr, uintptr): RawPtr;",
+      "parentUuid": "331e4ecb_2fc46a99",
+      "revId": "41f5f7324ccba19a3866b955b6cbb690972e35f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "889427eb_b83a8bb9",
         "filename": "src/builtins/base.tq",
         "patchSetId": 1
