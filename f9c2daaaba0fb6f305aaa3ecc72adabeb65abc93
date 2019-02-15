@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4987b2c4_71c38118",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2787,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-02-15T13:59:50Z",
+      "side": 1,
+      "message": "I think it\u0027s too early to use Ldrsw(): we can\u0027t generate Ldrsw instruction if |field_operand| is a shifted index offset. It\u0027s because the supported shift is restricted to log2(load size in bytes) here, so Ldr that loads 64 bits allows a shift of 3, but Ldr loading 32 bits (including Ldrsw) allows a shift of 2.",
+      "revId": "f9c2daaaba0fb6f305aaa3ecc72adabeb65abc93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba7808ba_908b4876",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2794,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-02-15T13:59:50Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "f9c2daaaba0fb6f305aaa3ecc72adabeb65abc93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e21301d_0c7fa749",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2803,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-02-15T13:59:50Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "f9c2daaaba0fb6f305aaa3ecc72adabeb65abc93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
