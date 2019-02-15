@@ -424,8 +424,9 @@ class AggregateType : public Type {
     return fields_.back();
   }
 
+  void RegisterConstructor(Method* method) { constructors_.push_back(method); }
   void RegisterMethod(Method* method) { methods_.push_back(method); }
-  std::vector<Method*> Constructors() const;
+  std::vector<Method*> Constructors() const { return constructors_; }
   const std::vector<Method*>& Methods() const { return methods_; }
   std::vector<Method*> Methods(const std::string& name) const;
 
@@ -441,6 +442,7 @@ class AggregateType : public Type {
  private:
   Namespace* namespace_;
   std::string name_;
+  std::vector<Method*> constructors_;
   std::vector<Method*> methods_;
   std::vector<Field> fields_;
 };
