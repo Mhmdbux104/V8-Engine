@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e0540757_85c024de",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2787,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-02-15T14:21:29Z",
+      "side": 1,
+      "message": "Should we use Ldrsw when kTaggedSize is shrinked like the TODO says?\n\nThere are 4 tests where using Ldrsw passes the tests, but not using it crashes.",
+      "parentUuid": "4987b2c4_71c38118",
+      "revId": "f9c2daaaba0fb6f305aaa3ecc72adabeb65abc93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ba7808ba_908b4876",
         "filename": "src/arm64/macro-assembler-arm64.cc",
         "patchSetId": 1
