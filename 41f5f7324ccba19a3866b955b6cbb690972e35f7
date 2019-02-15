@@ -78,6 +78,70 @@
     },
     {
       "key": {
+        "uuid": "d04d265c_999f7c99",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-02-15T13:51:07Z",
+      "side": 1,
+      "message": "I\u0027m fine with that but also happy to leave as-is",
+      "parentUuid": "450ff775_e8e01f89",
+      "revId": "41f5f7324ccba19a3866b955b6cbb690972e35f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05badedf_b4029131",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-02-15T13:51:07Z",
+      "side": 1,
+      "message": "This is so much better in Torque!",
+      "range": {
+        "startLine": 254,
+        "startChar": 4,
+        "endLine": 259,
+        "endChar": 6
+      },
+      "revId": "41f5f7324ccba19a3866b955b6cbb690972e35f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1aaa518_93a73233",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-02-15T13:51:07Z",
+      "side": 1,
+      "message": "I am trying to think if there is some subtle reason that the store to this.buffer happened before the Allocate() in the CSA version. Maybe the ArrayBufferTracker expects that the buffer is attached to something at GC time (Allocate could trigger GC). Something in the back of my mind is uncomfortable.... I\u0027m being vague because I can\u0027t remember. But is there a reason to change the order here?",
+      "range": {
+        "startLine": 260,
+        "startChar": 4,
+        "endLine": 260,
+        "endChar": 25
+      },
+      "revId": "41f5f7324ccba19a3866b955b6cbb690972e35f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "889427eb_b83a8bb9",
         "filename": "src/builtins/base.tq",
         "patchSetId": 1
@@ -89,6 +153,24 @@
       "writtenOn": "2019-02-13T15:30:13Z",
       "side": 1,
       "message": "I\u0027m not sure if there\u0027s a better Torque way of doing this type of conversion.  Suggestions are welcome!",
+      "revId": "41f5f7324ccba19a3866b955b6cbb690972e35f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "115f71fb_7beedc8a",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-02-15T13:51:07Z",
+      "side": 1,
+      "message": "I don\u0027t know if we need the wrapper really, given there is only one user. Not sure what idiomatic Torque is here.",
+      "parentUuid": "889427eb_b83a8bb9",
       "revId": "41f5f7324ccba19a3866b955b6cbb690972e35f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
