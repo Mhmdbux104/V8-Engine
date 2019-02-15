@@ -405,7 +405,7 @@ class CodeGenerator final : public GapResolver::Assembler {
   InstructionSequence* const instructions_;
   UnwindingInfoWriter unwinding_info_writer_;
   OptimizedCompilationInfo* const info_;
-  Label* const labels_;
+  ZoneVector<Label> labels_;
   Label return_label_;
   RpoNumber current_block_;
   SourcePosition start_source_position_;

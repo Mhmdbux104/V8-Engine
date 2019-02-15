@@ -55,7 +55,7 @@ CodeGenerator::CodeGenerator(
       instructions_(instructions),
       unwinding_info_writer_(zone()),
       info_(info),
-      labels_(zone()->NewArray<Label>(instructions->InstructionBlockCount())),
+      labels_(zone()),
       current_block_(RpoNumber::Invalid()),
       start_source_position_(start_source_position),
       current_source_position_(SourcePosition::Unknown()),
@@ -80,9 +80,7 @@ CodeGenerator::CodeGenerator(
       poisoning_level_(poisoning_level),
       block_starts_(zone()),
       instr_starts_(zone()) {
-  for (int i = 0; i < instructions->InstructionBlockCount(); ++i) {
-    new (&labels_[i]) Label;
-  }
+  labels_.resize(instructions->InstructionBlockCount());
   CreateFrameAccessState(frame);
   CHECK_EQ(info->is_osr(), osr_helper_.has_value());
   tasm_.set_jump_optimization_info(jump_opt);
@@ -383,6 +381,12 @@ CodeGenerator::GetProtectedInstructions() {
 MaybeHandle<Code> CodeGenerator::FinalizeCode() {
   if (result_ != kSuccess) {
     tasm()->AbortedCodeGeneration();
+    // Labels may be in an inconsistent state because code generation failed.
+    // Reset them to prevent failing consistency checks in their destructors.
+    for (auto& label : labels_) {
+      label.Unuse();
+      label.UnuseNear();
+    }
     return MaybeHandle<Code>();
   }
 
