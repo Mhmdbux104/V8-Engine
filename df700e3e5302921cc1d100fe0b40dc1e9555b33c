@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d665900b_d0d808db",
+        "filename": "src/wasm/jump-table-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2019-02-15T12:52:12Z",
+      "side": 1,
+      "message": "Hello Michael, in the past, we supported both S390 (31-bit) and S390X (64-bit) but we decided to drop 31-bit support around a yr ago.",
+      "parentUuid": "4bca6597_c931dc31",
+      "range": {
+        "startLine": 132,
+        "startChar": 6,
+        "endLine": 132,
+        "endChar": 26
+      },
+      "revId": "df700e3e5302921cc1d100fe0b40dc1e9555b33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6023c220_04d1f378",
         "filename": "src/wasm/jump-table-assembler.h",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2019-02-15T09:36:43Z",
       "side": 1,
       "message": "question: Likewise for \"PPC\" versus \"PPC64\" here.",
+      "range": {
+        "startLine": 136,
+        "startChar": 6,
+        "endLine": 136,
+        "endChar": 26
+      },
+      "revId": "df700e3e5302921cc1d100fe0b40dc1e9555b33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be0df920_2b4efeb5",
+        "filename": "src/wasm/jump-table-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2019-02-15T12:52:12Z",
+      "side": 1,
+      "message": "Same reason here. PPC is 32-bit and PPC64 is 64-bit and we already dropped 32-bit PPC support.",
+      "parentUuid": "6023c220_04d1f378",
       "range": {
         "startLine": 136,
         "startChar": 6,
