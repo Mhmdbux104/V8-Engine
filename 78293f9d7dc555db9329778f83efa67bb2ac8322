@@ -52,6 +52,24 @@
       "revId": "78293f9d7dc555db9329778f83efa67bb2ac8322",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c22c695_8e96b7ec",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2019-02-15T19:12:05Z",
+      "side": 1,
+      "message": "As what Caitlin said, even if I added the flag to test/test262/testcfg.py without some changes to how the flag got parsed, the testing caller won\u0027t be able to read that flag. Should we first just mark these tests FAIL in this cl and land it.",
+      "parentUuid": "e05a09af_9c6f6c3b",
+      "revId": "78293f9d7dc555db9329778f83efa67bb2ac8322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
