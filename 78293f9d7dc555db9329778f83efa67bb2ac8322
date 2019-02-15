@@ -106,6 +106,24 @@
       "revId": "78293f9d7dc555db9329778f83efa67bb2ac8322",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20f93987_569abbcf",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-02-15T21:02:49Z",
+      "side": 1,
+      "message": "Ah, sounds like leo is on it: https://github.com/tc39/test262/pull/2065#issuecomment-461853479\n\nLet\u0027s leave this as failing for now and wait for him to finish the python script.",
+      "parentUuid": "7b0ce961_e6023a9e",
+      "revId": "78293f9d7dc555db9329778f83efa67bb2ac8322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
