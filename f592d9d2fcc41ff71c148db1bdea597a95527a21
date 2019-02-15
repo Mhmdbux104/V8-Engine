@@ -16,6 +16,24 @@
       "revId": "f592d9d2fcc41ff71c148db1bdea597a95527a21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee41f1bb_545d4e8e",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-02-15T15:22:00Z",
+      "side": 1,
+      "message": "Unfortunately, I tried this but format-torque kept and pushing it back.\nI can try to look into whats up with that, not terribly familiar with formatter.",
+      "parentUuid": "80738e12_986ba2f6",
+      "revId": "f592d9d2fcc41ff71c148db1bdea597a95527a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

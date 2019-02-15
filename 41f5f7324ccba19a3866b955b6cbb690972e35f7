@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "80e46e44_8c3c51e0",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-02-15T15:22:00Z",
+      "side": 1,
+      "message": "Done, cut out the bits about converting between Tagged -\u003e intptr as that no longer is the case.\nThanks!",
+      "parentUuid": "22cb1e4d_4f21a656",
+      "range": {
+        "startLine": 236,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 20
+      },
+      "revId": "41f5f7324ccba19a3866b955b6cbb690972e35f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "331e4ecb_2fc46a99",
         "filename": "src/builtins/base.tq",
         "patchSetId": 1
