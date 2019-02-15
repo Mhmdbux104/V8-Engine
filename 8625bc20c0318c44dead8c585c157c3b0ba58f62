@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "d77ff2d5_7da526bc",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-02-15T19:11:25Z",
+      "side": 1,
+      "message": "See BUILTIN_CODE(...) and slow_stub() calls in LoadIC::ComputeHandler(). We still do create some code handlers and indeed we can\u0027t reuse them for kHas case.\n\nAlthough we could still do some tricks like checking if the code handler we got from the cache is a slow_stub and in that case call slow has stub or true otherwise (it seems the other code handlers that may appear in the cache are LoadIC_StringLength, LoadIC_StringWrapperLength and LoadIC_FunctionPrototype for which we should return true). I\u0027m not fully sure yet whether we should go in that direction or not.\n\nWhat we MUST do in this CL is to avoid copying kHas handlers to load stub cache because this way the slow has handler may appear in the megamorphic load handlers cache. I\u0027m removing my +1 for now.\n\nThank you! Nice catch!",
+      "parentUuid": "56a5e92b_4ab88613",
+      "revId": "8625bc20c0318c44dead8c585c157c3b0ba58f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63f59c10_758b2a45",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 16
