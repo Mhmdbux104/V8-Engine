@@ -46,6 +46,30 @@
       "revId": "8bf60985dad43d17fc7587c0efcc4723a85ee309",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d15914bd_f7271a03",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1243,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-02-15T14:39:47Z",
+      "side": 0,
+      "message": "Ahhh OK. I asked Igor who is working on pointer compression/should know about this. He will take a look at that independently. Agreed your change here should be the same",
+      "parentUuid": "2078cc06_347b4b7f",
+      "range": {
+        "startLine": 1243,
+        "startChar": 32,
+        "endLine": 1243,
+        "endChar": 54
+      },
+      "revId": "8bf60985dad43d17fc7587c0efcc4723a85ee309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
