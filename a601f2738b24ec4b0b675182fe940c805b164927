@@ -70,6 +70,30 @@
       "revId": "a601f2738b24ec4b0b675182fe940c805b164927",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea71f8a8_83e30607",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-02-15T19:46:29Z",
+      "side": 1,
+      "message": "Whoops, fixed - thanks!",
+      "parentUuid": "39060291_421059ce",
+      "range": {
+        "startLine": 215,
+        "startChar": 26,
+        "endLine": 215,
+        "endChar": 33
+      },
+      "revId": "a601f2738b24ec4b0b675182fe940c805b164927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
