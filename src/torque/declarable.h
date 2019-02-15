@@ -248,7 +248,7 @@ class Callable : public Scope {
     return signature_.parameter_names;
   }
   bool HasReturnValue() const {
-    return !signature_.return_type->IsVoidOrNever();
+    return !GetReturnStatementType()->IsVoidOrNever();
   }
   void IncrementReturns() { ++returns_; }
   bool HasReturns() const { return returns_; }
@@ -258,6 +258,7 @@ class Callable : public Scope {
   virtual bool ShouldBeInlined() const { return false; }
   virtual bool ShouldGenerateExternalCode() const { return !ShouldBeInlined(); }
   bool IsConstructor() const { return readable_name_ == kConstructMethodName; }
+  const Type* GetReturnStatementType() const;
 
  protected:
   Callable(Declarable::Kind kind, std::string external_name,
@@ -287,6 +288,7 @@ class Macro : public Callable {
  public:
   DECLARE_DECLARABLE_BOILERPLATE(Macro, macro)
   bool ShouldBeInlined() const override {
+    if (IsConstructor()) return true;
     for (const LabelDeclaration& label : signature().labels) {
       for (const Type* type : label.types) {
         if (type->IsStructType()) return true;
@@ -328,10 +330,8 @@ class Method : public Macro {
  public:
   DECLARE_DECLARABLE_BOILERPLATE(Method, Method)
   bool ShouldBeInlined() const override {
-    return Macro::ShouldBeInlined() ||
-           signature()
-               .parameter_types.types[signature().implicit_count]
-               ->IsStructType();
+    if (aggregate_type()->IsStructType()) return true;
+    return Macro::ShouldBeInlined();
   }
   AggregateType* aggregate_type() const { return aggregate_type_; }
 

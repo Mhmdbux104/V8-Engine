@@ -313,6 +313,7 @@ class ImplementationVisitor : public FileVisitor {
   const Type* Visit(ExpressionStatement* stmt);
   const Type* Visit(DebugStatement* stmt);
   const Type* Visit(AssertStatement* stmt);
+  const Type* Visit(CallSuperStatement* stmt);
 
   void BeginNamespaceFile(Namespace* nspace);
   void EndNamespaceFile(Namespace* nspace);
@@ -320,6 +321,7 @@ class ImplementationVisitor : public FileVisitor {
   void GenerateImplementation(const std::string& dir, Namespace* nspace);
 
   struct ConstructorInfo {
+    const AggregateType* aggregate_type;
     int super_calls;
   };
 
@@ -442,12 +444,9 @@ class ImplementationVisitor : public FileVisitor {
                        const Arguments& arguments,
                        const TypeVector& specialization_types);
 
-  Method* LookupConstructor(LocationReference target,
+  Method* LookupConstructor(const AggregateType* aggregate_type,
                             const Arguments& arguments,
-                            const TypeVector& specialization_types) {
-    return LookupMethod(kConstructMethodName, target, arguments,
-                        specialization_types);
-  }
+                            const TypeVector& specialization_types);
 
   const Type* GetCommonType(const Type* left, const Type* right);
 

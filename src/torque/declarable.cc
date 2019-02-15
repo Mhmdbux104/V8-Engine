@@ -7,12 +7,18 @@
 
 #include "src/torque/declarable.h"
 #include "src/torque/global-context.h"
+#include "src/torque/types.h"
 
 namespace v8 {
 namespace internal {
 namespace torque {
 
 DEFINE_CONTEXTUAL_VARIABLE(CurrentScope)
+
+const Type* Callable::GetReturnStatementType() const {
+  if (IsConstructor()) return TypeOracle::GetVoidType();
+  return signature().return_type;
+}
 
 std::ostream& operator<<(std::ostream& os, const QualifiedName& name) {
   for (const std::string& qualifier : name.namespace_qualification) {

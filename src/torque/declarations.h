@@ -98,6 +98,10 @@ class Declarations {
       const Signature& signature, bool transitioning,
       base::Optional<Statement*> body, base::Optional<std::string> op = {});
 
+  static Method* CreateConstructor(AggregateType* class_type,
+                                   Signature signature, bool transitioning,
+                                   Statement* body);
+
   static Method* CreateMethod(AggregateType* class_type,
                               const std::string& name, Signature signature,
                               bool transitioning, Statement* body);

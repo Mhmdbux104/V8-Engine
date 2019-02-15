@@ -58,6 +58,7 @@ namespace torque {
   V(AssertStatement)                    \
   V(TailCallStatement)                  \
   V(VarDeclarationStatement)            \
+  V(CallSuperStatement)                 \
   V(GotoStatement)
 
 #define AST_DECLARATION_NODE_KIND_LIST(V) \
@@ -546,6 +547,13 @@ struct VarDeclarationStatement : Statement {
   base::Optional<Expression*> initializer;
 };
 
+struct CallSuperStatement : Statement {
+  DEFINE_AST_NODE_LEAF_BOILERPLATE(CallSuperStatement)
+  CallSuperStatement(SourcePosition pos, std::vector<Expression*> arguments)
+      : Statement(kKind, pos), arguments(std::move(arguments)) {}
+  std::vector<Expression*> arguments;
+};
+
 struct BreakStatement : Statement {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(BreakStatement)
   explicit BreakStatement(SourcePosition pos) : Statement(kKind, pos) {}
@@ -887,13 +895,16 @@ struct ExternConstDeclaration : Declaration {
 struct StructDeclaration : Declaration {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(StructDeclaration)
   StructDeclaration(SourcePosition pos, std::string name,
+                    std::vector<Declaration*> constructors,
                     std::vector<Declaration*> methods,
                     std::vector<StructFieldExpression> fields)
       : Declaration(kKind, pos),
         name(std::move(name)),
+        constructors(std::move(constructors)),
         methods(std::move(methods)),
         fields(std::move(fields)) {}
   std::string name;
+  std::vector<Declaration*> constructors;
   std::vector<Declaration*> methods;
   std::vector<StructFieldExpression> fields;
 };
@@ -903,6 +914,7 @@ struct ClassDeclaration : Declaration {
   ClassDeclaration(SourcePosition pos, std::string name, bool is_extern,
                    bool transient, base::Optional<std::string> super,
                    base::Optional<std::string> generates,
+                   std::vector<Declaration*> constructors,
                    std::vector<Declaration*> methods,
                    std::vector<ClassFieldExpression> fields)
       : Declaration(kKind, pos),
@@ -911,6 +923,7 @@ struct ClassDeclaration : Declaration {
         transient(transient),
         super(std::move(super)),
         generates(std::move(generates)),
+        constructors(std::move(constructors)),
         methods(std::move(methods)),
         fields(std::move(fields)) {}
   std::string name;
@@ -918,6 +931,7 @@ struct ClassDeclaration : Declaration {
   bool transient;
   base::Optional<std::string> super;
   base::Optional<std::string> generates;
+  std::vector<Declaration*> constructors;
   std::vector<Declaration*> methods;
   std::vector<ClassFieldExpression> fields;
 };
