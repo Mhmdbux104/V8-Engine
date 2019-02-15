@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4bca6597_c931dc31",
+        "filename": "src/wasm/jump-table-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-02-15T09:36:43Z",
+      "side": 1,
+      "message": "question: I am confused about why {V8_TARGET_ARCH_S390} case was removed and only {V8_TARGET_ARCH_S390X} is present. Shouldn\u0027t it be the other way around?",
+      "range": {
+        "startLine": 132,
+        "startChar": 6,
+        "endLine": 132,
+        "endChar": 26
+      },
+      "revId": "df700e3e5302921cc1d100fe0b40dc1e9555b33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6023c220_04d1f378",
+        "filename": "src/wasm/jump-table-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-02-15T09:36:43Z",
+      "side": 1,
+      "message": "question: Likewise for \"PPC\" versus \"PPC64\" here.",
+      "range": {
+        "startLine": 136,
+        "startChar": 6,
+        "endLine": 136,
+        "endChar": 26
+      },
+      "revId": "df700e3e5302921cc1d100fe0b40dc1e9555b33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
