@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2288ff9d_a2cf474d",
+        "filename": "src/inspector/string-16.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-02-16T01:26:07Z",
+      "side": 1,
+      "message": "/* strict */ true",
+      "range": {
+        "startLine": 562,
+        "startChar": 70,
+        "endLine": 562,
+        "endChar": 74
+      },
+      "revId": "c22ae6b5128c9aea22ee733eacf8bb7ed78ea22b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99b5c890_fc88312b",
+        "filename": "src/inspector/string-16.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-02-16T01:26:07Z",
+      "side": 1,
+      "message": "Could it be also because of symbols like 0xFFFE ?",
+      "revId": "c22ae6b5128c9aea22ee733eacf8bb7ed78ea22b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fd99180_3b2dbca9",
+        "filename": "src/inspector/string-16.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-02-16T01:26:07Z",
+      "side": 1,
+      "message": "Need to increment buffer here?",
+      "revId": "c22ae6b5128c9aea22ee733eacf8bb7ed78ea22b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
