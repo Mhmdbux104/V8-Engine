@@ -181,6 +181,10 @@ class V8_BASE_EXPORT TimeDelta final {
     return delta_ / other.delta_;
   }
 
+  constexpr TimeDelta operator%(const TimeDelta& other) {
+    return TimeDelta(delta_ % other.delta_);
+  }
+
   // Comparison operators.
   constexpr bool operator==(const TimeDelta& other) const {
     return delta_ == other.delta_;
