@@ -198,7 +198,15 @@ void SamplingEventsProcessor::Run() {
 
     if (nextSampleTime > now) {
 #if V8_OS_WIN
-      if (nextSampleTime - now < base::TimeDelta::FromMilliseconds(100)) {
+      // If the platform timer resolution divides our sampling interval, we can
+      // use Sleep without fear of skew due to tick misalignment.
+      DCHECK(!CpuProfiler::GetPlatformSamplingResolution().is_zero());
+      bool aligned_sampling =
+          period_.InMicroseconds() %
+              CpuProfiler::GetPlatformSamplingResolution().InMicroseconds() ==
+          0;
+      if (!aligned_sampling &&
+          nextSampleTime - now < base::TimeDelta::FromMilliseconds(100)) {
         // Do not use Sleep on Windows as it is very imprecise, with up to 16ms
         // jitter, which is unacceptable for short profile intervals.
         while (base::TimeTicks::HighResolutionNow() < nextSampleTime) {
@@ -341,6 +349,16 @@ void CpuProfiler::CreateEntriesForRuntimeCallStats() {
 // static
 void CpuProfiler::CollectSample(Isolate* isolate) {
   GetProfilersManager()->CallCollectSample(isolate);
+}
+
+// static
+base::TimeDelta CpuProfiler::GetPlatformSamplingResolution() {
+#if V8_OS_WIN
+  // Windows' base timer resolution is defined at 1/64th of a second.
+  return base::TimeDelta::FromMicroseconds(15625);
+#else
+  return base::TimeDelta();
+#endif
 }
 
 void CpuProfiler::CollectSample() {
