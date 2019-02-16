@@ -69,12 +69,18 @@ void KeyAccumulator::AddKey(Object key, AddKeyConversion convert) {
 }
 
 void KeyAccumulator::AddKey(Handle<Object> key, AddKeyConversion convert) {
-  if (key->IsSymbol()) {
+  DCHECK_IMPLIES(filter_ & PRIVATE_NAMES_ONLY, filter_ & SKIP_STRINGS);
+  if (filter_ & PRIVATE_NAMES_ONLY) {
+    if (!key->IsSymbol()) return;
+    if (!Symbol::cast(*key)->is_private_name()) return;
+  } else if (key->IsSymbol()) {
     if (filter_ & SKIP_SYMBOLS) return;
-    if (Handle<Symbol>::cast(key)->is_private()) return;
+
+    if (Symbol::cast(*key)->is_private()) return;
   } else if (filter_ & SKIP_STRINGS) {
     return;
   }
+
   if (IsShadowed(key)) return;
   if (keys_.is_null()) {
     keys_ = OrderedHashSet::Allocate(isolate_, 16);

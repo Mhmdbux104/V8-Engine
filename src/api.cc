@@ -9028,13 +9028,14 @@ void debug::ClearBreakOnNextFunctionCall(Isolate* isolate) {
 
 MaybeLocal<Array> debug::GetInternalProperties(Isolate* v8_isolate,
                                                Local<Value> value) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
-  ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
+  v8::Local<v8::Context> context = v8_isolate->GetCurrentContext();
+  PREPARE_FOR_EXECUTION(context, debug, GetInternalProperties, Array);
   i::Handle<i::Object> val = Utils::OpenHandle(*value);
   i::Handle<i::JSArray> result;
-  if (!i::Runtime::GetInternalProperties(isolate, val).ToHandle(&result))
-    return MaybeLocal<Array>();
-  return Utils::ToLocal(result);
+  has_pending_exception =
+      !i::Runtime::GetInternalProperties(isolate, val).ToHandle(&result);
+  RETURN_ON_FAILED_EXECUTION(Array);
+  RETURN_ESCAPED(Utils::ToLocal(result));
 }
 
 void debug::ChangeBreakOnException(Isolate* isolate, ExceptionBreakState type) {

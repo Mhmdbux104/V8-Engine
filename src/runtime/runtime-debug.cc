@@ -141,7 +141,7 @@ RUNTIME_FUNCTION(Runtime_ScheduleBreak) {
 }
 
 template <class IteratorType>
-static MaybeHandle<JSArray> GetIteratorInternalProperties(
+static MaybeHandle<FixedArray> GetIteratorInternalProperties(
     Isolate* isolate, Handle<IteratorType> object) {
   Factory* factory = isolate->factory();
   Handle<IteratorType> iterator = Handle<IteratorType>::cast(object);
@@ -178,13 +178,14 @@ static MaybeHandle<JSArray> GetIteratorInternalProperties(
   result->set(4, *iterator_kind);
   Handle<String> kind_str = factory->NewStringFromAsciiChecked(kind);
   result->set(5, *kind_str);
-  return factory->NewJSArrayWithElements(result);
+  return result;
 }
 
-
-MaybeHandle<JSArray> Runtime::GetInternalProperties(Isolate* isolate,
-                                                    Handle<Object> object) {
+namespace {
+MaybeHandle<FixedArray> GetInternalFields(Isolate* isolate,
+                                          Handle<Object> object) {
   Factory* factory = isolate->factory();
+
   if (object->IsJSBoundFunction()) {
     Handle<JSBoundFunction> function = Handle<JSBoundFunction>::cast(object);
 
@@ -207,7 +208,7 @@ MaybeHandle<JSArray> Runtime::GetInternalProperties(Isolate* isolate,
     Handle<JSArray> arguments_array =
         factory->NewJSArrayWithElements(bound_arguments);
     result->set(5, *arguments_array);
-    return factory->NewJSArrayWithElements(result);
+    return result;
   } else if (object->IsJSMapIterator()) {
     Handle<JSMapIterator> iterator = Handle<JSMapIterator>::cast(object);
     return GetIteratorInternalProperties(isolate, iterator);
@@ -243,7 +244,7 @@ MaybeHandle<JSArray> Runtime::GetInternalProperties(Isolate* isolate,
         factory->NewStringFromAsciiChecked("[[GeneratorReceiver]]");
     result->set(4, *receiver);
     result->set(5, generator->receiver());
-    return factory->NewJSArrayWithElements(result);
+    return result;
   } else if (object->IsJSPromise()) {
     Handle<JSPromise> promise = Handle<JSPromise>::cast(object);
     const char* status = JSPromise::Status(promise->status());
@@ -262,7 +263,7 @@ MaybeHandle<JSArray> Runtime::GetInternalProperties(Isolate* isolate,
         factory->NewStringFromAsciiChecked("[[PromiseValue]]");
     result->set(2, *promise_value);
     result->set(3, *value_obj);
-    return factory->NewJSArrayWithElements(result);
+    return result;
   } else if (object->IsJSProxy()) {
     Handle<JSProxy> js_proxy = Handle<JSProxy>::cast(object);
     Handle<FixedArray> result = factory->NewFixedArray(3 * 2);
@@ -281,7 +282,7 @@ MaybeHandle<JSArray> Runtime::GetInternalProperties(Isolate* isolate,
         factory->NewStringFromAsciiChecked("[[IsRevoked]]");
     result->set(4, *is_revoked_str);
     result->set(5, isolate->heap()->ToBoolean(js_proxy->IsRevoked()));
-    return factory->NewJSArrayWithElements(result);
+    return result;
   } else if (object->IsJSValue()) {
     Handle<JSValue> js_value = Handle<JSValue>::cast(object);
 
@@ -290,9 +291,41 @@ MaybeHandle<JSArray> Runtime::GetInternalProperties(Isolate* isolate,
         factory->NewStringFromAsciiChecked("[[PrimitiveValue]]");
     result->set(0, *primitive_value);
     result->set(1, js_value->value());
-    return factory->NewJSArrayWithElements(result);
+    return result;
   }
-  return factory->NewJSArray(0);
+
+  return factory->NewFixedArray(0);
+}
+}  // namespace
+
+MaybeHandle<JSArray> Runtime::GetInternalProperties(Isolate* isolate,
+                                                    Handle<Object> object) {
+  Factory* factory = isolate->factory();
+
+  Handle<FixedArray> private_names;
+  if (object->IsJSReceiver()) {
+    Handle<JSReceiver> receiver = Handle<JSReceiver>::cast(object);
+    ASSIGN_RETURN_ON_EXCEPTION(isolate, private_names,
+                               JSReceiver::GetPrivateEntries(isolate, receiver),
+                               JSArray);
+  }
+
+  Handle<FixedArray> internal_fields;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, internal_fields,
+                             GetInternalFields(isolate, object), JSArray);
+
+  int nof_private_names = private_names->length();
+  int nof_internal_fields = internal_fields->length();
+
+  if (nof_private_names == 0 && nof_internal_fields == 0) {
+    return factory->NewJSArray(0);
+  }
+
+  Handle<FixedArray> result =
+      factory->NewFixedArray(nof_private_names + nof_internal_fields);
+  private_names->CopyTo(0, *result, 0, nof_private_names);
+  internal_fields->CopyTo(0, *result, nof_private_names, nof_internal_fields);
+  return factory->NewJSArrayWithElements(result);
 }
 
 RUNTIME_FUNCTION(Runtime_GetGeneratorScopeCount) {
