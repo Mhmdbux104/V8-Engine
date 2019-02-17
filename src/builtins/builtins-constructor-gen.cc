@@ -161,13 +161,14 @@ TF_BUILTIN(FastNewObject, ConstructorBuiltinsAssembler) {
   TailCallRuntime(Runtime::kNewObject, context, target, new_target);
 }
 
-Node* ConstructorBuiltinsAssembler::EmitFastNewObject(Node* context,
-                                                      Node* target,
-                                                      Node* new_target) {
+Node* ConstructorBuiltinsAssembler::EmitFastNewObject(
+    Node* context, Node* target, Node* new_target,
+    const bool handle_dictionary_map) {
   VARIABLE(var_obj, MachineRepresentation::kTagged);
   Label call_runtime(this), end(this);
 
-  Node* result = EmitFastNewObject(context, target, new_target, &call_runtime);
+  Node* result = EmitFastNewObject(context, target, new_target, &call_runtime,
+                                   handle_dictionary_map);
   var_obj.Bind(result);
   Goto(&end);
 
@@ -179,10 +180,9 @@ Node* ConstructorBuiltinsAssembler::EmitFastNewObject(Node* context,
   return var_obj.value();
 }
 
-Node* ConstructorBuiltinsAssembler::EmitFastNewObject(Node* context,
-                                                      Node* target,
-                                                      Node* new_target,
-                                                      Label* call_runtime) {
+Node* ConstructorBuiltinsAssembler::EmitFastNewObject(
+    Node* context, Node* target, Node* new_target, Label* call_runtime,
+    const bool handle_dictionary_map) {
   CSA_ASSERT(this, HasInstanceType(target, JS_FUNCTION_TYPE));
   CSA_ASSERT(this, IsJSReceiver(new_target));
 
@@ -207,19 +207,24 @@ Node* ConstructorBuiltinsAssembler::EmitFastNewObject(Node* context,
 
   VARIABLE(properties, MachineRepresentation::kTagged);
 
-  Label instantiate_map(this), allocate_properties(this);
-  GotoIf(IsDictionaryMap(initial_map), &allocate_properties);
-  {
-    properties.Bind(EmptyFixedArrayConstant());
-    Goto(&instantiate_map);
-  }
-  BIND(&allocate_properties);
-  {
-    properties.Bind(AllocateNameDictionary(NameDictionary::kInitialCapacity));
-    Goto(&instantiate_map);
-  }
+  if (handle_dictionary_map) {
+    Label instantiate_map(this), allocate_properties(this);
+    GotoIf(IsDictionaryMap(initial_map), &allocate_properties);
+    {
+      properties.Bind(EmptyFixedArrayConstant());
+      Goto(&instantiate_map);
+    }
+    BIND(&allocate_properties);
+    {
+      properties.Bind(AllocateNameDictionary(NameDictionary::kInitialCapacity));
+      Goto(&instantiate_map);
+    }
 
-  BIND(&instantiate_map);
+    BIND(&instantiate_map);
+  } else {
+    CSA_ASSERT(this, WordNot(IsDictionaryMap(initial_map)));
+    properties.Bind(EmptyFixedArrayConstant());
+  }
   return AllocateJSObjectFromMap(initial_map, properties.value(), nullptr,
                                  kNone, kWithSlackTracking);
 }

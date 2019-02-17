@@ -9,7 +9,8 @@ namespace typed_array_createtypedarray {
       JSArray;
 
   extern macro ConstructorBuiltinsAssembler::EmitFastNewObject(
-      implicit context: Context)(JSFunction, JSReceiver): JSTypedArray;
+      implicit context: Context)(JSFunction, JSReceiver, constexpr bool):
+      JSTypedArray;
   extern macro TypedArrayBuiltinsAssembler::AllocateEmptyOnHeapBuffer(
       implicit context: Context)(JSTypedArray, uintptr): JSArrayBuffer;
   extern macro TypedArrayBuiltinsAssembler::AllocateOnHeapElements(
@@ -279,7 +280,9 @@ namespace typed_array_createtypedarray {
     assert(IsConstructor(target));
     // 4. Let O be ? AllocateTypedArray(constructorName, NewTarget,
     // "%TypedArrayPrototype%").
-    const array: JSTypedArray = EmitFastNewObject(target, newTarget);
+    const handleDictionaryMap: constexpr bool = false;
+    const array: JSTypedArray =
+        EmitFastNewObject(target, newTarget, handleDictionaryMap);
     // We need to set the byte_offset / byte_length to some sane values
     // to keep the heap verifier happy.
     // TODO(bmeurer): Fix this initialization to not use EmitFastNewObject,
