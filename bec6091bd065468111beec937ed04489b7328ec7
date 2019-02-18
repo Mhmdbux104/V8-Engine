@@ -352,6 +352,24 @@
       "revId": "bec6091bd065468111beec937ed04489b7328ec7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc422537_02b352bf",
+        "filename": "tools/update-object-macros-undef.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-02-18T20:33:39Z",
+      "side": 1,
+      "message": "*our bots, not boys\n\nautocomplete will get me into trouble someday. :(",
+      "parentUuid": "f672119f_b1c46866",
+      "revId": "bec6091bd065468111beec937ed04489b7328ec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
