@@ -24,21 +24,6 @@ namespace compiler {
 
 namespace {
 
-bool CanInlineElementAccess(Handle<Map> map) {
-  if (!map->IsJSObjectMap()) return false;
-  if (map->is_access_check_needed()) return false;
-  if (map->has_indexed_interceptor()) return false;
-  ElementsKind const elements_kind = map->elements_kind();
-  if (IsFastElementsKind(elements_kind)) return true;
-  if (IsFixedTypedArrayElementsKind(elements_kind) &&
-      elements_kind != BIGUINT64_ELEMENTS &&
-      elements_kind != BIGINT64_ELEMENTS) {
-    return true;
-  }
-  return false;
-}
-
-
 bool CanInlinePropertyAccess(Handle<Map> map) {
   // We can inline property access to prototypes of all primitives, except
   // the special Oddball ones that have no wrapper counterparts (i.e. Null,
@@ -271,44 +256,8 @@ bool AccessInfoFactory::ComputeElementAccessInfo(
   return true;
 }
 
-typedef std::vector<std::pair<Handle<Map>, Handle<Map>>> TransitionList;
-
-namespace {
-void ProcessFeedbackMaps(Isolate* isolate, MapHandles const& maps,
-                         MapHandles* receiver_maps,
-                         TransitionList* transitions) {
-  DCHECK(receiver_maps->empty());
-  DCHECK(transitions->empty());
-
-  // Collect possible transition targets.
-  MapHandles possible_transition_targets;
-  possible_transition_targets.reserve(maps.size());
-  for (Handle<Map> map : maps) {
-    if (CanInlineElementAccess(map) &&
-        IsFastElementsKind(map->elements_kind()) &&
-        GetInitialFastElementsKind() != map->elements_kind()) {
-      possible_transition_targets.push_back(map);
-    }
-  }
-
-  // Separate the actual receiver maps and the possible transition sources.
-  for (Handle<Map> map : maps) {
-    // Don't generate elements kind transitions from stable maps.
-    Map transition_target = map->is_stable()
-                                ? Map()
-                                : map->FindElementsKindTransitionedMap(
-                                      isolate, possible_transition_targets);
-    if (transition_target.is_null()) {
-      receiver_maps->push_back(map);
-    } else {
-      transitions->emplace_back(map, handle(transition_target, isolate));
-    }
-  }
-}
-}  // namespace
-
 bool AccessInfoFactory::ComputeElementAccessInfos(
-    MapHandles const& maps, AccessMode access_mode,
+    FeedbackNexus nexus, MapHandles const& maps, AccessMode access_mode,
     ZoneVector<ElementAccessInfo>* access_infos) const {
   if (access_mode == AccessMode::kLoad) {
     // For polymorphic loads of similar elements kinds (i.e. all tagged or all
@@ -324,7 +273,30 @@ bool AccessInfoFactory::ComputeElementAccessInfos(
 
   MapHandles receiver_maps;
   TransitionList transitions;
-  ProcessFeedbackMaps(isolate(), maps, &receiver_maps, &transitions);
+  ProcessFeedbackMapsForElementAccess(isolate(), maps, &receiver_maps,
+                                      &transitions);
+
+  if (FLAG_concurrent_inlining) {
+    auto it = broker()->feedback_.find(nexus);
+    if (it != broker()->feedback_.end()) {
+      JSHeapBroker::ProcessedFeedback const& processed = it->second;
+      TRACE_BROKER(broker(),
+                   "ComputeElementAccessInfos: using processed feedback "
+                       << "(slot " << nexus.slot() << " of "
+                       << Brief(*nexus.vector_handle()) << "; "
+                       << processed.receiver_maps.size() << "/"
+                       << processed.transitions.size() << " vs "
+                       << receiver_maps.size() << "/" << transitions.size()
+                       << ").\n");
+      receiver_maps = processed.receiver_maps;
+      transitions = processed.transitions;
+    } else {
+      TRACE_BROKER(broker(),
+                   "ComputeElementAccessInfos: missing processed feedback "
+                       << "(slot " << nexus.slot() << " of "
+                       << Brief(*nexus.vector_handle()) << ").\n");
+    }
+  }
 
   for (Handle<Map> receiver_map : receiver_maps) {
     // Compute the element access information.
