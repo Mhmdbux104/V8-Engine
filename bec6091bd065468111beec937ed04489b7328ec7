@@ -16,6 +16,24 @@
       "revId": "bec6091bd065468111beec937ed04489b7328ec7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d592b26_c4489b8e",
+        "filename": "tools/gc-nvp-to-csv.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1315912
+      },
+      "writtenOn": "2019-02-18T14:36:45Z",
+      "side": 1,
+      "message": "Yes. I rolled back the changes with absolute_import. It will work in patchset 2",
+      "parentUuid": "c0f72e6e_8ca21cbc",
+      "revId": "bec6091bd065468111beec937ed04489b7328ec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
