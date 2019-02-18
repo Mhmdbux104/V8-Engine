@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "33d1a136_75ccba9b",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-18T10:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6977077_1ed5b106",
+      "revId": "c680e33f2a4d2441db8c12f7e795282776f968c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a73da72d_cca2f9e3",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "c680e33f2a4d2441db8c12f7e795282776f968c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "189b28d5_778ae4c0",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-18T10:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a73da72d_cca2f9e3",
+      "revId": "c680e33f2a4d2441db8c12f7e795282776f968c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "e03bdcb6_55c951a0",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-18T10:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4493ac2_3a58c09b",
+      "revId": "c680e33f2a4d2441db8c12f7e795282776f968c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1af4945_94a54186",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 3
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "c07d71c8_f01315e2",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-18T10:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1af4945_94a54186",
+      "revId": "c680e33f2a4d2441db8c12f7e795282776f968c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f737ebc_aead08b4",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 3
@@ -81,6 +153,24 @@
       "writtenOn": "2019-02-14T14:28:38Z",
       "side": 1,
       "message": "Would something similar to CopyElements make sense here? Sometime we can omit the write barrier \u0026 use memcpy. If so, a TODO for future optimization is fine.",
+      "revId": "c680e33f2a4d2441db8c12f7e795282776f968c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05f881f4_cfe84231",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-18T10:07:05Z",
+      "side": 1,
+      "message": "I did a quick investigation by replacing the content of this builtin with the \"MoveElements\" macro, which showed no changes in the micro benchmarks. A more thorough look might be warranted though.",
+      "parentUuid": "6f737ebc_aead08b4",
       "revId": "c680e33f2a4d2441db8c12f7e795282776f968c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "3521303e_8a7ea79c",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-18T10:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52207f1b_2817d309",
+      "revId": "c680e33f2a4d2441db8c12f7e795282776f968c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3bfd7910_92a3c3aa",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 3
@@ -118,6 +226,24 @@
       "revId": "c680e33f2a4d2441db8c12f7e795282776f968c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b3efa20_23889bf7",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1327,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-18T10:07:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3bfd7910_92a3c3aa",
+      "revId": "c680e33f2a4d2441db8c12f7e795282776f968c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "fbb3f056_c4a64611",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1349,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-18T10:07:05Z",
+      "side": 1,
+      "message": "Moved above ArrayTimSort.",
+      "parentUuid": "69a17296_452561bf",
+      "revId": "c680e33f2a4d2441db8c12f7e795282776f968c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a86dc412_9ee38918",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 3
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "b704538a_eda8b236",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1365,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-18T10:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a86dc412_9ee38918",
+      "revId": "c680e33f2a4d2441db8c12f7e795282776f968c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84e64077_2f51cbfc",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 3
@@ -166,6 +328,24 @@
       "writtenOn": "2019-02-14T11:29:07Z",
       "side": 1,
       "message": "nit: this is weird, can we get the formatter to put \u0027new\u0027 on the next line and indent?",
+      "revId": "c680e33f2a4d2441db8c12f7e795282776f968c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78ac4b6b_3b8e628c",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 1413,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-18T10:07:05Z",
+      "side": 1,
+      "message": "Tried to manually force a different formatting, but the tool was adamant about it.",
+      "parentUuid": "84e64077_2f51cbfc",
       "revId": "c680e33f2a4d2441db8c12f7e795282776f968c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
