@@ -8,6 +8,7 @@
 #include <iosfwd>
 
 #include "src/compiler/types.h"
+#include "src/feedback-vector.h"
 #include "src/field-index.h"
 #include "src/machine-type.h"
 #include "src/objects.h"
@@ -24,6 +25,7 @@ namespace compiler {
 
 // Forward declarations.
 class CompilationDependencies;
+class ProcessedFeedback;
 class Type;
 class TypeCache;
 
@@ -150,7 +152,7 @@ class AccessInfoFactory final {
   bool ComputeElementAccessInfo(Handle<Map> map, AccessMode access_mode,
                                 ElementAccessInfo* access_info) const;
   bool ComputeElementAccessInfos(
-      MapHandles const& maps, AccessMode access_mode,
+      FeedbackNexus nexus, MapHandles const& maps, AccessMode access_mode,
       ZoneVector<ElementAccessInfo>* access_infos) const;
 
   bool ComputePropertyAccessInfo(Handle<Map> map, Handle<Name> name,

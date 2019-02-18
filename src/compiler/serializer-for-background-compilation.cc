@@ -683,6 +683,87 @@ void SerializerForBackgroundCompilation::VisitConstructWithSpread(
   ProcessCallOrConstruct(callee, new_target, arguments, slot, true);
 }
 
+typedef std::vector<std::pair<Handle<Map>, Handle<Map>>> TransitionList;
+
+namespace {
+
+bool CanInlineElementAccess(Handle<Map> map) {
+  if (!map->IsJSObjectMap()) return false;
+  if (map->is_access_check_needed()) return false;
+  if (map->has_indexed_interceptor()) return false;
+  ElementsKind const elements_kind = map->elements_kind();
+  if (IsFastElementsKind(elements_kind)) return true;
+  if (IsFixedTypedArrayElementsKind(elements_kind) &&
+      elements_kind != BIGUINT64_ELEMENTS &&
+      elements_kind != BIGINT64_ELEMENTS) {
+    return true;
+  }
+  return false;
+}
+
+void ProcessFeedbackMaps(Isolate* isolate, MapHandles const& maps,
+                         MapHandles* receiver_maps,
+                         TransitionList* transitions) {
+  DCHECK(receiver_maps->empty());
+  DCHECK(transitions->empty());
+
+  // Collect possible transition targets.
+  MapHandles possible_transition_targets;
+  possible_transition_targets.reserve(maps.size());
+  for (Handle<Map> map : maps) {
+    if (CanInlineElementAccess(map) &&
+        IsFastElementsKind(map->elements_kind()) &&
+        GetInitialFastElementsKind() != map->elements_kind()) {
+      possible_transition_targets.push_back(map);
+    }
+  }
+
+  // Separate the actual receiver maps and the possible transition sources.
+  for (Handle<Map> map : maps) {
+    // Don't generate elements kind transitions from stable maps.
+    Map transition_target = map->is_stable()
+                                ? Map()
+                                : map->FindElementsKindTransitionedMap(
+                                      isolate, possible_transition_targets);
+    if (transition_target.is_null()) {
+      receiver_maps->push_back(map);
+    } else {
+      transitions->emplace_back(map, handle(transition_target, isolate));
+    }
+  }
+}
+}  // namespace
+
+void SerializerForBackgroundCompilation::VisitLdaKeyedProperty(
+    BytecodeArrayIterator* iterator) {
+  environment()->accumulator_hints().Clear();
+
+  if (environment()->function().feedback_vector.is_null()) return;
+  if (iterator->GetSlotOperand(1).IsInvalid()) return;
+  FeedbackNexus nexus(environment()->function().feedback_vector,
+                      iterator->GetSlotOperand(1));
+
+  Handle<Name> name(nexus.GetName(), broker()->isolate());
+  CHECK_IMPLIES(nexus.GetKeyType() == ELEMENT,
+                name->is_null());  // XXX handle not null
+  if (name->is_null() || nexus.GetKeyType() == PROPERTY ||
+      nexus.ic_state() == MEGAMORPHIC) {
+    return;
+  }
+
+  JSHeapBroker::ProcessedFeedback& processed = broker()->feedback_[nexus];
+  MapHandles maps;
+  nexus.ExtractMaps(&maps);
+  ProcessFeedbackMaps(broker()->isolate(), maps, &processed.receiver_maps,
+                      &processed.transitions);
+
+  for (Handle<Map> receiver_map : processed.receiver_maps) {
+    USE(receiver_map);
+    // ONLY FOR STORE
+    // MapRef(broker(), map).SerializeForElementStore();
+  }
+}
+
 #define DEFINE_CLEAR_ENVIRONMENT(name, ...)             \
   void SerializerForBackgroundCompilation::Visit##name( \
       BytecodeArrayIterator* iterator) {                \

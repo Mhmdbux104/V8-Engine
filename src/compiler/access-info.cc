@@ -273,42 +273,8 @@ bool AccessInfoFactory::ComputeElementAccessInfo(
 
 typedef std::vector<std::pair<Handle<Map>, Handle<Map>>> TransitionList;
 
-namespace {
-void ProcessFeedbackMaps(Isolate* isolate, MapHandles const& maps,
-                         MapHandles* receiver_maps,
-                         TransitionList* transitions) {
-  DCHECK(receiver_maps->empty());
-  DCHECK(transitions->empty());
-
-  // Collect possible transition targets.
-  MapHandles possible_transition_targets;
-  possible_transition_targets.reserve(maps.size());
-  for (Handle<Map> map : maps) {
-    if (CanInlineElementAccess(map) &&
-        IsFastElementsKind(map->elements_kind()) &&
-        GetInitialFastElementsKind() != map->elements_kind()) {
-      possible_transition_targets.push_back(map);
-    }
-  }
-
-  // Separate the actual receiver maps and the possible transition sources.
-  for (Handle<Map> map : maps) {
-    // Don't generate elements kind transitions from stable maps.
-    Map transition_target = map->is_stable()
-                                ? Map()
-                                : map->FindElementsKindTransitionedMap(
-                                      isolate, possible_transition_targets);
-    if (transition_target.is_null()) {
-      receiver_maps->push_back(map);
-    } else {
-      transitions->emplace_back(map, handle(transition_target, isolate));
-    }
-  }
-}
-}  // namespace
-
 bool AccessInfoFactory::ComputeElementAccessInfos(
-    MapHandles const& maps, AccessMode access_mode,
+    FeedbackNexus nexus, MapHandles const& maps, AccessMode access_mode,
     ZoneVector<ElementAccessInfo>* access_infos) const {
   if (access_mode == AccessMode::kLoad) {
     // For polymorphic loads of similar elements kinds (i.e. all tagged or all
@@ -322,11 +288,10 @@ bool AccessInfoFactory::ComputeElementAccessInfos(
     }
   }
 
-  MapHandles receiver_maps;
-  TransitionList transitions;
-  ProcessFeedbackMaps(isolate(), maps, &receiver_maps, &transitions);
+  // XXX ignoring maps from here on.
+  JSHeapBroker::ProcessedFeedback const& processed = broker()->feedback_[nexus];
 
-  for (Handle<Map> receiver_map : receiver_maps) {
+  for (Handle<Map> receiver_map : processed.receiver_maps) {
     // Compute the element access information.
     ElementAccessInfo access_info;
     if (!ComputeElementAccessInfo(receiver_map, access_mode, &access_info)) {
@@ -334,7 +299,7 @@ bool AccessInfoFactory::ComputeElementAccessInfos(
     }
 
     // Collect the possible transitions for the {receiver_map}.
-    for (auto transition : transitions) {
+    for (auto transition : processed.transitions) {
       if (transition.second.is_identical_to(receiver_map)) {
         access_info.AddTransitionSource(transition.first);
       }

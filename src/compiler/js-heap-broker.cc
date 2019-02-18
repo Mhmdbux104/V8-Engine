@@ -1567,7 +1567,8 @@ ObjectRef ContextRef::get(int index) const {
 }
 
 JSHeapBroker::JSHeapBroker(Isolate* isolate, Zone* broker_zone)
-    : isolate_(isolate),
+    : feedback_(broker_zone),
+      isolate_(isolate),
       broker_zone_(broker_zone),
       current_zone_(broker_zone),
       refs_(new (zone())

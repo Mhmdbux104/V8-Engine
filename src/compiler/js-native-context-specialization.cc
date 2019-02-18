@@ -1506,8 +1506,30 @@ Reduction JSNativeContextSpecialization::ReduceElementAccess(
     AccessInfoFactory access_info_factory(
         broker(), dependencies(), native_context().object(), graph()->zone());
     ZoneVector<ElementAccessInfo> access_infos(zone());
+
+    // XXX
+    // =======
+    Handle<FeedbackVector> feedback_vector;
+    FeedbackSlot feedback_slot;
+    {
+      if (IrOpcode::kJSLoadProperty == node->opcode() ||
+          IrOpcode::kJSStoreProperty == node->opcode()) {
+        PropertyAccess const& p = PropertyAccessOf(node->op());
+        if (!p.feedback().IsValid()) return NoChange();
+        feedback_vector = p.feedback().vector();
+        feedback_slot = p.feedback().slot();
+      } else {
+        CHECK_EQ(IrOpcode::kJSStoreInArrayLiteral, node->opcode());
+        FeedbackParameter const& p = FeedbackParameterOf(node->op());
+        feedback_vector = p.feedback().vector();
+        feedback_slot = p.feedback().slot();
+      }
+    }
+    FeedbackNexus nexus(feedback_vector, feedback_slot);
+    // =======
+
     if (!access_info_factory.ComputeElementAccessInfos(
-            receiver_maps, access_mode, &access_infos)) {
+            nexus, receiver_maps, access_mode, &access_infos)) {
       return NoChange();
     }
 
