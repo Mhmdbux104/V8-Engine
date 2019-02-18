@@ -16,10 +16,10 @@
   'RandomNumberGenerator.NextSampleSlowInvalidParam2': [SKIP],
 }],  # 'system == macos and asan'
 
-['(arch == arm or arch == mips) and not simulator_run', {
+['arch == arm and not simulator_run', {
   # Uses too much memory.
   'Parameterized/WasmCodeManagerTest.GrowingVsFixedModule/Fixed': [SKIP]
-}],  # '(arch == arm or arch == mips) and not simulator_run'
+}],  # 'arch == arm and not simulator_run'
 
 ##############################################################################
 ['lite_mode or variant == jitless', {

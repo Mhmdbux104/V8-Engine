@@ -37,9 +37,6 @@ V8_EXPORT_PRIVATE MemCopyUint8Function memcopy_uint8_function =
     &MemCopyUint8Wrapper;
 MemCopyUint16Uint8Function memcopy_uint16_uint8_function =
     &MemCopyUint16Uint8Wrapper;
-#elif V8_OS_POSIX && V8_HOST_ARCH_MIPS
-V8_EXPORT_PRIVATE MemCopyUint8Function memcopy_uint8_function =
-    &MemCopyUint8Wrapper;
 #endif
 
 void init_memcopy_functions() {
@@ -57,12 +54,6 @@ void init_memcopy_functions() {
     memcopy_uint16_uint8_function =
         reinterpret_cast<MemCopyUint16Uint8Function>(
             d.InstructionStartOfBuiltin(Builtins::kMemCopyUint16Uint8));
-  }
-#elif V8_OS_POSIX && V8_HOST_ARCH_MIPS
-  if (Isolate::CurrentEmbeddedBlobIsBinaryEmbedded()) {
-    EmbeddedData d = EmbeddedData::FromBlob();
-    memcopy_uint8_function = reinterpret_cast<MemCopyUint8Function>(
-        d.InstructionStartOfBuiltin(Builtins::kMemCopyUint8Uint8));
   }
 #endif
 }

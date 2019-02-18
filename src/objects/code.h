@@ -403,9 +403,6 @@ class Code : public HeapObject {
 #if V8_TARGET_ARCH_ARM64
   static constexpr int kHeaderPaddingSize = 0;
   STATIC_ASSERT(kHeaderSize - kHeaderPaddingStart == kHeaderPaddingSize);
-#elif V8_TARGET_ARCH_MIPS64
-  static constexpr int kHeaderPaddingSize = 0;
-  STATIC_ASSERT(kHeaderSize - kHeaderPaddingStart == kHeaderPaddingSize);
 #elif V8_TARGET_ARCH_X64
   static constexpr int kHeaderPaddingSize = 0;
   STATIC_ASSERT(kHeaderSize - kHeaderPaddingStart == kHeaderPaddingSize);
@@ -413,9 +410,6 @@ class Code : public HeapObject {
   static constexpr int kHeaderPaddingSize = 20;
   STATIC_ASSERT(kHeaderSize - kHeaderPaddingStart == kHeaderPaddingSize);
 #elif V8_TARGET_ARCH_IA32
-  static constexpr int kHeaderPaddingSize = 20;
-  STATIC_ASSERT(kHeaderSize - kHeaderPaddingStart == kHeaderPaddingSize);
-#elif V8_TARGET_ARCH_MIPS
   static constexpr int kHeaderPaddingSize = 20;
   STATIC_ASSERT(kHeaderSize - kHeaderPaddingStart == kHeaderPaddingSize);
 #elif V8_TARGET_ARCH_PPC64

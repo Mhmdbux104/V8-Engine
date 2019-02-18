@@ -137,12 +137,6 @@ class JumpTableAssembler : public MacroAssembler {
   static constexpr int kJumpTableLineSize = 64;
   static constexpr int kJumpTableSlotSize = 48;
   static constexpr int kJumpTableStubSlotSize = 7 * kInstrSize;
-#elif V8_TARGET_ARCH_MIPS
-  static constexpr int kJumpTableLineSize = 6 * kInstrSize;
-  static constexpr int kJumpTableSlotSize = 6 * kInstrSize;
-#elif V8_TARGET_ARCH_MIPS64
-  static constexpr int kJumpTableLineSize = 8 * kInstrSize;
-  static constexpr int kJumpTableSlotSize = 8 * kInstrSize;
 #else
   static constexpr int kJumpTableLineSize = 1;
   static constexpr int kJumpTableSlotSize = 1;

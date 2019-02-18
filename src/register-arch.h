@@ -18,10 +18,6 @@
 #include "src/arm/register-arm.h"
 #elif V8_TARGET_ARCH_PPC
 #include "src/ppc/register-ppc.h"
-#elif V8_TARGET_ARCH_MIPS
-#include "src/mips/register-mips.h"
-#elif V8_TARGET_ARCH_MIPS64
-#include "src/mips64/register-mips64.h"
 #elif V8_TARGET_ARCH_S390
 #include "src/s390/register-s390.h"
 #else

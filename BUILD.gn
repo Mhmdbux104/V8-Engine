@@ -7,7 +7,6 @@ import("//build/config/arm.gni")
 import("//build/config/dcheck_always_on.gni")
 import("//build/config/host_byteorder.gni")
 import("//build/config/jumbo.gni")
-import("//build/config/mips.gni")
 import("//build/config/sanitizers/sanitizers.gni")
 import("//build_overrides/build.gni")
 
@@ -136,9 +135,6 @@ declare_args() {
   # Similar to vfp but on MIPS.
   v8_can_use_fpu_instructions = true
 
-  # Similar to the ARM hard float ABI but on MIPS.
-  v8_use_mips_abi_hardfloat = true
-
   # Controls the threshold for on-heap/off-heap Typed Arrays.
   v8_typed_array_max_size_in_heap = 64
 
@@ -171,15 +167,6 @@ declare_args() {
   # setting the "check_v8_header_includes" gclient variable to run a
   # specific hook).
   v8_check_header_includes = false
-}
-
-# We reuse the snapshot toolchain for building torque and other generators to
-# avoid building v8_libbase on the host more than once. On mips with big endian,
-# the snapshot toolchain is the target toolchain and, hence, can't be used.
-v8_generator_toolchain = v8_snapshot_toolchain
-if (host_cpu == "x64" &&
-    (v8_current_cpu == "mips" || v8_current_cpu == "mips64")) {
-  v8_generator_toolchain = "//build/toolchain/linux:clang_x64"
 }
 
 # Derived defaults.
@@ -448,77 +435,6 @@ config("toolchain") {
     defines += [ "V8_TARGET_ARCH_ARM64" ]
   }
 
-  # Mips64el/mipsel simulators.
-  if (is_target_simulator &&
-      (v8_current_cpu == "mipsel" || v8_current_cpu == "mips64el")) {
-    defines += [ "_MIPS_TARGET_SIMULATOR" ]
-  }
-
-  if (v8_current_cpu == "mipsel" || v8_current_cpu == "mips") {
-    defines += [ "V8_TARGET_ARCH_MIPS" ]
-    if (v8_can_use_fpu_instructions) {
-      defines += [ "CAN_USE_FPU_INSTRUCTIONS" ]
-    }
-    if (v8_use_mips_abi_hardfloat) {
-      defines += [
-        "__mips_hard_float=1",
-        "CAN_USE_FPU_INSTRUCTIONS",
-      ]
-    } else {
-      defines += [ "__mips_soft_float=1" ]
-    }
-    if (mips_arch_variant == "r6") {
-      defines += [
-        "_MIPS_ARCH_MIPS32R6",
-        "FPU_MODE_FP64",
-      ]
-      if (mips_use_msa) {
-        defines += [ "_MIPS_MSA" ]
-      }
-    } else if (mips_arch_variant == "r2") {
-      defines += [ "_MIPS_ARCH_MIPS32R2" ]
-      if (mips_fpu_mode == "fp64") {
-        defines += [ "FPU_MODE_FP64" ]
-      } else if (mips_fpu_mode == "fpxx") {
-        defines += [ "FPU_MODE_FPXX" ]
-      } else if (mips_fpu_mode == "fp32") {
-        defines += [ "FPU_MODE_FP32" ]
-      }
-    } else if (mips_arch_variant == "r1") {
-      defines += [ "FPU_MODE_FP32" ]
-    }
-
-    # TODO(jochen): Add support for mips_arch_variant rx and loongson.
-  }
-
-  if (v8_current_cpu == "mips64el" || v8_current_cpu == "mips64") {
-    defines += [ "V8_TARGET_ARCH_MIPS64" ]
-    if (v8_can_use_fpu_instructions) {
-      defines += [ "CAN_USE_FPU_INSTRUCTIONS" ]
-    }
-
-    if (host_byteorder == "little") {
-      defines += [ "V8_TARGET_ARCH_MIPS64_LE" ]
-    } else if (host_byteorder == "big") {
-      defines += [ "V8_TARGET_ARCH_MIPS64_BE" ]
-    }
-    if (v8_use_mips_abi_hardfloat) {
-      defines += [
-        "__mips_hard_float=1",
-        "CAN_USE_FPU_INSTRUCTIONS",
-      ]
-    } else {
-      defines += [ "__mips_soft_float=1" ]
-    }
-    if (mips_arch_variant == "r6") {
-      defines += [ "_MIPS_ARCH_MIPS64R6" ]
-      if (mips_use_msa) {
-        defines += [ "_MIPS_MSA" ]
-      }
-    } else if (mips_arch_variant == "r2") {
-      defines += [ "_MIPS_ARCH_MIPS64R2" ]
-    }
-  }
   if (v8_current_cpu == "s390" || v8_current_cpu == "s390x") {
     defines += [ "V8_TARGET_ARCH_S390" ]
     if (v8_current_cpu == "s390x") {
@@ -610,6 +526,7 @@ config("toolchain") {
   if (is_clang) {
     cflags += [
       "-Wmissing-field-initializers",
+      "-Wunreachable-code",
 
       # TODO(thakis): Remove once enabled globally, https://crbug.com/926235
       "-Wextra-semi",
@@ -618,13 +535,7 @@ config("toolchain") {
       "-Winconsistent-missing-override",
     ]
 
-    if (v8_current_cpu != "mips" && v8_current_cpu != "mipsel") {
-      # We exclude MIPS because the IsMipsArchVariant macro causes trouble.
-      cflags += [ "-Wunreachable-code" ]
-    }
-
-    if (v8_current_cpu == "x64" || v8_current_cpu == "arm64" ||
-        v8_current_cpu == "mips64el") {
+    if (v8_current_cpu == "x64" || v8_current_cpu == "arm64") {
       cflags += [ "-Wshorten-64-to-32" ]
     }
   }
@@ -783,8 +694,7 @@ if (is_android && enable_java_templates) {
         "$root_out_dir/natives_blob.bin",
       ]
       renaming_sources = [ "$root_out_dir/snapshot_blob.bin" ]
-      if (current_cpu == "arm" || current_cpu == "x86" ||
-          current_cpu == "mipsel") {
+      if (current_cpu == "arm" || current_cpu == "x86") {
         renaming_destinations = [ "snapshot_blob_32.bin" ]
       } else {
         renaming_destinations = [ "snapshot_blob_64.bin" ]
@@ -959,7 +869,7 @@ action("run_torque") {
   ]
 
   deps = [
-    ":torque($v8_generator_toolchain)",
+    ":torque($v8_snapshot_toolchain)",
   ]
 
   script = "tools/run.py"
@@ -978,7 +888,7 @@ action("run_torque") {
   }
 
   args = [
-    "./" + rebase_path(get_label_info(":torque($v8_generator_toolchain)",
+    "./" + rebase_path(get_label_info(":torque($v8_snapshot_toolchain)",
                                       "root_out_dir") + "/torque",
                        root_build_dir),
     "-o",
@@ -1022,12 +932,12 @@ action("generate_bytecode_builtins_list") {
     "$target_gen_dir/builtins-generated/bytecodes-builtins-list.h",
   ]
   deps = [
-    ":bytecode_builtins_list_generator($v8_generator_toolchain)",
+    ":bytecode_builtins_list_generator($v8_snapshot_toolchain)",
   ]
   args = [
     "./" + rebase_path(
             get_label_info(
-                    ":bytecode_builtins_list_generator($v8_generator_toolchain)",
+                    ":bytecode_builtins_list_generator($v8_snapshot_toolchain)",
                     "root_out_dir") + "/bytecode_builtins_list_generator",
             root_build_dir),
     rebase_path("$target_gen_dir/builtins-generated/bytecodes-builtins-list.h",
@@ -1199,14 +1109,6 @@ action("v8_dump_build_config") {
     "v8_enable_lite_mode=$v8_enable_lite_mode",
     "v8_enable_pointer_compression=$v8_enable_pointer_compression",
   ]
-
-  if (v8_current_cpu == "mips" || v8_current_cpu == "mipsel" ||
-      v8_current_cpu == "mips64" || v8_current_cpu == "mips64el") {
-    args += [
-      "mips_arch_variant=\"$mips_arch_variant\"",
-      "mips_use_msa=$mips_use_msa",
-    ]
-  }
 }
 
 ###############################################################################
@@ -1462,16 +1364,6 @@ v8_source_set("v8_initializers") {
     sources += [
       ### gcmole(arch:arm64) ###
       "src/builtins/arm64/builtins-arm64.cc",
-    ]
-  } else if (v8_current_cpu == "mips" || v8_current_cpu == "mipsel") {
-    sources += [
-      ### gcmole(arch:mipsel) ###
-      "src/builtins/mips/builtins-mips.cc",
-    ]
-  } else if (v8_current_cpu == "mips64" || v8_current_cpu == "mips64el") {
-    sources += [
-      ### gcmole(arch:mips64el) ###
-      "src/builtins/mips64/builtins-mips64.cc",
     ]
   } else if (v8_current_cpu == "ppc" || v8_current_cpu == "ppc64") {
     sources += [
@@ -2892,60 +2784,6 @@ v8_source_set("v8_base") {
       # to be excluded, see the comments inside.
       "src/arm64/instructions-arm64-constants.cc",
     ]
-  } else if (v8_current_cpu == "mips" || v8_current_cpu == "mipsel") {
-    sources += [  ### gcmole(arch:mipsel) ###
-      "src/compiler/backend/mips/code-generator-mips.cc",
-      "src/compiler/backend/mips/instruction-codes-mips.h",
-      "src/compiler/backend/mips/instruction-scheduler-mips.cc",
-      "src/compiler/backend/mips/instruction-selector-mips.cc",
-      "src/debug/mips/debug-mips.cc",
-      "src/mips/assembler-mips-inl.h",
-      "src/mips/assembler-mips.cc",
-      "src/mips/assembler-mips.h",
-      "src/mips/constants-mips.cc",
-      "src/mips/constants-mips.h",
-      "src/mips/cpu-mips.cc",
-      "src/mips/deoptimizer-mips.cc",
-      "src/mips/disasm-mips.cc",
-      "src/mips/frame-constants-mips.cc",
-      "src/mips/frame-constants-mips.h",
-      "src/mips/interface-descriptors-mips.cc",
-      "src/mips/macro-assembler-mips.cc",
-      "src/mips/macro-assembler-mips.h",
-      "src/mips/register-mips.h",
-      "src/mips/simulator-mips.cc",
-      "src/mips/simulator-mips.h",
-      "src/regexp/mips/regexp-macro-assembler-mips.cc",
-      "src/regexp/mips/regexp-macro-assembler-mips.h",
-      "src/wasm/baseline/mips/liftoff-assembler-mips.h",
-    ]
-  } else if (v8_current_cpu == "mips64" || v8_current_cpu == "mips64el") {
-    sources += [  ### gcmole(arch:mips64el) ###
-      "src/compiler/backend/mips64/code-generator-mips64.cc",
-      "src/compiler/backend/mips64/instruction-codes-mips64.h",
-      "src/compiler/backend/mips64/instruction-scheduler-mips64.cc",
-      "src/compiler/backend/mips64/instruction-selector-mips64.cc",
-      "src/debug/mips64/debug-mips64.cc",
-      "src/mips64/assembler-mips64-inl.h",
-      "src/mips64/assembler-mips64.cc",
-      "src/mips64/assembler-mips64.h",
-      "src/mips64/constants-mips64.cc",
-      "src/mips64/constants-mips64.h",
-      "src/mips64/cpu-mips64.cc",
-      "src/mips64/deoptimizer-mips64.cc",
-      "src/mips64/disasm-mips64.cc",
-      "src/mips64/frame-constants-mips64.cc",
-      "src/mips64/frame-constants-mips64.h",
-      "src/mips64/interface-descriptors-mips64.cc",
-      "src/mips64/macro-assembler-mips64.cc",
-      "src/mips64/macro-assembler-mips64.h",
-      "src/mips64/register-mips64.h",
-      "src/mips64/simulator-mips64.cc",
-      "src/mips64/simulator-mips64.h",
-      "src/regexp/mips64/regexp-macro-assembler-mips64.cc",
-      "src/regexp/mips64/regexp-macro-assembler-mips64.h",
-      "src/wasm/baseline/mips64/liftoff-assembler-mips64.h",
-    ]
   } else if (v8_current_cpu == "ppc" || v8_current_cpu == "ppc64") {
     sources += [  ### gcmole(arch:ppc) ###
       "src/compiler/backend/ppc/code-generator-ppc.cc",
@@ -3070,9 +2908,7 @@ v8_source_set("v8_base") {
 
   # Platforms that don't have CAS support need to link atomic library
   # to implement atomic memory access
-  if (v8_current_cpu == "mips" || v8_current_cpu == "mipsel" ||
-      v8_current_cpu == "mips64" || v8_current_cpu == "mips64el" ||
-      v8_current_cpu == "ppc" || v8_current_cpu == "ppc64" ||
+  if (v8_current_cpu == "ppc" || v8_current_cpu == "ppc64" ||
       v8_current_cpu == "s390" || v8_current_cpu == "s390x") {
     libs = [ "atomic" ]
   }
@@ -3307,14 +3143,6 @@ v8_component("v8_libbase") {
     data_deps += [ "//build/win:runtime_libs" ]
   }
 
-  if (v8_current_cpu == "mips" || v8_current_cpu == "mips64") {
-    # Add runtime libs for mips.
-    data += [
-      "tools/mips_toolchain/sysroot/usr/lib/",
-      "tools/mips_toolchain/mips-mti-linux-gnu/lib",
-    ]
-  }
-
   if (is_tsan && !build_with_chromium) {
     data += [ "tools/sanitizers/tsan_suppressions.txt" ]
   }
@@ -3427,7 +3255,7 @@ if (v8_monolithic) {
 # Executables
 #
 
-if (current_toolchain == v8_generator_toolchain) {
+if (current_toolchain == v8_snapshot_toolchain) {
   v8_executable("bytecode_builtins_list_generator") {
     visibility = [ ":*" ]  # Only targets in this file can depend on this.
 
