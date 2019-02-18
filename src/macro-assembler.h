@@ -47,12 +47,6 @@ enum AllocationFlags {
 #elif V8_TARGET_ARCH_PPC
 #include "src/ppc/constants-ppc.h"
 #include "src/ppc/macro-assembler-ppc.h"
-#elif V8_TARGET_ARCH_MIPS
-#include "src/mips/constants-mips.h"
-#include "src/mips/macro-assembler-mips.h"
-#elif V8_TARGET_ARCH_MIPS64
-#include "src/mips64/constants-mips64.h"
-#include "src/mips64/macro-assembler-mips64.h"
 #elif V8_TARGET_ARCH_S390
 #include "src/s390/constants-s390.h"
 #include "src/s390/macro-assembler-s390.h"

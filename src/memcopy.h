@@ -18,7 +18,7 @@ namespace internal {
 typedef uintptr_t Address;
 
 // ----------------------------------------------------------------------------
-// Generated memcpy/memmove for ia32, arm, and mips.
+// Generated memcpy/memmove for ia32 and arm.
 
 void init_memcopy_functions();
 
@@ -65,24 +65,6 @@ const int kMinComplexConvertMemCopy = 12;
 V8_INLINE void MemCopyUint16Uint8(uint16_t* dest, const uint8_t* src,
                                   size_t size) {
   (*memcopy_uint16_uint8_function)(dest, src, size);
-}
-#elif defined(V8_HOST_ARCH_MIPS)
-typedef void (*MemCopyUint8Function)(uint8_t* dest, const uint8_t* src,
-                                     size_t size);
-V8_EXPORT_PRIVATE extern MemCopyUint8Function memcopy_uint8_function;
-V8_INLINE void MemCopyUint8Wrapper(uint8_t* dest, const uint8_t* src,
-                                   size_t chars) {
-  memcpy(dest, src, chars);
-}
-// For values < 16, the assembler function is slower than the inlined C code.
-const int kMinComplexMemCopy = 16;
-V8_INLINE void MemCopy(void* dest, const void* src, size_t size) {
-  (*memcopy_uint8_function)(reinterpret_cast<uint8_t*>(dest),
-                            reinterpret_cast<const uint8_t*>(src), size);
-}
-V8_EXPORT_PRIVATE V8_INLINE void MemMove(void* dest, const void* src,
-                                         size_t size) {
-  memmove(dest, src, size);
 }
 #else
 // Copy memory area to disjoint memory area.
@@ -190,11 +172,6 @@ V8_INLINE static void CopyCharsUnsigned(sinkchar* dest, const sourcechar* src,
 V8_INLINE void CopyCharsUnsigned(uint8_t* dest, const uint8_t* src,
                                  size_t chars);
 V8_INLINE void CopyCharsUnsigned(uint16_t* dest, const uint8_t* src,
-                                 size_t chars);
-V8_INLINE void CopyCharsUnsigned(uint16_t* dest, const uint16_t* src,
-                                 size_t chars);
-#elif defined(V8_HOST_ARCH_MIPS)
-V8_INLINE void CopyCharsUnsigned(uint8_t* dest, const uint8_t* src,
                                  size_t chars);
 V8_INLINE void CopyCharsUnsigned(uint16_t* dest, const uint16_t* src,
                                  size_t chars);
@@ -338,22 +315,6 @@ void CopyCharsUnsigned(uint16_t* dest, const uint16_t* src, size_t chars) {
   }
 }
 
-#elif defined(V8_HOST_ARCH_MIPS)
-void CopyCharsUnsigned(uint8_t* dest, const uint8_t* src, size_t chars) {
-  if (chars < kMinComplexMemCopy) {
-    memcpy(dest, src, chars);
-  } else {
-    MemCopy(dest, src, chars);
-  }
-}
-
-void CopyCharsUnsigned(uint16_t* dest, const uint16_t* src, size_t chars) {
-  if (chars < kMinComplexMemCopy) {
-    memcpy(dest, src, chars * sizeof(*dest));
-  } else {
-    MemCopy(dest, src, chars * sizeof(*dest));
-  }
-}
 #elif defined(V8_HOST_ARCH_PPC) || defined(V8_HOST_ARCH_S390)
 #define CASE(n)           \
   case n:                 \

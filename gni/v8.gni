@@ -110,12 +110,6 @@ if ((is_posix || is_fuchsia) &&
   v8_add_configs += [ "//build/config/gcc:symbol_visibility_default" ]
 }
 
-# On MIPS gcc_target_rpath and ldso_path might be needed for all builds.
-if (target_cpu == "mipsel" || target_cpu == "mips64el" ||
-    target_cpu == "mips" || target_cpu == "mips64") {
-  v8_add_configs += [ "//build/config/gcc:rpath_for_built_shared_libraries" ]
-}
-
 if (!build_with_chromium && is_clang) {
   v8_remove_configs += [ "//build/config/clang:find_bad_constructs" ]
 }

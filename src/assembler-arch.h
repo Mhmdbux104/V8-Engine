@@ -17,10 +17,6 @@
 #include "src/arm/assembler-arm.h"
 #elif V8_TARGET_ARCH_PPC
 #include "src/ppc/assembler-ppc.h"
-#elif V8_TARGET_ARCH_MIPS
-#include "src/mips/assembler-mips.h"
-#elif V8_TARGET_ARCH_MIPS64
-#include "src/mips64/assembler-mips64.h"
 #elif V8_TARGET_ARCH_S390
 #include "src/s390/assembler-s390.h"
 #else

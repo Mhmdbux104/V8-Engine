@@ -353,10 +353,6 @@ inline static int FrameSlotToFPOffset(int slot) {
 #include "src/arm/frame-constants-arm.h"  // NOLINT
 #elif V8_TARGET_ARCH_PPC
 #include "src/ppc/frame-constants-ppc.h"  // NOLINT
-#elif V8_TARGET_ARCH_MIPS
-#include "src/mips/frame-constants-mips.h"  // NOLINT
-#elif V8_TARGET_ARCH_MIPS64
-#include "src/mips64/frame-constants-mips64.h"  // NOLINT
 #elif V8_TARGET_ARCH_S390
 #include "src/s390/frame-constants-s390.h"  // NOLINT
 #else
