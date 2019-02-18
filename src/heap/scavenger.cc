@@ -137,8 +137,11 @@ class IterateAndScavengePromotedObjectsVisitor final : public ObjectVisitor {
           HeapObject::cast(target)));
     } else if (record_slots_ && MarkCompactCollector::IsOnEvacuationCandidate(
                                     HeapObject::cast(target))) {
-      heap_->mark_compact_collector()->RecordSlot(host, ObjectSlot(slot),
-                                                  target);
+      // We cannot call MarkCompactCollector::RecordSlot because that checks
+      // that the host page is not in young generation, which does not hold
+      // for pending large pages.
+      RememberedSet<OLD_TO_OLD>::Insert(MemoryChunk::FromHeapObject(host),
+                                        slot.address());
     }
   }
 
