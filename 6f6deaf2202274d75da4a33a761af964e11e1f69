@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f990c214_4505f423",
+        "filename": "src/runtime/runtime-debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2019-02-18T16:14:21Z",
+      "side": 1,
+      "message": "Naming suggestion: GetInternalSlots?",
+      "revId": "6f6deaf2202274d75da4a33a761af964e11e1f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7544f83_6629d659",
+        "filename": "src/runtime/runtime-debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2019-02-18T16:14:21Z",
+      "side": 1,
+      "message": "Interesting to expose the private symbols directly; I was picturing this exposing them converted to strings instead. This is interesting since it makes it easier to write to the private fields. It also opens the door to the private symbols directing you to which class defined them (if the private symbols get a little more debug information put in them). Will there need to be any DevTools changes to print these private symbols properly?",
+      "revId": "6f6deaf2202274d75da4a33a761af964e11e1f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "850d1a64_1cf0a50e",
+        "filename": "test/cctest/test-debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4504,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2019-02-18T16:14:21Z",
+      "side": 1,
+      "message": "I could imagine some additional tests here, like ensuring that private fields on the prototype chain aren\u0027t included, but that private fields from the instantiation hierarchy are included, that the fields come out in the right order, etc, but I guess this is all the same logic as ordinary properties so tons of tests aren\u0027t 100% necessary.",
+      "revId": "6f6deaf2202274d75da4a33a761af964e11e1f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
