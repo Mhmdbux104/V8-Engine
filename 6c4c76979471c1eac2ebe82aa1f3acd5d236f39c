@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1801bd9f_712b802d",
+        "filename": "src/snapshot/embedded-file-writer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-18T10:13:08Z",
+      "side": 1,
+      "message": "nit: there\u0027s already a kInt64Size constant defined in globals.h",
+      "revId": "6c4c76979471c1eac2ebe82aa1f3acd5d236f39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
