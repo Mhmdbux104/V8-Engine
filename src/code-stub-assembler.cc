@@ -13250,7 +13250,7 @@ void CodeStubArguments::PopAndReturn(Node* value) {
 Node* CodeStubAssembler::IsFastElementsKind(Node* elements_kind) {
   STATIC_ASSERT(FIRST_ELEMENTS_KIND == FIRST_FAST_ELEMENTS_KIND);
   return Uint32LessThanOrEqual(elements_kind,
-                               Int32Constant(LAST_FAST_ELEMENTS_KIND));
+                               Int32Constant(LAST_FROZEN_ELEMENTS_KIND));
 }
 
 TNode<BoolT> CodeStubAssembler::IsDoubleElementsKind(
