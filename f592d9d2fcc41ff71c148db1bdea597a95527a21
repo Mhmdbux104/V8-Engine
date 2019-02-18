@@ -34,6 +34,24 @@
       "revId": "f592d9d2fcc41ff71c148db1bdea597a95527a21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06e54f01_043c85d8",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-02-18T09:14:58Z",
+      "side": 1,
+      "message": "You can just log a bug and cc danno/tobias - fine to land like this",
+      "parentUuid": "ee41f1bb_545d4e8e",
+      "revId": "f592d9d2fcc41ff71c148db1bdea597a95527a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
