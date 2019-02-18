@@ -1567,7 +1567,8 @@ ObjectRef ContextRef::get(int index) const {
 }
 
 JSHeapBroker::JSHeapBroker(Isolate* isolate, Zone* broker_zone)
-    : isolate_(isolate),
+    : feedback_(broker_zone),
+      isolate_(isolate),
       broker_zone_(broker_zone),
       current_zone_(broker_zone),
       refs_(new (zone())
@@ -2754,6 +2755,53 @@ void JSBoundFunctionRef::Serialize() {
   if (broker()->mode() == JSHeapBroker::kDisabled) return;
   CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
   data()->AsJSBoundFunction()->Serialize(broker());
+}
+
+bool CanInlineElementAccess(Handle<Map> map) {
+  if (!map->IsJSObjectMap()) return false;
+  if (map->is_access_check_needed()) return false;
+  if (map->has_indexed_interceptor()) return false;
+  ElementsKind const elements_kind = map->elements_kind();
+  if (IsFastElementsKind(elements_kind)) return true;
+  if (IsFixedTypedArrayElementsKind(elements_kind) &&
+      elements_kind != BIGUINT64_ELEMENTS &&
+      elements_kind != BIGINT64_ELEMENTS) {
+    return true;
+  }
+  return false;
+}
+
+void ProcessFeedbackMapsForElementAccess(
+    Isolate* isolate, MapHandles const& maps,
+    JSHeapBroker::ProcessedFeedback* processed) {
+  DCHECK(processed->receiver_maps.empty());
+  DCHECK(processed->transitions.empty());
+
+  // Collect possible transition targets.
+  MapHandles possible_transition_targets;
+  possible_transition_targets.reserve(maps.size());
+  for (Handle<Map> map : maps) {
+    if (CanInlineElementAccess(map) &&
+        IsFastElementsKind(map->elements_kind()) &&
+        GetInitialFastElementsKind() != map->elements_kind()) {
+      possible_transition_targets.push_back(map);
+    }
+  }
+
+  // Separate the actual receiver maps and the possible transition sources.
+  for (Handle<Map> map : maps) {
+    // Don't generate elements kind transitions from stable maps.
+    Map transition_target = map->is_stable()
+                                ? Map()
+                                : map->FindElementsKindTransitionedMap(
+                                      isolate, possible_transition_targets);
+    if (transition_target.is_null()) {
+      processed->receiver_maps.push_back(map);
+    } else {
+      processed->transitions.emplace_back(map,
+                                          handle(transition_target, isolate));
+    }
+  }
 }
 
 #undef BIMODAL_ACCESSOR

@@ -8,6 +8,7 @@
 #include "src/base/compiler-specific.h"
 #include "src/base/optional.h"
 #include "src/compiler/refs-map.h"
+#include "src/feedback-vector.h"
 #include "src/function-kind.h"
 #include "src/globals.h"
 #include "src/handles.h"
@@ -617,6 +618,7 @@ class InternalizedStringRef : public StringRef {
 class V8_EXPORT_PRIVATE JSHeapBroker : public NON_EXPORTED_BASE(ZoneObject) {
  public:
   JSHeapBroker(Isolate* isolate, Zone* broker_zone);
+
   void SetNativeContextRef();
   void SerializeStandardObjects();
 
@@ -647,6 +649,25 @@ class V8_EXPORT_PRIVATE JSHeapBroker : public NON_EXPORTED_BASE(ZoneObject) {
 
   void IncrementTracingIndentation();
   void DecrementTracingIndentation();
+
+  struct ProcessedFeedback {
+    std::vector<Handle<Map>> receiver_maps;
+    std::vector<std::pair<Handle<Map>, Handle<Map>>> transitions;
+  };
+  struct FeedbackNexusHash {
+    size_t operator()(FeedbackNexus const& nexus) const {
+      return base::hash_combine(nexus.vector_handle().location(), nexus.slot());
+    }
+  };
+  struct FeedbackNexusEqual {
+    bool operator()(FeedbackNexus const& lhs, FeedbackNexus const& rhs) const {
+      return lhs.vector_handle().equals(rhs.vector_handle()) &&
+             lhs.slot() == rhs.slot();
+    }
+  };
+  ZoneUnorderedMap<FeedbackNexus, ProcessedFeedback, FeedbackNexusHash,
+                   FeedbackNexusEqual>
+      feedback_;
 
  private:
   friend class HeapObjectRef;
@@ -683,6 +704,14 @@ class V8_EXPORT_PRIVATE JSHeapBroker : public NON_EXPORTED_BASE(ZoneObject) {
 class Reduction;
 Reduction NoChangeBecauseOfMissingData(JSHeapBroker* broker,
                                        const char* function, int line);
+
+// Miscellaneous definitions that should be moved elsewhere once concurrent
+// compilation is finished.
+bool CanInlineElementAccess(Handle<Map> map);
+typedef std::vector<std::pair<Handle<Map>, Handle<Map>>> TransitionList;
+void ProcessFeedbackMapsForElementAccess(
+    Isolate* isolate, MapHandles const& maps,
+    JSHeapBroker::ProcessedFeedback* processed);
 
 #define TRACE_BROKER(broker, x)                               \
   do {                                                        \
