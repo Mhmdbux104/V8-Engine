@@ -34,6 +34,114 @@
       "revId": "bec6091bd065468111beec937ed04489b7328ec7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8ab3202_8d48b014",
+        "filename": "tools/grokdump.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 3718,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-02-18T15:25:06Z",
+      "side": 1,
+      "message": "nit: please keep the line within 80 chars",
+      "revId": "bec6091bd065468111beec937ed04489b7328ec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c50ecaf0_59fa18ee",
+        "filename": "tools/release/common_includes.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-02-18T15:25:06Z",
+      "side": 1,
+      "message": "nit: ditto, please keep within 80 chars",
+      "revId": "bec6091bd065468111beec937ed04489b7328ec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "558bf3ca_b42d00fb",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-02-18T15:25:06Z",
+      "side": 1,
+      "message": "Do you still need that? I see no relative imports below.\n\nIf the reason for adding this is to avoid relative imports creeping in in the future, then shouldn\u0027t we be adding this to every file? Same goes for print_function - shouldn\u0027t we add it everywhere to prevent developers from adding py2-style prints?",
+      "revId": "bec6091bd065468111beec937ed04489b7328ec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c9a4ce4_c5ad7aa1",
+        "filename": "tools/stats-viewer.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-02-18T15:25:06Z",
+      "side": 1,
+      "message": "I worry that in some cases this would cause Python 2 code to take considerable more memory. It\u0027s very hard to foresee these things without detailed review, so I guess we\u0027ll have to try it out and see if something breaks or someone complains. Please consider sending a PSA about this, so that people would know whom to contact if they see sudden slow-down or OOO errors.",
+      "revId": "bec6091bd065468111beec937ed04489b7328ec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34dc8fcd_983bbc4b",
+        "filename": "tools/torque/make-torque-parser.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-02-18T15:25:06Z",
+      "side": 1,
+      "message": "Why is this one replaced with \"is not\" and the ones in file above with \"!\u003d\"?",
+      "range": {
+        "startLine": 26,
+        "startChar": 42,
+        "endLine": 26,
+        "endChar": 48
+      },
+      "revId": "bec6091bd065468111beec937ed04489b7328ec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17790a9d_fe63449b",
+        "filename": "tools/update-object-macros-undef.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-02-18T15:25:06Z",
+      "side": 1,
+      "message": "If the script was already python3-compatible, why remove this requirement? This would make it executed by the default python, which is often still python2. I worry that this script may break due to being incompatible with the latter.",
+      "revId": "bec6091bd065468111beec937ed04489b7328ec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
