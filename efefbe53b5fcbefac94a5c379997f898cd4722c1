@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b20e7ff_f669aed6",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1191,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-02-18T10:21:53Z",
+      "side": 1,
+      "message": "I think we should move this to {V8::InitializeOncePerProcessImpl} instead, that\u0027s where some other \"complex implications\" are already encoded.",
+      "range": {
+        "startLine": 1189,
+        "startChar": 0,
+        "endLine": 1191,
+        "endChar": 1
+      },
+      "revId": "efefbe53b5fcbefac94a5c379997f898cd4722c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
