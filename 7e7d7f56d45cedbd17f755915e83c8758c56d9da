@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "53869d11_2cca5877",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-18T10:38:44Z",
+      "side": 1,
+      "message": "I guess you\u0027re going to remove this paragraph before landing? Personally I\u0027d use gerrit comments for this instead of the CL message.",
+      "revId": "7e7d7f56d45cedbd17f755915e83c8758c56d9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a14d3c1d_f4425ab0",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
