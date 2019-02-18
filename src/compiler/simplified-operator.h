@@ -652,6 +652,7 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
   const Operator* StringLength();
   const Operator* StringToLowerCaseIntl();
   const Operator* StringToUpperCaseIntl();
+  const Operator* StringStartsWith();
   const Operator* StringSubstring();
 
   const Operator* FindOrderedHashMapEntry();
