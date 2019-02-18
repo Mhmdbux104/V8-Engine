@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3631927_356e4968",
+        "filename": "tools/grokdump.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 3720,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-02-18T19:04:45Z",
+      "side": 1,
+      "message": "nit: please keep closing parenthesis on the previous line like this:\n\n    print(\n      \"Searching for word %d/0x%s:\" % (word, self.reader.FormatIntPtr(word)))\n\nAFAICT this should still fit 80 chars and would be more consistent with style in other files",
+      "revId": "9ff8e3ada75c690681ffe83e60ad4d5b5685aba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "803a20c4_e7a430c7",
+        "filename": "tools/release/common_includes.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-02-18T19:04:45Z",
+      "side": 1,
+      "message": "nit: same here",
+      "revId": "9ff8e3ada75c690681ffe83e60ad4d5b5685aba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

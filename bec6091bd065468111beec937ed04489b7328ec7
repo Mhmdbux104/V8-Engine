@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "97a6e88f_3c3e077a",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-02-18T19:04:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9b969f81_c562791d",
+      "revId": "bec6091bd065468111beec937ed04489b7328ec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c9a4ce4_c5ad7aa1",
         "filename": "tools/stats-viewer.py",
         "patchSetId": 1
@@ -171,6 +189,24 @@
       "side": 1,
       "message": "What does PSA mean?",
       "parentUuid": "8c9a4ce4_c5ad7aa1",
+      "revId": "bec6091bd065468111beec937ed04489b7328ec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8355c614_47f4f2fb",
+        "filename": "tools/stats-viewer.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-02-18T19:04:45Z",
+      "side": 1,
+      "message": "PSA means public service announcement. It\u0027s usually a short email with subject that starts with \"PSA:\" to some mailing list. The purpose of such an email is to alert all users about some change that can be disruptive or requires some action from everyone. For the purpose of this change I think an email to v8-dev mailing list would be okay. Feel free to send it directly to me for a review first.\n\nCorrection to my previous comment: *OOM errors. OOO stands for out of office, but I meant the out of memory errors.",
+      "parentUuid": "8d0a7765_3b953be1",
       "revId": "bec6091bd065468111beec937ed04489b7328ec7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -224,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "217c4807_176fc366",
+        "filename": "tools/torque/make-torque-parser.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-02-18T19:04:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9b40922a_87f895fb",
+      "range": {
+        "startLine": 26,
+        "startChar": 42,
+        "endLine": 26,
+        "endChar": 48
+      },
+      "revId": "bec6091bd065468111beec937ed04489b7328ec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17790a9d_fe63449b",
         "filename": "tools/update-object-macros-undef.py",
         "patchSetId": 1
@@ -256,6 +316,24 @@
       "revId": "bec6091bd065468111beec937ed04489b7328ec7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f672119f_b1c46866",
+        "filename": "tools/update-object-macros-undef.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-02-18T19:04:45Z",
+      "side": 1,
+      "message": "Yeah, unfortunately the repo is full of legally scripts and it\u0027s hard to tell which one are still used and which ones are not. It may not be used by our boys, but some developer somewhere may still depend on it.",
+      "parentUuid": "b5535704_e15eab88",
+      "revId": "bec6091bd065468111beec937ed04489b7328ec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
