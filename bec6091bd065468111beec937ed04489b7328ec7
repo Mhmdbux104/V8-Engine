@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0f72e6e_8ca21cbc",
+        "filename": "tools/gc-nvp-to-csv.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-02-18T14:26:50Z",
+      "side": 1,
+      "message": "I\u0027ve applied this patch locally and this script fails to run with the following message:\n\n  $ python gc-nvp-to-csv.py\n  Traceback (most recent call last):\n    File \"gc-nvp-to-csv.py\", line 19, in \u003cmodule\u003e\n      from . import gc_nvp_common\n  ValueError: Attempted relative import in non-package\n\nSame happens for other relative imports like one in eval_gc_nvp.py above. I use Python 2.7.13.",
+      "revId": "bec6091bd065468111beec937ed04489b7328ec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
