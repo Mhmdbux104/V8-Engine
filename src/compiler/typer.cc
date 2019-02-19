@@ -2031,6 +2031,10 @@ Type Typer::Visitor::TypeStringIndexOf(Node* node) {
   return Type::Range(-1.0, String::kMaxLength, zone());
 }
 
+Type Typer::Visitor::TypeStringStartsWith(Node* node) {
+  return Type::Boolean();
+}
+
 Type Typer::Visitor::TypeStringLength(Node* node) {
   return typer_->cache_->kStringLengthType;
 }

@@ -378,6 +378,7 @@
   V(StringToLowerCaseIntl)              \
   V(StringToUpperCaseIntl)              \
   V(StringSubstring)                    \
+  V(StringStartsWith)                   \
   V(CheckBounds)                        \
   V(CheckIf)                            \
   V(CheckMaps)                          \

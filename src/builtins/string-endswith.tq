@@ -2,8 +2,13 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include 'src/builtins/builtins-string-gen.h'
+
 namespace string {
-  macro TryFastStringCompareSequence(
+  extern builtin StringStartsWith(implicit context:
+                                      Context)(String, String, intptr): Boolean;
+
+  macro TryFastStringCompareSequence(implicit context: Context)(
       string: String, searchStr: String, start: Number,
       searchLength: Smi): Boolean labels Slow {
     const directString = Cast<DirectString>(string) otherwise Slow;
@@ -13,6 +18,11 @@ namespace string {
     let searchIndex: intptr = 0;
     let stringIndex = Convert<intptr>(stringIndexSmi);
     const searchLengthInteger = Convert<intptr>(searchLength);
+
+    // Fast Path: If searchString is a single character, run Torque builtin.
+    if (searchLengthInteger == 1)
+      return StringStartsWith(
+          directString, directSearchStr, searchLengthInteger);
 
     while (searchIndex < searchLengthInteger) {
       if (StringCharCodeAt(directSearchStr, searchIndex) !=
