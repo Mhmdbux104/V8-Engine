@@ -241,7 +241,7 @@ constexpr int kExternalAllocationSoftLimit =
 // Reduced kMaxRegularHeapObjectSize due to larger page size(64k) on ppc64le
 constexpr int kMaxRegularHeapObjectSize = 327680;
 #else
-constexpr int kMaxRegularHeapObjectSize = 507136;
+constexpr int kMaxRegularHeapObjectSize = 32 * KB;
 #endif
 
 constexpr int kBitsPerByte = 8;
