@@ -21,6 +21,10 @@ class Foreign : public HeapObject {
 
   static inline bool IsNormalized(Object object);
 
+  // Clear uninitialized padding space. This ensures that the snapshot content
+  // is deterministic. Depending on the V8 build mode there could be no padding.
+  V8_INLINE void clear_padding();
+
   DECL_CAST(Foreign)
 
   // Dispatched behavior.
@@ -28,9 +32,11 @@ class Foreign : public HeapObject {
   DECL_VERIFIER(Foreign)
 
   // Layout description.
-#define FOREIGN_FIELDS(V)                      \
-  V(kForeignAddressOffset, kSystemPointerSize) \
-  /* Total size. */                            \
+#define FOREIGN_FIELDS(V)                                                 \
+  /* Pads header to align kForeignAddressOffset to kSystemPointerSize. */ \
+  V(kOptionalPaddingOffset, POINTER_SIZE_PADDING(kOptionalPaddingOffset)) \
+  V(kForeignAddressOffset, kSystemPointerSize)                            \
+  /* Total size. */                                                       \
   V(kSize, 0)
 
   DEFINE_FIELD_OFFSET_CONSTANTS(HeapObject::kHeaderSize, FOREIGN_FIELDS)
