@@ -65,7 +65,7 @@ class BackgroundCompileToken {
       : native_module_(native_module) {}
 
   void Cancel() {
-    base::MutexGuard mutex_guard(&mutex_);
+    base::SharedMutexGuard<base::kExclusive> mutex_guard(&mutex_);
     native_module_ = nullptr;
   }
 
@@ -74,15 +74,15 @@ class BackgroundCompileToken {
 
  private:
   friend class BackgroundCompileScope;
-  base::Mutex mutex_;
+  base::SharedMutex mutex_;
   NativeModule* native_module_;
 
   NativeModule* StartScope() {
-    mutex_.Lock();
+    mutex_.LockShared();
     return native_module_;
   }
 
-  void ExitScope() { mutex_.Unlock(); }
+  void ExitScope() { mutex_.UnlockShared(); }
 };
 
 class CompilationStateImpl;
