@@ -55,6 +55,14 @@ template <class... Args>
   ReportErrorString(s.str());
 }
 
+void ReportWarningString(const std::string& error);
+template <class... Args>
+void ReportWarning(Args&&... args) {
+  std::stringstream s;
+  USE((s << std::forward<Args>(args))...);
+  ReportWarningString(s.str());
+}
+
 std::string CapifyStringWithUnderscores(const std::string& camellified_string);
 std::string CamelifyString(const std::string& underscore_string);
 std::string DashifyString(const std::string& underscore_string);
@@ -269,8 +277,6 @@ class ToString {
  private:
   std::stringstream s_;
 };
-
-constexpr int kTaggedSize = sizeof(void*);
 
 static const char* const kBaseNamespaceName = "base";
 static const char* const kTestNamespaceName = "test";

@@ -1782,6 +1782,7 @@ Handle<Foreign> Factory::NewForeign(Address addr, PretenureFlag pretenure) {
   HeapObject result =
       AllocateRawWithImmortalMap(map->instance_size(), pretenure, map);
   Handle<Foreign> foreign(Foreign::cast(result), isolate());
+  foreign->clear_padding();
   foreign->set_foreign_address(addr);
   return foreign;
 }
@@ -1844,6 +1845,7 @@ Handle<FixedTypedArrayBase> Factory::NewFixedTypedArrayWithExternalPointer(
   Handle<FixedTypedArrayBase> elements(FixedTypedArrayBase::cast(result),
                                        isolate());
   elements->set_base_pointer(Smi::kZero, SKIP_WRITE_BARRIER);
+  elements->clear_padding();
   elements->set_external_pointer(external_pointer, SKIP_WRITE_BARRIER);
   elements->set_length(length);
   return elements;
