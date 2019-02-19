@@ -1164,6 +1164,13 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
       CheckValueInputIs(node, 2, Type::SignedSmall());
       CheckTypeIs(node, Type::SignedSmall());
       break;
+    case IrOpcode::kStringStartsWith:
+      // (String, String, SignedSmall) -> Boolean
+      CheckValueInputIs(node, 0, Type::String());
+      CheckValueInputIs(node, 1, Type::String());
+      CheckValueInputIs(node, 2, Type::SignedSmall());
+      CheckTypeIs(node, Type::Boolean());
+      break;
     case IrOpcode::kStringLength:
       CheckValueInputIs(node, 0, Type::String());
       CheckTypeIs(node, TypeCache::Get()->kStringLengthType);

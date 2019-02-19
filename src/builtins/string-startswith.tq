@@ -3,10 +3,13 @@
 // found in the LICENSE file.
 
 #include 'src/builtins/builtins-regexp-gen.h'
+#include 'src/builtins/builtins-string-gen.h'
 
 namespace string {
   extern macro RegExpBuiltinsAssembler::IsRegExp(implicit context:
                                                      Context)(Object): bool;
+  extern macro StringBuiltinsAssembler::StringStartsWith(
+      implicit context: Context)(String, String, intptr): bool;
 
   // TODO(ryzokuken): Add RequireObjectCoercible to base.tq and update callsites
   macro RequireObjectCoercible(implicit context: Context)(argument: Object):
@@ -55,6 +58,9 @@ namespace string {
 
     // 11. If searchLength + start is greater than len, return false.
     if (searchLength + start > len) return False;
+
+    // Fast Path: If searchString is a single character, run Torque builtin.
+    if (searchLength == 1) return StringStartsWith(string, searchStr, pos);
 
     // 12. If the sequence of code units of S starting at start of length
     // searchLength is the same as the full code unit sequence of searchStr,

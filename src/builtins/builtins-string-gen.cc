@@ -549,6 +549,24 @@ TF_BUILTIN(StringGreaterThanOrEqual, StringBuiltinsAssembler) {
                                      Operation::kGreaterThanOrEqual);
 }
 
+TF_BUILTIN(StringStartsWith, StringBuiltinsAssembler) {
+  VARIABLE(var_result, MachineRepresentation::kTagged);
+
+  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TNode<String> string = CAST(Parameter(Descriptor::kString));
+  TNode<String> search_string = CAST(Parameter(Descriptor::kSearchString));
+  TNode<IntPtrT> position =
+      UncheckedCast<IntPtrT>(Parameter(Descriptor::kPosition));
+
+  TNode<Int32T> code = StringCharCodeAt(string, position);
+  TNode<Int32T> search_code =
+      StringCharCodeAt(search_string, IntPtrConstant(0));
+  var_result.Bind(
+      IntPtrEqual(ChangeInt32ToIntPtr(code), ChangeInt32ToIntPtr(search_code)));
+
+  Return(var_result.value());
+}
+
 TF_BUILTIN(StringCharAt, StringBuiltinsAssembler) {
   TNode<String> receiver = CAST(Parameter(Descriptor::kReceiver));
   TNode<IntPtrT> position =
