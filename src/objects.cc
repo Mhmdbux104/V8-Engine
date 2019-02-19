@@ -4874,6 +4874,14 @@ Script Script::Iterator::Next() {
   return Script();
 }
 
+uint32_t SharedFunctionInfo::Hash() {
+  // Hash SharedFunctionInfo based on its literal id and script id.
+  int function_id = FunctionLiteralId(GetIsolate());
+  int script_id = 0;
+  if (script()->IsScript()) script_id = Script::cast(script())->id();
+  return static_cast<uint32_t>(base::hash_combine(function_id, script_id));
+}
+
 Code SharedFunctionInfo::GetCode() const {
   // ======
   // NOTE: This chain of checks MUST be kept in sync with the equivalent CSA
