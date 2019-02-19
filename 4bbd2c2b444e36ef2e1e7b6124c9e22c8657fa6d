@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3275ea0e_6808c8f7",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-19T16:59:37Z",
+      "side": 1,
+      "message": "Argh, I thought I checked it again before uploading.\nThanks for catching this, this would have lead to nice flakes probably (or tsan reports).",
+      "parentUuid": "2a5f6920_cb00839e",
+      "range": {
+        "startLine": 173,
+        "startChar": 15,
+        "endLine": 173,
+        "endChar": 36
+      },
+      "revId": "4bbd2c2b444e36ef2e1e7b6124c9e22c8657fa6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e22169d_25ffb03d",
         "filename": "src/base/platform/mutex.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "4bbd2c2b444e36ef2e1e7b6124c9e22c8657fa6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da4f6c0f_79f40291",
+        "filename": "src/base/platform/mutex.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-19T16:59:37Z",
+      "side": 1,
+      "message": "Yes, done, also for RecursiveMutex.",
+      "parentUuid": "8e22169d_25ffb03d",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 246,
+        "endChar": 6
+      },
+      "revId": "4bbd2c2b444e36ef2e1e7b6124c9e22c8657fa6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
