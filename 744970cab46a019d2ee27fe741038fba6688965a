@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "401dd742_7e0eeb33",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-19T14:13:50Z",
+      "side": 1,
+      "message": "nit - [Lite] Enable lazy source positions on V8 Lite mode",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 41
+      },
+      "revId": "744970cab46a019d2ee27fe741038fba6688965a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "141a645e_45c8fcc3",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-19T14:13:50Z",
+      "side": 1,
+      "message": "These don\u0027t fail with --jitless I guess. Could you create a seperate lite_mode block to just disable on lite mode and not jitless?",
+      "range": {
+        "startLine": 576,
+        "startChar": 2,
+        "endLine": 579,
+        "endChar": 40
+      },
+      "revId": "744970cab46a019d2ee27fe741038fba6688965a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ddc5ccd_11aa545f",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-19T14:13:50Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "744970cab46a019d2ee27fe741038fba6688965a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
