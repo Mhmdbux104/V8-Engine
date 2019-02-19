@@ -34,6 +34,24 @@
       "revId": "81579a256dfbf50274315bc1c7946f4f2342a25c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af1940c5_e3c1a90c",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3456,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-02-19T10:14:01Z",
+      "side": 1,
+      "message": "Done. Thanks Toon. I fixed it so we miss to runtime only for proxies.",
+      "parentUuid": "27faa31f_f2af1b90",
+      "revId": "81579a256dfbf50274315bc1c7946f4f2342a25c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
