@@ -16,6 +16,24 @@
       "revId": "81579a256dfbf50274315bc1c7946f4f2342a25c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27faa31f_f2af1b90",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3456,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-02-19T08:08:59Z",
+      "side": 1,
+      "message": "Why not just check proxies directly and still call done for anything else? It probably doesn\u0027t matter too much but still nice to keep the optimization.",
+      "parentUuid": "c9e9f415_03077497",
+      "revId": "81579a256dfbf50274315bc1c7946f4f2342a25c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
