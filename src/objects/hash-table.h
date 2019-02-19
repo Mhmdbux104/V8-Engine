@@ -181,7 +181,7 @@ class HashTable : public HashTableBase {
   // Reduced kMaxRegularCapacity due to reduced kMaxRegularHeapObjectSize
   static const int kMaxRegularCapacity = 16384 / 2;
 #else
-  static const int kMaxRegularCapacity = 16384;
+  static const int kMaxRegularCapacity = kMaxRegularHeapObjectSize >> 5;
 #endif
 
   // Returns the index for an entry (of the key)
