@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "321382bb_4b0e2a5a",
+        "filename": "src/torque/earley-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-19T13:24:25Z",
+      "side": 1,
+      "message": "I think this code will become easier to understand if we maintain a single {Position} that\u0027s always in sync with {pos} (which should probably be renamed) and then just create copies of that before and after the MatchToken call and use these two to generate the source position for the token.",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 1
+      },
+      "revId": "049f490c0dcfe52311465c8bcf229e7e8a266f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15017bae_e7bdff40",
+        "filename": "src/torque/source-positions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-19T13:24:25Z",
+      "side": 1,
+      "message": "Position is a bit general.\nI don\u0027t have a good idea how to call this either, how about LineAndColumn?",
+      "range": {
+        "startLine": 23,
+        "startChar": 7,
+        "endLine": 23,
+        "endChar": 15
+      },
+      "revId": "049f490c0dcfe52311465c8bcf229e7e8a266f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
