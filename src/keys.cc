@@ -69,12 +69,17 @@ void KeyAccumulator::AddKey(Object key, AddKeyConversion convert) {
 }
 
 void KeyAccumulator::AddKey(Handle<Object> key, AddKeyConversion convert) {
-  if (key->IsSymbol()) {
+  if (filter_ == PRIVATE_NAMES_ONLY) {
+    if (!key->IsSymbol()) return;
+    if (!Symbol::cast(*key)->is_private_name()) return;
+  } else if (key->IsSymbol()) {
     if (filter_ & SKIP_SYMBOLS) return;
-    if (Handle<Symbol>::cast(key)->is_private()) return;
+
+    if (Symbol::cast(*key)->is_private()) return;
   } else if (filter_ & SKIP_STRINGS) {
     return;
   }
+
   if (IsShadowed(key)) return;
   if (keys_.is_null()) {
     keys_ = OrderedHashSet::Allocate(isolate_, 16);
@@ -584,6 +589,27 @@ Maybe<bool> KeyAccumulator::CollectOwnElementIndices(
 
 namespace {
 
+bool CollectPrivateNamesFromJSProxy(Isolate* isolate, Handle<JSReceiver> proxy,
+                                    KeyAccumulator* keys) {
+  DCHECK_EQ(keys->filter(), PRIVATE_NAMES_ONLY);
+  int nof_keys = proxy->map()->NumberOfOwnDescriptors();
+  Handle<DescriptorArray> descs(proxy->map()->instance_descriptors(), isolate);
+  for (int i = 0; i < nof_keys; i++) {
+#ifdef DEBUG
+    PropertyDetails details = descs->GetDetails(i);
+    CHECK_EQ(details.kind(), kData);
+#endif
+
+    Name key = descs->GetKey(i);
+    if (!key->IsSymbol()) continue;
+    Symbol symbol = Symbol::cast(key);
+    if (!symbol->IsPrivateName()) continue;
+    keys->AddKey(symbol, DO_NOT_CONVERT);
+  }
+
+  return true;
+}
+
 template <bool skip_symbols>
 int CollectOwnPropertyNamesInternal(Handle<JSObject> object,
                                     KeyAccumulator* keys,
@@ -808,6 +834,11 @@ class NameComparator {
 Maybe<bool> KeyAccumulator::CollectOwnJSProxyKeys(Handle<JSReceiver> receiver,
                                                   Handle<JSProxy> proxy) {
   STACK_CHECK(isolate_, Nothing<bool>());
+  if (filter_ == PRIVATE_NAMES_ONLY) {
+    CollectPrivateNamesFromJSProxy(isolate_, proxy, this);
+    return Just(true);
+  }
+
   // 1. Let handler be the value of the [[ProxyHandler]] internal slot of O.
   Handle<Object> handler(proxy->handler(), isolate_);
   // 2. If handler is null, throw a TypeError exception.
