@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "737f3a60_6e9dad60",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2019-02-19T22:38:44Z",
+      "side": 1,
+      "message": "Let\u0027s inline this call to value-mirror.cc.",
+      "revId": "99c7a653ef61e9682c14c13a9fb933011f1aee5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9509ce78_29e0ae02",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2019-02-19T22:38:44Z",
+      "side": 1,
+      "message": "This should take into account nameLimit and overflow, similar to getInternalPropertiesForPreview.",
+      "range": {
+        "startLine": 812,
+        "startChar": 5,
+        "endLine": 812,
+        "endChar": 31
+      },
+      "revId": "99c7a653ef61e9682c14c13a9fb933011f1aee5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b26ae42_61787ec6",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2019-02-19T22:38:44Z",
+      "side": 1,
+      "message": "This is the only call of ValueMirror::getPrivateFields. Let\u0027s just inline it here.",
+      "revId": "99c7a653ef61e9682c14c13a9fb933011f1aee5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aef7f4c9_72e81005",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2019-02-19T22:38:44Z",
+      "side": 1,
+      "message": "So, Proxy could have private fields, but not internal/regular fields? I wonder why we treat private fields differently in this case.",
+      "revId": "99c7a653ef61e9682c14c13a9fb933011f1aee5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a831dbc_dd2d6eae",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2019-02-19T22:38:44Z",
+      "side": 1,
+      "message": "I see we are only adding private fields to preview, but not to ValueMirror::getProperties, which are shown when you expand an object in Console. Do you plan to support that as well?",
+      "revId": "99c7a653ef61e9682c14c13a9fb933011f1aee5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
