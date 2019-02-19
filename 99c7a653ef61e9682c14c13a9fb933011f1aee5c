@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d30ed224_2c2bf5e3",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-02-19T23:29:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "737f3a60_6e9dad60",
+      "revId": "99c7a653ef61e9682c14c13a9fb933011f1aee5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9509ce78_29e0ae02",
         "filename": "src/inspector/value-mirror.cc",
         "patchSetId": 11
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "1b5848da_6c40877f",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-02-19T23:29:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9509ce78_29e0ae02",
+      "range": {
+        "startLine": 812,
+        "startChar": 5,
+        "endLine": 812,
+        "endChar": 31
+      },
+      "revId": "99c7a653ef61e9682c14c13a9fb933011f1aee5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b26ae42_61787ec6",
         "filename": "src/inspector/value-mirror.cc",
         "patchSetId": 11
@@ -56,6 +98,24 @@
       "revId": "99c7a653ef61e9682c14c13a9fb933011f1aee5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ea59f7d_d029dd6b",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-02-19T23:29:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b26ae42_61787ec6",
+      "revId": "99c7a653ef61e9682c14c13a9fb933011f1aee5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "32bfd5d1_a6f96a3f",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-02-19T23:29:32Z",
+      "side": 1,
+      "message": "Proxy can not have regular fields. But proxy can have internal fields as per debug::GetInternalProperties such as [[Handler]], [[Target]], [[IsRevoked]].\n\nIs there a better way to handle proxies?",
+      "parentUuid": "aef7f4c9_72e81005",
+      "revId": "99c7a653ef61e9682c14c13a9fb933011f1aee5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6a831dbc_dd2d6eae",
         "filename": "src/inspector/value-mirror.cc",
         "patchSetId": 11
@@ -90,6 +168,24 @@
       "revId": "99c7a653ef61e9682c14c13a9fb933011f1aee5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0af33ced_592f915b",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-02-19T23:29:32Z",
+      "side": 1,
+      "message": "I did not realize there was a separate API for that. I\u0027ll do this in a follow up CL.",
+      "parentUuid": "6a831dbc_dd2d6eae",
+      "revId": "99c7a653ef61e9682c14c13a9fb933011f1aee5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
