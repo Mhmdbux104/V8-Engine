@@ -2252,7 +2252,7 @@ class ThreadImpl {
             instance_object_->exceptions_table()->get(index)),
         isolate);
     uint32_t encoded_size = WasmExceptionPackage::GetEncodedSize(exception);
-    Handle<Object> exception_object =
+    Handle<WasmExceptionPackage> exception_object =
         WasmExceptionPackage::New(isolate, exception_tag, encoded_size);
     Handle<FixedArray> encoded_values = Handle<FixedArray>::cast(
         WasmExceptionPackage::GetExceptionValues(isolate, exception_object));
