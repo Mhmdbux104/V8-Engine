@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8b24a28d_ebfbb572",
+        "filename": "src/runtime/runtime-debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-02-19T22:18:01Z",
+      "side": 1,
+      "message": "Ended up splitting this into a different function",
+      "parentUuid": "f990c214_4505f423",
+      "revId": "6f6deaf2202274d75da4a33a761af964e11e1f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7544f83_6629d659",
         "filename": "src/runtime/runtime-debug.cc",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "6621d200_6f835d4f",
+        "filename": "src/runtime/runtime-debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-02-19T22:18:01Z",
+      "side": 1,
+      "message": "\u003e Interesting to expose the private symbols directly; I was picturing this exposing them converted to strings instead. This is interesting since it makes it easier to write to the private fields. It also opens the door to the private symbols directing you to which class defined them (if the private symbols get a little more debug information put in them). \n\nYeah, I think it\u0027s better to expose the symbol directly through the API and let the inspector do the post processing. In the future we can definitely add more metadata on the symbol for better devtools support. \n\n\u003e Will there need to be any DevTools changes to print these private symbols properly?\n\nI think they should just work out of the box, I\u0027ll double check with a patched content_shell.",
+      "parentUuid": "f7544f83_6629d659",
+      "revId": "6f6deaf2202274d75da4a33a761af964e11e1f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "850d1a64_1cf0a50e",
         "filename": "test/cctest/test-debug.cc",
         "patchSetId": 5
@@ -50,6 +86,24 @@
       "revId": "6f6deaf2202274d75da4a33a761af964e11e1f69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a067cf85_2836b268",
+        "filename": "test/cctest/test-debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4504,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-02-19T22:18:01Z",
+      "side": 1,
+      "message": "Added more tests. The ordering can be covered by the inspector tests.",
+      "parentUuid": "850d1a64_1cf0a50e",
+      "revId": "6f6deaf2202274d75da4a33a761af964e11e1f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
