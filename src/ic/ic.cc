@@ -1152,7 +1152,8 @@ Handle<Object> KeyedLoadIC::LoadElementHandler(Handle<Map> receiver_map,
                                     is_js_array, load_mode);
   }
   DCHECK(IsFastElementsKind(elements_kind) ||
-         IsFixedTypedArrayElementsKind(elements_kind));
+         IsFixedTypedArrayElementsKind(elements_kind) ||
+         IsFrozenOrSealedElementsKind(elements_kind));
   bool convert_hole_to_undefined =
       IsHoleyElementsKind(elements_kind) &&
       AllowConvertHoleElementToUndefined(isolate(), receiver_map);
