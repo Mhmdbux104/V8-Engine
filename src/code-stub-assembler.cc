@@ -5913,6 +5913,13 @@ TNode<BoolT> CodeStubAssembler::IsExtensibleMap(SloppyTNode<Map> map) {
   return IsSetWord32<Map::IsExtensibleBit>(LoadMapBitField2(map));
 }
 
+TNode<BoolT> CodeStubAssembler::IsFrozenOrSealedMap(SloppyTNode<Map> map) {
+  CSA_ASSERT(this, IsMap(map));
+  Node* elements_kind = LoadMapElementsKind(map);
+  return Word32Equal(IsFrozenOrSealedElementsKind(elements_kind),
+                     BoolConstant(true));
+}
+
 TNode<BoolT> CodeStubAssembler::IsExtensibleNonPrototypeMap(TNode<Map> map) {
   int kMask = Map::IsExtensibleBit::kMask | Map::IsPrototypeMapBit::kMask;
   int kExpected = Map::IsExtensibleBit::kMask;
@@ -13273,6 +13280,13 @@ Node* CodeStubAssembler::IsFastSmiOrTaggedElementsKind(Node* elements_kind) {
 Node* CodeStubAssembler::IsFastSmiElementsKind(Node* elements_kind) {
   return Uint32LessThanOrEqual(elements_kind,
                                Int32Constant(HOLEY_SMI_ELEMENTS));
+}
+
+Node* CodeStubAssembler::IsFrozenOrSealedElementsKind(Node* elements_kind) {
+  return Word32And(Int32LessThanOrEqual(elements_kind,
+                                        Int32Constant(PACKED_FROZEN_ELEMENTS)),
+                   Int32GreaterThanOrEqual(
+                       elements_kind, Int32Constant(PACKED_FROZEN_ELEMENTS)));
 }
 
 Node* CodeStubAssembler::IsHoleyFastElementsKind(Node* elements_kind) {

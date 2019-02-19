@@ -1796,6 +1796,7 @@ void AccessorAssembler::EmitElementLoad(
   BIND(&if_nonfast);
   {
     STATIC_ASSERT(LAST_ELEMENTS_KIND == LAST_FIXED_TYPED_ARRAY_ELEMENTS_KIND);
+    GotoIf(IsFrozenOrSealedElementsKind(elements_kind), miss);
     GotoIf(Int32GreaterThanOrEqual(
                elements_kind,
                Int32Constant(FIRST_FIXED_TYPED_ARRAY_ELEMENTS_KIND)),
@@ -2987,6 +2988,7 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
 
     Node* receiver_map = LoadReceiverMap(p->receiver);
     GotoIf(IsDeprecatedMap(receiver_map), &miss);
+    GotoIf(IsFrozenOrSealedMap(receiver_map), &miss);
 
     GotoIf(IsUndefined(p->vector), &no_feedback);
 

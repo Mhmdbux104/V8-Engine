@@ -41,6 +41,10 @@ enum ElementsKind : uint8_t {
   PACKED_DOUBLE_ELEMENTS,
   HOLEY_DOUBLE_ELEMENTS,
 
+  // The "fast" freezing kind for element
+  PACKED_SEALED_ELEMENTS,
+  PACKED_FROZEN_ELEMENTS,
+
   // The "slow" kind.
   DICTIONARY_ELEMENTS,
 
@@ -124,7 +128,7 @@ inline bool IsTerminalElementsKind(ElementsKind kind) {
 
 inline bool IsFastElementsKind(ElementsKind kind) {
   STATIC_ASSERT(FIRST_FAST_ELEMENTS_KIND == 0);
-  return kind <= HOLEY_DOUBLE_ELEMENTS;
+  return kind <= LAST_FAST_ELEMENTS_KIND;
 }
 
 inline bool IsTransitionElementsKind(ElementsKind kind) {
@@ -147,9 +151,14 @@ inline bool IsDoubleOrFloatElementsKind(ElementsKind kind) {
   return IsDoubleElementsKind(kind) || IsFixedFloatElementsKind(kind);
 }
 
+inline bool IsFrozenOrSealedElementsKind(ElementsKind kind) {
+  return kind == PACKED_FROZEN_ELEMENTS || kind == PACKED_SEALED_ELEMENTS;
+}
+
 inline bool IsSmiOrObjectElementsKind(ElementsKind kind) {
   return kind == PACKED_SMI_ELEMENTS || kind == HOLEY_SMI_ELEMENTS ||
-         kind == PACKED_ELEMENTS || kind == HOLEY_ELEMENTS;
+         kind == PACKED_ELEMENTS || kind == HOLEY_ELEMENTS ||
+         IsFrozenOrSealedElementsKind(kind);
 }
 
 inline bool IsSmiElementsKind(ElementsKind kind) {
@@ -274,7 +283,8 @@ inline ElementsKind GetMoreGeneralElementsKind(ElementsKind from_kind,
 
 
 inline bool IsTransitionableFastElementsKind(ElementsKind from_kind) {
-  return IsFastElementsKind(from_kind) &&
+  return (IsFastElementsKind(from_kind) &&
+          !IsFrozenOrSealedElementsKind(from_kind)) &&
          from_kind != TERMINAL_FAST_ELEMENTS_KIND;
 }
 

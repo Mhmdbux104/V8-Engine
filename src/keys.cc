@@ -414,7 +414,7 @@ MaybeHandle<FixedArray> FastKeyAccumulator::GetKeysFast(
   Handle<JSObject> object = Handle<JSObject>::cast(receiver_);
 
   // Do not try to use the enum-cache for dict-mode objects.
-  if (map->is_dictionary_map()) {
+  if (map->is_dictionary_map() || map->is_frozen_or_sealed_elements()) {
     return GetOwnKeysWithElements<false>(isolate_, object, keys_conversion,
                                          skip_indices_);
   }
