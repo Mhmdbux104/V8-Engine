@@ -809,6 +809,21 @@ void getInternalPropertiesForPreview(
   }
 }
 
+void getPrivateFieldsForPreview(v8::Local<v8::Context> context,
+                                v8::Local<v8::Object> object,
+                                protocol::Array<PropertyPreview>* properties) {
+  std::vector<PrivateFieldMirror> privateFields;
+  ValueMirror::getPrivateFields(context, object, &privateFields);
+  for (size_t i = 0; i < privateFields.size(); ++i) {
+    std::unique_ptr<PropertyPreview> propertyPreview;
+    privateFields[i].value->buildPropertyPreview(context, privateFields[i].name,
+                                                 &propertyPreview);
+    if (propertyPreview) {
+      properties->addItem(std::move(propertyPreview));
+    }
+  }
+}
+
 class ObjectMirror final : public ValueMirror {
  public:
   ObjectMirror(v8::Local<v8::Value> value, const String16& description)
@@ -898,7 +913,12 @@ class ObjectMirror final : public ValueMirror {
     bool overflow = false;
 
     v8::Local<v8::Value> value = m_value;
-    while (value->IsProxy()) value = value.As<v8::Proxy>()->GetTarget();
+    while (value->IsProxy()) {
+      getPrivateFieldsForPreview(context, value.As<v8::Proxy>(),
+                                 properties.get());
+      value = value.As<v8::Proxy>()->GetTarget();
+    }
+
     if (value->IsObject() && !value->IsProxy()) {
       v8::Local<v8::Object> objectForPreview = value.As<v8::Object>();
       std::vector<InternalPropertyMirror> internalProperties;
@@ -912,6 +932,8 @@ class ObjectMirror final : public ValueMirror {
           properties->addItem(std::move(propertyPreview));
         }
       }
+
+      getPrivateFieldsForPreview(context, objectForPreview, properties.get());
 
       std::vector<PropertyMirror> mirrors;
       if (getPropertiesForPreview(context, objectForPreview, nameLimit,
@@ -1344,6 +1366,53 @@ void ValueMirror::getInternalProperties(
       if (wrapper) {
         mirrors->emplace_back(InternalPropertyMirror{
             toProtocolStringWithTypeCheck(context->GetIsolate(), name),
+            std::move(wrapper)});
+      }
+    }
+  }
+}
+
+// static
+void ValueMirror::getPrivateFields(v8::Local<v8::Context> context,
+                                   v8::Local<v8::Object> object,
+                                   std::vector<PrivateFieldMirror>* mirrors) {
+  v8::Isolate* isolate = context->GetIsolate();
+  v8::MicrotasksScope microtasksScope(isolate,
+                                      v8::MicrotasksScope::kDoNotRunMicrotasks);
+  v8::TryCatch tryCatch(isolate);
+  V8Debugger* debugger =
+      static_cast<V8InspectorImpl*>(v8::debug::GetInspector(isolate))
+          ->debugger();
+  v8::Local<v8::Array> privateFields;
+  if (debugger->privateFields(context, object).ToLocal(&privateFields)) {
+    for (uint32_t i = 0; i < privateFields->Length(); i += 2) {
+      v8::Local<v8::Data> name;
+      if (!privateFields->Get(context, i).ToLocal(&name)) {
+        tryCatch.Reset();
+        continue;
+      }
+
+      // Weirdly, v8::Private is set to be a subclass of v8::Data and
+      // not v8::Value, meaning, we first need to upcast to v8::Data
+      // and then downcast to v8::Private. Changing the hierarchy is a
+      // breaking change now. Not sure if that's possible.
+      //
+      // TODO(gsathya): Add an IsPrivate method to the v8::Private and
+      // assert here.
+      v8::Local<v8::Private> private_field = v8::Local<v8::Private>::Cast(name);
+      v8::Local<v8::Value> private_name = private_field->Name();
+      CHECK(!private_name->IsUndefined());
+
+      v8::Local<v8::Value> value;
+      if (!privateFields->Get(context, i + 1).ToLocal(&value)) {
+        tryCatch.Reset();
+        continue;
+      }
+
+      auto wrapper = ValueMirror::create(context, value);
+      if (wrapper) {
+        mirrors->emplace_back(PrivateFieldMirror{
+            toProtocolStringWithTypeCheck(context->GetIsolate(), private_name),
             std::move(wrapper)});
       }
     }

@@ -730,6 +730,15 @@ v8::MaybeLocal<v8::Array> V8Debugger::internalProperties(
   return properties;
 }
 
+v8::MaybeLocal<v8::Array> V8Debugger::privateFields(
+    v8::Local<v8::Context> context, v8::Local<v8::Object> object) {
+  v8::Local<v8::Array> properties;
+  if (!v8::debug::GetPrivateFields(context, object).ToLocal(&properties)) {
+    return v8::MaybeLocal<v8::Array>();
+  }
+  return properties;
+}
+
 v8::Local<v8::Array> V8Debugger::queryObjects(v8::Local<v8::Context> context,
                                               v8::Local<v8::Object> prototype) {
   v8::Isolate* isolate = context->GetIsolate();
