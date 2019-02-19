@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ad9d0b4_5d78dc3d",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-19T14:35:33Z",
+      "side": 1,
+      "message": "We cannot directly use WasmExceptionPackage here because of the missing \"IsWasmExceptionPackage\" method, right?\nWhat about mentioning this here, and dropping a TODO?",
+      "revId": "3b3a0e89635fca0a92771923b7e9375c960d210e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "151d1f12_d0610552",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-19T14:35:33Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "3b3a0e89635fca0a92771923b7e9375c960d210e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f9f4099_21179695",
+        "filename": "src/wasm/wasm-objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-19T14:35:33Z",
+      "side": 1,
+      "message": "Maybe drop a TODO to use OBJECT_CONSTRUCTORS_IMPL once we have \"IsWasmExceptionPackage\"?",
+      "revId": "3b3a0e89635fca0a92771923b7e9375c960d210e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
