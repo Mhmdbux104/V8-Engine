@@ -94,6 +94,8 @@ class V8Debugger : public v8::debug::DebugDelegate,
 
   v8::MaybeLocal<v8::Array> internalProperties(v8::Local<v8::Context>,
                                                v8::Local<v8::Value>);
+  v8::MaybeLocal<v8::Array> privateFields(v8::Local<v8::Context>,
+                                          v8::Local<v8::Object>);
 
   v8::Local<v8::Array> queryObjects(v8::Local<v8::Context> context,
                                     v8::Local<v8::Object> prototype);
