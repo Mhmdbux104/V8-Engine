@@ -459,8 +459,6 @@ static void SortIndices(
   AtomicSlot start(indices->GetFirstElementAddress());
   std::sort(start, start + sort_size,
             [isolate](Tagged_t elementA, Tagged_t elementB) {
-              // TODO(ishell): revisit the code below
-              STATIC_ASSERT(kTaggedSize == kSystemPointerSize);
 #ifdef V8_COMPRESS_POINTERS
               Object a(DecompressTaggedAny(isolate->isolate_root(), elementA));
               Object b(DecompressTaggedAny(isolate->isolate_root(), elementB));

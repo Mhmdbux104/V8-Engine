@@ -199,13 +199,15 @@ void CheckEq(CType in_value, CType out_value) {
 // Specializations for checking the result of compressing store.
 template <>
 void CheckEq<Object>(Object in_value, Object out_value) {
-  Isolate* isolate = CcTest::InitIsolateOnce();
-  // |out_value| is compressed. Check that it's valid.
-  CHECK_EQ(CompressTagged(in_value->ptr()), out_value->ptr());
-  STATIC_ASSERT(kTaggedSize == kSystemPointerSize);
-  CHECK_EQ(in_value->ptr(),
-           DecompressTaggedAny(isolate->isolate_root(),
-                               static_cast<int32_t>(out_value->ptr())));
+  // Compare only lower 32-bits of the value.
+  CHECK_EQ(static_cast<Tagged_t>(in_value.ptr()),
+           static_cast<Tagged_t>(out_value.ptr()));
+  // Isolate* isolate = CcTest::InitIsolateOnce();
+  // // |out_value| is compressed. Check that it's valid.
+  // CHECK_EQ(CompressTagged(in_value->ptr()), out_value->ptr());
+  // CHECK_EQ(in_value->ptr(),
+  //          DecompressTaggedAny(isolate->isolate_root(),
+  //                              static_cast<int32_t>(out_value->ptr())));
 }
 
 template <>
@@ -269,7 +271,7 @@ void RunLoadImmIndex(MachineType rep, TestAlignment t) {
         // When pointer compression is enabled then we need to access only
         // the lower 32-bit of the tagged value while the buffer contains
         // full 64-bit values.
-        base_pointer = LSB(base_pointer, kSystemPointerSize / 2);
+        base_pointer = LSB(base_pointer, kTaggedSize);
       }
 #endif
       Node* base = m.PointerConstant(base_pointer);

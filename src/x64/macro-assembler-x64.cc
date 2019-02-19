@@ -269,7 +269,6 @@ void TurboAssembler::StoreTaggedField(Operand dst_field_operand,
 #ifdef V8_COMPRESS_POINTERS
   RecordComment("[ StoreTagged");
   movl(dst_field_operand, value);
-  movl(Operand(dst_field_operand, 4), Immediate(0));
   RecordComment("]");
 #else
   movq(dst_field_operand, value);
@@ -281,7 +280,6 @@ void TurboAssembler::StoreTaggedField(Operand dst_field_operand,
 #ifdef V8_COMPRESS_POINTERS
   RecordComment("[ StoreTagged");
   movl(dst_field_operand, value);
-  movl(Operand(dst_field_operand, 4), Immediate(0));
   RecordComment("]");
 #else
   movq(dst_field_operand, value);

@@ -34,6 +34,13 @@ void Foreign::set_foreign_address(Address value) {
   WRITE_UINTPTR_FIELD(*this, kForeignAddressOffset, value);
 }
 
+void Foreign::clear_padding() {
+  if (FIELD_SIZE(kOptionalPaddingOffset) == 0) return;
+  DCHECK_EQ(4, FIELD_SIZE(kOptionalPaddingOffset));
+  memset(reinterpret_cast<void*>(address() + kOptionalPaddingOffset), 0,
+         FIELD_SIZE(kOptionalPaddingOffset));
+}
+
 }  // namespace internal
 }  // namespace v8
 
