@@ -1482,6 +1482,7 @@ bool Debug::EnsureBreakInfo(Handle<SharedFunctionInfo> shared) {
                          &is_compiled_scope)) {
     return false;
   }
+  SharedFunctionInfo::EnsureSourcePositionsAvailable(isolate_, shared);
   CreateBreakInfo(shared);
   return true;
 }
