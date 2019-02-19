@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --expose-wasm
+// Flags: --expose-wasm --wasm-interpret-all --experimental-wasm-return-call
 
 load("test/mjsunit/wasm/wasm-module-builder.js");
 
@@ -102,6 +102,37 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
   assertTraps(kTrapFuncInvalid, () => module.exports.main(4, 12, 33));
 })();
 
+(function TestImportIndirectReturnCall() {
+  print("TestImportIndirectReturnCall...");
+  var module = (function () {
+    var builder = new WasmModuleBuilder();
+
+    var sig_i_iii = builder.addType(kSig_i_iii);
+
+    var pick = builder.addImport("q", "pick", sig_i_iii);
+    let g = builder.addImportedGlobal("q", "base", kWasmI32);
+
+    builder.addElementSegment(g,true,[pick]);
+
+    var main = builder.addFunction("main", kSig_i_iii)
+        .addBody([
+          kExprGetLocal, 1,
+          kExprGetLocal, 2,
+          kExprGetLocal, 0,
+          kExprI32Const, 0,
+          kExprReturnCallIndirect, sig_i_iii, kTableZero
+        ])
+        .exportFunc();
+    builder.appendToTable([pick, main.index]);
+
+    return builder.instantiate({q: {base: 0, pick: function(a, b, c) { if(c)return a; return b;}}});
+  })();
+
+  print(" --left--");
+  assertEquals(-2, module.exports.main(1, -2, 3));
+  print(" --right--");
+  assertEquals(3, module.exports.main(0, -2, 3));
+})();
 
 function AddFunctions(builder) {
   var mul = builder.addFunction("mul", kSig_i_ii)
