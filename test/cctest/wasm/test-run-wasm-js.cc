@@ -475,6 +475,74 @@ WASM_EXEC_TEST(Run_JSSelectAlign_10) {
   RunJSSelectAlignTest(execution_tier, 10, 10);
 }
 
+// Set up a test with an import, so we can return call it.
+// Create a javascript function that returns left or right arguments
+// depending on the value of the third argument
+// function (a,b,c){ if(c)return a; return b; }
+
+void RunPickerTest(ExecutionTier tier, int which, bool indirect) {
+  EXPERIMENTAL_FLAG_SCOPE(return_call);
+  Isolate* isolate = CcTest::InitIsolateOnce();
+  HandleScope scope(isolate);
+  TestSignatures sigs;
+
+  const char* source = "(function(a,b,c) { if(c)return a; return b; })";
+  Handle<JSFunction> js_function =
+      Handle<JSFunction>::cast(v8::Utils::OpenHandle(
+          *v8::Local<v8::Function>::Cast(CompileRun(source))));
+
+  ManuallyImportedJSFunction import = {sigs.i_iii(), js_function};
+
+  WasmRunner<int32_t, int32_t> r(tier, &import);
+
+  const uint32_t js_index = 0;
+  const int32_t left = -2;
+  const int32_t right = 3;
+
+  WasmFunctionCompiler& rc_fn = r.NewFunction(sigs.i_i(), "rc");
+
+  if (indirect) {
+    r.builder().AddSignature(sigs.i_iii());
+    uint16_t indirect_function_table[] = {static_cast<uint16_t>(js_index)};
+
+    r.builder().AddIndirectFunctionTable(indirect_function_table,
+                                         arraysize(indirect_function_table));
+    r.builder().PopulateIndirectFunctionTable();
+
+    BUILD(rc_fn,
+          WASM_RETURN_CALL_INDIRECT(0, WASM_I32V(js_index), WASM_I32V(left),
+                                    WASM_I32V(right), WASM_GET_LOCAL(0)));
+  } else {
+    BUILD(rc_fn,
+          WASM_RETURN_CALL_FUNCTION(js_index, WASM_I32V(left), WASM_I32V(right),
+                                    WASM_GET_LOCAL(0)));
+  }
+
+  BUILD(r, WASM_CALL_FUNCTION(rc_fn.function_index(), WASM_GET_LOCAL(0)));
+
+  int32_t expected = (which ? left : right);
+
+  Handle<Object> args[] = {isolate->factory()->NewNumber(which)};
+
+  r.CheckCallViaJS(expected, rc_fn.function_index(), args, 1);
+}
+
+WASM_EXEC_TEST(Run_ReturnCallImportedFunction_0) {
+  RunPickerTest(execution_tier, 0, false);
+}
+
+WASM_EXEC_TEST(Run_ReturnCallImportedFunction_1) {
+  RunPickerTest(execution_tier, 1, false);
+}
+
+WASM_EXEC_TEST(Run_ReturnCallIndirectImportedFunction_0) {
+  RunPickerTest(execution_tier, 0, true);
+}
+
+WASM_EXEC_TEST(Run_ReturnCallIndirectImportedFunction_1) {
+  RunPickerTest(execution_tier, 1, true);
+}
+
 #undef ADD_CODE
 
 }  // namespace wasm
