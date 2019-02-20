@@ -224,7 +224,7 @@ namespace array_map {
         vector = MapVisitAllElements<FixedArray>(
             fastO, len, callbackfn, thisArg, vector)
             otherwise InnerBailout;
-      } else if (IsElementsKindLessThanOrEqual(elementsKind, HOLEY_ELEMENTS)) {
+      } else if (IsElementsKindLessThanOrEqual(elementsKind, HOLEY_ELEMENTS) || IsFrozenOrSealedElementsKind(elementsKind)) {
         vector = MapVisitAllElements<FixedArray>(
             fastO, len, callbackfn, thisArg, vector)
             otherwise InnerBailout;

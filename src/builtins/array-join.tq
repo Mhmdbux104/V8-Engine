@@ -337,7 +337,7 @@ namespace array_join {
       if (!IsPrototypeInitialArrayPrototype(map)) goto IfSlowPath;
       if (IsNoElementsProtectorCellInvalid()) goto IfSlowPath;
 
-      if (IsElementsKindLessThanOrEqual(kind, HOLEY_ELEMENTS)) {
+      if (IsElementsKindLessThanOrEqual(kind, HOLEY_ELEMENTS) && IsFrozenOrSealedElementsKind(kind)) {
         loadFn = LoadJoinElement<array::FastSmiOrObjectElements>;
       } else if (IsElementsKindLessThanOrEqual(kind, HOLEY_DOUBLE_ELEMENTS)) {
         loadFn = LoadJoinElement<array::FastDoubleElements>;

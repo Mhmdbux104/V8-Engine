@@ -93,7 +93,7 @@ namespace array_foreach {
     const smiLen = Cast<Smi>(len) otherwise goto Bailout(k);
     let fastO = Cast<FastJSArray>(o) otherwise goto Bailout(k);
     const elementsKind: ElementsKind = fastO.map.elements_kind;
-    if (IsElementsKindGreaterThan(elementsKind, HOLEY_ELEMENTS)) {
+    if (IsElementsKindGreaterThan(elementsKind, HOLEY_ELEMENTS) && !IsFrozenOrSealedElementsKind(elementsKind)) {
       VisitAllElements<FixedDoubleArray>(fastO, smiLen, callbackfn, thisArg)
           otherwise Bailout;
     } else {
