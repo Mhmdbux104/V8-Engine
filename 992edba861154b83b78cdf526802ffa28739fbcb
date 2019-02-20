@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33f07f9c_a84237af",
+        "filename": "src/heap/gc-idle-time-handler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-02-20T12:21:33Z",
+      "side": 1,
+      "message": "nit: \"\u003d default\"",
+      "range": {
+        "startLine": 76,
+        "startChar": 19,
+        "endLine": 76,
+        "endChar": 20
+      },
+      "revId": "992edba861154b83b78cdf526802ffa28739fbcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8595825_56799f34",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-02-20T12:21:33Z",
+      "side": 1,
+      "message": "If you want to try, you could fwd declare using\n\n  enum class GCIdleTimeAction : unsigned short;",
+      "range": {
+        "startLine": 147,
+        "startChar": 11,
+        "endLine": 147,
+        "endChar": 27
+      },
+      "revId": "992edba861154b83b78cdf526802ffa28739fbcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
