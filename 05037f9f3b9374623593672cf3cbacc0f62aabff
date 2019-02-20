@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a6c76aa_d08ebf32",
+        "filename": "src/objects/template-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-02-20T14:35:41Z",
+      "side": 1,
+      "message": "Is there an upper bound on the number of slots? I wonder if for some cases it is faster to just allocate the template object instead of doing linear search.",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 3
+      },
+      "revId": "05037f9f3b9374623593672cf3cbacc0f62aabff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
