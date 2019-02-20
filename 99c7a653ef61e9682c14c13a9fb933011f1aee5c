@@ -172,6 +172,24 @@
     },
     {
       "key": {
+        "uuid": "30dfd0a2_29c0ad74",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2019-02-20T20:49:14Z",
+      "side": 1,
+      "message": "I think this place (which generates preview) should not take proxy\u0027s fields into account, and instead preview the target like it was before.\n\nWhen expanded, we\u0027ll show all the properties of the proxy itself, including private fields.",
+      "parentUuid": "46459085_40855e0d",
+      "revId": "99c7a653ef61e9682c14c13a9fb933011f1aee5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6a831dbc_dd2d6eae",
         "filename": "src/inspector/value-mirror.cc",
         "patchSetId": 11
