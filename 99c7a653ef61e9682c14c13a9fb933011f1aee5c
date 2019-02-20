@@ -190,6 +190,24 @@
     },
     {
       "key": {
+        "uuid": "8638ef88_de7fa849",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-02-20T22:53:14Z",
+      "side": 1,
+      "message": "Done. Just to confirm -- the normal preview of this will not show the private fields. I\u0027ve added a test for this, can you double check that the expected output is correct?",
+      "parentUuid": "30dfd0a2_29c0ad74",
+      "revId": "99c7a653ef61e9682c14c13a9fb933011f1aee5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a831dbc_dd2d6eae",
         "filename": "src/inspector/value-mirror.cc",
         "patchSetId": 11
