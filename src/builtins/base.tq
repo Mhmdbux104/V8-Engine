@@ -214,6 +214,7 @@ extern operator '[]' macro LoadContextElement(Context, intptr): Object;
 extern operator '[]' macro LoadContextElement(Context, Smi): Object;
 
 extern class JSArrayBuffer extends JSObject {
+  bit_field: uint32;
   byte_length: uintptr;
   backing_store: RawPtr;
 }
