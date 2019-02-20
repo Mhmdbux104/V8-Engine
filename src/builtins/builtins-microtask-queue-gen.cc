@@ -24,16 +24,16 @@ class MicrotaskQueueBuiltinsAssembler : public CodeStubAssembler {
 
   TNode<RawPtrT> GetMicrotaskQueue(TNode<Context> context);
   TNode<RawPtrT> GetMicrotaskRingBuffer(TNode<RawPtrT> microtask_queue);
-  TNode<IntPtrT> GetMicrotaskQueueCapacity(TNode<RawPtrT> microtask_queue);
-  TNode<IntPtrT> GetMicrotaskQueueSize(TNode<RawPtrT> microtask_queue);
+  TNode<Int32T> GetMicrotaskQueueCapacity(TNode<RawPtrT> microtask_queue);
+  TNode<Int32T> GetMicrotaskQueueSize(TNode<RawPtrT> microtask_queue);
   void SetMicrotaskQueueSize(TNode<RawPtrT> microtask_queue,
-                             TNode<IntPtrT> new_size);
-  TNode<IntPtrT> GetMicrotaskQueueStart(TNode<RawPtrT> microtask_queue);
+                             TNode<Int32T> new_size);
+  TNode<Int32T> GetMicrotaskQueueStart(TNode<RawPtrT> microtask_queue);
   void SetMicrotaskQueueStart(TNode<RawPtrT> microtask_queue,
-                              TNode<IntPtrT> new_start);
-  TNode<IntPtrT> CalculateRingBufferOffset(TNode<IntPtrT> capacity,
-                                           TNode<IntPtrT> start,
-                                           TNode<IntPtrT> index);
+                              TNode<Int32T> new_start);
+  TNode<Int32T> CalculateRingBufferOffset(TNode<Int32T> capacity,
+                                          TNode<Int32T> start,
+                                          TNode<Int32T> index);
 
   void PrepareForContext(TNode<Context> microtask_context);
   void RunSingleMicrotask(TNode<Context> current_context,
@@ -65,43 +65,44 @@ TNode<RawPtrT> MicrotaskQueueBuiltinsAssembler::GetMicrotaskRingBuffer(
            IntPtrConstant(MicrotaskQueue::kRingBufferOffset)));
 }
 
-TNode<IntPtrT> MicrotaskQueueBuiltinsAssembler::GetMicrotaskQueueCapacity(
+TNode<Int32T> MicrotaskQueueBuiltinsAssembler::GetMicrotaskQueueCapacity(
     TNode<RawPtrT> microtask_queue) {
-  return UncheckedCast<IntPtrT>(
-      Load(MachineType::IntPtr(), microtask_queue,
+  return UncheckedCast<Int32T>(
+      Load(MachineType::Int32(), microtask_queue,
            IntPtrConstant(MicrotaskQueue::kCapacityOffset)));
 }
 
-TNode<IntPtrT> MicrotaskQueueBuiltinsAssembler::GetMicrotaskQueueSize(
+TNode<Int32T> MicrotaskQueueBuiltinsAssembler::GetMicrotaskQueueSize(
     TNode<RawPtrT> microtask_queue) {
-  return UncheckedCast<IntPtrT>(
-      Load(MachineType::IntPtr(), microtask_queue,
+  return UncheckedCast<Int32T>(
+      Load(MachineType::Int32(), microtask_queue,
            IntPtrConstant(MicrotaskQueue::kSizeOffset)));
 }
 
 void MicrotaskQueueBuiltinsAssembler::SetMicrotaskQueueSize(
-    TNode<RawPtrT> microtask_queue, TNode<IntPtrT> new_size) {
-  StoreNoWriteBarrier(MachineType::PointerRepresentation(), microtask_queue,
+    TNode<RawPtrT> microtask_queue, TNode<Int32T> new_size) {
+  StoreNoWriteBarrier(MachineType::Int32().representation(), microtask_queue,
                       IntPtrConstant(MicrotaskQueue::kSizeOffset), new_size);
 }
 
-TNode<IntPtrT> MicrotaskQueueBuiltinsAssembler::GetMicrotaskQueueStart(
+TNode<Int32T> MicrotaskQueueBuiltinsAssembler::GetMicrotaskQueueStart(
     TNode<RawPtrT> microtask_queue) {
-  return UncheckedCast<IntPtrT>(
-      Load(MachineType::IntPtr(), microtask_queue,
+  return UncheckedCast<Int32T>(
+      Load(MachineType::Int32(), microtask_queue,
            IntPtrConstant(MicrotaskQueue::kStartOffset)));
 }
 
 void MicrotaskQueueBuiltinsAssembler::SetMicrotaskQueueStart(
-    TNode<RawPtrT> microtask_queue, TNode<IntPtrT> new_start) {
-  StoreNoWriteBarrier(MachineType::PointerRepresentation(), microtask_queue,
+    TNode<RawPtrT> microtask_queue, TNode<Int32T> new_start) {
+  StoreNoWriteBarrier(MachineType::Int32().representation(), microtask_queue,
                       IntPtrConstant(MicrotaskQueue::kStartOffset), new_start);
 }
 
-TNode<IntPtrT> MicrotaskQueueBuiltinsAssembler::CalculateRingBufferOffset(
-    TNode<IntPtrT> capacity, TNode<IntPtrT> start, TNode<IntPtrT> index) {
-  return TimesTaggedSize(
-      WordAnd(IntPtrAdd(start, index), IntPtrSub(capacity, IntPtrConstant(1))));
+TNode<Int32T> MicrotaskQueueBuiltinsAssembler::CalculateRingBufferOffset(
+    TNode<Int32T> capacity, TNode<Int32T> start, TNode<Int32T> index) {
+  return UncheckedCast<Int32T>(Word32Shl(
+      Word32And(Int32Add(start, index), Int32Sub(capacity, Int32Constant(1))),
+      UncheckedCast<Word32T>(Int32Constant(kTaggedSizeLog2))));
 }
 
 void MicrotaskQueueBuiltinsAssembler::PrepareForContext(
@@ -316,12 +317,12 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
 
 void MicrotaskQueueBuiltinsAssembler::IncrementFinishedMicrotaskCount(
     TNode<RawPtrT> microtask_queue) {
-  TNode<IntPtrT> count = UncheckedCast<IntPtrT>(
+  TNode<Int32T> count = UncheckedCast<Int32T>(
       Load(MachineType::IntPtr(), microtask_queue,
            IntPtrConstant(MicrotaskQueue::kFinishedMicrotaskCountOffset)));
-  TNode<IntPtrT> new_count = IntPtrAdd(count, IntPtrConstant(1));
+  TNode<Int32T> new_count = Int32Add(count, Int32Constant(1));
   StoreNoWriteBarrier(
-      MachineType::PointerRepresentation(), microtask_queue,
+      MachineType::Int32().representation(), microtask_queue,
       IntPtrConstant(MicrotaskQueue::kFinishedMicrotaskCountOffset), new_count);
 }
 
@@ -473,21 +474,21 @@ TF_BUILTIN(EnqueueMicrotask, MicrotaskQueueBuiltinsAssembler) {
   TNode<RawPtrT> microtask_queue = GetMicrotaskQueue(native_context);
 
   TNode<RawPtrT> ring_buffer = GetMicrotaskRingBuffer(microtask_queue);
-  TNode<IntPtrT> capacity = GetMicrotaskQueueCapacity(microtask_queue);
-  TNode<IntPtrT> size = GetMicrotaskQueueSize(microtask_queue);
-  TNode<IntPtrT> start = GetMicrotaskQueueStart(microtask_queue);
+  TNode<Int32T> capacity = GetMicrotaskQueueCapacity(microtask_queue);
+  TNode<Int32T> size = GetMicrotaskQueueSize(microtask_queue);
+  TNode<Int32T> start = GetMicrotaskQueueStart(microtask_queue);
 
   Label if_grow(this, Label::kDeferred);
-  GotoIf(IntPtrEqual(size, capacity), &if_grow);
+  GotoIf(Word32Equal(size, capacity), &if_grow);
 
   // |microtask_queue| has an unused slot to store |microtask|.
   {
     StoreNoWriteBarrier(
         MachineType::TaggedPointer().representation(), ring_buffer,
         CalculateRingBufferOffset(capacity, start, size), microtask);
-    StoreNoWriteBarrier(MachineType::PointerRepresentation(), microtask_queue,
+    StoreNoWriteBarrier(MachineType::Int32().representation(), microtask_queue,
                         IntPtrConstant(MicrotaskQueue::kSizeOffset),
-                        IntPtrAdd(size, IntPtrConstant(1)));
+                        Int32Add(size, Int32Constant(1)));
     Return(UndefinedConstant());
   }
 
@@ -517,23 +518,24 @@ TF_BUILTIN(RunMicrotasks, MicrotaskQueueBuiltinsAssembler) {
   Goto(&loop);
   BIND(&loop);
 
-  TNode<IntPtrT> size = GetMicrotaskQueueSize(microtask_queue);
+  TNode<Int32T> size = GetMicrotaskQueueSize(microtask_queue);
 
   // Exit if the queue is empty.
-  GotoIf(WordEqual(size, IntPtrConstant(0)), &done);
+  GotoIf(Word32Equal(size, Int32Constant(0)), &done);
 
   TNode<RawPtrT> ring_buffer = GetMicrotaskRingBuffer(microtask_queue);
-  TNode<IntPtrT> capacity = GetMicrotaskQueueCapacity(microtask_queue);
-  TNode<IntPtrT> start = GetMicrotaskQueueStart(microtask_queue);
+  TNode<Int32T> capacity = GetMicrotaskQueueCapacity(microtask_queue);
+  TNode<Int32T> start = GetMicrotaskQueueStart(microtask_queue);
 
-  TNode<IntPtrT> offset =
-      CalculateRingBufferOffset(capacity, start, IntPtrConstant(0));
+  TNode<Int32T> offset =
+      CalculateRingBufferOffset(capacity, start, Int32Constant(0));
   TNode<Microtask> microtask =
       CAST(Load(MachineType::TaggedPointer(), ring_buffer, offset));
 
-  TNode<IntPtrT> new_size = IntPtrSub(size, IntPtrConstant(1));
-  TNode<IntPtrT> new_start = WordAnd(IntPtrAdd(start, IntPtrConstant(1)),
-                                     IntPtrSub(capacity, IntPtrConstant(1)));
+  TNode<Int32T> new_size =
+      UncheckedCast<Int32T>(Int32Sub(size, Int32Constant(1)));
+  TNode<Int32T> new_start = UncheckedCast<Int32T>(Word32And(
+      Int32Add(start, Int32Constant(1)), Int32Sub(capacity, Int32Constant(1))));
 
   // Remove |microtask| from |ring_buffer| before running it, since its
   // invocation may add another microtask into |ring_buffer|.
