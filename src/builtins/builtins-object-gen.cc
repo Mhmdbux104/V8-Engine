@@ -574,8 +574,7 @@ TF_BUILTIN(ObjectKeys, ObjectBuiltinsAssembler) {
 
   VARIABLE(var_length, MachineRepresentation::kTagged);
   VARIABLE(var_elements, MachineRepresentation::kTagged);
-  Label if_empty(this, Label::kDeferred), if_empty_elements(this),
-      if_fast(this), if_slow(this, Label::kDeferred), if_join(this);
+  Label if_fast(this), if_slow(this, Label::kDeferred), if_join(this);
 
   // Check if the {object} has a usable enum cache.
   GotoIf(TaggedIsSmi(object), &if_slow);
@@ -590,13 +589,8 @@ TF_BUILTIN(ObjectKeys, ObjectBuiltinsAssembler) {
   // Ensure that the {object} doesn't have any elements.
   CSA_ASSERT(this, IsJSObjectMap(object_map));
   Node* object_elements = LoadElements(object);
-  GotoIf(IsEmptyFixedArray(object_elements), &if_empty_elements);
-  Branch(IsEmptySlowElementDictionary(object_elements), &if_empty_elements,
-         &if_slow);
-
-  // Check whether there are enumerable properties.
-  BIND(&if_empty_elements);
-  Branch(WordEqual(object_enum_length, IntPtrConstant(0)), &if_empty, &if_fast);
+  GotoIf(IsEmptyFixedArray(object_elements), &if_fast);
+  Branch(IsEmptySlowElementDictionary(object_elements), &if_fast, &if_slow);
 
   BIND(&if_fast);
   {
@@ -620,14 +614,6 @@ TF_BUILTIN(ObjectKeys, ObjectBuiltinsAssembler) {
     CopyFixedArrayElements(PACKED_ELEMENTS, object_enum_keys, elements,
                            object_enum_length, SKIP_WRITE_BARRIER);
     Return(array);
-  }
-
-  BIND(&if_empty);
-  {
-    // The {object} doesn't have any enumerable keys.
-    var_length.Bind(SmiConstant(0));
-    var_elements.Bind(EmptyFixedArrayConstant());
-    Goto(&if_join);
   }
 
   BIND(&if_slow);
@@ -658,9 +644,9 @@ TF_BUILTIN(ObjectGetOwnPropertyNames, ObjectBuiltinsAssembler) {
 
   VARIABLE(var_length, MachineRepresentation::kTagged);
   VARIABLE(var_elements, MachineRepresentation::kTagged);
-  Label if_empty(this, Label::kDeferred), if_empty_elements(this),
-      if_fast(this), try_fast(this, Label::kDeferred),
-      if_slow(this, Label::kDeferred), if_join(this);
+  Label if_empty_elements(this), if_fast(this),
+      try_fast(this, Label::kDeferred), if_slow(this, Label::kDeferred),
+      if_join(this);
 
   // Check if the {object} has a usable enum cache.
   GotoIf(TaggedIsSmi(object), &if_slow);
@@ -681,12 +667,12 @@ TF_BUILTIN(ObjectGetOwnPropertyNames, ObjectBuiltinsAssembler) {
 
   // Check whether all own properties are enumerable.
   BIND(&if_empty_elements);
-  Node* number_descriptors =
+  {
+    Node* number_descriptors =
       DecodeWordFromWord32<Map::NumberOfOwnDescriptorsBits>(object_bit_field3);
-  GotoIfNot(WordEqual(object_enum_length, number_descriptors), &if_slow);
-
-  // Check whether there are enumerable properties.
-  Branch(WordEqual(object_enum_length, IntPtrConstant(0)), &if_empty, &if_fast);
+    Branch(WordEqual(object_enum_length, number_descriptors),
+           &if_fast, &if_slow);
+  }
 
   BIND(&if_fast);
   {
@@ -720,14 +706,6 @@ TF_BUILTIN(ObjectGetOwnPropertyNames, ObjectBuiltinsAssembler) {
                                  context, object);
     var_length.Bind(LoadObjectField(elements, FixedArray::kLengthOffset));
     var_elements.Bind(elements);
-    Goto(&if_join);
-  }
-
-  BIND(&if_empty);
-  {
-    // The {object} doesn't have any enumerable keys.
-    var_length.Bind(SmiConstant(0));
-    var_elements.Bind(EmptyFixedArrayConstant());
     Goto(&if_join);
   }
 
