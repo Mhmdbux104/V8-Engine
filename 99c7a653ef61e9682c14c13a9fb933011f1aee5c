@@ -154,6 +154,24 @@
     },
     {
       "key": {
+        "uuid": "46459085_40855e0d",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2019-02-20T11:30:42Z",
+      "side": 1,
+      "message": "Proxy can have private fields, via the super override trick.",
+      "parentUuid": "32bfd5d1_a6f96a3f",
+      "revId": "99c7a653ef61e9682c14c13a9fb933011f1aee5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6a831dbc_dd2d6eae",
         "filename": "src/inspector/value-mirror.cc",
         "patchSetId": 11
