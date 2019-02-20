@@ -967,6 +967,8 @@ bool JSGlobalProxy::IsDetachedFrom(JSGlobalObject global) const {
 
 inline int JSGlobalProxy::SizeWithEmbedderFields(int embedder_field_count) {
   DCHECK_GE(embedder_field_count, 0);
+  // Ensure no alignment padding before embedder fields is required here.
+  STATIC_ASSERT(IsAligned(kSize, kSystemPointerSize));
   return kSize + embedder_field_count * kEmbedderDataSlotSize;
 }
 
