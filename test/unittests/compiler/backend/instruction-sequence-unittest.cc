@@ -478,6 +478,10 @@ void InstructionSequenceTest::WireBlocks() {
     }
     ++offset;
   }
+  // Avoid unconnected end block.
+  if (end_block->predecessors().size() == 0) {
+    instruction_blocks_.pop_back();
+  }
 }
 
 void InstructionSequenceTest::WireBlock(size_t block_offset, int jump_offset) {
