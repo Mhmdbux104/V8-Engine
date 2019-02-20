@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "246e29f5_f4060bfe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1312654
+      },
+      "writtenOn": "2019-02-20T00:12:52Z",
+      "side": 1,
+      "message": "Yes indeed. This is a result of some confusion on my part of what the tooling was doing.",
+      "parentUuid": "53869d11_2cca5877",
+      "revId": "7e7d7f56d45cedbd17f755915e83c8758c56d9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a14d3c1d_f4425ab0",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2019-02-18T10:37:01Z",
       "side": 1,
       "message": "Which part do you mean? The example\n\n tools/release/merge_to_branch.py --branch 2.4 af3cf11\n\nlooks like it passes a (local) commit hash to me. Did that not work?\n\nFor trivial merges you can also use the gerrit \u0027Cherry pick\u0027 button; the process still requires some manual intervention (enter the target branch as \u0027refs/branch-heads/6.2\u0027, add No-Try,No-Presubmit,No-Treechecks\u0027 and a \"Merged: \" subject prefix).\n\nPlease also add the Merge-Request-7.3 label to an associated v8 bug and wait until you get approval there.",
+      "revId": "7e7d7f56d45cedbd17f755915e83c8758c56d9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5df72c5b_bc7090c1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1312654
+      },
+      "writtenOn": "2019-02-20T00:12:52Z",
+      "side": 1,
+      "message": "Rather than walk you through my blunders when reading that doc and trying the tool on Windows, I\u0027ll just say that I\u0027ll create an issue requesting this backport, add the label, and wait for triage just like you (and the doc) say.",
+      "parentUuid": "a14d3c1d_f4425ab0",
       "revId": "7e7d7f56d45cedbd17f755915e83c8758c56d9da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
