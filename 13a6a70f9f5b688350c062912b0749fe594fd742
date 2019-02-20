@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f8df5917_89857e63",
+        "filename": "codereview.settings",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-02-20T09:47:14Z",
+      "side": 1,
+      "message": "not sure, remove it and try to upload a new change :)",
+      "parentUuid": "7950dbf3_a11c43f5",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "13a6a70f9f5b688350c062912b0749fe594fd742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "05ae51c8_06cf4e08",
         "filename": "codereview.settings",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-02-20T09:36:54Z",
       "side": 1,
       "message": "I think this is also deprecated.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 7
+      },
+      "revId": "13a6a70f9f5b688350c062912b0749fe594fd742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0b406f3_94562403",
+        "filename": "codereview.settings",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-02-20T09:47:14Z",
+      "side": 1,
+      "message": "yes, definitely can be removed.",
+      "parentUuid": "05ae51c8_06cf4e08",
       "range": {
         "startLine": 2,
         "startChar": 0,
