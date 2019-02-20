@@ -39,6 +39,30 @@
       "revId": "7d284731876baf137ee86f35a116e47e1fa82836",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8ec00b9_a2acb961",
+        "filename": "test/mjsunit/wasm/indirect-calls.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-02-20T00:11:39Z",
+      "side": 1,
+      "message": "I will take out the flag and move the test to a later CL - the turbofan CL.",
+      "parentUuid": "1ecde3cc_6982e125",
+      "range": {
+        "startLine": 5,
+        "startChar": 24,
+        "endLine": 5,
+        "endChar": 44
+      },
+      "revId": "7d284731876baf137ee86f35a116e47e1fa82836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
