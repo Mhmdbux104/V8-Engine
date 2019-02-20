@@ -120,16 +120,32 @@ class JSArrayBuffer : public JSObject {
   DECL_PRINTER(JSArrayBuffer)
   DECL_VERIFIER(JSArrayBuffer)
 
+// // Layout description.
+// #define JS_ARRAY_BUFFER_FIELDS(V)                                           \
+//   V(kEndOfTaggedFieldsOffset, 0)                                            \
+//   /* Raw data fields. */                                                    \
+//   V(kByteLengthOffset, kUIntptrSize)                                        \
+//   V(kBackingStoreOffset, kSystemPointerSize)                                \
+//   V(kBitFieldOffset, kInt32Size)                                            \
+//   /* Pads header size to be a multiple of kTaggedSize. */                   \
+//   V(kOptionalPaddingOffset, OBJECT_POINTER_PADDING(kOptionalPaddingOffset)) \
+//   /* Header size. */                                                        \
+//   V(kHeaderSize, 0)
+
+//   DEFINE_FIELD_OFFSET_CONSTANTS(JSObject::kHeaderSize,
+//   JS_ARRAY_BUFFER_FIELDS)
+// #undef JS_ARRAY_BUFFER_FIELDS
+
 // Layout description.
-#define JS_ARRAY_BUFFER_FIELDS(V)                                           \
-  V(kEndOfTaggedFieldsOffset, 0)                                            \
-  /* Raw data fields. */                                                    \
-  V(kByteLengthOffset, kUIntptrSize)                                        \
-  V(kBackingStoreOffset, kSystemPointerSize)                                \
-  V(kBitFieldOffset, kInt32Size)                                            \
-  /* Pads header size to be a multiple of kTaggedSize. */                   \
-  V(kOptionalPaddingOffset, OBJECT_POINTER_PADDING(kOptionalPaddingOffset)) \
-  /* Header size. */                                                        \
+#define JS_ARRAY_BUFFER_FIELDS(V)                                          \
+  V(kEndOfTaggedFieldsOffset, 0)                                           \
+  /* Raw data fields. */                                                   \
+  V(kBitFieldOffset, kInt32Size)                                           \
+  /* Adds padding to make kByteLengthOffset kSystemPointerSize-aligned. */ \
+  V(kOptionalPaddingOffset, POINTER_SIZE_PADDING(kOptionalPaddingOffset))  \
+  V(kByteLengthOffset, kUIntptrSize)                                       \
+  V(kBackingStoreOffset, kSystemPointerSize)                               \
+  /* Header size. */                                                       \
   V(kHeaderSize, 0)
 
   DEFINE_FIELD_OFFSET_CONSTANTS(JSObject::kHeaderSize, JS_ARRAY_BUFFER_FIELDS)
