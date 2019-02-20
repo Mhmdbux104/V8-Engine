@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed9bfc9b_9712fd86",
+        "filename": "test/preparser/testcfg.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-02-20T09:49:38Z",
+      "side": 0,
+      "message": "This is the culprit. The error message was: unqualified exec is not allowed in function \u0027_ParsePythonTestTemplates\u0027 it contains a nested function with free variables (testcfg.py, line 69)",
+      "revId": "f8962ae1a22dea09db8a6ef94a4358f63edfe3bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
