@@ -373,7 +373,7 @@ void PlatformDependentEmbeddedFileWriter::DeclareLabel(const char* name) {
 
 void PlatformDependentEmbeddedFileWriter::SourceInfo(int fileid, int line) {
   // TODO(mvstanton): output source information for MSVC.
-  // It's syntax is #line <line> "<filename>"
+  fprintf(fp_, "; Line %d\n", line);
 }
 
 void PlatformDependentEmbeddedFileWriter::DeclareFunctionBegin(
@@ -396,7 +396,10 @@ void PlatformDependentEmbeddedFileWriter::FilePrologue() {
 }
 
 void PlatformDependentEmbeddedFileWriter::DeclareExternalFilename(
-    int fileid, const char* filename) {}
+    int fileid, const char* filename) {
+  // TODO(mvstanton): output source information for MSVC.
+  fprintf(fp_, "; File %d \"%s\"\n", fileid, filename);
+}
 
 void PlatformDependentEmbeddedFileWriter::FileEpilogue() {
   fprintf(fp_, "END\n");
@@ -477,6 +480,11 @@ void PlatformDependentEmbeddedFileWriter::DeclareLabel(const char* name) {
   fprintf(fp_, "%s%s\n", SYMBOL_PREFIX, name);
 }
 
+void PlatformDependentEmbeddedFileWriter::SourceInfo(int fileid, int line) {
+  // TODO(mvstanton): output source information for MSVC.
+  fprintf(fp_, "; Line %d\n", line);
+}
+
 void PlatformDependentEmbeddedFileWriter::DeclareFunctionBegin(
     const char* name) {
   fprintf(fp_, "%s%s FUNCTION\n", SYMBOL_PREFIX, name);
@@ -491,6 +499,12 @@ int PlatformDependentEmbeddedFileWriter::HexLiteral(uint64_t value) {
 }
 
 void PlatformDependentEmbeddedFileWriter::FilePrologue() {}
+
+void PlatformDependentEmbeddedFileWriter::DeclareExternalFilename(
+    int fileid, const char* filename) {
+  // TODO(mvstanton): output source information for MSVC.
+  fprintf(fp_, "; File %d \"%s\"\n", fileid, filename);
+}
 
 void PlatformDependentEmbeddedFileWriter::FileEpilogue() {
   fprintf(fp_, "  END\n");
