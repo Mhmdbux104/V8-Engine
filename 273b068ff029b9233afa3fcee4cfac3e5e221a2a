@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "55d90b56_7cbcb6d4",
+        "filename": "src/libplatform/tracing/tracing-controller.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-02-20T09:02:33Z",
+      "side": 1,
+      "message": "Added + added a test",
+      "parentUuid": "149479e1_22ce4396",
+      "revId": "273b068ff029b9233afa3fcee4cfac3e5e221a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a941856_8205f551",
         "filename": "test/cctest/libplatform/test-tracing.cc",
         "patchSetId": 5
@@ -39,6 +57,30 @@
       "revId": "273b068ff029b9233afa3fcee4cfac3e5e221a2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "362d8ce0_cb9a3597",
+        "filename": "test/cctest/libplatform/test-tracing.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-02-20T09:02:33Z",
+      "side": 1,
+      "message": "Forgot to clean this up, thanks",
+      "parentUuid": "0a941856_8205f551",
+      "range": {
+        "startLine": 453,
+        "startChar": 6,
+        "endLine": 453,
+        "endChar": 31
+      },
+      "revId": "273b068ff029b9233afa3fcee4cfac3e5e221a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
