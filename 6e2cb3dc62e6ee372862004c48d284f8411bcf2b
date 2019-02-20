@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8d13539_15b6d56c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-20T14:39:37Z",
+      "side": 1,
+      "message": "You can add notry, since this adds configs for a not-yet-existing builder.",
+      "revId": "6e2cb3dc62e6ee372862004c48d284f8411bcf2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf1cdc17_2381de03",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-20T14:39:37Z",
+      "side": 1,
+      "message": "You\u0027d need a debug_x64_custom_trybot similar to debug_x64_custom with trybot, since the feature is a build-time feature.",
+      "range": {
+        "startLine": 211,
+        "startChar": 54,
+        "endLine": 211,
+        "endChar": 70
+      },
+      "revId": "6e2cb3dc62e6ee372862004c48d284f8411bcf2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
