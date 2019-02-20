@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "8a5534bf_baeaada4",
+        "filename": "codereview.settings",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-02-20T09:55:02Z",
+      "side": 1,
+      "message": "It worked: https://crrev.com/i/872320.",
+      "parentUuid": "f8df5917_89857e63",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "13a6a70f9f5b688350c062912b0749fe594fd742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05ae51c8_06cf4e08",
         "filename": "codereview.settings",
         "patchSetId": 1
@@ -93,6 +117,30 @@
       "revId": "13a6a70f9f5b688350c062912b0749fe594fd742",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "813c47c5_d3a2afd0",
+        "filename": "codereview.settings",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-02-20T09:55:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0b406f3_94562403",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 7
+      },
+      "revId": "13a6a70f9f5b688350c062912b0749fe594fd742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
