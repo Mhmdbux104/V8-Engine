@@ -74,15 +74,15 @@ class ReplacementStringBuilder {
         StringBuilderSubstringPosition::is_valid(from)) {
       int encoded_slice = StringBuilderSubstringLength::encode(length) |
                           StringBuilderSubstringPosition::encode(from);
+      EnsureCapacity(1);
       builder->Add(Smi::FromInt(encoded_slice));
     } else {
       // Otherwise encode as two smis.
+      EnsureCapacity(2);
       builder->Add(Smi::FromInt(-length));
       builder->Add(Smi::FromInt(from));
     }
   }
-
-  void EnsureCapacity(int elements);
 
   void AddSubjectSlice(int from, int to) {
     AddSubjectSlice(&array_builder_, from, to);
@@ -104,6 +104,7 @@ class ReplacementStringBuilder {
 
  private:
   void AddElement(Object element);
+  void EnsureCapacity(int elements);
 
   Heap* heap_;
   FixedArrayBuilder array_builder_;
