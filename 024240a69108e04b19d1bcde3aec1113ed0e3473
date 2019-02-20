@@ -22,6 +22,30 @@
       "revId": "024240a69108e04b19d1bcde3aec1113ed0e3473",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "43ddbbdc_3c167a49",
+        "filename": "src/arm64/simulator-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2281,
+      "author": {
+        "id": 1119620
+      },
+      "writtenOn": "2019-02-20T10:05:50Z",
+      "side": 1,
+      "message": "Both approaches work fine, and I have no objection to either, but why not use \"INT64_C(0xFFFF)\"? We already use similar macros for constants elsewhere in the Arm64 backend.",
+      "parentUuid": "8fa94e24_c5273b59",
+      "range": {
+        "startLine": 2281,
+        "startChar": 38,
+        "endLine": 2281,
+        "endChar": 46
+      },
+      "revId": "024240a69108e04b19d1bcde3aec1113ed0e3473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
