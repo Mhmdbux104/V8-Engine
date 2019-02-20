@@ -22,6 +22,30 @@
       "revId": "b8429bef7c1cff9215e3ebefdadeebcef5cdeecb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3788119a_42c2aa18",
+        "filename": "commit-queue.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-02-20T12:50:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4210e3aa_1755433b",
+      "range": {
+        "startLine": 30,
+        "startChar": 15,
+        "endLine": 30,
+        "endChar": 46
+      },
+      "revId": "b8429bef7c1cff9215e3ebefdadeebcef5cdeecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
