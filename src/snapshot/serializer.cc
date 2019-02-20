@@ -710,6 +710,12 @@ void Serializer::ObjectSerializer::VisitEmbeddedPointer(Code host,
 
 void Serializer::ObjectSerializer::VisitExternalReference(Foreign host,
                                                           Address* p) {
+  // Write padding if it exsts.
+  // TODO(ishell): find a better way of handling padding in Foregin.
+  if (FIELD_SIZE(Foreign::kOptionalPaddingOffset) != (0)) {
+    OutputRawData(reinterpret_cast<Address>(p));
+  }
+
   Address target = *p;
   auto encoded_reference = serializer_->EncodeExternalReference(target);
   if (encoded_reference.is_from_api()) {

@@ -84,6 +84,11 @@ DEFINE_CONTEXTUAL_VARIABLE(LintErrorStatus)
   v8::base::OS::Abort();
 }
 
+void ReportWarningString(const std::string& error) {
+  std::cerr << CurrentPositionAsString() << ": Torque warning: " << error
+            << "\n";
+}
+
 void LintError(const std::string& error) {
   LintErrorStatus::SetLintError();
   std::cerr << CurrentPositionAsString() << ": Lint error: " << error << "\n";
