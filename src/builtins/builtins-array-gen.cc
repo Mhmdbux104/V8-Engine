@@ -2156,6 +2156,7 @@ void ArrayIncludesIndexofAssembler::Generate(SearchVariant variant,
          &if_packed_doubles);
   GotoIf(Word32Equal(elements_kind, Int32Constant(HOLEY_DOUBLE_ELEMENTS)),
          &if_holey_doubles);
+  GotoIf(IsFrozenOrSealedElementsKind(elements_kind), &if_smiorobjects);
   Goto(&return_not_found);
 
   BIND(&if_smiorobjects);

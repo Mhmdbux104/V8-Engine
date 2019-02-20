@@ -2517,6 +2517,8 @@ Callable GetCallableForArrayIndexOf(ElementsKind elements_kind,
     case PACKED_SMI_ELEMENTS:
     case HOLEY_SMI_ELEMENTS:
     case PACKED_ELEMENTS:
+    case PACKED_FROZEN_ELEMENTS:
+    case PACKED_SEALED_ELEMENTS:
     case HOLEY_ELEMENTS:
       return Builtins::CallableFor(isolate, Builtins::kArrayIndexOfSmiOrObject);
     case PACKED_DOUBLE_ELEMENTS:
@@ -2537,6 +2539,8 @@ Callable GetCallableForArrayIncludes(ElementsKind elements_kind,
     case PACKED_SMI_ELEMENTS:
     case HOLEY_SMI_ELEMENTS:
     case PACKED_ELEMENTS:
+    case PACKED_FROZEN_ELEMENTS:
+    case PACKED_SEALED_ELEMENTS:
     case HOLEY_ELEMENTS:
       return Builtins::CallableFor(isolate,
                                    Builtins::kArrayIncludesSmiOrObject);
