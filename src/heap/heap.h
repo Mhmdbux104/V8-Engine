@@ -58,7 +58,6 @@ class ArrayBufferCollector;
 class ArrayBufferTracker;
 class CodeLargeObjectSpace;
 class ConcurrentMarking;
-class GCIdleTimeAction;
 class GCIdleTimeHandler;
 class GCIdleTimeHeapState;
 class GCTracer;
@@ -143,6 +142,12 @@ enum class YoungGenerationHandling {
   // If you add new items here, then update the young_generation_handling in
   // counters.h.
   // Also update src/tools/metrics/histograms/histograms.xml in chromium.
+};
+
+enum class GCIdleTimeAction {
+  kDone,
+  kIncrementalStep,
+  kFullGC,
 };
 
 class AllocationResult {
