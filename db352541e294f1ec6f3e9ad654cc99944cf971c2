@@ -22,6 +22,30 @@
       "revId": "db352541e294f1ec6f3e9ad654cc99944cf971c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "765f539d_2ab553d7",
+        "filename": "src/string-builder-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-20T10:22:30Z",
+      "side": 1,
+      "message": "Yeah totally..",
+      "parentUuid": "898d1039_c0abbd24",
+      "range": {
+        "startLine": 107,
+        "startChar": 7,
+        "endLine": 107,
+        "endChar": 21
+      },
+      "revId": "db352541e294f1ec6f3e9ad654cc99944cf971c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
