@@ -559,7 +559,7 @@ std::string DefaultLocale(Isolate* isolate) {
       // Set the locale
       isolate->set_default_locale(
           default_locale.isBogus()
-              ? "und"
+              ? "en-US"
               : Intl::ToLanguageTag(default_locale).FromJust());
     }
     DCHECK(!isolate->default_locale().empty());
