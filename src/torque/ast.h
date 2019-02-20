@@ -58,6 +58,7 @@ namespace torque {
   V(AssertStatement)                    \
   V(TailCallStatement)                  \
   V(VarDeclarationStatement)            \
+  V(CallSuperStatement)                 \
   V(GotoStatement)
 
 #define AST_DECLARATION_NODE_KIND_LIST(V) \
@@ -74,6 +75,7 @@ namespace torque {
   V(CppIncludeDeclaration)
 
 #define AST_CALLABLE_NODE_KIND_LIST(V) \
+  V(TorqueConstructorDeclaration)      \
   V(TorqueMacroDeclaration)            \
   V(TorqueBuiltinDeclaration)          \
   V(ExternalMacroDeclaration)          \
@@ -546,6 +548,13 @@ struct VarDeclarationStatement : Statement {
   base::Optional<Expression*> initializer;
 };
 
+struct CallSuperStatement : Statement {
+  DEFINE_AST_NODE_LEAF_BOILERPLATE(CallSuperStatement)
+  CallSuperStatement(SourcePosition pos, std::vector<Expression*> arguments)
+      : Statement(kKind, pos), arguments(std::move(arguments)) {}
+  std::vector<Expression*> arguments;
+};
+
 struct BreakStatement : Statement {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(BreakStatement)
   explicit BreakStatement(SourcePosition pos) : Statement(kKind, pos) {}
@@ -771,6 +780,27 @@ struct TorqueMacroDeclaration : MacroDeclaration {
                          labels) {}
 };
 
+struct FieldInitializer {
+  std::string field;
+  Expression* value;
+};
+
+struct TorqueConstructorDeclaration : MacroDeclaration {
+  DEFINE_AST_NODE_LEAF_BOILERPLATE(TorqueConstructorDeclaration)
+  TorqueConstructorDeclaration(SourcePosition pos, bool transitioning,
+                               ParameterList parameters,
+                               TypeExpression* return_type,
+                               base::Optional<Statement*> super_call,
+                               std::vector<FieldInitializer> field_initializers,
+                               const LabelAndTypesVector& labels)
+      : MacroDeclaration(kKind, pos, transitioning, std::move(name), "",
+                         std::move(parameters), return_type, labels),
+        super_call(std::move(super_call)),
+        field_initializers(std::move(field_initializers)) {}
+  base::Optional<Statement*> super_call;
+  std::vector<FieldInitializer> field_initializers;
+};
+
 struct BuiltinDeclaration : CallableNode {
   DEFINE_AST_NODE_INNER_BOILERPLATE(BuiltinDeclaration)
   BuiltinDeclaration(AstNode::Kind kind, SourcePosition pos,
@@ -887,13 +917,16 @@ struct ExternConstDeclaration : Declaration {
 struct StructDeclaration : Declaration {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(StructDeclaration)
   StructDeclaration(SourcePosition pos, std::string name,
+                    std::vector<Declaration*> constructors,
                     std::vector<Declaration*> methods,
                     std::vector<StructFieldExpression> fields)
       : Declaration(kKind, pos),
         name(std::move(name)),
+        constructors(std::move(constructors)),
         methods(std::move(methods)),
         fields(std::move(fields)) {}
   std::string name;
+  std::vector<Declaration*> constructors;
   std::vector<Declaration*> methods;
   std::vector<StructFieldExpression> fields;
 };
@@ -903,6 +936,7 @@ struct ClassDeclaration : Declaration {
   ClassDeclaration(SourcePosition pos, std::string name, bool is_extern,
                    bool transient, base::Optional<std::string> super,
                    base::Optional<std::string> generates,
+                   std::vector<Declaration*> constructors,
                    std::vector<Declaration*> methods,
                    std::vector<ClassFieldExpression> fields)
       : Declaration(kKind, pos),
@@ -911,6 +945,7 @@ struct ClassDeclaration : Declaration {
         transient(transient),
         super(std::move(super)),
         generates(std::move(generates)),
+        constructors(std::move(constructors)),
         methods(std::move(methods)),
         fields(std::move(fields)) {}
   std::string name;
@@ -918,6 +953,7 @@ struct ClassDeclaration : Declaration {
   bool transient;
   base::Optional<std::string> super;
   base::Optional<std::string> generates;
+  std::vector<Declaration*> constructors;
   std::vector<Declaration*> methods;
   std::vector<ClassFieldExpression> fields;
 };

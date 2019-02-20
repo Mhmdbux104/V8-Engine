@@ -240,15 +240,24 @@ void DeclarationVisitor::Visit(ExternConstDeclaration* decl) {
   Declarations::DeclareExternConstant(decl->name, type, decl->literal);
 }
 
-void DeclarationVisitor::DeclareMethods(
-    AggregateType* container_type, const std::vector<Declaration*>& methods) {
+void DeclarationVisitor::DeclareConstructorsAndMethods(
+    AggregateType* container_type,
+    const std::vector<Declaration*>& constructors,
+    const std::vector<Declaration*>& methods) {
   // Declare the class' methods
-  IdentifierExpression* constructor_this = MakeNode<IdentifierExpression>(
-      std::vector<std::string>{}, kThisParameterName);
-  AggregateType* constructor_this_type =
-      container_type->IsStructType()
-          ? container_type
-          : ClassType::cast(container_type)->struct_type();
+  for (auto declaration : constructors) {
+    CurrentSourcePosition::Scope pos_scope(declaration->pos);
+    StandardDeclaration* standard_declaration =
+        StandardDeclaration::DynamicCast(declaration);
+    DCHECK(standard_declaration);
+    TorqueConstructorDeclaration* constructor =
+        TorqueConstructorDeclaration::DynamicCast(
+            standard_declaration->callable);
+    Signature signature = MakeSignature(constructor->signature.get());
+    Declarations::CreateConstructor(
+        container_type, signature, false, constructor->super_call,
+        constructor->field_initializers, *(standard_declaration->body));
+  }
   for (auto declaration : methods) {
     CurrentSourcePosition::Scope pos_scope(declaration->pos);
     StandardDeclaration* standard_declaration =
@@ -262,30 +271,14 @@ void DeclarationVisitor::DeclareMethods(
         kThisParameterName);
     Statement* body = *(standard_declaration->body);
     std::string method_name(method->name);
-    if (method->name == kConstructMethodName) {
-      signature.parameter_types.types.insert(
-          signature.parameter_types.types.begin() + signature.implicit_count,
-          constructor_this_type);
-      // Constructor
-      if (!signature.return_type->IsVoid()) {
-        ReportError("constructors musn't have a return type");
-      }
-      if (signature.labels.size() != 0) {
-        ReportError("constructors musn't have labels");
-      }
-      method_name = kConstructMethodName;
-      Declarations::CreateMethod(constructor_this_type, method_name, signature,
-                                 false, body);
-    } else {
-      signature.parameter_types.types.insert(
-          signature.parameter_types.types.begin() + signature.implicit_count,
-          container_type);
-      Declarations::CreateMethod(container_type, method_name, signature, false,
-                                 body);
-    }
+    signature.parameter_types.types.insert(
+        signature.parameter_types.types.begin() + signature.implicit_count,
+        container_type);
+    Declarations::CreateMethod(container_type, method_name, signature, false,
+                               body);
   }
 
-  if (constructor_this_type->Constructors().size() != 0) return;
+  if (container_type->Constructors().size() != 0) return;
 
   // TODO(danno): Currently, default constructors for classes with
   // open-ended arrays at the end are not supported. For now, if one is
@@ -302,9 +295,9 @@ void DeclarationVisitor::DeclareMethods(
   std::vector<Statement*> initializer_statements;
 
   size_t parameter_number = 0;
-  constructor_signature.parameter_names.push_back(kThisParameterName);
-  constructor_signature.parameter_types.types.push_back(constructor_this_type);
+  constructor_signature.return_type = TypeOracle::GetVoidType();
   std::vector<Expression*> super_arguments;
+  std::vector<FieldInitializer> field_initializers;
   for (auto current_type : hierarchy) {
     for (auto& f : current_type->fields()) {
       DCHECK(!f.index);
@@ -318,23 +311,14 @@ void DeclarationVisitor::DeclareMethods(
         super_arguments.push_back(MakeNode<IdentifierExpression>(
             std::vector<std::string>{}, parameter_name));
       } else {
-        LocationExpression* location = MakeNode<FieldAccessExpression>(
-            constructor_this, f.name_and_type.name);
-        Statement* statement = MakeNode<ExpressionStatement>(
-            MakeNode<AssignmentExpression>(location, base::nullopt, value));
-        initializer_statements.push_back(statement);
+        field_initializers.push_back({f.name_and_type.name, value});
       }
     }
   }
 
+  base::Optional<Statement*> super_call;
   if (hierarchy.size() > 1) {
-    IdentifierExpression* super_identifier = MakeNode<IdentifierExpression>(
-        std::vector<std::string>{}, kSuperMethodName);
-    Statement* statement =
-        MakeNode<ExpressionStatement>(MakeNode<CallMethodExpression>(
-            constructor_this, super_identifier, super_arguments,
-            std::vector<std::string>{}));
-    statements.push_back(statement);
+    super_call = MakeNode<CallSuperStatement>(super_arguments);
   }
 
   for (auto s : initializer_statements) {
@@ -343,8 +327,9 @@ void DeclarationVisitor::DeclareMethods(
 
   Statement* constructor_body = MakeNode<BlockStatement>(false, statements);
 
-  Declarations::CreateMethod(constructor_this_type, kConstructMethodName,
-                             constructor_signature, false, constructor_body);
+  Declarations::CreateConstructor(container_type, constructor_signature, false,
+                                  super_call, field_initializers,
+                                  constructor_body);
 }
 
 void DeclarationVisitor::Visit(StructDeclaration* decl) {
@@ -547,7 +532,8 @@ void DeclarationVisitor::FinalizeStructFieldsAndMethods(
     offset += LoweredSlotCount(field_type);
   }
   CurrentSourcePosition::Scope position_activator(struct_declaration->pos);
-  DeclareMethods(struct_type, struct_declaration->methods);
+  DeclareConstructorsAndMethods(struct_type, struct_declaration->constructors,
+                                struct_declaration->methods);
 }
 
 void DeclarationVisitor::FinalizeClassFieldsAndMethods(
@@ -695,7 +681,8 @@ void DeclarationVisitor::FinalizeClassFieldsAndMethods(
                                false, store_body, store_operator_name);
   }
 
-  DeclareMethods(class_type, class_declaration->methods);
+  DeclareConstructorsAndMethods(class_type, class_declaration->constructors,
+                                class_declaration->methods);
 }
 
 void DeclarationVisitor::FinalizeStructsAndClasses() {

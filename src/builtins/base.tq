@@ -72,6 +72,7 @@ extern class FixedArrayBase extends HeapObject { length: Smi; }
 extern class FixedArray extends FixedArrayBase { objects[length]: Object; }
 
 extern class FixedDoubleArray extends FixedArrayBase {
+  constructor(map: Map, length: Smi): super(map, length), floats(length) {}
   floats[length]: float64;
 }
 
@@ -91,33 +92,23 @@ type JSProxy extends JSReceiver generates 'TNode<JSProxy>';
 
 extern class JSObject extends JSReceiver {
   constructor(
-      map: Map, properties: FixedArrayBase | Smi, elements: FixedArrayBase) {
-    super(map, properties);
-    this.elements = elements;
-  }
-  constructor(implicit context: Context)() {
-    const objectFunction: JSFunction = GetObjectFunction();
-    const map: Map = Cast<Map>(objectFunction.prototype_or_initial_map)
-        otherwise unreachable;
-    super(map, kEmptyFixedArray);
-    this.elements = kEmptyFixedArray;
-  }
+      map: Map, properties: FixedArrayBase | Smi, elements: FixedArrayBase):
+      super(map, properties),
+      elements(elements) {}
+  constructor(implicit context: Context)():
+      super(GetObjectFunctionMap(), kEmptyFixedArray),
+      elements(kEmptyFixedArray) {}
   elements: FixedArrayBase;
 }
 
 extern class JSArgumentsObjectWithLength extends JSObject { length: Object; }
 
 extern class JSArray extends JSObject {
-  constructor(implicit context: Context)() {
-    super(
-        GetFastPackedSmiElementsJSArrayMap(), kEmptyFixedArray,
-        kEmptyFixedArray);
-    this.length = 0;
-  }
-  constructor(implicit context: Context)(map: Map, elements: FixedArrayBase) {
-    super(map, kEmptyFixedArray, elements);
-    this.length = elements.length;
-  }
+  constructor(implicit context: Context)(): super(
+      GetFastPackedSmiElementsJSArrayMap(), kEmptyFixedArray, kEmptyFixedArray),
+      length(0) {}
+  constructor(implicit context: Context)(map: Map, elements: FixedArrayBase):
+      super(map, kEmptyFixedArray, elements), length(elements.length) {}
   IsEmpty(): bool {
     return this.length == 0;
   }
@@ -903,10 +894,8 @@ Cast<FastJSArray>(implicit context: Context)(o: HeapObject): FastJSArray
 }
 
 struct FastJSArrayWitness {
-  constructor(array: FastJSArray) {
-    this.stable = this.unstable = array;
-    this.map = array.map;
-  }
+  constructor(array: FastJSArray): stable(array), unstable(array),
+      map(array.map) {}
 
   Get(): FastJSArray {
     return this.unstable;
@@ -1371,6 +1360,12 @@ macro GetObjectFunction(implicit context: Context)(): JSFunction {
   return UnsafeCast<JSFunction>(
       LoadNativeContext(context)[OBJECT_FUNCTION_INDEX]);
 }
+macro GetObjectFunctionMap(implicit context: Context)(): Map {
+  const objectFunction: JSFunction = GetObjectFunction();
+  return Cast<Map>(objectFunction.prototype_or_initial_map)
+      otherwise unreachable;
+}
+
 macro GetArrayBufferFunction(implicit context: Context)(): Constructor {
   return UnsafeCast<Constructor>(
       LoadNativeContext(context)[ARRAY_BUFFER_FUN_INDEX]);
