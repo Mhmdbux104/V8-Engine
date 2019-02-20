@@ -504,7 +504,8 @@ DEFINE_BOOL(turbo_loop_peeling, true, "Turbofan loop peeling")
 DEFINE_BOOL(turbo_loop_variable, true, "Turbofan loop variable optimization")
 DEFINE_BOOL(turbo_loop_rotation, true, "Turbofan loop rotation")
 DEFINE_BOOL(turbo_cf_optimization, true, "optimize control flow in TurboFan")
-DEFINE_BOOL(turbo_escape, true, "enable escape analysis")
+// TODO(v8:8876): enable turbo_escape once the issue is fixed.
+DEFINE_BOOL(turbo_escape, !COMPRESS_POINTERS_BOOL, "enable escape analysis")
 DEFINE_BOOL(turbo_allocation_folding, true, "Turbofan allocation folding")
 DEFINE_BOOL(turbo_instruction_scheduling, false,
             "enable instruction scheduling in TurboFan")
@@ -1491,16 +1492,17 @@ DEFINE_INT(dump_allocations_digest_at_alloc, -1,
 #define FLAG FLAG_READONLY
 
 // assembler.h
-DEFINE_BOOL(enable_embedded_constant_pool, V8_EMBEDDED_CONSTANT_POOL,
-            "enable use of embedded constant pools (PPC only)")
+DEFINE_BOOL_READONLY(enable_embedded_constant_pool, V8_EMBEDDED_CONSTANT_POOL,
+                     "enable use of embedded constant pools (PPC only)")
 
-DEFINE_BOOL(unbox_double_fields, V8_DOUBLE_FIELDS_UNBOXING,
-            "enable in-object double fields unboxing (64-bit only)")
+DEFINE_BOOL_READONLY(unbox_double_fields,
+                     V8_DOUBLE_FIELDS_UNBOXING && !COMPRESS_POINTERS_BOOL,
+                     "enable in-object double fields unboxing (64-bit only)")
 DEFINE_IMPLICATION(unbox_double_fields, track_double_fields)
 
-DEFINE_BOOL(lite_mode, V8_LITE_BOOL,
-            "enables trade-off of performance for memory savings "
-            "(Lite mode only)")
+DEFINE_BOOL_READONLY(lite_mode, V8_LITE_BOOL,
+                     "enables trade-off of performance for memory savings "
+                     "(Lite mode only)")
 
 // Cleanup...
 #undef FLAG_FULL

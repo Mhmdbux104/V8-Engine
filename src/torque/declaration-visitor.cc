@@ -605,9 +605,9 @@ void DeclarationVisitor::FinalizeClassFieldsAndMethods(
           field.GetFieldSizeInformation();
       size_t aligned_offset = class_offset & ~(field_size - 1);
       if (class_offset != aligned_offset) {
-        ReportError("field ", field_expression.name_and_type.name,
-                    " is not aligned to its size (", aligned_offset, " vs ",
-                    class_offset, " for field size ", field_size, ")");
+        ReportWarning("field ", field_expression.name_and_type.name,
+                      " is not aligned to its size (", aligned_offset, " vs ",
+                      class_offset, " for field size ", field_size, ")");
       }
       class_offset += field_size;
     }
