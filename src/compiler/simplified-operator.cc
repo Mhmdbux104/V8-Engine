@@ -1725,6 +1725,13 @@ const Operator* SimplifiedOperatorBuilder::StoreMessage() {
                "StoreMessage", 2, 1, 1, 0, 1, 0);
 }
 
+const Operator* SimplifiedOperatorBuilder::LoadStackArgument() {
+  return new (zone())
+      Operator(IrOpcode::kLoadStackArgument,
+               Operator::kNoDeopt | Operator::kNoThrow | Operator::kNoWrite,
+               "LoadStackArgument", 2, 1, 1, 1, 1, 0);
+}
+
 const Operator* SimplifiedOperatorBuilder::TransitionAndStoreElement(
     Handle<Map> double_map, Handle<Map> fast_map) {
   TransitionAndStoreElementParameters parameters(double_map, fast_map);
