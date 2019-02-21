@@ -750,12 +750,7 @@ namespace test {
   }
 
   struct TestCustomStructConstructor {
-    constructor(x: int32, y: Smi) {
-      this.a = x;
-      this.c = x;
-      this.b = y;
-      this.d = y;
-    }
+    constructor(x: int32, y: Smi): a(x), c(x), b(y), d(y) {}
     a: int32;
     b: Smi;
     c: int32;
@@ -820,10 +815,7 @@ namespace test {
   }
 
   class InternalClass {
-    constructor(x: Smi) {
-      this.a = x;
-      this.b = x + 1;
-    }
+    constructor(x: Smi): a(x), b(x + 1) {}
     Flip() labels NotASmi {
       const tmp = Cast<Smi>(this.b) otherwise NotASmi;
       this.b = this.a;
