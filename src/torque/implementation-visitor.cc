@@ -223,15 +223,39 @@ VisitResult ImplementationVisitor::InlineMacro(
   const Type* return_type = macro->signature().return_type;
   bool can_return = return_type != TypeOracle::GetNeverType();
 
-  CurrentConstructorInfo::Scope current_constructor;
-  if (macro->IsConstructor())
-    CurrentConstructorInfo::Get() = ConstructorInfo{0};
-
   BlockBindings<LocalValue> parameter_bindings(&ValueBindingsManager::Get());
   BlockBindings<LocalLabel> label_bindings(&LabelBindingsManager::Get());
   DCHECK_EQ(macro->signature().parameter_names.size(),
             arguments.size() + (this_reference ? 1 : 0));
-  DCHECK_EQ(this_reference.has_value(), macro->IsMethod());
+  DCHECK_EQ(this_reference.has_value(),
+            macro->IsMethod() && !macro->IsConstructor());
+
+  size_t i = 0;
+  for (auto arg : arguments) {
+    if (this_reference && i == signature.implicit_count) i++;
+    const std::string& name = macro->parameter_names()[i++];
+    parameter_bindings.Add(name, LocalValue{true, arg});
+  }
+
+  CurrentConstructorInfo::Scope current_constructor;
+  if (macro->IsConstructor()) {
+    Constructor* constructor = Constructor::cast(macro);
+    const AggregateType* aggregate_type = constructor->aggregate_type();
+    CurrentConstructorInfo::Get() = ConstructorInfo{aggregate_type, 0};
+    DCHECK(!this_reference.has_value());
+    const StructType* class_this_struct =
+        aggregate_type->GetConstructorThisStructType();
+    // In order to ensure "atomicity" of object allocation, a class'
+    // constructors operate on a per-class internal struct rather than the class
+    // directly until the constructor has successfully completed and all class
+    // members are available. Create the appropriate unitialized struct and pass
+    // it to the matching class constructor with the arguments that were passed
+    // to new{}
+    VisitResult unitialized_struct = TemporaryUninitializedStruct(
+        class_this_struct, "it's not set in the constructor for aggregate " +
+                               aggregate_type->name());
+    this_reference = LocationReference::VariableAccess(unitialized_struct);
+  }
 
   // Bind the this for methods. Methods that modify a struct-type "this" must
   // only be called if the this is in a variable, in which case the
@@ -241,17 +265,10 @@ VisitResult ImplementationVisitor::InlineMacro(
   // fields. This prevents using temporary struct values for anything other
   // than read operations.
   if (this_reference) {
-    DCHECK(macro->IsMethod());
+    DCHECK(macro->IsMethod() || macro->IsConstructor());
     LocalValue this_value = LocalValue{!this_reference->IsVariableAccess(),
                                        this_reference->GetVisitResult()};
     parameter_bindings.Add(kThisParameterName, this_value);
-  }
-
-  size_t i = 0;
-  for (auto arg : arguments) {
-    if (this_reference && i == signature.implicit_count) i++;
-    const std::string& name = macro->parameter_names()[i++];
-    parameter_bindings.Add(name, LocalValue{true, arg});
   }
 
   DCHECK_EQ(label_blocks.size(), signature.labels.size());
@@ -288,6 +305,24 @@ VisitResult ImplementationVisitor::InlineMacro(
     SetReturnValue(VisitResult::NeverResult());
   }
 
+  if (macro->IsConstructor()) {
+    Constructor* constructor = Constructor::cast(macro);
+    if (constructor->super_call()) {
+      Visit(*constructor->super_call());
+    }
+
+    auto current_field = constructor->aggregate_type()->fields().begin();
+    for (auto current_initializer : constructor->field_initializers()) {
+      VisitResult this_field =
+          ProjectStructField((*this_reference).GetVisitResult(),
+                             (*current_field++).name_and_type.name);
+      LocationReference this_field_reference(
+          LocationReference::VariableAccess(this_field));
+      GenerateAssignToLocation(this_field_reference,
+                               Visit(current_initializer));
+    }
+  }
+
   const Type* result = Visit(*macro->body());
 
   if (result->IsNever()) {
@@ -304,7 +339,7 @@ VisitResult ImplementationVisitor::InlineMacro(
         << " has implicit return at end of its declartion but return type "
            "never";
       ReportError(s.str());
-    } else if (!macro->signature().return_type->IsVoid()) {
+    } else if (!return_type->IsVoid()) {
       std::stringstream s;
       s << "macro " << macro->ReadableName()
         << " expects to return a value but doesn't on all paths";
@@ -319,10 +354,17 @@ VisitResult ImplementationVisitor::InlineMacro(
     assembler().Bind(macro_end);
   }
 
+  if (macro->IsConstructor()) {
+    CurrentReturnValue::Get() = GenerateFetchFromLocation(*this_reference);
+  }
+
   return GetAndClearReturnValue();
 }
 
-void ImplementationVisitor::VisitMacroCommon(Macro* macro) {
+void ImplementationVisitor::VisitMacroCommon(
+    Macro* macro, base::Optional<LocationReference> this_reference,
+    Stack<std::string> lowered_parameters,
+    Stack<const Type*> lowered_parameter_types) {
   CurrentCallable::Scope current_callable(macro);
   const Signature& signature = macro->signature();
   const Type* return_type = macro->signature().return_type;
@@ -338,33 +380,7 @@ void ImplementationVisitor::VisitMacroCommon(Macro* macro) {
       source_out(), CurrentNamespace()->ExternalName() + "::", macro);
   source_out() << " {\n";
 
-  Stack<std::string> lowered_parameters;
-  Stack<const Type*> lowered_parameter_types;
-
   std::vector<VisitResult> arguments;
-
-  base::Optional<LocationReference> this_reference;
-  if (Method* method = Method::DynamicCast(macro)) {
-    const Type* this_type = method->aggregate_type();
-    LowerParameter(this_type, ExternalParameterName(kThisParameterName),
-                   &lowered_parameters);
-    StackRange range = lowered_parameter_types.PushMany(LowerType(this_type));
-    VisitResult this_result = VisitResult(this_type, range);
-    // For classes, mark 'this' as a temporary to prevent assignment to it.
-    // Note that using a VariableAccess for non-class types is technically
-    // incorrect because changes to the 'this' variable do not get reflected
-    // to the caller. Therefore struct methods should always be inlined and a
-    // C++ version should never be generated, since it would be incorrect.
-    // However, in order to be able to type- and semantics-check even unused
-    // struct methods, set the this_reference to be the local variable copy of
-    // the passed-in this, which allows the visitor to at least find and report
-    // errors.
-    this_reference =
-        (this_type->IsClassType())
-            ? LocationReference::Temporary(this_result, "this parameter")
-            : LocationReference::VariableAccess(this_result);
-  }
-
   for (size_t i = 0; i < macro->signature().parameter_names.size(); ++i) {
     if (this_reference && i == macro->signature().implicit_count) continue;
     const std::string& name = macro->parameter_names()[i];
@@ -434,12 +450,39 @@ void ImplementationVisitor::VisitMacroCommon(Macro* macro) {
 
 void ImplementationVisitor::Visit(Macro* macro) {
   if (macro->IsExternal()) return;
-  VisitMacroCommon(macro);
+  VisitMacroCommon(macro, base::nullopt, {}, {});
 }
 
 void ImplementationVisitor::Visit(Method* method) {
-  DCHECK(!method->IsExternal());
-  VisitMacroCommon(method);
+  base::Optional<LocationReference> this_reference;
+  Stack<std::string> lowered_parameters;
+  Stack<const Type*> lowered_parameter_types;
+  const Type* this_type = method->aggregate_type();
+  LowerParameter(this_type, ExternalParameterName(kThisParameterName),
+                 &lowered_parameters);
+  StackRange range = lowered_parameter_types.PushMany(LowerType(this_type));
+  VisitResult this_result = VisitResult(this_type, range);
+  // For classes, mark 'this' as a temporary to prevent assignment to it.
+  // Note that using a VariableAccess for non-class types is technically
+  // incorrect because changes to the 'this' variable do not get reflected
+  // to the caller. Therefore struct methods should always be inlined and a
+  // C++ version should never be generated, since it would be incorrect.
+  // However, in order to be able to type- and semantics-check even unused
+  // struct methods, set the this_reference to be the local variable copy of
+  // the passed-in this, which allows the visitor to at least find and
+  // report errors.
+  this_reference =
+      (this_type->IsClassType())
+          ? LocationReference::Temporary(this_result, "this parameter")
+          : LocationReference::VariableAccess(this_result);
+
+  VisitMacroCommon(method, this_reference, lowered_parameters,
+                   lowered_parameter_types);
+}
+
+void ImplementationVisitor::Visit(Constructor* constructor) {
+  DCHECK(!constructor->IsExternal());
+  VisitMacroCommon(constructor, base::nullopt, {}, {});
 }
 
 namespace {
@@ -1023,7 +1066,8 @@ const Type* ImplementationVisitor::Visit(ExpressionStatement* stmt) {
 
 const Type* ImplementationVisitor::Visit(ReturnStatement* stmt) {
   Callable* current_callable = CurrentCallable::Get();
-  if (current_callable->signature().return_type->IsNever()) {
+  const Type* return_type = current_callable->GetReturnStatementType();
+  if (return_type->IsNever()) {
     std::stringstream s;
     s << "cannot return from a function with return type never";
     ReportError(s.str());
@@ -1034,12 +1078,12 @@ const Type* ImplementationVisitor::Visit(ReturnStatement* stmt) {
     if (!stmt->value) {
       std::stringstream s;
       s << "return expression needs to be specified for a return type of "
-        << *current_callable->signature().return_type;
+        << *return_type;
       ReportError(s.str());
     }
     VisitResult expression_result = Visit(*stmt->value);
-    VisitResult return_result = GenerateImplicitConvert(
-        current_callable->signature().return_type, expression_result);
+    VisitResult return_result =
+        GenerateImplicitConvert(return_type, expression_result);
     if (current_callable->IsMacro()) {
       if (return_result.IsOnStack()) {
         StackRange return_value_range =
@@ -1258,26 +1302,13 @@ VisitResult ImplementationVisitor::Visit(NewExpression* expr) {
                 " cannot be allocated with new (it's used for testing)");
   }
 
-  // In order to ensure "atomicity" of object allocation, a class' constructors
-  // operate on a per-class internal struct rather than the class directly until
-  // the constructor has successfully completed and all class members are
-  // available. Create the appropriate unitialized struct and pass it to the
-  // matching class constructor with the arguments that were passed to new{}
-  StructType* class_this_struct = class_type->struct_type();
-  VisitResult unitialized_struct = TemporaryUninitializedStruct(
-      class_this_struct,
-      "it's not set in the constructor for class " + class_type->name());
   Arguments constructor_arguments;
   for (auto p : expr->parameters) {
     constructor_arguments.parameters.push_back(Visit(p));
   }
-  LocationReference unitialized_struct_ref =
-      LocationReference::VariableAccess(unitialized_struct);
-  Callable* callable =
-      LookupConstructor(unitialized_struct_ref, constructor_arguments, {});
-  GenerateCall(callable, unitialized_struct_ref, constructor_arguments,
-               {class_type}, false);
-  VisitResult new_struct_result = unitialized_struct;
+  Callable* callable = LookupConstructor(class_type, constructor_arguments, {});
+  VisitResult new_struct_result = GenerateCall(
+      callable, base::nullopt, constructor_arguments, {class_type}, false);
 
   // Output the code to generate an unitialized object of the class size in the
   // GC heap.
@@ -1581,6 +1612,7 @@ Callable* ImplementationVisitor::LookupCallable(
   if (overloads.empty()) {
     std::stringstream stream;
     stream << "no matching declaration found for " << name;
+    stream << "(" << parameter_types << ")\n";
     ReportError(stream.str());
   } else if (candidates.empty()) {
     FailCallableLookup("cannot find suitable callable with name", name,
@@ -1653,6 +1685,15 @@ Method* ImplementationVisitor::LookupMethod(
                      types, arguments.labels, specialization_types));
 }
 
+Constructor* ImplementationVisitor::LookupConstructor(
+    const AggregateType* aggregate_type, const Arguments& arguments,
+    const TypeVector& specialization_types) {
+  TypeVector types(arguments.parameters.GetTypeVector());
+  return Constructor::cast(
+      LookupCallable({{}, kConstructMethodName}, aggregate_type->Constructors(),
+                     types, arguments.labels, specialization_types));
+}
+
 const Type* ImplementationVisitor::GetCommonType(const Type* left,
                                                  const Type* right) {
   const Type* common_type;
@@ -1685,19 +1726,14 @@ VisitResult ImplementationVisitor::Visit(StructExpression* decl) {
     ReportError(s.str());
   }
   const StructType* struct_type = StructType::cast(raw_type);
-  // Push unitialized 'this'
-  VisitResult uninitialized_struct = TemporaryUninitializedStruct(
-      struct_type,
-      "it's not set in the constructor for struct " + struct_type->name());
   Arguments constructor_arguments;
   for (auto p : decl->expressions) {
     constructor_arguments.parameters.push_back(Visit(p));
   }
-  LocationReference this_ref =
-      LocationReference::VariableAccess(uninitialized_struct);
-  Callable* callable = LookupConstructor(this_ref, constructor_arguments, {});
-  GenerateCall(callable, this_ref, constructor_arguments, {}, false);
-  return stack_scope.Yield(uninitialized_struct);
+  Callable* callable =
+      LookupConstructor(struct_type, constructor_arguments, {});
+  return stack_scope.Yield(
+      GenerateCall(callable, base::nullopt, constructor_arguments, {}, false));
 }
 
 LocationReference ImplementationVisitor::GetLocationReference(
@@ -1967,18 +2003,20 @@ VisitResult ImplementationVisitor::GenerateCall(
 
   if (this_reference) {
     DCHECK(callable->IsMethod());
-    Method* method = Method::cast(callable);
+    DCHECK(!callable->IsConstructor());
+    const AggregateType* aggregate_type =
+        callable->IsMethod() ? Method::cast(callable)->aggregate_type()
+                             : Constructor::cast(callable)->aggregate_type();
     // By now, the this reference should either be a variable or
     // a temporary, in both cases the fetch of the VisitResult should succeed.
     VisitResult this_value = this_reference->GetVisitResult();
-    if (method->ShouldBeInlined()) {
-      if (!this_value.type()->IsSubtypeOf(method->aggregate_type())) {
-        ReportError("this parameter must be a subtype of ",
-                    *method->aggregate_type(), " but it is of type ",
-                    this_value.type());
+    if (callable->ShouldBeInlined()) {
+      if (!this_value.type()->IsSubtypeOf(aggregate_type)) {
+        ReportError("this parameter must be a subtype of ", *aggregate_type,
+                    " but it is of type ", this_value.type());
       }
     } else {
-      AddCallParameter(callable, this_value, method->aggregate_type(),
+      AddCallParameter(callable, this_value, aggregate_type,
                        &converted_arguments, &argument_range,
                        &constexpr_arguments);
     }
@@ -2180,8 +2218,9 @@ VisitResult ImplementationVisitor::Visit(CallExpression* expr,
                                          bool is_tailcall) {
   StackScope scope(this);
   Arguments arguments;
+  std::string callable_name(expr->callee->name);
   QualifiedName name =
-      QualifiedName(expr->callee->namespace_qualification, expr->callee->name);
+      QualifiedName(expr->callee->namespace_qualification, callable_name);
   TypeVector specialization_types =
       GetTypeVector(expr->callee->generic_arguments);
   bool has_template_arguments = !specialization_types.empty();
@@ -2195,6 +2234,46 @@ VisitResult ImplementationVisitor::Visit(CallExpression* expr,
   } else {
     return scope.Yield(
         GenerateCall(name, arguments, specialization_types, is_tailcall));
+  }
+}
+
+const Type* ImplementationVisitor::Visit(CallSuperStatement* expr) {
+  if (CurrentConstructorInfo::Get()) {
+    ConstructorInfo& info = *CurrentConstructorInfo::Get();
+    if (info.super_calls != 0) {
+      ReportError("\"super\" can only be called once from a constructor");
+    }
+    ++info.super_calls;
+    const ClassType* current_class =
+        ClassType::DynamicCast(info.aggregate_type);
+    if (current_class == nullptr) {
+      ReportError("cannot call \"super\" from a struct constructor");
+    }
+    const Type* super_type = current_class->GetSuperClass();
+    const ClassType* super_class = ClassType::DynamicCast(super_type);
+    if (super_class == nullptr) {
+      ReportError(
+          "cannot call \"super\" from a class constructor whose super class "
+          "isn't a class");
+    }
+    Arguments arguments;
+    for (Expression* arg : expr->arguments) {
+      arguments.parameters.push_back(Visit(arg));
+    }
+    Callable* callable = LookupCallable(
+        {{}, kConstructMethodName}, super_class->Constructors(), arguments, {});
+
+    VisitResult super_result =
+        GenerateCall(callable, base::nullopt, arguments, {}, false);
+    base::Optional<Binding<LocalValue>*> value =
+        TryLookupLocalValue(kThisParameterName);
+    DCHECK(value);
+    LocationReference super_struct = LocationReference::VariableAccess(
+        ProjectStructField((*value)->value, kConstructorStructSuperFieldName));
+    GenerateAssignToLocation(super_struct, super_result);
+    return TypeOracle::GetVoidType();
+  } else {
+    ReportError("cannot call a \"super\" from a non-constructor");
   }
 }
 
@@ -2214,33 +2293,6 @@ VisitResult ImplementationVisitor::Visit(CallMethodExpression* expr) {
   if (!target_type) {
     ReportError("target of method call not a struct or class type");
   }
-  if (method_name == kConstructMethodName || method_name == kSuperMethodName) {
-    if (CurrentConstructorInfo::Get()) {
-      ConstructorInfo& info = *CurrentConstructorInfo::Get();
-      if (method_name == kSuperMethodName) {
-        if (info.super_calls != 0) {
-          ReportError("\"super\" can only be called once from a constructor");
-        }
-        ++info.super_calls;
-        DCHECK(target_type->IsStructType());
-        base::Optional<const ClassType*> derived_from =
-            StructType::cast(target_type)->GetDerivedFrom();
-        if (!derived_from) {
-          ReportError("\"super\" can only be called from class constructors");
-        }
-        if ((*derived_from)->GetSuperClass() == nullptr) {
-          ReportError(
-              "\"super\" can only be called in constructors for derived "
-              "classes");
-        }
-      } else {
-        ReportError("cannot call a constructor from a constructor");
-      }
-    } else {
-      ReportError(
-          "cannot call a constructor or \"super\" from a non-constructor");
-    }
-  }
   for (Expression* arg : expr->arguments) {
     arguments.parameters.push_back(Visit(arg));
   }
@@ -2248,20 +2300,8 @@ VisitResult ImplementationVisitor::Visit(CallMethodExpression* expr) {
   TypeVector argument_types = arguments.parameters.GetTypeVector();
   DCHECK_EQ(expr->method->namespace_qualification.size(), 0);
   QualifiedName qualified_name = QualifiedName(method_name);
-  Callable* callable = nullptr;
-  if (method_name == kConstructMethodName) {
-    callable = LookupConstructor(target, arguments, {});
-  } else if (method_name == kSuperMethodName) {
-    LocationReference super_this =
-        LocationReference::VariableAccess(ProjectStructField(
-            target.GetVisitResult(), kConstructorStructSuperFieldName));
-    callable = LookupConstructor(super_this, arguments, {});
-    VisitResult super_result =
-        GenerateCall(callable, super_this, arguments, {}, false);
-    return scope.Yield(super_result);
-  } else {
-    callable = LookupMethod(method_name, target, arguments, {});
-  }
+  DCHECK(method_name != kConstructMethodName);
+  Callable* callable = LookupMethod(method_name, target, arguments, {});
   return scope.Yield(GenerateCall(callable, target, arguments, {}, false));
 }
 
@@ -2491,6 +2531,8 @@ void ImplementationVisitor::Visit(Declarable* declarable) {
       return Visit(Macro::cast(declarable));
     case Declarable::kMethod:
       return Visit(Method::cast(declarable));
+    case Declarable::kConstructor:
+      return Visit(Constructor::cast(declarable));
     case Declarable::kBuiltin:
       return Visit(Builtin::cast(declarable));
     case Declarable::kTypeAlias:

@@ -27,29 +27,25 @@ namespace array {
     constructor(implicit context: Context)(
         receiver: JSReceiver, comparefn: Undefined | Callable,
         initialReceiverLength: Number, sortLength: Smi,
-        forceGeneric: constexpr bool) {
-      this.receiver = receiver;
-      this.userCmpFn = comparefn;
-      this.sortComparePtr =
-          comparefn != Undefined ? SortCompareUserFn : SortCompareDefault;
-      this.bailoutStatus = kSuccess;
+        forceGeneric: constexpr bool): receiver(receiver),
+        userCmpFn(comparefn),
+        sortComparePtr(
+            comparefn != Undefined ? SortCompareUserFn : SortCompareDefault),
+        bailoutStatus(kSuccess), initialReceiverMap(receiver.map),
+        initialReceiverLength(initialReceiverLength),
+        minGallop(kMinGallopWins),
+        workArray(AllocateZeroedFixedArray(Convert<intptr>(sortLength))),
+        tempArray(kEmptyFixedArray),
+        pendingRunsSize(0),
+        pendingRuns(
+            AllocateZeroedFixedArray(Convert<intptr>(kMaxMergePending))),
+        accessor(kGenericElementsAccessorId),
+        loadFn(Load<GenericElementsAccessor>),
+        storeFn(Store<GenericElementsAccessor>),
+        canUseSameAccessorFn(CanUseSameAccessor<GenericElementsAccessor>) {
       const map = receiver.map;
-      this.initialReceiverMap = map;
-      this.initialReceiverLength = initialReceiverLength;
-
-      this.minGallop = kMinGallopWins;
-
-      this.workArray = AllocateZeroedFixedArray(Convert<intptr>(sortLength));
-      this.tempArray = kEmptyFixedArray;
-
-      this.pendingRunsSize = 0;
-      this.pendingRuns =
-          AllocateZeroedFixedArray(Convert<intptr>(kMaxMergePending));
-
       try {
-        if constexpr (forceGeneric) {
-          goto Generic;
-        } else {
+        if constexpr (!forceGeneric) {
           GotoIfForceSlowPath() otherwise Slow;
           let a: FastJSArray = Cast<FastJSArray>(receiver) otherwise Slow;
 
@@ -70,7 +66,6 @@ namespace array {
             this.canUseSameAccessorFn =
                 CanUseSameAccessor<FastSmiOrObjectElements>;
           }
-          return;
         }
       }
       label Slow {
@@ -80,15 +75,7 @@ namespace array {
           this.loadFn = Load<DictionaryElements>;
           this.storeFn = Store<DictionaryElements>;
           this.canUseSameAccessorFn = CanUseSameAccessor<DictionaryElements>;
-        } else {
-          goto Generic;
         }
-      }
-      label Generic {
-        this.accessor = kGenericElementsAccessorId;
-        this.loadFn = Load<GenericElementsAccessor>;
-        this.storeFn = Store<GenericElementsAccessor>;
-        this.canUseSameAccessorFn = CanUseSameAccessor<GenericElementsAccessor>;
       }
     }
 
