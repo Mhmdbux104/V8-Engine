@@ -424,6 +424,7 @@
   'compiler/deopt-inlined-from-call': [SKIP],
   'compiler/deopt-numberoroddball-binop': [SKIP],
   'compiler/deopt-string-outofbounds': [SKIP],
+  'compiler/field-representation-tracking': [SKIP],
   'compiler/increment-typefeedback': [SKIP],
   'compiler/inlined-array-pop-opt': [SKIP],
   'compiler/inlined-call': [SKIP],
