@@ -146,6 +146,12 @@ class V8_EXPORT_PRIVATE WasmEngine {
   // Manage the set of Isolates that use this WasmEngine.
   void AddIsolate(Isolate* isolate);
   void RemoveIsolate(Isolate* isolate);
+  void RemoveNativeModulesOnIsolate(Isolate* isolate);
+  void RemoveIsolateFromBuffers(Isolate* isolate);
+  void AddIsolateToBackingStore(Isolate* isolate, const void* backing_store);
+  void AddBuffersToGrowMap(Handle<JSArrayBuffer> old_buffer,
+                           Handle<JSArrayBuffer> new_buffer);
+  void TriggerSharedGrowInterruptOnAllThreads(Handle<JSArrayBuffer> old_buffer);
 
   template <typename T, typename... Args>
   std::unique_ptr<T> NewBackgroundCompileTask(Args&&... args) {
@@ -175,6 +181,25 @@ class V8_EXPORT_PRIVATE WasmEngine {
       std::shared_ptr<const WasmModule> module);
 
   void FreeNativeModule(NativeModule*);
+
+  // When WebAssembly.Memory is transferred over PostMessage, register the
+  // allocation as shared and track the memory objects that will need
+  // updating if memory is resized.
+  void RegisterWasmMemoryAsShared(Handle<WasmMemoryObject> object,
+                                  Isolate* isolate);
+
+  // This method is called when the underlying backing store is grown, but
+  // instances that share the backing_store have not yet been updated. Save
+  // state so the memory properties can be updated on instances that share
+  // the WebAssembly.Memory across isolates.
+  void SetPendingUpdateOnGrow(Handle<JSArrayBuffer> old_buffer,
+                              Handle<JSArrayBuffer> new_buffer);
+
+  // Interrupt handler for GROW_SHARED_MEMORY interrupt. Update instances with
+  // the new memory parameters after a Grow call.
+  void UpdateSharedMemoryInstances(Isolate* isolate);
+
+  void DeleteSharedMemoryObjectsOnIsolate(Isolate* isolate);
 
   // Call on process start and exit.
   static void InitializeOncePerProcess();
@@ -223,6 +248,22 @@ class V8_EXPORT_PRIVATE WasmEngine {
   // NativeModule. The isolate sets currently only grow, they never shrink.
   std::unordered_map<NativeModule*, std::unordered_set<Isolate*>>
       isolates_per_native_module_;
+
+  // A queue that keeps state of old/new buffers. MemoryObjects that share the
+  // old_buffer across isolates need to be updated to use the new_buffer. Push
+  // to the queue when a shared grow is triggered, and pop if all the memory
+  // objects have been updated.
+  std::unordered_map<void*, size_t> grow_update_map_;
+
+  // Maps each buffer to the isolates that share the backing store.
+  std::unordered_map<const void*, std::unordered_set<Isolate*>>
+      isolates_per_buffer_;
+
+  // Maps which isolates have had a grow interrupt handled on the buffer. This
+  // is maintained to ensure that the instances are updated with the right size
+  // on Grow.
+  std::unordered_map<const void*, std::unordered_set<Isolate*>>
+      isolates_updated_on_grow_;
 
   // End of fields protected by {mutex_}.
   //////////////////////////////////////////////////////////////////////////////
