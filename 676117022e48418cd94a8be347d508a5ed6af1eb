@@ -16,6 +16,24 @@
       "revId": "676117022e48418cd94a8be347d508a5ed6af1eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca2c5a0c_045cf2aa",
+        "filename": "test/mjsunit/regress/regress-933776.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-21T08:40:08Z",
+      "side": 1,
+      "message": "Preserving random fuzzer names is standard practice for regression tests, we usually don\u0027t prettify these. See:\n\n$ git grep \u0027__v\\w\\w*\u0027 test/mjsunit/regress | wc -l\n1389\n\nIf you don\u0027t mind I\u0027ll land this as-is.",
+      "parentUuid": "6f780aea_4dc26c82",
+      "revId": "676117022e48418cd94a8be347d508a5ed6af1eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
