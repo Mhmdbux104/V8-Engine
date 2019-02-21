@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8292f15c_44e28e80",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-02-21T20:46:07Z",
+      "side": 1,
+      "message": "arument -\u003e argument",
+      "revId": "81242d3e07fcdae2c3d9e79ff1bfaaa32ac1d185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f1d266b_db1ca137",
+        "filename": "src/hash-seed-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-02-21T20:46:07Z",
+      "side": 1,
+      "message": "Do we still need this function?",
+      "revId": "81242d3e07fcdae2c3d9e79ff1bfaaa32ac1d185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
