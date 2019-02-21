@@ -3212,6 +3212,9 @@ template <typename Impl>
 typename ParserBase<Impl>::ExpressionT
 ParserBase<Impl>::ParseFunctionExpression() {
   Consume(Token::FUNCTION);
+
+  CheckStackOverflow();
+
   int function_token_position = position();
 
   FunctionKind function_kind = Check(Token::MUL)
