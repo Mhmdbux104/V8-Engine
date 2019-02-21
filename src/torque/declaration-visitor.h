@@ -45,8 +45,9 @@ class DeclarationVisitor : public FileVisitor {
 
   void Visit(TypeDeclaration* decl);
 
-  void DeclareMethods(AggregateType* container,
-                      const std::vector<Declaration*>& methods);
+  void DeclareConstructorsAndMethods(
+      AggregateType* container, const std::vector<Declaration*>& constructors,
+      const std::vector<Declaration*>& methods);
   void Visit(StructDeclaration* decl);
   void Visit(ClassDeclaration* decl);
 

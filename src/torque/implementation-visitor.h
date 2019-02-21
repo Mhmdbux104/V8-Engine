@@ -271,9 +271,13 @@ class ImplementationVisitor : public FileVisitor {
                           base::Optional<LocationReference> this_reference,
                           const std::vector<VisitResult>& arguments,
                           const std::vector<Block*> label_blocks);
-  void VisitMacroCommon(Macro* macro);
+  void VisitMacroCommon(Macro* macro,
+                        base::Optional<LocationReference> this_reference,
+                        Stack<std::string> lowered_parameters,
+                        Stack<const Type*> lowered_parameter_types);
   void Visit(Macro* macro);
   void Visit(Method* macro);
+  void Visit(Constructor* macro);
   void Visit(Builtin* builtin);
   void Visit(NamespaceConstant* decl);
 
@@ -313,6 +317,7 @@ class ImplementationVisitor : public FileVisitor {
   const Type* Visit(ExpressionStatement* stmt);
   const Type* Visit(DebugStatement* stmt);
   const Type* Visit(AssertStatement* stmt);
+  const Type* Visit(CallSuperStatement* stmt);
 
   void BeginNamespaceFile(Namespace* nspace);
   void EndNamespaceFile(Namespace* nspace);
@@ -320,6 +325,7 @@ class ImplementationVisitor : public FileVisitor {
   void GenerateImplementation(const std::string& dir, Namespace* nspace);
 
   struct ConstructorInfo {
+    const AggregateType* aggregate_type;
     int super_calls;
   };
 
@@ -442,12 +448,9 @@ class ImplementationVisitor : public FileVisitor {
                        const Arguments& arguments,
                        const TypeVector& specialization_types);
 
-  Method* LookupConstructor(LocationReference target,
-                            const Arguments& arguments,
-                            const TypeVector& specialization_types) {
-    return LookupMethod(kConstructMethodName, target, arguments,
-                        specialization_types);
-  }
+  Constructor* LookupConstructor(const AggregateType* aggregate_type,
+                                 const Arguments& arguments,
+                                 const TypeVector& specialization_types);
 
   const Type* GetCommonType(const Type* left, const Type* right);
 
