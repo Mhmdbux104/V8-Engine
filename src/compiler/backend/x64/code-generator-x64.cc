@@ -3724,7 +3724,7 @@ void CodeGenerator::AssembleConstructFrame() {
           rcx, FieldOperand(kWasmInstanceRegister,
                             WasmInstanceObject::kCEntryStubOffset));
       __ Move(rsi, Smi::zero());
-      __ CallRuntimeWithCEntry(Runtime::kThrowWasmStackOverflow, rcx);
+      __ near_call(wasm::WasmCode::kWasmStackGuard, RelocInfo::WASM_STUB_CALL);
       ReferenceMap* reference_map = new (zone()) ReferenceMap(zone());
       RecordSafepoint(reference_map, Safepoint::kSimple,
                       Safepoint::kNoLazyDeopt);
