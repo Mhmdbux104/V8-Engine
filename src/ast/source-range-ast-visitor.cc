@@ -56,7 +56,22 @@ void SourceRangeAstVisitor::MaybeRemoveLastContinuationRange(
   if (statements->is_empty()) return;
 
   Statement* last_statement = statements->last();
-  AstNodeSourceRanges* last_range = source_range_map_->Find(last_statement);
+  AstNodeSourceRanges* last_range = nullptr;
+
+  if (last_statement->IsExpressionStatement() &&
+      static_cast<ExpressionStatement*>(last_statement)
+          ->expression()
+          ->IsThrow()) {
+    // for ThrowStatement, source range is tied to Throw expression not
+    // ExpressionStatement.
+    Throw* throw_expr = static_cast<ExpressionStatement*>(last_statement)
+                            ->expression()
+                            ->AsThrow();
+    last_range = source_range_map_->Find(throw_expr);
+  } else {
+    last_range = source_range_map_->Find(last_statement);
+  }
+
   if (last_range == nullptr) return;
 
   if (last_range->HasRange(SourceRangeKind::kContinuation)) {
