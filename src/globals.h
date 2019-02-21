@@ -236,12 +236,12 @@ constexpr int kExternalAllocationSoftLimit =
 // migrated from new space to large object space. Takes double alignment into
 // account.
 //
-// Current value: Page::kAllocatableMemory (on 32-bit arch) - 512 (slack).
+// Current value: MemoryChunkLayout::AllocatableMemoryInCodePage - 512.
 #ifdef V8_HOST_ARCH_PPC
 // Reduced kMaxRegularHeapObjectSize due to larger page size(64k) on ppc64le
 constexpr int kMaxRegularHeapObjectSize = 327680;
 #else
-constexpr int kMaxRegularHeapObjectSize = 507136;
+constexpr int kMaxRegularHeapObjectSize = 249344;
 #endif
 
 constexpr int kBitsPerByte = 8;
