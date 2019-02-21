@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b1256583_94690f88",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-02-21T15:44:09Z",
+      "side": 1,
+      "message": "nit: Stray change, lets undo it.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 13
+      },
+      "revId": "f6c48003158c85bdd0ee28c6e1cbac64002cc7c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d2ef0c2_60865d64",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3098,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-02-21T15:44:09Z",
+      "side": 1,
+      "message": "nit: This is no longer needed, because we load the C-entry stub as part of the builtin we are calling. Similarly the context is set in the builtin. So neither \"r2\" nor \"cp\" need to be initialized AFAICT.",
+      "range": {
+        "startLine": 3095,
+        "startChar": 0,
+        "endLine": 3098,
+        "endChar": 31
+      },
+      "revId": "f6c48003158c85bdd0ee28c6e1cbac64002cc7c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "435f2fac_b8e5cbe5",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2476,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-02-21T15:44:09Z",
+      "side": 1,
+      "message": "nit: Likewise.",
+      "range": {
+        "startLine": 2473,
+        "startChar": 0,
+        "endLine": 2476,
+        "endChar": 30
+      },
+      "revId": "f6c48003158c85bdd0ee28c6e1cbac64002cc7c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "233451cf_19894ba6",
+        "filename": "src/compiler/backend/ia32/code-generator-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4232,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-02-21T15:44:09Z",
+      "side": 1,
+      "message": "nit: Likewise.",
+      "range": {
+        "startLine": 4230,
+        "startChar": 0,
+        "endLine": 4232,
+        "endChar": 32
+      },
+      "revId": "f6c48003158c85bdd0ee28c6e1cbac64002cc7c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b020ffb_fb11ee5e",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3726,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-02-21T15:44:09Z",
+      "side": 1,
+      "message": "nit: Likewise.",
+      "range": {
+        "startLine": 3723,
+        "startChar": 0,
+        "endLine": 3726,
+        "endChar": 32
+      },
+      "revId": "f6c48003158c85bdd0ee28c6e1cbac64002cc7c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
