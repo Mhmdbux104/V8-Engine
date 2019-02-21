@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12efe2dd_dca82c1e",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2764,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-02-21T15:11:30Z",
+      "side": 1,
+      "message": "Nit: add an empty line before.",
+      "revId": "224346479dbdfcb8d49bddc6d02b43eb34a193f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e290ff8_3523b72a",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2782,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-02-21T15:11:30Z",
+      "side": 1,
+      "message": "Now that we have the iterator from the unsuccessful lookup, we could use that to hint the search for the insertion, e.g. by using this overload:\niterator insert( const_iterator hint, const value_type\u0026 value );",
+      "range": {
+        "startLine": 2782,
+        "startChar": 29,
+        "endLine": 2782,
+        "endChar": 35
+      },
+      "revId": "224346479dbdfcb8d49bddc6d02b43eb34a193f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad7258ac_a287e71a",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2789,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-02-21T15:11:30Z",
+      "side": 1,
+      "message": "Since this is used mostly as output parameter, can we pass it as a reference instead of as a pointer? If you prefer keeping it as a pointer, please add a\nCHECK_NOT_NULL(processed);\nat the beginning of the method.",
+      "range": {
+        "startLine": 2789,
+        "startChar": 41,
+        "endLine": 2789,
+        "endChar": 69
+      },
+      "revId": "224346479dbdfcb8d49bddc6d02b43eb34a193f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80576bbc_606e74d1",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2796,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-02-21T15:11:30Z",
+      "side": 1,
+      "message": "Nit: Could we rename this and the iterator below to avoid accidental name collisions with std::map?",
+      "range": {
+        "startLine": 2796,
+        "startChar": 19,
+        "endLine": 2796,
+        "endChar": 22
+      },
+      "revId": "224346479dbdfcb8d49bddc6d02b43eb34a193f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8806b876_6a9f4d63",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-02-21T15:11:30Z",
+      "side": 1,
+      "message": "ProcessedFeedback still leaves the question \"Who and how processed this?\" if you\u0027re not in the concurrent compilation context. Could we make the name slightly more to the point, e.g. by renaming it to SerializedFeedback or BrokerSpecificFeedback?",
+      "range": {
+        "startLine": 618,
+        "startChar": 7,
+        "endLine": 618,
+        "endChar": 24
+      },
+      "revId": "224346479dbdfcb8d49bddc6d02b43eb34a193f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6f2e911_f29ed7d1",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-02-21T15:11:30Z",
+      "side": 1,
+      "message": "Nice that we have this typedef! Can we use it in the declaration of ProcessedFeedback as well?",
+      "revId": "224346479dbdfcb8d49bddc6d02b43eb34a193f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0479b54_b3e33e41",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-02-21T15:11:30Z",
+      "side": 1,
+      "message": "Why do the stores need to clear the accumulator?",
+      "revId": "224346479dbdfcb8d49bddc6d02b43eb34a193f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
