@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "817813ca_350d3981",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-02-21T21:50:27Z",
+      "side": 1,
+      "message": "Why is this failing from this ICU roll? What changed in this roll? Shouldn\u0027t they have always failed like with the other Android tests that have been added to the skiplist?",
+      "revId": "83dc8b6c2a966ec96de90a970d1e278ad6f0f812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f06a5577_6cd9fcc2",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-02-21T21:50:27Z",
+      "side": 1,
+      "message": "nit: you can combine the two if and else if",
+      "revId": "83dc8b6c2a966ec96de90a970d1e278ad6f0f812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
