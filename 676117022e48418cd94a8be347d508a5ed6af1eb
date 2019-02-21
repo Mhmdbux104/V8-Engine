@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f780aea_4dc26c82",
+        "filename": "test/mjsunit/regress/regress-933776.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-21T08:26:34Z",
+      "side": 1,
+      "message": "nit: Rename to \"pattern\" or similar.",
+      "revId": "676117022e48418cd94a8be347d508a5ed6af1eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
