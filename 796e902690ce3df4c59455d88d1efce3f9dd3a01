@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04dde5b5_41291dda",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-21T16:01:13Z",
+      "side": 1,
+      "message": "Please insert a newline between these (otherwise gerrit uses the whole two lines as the title). Also, ideally just have a single title line and explain details in the description, i.e.:\n\n[Turbofan] Introduce LoadStackArgument to represent loading tagged arguments from the stack\n\n... Reasons why this is needed for pointer compression...",
+      "revId": "796e902690ce3df4c59455d88d1efce3f9dd3a01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acb85937_a95e1c9e",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4351,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-21T16:01:13Z",
+      "side": 1,
+      "message": "object_pattern isn\u0027t the right name (that is specific to what LoadMessage is loading). Just \"argument\" would probably be fine",
+      "revId": "796e902690ce3df4c59455d88d1efce3f9dd3a01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd57f20c_475384ff",
+        "filename": "src/compiler/escape-analysis-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-21T16:01:13Z",
+      "side": 1,
+      "message": "If we do the comment I suggest in simplified-operator.cc of putting this operator in the cache, then there is no need to cache this outwith the loop since it won\u0027t do any allocation, we can just inline the op into:\n   NodeProperties::ChangeOp(load, jsgraph()-\u003esimplified()-\u003eLoadStackArgument())",
+      "revId": "796e902690ce3df4c59455d88d1efce3f9dd3a01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "254e1813_7d6687fc",
+        "filename": "src/compiler/simplified-operator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1732,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-21T16:01:13Z",
+      "side": 1,
+      "message": "We should probably just return a cached version of this operator since it doesn\u0027t have any variable arguments (we can do similarly for Load/StoreMessage) - see EnsureWritableFastElements() for an example.",
+      "range": {
+        "startLine": 1729,
+        "startChar": 9,
+        "endLine": 1732,
+        "endChar": 54
+      },
+      "revId": "796e902690ce3df4c59455d88d1efce3f9dd3a01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
