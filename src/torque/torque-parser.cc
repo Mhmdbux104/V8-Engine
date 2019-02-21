@@ -29,6 +29,14 @@ struct TypeswitchCase {
   Statement* block;
 };
 
+struct ConstructorInitializer {
+  base::Optional<std::string> field_name;
+  base::Optional<Expression*> value;
+  base::Optional<Statement*> super_call;
+};
+
+using ConstructorInitializerList = std::vector<ConstructorInitializer>;
+
 enum class ParseResultHolderBase::TypeId {
   kStdString,
   kBool,
@@ -58,6 +66,9 @@ enum class ParseResultHolderBase::TypeId {
   kOptionalRangeExpression,
   kTypeList,
   kOptionalTypeList,
+  kConstructorInitializer,
+  kConstructorInitializerList,
+  kOptionalConstructorInitializerList,
   kLabelAndTypes,
   kStdVectorOfLabelAndTypes,
   kStdVectorOfLabelBlockPtr,
@@ -172,6 +183,18 @@ V8_EXPORT_PRIVATE const ParseResultTypeId
     ParseResultHolder<base::Optional<TypeList>>::id =
         ParseResultTypeId::kOptionalTypeList;
 template <>
+V8_EXPORT_PRIVATE const ParseResultTypeId
+    ParseResultHolder<ConstructorInitializer>::id =
+        ParseResultTypeId::kConstructorInitializer;
+template <>
+V8_EXPORT_PRIVATE const ParseResultTypeId
+    ParseResultHolder<ConstructorInitializerList>::id =
+        ParseResultTypeId::kConstructorInitializerList;
+template <>
+V8_EXPORT_PRIVATE const ParseResultTypeId
+    ParseResultHolder<base::Optional<ConstructorInitializerList>>::id =
+        ParseResultTypeId::kOptionalConstructorInitializerList;
+template <>
 V8_EXPORT_PRIVATE const ParseResultTypeId ParseResultHolder<LabelAndTypes>::id =
     ParseResultTypeId::kLabelAndTypes;
 template <>
@@ -258,6 +281,7 @@ Expression* MakeCall(IdentifierExpression* callee,
   // were created.
   Expression* result = nullptr;
   if (target) {
+    DCHECK(callee->name != kSuperMethodName);
     result = MakeNode<CallMethodExpression>(*target, callee, arguments, labels);
   } else {
     result = MakeNode<CallExpression>(callee, arguments, labels);
@@ -282,18 +306,7 @@ base::Optional<ParseResult> MakeCall(ParseResultIterator* child_results) {
   auto args = child_results->NextAs<std::vector<Expression*>>();
   auto otherwise = child_results->NextAs<std::vector<Statement*>>();
   IdentifierExpression* target = IdentifierExpression::cast(callee);
-  if (target->name == kSuperMethodName) {
-    if (target->namespace_qualification.size() != 0) {
-      ReportError(
-          "\"super\" invocation cannot be used with namespace qualification");
-    }
-    target = MakeNode<IdentifierExpression>(kSuperMethodName);
-    return ParseResult{
-        MakeCall(target, MakeNode<IdentifierExpression>(kThisParameterName),
-                 args, otherwise)};
-  } else {
-    return ParseResult{MakeCall(target, base::nullopt, args, otherwise)};
-  }
+  return ParseResult{MakeCall(target, base::nullopt, args, otherwise)};
 }
 
 base::Optional<ParseResult> MakeMethodCall(ParseResultIterator* child_results) {
@@ -415,10 +428,14 @@ base::Optional<ParseResult> MakeDebugStatement(
   return ParseResult{result};
 }
 
-base::Optional<ParseResult> MakeVoidType(ParseResultIterator* child_results) {
+TypeExpression* MakeVoidTypeExpression() {
   TypeExpression* result =
       MakeNode<BasicTypeExpression>(std::vector<std::string>{}, false, "void");
-  return ParseResult{result};
+  return result;
+}
+
+base::Optional<ParseResult> MakeVoidType(ParseResultIterator* child_results) {
+  return ParseResult{MakeVoidTypeExpression()};
 }
 
 base::Optional<ParseResult> MakeExternalMacro(
@@ -570,6 +587,54 @@ base::Optional<ParseResult> MakeTypeDeclaration(
   return ParseResult{result};
 }
 
+base::Optional<ParseResult> MakeConstructorInitializer(
+    ParseResultIterator* child_results) {
+  auto field_name = child_results->NextAs<std::string>();
+  auto value = child_results->NextAs<Expression*>();
+  ConstructorInitializer initializer{field_name, value, base::nullopt};
+  return ParseResult{std::move(initializer)};
+}
+
+base::Optional<ParseResult> MakeSuperInitializer(
+    ParseResultIterator* child_results) {
+  auto arguments = child_results->NextAs<std::vector<Expression*>>();
+  Statement* result = MakeNode<CallSuperStatement>(arguments);
+  ConstructorInitializer initializer{base::nullopt, base::nullopt, result};
+  return ParseResult{std::move(initializer)};
+}
+
+base::Optional<ParseResult> MakeConstructorDeclaration(
+    ParseResultIterator* child_results) {
+  auto transitioning = child_results->NextAs<bool>();
+  auto args = child_results->NextAs<ParameterList>();
+  auto initializers =
+      child_results->NextAs<base::Optional<ConstructorInitializerList>>();
+  base::Optional<Statement*> super_call;
+  std::vector<FieldInitializer> field_initializers;
+  if (initializers) {
+    size_t current = 0;
+    for (const ConstructorInitializer& initialier : *initializers) {
+      if (initialier.super_call) {
+        if (current != 0) {
+          ReportError("super call must be first in list of initializers");
+        }
+        super_call = initialier.super_call;
+      } else {
+        field_initializers.push_back(
+            FieldInitializer{*initialier.field_name, *initialier.value});
+      }
+      ++current;
+    }
+  }
+  auto labels = child_results->NextAs<LabelAndTypesVector>();
+  auto body = child_results->NextAs<Statement*>();
+  MacroDeclaration* macro = MakeNode<TorqueConstructorDeclaration>(
+      transitioning, args, MakeVoidTypeExpression(), super_call,
+      field_initializers, labels);
+  Declaration* result = MakeNode<StandardDeclaration>(macro, body);
+  return ParseResult{result};
+}
+
 base::Optional<ParseResult> MakeMethodDeclaration(
     ParseResultIterator* child_results) {
   auto transitioning = child_results->NextAs<bool>();
@@ -599,11 +664,13 @@ base::Optional<ParseResult> MakeClassDeclaration(
   }
   auto extends = child_results->NextAs<base::Optional<std::string>>();
   auto generates = child_results->NextAs<base::Optional<std::string>>();
+  auto constructors = child_results->NextAs<std::vector<Declaration*>>();
   auto methods = child_results->NextAs<std::vector<Declaration*>>();
   auto fields = child_results->NextAs<std::vector<ClassFieldExpression>>();
   Declaration* result = MakeNode<ClassDeclaration>(
       std::move(name), is_extern, transient, std::move(extends),
-      std::move(generates), std::move(methods), fields);
+      std::move(generates), std::move(constructors), std::move(methods),
+      fields);
   return ParseResult{result};
 }
 
@@ -638,10 +705,12 @@ base::Optional<ParseResult> MakeSpecializationDeclaration(
 base::Optional<ParseResult> MakeStructDeclaration(
     ParseResultIterator* child_results) {
   auto name = child_results->NextAs<std::string>();
+  auto constructors = child_results->NextAs<std::vector<Declaration*>>();
   auto methods = child_results->NextAs<std::vector<Declaration*>>();
   auto fields = child_results->NextAs<std::vector<StructFieldExpression>>();
-  Declaration* result = MakeNode<StructDeclaration>(
-      std::move(name), std::move(methods), std::move(fields));
+  Declaration* result =
+      MakeNode<StructDeclaration>(std::move(name), std::move(constructors),
+                                  std::move(methods), std::move(fields));
   return ParseResult{result};
 }
 
@@ -1576,8 +1645,12 @@ struct TorqueGrammar : Grammar {
            MakeIfStatement),
       Rule(
           {
-              Token("typeswitch"), Token("("), expression, Token(")"),
-              Token("{"), NonemptyList<TypeswitchCase>(&typeswitchCase),
+              Token("typeswitch"),
+              Token("("),
+              expression,
+              Token(")"),
+              Token("{"),
+              NonemptyList<TypeswitchCase>(&typeswitchCase),
               Token("}"),
           },
           MakeTypeswitchStatement),
@@ -1610,6 +1683,21 @@ struct TorqueGrammar : Grammar {
       Rule({&block}, CastParseResult<Statement*, base::Optional<Statement*>>),
       Rule({Token(";")}, YieldDefaultValue<base::Optional<Statement*>>)};
 
+  Symbol constructorInitializer = {
+      Rule({&identifier, Token("("), expression, Token(")")},
+           MakeConstructorInitializer),
+      Rule({Token("super"), &argumentList}, MakeSuperInitializer)};
+
+  // Result: Declaration*
+  Symbol constructor = {Rule(
+      {CheckIf(Token("transitioning")), Token("constructor"),
+       &parameterListNoVararg,
+       Optional<ConstructorInitializerList>(
+           Sequence({Token(":"), NonemptyList<ConstructorInitializer>(
+                                     &constructorInitializer, Token(","))})),
+       optionalLabelList, &block},
+      MakeConstructorDeclaration)};
+
   // Result: Declaration*
   Symbol method = {Rule(
       {CheckIf(Token("transitioning")),
@@ -1631,11 +1719,12 @@ struct TorqueGrammar : Grammar {
             Optional<std::string>(Sequence({Token("extends"), &identifier})),
             Optional<std::string>(
                 Sequence({Token("generates"), &externalString})),
-            Token("{"), List<Declaration*>(&method),
+            Token("{"), List<Declaration*>(&constructor),
+            List<Declaration*>(&method),
             List<ClassFieldExpression>(&classField), Token("}")},
            MakeClassDeclaration),
       Rule({Token("struct"), &identifier, Token("{"),
-            List<Declaration*>(&method),
+            List<Declaration*>(&constructor), List<Declaration*>(&method),
             List<StructFieldExpression>(&structField), Token("}")},
            MakeStructDeclaration),
       Rule({CheckIf(Token("transient")), Token("type"), &identifier,

@@ -91,14 +91,11 @@ namespace array_map {
   }
 
   struct Vector {
-    constructor(implicit context: Context)(length: Smi) {
-      this.fixedArray = length > 0 ?
-          AllocateFixedArrayWithHoles(
-              SmiUntag(length), kAllowLargeObjectAllocation) :
-          kEmptyFixedArray;
-      this.onlySmis = this.onlyNumbers = true;
-      this.skippedElements = false;
-    }
+    constructor(implicit context: Context)(length: Smi): fixedArray(
+        length > 0 ? AllocateFixedArrayWithHoles(
+                         SmiUntag(length), kAllowLargeObjectAllocation) :
+                     kEmptyFixedArray),
+        onlySmis(true), onlyNumbers(true), skippedElements(false) {}
 
     ReportSkippedElement() {
       this.skippedElements = true;
