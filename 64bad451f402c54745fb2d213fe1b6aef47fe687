@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c5e79ec_681b3223",
+        "filename": "src/string-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-21T08:12:37Z",
+      "side": 0,
+      "message": "So along this path, we DCHECK(length \u003c capacity) 3 times: here, in FixedArrayBuilder::Add, and in FixedArray::set. I removed all but the last.",
+      "revId": "64bad451f402c54745fb2d213fe1b6aef47fe687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
