@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9d8e89fc_196088a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2019-02-21T23:37:53Z",
+      "side": 1,
+      "message": "I have no idea with these tests were passed before. All these tests depend on env vars and they were skipped on Windows but somehow were not on Android before.",
+      "parentUuid": "817813ca_350d3981",
+      "revId": "83dc8b6c2a966ec96de90a970d1e278ad6f0f812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f06a5577_6cd9fcc2",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 9
@@ -33,6 +51,24 @@
       "revId": "83dc8b6c2a966ec96de90a970d1e278ad6f0f812",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "440904e4_f9dc054a",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2019-02-21T23:37:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f06a5577_6cd9fcc2",
+      "revId": "83dc8b6c2a966ec96de90a970d1e278ad6f0f812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
