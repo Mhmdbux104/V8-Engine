@@ -16,6 +16,24 @@
       "revId": "bf4eb8c7fb4f3bdaef2907fdd02010819af9d586",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "289a5588_b4fd7ee7",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-02-21T21:46:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27fbc38a_3c4d0894",
+      "revId": "bf4eb8c7fb4f3bdaef2907fdd02010819af9d586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
