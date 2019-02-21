@@ -51,6 +51,7 @@ static const char* const CONST_INT32_TYPE_STRING = "constexpr int32";
 static const char* const CONST_FLOAT64_TYPE_STRING = "constexpr float64";
 
 class AggregateType;
+class Constructor;
 class Macro;
 class Method;
 class StructType;
@@ -418,14 +419,18 @@ class AggregateType : public Type {
   std::string GetGeneratedMethodName(const std::string& name) const {
     return "_method_" + name_ + "_" + name;
   }
+  virtual const StructType* GetConstructorThisStructType() const = 0;
 
   virtual const Field& RegisterField(Field field) {
     fields_.push_back(field);
     return fields_.back();
   }
 
+  void RegisterConstructor(Constructor* constructor) {
+    constructors_.push_back(constructor);
+  }
   void RegisterMethod(Method* method) { methods_.push_back(method); }
-  std::vector<Method*> Constructors() const;
+  std::vector<Constructor*> Constructors() const { return constructors_; }
   const std::vector<Method*>& Methods() const { return methods_; }
   std::vector<Method*> Methods(const std::string& name) const;
 
@@ -441,6 +446,7 @@ class AggregateType : public Type {
  private:
   Namespace* namespace_;
   std::string name_;
+  std::vector<Constructor*> constructors_;
   std::vector<Method*> methods_;
   std::vector<Field> fields_;
 };
@@ -450,6 +456,9 @@ class StructType final : public AggregateType {
   DECLARE_TYPE_BOILERPLATE(StructType)
   std::string ToExplicitString() const override;
   std::string GetGeneratedTypeName() const override;
+  const StructType* GetConstructorThisStructType() const override {
+    return this;
+  }
 
   void SetDerivedFrom(const ClassType* derived_from) {
     derived_from_ = derived_from;
@@ -481,6 +490,9 @@ class ClassType final : public AggregateType {
   bool HasIndexedField() const override;
   size_t size() const { return size_; }
   StructType* struct_type() const { return this_struct_; }
+  const StructType* GetConstructorThisStructType() const override {
+    return struct_type();
+  }
   const ClassType* GetSuperClass() const {
     if (parent() == nullptr) return nullptr;
     return parent()->IsClassType() ? ClassType::DynamicCast(parent()) : nullptr;

@@ -45,6 +45,7 @@ class Declarable {
     kNamespace,
     kMacro,
     kMethod,
+    kConstructor,
     kBuiltin,
     kRuntimeFunction,
     kIntrinsic,
@@ -55,8 +56,11 @@ class Declarable {
   };
   Kind kind() const { return kind_; }
   bool IsNamespace() const { return kind() == kNamespace; }
-  bool IsMacro() const { return kind() == kMacro || kind() == kMethod; }
+  bool IsMacro() const {
+    return kind() == kMacro || kind() == kMethod || kind() == kConstructor;
+  }
   bool IsMethod() const { return kind() == kMethod; }
+  bool IsConstructor() const { return kind() == kConstructor; }
   bool IsIntrinsic() const { return kind() == kIntrinsic; }
   bool IsBuiltin() const { return kind() == kBuiltin; }
   bool IsRuntimeFunction() const { return kind() == kRuntimeFunction; }
@@ -68,7 +72,7 @@ class Declarable {
   bool IsScope() const { return IsNamespace() || IsCallable(); }
   bool IsCallable() const {
     return IsMacro() || IsBuiltin() || IsRuntimeFunction() || IsIntrinsic() ||
-           IsMethod();
+           IsMethod() || IsConstructor();
   }
   virtual const char* type_name() const { return "<<unknown>>"; }
   Scope* ParentScope() const { return parent_scope_; }
@@ -248,7 +252,7 @@ class Callable : public Scope {
     return signature_.parameter_names;
   }
   bool HasReturnValue() const {
-    return !signature_.return_type->IsVoidOrNever();
+    return !GetReturnStatementType()->IsVoidOrNever();
   }
   void IncrementReturns() { ++returns_; }
   bool HasReturns() const { return returns_; }
@@ -257,7 +261,7 @@ class Callable : public Scope {
   bool IsExternal() const { return !body_.has_value(); }
   virtual bool ShouldBeInlined() const { return false; }
   virtual bool ShouldGenerateExternalCode() const { return !ShouldBeInlined(); }
-  bool IsConstructor() const { return readable_name_ == kConstructMethodName; }
+  const Type* GetReturnStatementType() const;
 
  protected:
   Callable(Declarable::Kind kind, std::string external_name,
@@ -328,10 +332,8 @@ class Method : public Macro {
  public:
   DECLARE_DECLARABLE_BOILERPLATE(Method, Method)
   bool ShouldBeInlined() const override {
-    return Macro::ShouldBeInlined() ||
-           signature()
-               .parameter_types.types[signature().implicit_count]
-               ->IsStructType();
+    if (aggregate_type()->IsStructType()) return true;
+    return Macro::ShouldBeInlined();
   }
   AggregateType* aggregate_type() const { return aggregate_type_; }
 
@@ -345,6 +347,33 @@ class Method : public Macro {
               signature, transitioning, body),
         aggregate_type_(aggregate_type) {}
   AggregateType* aggregate_type_;
+};
+
+class Constructor : public Macro {
+ public:
+  DECLARE_DECLARABLE_BOILERPLATE(Constructor, Constructor)
+  bool ShouldBeInlined() const override { return true; }
+  AggregateType* aggregate_type() const { return aggregate_type_; }
+  base::Optional<Statement*> super_call() const { return super_call_; }
+  const std::vector<FieldInitializer>& field_initializers() const {
+    return field_initializers_;
+  }
+
+ private:
+  friend class Declarations;
+  Constructor(AggregateType* aggregate_type, const Signature& signature,
+              bool transitioning, base::Optional<Statement*> super_call,
+              std::vector<FieldInitializer> field_initializers, Statement* body)
+      : Macro(Declarable::kConstructor,
+              aggregate_type->GetGeneratedMethodName(kConstructMethodName),
+              kConstructMethodName, CurrentNamespace()->ExternalName(),
+              signature, transitioning, body),
+        aggregate_type_(aggregate_type),
+        super_call_(std::move(super_call)),
+        field_initializers_(std::move(field_initializers)) {}
+  AggregateType* aggregate_type_;
+  base::Optional<Statement*> super_call_;
+  std::vector<FieldInitializer> field_initializers_;
 };
 
 class Builtin : public Callable {

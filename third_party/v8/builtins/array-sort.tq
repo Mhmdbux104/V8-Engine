@@ -35,30 +35,25 @@ namespace array {
   class SortState {
     constructor(implicit context: Context)(
         receiver: JSReceiver, comparefn: Undefined | Callable,
-        initialReceiverLength: Number, forceGeneric: constexpr bool) {
-      this.receiver = receiver;
-      this.userCmpFn = comparefn;
-      this.sortComparePtr =
-          comparefn != Undefined ? SortCompareUserFn : SortCompareDefault;
-      this.bailoutStatus = kSuccess;
-      const map = receiver.map;
-      this.initialReceiverMap = map;
-      this.initialReceiverLength = initialReceiverLength;
-
-      this.minGallop = kMinGallopWins;
-      this.tempArray = kEmptyFixedArray;
-
-      this.pendingRunsSize = 0;
-      this.pendingRuns =
-          AllocateZeroedFixedArray(Convert<intptr>(kMaxMergePending));
-
+        initialReceiverLength: Number,
+        forceGeneric: constexpr bool): receiver(receiver),
+        userCmpFn(comparefn),
+        sortComparePtr(
+            comparefn != Undefined ? SortCompareUserFn : SortCompareDefault),
+        bailoutStatus(kSuccess), initialReceiverMap(receiver.map),
+        initialReceiverLength(initialReceiverLength), minGallop(kMinGallopWins),
+        tempArray(kEmptyFixedArray), pendingRunsSize(0),
+        pendingRuns(
+            AllocateZeroedFixedArray(Convert<intptr>(kMaxMergePending))),
+        accessor(kGenericElementsAccessorId),
+        loadFn(Load<GenericElementsAccessor>),
+        storeFn(Store<GenericElementsAccessor>),
+        canUseSameAccessorFn(CanUseSameAccessor<GenericElementsAccessor>) {
+      const map = this.initialReceiverMap;
       try {
-        if constexpr (forceGeneric) {
-          goto Generic;
-        } else {
+        if constexpr (!forceGeneric) {
           GotoIfForceSlowPath() otherwise Slow;
           let a: FastJSArray = Cast<FastJSArray>(receiver) otherwise Slow;
-
           const elementsKind: ElementsKind = map.elements_kind;
           this.accessor = kFastElementsAccessorId;
           if (IsDoubleElementsKind(elementsKind)) {
@@ -76,7 +71,6 @@ namespace array {
             this.canUseSameAccessorFn =
                 CanUseSameAccessor<FastSmiOrObjectElements>;
           }
-          return;
         }
       }
       label Slow {
@@ -86,15 +80,7 @@ namespace array {
           this.loadFn = Load<DictionaryElements>;
           this.storeFn = Store<DictionaryElements>;
           this.canUseSameAccessorFn = CanUseSameAccessor<DictionaryElements>;
-        } else {
-          goto Generic;
         }
-      }
-      label Generic {
-        this.accessor = kGenericElementsAccessorId;
-        this.loadFn = Load<GenericElementsAccessor>;
-        this.storeFn = Store<GenericElementsAccessor>;
-        this.canUseSameAccessorFn = CanUseSameAccessor<GenericElementsAccessor>;
       }
     }
 
@@ -578,7 +564,8 @@ namespace array {
     let to: Smi = srcPos + length;
     try {
       while (srcIdx < to) {
-        CallStore(store, dstIdx++, tempArray.objects[srcIdx++]) otherwise Bailout;
+        CallStore(store, dstIdx++, tempArray.objects[srcIdx++])
+            otherwise Bailout;
       }
       return kSuccess;
     }
@@ -1106,8 +1093,8 @@ namespace array {
           assert(lengthA > 1 && lengthB > 0);
 
           let elementB = CallLoad(load, cursorB) otherwise Bailout;
-          let order =
-              CallCompareFn(elementB, tempArray.objects[cursorTemp]) otherwise Bailout;
+          let order = CallCompareFn(elementB, tempArray.objects[cursorTemp])
+              otherwise Bailout;
 
           if (order < 0) {
             CopyElement(load, store, cursorB, dest) otherwise Bailout;
@@ -1121,7 +1108,8 @@ namespace array {
             if (lengthB == 0) goto Succeed;
             if (nofWinsB >= minGallop) break;
           } else {
-            CallStore(store, dest, tempArray.objects[cursorTemp]) otherwise Bailout;
+            CallStore(store, dest, tempArray.objects[cursorTemp])
+                otherwise Bailout;
 
             ++cursorTemp;
             ++dest;
@@ -1168,8 +1156,8 @@ namespace array {
           CopyElement(load, store, cursorB++, dest++) otherwise Bailout;
           if (--lengthB == 0) goto Succeed;
 
-          nofWinsB =
-              CallGallopLeft(load, tempArray.objects[cursorTemp], cursorB, lengthB, 0)
+          nofWinsB = CallGallopLeft(
+              load, tempArray.objects[cursorTemp], cursorB, lengthB, 0)
               otherwise Bailout;
           assert(nofWinsB >= 0);
           if (nofWinsB > 0) {
@@ -1181,7 +1169,8 @@ namespace array {
 
             if (lengthB == 0) goto Succeed;
           }
-          CallStore(store, dest++, tempArray.objects[cursorTemp++]) otherwise Bailout;
+          CallStore(store, dest++, tempArray.objects[cursorTemp++])
+              otherwise Bailout;
           if (--lengthA == 1) goto CopyB;
         }
         ++minGallop;  // Penalize it for leaving galloping mode
@@ -1197,7 +1186,8 @@ namespace array {
       assert(lengthA == 1 && lengthB > 0);
       // The last element of run A belongs at the end of the merge.
       CallCopyWithinSortArray(cursorB, dest, lengthB) otherwise Bailout;
-      CallStore(store, dest + lengthB, tempArray.objects[cursorTemp]) otherwise Bailout;
+      CallStore(store, dest + lengthB, tempArray.objects[cursorTemp])
+          otherwise Bailout;
     }
   }
 
@@ -1249,8 +1239,8 @@ namespace array {
           assert(lengthA > 0 && lengthB > 1);
 
           let elementA = CallLoad(load, cursorA) otherwise Bailout;
-          let order =
-              CallCompareFn(tempArray.objects[cursorTemp], elementA) otherwise Bailout;
+          let order = CallCompareFn(tempArray.objects[cursorTemp], elementA)
+              otherwise Bailout;
 
           if (order < 0) {
             CopyElement(load, store, cursorA, dest) otherwise Bailout;
@@ -1264,7 +1254,8 @@ namespace array {
             if (lengthA == 0) goto Succeed;
             if (nofWinsA >= minGallop) break;
           } else {
-            CallStore(store, dest, tempArray.objects[cursorTemp]) otherwise Bailout;
+            CallStore(store, dest, tempArray.objects[cursorTemp])
+                otherwise Bailout;
 
             --cursorTemp;
             --dest;
@@ -1306,7 +1297,8 @@ namespace array {
             lengthA = lengthA - nofWinsA;
             if (lengthA == 0) goto Succeed;
           }
-          CallStore(store, dest--, tempArray.objects[cursorTemp--]) otherwise Bailout;
+          CallStore(store, dest--, tempArray.objects[cursorTemp--])
+              otherwise Bailout;
           if (--lengthB == 1) goto CopyA;
 
           let key = CallLoad(load, cursorA) otherwise Bailout;

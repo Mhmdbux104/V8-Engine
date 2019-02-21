@@ -218,14 +218,51 @@ Macro* Declarations::DeclareMacro(
   return macro;
 }
 
+Constructor* Declarations::CreateConstructor(
+    AggregateType* container_type, Signature signature, bool transitioning,
+    base::Optional<Statement*> super_call,
+    std::vector<FieldInitializer> field_initializers, Statement* body) {
+  std::map<std::string, Expression*> initializer_map;
+  for (auto initializer : field_initializers) {
+    if (initializer_map.find(initializer.field) != initializer_map.end()) {
+      ReportError("duplicate field initialization for field ",
+                  initializer.field);
+    }
+    initializer_map[initializer.field] = initializer.value;
+  }
+
+  for (auto field : container_type->fields()) {
+    auto i = initializer_map.find(field.name_and_type.name);
+    if (i == initializer_map.end()) {
+      ReportError("missing initializer for field \"", field.name_and_type.name,
+                  "\"", " in constructor for container \"",
+                  container_type->name(), "\"");
+    } else if (field.index) {
+      ReportError(
+          "cannot initialize \"", field.name_and_type.name,
+          "\" because initialization of indexed fields is not yet supported");
+    }
+    initializer_map.erase(i);
+  }
+  if (initializer_map.size() > 0) {
+    ReportError("field \"", initializer_map.begin()->first,
+                "\" referenced in initializer doesn't exist");
+  }
+
+  Constructor* result = RegisterDeclarable(std::unique_ptr<Constructor>(
+      new Constructor(container_type, std::move(signature), transitioning,
+                      super_call, field_initializers, body)));
+  container_type->RegisterConstructor(result);
+  return result;
+}
+
 Method* Declarations::CreateMethod(AggregateType* container_type,
                                    const std::string& name, Signature signature,
                                    bool transitioning, Statement* body) {
   std::string generated_name{container_type->GetGeneratedMethodName(name)};
-  Method* result = RegisterDeclarable(std::unique_ptr<Method>(
-      new Method(container_type, container_type->GetGeneratedMethodName(name),
-                 name, CurrentNamespace()->ExternalName(), std::move(signature),
-                 transitioning, body)));
+  Method* result = RegisterDeclarable(std::unique_ptr<Method>(new Method(
+      container_type, generated_name, name, CurrentNamespace()->ExternalName(),
+      std::move(signature), transitioning, body)));
   container_type->RegisterMethod(result);
   return result;
 }
