@@ -555,11 +555,13 @@ std::string DefaultLocale(Isolate* isolate) {
     // Translate ICU's fallback locale to a well-known locale.
     if (strcmp(default_locale.getName(), "en_US_POSIX") == 0) {
       isolate->set_default_locale("en-US");
+    } else if (strcmp(default_locale.getName(), "und") == 0) {
+      isolate->set_default_locale("en-US");
     } else {
       // Set the locale
       isolate->set_default_locale(
           default_locale.isBogus()
-              ? "und"
+              ? "en-US"
               : Intl::ToLanguageTag(default_locale).FromJust());
     }
     DCHECK(!isolate->default_locale().empty());
