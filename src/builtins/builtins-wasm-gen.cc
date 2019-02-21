@@ -212,6 +212,7 @@ TF_BUILTIN(WasmMemoryGrow, WasmBuiltinsAssembler) {
   TNode<Object> context = LoadContextFromInstance(instance);
   TNode<Smi> ret_smi = UncheckedCast<Smi>(CallRuntimeWithCEntry(
       Runtime::kWasmMemoryGrow, centry, context, instance, num_pages_smi));
+  CallRuntimeWithCEntry(Runtime::kWasmStackGuard, centry, context);
   TNode<Int32T> ret = SmiToInt32(ret_smi);
   ReturnRaw(ret);
 
