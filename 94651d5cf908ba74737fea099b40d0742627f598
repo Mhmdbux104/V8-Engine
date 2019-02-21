@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cca5f5ec_ee43fa12",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3217,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-02-21T14:26:06Z",
+      "side": 1,
+      "message": "I wonder if it\u0027d be better to push ParseFunctionExpression into ParsePrimaryExpression\u0027s big switch statement, and rely on that one\u0027s stack overflow check? Possibly even also move super and import into ParsePrimaryExpression and make ParseMemberExpresssion just call ParsePrimaryExpression+ParseMemberExpressionContinuation",
+      "range": {
+        "startLine": 3217,
+        "startChar": 0,
+        "endLine": 3217,
+        "endChar": 0
+      },
+      "revId": "94651d5cf908ba74737fea099b40d0742627f598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
