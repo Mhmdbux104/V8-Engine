@@ -5998,6 +5998,15 @@ TNode<BoolT> CodeStubAssembler::IsPromiseSpeciesProtectorCellInvalid() {
   return WordEqual(cell_value, invalid);
 }
 
+TNode<BoolT> CodeStubAssembler::IsMockArrayBufferAllocatorFlag() {
+  TNode<Word32T> flag_value = UncheckedCast<Word32T>(Load(
+      MachineType::Uint8(),
+      ExternalConstant(
+          ExternalReference::address_of_mock_arraybuffer_allocator_flag())));
+  return Word32NotEqual(Word32And(flag_value, Int32Constant(0xFF)),
+                        Int32Constant(0));
+}
+
 TNode<BoolT> CodeStubAssembler::IsPrototypeInitialArrayPrototype(
     SloppyTNode<Context> context, SloppyTNode<Map> map) {
   Node* const native_context = LoadNativeContext(context);
@@ -13799,6 +13808,8 @@ TNode<String> CodeStubAssembler::TaggedToDirectString(TNode<Object> value,
 namespace {}  // namespace
 
 // TODO(pwong): Remove. This is a workaround for crbug.com/v8/8719
-namespace {}  // namespace
+namespace {
+typedef int integer;
+}  // namespace
 
 }  // namespace v8
