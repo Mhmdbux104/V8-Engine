@@ -13786,4 +13786,8 @@ TNode<String> CodeStubAssembler::TaggedToDirectString(TNode<Object> value,
 }
 
 }  // namespace internal
+
+// TODO(8719): Hack to workaround gcc compiler bug, see crbug.com/v8/8719
+namespace {}
+
 }  // namespace v8
