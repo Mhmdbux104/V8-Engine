@@ -1487,7 +1487,9 @@ TNode<Object> CodeStubAssembler::LoadJSArgumentsObjectWithLength(
 TNode<Smi> CodeStubAssembler::LoadFastJSArrayLength(
     SloppyTNode<JSArray> array) {
   TNode<Object> length = LoadJSArrayLength(array);
-  CSA_ASSERT(this, IsFastElementsKind(LoadElementsKind(array)));
+  CSA_ASSERT(this,
+             Word32Or(IsFastElementsKind(LoadElementsKind(array)),
+                      IsFrozenOrSealedElementsKind(LoadElementsKind(array))));
   // JSArray length is always a positive Smi for fast arrays.
   CSA_SLOW_ASSERT(this, TaggedIsPositiveSmi(length));
   return UncheckedCast<Smi>(length);
@@ -2417,6 +2419,7 @@ TNode<Object> CodeStubAssembler::LoadFixedArrayBaseElementAsTagged(
 
   int32_t kinds[] = {// Handled by if_packed.
                      PACKED_SMI_ELEMENTS, PACKED_ELEMENTS,
+                     PACKED_SEALED_ELEMENTS, PACKED_FROZEN_ELEMENTS,
                      // Handled by if_holey.
                      HOLEY_SMI_ELEMENTS, HOLEY_ELEMENTS,
                      // Handled by if_packed_double.
@@ -2424,7 +2427,7 @@ TNode<Object> CodeStubAssembler::LoadFixedArrayBaseElementAsTagged(
                      // Handled by if_holey_double.
                      HOLEY_DOUBLE_ELEMENTS};
   Label* labels[] = {// PACKED_{SMI,}_ELEMENTS
-                     &if_packed, &if_packed,
+                     &if_packed, &if_packed, &if_packed, &if_packed,
                      // HOLEY_{SMI,}_ELEMENTS
                      &if_holey, &if_holey,
                      // PACKED_DOUBLE_ELEMENTS
@@ -5918,6 +5921,12 @@ TNode<BoolT> CodeStubAssembler::IsDictionaryMap(SloppyTNode<Map> map) {
 TNode<BoolT> CodeStubAssembler::IsExtensibleMap(SloppyTNode<Map> map) {
   CSA_ASSERT(this, IsMap(map));
   return IsSetWord32<Map::IsExtensibleBit>(LoadMapBitField2(map));
+}
+
+TNode<BoolT> CodeStubAssembler::IsFrozenMap(SloppyTNode<Map> map) {
+  CSA_ASSERT(this, IsMap(map));
+  Node* elements_kind = LoadMapElementsKind(map);
+  return Word32Equal(elements_kind, Int32Constant(PACKED_FROZEN_ELEMENTS));
 }
 
 TNode<BoolT> CodeStubAssembler::IsExtensibleNonPrototypeMap(TNode<Map> map) {
@@ -13282,6 +13291,13 @@ Node* CodeStubAssembler::IsFastSmiOrTaggedElementsKind(Node* elements_kind) {
 Node* CodeStubAssembler::IsFastSmiElementsKind(Node* elements_kind) {
   return Uint32LessThanOrEqual(elements_kind,
                                Int32Constant(HOLEY_SMI_ELEMENTS));
+}
+
+Node* CodeStubAssembler::IsFrozenOrSealedElementsKind(Node* elements_kind) {
+  return Word32And(Int32LessThanOrEqual(elements_kind,
+                                        Int32Constant(PACKED_FROZEN_ELEMENTS)),
+                   Int32GreaterThanOrEqual(
+                       elements_kind, Int32Constant(PACKED_SEALED_ELEMENTS)));
 }
 
 Node* CodeStubAssembler::IsHoleyFastElementsKind(Node* elements_kind) {
