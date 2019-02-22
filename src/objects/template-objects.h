@@ -49,6 +49,10 @@ class TemplateObjectDescription final : public Tuple2 {
       Handle<TemplateObjectDescription> description,
       Handle<SharedFunctionInfo> shared_info, int slot_id);
 
+  static Handle<HeapObject> GetFeedbackCell(
+      Isolate* isolate, Handle<Context> native_context,
+      Handle<SharedFunctionInfo> shared_info);
+
   DECL_CAST(TemplateObjectDescription)
 
   static constexpr int kRawStringsOffset = kValue1Offset;
