@@ -33,6 +33,8 @@ Object EmbedderDataSlot::load_tagged() const {
 void EmbedderDataSlot::store_smi(Smi value) {
   ObjectSlot(address() + kTaggedPayloadOffset).Relaxed_Store(value);
 #ifdef V8_COMPRESS_POINTERS
+  // We have to do two 32-bit stores because it's not guaranteed that the
+  // address of the embedder field will be kSystemPointerSize aligned.
   ObjectSlot(address() + kRawPayloadOffset).Relaxed_Store(Smi::kZero);
 #endif
 }
@@ -43,8 +45,10 @@ void EmbedderDataSlot::store_tagged(EmbedderDataArray array, int entry_index,
   int slot_offset = EmbedderDataArray::OffsetOfElementAt(entry_index);
   ObjectSlot(FIELD_ADDR(array, slot_offset + kTaggedPayloadOffset))
       .Relaxed_Store(value);
-  WRITE_BARRIER(array, slot_offset, value);
+  WRITE_BARRIER(array, slot_offset + kTaggedPayloadOffset, value);
 #ifdef V8_COMPRESS_POINTERS
+  // We have to do two 32-bit stores because it's not guaranteed that the
+  // address of the embedder field will be kSystemPointerSize aligned.
   ObjectSlot(FIELD_ADDR(array, slot_offset + kRawPayloadOffset))
       .Relaxed_Store(Smi::kZero);
 #endif
@@ -56,8 +60,10 @@ void EmbedderDataSlot::store_tagged(JSObject object, int embedder_field_index,
   int slot_offset = object->GetEmbedderFieldOffset(embedder_field_index);
   ObjectSlot(FIELD_ADDR(object, slot_offset + kTaggedPayloadOffset))
       .Relaxed_Store(value);
-  WRITE_BARRIER(object, slot_offset, value);
+  WRITE_BARRIER(object, slot_offset + kTaggedPayloadOffset, value);
 #ifdef V8_COMPRESS_POINTERS
+  // We have to do two 32-bit stores because it's not guaranteed that the
+  // address of the embedder field will be kSystemPointerSize aligned.
   ObjectSlot(FIELD_ADDR(object, slot_offset + kRawPayloadOffset))
       .Relaxed_Store(Smi::kZero);
 #endif
@@ -70,10 +76,10 @@ bool EmbedderDataSlot::ToAlignedPointer(void** out_pointer) const {
 #ifdef V8_COMPRESS_POINTERS
   STATIC_ASSERT(kSmiShiftSize == 0);
   STATIC_ASSERT(SmiValuesAre31Bits());
+  STATIC_ASSERT(kTaggedSize == kInt32Size);
   Address value_lo = static_cast<uint32_t>(tagged_value->ptr());
-  STATIC_ASSERT(kTaggedSize == kSystemPointerSize);
   Address value_hi =
-      FullObjectSlot(address() + kRawPayloadOffset).Relaxed_Load()->ptr();
+      ObjectSlot(address() + kRawPayloadOffset).Relaxed_Load()->ptr();
   Address value = value_lo | (value_hi << 32);
   *out_pointer = reinterpret_cast<void*>(value);
 #else
@@ -88,8 +94,7 @@ bool EmbedderDataSlot::store_aligned_pointer(void* ptr) {
 #ifdef V8_COMPRESS_POINTERS
   STATIC_ASSERT(kSmiShiftSize == 0);
   STATIC_ASSERT(SmiValuesAre31Bits());
-  // Sign-extend lower 32-bits in order to form a proper Smi value.
-  STATIC_ASSERT(kTaggedSize == kSystemPointerSize);
+  STATIC_ASSERT(kTaggedSize == kInt32Size);
   Address lo = static_cast<intptr_t>(static_cast<int32_t>(value));
   ObjectSlot(address() + kTaggedPayloadOffset).Relaxed_Store(Smi(lo));
   Address hi = value >> 32;
@@ -102,23 +107,12 @@ bool EmbedderDataSlot::store_aligned_pointer(void* ptr) {
 
 EmbedderDataSlot::RawData EmbedderDataSlot::load_raw(
     const DisallowHeapAllocation& no_gc) const {
-  STATIC_ASSERT(kTaggedSize == kSystemPointerSize);
-  return RawData{
-      ObjectSlot(address() + kTaggedPayloadOffset).Relaxed_Load()->ptr(),
-#ifdef V8_COMPRESS_POINTERS
-      FullObjectSlot(address() + kRawPayloadOffset).Relaxed_Load()->ptr()
-#endif
-  };
+  return *location();
 }
 
-void EmbedderDataSlot::store_raw(const EmbedderDataSlot::RawData& data,
+void EmbedderDataSlot::store_raw(EmbedderDataSlot::RawData data,
                                  const DisallowHeapAllocation& no_gc) {
-  ObjectSlot(address() + kTaggedPayloadOffset)
-      .Relaxed_Store(Object(data.data_[0]));
-#ifdef V8_COMPRESS_POINTERS
-  ObjectSlot(address() + kRawPayloadOffset)
-      .Relaxed_Store(Object(data.data_[1]));
-#endif
+  *location() = data;
 }
 
 }  // namespace internal

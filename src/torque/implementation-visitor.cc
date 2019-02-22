@@ -1295,9 +1295,12 @@ VisitResult ImplementationVisitor::Visit(NewExpression* expr) {
     DCHECK(allocate_result.IsOnStack());
   } else {
     Arguments allocate_arguments;
+    // TODO(v8:8863): better support for kTaggedSize usages.
+    std::ostringstream size_string;
+    size_string << "(" << std::to_string(class_type->size())
+                << "/ kTaggedSize)";
     allocate_arguments.parameters.push_back(
-        VisitResult(TypeOracle::GetConstexprIntPtrType(),
-                    std::to_string(class_type->size() / kTaggedSize)));
+        VisitResult(TypeOracle::GetConstexprIntPtrType(), size_string.str()));
     allocate_result = GenerateCall("%AllocateInternalClass", allocate_arguments,
                                    {class_type}, false);
   }
