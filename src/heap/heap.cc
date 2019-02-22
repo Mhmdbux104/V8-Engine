@@ -639,6 +639,15 @@ void Heap::GarbageCollectionPrologue() {
     ephemeron_retainer_.clear();
     retaining_root_.clear();
   }
+
+  // If sweeper tasks have finished then we can immediately finalize sweeping,
+  // so that the scavenger tasks use the swept free space instead of allocating
+  // new page.
+  if (FLAG_concurrent_sweeping &&
+      mark_compact_collector()->sweeping_in_progress() &&
+      !mark_compact_collector()->sweeper()->AreSweeperTasksRunning()) {
+    mark_compact_collector()->EnsureSweepingCompleted();
+  }
 }
 
 size_t Heap::SizeOfObjects() {
