@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63ace00e_c4743f24",
+        "filename": "src/objects/name-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-02-22T11:19:44Z",
+      "side": 1,
+      "message": "This comment is now redundant.",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 29
+      },
+      "revId": "c7956b71b1e3987990d2fecc71633795ab7e17cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
