@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "a507c7c5_add9cfdd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-22T10:32:54Z",
+      "side": 1,
+      "message": "I guess it depends on which env vars the test is trying to change, however on Android unfortunately you can\u0027t change the locale for a given shell session using env vars, you need to change the entire system\u0027s locale, see: https://bugs.chromium.org/p/v8/issues/detail?id\u003d8046#c11\n\nWould it make sense to add a hook to d8 to change V8 to use a specific locale / timezone rather than trying to use the system provided one so that we can run these tests on Android?",
+      "parentUuid": "a95d56eb_84e28b0d",
+      "revId": "83dc8b6c2a966ec96de90a970d1e278ad6f0f812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f06a5577_6cd9fcc2",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 9
