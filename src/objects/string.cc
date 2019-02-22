@@ -81,7 +81,7 @@ bool String::MakeExternal(v8::String::ExternalStringResource* resource) {
 #endif                      // DEBUG
   int size = this->Size();  // Byte size of the original string.
   // Abort if size does not allow in-place conversion.
-  if (size < ExternalString::kUncachedSize) return false;
+  if (size <= ExternalString::kUncachedSize) return false;
   Isolate* isolate;
   // Read-only strings cannot be made external, since that would mutate the
   // string.
@@ -167,7 +167,7 @@ bool String::MakeExternal(v8::String::ExternalOneByteStringResource* resource) {
 #endif                      // DEBUG
   int size = this->Size();  // Byte size of the original string.
   // Abort if size does not allow in-place conversion.
-  if (size < ExternalString::kUncachedSize) return false;
+  if (size <= ExternalString::kUncachedSize) return false;
   Isolate* isolate;
   // Read-only strings cannot be made external, since that would mutate the
   // string.
@@ -235,9 +235,9 @@ bool String::SupportsExternalization() {
 
 #ifdef V8_COMPRESS_POINTERS
   // Small strings may not be in-place externalizable.
-  if (this->Size() < ExternalString::kUncachedSize) return false;
+  if (this->Size() <= ExternalString::kUncachedSize) return false;
 #else
-  DCHECK_LE(ExternalString::kUncachedSize, this->Size());
+  DCHECK_LT(ExternalString::kUncachedSize, this->Size());
 #endif
 
   return !isolate->heap()->IsInGCPostProcessing();

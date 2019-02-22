@@ -5,7 +5,7 @@
 // Flags: --allow-natives-syntax --expose-externalize-string
 
 // Calculate string so that it isn't internalized.
-var string = ((a,b) => { return a + b; })('foo', 'bar');
+var string = ((a,b) => { return a + b; })('foo bar baz', 'baz bar foo');
 
 // Now externalize it.
 externalizeString(string, false);
