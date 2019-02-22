@@ -38,6 +38,8 @@ MORE_VARIANTS = [
   "stress_incremental_marking",
 ]
 
+DUMMY_VAR = "DUMMY"
+
 VARIANT_ALIASES = {
   # The default for developer workstations.
   "dev": VARIANTS,
