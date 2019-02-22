@@ -512,7 +512,7 @@ AllocationResult NewSpace::AllocateRaw(int size_in_bytes,
               Page::FromAllocationAreaAddress(top_on_previous_step_));
     top_on_previous_step_ = top();
   }
-#ifdef V8_HOST_ARCH_32_BIT
+#if defined(V8_HOST_ARCH_32_BIT) || defined(V8_COMPRESS_POINTERS)
   return alignment != kWordAligned
              ? AllocateRawAligned(size_in_bytes, alignment)
              : AllocateRawUnaligned(size_in_bytes);

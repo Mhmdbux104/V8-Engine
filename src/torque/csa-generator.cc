@@ -718,7 +718,8 @@ void CSAGenerator::EmitInstruction(
          << result_name << " = ca_.UncheckedCast<"
          << field.name_and_type.type->GetGeneratedTNodeTypeName()
          << ">(CodeStubAssembler(state_).UnsafeLoadFixedArrayElement("
-         << stack->Top() << ", " << (field.offset / kTaggedSize) << "));\n";
+         // TODO(v8:8863): better support for kTaggedSize usages.
+         << stack->Top() << ", (" << field.offset << " / kTaggedSize)));\n";
   }
   stack->Poke(stack->AboveTop() - 1, result_name);
 }
@@ -737,7 +738,9 @@ void CSAGenerator::EmitInstruction(
              << value << ");\n";
       } else {
         out_ << "    CodeStubAssembler(state_).StoreObjectField(" << object
-             << ", " << field.offset << ", " << value << ");\n";
+             << ", " << field.aggregate->GetGeneratedTNodeTypeName() << "::k"
+             << CamelifyString(field.name_and_type.name) << "Offset, " << value
+             << ");\n";
       }
     } else {
       size_t field_size;
@@ -749,12 +752,14 @@ void CSAGenerator::EmitInstruction(
         ReportError("the first field in a class object must be a map");
       }
       out_ << "    CodeStubAssembler(state_).StoreObjectFieldNoWriteBarrier("
-           << object << ", " << field.offset << ", " << value << ", "
-           << machine_type << ".representation());\n";
+           << object << ", " << field.aggregate->GetGeneratedTNodeTypeName()
+           << "::k" << CamelifyString(field.name_and_type.name) << "Offset, "
+           << value << ", " << machine_type << ".representation());\n";
     }
   } else {
     out_ << "    CodeStubAssembler(state_).UnsafeStoreFixedArrayElement("
-         << object << ", " << (field.offset / kTaggedSize) << ", " << value
+         // TODO(v8:8863): better support for kTaggedSize usages.
+         << object << ", (" << field.offset << " / kTaggedSize), " << value
          << ");\n";
   }
 }

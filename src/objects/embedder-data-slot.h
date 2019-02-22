@@ -37,16 +37,19 @@ class EmbedderDataSlot
   V8_INLINE EmbedderDataSlot(JSObject object, int embedder_field_index);
 
   // TODO(ishell): these offsets are currently little-endian specific.
+  // The less significant part contains tagged value and the other part
+  // contains the raw value.
+  static constexpr int kTaggedPayloadOffset = 0;
 #ifdef V8_COMPRESS_POINTERS
   static constexpr int kRawPayloadOffset = kTaggedSize;
 #endif
-  static constexpr int kTaggedPayloadOffset = 0;
   static constexpr int kRequiredPtrAlignment = kSmiTagSize;
 
+  STATIC_ASSERT(kTaggedPayloadOffset ==
+                Internals::kEmbedderDataTaggedPayloadOffset);
+
   // Opaque type used for storing raw embedder data.
-  struct RawData {
-    const Address data_[kEmbedderDataSlotSizeInTaggedSlots];
-  };
+  typedef Address RawData;
 
   V8_INLINE Object load_tagged() const;
   V8_INLINE void store_smi(Smi value);
@@ -70,8 +73,7 @@ class EmbedderDataSlot
   V8_INLINE V8_WARN_UNUSED_RESULT bool store_aligned_pointer(void* ptr);
 
   V8_INLINE RawData load_raw(const DisallowHeapAllocation& no_gc) const;
-  V8_INLINE void store_raw(const RawData& data,
-                           const DisallowHeapAllocation& no_gc);
+  V8_INLINE void store_raw(RawData data, const DisallowHeapAllocation& no_gc);
 };
 
 }  // namespace internal

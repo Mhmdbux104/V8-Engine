@@ -2786,6 +2786,7 @@ TEST(InternalFieldsSubclassing) {
     // Create various levels of subclasses to stress instance size calculation.
     const int kMaxNofProperties =
         i::JSObject::kMaxInObjectProperties -
+        POINTER_SIZE_PADDING(i::JSObject::kHeaderSize) -
         nof_embedder_fields * i::kEmbedderDataSlotSizeInTaggedSlots;
     // Select only a few values to speed up the test.
     int sizes[] = {0,
