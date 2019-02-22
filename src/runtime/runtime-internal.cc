@@ -684,6 +684,16 @@ RUNTIME_FUNCTION(Runtime_GetTemplateObject) {
       isolate, native_context, description, shared_info, slot_id);
 }
 
+RUNTIME_FUNCTION(Runtime_GetFeedbackCell) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(SharedFunctionInfo, shared_info, 0);
+
+  Handle<Context> native_context(isolate->context()->native_context(), isolate);
+  return *TemplateObjectDescription::GetFeedbackCell(isolate, native_context,
+                                                     shared_info);
+}
+
 RUNTIME_FUNCTION(Runtime_ReportMessage) {
   // Helper to report messages and continue JS execution. This is intended to
   // behave similarly to reporting exceptions which reach the top-level in

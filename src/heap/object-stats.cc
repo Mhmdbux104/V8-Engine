@@ -600,6 +600,8 @@ static ObjectStats::VirtualInstanceType GetFeedbackSlotType(
     case FeedbackSlotKind::kBinaryOp:
     case FeedbackSlotKind::kCompareOp:
       return ObjectStats::FEEDBACK_VECTOR_SLOT_ENUM_TYPE;
+    case FeedbackSlotKind::kCreateClosure:
+      return ObjectStats::FEEDBACK_VECTOR_SLOT_CREATE_CLOSURE_TYPE;
 
     default:
       return ObjectStats::FEEDBACK_VECTOR_SLOT_OTHER_TYPE;
@@ -664,7 +666,12 @@ void ObjectStatsCollectorImpl::CollectStatistics(
   Map map = obj->map();
   switch (phase) {
     case kPhase1:
-      if (obj->IsFeedbackVector()) {
+      if (obj->IsEphemeronHashTable()) {
+        int length = EphemeronHashTable::cast(obj)->length();
+        int size = EphemeronHashTable::cast(obj)->SizeFor(length);
+        stats_->RecordVirtualObjectStats(ObjectStats::EPHEMERON_HASH_TABLE_TYPE,
+                                         size, ObjectStats::kNoOverAllocation);
+      } else if (obj->IsFeedbackVector()) {
         RecordVirtualFeedbackVectorDetails(FeedbackVector::cast(obj));
       } else if (obj->IsMap()) {
         RecordVirtualMapDetails(Map::cast(obj));

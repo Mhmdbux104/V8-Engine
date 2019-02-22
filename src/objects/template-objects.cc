@@ -79,6 +79,35 @@ Handle<JSArray> TemplateObjectDescription::GetTemplateObject(
   return template_object;
 }
 
+// static
+Handle<HeapObject> TemplateObjectDescription::GetFeedbackCell(
+    Isolate* isolate, Handle<Context> native_context,
+    Handle<SharedFunctionInfo> shared_info) {
+  DCHECK(native_context->IsNativeContext());
+
+  // Check the template weakmap to see if the template object already exists.
+  Handle<EphemeronHashTable> feedback_cell_weakmap =
+      native_context->feedback_cell_weakmap()->IsUndefined(isolate)
+          ? EphemeronHashTable::New(isolate, 0)
+          : handle(EphemeronHashTable::cast(
+                       native_context->feedback_cell_weakmap()),
+                   isolate);
+
+  uint32_t hash = shared_info->Hash();
+  Object maybe_feedback_cell = feedback_cell_weakmap->Lookup(shared_info, hash);
+  if (!maybe_feedback_cell->IsTheHole()) {
+    return handle(FeedbackCell::cast(maybe_feedback_cell), isolate);
+  }
+
+  Handle<HeapObject> feedback_cell = isolate->factory()->NewNoClosuresCell(
+      isolate->factory()->undefined_value());
+  feedback_cell_weakmap = EphemeronHashTable::Put(
+      isolate, feedback_cell_weakmap, shared_info, feedback_cell, hash);
+  native_context->set_feedback_cell_weakmap(*feedback_cell_weakmap);
+
+  return feedback_cell;
+}
+
 Handle<CachedTemplateObject> CachedTemplateObject::New(
     Isolate* isolate, int slot_id, Handle<JSArray> template_object,
     Handle<HeapObject> next) {
