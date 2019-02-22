@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "628e31dd_619bdb56",
+        "filename": "src/builtins/array-reduce.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-22T15:13:29Z",
+      "side": 1,
+      "message": "You can just write Hole, throughout the CL.",
+      "range": {
+        "startLine": 24,
+        "startChar": 43,
+        "endLine": 24,
+        "endChar": 60
+      },
+      "revId": "a673bf92d913136a293dc35461c10af1308252eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "123da8f1_8721d0c4",
+        "filename": "src/builtins/array-reduce.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-22T15:13:29Z",
+      "side": 1,
+      "message": "This seems to be unused, and we always use Undefined for it. Also in array-reduce-right.tq",
+      "range": {
+        "startLine": 70,
+        "startChar": 50,
+        "endLine": 70,
+        "endChar": 66
+      },
+      "revId": "a673bf92d913136a293dc35461c10af1308252eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10ffb271_1193301d",
+        "filename": "src/builtins/array-reduce.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-22T15:13:29Z",
+      "side": 1,
+      "message": "This seems to be unused too.",
+      "range": {
+        "startLine": 72,
+        "startChar": 22,
+        "endLine": 72,
+        "endChar": 39
+      },
+      "revId": "a673bf92d913136a293dc35461c10af1308252eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5c9a4be_52260939",
+        "filename": "src/builtins/array-reduce.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-22T15:13:29Z",
+      "side": 1,
+      "message": "This conflicts with our constant naming convention.",
+      "range": {
+        "startLine": 85,
+        "startChar": 10,
+        "endLine": 85,
+        "endChar": 18
+      },
+      "revId": "a673bf92d913136a293dc35461c10af1308252eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9f5c328_1508e4e2",
+        "filename": "src/builtins/array-reduce.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-22T15:13:29Z",
+      "side": 1,
+      "message": "Just an idea, doesn\u0027t have to be in this CL:\nWe could introduce a field to FastJSArrayWitness: a bool that knows whether it\u0027s a double array or not. That\u0027s stable since we know the map. Then we could have a method on FastJSArrayWitness that loads an element in the right way, using this bool so it\u0027s fast. That will reduce code size without costing much performance (one branch on a bool register per iteration). wdyt?",
+      "range": {
+        "startLine": 125,
+        "startChar": 30,
+        "endLine": 125,
+        "endChar": 63
+      },
+      "revId": "a673bf92d913136a293dc35461c10af1308252eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "492fa254_ddfb5adf",
+        "filename": "src/builtins/array-reduce.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-22T15:13:29Z",
+      "side": 1,
+      "message": "otherwise continue;\nThis bug is fixed :)",
+      "range": {
+        "startLine": 126,
+        "startChar": 22,
+        "endLine": 126,
+        "endChar": 31
+      },
+      "revId": "a673bf92d913136a293dc35461c10af1308252eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bee78e7c_0bc62641",
+        "filename": "src/builtins/array-reduce.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-22T15:13:29Z",
+      "side": 1,
+      "message": "Since the other label is a type error too, this one could have a better name, something like NoCallableError.",
+      "range": {
+        "startLine": 197,
+        "startChar": 10,
+        "endLine": 197,
+        "endChar": 19
+      },
+      "revId": "a673bf92d913136a293dc35461c10af1308252eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
