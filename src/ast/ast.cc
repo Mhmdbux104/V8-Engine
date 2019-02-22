@@ -214,6 +214,12 @@ bool FunctionLiteral::AllowsLazyCompilation() {
   return scope()->AllowsLazyCompilation();
 }
 
+bool FunctionLiteral::SafeToSkipArgumentsAdaptor() const {
+  return language_mode() == LanguageMode::kStrict &&
+         scope()->arguments() == nullptr &&
+         scope()->rest_parameter() == nullptr;
+}
+
 Handle<String> FunctionLiteral::name(Isolate* isolate) const {
   return raw_name_ ? raw_name_->string() : isolate->factory()->empty_string();
 }
