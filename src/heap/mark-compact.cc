@@ -562,6 +562,7 @@ void MarkCompactCollector::VerifyMarkbitsAreClean() {
 
 void MarkCompactCollector::EnsureSweepingCompleted() {
   if (!sweeper()->sweeping_in_progress()) return;
+  TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_SWEEP);
 
   sweeper()->EnsureCompleted();
   heap()->old_space()->RefillFreeList();
