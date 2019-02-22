@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ee85a771_ae6dead1",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1324852
+      },
+      "writtenOn": "2019-02-22T21:26:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72dafd52_e9ce6477",
+      "revId": "413d825ee6ba5b232ccec4e9bc0960d00690b0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65767c3f_fd9ec456",
         "filename": "src/builtins/builtins-internal-gen.cc",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "e66a9d68_cc641ee6",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1324852
+      },
+      "writtenOn": "2019-02-22T21:26:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65767c3f_fd9ec456",
+      "revId": "413d825ee6ba5b232ccec4e9bc0960d00690b0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1ae74aa_32cb79c9",
         "filename": "src/builtins/builtins-internal-gen.cc",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2019-01-23T15:36:46Z",
       "side": 1,
       "message": "Could we merge all these runtime calls into one? The flags already guide behavior of the runtime function. Then we could remove the out label and just Return(CallRuntime(...)).\n\nAlso please take care to handle the AllowLOA | Pretenured case here correctly. It may be worth adding test coverage for this, see test-code-stub-assembler.cc.",
+      "revId": "413d825ee6ba5b232ccec4e9bc0960d00690b0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e502d69_12b4b757",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1324852
+      },
+      "writtenOn": "2019-02-22T21:26:26Z",
+      "side": 1,
+      "message": "IIUC, we still have to distinguish between the runtime calls to AllocateInTargetSpace and AllocateInNewSpace. Or maybe there is another runtime builtin that dispatches to the right function?",
+      "parentUuid": "d1ae74aa_32cb79c9",
       "revId": "413d825ee6ba5b232ccec4e9bc0960d00690b0f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "d8752d9f_acdbd1b0",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1082,
+      "author": {
+        "id": 1324852
+      },
+      "writtenOn": "2019-02-22T21:26:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9684dd46_681f8aa1",
+      "revId": "413d825ee6ba5b232ccec4e9bc0960d00690b0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "677cdf55_41d8fc17",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 2
@@ -84,6 +156,24 @@
       "revId": "413d825ee6ba5b232ccec4e9bc0960d00690b0f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8a2da60_166b621e",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1087,
+      "author": {
+        "id": 1324852
+      },
+      "writtenOn": "2019-02-22T21:26:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "677cdf55_41d8fc17",
+      "revId": "413d825ee6ba5b232ccec4e9bc0960d00690b0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "d9f47179_b63803ea",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1102,
+      "author": {
+        "id": 1324852
+      },
+      "writtenOn": "2019-02-22T21:26:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "755ac8d4_45ea4e3d",
+      "revId": "413d825ee6ba5b232ccec4e9bc0960d00690b0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd71d496_6f1b9596",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 2
@@ -118,6 +226,24 @@
       "revId": "413d825ee6ba5b232ccec4e9bc0960d00690b0f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "029129d6_7612af65",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1129,
+      "author": {
+        "id": 1324852
+      },
+      "writtenOn": "2019-02-22T21:26:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd71d496_6f1b9596",
+      "revId": "413d825ee6ba5b232ccec4e9bc0960d00690b0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "f2a720d4_24bdfe0e",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1324852
+      },
+      "writtenOn": "2019-02-22T21:26:26Z",
+      "side": 1,
+      "message": "IIUC, the LO_SPACE constant already implies old space, so if we pass kAllowLOA | kPretenured it will allocate in old space anyway. Here I tried to preserve the logic that was here before. I\u0027ve added some tests to test-code-stub-assembler.cc that cover this case.",
+      "parentUuid": "926c843e_e2c8fe97",
+      "revId": "413d825ee6ba5b232ccec4e9bc0960d00690b0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "355d6020_28372129",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 2
@@ -152,6 +296,24 @@
       "revId": "413d825ee6ba5b232ccec4e9bc0960d00690b0f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c3db3f0_6cae8bb2",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 1324852
+      },
+      "writtenOn": "2019-02-22T21:26:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "355d6020_28372129",
+      "revId": "413d825ee6ba5b232ccec4e9bc0960d00690b0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

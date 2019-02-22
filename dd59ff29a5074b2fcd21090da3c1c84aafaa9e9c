@@ -16,6 +16,24 @@
       "revId": "dd59ff29a5074b2fcd21090da3c1c84aafaa9e9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c5d1ee3_f054633a",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1085,
+      "author": {
+        "id": 1324852
+      },
+      "writtenOn": "2019-02-22T21:26:26Z",
+      "side": 0,
+      "message": "Do I understand correctly that this check should stay here as in the buitin\u0027s context it is no longer a constant?",
+      "parentUuid": "01ac3abb_7cb82520",
+      "revId": "dd59ff29a5074b2fcd21090da3c1c84aafaa9e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
