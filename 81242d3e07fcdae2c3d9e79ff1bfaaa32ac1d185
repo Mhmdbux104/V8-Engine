@@ -33,6 +33,24 @@
       "revId": "81242d3e07fcdae2c3d9e79ff1bfaaa32ac1d185",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46caea32_b1f9ce8b",
+        "filename": "src/hash-seed-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-02-22T09:57:56Z",
+      "side": 1,
+      "message": "We need to remove the other ~60 other uses of HashSeed first. You can either do it now or add a TODO to this function to remove all the other uses and do that in a follow-up.",
+      "parentUuid": "0f1d266b_db1ca137",
+      "revId": "81242d3e07fcdae2c3d9e79ff1bfaaa32ac1d185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
