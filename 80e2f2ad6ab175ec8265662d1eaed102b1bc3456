@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84327dac_72cea29f",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 11
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2019-02-22T00:15:14Z",
+      "side": 1,
+      "message": "Newly skipped tests (e.g. tzoffset-*) have been running on Android before, haven\u0027t they? \nThey have been failing as well, but we just let them fail??\nIf they have succeeded before, what made them fail with an ICU roll?",
+      "range": {
+        "startLine": 879,
+        "startChar": 4,
+        "endLine": 879,
+        "endChar": 73
+      },
+      "revId": "80e2f2ad6ab175ec8265662d1eaed102b1bc3456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
