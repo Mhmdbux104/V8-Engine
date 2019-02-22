@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "726368b3_9b6dc077",
+        "filename": "src/torque/ls/json-parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-22T15:18:50Z",
+      "side": 1,
+      "message": "There is StringLiteralUnquote(const std::string\u0026 s) in torque/utils.h",
+      "range": {
+        "startLine": 60,
+        "startChar": 31,
+        "endLine": 60,
+        "endChar": 68
+      },
+      "revId": "251e3036608411bd6d4238bc66a6c6543c409412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69d35532_bdfca78c",
+        "filename": "src/torque/ls/json-parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-22T15:18:50Z",
+      "side": 1,
+      "message": "StringLiteralUnquote",
+      "range": {
+        "startLine": 72,
+        "startChar": 17,
+        "endLine": 72,
+        "endChar": 46
+      },
+      "revId": "251e3036608411bd6d4238bc66a6c6543c409412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ad7154d_20667a20",
+        "filename": "src/torque/ls/json-parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-22T15:18:50Z",
+      "side": 1,
+      "message": "How about moving this code to earley-parser, so it can be shared with the Torque parser? Also for the other matchers.",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 3
+      },
+      "revId": "251e3036608411bd6d4238bc66a6c6543c409412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c9ecacf_0918c76d",
+        "filename": "src/torque/ls/json-parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-22T15:18:50Z",
+      "side": 1,
+      "message": "Perhaps, it would be better to pass the current source file id explicitly to Grammar::Parse and then to Lexer::RunLexer and ParseTokens.",
+      "revId": "251e3036608411bd6d4238bc66a6c6543c409412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c544a97_d9d6fbd8",
+        "filename": "src/torque/ls/json-parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-22T15:18:50Z",
+      "side": 1,
+      "message": "You could use SourceFileId::Invalid() here.",
+      "range": {
+        "startLine": 188,
+        "startChar": 39,
+        "endLine": 188,
+        "endChar": 76
+      },
+      "revId": "251e3036608411bd6d4238bc66a6c6543c409412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97faf41a_8f149150",
+        "filename": "src/torque/ls/json.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-22T15:18:50Z",
+      "side": 1,
+      "message": "toruqe/utils.h has a StringLiteralQuote function.",
+      "range": {
+        "startLine": 23,
+        "startChar": 13,
+        "endLine": 23,
+        "endChar": 42
+      },
+      "revId": "251e3036608411bd6d4238bc66a6c6543c409412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
