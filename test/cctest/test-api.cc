@@ -630,7 +630,7 @@ TEST(MakingExternalStringConditions) {
           .ToLocalChecked();
   i::DeleteArray(two_byte_string);
 
-  two_byte_string = AsciiToTwoByteString("s1234");
+  two_byte_string = AsciiToTwoByteString("s1234567890123456789");
   Local<String> local_string =
       String::NewFromTwoByte(env->GetIsolate(), two_byte_string,
                              v8::NewStringType::kNormal)
@@ -659,7 +659,7 @@ TEST(MakingExternalOneByteStringConditions) {
   CcTest::CollectGarbage(i::NEW_SPACE);
 
   Local<String> tiny_local_string = v8_str("s");
-  Local<String> local_string = v8_str("s1234");
+  Local<String> local_string = v8_str("s12345678901234567890");
   // We should refuse to externalize new space strings.
   CHECK(!local_string->CanMakeExternal());
   // Trigger GCs so that the newly allocated string moves to old gen.
