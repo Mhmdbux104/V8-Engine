@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61e1088d_62404e57",
+        "filename": "src/microtask-queue.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-02-22T12:08:01Z",
+      "side": 1,
+      "message": "I\u0027m sorry but I think this change complicates C++ code a lot for no actual benefit. \nI\u0027d suggest to keep this array as it was before and construct FullObjectSlots only for passing them to VisitRoots.",
+      "revId": "e82202b248e0d90285d608e6194775904f33d6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
