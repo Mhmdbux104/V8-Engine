@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f32f8644_9a085f71",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2668,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-22T10:16:55Z",
+      "side": 1,
+      "message": "This check is not necessary anymore, or is it? If result.type were ExternalCallResult::INTERNAL, then we would already have crashed in the switch at the UNREACHABLE(), wouldn\u0027t we?",
+      "range": {
+        "startLine": 2668,
+        "startChar": 12,
+        "endLine": 2668,
+        "endChar": 62
+      },
+      "revId": "422d308b29cbeb09ba5134cda47e31b23bcbdb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6dfbd59_69c6462c",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2676,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-22T10:16:55Z",
+      "side": 1,
+      "message": "This code here for the case `if (!target-\u003efunction-\u003eimported)` is much shorter than for the `if (target-\u003efunction-\u003eimported)`. I think the code would be more understandable if we handle the `if (!target-\u003efunction-\u003eimported)` case first.\n\nI was a bit surprised by this code here, after all the code for `if (!target-\u003efunction-\u003eimported)`. That\u0027s why I think that having this code further up would make everything more readable.",
+      "revId": "422d308b29cbeb09ba5134cda47e31b23bcbdb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b6008e0_c5ef3b81",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2723,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-22T10:16:55Z",
+      "side": 1,
+      "message": "Isn\u0027t this the code that is not necessary, according to our analysis? Can you add a\n\nDCHECK(!target-\u003efunction-\u003eimported)\n\nwith a comment instead?",
+      "range": {
+        "startLine": 2698,
+        "startChar": 14,
+        "endLine": 2723,
+        "endChar": 15
+      },
+      "revId": "422d308b29cbeb09ba5134cda47e31b23bcbdb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b3f2047_f2a1ab74",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2725,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-22T10:16:55Z",
+      "side": 1,
+      "message": "Not the `import`, but the `target` or `callee`, or not?",
+      "range": {
+        "startLine": 2725,
+        "startChar": 21,
+        "endLine": 2725,
+        "endChar": 27
+      },
+      "revId": "422d308b29cbeb09ba5134cda47e31b23bcbdb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9eaf339f_52a2c6a6",
+        "filename": "test/cctest/wasm/test-run-wasm-interpreter.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-22T10:16:55Z",
+      "side": 1,
+      "message": "Nit: Is `fact_fn` really necessary? It seems like `r` could call `fact_aux_fn` directly, e.g. \n\nBUILD(r, WASM_RETURN_CALL_FUNCTION(fact_aux_fn.function_index(), WASM_GET_LOCAL(0), WASM_I32V(1)));",
+      "revId": "422d308b29cbeb09ba5134cda47e31b23bcbdb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e2c224f_2bc68c42",
+        "filename": "test/cctest/wasm/test-run-wasm-interpreter.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-22T10:16:55Z",
+      "side": 1,
+      "message": "Same as above, what is the value provided by having fact_fn?",
+      "revId": "422d308b29cbeb09ba5134cda47e31b23bcbdb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a9a2b77_61ab0d65",
+        "filename": "test/cctest/wasm/test-run-wasm-interpreter.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-22T10:16:55Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "422d308b29cbeb09ba5134cda47e31b23bcbdb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
