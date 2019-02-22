@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c685075b_cb7c0ac0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2019-02-22T14:15:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f6b3a4b_b3df38e5",
+      "range": {
+        "startLine": 9,
+        "startChar": 17,
+        "endLine": 9,
+        "endChar": 20
+      },
+      "revId": "785736c6c158ac78e1a1ff47b1d09bfd0a2c7ed3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14520a55_c64eb79c",
         "filename": "src/compiler/backend/register-allocator.cc",
         "patchSetId": 8
@@ -39,6 +63,24 @@
       "revId": "785736c6c158ac78e1a1ff47b1d09bfd0a2c7ed3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd5b4538_ae385910",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1477,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2019-02-22T14:15:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14520a55_c64eb79c",
+      "revId": "785736c6c158ac78e1a1ff47b1d09bfd0a2c7ed3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "785736c6c158ac78e1a1ff47b1d09bfd0a2c7ed3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22252343_77bc9154",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3663,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2019-02-22T14:15:17Z",
+      "side": 1,
+      "message": "Sure thing. I just thought exclusive or in my head :)",
+      "parentUuid": "ed344c0b_2149c4b6",
+      "range": {
+        "startLine": 3663,
+        "startChar": 54,
+        "endLine": 3663,
+        "endChar": 55
+      },
+      "revId": "785736c6c158ac78e1a1ff47b1d09bfd0a2c7ed3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
