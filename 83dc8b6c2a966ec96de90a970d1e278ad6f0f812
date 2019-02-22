@@ -87,6 +87,24 @@
       "revId": "83dc8b6c2a966ec96de90a970d1e278ad6f0f812",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2819d7c_528c41a0",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1000244
+      },
+      "writtenOn": "2019-02-22T00:08:04Z",
+      "side": 1,
+      "message": "In addition, shouldn\u0027t it be \u0027C\u0027 instead of \u0027c\u0027?",
+      "parentUuid": "f06a5577_6cd9fcc2",
+      "revId": "83dc8b6c2a966ec96de90a970d1e278ad6f0f812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
