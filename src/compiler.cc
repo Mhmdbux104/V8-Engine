@@ -756,6 +756,18 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
     return MaybeHandle<Code>();
   }
 
+  // If code was marked for optimization for testing, delete the global handle
+  // which keeps the bytecode from being flushed between marking and
+  // optimization.
+  if (!isolate->pending_optimize_for_test_bytecode_holder().is_null() &&
+      *isolate->pending_optimize_for_test_bytecode_holder() ==
+          shared->GetBytecodeArray()) {
+    GlobalHandles::Destroy(
+        isolate->pending_optimize_for_test_bytecode_holder().location());
+    isolate->set_pending_optimize_for_test_bytecode_holder(
+        Handle<BytecodeArray>());
+  }
+
   Handle<Code> cached_code;
   if (GetCodeFromOptimizedCodeCache(function, osr_offset)
           .ToHandle(&cached_code)) {
