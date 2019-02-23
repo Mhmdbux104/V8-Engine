@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46cee3be_9df3a826",
+        "filename": "src/builtins/typed-array-every.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-02-23T21:04:52Z",
+      "side": 1,
+      "message": "Driving-by suggestion: You could use the `typed_array::ValidateTypedArray` helper and drop the NotTypedArray label:\n\n    const typedArray \u003d typed_array::ValidateTypedArray(context, receiver, \u0027%TypedArray%.prototype.every\u0027);",
+      "revId": "0c9cda8fd54dfa06676487d40bb6b2ee3084afba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
