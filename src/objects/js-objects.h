@@ -334,6 +334,7 @@ class JSObject : public JSReceiver {
   inline bool HasSloppyArgumentsElements();
   inline bool HasStringWrapperElements();
   inline bool HasDictionaryElements();
+  inline bool HasPackedElements();
 
   inline bool HasFixedTypedArrayElements();
 
