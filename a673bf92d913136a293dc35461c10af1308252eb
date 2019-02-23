@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ceb3396b_fa89f0c6",
+        "filename": "src/builtins/array-reduce.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-02-23T03:14:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "628e31dd_619bdb56",
+      "range": {
+        "startLine": 24,
+        "startChar": 43,
+        "endLine": 24,
+        "endChar": 60
+      },
+      "revId": "a673bf92d913136a293dc35461c10af1308252eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "123da8f1_8721d0c4",
         "filename": "src/builtins/array-reduce.tq",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "a673bf92d913136a293dc35461c10af1308252eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67504971_8f8606e2",
+        "filename": "src/builtins/array-reduce.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-02-23T03:14:27Z",
+      "side": 1,
+      "message": "Interesting...I\u0027ve forgotten why, but there was a convention that the \u003carray function\u003eLoopContinuation parameter list be the same for all the functions, which led to the signature growing to the size of the most complex continuation. Definitely a good idea to remove these unused parameters.",
+      "parentUuid": "123da8f1_8721d0c4",
+      "range": {
+        "startLine": 70,
+        "startChar": 50,
+        "endLine": 70,
+        "endChar": 66
+      },
+      "revId": "a673bf92d913136a293dc35461c10af1308252eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "71e4edae_138bfb59",
+        "filename": "src/builtins/array-reduce.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-02-23T03:14:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10ffb271_1193301d",
+      "range": {
+        "startLine": 72,
+        "startChar": 22,
+        "endLine": 72,
+        "endChar": 39
+      },
+      "revId": "a673bf92d913136a293dc35461c10af1308252eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5c9a4be_52260939",
         "filename": "src/builtins/array-reduce.tq",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "a673bf92d913136a293dc35461c10af1308252eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4179a66_5f8b7789",
+        "filename": "src/builtins/array-reduce.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-02-23T03:14:27Z",
+      "side": 1,
+      "message": "Indeed, thanks, renamed to present.",
+      "parentUuid": "b5c9a4be_52260939",
+      "range": {
+        "startLine": 85,
+        "startChar": 10,
+        "endLine": 85,
+        "endChar": 18
+      },
+      "revId": "a673bf92d913136a293dc35461c10af1308252eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "d064c8f0_cdca2dae",
+        "filename": "src/builtins/array-reduce.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-02-23T03:14:27Z",
+      "side": 1,
+      "message": "Definitely worth doing. I\u0027ll make a separate CL that applies it to this full set of builtins, then we can judge memory savings versus performance trade-off.",
+      "parentUuid": "c9f5c328_1508e4e2",
+      "range": {
+        "startLine": 125,
+        "startChar": 30,
+        "endLine": 125,
+        "endChar": 63
+      },
+      "revId": "a673bf92d913136a293dc35461c10af1308252eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "492fa254_ddfb5adf",
         "filename": "src/builtins/array-reduce.tq",
         "patchSetId": 3
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "2e461cd5_c53806fc",
+        "filename": "src/builtins/array-reduce.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-02-23T03:14:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "492fa254_ddfb5adf",
+      "range": {
+        "startLine": 126,
+        "startChar": 22,
+        "endLine": 126,
+        "endChar": 31
+      },
+      "revId": "a673bf92d913136a293dc35461c10af1308252eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bee78e7c_0bc62641",
         "filename": "src/builtins/array-reduce.tq",
         "patchSetId": 3
@@ -160,6 +304,30 @@
       "revId": "a673bf92d913136a293dc35461c10af1308252eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca973e2c_929fd051",
+        "filename": "src/builtins/array-reduce.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-02-23T03:14:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bee78e7c_0bc62641",
+      "range": {
+        "startLine": 197,
+        "startChar": 10,
+        "endLine": 197,
+        "endChar": 19
+      },
+      "revId": "a673bf92d913136a293dc35461c10af1308252eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
