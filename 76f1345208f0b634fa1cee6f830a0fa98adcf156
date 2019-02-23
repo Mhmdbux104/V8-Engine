@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "869037b4_f1b6fd1a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2019-02-23T12:50:51Z",
+      "side": 1,
+      "message": "nit: skips",
+      "range": {
+        "startLine": 11,
+        "startChar": 15,
+        "endLine": 11,
+        "endChar": 21
+      },
+      "revId": "76f1345208f0b634fa1cee6f830a0fa98adcf156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f08f1b77_b08555ca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2019-02-23T12:50:51Z",
+      "side": 1,
+      "message": "I took a look at the ICU locale detection code. If you use LC_ALL instead of LANG,  tests you\u0027re dropping may work on Android. Note that it does not matter how Android\u0027s default locale is actually set. What matters is how ICU detects the default locale on Android.  \nSee https://cs.chromium.org/chromium/src/third_party/icu/source/common/putil.cpp?rcl\u003d960f195aa87acaec46e6104ec93a596da7ae0843\u0026l\u003d1585 . It tries setlocale() (which I guess does not work on Android) and falls back to direct check of LC_ALL env. variable. \n\nAs with the timezone detection, Chrome sets the ICU default locale based on its UI language. Therefore, it does not affect Chrome that ICU\u0027s default locale detection is broken on Android. \n\nFor these tests, you can take \"advantage\" of that defect of ICU to control the ICU\u0027s notion of the default locale on Android.",
+      "range": {
+        "startLine": 14,
+        "startChar": 41,
+        "endLine": 15,
+        "endChar": 34
+      },
+      "revId": "76f1345208f0b634fa1cee6f830a0fa98adcf156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23823542_c6186a60",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 16
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2019-02-23T12:50:51Z",
+      "side": 1,
+      "message": "\"does not work\" or \"is not supported\"",
+      "range": {
+        "startLine": 880,
+        "startChar": 50,
+        "endLine": 880,
+        "endChar": 61
+      },
+      "revId": "76f1345208f0b634fa1cee6f830a0fa98adcf156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
