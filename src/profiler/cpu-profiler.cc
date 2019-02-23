@@ -238,6 +238,14 @@ void SamplingEventsProcessor::Run() {
   } while (ProcessCodeEvent());
 }
 
+void SamplingEventsProcessor::SetSamplingInterval(base::TimeDelta period) {
+  if (period_ != period) {
+    StopSynchronously();
+    period_ = period;
+    StartSynchronously();
+  }
+}
+
 void* SamplingEventsProcessor::operator new(size_t size) {
   return AlignedAlloc(size, alignof(SamplingEventsProcessor));
 }
@@ -353,6 +361,14 @@ void CpuProfiler::CreateEntriesForRuntimeCallStats() {
   }
 }
 
+void CpuProfiler::AdjustSamplingInterval() {
+  base::TimeDelta base_interval = profiles_->GetBaseSamplingInterval();
+  if (base_interval == kInheritSamplingInterval)
+    base_interval = sampling_interval_;
+
+  if (processor_) processor_->SetSamplingInterval(sampling_interval_);
+}
+
 // static
 void CpuProfiler::CollectSample(Isolate* isolate) {
   GetProfilersManager()->CallCollectSample(isolate);
@@ -365,16 +381,25 @@ void CpuProfiler::CollectSample() {
 }
 
 void CpuProfiler::StartProfiling(const char* title, bool record_samples,
-                                 ProfilingMode mode) {
-  if (profiles_->StartProfiling(title, record_samples, mode)) {
+                                 ProfilingMode mode,
+                                 base::TimeDelta sampling_interval) {
+  if (sampling_interval == CpuProfiler::kInheritSamplingInterval) {
+    sampling_interval = sampling_interval_;
+  }
+
+  if (profiles_->StartProfiling(title, record_samples, sampling_interval,
+                                mode)) {
     TRACE_EVENT0("v8", "CpuProfiler::StartProfiling");
+    AdjustSamplingInterval();
     StartProcessorIfNotStarted();
   }
 }
 
 void CpuProfiler::StartProfiling(String title, bool record_samples,
-                                 ProfilingMode mode) {
-  StartProfiling(profiles_->GetName(title), record_samples, mode);
+                                 ProfilingMode mode,
+                                 base::TimeDelta sampling_interval) {
+  StartProfiling(profiles_->GetName(title), record_samples, mode,
+                 sampling_interval);
   isolate_->debug()->feature_tracker()->Track(DebugFeatureTracker::kProfiler);
 }
 
@@ -423,7 +448,9 @@ void CpuProfiler::StartProcessorIfNotStarted() {
 CpuProfile* CpuProfiler::StopProfiling(const char* title) {
   if (!is_profiling_) return nullptr;
   StopProcessorIfLastProfile(title);
-  return profiles_->StopProfiling(title);
+  auto result = profiles_->StopProfiling(title);
+  AdjustSamplingInterval();
+  return result;
 }
 
 CpuProfile* CpuProfiler::StopProfiling(String title) {

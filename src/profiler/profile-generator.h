@@ -351,7 +351,7 @@ class CpuProfile {
   };
 
   CpuProfile(CpuProfiler* profiler, const char* title, bool record_samples,
-             ProfilingMode mode);
+             ProfilingMode mode, base::TimeDelta sampling_interval);
 
   // Add pc -> ... -> main() call path to the profile.
   void AddPath(base::TimeTicks timestamp, const ProfileStackTrace& path,
@@ -364,6 +364,7 @@ class CpuProfile {
   int samples_count() const { return static_cast<int>(samples_.size()); }
   const SampleInfo& sample(int index) const { return samples_[index]; }
 
+  base::TimeDelta sampling_interval() const { return sampling_interval_; }
   base::TimeTicks start_time() const { return start_time_; }
   base::TimeTicks end_time() const { return end_time_; }
   CpuProfiler* cpu_profiler() const { return profiler_; }
@@ -378,6 +379,7 @@ class CpuProfile {
   const char* title_;
   bool record_samples_;
   ProfilingMode mode_;
+  base::TimeDelta sampling_interval_;
   base::TimeTicks start_time_;
   base::TimeTicks end_time_;
   std::deque<SampleInfo> samples_;
@@ -435,7 +437,9 @@ class CpuProfilesCollection {
 
   void set_cpu_profiler(CpuProfiler* profiler) { profiler_ = profiler; }
   bool StartProfiling(const char* title, bool record_samples,
+                      base::TimeDelta sampling_interval,
                       ProfilingMode mode = ProfilingMode::kLeafNodeLineNumbers);
+
   CpuProfile* StopProfiling(const char* title);
   std::vector<std::unique_ptr<CpuProfile>>* profiles() {
     return &finished_profiles_;
@@ -443,6 +447,11 @@ class CpuProfilesCollection {
   const char* GetName(Name name) { return resource_names_.GetName(name); }
   bool IsLastProfile(const char* title);
   void RemoveProfile(CpuProfile* profile);
+
+  // Computes a sampling interval that divides all profilers' requested
+  // sampling intervals, or kInheritSamplingInterval if no profilers are
+  // present.
+  base::TimeDelta GetBaseSamplingInterval() const;
 
   // Called from profile generator thread.
   void AddPathToCurrentProfiles(base::TimeTicks timestamp,

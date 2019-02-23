@@ -150,6 +150,8 @@ class ProfilerEventsProcessor : public base::Thread, public CodeEventObserver {
   // Add a sample into the tick sample events buffer. Used for testing.
   void AddSample(TickSample sample);
 
+  virtual void SetSamplingInterval(base::TimeDelta) {}
+
  protected:
   ProfilerEventsProcessor(Isolate* isolate, ProfileGenerator* generator);
 
@@ -187,6 +189,8 @@ class SamplingEventsProcessor : public ProfilerEventsProcessor {
 
   void Run() override;
 
+  void SetSamplingInterval(base::TimeDelta period) override;
+
   // Tick sample events are filled directly in the buffer of the circular
   // queue (because the structure is of fixed width, but usually not all
   // stack frame entries are filled.) This method returns a pointer to the
@@ -207,7 +211,7 @@ class SamplingEventsProcessor : public ProfilerEventsProcessor {
   SamplingCircularQueue<TickSampleEventRecord,
                         kTickSampleQueueLength> ticks_buffer_;
   std::unique_ptr<sampler::Sampler> sampler_;
-  const base::TimeDelta period_;  // Samples & code events processing period.
+  base::TimeDelta period_;  // Samples & code events processing period.
 };
 
 class CpuProfiler {
@@ -220,15 +224,22 @@ class CpuProfiler {
 
   ~CpuProfiler();
 
+  static constexpr base::TimeDelta kInheritSamplingInterval =
+      base::TimeDelta::FromMicroseconds(-1);
+
   static void CollectSample(Isolate* isolate);
 
   typedef v8::CpuProfilingMode ProfilingMode;
 
   void set_sampling_interval(base::TimeDelta value);
   void CollectSample();
-  void StartProfiling(const char* title, bool record_samples = false,
-                      ProfilingMode mode = ProfilingMode::kLeafNodeLineNumbers);
-  void StartProfiling(String title, bool record_samples, ProfilingMode mode);
+  void StartProfiling(
+      const char* title, bool record_samples = false,
+      ProfilingMode mode = ProfilingMode::kLeafNodeLineNumbers,
+      base::TimeDelta sampling_interval = kInheritSamplingInterval);
+  void StartProfiling(
+      String title, bool record_samples, ProfilingMode mode,
+      base::TimeDelta sampling_interval = kInheritSamplingInterval);
   CpuProfile* StopProfiling(const char* title);
   CpuProfile* StopProfiling(String title);
   int GetProfilesCount();
@@ -254,8 +265,14 @@ class CpuProfiler {
   void LogBuiltins();
   void CreateEntriesForRuntimeCallStats();
 
+  // Dynamically updates the sampling interval to a value optimal for all child
+  // profiles.
+  void AdjustSamplingInterval();
+
   Isolate* const isolate_;
-  base::TimeDelta sampling_interval_;
+  base::TimeDelta
+      sampling_interval_;  // default sampling interval for profilers without a
+                           // specified periodicity
   std::unique_ptr<CpuProfilesCollection> profiles_;
   std::unique_ptr<ProfileGenerator> generator_;
   std::unique_ptr<ProfilerEventsProcessor> processor_;

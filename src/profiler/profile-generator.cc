@@ -470,10 +470,12 @@ using v8::tracing::TracedValue;
 std::atomic<uint32_t> CpuProfile::last_id_;
 
 CpuProfile::CpuProfile(CpuProfiler* profiler, const char* title,
-                       bool record_samples, ProfilingMode mode)
+                       bool record_samples, ProfilingMode mode,
+                       base::TimeDelta sampling_interval)
     : title_(title),
       record_samples_(record_samples),
       mode_(mode),
+      sampling_interval_(sampling_interval),
       start_time_(base::TimeTicks::HighResolutionNow()),
       top_down_(profiler->isolate()),
       profiler_(profiler),
@@ -529,6 +531,13 @@ void BuildNodeValue(const ProfileNode* node, TracedValue* value) {
   if (deopt_reason && deopt_reason[0] && strcmp(deopt_reason, "no reason")) {
     value->SetString("deoptReason", deopt_reason);
   }
+}
+
+template <typename T>
+T GreatestCommonDivisor(T a, T b) {
+  static_assert(std::is_integral<T>::value, "Integral value required");
+  if (b == 0) return a;
+  return GreatestCommonDivisor(b, a % b);
 }
 
 }  // namespace
@@ -694,6 +703,7 @@ CpuProfilesCollection::CpuProfilesCollection(Isolate* isolate)
 
 bool CpuProfilesCollection::StartProfiling(const char* title,
                                            bool record_samples,
+                                           base::TimeDelta sampling_interval,
                                            ProfilingMode mode) {
   current_profiles_semaphore_.Wait();
   if (static_cast<int>(current_profiles_.size()) >= kMaxSimultaneousProfiles) {
@@ -708,12 +718,11 @@ bool CpuProfilesCollection::StartProfiling(const char* title,
       return true;
     }
   }
-  current_profiles_.emplace_back(
-      new CpuProfile(profiler_, title, record_samples, mode));
+  current_profiles_.emplace_back(new CpuProfile(
+      profiler_, title, record_samples, mode, sampling_interval));
   current_profiles_semaphore_.Signal();
   return true;
 }
-
 
 CpuProfile* CpuProfilesCollection::StopProfiling(const char* title) {
   const int title_len = StrLength(title);
@@ -757,6 +766,18 @@ void CpuProfilesCollection::RemoveProfile(CpuProfile* profile) {
                    });
   DCHECK(pos != finished_profiles_.end());
   finished_profiles_.erase(pos);
+}
+
+base::TimeDelta CpuProfilesCollection::GetBaseSamplingInterval() const {
+  if (current_profiles_.size() == 0)
+    return CpuProfiler::kInheritSamplingInterval;
+
+  int64_t interval_us = 0;
+  for (const auto& profiler : current_profiles_) {
+    auto profiler_interval_us = profiler->sampling_interval().InMicroseconds();
+    interval_us = GreatestCommonDivisor(interval_us, profiler_interval_us);
+  }
+  return base::TimeDelta::FromMicroseconds(interval_us);
 }
 
 void CpuProfilesCollection::AddPathToCurrentProfiles(
