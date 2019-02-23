@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15c8bd70_31c1ccfc",
+        "filename": "src/isolate.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-02-23T21:52:51Z",
+      "side": 1,
+      "message": "Is this really how we do this? I though such pointers go into the mutable root list?",
+      "range": {
+        "startLine": 1721,
+        "startChar": 2,
+        "endLine": 1721,
+        "endChar": 66
+      },
+      "revId": "1c1545dd8ed7d263e78579014ee5cd0e69e68e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
