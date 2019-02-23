@@ -608,6 +608,7 @@ void PlatformDependentEmbeddedFileWriter::DeclareFunctionBegin(
 }
 
 void PlatformDependentEmbeddedFileWriter::DeclareFunctionEnd(const char* name) {
+  fprintf(fp_, ".size %s, .-%s\n", name, name);
 }
 
 int PlatformDependentEmbeddedFileWriter::HexLiteral(uint64_t value) {
