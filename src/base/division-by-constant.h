@@ -8,6 +8,7 @@
 #include <stdint.h>
 
 #include "src/base/base-export.h"
+#include "src/base/export-template.h"
 
 namespace v8 {
 namespace base {
@@ -44,15 +45,23 @@ template <class T>
 V8_BASE_EXPORT MagicNumbersForDivision<T> UnsignedDivisionByConstant(
     T d, unsigned leading_zeros = 0);
 
-extern template V8_BASE_EXPORT MagicNumbersForDivision<uint32_t>
-SignedDivisionByConstant(uint32_t d);
-extern template V8_BASE_EXPORT MagicNumbersForDivision<uint64_t>
-SignedDivisionByConstant(uint64_t d);
+// explicit instantiation declarations
+extern template struct EXPORT_TEMPLATE_DECLARE(V8_BASE_EXPORT)
+    MagicNumbersForDivision<uint32_t>;
+extern template struct EXPORT_TEMPLATE_DECLARE(V8_BASE_EXPORT)
+    MagicNumbersForDivision<uint64_t>;
 
-extern template V8_BASE_EXPORT MagicNumbersForDivision<uint32_t>
-UnsignedDivisionByConstant(uint32_t d, unsigned leading_zeros);
-extern template V8_BASE_EXPORT MagicNumbersForDivision<uint64_t>
-UnsignedDivisionByConstant(uint64_t d, unsigned leading_zeros);
+extern template EXPORT_TEMPLATE_DECLARE(V8_BASE_EXPORT)
+    MagicNumbersForDivision<uint32_t> SignedDivisionByConstant(uint32_t d);
+extern template EXPORT_TEMPLATE_DECLARE(V8_BASE_EXPORT)
+    MagicNumbersForDivision<uint64_t> SignedDivisionByConstant(uint64_t d);
+
+extern template EXPORT_TEMPLATE_DECLARE(V8_BASE_EXPORT)
+    MagicNumbersForDivision<uint32_t> UnsignedDivisionByConstant(
+        uint32_t d, unsigned leading_zeros);
+extern template EXPORT_TEMPLATE_DECLARE(V8_BASE_EXPORT)
+    MagicNumbersForDivision<uint64_t> UnsignedDivisionByConstant(
+        uint64_t d, unsigned leading_zeros);
 
 }  // namespace base
 }  // namespace v8
