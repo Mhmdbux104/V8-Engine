@@ -291,4 +291,87 @@ namespace typed_array {
 
     return array;
   }
+
+  transitioning macro EveryAllElements(implicit context: Context)
+    (array: JSTypedArray, loadfn: LoadFn,
+      callbackfn: Callable, thisArg: Object): Boolean {
+    let length: Smi = Convert<Smi>(array.length);
+    for (let k: Smi = 0; k < length; k++) {
+      if (IsDetachedBuffer(array.buffer)) {
+        break;
+      }
+      let value: Object = loadfn(context, array, k);
+      let result: Object = Call(context, callbackfn, thisArg, value, k, array);
+      if (!ToBoolean(result)) {
+        return False;
+      }
+    }
+    return True;
+  }
+
+  // https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.every
+  transitioning javascript builtin
+  TypedArrayPrototypeEvery(implicit context: Context)(receiver: Object, ...arguments):
+      Object {
+    // arguments[0] = callback
+    // arguments[1] = this_arg.
+
+    try {
+      if (TaggedIsSmi(receiver)) goto NotTypedArray;
+      let o: HeapObject = Cast<HeapObject>(receiver) otherwise NotTypedArray;
+      if (!IsJSTypedArray(o)) goto NotTypedArray;
+      let array = Cast<JSTypedArray>(o) otherwise NotTypedArray;
+      let arrayBuffer: JSArrayBuffer = array.buffer;
+      if (IsDetachedBuffer(arrayBuffer)) {
+        ThrowTypeError(context, kDetachedOperation, 'TypedArray.prototype.every');
+      }
+      let len: uintptr = array.byte_length;
+      if (arguments.length == 0) {
+        goto TypeError;
+      }
+      const callbackfn = Cast<Callable>(arguments[0]) otherwise TypeError;
+      const thisArg = arguments.length >= 2 ? arguments[1] : Undefined;
+      let loadfn: LoadFn;
+      let elementsKind: ElementsKind = array.elements_kind;
+
+      if (IsElementsKindGreaterThan(elementsKind, UINT32_ELEMENTS)) {
+        if (elementsKind == INT32_ELEMENTS) {
+          loadfn = LoadFixedElement<FixedInt32Array>;
+        } else if (elementsKind == FLOAT32_ELEMENTS) {
+          loadfn = LoadFixedElement<FixedFloat32Array>;
+        } else if (elementsKind == FLOAT64_ELEMENTS) {
+          loadfn = LoadFixedElement<FixedFloat64Array>;
+        } else if (elementsKind == UINT8_CLAMPED_ELEMENTS) {
+          loadfn = LoadFixedElement<FixedUint8ClampedArray>;
+        } else if (elementsKind == BIGUINT64_ELEMENTS) {
+          loadfn = LoadFixedElement<FixedBigUint64Array>;
+        } else if (elementsKind == BIGINT64_ELEMENTS) {
+          loadfn = LoadFixedElement<FixedBigInt64Array>;
+        } else {
+          unreachable;
+        }
+      } else {
+        if (elementsKind == UINT8_ELEMENTS) {
+          loadfn = LoadFixedElement<FixedUint8Array>;
+        } else if (elementsKind == INT8_ELEMENTS) {
+          loadfn = LoadFixedElement<FixedInt8Array>;
+        } else if (elementsKind == UINT16_ELEMENTS) {
+          loadfn = LoadFixedElement<FixedUint16Array>;
+        } else if (elementsKind == INT16_ELEMENTS) {
+          loadfn = LoadFixedElement<FixedInt16Array>;
+        } else if (elementsKind == UINT32_ELEMENTS) {
+          loadfn = LoadFixedElement<FixedUint32Array>;
+        } else {
+          unreachable;
+        }
+      }
+
+      // Armed with loadfn we can make our loop.
+      return EveryAllElements(array, loadfn, callbackfn, thisArg);
+    } label TypeError deferred {
+      ThrowTypeError(context, kCalledNonCallable, arguments[0]);
+    } label NotTypedArray {
+      ThrowTypeError(context, kNotTypedArray, 'TypedArray.prototype.every');
+    }
+  }
 }
