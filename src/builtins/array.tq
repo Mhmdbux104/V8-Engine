@@ -85,4 +85,52 @@ namespace array {
   }
 
   extern macro SetPropertyLength(implicit context: Context)(Object, Number);
+
+  transitioning builtin FastCreateDataProperty(implicit context: Context)(
+      receiver: JSReceiver, key: Object, value: Object): Object {
+    try {
+      let array = Cast<FastJSArray>(receiver) otherwise Slow;
+      if (!TaggedIsPositiveSmi(key)) goto Slow;
+      const index: Smi = Cast<Smi>(key) otherwise goto Slow;
+      EnsureWriteableFastElements(array);
+      if (index > array.length) goto Slow;
+      const isAppend = index == array.length;
+      const kind = array.map.elements_kind;
+      // We may have to transition a.
+      // For now, if transition is required, jump away to slow.
+      if (IsFastSmiElementsKind(kind)) {
+        if (TaggedIsNotSmi(value)) goto Slow;
+        if (isAppend) {
+          BuildAppendJSArray(HOLEY_SMI_ELEMENTS, array, value) otherwise Slow;
+        } else {
+          let elements = Cast<FixedArray>(array.elements) otherwise unreachable;
+          let smiValue = Cast<Smi>(value) otherwise unreachable;
+          elements[index] = smiValue;
+        }
+      } else if (IsDoubleElementsKind(kind)) {
+        if (!IsNumber(value)) goto Slow;
+        if (isAppend) {
+          BuildAppendJSArray(HOLEY_DOUBLE_ELEMENTS, array, value)
+              otherwise Slow;
+        } else {
+          let doubleElements = Cast<FixedDoubleArray>(array.elements)
+              otherwise unreachable;
+          let numberValue = Cast<Number>(value) otherwise unreachable;
+          doubleElements[index] = numberValue;
+        }
+      } else {
+        assert(IsFastSmiOrTaggedElementsKind(kind));
+        if (isAppend) {
+          BuildAppendJSArray(HOLEY_ELEMENTS, array, value) otherwise Slow;
+        } else {
+          let elements = Cast<FixedArray>(array.elements) otherwise unreachable;
+          elements[index] = value;
+        }
+      }
+    }
+    label Slow {
+      CreateDataProperty(receiver, key, value);
+    }
+    return Undefined;
+  }
 }
