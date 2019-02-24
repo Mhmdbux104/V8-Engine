@@ -65,6 +65,30 @@
     },
     {
       "key": {
+        "uuid": "86275451_df8ee568",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2789,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-02-24T19:52:19Z",
+      "side": 1,
+      "message": "Style guide recommends pointer for out params.",
+      "parentUuid": "ad7258ac_a287e71a",
+      "range": {
+        "startLine": 2789,
+        "startChar": 41,
+        "endLine": 2789,
+        "endChar": 69
+      },
+      "revId": "224346479dbdfcb8d49bddc6d02b43eb34a193f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "80576bbc_606e74d1",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 9
@@ -99,6 +123,30 @@
       "writtenOn": "2019-02-21T15:11:30Z",
       "side": 1,
       "message": "ProcessedFeedback still leaves the question \"Who and how processed this?\" if you\u0027re not in the concurrent compilation context. Could we make the name slightly more to the point, e.g. by renaming it to SerializedFeedback or BrokerSpecificFeedback?",
+      "range": {
+        "startLine": 618,
+        "startChar": 7,
+        "endLine": 618,
+        "endChar": 24
+      },
+      "revId": "224346479dbdfcb8d49bddc6d02b43eb34a193f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "317deb30_d2d6262e",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-02-24T19:52:19Z",
+      "side": 1,
+      "message": "I like the SerializedFeedback suggestion.",
+      "parentUuid": "8806b876_6a9f4d63",
       "range": {
         "startLine": 618,
         "startChar": 7,
