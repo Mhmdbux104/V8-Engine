@@ -1034,10 +1034,28 @@ void WebAssemblyTable(const v8::FunctionCallbackInfo<v8::Value>& args) {
       return;
     }
   }
-  // The descriptor's 'initial'.
+  // The descriptor's 'initial' or 'minimum'. Only one of the two should be
+  // present.
   int64_t initial = 0;
+  Local<String> initial_str;
+  Maybe<bool> has_minimum(descriptor->Has(context, v8_str(isolate, "minimum")));
+  Maybe<bool> has_initial(descriptor->Has(context, v8_str(isolate, "initial")));
+  if (has_minimum.IsJust() && has_minimum.FromJust()) {
+    if (has_initial.IsJust() && has_initial.FromJust()) {
+      thrower.TypeError("Only one of initial or minimum may be used");
+      return;
+    }
+    initial_str = v8_str(isolate, "minimum");
+  } else {
+    initial_str = v8_str(isolate, "initial");
+  }
   if (!GetRequiredIntegerProperty(isolate, &thrower, context, descriptor,
-                                  v8_str(isolate, "initial"), &initial, 0,
+                                  initial_str, &initial, 0,
+                                  i::wasm::max_mem_pages())) {
+    return;
+  }
+  if (!GetRequiredIntegerProperty(isolate, &thrower, context, descriptor,
+                                  initial_str, &initial, 0,
                                   i::FLAG_wasm_max_table_size)) {
     return;
   }
@@ -1072,10 +1090,23 @@ void WebAssemblyMemory(const v8::FunctionCallbackInfo<v8::Value>& args) {
   }
   Local<Context> context = isolate->GetCurrentContext();
   Local<v8::Object> descriptor = Local<Object>::Cast(args[0]);
-  // The descriptor's 'initial'.
+  // The descriptor's 'initial' or 'minimum'. Only one of the two should be
+  // present.
   int64_t initial = 0;
+  Local<String> initial_str;
+  Maybe<bool> has_minimum(descriptor->Has(context, v8_str(isolate, "minimum")));
+  Maybe<bool> has_initial(descriptor->Has(context, v8_str(isolate, "initial")));
+  if (has_minimum.IsJust() && has_minimum.FromJust()) {
+    if (has_initial.IsJust() && has_initial.FromJust()) {
+      thrower.TypeError("Only one of initial or minimum may be used");
+      return;
+    }
+    initial_str = v8_str(isolate, "minimum");
+  } else {
+    initial_str = v8_str(isolate, "initial");
+  }
   if (!GetRequiredIntegerProperty(isolate, &thrower, context, descriptor,
-                                  v8_str(isolate, "initial"), &initial, 0,
+                                  initial_str, &initial, 0,
                                   i::wasm::max_mem_pages())) {
     return;
   }

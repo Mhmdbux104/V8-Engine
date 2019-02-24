@@ -446,7 +446,11 @@ assertErrorMessage(
     /bad Memory maximum size/);
 assertErrorMessage(
     () => new Memory({maximum: -1}), TypeError, /bad Memory maximum size/);
+assertErrorMessage(
+    () => new Memory({initial: 1, minimum: 1}),TypeError,
+    /Only 1 of initial and minimum may be used/);
 assertTrue(new Memory({initial: 1}) instanceof Memory);
+assertTrue(new Memory({minimum: 1}) instanceof Memory);
 assertEq(new Memory({initial: 1.5}).buffer.byteLength, kPageSize);
 
 // 'WebAssembly.Memory.prototype' data property
@@ -593,10 +597,17 @@ assertErrorMessage(
 assertErrorMessage(
     () => new Table({initial: 2, maximum: Math.pow(2, 32), element: 'anyfunc'}),
     TypeError, /bad Table maximum size/);
+assertErrorMessage(
+    () => new Table({initial: 2, minimum: 1, element: 'anyfunc'}),
+    TypeError, /Only one of initial or minimum may be used/);
 assertTrue(new Table({initial: 1, element: 'anyfunc'}) instanceof Table);
 assertTrue(new Table({initial: 1.5, element: 'anyfunc'}) instanceof Table);
 assertTrue(
     new Table({initial: 1, maximum: 1.5, element: 'anyfunc'}) instanceof Table);
+assertTrue(new Table({minimum: 1, element: 'anyfunc'}) instanceof Table);
+assertTrue(new Table({minimum: 1.5, element: 'anyfunc'}) instanceof Table);
+assertTrue(
+    new Table({minimum: 1, maximum: 1.5, element: 'anyfunc'}) instanceof Table);
 assertTrue(
     new Table({initial: 1, maximum: Math.pow(2, 32) - 1, element: 'anyfunc'})
         instanceof Table);
