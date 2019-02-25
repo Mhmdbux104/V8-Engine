@@ -12,6 +12,10 @@
 #include "src/snapshot/snapshot.h"
 #include "src/source-position-table.h"
 
+#if defined(V8_OS_WIN64)
+#include "src/x64/unwinding-info-win.h"
+#endif
+
 namespace v8 {
 namespace internal {
 
@@ -40,6 +44,15 @@ class PlatformDependentEmbeddedFileWriter final {
 
   void DeclareUint32(const char* name, uint32_t value);
   void DeclarePointerToSymbol(const char* name, const char* target);
+
+#if defined(V8_OS_WIN64)
+  void StartPdataSection();
+  void EndPdataSection();
+  void StartXdataSection();
+  void EndXdataSection();
+  void DefineExternalFunction(const char* name);
+  void DeclareRvaToSymbol(const char* name, uint64_t offset = 0);
+#endif
 
   void DeclareLabel(const char* name);
 
@@ -81,6 +94,12 @@ class EmbeddedFileWriterInterface {
   // The isolate will call the method below just prior to replacing the
   // compiled builtin Code objects with trampolines.
   virtual void PrepareBuiltinSourcePositionMap(Builtins* builtins) = 0;
+
+#if defined(V8_OS_WIN64)
+  virtual void SetBuiltinUnwindData(
+      int builtin_index,
+      const win64_unwindinfo::BuiltinUnwindInfo& unwinding_info) = 0;
+#endif
 };
 
 // Generates the embedded.S file which is later compiled into the final v8
@@ -120,6 +139,12 @@ class EmbeddedFileWriter : public EmbeddedFileWriterInterface {
   }
 
   void PrepareBuiltinSourcePositionMap(Builtins* builtins) override;
+
+#if defined(V8_OS_WIN64)
+  void SetBuiltinUnwindData(
+      int builtin_index,
+      const win64_unwindinfo::BuiltinUnwindInfo& unwinding_info) override;
+#endif
 
   void SetEmbeddedFile(const char* embedded_src_path) {
     embedded_src_path_ = embedded_src_path;
@@ -291,8 +316,22 @@ class EmbeddedFileWriter : public EmbeddedFileWriterInterface {
       w->Newline();
     }
 
+#if defined(V8_OS_WIN64)
+    if (win64_unwindinfo::CanEmitUnwindInfoForBuiltins()) {
+      WriteUnwindInfo(w, blob);
+    }
+#endif
+
     w->FileEpilogue();
   }
+
+#if defined(V8_OS_WIN64)
+  void WriteUnwindInfo(PlatformDependentEmbeddedFileWriter* w,
+                       const i::EmbeddedData* blob) const;
+  void WriteUnwindInfoEntry(PlatformDependentEmbeddedFileWriter* w,
+                            const char* embedded_blob_data_symbol,
+                            uint64_t rva_start, uint64_t rva_end) const;
+#endif
 
 #if defined(_MSC_VER) && !defined(__clang__)
 #define V8_COMPILER_IS_MSVC
@@ -409,6 +448,7 @@ class EmbeddedFileWriter : public EmbeddedFileWriterInterface {
   }
 
   std::vector<byte> source_positions_[Builtins::builtin_count];
+  win64_unwindinfo::BuiltinUnwindInfo unwind_infos_[Builtins::builtin_count];
 
   // In assembly directives, filename ids need to begin with 1.
   static const int kFirstExternalFilenameId = 1;

@@ -116,6 +116,10 @@ namespace wasm {
 class WasmEngine;
 }
 
+namespace win64_unwindinfo {
+class BuiltinUnwindInfo;
+}
+
 #define RETURN_FAILURE_IF_SCHEDULED_EXCEPTION(isolate) \
   do {                                                 \
     Isolate* __isolate__ = (isolate);                  \
@@ -1591,6 +1595,12 @@ class Isolate final : private HiddenFactory {
   }
 
   void SetIdle(bool is_idle);
+
+#if defined(V8_OS_WIN64)
+  void SetBuiltinUnwindData(
+      int builtin_index,
+      const win64_unwindinfo::BuiltinUnwindInfo& unwinding_info);
+#endif
 
  private:
   explicit Isolate(std::unique_ptr<IsolateAllocator> isolate_allocator);

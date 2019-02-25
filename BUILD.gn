@@ -400,6 +400,9 @@ config("features") {
   if (v8_use_siphash) {
     defines += [ "V8_USE_SIPHASH" ]
   }
+  if (v8_win64_unwinding_info) {
+    defines += [ "V8_WIN64_UNWINDING_INFO" ]
+  }
 }
 
 config("toolchain") {
@@ -1039,6 +1042,10 @@ template("run_mksnapshot") {
     ]
 
     args += invoker.args
+
+    if (v8_win64_unwinding_info) {
+      args += [ "--win64-unwinding-info" ]
+    }
 
     if (v8_enable_embedded_builtins) {
       outputs += [ "$target_gen_dir/embedded${suffix}.S" ]
@@ -2764,6 +2771,8 @@ v8_source_set("v8_base") {
         "src/trap-handler/handler-inside-win.cc",
         "src/trap-handler/handler-inside-win.h",
         "src/trap-handler/handler-outside-win.cc",
+        "src/x64/unwinding-info-win.cc",
+        "src/x64/unwinding-info-win.h",
       ]
     }
   } else if (v8_current_cpu == "arm") {

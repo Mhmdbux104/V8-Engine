@@ -127,6 +127,123 @@ void EmbeddedFileWriter::PrepareBuiltinSourcePositionMap(Builtins* builtins) {
   }
 }
 
+#if defined(V8_OS_WIN64)
+static const char* kBuiltinsUnwindInfoLabel = "Builtins_UnwindInfo";
+static const char* kCrashHandlerFuncName =
+    "CrashForExceptionInNonABICompliantCodeRange";
+
+void EmbeddedFileWriter::SetBuiltinUnwindData(
+    int builtin_index, const win64_unwindinfo::BuiltinUnwindInfo& unwind_info) {
+  DCHECK_LT(builtin_index, Builtins::builtin_count);
+  unwind_infos_[builtin_index] = unwind_info;
+}
+
+void EmbeddedFileWriter::WriteUnwindInfoEntry(
+    PlatformDependentEmbeddedFileWriter* w,
+    const char* embedded_blob_data_symbol, uint64_t rva_start,
+    uint64_t rva_end) const {
+  w->DeclareRvaToSymbol(embedded_blob_data_symbol, rva_start);
+  w->DeclareRvaToSymbol(embedded_blob_data_symbol, rva_end);
+  w->DeclareRvaToSymbol(kBuiltinsUnwindInfoLabel);
+}
+
+void EmbeddedFileWriter::WriteUnwindInfo(PlatformDependentEmbeddedFileWriter* w,
+                                         const i::EmbeddedData* blob) const {
+  char embedded_blob_data_symbol[kTemporaryStringLength];
+  i::SNPrintF(i::Vector<char>(embedded_blob_data_symbol),
+              "v8_%s_embedded_blob_data_", embedded_variant_);
+
+  // Emit an UNWIND_INFO (XDATA) struct, which contains the unwinding
+  // information that is used for all builtin functions.
+  w->Comment("xdata for all the code in the embedded blob.");
+  w->DefineExternalFunction(kCrashHandlerFuncName);
+
+  w->StartXdataSection();
+  {
+    w->DeclareLabel(kBuiltinsUnwindInfoLabel);
+    std::vector<uint8_t> xdata =
+        win64_unwindinfo::GetUnwindInfoForBuiltinFunctions();
+    WriteBinaryContentsAsInlineAssembly(w, xdata.data(),
+                                        static_cast<uint32_t>(xdata.size()));
+    w->Comment("    ExceptionHandler");
+    w->DeclareRvaToSymbol(kCrashHandlerFuncName);
+  }
+  w->EndXdataSection();
+  w->Newline();
+
+  // Emit a RUNTIME_FUNCTION (PDATA) entry for each builtin function, as
+  // documented here:
+  // https://docs.microsoft.com/en-us/cpp/build/exception-handling-x64.
+  w->Comment(
+      "pdata for all the code in the embedded blob (structs of type "
+      "RUNTIME_FUNCTION).");
+  w->Comment("    BeginAddress");
+  w->Comment("    EndAddress");
+  w->Comment("    UnwindInfoAddress");
+  w->StartPdataSection();
+  {
+    Address prev_builtin_start = 0;
+    Address prev_builtin_end = 0;
+    for (int i = 0; i < i::Builtins::builtin_count; i++) {
+      // Some builtins are leaf functions from the point of view of Win64 stack
+      // walking: they do not move the stack pointer and do not require a PDATA
+      // entry because the return address can be retrieved from [rsp].
+      if (blob->ContainsBuiltin(i) && !unwind_infos_[i].is_leaf_function()) {
+        Address builtin_start = blob->InstructionStartOfBuiltin(i) -
+                                reinterpret_cast<Address>(blob->data());
+        uint32_t builtin_size = blob->InstructionSizeOfBuiltin(i);
+
+        const std::vector<int>& xdata_desc = unwind_infos_[i].fp_offsets();
+        if (xdata_desc.empty()) {
+          // Some builtins do not have any "push rbp - mov rbp, rsp"
+          // instructions to start a stack frame. We still emit a PDATA entry as
+          // if they had, relying on the fact that we can find the previous
+          // frame address from rbp in most cases. Note that since the function
+          // does not really start with a 'push rbp' we need to specify the
+          // start RVA in the PDATA entry a few bytes before the beginning of
+          // the function, if it does not overlap the end of the previous
+          // builtin.
+          WriteUnwindInfoEntry(
+              w, embedded_blob_data_symbol,
+              std::max(prev_builtin_end,
+                       builtin_start - win64_unwindinfo::kRbpPrefixLength),
+              builtin_start + builtin_size);
+        } else {
+          // Some builtins have one or more "push rbp - mov rbp, rsp" sequences,
+          // but not necessarily at the beginning of the function. In this case
+          // we want to yield a PDATA entry for each block of instructions that
+          // emit an rbp frame. If the function does not start with 'push rbp'
+          // we also emit a PDATA entry for the initial block of code up to the
+          // first 'push rbp', like in the case above.
+          if (xdata_desc[0] > 0) {
+            WriteUnwindInfoEntry(
+                w, embedded_blob_data_symbol,
+                std::max(prev_builtin_end,
+                         builtin_start - win64_unwindinfo::kRbpPrefixLength),
+                builtin_start + xdata_desc[0]);
+          }
+
+          for (size_t j = 0; j < xdata_desc.size(); j++) {
+            int chunk_start = xdata_desc[j];
+            int chunk_end =
+                (j < xdata_desc.size() - 1) ? xdata_desc[j + 1] : builtin_size;
+            WriteUnwindInfoEntry(w, embedded_blob_data_symbol,
+                                 builtin_start + chunk_start,
+                                 builtin_start + chunk_end);
+          }
+        }
+
+        prev_builtin_start = builtin_start;
+        prev_builtin_end = builtin_start + builtin_size;
+        w->Newline();
+      }
+    }
+  }
+  w->EndPdataSection();
+  w->Newline();
+}
+#endif
+
 // V8_OS_MACOSX
 // Fuchsia target is explicitly excluded here for Mac hosts. This is to avoid
 // generating uncompilable assembly files for the Fuchsia target.
@@ -347,6 +464,42 @@ void PlatformDependentEmbeddedFileWriter::DeclarePointerToSymbol(
           DirectiveAsString(PointerSizeDirective()), SYMBOL_PREFIX, target);
 }
 
+#if defined(V8_OS_WIN64)
+
+void PlatformDependentEmbeddedFileWriter::StartPdataSection() {
+  fprintf(fp_, "OPTION DOTNAME\n");
+  fprintf(fp_, ".pdata SEGMENT DWORD READ ''\n");
+}
+
+void PlatformDependentEmbeddedFileWriter::EndPdataSection() {
+  fprintf(fp_, ".pdata ENDS\n");
+}
+
+void PlatformDependentEmbeddedFileWriter::StartXdataSection() {
+  fprintf(fp_, "OPTION DOTNAME\n");
+  fprintf(fp_, ".xdata SEGMENT DWORD READ ''\n");
+}
+
+void PlatformDependentEmbeddedFileWriter::EndXdataSection() {
+  fprintf(fp_, ".xdata ENDS\n");
+}
+
+void PlatformDependentEmbeddedFileWriter::DefineExternalFunction(
+    const char* name) {
+  fprintf(fp_, "EXTERN %s : PROC\n", name);
+}
+
+void PlatformDependentEmbeddedFileWriter::DeclareRvaToSymbol(const char* name,
+                                                             uint64_t offset) {
+  if (offset > 0) {
+    fprintf(fp_, "DD IMAGEREL %s+%llu\n", name, offset);
+  } else {
+    fprintf(fp_, "DD IMAGEREL %s\n", name);
+  }
+}
+
+#endif  // defined(V8_OS_WIN64)
+
 void PlatformDependentEmbeddedFileWriter::DeclareSymbolGlobal(
     const char* name) {
   fprintf(fp_, "PUBLIC %s%s\n", SYMBOL_PREFIX, name);
@@ -548,6 +701,34 @@ void PlatformDependentEmbeddedFileWriter::DeclarePointerToSymbol(
   fprintf(fp_, "  %s %s%s\n", DirectiveAsString(PointerSizeDirective()),
           SYMBOL_PREFIX, target);
 }
+
+#if defined(V8_OS_WIN64)
+
+void PlatformDependentEmbeddedFileWriter::StartPdataSection() {
+  fprintf(fp_, ".section .pdata\n");
+}
+
+void PlatformDependentEmbeddedFileWriter::EndPdataSection() {}
+
+void PlatformDependentEmbeddedFileWriter::StartXdataSection() {
+  fprintf(fp_, ".section .xdata\n");
+}
+
+void PlatformDependentEmbeddedFileWriter::EndXdataSection() {}
+
+void PlatformDependentEmbeddedFileWriter::DefineExternalFunction(
+    const char* name) {}
+
+void PlatformDependentEmbeddedFileWriter::DeclareRvaToSymbol(const char* name,
+                                                             uint64_t offset) {
+  if (offset > 0) {
+    fprintf(fp_, ".rva %s + %llu\n", name, offset);
+  } else {
+    fprintf(fp_, ".rva %s\n", name);
+  }
+}
+
+#endif  // defined(V8_OS_WIN64)
 
 void PlatformDependentEmbeddedFileWriter::DeclareSymbolGlobal(
     const char* name) {
