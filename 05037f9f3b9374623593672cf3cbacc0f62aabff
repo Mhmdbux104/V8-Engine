@@ -46,6 +46,30 @@
       "revId": "05037f9f3b9374623593672cf3cbacc0f62aabff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f335942e_8b575a2f",
+        "filename": "src/objects/template-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-25T14:29:39Z",
+      "side": 1,
+      "message": "The previous O(1) lookup was in the feedback vector, and if it missed we did an allocation here. Now we still have an O(1) feedback vector lookup, but if that misses we have an O(n) lookup here before doing an allocation. It is only O(n) in the number of tagged templates on a single function, so n should still be small.\n\nRegarding whether it is faster to just do the allocation - unfortunately we can\u0027t since this is part of the spec and it is observable if you allocate another object instead of reusing an existing one.",
+      "parentUuid": "50727b2c_2d8dfa9d",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 3
+      },
+      "revId": "05037f9f3b9374623593672cf3cbacc0f62aabff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
