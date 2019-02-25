@@ -41,6 +41,8 @@ def print_landmines():  # pylint: disable=invalid-name
   print('Clober again to fix windows build problems.')
   print('Clobber to possibly resolve failure on win-32 bot.')
   print('Clobber for http://crbug.com/668958.')
+  if host_os() == 'linux':
+    print 'Clobber to workaround buggy .ninja_deps cycle (crbug.com/934404)'
   return 0
 
 
