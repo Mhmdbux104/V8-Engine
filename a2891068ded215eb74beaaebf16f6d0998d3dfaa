@@ -22,6 +22,30 @@
       "revId": "a2891068ded215eb74beaaebf16f6d0998d3dfaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28367cf8_b7e881b7",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6447,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-02-25T10:47:30Z",
+      "side": 1,
+      "message": "Done. I guess it would be nice to have both versions take ReadOnlyRoots.",
+      "parentUuid": "e3b23e10_30a12fd4",
+      "range": {
+        "startLine": 6447,
+        "startChar": 39,
+        "endLine": 6447,
+        "endChar": 55
+      },
+      "revId": "a2891068ded215eb74beaaebf16f6d0998d3dfaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
