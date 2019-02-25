@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8b98858_420dae6a",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-02-25T16:56:06Z",
+      "side": 1,
+      "message": "Hmm, Clemens recently made the effort of making error messages the same for the async compilation and streaming compilation case. Is this the same error message produced by async compilation? If it is not, I\u0027m actually not sure if it should be or not. The comment is just to make you aware, potentially, so that you make an informed decision.",
+      "revId": "21a2fdc717b0d38a65317b3dcbf0c081d6f710e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
