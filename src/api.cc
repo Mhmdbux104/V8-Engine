@@ -114,10 +114,14 @@
 #endif
 
 #if V8_OS_WIN
+#include <versionhelpers.h>
 #include <windows.h>
 #include "include/v8-wasm-trap-handler-win.h"
 #include "src/trap-handler/handler-inside-win.h"
-#endif
+#if V8_TARGET_ARCH_X64
+#include "src/x64/unwinding-info-win.h"
+#endif  // V8_TARGET_ARCH_X64
+#endif  // V8_OS_WIN
 
 namespace v8 {
 
@@ -8752,6 +8756,15 @@ void Isolate::GetCodeRange(void** start, size_t* length_in_bytes) {
   *start = reinterpret_cast<void*>(code_range.begin());
   *length_in_bytes = code_range.size();
 }
+
+#if defined(V8_OS_WIN) && defined(V8_TARGET_ARCH_X64)
+// static
+void Isolate::SetUnhandledExceptionCallback(
+    UnhandledExceptionCallback unhandled_exception_callback) {
+  v8::internal::win64_unwindinfo::SetUnhandledExceptionCallback(
+      unhandled_exception_callback);
+}
+#endif
 
 UnwindState Isolate::GetUnwindState() {
   UnwindState unwind_state;
