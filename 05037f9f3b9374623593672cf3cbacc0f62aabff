@@ -22,6 +22,30 @@
       "revId": "05037f9f3b9374623593672cf3cbacc0f62aabff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50727b2c_2d8dfa9d",
+        "filename": "src/objects/template-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-02-25T11:57:18Z",
+      "side": 1,
+      "message": "Ross, could you please confirm that this is not a problem?\nMaybe I am mistaken, but it looks like we are changing O(1) lookup to O(n).",
+      "parentUuid": "6a6c76aa_d08ebf32",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 3
+      },
+      "revId": "05037f9f3b9374623593672cf3cbacc0f62aabff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
