@@ -16,6 +16,24 @@
       "revId": "4a8a653be20202fde136510b47749827901bc6f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bbf4aa8_bdd6635a",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-02-25T17:56:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3152d50f_1330e0d6",
+      "revId": "4a8a653be20202fde136510b47749827901bc6f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
