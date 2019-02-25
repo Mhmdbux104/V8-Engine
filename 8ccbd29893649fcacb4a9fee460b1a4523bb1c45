@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6c1e52f_d0ba3000",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-25T09:15:50Z",
+      "side": 1,
+      "message": "nit: Leave your/my name here. I like to grep for TODO(szuend) over the code base from time to time :)",
+      "range": {
+        "startLine": 360,
+        "startChar": 9,
+        "endLine": 360,
+        "endChar": 13
+      },
+      "revId": "8ccbd29893649fcacb4a9fee460b1a4523bb1c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88043d2a_2e9a022f",
+        "filename": "src/builtins/typed-array-subarray.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-25T09:15:50Z",
+      "side": 1,
+      "message": "nit: Add type declaration.\n\nFor Cast\u003cT\u003e, Convert\u003cT\u003e and similar it is obvious what the resulting type is (same for common things like receiver and objects). In this case one needs to know the signature of the macro.",
+      "range": {
+        "startLine": 28,
+        "startChar": 3,
+        "endLine": 29,
+        "endChar": 72
+      },
+      "revId": "8ccbd29893649fcacb4a9fee460b1a4523bb1c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09a7be23_eb1a25a2",
+        "filename": "src/builtins/typed-array-subarray.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-25T09:15:50Z",
+      "side": 1,
+      "message": "nit: Same as above.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 80
+      },
+      "revId": "8ccbd29893649fcacb4a9fee460b1a4523bb1c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "739d2d2a_ba5984dd",
+        "filename": "src/builtins/typed-array-subarray.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-25T09:15:50Z",
+      "side": 1,
+      "message": "nit: Same as above.",
+      "revId": "8ccbd29893649fcacb4a9fee460b1a4523bb1c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
