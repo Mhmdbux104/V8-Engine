@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff09dcc6_b5efc81d",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2198,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-02-25T10:52:04Z",
+      "side": 0,
+      "message": "Alternative approach would be to forward declare the enum by specifying its storage class, e.g.\nenum class FunctionLiteralIdType : int { kInvalid, kTopLevel};\n\nThen in shared-function-info-inl.h:\nenum class FunctionLiteralIdType : int;",
+      "range": {
+        "startLine": 2198,
+        "startChar": 2,
+        "endLine": 2198,
+        "endChar": 59
+      },
+      "revId": "a8a45e41213d51590a1b9b0a629afece1751555c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
