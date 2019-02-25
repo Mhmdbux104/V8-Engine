@@ -46,6 +46,30 @@
       "revId": "be0901d4a07bbc28b98bd06c5ed8044f93a3a3dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d655b001_6a894e7f",
+        "filename": "src/globals.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1545,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-02-25T11:59:26Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "a087e2b8_b61a1cf2",
+      "range": {
+        "startLine": 1543,
+        "startChar": 0,
+        "endLine": 1545,
+        "endChar": 0
+      },
+      "revId": "be0901d4a07bbc28b98bd06c5ed8044f93a3a3dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
