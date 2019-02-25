@@ -53,6 +53,9 @@ declare_args() {
 
   # Enable monolithic static library for embedders.
   v8_monolithic = false
+
+  # Enable the registration of unwinding info for Windows/x64.
+  v8_win64_unwinding_info = false
 }
 
 if (v8_use_external_startup_data == "") {
