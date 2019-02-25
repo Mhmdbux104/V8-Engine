@@ -22,6 +22,30 @@
       "revId": "a8a45e41213d51590a1b9b0a629afece1751555c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d96ccb5_c34c8276",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2198,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-02-25T12:01:18Z",
+      "side": 0,
+      "message": "The goal is to get rid of the ast.h include in shared-function-info-inl.h, which uses one of the enum values. This means that a forward declaration alone does not suffice, because we need to also know the value of the constants.",
+      "parentUuid": "ff09dcc6_b5efc81d",
+      "range": {
+        "startLine": 2198,
+        "startChar": 2,
+        "endLine": 2198,
+        "endChar": 59
+      },
+      "revId": "a8a45e41213d51590a1b9b0a629afece1751555c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
