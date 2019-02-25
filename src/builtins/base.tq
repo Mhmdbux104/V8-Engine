@@ -174,7 +174,17 @@ extern class JSBoundFunction extends JSObject {
 type Callable = JSFunction | JSBoundFunction | JSProxy;
 
 extern class FixedTypedArrayBase extends FixedArrayBase {
+  constructor(
+      map: Map, length: PositiveSmi, basePointer: Smi,
+      externalPointer: RawPtr) {
+    super(map, length);
+    this.base_pointer = basePointer;
+    this.optional_padding = 0;
+    this.external_pointer = externalPointer;
+  }
   base_pointer: Smi;
+  // This padding is necesary only when pointer compression is enabled.
+  optional_padding: Smi;
   external_pointer: RawPtr;
 }
 extern operator '.length_intptr' macro LoadAndUntagFixedArrayBaseLength(

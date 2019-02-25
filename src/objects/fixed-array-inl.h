@@ -75,6 +75,15 @@ Object FixedArrayBase::unchecked_synchronized_length() const {
   return ACQUIRE_READ_FIELD(*this, kLengthOffset);
 }
 
+void FixedTypedArrayBase::clear_padding() {
+  if (FIELD_SIZE(kOptionalPaddingOffset) == 0) return;
+#ifdef V8_COMPRESS_POINTERS
+  DCHECK_EQ(4, FIELD_SIZE(kOptionalPaddingOffset));
+#endif
+  memset(reinterpret_cast<void*>(address() + kOptionalPaddingOffset), 0,
+         FIELD_SIZE(kOptionalPaddingOffset));
+}
+
 ACCESSORS(FixedTypedArrayBase, base_pointer, Object, kBasePointerOffset)
 
 ObjectSlot FixedArray::GetFirstElementAddress() {

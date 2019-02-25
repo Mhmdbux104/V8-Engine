@@ -197,8 +197,8 @@ AllocationResult Heap::AllocateEmptyFixedTypedArray(
   FixedTypedArrayBase elements = FixedTypedArrayBase::cast(object);
   elements->set_base_pointer(elements, SKIP_WRITE_BARRIER);
   elements->set_external_pointer(
-      reinterpret_cast<void*>(
-          ExternalReference::fixed_typed_array_base_data_offset().address()),
+      reinterpret_cast<void*>(FixedTypedArrayBase::kDataOffset -
+                              kHeapObjectTag),
       SKIP_WRITE_BARRIER);
   elements->set_length(0);
   return elements;
@@ -512,8 +512,7 @@ bool Heap::CreateInitialMaps() {
     ALLOCATE_MAP(WEAK_CELL_TYPE, WeakCell::kSize, weak_cell)
 
     ALLOCATE_MAP(JS_MESSAGE_OBJECT_TYPE, JSMessageObject::kSize, message_object)
-    ALLOCATE_MAP(JS_OBJECT_TYPE,
-                 JSObject::kHeaderSizeForEmbedderFields + kEmbedderDataSlotSize,
+    ALLOCATE_MAP(JS_OBJECT_TYPE, JSObject::kHeaderSize + kEmbedderDataSlotSize,
                  external)
     external_map()->set_is_extensible(false);
 #undef ALLOCATE_PRIMITIVE_MAP
