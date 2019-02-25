@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3152d50f_1330e0d6",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-25T09:56:54Z",
+      "side": 1,
+      "message": "nit: Add comment similar to \"Returns true if an object has PACKED_ELEMENTS.\"\n\nAs it might get confused with *any* EK thats PACKED.",
+      "revId": "4a8a653be20202fde136510b47749827901bc6f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
