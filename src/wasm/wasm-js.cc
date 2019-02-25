@@ -959,28 +959,34 @@ bool GetIntegerProperty(v8::Isolate* isolate, ErrorThrower* thrower,
   return true;
 }
 
-bool GetRequiredIntegerProperty(v8::Isolate* isolate, ErrorThrower* thrower,
-                                Local<Context> context,
-                                Local<v8::Object> object,
-                                Local<String> property, int64_t* result,
-                                int64_t lower_bound, uint64_t upper_bound) {
+bool GetMinimumProperty(v8::Isolate* isolate, ErrorThrower* thrower,
+                        Local<Context> context, Local<v8::Object> object,
+                        int64_t* result, int64_t lower_bound,
+                        uint64_t upper_bound) {
+  Local<String> min_str = v8_str(isolate, "minimum");
+  Local<String> init_str = v8_str(isolate, "initial");
+  MaybeLocal<Value> min(object->Get(context, min_str));
+  MaybeLocal<Value> init(object->Get(context, init_str));
   v8::Local<v8::Value> value;
-  if (!object->Get(context, property).ToLocal(&value)) {
+  if (min.ToLocal(&value) && !value->IsUndefined()) {
+    if (!init.IsEmpty() && !init.ToLocalChecked()->IsUndefined()) {
+      thrower->TypeError("Only one of initial or minimum may be used");
+      return false;
+    }
+    return GetIntegerProperty(isolate, thrower, context, value,
+                              v8::Utils::OpenHandle(*min_str), result,
+                              lower_bound, upper_bound);
+  }
+  if (!init.ToLocal(&value)) {
     return false;
   }
-
-  i::Handle<i::String> property_name = v8::Utils::OpenHandle(*property);
-
-  // Web IDL: dictionary presence
-  // https://heycam.github.io/webidl/#dfn-present
   if (value->IsUndefined()) {
-    thrower->TypeError("Property '%s' is required",
-                       property_name->ToCString().get());
+    thrower->TypeError("Property initial is required");
     return false;
   }
-
-  return GetIntegerProperty(isolate, thrower, context, value, property_name,
-                            result, lower_bound, upper_bound);
+  return GetIntegerProperty(isolate, thrower, context, value,
+                            v8::Utils::OpenHandle(*init_str), result,
+                            lower_bound, upper_bound);
 }
 
 bool GetOptionalIntegerProperty(v8::Isolate* isolate, ErrorThrower* thrower,
@@ -1034,11 +1040,11 @@ void WebAssemblyTable(const v8::FunctionCallbackInfo<v8::Value>& args) {
       return;
     }
   }
-  // The descriptor's 'initial'.
+  // The descriptor's 'initial' or 'minimum'. Only one of the two should be
+  // present.
   int64_t initial = 0;
-  if (!GetRequiredIntegerProperty(isolate, &thrower, context, descriptor,
-                                  v8_str(isolate, "initial"), &initial, 0,
-                                  i::FLAG_wasm_max_table_size)) {
+  if (!GetMinimumProperty(isolate, &thrower, context, descriptor, &initial, 0,
+                          i::wasm::max_mem_pages())) {
     return;
   }
   // The descriptor's 'maximum'.
@@ -1072,11 +1078,11 @@ void WebAssemblyMemory(const v8::FunctionCallbackInfo<v8::Value>& args) {
   }
   Local<Context> context = isolate->GetCurrentContext();
   Local<v8::Object> descriptor = Local<Object>::Cast(args[0]);
-  // The descriptor's 'initial'.
+  // The descriptor's 'initial' or 'minimum'. Only one of the two should be
+  // present.
   int64_t initial = 0;
-  if (!GetRequiredIntegerProperty(isolate, &thrower, context, descriptor,
-                                  v8_str(isolate, "initial"), &initial, 0,
-                                  i::wasm::max_mem_pages())) {
+  if (!GetMinimumProperty(isolate, &thrower, context, descriptor, &initial, 0,
+                          i::wasm::max_mem_pages())) {
     return;
   }
   // The descriptor's 'maximum'.
