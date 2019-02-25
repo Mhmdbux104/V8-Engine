@@ -7,6 +7,7 @@
 
 #include <atomic>
 #include <unordered_map>
+#include <unordered_set>
 
 #include "src/base/platform/mutex.h"
 #include "src/flags.h"
@@ -38,6 +39,8 @@ class WasmMemoryTracker {
   void RegisterAllocation(Isolate* isolate, void* allocation_base,
                           size_t allocation_length, void* buffer_start,
                           size_t buffer_length);
+  void RegisterAllocationAsSharedMemory(Isolate* isolate,
+                                        const void* buffer_start);
 
   struct AllocationData {
     void* allocation_base = nullptr;
@@ -66,6 +69,30 @@ class WasmMemoryTracker {
     friend WasmMemoryTracker;
   };
 
+  struct SharedMemoryObjectState {
+    Handle<WasmMemoryObject> memory_object;
+    Isolate* isolate;
+
+    SharedMemoryObjectState() = default;
+    SharedMemoryObjectState(Handle<WasmMemoryObject> memory_object,
+                            Isolate* isolate)
+        : memory_object(memory_object), isolate(isolate) {}
+  };
+
+  struct MemoryBufferHandOffState {
+    void* old_backing_store;
+    void* new_backing_store;
+    size_t old_size, new_size;
+
+    MemoryBufferHandOffState() = default;
+    MemoryBufferHandOffState(void* old_backing_store, void* new_backing_store,
+                             size_t old_size, size_t new_size)
+        : old_backing_store(old_backing_store),
+          new_backing_store(new_backing_store),
+          old_size(old_size),
+          new_size(new_size) {}
+  };
+
   // Allow tests to allocate a backing store the same way as we do it for
   // WebAssembly memory. This is used in unit tests for trap handler to
   // generate the same signals/exceptions for invalid memory accesses as
@@ -77,7 +104,6 @@ class WasmMemoryTracker {
   // Free memory allocated with TryAllocateBackingStoreForTesting.
   V8_EXPORT_PRIVATE void FreeBackingStoreForTesting(base::AddressRegion memory,
                                                     void* buffer_start);
-
   // Decreases the amount of reserved address space.
   void ReleaseReservation(size_t num_bytes);
 
@@ -85,6 +111,7 @@ class WasmMemoryTracker {
   AllocationData ReleaseAllocation(Isolate* isolate, const void* buffer_start);
 
   bool IsWasmMemory(const void* buffer_start);
+  bool IsWasmSharedMemory(const void* buffer_start);
 
   // Returns whether the given buffer is a Wasm memory with guard regions large
   // enough to safely use trap handlers.
@@ -99,6 +126,19 @@ class WasmMemoryTracker {
   // free the buffer manually.
   bool FreeMemoryIfIsWasmMemory(Isolate* isolate, const void* buffer_start);
 
+  void AddSharedBufferToIsolate(Isolate* isolate, const void* backing_store);
+
+  void RegisterWasmMemoryAsShared(Handle<WasmMemoryObject> object,
+                                  Isolate* isolate);
+
+  void UpdateMemoryObjectsForIsolate(Isolate* isolate, void* backing_store,
+                                     size_t new_size);
+
+  void CleanupSharedMemoryDataOnIsolate(Isolate* isolate);
+
+  void ValidateSharedMemoryMap();
+
+  void DeleteSharedMemoryDataOnIsolate(Isolate* isolate);
   // Allocation results are reported to UMA
   //
   // See wasm_memory_allocation_result in counters.h
@@ -114,8 +154,23 @@ class WasmMemoryTracker {
   };
 
  private:
-  void AddAddressSpaceSample(Isolate* isolate);
+  void FreeMemoryIfNotShared(Isolate* isolate, const void* backing_store);
 
+  bool FreeSharedMemory(const void* backing_store);
+
+  void DestroyBackingStoreMemoryObjects(const void* backing_store);
+
+  void DestroyBackingStoreMemoryObjects(Isolate* isolate,
+                                        const void* backing_store);
+
+  void RemoveSharedBufferState(Isolate* isolate, const void* backing_store);
+
+  void RemoveBackingStoreFromIsolateMap(const void* backing_store);
+
+  void RemoveBackingStoreFromIsolate(Isolate* isolate,
+                                     const void* backing_store);
+
+  void AddAddressSpaceSample(Isolate* isolate);
   // Clients use a two-part process. First they "reserve" the address space,
   // which signifies an intent to actually allocate it. This determines whether
   // doing the allocation would put us over our limit. Once there is a
@@ -136,9 +191,23 @@ class WasmMemoryTracker {
   // buffer, rather than by the start of the allocation.
   std::unordered_map<const void*, AllocationData> allocations_;
 
+  // Track shared memory allocations, will always be a subset of allocations_.
+  // This is only populated on postMessage of a memory_object.
+  std::unordered_map<const void*, AllocationData> shared_allocations_;
+
+  // Track Wasm Memory instances across isolates, this is populated on
+  // PostMessage using persistent handles for memory objects.
+  std::unordered_map<const void*,
+                     std::vector<WasmMemoryTracker::SharedMemoryObjectState>>
+      shared_memory_map_;
+  // Track all the backing_stores that an isolate is associated with. This
+  // is used to maintain the state needed to cleanup externalized buffers that
+  // may grow.
+  std::unordered_map<Isolate*, std::unordered_set<const void*>>
+      buffers_per_isolate_;
+
   DISALLOW_COPY_AND_ASSIGN(WasmMemoryTracker);
 };
-
 // Attempts to allocate an array buffer with guard regions suitable for trap
 // handling. If address space is not available, it will return a buffer with
 // mini-guards that will require bounds checks.
