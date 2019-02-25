@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "df54f20a_06c969e3",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2764,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-02-25T14:14:08Z",
+      "side": 1,
+      "message": "Re: empty line at the end - sounds good.\n\nFeel free to not modify the function at all, although cleaning things as you go was recently suggested as a Chrome-wide effort to reduce technical debt with low effort overhead (see https://g3doc.corp.google.com/company/teams/chrome/ops/chrome_on_the_throne/cott-1.md?cl\u003dhead)",
+      "parentUuid": "ae223803_5a170ca1",
+      "revId": "224346479dbdfcb8d49bddc6d02b43eb34a193f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2e290ff8_3523b72a",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 9
@@ -81,6 +99,30 @@
       "revId": "224346479dbdfcb8d49bddc6d02b43eb34a193f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4469010c_1d5bbff7",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2782,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-02-25T14:14:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3c302769_9520ff79",
+      "range": {
+        "startLine": 2782,
+        "startChar": 29,
+        "endLine": 2782,
+        "endChar": 35
+      },
+      "revId": "224346479dbdfcb8d49bddc6d02b43eb34a193f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -131,6 +173,30 @@
     },
     {
       "key": {
+        "uuid": "bff42942_bdd1f820",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2789,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-02-25T14:14:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "86275451_df8ee568",
+      "range": {
+        "startLine": 2789,
+        "startChar": 41,
+        "endLine": 2789,
+        "endChar": 69
+      },
+      "revId": "224346479dbdfcb8d49bddc6d02b43eb34a193f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80576bbc_606e74d1",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 9
@@ -175,6 +241,30 @@
       "revId": "224346479dbdfcb8d49bddc6d02b43eb34a193f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "136a3244_a9132d0f",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2796,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-02-25T14:14:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b7f82d47_dabce825",
+      "range": {
+        "startLine": 2796,
+        "startChar": 19,
+        "endLine": 2796,
+        "endChar": 22
+      },
+      "revId": "224346479dbdfcb8d49bddc6d02b43eb34a193f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -249,6 +339,30 @@
     },
     {
       "key": {
+        "uuid": "41209def_44dded35",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-02-25T14:14:08Z",
+      "side": 1,
+      "message": "A comment will definitely help, no matter on what name we do agree.\n\nStill, as this struct ends up in the Broker and we use the term \"serialized\" for data which the broker stores, I\u0027d still suggest using it here as well for consistency. Unless there\u0027s a specific reason for using the word \"processed\", at least for me it doesn\u0027t imply the \"analysed and grouped\" actions.",
+      "parentUuid": "6a1aa750_7adef1bc",
+      "range": {
+        "startLine": 618,
+        "startChar": 7,
+        "endLine": 618,
+        "endChar": 24
+      },
+      "revId": "224346479dbdfcb8d49bddc6d02b43eb34a193f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c6f2e911_f29ed7d1",
         "filename": "src/compiler/js-heap-broker.h",
         "patchSetId": 9
@@ -284,6 +398,24 @@
     },
     {
       "key": {
+        "uuid": "b3e0aaf0_506f143b",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-02-25T14:14:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7ace625a_7cde3b38",
+      "revId": "224346479dbdfcb8d49bddc6d02b43eb34a193f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0479b54_b3e33e41",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 9
@@ -313,6 +445,24 @@
       "side": 1,
       "message": "Because the bytecode writes to it (for a very technical reason).\n\nBTW, we should think about the cases in which we want to have some accumulator hints after visiting LdaKeyedProperty.",
       "parentUuid": "e0479b54_b3e33e41",
+      "revId": "224346479dbdfcb8d49bddc6d02b43eb34a193f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f99ce0c0_2c948450",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-02-25T14:14:08Z",
+      "side": 1,
+      "message": "I\u0027d be happy to get to know the technical reason, so that I don\u0027t accidentally forget to clear the accumulator when implementing support for other bytecodes.\n\nLet\u0027s discuss this and the LdaKeyedProperty offline.",
+      "parentUuid": "d0c67416_a55b0bb2",
       "revId": "224346479dbdfcb8d49bddc6d02b43eb34a193f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
