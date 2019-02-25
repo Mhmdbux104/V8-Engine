@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ae223803_5a170ca1",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2764,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-25T11:37:01Z",
+      "side": 1,
+      "message": "If I add one there, shouldn\u0027t I add one at the end as well? (before returning false)\n\nAnyways, I didn\u0027t write this function, only moved it here.",
+      "parentUuid": "12efe2dd_dca82c1e",
+      "revId": "224346479dbdfcb8d49bddc6d02b43eb34a193f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2e290ff8_3523b72a",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 9
@@ -30,6 +48,30 @@
       "writtenOn": "2019-02-21T15:11:30Z",
       "side": 1,
       "message": "Now that we have the iterator from the unsuccessful lookup, we could use that to hint the search for the insertion, e.g. by using this overload:\niterator insert( const_iterator hint, const value_type\u0026 value );",
+      "range": {
+        "startLine": 2782,
+        "startChar": 29,
+        "endLine": 2782,
+        "endChar": 35
+      },
+      "revId": "224346479dbdfcb8d49bddc6d02b43eb34a193f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c302769_9520ff79",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2782,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-25T11:37:01Z",
+      "side": 1,
+      "message": "The iterator from an unsuccessful lookup will be feedback_.end(), which is not a useful hint.\n\nIt\u0027s true that my interface (Has and GetOrCreate) does not allow optimal performance but I opted for simplicity.",
+      "parentUuid": "2e290ff8_3523b72a",
       "range": {
         "startLine": 2782,
         "startChar": 29,
@@ -112,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "b7f82d47_dabce825",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2796,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-25T11:37:01Z",
+      "side": 1,
+      "message": "We use the name \"map\" for V8 maps in countless places, I don\u0027t think that\u0027s a reasonable request.",
+      "parentUuid": "80576bbc_606e74d1",
+      "range": {
+        "startLine": 2796,
+        "startChar": 19,
+        "endLine": 2796,
+        "endChar": 22
+      },
+      "revId": "224346479dbdfcb8d49bddc6d02b43eb34a193f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8806b876_6a9f4d63",
         "filename": "src/compiler/js-heap-broker.h",
         "patchSetId": 9
@@ -159,6 +225,30 @@
     },
     {
       "key": {
+        "uuid": "6a1aa750_7adef1bc",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-25T11:37:01Z",
+      "side": 1,
+      "message": "I don\u0027t think SerializedFeedback and BrokerSpecificFeedback are more to the point.\n\nThe point is that it\u0027s not the raw feedback, but that it has already been processed to some extent, so that the reducers can use it more directly. In the current example of element accesses (we\u0027ll have other cases in the future), it means that the raw feedback maps have already been analysed and grouped into possible receiver maps and possible transitions.\n\nWould you be satisfied if I keep the name but add a comment?",
+      "parentUuid": "317deb30_d2d6262e",
+      "range": {
+        "startLine": 618,
+        "startChar": 7,
+        "endLine": 618,
+        "endChar": 24
+      },
+      "revId": "224346479dbdfcb8d49bddc6d02b43eb34a193f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c6f2e911_f29ed7d1",
         "filename": "src/compiler/js-heap-broker.h",
         "patchSetId": 9
@@ -176,6 +266,24 @@
     },
     {
       "key": {
+        "uuid": "7ace625a_7cde3b38",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-25T11:37:01Z",
+      "side": 1,
+      "message": "Oops, this had actually become unused. And since the type in ProcessedFeeback appears only once, I now removed the typedef.",
+      "parentUuid": "c6f2e911_f29ed7d1",
+      "revId": "224346479dbdfcb8d49bddc6d02b43eb34a193f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e0479b54_b3e33e41",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 9
@@ -187,6 +295,24 @@
       "writtenOn": "2019-02-21T15:11:30Z",
       "side": 1,
       "message": "Why do the stores need to clear the accumulator?",
+      "revId": "224346479dbdfcb8d49bddc6d02b43eb34a193f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0c67416_a55b0bb2",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-25T11:37:01Z",
+      "side": 1,
+      "message": "Because the bytecode writes to it (for a very technical reason).\n\nBTW, we should think about the cases in which we want to have some accumulator hints after visiting LdaKeyedProperty.",
+      "parentUuid": "e0479b54_b3e33e41",
       "revId": "224346479dbdfcb8d49bddc6d02b43eb34a193f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
