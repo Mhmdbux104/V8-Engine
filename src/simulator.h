@@ -119,6 +119,12 @@ class GeneratedCode {
         reinterpret_cast<Address>(fn_ptr_), args...);
   }
 #else
+
+  DISABLE_CFI_ICALL Return CallRegExp(Args... args) {
+    // When running without a simulator we call the entry directly.
+    return fn_ptr_(args...);
+  }
+
   DISABLE_CFI_ICALL Return Call(Args... args) {
     // When running without a simulator we call the entry directly.
 #if V8_OS_AIX
