@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78715334_6f8b6b60",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-26T13:21:24Z",
+      "side": 1,
+      "message": "nit: please describe here what the CL does. \u0027Support\u0027 what how?",
+      "revId": "ffe0201942092c6eedd0748c2e58dad99f260e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e3a1b12_700a6de4",
+        "filename": "src/ast/source-range-ast-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-26T13:21:24Z",
+      "side": 1,
+      "message": "nit: AsExpressionStatement(last_statement) here and below.",
+      "revId": "ffe0201942092c6eedd0748c2e58dad99f260e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8914f17_46c67840",
+        "filename": "src/ast/source-range-ast-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-26T13:21:24Z",
+      "side": 1,
+      "message": "nit: please either s/for/For/ or just remove the comment :)",
+      "revId": "ffe0201942092c6eedd0748c2e58dad99f260e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
