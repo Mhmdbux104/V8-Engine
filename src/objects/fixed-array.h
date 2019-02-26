@@ -594,7 +594,15 @@ class FixedTypedArrayBase : public FixedArrayBase {
                                 FIXED_TYPED_ARRAY_BASE_FIELDS)
   static const int kHeaderSize = kSize;
 
+#ifdef V8_COMPRESS_POINTERS
+  // TODO(ishell, v8:8863, v8:8875): When pointer compression is enabled the
+  // kHeaderSize is only kTaggedSize aligned but we can keep using unaligned
+  // access since both x64 and arm64 architectures (where pointer compression
+  // is supported) allow unaligned access to doubles.
+  STATIC_ASSERT(IsAligned(kHeaderSize, kTaggedSize));
+#else
   STATIC_ASSERT(IsAligned(kHeaderSize, kDoubleAlignment));
+#endif
 
   static const int kDataOffset = kHeaderSize;
 
@@ -679,7 +687,7 @@ class FixedTypedArray : public FixedTypedArrayBase {
    public: /* NOLINT */                                                       \
     typedef elementType ElementType;                                          \
     static const InstanceType kInstanceType = FIXED_##TYPE##_ARRAY_TYPE;      \
-    static const char* Designator() { return #type " array"; }                \
+    static const char* ArrayTypeName() { return "Fixed" #Type "Array"; }      \
     static inline Handle<Object> ToHandle(Isolate* isolate,                   \
                                           elementType scalar);                \
     static inline elementType defaultValue();                                 \
