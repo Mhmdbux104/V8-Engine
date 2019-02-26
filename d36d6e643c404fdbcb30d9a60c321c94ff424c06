@@ -16,6 +16,24 @@
       "revId": "d36d6e643c404fdbcb30d9a60c321c94ff424c06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b8decba_e51b68bf",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1722,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-26T11:40:45Z",
+      "side": 1,
+      "message": "The point of the CL is to couple the query of the protector and the dependency-taking.\n\nI could write:\n\nif (!dependencies()-\u003eDependOnNoElementsProtector()) CHECK(false);\n\nif you like that better.",
+      "parentUuid": "6a3eb412_f9f2f432",
+      "revId": "d36d6e643c404fdbcb30d9a60c321c94ff424c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
