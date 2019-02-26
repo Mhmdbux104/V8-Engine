@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "311c0b20_ed0f0b81",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1907,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-02-26T20:38:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22b65e8c_06644d3b",
+      "revId": "0b9f1406704e10567e403ecfa7e7c53292e5b35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5ff0760_4e0b1ea1",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "eca124df_61dee472",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1913,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-02-26T20:38:31Z",
+      "side": 1,
+      "message": "We check that before calling into ArgumentsAdaptorTrampoline. There are some edge cases, but those should not matter performance wise.",
+      "parentUuid": "a5ff0760_4e0b1ea1",
+      "revId": "0b9f1406704e10567e403ecfa7e7c53292e5b35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "163b96dd_f05a8f0c",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2019-02-26T15:28:08Z",
       "side": 1,
       "message": "Very nice",
+      "revId": "0b9f1406704e10567e403ecfa7e7c53292e5b35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "827477ab_db7361e3",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1993,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-02-26T20:38:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "163b96dd_f05a8f0c",
       "revId": "0b9f1406704e10567e403ecfa7e7c53292e5b35c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
