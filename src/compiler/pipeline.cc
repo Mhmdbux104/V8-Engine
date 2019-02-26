@@ -2827,19 +2827,11 @@ void PipelineImpl::AllocateRegisters(const RegisterConfiguration* config,
                                      CallDescriptor* call_descriptor,
                                      bool run_verifier) {
   PipelineData* data = this->data_;
-  // Don't track usage for this zone in compiler stats.
-  std::unique_ptr<Zone> verifier_zone;
-  RegisterAllocatorVerifier* verifier = nullptr;
-  if (run_verifier) {
-    verifier_zone.reset(new Zone(data->allocator(), ZONE_NAME));
-    verifier = new (verifier_zone.get()) RegisterAllocatorVerifier(
-        verifier_zone.get(), config, data->sequence());
-  }
 
 #ifdef DEBUG
-  data_->sequence()->ValidateEdgeSplitForm();
-  data_->sequence()->ValidateDeferredBlockEntryPaths();
-  data_->sequence()->ValidateDeferredBlockExitPaths();
+  data->sequence()->ValidateEdgeSplitForm();
+  data->sequence()->ValidateDeferredBlockEntryPaths();
+  data->sequence()->ValidateDeferredBlockExitPaths();
 #endif
 
   data->InitializeRegisterAllocationData(config, call_descriptor);
@@ -2851,7 +2843,7 @@ void PipelineImpl::AllocateRegisters(const RegisterConfiguration* config,
   Run<BuildBundlesPhase>();
 
   TraceSequence(info(), data, "before register allocation");
-  if (verifier != nullptr) {
+  if (run_verifier) {
     CHECK(!data->register_allocation_data()->ExistsUseWithoutDefinition());
     CHECK(data->register_allocation_data()
               ->RangesDefinedInDeferredStayInDeferred());
@@ -2887,13 +2879,6 @@ void PipelineImpl::AllocateRegisters(const RegisterConfiguration* config,
   Run<AssignSpillSlotsPhase>();
   Run<CommitAssignmentPhase>();
 
-  // TODO(chromium:725559): remove this check once
-  // we understand the cause of the bug. We keep just the
-  // check at the end of the allocation.
-  if (verifier != nullptr) {
-    verifier->VerifyAssignment("Immediately after CommitAssignmentPhase.");
-  }
-
   Run<PopulateReferenceMapsPhase>();
 
   Run<ConnectRangesPhase>();
@@ -2906,9 +2891,11 @@ void PipelineImpl::AllocateRegisters(const RegisterConfiguration* config,
 
   TraceSequence(info(), data, "after register allocation");
 
-  if (verifier != nullptr) {
-    verifier->VerifyAssignment("End of regalloc pipeline.");
-    verifier->VerifyGapMoves();
+  if (run_verifier) {
+    Zone zone(data->allocator(), ZONE_NAME);
+
+    VerifyRegisterAssignment(&zone, config, data->sequence(), true,
+                             "End of regalloc pipeline.");
   }
 
   if (info()->trace_turbo_json_enabled() && !data->MayHaveUnverifiableGraph()) {
