@@ -1,0 +1,395 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "866f3fcf_47e4e8e9",
+        "filename": "src/builtins/array-find.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-26T14:29:54Z",
+      "side": 1,
+      "message": "find",
+      "range": {
+        "startLine": 10,
+        "startChar": 48,
+        "endLine": 10,
+        "endChar": 54
+      },
+      "revId": "d2cf488d21b646b5b9ec319e87eb1c6e1c8cf3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c18d710b_c035b051",
+        "filename": "src/builtins/array-find.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-26T14:29:54Z",
+      "side": 1,
+      "message": "Why is result not used? Why is result not used? Also, this seems to be identical to ArrayFindIndexLoopEagerDeoptContinuation. Could they be merged? The same applies to Array.prototype.findIndex.",
+      "range": {
+        "startLine": 29,
+        "startChar": 22,
+        "endLine": 29,
+        "endChar": 28
+      },
+      "revId": "d2cf488d21b646b5b9ec319e87eb1c6e1c8cf3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a037a00b_1ad6bc73",
+        "filename": "src/builtins/array-find.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-26T14:29:54Z",
+      "side": 1,
+      "message": "find",
+      "range": {
+        "startLine": 30,
+        "startChar": 48,
+        "endLine": 30,
+        "endChar": 54
+      },
+      "revId": "d2cf488d21b646b5b9ec319e87eb1c6e1c8cf3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "808a8cf9_b0fcf0cf",
+        "filename": "src/builtins/array-find.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-26T14:29:54Z",
+      "side": 1,
+      "message": "find",
+      "range": {
+        "startLine": 49,
+        "startChar": 48,
+        "endLine": 49,
+        "endChar": 54
+      },
+      "revId": "d2cf488d21b646b5b9ec319e87eb1c6e1c8cf3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ead47af_5a584863",
+        "filename": "src/builtins/array-find.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-26T14:29:54Z",
+      "side": 1,
+      "message": "nit: const",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 103,
+        "endChar": 8
+      },
+      "revId": "d2cf488d21b646b5b9ec319e87eb1c6e1c8cf3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53663ca6_7f8e5988",
+        "filename": "src/builtins/array-find.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-26T14:29:54Z",
+      "side": 1,
+      "message": "How about putting the Hole-\u003eUndefined logic into another helper in FastJSArrayWitness, something like LoadElementOrUndefined()",
+      "range": {
+        "startLine": 115,
+        "startChar": 23,
+        "endLine": 115,
+        "endChar": 40
+      },
+      "revId": "d2cf488d21b646b5b9ec319e87eb1c6e1c8cf3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e9a05d1_d413d79c",
+        "filename": "src/builtins/array-find.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-26T14:29:54Z",
+      "side": 1,
+      "message": "This uses the constant naming convention. How about \"k\"?",
+      "range": {
+        "startLine": 158,
+        "startChar": 20,
+        "endLine": 158,
+        "endChar": 26
+      },
+      "revId": "d2cf488d21b646b5b9ec319e87eb1c6e1c8cf3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "046132cb_accf2b2e",
+        "filename": "src/builtins/array-find.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-26T14:29:54Z",
+      "side": 1,
+      "message": "NotCallableError?",
+      "range": {
+        "startLine": 163,
+        "startChar": 10,
+        "endLine": 163,
+        "endChar": 20
+      },
+      "revId": "d2cf488d21b646b5b9ec319e87eb1c6e1c8cf3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "691eda03_5445cd18",
+        "filename": "src/builtins/array-findindex.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-26T14:29:54Z",
+      "side": 1,
+      "message": "findIndex",
+      "range": {
+        "startLine": 10,
+        "startChar": 48,
+        "endLine": 10,
+        "endChar": 54
+      },
+      "revId": "d2cf488d21b646b5b9ec319e87eb1c6e1c8cf3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f70cbe9a_2c207eb5",
+        "filename": "src/builtins/array-findindex.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-26T14:29:54Z",
+      "side": 1,
+      "message": "Why is result not used? Also, this seems to be identical to ArrayFindIndexLoopEagerDeoptContinuation. Could they be merged?",
+      "range": {
+        "startLine": 29,
+        "startChar": 22,
+        "endLine": 29,
+        "endChar": 28
+      },
+      "revId": "d2cf488d21b646b5b9ec319e87eb1c6e1c8cf3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc6f4178_da4c1a46",
+        "filename": "src/builtins/array-findindex.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-26T14:29:54Z",
+      "side": 1,
+      "message": "findIndex",
+      "range": {
+        "startLine": 30,
+        "startChar": 48,
+        "endLine": 30,
+        "endChar": 54
+      },
+      "revId": "d2cf488d21b646b5b9ec319e87eb1c6e1c8cf3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cecd9d1_c3dd71d1",
+        "filename": "src/builtins/array-findindex.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-26T14:29:54Z",
+      "side": 1,
+      "message": "findIndex",
+      "range": {
+        "startLine": 50,
+        "startChar": 48,
+        "endLine": 50,
+        "endChar": 54
+      },
+      "revId": "d2cf488d21b646b5b9ec319e87eb1c6e1c8cf3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4700d63_17d114e3",
+        "filename": "src/builtins/array-findindex.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-26T14:29:54Z",
+      "side": 1,
+      "message": "This is unused now, no?",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 3
+      },
+      "revId": "d2cf488d21b646b5b9ec319e87eb1c6e1c8cf3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "110c4467_98a91cd6",
+        "filename": "src/builtins/array-findindex.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-26T14:29:54Z",
+      "side": 1,
+      "message": "Not in this CL: I think arguments should have a safe accessor that does a bounds check and goes to a label otherwise. This could be used here nicely",
+      "range": {
+        "startLine": 181,
+        "startChar": 40,
+        "endLine": 181,
+        "endChar": 52
+      },
+      "revId": "d2cf488d21b646b5b9ec319e87eb1c6e1c8cf3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62161b44_b95bcacd",
+        "filename": "src/builtins/array-findindex.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-26T14:29:54Z",
+      "side": 1,
+      "message": "This uses the constant naming convention. How about \"k\"?",
+      "range": {
+        "startLine": 191,
+        "startChar": 20,
+        "endLine": 191,
+        "endChar": 26
+      },
+      "revId": "d2cf488d21b646b5b9ec319e87eb1c6e1c8cf3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7faaf72f_c2aaac04",
+        "filename": "src/builtins/array-findindex.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-26T14:29:54Z",
+      "side": 1,
+      "message": "NotCallableError?",
+      "range": {
+        "startLine": 196,
+        "startChar": 10,
+        "endLine": 196,
+        "endChar": 20
+      },
+      "revId": "d2cf488d21b646b5b9ec319e87eb1c6e1c8cf3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f1d45ed_286ef7c7",
+        "filename": "src/builtins/array-findindex.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-26T14:29:54Z",
+      "side": 1,
+      "message": "Not in this CL: ThrowTypeError should take the context as an implicit parameter.",
+      "range": {
+        "startLine": 200,
+        "startChar": 6,
+        "endLine": 201,
+        "endChar": 17
+      },
+      "revId": "d2cf488d21b646b5b9ec319e87eb1c6e1c8cf3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
