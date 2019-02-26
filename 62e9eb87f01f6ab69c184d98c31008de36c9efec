@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28f068d7_e7f6bffe",
+        "filename": "src/torque/ast.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-26T10:06:30Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be an expression, since it can\u0027t be used in expression contexts. Instead, it should inherit directly from AstNode, similar to LabelBlock.",
+      "range": {
+        "startLine": 200,
+        "startChar": 7,
+        "endLine": 200,
+        "endChar": 22
+      },
+      "revId": "62e9eb87f01f6ab69c184d98c31008de36c9efec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
