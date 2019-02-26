@@ -60,7 +60,8 @@ struct TickSample {
         external_callback_entry(nullptr),
         frames_count(0),
         has_external_callback(false),
-        update_stats(true) {}
+        update_stats(true),
+        sampling_interval(0) {}
 
   /**
    * Initialize a tick sample from the isolate.
@@ -73,10 +74,13 @@ struct TickSample {
    *                                register state rather than the one provided
    *                                with |state| argument. Otherwise the method
    *                                will use provided register |state| as is.
+   * \param sampling_interval The sampling interval used to capture the sample,
+   *                          or 0 if the source of the sample was not
+   *                          periodic.
    */
   void Init(Isolate* isolate, const v8::RegisterState& state,
             RecordCEntryFrame record_c_entry_frame, bool update_stats,
-            bool use_simulator_reg_state = true);
+            bool use_simulator_reg_state = true, int sampling_interval = 0);
   /**
    * Get a call stack sample from the isolate.
    * \param isolate The isolate.
@@ -114,6 +118,8 @@ struct TickSample {
   unsigned frames_count : kMaxFramesCountLog2;  // Number of captured frames.
   bool has_external_callback : 1;
   bool update_stats : 1;  // Whether the sample should update aggregated stats.
+  int sampling_interval;  // Sampling interval (in microseconds) used to capture
+                          // this sample.
 };
 
 /**
@@ -311,15 +317,21 @@ class V8_EXPORT CpuProfiler {
    *
    * |record_samples| parameter controls whether individual samples should
    * be recorded in addition to the aggregated tree.
+   *
+   * |sampling_interval_us| parameter controls whether the newly spawned
+   * profile has its own sample rate (if non-negative), or if it inherits the
+   * default.
    */
   void StartProfiling(Local<String> title, CpuProfilingMode mode,
-                      bool record_samples = false);
+                      bool record_samples = false,
+                      int sampling_interval_us = -1);
   /**
    * The same as StartProfiling above, but the CpuProfilingMode defaults to
    * kLeafNodeLineNumbers mode, which was the previous default behavior of the
    * profiler.
    */
-  void StartProfiling(Local<String> title, bool record_samples = false);
+  void StartProfiling(Local<String> title, bool record_samples = false,
+                      int sampling_interval_us = -1);
 
   /**
    * Stops collecting CPU profile with a given title and returns it.
