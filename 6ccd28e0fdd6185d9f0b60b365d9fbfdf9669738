@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64557f3a_22599fb9",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1517,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-26T13:23:55Z",
+      "side": 1,
+      "message": "I think we could just call this Push, since it\u0027s semantically equivalent to Array.prototype.push whenever we can execute it.\n\nThis is actually not safe, since it doesn\u0027t guarantee that we did EnsureArrayPushable(); How about adding something to the witness struct that both executes EnsureArrayPushable and enables this method.",
+      "range": {
+        "startLine": 1517,
+        "startChar": 2,
+        "endLine": 1517,
+        "endChar": 15
+      },
+      "revId": "6ccd28e0fdd6185d9f0b60b365d9fbfdf9669738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
