@@ -16,6 +16,24 @@
       "revId": "bdb477491062aaa6256ace2beea4a46034c5c6b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "306dfbb8_77724c35",
+        "filename": "src/inspector/DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-02-26T10:17:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e2082422_9ed90376",
+      "revId": "bdb477491062aaa6256ace2beea4a46034c5c6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
