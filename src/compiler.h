@@ -87,6 +87,11 @@ class V8_EXPORT_PRIVATE Compiler : public AllStatic {
   // offer this chance, optimized closure instantiation will not call this.
   static void PostInstantiation(Handle<JSFunction> function, PretenureFlag);
 
+  // Explicitly marks a function for optimization from test code. Makes sure the
+  // function's bytecode isn't flushed until it is optimized.
+  static void MarkFunctionForOptimizationForTesting(
+      Handle<JSFunction> function, ConcurrencyMode concurrency_mode);
+
   // Parser::Parse, then Compiler::Analyze.
   static bool ParseAndAnalyze(ParseInfo* parse_info,
                               Handle<SharedFunctionInfo> shared_info,
