@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c9b37f7_c7866080",
+        "filename": "src/compiler/backend/register-allocator-verifier.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-02-26T15:51:41Z",
+      "side": 1,
+      "message": "Maybe we could add one more public method which returns a newly created RegisterAllocatorVerifier* and then pass it to this one. That way we could create the instance in the beginning of AllocateRegisters (as before) and comply with the invariants built into the constructor.",
+      "revId": "91ea6394657dfb538cb9f6010d919672e3e841da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
