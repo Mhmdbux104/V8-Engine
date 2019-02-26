@@ -453,6 +453,11 @@ void WasmEngine::AddIsolate(Isolate* isolate) {
 }
 
 void WasmEngine::RemoveIsolate(Isolate* isolate) {
+  RemoveNativeModulesOnIsolate(isolate);
+  RemoveIsolateFromBuffers(isolate);
+}
+
+void WasmEngine::RemoveNativeModulesOnIsolate(Isolate* isolate) {
   base::MutexGuard guard(&mutex_);
   auto it = isolates_.find(isolate);
   DCHECK_NE(isolates_.end(), it);
@@ -462,6 +467,21 @@ void WasmEngine::RemoveIsolate(Isolate* isolate) {
   }
   if (auto* task = it->second->log_codes_task) task->Cancel();
   isolates_.erase(it);
+}
+
+void WasmEngine::RemoveIsolateFromBuffers(Isolate* isolate) {
+  base::MutexGuard guard(&mutex_);
+  // Remove from isolates_per_buffer
+  if (isolates_per_buffer_.empty()) return;
+  for (auto& buffer_isolates : isolates_per_buffer_) {
+    auto& isolates = buffer_isolates.second;
+    isolates.erase(isolate);
+  }
+  if (isolates_updated_on_grow_.empty()) return;
+  for (auto& buffer_isolates : isolates_updated_on_grow_) {
+    auto& isolates = buffer_isolates.second;
+    isolates.erase(isolate);
+  }
 }
 
 void WasmEngine::LogCode(WasmCode* code) {
@@ -515,6 +535,124 @@ void WasmEngine::FreeNativeModule(NativeModule* native_module) {
     isolates_per_native_module_.erase(it);
   }
   code_manager_.FreeNativeModule(native_module);
+}
+
+void WasmEngine::RegisterWasmMemoryAsShared(Handle<WasmMemoryObject> object,
+                                            Isolate* isolate) {
+  const void* backing_store = object->array_buffer()->backing_store();
+  // TODO(V8:8810): This should be a DCHECK, currently some tests do not
+  // use a full WebAssembly.Memory, and fail on registering so return early.
+  if (!memory_tracker_.IsWasmMemory(backing_store)) return;
+  AddIsolateToBackingStore(isolate, backing_store);
+  memory_tracker_.AddSharedBufferToIsolate(isolate, backing_store);
+  memory_tracker_.RegisterAllocationAsSharedMemory(isolate, backing_store);
+  memory_tracker_.RegisterWasmMemoryAsShared(object, isolate);
+}
+
+void WasmEngine::AddIsolateToBackingStore(Isolate* isolate,
+                                          const void* backing_store) {
+  base::MutexGuard guard(&mutex_);
+  auto isolates = isolates_per_buffer_.find(backing_store);
+  if (isolates != isolates_per_buffer_.end()) {
+    isolates->second.emplace(isolate);
+  } else {
+    std::unordered_set<Isolate*> isolates{isolate};
+    isolates_per_buffer_.emplace(backing_store, isolates);
+  }
+}
+
+void WasmEngine::SetPendingUpdateOnGrow(Handle<JSArrayBuffer> old_buffer,
+                                        Handle<JSArrayBuffer> new_buffer) {
+  // Populate the grow_update_vector_ with the old/new buffer state
+  // after allocation
+  AddBuffersToGrowMap(old_buffer, new_buffer);
+  // Reguest interrupt to GROW_SHARED_MEMORY to other isolates
+  TriggerSharedGrowInterruptOnAllThreads(old_buffer);
+}
+
+void WasmEngine::AddBuffersToGrowMap(Handle<JSArrayBuffer> old_buffer,
+                                     Handle<JSArrayBuffer> new_buffer) {
+  base::MutexGuard guard(&mutex_);
+  void* backing_store = old_buffer->backing_store();
+  auto entry = grow_update_map_.find(old_buffer->backing_store());
+  if (entry == grow_update_map_.end()) {
+    grow_update_map_.emplace(backing_store, new_buffer->byte_length());
+  } else {
+    // If grow on the same buffer is requested before the update is complete,
+    // the old_size should be the same as the memory buffer
+    DCHECK(entry->second == old_buffer->byte_length());
+    // All the aize checks are done, so buffer still in bounds
+    // What should happen now?
+    DCHECK(entry->second < new_buffer->byte_length());
+    entry->second = new_buffer->byte_length();
+    // Flush instances_updates everytime a new grow size needs to be updates
+    const auto& value = isolates_updated_on_grow_.find(backing_store);
+    value->second.clear();
+  }
+}
+
+void WasmEngine::TriggerSharedGrowInterruptOnAllThreads(
+    Handle<JSArrayBuffer> old_buffer) {
+  // Request a GrowShareMemory interrupt on all the isolates that share
+  // the backing store.
+  base::MutexGuard guard(&mutex_);
+  const auto& isolates = isolates_per_buffer_.find(old_buffer->backing_store());
+  for (const auto& isolate : isolates->second) {
+    isolate->stack_guard()->RequestGrowSharedMemory();
+  }
+}
+
+void WasmEngine::UpdateSharedMemoryInstances(Isolate* isolate) {
+  base::MutexGuard guard(&mutex_);
+  // For every buffer in the grow_entry_map_, update the size with for all the
+  // memory objects associated with this isolate.
+  for (auto it = grow_update_map_.begin(); it != grow_update_map_.end();) {
+    const void* backing_store = it->first;
+    size_t new_size = it->second;
+    // Get the set of isolates that share this buffer
+    const auto& value = isolates_per_buffer_.find(backing_store);
+    // If no isolates share this buffer, nothing to update, break.
+    if (value == isolates_per_buffer_.end() ||
+        value->second.find(isolate) == value->second.end())
+      break;
+    // If this isolate is listed as one of the isolates that shares this buffer,
+    // Update the memory objects associates with this isolate, and buffer.
+    const auto& isolates = isolates_updated_on_grow_.find(backing_store);
+    // Only update instances if the isolate hasn't been updated yet. On multiple
+    // grows to the same buffer, the entries for that buffer should be flushed,
+    // so the isolate shouldn't already exist in the already updated set.
+    if (isolates == isolates_updated_on_grow_.end() ||
+        isolates->second.find(isolate) == isolates->second.end()) {
+      memory_tracker_.UpdateMemoryObjectsForIsolate(isolate, it->first,
+                                                    new_size);
+      // If memory objects are updated, update to a list of isolates updated on
+      // Grow, if
+      if (isolates != isolates_updated_on_grow_.end()) {
+        isolates->second.emplace(isolate);
+      } else {
+        std::unordered_set<Isolate*> isolates{isolate};
+        isolates_updated_on_grow_.emplace(backing_store, isolates);
+      }
+    }
+    // If all the isolates that share this buffer have hit a StackCheck, the
+    // memory objects and instances are updated, delete from the
+    // grow_update_map_.
+    // TODO(gdeepti): If the threads are idle, and may not hit a stack check it
+    // may keep updating the map, flushing instances and doing unnecessary work
+    // till a StackCheck is hit - something better may be needed here.
+    const auto& updated_isolates =
+        isolates_updated_on_grow_.find(backing_store);
+    if (updated_isolates->second == value->second) {
+      it = grow_update_map_.erase(it);
+      isolates_updated_on_grow_.erase(backing_store);
+    } else {
+      it++;
+    }
+  }
+}
+
+void WasmEngine::DeleteSharedMemoryObjectsOnIsolate(Isolate* isolate) {
+  memory_tracker_.CleanupSharedMemoryDataOnIsolate(isolate);
 }
 
 namespace {
