@@ -120,6 +120,7 @@ namespace internal {
   TFS(OrderedHashTableHealIndex, kTable, kIndex)                               \
                                                                                \
   /* Interpreter */                                                            \
+  ASM(InterpreterEntryTrampolineSlow, Dummy)                                   \
   ASM(InterpreterEntryTrampoline, Dummy)                                       \
   ASM(InterpreterPushArgsThenCall, InterpreterPushArgsThenCall)                \
   ASM(InterpreterPushUndefinedAndArgsThenCall, InterpreterPushArgsThenCall)    \

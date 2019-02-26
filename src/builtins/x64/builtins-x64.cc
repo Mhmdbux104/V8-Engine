@@ -1057,6 +1057,50 @@ static void AdvanceBytecodeOffsetOrReturn(MacroAssembler* masm,
 //
 // The function builds an interpreter frame.  See InterpreterFrameConstants in
 // frames.h for its layout.
+void Builtins::Generate_InterpreterEntryTrampolineSlow(MacroAssembler* masm) {
+  Label cont;
+  {
+    Label builtin_trampoline;
+    // If the SFI function_data is an InterpreterData, the function will have a
+    // custom copy of the interpreter entry trampoline for profiling. If so,
+    // get the custom trampoline, otherwise grab the entry address of the global
+    // trampoline.
+    __ LoadTaggedPointerField(
+        rbx, FieldOperand(rdi, JSFunction::kSharedFunctionInfoOffset));
+    __ LoadTaggedPointerField(
+        rbx, FieldOperand(rbx, SharedFunctionInfo::kFunctionDataOffset));
+    __ CmpObjectType(rbx, INTERPRETER_DATA_TYPE, kScratchRegister);
+    __ j(not_equal, &builtin_trampoline, Label::kNear);
+    __ movq(rbx,
+            FieldOperand(rbx, InterpreterData::kInterpreterTrampolineOffset));
+
+    __ movq(kScratchRegister, Immediate(1));
+    __ addq(rbx,
+            Immediate(Code::kHeaderSize - kHeapObjectTag + masm->pc_offset()));
+
+    __ cmpq(kScratchRegister, Immediate(1));
+    __ j(not_equal, &cont, Label::kNear);
+    __ movq(kScratchRegister, Immediate(0));
+    __ jmp(rbx);
+
+    __ bind(&builtin_trampoline);
+    // TODO(jgruber): Replace this by a lookup in the builtin entry table.
+    __ movq(rbx,
+            __ ExternalReferenceAsOperand(
+                ExternalReference::
+                    address_of_interpreter_entry_trampoline_instruction_start(
+                        masm->isolate()),
+                kScratchRegister));
+
+    __ jmp(rbx);
+  }
+  __ bind(&cont);
+
+  masm->isolate()->heap()->SetInterpreterEntrySlowEntryPCOffset(
+      masm->pc_offset());
+  Generate_InterpreterEntryTrampoline(masm);
+}
+
 void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
   Register closure = rdi;
   Register feedback_vector = rbx;
@@ -1374,6 +1418,9 @@ static void Generate_InterpreterEnterBytecode(MacroAssembler* masm) {
   __ movq(rbx,
           FieldOperand(rbx, InterpreterData::kInterpreterTrampolineOffset));
   __ addq(rbx, Immediate(Code::kHeaderSize - kHeapObjectTag));
+  Smi interpreter_entry_slow_entry_pc_offset(
+      masm->isolate()->heap()->interpreter_entry_slow_entry_pc_offset());
+  __ addq(rbx, Immediate(interpreter_entry_slow_entry_pc_offset->value()));
   __ jmp(&trampoline_loaded, Label::kNear);
 
   __ bind(&builtin_trampoline);

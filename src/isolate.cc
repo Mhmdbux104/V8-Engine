@@ -3366,7 +3366,7 @@ bool Isolate::Init(StartupDeserializer* des) {
     // this at mksnapshot-time, but not at runtime.
     // See also: https://crbug.com/v8/8713.
     heap_.SetInterpreterEntryTrampolineForProfiling(
-        heap_.builtin(Builtins::kInterpreterEntryTrampoline));
+        heap_.builtin(Builtins::kInterpreterEntryTrampolineSlow));
   }
 #endif
   if (FLAG_embedded_builtins && create_heap_objects) {

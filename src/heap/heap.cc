@@ -138,7 +138,14 @@ void Heap::SetConstructStubInvokeDeoptPCOffset(int pc_offset) {
 
 void Heap::SetInterpreterEntryReturnPCOffset(int pc_offset) {
   DCHECK_EQ(Smi::kZero, interpreter_entry_return_pc_offset());
+  DCHECK_EQ(pc_offset, 0);
   set_interpreter_entry_return_pc_offset(Smi::FromInt(pc_offset));
+}
+
+void Heap::SetInterpreterEntrySlowEntryPCOffset(int pc_offset) {
+  DCHECK_EQ(Smi::kZero, interpreter_entry_slow_entry_pc_offset());
+  DCHECK_EQ(pc_offset, 0);
+  set_interpreter_entry_slow_entry_pc_offset(Smi::FromInt(pc_offset));
 }
 
 void Heap::SetSerializedObjects(FixedArray objects) {
@@ -5425,7 +5432,7 @@ void Heap::SetBuiltinsConstantsTable(FixedArray cache) {
 }
 
 void Heap::SetInterpreterEntryTrampolineForProfiling(Code code) {
-  DCHECK_EQ(Builtins::kInterpreterEntryTrampoline, code->builtin_index());
+  DCHECK_EQ(Builtins::kInterpreterEntryTrampolineSlow, code->builtin_index());
   set_interpreter_entry_trampoline_for_profiling(code);
 }
 
