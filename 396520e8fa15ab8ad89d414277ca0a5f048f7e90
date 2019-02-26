@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2a949e7_64e556a9",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1071,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-26T16:54:17Z",
+      "side": 1,
+      "message": "Not super keen on this since it would silently not do anything if someone tries to bind a label for a backward branch with this function. What do you think about having a subclass of BytecodeLabel (BytecodeJumpTarget?) That allows backward jumps, and DCHECK in BytecodeLabel::bind_to that it always binds to a forward target?",
+      "revId": "396520e8fa15ab8ad89d414277ca0a5f048f7e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f93f21cc_699b8ffc",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-26T16:54:17Z",
+      "side": 1,
+      "message": "LeaveBasicBlock is only used to set a return_seen_in_block_, which is itself only used to DCHECK that the return was added in the final block in ToBytecodeArray. I\u0027m not sure how useful this is, what do you think of removing it entirely?",
+      "range": {
+        "startLine": 1093,
+        "startChar": 2,
+        "endLine": 1093,
+        "endChar": 20
+      },
+      "revId": "396520e8fa15ab8ad89d414277ca0a5f048f7e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a29b8f3_65a7cec7",
+        "filename": "src/interpreter/bytecode-array-writer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-26T16:54:17Z",
+      "side": 1,
+      "message": "I\u0027m not keen on GetCurrentOffset invalidating the last bytecode, that seems confusing (I initially had a comment on the use of this function saying it was wrong since bytecodes could be elided since I didn\u0027t realize you were doing that here).\n\nHow about we add explicit BindHandleTarget, BindHandlerStartTryRegion and BindHandlerEndTryRegion and have the the handler table builder live here instead of in bytecode-array-builder?",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 133,
+        "endChar": 27
+      },
+      "revId": "396520e8fa15ab8ad89d414277ca0a5f048f7e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73487f0c_5f61b07e",
+        "filename": "src/interpreter/bytecode-label.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-26T16:54:17Z",
+      "side": 1,
+      "message": "Any reason we need to do this? Is this for the is_bound() function? Maybe we could just have a flag on BytecodeLabels that they are bound instead?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 5
+      },
+      "revId": "396520e8fa15ab8ad89d414277ca0a5f048f7e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09a924c6_10459fa8",
+        "filename": "src/interpreter/bytecode-label.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-26T16:54:17Z",
+      "side": 1,
+      "message": "Any reason we need to do this?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 5
+      },
+      "revId": "396520e8fa15ab8ad89d414277ca0a5f048f7e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5667c247_9855d97b",
+        "filename": "test/unittests/interpreter/bytecode-array-builder-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-26T16:54:17Z",
+      "side": 1,
+      "message": "Could we simulate this with a conditinal jump to a label here rather than adding this \"ForceNewBasicBlockForTest\" function?",
+      "range": {
+        "startLine": 308,
+        "startChar": 9,
+        "endLine": 308,
+        "endChar": 34
+      },
+      "revId": "396520e8fa15ab8ad89d414277ca0a5f048f7e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
