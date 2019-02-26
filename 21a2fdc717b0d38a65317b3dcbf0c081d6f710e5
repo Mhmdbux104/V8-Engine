@@ -16,6 +16,24 @@
       "revId": "21a2fdc717b0d38a65317b3dcbf0c081d6f710e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8df00e0_c443e2b5",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-02-26T09:22:55Z",
+      "side": 1,
+      "message": "Ack. I was wondering the same thing. Thanks for letting me know.\n\nAfter your comment I went ahead and tried to make the error messages the same. Making the text the same is easy, for sync compilation is reads \"unexpected section \u003cCode\u003e\". Unfortunately the bytecode position reported as part of the message is off by one. Making those the same turned out to be more involved. This is why I went back to landing this as is. I left a TODO in this regard instead.",
+      "parentUuid": "a8b98858_420dae6a",
+      "revId": "21a2fdc717b0d38a65317b3dcbf0c081d6f710e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
