@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea1d0071_6436db49",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-26T13:02:43Z",
+      "side": 0,
+      "message": "I\u0027m not 100% convinced about this change, now we load \u0026 inspect the enum cache + call CopyFixedArrayElements even when we know the result is just an empty array. Wdyt about keeping this as it was before? Same below.",
+      "revId": "72ce4de2c8bc7268421ada151afd51af022df47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

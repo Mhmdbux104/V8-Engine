@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29e8de9c_6553c18b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-26T13:02:43Z",
+      "side": 1,
+      "message": "nit: some more context could be useful here; where are we moving it from, why, etc.",
+      "revId": "cb2e616c1c6dafa1845901bccdb996cc1087cb40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea4e00d4_4f01da67",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-26T13:02:43Z",
+      "side": 1,
+      "message": "If we do end up going with your suggested solution, this should be merged with the if_slow block above. Same below.",
+      "revId": "cb2e616c1c6dafa1845901bccdb996cc1087cb40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8576868e_06276070",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3889,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-26T13:02:43Z",
+      "side": 1,
+      "message": "nit: EmptyFixedArrayConstant() should also work, feel free to update our old-style CSA here :)",
+      "revId": "cb2e616c1c6dafa1845901bccdb996cc1087cb40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3ab5076_6cd535d3",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3901,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-26T13:02:43Z",
+      "side": 1,
+      "message": "We could extend constant capacity handling above \u0026 omit the branch and `empty` label for non-zero constant capacity. Just an idea perhaps for a follow-up. See ToParameterConstant(). The structure could be:\n\n ... capacity_constant\n capacity_is_constant \u003d \n     ToParameterConstant(capacity, \u0026capacity_constant, mode);\n\n if (capacity_is_constant \u0026\u0026 capacity_constant \u003d\u003d 0) {\n   EmitAllocateEmptyJSArray();\n } else if (capacity_is_constant) {\n   DCHECK_GT(capacity_is_constant, 0);\n   EmitAllocateNonemptyJSArray();\n } else {\n   DCHECK(!capacity_is_constant);\n   ... runtime branch for empty/nonempty\n }",
+      "revId": "cb2e616c1c6dafa1845901bccdb996cc1087cb40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c33410d_fb9f60c3",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4026,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-26T13:02:43Z",
+      "side": 1,
+      "message": "Could we simplify further and remove this branch, instead calling FillFixedArrayWithValue unconditionally?",
+      "revId": "cb2e616c1c6dafa1845901bccdb996cc1087cb40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
