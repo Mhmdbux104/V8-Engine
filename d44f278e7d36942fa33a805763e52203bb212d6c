@@ -298,6 +298,23 @@
     },
     {
       "key": {
+        "uuid": "fe5cdf50_3595e9ce",
+        "filename": "src/builtins/typed-array-reduceright.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-02-26T11:31:07Z",
+      "side": 1,
+      "message": "You could use ValidateTypedArray, that should be the same as the 9 lines above.\n\n    const typedArray: JSTypedArray \u003d typed_array::ValidateTypedArray(context, receiver, \u0027%TypedArray%.prototype.reduceRight\u0027);",
+      "revId": "d44f278e7d36942fa33a805763e52203bb212d6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d8434fbf_f7b74b11",
         "filename": "src/builtins/typed-array.tq",
         "patchSetId": 11
