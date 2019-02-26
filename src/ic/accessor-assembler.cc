@@ -388,9 +388,7 @@ void AccessorAssembler::HandleLoadICSmiHandlerCase(
     {
       Comment("convert hole");
 
-      if (access_mode != LoadAccessMode::kHas) {
-        GotoIfNot(IsSetWord<LoadHandler::ConvertHoleBits>(handler_word), miss);
-      }
+      GotoIfNot(IsSetWord<LoadHandler::ConvertHoleBits>(handler_word), miss);
       GotoIf(IsNoElementsProtectorCellInvalid(), miss);
       exit_point->Return(access_mode == LoadAccessMode::kHas
                              ? FalseConstant()

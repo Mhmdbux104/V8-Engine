@@ -250,6 +250,15 @@ var tests = {
     expectFalse(b, 'a');
     expectFalse(c, 'a');
   },
+
+  TestPrototypeChange: function() {
+    let a = [];
+    a.__proto__ = [0];
+    a[1] = 3;
+
+    expectTrue(a, 0);
+    expectTrue(a, 0);
+  },
 };
 
 for (test in tests) {
