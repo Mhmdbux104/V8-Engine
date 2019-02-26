@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7448d4ab_11238014",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-02-26T14:23:15Z",
+      "side": 1,
+      "message": "Should we assert that PrepareFunctionForOptimization was called?",
+      "range": {
+        "startLine": 217,
+        "startChar": 25,
+        "endLine": 217,
+        "endChar": 51
+      },
+      "revId": "978aa517ae035c5a0374966f6bf38366a97122bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
