@@ -1484,6 +1484,7 @@ struct FastJSArrayWitness {
     this.map = array.map;
     let kind = array.map.elements_kind;
     this.hasDoubles = !IsElementsKindLessThanOrEqual(kind, HOLEY_ELEMENTS);
+    this.hasSmis = IsElementsKindLessThanOrEqual(kind, HOLEY_SMI_ELEMENTS);
   }
 
   Get(): FastJSArray {
@@ -1513,10 +1514,27 @@ struct FastJSArrayWitness {
     }
   }
 
+  AppendJSArray(implicit context: Context)(value: Object) labels Failed {
+    if (this.hasDoubles) {
+      BuildAppendJSArray(HOLEY_DOUBLE_ELEMENTS, this.unstable, value)
+          otherwise Failed;
+    } else if (this.hasSmis) {
+      BuildAppendJSArray(HOLEY_SMI_ELEMENTS, this.unstable, value)
+          otherwise Failed;
+    } else {
+      assert(
+          this.map.elements_kind == HOLEY_ELEMENTS ||
+          this.map.elements_kind == PACKED_ELEMENTS);
+      BuildAppendJSArray(HOLEY_ELEMENTS, this.unstable, value)
+          otherwise Failed;
+    }
+  }
+
   stable: JSArray;
   unstable: FastJSArray;
   map: Map;
   hasDoubles: bool;
+  hasSmis: bool;
 }
 
 extern macro TransitionElementsKind(
