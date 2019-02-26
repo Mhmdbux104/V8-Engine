@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5634ac92_f21bb8a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1317214
+      },
+      "writtenOn": "2019-02-26T21:46:07Z",
+      "side": 1,
+      "message": "changed to:\n\n[coverage] coverage now collected if throw terminates block",
+      "parentUuid": "78715334_6f8b6b60",
+      "revId": "ffe0201942092c6eedd0748c2e58dad99f260e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e3a1b12_700a6de4",
         "filename": "src/ast/source-range-ast-visitor.cc",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "09f2fb32_77314a64",
+        "filename": "src/ast/source-range-ast-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1317214
+      },
+      "writtenOn": "2019-02-26T21:46:07Z",
+      "side": 1,
+      "message": "fixed.",
+      "parentUuid": "2e3a1b12_700a6de4",
+      "revId": "ffe0201942092c6eedd0748c2e58dad99f260e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8914f17_46c67840",
         "filename": "src/ast/source-range-ast-visitor.cc",
         "patchSetId": 2
@@ -50,6 +86,24 @@
       "revId": "ffe0201942092c6eedd0748c2e58dad99f260e9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f1d5165_e442ab48",
+        "filename": "src/ast/source-range-ast-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1317214
+      },
+      "writtenOn": "2019-02-26T21:46:07Z",
+      "side": 1,
+      "message": "edited; I think it\u0027s worth leaving the comment; as a way of messaging to future developers why the heck we need to reach in to ExpressionStatement-\u003eexpression.",
+      "parentUuid": "d8914f17_46c67840",
+      "revId": "ffe0201942092c6eedd0748c2e58dad99f260e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
