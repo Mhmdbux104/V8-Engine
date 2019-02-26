@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7cf17dde_7a55d474",
+        "filename": "src/compiler/backend/gap-resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-26T15:12:05Z",
+      "side": 1,
+      "message": "Note that this changes the runtime of this loop from sequential to quadratic.\nShouldn\u0027t we try to fix the issue while preserving sequential runtime, e.g. by shrinking the {moves} vector once after the loop?",
+      "revId": "385aa80aff32210d098498d1cd44d42bc70ee1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
