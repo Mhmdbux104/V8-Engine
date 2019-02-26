@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a3eb412_f9f2f432",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1722,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-02-26T11:34:19Z",
+      "side": 1,
+      "message": "This looks really weird. How about having this return `void` instead and put the CHECK into the helper method?",
+      "revId": "d36d6e643c404fdbcb30d9a60c321c94ff424c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
