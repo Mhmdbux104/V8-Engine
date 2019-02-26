@@ -427,7 +427,6 @@ class AggregateType : public Type {
   }
 
   void RegisterMethod(Method* method) { methods_.push_back(method); }
-  std::vector<Method*> Constructors() const;
   const std::vector<Method*>& Methods() const { return methods_; }
   std::vector<Method*> Methods(const std::string& name) const;
 
@@ -482,13 +481,11 @@ class ClassType final : public AggregateType {
   bool IsTransient() const override { return transient_; }
   bool HasIndexedField() const override;
   size_t size() const { return size_; }
-  StructType* struct_type() const { return this_struct_; }
   const ClassType* GetSuperClass() const {
     if (parent() == nullptr) return nullptr;
     return parent()->IsClassType() ? ClassType::DynamicCast(parent()) : nullptr;
   }
   void SetSize(size_t size) { size_ = size; }
-  void SetThisStruct(StructType* this_struct) { this_struct_ = this_struct; }
   bool AllowInstantiation() const;
   const Field& RegisterField(Field field) override {
     if (field.index) {
@@ -502,7 +499,6 @@ class ClassType final : public AggregateType {
   ClassType(const Type* parent, Namespace* nspace, const std::string& name,
             bool is_extern, bool transient, const std::string& generates);
 
-  StructType* this_struct_;
   bool is_extern_;
   bool transient_;
   size_t size_;

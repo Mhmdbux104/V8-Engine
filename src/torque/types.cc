@@ -279,10 +279,6 @@ std::vector<Method*> AggregateType::Methods(const std::string& name) const {
   return result;
 }
 
-std::vector<Method*> AggregateType::Constructors() const {
-  return Methods(kConstructMethodName);
-}
-
 std::string StructType::ToExplicitString() const {
   std::stringstream result;
   result << "struct " << name() << "{";
@@ -295,7 +291,6 @@ ClassType::ClassType(const Type* parent, Namespace* nspace,
                      const std::string& name, bool is_extern, bool transient,
                      const std::string& generates)
     : AggregateType(Kind::kClassType, parent, nspace, name),
-      this_struct_(nullptr),
       is_extern_(is_extern),
       transient_(transient),
       size_(0),
@@ -461,12 +456,6 @@ VisitResult ProjectStructField(const StructType* original_struct,
     begin = end;
   }
 
-  if (fields.size() > 0 &&
-      fields[0].name_and_type.name == kConstructorStructSuperFieldName) {
-    structure = ProjectStructField(original_struct, structure,
-                                   kConstructorStructSuperFieldName);
-    return ProjectStructField(original_struct, structure, fieldname);
-  } else {
     base::Optional<const ClassType*> class_type =
         original_struct->GetDerivedFrom();
     if (original_struct == type) {
@@ -483,7 +472,6 @@ VisitResult ProjectStructField(const StructType* original_struct,
           "class '", (*class_type)->name(),
           "' or one of its derived-from classes doesn't contain a field '",
           fieldname, "'");
-    }
   }
 }
 
