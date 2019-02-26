@@ -16,6 +16,24 @@
       "revId": "c70cd4eefb0e1173ac4aef487db29421e298ac89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5255cba0_439148b8",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-26T13:22:33Z",
+      "side": 1,
+      "message": "It somehow works. But anyhow: https://crrev.com/c/1489071",
+      "parentUuid": "4e1d18ef_8b20870f",
+      "revId": "c70cd4eefb0e1173ac4aef487db29421e298ac89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
