@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f40f5bfa_69534ff4",
+        "filename": "src/torque/ls/json-parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-26T06:59:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "726368b3_9b6dc077",
+      "range": {
+        "startLine": 60,
+        "startChar": 31,
+        "endLine": 60,
+        "endChar": 68
+      },
+      "revId": "251e3036608411bd6d4238bc66a6c6543c409412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69d35532_bdfca78c",
         "filename": "src/torque/ls/json-parser.cc",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "ac928c88_0fe8bad4",
+        "filename": "src/torque/ls/json-parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-26T06:59:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69d35532_bdfca78c",
+      "range": {
+        "startLine": 72,
+        "startChar": 17,
+        "endLine": 72,
+        "endChar": 46
+      },
+      "revId": "251e3036608411bd6d4238bc66a6c6543c409412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ad7154d_20667a20",
         "filename": "src/torque/ls/json-parser.cc",
         "patchSetId": 7
@@ -59,6 +107,30 @@
       "writtenOn": "2019-02-22T15:18:50Z",
       "side": 1,
       "message": "How about moving this code to earley-parser, so it can be shared with the Torque parser? Also for the other matchers.",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 3
+      },
+      "revId": "251e3036608411bd6d4238bc66a6c6543c409412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46988a2e_38b5b801",
+        "filename": "src/torque/ls/json-parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-26T06:59:42Z",
+      "side": 1,
+      "message": "Json string literals don\u0027t match with Torque ones (e.g. no single quoted strings in Json). There might also be slight differences in the number matchers.\n\nA follow-up CL will implement these to match the Json spec better and then refactor the shared code between both parsers.",
+      "parentUuid": "2ad7154d_20667a20",
       "range": {
         "startLine": 94,
         "startChar": 0,
@@ -88,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "58b517f9_7b868952",
+        "filename": "src/torque/ls/json-parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-26T06:59:42Z",
+      "side": 1,
+      "message": "Might do this in a follow-up CL.",
+      "parentUuid": "8c9ecacf_0918c76d",
+      "revId": "251e3036608411bd6d4238bc66a6c6543c409412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c544a97_d9d6fbd8",
         "filename": "src/torque/ls/json-parser.cc",
         "patchSetId": 7
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "041624ba_a4bb33b9",
+        "filename": "src/torque/ls/json-parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-26T06:59:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c544a97_d9d6fbd8",
+      "range": {
+        "startLine": 188,
+        "startChar": 39,
+        "endLine": 188,
+        "endChar": 76
+      },
+      "revId": "251e3036608411bd6d4238bc66a6c6543c409412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97faf41a_8f149150",
         "filename": "src/torque/ls/json.cc",
         "patchSetId": 7
@@ -131,6 +245,30 @@
       "revId": "251e3036608411bd6d4238bc66a6c6543c409412",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5a528fe_4cd6ed35",
+        "filename": "src/torque/ls/json.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-26T06:59:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97faf41a_8f149150",
+      "range": {
+        "startLine": 23,
+        "startChar": 13,
+        "endLine": 23,
+        "endChar": 42
+      },
+      "revId": "251e3036608411bd6d4238bc66a6c6543c409412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
