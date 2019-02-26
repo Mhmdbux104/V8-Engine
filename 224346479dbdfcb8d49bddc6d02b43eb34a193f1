@@ -363,6 +363,30 @@
     },
     {
       "key": {
+        "uuid": "669cb753_7c76f4e1",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-26T10:09:59Z",
+      "side": 1,
+      "message": "Here\u0027s another argument against SerializedFeedback: this type is used also when concurrent-inlining is disabled, i.e., when nothing gets serialized. See ComputeElementAccessInfos in access-info.cc.\n\nI\u0027ll keep it \"ProcessedFeedback\" for now and we can revisit it when it gets generalized and/or when the above use case is gone.",
+      "parentUuid": "41209def_44dded35",
+      "range": {
+        "startLine": 618,
+        "startChar": 7,
+        "endLine": 618,
+        "endChar": 24
+      },
+      "revId": "224346479dbdfcb8d49bddc6d02b43eb34a193f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c6f2e911_f29ed7d1",
         "filename": "src/compiler/js-heap-broker.h",
         "patchSetId": 9
@@ -463,6 +487,24 @@
       "side": 1,
       "message": "I\u0027d be happy to get to know the technical reason, so that I don\u0027t accidentally forget to clear the accumulator when implementing support for other bytecodes.\n\nLet\u0027s discuss this and the LdaKeyedProperty offline.",
       "parentUuid": "d0c67416_a55b0bb2",
+      "revId": "224346479dbdfcb8d49bddc6d02b43eb34a193f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e64d4aa5_4600d1e9",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-26T10:09:59Z",
+      "side": 1,
+      "message": "// To avoid special logic in the deoptimizer to re-materialize the value in\n  // the accumulator, we overwrite the accumulator after the IC call. It\n  // doesn\u0027t really matter what we write to the accumulator here, since we\n  // restore to the correct value on the outside. Storing the result means we\n  // don\u0027t need to keep unnecessary state alive across the callstub.",
+      "parentUuid": "f99ce0c0_2c948450",
       "revId": "224346479dbdfcb8d49bddc6d02b43eb34a193f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
