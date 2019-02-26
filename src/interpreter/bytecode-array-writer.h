@@ -39,12 +39,15 @@ class V8_EXPORT_PRIVATE BytecodeArrayWriter final {
   void WriteJump(BytecodeNode* node, BytecodeLabel* label);
   void WriteSwitch(BytecodeNode* node, BytecodeJumpTable* jump_table);
   void BindLabel(BytecodeLabel* label);
-  void BindLabel(const BytecodeLabel& target, BytecodeLabel* label);
   void BindJumpTableEntry(BytecodeJumpTable* jump_table, int case_value);
   Handle<BytecodeArray> ToBytecodeArray(Isolate* isolate, int register_count,
                                         int parameter_count,
                                         Handle<ByteArray> handler_table);
 
+  // Start a basic block without binding a label for it. Used for unusual
+  // control flow, e.g. exception handlers.
+  void StartBasicBlock();
+  size_t GetCurrentOffset();
   bool RemainderOfBlockIsDead() const { return exit_seen_in_block_; }
 
  private:
