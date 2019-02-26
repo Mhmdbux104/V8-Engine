@@ -1,0 +1,243 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f5acaf7_a0bd1719",
+        "filename": "src/builtins/typed-array-foreach.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-26T08:03:19Z",
+      "side": 1,
+      "message": "nit: const.",
+      "revId": "d44f278e7d36942fa33a805763e52203bb212d6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c02dd3ce_a3368330",
+        "filename": "src/builtins/typed-array-foreach.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-26T08:03:19Z",
+      "side": 1,
+      "message": "Is this required by the spec that we return undefined instead of throwing a TypeError?",
+      "revId": "d44f278e7d36942fa33a805763e52203bb212d6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a9c6df8_5e849e3d",
+        "filename": "src/builtins/typed-array-foreach.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-26T08:03:19Z",
+      "side": 1,
+      "message": "nit: const.",
+      "revId": "d44f278e7d36942fa33a805763e52203bb212d6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d8ecf6f_ac250a26",
+        "filename": "src/builtins/typed-array-foreach.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-26T08:03:19Z",
+      "side": 1,
+      "message": "nit: array could be const.",
+      "revId": "d44f278e7d36942fa33a805763e52203bb212d6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6ef3c28_3e660808",
+        "filename": "src/builtins/typed-array-foreach.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-26T08:03:19Z",
+      "side": 1,
+      "message": "Is there a reason why:\n\nconst array \u003d Cast\u003cJSTypedArray\u003e(o) otherwise ...\n\nis not enough? Then we could also get rid of the label and use \"otherwise ThrowTypeError(...)\"",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 64
+      },
+      "revId": "d44f278e7d36942fa33a805763e52203bb212d6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5ea6941_b9272fe8",
+        "filename": "src/builtins/typed-array-foreach.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-26T08:03:19Z",
+      "side": 1,
+      "message": "nit: Use array.buffer directly, the variable is not used anywhere else.",
+      "revId": "d44f278e7d36942fa33a805763e52203bb212d6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "236e74b9_c9df45c4",
+        "filename": "src/builtins/typed-array-foreach.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-26T08:03:19Z",
+      "side": 1,
+      "message": "Unused variable?",
+      "revId": "d44f278e7d36942fa33a805763e52203bb212d6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51340a05_695378cc",
+        "filename": "src/builtins/typed-array-foreach.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-26T08:03:19Z",
+      "side": 1,
+      "message": "nit: Use array.elements_kind directly. loadfn can also be const.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "d44f278e7d36942fa33a805763e52203bb212d6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e5883fb_6dd51fc8",
+        "filename": "src/builtins/typed-array-reduce.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-26T08:03:19Z",
+      "side": 1,
+      "message": "nit: const.",
+      "revId": "d44f278e7d36942fa33a805763e52203bb212d6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55bf468b_e3249288",
+        "filename": "src/builtins/typed-array-reduce.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-26T08:03:19Z",
+      "side": 1,
+      "message": "nit: const.",
+      "revId": "d44f278e7d36942fa33a805763e52203bb212d6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f732700b_b5a427d1",
+        "filename": "src/builtins/typed-array-reduce.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-26T08:03:19Z",
+      "side": 1,
+      "message": "After seeing this pattern in all 3 builtins, we could create a struct consisting of a JSTypedArray field, and a field for the loadFn which uses \"receiver\" for construction.\n\nCould be done in a follow-up CL.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 72
+      },
+      "revId": "d44f278e7d36942fa33a805763e52203bb212d6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f84277cf_b27343ce",
+        "filename": "src/builtins/typed-array-reduceright.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-26T08:03:19Z",
+      "side": 1,
+      "message": "nit: const.",
+      "revId": "d44f278e7d36942fa33a805763e52203bb212d6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3496f0d5_a3feb818",
+        "filename": "src/builtins/typed-array-reduceright.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-26T08:03:19Z",
+      "side": 1,
+      "message": "nit const.",
+      "revId": "d44f278e7d36942fa33a805763e52203bb212d6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
