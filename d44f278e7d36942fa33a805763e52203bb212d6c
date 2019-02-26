@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "c5b11f62_d3e882c3",
+        "filename": "src/builtins/typed-array-foreach.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-26T10:16:13Z",
+      "side": 1,
+      "message": "2019 here and in other files",
+      "revId": "d44f278e7d36942fa33a805763e52203bb212d6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4f5acaf7_a0bd1719",
         "filename": "src/builtins/typed-array-foreach.tq",
         "patchSetId": 11
@@ -47,6 +64,29 @@
       "writtenOn": "2019-02-26T08:03:19Z",
       "side": 1,
       "message": "nit: const.",
+      "revId": "d44f278e7d36942fa33a805763e52203bb212d6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dff6ecd1_06e332c6",
+        "filename": "src/builtins/typed-array-foreach.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-26T10:16:13Z",
+      "side": 1,
+      "message": "From a quick check I don\u0027t think we assert(!is detached buffer) in the load/store functions; should we add that?",
+      "range": {
+        "startLine": 16,
+        "startChar": 26,
+        "endLine": 16,
+        "endChar": 32
+      },
       "revId": "d44f278e7d36942fa33a805763e52203bb212d6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -121,6 +161,23 @@
       "writtenOn": "2019-02-26T08:03:19Z",
       "side": 1,
       "message": "Unused variable?",
+      "revId": "d44f278e7d36942fa33a805763e52203bb212d6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44cbe8b9_153dc01d",
+        "filename": "src/builtins/typed-array-foreach.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-26T10:16:13Z",
+      "side": 1,
+      "message": "The [] operator already expands to GetOptionalArgumentValue() which converts non-existent args to undefined. So we only need\n\n const thisArg \u003d arguments[1];",
       "revId": "d44f278e7d36942fa33a805763e52203bb212d6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -235,6 +292,23 @@
       "writtenOn": "2019-02-26T08:03:19Z",
       "side": 1,
       "message": "nit const.",
+      "revId": "d44f278e7d36942fa33a805763e52203bb212d6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8434fbf_f7b74b11",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-26T10:16:13Z",
+      "side": 1,
+      "message": "could we just \u0027return LoadFixedElement\u003c...\u003e\u0027 in these branches?",
       "revId": "d44f278e7d36942fa33a805763e52203bb212d6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
