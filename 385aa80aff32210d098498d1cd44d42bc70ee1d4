@@ -16,6 +16,24 @@
       "revId": "385aa80aff32210d098498d1cd44d42bc70ee1d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8418b07_0fd7b81b",
+        "filename": "src/compiler/backend/gap-resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1302010
+      },
+      "writtenOn": "2019-02-26T16:21:00Z",
+      "side": 1,
+      "message": "That would certainly make sense if this is expected to be 100 or more entries and there a many redundant moves. I thought this would be rather short lists with only a few redundant move entries. If that is wrong, then we should change it to improve the performance.",
+      "parentUuid": "7cf17dde_7a55d474",
+      "revId": "385aa80aff32210d098498d1cd44d42bc70ee1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
