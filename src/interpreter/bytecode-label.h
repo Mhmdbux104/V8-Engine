@@ -26,6 +26,10 @@ class V8_EXPORT_PRIVATE BytecodeLabel final {
   bool is_bound() const { return bound_; }
   size_t offset() const { return offset_; }
 
+  bool is_forward_target() const {
+    return offset() != kInvalidOffset && !is_bound();
+  }
+
  private:
   static const size_t kInvalidOffset = static_cast<size_t>(-1);
 
@@ -38,10 +42,6 @@ class V8_EXPORT_PRIVATE BytecodeLabel final {
   void set_referrer(size_t offset) {
     DCHECK(!bound_ && offset != kInvalidOffset && offset_ == kInvalidOffset);
     offset_ = offset;
-  }
-
-  bool is_forward_target() const {
-    return offset() != kInvalidOffset && !is_bound();
   }
 
   // There are three states for a label:
@@ -63,8 +63,6 @@ class V8_EXPORT_PRIVATE BytecodeLabels {
   BytecodeLabel* New();
 
   void Bind(BytecodeArrayBuilder* builder);
-
-  void BindToLabel(BytecodeArrayBuilder* builder, const BytecodeLabel& target);
 
   bool is_bound() const {
     bool is_bound = !labels_.empty() && labels_.front().is_bound();

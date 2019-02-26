@@ -398,8 +398,8 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   BytecodeArrayBuilder& ToNumeric(int feedback_slot);
 
   // Flow Control.
+  BytecodeArrayBuilder& BindLoopHeader(BytecodeLabel* label);
   BytecodeArrayBuilder& Bind(BytecodeLabel* label);
-  BytecodeArrayBuilder& Bind(const BytecodeLabel& target, BytecodeLabel* label);
   BytecodeArrayBuilder& Bind(BytecodeJumpTable* jump_table, int case_value);
 
   BytecodeArrayBuilder& Jump(BytecodeLabel* label);
@@ -418,6 +418,10 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
                                      NilValue nil);
 
   BytecodeArrayBuilder& SwitchOnSmiNoFeedback(BytecodeJumpTable* jump_table);
+
+  // Force a new basic block for unit tests, to avoid blocks getting elided by
+  // dead code elimination.
+  BytecodeArrayBuilder& ForceNewBasicBlockForTest();
 
   BytecodeArrayBuilder& StackCheck(int position);
 

@@ -1052,7 +1052,11 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::ToNumeric(int feedback_slot) {
   return *this;
 }
 
-BytecodeArrayBuilder& BytecodeArrayBuilder::Bind(BytecodeLabel* label) {
+BytecodeArrayBuilder& BytecodeArrayBuilder::BindLoopHeader(
+    BytecodeLabel* label) {
+  // Only allow binding backward targets as loop headers.
+  DCHECK(!label->is_forward_target());
+
   // Flush the register optimizer when binding a label to ensure all
   // expected registers are valid when jumping to this label.
   if (register_optimizer_) register_optimizer_->Flush();
@@ -1061,9 +1065,15 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::Bind(BytecodeLabel* label) {
   return *this;
 }
 
-BytecodeArrayBuilder& BytecodeArrayBuilder::Bind(const BytecodeLabel& target,
-                                                 BytecodeLabel* label) {
-  bytecode_array_writer_.BindLabel(target, label);
+BytecodeArrayBuilder& BytecodeArrayBuilder::Bind(BytecodeLabel* label) {
+  // Don't generate code for a label which hasn't had a corresponding forward
+  // jump generated already. For backwards jumps, use BindLoopHeader.
+  if (!label->is_forward_target()) return *this;
+
+  // Flush the register optimizer when binding a label to ensure all
+  // expected registers are valid when jumping to this label.
+  if (register_optimizer_) register_optimizer_->Flush();
+  bytecode_array_writer_.BindLabel(label);
   LeaveBasicBlock();
   return *this;
 }
@@ -1075,6 +1085,13 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::Bind(BytecodeJumpTable* jump_table,
   if (register_optimizer_) register_optimizer_->Flush();
   bytecode_array_writer_.BindJumpTableEntry(jump_table, case_value);
   LeaveBasicBlock();
+  return *this;
+}
+
+BytecodeArrayBuilder& BytecodeArrayBuilder::ForceNewBasicBlockForTest() {
+  if (register_optimizer_) register_optimizer_->Flush();
+  LeaveBasicBlock();
+  bytecode_array_writer_.StartBasicBlock();
   return *this;
 }
 
@@ -1333,28 +1350,29 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::ResumeGenerator(
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::MarkHandler(
     int handler_id, HandlerTable::CatchPrediction catch_prediction) {
-  BytecodeLabel handler;
-  Bind(&handler);
-  handler_table_builder()->SetHandlerTarget(handler_id, handler.offset());
+  if (register_optimizer_) register_optimizer_->Flush();
+  LeaveBasicBlock();
+  bytecode_array_writer_.StartBasicBlock();
+  handler_table_builder()->SetHandlerTarget(
+      handler_id, bytecode_array_writer_.GetCurrentOffset());
   handler_table_builder()->SetPrediction(handler_id, catch_prediction);
   return *this;
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::MarkTryBegin(int handler_id,
                                                          Register context) {
-  // TODO(leszeks): Do we need to start a new basic block here? Could we simply
-  // get the current bytecode offset from the array writer instead?
-  BytecodeLabel try_begin;
-  Bind(&try_begin);
-  handler_table_builder()->SetTryRegionStart(handler_id, try_begin.offset());
+  // Flush registers to make sure everything visible to the handler is
+  // materialized.
+  if (register_optimizer_) register_optimizer_->Flush();
+  handler_table_builder()->SetTryRegionStart(
+      handler_id, bytecode_array_writer_.GetCurrentOffset());
   handler_table_builder()->SetContextRegister(handler_id, context);
   return *this;
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::MarkTryEnd(int handler_id) {
-  BytecodeLabel try_end;
-  Bind(&try_end);
-  handler_table_builder()->SetTryRegionEnd(handler_id, try_end.offset());
+  handler_table_builder()->SetTryRegionEnd(
+      handler_id, bytecode_array_writer_.GetCurrentOffset());
   return *this;
 }
 

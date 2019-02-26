@@ -283,7 +283,7 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
     BytecodeLabel start, after_jump1, after_jump2, after_jump3, after_jump4,
         after_jump5, after_jump6, after_jump7, after_jump8, after_jump9,
         after_jump10;
-    builder.Bind(&start)
+    builder.BindLoopHeader(&start)
         .Jump(&after_jump1)
         .Bind(&after_jump1)
         .JumpIfNull(&after_jump2)
@@ -304,26 +304,24 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
         .Bind(&after_jump9)
         .JumpIfFalse(ToBooleanMode::kAlreadyBoolean, &after_jump10)
         .Bind(&after_jump10)
-        .JumpLoop(&start, 0);
+        .JumpLoop(&start, 0)
+        .ForceNewBasicBlockForTest();
   }
 
   // Longer jumps with constant operands
   BytecodeLabel end[10];
-  {
-    BytecodeLabel after_jump;
-    builder.Jump(&end[0])
-        .Bind(&after_jump)
-        .JumpIfTrue(ToBooleanMode::kConvertToBoolean, &end[1])
-        .JumpIfTrue(ToBooleanMode::kAlreadyBoolean, &end[2])
-        .JumpIfFalse(ToBooleanMode::kConvertToBoolean, &end[3])
-        .JumpIfFalse(ToBooleanMode::kAlreadyBoolean, &end[4])
-        .JumpIfNull(&end[5])
-        .JumpIfNotNull(&end[6])
-        .JumpIfUndefined(&end[7])
-        .JumpIfNotUndefined(&end[8])
-        .LoadLiteral(ast_factory.prototype_string())
-        .JumpIfJSReceiver(&end[9]);
-  }
+  builder.Jump(&end[0])
+      .ForceNewBasicBlockForTest()
+      .JumpIfTrue(ToBooleanMode::kConvertToBoolean, &end[1])
+      .JumpIfTrue(ToBooleanMode::kAlreadyBoolean, &end[2])
+      .JumpIfFalse(ToBooleanMode::kConvertToBoolean, &end[3])
+      .JumpIfFalse(ToBooleanMode::kAlreadyBoolean, &end[4])
+      .JumpIfNull(&end[5])
+      .JumpIfNotNull(&end[6])
+      .JumpIfUndefined(&end[7])
+      .JumpIfNotUndefined(&end[8])
+      .LoadLiteral(ast_factory.prototype_string())
+      .JumpIfJSReceiver(&end[9]);
 
   // Emit Smi table switch bytecode.
   BytecodeJumpTable* jump_table = builder.AllocateJumpTable(1, 0);
@@ -337,10 +335,8 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
 
   // Emit throw and re-throw in it's own basic block so that the rest of the
   // code isn't omitted due to being dead.
-  BytecodeLabel after_throw;
-  builder.Throw().Bind(&after_throw);
-  BytecodeLabel after_rethrow;
-  builder.ReThrow().Bind(&after_rethrow);
+  builder.Throw().ForceNewBasicBlockForTest();
+  builder.ReThrow().ForceNewBasicBlockForTest();
 
   builder.ForInEnumerate(reg)
       .ForInPrepare(triple, 1)
@@ -414,10 +410,7 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
   builder.Debugger();
 
   // Emit abort bytecode.
-  {
-    BytecodeLabel after;
-    builder.Abort(AbortReason::kOperandIsASmi).Bind(&after);
-  }
+  builder.Abort(AbortReason::kOperandIsASmi).ForceNewBasicBlockForTest();
 
   // Insert dummy ops to force longer jumps.
   for (int i = 0; i < 256; i++) {
@@ -568,10 +561,9 @@ TEST_F(BytecodeArrayBuilderTest, ForwardJumps) {
   Register reg(0);
   BytecodeLabel far0, far1, far2, far3, far4;
   BytecodeLabel near0, near1, near2, near3, near4;
-  BytecodeLabel after_jump0, after_jump1;
 
   builder.Jump(&near0)
-      .Bind(&after_jump0)
+      .ForceNewBasicBlockForTest()
       .CompareOperation(Token::Value::EQ, reg, 1)
       .JumpIfTrue(ToBooleanMode::kAlreadyBoolean, &near1)
       .CompareOperation(Token::Value::EQ, reg, 2)
@@ -586,7 +578,7 @@ TEST_F(BytecodeArrayBuilderTest, ForwardJumps) {
       .Bind(&near3)
       .Bind(&near4)
       .Jump(&far0)
-      .Bind(&after_jump1)
+      .ForceNewBasicBlockForTest()
       .CompareOperation(Token::Value::EQ, reg, 3)
       .JumpIfTrue(ToBooleanMode::kAlreadyBoolean, &far1)
       .CompareOperation(Token::Value::EQ, reg, 4)
@@ -683,10 +675,9 @@ TEST_F(BytecodeArrayBuilderTest, BackwardJumps) {
   Register reg(0);
 
   BytecodeLabel label0;
-  builder.Bind(&label0).JumpLoop(&label0, 0);
+  builder.BindLoopHeader(&label0).JumpLoop(&label0, 0);
   for (int i = 0; i < 42; i++) {
-    BytecodeLabel after_jump;
-    builder.JumpLoop(&label0, 0).Bind(&after_jump);
+    builder.JumpLoop(&label0, 0).ForceNewBasicBlockForTest();
   }
 
   // Add padding to force wide backwards jumps.
