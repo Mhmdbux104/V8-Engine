@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8c36411_60c2a547",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-02-26T19:51:42Z",
+      "side": 1,
+      "message": "You can just remove the if_join here now, and concatenate the blocks.",
+      "revId": "dd5ab6c6f85662c30618d0c73e6332037725cb85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
