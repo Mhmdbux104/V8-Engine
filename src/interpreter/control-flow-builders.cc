@@ -55,7 +55,7 @@ void LoopBuilder::LoopHeader() {
   // must be the loop header. Surely breaks is okay? Not if nested
   // and misplaced between the headers.
   DCHECK(break_labels_.empty() && continue_labels_.empty());
-  builder()->Bind(&loop_header_);
+  builder()->BindLoopHeader(&loop_header_);
 }
 
 void LoopBuilder::LoopBody() {
@@ -108,7 +108,6 @@ void TryCatchBuilder::BeginTry(Register context) {
 void TryCatchBuilder::EndTry() {
   builder()->MarkTryEnd(handler_id_);
   builder()->Jump(&exit_);
-  builder()->Bind(&handler_);
   builder()->MarkHandler(handler_id_, catch_prediction_);
 
   if (block_coverage_builder_ != nullptr) {
