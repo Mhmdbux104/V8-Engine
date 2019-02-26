@@ -27,6 +27,7 @@ namespace torque {
   V(LogicalOrExpression)                 \
   V(LogicalAndExpression)                \
   V(ConditionalExpression)               \
+  V(NameExpression)                      \
   V(IdentifierExpression)                \
   V(StringLiteralExpression)             \
   V(NumberLiteralExpression)             \
@@ -193,6 +194,15 @@ class Ast {
 };
 
 static const char* const kThisParameterName = "this";
+
+// A NameExpression is a string with a source position attached.
+// (IdentifierExpression is already taken).
+struct NameExpression : Expression {
+  DEFINE_AST_NODE_LEAF_BOILERPLATE(NameExpression)
+  NameExpression(SourcePosition pos, std::string name)
+      : Expression(kKind, pos), value(std::move(name)) {}
+  std::string value;
+};
 
 struct IdentifierExpression : LocationExpression {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(IdentifierExpression)
@@ -532,16 +542,16 @@ struct TailCallStatement : Statement {
 struct VarDeclarationStatement : Statement {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(VarDeclarationStatement)
   VarDeclarationStatement(
-      SourcePosition pos, bool const_qualified, std::string name,
+      SourcePosition pos, bool const_qualified, NameExpression* name,
       base::Optional<TypeExpression*> type,
       base::Optional<Expression*> initializer = base::nullopt)
       : Statement(kKind, pos),
         const_qualified(const_qualified),
-        name(std::move(name)),
+        name(name),
         type(type),
         initializer(initializer) {}
   bool const_qualified;
-  std::string name;
+  NameExpression* name;
   base::Optional<TypeExpression*> type;
   base::Optional<Expression*> initializer;
 };

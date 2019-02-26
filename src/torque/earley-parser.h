@@ -44,6 +44,7 @@ enum class ParseResultHolderBase::TypeId {
   kBool,
   kStdVectorOfString,
   kExpressionPtr,
+  kNameExpressionPtr,
   kLocationExpressionPtr,
   kStatementPtr,
   kDeclarationPtr,
