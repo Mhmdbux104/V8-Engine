@@ -22,6 +22,30 @@
       "revId": "62e9eb87f01f6ab69c184d98c31008de36c9efec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c4c0e8f_435d13ae",
+        "filename": "src/torque/ast.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-26T12:08:49Z",
+      "side": 1,
+      "message": "Renamed to \u0027Identifier\u0027 and inherit from \u0027AstNode\u0027.",
+      "parentUuid": "28f068d7_e7f6bffe",
+      "range": {
+        "startLine": 200,
+        "startChar": 7,
+        "endLine": 200,
+        "endChar": 22
+      },
+      "revId": "62e9eb87f01f6ab69c184d98c31008de36c9efec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
