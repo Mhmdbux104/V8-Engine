@@ -20,6 +20,8 @@
 #include "src/objects/slots.h"
 #include "src/objects/smi.h"
 #include "src/objects/string.h"
+#include "src/read-only-heap.h"
+#include "src/roots.h"
 #include "src/snapshot/natives.h"
 #include "src/snapshot/snapshot.h"
 
@@ -61,7 +63,8 @@ void Deserializer::Initialize(Isolate* isolate) {
 
 void Deserializer::Rehash() {
   DCHECK(can_rehash() || deserializing_user_code());
-  for (HeapObject item : to_rehash_) item->RehashBasedOnMap(isolate());
+  for (HeapObject item : to_rehash_)
+    item->RehashBasedOnMap(ReadOnlyRoots(isolate()));
 }
 
 Deserializer::~Deserializer() {
@@ -792,8 +795,8 @@ TSlot Deserializer::ReadDataCase(Isolate* isolate, TSlot current,
     hot_objects_.Add(heap_object);
   } else if (bytecode == kReadOnlyObjectCache) {
     int cache_index = source_.GetInt();
-    heap_object =
-        HeapObject::cast(isolate->read_only_object_cache()->at(cache_index));
+    heap_object = HeapObject::cast(
+        isolate->read_only_heap()->read_only_object_cache()->at(cache_index));
     DCHECK(!Heap::InYoungGeneration(heap_object));
     emit_write_barrier = false;
   } else if (bytecode == kPartialSnapshotCache) {

@@ -1,0 +1,28 @@
+// Copyright 2019 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "src/read-only-heap.h"
+
+namespace v8 {
+namespace internal {
+
+// static
+ReadOnlyHeap* ReadOnlyHeap::GetOrCreateReadOnlyHeap(Heap* heap) {
+  auto ro_heap = new ReadOnlyHeap();
+  ro_heap->read_only_space_ = new ReadOnlySpace(heap);
+  return ro_heap;
+}
+
+void ReadOnlyHeap::MaybeDeserialize(Isolate* isolate,
+                                    ReadOnlyDeserializer* des) {
+  des->DeserializeInto(isolate);
+}
+
+void ReadOnlyHeap::OnHeapTearDown() {
+  delete read_only_space_;
+  delete this;
+}
+
+}  // namespace internal
+}  // namespace v8
