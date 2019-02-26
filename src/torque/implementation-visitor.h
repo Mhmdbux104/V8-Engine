@@ -139,6 +139,10 @@ class LocationReference {
   LocationReference() = default;
 };
 
+struct InitializerResults {
+  std::vector<VisitResult> results;
+};
+
 template <class T>
 class Binding;
 
@@ -240,6 +244,17 @@ class ImplementationVisitor : public FileVisitor {
 
   VisitResult Visit(Expression* expr);
   const Type* Visit(Statement* stmt);
+
+  InitializerResults VisitInitializerResults(
+      const std::vector<Expression*>& expressions);
+
+  size_t InitializeAggregateHelper(
+      const AggregateType* aggregate_type, VisitResult allocate_result,
+      const InitializerResults& initializer_results);
+
+  void InitializeAggregate(const AggregateType* aggregate_type,
+                           VisitResult allocate_result,
+                           const InitializerResults& initializer_results);
 
   VisitResult TemporaryUninitializedStruct(const StructType* struct_type,
                                            const std::string& reason);
