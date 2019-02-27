@@ -69,6 +69,30 @@
       "revId": "978aa517ae035c5a0374966f6bf38366a97122bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16a6f1dc_315d64a7",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-27T15:52:32Z",
+      "side": 1,
+      "message": "Added this back. It required checking that the code wasn\u0027t already optimized (e.g., by --always-opt) here before making the bytecode pending optimization.",
+      "parentUuid": "35b02887_41ca751f",
+      "range": {
+        "startLine": 319,
+        "startChar": 2,
+        "endLine": 319,
+        "endChar": 53
+      },
+      "revId": "978aa517ae035c5a0374966f6bf38366a97122bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
