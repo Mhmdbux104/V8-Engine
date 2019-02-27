@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "2483427f_b277dc40",
+        "filename": "src/builtins/typed-array-subarray.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-27T07:37:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a9bc1abe_4d0b5d72",
+      "revId": "98b2a701496add139ccf5bb226aaf17edab8677f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa987439_ed8540c3",
         "filename": "src/builtins/typed-array-subarray.tq",
         "patchSetId": 8
@@ -104,6 +122,24 @@
       "revId": "98b2a701496add139ccf5bb226aaf17edab8677f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f6c9abe_41bd26b4",
+        "filename": "src/builtins/typed-array-subarray.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-27T07:37:12Z",
+      "side": 1,
+      "message": "I see, makes sense.",
+      "parentUuid": "492294fb_89050b38",
+      "revId": "98b2a701496add139ccf5bb226aaf17edab8677f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
