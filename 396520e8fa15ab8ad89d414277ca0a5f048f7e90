@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5f7c107c_122fdad2",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1071,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-02-27T12:22:06Z",
+      "side": 1,
+      "message": "Changed this quite a bit to make loop headers simple size_t offsets, and BytecodeLabels forward only. PTAL",
+      "parentUuid": "b2a949e7_64e556a9",
+      "revId": "396520e8fa15ab8ad89d414277ca0a5f048f7e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f93f21cc_699b8ffc",
         "filename": "src/interpreter/bytecode-array-builder.cc",
         "patchSetId": 5
@@ -39,6 +57,30 @@
       "revId": "396520e8fa15ab8ad89d414277ca0a5f048f7e90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "354e7407_e9d215e2",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-02-27T12:22:06Z",
+      "side": 1,
+      "message": "Sounds good to me!",
+      "parentUuid": "f93f21cc_699b8ffc",
+      "range": {
+        "startLine": 1093,
+        "startChar": 2,
+        "endLine": 1093,
+        "endChar": 20
+      },
+      "revId": "396520e8fa15ab8ad89d414277ca0a5f048f7e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +153,54 @@
     },
     {
       "key": {
+        "uuid": "59085a8d_3c75d040",
+        "filename": "src/interpreter/bytecode-label.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-02-27T12:22:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "09a924c6_10459fa8",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 5
+      },
+      "revId": "396520e8fa15ab8ad89d414277ca0a5f048f7e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "358d388c_05fe64ae",
+        "filename": "src/interpreter/bytecode-label.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-02-27T12:22:06Z",
+      "side": 1,
+      "message": "Yeah, this is for the is_bound function. A flag on BytecodeLabels is cleaner, I\u0027ll do that.",
+      "parentUuid": "73487f0c_5f61b07e",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 5
+      },
+      "revId": "396520e8fa15ab8ad89d414277ca0a5f048f7e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5667c247_9855d97b",
         "filename": "test/unittests/interpreter/bytecode-array-builder-unittest.cc",
         "patchSetId": 5
@@ -122,6 +212,30 @@
       "writtenOn": "2019-02-26T16:54:17Z",
       "side": 1,
       "message": "Could we simulate this with a conditinal jump to a label here rather than adding this \"ForceNewBasicBlockForTest\" function?",
+      "range": {
+        "startLine": 308,
+        "startChar": 9,
+        "endLine": 308,
+        "endChar": 34
+      },
+      "revId": "396520e8fa15ab8ad89d414277ca0a5f048f7e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da9aef2b_23f292bf",
+        "filename": "test/unittests/interpreter/bytecode-array-builder-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-02-27T12:22:06Z",
+      "side": 1,
+      "message": "We can, though I must admit I do kind of like the explicitness of forcing a new basic block.",
+      "parentUuid": "5667c247_9855d97b",
       "range": {
         "startLine": 308,
         "startChar": 9,
