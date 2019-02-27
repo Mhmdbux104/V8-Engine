@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2e4dee8e_d6f145f9",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-02-27T04:44:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46290aba_e4d11dba",
+      "revId": "98b2a701496add139ccf5bb226aaf17edab8677f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4381b8d3_9b3a37b8",
         "filename": "src/builtins/typed-array-subarray.tq",
         "patchSetId": 8
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "a9bc1abe_4d0b5d72",
+        "filename": "src/builtins/typed-array-subarray.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-02-27T04:44:20Z",
+      "side": 1,
+      "message": "I moved it back as I don\u0027t think it really improve anything.\n\nAs for whether it\u0027s valid, I think so.  I don\u0027t think [[ViewedArrayBuffer]] is ever changed/unset.  From my understanding when a DetachArrayBuffer occurs, it updates fields on the ArrayBuffer, it doesn\u0027t unlink it from the JSTypedArray https://tc39.github.io/ecma262/#sec-detacharraybuffer\n\nBut regardless, I think it would be good to have a transient type in a follow up for other TypedArray ports.  \"AttachBufferJSTypedArray\"?",
+      "parentUuid": "4381b8d3_9b3a37b8",
+      "revId": "98b2a701496add139ccf5bb226aaf17edab8677f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aa987439_ed8540c3",
         "filename": "src/builtins/typed-array-subarray.tq",
         "patchSetId": 8
@@ -47,6 +83,24 @@
       "writtenOn": "2019-02-26T16:01:31Z",
       "side": 1,
       "message": "i think we can simplify, ConvertToRelativeIndex already returns 0 for arg0 \u003d undefined.",
+      "revId": "98b2a701496add139ccf5bb226aaf17edab8677f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "492294fb_89050b38",
+        "filename": "src/builtins/typed-array-subarray.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-02-27T04:44:20Z",
+      "side": 1,
+      "message": "I was hoping to avoid a CallBuiltin, when the first argument is undefined or not provided.\n\nhttps://cs.chromium.org/chromium/src/v8/src/code-stub-assembler.cc?sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d724\nhttps://cs.chromium.org/chromium/src/v8/src/code-stub-assembler.cc?sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d8024",
+      "parentUuid": "aa987439_ed8540c3",
       "revId": "98b2a701496add139ccf5bb226aaf17edab8677f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
