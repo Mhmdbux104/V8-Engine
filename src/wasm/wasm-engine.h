@@ -176,6 +176,29 @@ class V8_EXPORT_PRIVATE WasmEngine {
 
   void FreeNativeModule(NativeModule*);
 
+  // When WebAssembly.Memory is transferred over PostMessage, register the
+  // allocation as shared and track the memory objects that will need
+  // updating if memory is resized.
+  void RegisterWasmMemoryAsShared(Handle<WasmMemoryObject> object,
+                                  Isolate* isolate);
+
+  // This method is called when the underlying backing store is grown, but
+  // instances that share the backing_store have not yet been updated.
+  void SetPendingUpdateOnGrow(Handle<JSArrayBuffer> old_buffer,
+                              size_t new_size);
+
+  // Save the state so the memory properties can be updated on instances that
+  // share the WebAssembly.Memory across isolates.
+  void AddBuffersToGrowMap(Handle<JSArrayBuffer> old_buffer, size_t new_size);
+
+  // Interrupt handler for GROW_SHARED_MEMORY interrupt. Update memory objects
+  // and instances that share the memory objects  after a Grow call.
+  void UpdateSharedMemoryInstances(Isolate* isolate);
+
+  // On Isolate tear down, cleanup any shared state if it wasn't already taken
+  // care of.
+  void DeleteSharedMemoryObjectsOnIsolate(Isolate* isolate);
+
   // Call on process start and exit.
   static void InitializeOncePerProcess();
   static void GlobalTearDown();
@@ -223,6 +246,16 @@ class V8_EXPORT_PRIVATE WasmEngine {
   // NativeModule. The isolate sets currently only grow, they never shrink.
   std::unordered_map<NativeModule*, std::unordered_set<Isolate*>>
       isolates_per_native_module_;
+
+  // A map that keeps track of the current size of a backing_store on Grow.
+  // An entry to this map is made on a grow call to the corresponding backing
+  // store. On consecutive grow calls to the same backing store, the size entry
+  // is updated. This entry is made right after the mprotect call to change the
+  // protections on a backing_store, so the memory objects have not been updated
+  // yet. The backing store entry in this map is erased when all the memory
+  // objects, or instances that share this backing store have their bounds
+  // updated.
+  std::unordered_map<void*, size_t> grow_update_map_;
 
   // End of fields protected by {mutex_}.
   //////////////////////////////////////////////////////////////////////////////
