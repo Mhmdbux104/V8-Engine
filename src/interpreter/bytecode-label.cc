@@ -18,15 +18,17 @@ BytecodeLabel* BytecodeLabels::New() {
 }
 
 void BytecodeLabels::Bind(BytecodeArrayBuilder* builder) {
-  for (auto& label : labels_) {
+  for (auto it = labels_.begin(); it != labels_.end();) {
+    BytecodeLabel& label = *it;
     builder->Bind(&label);
-  }
-}
 
-void BytecodeLabels::BindToLabel(BytecodeArrayBuilder* builder,
-                                 const BytecodeLabel& target) {
-  for (auto& label : labels_) {
-    builder->Bind(target, &label);
+    // Remove labels that weren't bound (because their corresponding jump is
+    // dead).
+    if (!label.is_bound()) {
+      it = labels_.erase(it);
+    } else {
+      ++it;
+    }
   }
 }
 

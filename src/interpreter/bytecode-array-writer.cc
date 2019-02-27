@@ -74,10 +74,8 @@ void BytecodeArrayWriter::Write(BytecodeNode* node) {
 }
 
 void BytecodeArrayWriter::WriteJump(BytecodeNode* node, BytecodeLabel* label) {
-  DCHECK(Bytecodes::IsJump(node->bytecode()));
+  DCHECK(Bytecodes::IsForwardJump(node->bytecode()));
 
-  // TODO(rmcilroy): For forward jumps we could also mark the label as dead,
-  // thereby avoiding emitting dead code when we bind the label.
   if (exit_seen_in_block_) return;  // Don't emit dead code.
   UpdateExitSeenInBlock(node->bytecode());
   MaybeElideLastBytecode(node->bytecode(), node->source_info().is_valid());
@@ -86,12 +84,21 @@ void BytecodeArrayWriter::WriteJump(BytecodeNode* node, BytecodeLabel* label) {
   EmitJump(node, label);
 }
 
+void BytecodeArrayWriter::WriteJumpLoop(BytecodeNode* node, size_t offset) {
+  DCHECK_EQ(node->bytecode(), Bytecode::kJumpLoop);
+
+  if (exit_seen_in_block_) return;  // Don't emit dead code.
+  UpdateExitSeenInBlock(node->bytecode());
+  MaybeElideLastBytecode(node->bytecode(), node->source_info().is_valid());
+
+  UpdateSourcePositionTable(node);
+  EmitJumpLoop(node, offset);
+}
+
 void BytecodeArrayWriter::WriteSwitch(BytecodeNode* node,
                                       BytecodeJumpTable* jump_table) {
   DCHECK(Bytecodes::IsSwitch(node->bytecode()));
 
-  // TODO(rmcilroy): For jump tables we could also mark the table as dead,
-  // thereby avoiding emitting dead code when we bind the entries.
   if (exit_seen_in_block_) return;  // Don't emit dead code.
   UpdateExitSeenInBlock(node->bytecode());
   MaybeElideLastBytecode(node->bytecode(), node->source_info().is_valid());
@@ -100,31 +107,18 @@ void BytecodeArrayWriter::WriteSwitch(BytecodeNode* node,
   EmitSwitch(node, jump_table);
 }
 
-void BytecodeArrayWriter::BindLabel(BytecodeLabel* label) {
+size_t BytecodeArrayWriter::StartLoop() {
+  StartBasicBlock();
   size_t current_offset = bytecodes()->size();
-  if (label->is_forward_target()) {
-    // An earlier jump instruction refers to this label. Update it's location.
-    PatchJump(current_offset, label->offset());
-    // Now treat as if the label will only be back referred to.
-  }
-  label->bind_to(current_offset);
-  InvalidateLastBytecode();
-  exit_seen_in_block_ = false;  // Starting a new basic block.
+  return current_offset;
 }
 
-void BytecodeArrayWriter::BindLabel(const BytecodeLabel& target,
-                                    BytecodeLabel* label) {
-  DCHECK(!label->is_bound());
-  DCHECK(target.is_bound());
-  if (label->is_forward_target()) {
-    // An earlier jump instruction refers to this label. Update it's location.
-    PatchJump(target.offset(), label->offset());
-    // Now treat as if the label will only be back referred to.
-  }
-  label->bind_to(target.offset());
-  InvalidateLastBytecode();
-  // exit_seen_in_block_ was reset when target was bound, so shouldn't be
-  // changed here.
+void BytecodeArrayWriter::BindLabel(BytecodeLabel* label) {
+  size_t current_offset = bytecodes()->size();
+  // Update the jump instruction's location.
+  PatchJump(current_offset, label->jump_offset());
+  label->bind();
+  StartBasicBlock();
 }
 
 void BytecodeArrayWriter::BindJumpTableEntry(BytecodeJumpTable* jump_table,
@@ -139,8 +133,19 @@ void BytecodeArrayWriter::BindJumpTableEntry(BytecodeJumpTable* jump_table,
       Smi::FromInt(static_cast<int>(relative_jump)));
   jump_table->mark_bound(case_value);
 
+  StartBasicBlock();
+}
+
+void BytecodeArrayWriter::StartBasicBlock() {
   InvalidateLastBytecode();
-  exit_seen_in_block_ = false;  // Starting a new basic block.
+  exit_seen_in_block_ = false;
+}
+
+size_t BytecodeArrayWriter::GetCurrentOffset() {
+  // Make sure to invalidate the last bytecode so that we can guarantee that it
+  // isn't elided (thus changing the offset).
+  InvalidateLastBytecode();
+  return bytecodes()->size();
 }
 
 void BytecodeArrayWriter::UpdateSourcePositionTable(
@@ -378,50 +383,56 @@ void BytecodeArrayWriter::PatchJump(size_t jump_target, size_t jump_location) {
   unbound_jumps_--;
 }
 
-void BytecodeArrayWriter::EmitJump(BytecodeNode* node, BytecodeLabel* label) {
-  DCHECK(Bytecodes::IsJump(node->bytecode()));
+void BytecodeArrayWriter::EmitJumpLoop(BytecodeNode* node,
+                                       size_t loop_header_offset) {
+  DCHECK_EQ(node->bytecode(), Bytecode::kJumpLoop);
   DCHECK_EQ(0u, node->operand(0));
 
   size_t current_offset = bytecodes()->size();
 
-  if (label->is_bound()) {
-    CHECK_GE(current_offset, label->offset());
-    CHECK_LE(current_offset, static_cast<size_t>(kMaxUInt32));
-    // Label has been bound already so this is a backwards jump.
-    uint32_t delta = static_cast<uint32_t>(current_offset - label->offset());
-    OperandScale operand_scale = Bytecodes::ScaleForUnsignedOperand(delta);
-    if (operand_scale > OperandScale::kSingle) {
-      // Adjust for scaling byte prefix for wide jump offset.
-      delta += 1;
-    }
-    DCHECK_EQ(Bytecode::kJumpLoop, node->bytecode());
-    node->update_operand0(delta);
-  } else {
-    // The label has not yet been bound so this is a forward reference
-    // that will be patched when the label is bound. We create a
-    // reservation in the constant pool so the jump can be patched
-    // when the label is bound. The reservation means the maximum size
-    // of the operand for the constant is known and the jump can
-    // be emitted into the bytecode stream with space for the operand.
-    unbound_jumps_++;
-    label->set_referrer(current_offset);
-    OperandSize reserved_operand_size =
-        constant_array_builder()->CreateReservedEntry();
-    DCHECK_NE(Bytecode::kJumpLoop, node->bytecode());
-    switch (reserved_operand_size) {
-      case OperandSize::kNone:
-        UNREACHABLE();
-        break;
-      case OperandSize::kByte:
-        node->update_operand0(k8BitJumpPlaceholder);
-        break;
-      case OperandSize::kShort:
-        node->update_operand0(k16BitJumpPlaceholder);
-        break;
-      case OperandSize::kQuad:
-        node->update_operand0(k32BitJumpPlaceholder);
-        break;
-    }
+  CHECK_GE(current_offset, loop_header_offset);
+  CHECK_LE(current_offset, static_cast<size_t>(kMaxUInt32));
+  // Label has been bound already so this is a backwards jump.
+  uint32_t delta = static_cast<uint32_t>(current_offset - loop_header_offset);
+  OperandScale operand_scale = Bytecodes::ScaleForUnsignedOperand(delta);
+  if (operand_scale > OperandScale::kSingle) {
+    // Adjust for scaling byte prefix for wide jump offset.
+    delta += 1;
+  }
+  node->update_operand0(delta);
+  EmitBytecode(node);
+}
+
+void BytecodeArrayWriter::EmitJump(BytecodeNode* node, BytecodeLabel* label) {
+  DCHECK(Bytecodes::IsForwardJump(node->bytecode()));
+  DCHECK_EQ(0u, node->operand(0));
+
+  size_t current_offset = bytecodes()->size();
+
+  // The label has not yet been bound so this is a forward reference
+  // that will be patched when the label is bound. We create a
+  // reservation in the constant pool so the jump can be patched
+  // when the label is bound. The reservation means the maximum size
+  // of the operand for the constant is known and the jump can
+  // be emitted into the bytecode stream with space for the operand.
+  unbound_jumps_++;
+  label->set_referrer(current_offset);
+  OperandSize reserved_operand_size =
+      constant_array_builder()->CreateReservedEntry();
+  DCHECK_NE(Bytecode::kJumpLoop, node->bytecode());
+  switch (reserved_operand_size) {
+    case OperandSize::kNone:
+      UNREACHABLE();
+      break;
+    case OperandSize::kByte:
+      node->update_operand0(k8BitJumpPlaceholder);
+      break;
+    case OperandSize::kShort:
+      node->update_operand0(k16BitJumpPlaceholder);
+      break;
+    case OperandSize::kQuad:
+      node->update_operand0(k32BitJumpPlaceholder);
+      break;
   }
   EmitBytecode(node);
 }
