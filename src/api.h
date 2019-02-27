@@ -85,53 +85,54 @@ class RegisteredExtension {
   static RegisteredExtension* first_extension_;
 };
 
-#define OPEN_HANDLE_LIST(V)                    \
-  V(Template, TemplateInfo)                    \
-  V(FunctionTemplate, FunctionTemplateInfo)    \
-  V(ObjectTemplate, ObjectTemplateInfo)        \
-  V(Signature, FunctionTemplateInfo)           \
-  V(AccessorSignature, FunctionTemplateInfo)   \
-  V(Data, Object)                              \
-  V(RegExp, JSRegExp)                          \
-  V(Object, JSReceiver)                        \
-  V(Array, JSArray)                            \
-  V(Map, JSMap)                                \
-  V(Set, JSSet)                                \
-  V(ArrayBuffer, JSArrayBuffer)                \
-  V(ArrayBufferView, JSArrayBufferView)        \
-  V(TypedArray, JSTypedArray)                  \
-  V(Uint8Array, JSTypedArray)                  \
-  V(Uint8ClampedArray, JSTypedArray)           \
-  V(Int8Array, JSTypedArray)                   \
-  V(Uint16Array, JSTypedArray)                 \
-  V(Int16Array, JSTypedArray)                  \
-  V(Uint32Array, JSTypedArray)                 \
-  V(Int32Array, JSTypedArray)                  \
-  V(Float32Array, JSTypedArray)                \
-  V(Float64Array, JSTypedArray)                \
-  V(DataView, JSDataView)                      \
-  V(SharedArrayBuffer, JSArrayBuffer)          \
-  V(Name, Name)                                \
-  V(String, String)                            \
-  V(Symbol, Symbol)                            \
-  V(Script, JSFunction)                        \
-  V(UnboundModuleScript, SharedFunctionInfo)   \
-  V(UnboundScript, SharedFunctionInfo)         \
-  V(Module, Module)                            \
-  V(Function, JSReceiver)                      \
-  V(Message, JSMessageObject)                  \
-  V(Context, Context)                          \
-  V(External, Object)                          \
-  V(StackTrace, FixedArray)                    \
-  V(StackFrame, StackFrameInfo)                \
-  V(Proxy, JSProxy)                            \
-  V(debug::GeneratorObject, JSGeneratorObject) \
-  V(debug::Script, Script)                     \
-  V(debug::WeakMap, JSWeakMap)                 \
-  V(Promise, JSPromise)                        \
-  V(Primitive, Object)                         \
-  V(PrimitiveArray, FixedArray)                \
-  V(BigInt, BigInt)                            \
+#define OPEN_HANDLE_LIST(V)                       \
+  V(Template, TemplateInfo)                       \
+  V(FunctionTemplate, FunctionTemplateInfo)       \
+  V(ObjectTemplate, ObjectTemplateInfo)           \
+  V(Signature, FunctionTemplateInfo)              \
+  V(AccessorSignature, FunctionTemplateInfo)      \
+  V(Data, Object)                                 \
+  V(RegExp, JSRegExp)                             \
+  V(Object, JSReceiver)                           \
+  V(Array, JSArray)                               \
+  V(Map, JSMap)                                   \
+  V(Set, JSSet)                                   \
+  V(ArrayBuffer, JSArrayBuffer)                   \
+  V(ArrayBufferView, JSArrayBufferView)           \
+  V(TypedArray, JSTypedArray)                     \
+  V(Uint8Array, JSTypedArray)                     \
+  V(Uint8ClampedArray, JSTypedArray)              \
+  V(Int8Array, JSTypedArray)                      \
+  V(Uint16Array, JSTypedArray)                    \
+  V(Int16Array, JSTypedArray)                     \
+  V(Uint32Array, JSTypedArray)                    \
+  V(Int32Array, JSTypedArray)                     \
+  V(Float32Array, JSTypedArray)                   \
+  V(Float64Array, JSTypedArray)                   \
+  V(DataView, JSDataView)                         \
+  V(SharedArrayBuffer, JSArrayBuffer)             \
+  V(Name, Name)                                   \
+  V(String, String)                               \
+  V(Symbol, Symbol)                               \
+  V(Script, JSFunction)                           \
+  V(UnboundModuleScript, SharedFunctionInfo)      \
+  V(UnboundScript, SharedFunctionInfo)            \
+  V(Module, Module)                               \
+  V(HTMLModuleScriptEntry, HTMLModuleScriptEntry) \
+  V(Function, JSReceiver)                         \
+  V(Message, JSMessageObject)                     \
+  V(Context, Context)                             \
+  V(External, Object)                             \
+  V(StackTrace, FixedArray)                       \
+  V(StackFrame, StackFrameInfo)                   \
+  V(Proxy, JSProxy)                               \
+  V(debug::GeneratorObject, JSGeneratorObject)    \
+  V(debug::Script, Script)                        \
+  V(debug::WeakMap, JSWeakMap)                    \
+  V(Promise, JSPromise)                           \
+  V(Primitive, Object)                            \
+  V(PrimitiveArray, FixedArray)                   \
+  V(BigInt, BigInt)                               \
   V(ScriptOrModule, Script)
 
 class Utils {
@@ -151,6 +152,8 @@ class Utils {
       v8::internal::Handle<v8::internal::Object> obj);
   static inline Local<Module> ToLocal(
       v8::internal::Handle<v8::internal::Module> obj);
+  static inline Local<HTMLModuleScriptEntry> ToLocal(
+      v8::internal::Handle<v8::internal::HTMLModuleScriptEntry> obj);
   static inline Local<Name> ToLocal(
       v8::internal::Handle<v8::internal::Name> obj);
   static inline Local<String> ToLocal(

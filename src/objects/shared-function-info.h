@@ -23,6 +23,7 @@ class AsmWasmData;
 class BytecodeArray;
 class CoverageInfo;
 class DebugInfo;
+class Factory;
 class IsCompiledScope;
 class WasmExportedFunctionData;
 

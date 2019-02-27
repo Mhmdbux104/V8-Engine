@@ -19,6 +19,8 @@
 namespace v8 {
 namespace internal {
 
+class Factory;
+
 // TransitionsAccessor is a helper class to encapsulate access to the various
 // ways a Map can store transitions to other maps in its respective field at
 // Map::kTransitionsOrPrototypeInfo.

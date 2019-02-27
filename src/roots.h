@@ -18,6 +18,7 @@ namespace internal {
 // Forward declarations.
 enum ElementsKind : uint8_t;
 class FixedTypedArrayBase;
+class Factory;
 template <typename T>
 class Handle;
 class Heap;
