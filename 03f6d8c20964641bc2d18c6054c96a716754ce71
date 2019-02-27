@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "710829fb_8005cf18",
+        "filename": "src/compiler/backend/gap-resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-27T14:34:10Z",
+      "side": 1,
+      "message": "What about \"--nmoves\" instead? You only ever use \"nmoves - removed\" anyway.",
+      "revId": "03f6d8c20964641bc2d18c6054c96a716754ce71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
