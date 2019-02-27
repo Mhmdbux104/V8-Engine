@@ -22,6 +22,30 @@
       "revId": "35221da30c19aba002cb6f57e7f415b7a2ccca1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5ff4871_a90fe74b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-02-27T22:37:50Z",
+      "side": 1,
+      "message": "The coprime case is painful, yeah- we should make it less of a footgun. The semantics of using the lower interval with subsampling might be a bit strange -- what behaviour were you thinking of for the 1001us profile, assuming the sampler ticks at 1000us?\n\nAnother idea I had to accommodate the coprime case was to have a queue of \"next sample times\" that the sampling thread would sleep for. e.g. with [1000us, 1001us] profiles:\n\n- Dequeue next sample time of (start + 1000us)\n- Sleep for [(start + 1000us) - now]\n- DoSample\n- Queue a sample time for [now + 1000us]\n- Dequeue next sample time of (start + 1001us)\n- Sleep for [(start + 1001us) - now]\n- DoSample\n- Queue a sample time for [now + 1001us]\n\nIt makes the logic a bit more complicated though, and will result in some overhead on the sampling thread.",
+      "parentUuid": "a989882a_eb291b76",
+      "range": {
+        "startLine": 10,
+        "startChar": 35,
+        "endLine": 10,
+        "endChar": 58
+      },
+      "revId": "35221da30c19aba002cb6f57e7f415b7a2ccca1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
