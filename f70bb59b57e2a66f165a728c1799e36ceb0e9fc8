@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1de6a73a_7b48aa43",
+        "filename": "src/globals.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-27T15:43:55Z",
+      "side": 1,
+      "message": "Out of interest, do we know how much double unboxing helps in the Octane benchmarks? Maybe some of the regression is coming from having to disable this?",
+      "revId": "f70bb59b57e2a66f165a728c1799e36ceb0e9fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
