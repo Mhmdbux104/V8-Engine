@@ -7,6 +7,7 @@
 
 #include <atomic>
 #include <unordered_map>
+#include <unordered_set>
 
 #include "src/base/platform/mutex.h"
 #include "src/flags.h"
@@ -66,6 +67,16 @@ class WasmMemoryTracker {
     friend WasmMemoryTracker;
   };
 
+  struct SharedMemoryObjectState {
+    Handle<WasmMemoryObject> memory_object;
+    Isolate* isolate;
+
+    SharedMemoryObjectState() = default;
+    SharedMemoryObjectState(Handle<WasmMemoryObject> memory_object,
+                            Isolate* isolate)
+        : memory_object(memory_object), isolate(isolate) {}
+  };
+
   // Allow tests to allocate a backing store the same way as we do it for
   // WebAssembly memory. This is used in unit tests for trap handler to
   // generate the same signals/exceptions for invalid memory accesses as
@@ -77,7 +88,6 @@ class WasmMemoryTracker {
   // Free memory allocated with TryAllocateBackingStoreForTesting.
   V8_EXPORT_PRIVATE void FreeBackingStoreForTesting(base::AddressRegion memory,
                                                     void* buffer_start);
-
   // Decreases the amount of reserved address space.
   void ReleaseReservation(size_t num_bytes);
 
@@ -85,6 +95,7 @@ class WasmMemoryTracker {
   AllocationData ReleaseAllocation(Isolate* isolate, const void* buffer_start);
 
   bool IsWasmMemory(const void* buffer_start);
+  bool IsWasmSharedMemory(const void* buffer_start);
 
   // Returns whether the given buffer is a Wasm memory with guard regions large
   // enough to safely use trap handlers.
@@ -98,6 +109,21 @@ class WasmMemoryTracker {
   // work to reclaim the buffer. If this function returns false, the caller must
   // free the buffer manually.
   bool FreeMemoryIfIsWasmMemory(Isolate* isolate, const void* buffer_start);
+
+  // Populate state required for tracking on PostMessage.
+  void RegisterWasmMemoryAsShared(Handle<WasmMemoryObject> object,
+                                  Isolate* isolate);
+
+  bool AreAllIsolatesUpdated(Isolate* isolate, const void* backing_store);
+
+  void FlushUpdatedInstances(const void* backing_store);
+
+  void TriggerSharedGrowInterruptOnAllThreads(Handle<JSArrayBuffer> old_buffer);
+
+  void UpdateSharedMemoryStateOnInterrupt(Isolate* isolate, void* backing_store,
+                                          size_t new_size);
+
+  void CleanupSharedMemoryDataOnIsolate(Isolate* isolate);
 
   // Allocation results are reported to UMA
   //
@@ -114,8 +140,38 @@ class WasmMemoryTracker {
   };
 
  private:
-  void AddAddressSpaceSample(Isolate* isolate);
+  // Helper methods to free memory only if not shared by other isolates, memory
+  // objects.
+  void FreeMemoryIfNotShared(Isolate* isolate, const void* backing_store);
+  bool FreeSharedMemory(const void* backing_store);
+  void RemoveSharedBufferState(Isolate* isolate, const void* backing_store);
 
+  // Add internal state when a WebAssembly.Memory is shared over PostMessage.
+  void RegisterAllocationAsSharedMemory(Isolate* isolate,
+                                        const void* buffer_start);
+  void RegisterWasmMemoryObjects(Handle<WasmMemoryObject> object,
+                                 Isolate* isolate);
+  void AddIsolateToBackingStore(Isolate* isolate, const void* backing_store);
+
+  // Helper functions to update memory objects on grow, and maintain state for
+  // which isolates hit a stack check.
+  void UpdateMemoryObjectsForIsolate(Isolate* isolate, void* backing_store,
+                                     size_t new_size);
+  bool MemoryObjectsNeedUpdate(Isolate* isolate, const void* backing_store);
+
+  void AddIsolateToUpdatedSet(Isolate* isolate, const void* backing_store);
+
+  // Destroy global handles to memory objects on Free.
+  void DestroyBackingStoreMemoryObjects(const void* backing_store);
+  void DestroyBackingStoreMemoryObjects(Isolate* isolate,
+                                        const void* backing_store);
+
+  // Remove backing store from isolates_per_buffer_ on Free.
+  void RemoveBackingStoreFromMap(const void* backing_store);
+  void RemoveIsolateFromBackingStore(Isolate* isolate,
+                                     const void* backing_store);
+
+  void AddAddressSpaceSample(Isolate* isolate);
   // Clients use a two-part process. First they "reserve" the address space,
   // which signifies an intent to actually allocate it. This determines whether
   // doing the allocation would put us over our limit. Once there is a
@@ -136,9 +192,30 @@ class WasmMemoryTracker {
   // buffer, rather than by the start of the allocation.
   std::unordered_map<const void*, AllocationData> allocations_;
 
+  // Track shared memory allocations, will always be a subset of allocations_.
+  // This is only populated on postMessage of a memory_object.
+  std::unordered_set<const void*> shared_allocations_;
+
+  // Track Wasm Memory instances across isolates, this is populated on
+  // PostMessage using persistent handles for memory objects.
+  std::unordered_map<const void*,
+                     std::vector<WasmMemoryTracker::SharedMemoryObjectState>>
+      shared_memory_map_;
+
+  std::unordered_map<void*, size_t> grow_update_map_;
+
+  // Maps each buffer to the isolates that share the backing store.
+  std::unordered_map<const void*, std::unordered_set<Isolate*>>
+      isolates_per_buffer_;
+
+  // Maps which isolates have had a grow interrupt handled on the buffer. This
+  // is maintained to ensure that the instances are updated with the right size
+  // on Grow.
+  std::unordered_map<const void*, std::unordered_set<Isolate*>>
+      isolates_updated_on_grow_;
+
   DISALLOW_COPY_AND_ASSIGN(WasmMemoryTracker);
 };
-
 // Attempts to allocate an array buffer with guard regions suitable for trap
 // handling. If address space is not available, it will return a buffer with
 // mini-guards that will require bounds checks.
