@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "8e9e4dbc_0c88b76a",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1071,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-02-27T15:02:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d829566d_b7d84ccc",
+      "revId": "396520e8fa15ab8ad89d414277ca0a5f048f7e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f93f21cc_699b8ffc",
         "filename": "src/interpreter/bytecode-array-builder.cc",
         "patchSetId": 5
@@ -102,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "420b7128_0de50b1c",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-02-27T15:02:26Z",
+      "side": 1,
+      "message": "Ah, actually it\u0027s needed for implicit returns. We could probably do that a different way, but that\u0027s another CL.",
+      "parentUuid": "354e7407_e9d215e2",
+      "range": {
+        "startLine": 1093,
+        "startChar": 2,
+        "endLine": 1093,
+        "endChar": 20
+      },
+      "revId": "396520e8fa15ab8ad89d414277ca0a5f048f7e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a29b8f3_65a7cec7",
         "filename": "src/interpreter/bytecode-array-writer.cc",
         "patchSetId": 5
@@ -122,6 +164,30 @@
       "revId": "396520e8fa15ab8ad89d414277ca0a5f048f7e90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aeb6c40a_ca2aea1b",
+        "filename": "src/interpreter/bytecode-array-writer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-02-27T15:02:26Z",
+      "side": 1,
+      "message": "Done, sort of, by passing the handler table through.",
+      "parentUuid": "8a29b8f3_65a7cec7",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 133,
+        "endChar": 27
+      },
+      "revId": "396520e8fa15ab8ad89d414277ca0a5f048f7e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -287,6 +353,30 @@
       "revId": "396520e8fa15ab8ad89d414277ca0a5f048f7e90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e293cd17_a7084d65",
+        "filename": "test/unittests/interpreter/bytecode-array-builder-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-02-27T15:02:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d49ac578_4fa9a186",
+      "range": {
+        "startLine": 308,
+        "startChar": 9,
+        "endLine": 308,
+        "endChar": 34
+      },
+      "revId": "396520e8fa15ab8ad89d414277ca0a5f048f7e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
