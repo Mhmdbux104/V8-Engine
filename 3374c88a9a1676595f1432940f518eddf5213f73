@@ -2,6 +2,92 @@
   "comments": [
     {
       "key": {
+        "uuid": "43a33a3d_2cf656b8",
+        "filename": "src/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-02-27T13:47:36Z",
+      "side": 1,
+      "message": "I think we should change the Isolate API to have an InitFromSnapshot method that requires both deserializers and another method that takes none rather than passing multiple nullptrs around. The Init method can then be private.",
+      "range": {
+        "startLine": 587,
+        "startChar": 4,
+        "endLine": 587,
+        "endChar": 45
+      },
+      "revId": "3374c88a9a1676595f1432940f518eddf5213f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d460f02c_836bbee1",
+        "filename": "src/globals.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-02-27T13:47:36Z",
+      "side": 1,
+      "message": "Add (and use) LAST_MUTABLE_SPACE and move down one line.",
+      "revId": "3374c88a9a1676595f1432940f518eddf5213f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2af55fb_49d189cd",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4546,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-02-27T13:47:36Z",
+      "side": 1,
+      "message": "Add a DCHECK_NOT_NULL here",
+      "range": {
+        "startLine": 4545,
+        "startChar": 2,
+        "endLine": 4546,
+        "endChar": 52
+      },
+      "revId": "3374c88a9a1676595f1432940f518eddf5213f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f323b8c5_9cfe3385",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-02-27T13:47:36Z",
+      "side": 1,
+      "message": "auto*",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 6
+      },
+      "revId": "3374c88a9a1676595f1432940f518eddf5213f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e3775756_090353f3",
         "filename": "src/heap/read-only-heap.h",
         "patchSetId": 5
@@ -48,6 +134,52 @@
     },
     {
       "key": {
+        "uuid": "64f6a9d7_2397bddb",
+        "filename": "src/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3266,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-02-27T13:47:36Z",
+      "side": 1,
+      "message": "nit: neither",
+      "range": {
+        "startLine": 3266,
+        "startChar": 28,
+        "endLine": 3266,
+        "endChar": 34
+      },
+      "revId": "3374c88a9a1676595f1432940f518eddf5213f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37eb40f4_844196cb",
+        "filename": "src/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3268,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-02-27T13:47:36Z",
+      "side": 1,
+      "message": "DCHECK_EQ(read_only_deserializer \u003d\u003d nullptr, startup_deserializer \u003d\u003d nullptr)\n\nI think this is easier to read and would produce a more useful failure message.",
+      "range": {
+        "startLine": 3267,
+        "startChar": 2,
+        "endLine": 3268,
+        "endChar": 44
+      },
+      "revId": "3374c88a9a1676595f1432940f518eddf5213f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "50a2ad71_9628625d",
         "filename": "src/isolate.cc",
         "patchSetId": 5
@@ -71,6 +203,75 @@
     },
     {
       "key": {
+        "uuid": "c12eacbc_d8f92044",
+        "filename": "src/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3339,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-02-27T13:47:36Z",
+      "side": 1,
+      "message": "Move this to 3270 and replace the \u003d\u003d check in the if-statement with create_heap_objects.",
+      "range": {
+        "startLine": 3339,
+        "startChar": 2,
+        "endLine": 3339,
+        "endChar": 71
+      },
+      "revId": "3374c88a9a1676595f1432940f518eddf5213f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27e388df_45508ce8",
+        "filename": "src/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3473,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-02-27T13:47:36Z",
+      "side": 1,
+      "message": "!create_heap_objects",
+      "range": {
+        "startLine": 3473,
+        "startChar": 31,
+        "endLine": 3473,
+        "endChar": 66
+      },
+      "revId": "3374c88a9a1676595f1432940f518eddf5213f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "feb6595d_a354e15d",
+        "filename": "src/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3486,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-02-27T13:47:36Z",
+      "side": 1,
+      "message": "create_heap_objects",
+      "range": {
+        "startLine": 3486,
+        "startChar": 6,
+        "endLine": 3486,
+        "endChar": 39
+      },
+      "revId": "3374c88a9a1676595f1432940f518eddf5213f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6e9d2dd4_ec9d0413",
         "filename": "src/isolate.h",
         "patchSetId": 5
@@ -87,6 +288,29 @@
         "startChar": 16,
         "endLine": 871,
         "endChar": 30
+      },
+      "revId": "3374c88a9a1676595f1432940f518eddf5213f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f0024cc_709dac2d",
+        "filename": "src/snapshot/startup-deserializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-02-27T13:47:36Z",
+      "side": 1,
+      "message": "remove this",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 48
       },
       "revId": "3374c88a9a1676595f1432940f518eddf5213f73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
