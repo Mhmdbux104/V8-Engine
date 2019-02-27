@@ -16,8 +16,12 @@
 #include "src/objects.h"
 #include "src/objects/arguments.h"
 #include "src/objects/bigint.h"
+#include "src/objects/js-generator.h"
+#include "src/objects/js-promise.h"
+#include "src/objects/module.h"
 #include "src/objects/shared-function-info.h"
 #include "src/objects/smi.h"
+#include "src/objects/stack-frame-info.h"
 #include "src/roots.h"
 
 #include "torque-generated/builtins-base-from-dsl-gen.h"
