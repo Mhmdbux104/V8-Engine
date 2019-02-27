@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b67c711_b84673ec",
+        "filename": "src/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3335,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-02-27T18:47:50Z",
+      "side": 1,
+      "message": "Since the lifetime of ReadOnlyHeap will at some point extend beyond Isolate I\u0027d prefer if something else managed it. We don\u0027t have to many per-process concepts yet but i\u0027d rather have them somewhere around Isolate then in or around Heap.\n\nAlso, it seems a bit weird to create it in ReadOnlyHeap and then populate it in Isolate. \n\nI\u0027d imagine you could have something like\n  ReadOnlyHeap*  Isolate::GetOrCreateReadOnlyHeap(Heap* /*only for now*/, startup_serializer, ...);\n\nDoes this make sense?",
+      "range": {
+        "startLine": 3335,
+        "startChar": 39,
+        "endLine": 3335,
+        "endChar": 62
+      },
+      "revId": "ec17e171cd2ce92a51e53c02decb63f4c1ab88b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
