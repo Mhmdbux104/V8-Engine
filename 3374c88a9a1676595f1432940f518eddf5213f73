@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3775756_090353f3",
+        "filename": "src/heap/read-only-heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-02-27T12:35:47Z",
+      "side": 1,
+      "message": "This include should go as we allow to include heap/read-only-heap.h outside of heap.\n\nI guess you can use forward declarations for ReadOnlySpace.",
+      "range": {
+        "startLine": 9,
+        "startChar": 19,
+        "endLine": 9,
+        "endChar": 25
+      },
+      "revId": "3374c88a9a1676595f1432940f518eddf5213f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a5b9994_f4343bdc",
+        "filename": "src/heap/read-only-heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-02-27T12:35:47Z",
+      "side": 1,
+      "message": "Can we use a regular constructor for this one and just pass it to Heap::SetUp? (see below)\n\nI guess the ReadOnlySpace needs to be heap-independent at some point in which case you can just drop the Heap* parameter from the ctor.",
+      "range": {
+        "startLine": 18,
+        "startChar": 23,
+        "endLine": 18,
+        "endChar": 46
+      },
+      "revId": "3374c88a9a1676595f1432940f518eddf5213f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50a2ad71_9628625d",
+        "filename": "src/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3326,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-02-27T12:35:47Z",
+      "side": 1,
+      "message": "Can we just have new ReadOnlyHeap(\u0026heap_) here? Once you are heap-independent you can drop the parameter.\n\nYou can then just pass the heap to Heap::SetUp on the line below.",
+      "range": {
+        "startLine": 3326,
+        "startChar": 34,
+        "endLine": 3326,
+        "endChar": 57
+      },
+      "revId": "3374c88a9a1676595f1432940f518eddf5213f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e9d2dd4_ec9d0413",
+        "filename": "src/isolate.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-02-27T12:35:47Z",
+      "side": 1,
+      "message": "nit: const",
+      "range": {
+        "startLine": 871,
+        "startChar": 16,
+        "endLine": 871,
+        "endChar": 30
+      },
+      "revId": "3374c88a9a1676595f1432940f518eddf5213f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
