@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d781d0a4_a898d9ba",
+        "filename": "src/builtins/typed-array-subarray.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-02-27T09:52:23Z",
+      "side": 1,
+      "message": "Yikes, this is correct in that GetBuffer will materialize/transition source from on-heap to off-heap, and we expose buffer to user code in TypedArraySpeciesCreate if we call a species constructor. But I don\u0027t think Torque will stop us using source.buffer instead - which would be really helpful",
+      "revId": "213cc94dcc752126e88c32ac8aff5de485b47370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
