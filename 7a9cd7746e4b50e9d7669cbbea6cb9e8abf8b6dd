@@ -22,6 +22,30 @@
       "revId": "7a9cd7746e4b50e9d7669cbbea6cb9e8abf8b6dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1d48baa_8f743bab",
+        "filename": "src/keys.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-02-27T16:24:51Z",
+      "side": 1,
+      "message": "Yep it should, we can add private fields to globalThis. The CollectKeysTo calls FilterKey(keys-\u003efilter() which correctly filters out non private fields:\nhttps://cs.chromium.org/chromium/src/v8/src/objects.cc?l\u003d7710\u0026rcl\u003d0876951bac929467b63daab4907c4ec3b48ff8b4",
+      "parentUuid": "51cd3b65_872e2fc7",
+      "range": {
+        "startLine": 727,
+        "startChar": 22,
+        "endLine": 727,
+        "endChar": 35
+      },
+      "revId": "7a9cd7746e4b50e9d7669cbbea6cb9e8abf8b6dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
