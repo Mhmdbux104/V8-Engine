@@ -16,12 +16,11 @@ namespace v8 {
 namespace internal {
 
 //  Forward declaration
+class AccountingAllocator;
 class Zone;
 
 class Segment {
  public:
-  void Initialize(size_t size) { size_ = size; }
-
   Zone* zone() const { return zone_; }
   void set_zone(Zone* const zone) { zone_ = zone; }
 
@@ -40,6 +39,11 @@ class Segment {
   void ZapHeader();
 
  private:
+  // Segments are only created by the AccountingAllocator.
+  friend class AccountingAllocator;
+
+  explicit Segment(size_t size) : size_(size) {}
+
 #ifdef DEBUG
   // Constant byte value used for zapping dead memory in debug mode.
   static const unsigned char kZapDeadByte = 0xcd;
@@ -50,10 +54,11 @@ class Segment {
     return reinterpret_cast<Address>(this) + n;
   }
 
-  Zone* zone_;
-  Segment* next_;
-  size_t size_;
+  Zone* zone_ = nullptr;
+  Segment* next_ = nullptr;
+  const size_t size_;
 };
+
 }  // namespace internal
 }  // namespace v8
 
