@@ -34,6 +34,24 @@
       "revId": "385aa80aff32210d098498d1cd44d42bc70ee1d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c74ccf49_fcf6b988",
+        "filename": "src/compiler/backend/gap-resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-27T13:35:06Z",
+      "side": 1,
+      "message": "I don\u0027t have any numbers, I just don\u0027t like the idea to blindly regress things.\nBut I am not an owner here, so as long as we don\u0027t get measurable regressions it\u0027s probably fine.",
+      "parentUuid": "a8418b07_0fd7b81b",
+      "revId": "385aa80aff32210d098498d1cd44d42bc70ee1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
