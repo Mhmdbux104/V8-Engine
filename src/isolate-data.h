@@ -26,7 +26,11 @@ class Isolate;
 // register.
 class IsolateData final {
  public:
-  IsolateData() = default;
+  IsolateData() {
+    if (FLAG_interpreted_frames_native_stack) {
+      interpreter_frames_native_stack_ = Builtins::kNoBuiltinId;
+    }
+  }
 
   static constexpr intptr_t kIsolateRootBias = kRootRegisterBias;
 
@@ -83,6 +87,11 @@ class IsolateData final {
   Address fast_c_call_caller_fp() { return fast_c_call_caller_fp_; }
   Address fast_c_call_caller_pc() { return fast_c_call_caller_pc_; }
 
+  // Root-register-relative offset of the interpreted_frames_native_stack flag.
+  static constexpr int inetrpreted_frames_native_stack_offset() {
+    return kInterpretedFramesNativeStackOffset - kIsolateRootBias;
+  }
+
   // Returns true if this address points to data stored in this instance.
   // If it's the case then the value can be accessed indirectly through the
   // root register.
@@ -120,6 +129,7 @@ class IsolateData final {
   V(kVirtualCallTargetRegisterOffset, kSystemPointerSize)                     \
   V(kFastCCallCallerFPOffset, kSystemPointerSize)                             \
   V(kFastCCallCallerPCOffset, kSystemPointerSize)                             \
+  V(kInterpretedFramesNativeStackOffset, kSystemPointerSize)                  \
   /* This padding aligns IsolateData size by 8 bytes. */                      \
   V(kPaddingOffset,                                                           \
     8 + RoundUp<8>(static_cast<int>(kPaddingOffset)) - kPaddingOffset)        \
@@ -171,6 +181,13 @@ class IsolateData final {
   // instruction in compiled code.
   Address fast_c_call_caller_fp_ = kNullAddress;
   Address fast_c_call_caller_pc_ = kNullAddress;
+
+  // Stores the value of interpreted_frames_native_stack flag to be accessed
+  // through kRootRegister. When the flag is set, the value stored is equal to
+  // Builtins:kNoBuiltinId, otherwise it's zero. This way we can perform a
+  // bitwise or on a builtin id to determine if interpreter_frames_native_stack
+  // is set.
+  Address interpreter_frames_native_stack_ = 0;
 
   // Ensure the size is 8-byte aligned in order to make alignment of the field
   // following the IsolateData field predictable. This solves the issue with
