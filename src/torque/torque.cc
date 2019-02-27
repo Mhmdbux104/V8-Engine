@@ -28,7 +28,8 @@ int WrappedMain(int argc, const char** argv) {
     files.emplace_back(argv[i]);
   }
 
-  CompileTorque(files, {output_directory, verbose, true});
+  SourceFileMap::Scope source_file_map_scope;
+  CompileTorque(files, {output_directory, verbose, false, true});
 
   return 0;
 }
