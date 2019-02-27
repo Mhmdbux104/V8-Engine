@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6340ce72_86f949b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-02-27T16:11:55Z",
+      "side": 1,
+      "message": "chance",
+      "range": {
+        "startLine": 11,
+        "startChar": 58,
+        "endLine": 11,
+        "endChar": 64
+      },
+      "revId": "92a5b772d4a1186da7ce79a8a722feaa9fd2307e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a23600d_7352e456",
+        "filename": "src/zone/accounting-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-02-27T16:11:55Z",
+      "side": 1,
+      "message": "I would vote to keep this consistent with the segment pool retrieval above and have the ASAN poison/unpoison either inside or outside the lock guard scope in both cases. Purely for consistency. Same applies to the atomic ops on \"current_pool_size\".",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 47
+      },
+      "revId": "92a5b772d4a1186da7ce79a8a722feaa9fd2307e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
