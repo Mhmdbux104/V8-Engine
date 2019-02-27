@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a989882a_eb291b76",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-02-27T22:22:11Z",
+      "side": 1,
+      "message": "This sounds scary. What if there are two profiles with rates 1000μs and 1001μs?\nLet\u0027s just use the lowest interval instead?",
+      "range": {
+        "startLine": 10,
+        "startChar": 35,
+        "endLine": 10,
+        "endChar": 58
+      },
+      "revId": "35221da30c19aba002cb6f57e7f415b7a2ccca1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
