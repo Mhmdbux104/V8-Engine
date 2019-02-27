@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cbfd16cd_b27de5fd",
+        "filename": "src/base/build_config.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-02-27T14:58:44Z",
+      "side": 1,
+      "message": "it would be great if we could have this ifdef only in build_config",
+      "range": {
+        "startLine": 205,
+        "startChar": 7,
+        "endLine": 205,
+        "endChar": 23
+      },
+      "revId": "27edf2a200621af575c86194f38d47834cd1fc2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1174e42c_5aad1747",
+        "filename": "src/globals.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-02-27T14:58:44Z",
+      "side": 1,
+      "message": "Let\u0027s be pragmatic here: How about (1 \u003c\u003c (kPageSizeBits - 1))?",
+      "range": {
+        "startLine": 242,
+        "startChar": 42,
+        "endLine": 242,
+        "endChar": 48
+      },
+      "revId": "27edf2a200621af575c86194f38d47834cd1fc2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f707dac8_1f317396",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-02-27T14:58:44Z",
+      "side": 1,
+      "message": "Let\u0027s drop the 1 *",
+      "range": {
+        "startLine": 241,
+        "startChar": 8,
+        "endLine": 241,
+        "endChar": 9
+      },
+      "revId": "27edf2a200621af575c86194f38d47834cd1fc2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7153cac2_9ebd2d98",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-02-27T14:58:44Z",
+      "side": 1,
+      "message": "Let\u0027s make this one a more readable constant, i.e. express it directly in KB. And add a static check afterwards which checks if it is a multiple of page size.",
+      "range": {
+        "startLine": 242,
+        "startChar": 50,
+        "endLine": 242,
+        "endChar": 51
+      },
+      "revId": "27edf2a200621af575c86194f38d47834cd1fc2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "802b9f45_cfc624ba",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-02-27T14:58:44Z",
+      "side": 1,
+      "message": "interesting, both constants are 8K now :)\n\nDo you know, why do we have the LO dependency?",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 46
+      },
+      "revId": "27edf2a200621af575c86194f38d47834cd1fc2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
