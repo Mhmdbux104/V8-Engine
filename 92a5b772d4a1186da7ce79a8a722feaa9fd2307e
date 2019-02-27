@@ -45,6 +45,30 @@
       "revId": "92a5b772d4a1186da7ce79a8a722feaa9fd2307e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2298c18_b3f32d38",
+        "filename": "src/zone/accounting-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-27T16:49:24Z",
+      "side": 1,
+      "message": "Ack, done.",
+      "parentUuid": "8a23600d_7352e456",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 47
+      },
+      "revId": "92a5b772d4a1186da7ce79a8a722feaa9fd2307e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
