@@ -16,6 +16,24 @@
       "revId": "5ebfabe8837c1fcdbc548aff8a11519a929f35e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30307306_2a93bc1e",
+        "filename": "src/ast/source-range-ast-visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1317214
+      },
+      "writtenOn": "2019-02-27T18:07:46Z",
+      "side": 1,
+      "message": "thanks for the review Georg, I\u0027ve addressed your concern 👍",
+      "parentUuid": "c5ea0a30_0f1a804b",
+      "revId": "5ebfabe8837c1fcdbc548aff8a11519a929f35e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
