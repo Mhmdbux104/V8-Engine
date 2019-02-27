@@ -28,14 +28,7 @@ class Cell : public HeapObject {
   DECL_PRINTER(Cell)
   DECL_VERIFIER(Cell)
 
-  // Layout description.
-#define CELL_FIELDS(V)         \
-  V(kValueOffset, kTaggedSize) \
-  /* Total size. */            \
-  V(kSize, 0)
-
   DEFINE_FIELD_OFFSET_CONSTANTS(HeapObject::kHeaderSize, CELL_FIELDS)
-#undef CELL_FIELDS
 
   typedef FixedBodyDescriptor<kValueOffset, kSize, kSize> BodyDescriptor;
 
