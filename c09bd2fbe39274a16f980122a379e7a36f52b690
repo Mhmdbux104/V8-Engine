@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c0c0441_2adf781d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-27T15:37:21Z",
+      "side": 1,
+      "message": "Can you add a sentence saying what this is fixing? Did this produce errors anywhere?\n(Not saying that it was right before, just asking for a bit of documentation ;) )",
+      "revId": "c09bd2fbe39274a16f980122a379e7a36f52b690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6f46605_e9814b20",
+        "filename": "src/assert-scope.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-27T15:37:21Z",
+      "side": 1,
+      "message": "Nit: Please use same style for this comment as above (i.e. \"Explicit instantiation declarations\"). Also in the other files.",
+      "revId": "c09bd2fbe39274a16f980122a379e7a36f52b690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
