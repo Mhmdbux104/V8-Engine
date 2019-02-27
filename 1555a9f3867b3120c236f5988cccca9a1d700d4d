@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "c5b9cd7f_b0935922",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-27T08:44:11Z",
+      "side": 1,
+      "message": "Nit: The subject should be a single line, with more details in the commit message. See the style guide here: https://chromium.googlesource.com/chromium/src/+/master/docs/contributing.md#uploading-a-change-for-review",
+      "revId": "1555a9f3867b3120c236f5988cccca9a1d700d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b3fbf1b6_2febe99c",
         "filename": "src/objects.h",
         "patchSetId": 1
@@ -25,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "dc194012_0e79a269",
+        "filename": "src/objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-27T08:44:11Z",
+      "side": 1,
+      "message": "Included where? Could you forward-decl in affected files instead of here? \n\nNot sure which macros you mean.",
+      "parentUuid": "b3fbf1b6_2febe99c",
+      "range": {
+        "startLine": 276,
+        "startChar": 0,
+        "endLine": 276,
+        "endChar": 29
+      },
+      "revId": "1555a9f3867b3120c236f5988cccca9a1d700d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "801392ce_6e3c7176",
         "filename": "src/objects/js-objects.h",
         "patchSetId": 1
@@ -36,6 +77,30 @@
       "writtenOn": "2019-02-26T23:25:06Z",
       "side": 1,
       "message": "When does a constructor needs to be provided in Torque definition of a type?",
+      "range": {
+        "startLine": 1157,
+        "startChar": 2,
+        "endLine": 1157,
+        "endChar": 21
+      },
+      "revId": "1555a9f3867b3120c236f5988cccca9a1d700d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13c53bc6_57b5f0b3",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1157,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-27T08:44:11Z",
+      "side": 1,
+      "message": "Not the expert here but I\u0027ll attempt an answer: my understanding is that ultimately we want all types to have a ctor in Torque. For now, it is only required when we actually construct an instance in torque code, e.g. here: https://cs.chromium.org/chromium/src/v8/src/builtins/array-map.tq?l\u003d137\u0026rcl\u003d32291a4d6a36d36e82b56438513ec2a8d11c6832",
+      "parentUuid": "801392ce_6e3c7176",
       "range": {
         "startLine": 1157,
         "startChar": 2,
