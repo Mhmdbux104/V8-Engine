@@ -51,6 +51,24 @@
       "revId": "c09bd2fbe39274a16f980122a379e7a36f52b690",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a61e19ce_00a0f7dc",
+        "filename": "src/assert-scope.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-02-27T15:55:02Z",
+      "side": 1,
+      "message": "+1, here and throughout the change.",
+      "parentUuid": "9374349e_aa6386d9",
+      "revId": "c09bd2fbe39274a16f980122a379e7a36f52b690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
