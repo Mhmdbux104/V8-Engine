@@ -46,6 +46,29 @@
       "revId": "978aa517ae035c5a0374966f6bf38366a97122bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35b02887_41ca751f",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-02-27T06:09:10Z",
+      "side": 1,
+      "message": "You used to CHECK (in patchset 5) that pending bytecode is not set yet. Any reason not to check it?",
+      "range": {
+        "startLine": 319,
+        "startChar": 2,
+        "endLine": 319,
+        "endChar": 53
+      },
+      "revId": "978aa517ae035c5a0374966f6bf38366a97122bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
