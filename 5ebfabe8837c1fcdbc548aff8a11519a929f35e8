@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5ea0a30_0f1a804b",
+        "filename": "src/ast/source-range-ast-visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-02-27T09:35:47Z",
+      "side": 1,
+      "message": "Nit:\nlast_range \u003d source_range_map_-\u003eFind(\n    last_statement-\u003eAsExpressionStatement()-\u003eexpression());\n(no need for the second cast)",
+      "revId": "5ebfabe8837c1fcdbc548aff8a11519a929f35e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
