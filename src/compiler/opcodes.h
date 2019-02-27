@@ -369,6 +369,7 @@
   V(BooleanNot)                         \
   V(StringConcat)                       \
   V(StringToNumber)                     \
+  V(StringStartsWith)                   \
   V(StringCharCodeAt)                   \
   V(StringCodePointAt)                  \
   V(StringFromSingleCharCode)           \
