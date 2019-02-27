@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13a60506_145d871f",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1353,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-27T18:11:28Z",
+      "side": 1,
+      "message": "nit - please add a comment as to why we are flushing registers here.",
+      "range": {
+        "startLine": 1353,
+        "startChar": 2,
+        "endLine": 1353,
+        "endChar": 56
+      },
+      "revId": "a5c43ad6c35b5c9f7f085af33cc685609596bd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b16a79d5_a565dafa",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1373,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-27T18:11:28Z",
+      "side": 1,
+      "message": "nit - could you move these up near the Bind functions since they are related",
+      "range": {
+        "startLine": 1351,
+        "startChar": 0,
+        "endLine": 1373,
+        "endChar": 1
+      },
+      "revId": "a5c43ad6c35b5c9f7f085af33cc685609596bd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c33f8613_68d75d04",
+        "filename": "src/interpreter/bytecode-label.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-27T18:11:28Z",
+      "side": 1,
+      "message": "nit - DCHECK_NE(offset_, kInvalidOffset)",
+      "revId": "a5c43ad6c35b5c9f7f085af33cc685609596bd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "aa3d80b9_a6e02548",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-27T18:11:28Z",
+      "side": 1,
+      "message": "Agreed this is another CL. We could just always emit the implicit return and rely on dead code elimination swallowing it, WDYT?",
+      "parentUuid": "420b7128_0de50b1c",
+      "range": {
+        "startLine": 1093,
+        "startChar": 2,
+        "endLine": 1093,
+        "endChar": 20
+      },
+      "revId": "396520e8fa15ab8ad89d414277ca0a5f048f7e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a29b8f3_65a7cec7",
         "filename": "src/interpreter/bytecode-array-writer.cc",
         "patchSetId": 5
