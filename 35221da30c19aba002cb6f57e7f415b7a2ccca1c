@@ -46,6 +46,30 @@
       "revId": "35221da30c19aba002cb6f57e7f415b7a2ccca1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "beb838f7_942e1330",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-02-27T22:42:29Z",
+      "side": 1,
+      "message": "An easy way out would be requiring the smallest user-specified sampling interval to divide all other user-specified sampling intervals, but that\u0027s not the nicest API.",
+      "parentUuid": "b5ff4871_a90fe74b",
+      "range": {
+        "startLine": 10,
+        "startChar": 35,
+        "endLine": 10,
+        "endChar": 58
+      },
+      "revId": "35221da30c19aba002cb6f57e7f415b7a2ccca1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
