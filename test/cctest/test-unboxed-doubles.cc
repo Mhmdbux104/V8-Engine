@@ -31,8 +31,7 @@ namespace v8 {
 namespace internal {
 namespace test_unboxed_doubles {
 
-#if V8_DOUBLE_FIELDS_UNBOXING
-
+#if V8_DOUBLE_FIELDS_UNBOXING && !defined(V8_COMPRESS_POINTERS)
 
 //
 // Helper functions.
