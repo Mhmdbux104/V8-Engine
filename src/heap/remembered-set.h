@@ -284,9 +284,21 @@ class UpdateTypedSlotHelper {
         return UpdateEmbeddedPointer(heap, &rinfo, callback);
       }
       case OBJECT_SLOT: {
-        // TODO(ishell): the incoming addr represents MaybeObjectSlot(addr).
-        STATIC_ASSERT(kTaggedSize == kSystemPointerSize);
+        // The incoming addr represents MaybeObjectSlot(addr) but callback
+        // expects FullMaybeObjectSlot().
+        // if (kTaggedSize == kSystemPointerSize) {
         return callback(FullMaybeObjectSlot(addr));
+        // } else {
+        // MaybeObjectSlot slot(addr);
+        // MaybeObject old_object = *slot;
+        // MaybeObject new_object = old_object;
+        // SlotCallbackResult result =
+        //    callback(FullMaybeObjectSlot(&new_object));
+        // if (new_object != old_object) {
+        //   slot.store(new_object);
+        // }
+        // return result;
+        // }
       }
       case CLEARED_SLOT:
         break;
