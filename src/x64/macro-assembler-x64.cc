@@ -1588,11 +1588,15 @@ void TurboAssembler::LoadCodeObjectEntry(Register destination,
     DCHECK(root_array_available());
     Label if_code_is_builtin, out;
 
+    movl(kScratchRegister,
+         FieldOperand(code_object, Code::kBuiltinIndexOffset));
+    orl(kScratchRegister,
+        Operand(kRootRegister,
+                IsolateData::inetrpreted_frames_native_stack_offset()));
     // Check whether the Code object is a builtin. If so, call its (off-heap)
     // entry point directly without going through the (on-heap) trampoline.
     // Otherwise, just call the Code object as always.
-    cmpl(FieldOperand(code_object, Code::kBuiltinIndexOffset),
-         Immediate(Builtins::kNoBuiltinId));
+    cmpl(kScratchRegister, Immediate(Builtins::kNoBuiltinId));
     j(not_equal, &if_code_is_builtin);
 
     // A non-builtin Code object, the entry point is at
@@ -1604,7 +1608,7 @@ void TurboAssembler::LoadCodeObjectEntry(Register destination,
     // A builtin Code object, the entry point is loaded from the builtin entry
     // table.
     bind(&if_code_is_builtin);
-    movl(destination, FieldOperand(code_object, Code::kBuiltinIndexOffset));
+    movl(destination, kScratchRegister);
     movq(destination,
          Operand(kRootRegister, destination, times_system_pointer_size,
                  IsolateData::builtin_entry_table_offset()));
