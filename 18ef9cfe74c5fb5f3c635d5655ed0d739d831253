@@ -22,6 +22,30 @@
       "revId": "18ef9cfe74c5fb5f3c635d5655ed0d739d831253",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b45b093_68d0fa9e",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-27T13:15:25Z",
+      "side": 1,
+      "message": "Yes, makes sense. Done.",
+      "parentUuid": "4ce853c5_9c947153",
+      "range": {
+        "startLine": 892,
+        "startChar": 33,
+        "endLine": 892,
+        "endChar": 60
+      },
+      "revId": "18ef9cfe74c5fb5f3c635d5655ed0d739d831253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
