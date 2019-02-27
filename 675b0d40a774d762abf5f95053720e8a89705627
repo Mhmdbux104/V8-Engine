@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "baee33c0_ceca3adf",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-02-27T02:04:00Z",
+      "side": 1,
+      "message": "I\u0027d call this \"GetMinimumOrInitialProperty\".",
+      "range": {
+        "startLine": 962,
+        "startChar": 5,
+        "endLine": 962,
+        "endChar": 23
+      },
+      "revId": "675b0d40a774d762abf5f95053720e8a89705627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb5fae7c_214c032b",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-02-27T02:04:00Z",
+      "side": 1,
+      "message": "The spec overview says \"[minimum and initial] are both optional fields of the interface, but with the meta requirement that exactly one of them must be present.\" Why do you allow both instead?\n\nAlso, whatever descriptive comment you decide on belongs on the helper method, not its callers.",
+      "range": {
+        "startLine": 1035,
+        "startChar": 46,
+        "endLine": 1035,
+        "endChar": 66
+      },
+      "revId": "675b0d40a774d762abf5f95053720e8a89705627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acaccd14_68dbe8e5",
+        "filename": "test/mjsunit/wasm/type-reflection.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-02-27T02:04:00Z",
+      "side": 1,
+      "message": "Please also add a case that demonstrates which of the minimum/initial is used if both are present.",
+      "revId": "675b0d40a774d762abf5f95053720e8a89705627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cf21952_ef772e98",
+        "filename": "test/mjsunit/wasm/type-reflection.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-02-27T02:04:00Z",
+      "side": 1,
+      "message": "Why 1.5?",
+      "range": {
+        "startLine": 17,
+        "startChar": 31,
+        "endLine": 17,
+        "endChar": 34
+      },
+      "revId": "675b0d40a774d762abf5f95053720e8a89705627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "860d2d5a_5b0ab4fc",
+        "filename": "test/mjsunit/wasm/type-reflection.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-02-27T02:04:00Z",
+      "side": 1,
+      "message": "Same here as above, would like the test to actually demonstrate which of the values passed are used to construct the table.",
+      "revId": "675b0d40a774d762abf5f95053720e8a89705627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
