@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "d829566d_b7d84ccc",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1071,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-27T13:46:41Z",
+      "side": 1,
+      "message": "As discussed offline, let\u0027s have a class for the loop header targets instead of passing around raw size_t\u0027s",
+      "parentUuid": "5f7c107c_122fdad2",
+      "revId": "396520e8fa15ab8ad89d414277ca0a5f048f7e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f93f21cc_699b8ffc",
         "filename": "src/interpreter/bytecode-array-builder.cc",
         "patchSetId": 5
@@ -236,6 +254,30 @@
       "side": 1,
       "message": "We can, though I must admit I do kind of like the explicitness of forcing a new basic block.",
       "parentUuid": "5667c247_9855d97b",
+      "range": {
+        "startLine": 308,
+        "startChar": 9,
+        "endLine": 308,
+        "endChar": 34
+      },
+      "revId": "396520e8fa15ab8ad89d414277ca0a5f048f7e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d49ac578_4fa9a186",
+        "filename": "test/unittests/interpreter/bytecode-array-builder-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-27T13:46:41Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s actually the explicitness of forcing a new basic block that I\u0027m not keen on here - it\u0027s not testing what we would do with real code, so might hide some bugs.",
+      "parentUuid": "da9aef2b_23f292bf",
       "range": {
         "startLine": 308,
         "startChar": 9,
