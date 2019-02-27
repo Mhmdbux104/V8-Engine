@@ -36,8 +36,8 @@ class Foreign : public HeapObject {
   DEFINE_FIELD_OFFSET_CONSTANTS(HeapObject::kHeaderSize, FOREIGN_FIELDS)
 #undef FOREIGN_FIELDS
 
-  STATIC_ASSERT(IsAligned(kForeignAddressOffset, kSystemPointerSize));
   STATIC_ASSERT(kForeignAddressOffset == Internals::kForeignAddressOffset);
+  STATIC_ASSERT(IsAligned(kSize, kTaggedSize));
 
   class BodyDescriptor;
 

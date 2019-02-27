@@ -680,7 +680,7 @@ Handle<JSFunction> ApiNatives::CreateApiFunction(
 
   // JS_FUNCTION_TYPE requires information about the prototype slot.
   DCHECK_NE(JS_FUNCTION_TYPE, type);
-  int instance_size = JSObject::GetHeaderSize(type) +
+  int instance_size = POINTER_SIZE_ALIGN(JSObject::GetHeaderSize(type)) +
                       kEmbedderDataSlotSize * embedder_field_count;
 
   Handle<Map> map = isolate->factory()->NewMap(type, instance_size,
