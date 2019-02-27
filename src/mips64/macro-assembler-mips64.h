@@ -945,6 +945,11 @@ class V8_EXPORT_PRIVATE MacroAssembler : public TurboAssembler {
     Branch(if_not_equal, ne, with, Operand(scratch));
   }
 
+  // Checks if value is in range [lower_limit, higher_limit] using a single
+  // comparison.
+  void JumpIfIsInRange(Register value, unsigned lower_limit,
+                       unsigned higher_limit, Label* on_in_range);
+
   // ---------------------------------------------------------------------------
   // GC Support
 
