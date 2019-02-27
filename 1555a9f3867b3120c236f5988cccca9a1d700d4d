@@ -110,6 +110,30 @@
       "revId": "1555a9f3867b3120c236f5988cccca9a1d700d4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff2cd70b_f60130af",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1157,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-02-27T10:32:08Z",
+      "side": 1,
+      "message": "This has been a bit unclear, and I am in the process of changes how this works after discussion with Tobias. In this CL:\n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/1489080\n\nexplicit constructors (and super calls) are removed completely. The construction initializer syntax with {} needs to match the declared fields in order without exception (Tobias had the insight that Rust does it this way and it makes sense for Torque, too). In this new world, \"constructors\" are implicit, i.e. that the field initialization happens automatically and safely when writing an expression of the form MyStruct{x,y,z} or new MyClass{a,b,c}. \n\nSo, to directly answer your question, you don\u0027t have to provide constructors.",
+      "parentUuid": "13c53bc6_57b5f0b3",
+      "range": {
+        "startLine": 1157,
+        "startChar": 2,
+        "endLine": 1157,
+        "endChar": 21
+      },
+      "revId": "1555a9f3867b3120c236f5988cccca9a1d700d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
