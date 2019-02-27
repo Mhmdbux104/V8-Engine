@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0fb7d129_4a8f9aa8",
+        "filename": "src/builtins/array-map.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-27T13:43:08Z",
+      "side": 1,
+      "message": "bikeshedding: I wonder if struct \"constructors\" should use \"New\" or not. I think I\u0027d also be happy with\nlet vector \u003d Vector(len);",
+      "range": {
+        "startLine": 220,
+        "startChar": 17,
+        "endLine": 220,
+        "endChar": 26
+      },
+      "revId": "7c5db7b16b0fa878d1130c7f08eb9759847223b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88594201_b5be9584",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-27T13:43:08Z",
+      "side": 1,
+      "message": "stray edit?",
+      "range": {
+        "startLine": 272,
+        "startChar": 25,
+        "endLine": 272,
+        "endChar": 26
+      },
+      "revId": "7c5db7b16b0fa878d1130c7f08eb9759847223b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b393472e_4d6b985c",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-27T13:43:08Z",
+      "side": 1,
+      "message": "This will do the trick:\n\nGenerateCopy(allocate_result);\nGenerateImplicitConvert(f.name_and_type.type, current_value);\n\nAs a clean-up in the future, I think it would be a good idea to not consume the top stack slots implicitly in instructions like StoreObjectFieldInstruction, but instead to have them take explicit stack offsets or VisitResult values as parameters.",
+      "range": {
+        "startLine": 1272,
+        "startChar": 6,
+        "endLine": 1277,
+        "endChar": 64
+      },
+      "revId": "7c5db7b16b0fa878d1130c7f08eb9759847223b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e0de3ab_1514dd70",
+        "filename": "src/torque/implementation-visitor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-27T13:43:08Z",
+      "side": 1,
+      "message": "This is unused now. I don\u0027t think we will need it later.",
+      "range": {
+        "startLine": 259,
+        "startChar": 2,
+        "endLine": 260,
+        "endChar": 70
+      },
+      "revId": "7c5db7b16b0fa878d1130c7f08eb9759847223b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3ab5d32_1d9b7f2f",
+        "filename": "src/torque/types.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-27T13:43:08Z",
+      "side": 1,
+      "message": "This and the logic around it are unnecessary now.",
+      "range": {
+        "startLine": 443,
+        "startChar": 31,
+        "endLine": 443,
+        "endChar": 65
+      },
+      "revId": "7c5db7b16b0fa878d1130c7f08eb9759847223b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ce512a7_f324d85d",
+        "filename": "test/torque/test-torque.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-27T13:43:08Z",
+      "side": 1,
+      "message": "This doesn\u0027t really make sense anymore.",
+      "range": {
+        "startLine": 771,
+        "startChar": 0,
+        "endLine": 773,
+        "endChar": 44
+      },
+      "revId": "7c5db7b16b0fa878d1130c7f08eb9759847223b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
