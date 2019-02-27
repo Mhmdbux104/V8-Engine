@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12409e57_ab97385d",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 1522,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-27T14:49:57Z",
+      "side": 1,
+      "message": "This sounds like appending a JSArray. How about Push(value)? It\u0027s semantically equivalent with Array.prototype.push I think.",
+      "range": {
+        "startLine": 1522,
+        "startChar": 2,
+        "endLine": 1522,
+        "endChar": 15
+      },
+      "revId": "75c16e384fcbccdf8a1a550a46db6024145a2a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
