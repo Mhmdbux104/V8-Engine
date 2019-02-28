@@ -16,6 +16,24 @@
       "revId": "9766289e8a8bd36b0da224760fe35e92c4e9c63c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4e819e7_824c33c3",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-02-28T14:10:00Z",
+      "side": 0,
+      "message": "Done, Good catch! I totally missed this.  Added back in latest PS.",
+      "parentUuid": "aed77a39_d26b3475",
+      "revId": "9766289e8a8bd36b0da224760fe35e92c4e9c63c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
