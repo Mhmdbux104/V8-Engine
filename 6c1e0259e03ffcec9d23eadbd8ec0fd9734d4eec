@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2f8d02a2_d403cbbc",
+        "filename": "tools/torque/vscode-torque/.vscode/launch.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-28T14:26:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca59a5d7_d1ccc1a6",
+      "revId": "6c1e0259e03ffcec9d23eadbd8ec0fd9734d4eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6473082a_1141bb55",
         "filename": "tools/torque/vscode-torque/.vscode/tasks.json",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "6c1e0259e03ffcec9d23eadbd8ec0fd9734d4eec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72f3d844_de95787e",
+        "filename": "tools/torque/vscode-torque/.vscode/tasks.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-28T14:26:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6473082a_1141bb55",
+      "revId": "6c1e0259e03ffcec9d23eadbd8ec0fd9734d4eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d2163245_e8da9914",
+        "filename": "tools/torque/vscode-torque/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-28T14:26:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e87fd532_a87bf696",
+      "revId": "6c1e0259e03ffcec9d23eadbd8ec0fd9734d4eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69768f8b_d2f48df9",
         "filename": "tools/torque/vscode-torque/out/extension.js",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2019-02-28T13:30:34Z",
       "side": 1,
       "message": "Maybe add a comment here saying that this is generated code and that the file should not be modified directly (similar to how we do it for e.g. v8heapconst.py).",
+      "revId": "6c1e0259e03ffcec9d23eadbd8ec0fd9734d4eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c8b08dd_74f2c93b",
+        "filename": "tools/torque/vscode-torque/out/extension.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-28T14:26:14Z",
+      "side": 1,
+      "message": "I would have to include that comment in the source file as well then? Which would be kinda weird.",
+      "parentUuid": "69768f8b_d2f48df9",
       "revId": "6c1e0259e03ffcec9d23eadbd8ec0fd9734d4eec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "247803c1_9bb8677d",
+        "filename": "tools/torque/vscode-torque/src/extension.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-28T14:26:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "573b1053_ebd4c8de",
+      "revId": "6c1e0259e03ffcec9d23eadbd8ec0fd9734d4eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f425bf9d_886be0a8",
         "filename": "tools/torque/vscode-torque/src/extension.ts",
         "patchSetId": 2
@@ -101,6 +191,24 @@
       "revId": "6c1e0259e03ffcec9d23eadbd8ec0fd9734d4eec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03e9c94f_10223e9e",
+        "filename": "tools/torque/vscode-torque/src/extension.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-28T14:26:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f425bf9d_886be0a8",
+      "revId": "6c1e0259e03ffcec9d23eadbd8ec0fd9734d4eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "5fd41d40_eb02b8ad",
+        "filename": "tools/torque/vscode-torque/src/extension.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-28T14:26:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af2e286d_dbd54fb7",
+      "revId": "6c1e0259e03ffcec9d23eadbd8ec0fd9734d4eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06a69040_c85e576b",
         "filename": "tools/torque/vscode-torque/src/extension.ts",
         "patchSetId": 2
@@ -135,6 +261,24 @@
       "revId": "6c1e0259e03ffcec9d23eadbd8ec0fd9734d4eec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a03aefa7_d6a57c40",
+        "filename": "tools/torque/vscode-torque/src/extension.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-28T14:26:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06a69040_c85e576b",
+      "revId": "6c1e0259e03ffcec9d23eadbd8ec0fd9734d4eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "1462207f_bd3cd2cf",
+        "filename": "tools/torque/vscode-torque/src/extension.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-28T14:26:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39e23498_5f34ac2f",
+      "revId": "6c1e0259e03ffcec9d23eadbd8ec0fd9734d4eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09ecd246_4b707ea2",
         "filename": "tools/torque/vscode-torque/tsconfig.json",
         "patchSetId": 2
@@ -169,6 +331,24 @@
       "revId": "6c1e0259e03ffcec9d23eadbd8ec0fd9734d4eec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1123684_f8aad7cb",
+        "filename": "tools/torque/vscode-torque/tsconfig.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-28T14:26:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09ecd246_4b707ea2",
+      "revId": "6c1e0259e03ffcec9d23eadbd8ec0fd9734d4eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
