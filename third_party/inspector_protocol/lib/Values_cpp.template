@@ -130,15 +130,22 @@ std::unique_ptr<Value> parseValue(
     }
     case CBORTokenTag::STRING8: {
       span<uint8_t> str = tokenizer->GetString8();
-      std::unique_ptr<Value> value = StringValue::create(StringUtil::fromUTF8(str.data(), str.size()));
+      std::unique_ptr<Value> value =
+          StringValue::create(StringUtil::fromUTF8(str.data(), str.size()));
       tokenizer->Next();
       return value;
     }
-    case CBORTokenTag::STRING16:
-      // NOT SUPPORTED YET.
-      return nullptr;
+    case CBORTokenTag::STRING16: {
+      span<uint8_t> wire = tokenizer->GetString16WireRep();
+      DCHECK_EQ(wire.size() & 1, 0);
+      std::unique_ptr<Value> value = StringValue::create(StringUtil::fromUTF16(
+          reinterpret_cast<const uint16_t*>(wire.data()), wire.size() / 2));
+      tokenizer->Next();
+      return value;
+    }
     case CBORTokenTag::BINARY: {
       span<uint8_t> payload = tokenizer->GetBinary();
+      tokenizer->Next();
       return BinaryValue::create(Binary::fromSpan(payload.data(), payload.size()));
     }
     case CBORTokenTag::MAP_START:
@@ -168,8 +175,8 @@ std::unique_ptr<DictionaryValue> parseMap(
     String key;
     if (tokenizer->TokenTag() == CBORTokenTag::STRING8) {
       span<uint8_t> key_span = tokenizer->GetString8();
-      tokenizer->Next();
       key = StringUtil::fromUTF8(key_span.data(), key_span.size());
+      tokenizer->Next();
     } else if (tokenizer->TokenTag() == CBORTokenTag::STRING16) {
       return nullptr;  // STRING16 not supported yet.
     } else {
@@ -362,10 +369,52 @@ void StringValue::writeJSON(StringBuilder* output) const
     StringUtil::builderAppendQuotedString(*output, m_stringValue);
 }
 
+// The following uses std::enable_if to distinguish between
+// std::string, WTF::String, and v8inspector::String16. When a caller
+// invokes StringEncoder::Encode(my_string, bytes); C++ will (statically)
+// select the correct Encode method.
+struct StringEncoder {
+  // UTF8String is std::string in practice, and we assume that it's payload
+  // is UTF8 encoded.
+  template <typename UTF8String,
+            typename std::enable_if<
+                std::is_member_pointer<decltype(&UTF8String::data)>::value,
+                int>::type = 0>
+  static void Encode(const UTF8String& str, std::vector<uint8_t>* out) {
+    EncodeString8(
+        span<uint8_t>(reinterpret_cast<const uint8_t*>(str.data()), str.size()),
+        out);
+  }
+
+  // WTFString is WTF::String in practice, and we assume that it's either
+  // null, LATIN1, or UTF16.
+  template <typename WTFString,
+            typename std::enable_if<
+                std::is_member_pointer<decltype(&WTFString::Is8Bit)>::value,
+                int>::type = 0>
+  static void Encode(const WTFString& str, std::vector<uint8_t>* out) {
+    if (str.IsNull()) {
+      EncodeString8(span<uint8_t>(nullptr, 0), out);
+    } else if (str.Is8Bit()) {
+      EncodeFromLatin1(span<uint8_t>(str.Characters8(), str.length()), out);
+    } else {
+      EncodeFromUTF16(span<uint16_t>(str.Characters16(), str.length()), out);
+    }
+  }
+
+  // InspectorString is v8inspector::String16 in practice, which is UTF16.
+  template <
+      typename InspectorString,
+      typename std::enable_if<std::is_member_pointer<decltype(
+                                    &InspectorString::characters16)>::value,
+                                int>::type = 0>
+  static void Encode(const InspectorString& str, std::vector<uint8_t>* out) {
+    EncodeFromUTF16(span<uint16_t>(str.characters16(), str.length()), out);
+  }
+};
+
 void StringValue::writeBinary(std::vector<uint8_t>* bytes) const {
-    StringUTF8Adapter utf8(m_stringValue);
-    EncodeString8(span<uint8_t>(reinterpret_cast<const uint8_t*>(utf8.Data()),
-                  utf8.length()), bytes);
+  StringEncoder::Encode(m_stringValue, bytes);
 }
 
 std::unique_ptr<Value> StringValue::clone() const
@@ -556,9 +605,7 @@ void DictionaryValue::writeBinary(std::vector<uint8_t>* bytes) const {
         const String& key = m_order[i];
         Dictionary::const_iterator value = m_data.find(key);
         DCHECK(value != m_data.cend() && value->second);
-        StringUTF8Adapter utf8(key);
-        EncodeString8(span<uint8_t>(reinterpret_cast<const uint8_t*>(utf8.Data()),
-	                            utf8.length()), bytes);
+        StringEncoder::Encode(key, bytes);
         value->second->writeBinary(bytes);
     }
     bytes->push_back(EncodeStop());
