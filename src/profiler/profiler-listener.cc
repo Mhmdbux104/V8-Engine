@@ -102,10 +102,13 @@ void ProfilerListener::CodeCreateEvent(CodeEventListener::LogEventsAndTags tag,
   std::unordered_set<std::unique_ptr<CodeEntry>, CodeEntry::Hasher,
                      CodeEntry::Equals>
       cached_inline_entries;
+  bool shared_cross_origin = false;
   if (shared->script()->IsScript()) {
     Script script = Script::cast(shared->script());
     line_table.reset(new SourcePositionTable());
     HandleScope scope(isolate_);
+
+    shared_cross_origin = script.origin_options().IsSharedCrossOrigin();
 
     // Add each position to the source position table and store inlining stacks
     // for inline positions. We store almost the same information in the
@@ -140,6 +143,9 @@ void ProfilerListener::CodeCreateEvent(CodeEventListener::LogEventsAndTags tag,
                   ? GetName(Name::cast(pos_info.script->name()))
                   : CodeEntry::kEmptyResourceName;
 
+          bool inline_shared_cross_origin =
+              pos_info.script->origin_options().IsSharedCrossOrigin();
+
           // We need the start line number and column number of the function for
           // kLeafNodeLineNumbers mode. Creating a SourcePositionInfo is a handy
           // way of getting both easily.
@@ -151,7 +157,7 @@ void ProfilerListener::CodeCreateEvent(CodeEventListener::LogEventsAndTags tag,
               base::make_unique<CodeEntry>(
                   tag, GetName(pos_info.shared->DebugName()), resource_name,
                   start_pos_info.line + 1, start_pos_info.column + 1, nullptr,
-                  code->InstructionStart());
+                  code->InstructionStart(), inline_shared_cross_origin);
           inline_entry->FillFunctionInfo(*pos_info.shared);
 
           // Create a canonical CodeEntry for each inlined frame and then re-use
@@ -170,7 +176,8 @@ void ProfilerListener::CodeCreateEvent(CodeEventListener::LogEventsAndTags tag,
   rec->entry =
       NewCodeEntry(tag, GetName(shared->DebugName()),
                    GetName(InferScriptName(script_name, shared)), line, column,
-                   std::move(line_table), abstract_code->InstructionStart());
+                   std::move(line_table), abstract_code->InstructionStart(),
+                   shared_cross_origin);
   if (!inline_stacks.empty()) {
     rec->entry->SetInlineStacks(std::move(cached_inline_entries),
                                 std::move(inline_stacks));
@@ -190,7 +197,7 @@ void ProfilerListener::CodeCreateEvent(CodeEventListener::LogEventsAndTags tag,
   rec->entry = NewCodeEntry(
       tag, GetName(name.start()), CodeEntry::kWasmResourceNamePrefix,
       CpuProfileNode::kNoLineNumberInfo, CpuProfileNode::kNoColumnNumberInfo,
-      nullptr, code->instruction_start());
+      nullptr, code->instruction_start(), true);
   rec->instruction_size = code->instructions().length();
   DispatchCodeEvent(evt_rec);
 }
@@ -320,9 +327,11 @@ void ProfilerListener::AttachDeoptInlinedFrames(Code code,
 CodeEntry* ProfilerListener::NewCodeEntry(
     CodeEventListener::LogEventsAndTags tag, const char* name,
     const char* resource_name, int line_number, int column_number,
-    std::unique_ptr<SourcePositionTable> line_info, Address instruction_start) {
+    std::unique_ptr<SourcePositionTable> line_info, Address instruction_start,
+    bool shared_cross_origin) {
   return new CodeEntry(tag, name, resource_name, line_number, column_number,
-                       std::move(line_info), instruction_start);
+                       std::move(line_info), instruction_start,
+                       shared_cross_origin);
 }
 
 }  // namespace internal

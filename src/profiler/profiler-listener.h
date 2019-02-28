@@ -60,7 +60,8 @@ class ProfilerListener : public CodeEventListener {
       int line_number = v8::CpuProfileNode::kNoLineNumberInfo,
       int column_number = v8::CpuProfileNode::kNoColumnNumberInfo,
       std::unique_ptr<SourcePositionTable> line_info = nullptr,
-      Address instruction_start = kNullAddress);
+      Address instruction_start = kNullAddress,
+      bool shared_cross_origin = false);
 
   const char* GetName(Name name) {
     return function_and_resource_names_.GetName(name);
