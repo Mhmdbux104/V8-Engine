@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b66df509_011875ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-28T09:40:22Z",
+      "side": 1,
+      "message": "Mini-nit: The description consists of full sentences, so should be terminated by a period.\nFixed that for you.",
+      "revId": "ab3cdd17a8e6efb7bd6e45a31a6630e697e720ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

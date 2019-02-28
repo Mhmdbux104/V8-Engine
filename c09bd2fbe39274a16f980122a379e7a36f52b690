@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "6ec8e476_02fdfb55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-28T09:40:22Z",
+      "side": 1,
+      "message": "Thanks for adding the description.",
+      "parentUuid": "77ac56fd_35774c78",
+      "revId": "c09bd2fbe39274a16f980122a379e7a36f52b690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6f46605_e9814b20",
         "filename": "src/assert-scope.h",
         "patchSetId": 3
