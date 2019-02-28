@@ -598,6 +598,14 @@ TF_BUILTIN(ObjectKeys, ObjectBuiltinsAssembler) {
   BIND(&if_empty_elements);
   Branch(WordEqual(object_enum_length, IntPtrConstant(0)), &if_empty, &if_fast);
 
+  BIND(&if_empty);
+  {
+    // The {object} doesn't have any enumerable keys.
+    var_length.Bind(SmiConstant(0));
+    var_elements.Bind(EmptyFixedArrayConstant());
+    Goto(&if_join);
+  }
+
   BIND(&if_fast);
   {
     // The {object} has a usable enum cache, use that.
@@ -620,14 +628,6 @@ TF_BUILTIN(ObjectKeys, ObjectBuiltinsAssembler) {
     CopyFixedArrayElements(PACKED_ELEMENTS, object_enum_keys, elements,
                            object_enum_length, SKIP_WRITE_BARRIER);
     Return(array);
-  }
-
-  BIND(&if_empty);
-  {
-    // The {object} doesn't have any enumerable keys.
-    var_length.Bind(SmiConstant(0));
-    var_elements.Bind(EmptyFixedArrayConstant());
-    Goto(&if_join);
   }
 
   BIND(&if_slow);
