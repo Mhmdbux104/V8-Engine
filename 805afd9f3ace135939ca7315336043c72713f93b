@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "a0db3105_b68b5094",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5245,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-02-28T09:04:09Z",
+      "side": 1,
+      "message": "This will have to be moved into the if block, otherwise we insert dangling nodes into the graph (when we take the NoChange path).",
+      "revId": "805afd9f3ace135939ca7315336043c72713f93b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "816443ef_b549cf87",
         "filename": "src/compiler/opcodes.h",
         "patchSetId": 1
