@@ -8169,6 +8169,11 @@ void Isolate::Initialize(Isolate* isolate,
   }
 #endif  // ENABLE_GDB_JIT_INTERFACE
   if (code_event_handler) {
+    if (i_isolate->wasm_engine() == nullptr) {
+      i_isolate->SetWasmEngine(i::wasm::WasmEngine::GetWasmEngine());
+      DCHECK_NOT_NULL(i_isolate->wasm_engine());
+    }
+
     i_isolate->InitializeLoggingAndCounters();
     i_isolate->logger()->SetCodeEventHandler(kJitCodeEventDefault,
                                              code_event_handler);
