@@ -22,6 +22,30 @@
       "revId": "b1de96823a6a933be6111c6eb6e42c9b34f431e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7e8471d_f54d0f3b",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-02-28T16:50:28Z",
+      "side": 1,
+      "message": "Yes, thanks! I tried that yesterday and it didn\u0027t work, but now it does thanks to https://chromium-review.googlesource.com/c/v8/v8/+/1489080/4 . Previously, the _ThisStruct definitions included TNode fields, which required a full type in order to compile `static_assert(is_valid_type_tag\u003cT\u003e::value, \"invalid type tag\")`.",
+      "parentUuid": "0b684ffe_fc052544",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 37
+      },
+      "revId": "b1de96823a6a933be6111c6eb6e42c9b34f431e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
