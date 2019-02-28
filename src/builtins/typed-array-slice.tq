@@ -1,0 +1,96 @@
+// Copyright 2019 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include 'src/builtins/builtins-typed-array-gen.h'
+
+namespace typed_array_slice {
+  extern macro TypedArrayBuiltinsAssembler::CallCCopyTypedArrayElementsSlice(
+      JSTypedArray, JSTypedArray, intptr, intptr): void;
+
+  macro FastCopy(
+      src: JSTypedArray, dest: JSTypedArray, k: intptr,
+      count: PositiveSmi) labels IfSlow {
+    const srcKind: ElementsKind = src.elements_kind;
+    const destInfo = typed_array::GetTypedArrayElementsInfo(dest);
+
+    // dest could be a different type from src or share the same buffer
+    // with the src because of custom species constructor. If the types
+    // of src and result array are the same and they are not sharing the
+    // same buffer, use memmove.
+    if (srcKind != destInfo.kind) goto IfSlow;
+    if (BitcastTaggedToWord(dest.buffer) == BitcastTaggedToWord(src.buffer))
+      goto IfSlow;
+
+    const countBytes: uintptr =
+        destInfo.CalculateByteLength(count) otherwise unreachable;
+    const kBytes: uintptr =
+        destInfo.CalculateByteLength(Convert<PositiveSmi>(k))
+        otherwise unreachable;
+    const srcPtr: RawPtr = src.data_ptr + Convert<intptr>(kBytes);
+
+    assert(countBytes <= dest.byte_length);
+    assert(countBytes <= src.byte_length - kBytes);
+
+    typed_array::CallCMemmove(dest.data_ptr, srcPtr, countBytes);
+  }
+
+  macro SlowCopy(implicit context: Context)(
+      src: JSTypedArray, dest: JSTypedArray, k: intptr, final: intptr) {
+    if (typed_array::IsBigInt64ElementsKind(src.elements_kind) !=
+        typed_array::IsBigInt64ElementsKind(dest.elements_kind))
+      deferred {
+        ThrowTypeError(kBigIntMixedTypes);
+      }
+
+    CallCCopyTypedArrayElementsSlice(src, dest, k, final);
+  }
+
+  // 22.2.3.24%TypedArray%.prototype.slice ( start, end )
+  // ES #sec-%typedarray%.prototype.slice
+  transitioning javascript builtin TypedArrayPrototypeSlice(
+      context: Context, receiver: Object, ...arguments): Object {
+    const methodName: constexpr string = '%TypedArray%.prototype.slice';
+
+    // 1. Let O be the this value.
+    // 2. Perform ? ValidateTypedArray(O).
+    const src: JSTypedArray =
+        typed_array::ValidateTypedArray(context, receiver, methodName);
+
+    // 3. Let len be O.[[ArrayLength]].
+    const len = Convert<intptr>(src.length);
+
+    // 4. Let relativeStart be ? ToInteger(start).
+    // 5. If relativeStart < 0, let k be max((len + relativeStart), 0);
+    //    else let k be min(relativeStart, len).
+    const arg0 = arguments[0];
+    const k: intptr = arg0 != Undefined ? ConvertToRelativeIndex(arg0, len) : 0;
+
+    // 6. If end is undefined, let relativeEnd be len;
+    //    else let relativeEnd be ? ToInteger(end).
+    // 7. If relativeEnd < 0, let final be max((len + relativeEnd), 0);
+    //    else let final be min(relativeEnd, len).
+    const arg1 = arguments[1];
+    const final: intptr =
+        arg1 != Undefined ? ConvertToRelativeIndex(arg1, len) : len;
+
+    // 8. Let count be max(final - k, 0).
+    const count = Convert<PositiveSmi>(IntPtrMax(final - k, 0));
+
+    // 9. Let A be ? TypedArraySpeciesCreate(O, « count »).
+    const numArgs: constexpr int31 = 1;
+    const dest: JSTypedArray =
+        typed_array_createtypedarray::TypedArraySpeciesCreateByLength(
+            methodName, src, count);
+
+    if (count > 0) {
+      if (IsDetachedBuffer(src.buffer)) deferred {
+          ThrowTypeError(kDetachedOperation, methodName);
+        }
+
+      FastCopy(src, dest, k, count) otherwise SlowCopy(src, dest, k, final);
+    }
+
+    return dest;
+  }
+}
