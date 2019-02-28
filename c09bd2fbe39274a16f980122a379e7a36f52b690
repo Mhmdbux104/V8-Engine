@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "77ac56fd_35774c78",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1324852
+      },
+      "writtenOn": "2019-02-28T00:30:39Z",
+      "side": 1,
+      "message": "No, I didn\u0027t run into any errors. I just found it as a tiny possible improvement while browsing through the code.",
+      "parentUuid": "4c0c0441_2adf781d",
+      "revId": "c09bd2fbe39274a16f980122a379e7a36f52b690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c6f46605_e9814b20",
         "filename": "src/assert-scope.h",
         "patchSetId": 3
