@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac260591_228e8be6",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-28T13:42:31Z",
+      "side": 1,
+      "message": "nit: Indent. Might be torque-format quirk though.",
+      "range": {
+        "startLine": 384,
+        "startChar": 6,
+        "endLine": 384,
+        "endChar": 7
+      },
+      "revId": "af023cf54ac1f5b9e861f3fc28996b58d7eec624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
