@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "997437a3_d165fde9",
+        "filename": "src/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3268,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-02-28T14:15:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ac070f3_59c3d7ce",
+      "range": {
+        "startLine": 3267,
+        "startChar": 2,
+        "endLine": 3268,
+        "endChar": 39
+      },
+      "revId": "ec17e171cd2ce92a51e53c02decb63f4c1ab88b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b67c711_b84673ec",
         "filename": "src/isolate.cc",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "ec17e171cd2ce92a51e53c02decb63f4c1ab88b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07555b27_8a7349b8",
+        "filename": "src/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3335,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-02-28T14:15:55Z",
+      "side": 1,
+      "message": "As discussed, this is staying as is. ReadOnlyHeap must be in heap/ since it uses spaces.h (for ReadOnlySpace). Hopefully, eventually there will be a better abstraction for process-wide thingies.",
+      "parentUuid": "3b67c711_b84673ec",
+      "range": {
+        "startLine": 3335,
+        "startChar": 39,
+        "endLine": 3335,
+        "endChar": 62
+      },
+      "revId": "ec17e171cd2ce92a51e53c02decb63f4c1ab88b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
