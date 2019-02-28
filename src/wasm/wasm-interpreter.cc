@@ -2695,13 +2695,39 @@ class ThreadImpl {
             case ExternalCallResult::INTERNAL: {
               InterpreterCode* target = result.interpreter_code;
 
-              DCHECK(!target->function->imported);
+              if (!target->function->imported) {
+                // The function belongs to this instance. Enter it directly.
+                if (!DoReturnCall(&decoder, target, &pc, &limit)) return;
+                code = result.interpreter_code;
+                PAUSE_IF_BREAK_FLAG(AfterCall);
+                continue;  // Do not bump pc.
+              }
 
-              // The function belongs to this instance. Enter it directly.
-              if (!DoReturnCall(&decoder, target, &pc, &limit)) return;
-              code = result.interpreter_code;
-              PAUSE_IF_BREAK_FLAG(AfterCall);
-              continue;  // Do not bump pc.
+              // Function was imported, call it instead of return calling it
+              CommitPc(pc);
+              ExternalCallResult result =
+                  CallImportedFunction(target->function->func_index);
+              switch (result.type) {
+                case ExternalCallResult::INTERNAL:
+                  // Cannot import internal functions
+                  UNREACHABLE();
+                case ExternalCallResult::INVALID_FUNC:
+                case ExternalCallResult::SIGNATURE_MISMATCH:
+                  // Direct calls are checked statically.
+                  UNREACHABLE();
+                case ExternalCallResult::EXTERNAL_RETURNED:
+                  len = 1 + imm.length;
+                  break;
+                case ExternalCallResult::EXTERNAL_UNWOUND:
+                  return;
+                case ExternalCallResult::EXTERNAL_CAUGHT:
+                  ReloadFromFrameOnException(&decoder, &code, &pc, &limit);
+                  continue;
+              }
+              size_t arity = code->function->sig->return_count();
+              if (!DoReturn(&decoder, &code, &pc, &limit, arity)) return;
+              PAUSE_IF_BREAK_FLAG(AfterReturn);
+              continue;
             }
             case ExternalCallResult::INVALID_FUNC:
               return DoTrap(kTrapFuncInvalid, pc);
