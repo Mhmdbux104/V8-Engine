@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "2ac070f3_59c3d7ce",
+        "filename": "src/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3268,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-02-28T09:57:52Z",
+      "side": 1,
+      "message": "DCHECK_NOT_NULL is fine",
+      "range": {
+        "startLine": 3267,
+        "startChar": 2,
+        "endLine": 3268,
+        "endChar": 39
+      },
+      "revId": "ec17e171cd2ce92a51e53c02decb63f4c1ab88b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3b67c711_b84673ec",
         "filename": "src/isolate.cc",
         "patchSetId": 7
