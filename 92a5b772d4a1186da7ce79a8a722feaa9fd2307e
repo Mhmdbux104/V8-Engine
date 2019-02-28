@@ -69,6 +69,30 @@
       "revId": "92a5b772d4a1186da7ce79a8a722feaa9fd2307e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78904fbb_bf0d344c",
+        "filename": "src/zone/accounting-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-02-28T08:56:05Z",
+      "side": 1,
+      "message": "As discussed offline: I moved the poisoning back into the lock scope to guarantee that it happens before another thread takes the segment from the pool and unpoisons it. Added a comment about that.",
+      "parentUuid": "c2298c18_b3f32d38",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 47
+      },
+      "revId": "92a5b772d4a1186da7ce79a8a722feaa9fd2307e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
