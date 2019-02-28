@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b684ffe_fc052544",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-28T14:14:00Z",
+      "side": 1,
+      "message": "Is it possible to move these includes to base.tq, to avoid including them everywhere?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 37
+      },
+      "revId": "b1de96823a6a933be6111c6eb6e42c9b34f431e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
