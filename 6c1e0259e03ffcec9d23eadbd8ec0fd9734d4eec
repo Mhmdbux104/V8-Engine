@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca59a5d7_d1ccc1a6",
+        "filename": "tools/torque/vscode-torque/.vscode/launch.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-02-28T13:30:34Z",
+      "side": 1,
+      "message": "spaces for indentation for consistency?",
+      "revId": "6c1e0259e03ffcec9d23eadbd8ec0fd9734d4eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6473082a_1141bb55",
+        "filename": "tools/torque/vscode-torque/.vscode/tasks.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-02-28T13:30:34Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "6c1e0259e03ffcec9d23eadbd8ec0fd9734d4eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e87fd532_a87bf696",
+        "filename": "tools/torque/vscode-torque/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-02-28T13:30:34Z",
+      "side": 1,
+      "message": "s/extensions/extension/\n\n+ maybe link to the docs, i.e.\n\n```\n[the Torque language used in V8](https://v8.dev/docs/torque)\n```",
+      "revId": "6c1e0259e03ffcec9d23eadbd8ec0fd9734d4eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69768f8b_d2f48df9",
+        "filename": "tools/torque/vscode-torque/out/extension.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-02-28T13:30:34Z",
+      "side": 1,
+      "message": "Maybe add a comment here saying that this is generated code and that the file should not be modified directly (similar to how we do it for e.g. v8heapconst.py).",
+      "revId": "6c1e0259e03ffcec9d23eadbd8ec0fd9734d4eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "573b1053_ebd4c8de",
+        "filename": "tools/torque/vscode-torque/src/extension.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-02-28T13:30:34Z",
+      "side": 1,
+      "message": "Can we make this file match the rest of the repo\u0027s style? i.e. two-space indents etc.",
+      "revId": "6c1e0259e03ffcec9d23eadbd8ec0fd9734d4eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f425bf9d_886be0a8",
+        "filename": "tools/torque/vscode-torque/src/extension.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-02-28T13:30:34Z",
+      "side": 1,
+      "message": "These are pretty long. You could spread them across multiple lines:\n\nimport { window, workspace, ExtensionContext, WorkspaceConfiguration,\n         OutputChannel, StatusBarAlignment } from \u0027vscode\u0027;",
+      "revId": "6c1e0259e03ffcec9d23eadbd8ec0fd9734d4eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af2e286d_dbd54fb7",
+        "filename": "tools/torque/vscode-torque/src/extension.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-02-28T13:30:34Z",
+      "side": 1,
+      "message": "This file mixes single and double quotes",
+      "revId": "6c1e0259e03ffcec9d23eadbd8ec0fd9734d4eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06a69040_c85e576b",
+        "filename": "tools/torque/vscode-torque/src/extension.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-02-28T13:30:34Z",
+      "side": 1,
+      "message": "If you make `activate` an async function, this could become:\n\n    await client.onReady();\n    // other code here",
+      "revId": "6c1e0259e03ffcec9d23eadbd8ec0fd9734d4eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39e23498_5f34ac2f",
+        "filename": "tools/torque/vscode-torque/src/extension.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-02-28T13:30:34Z",
+      "side": 1,
+      "message": "No one calls them URIs anymore, so s/uris/urls/",
+      "revId": "6c1e0259e03ffcec9d23eadbd8ec0fd9734d4eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09ecd246_4b707ea2",
+        "filename": "tools/torque/vscode-torque/tsconfig.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-02-28T13:30:34Z",
+      "side": 1,
+      "message": "spaces for indentation",
+      "revId": "6c1e0259e03ffcec9d23eadbd8ec0fd9734d4eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
