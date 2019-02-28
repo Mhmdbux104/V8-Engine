@@ -70,6 +70,30 @@
       "revId": "35221da30c19aba002cb6f57e7f415b7a2ccca1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0d29eb4_446ad77b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-02-28T17:48:57Z",
+      "side": 1,
+      "message": "I see several options:\n\n1. Implement a scheduler. It would keep a track of the time of next sample for each sampler advance time to the earliest event and take a sample. An obvious optimization is to to share a sample between samplers if their fire times are close enough.\nPros: quite precise in terms of requested sampling rate\nCons: more complex implementation compared to others.\n\n2. Have a limited quantum time interval, e.g. 100μs, and round each requested rate to it. Then use GCD.\nPros: easy to implement.\nCons: 50% error of the actual sampling rate for intervals around ~150μs. Extra overhead for large slightly distinct intervals, e.g. 100.1ms and 100.0ms would cause 999 of 1000 thread awakes to be idle.\n\n3. Use the smallest set sampling interval. Then skip the appropriate number of samples for lower rate samplers.\nPros: easy to implement. low sampling thread overhead.\nCons: up to 50% error of actual sampling rate for certain set of interval pairs, like 1000ms and 1500ms.\n\nBtw, is there a real use-case we\u0027re trying to solve? I though having several clients trying to collect profiles simultaneously is a quite rare thing. Actually never faced it before.\n\nAlthough #1 seems to be the most precise way of doing it, in most cases the sampling interval is not something that needs to be 100% exact, so #3 also looks good.",
+      "parentUuid": "beb838f7_942e1330",
+      "range": {
+        "startLine": 10,
+        "startChar": 35,
+        "endLine": 10,
+        "endChar": 58
+      },
+      "revId": "35221da30c19aba002cb6f57e7f415b7a2ccca1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
