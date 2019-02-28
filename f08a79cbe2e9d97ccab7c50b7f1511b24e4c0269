@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3c715a1b_fc23b575",
+        "filename": "src/torque/server-data.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-28T06:13:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "293d6457_c1c0ce07",
+      "range": {
+        "startLine": 25,
+        "startChar": 13,
+        "endLine": 25,
+        "endChar": 59
+      },
+      "revId": "f08a79cbe2e9d97ccab7c50b7f1511b24e4c0269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "371a2728_f5b7658e",
         "filename": "src/torque/server-data.cc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "32660646_3ab828d0",
+        "filename": "src/torque/server-data.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-28T06:13:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "371a2728_f5b7658e",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 42
+      },
+      "revId": "f08a79cbe2e9d97ccab7c50b7f1511b24e4c0269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18e78fa4_5a9b7153",
         "filename": "src/torque/server-data.h",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2019-02-27T16:11:15Z",
       "side": 1,
       "message": "This won\u0027t work if source positions overlap. The naive approach would be to do linear search and pick the smallest (in area covered) source position that matches.\nThat\u0027s probably good enough since our files are not that big.\nAlternatively, we could have a std::map\u003cSourcePosition, SourcePosition\u003e that keeps the invariant that the key source positions are disjoint. Then, whenever we add a key, we split an existing key in two if it overlaps with the new key. std::map::lower_bound can be used to find an intersecting source position in such a map.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 63
+      },
+      "revId": "f08a79cbe2e9d97ccab7c50b7f1511b24e4c0269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e2d5d72_8c8500eb",
+        "filename": "src/torque/server-data.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-28T06:13:15Z",
+      "side": 1,
+      "message": "ACK. Changed the TODO to \"Support overlapping source positions\". As we do not currently add overlapping ranges to this list, I prefer to wait for a specific use-case and implement it then, if we really need it.",
+      "parentUuid": "18e78fa4_5a9b7153",
       "range": {
         "startLine": 20,
         "startChar": 0,
@@ -88,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "a653a6ec_6e7b8f9a",
+        "filename": "src/torque/server-data.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-28T06:13:15Z",
+      "side": 1,
+      "message": "Removed. Call site in the LS will use the above.",
+      "parentUuid": "09cfd986_047e8d46",
+      "revId": "f08a79cbe2e9d97ccab7c50b7f1511b24e4c0269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9c2fe26_765463e1",
         "filename": "src/torque/source-positions.h",
         "patchSetId": 1
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "3b0cc288_a44c9da7",
+        "filename": "src/torque/source-positions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-28T06:13:15Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "a9c2fe26_765463e1",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 66
+      },
+      "revId": "f08a79cbe2e9d97ccab7c50b7f1511b24e4c0269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0b21e8f_e67382e8",
         "filename": "src/torque/torque.cc",
         "patchSetId": 1
@@ -131,6 +245,30 @@
       "revId": "f08a79cbe2e9d97ccab7c50b7f1511b24e4c0269",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af2db621_b327e761",
+        "filename": "src/torque/torque.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-28T06:13:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0b21e8f_e67382e8",
+      "range": {
+        "startLine": 32,
+        "startChar": 23,
+        "endLine": 32,
+        "endChar": 63
+      },
+      "revId": "f08a79cbe2e9d97ccab7c50b7f1511b24e4c0269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
