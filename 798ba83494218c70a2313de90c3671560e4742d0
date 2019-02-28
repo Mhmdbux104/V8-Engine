@@ -1,0 +1,389 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ca82f55_cbc58aac",
+        "filename": "src/torque/ls/globals.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-28T22:27:13Z",
+      "side": 1,
+      "message": "You can make this a static function on Log, with the same mechanism as used in ReportError().\n\ntemplate\u003cclass... Args\u003e\nstatic void Log(Args\u0026\u0026 args) {\n  if (Enabled()) { \n    USE((Stream() \u003c\u003c std::forward\u003cArgs\u003e(args))...);\n    Flush();         \n  }\n}\n\nThen LOG(a \u003c\u003c b) turns into Log::Log(a, b).",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 3
+      },
+      "revId": "798ba83494218c70a2313de90c3671560e4742d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73d29e74_512e1c4b",
+        "filename": "src/torque/ls/globals.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-28T22:27:13Z",
+      "side": 1,
+      "message": "I\u0027m happy with this, just want to point out that it can also be done like this:\n\nDECLARE_CONTEXTUAL_VARIABLE(TorqueFileList, std::vector\u003cstd::string\u003e);\n\nAnd then using TorqueFileList::Get() instead of TorqueFileList::Files();",
+      "revId": "798ba83494218c70a2313de90c3671560e4742d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3866f5ea_5b55894d",
+        "filename": "src/torque/ls/message-handler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-28T22:27:13Z",
+      "side": 1,
+      "message": "The static modifier and anonymous namespace are about the same: compilation-unit linkage. One of them is enough.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 6
+      },
+      "revId": "798ba83494218c70a2313de90c3671560e4742d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c614375_7481e950",
+        "filename": "src/torque/ls/message-handler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-28T22:27:13Z",
+      "side": 1,
+      "message": "This will also work:\nstatic const char kContentLength[] \u003d \"Content-Length: \";\nstatic const size_t len \u003d sizeof(kContentLength)-1;",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 41
+      },
+      "revId": "798ba83494218c70a2313de90c3671560e4742d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "845f8aa5_8162663e",
+        "filename": "src/torque/ls/message-handler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-28T22:27:13Z",
+      "side": 1,
+      "message": "Why not return by value? Or are there escaping references?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 26
+      },
+      "revId": "798ba83494218c70a2313de90c3671560e4742d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ae59364_4ccb8b89",
+        "filename": "src/torque/ls/message-handler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-28T22:27:13Z",
+      "side": 1,
+      "message": "We use\nv8::base::OS::Abort();\nelsewhere.",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 13
+      },
+      "revId": "798ba83494218c70a2313de90c3671560e4742d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdccbf49_2615e83f",
+        "filename": "src/torque/ls/message-handler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-28T22:27:13Z",
+      "side": 1,
+      "message": "You can write:\n\nif (auto maybe_definition \u003d LanguageServerData::FindDefinition(id, pos)) {\n  SourcePosition definition \u003d *maybe_definition;",
+      "range": {
+        "startLine": 167,
+        "startChar": 2,
+        "endLine": 169,
+        "endChar": 57
+      },
+      "revId": "798ba83494218c70a2313de90c3671560e4742d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53752792_3b2fe866",
+        "filename": "src/torque/ls/message-macros.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-28T22:27:13Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we check the tag here?\nI think JsonValue should have checked accessors, something like\nbool IsNumber() { return tag \u003d\u003d NUMBER; }\nand\ndouble ToNumber() { CHECK(IsNumber()); return number; }\n\nThen we could make the JsonValue fields private, making it easier to replace the implementation later.",
+      "range": {
+        "startLine": 30,
+        "startChar": 53,
+        "endLine": 30,
+        "endChar": 60
+      },
+      "revId": "798ba83494218c70a2313de90c3671560e4742d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bd16ead_0ff0fdef",
+        "filename": "src/torque/ls/message.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-28T22:27:13Z",
+      "side": 1,
+      "message": "Suggestion:\nreturn object().count(property) \u003e 0;",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 53
+      },
+      "revId": "798ba83494218c70a2313de90c3671560e4742d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43adf5d6_a1c61eb7",
+        "filename": "src/torque/ls/message.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-28T22:27:13Z",
+      "side": 1,
+      "message": "object()[property] \u003d From(JsonObject{});",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 66
+      },
+      "revId": "798ba83494218c70a2313de90c3671560e4742d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b518c13c_80e80704",
+        "filename": "src/torque/ls/message.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-28T22:27:13Z",
+      "side": 1,
+      "message": "object()[property] \u003d From(JsonArray{});",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 64
+      },
+      "revId": "798ba83494218c70a2313de90c3671560e4742d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6509fd1c_501d6e09",
+        "filename": "src/torque/ls/message.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-28T22:27:13Z",
+      "side": 1,
+      "message": "array.push_back(From(JsonObject{}));\nreturn array.back().object;",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 27
+      },
+      "revId": "798ba83494218c70a2313de90c3671560e4742d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b308c531_43e3ad0b",
+        "filename": "src/torque/ls/message.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-28T22:27:13Z",
+      "side": 1,
+      "message": "value_ \u003d From(JsonObject{});",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 52
+      },
+      "revId": "798ba83494218c70a2313de90c3671560e4742d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "708d7eba_ea91b95d",
+        "filename": "src/torque/ls/message.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-28T22:27:13Z",
+      "side": 1,
+      "message": "Access after move... just access the field instead:\nCHECK(value_.tag \u003d\u003d JsonValue::OBJECT);",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 42
+      },
+      "revId": "798ba83494218c70a2313de90c3671560e4742d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef62e595_5c210cf3",
+        "filename": "src/torque/ls/message.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-28T22:27:13Z",
+      "side": 1,
+      "message": "How about NestedJsonAccessor?",
+      "range": {
+        "startLine": 98,
+        "startChar": 6,
+        "endLine": 98,
+        "endChar": 16
+      },
+      "revId": "798ba83494218c70a2313de90c3671560e4742d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a58633e7_0b2dfb8e",
+        "filename": "src/torque/ls/message.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-28T22:27:13Z",
+      "side": 1,
+      "message": "I think you can replace this by\n\nusing BaseObject::BaseObject;",
+      "range": {
+        "startLine": 111,
+        "startChar": 2,
+        "endLine": 111,
+        "endChar": 40
+      },
+      "revId": "798ba83494218c70a2313de90c3671560e4742d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5955f0d9_63b104b3",
+        "filename": "src/torque/source-positions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-28T22:27:13Z",
+      "side": 1,
+      "message": "SourceId::Invalid();",
+      "range": {
+        "startLine": 82,
+        "startChar": 11,
+        "endLine": 82,
+        "endChar": 24
+      },
+      "revId": "798ba83494218c70a2313de90c3671560e4742d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
