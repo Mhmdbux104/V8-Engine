@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "268bd6ad_9c5ded16",
+        "filename": "src/builtins/typed-array-foreach.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-28T14:53:07Z",
+      "side": 1,
+      "message": "nit: Should we leave a TODO here, so its easier to find all the places where we need to throw for detached buffers when all builtins are switched over?",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 61
+      },
+      "revId": "24362cdc86de7877e5e26881518ecd3ba680343c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "396450ce_332a82bb",
+        "filename": "src/builtins/typed-array-foreach.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-28T14:53:07Z",
+      "side": 1,
+      "message": "Same here, would we be allowed to call the callback fn with a detached buffer?",
+      "range": {
+        "startLine": 19,
+        "startChar": 59,
+        "endLine": 19,
+        "endChar": 68
+      },
+      "revId": "24362cdc86de7877e5e26881518ecd3ba680343c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e83bf22d_7e28dbd1",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-28T14:53:07Z",
+      "side": 1,
+      "message": "bike shedding here: Should we call it AttachedJSTypedArray instead of a double negation?",
+      "range": {
+        "startLine": 73,
+        "startChar": 17,
+        "endLine": 73,
+        "endChar": 39
+      },
+      "revId": "24362cdc86de7877e5e26881518ecd3ba680343c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f59acbb6_a43ac05c",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-28T14:53:07Z",
+      "side": 1,
+      "message": "nit: left overs?",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 55
+      },
+      "revId": "24362cdc86de7877e5e26881518ecd3ba680343c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2131be87_01f12d76",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-28T14:53:07Z",
+      "side": 1,
+      "message": "I am confused, shouldn\u0027t load use the unstable one? I.e. a load/store always has to work on a UndetachedJSTypedArray?",
+      "range": {
+        "startLine": 100,
+        "startChar": 25,
+        "endLine": 100,
+        "endChar": 36
+      },
+      "revId": "24362cdc86de7877e5e26881518ecd3ba680343c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
