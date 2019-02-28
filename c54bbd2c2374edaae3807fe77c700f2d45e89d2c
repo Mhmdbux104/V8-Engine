@@ -16,6 +16,24 @@
       "revId": "c54bbd2c2374edaae3807fe77c700f2d45e89d2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81f1c629_12a3a099",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-02-28T11:49:29Z",
+      "side": 0,
+      "message": "Oops, accidental deletion, thanks.",
+      "parentUuid": "9e1694cf_64698de8",
+      "revId": "c54bbd2c2374edaae3807fe77c700f2d45e89d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

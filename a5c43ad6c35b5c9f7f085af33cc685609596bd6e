@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6f2efa6e_de5dda59",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1353,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-02-28T11:49:29Z",
+      "side": 1,
+      "message": "Come to think of it, it\u0027s not necessary, since the try end will be a jump over the handler so the registers should be flushed already. Added a DCHECK instead.",
+      "parentUuid": "13a60506_145d871f",
+      "range": {
+        "startLine": 1353,
+        "startChar": 2,
+        "endLine": 1353,
+        "endChar": 56
+      },
+      "revId": "a5c43ad6c35b5c9f7f085af33cc685609596bd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b16a79d5_a565dafa",
         "filename": "src/interpreter/bytecode-array-builder.cc",
         "patchSetId": 9
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "3148da0e_dd506992",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1373,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-02-28T11:49:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b16a79d5_a565dafa",
+      "range": {
+        "startLine": 1351,
+        "startChar": 0,
+        "endLine": 1373,
+        "endChar": 1
+      },
+      "revId": "a5c43ad6c35b5c9f7f085af33cc685609596bd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c33f8613_68d75d04",
         "filename": "src/interpreter/bytecode-label.h",
         "patchSetId": 9
@@ -62,6 +110,24 @@
       "revId": "a5c43ad6c35b5c9f7f085af33cc685609596bd6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "173f9e69_8387f6c7",
+        "filename": "src/interpreter/bytecode-label.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-02-28T11:49:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c33f8613_68d75d04",
+      "revId": "a5c43ad6c35b5c9f7f085af33cc685609596bd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
