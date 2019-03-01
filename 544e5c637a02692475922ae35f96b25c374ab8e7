@@ -37,6 +37,23 @@
     },
     {
       "key": {
+        "uuid": "dda19446_2886b6dc",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-01T01:25:02Z",
+      "side": 1,
+      "message": "sp: request",
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9c68a870_d40455f6",
         "filename": "src/wasm/wasm-engine.cc",
         "patchSetId": 21
@@ -81,6 +98,40 @@
       "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "edd22c51_5ec6ac5e",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-01T01:25:02Z",
+      "side": 1,
+      "message": "sp: updated",
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f9f93c6_b5df7185",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-01T01:25:02Z",
+      "side": 1,
+      "message": "It looks like these are the first places in this file where `memory_tracker_` is accessed while holding `mutex_`. Is this required? If not, it\u0027s probably better to release the mutex first.",
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -366,6 +417,40 @@
     },
     {
       "key": {
+        "uuid": "c5278427_5d44bacf",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-01T01:25:02Z",
+      "side": 1,
+      "message": "Might be nice to make this more explicit, something like \"maps backing_store (void*) to current size (size_t)\".",
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "689274af_26e54008",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-01T01:25:02Z",
+      "side": 1,
+      "message": "sp: when",
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "37dbf995_abccb10e",
         "filename": "src/wasm/wasm-memory.cc",
         "patchSetId": 21
@@ -413,6 +498,46 @@
     },
     {
       "key": {
+        "uuid": "08a7b21b_47c2f213",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-01T01:25:02Z",
+      "side": 1,
+      "message": "It seems like most of the private functions should assume that the mutex_ is already acquired (and they should be renamed to *_Locked). As it is, these will acquire and release the mutex multiple times, which may mean that the state has changed between calls.",
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6254ecbb_ee37c338",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-01T01:25:02Z",
+      "side": 1,
+      "message": "Unused?",
+      "range": {
+        "startLine": 343,
+        "startChar": 55,
+        "endLine": 343,
+        "endChar": 62
+      },
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f1c61158_267893c3",
         "filename": "src/wasm/wasm-memory.cc",
         "patchSetId": 21
@@ -445,6 +570,108 @@
       "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48c0516d_6aee414c",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-01T01:25:02Z",
+      "side": 1,
+      "message": "This is a case where using unordered_map\u0027s operator[] will probably be simpler, since it will create a default value when the key doesn\u0027t exist (which is basically what you\u0027re doing here).",
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d2b5f47_8267de9e",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-01T01:25:02Z",
+      "side": 1,
+      "message": "Same here, I believe this can be simplified to `isolates_per_buffer_[backing_store].emplace(isolate)`",
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1254ea1_2d20fb55",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-01T01:25:02Z",
+      "side": 1,
+      "message": "check that value is not `shared_memory_map_.end()`?",
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82e593b9_828d4712",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-01T01:25:02Z",
+      "side": 1,
+      "message": "Can use `for (const auto\u0026 foo : value-\u003esecond) {...}` here, since the iterator itself is not used.",
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c70b842e_c57a654d",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-01T01:25:02Z",
+      "side": 1,
+      "message": "Could `return !(...)` instead here.",
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd027c39_2c2c339d",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-01T01:25:02Z",
+      "side": 1,
+      "message": "Might be simpler to use `isolate_entry-\u003esecond.count(isolate) \u003d\u003d 0` here.",
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -495,6 +722,23 @@
     },
     {
       "key": {
+        "uuid": "95d9f60c_7c6560c2",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-01T01:25:02Z",
+      "side": 1,
+      "message": "This should be renamed: it sounds like it is freeing the memory, but it is checking whether the memory can be freed. Maybe \"CanFreeSharedMemory\"?",
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cd603b50_d5296df5",
         "filename": "src/wasm/wasm-memory.cc",
         "patchSetId": 21
@@ -524,6 +768,63 @@
       "side": 1,
       "message": "Comment aligns with the intent here, fixed.",
       "parentUuid": "cd603b50_d5296df5",
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27890c58_6755a7c0",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-01T01:25:02Z",
+      "side": 1,
+      "message": "Since all entries in value-\u003esecond are cleared, it might be easier to understand if you separate this into two steps: destroy all memory_objects, then `value-\u003esecond.clear()`.",
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19fa052d_68381dfa",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-01T01:25:02Z",
+      "side": 1,
+      "message": "You can erase a value without checking whether it is in the map first.",
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99d6f373_b101d170",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-01T01:25:02Z",
+      "side": 1,
+      "message": "this seems to be the same as DestroyBackingStoreObjects above, use that instead?",
+      "range": {
+        "startLine": 551,
+        "startChar": 4,
+        "endLine": 564,
+        "endChar": 5
+      },
       "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -618,6 +919,74 @@
         "endLine": 128,
         "endChar": 47
       },
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a22a7323_eabfacc3",
+        "filename": "src/wasm/wasm-memory.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-01T01:25:02Z",
+      "side": 1,
+      "message": "It\u0027s not clear to me what \"Flush\" means in this context. Might be useful to add a doc comment or rename.",
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daf0a68d_3eaf2bab",
+        "filename": "src/wasm/wasm-memory.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-01T01:25:02Z",
+      "side": 1,
+      "message": "Should this be RegisterWasmMemoryObject, since there\u0027s just one?",
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3094b32b_5316f8dd",
+        "filename": "src/wasm/wasm-memory.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-01T01:25:02Z",
+      "side": 1,
+      "message": "Which, if any, of these new members are protected by mutex_?",
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee46ca33_1544f3e5",
+        "filename": "src/wasm/wasm-memory.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-01T01:25:02Z",
+      "side": 1,
+      "message": "It sounds like this map contains a key for a buffer when `shared_allocations_` does too. Is it possible to combine these?",
       "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
