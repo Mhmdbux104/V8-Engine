@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d9f871ef_fc70a1bd",
+        "filename": "test/inspector/debugger/runtime-exceptionthrown-on-connect.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1322586
+      },
+      "writtenOn": "2019-03-01T19:27:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18aa117d_4f22a20f",
+      "revId": "1b45a903d7788b37760fad37dda94e257ef28cc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0343c881_c283eeef",
         "filename": "test/inspector/debugger/runtime-release-object.js",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "cbf25925_16d8f91d",
+        "filename": "test/inspector/debugger/runtime-release-object.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1322586
+      },
+      "writtenOn": "2019-03-01T19:27:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0343c881_c283eeef",
+      "revId": "1b45a903d7788b37760fad37dda94e257ef28cc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dfe04f8d_0526302c",
         "filename": "test/inspector/debugger/runtime-release-object.js",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "1b45a903d7788b37760fad37dda94e257ef28cc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de3ba0fb_b95160f9",
+        "filename": "test/inspector/debugger/runtime-release-object.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1322586
+      },
+      "writtenOn": "2019-03-01T19:27:08Z",
+      "side": 1,
+      "message": "Good point. I beefed up the logging to make it much more clear what the test is doing in the expectations file.",
+      "parentUuid": "dfe04f8d_0526302c",
+      "revId": "1b45a903d7788b37760fad37dda94e257ef28cc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
