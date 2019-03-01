@@ -5,6 +5,10 @@
 #ifndef V8_COMPILER_JS_HEAP_BROKER_H_
 #define V8_COMPILER_JS_HEAP_BROKER_H_
 
+#ifdef ENABLE_SLOW_DCHECKS
+#include <algorithm>
+#endif
+
 #include "src/base/compiler-specific.h"
 #include "src/base/optional.h"
 #include "src/compiler/refs-map.h"
@@ -439,7 +443,9 @@ class MapRef : public HeapObjectRef {
   bool IsPrimitiveMap() const;
   bool is_undetectable() const;
   bool is_callable() const;
+  bool has_indexed_interceptor() const;
   bool has_hidden_prototype() const;
+  bool is_migration_target() const;
   bool supports_fast_array_iteration() const;
   bool supports_fast_array_resize() const;
 
@@ -448,13 +454,17 @@ class MapRef : public HeapObjectRef {
 #undef DEF_TESTER
 
   ObjectRef GetConstructor() const;
+  OddballType oddball_type() const;
+  base::Optional<MapRef> AsElementsKind(ElementsKind kind) const;
 
   void SerializePrototype();
   ObjectRef prototype() const;
 
-  OddballType oddball_type() const;
+  void SerializeForElementLoad();
 
-  base::Optional<MapRef> AsElementsKind(ElementsKind kind) const;
+  void SerializeForElementStore();
+  bool HasOnlyStablePrototypesWithFastElements(
+      ZoneVector<MapRef>* prototype_maps);
 
   // Concerning the underlying instance_descriptors:
   void SerializeOwnDescriptors();
@@ -573,6 +583,7 @@ class JSTypedArrayRef : public JSObjectRef {
   void* elements_external_pointer() const;
 
   void Serialize();
+  bool serialized() const;
 
   HeapObjectRef buffer() const;
 };
@@ -617,11 +628,44 @@ class InternalizedStringRef : public StringRef {
 };
 
 struct ProcessedFeedback {
+  explicit ProcessedFeedback(Zone* zone);
+
   ZoneVector<Handle<Map>> receiver_maps;
   ZoneVector<std::pair<Handle<Map>, Handle<Map>>> transitions;
 
-  explicit ProcessedFeedback(Zone* zone)
-      : receiver_maps(zone), transitions(zone) {}
+  void Validate() {
+    // No transition sources appear in {receiver_maps}.
+    // All transition targets appear in {receiver_maps}.
+    for (auto& transition : transitions) {
+      USE(transition);
+      SLOW_DCHECK(std::none_of(
+          receiver_maps.cbegin(), receiver_maps.cend(),
+          [&](Handle<Map> map) { return map.equals(transition.first); }));
+      SLOW_DCHECK(std::any_of(
+          receiver_maps.cbegin(), receiver_maps.cend(),
+          [&](Handle<Map> map) { return map.equals(transition.second); }));
+    }
+  }
+
+  class MapIterator {
+   public:
+    bool done() const;
+    void advance();
+    MapRef current() const;
+
+   private:
+    friend struct ProcessedFeedback;
+
+    explicit MapIterator(ProcessedFeedback const& processed,
+                         JSHeapBroker* broker);
+
+    ProcessedFeedback const& processed_;
+    JSHeapBroker* const broker_;
+    size_t index_ = 0;
+  };
+
+  // Iterator over all maps: first {receiver_maps}, then transition sources.
+  MapIterator all_maps(JSHeapBroker* broker) const;
 };
 
 class V8_EXPORT_PRIVATE JSHeapBroker : public NON_EXPORTED_BASE(ZoneObject) {
@@ -654,8 +698,9 @@ class V8_EXPORT_PRIVATE JSHeapBroker : public NON_EXPORTED_BASE(ZoneObject) {
   // %ObjectPrototype%.
   bool IsArrayOrObjectPrototype(const JSObjectRef& object) const;
 
+  ProcessedFeedback& CreateEmptyFeedback(FeedbackNexus const& nexus);
   bool HasFeedback(FeedbackNexus const& nexus) const;
-  ProcessedFeedback& GetOrCreateFeedback(FeedbackNexus const& nexus);
+  ProcessedFeedback& GetFeedback(FeedbackNexus const& nexus);
 
   std::ostream& Trace();
   void IncrementTracingIndentation();
@@ -671,7 +716,7 @@ class V8_EXPORT_PRIVATE JSHeapBroker : public NON_EXPORTED_BASE(ZoneObject) {
 
   struct FeedbackNexusHash {
     size_t operator()(FeedbackNexus const& nexus) const {
-      return base::hash_combine(nexus.vector_handle().location(), nexus.slot());
+      return base::hash_combine(nexus.vector_handle().address(), nexus.slot());
     }
   };
   struct FeedbackNexusEqual {
@@ -714,8 +759,8 @@ Reduction NoChangeBecauseOfMissingData(JSHeapBroker* broker,
 
 // Miscellaneous definitions that should be moved elsewhere once concurrent
 // compilation is finished.
-bool CanInlineElementAccess(Handle<Map> map);
-void ProcessFeedbackMapsForElementAccess(Isolate* isolate,
+bool CanInlineElementAccess(MapRef const& map);
+void ProcessFeedbackMapsForElementAccess(JSHeapBroker* broker,
                                          MapHandles const& maps,
                                          ProcessedFeedback* processed);
 
