@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4dc97a82_5c0e9d57",
+        "filename": "src/builtins/typed-array-foreach.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-03-01T11:30:12Z",
+      "side": 1,
+      "message": "Ah, yes indeed. I found the bug to reference: https://bugs.chromium.org/p/v8/issues/detail?id\u003d4895",
+      "parentUuid": "268bd6ad_9c5ded16",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 61
+      },
+      "revId": "24362cdc86de7877e5e26881518ecd3ba680343c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "396450ce_332a82bb",
         "filename": "src/builtins/typed-array-foreach.tq",
         "patchSetId": 13
@@ -45,6 +69,30 @@
       "revId": "24362cdc86de7877e5e26881518ecd3ba680343c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39fc9abc_9a460dd0",
+        "filename": "src/builtins/typed-array-foreach.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-03-01T11:30:12Z",
+      "side": 1,
+      "message": "Actually I think this is okay. It\u0027s the Load() that we want to protect.",
+      "parentUuid": "396450ce_332a82bb",
+      "range": {
+        "startLine": 19,
+        "startChar": 59,
+        "endLine": 19,
+        "endChar": 68
+      },
+      "revId": "24362cdc86de7877e5e26881518ecd3ba680343c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a791c9c4_89a375e1",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-03-01T11:30:12Z",
+      "side": 1,
+      "message": "Okay!",
+      "parentUuid": "e83bf22d_7e28dbd1",
+      "range": {
+        "startLine": 73,
+        "startChar": 17,
+        "endLine": 73,
+        "endChar": 39
+      },
+      "revId": "24362cdc86de7877e5e26881518ecd3ba680343c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f59acbb6_a43ac05c",
         "filename": "src/builtins/typed-array.tq",
         "patchSetId": 13
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "ed07bda7_f066ee38",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-03-01T11:30:12Z",
+      "side": 1,
+      "message": "Doh...",
+      "parentUuid": "f59acbb6_a43ac05c",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 55
+      },
+      "revId": "24362cdc86de7877e5e26881518ecd3ba680343c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2131be87_01f12d76",
         "filename": "src/builtins/typed-array.tq",
         "patchSetId": 13
@@ -114,6 +210,30 @@
       "revId": "24362cdc86de7877e5e26881518ecd3ba680343c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61de59a1_302ad9ea",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-03-01T11:30:12Z",
+      "side": 1,
+      "message": "Yep, definitely should, fixed.",
+      "parentUuid": "2131be87_01f12d76",
+      "range": {
+        "startLine": 100,
+        "startChar": 25,
+        "endLine": 100,
+        "endChar": 36
+      },
+      "revId": "24362cdc86de7877e5e26881518ecd3ba680343c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
