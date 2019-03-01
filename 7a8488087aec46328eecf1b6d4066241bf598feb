@@ -45,6 +45,30 @@
       "revId": "7a8488087aec46328eecf1b6d4066241bf598feb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "435ecf22_71f193df",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1494,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-03-01T09:40:25Z",
+      "side": 1,
+      "message": "I was also confused by this? So is this already doing the right thing with Builtins? In that case you can remove BuiltinFunctionIds",
+      "parentUuid": "bd41e9aa_b058449f",
+      "range": {
+        "startLine": 1494,
+        "startChar": 9,
+        "endLine": 1494,
+        "endChar": 17
+      },
+      "revId": "7a8488087aec46328eecf1b6d4066241bf598feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
