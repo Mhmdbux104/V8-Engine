@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bb00838b_3b5b72dd",
+        "filename": "src/execution.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-01T00:21:31Z",
+      "side": 1,
+      "message": "Thanks for catching, I\u0027ve fixed the interrupt ordering for GC_REQUEST to be the first one. Sent this https://chromium-review.googlesource.com/c/v8/v8/+/1496274 out to cleanup tracing interrupts as it\u0027s touching other interrupts as well.",
+      "parentUuid": "a158df16_780bb38e",
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9c68a870_d40455f6",
         "filename": "src/wasm/wasm-engine.cc",
         "patchSetId": 21
@@ -39,6 +57,30 @@
       "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85f72992_d2ca87dd",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-01T00:21:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c68a870_d40455f6",
+      "range": {
+        "startLine": 541,
+        "startChar": 2,
+        "endLine": 541,
+        "endChar": 10
+      },
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "d256f9a3_62e10f50",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-01T00:21:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79436394_954b1fe6",
+      "range": {
+        "startLine": 555,
+        "startChar": 62,
+        "endLine": 555,
+        "endChar": 66
+      },
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1463f58d_7a9ed35e",
         "filename": "src/wasm/wasm-engine.h",
         "patchSetId": 21
@@ -76,6 +142,30 @@
       "writtenOn": "2019-02-28T15:57:01Z",
       "side": 1,
       "message": "Would it be possible to write unit tests for the new functions here? There is some logic here which will be executed only non-deterministically in the wild, so it would be nice to have some low-level tests.\n\nWe could even think about extracting this code here into a separate class to make it easier to test it.",
+      "range": {
+        "startLine": 182,
+        "startChar": 7,
+        "endLine": 182,
+        "endChar": 33
+      },
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54a7ac5c_969d6fb6",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-01T00:21:31Z",
+      "side": 1,
+      "message": "I\u0027m not sure exactly what I would unit test here, but I\u0027ll step back and take a look to see what makes sense w.r.t reorganizing, as well as testing. I do have some stress tests that stress the GC, and isolate destruction that I can follow up with.",
+      "parentUuid": "1463f58d_7a9ed35e",
       "range": {
         "startLine": 182,
         "startChar": 7,
@@ -134,6 +224,54 @@
     },
     {
       "key": {
+        "uuid": "13989e73_26afa85e",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-01T00:21:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cad2720c_da70d19d",
+      "range": {
+        "startLine": 190,
+        "startChar": 14,
+        "endLine": 190,
+        "endChar": 19
+      },
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cf6fcba_ff20ad04",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-01T00:21:31Z",
+      "side": 1,
+      "message": "By properties I mean memory size on instances for bounds checks, as well as an updated buffer on the memory object. I\u0027ve rewritten this comment with more details, let me know if it needs to be more clear",
+      "parentUuid": "5016c8dd_1430cceb",
+      "range": {
+        "startLine": 190,
+        "startChar": 27,
+        "endLine": 190,
+        "endChar": 44
+      },
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dba1db64_9d8cc1e4",
         "filename": "src/wasm/wasm-engine.h",
         "patchSetId": 21
@@ -180,6 +318,54 @@
     },
     {
       "key": {
+        "uuid": "e0f881ff_76adfaa2",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-01T00:21:31Z",
+      "side": 1,
+      "message": "Can\u0027t be in an anonymous namespace because it still needs access to the map to add buffers, but I\u0027ve moved it out of the public interface.",
+      "parentUuid": "dba1db64_9d8cc1e4",
+      "range": {
+        "startLine": 192,
+        "startChar": 7,
+        "endLine": 192,
+        "endChar": 26
+      },
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85101901_044d8c44",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-01T00:21:31Z",
+      "side": 1,
+      "message": "Oops yes, initially I was trying to keep track of both the old_buffer as well as the new buffer, changed how this works but did not update name. fixed now.",
+      "parentUuid": "3798ec07_286b260b",
+      "range": {
+        "startLine": 192,
+        "startChar": 16,
+        "endLine": 192,
+        "endChar": 17
+      },
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "37dbf995_abccb10e",
         "filename": "src/wasm/wasm-memory.cc",
         "patchSetId": 21
@@ -191,6 +377,30 @@
       "writtenOn": "2019-02-28T15:57:01Z",
       "side": 1,
       "message": "I wonder if it would be good to also post a foreground task to grow shared memory. This would grow the memory in the case where the isolate is actually not executing any code at the moment. Naturally as soon as code gets executed, there would also be a stack check, and if not code is executed, we also don\u0027t have to grow memory. However, it would help to finish growing memory faster when some isolates are just idle. Is there value in that?",
+      "range": {
+        "startLine": 324,
+        "startChar": 28,
+        "endLine": 324,
+        "endChar": 51
+      },
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99fff601_f7f2a5da",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-01T00:21:31Z",
+      "side": 1,
+      "message": "I\u0027m not sure if there is much value in the overhead of posting a foreground task, because as you said as soon as there is any code to be executed there will be a stack check and memory will be updated. The only downside of this is probably if there are multiple idle isolates the entries don\u0027t get cleared right away. The thing I like about this is that it\u0027s consistent, and there\u0027s only one way the memory is updated, when the isolate is stopped at a safe point on a stack check.",
+      "parentUuid": "37dbf995_abccb10e",
       "range": {
         "startLine": 324,
         "startChar": 28,
@@ -220,6 +430,24 @@
     },
     {
       "key": {
+        "uuid": "15dfc6a5_2e7c3037",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-01T00:21:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1c61158_267893c3",
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bd73e7c_fe6fb43c",
         "filename": "src/wasm/wasm-memory.cc",
         "patchSetId": 21
@@ -231,6 +459,30 @@
       "writtenOn": "2019-02-28T15:57:01Z",
       "side": 1,
       "message": "Nit: I see only one use site of this function. Could we move this implementation to this use site?",
+      "range": {
+        "startLine": 464,
+        "startChar": 24,
+        "endLine": 464,
+        "endChar": 45
+      },
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d54930ef_e7e3c54d",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-01T00:21:31Z",
+      "side": 1,
+      "message": "The ordering I\u0027ve followed here is to stick to the one in wasm-memory.h, i.e. keep the interface functions together and the private helper methods together. So this is consistent with that. Let me know if you want to change how this file is structured.",
+      "parentUuid": "7bd73e7c_fe6fb43c",
       "range": {
         "startLine": 464,
         "startChar": 24,
@@ -260,6 +512,24 @@
     },
     {
       "key": {
+        "uuid": "c0e89c67_3f5fa331",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-01T00:21:31Z",
+      "side": 1,
+      "message": "Comment aligns with the intent here, fixed.",
+      "parentUuid": "cd603b50_d5296df5",
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7c2fa734_9af0673e",
         "filename": "src/wasm/wasm-memory.h",
         "patchSetId": 21
@@ -283,6 +553,30 @@
     },
     {
       "key": {
+        "uuid": "0ea282e4_06641fa2",
+        "filename": "src/wasm/wasm-memory.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-01T00:21:31Z",
+      "side": 1,
+      "message": "I\u0027ve tried to only use \"Isolate\", fixed.",
+      "parentUuid": "7c2fa734_9af0673e",
+      "range": {
+        "startLine": 121,
+        "startChar": 38,
+        "endLine": 121,
+        "endChar": 45
+      },
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "764ab985_c7e4c4a5",
         "filename": "src/wasm/wasm-memory.h",
         "patchSetId": 21
@@ -294,6 +588,30 @@
       "writtenOn": "2019-02-28T15:57:01Z",
       "side": 1,
       "message": "Having an Isolate parameter does not seem to match the naming of the function. Doesn\u0027t that look at all isolates?",
+      "range": {
+        "startLine": 128,
+        "startChar": 29,
+        "endLine": 128,
+        "endChar": 47
+      },
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c48d844_c21480f2",
+        "filename": "src/wasm/wasm-memory.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-01T00:21:31Z",
+      "side": 1,
+      "message": "The function name is correct, isolate not needed here, fixed.",
+      "parentUuid": "764ab985_c7e4c4a5",
       "range": {
         "startLine": 128,
         "startChar": 29,
