@@ -474,6 +474,7 @@ Reduction JSInliner::ReduceJSCall(Node* node) {
                    "Would have missed opportunity to inline a function ("
                        << Brief(*sfi.object()) << " with "
                        << Brief(*feedback.object()) << ")");
+      return NoChange();
     }
   }
 
