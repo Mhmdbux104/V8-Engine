@@ -1490,9 +1490,6 @@ Type Typer::Visitor::JSCallTyper(Type fun, Typer* t) {
     return Type::NonInternal();
   }
   JSFunctionRef function = fun.AsHeapConstant()->Ref().AsJSFunction();
-  if (!function.shared().HasBuiltinFunctionId()) {
-    return Type::NonInternal();
-  }
   switch (function.shared().builtin_function_id()) {
     case BuiltinFunctionId::kMathRandom:
       return Type::PlainNumber();
@@ -1538,24 +1535,24 @@ Type Typer::Visitor::JSCallTyper(Type fun, Typer* t) {
     // Date functions.
     case BuiltinFunctionId::kDateNow:
       return t->cache_->kTimeValueType;
-    case BuiltinFunctionId::kDateGetDate:
+    case BuiltinFunctionId::kDatePrototypeGetDate:
       return t->cache_->kJSDateDayType;
-    case BuiltinFunctionId::kDateGetDay:
+    case BuiltinFunctionId::kDatePrototypeGetDay:
       return t->cache_->kJSDateWeekdayType;
-    case BuiltinFunctionId::kDateGetFullYear:
+    case BuiltinFunctionId::kDatePrototypeGetFullYear:
       return t->cache_->kJSDateYearType;
-    case BuiltinFunctionId::kDateGetHours:
+    case BuiltinFunctionId::kDatePrototypeGetHours:
       return t->cache_->kJSDateHourType;
-    case BuiltinFunctionId::kDateGetMilliseconds:
+    case BuiltinFunctionId::kDatePrototypeGetMilliseconds:
       return Type::Union(Type::Range(0.0, 999.0, t->zone()), Type::NaN(),
                          t->zone());
-    case BuiltinFunctionId::kDateGetMinutes:
+    case BuiltinFunctionId::kDatePrototypeGetMinutes:
       return t->cache_->kJSDateMinuteType;
-    case BuiltinFunctionId::kDateGetMonth:
+    case BuiltinFunctionId::kDatePrototypeGetMonth:
       return t->cache_->kJSDateMonthType;
-    case BuiltinFunctionId::kDateGetSeconds:
+    case BuiltinFunctionId::kDatePrototypeGetSeconds:
       return t->cache_->kJSDateSecondType;
-    case BuiltinFunctionId::kDateGetTime:
+    case BuiltinFunctionId::kDatePrototypeGetTime:
       return t->cache_->kJSDateValueType;
 
     // Symbol functions.
@@ -1588,56 +1585,61 @@ Type Typer::Visitor::JSCallTyper(Type fun, Typer* t) {
     // String functions.
     case BuiltinFunctionId::kStringConstructor:
       return Type::String();
-    case BuiltinFunctionId::kStringCharCodeAt:
+    case BuiltinFunctionId::kStringPrototypeCharCodeAt:
       return Type::Union(Type::Range(0, kMaxUInt16, t->zone()), Type::NaN(),
                          t->zone());
     case BuiltinFunctionId::kStringCharAt:
       return Type::String();
-    case BuiltinFunctionId::kStringCodePointAt:
+    case BuiltinFunctionId::kStringPrototypeCodePointAt:
       return Type::Union(Type::Range(0.0, String::kMaxCodePoint, t->zone()),
                          Type::Undefined(), t->zone());
-    case BuiltinFunctionId::kStringConcat:
+    case BuiltinFunctionId::kStringPrototypeConcat:
     case BuiltinFunctionId::kStringFromCharCode:
     case BuiltinFunctionId::kStringFromCodePoint:
       return Type::String();
-    case BuiltinFunctionId::kStringIndexOf:
-    case BuiltinFunctionId::kStringLastIndexOf:
+    case BuiltinFunctionId::kStringPrototypeIndexOf:
+    case BuiltinFunctionId::kStringPrototypeLastIndexOf:
       return Type::Range(-1.0, String::kMaxLength, t->zone());
-    case BuiltinFunctionId::kStringEndsWith:
-    case BuiltinFunctionId::kStringIncludes:
+    case BuiltinFunctionId::kStringPrototypeEndsWith:
+    case BuiltinFunctionId::kStringPrototypeIncludes:
       return Type::Boolean();
     case BuiltinFunctionId::kStringRaw:
     case BuiltinFunctionId::kStringRepeat:
-    case BuiltinFunctionId::kStringSlice:
+    case BuiltinFunctionId::kStringPrototypeSlice:
       return Type::String();
-    case BuiltinFunctionId::kStringStartsWith:
+    case BuiltinFunctionId::kStringPrototypeStartsWith:
       return Type::Boolean();
-    case BuiltinFunctionId::kStringSubstr:
+    case BuiltinFunctionId::kStringPrototypeSubstr:
     case BuiltinFunctionId::kStringSubstring:
-    case BuiltinFunctionId::kStringToLowerCase:
-    case BuiltinFunctionId::kStringToString:
-    case BuiltinFunctionId::kStringToUpperCase:
-    case BuiltinFunctionId::kStringTrim:
-    case BuiltinFunctionId::kStringTrimEnd:
-    case BuiltinFunctionId::kStringTrimStart:
-    case BuiltinFunctionId::kStringValueOf:
+    case BuiltinFunctionId::kStringPrototypeToString:
+#ifdef V8_INTL_SUPPORT
+    case BuiltinFunctionId::kStringPrototypeToLowerCaseIntl:
+    case BuiltinFunctionId::kStringPrototypeToUpperCaseIntl:
+#else
+    case BuiltinFunctionId::kStringPrototypeToLowerCase:
+    case BuiltinFunctionId::kStringPrototypeToUpperCase:
+#endif
+    case BuiltinFunctionId::kStringPrototypeTrim:
+    case BuiltinFunctionId::kStringPrototypeTrimEnd:
+    case BuiltinFunctionId::kStringPrototypeTrimStart:
+    case BuiltinFunctionId::kStringPrototypeValueOf:
       return Type::String();
 
-    case BuiltinFunctionId::kStringIterator:
-    case BuiltinFunctionId::kStringIteratorNext:
+    case BuiltinFunctionId::kStringPrototypeIterator:
+    case BuiltinFunctionId::kStringIteratorPrototypeNext:
       return Type::OtherObject();
 
-    case BuiltinFunctionId::kArrayEntries:
-    case BuiltinFunctionId::kArrayKeys:
-    case BuiltinFunctionId::kArrayValues:
-    case BuiltinFunctionId::kTypedArrayEntries:
-    case BuiltinFunctionId::kTypedArrayKeys:
-    case BuiltinFunctionId::kTypedArrayValues:
-    case BuiltinFunctionId::kArrayIteratorNext:
-    case BuiltinFunctionId::kMapIteratorNext:
-    case BuiltinFunctionId::kSetIteratorNext:
+    case BuiltinFunctionId::kArrayPrototypeEntries:
+    case BuiltinFunctionId::kArrayPrototypeKeys:
+    case BuiltinFunctionId::kArrayPrototypeValues:
+    case BuiltinFunctionId::kTypedArrayPrototypeEntries:
+    case BuiltinFunctionId::kTypedArrayPrototypeKeys:
+    case BuiltinFunctionId::kTypedArrayPrototypeValues:
+    case BuiltinFunctionId::kArrayIteratorPrototypeNext:
+    case BuiltinFunctionId::kMapIteratorPrototypeNext:
+    case BuiltinFunctionId::kSetIteratorPrototypeNext:
       return Type::OtherObject();
-    case BuiltinFunctionId::kTypedArrayToStringTag:
+    case BuiltinFunctionId::kTypedArrayPrototypeToStringTag:
       return Type::Union(Type::InternalizedString(), Type::Undefined(),
                          t->zone());
 
@@ -1648,10 +1650,10 @@ Type Typer::Visitor::JSCallTyper(Type fun, Typer* t) {
       return Type::Receiver();
     case BuiltinFunctionId::kArrayEvery:
       return Type::Boolean();
-    case BuiltinFunctionId::kArrayFill:
+    case BuiltinFunctionId::kArrayPrototypeFill:
     case BuiltinFunctionId::kArrayFilter:
       return Type::Receiver();
-    case BuiltinFunctionId::kArrayFindIndex:
+    case BuiltinFunctionId::kArrayPrototypeFindIndex:
       return Type::Range(-1, kMaxSafeInteger, t->zone());
     case BuiltinFunctionId::kArrayForEach:
       return Type::Undefined();
@@ -1659,20 +1661,20 @@ Type Typer::Visitor::JSCallTyper(Type fun, Typer* t) {
       return Type::Boolean();
     case BuiltinFunctionId::kArrayIndexOf:
       return Type::Range(-1, kMaxSafeInteger, t->zone());
-    case BuiltinFunctionId::kArrayJoin:
+    case BuiltinFunctionId::kArrayPrototypeJoin:
       return Type::String();
-    case BuiltinFunctionId::kArrayLastIndexOf:
+    case BuiltinFunctionId::kArrayPrototypeLastIndexOf:
       return Type::Range(-1, kMaxSafeInteger, t->zone());
     case BuiltinFunctionId::kArrayMap:
       return Type::Receiver();
     case BuiltinFunctionId::kArrayPush:
       return t->cache_->kPositiveSafeInteger;
-    case BuiltinFunctionId::kArrayReverse:
-    case BuiltinFunctionId::kArraySlice:
+    case BuiltinFunctionId::kArrayPrototypeReverse:
+    case BuiltinFunctionId::kArrayPrototypeSlice:
       return Type::Receiver();
     case BuiltinFunctionId::kArraySome:
       return Type::Boolean();
-    case BuiltinFunctionId::kArraySplice:
+    case BuiltinFunctionId::kArrayPrototypeSplice:
       return Type::Receiver();
     case BuiltinFunctionId::kArrayUnshift:
       return t->cache_->kPositiveSafeInteger;
@@ -1687,8 +1689,8 @@ Type Typer::Visitor::JSCallTyper(Type fun, Typer* t) {
     case BuiltinFunctionId::kObjectCreate:
       return Type::OtherObject();
     case BuiltinFunctionId::kObjectIs:
-    case BuiltinFunctionId::kObjectHasOwnProperty:
-    case BuiltinFunctionId::kObjectIsPrototypeOf:
+    case BuiltinFunctionId::kObjectPrototypeHasOwnProperty:
+    case BuiltinFunctionId::kObjectPrototypeIsPrototypeOf:
       return Type::Boolean();
     case BuiltinFunctionId::kObjectToString:
       return Type::String();
@@ -1701,23 +1703,23 @@ Type Typer::Visitor::JSCallTyper(Type fun, Typer* t) {
       return Type::Receiver();
     case BuiltinFunctionId::kPromiseReject:
       return Type::Receiver();
-    case BuiltinFunctionId::kPromiseResolve:
+    case BuiltinFunctionId::kPromiseResolveTrampoline:
       return Type::Receiver();
 
     // RegExp functions.
-    case BuiltinFunctionId::kRegExpCompile:
+    case BuiltinFunctionId::kRegExpPrototypeCompile:
       return Type::OtherObject();
-    case BuiltinFunctionId::kRegExpExec:
+    case BuiltinFunctionId::kRegExpPrototypeExec:
       return Type::Union(Type::Array(), Type::Null(), t->zone());
-    case BuiltinFunctionId::kRegExpTest:
+    case BuiltinFunctionId::kRegExpPrototypeTest:
       return Type::Boolean();
-    case BuiltinFunctionId::kRegExpToString:
+    case BuiltinFunctionId::kRegExpPrototypeToString:
       return Type::String();
 
     // Function functions.
-    case BuiltinFunctionId::kFunctionBind:
+    case BuiltinFunctionId::kFunctionPrototypeBind:
       return Type::BoundFunction();
-    case BuiltinFunctionId::kFunctionHasInstance:
+    case BuiltinFunctionId::kFunctionPrototypeHasInstance:
       return Type::Boolean();
 
     // Global functions.
@@ -1733,41 +1735,41 @@ Type Typer::Visitor::JSCallTyper(Type fun, Typer* t) {
       return Type::Boolean();
 
     // Map functions.
-    case BuiltinFunctionId::kMapClear:
-    case BuiltinFunctionId::kMapForEach:
+    case BuiltinFunctionId::kMapPrototypeClear:
+    case BuiltinFunctionId::kMapPrototypeForEach:
       return Type::Undefined();
-    case BuiltinFunctionId::kMapDelete:
-    case BuiltinFunctionId::kMapHas:
+    case BuiltinFunctionId::kMapPrototypeDelete:
+    case BuiltinFunctionId::kMapPrototypeHas:
       return Type::Boolean();
-    case BuiltinFunctionId::kMapEntries:
-    case BuiltinFunctionId::kMapKeys:
-    case BuiltinFunctionId::kMapSet:
-    case BuiltinFunctionId::kMapValues:
+    case BuiltinFunctionId::kMapPrototypeEntries:
+    case BuiltinFunctionId::kMapPrototypeKeys:
+    case BuiltinFunctionId::kMapPrototypeSet:
+    case BuiltinFunctionId::kMapPrototypeValues:
       return Type::OtherObject();
 
     // Set functions.
-    case BuiltinFunctionId::kSetAdd:
-    case BuiltinFunctionId::kSetEntries:
-    case BuiltinFunctionId::kSetValues:
+    case BuiltinFunctionId::kSetPrototypeAdd:
+    case BuiltinFunctionId::kSetPrototypeEntries:
+    case BuiltinFunctionId::kSetPrototypeValues:
       return Type::OtherObject();
-    case BuiltinFunctionId::kSetClear:
-    case BuiltinFunctionId::kSetForEach:
+    case BuiltinFunctionId::kSetPrototypeClear:
+    case BuiltinFunctionId::kSetPrototypeForEach:
       return Type::Undefined();
-    case BuiltinFunctionId::kSetDelete:
-    case BuiltinFunctionId::kSetHas:
+    case BuiltinFunctionId::kSetPrototypeDelete:
+    case BuiltinFunctionId::kSetPrototypeHas:
       return Type::Boolean();
 
     // WeakMap functions.
-    case BuiltinFunctionId::kWeakMapDelete:
+    case BuiltinFunctionId::kWeakMapPrototypeDelete:
     case BuiltinFunctionId::kWeakMapHas:
       return Type::Boolean();
-    case BuiltinFunctionId::kWeakMapSet:
+    case BuiltinFunctionId::kWeakMapPrototypeSet:
       return Type::OtherObject();
 
     // WeakSet functions.
-    case BuiltinFunctionId::kWeakSetAdd:
+    case BuiltinFunctionId::kWeakSetPrototypeAdd:
       return Type::OtherObject();
-    case BuiltinFunctionId::kWeakSetDelete:
+    case BuiltinFunctionId::kWeakSetPrototypeDelete:
     case BuiltinFunctionId::kWeakSetHas:
       return Type::Boolean();
     default:
