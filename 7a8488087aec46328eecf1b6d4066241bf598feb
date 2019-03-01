@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a64a4d0a_9d320816",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1493,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-03-01T09:39:10Z",
+      "side": 1,
+      "message": "does this need a HasBuiltinId?",
+      "range": {
+        "startLine": 1493,
+        "startChar": 28,
+        "endLine": 1493,
+        "endChar": 38
+      },
+      "revId": "7a8488087aec46328eecf1b6d4066241bf598feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd41e9aa_b058449f",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1494,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-03-01T09:39:10Z",
+      "side": 1,
+      "message": "If we\u0027re already using Builtin ids here, why keep/rename BuiltinFuntionIds in this CL? I guess you could do the field deletion in another CL, but the rename feels unnecessary (unless I\u0027m missing something)",
+      "range": {
+        "startLine": 1494,
+        "startChar": 9,
+        "endLine": 1494,
+        "endChar": 17
+      },
+      "revId": "7a8488087aec46328eecf1b6d4066241bf598feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
