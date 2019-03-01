@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18aa117d_4f22a20f",
+        "filename": "test/inspector/debugger/runtime-exceptionthrown-on-connect.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2019-03-01T17:36:14Z",
+      "side": 1,
+      "message": "This should go to inspector/runtime/",
+      "revId": "1b45a903d7788b37760fad37dda94e257ef28cc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0343c881_c283eeef",
+        "filename": "test/inspector/debugger/runtime-release-object.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2019-03-01T17:36:14Z",
+      "side": 1,
+      "message": "This should go to inspector/runtime/.",
+      "revId": "1b45a903d7788b37760fad37dda94e257ef28cc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfe04f8d_0526302c",
+        "filename": "test/inspector/debugger/runtime-release-object.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2019-03-01T17:36:14Z",
+      "side": 1,
+      "message": "Let\u0027s testRunner.log() something here to help with expectations readability. It\u0027s usually a good sign when I can just read expectations file and understand what\u0027s going on :)",
+      "revId": "1b45a903d7788b37760fad37dda94e257ef28cc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
