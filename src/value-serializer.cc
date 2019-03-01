@@ -522,7 +522,7 @@ Maybe<bool> ValueSerializer::WriteJSReceiver(Handle<JSReceiver> receiver) {
       return WriteJSArrayBufferView(JSArrayBufferView::cast(*receiver));
     case WASM_MODULE_TYPE: {
       auto enabled_features = wasm::WasmFeaturesFromIsolate(isolate_);
-      if (!FLAG_wasm_disable_structured_cloning || enabled_features.threads) {
+      if (!FLAG_wasm_disable_structured_cloning || enabled_features.threads()) {
         // Only write WebAssembly modules if not disabled by a flag.
         return WriteWasmModule(Handle<WasmModuleObject>::cast(receiver));
       }
@@ -530,7 +530,7 @@ Maybe<bool> ValueSerializer::WriteJSReceiver(Handle<JSReceiver> receiver) {
     }
     case WASM_MEMORY_TYPE: {
       auto enabled_features = wasm::WasmFeaturesFromIsolate(isolate_);
-      if (enabled_features.threads) {
+      if (enabled_features.threads()) {
         return WriteWasmMemory(Handle<WasmMemoryObject>::cast(receiver));
       }
       break;
@@ -1768,7 +1768,7 @@ MaybeHandle<JSArrayBufferView> ValueDeserializer::ReadJSArrayBufferView(
 
 MaybeHandle<JSObject> ValueDeserializer::ReadWasmModuleTransfer() {
   auto enabled_features = wasm::WasmFeaturesFromIsolate(isolate_);
-  if ((FLAG_wasm_disable_structured_cloning && !enabled_features.threads) ||
+  if ((FLAG_wasm_disable_structured_cloning && !enabled_features.threads()) ||
       expect_inline_wasm()) {
     return MaybeHandle<JSObject>();
   }
@@ -1792,7 +1792,7 @@ MaybeHandle<JSObject> ValueDeserializer::ReadWasmModuleTransfer() {
 
 MaybeHandle<JSObject> ValueDeserializer::ReadWasmModule() {
   auto enabled_features = wasm::WasmFeaturesFromIsolate(isolate_);
-  if ((FLAG_wasm_disable_structured_cloning && !enabled_features.threads) ||
+  if ((FLAG_wasm_disable_structured_cloning && !enabled_features.threads()) ||
       !expect_inline_wasm()) {
     return MaybeHandle<JSObject>();
   }
@@ -1843,7 +1843,7 @@ MaybeHandle<WasmMemoryObject> ValueDeserializer::ReadWasmMemory() {
   uint32_t id = next_id_++;
 
   auto enabled_features = wasm::WasmFeaturesFromIsolate(isolate_);
-  if (!enabled_features.threads) {
+  if (!enabled_features.threads()) {
     return MaybeHandle<WasmMemoryObject>();
   }
 

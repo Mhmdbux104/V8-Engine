@@ -27,7 +27,7 @@ class NativeModule;
 class SignatureMap;
 class WasmCode;
 struct WasmException;
-struct WasmFeatures;
+class WasmFeatures;
 class WasmInterpreter;
 struct WasmModule;
 class WireBytesRef;

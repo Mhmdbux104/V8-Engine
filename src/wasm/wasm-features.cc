@@ -12,13 +12,7 @@ namespace internal {
 namespace wasm {
 
 #define COMMA ,
-#define SPACE
-#define DO_UNION(feat, desc, val) dst->feat |= src.feat;
 #define FLAG_REF(feat, desc, val) FLAG_experimental_wasm_##feat
-
-void UnionFeaturesInto(WasmFeatures* dst, const WasmFeatures& src) {
-  FOREACH_WASM_FEATURE(DO_UNION, SPACE);
-}
 
 WasmFeatures WasmFeaturesFromFlags() {
   return WasmFeatures{FOREACH_WASM_FEATURE(FLAG_REF, COMMA)};
@@ -26,15 +20,15 @@ WasmFeatures WasmFeaturesFromFlags() {
 
 WasmFeatures WasmFeaturesFromIsolate(Isolate* isolate) {
   WasmFeatures features = WasmFeaturesFromFlags();
-  features.threads |=
-      isolate->AreWasmThreadsEnabled(handle(isolate->context(), isolate));
+  if (isolate->AreWasmThreadsEnabled(handle(isolate->context(), isolate))) {
+    features.set_threads();
+  }
   return features;
 }
 
-#undef DO_UNION
 #undef FLAG_REF
-#undef SPACE
 #undef COMMA
+
 }  // namespace wasm
 }  // namespace internal
 }  // namespace v8

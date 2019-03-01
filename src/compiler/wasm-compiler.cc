@@ -4831,7 +4831,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
       case wasm::kWasmS128:
         UNREACHABLE();
       case wasm::kWasmI64: {
-        DCHECK(enabled_features_.bigint);
+        DCHECK(enabled_features_.bigint());
         return BuildChangeInt64ToBigInt(node);
       }
       case wasm::kWasmF32:
@@ -4937,7 +4937,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
         break;
       }
       case wasm::kWasmI64: {
-        DCHECK(enabled_features_.bigint);
+        DCHECK(enabled_features_.bigint());
         num = BuildChangeBigIntToInt64(node, js_context);
         break;
       }
@@ -5064,7 +5064,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     instance_node_.set(
         BuildLoadInstanceFromExportedFunctionData(function_data));
 
-    if (!wasm::IsJSCompatibleSignature(sig_, enabled_features_.bigint)) {
+    if (!wasm::IsJSCompatibleSignature(sig_, enabled_features_.bigint())) {
       // Throw a TypeError. Use the js_context of the calling javascript
       // function (passed as a parameter), such that the generated code is
       // js_context independent.
