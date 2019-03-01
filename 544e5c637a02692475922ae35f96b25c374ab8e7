@@ -118,6 +118,24 @@
     },
     {
       "key": {
+        "uuid": "5c02c102_72f9359e",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-01T19:17:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edd22c51_5ec6ac5e",
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f9f93c6_b5df7185",
         "filename": "src/wasm/wasm-engine.cc",
         "patchSetId": 21
@@ -129,6 +147,24 @@
       "writtenOn": "2019-03-01T01:25:02Z",
       "side": 1,
       "message": "It looks like these are the first places in this file where `memory_tracker_` is accessed while holding `mutex_`. Is this required? If not, it\u0027s probably better to release the mutex first.",
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75b07de8_7ea4f41e",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-01T19:17:13Z",
+      "side": 1,
+      "message": "I think it needs to be because if not it may be possible for an instance that has been updated to be cleared out of the updated list. I don\u0027t think anything bad happens because the new_size will be overwritten, but extra handles to the buffer may need to be created.",
+      "parentUuid": "2f9f93c6_b5df7185",
       "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -434,6 +470,24 @@
     },
     {
       "key": {
+        "uuid": "ed8fa7aa_c8b4cee2",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-01T19:17:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5278427_5d44bacf",
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "689274af_26e54008",
         "filename": "src/wasm/wasm-memory.cc",
         "patchSetId": 21
@@ -448,6 +502,24 @@
       "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40c19107_d6f72a75",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-01T19:17:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "689274af_26e54008",
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -538,6 +610,30 @@
     },
     {
       "key": {
+        "uuid": "0dbd6be6_8395a7fa",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-01T19:17:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6254ecbb_ee37c338",
+      "range": {
+        "startLine": 343,
+        "startChar": 55,
+        "endLine": 343,
+        "endChar": 62
+      },
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1c61158_267893c3",
         "filename": "src/wasm/wasm-memory.cc",
         "patchSetId": 21
@@ -590,6 +686,24 @@
     },
     {
       "key": {
+        "uuid": "085b7291_76b05b5c",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-01T19:17:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48c0516d_6aee414c",
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d2b5f47_8267de9e",
         "filename": "src/wasm/wasm-memory.cc",
         "patchSetId": 21
@@ -604,6 +718,24 @@
       "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5d39f1a_45b975c6",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-01T19:17:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d2b5f47_8267de9e",
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -624,6 +756,24 @@
     },
     {
       "key": {
+        "uuid": "d09b3f3c_78630567",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-01T19:17:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1254ea1_2d20fb55",
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82e593b9_828d4712",
         "filename": "src/wasm/wasm-memory.cc",
         "patchSetId": 21
@@ -638,6 +788,24 @@
       "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76144191_dccf540d",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-01T19:17:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82e593b9_828d4712",
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -791,6 +959,24 @@
     },
     {
       "key": {
+        "uuid": "6f9f0115_0142374c",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-01T19:17:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27890c58_6755a7c0",
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19fa052d_68381dfa",
         "filename": "src/wasm/wasm-memory.cc",
         "patchSetId": 21
@@ -808,6 +994,24 @@
     },
     {
       "key": {
+        "uuid": "a08735c7_599e631f",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-01T19:17:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19fa052d_68381dfa",
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99d6f373_b101d170",
         "filename": "src/wasm/wasm-memory.cc",
         "patchSetId": 21
@@ -819,6 +1023,30 @@
       "writtenOn": "2019-03-01T01:25:02Z",
       "side": 1,
       "message": "this seems to be the same as DestroyBackingStoreObjects above, use that instead?",
+      "range": {
+        "startLine": 551,
+        "startChar": 4,
+        "endLine": 564,
+        "endChar": 5
+      },
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fddcb983_b9aebae0",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-01T19:17:13Z",
+      "side": 1,
+      "message": "Thanks for catching, fixed.",
+      "parentUuid": "99d6f373_b101d170",
       "range": {
         "startLine": 551,
         "startChar": 4,
@@ -942,6 +1170,24 @@
     },
     {
       "key": {
+        "uuid": "77dc627c_32bceb23",
+        "filename": "src/wasm/wasm-memory.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-01T19:17:13Z",
+      "side": 1,
+      "message": "Updated the name to ClearUpdatedInstancesOnPendingGrow, and added comments for the interface functions that didn\u0027t already have comments.",
+      "parentUuid": "a22a7323_eabfacc3",
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "daf0a68d_3eaf2bab",
         "filename": "src/wasm/wasm-memory.h",
         "patchSetId": 21
@@ -956,6 +1202,24 @@
       "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49d93236_5b5ad672",
+        "filename": "src/wasm/wasm-memory.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-01T19:17:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "daf0a68d_3eaf2bab",
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -976,6 +1240,24 @@
     },
     {
       "key": {
+        "uuid": "29528ffe_b9d82eed",
+        "filename": "src/wasm/wasm-memory.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-01T19:17:13Z",
+      "side": 1,
+      "message": "They all are, I\u0027ve added an explicit section like in wasm-engine.h to make that more visible.",
+      "parentUuid": "3094b32b_5316f8dd",
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ee46ca33_1544f3e5",
         "filename": "src/wasm/wasm-memory.h",
         "patchSetId": 21
@@ -987,6 +1269,24 @@
       "writtenOn": "2019-03-01T01:25:02Z",
       "side": 1,
       "message": "It sounds like this map contains a key for a buffer when `shared_allocations_` does too. Is it possible to combine these?",
+      "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91989c23_fa785fdd",
+        "filename": "src/wasm/wasm-memory.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-01T19:17:13Z",
+      "side": 1,
+      "message": "They are both keyed by a buffer, but they do slightly different things.\n\nFor shared_allocations_, an entry is made whenever a buffer is shared through PostMessage, but is only erased when the buffer is de-allocated. So it\u0027s not as dynamic as the data structures below. To me, this feels like a safer way to determine when a buffer is a shared allocation because once its registered as a shared allocation, that remains until the buffer is released.",
+      "parentUuid": "ee46ca33_1544f3e5",
       "revId": "544e5c637a02692475922ae35f96b25c374ab8e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
