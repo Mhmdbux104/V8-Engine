@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff38ef74_d2be377e",
+        "filename": "src/snapshot/deserializer-allocator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-03-01T11:36:05Z",
+      "side": 1,
+      "message": "this is redundant",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 36
+      },
+      "revId": "4c931b5919c8d9ffd5c35796c4c4831c428b1b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4ebd07c_558ff0da",
+        "filename": "src/snapshot/deserializer-allocator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-03-01T11:36:05Z",
+      "side": 1,
+      "message": "update (or delete) comment",
+      "revId": "4c931b5919c8d9ffd5c35796c4c4831c428b1b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
