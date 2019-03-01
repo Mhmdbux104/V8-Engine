@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0aa82f13_2139e4cb",
+        "filename": "src/torque/source-positions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1114374
+      },
+      "writtenOn": "2019-03-01T15:11:28Z",
+      "side": 1,
+      "message": "This is the line that resolves to v8::internal::SourcePosition in Windows builds because the compiler only knows about that SourcePosition and not the one that we are about to define 20 lines further down.",
+      "revId": "0383404f355c03781bc38665e93b5f926c977a06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
