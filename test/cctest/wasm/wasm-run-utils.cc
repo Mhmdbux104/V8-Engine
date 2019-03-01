@@ -255,7 +255,7 @@ Handle<WasmInstanceObject> TestingModuleBuilder::InitInstanceObject() {
 void TestBuildingGraphWithBuilder(compiler::WasmGraphBuilder* builder,
                                   Zone* zone, FunctionSig* sig,
                                   const byte* start, const byte* end) {
-  WasmFeatures unused_detected_features;
+  WasmFeatures unused_detected_features = WasmFeatures::None();
   FunctionBody body(sig, 0, start, end);
   DecodeResult result =
       BuildTFGraph(zone->allocator(), WasmFeatures::All(), nullptr, builder,
@@ -443,7 +443,7 @@ void WasmFunctionCompiler::Build(const byte* start, const byte* end) {
       builder_->instance_object()->module_object()->native_module();
   WasmCompilationUnit unit(isolate()->wasm_engine(), function_->func_index,
                            builder_->execution_tier());
-  WasmFeatures unused_detected_features;
+  WasmFeatures unused_detected_features = WasmFeatures::None();
   WasmCompilationResult result = unit.ExecuteCompilation(
       &env, native_module->compilation_state()->GetWireBytesStorage(),
       isolate()->counters(), &unused_detected_features);

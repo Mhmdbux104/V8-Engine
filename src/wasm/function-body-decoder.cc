@@ -61,7 +61,7 @@ unsigned OpcodeLength(const byte* pc, const byte* end) {
 std::pair<uint32_t, uint32_t> StackEffect(const WasmModule* module,
                                           FunctionSig* sig, const byte* pc,
                                           const byte* end) {
-  WasmFeatures unused_detected_features;
+  WasmFeatures unused_detected_features = WasmFeatures::None();
   WasmDecoder<Decoder::kNoValidate> decoder(
       module, WasmFeatures::All(), &unused_detected_features, sig, pc, end);
   return decoder.StackEffect(pc);
@@ -98,7 +98,7 @@ bool PrintRawWasmCode(AccountingAllocator* allocator, const FunctionBody& body,
                       const WasmModule* module, PrintLocals print_locals,
                       std::ostream& os, std::vector<int>* line_numbers) {
   Zone zone(allocator, ZONE_NAME);
-  WasmFeatures unused_detected_features;
+  WasmFeatures unused_detected_features = WasmFeatures::None();
   WasmDecoder<Decoder::kNoValidate> decoder(module, WasmFeatures::All(),
                                             &unused_detected_features, body.sig,
                                             body.start, body.end);

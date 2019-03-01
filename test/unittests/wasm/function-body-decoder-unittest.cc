@@ -60,7 +60,7 @@ class FunctionBodyDecoderTest : public TestWithZone {
   typedef std::pair<uint32_t, ValueType> LocalsDecl;
   // All features are disabled by default and must be activated with
   // a WASM_FEATURE_SCOPE in individual tests.
-  WasmFeatures enabled_features_;
+  WasmFeatures enabled_features_ = WasmFeatures::None();
 
   FunctionBodyDecoderTest() : module(nullptr), local_decls(zone()) {}
 
@@ -117,7 +117,7 @@ class FunctionBodyDecoderTest : public TestWithZone {
 
     // Validate the code.
     FunctionBody body(sig, 0, code.start(), code.end());
-    WasmFeatures unused_detected_features;
+    WasmFeatures unused_detected_features = WasmFeatures::None();
     DecodeResult result =
         VerifyWasmCode(zone()->allocator(), enabled_features_, module,
                        &unused_detected_features, body);
@@ -3018,7 +3018,7 @@ TEST_F(FunctionBodyDecoderTest, Regression709741) {
 
   for (size_t i = 0; i < arraysize(code); ++i) {
     FunctionBody body(sigs.v_v(), 0, code, code + i);
-    WasmFeatures unused_detected_features;
+    WasmFeatures unused_detected_features = WasmFeatures::None();
     DecodeResult result =
         VerifyWasmCode(zone()->allocator(), WasmFeatures::All(), nullptr,
                        &unused_detected_features, body);
@@ -3375,7 +3375,7 @@ typedef ZoneVector<ValueType> TypesOfLocals;
 class LocalDeclDecoderTest : public TestWithZone {
  public:
   v8::internal::AccountingAllocator allocator;
-  WasmFeatures enabled_features_;
+  WasmFeatures enabled_features_ = WasmFeatures::None();
 
   size_t ExpectRun(TypesOfLocals map, size_t pos, ValueType expected,
                    size_t count) {

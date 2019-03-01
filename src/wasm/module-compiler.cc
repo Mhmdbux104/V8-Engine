@@ -516,7 +516,7 @@ void CompileInParallel(Isolate* isolate, NativeModule* native_module) {
 
   // 2) The background threads and the main thread pick one compilation unit at
   //    a time and execute the parallel phase of the compilation unit.
-  WasmFeatures detected_features;
+  WasmFeatures detected_features = WasmFeatures::None();
   CompilationEnv env = native_module->CreateCompilationEnv();
   // TODO(wasm): This might already execute TurboFan units on the main thread,
   // while waiting for baseline compilation to finish. This can introduce
@@ -577,7 +577,7 @@ void ValidateSequentially(Isolate* isolate, NativeModule* native_module,
           isolate->counters(), module->origin, wasm_decode, function_time);
 
       TimedHistogramScope wasm_decode_function_time_scope(time_counter);
-      WasmFeatures detected;
+      WasmFeatures detected = WasmFeatures::None();
       result = VerifyWasmCode(isolate->allocator(),
                               native_module->enabled_features(), module,
                               &detected, body);

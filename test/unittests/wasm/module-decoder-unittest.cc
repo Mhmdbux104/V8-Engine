@@ -164,7 +164,7 @@ struct ValueTypePair {
 
 class WasmModuleVerifyTest : public TestWithIsolateAndZone {
  public:
-  WasmFeatures enabled_features_;
+  WasmFeatures enabled_features_ = WasmFeatures::None();
 
   ModuleResult DecodeModule(const byte* module_start, const byte* module_end) {
     // Add the wasm magic and version number automatically.
@@ -1308,7 +1308,7 @@ TEST_F(WasmModuleVerifyTest, MultipleTablesWithFlag) {
 
 class WasmSignatureDecodeTest : public TestWithZone {
  public:
-  WasmFeatures enabled_features_;
+  WasmFeatures enabled_features_ = WasmFeatures::None();
 
   FunctionSig* DecodeSig(const byte* start, const byte* end) {
     return DecodeWasmSignatureForTesting(enabled_features_, zone(), start, end);
@@ -1499,7 +1499,7 @@ class WasmFunctionVerifyTest : public TestWithIsolateAndZone {
                                     const WasmModule* module,
                                     const byte* function_start,
                                     const byte* function_end) {
-    WasmFeatures enabled_features;
+    WasmFeatures enabled_features = WasmFeatures::None();
     return DecodeWasmFunctionForTesting(enabled_features, zone(), wire_bytes,
                                         module, function_start, function_end,
                                         isolate()->counters());
@@ -2064,7 +2064,7 @@ class WasmInitExprDecodeTest : public TestWithZone {
  public:
   WasmInitExprDecodeTest() = default;
 
-  WasmFeatures enabled_features_;
+  WasmFeatures enabled_features_ = WasmFeatures::None();
 
   WasmInitExpr DecodeInitExpr(const byte* start, const byte* end) {
     return DecodeWasmInitExprForTesting(enabled_features_, start, end);

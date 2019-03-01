@@ -41,7 +41,6 @@ class WasmFeatures {
   using ref = std::bitset<kNumWasmFeatures>::reference;
   enum Feature : int8_t { FOREACH_WASM_FEATURE(DECL_ENUM, COMMA) };
 
-  constexpr WasmFeatures() noexcept = default;
   explicit constexpr WasmFeatures(FOREACH_WASM_FEATURE(DECL_PARAM,
                                                        COMMA)) noexcept
       : features_(FOREACH_WASM_FEATURE(DO_INIT, |)) {}

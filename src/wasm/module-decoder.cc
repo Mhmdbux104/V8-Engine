@@ -1219,7 +1219,7 @@ class ModuleDecoderImpl : public Decoder {
                                               wasm_decode, function_time);
 
       TimedHistogramScope wasm_decode_function_time_scope(time_counter);
-      WasmFeatures unused_detected_features;
+      WasmFeatures unused_detected_features = WasmFeatures::None();
       result = VerifyWasmCode(allocator, enabled_features_, module,
                               &unused_detected_features, body);
     }
