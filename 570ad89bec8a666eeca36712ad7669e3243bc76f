@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "016508a5_621fe9cf",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-01T08:31:56Z",
+      "side": 1,
+      "message": "How does this work now? Does torque generate the WASM_EXCEPTION_TAG_FIELDS macro list?\nLooks very confusing, also for every future reader of this code. Should we leave a comment explaining how this works? Or leave one central comment somewhere and link to that from here and other places in this CL?",
+      "revId": "570ad89bec8a666eeca36712ad7669e3243bc76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
