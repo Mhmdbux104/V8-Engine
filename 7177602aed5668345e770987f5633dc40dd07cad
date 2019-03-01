@@ -16,6 +16,24 @@
       "revId": "7177602aed5668345e770987f5633dc40dd07cad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28fb61cf_65160029",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-03-01T16:46:00Z",
+      "side": 1,
+      "message": "Actually pipes.quote does not seem to work correctly. The correct escaping for example above is\n\n  \u0027foo\u0027\"\u0027\"\u0027 $FOO\u0027\n\nso we may need to use yet another lib for this.",
+      "parentUuid": "0c51dfd5_3b3885a2",
+      "revId": "7177602aed5668345e770987f5633dc40dd07cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
