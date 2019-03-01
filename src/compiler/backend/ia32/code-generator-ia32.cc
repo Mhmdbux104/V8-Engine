@@ -1953,24 +1953,35 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     }
     case kSSEF32x4Min: {
       DCHECK_EQ(i.OutputSimd128Register(), i.InputSimd128Register(0));
-      __ minps(i.OutputSimd128Register(), i.InputOperand(1));
+      __ movaps(kScratchDoubleReg, i.InputSimd128Register(0));
+      __ cmpps(kScratchDoubleReg, kScratchDoubleReg, 4);  // Unordered?
+      __ minps(i.OutputSimd128Register(), i.InputSimd128Register(1));
+      __ orps(i.OutputSimd128Register(), kScratchDoubleReg);  // re-NaN-imate.
+
       break;
     }
     case kAVXF32x4Min: {
       CpuFeatureScope avx_scope(tasm(), AVX);
+      __ vcmpps(kScratchDoubleReg, i.InputSimd128Register(0), 4);  // Unordered?
       __ vminps(i.OutputSimd128Register(), i.InputSimd128Register(0),
                 i.InputOperand(1));
+      __ vorps(i.OutputSimd128Register(), kScratchDoubleReg);  // re-NaN-imate.
       break;
     }
     case kSSEF32x4Max: {
       DCHECK_EQ(i.OutputSimd128Register(), i.InputSimd128Register(0));
-      __ maxps(i.OutputSimd128Register(), i.InputOperand(1));
+      __ movaps(kScratchDoubleReg, i.InputSimd128Register(0));
+      __ cmpps(kScratchDoubleReg, kScratchDoubleReg, 4);  // Unordered?
+      __ maxps(i.OutputSimd128Register(), i.InputSimd128Register(1));
+      __ orps(i.OutputSimd128Register(), kScratchDoubleReg);  // re-NaN-imate.
       break;
     }
     case kAVXF32x4Max: {
       CpuFeatureScope avx_scope(tasm(), AVX);
+      __ vcmpps(kScratchDoubleReg, i.InputSimd128Register(0), 4);  // Unordered?
       __ vmaxps(i.OutputSimd128Register(), i.InputSimd128Register(0),
                 i.InputOperand(1));
+      __ vorps(i.OutputSimd128Register(), kScratchDoubleReg);  // re-NaN-imate.
       break;
     }
     case kSSEF32x4Eq: {
