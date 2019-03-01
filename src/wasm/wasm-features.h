@@ -56,6 +56,13 @@ class WasmFeatures {
     return WasmFeatures{features_ | other.features_};
   }
 
+  bool operator==(WasmFeatures other) const {
+    return features_ == other.features_;
+  }
+  bool operator!=(WasmFeatures other) const {
+    return features_ != other.features_;
+  }
+
   static constexpr WasmFeatures All() {
     return WasmFeatures{std::bitset<kNumWasmFeatures>{~0ull}};
   }
