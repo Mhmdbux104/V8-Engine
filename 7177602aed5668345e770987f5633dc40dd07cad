@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c51dfd5_3b3885a2",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-03-01T16:43:08Z",
+      "side": 1,
+      "message": "Consider using pipes.quote for this: https://docs.python.org/2/library/pipes.html#pipes.quote, as it gets quite complicated when you have single quotes, e.g.\n\n  foo\u0027 $FOO\n\nis correctly escaped as\n\n  \u0027\\\u0027foo\\\u0027\"\\\u0027\"\\\u0027 $FOO\\\u0027\u0027\n\nand using\n\n  \"foo\u0027 $FOO\"\n\nwill replace $FOO with corresponding environment var value.",
+      "revId": "7177602aed5668345e770987f5633dc40dd07cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
