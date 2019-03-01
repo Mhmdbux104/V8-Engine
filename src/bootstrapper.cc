@@ -229,7 +229,6 @@ class Genesis {
   Handle<JSFunction> InstallTypedArray(const char* name,
                                        ElementsKind elements_kind);
   bool InstallExtraNatives();
-  void InstallBuiltinFunctionIds();
   void InitializeNormalizedMapCaches();
 
   enum ExtensionTraversalState {
@@ -461,7 +460,6 @@ V8_NOINLINE Handle<JSFunction> InstallFunctionWithBuiltinId(
       isolate->factory()->InternalizeUtf8String(name);
   Handle<JSFunction> fun =
       SimpleCreateFunction(isolate, internalized_name, call, len, adapt);
-  fun->shared()->set_builtin_function_id(id);
   JSObject::AddProperty(isolate, base, internalized_name, fun, DONT_ENUM);
   return fun;
 }
@@ -489,9 +487,6 @@ V8_NOINLINE Handle<JSFunction> InstallFunctionAtSymbol(
       isolate->factory()->InternalizeUtf8String(symbol_string);
   Handle<JSFunction> fun =
       SimpleCreateFunction(isolate, internalized_symbol, call, len, adapt);
-  if (id != BuiltinFunctionId::kInvalidBuiltinFunctionId) {
-    fun->shared()->set_builtin_function_id(id);
-  }
   JSObject::AddProperty(isolate, base, symbol, fun, attrs);
   return fun;
 }
@@ -554,7 +549,6 @@ V8_NOINLINE Handle<JSFunction> SimpleInstallGetter(
     Builtins::Name call, bool adapt, BuiltinFunctionId id) {
   Handle<JSFunction> fun =
       SimpleInstallGetter(isolate, base, name, call, adapt);
-  fun->shared()->set_builtin_function_id(id);
   return fun;
 }
 
@@ -1559,7 +1553,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
         "[Symbol.hasInstance]", Builtins::kFunctionPrototypeHasInstance, 1,
         true,
         static_cast<PropertyAttributes>(DONT_ENUM | DONT_DELETE | READ_ONLY),
-        BuiltinFunctionId::kFunctionHasInstance);
+        BuiltinFunctionId::kFunctionPrototypeHasInstance);
     native_context()->set_function_has_instance(*has_instance);
 
     // Complete setting up function maps.
@@ -1628,8 +1622,6 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
         isolate_, global, "Array", JS_ARRAY_TYPE, JSArray::kSize, 0,
         isolate_->initial_object_prototype(), Builtins::kArrayConstructor);
     array_function->shared()->DontAdaptArguments();
-    array_function->shared()->set_builtin_function_id(
-        BuiltinFunctionId::kArrayConstructor);
 
     // This seems a bit hackish, but we need to make sure Array.length
     // is 1.
@@ -1718,17 +1710,17 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     {  // Set up iterator-related properties.
       Handle<JSFunction> keys = InstallFunctionWithBuiltinId(
           isolate_, proto, "keys", Builtins::kArrayPrototypeKeys, 0, true,
-          BuiltinFunctionId::kArrayKeys);
+          BuiltinFunctionId::kArrayPrototypeKeys);
       native_context()->set_array_keys_iterator(*keys);
 
       Handle<JSFunction> entries = InstallFunctionWithBuiltinId(
           isolate_, proto, "entries", Builtins::kArrayPrototypeEntries, 0, true,
-          BuiltinFunctionId::kArrayEntries);
+          BuiltinFunctionId::kArrayPrototypeEntries);
       native_context()->set_array_entries_iterator(*entries);
 
       Handle<JSFunction> values = InstallFunctionWithBuiltinId(
           isolate_, proto, "values", Builtins::kArrayPrototypeValues, 0, true,
-          BuiltinFunctionId::kArrayValues);
+          BuiltinFunctionId::kArrayPrototypeValues);
       JSObject::AddProperty(isolate_, proto, factory->iterator_symbol(), values,
                             DONT_ENUM);
       native_context()->set_array_values_iterator(*values);
@@ -1790,9 +1782,10 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     InstallToStringTag(isolate_, array_iterator_prototype,
                        factory->ArrayIterator_string());
 
-    InstallFunctionWithBuiltinId(isolate_, array_iterator_prototype, "next",
-                                 Builtins::kArrayIteratorPrototypeNext, 0, true,
-                                 BuiltinFunctionId::kArrayIteratorNext);
+    InstallFunctionWithBuiltinId(
+        isolate_, array_iterator_prototype, "next",
+        Builtins::kArrayIteratorPrototypeNext, 0, true,
+        BuiltinFunctionId::kArrayIteratorPrototypeNext);
 
     Handle<JSFunction> array_iterator_function =
         CreateFunction(isolate_, factory->ArrayIterator_string(),
@@ -1810,8 +1803,6 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     Handle<JSFunction> number_fun = InstallFunction(
         isolate_, global, "Number", JS_VALUE_TYPE, JSValue::kSize, 0,
         isolate_->initial_object_prototype(), Builtins::kNumberConstructor);
-    number_fun->shared()->set_builtin_function_id(
-        BuiltinFunctionId::kNumberConstructor);
     number_fun->shared()->DontAdaptArguments();
     number_fun->shared()->set_length(1);
     InstallWithIntrinsicDefaultProto(isolate_, number_fun,
@@ -1921,8 +1912,6 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     Handle<JSFunction> string_fun = InstallFunction(
         isolate_, global, "String", JS_VALUE_TYPE, JSValue::kSize, 0,
         isolate_->initial_object_prototype(), Builtins::kStringConstructor);
-    string_fun->shared()->set_builtin_function_id(
-        BuiltinFunctionId::kStringConstructor);
     string_fun->shared()->DontAdaptArguments();
     string_fun->shared()->set_length(1);
     InstallWithIntrinsicDefaultProto(isolate_, string_fun,
@@ -2083,10 +2072,10 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     SimpleInstallFunction(isolate_, prototype, "valueOf",
                           Builtins::kStringPrototypeValueOf, 0, true);
 
-    InstallFunctionAtSymbol(isolate_, prototype, factory->iterator_symbol(),
-                            "[Symbol.iterator]",
-                            Builtins::kStringPrototypeIterator, 0, true,
-                            DONT_ENUM, BuiltinFunctionId::kStringIterator);
+    InstallFunctionAtSymbol(
+        isolate_, prototype, factory->iterator_symbol(), "[Symbol.iterator]",
+        Builtins::kStringPrototypeIterator, 0, true, DONT_ENUM,
+        BuiltinFunctionId::kStringPrototypeIterator);
   }
 
   {  // --- S t r i n g I t e r a t o r ---
@@ -2099,9 +2088,10 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
 
     InstallToStringTag(isolate_, string_iterator_prototype, "String Iterator");
 
-    InstallFunctionWithBuiltinId(isolate_, string_iterator_prototype, "next",
-                                 Builtins::kStringIteratorPrototypeNext, 0,
-                                 true, BuiltinFunctionId::kStringIteratorNext);
+    InstallFunctionWithBuiltinId(
+        isolate_, string_iterator_prototype, "next",
+        Builtins::kStringIteratorPrototypeNext, 0, true,
+        BuiltinFunctionId::kStringIteratorPrototypeNext);
 
     Handle<JSFunction> string_iterator_function = CreateFunction(
         isolate_, factory->InternalizeUtf8String("StringIterator"),
@@ -2118,8 +2108,6 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     Handle<JSFunction> symbol_fun = InstallFunction(
         isolate_, global, "Symbol", JS_VALUE_TYPE, JSValue::kSize, 0,
         factory->the_hole_value(), Builtins::kSymbolConstructor);
-    symbol_fun->shared()->set_builtin_function_id(
-        BuiltinFunctionId::kSymbolConstructor);
     symbol_fun->shared()->set_length(0);
     symbol_fun->shared()->DontAdaptArguments();
     native_context()->set_symbol_function(*symbol_fun);
@@ -2343,7 +2331,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
 
     InstallFunctionWithBuiltinId(isolate_, promise_fun, "resolve",
                                  Builtins::kPromiseResolveTrampoline, 1, true,
-                                 BuiltinFunctionId::kPromiseResolve);
+                                 BuiltinFunctionId::kPromiseResolveTrampoline);
 
     InstallFunctionWithBuiltinId(isolate_, promise_fun, "reject",
                                  Builtins::kPromiseReject, 1, true,
@@ -3150,29 +3138,29 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                         Builtins::kTypedArrayPrototypeBuffer, false);
     SimpleInstallGetter(isolate_, prototype, factory->byte_length_string(),
                         Builtins::kTypedArrayPrototypeByteLength, true,
-                        BuiltinFunctionId::kTypedArrayByteLength);
+                        BuiltinFunctionId::kTypedArrayPrototypeByteLength);
     SimpleInstallGetter(isolate_, prototype, factory->byte_offset_string(),
                         Builtins::kTypedArrayPrototypeByteOffset, true,
-                        BuiltinFunctionId::kTypedArrayByteOffset);
+                        BuiltinFunctionId::kTypedArrayPrototypeByteOffset);
     SimpleInstallGetter(isolate_, prototype, factory->length_string(),
                         Builtins::kTypedArrayPrototypeLength, true,
-                        BuiltinFunctionId::kTypedArrayLength);
+                        BuiltinFunctionId::kTypedArrayPrototypeLength);
     SimpleInstallGetter(isolate_, prototype, factory->to_string_tag_symbol(),
                         Builtins::kTypedArrayPrototypeToStringTag, true,
-                        BuiltinFunctionId::kTypedArrayToStringTag);
+                        BuiltinFunctionId::kTypedArrayPrototypeToStringTag);
 
     // Install "keys", "values" and "entries" methods on the {prototype}.
-    InstallFunctionWithBuiltinId(isolate_, prototype, "entries",
-                                 Builtins::kTypedArrayPrototypeEntries, 0, true,
-                                 BuiltinFunctionId::kTypedArrayEntries);
+    InstallFunctionWithBuiltinId(
+        isolate_, prototype, "entries", Builtins::kTypedArrayPrototypeEntries,
+        0, true, BuiltinFunctionId::kTypedArrayPrototypeEntries);
 
     InstallFunctionWithBuiltinId(isolate_, prototype, "keys",
                                  Builtins::kTypedArrayPrototypeKeys, 0, true,
-                                 BuiltinFunctionId::kTypedArrayKeys);
+                                 BuiltinFunctionId::kTypedArrayPrototypeKeys);
 
     Handle<JSFunction> values = InstallFunctionWithBuiltinId(
         isolate_, prototype, "values", Builtins::kTypedArrayPrototypeValues, 0,
-        true, BuiltinFunctionId::kTypedArrayValues);
+        true, BuiltinFunctionId::kTypedArrayPrototypeValues);
     JSObject::AddProperty(isolate_, prototype, factory->iterator_symbol(),
                           values, DONT_ENUM);
 
@@ -3256,13 +3244,13 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     // on the {prototype}.
     SimpleInstallGetter(isolate_, prototype, factory->buffer_string(),
                         Builtins::kDataViewPrototypeGetBuffer, false,
-                        BuiltinFunctionId::kDataViewBuffer);
+                        BuiltinFunctionId::kDataViewPrototypeGetBuffer);
     SimpleInstallGetter(isolate_, prototype, factory->byte_length_string(),
                         Builtins::kDataViewPrototypeGetByteLength, false,
-                        BuiltinFunctionId::kDataViewByteLength);
+                        BuiltinFunctionId::kDataViewPrototypeGetByteLength);
     SimpleInstallGetter(isolate_, prototype, factory->byte_offset_string(),
                         Builtins::kDataViewPrototypeGetByteOffset, false,
-                        BuiltinFunctionId::kDataViewByteOffset);
+                        BuiltinFunctionId::kDataViewPrototypeGetByteOffset);
 
     SimpleInstallFunction(isolate_, prototype, "getInt8",
                           Builtins::kDataViewPrototypeGetInt8, 1, false);
@@ -3353,9 +3341,10 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                           Builtins::kMapPrototypeForEach, 1, false);
     SimpleInstallFunction(isolate_, prototype, "keys",
                           Builtins::kMapPrototypeKeys, 0, true);
-    SimpleInstallGetter(
-        isolate_, prototype, factory->InternalizeUtf8String("size"),
-        Builtins::kMapPrototypeGetSize, true, BuiltinFunctionId::kMapSize);
+    SimpleInstallGetter(isolate_, prototype,
+                        factory->InternalizeUtf8String("size"),
+                        Builtins::kMapPrototypeGetSize, true,
+                        BuiltinFunctionId::kMapPrototypeGetSize);
     SimpleInstallFunction(isolate_, prototype, "values",
                           Builtins::kMapPrototypeValues, 0, true);
 
@@ -3368,8 +3357,6 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     Handle<JSFunction> bigint_fun = InstallFunction(
         isolate_, global, "BigInt", JS_VALUE_TYPE, JSValue::kSize, 0,
         factory->the_hole_value(), Builtins::kBigIntConstructor);
-    bigint_fun->shared()->set_builtin_function_id(
-        BuiltinFunctionId::kBigIntConstructor);
     bigint_fun->shared()->DontAdaptArguments();
     bigint_fun->shared()->set_length(1);
     InstallWithIntrinsicDefaultProto(isolate_, bigint_fun,
@@ -3441,9 +3428,10 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                           Builtins::kSetPrototypeEntries, 0, true);
     SimpleInstallFunction(isolate_, prototype, "forEach",
                           Builtins::kSetPrototypeForEach, 1, false);
-    SimpleInstallGetter(
-        isolate_, prototype, factory->InternalizeUtf8String("size"),
-        Builtins::kSetPrototypeGetSize, true, BuiltinFunctionId::kSetSize);
+    SimpleInstallGetter(isolate_, prototype,
+                        factory->InternalizeUtf8String("size"),
+                        Builtins::kSetPrototypeGetSize, true,
+                        BuiltinFunctionId::kSetPrototypeGetSize);
     Handle<JSFunction> values = SimpleInstallFunction(
         isolate_, prototype, "values", Builtins::kSetPrototypeValues, 0, true);
     JSObject::AddProperty(isolate_, prototype, factory->keys_string(), values,
@@ -3946,38 +3934,6 @@ bool Genesis::CompileExtension(Isolate* isolate, v8::Extension* extension) {
               .is_null();
 }
 
-static Handle<JSObject> ResolveBuiltinIdHolder(Isolate* isolate,
-                                               Handle<Context> native_context,
-                                               const char* holder_expr) {
-  Factory* factory = isolate->factory();
-  Handle<JSGlobalObject> global(native_context->global_object(), isolate);
-  const char* period_pos = strchr(holder_expr, '.');
-  if (period_pos == nullptr) {
-    return Handle<JSObject>::cast(
-        Object::GetPropertyOrElement(
-            isolate, global, factory->InternalizeUtf8String(holder_expr))
-            .ToHandleChecked());
-  }
-  const char* inner = period_pos + 1;
-  DCHECK(!strchr(inner, '.'));
-  Vector<const char> property(holder_expr,
-                              static_cast<int>(period_pos - holder_expr));
-  Handle<String> property_string = factory->InternalizeUtf8String(property);
-  DCHECK(!property_string.is_null());
-  Handle<JSObject> object = Handle<JSObject>::cast(
-      JSReceiver::GetProperty(isolate, global, property_string)
-          .ToHandleChecked());
-  if (strcmp("prototype", inner) == 0) {
-    Handle<JSFunction> function = Handle<JSFunction>::cast(object);
-    return Handle<JSObject>(JSObject::cast(function->prototype()), isolate);
-  }
-  Handle<String> inner_string = factory->InternalizeUtf8String(inner);
-  DCHECK(!inner_string.is_null());
-  Handle<Object> value =
-      JSReceiver::GetProperty(isolate, object, inner_string).ToHandleChecked();
-  return Handle<JSObject>::cast(value);
-}
-
 void Genesis::ConfigureUtilsObject() {
   // We still need the utils object after deserialization.
   if (isolate()->serializer_enabled()) return;
@@ -4063,7 +4019,7 @@ void Genesis::InitializeIteratorFunctions() {
     // Install the next function on the {prototype}.
     InstallFunctionWithBuiltinId(isolate, prototype, "next",
                                  Builtins::kSetIteratorPrototypeNext, 0, true,
-                                 BuiltinFunctionId::kSetIteratorNext);
+                                 BuiltinFunctionId::kSetIteratorPrototypeNext);
     native_context->set_initial_set_iterator_prototype(*prototype);
 
     // Setup SetIterator constructor.
@@ -4094,7 +4050,7 @@ void Genesis::InitializeIteratorFunctions() {
     // Install the next function on the {prototype}.
     InstallFunctionWithBuiltinId(isolate, prototype, "next",
                                  Builtins::kMapIteratorPrototypeNext, 0, true,
-                                 BuiltinFunctionId::kMapIteratorNext);
+                                 BuiltinFunctionId::kMapIteratorPrototypeNext);
     native_context->set_initial_map_iterator_prototype(*prototype);
 
     // Setup MapIterator constructor.
@@ -4621,9 +4577,10 @@ Handle<JSFunction> Genesis::CreateArrayBuffer(
                                    BuiltinFunctionId::kArrayBufferIsView);
 
       // Install the "byteLength" getter on the {prototype}.
-      SimpleInstallGetter(isolate(), prototype, factory()->byte_length_string(),
-                          Builtins::kArrayBufferPrototypeGetByteLength, false,
-                          BuiltinFunctionId::kArrayBufferByteLength);
+      SimpleInstallGetter(
+          isolate(), prototype, factory()->byte_length_string(),
+          Builtins::kArrayBufferPrototypeGetByteLength, false,
+          BuiltinFunctionId::kArrayBufferPrototypeGetByteLength);
 
       SimpleInstallFunction(isolate(), prototype, "slice",
                             Builtins::kArrayBufferPrototypeSlice, 2, true);
@@ -4631,10 +4588,10 @@ Handle<JSFunction> Genesis::CreateArrayBuffer(
 
     case SHARED_ARRAY_BUFFER:
       // Install the "byteLength" getter on the {prototype}.
-      SimpleInstallGetter(isolate(), prototype, factory()->byte_length_string(),
-                          Builtins::kSharedArrayBufferPrototypeGetByteLength,
-                          false,
-                          BuiltinFunctionId::kSharedArrayBufferByteLength);
+      SimpleInstallGetter(
+          isolate(), prototype, factory()->byte_length_string(),
+          Builtins::kSharedArrayBufferPrototypeGetByteLength, false,
+          BuiltinFunctionId::kSharedArrayBufferPrototypeGetByteLength);
 
       SimpleInstallFunction(isolate(), prototype, "slice",
                             Builtins::kSharedArrayBufferPrototypeSlice, 2,
@@ -4883,8 +4840,6 @@ bool Genesis::InstallNatives() {
     proto->set_elements(ReadOnlyRoots(heap()).empty_fixed_array());
   }
 
-  InstallBuiltinFunctionIds();
-
   // Create a map for accessor property descriptors (a variant of JSObject
   // that predefines four properties get, set, configurable and enumerable).
   {
@@ -5105,40 +5060,6 @@ bool Genesis::InstallExtraNatives() {
 
   return true;
 }
-
-
-static void InstallBuiltinFunctionId(Isolate* isolate, Handle<JSObject> holder,
-                                     const char* function_name,
-                                     BuiltinFunctionId id) {
-  Handle<Object> function_object =
-      JSReceiver::GetProperty(isolate, holder, function_name).ToHandleChecked();
-  Handle<JSFunction> function = Handle<JSFunction>::cast(function_object);
-  function->shared()->set_builtin_function_id(id);
-}
-
-#define INSTALL_BUILTIN_ID(holder_expr, fun_name, name) \
-  {#holder_expr, #fun_name, BuiltinFunctionId::k##name},
-
-void Genesis::InstallBuiltinFunctionIds() {
-  HandleScope scope(isolate());
-  struct BuiltinFunctionIds {
-    const char* holder_expr;
-    const char* fun_name;
-    BuiltinFunctionId id;
-  };
-
-  const BuiltinFunctionIds builtins[] = {
-      FUNCTIONS_WITH_ID_LIST(INSTALL_BUILTIN_ID)};
-
-  for (const BuiltinFunctionIds& builtin : builtins) {
-    Handle<JSObject> holder = ResolveBuiltinIdHolder(
-        isolate(), native_context(), builtin.holder_expr);
-    InstallBuiltinFunctionId(isolate(), holder, builtin.fun_name, builtin.id);
-  }
-}
-
-#undef INSTALL_BUILTIN_ID
-
 
 void Genesis::InitializeNormalizedMapCaches() {
   Handle<NormalizedMapCache> cache = NormalizedMapCache::New(isolate());
