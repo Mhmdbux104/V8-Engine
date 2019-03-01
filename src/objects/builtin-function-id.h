@@ -19,136 +19,144 @@ namespace internal {
 //
 // Installation of ids for the selected builtin functions is handled
 // by the bootstrapper.
-#define FUNCTIONS_WITH_ID_LIST(V)                           \
-  V(Array, isArray, ArrayIsArray)                           \
-  V(Array.prototype, concat, ArrayConcat)                   \
-  V(Array.prototype, every, ArrayEvery)                     \
-  V(Array.prototype, fill, ArrayFill)                       \
-  V(Array.prototype, filter, ArrayFilter)                   \
-  V(Array.prototype, findIndex, ArrayFindIndex)             \
-  V(Array.prototype, forEach, ArrayForEach)                 \
-  V(Array.prototype, includes, ArrayIncludes)               \
-  V(Array.prototype, indexOf, ArrayIndexOf)                 \
-  V(Array.prototype, join, ArrayJoin)                       \
-  V(Array.prototype, lastIndexOf, ArrayLastIndexOf)         \
-  V(Array.prototype, map, ArrayMap)                         \
-  V(Array.prototype, pop, ArrayPop)                         \
-  V(Array.prototype, push, ArrayPush)                       \
-  V(Array.prototype, reverse, ArrayReverse)                 \
-  V(Array.prototype, shift, ArrayShift)                     \
-  V(Array.prototype, slice, ArraySlice)                     \
-  V(Array.prototype, some, ArraySome)                       \
-  V(Array.prototype, splice, ArraySplice)                   \
-  V(Array.prototype, unshift, ArrayUnshift)                 \
-  V(Date, now, DateNow)                                     \
-  V(Date.prototype, getDate, DateGetDate)                   \
-  V(Date.prototype, getDay, DateGetDay)                     \
-  V(Date.prototype, getFullYear, DateGetFullYear)           \
-  V(Date.prototype, getHours, DateGetHours)                 \
-  V(Date.prototype, getMilliseconds, DateGetMilliseconds)   \
-  V(Date.prototype, getMinutes, DateGetMinutes)             \
-  V(Date.prototype, getMonth, DateGetMonth)                 \
-  V(Date.prototype, getSeconds, DateGetSeconds)             \
-  V(Date.prototype, getTime, DateGetTime)                   \
-  V(Function.prototype, apply, FunctionApply)               \
-  V(Function.prototype, bind, FunctionBind)                 \
-  V(Function.prototype, call, FunctionCall)                 \
-  V(Object, assign, ObjectAssign)                           \
-  V(Object, create, ObjectCreate)                           \
-  V(Object, is, ObjectIs)                                   \
-  V(Object.prototype, hasOwnProperty, ObjectHasOwnProperty) \
-  V(Object.prototype, isPrototypeOf, ObjectIsPrototypeOf)   \
-  V(Object.prototype, toString, ObjectToString)             \
-  V(RegExp.prototype, compile, RegExpCompile)               \
-  V(RegExp.prototype, exec, RegExpExec)                     \
-  V(RegExp.prototype, test, RegExpTest)                     \
-  V(RegExp.prototype, toString, RegExpToString)             \
-  V(String.prototype, charCodeAt, StringCharCodeAt)         \
-  V(String.prototype, charAt, StringCharAt)                 \
-  V(String.prototype, codePointAt, StringCodePointAt)       \
-  V(String.prototype, concat, StringConcat)                 \
-  V(String.prototype, endsWith, StringEndsWith)             \
-  V(String.prototype, includes, StringIncludes)             \
-  V(String.prototype, indexOf, StringIndexOf)               \
-  V(String.prototype, lastIndexOf, StringLastIndexOf)       \
-  V(String.prototype, repeat, StringRepeat)                 \
-  V(String.prototype, slice, StringSlice)                   \
-  V(String.prototype, startsWith, StringStartsWith)         \
-  V(String.prototype, substr, StringSubstr)                 \
-  V(String.prototype, substring, StringSubstring)           \
-  V(String.prototype, toLowerCase, StringToLowerCase)       \
-  V(String.prototype, toString, StringToString)             \
-  V(String.prototype, toUpperCase, StringToUpperCase)       \
-  V(String.prototype, trim, StringTrim)                     \
-  V(String.prototype, trimLeft, StringTrimStart)            \
-  V(String.prototype, trimRight, StringTrimEnd)             \
-  V(String.prototype, valueOf, StringValueOf)               \
-  V(String, fromCharCode, StringFromCharCode)               \
-  V(String, fromCodePoint, StringFromCodePoint)             \
-  V(String, raw, StringRaw)                                 \
-  V(Math, random, MathRandom)                               \
-  V(Math, floor, MathFloor)                                 \
-  V(Math, round, MathRound)                                 \
-  V(Math, ceil, MathCeil)                                   \
-  V(Math, abs, MathAbs)                                     \
-  V(Math, log, MathLog)                                     \
-  V(Math, log1p, MathLog1p)                                 \
-  V(Math, log2, MathLog2)                                   \
-  V(Math, log10, MathLog10)                                 \
-  V(Math, cbrt, MathCbrt)                                   \
-  V(Math, exp, MathExp)                                     \
-  V(Math, expm1, MathExpm1)                                 \
-  V(Math, sqrt, MathSqrt)                                   \
-  V(Math, pow, MathPow)                                     \
-  V(Math, max, MathMax)                                     \
-  V(Math, min, MathMin)                                     \
-  V(Math, cos, MathCos)                                     \
-  V(Math, cosh, MathCosh)                                   \
-  V(Math, sign, MathSign)                                   \
-  V(Math, sin, MathSin)                                     \
-  V(Math, sinh, MathSinh)                                   \
-  V(Math, tan, MathTan)                                     \
-  V(Math, tanh, MathTanh)                                   \
-  V(Math, acos, MathAcos)                                   \
-  V(Math, acosh, MathAcosh)                                 \
-  V(Math, asin, MathAsin)                                   \
-  V(Math, asinh, MathAsinh)                                 \
-  V(Math, atan, MathAtan)                                   \
-  V(Math, atan2, MathAtan2)                                 \
-  V(Math, atanh, MathAtanh)                                 \
-  V(Math, imul, MathImul)                                   \
-  V(Math, clz32, MathClz32)                                 \
-  V(Math, fround, MathFround)                               \
-  V(Math, trunc, MathTrunc)                                 \
-  V(Number, isFinite, NumberIsFinite)                       \
-  V(Number, isInteger, NumberIsInteger)                     \
-  V(Number, isNaN, NumberIsNaN)                             \
-  V(Number, isSafeInteger, NumberIsSafeInteger)             \
-  V(Number, parseFloat, NumberParseFloat)                   \
-  V(Number, parseInt, NumberParseInt)                       \
-  V(Number.prototype, toString, NumberToString)             \
-  V(Map.prototype, clear, MapClear)                         \
-  V(Map.prototype, delete, MapDelete)                       \
-  V(Map.prototype, entries, MapEntries)                     \
-  V(Map.prototype, forEach, MapForEach)                     \
-  V(Map.prototype, has, MapHas)                             \
-  V(Map.prototype, keys, MapKeys)                           \
-  V(Map.prototype, get, MapGet)                             \
-  V(Map.prototype, set, MapSet)                             \
-  V(Map.prototype, values, MapValues)                       \
-  V(Set.prototype, add, SetAdd)                             \
-  V(Set.prototype, clear, SetClear)                         \
-  V(Set.prototype, delete, SetDelete)                       \
-  V(Set.prototype, entries, SetEntries)                     \
-  V(Set.prototype, forEach, SetForEach)                     \
-  V(Set.prototype, has, SetHas)                             \
-  V(Set.prototype, values, SetValues)                       \
-  V(WeakMap.prototype, delete, WeakMapDelete)               \
-  V(WeakMap.prototype, has, WeakMapHas)                     \
-  V(WeakMap.prototype, set, WeakMapSet)                     \
-  V(WeakSet.prototype, add, WeakSetAdd)                     \
-  V(WeakSet.prototype, delete, WeakSetDelete)               \
+#define FUNCTIONS_WITH_ID_LIST(V)                                    \
+  V(Array, isArray, ArrayIsArray)                                    \
+  V(Array.prototype, concat, ArrayConcat)                            \
+  V(Array.prototype, every, ArrayEvery)                              \
+  V(Array.prototype, fill, ArrayPrototypeFill)                       \
+  V(Array.prototype, filter, ArrayFilter)                            \
+  V(Array.prototype, findIndex, ArrayPrototypeFindIndex)             \
+  V(Array.prototype, forEach, ArrayForEach)                          \
+  V(Array.prototype, includes, ArrayIncludes)                        \
+  V(Array.prototype, indexOf, ArrayIndexOf)                          \
+  V(Array.prototype, join, ArrayPrototypeJoin)                       \
+  V(Array.prototype, lastIndexOf, ArrayPrototypeLastIndexOf)         \
+  V(Array.prototype, map, ArrayMap)                                  \
+  V(Array.prototype, pop, ArrayPop)                                  \
+  V(Array.prototype, push, ArrayPush)                                \
+  V(Array.prototype, reverse, ArrayPrototypeReverse)                 \
+  V(Array.prototype, shift, ArrayShift)                              \
+  V(Array.prototype, slice, ArrayPrototypeSlice)                     \
+  V(Array.prototype, some, ArraySome)                                \
+  V(Array.prototype, splice, ArrayPrototypeSplice)                   \
+  V(Array.prototype, unshift, ArrayUnshift)                          \
+  V(Date, now, DateNow)                                              \
+  V(Date.prototype, getDate, DatePrototypeGetDate)                   \
+  V(Date.prototype, getDay, DatePrototypeGetDay)                     \
+  V(Date.prototype, getFullYear, DatePrototypeGetFullYear)           \
+  V(Date.prototype, getHours, DatePrototypeGetHours)                 \
+  V(Date.prototype, getMilliseconds, DatePrototypeGetMilliseconds)   \
+  V(Date.prototype, getMinutes, DatePrototypeGetMinutes)             \
+  V(Date.prototype, getMonth, DatePrototypeGetMonth)                 \
+  V(Date.prototype, getSeconds, DatePrototypeGetSeconds)             \
+  V(Date.prototype, getTime, DatePrototypeGetTime)                   \
+  V(Function.prototype, apply, FunctionPrototypeApply)               \
+  V(Function.prototype, bind, FunctionPrototypeBind)                 \
+  V(Function.prototype, call, FunctionPrototypeCall)                 \
+  V(Object, assign, ObjectAssign)                                    \
+  V(Object, create, ObjectCreate)                                    \
+  V(Object, is, ObjectIs)                                            \
+  V(Object.prototype, hasOwnProperty, ObjectPrototypeHasOwnProperty) \
+  V(Object.prototype, isPrototypeOf, ObjectPrototypeIsPrototypeOf)   \
+  V(Object.prototype, toString, ObjectToString)                      \
+  V(RegExp.prototype, compile, RegExpPrototypeCompile)               \
+  V(RegExp.prototype, exec, RegExpPrototypeExec)                     \
+  V(RegExp.prototype, test, RegExpPrototypeTest)                     \
+  V(RegExp.prototype, toString, RegExpPrototypeToString)             \
+  V(String.prototype, charCodeAt, StringPrototypeCharCodeAt)         \
+  V(String.prototype, charAt, StringCharAt)                          \
+  V(String.prototype, codePointAt, StringPrototypeCodePointAt)       \
+  V(String.prototype, concat, StringPrototypeConcat)                 \
+  V(String.prototype, endsWith, StringPrototypeEndsWith)             \
+  V(String.prototype, includes, StringPrototypeIncludes)             \
+  V(String.prototype, indexOf, StringPrototypeIndexOf)               \
+  V(String.prototype, lastIndexOf, StringPrototypeLastIndexOf)       \
+  V(String.prototype, repeat, StringRepeat)                          \
+  V(String.prototype, slice, StringPrototypeSlice)                   \
+  V(String.prototype, startsWith, StringPrototypeStartsWith)         \
+  V(String.prototype, substr, StringPrototypeSubstr)                 \
+  V(String.prototype, substring, StringSubstring)                    \
+  V(String.prototype, toString, StringPrototypeToString)             \
+  V(String.prototype, trim, StringPrototypeTrim)                     \
+  V(String.prototype, trimLeft, StringPrototypeTrimStart)            \
+  V(String.prototype, trimRight, StringPrototypeTrimEnd)             \
+  V(String.prototype, valueOf, StringPrototypeValueOf)               \
+  V(String, fromCharCode, StringFromCharCode)                        \
+  V(String, fromCodePoint, StringFromCodePoint)                      \
+  V(String, raw, StringRaw)                                          \
+  V(Math, random, MathRandom)                                        \
+  V(Math, floor, MathFloor)                                          \
+  V(Math, round, MathRound)                                          \
+  V(Math, ceil, MathCeil)                                            \
+  V(Math, abs, MathAbs)                                              \
+  V(Math, log, MathLog)                                              \
+  V(Math, log1p, MathLog1p)                                          \
+  V(Math, log2, MathLog2)                                            \
+  V(Math, log10, MathLog10)                                          \
+  V(Math, cbrt, MathCbrt)                                            \
+  V(Math, exp, MathExp)                                              \
+  V(Math, expm1, MathExpm1)                                          \
+  V(Math, sqrt, MathSqrt)                                            \
+  V(Math, pow, MathPow)                                              \
+  V(Math, max, MathMax)                                              \
+  V(Math, min, MathMin)                                              \
+  V(Math, cos, MathCos)                                              \
+  V(Math, cosh, MathCosh)                                            \
+  V(Math, sign, MathSign)                                            \
+  V(Math, sin, MathSin)                                              \
+  V(Math, sinh, MathSinh)                                            \
+  V(Math, tan, MathTan)                                              \
+  V(Math, tanh, MathTanh)                                            \
+  V(Math, acos, MathAcos)                                            \
+  V(Math, acosh, MathAcosh)                                          \
+  V(Math, asin, MathAsin)                                            \
+  V(Math, asinh, MathAsinh)                                          \
+  V(Math, atan, MathAtan)                                            \
+  V(Math, atan2, MathAtan2)                                          \
+  V(Math, atanh, MathAtanh)                                          \
+  V(Math, imul, MathImul)                                            \
+  V(Math, clz32, MathClz32)                                          \
+  V(Math, fround, MathFround)                                        \
+  V(Math, trunc, MathTrunc)                                          \
+  V(Number, isFinite, NumberIsFinite)                                \
+  V(Number, isInteger, NumberIsInteger)                              \
+  V(Number, isNaN, NumberIsNaN)                                      \
+  V(Number, isSafeInteger, NumberIsSafeInteger)                      \
+  V(Number, parseFloat, NumberParseFloat)                            \
+  V(Number, parseInt, NumberParseInt)                                \
+  V(Number.prototype, toString, NumberToString)                      \
+  V(Map.prototype, clear, MapPrototypeClear)                         \
+  V(Map.prototype, delete, MapPrototypeDelete)                       \
+  V(Map.prototype, entries, MapPrototypeEntries)                     \
+  V(Map.prototype, forEach, MapPrototypeForEach)                     \
+  V(Map.prototype, has, MapPrototypeHas)                             \
+  V(Map.prototype, keys, MapPrototypeKeys)                           \
+  V(Map.prototype, get, MapPrototypeGet)                             \
+  V(Map.prototype, set, MapPrototypeSet)                             \
+  V(Map.prototype, values, MapPrototypeValues)                       \
+  V(Set.prototype, add, SetPrototypeAdd)                             \
+  V(Set.prototype, clear, SetPrototypeClear)                         \
+  V(Set.prototype, delete, SetPrototypeDelete)                       \
+  V(Set.prototype, entries, SetPrototypeEntries)                     \
+  V(Set.prototype, forEach, SetPrototypeForEach)                     \
+  V(Set.prototype, has, SetPrototypeHas)                             \
+  V(Set.prototype, values, SetPrototypeValues)                       \
+  V(WeakMap.prototype, delete, WeakMapPrototypeDelete)               \
+  V(WeakMap.prototype, has, WeakMapHas)                              \
+  V(WeakMap.prototype, set, WeakMapPrototypeSet)                     \
+  V(WeakSet.prototype, add, WeakSetPrototypeAdd)                     \
+  V(WeakSet.prototype, delete, WeakSetPrototypeDelete)               \
   V(WeakSet.prototype, has, WeakSetHas)
+
+#ifdef V8_INTL_SUPPORT
+#define INTL_FUNCTIONS_WITH_ID_LIST(V)                             \
+  V(String.prototype, toLowerCase, StringPrototypeToLowerCaseIntl) \
+  V(String.prototype, toUpperCase, StringPrototypeToUpperCaseIntl)
+#else
+#define INTL_FUNCTIONS_WITH_ID_LIST(V)                         \
+  V(String.prototype, toLowerCase, StringPrototypeToLowerCase) \
+  V(String.prototype, toUpperCase, StringPrototypeToUpperCase)
+#endif
 
 #define ATOMIC_FUNCTIONS_WITH_ID_LIST(V)              \
   V(Atomics, load, AtomicsLoad)                       \
@@ -165,24 +173,25 @@ enum class BuiltinFunctionId : uint8_t {
   kArrayConstructor,
 #define DECL_FUNCTION_ID(ignored1, ignore2, name) k##name,
   FUNCTIONS_WITH_ID_LIST(DECL_FUNCTION_ID)
-      ATOMIC_FUNCTIONS_WITH_ID_LIST(DECL_FUNCTION_ID)
+      INTL_FUNCTIONS_WITH_ID_LIST(DECL_FUNCTION_ID)
+          ATOMIC_FUNCTIONS_WITH_ID_LIST(DECL_FUNCTION_ID)
 #undef DECL_FUNCTION_ID
   // These are manually assigned to special getters during bootstrapping.
-  kArrayBufferByteLength,
+  kArrayBufferPrototypeGetByteLength,
   kArrayBufferIsView,
-  kArrayEntries,
-  kArrayKeys,
-  kArrayValues,
-  kArrayIteratorNext,
+  kArrayPrototypeEntries,
+  kArrayPrototypeKeys,
+  kArrayPrototypeValues,
+  kArrayIteratorPrototypeNext,
   kBigIntConstructor,
-  kMapSize,
-  kSetSize,
-  kMapIteratorNext,
-  kSetIteratorNext,
-  kDataViewBuffer,
-  kDataViewByteLength,
-  kDataViewByteOffset,
-  kFunctionHasInstance,
+  kMapPrototypeGetSize,
+  kSetPrototypeGetSize,
+  kMapIteratorPrototypeNext,
+  kSetIteratorPrototypeNext,
+  kDataViewPrototypeGetBuffer,
+  kDataViewPrototypeGetByteLength,
+  kDataViewPrototypeGetByteOffset,
+  kFunctionPrototypeHasInstance,
   kGlobalDecodeURI,
   kGlobalDecodeURIComponent,
   kGlobalEncodeURI,
@@ -198,21 +207,21 @@ enum class BuiltinFunctionId : uint8_t {
   kPromisePrototypeThen,
   kPromiseRace,
   kPromiseReject,
-  kPromiseResolve,
+  kPromiseResolveTrampoline,
   kSymbolConstructor,
   kSymbolPrototypeToString,
   kSymbolPrototypeValueOf,
-  kTypedArrayByteLength,
-  kTypedArrayByteOffset,
-  kTypedArrayEntries,
-  kTypedArrayKeys,
-  kTypedArrayLength,
-  kTypedArrayToStringTag,
-  kTypedArrayValues,
-  kSharedArrayBufferByteLength,
+  kTypedArrayPrototypeByteLength,
+  kTypedArrayPrototypeByteOffset,
+  kTypedArrayPrototypeEntries,
+  kTypedArrayPrototypeKeys,
+  kTypedArrayPrototypeLength,
+  kTypedArrayPrototypeToStringTag,
+  kTypedArrayPrototypeValues,
+  kSharedArrayBufferPrototypeGetByteLength,
   kStringConstructor,
-  kStringIterator,
-  kStringIteratorNext,
+  kStringPrototypeIterator,
+  kStringIteratorPrototypeNext,
   kStringToLowerCaseIntl,
   kStringToUpperCaseIntl,
   kInvalidBuiltinFunctionId = static_cast<uint8_t>(-1),
