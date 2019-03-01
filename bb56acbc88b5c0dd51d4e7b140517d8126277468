@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73f7e8f8_04219cd5",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-03-01T14:56:25Z",
+      "side": 1,
+      "message": "Can remove this now that we have types?",
+      "revId": "bb56acbc88b5c0dd51d4e7b140517d8126277468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
