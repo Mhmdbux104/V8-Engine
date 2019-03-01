@@ -634,6 +634,15 @@ Object StackGuard::HandleInterrupts() {
     isolate_->heap()->HandleGCRequest();
   }
 
+  if (CheckAndClearInterrupt(GROW_SHARED_MEMORY)) {
+    if (FLAG_trace_interrupts) {
+      if (any_interrupt_handled) PrintF(", ");
+      PrintF("GROW_SHARED_MEMORY");
+      any_interrupt_handled = true;
+    }
+    isolate_->wasm_engine()->UpdateSharedMemoryInstances(isolate_);
+  }
+
   if (CheckAndClearInterrupt(TERMINATE_EXECUTION)) {
     if (FLAG_trace_interrupts) {
       if (any_interrupt_handled) PrintF(", ");
