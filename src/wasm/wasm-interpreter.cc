@@ -2695,8 +2695,6 @@ class ThreadImpl {
             case ExternalCallResult::INTERNAL: {
               InterpreterCode* target = result.interpreter_code;
 
-              DCHECK(!target->function->imported);
-
               // The function belongs to this instance. Enter it directly.
               if (!DoReturnCall(&decoder, target, &pc, &limit)) return;
               code = result.interpreter_code;
