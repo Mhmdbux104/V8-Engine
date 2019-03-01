@@ -191,22 +191,29 @@ class WasmModuleVerifyTest : public TestWithIsolateAndZone {
 };
 
 namespace {
-class EnableBoolScope {
+
+class WasmFeatureScope {
  public:
-  bool prev_;
-  bool* ptr_;
-  explicit EnableBoolScope(bool* ptr, bool val = true)
-      : prev_(*ptr), ptr_(ptr) {
-    *ptr = val;
+  explicit WasmFeatureScope(WasmFeatures* enabled_features,
+                            WasmFeatures::Feature feature, bool value)
+      : enabled_features_(enabled_features),
+        feature_(feature),
+        prev_value_(enabled_features->get(feature)) {
+    enabled_features->set(feature, value);
   }
-  ~EnableBoolScope() { *ptr_ = prev_; }
+  ~WasmFeatureScope() { enabled_features_->set(feature_, prev_value_); }
+
+ private:
+  WasmFeatures* const enabled_features_;
+  const WasmFeatures::Feature feature_;
+  const bool prev_value_;
 };
 
-#define WASM_FEATURE_SCOPE(feat) \
-  EnableBoolScope feat##_scope(&this->enabled_features_.feat)
+#define WASM_FEATURE_SCOPE_VAL(feat, val)                 \
+  WasmFeatureScope feat##_scope(&this->enabled_features_, \
+                                WasmFeatures::k##feat, val)
+#define WASM_FEATURE_SCOPE(feat) WASM_FEATURE_SCOPE_VAL(feat, true)
 
-#define WASM_FEATURE_SCOPE_VAL(feat, val) \
-  EnableBoolScope feat##_scope(&this->enabled_features_.feat, val)
 }  // namespace
 
 TEST_F(WasmModuleVerifyTest, WrongMagic) {

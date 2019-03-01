@@ -38,7 +38,7 @@ class WasmCode;
 struct WasmModule;
 
 std::unique_ptr<NativeModule> CompileToNativeModule(
-    Isolate* isolate, const WasmFeatures& enabled, ErrorThrower* thrower,
+    Isolate* isolate, WasmFeatures enabled, ErrorThrower* thrower,
     std::shared_ptr<const WasmModule> module, const ModuleWireBytes& wire_bytes,
     Handle<FixedArray>* export_wrappers_out);
 
@@ -68,7 +68,7 @@ Address CompileLazy(Isolate*, NativeModule*, uint32_t func_index);
 // TODO(wasm): factor out common parts of this with the synchronous pipeline.
 class AsyncCompileJob {
  public:
-  AsyncCompileJob(Isolate* isolate, const WasmFeatures& enabled_features,
+  AsyncCompileJob(Isolate* isolate, WasmFeatures enabled_features,
                   std::unique_ptr<byte[]> bytes_copy, size_t length,
                   Handle<Context> context,
                   std::shared_ptr<CompilationResultResolver> resolver);

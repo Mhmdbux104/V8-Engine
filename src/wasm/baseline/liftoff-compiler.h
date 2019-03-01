@@ -18,7 +18,7 @@ namespace wasm {
 struct CompilationEnv;
 struct FunctionBody;
 class NativeModule;
-struct WasmFeatures;
+class WasmFeatures;
 
 class LiftoffCompilationUnit final {
  public:
