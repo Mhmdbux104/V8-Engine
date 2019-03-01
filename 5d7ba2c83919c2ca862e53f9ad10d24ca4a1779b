@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f4aa1e4_02ae6e82",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1766,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-03-01T19:18:54Z",
+      "side": 1,
+      "message": "While you\u0027re at it, can you rename this to kWeakMapPrototypeHas?",
+      "revId": "5d7ba2c83919c2ca862e53f9ad10d24ca4a1779b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adda117e_ef5b199d",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1775,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-03-01T19:18:54Z",
+      "side": 1,
+      "message": "And this to kWeakSetPrototypeHas?",
+      "revId": "5d7ba2c83919c2ca862e53f9ad10d24ca4a1779b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
