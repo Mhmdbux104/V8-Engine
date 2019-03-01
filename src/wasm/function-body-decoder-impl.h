@@ -41,20 +41,19 @@ struct WasmException;
 
 #define RET_ON_PROTOTYPE_OPCODE(feat)                                          \
   DCHECK(!this->module_ || this->module_->origin == kWasmOrigin);              \
-  if (!this->enabled_.feat) {                                                  \
+  if (!this->enabled_.feat()) {                                                \
     this->error("Invalid opcode (enable with --experimental-wasm-" #feat ")"); \
-  } else {                                                                     \
-    this->detected_->feat = true;                                              \
-  }
+    return;                                                                    \
+  }                                                                            \
+  this->detected_->set_##feat();
 
 #define CHECK_PROTOTYPE_OPCODE(feat)                                           \
   DCHECK(!this->module_ || this->module_->origin == kWasmOrigin);              \
-  if (!this->enabled_.feat) {                                                  \
+  if (!this->enabled_.feat()) {                                                \
     this->error("Invalid opcode (enable with --experimental-wasm-" #feat ")"); \
     break;                                                                     \
-  } else {                                                                     \
-    this->detected_->feat = true;                                              \
-  }
+  }                                                                            \
+  this->detected_->set_##feat();
 
 #define OPCODE_ERROR(opcode, message)                                 \
   (this->errorf(this->pc_, "%s: %s", WasmOpcodes::OpcodeName(opcode), \
@@ -217,7 +216,7 @@ struct BlockTypeImmediate {
     uint8_t val = decoder->read_u8<validate>(pc + 1, "block type");
     if (!decode_local_type(val, &type)) {
       // Handle multi-value blocks.
-      if (!VALIDATE(enabled.mv)) {
+      if (!VALIDATE(enabled.mv())) {
         decoder->error(pc + 1, "invalid block type");
         return;
       }
@@ -795,14 +794,14 @@ class WasmDecoder : public Decoder {
           type = kWasmF64;
           break;
         case kLocalAnyRef:
-          if (enabled.anyref) {
+          if (enabled.anyref()) {
             type = kWasmAnyRef;
             break;
           }
           decoder->error(decoder->pc() - 1, "invalid local type");
           return false;
         case kLocalAnyFunc:
-          if (enabled.anyref) {
+          if (enabled.anyref()) {
             type = kWasmAnyFunc;
             break;
           }
@@ -811,14 +810,14 @@ class WasmDecoder : public Decoder {
                          "--experimental-wasm-anyref");
           return false;
         case kLocalExceptRef:
-          if (enabled.eh) {
+          if (enabled.eh()) {
             type = kWasmExceptRef;
             break;
           }
           decoder->error(decoder->pc() - 1, "invalid local type");
           return false;
         case kLocalS128:
-          if (enabled.simd) {
+          if (enabled.simd()) {
             type = kWasmS128;
             break;
           }
@@ -1195,7 +1194,7 @@ class WasmDecoder : public Decoder {
       case kExprIf:  // fall through
       case kExprLoop:
       case kExprBlock: {
-        BlockTypeImmediate<validate> imm(kAllWasmFeatures, decoder, pc);
+        BlockTypeImmediate<validate> imm(WasmFeatures::All(), decoder, pc);
         return 1 + imm.length;
       }
 

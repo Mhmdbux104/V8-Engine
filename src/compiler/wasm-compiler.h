@@ -40,7 +40,7 @@ struct DecodeStruct;
 typedef compiler::Node TFNode;
 typedef compiler::MachineGraph TFGraph;
 class WasmCode;
-struct WasmFeatures;
+class WasmFeatures;
 }  // namespace wasm
 
 namespace compiler {

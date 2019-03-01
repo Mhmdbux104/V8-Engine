@@ -779,7 +779,7 @@ bool InstanceBuilder::ProcessImportedFunction(
   auto js_receiver = Handle<JSReceiver>::cast(value);
   FunctionSig* expected_sig = module_->functions[func_index].sig;
   auto kind = compiler::GetWasmImportCallKind(js_receiver, expected_sig,
-                                              enabled_.bigint);
+                                              enabled_.bigint());
   switch (kind) {
     case compiler::WasmImportCallKind::kLinkError:
       ReportLinkError("imported function does not match the expected type",
@@ -1004,7 +1004,7 @@ bool InstanceBuilder::ProcessImportedGlobal(Handle<WasmInstanceObject> instance,
   //
   // However, the bigint proposal allows importing constant i64 values,
   // as non WebAssembly.Global object.
-  if (global.type == kWasmI64 && !enabled_.bigint &&
+  if (global.type == kWasmI64 && !enabled_.bigint() &&
       !value->IsWasmGlobalObject()) {
     ReportLinkError("global import cannot have type i64", import_index,
                     module_name, import_name);
@@ -1050,7 +1050,7 @@ bool InstanceBuilder::ProcessImportedGlobal(Handle<WasmInstanceObject> instance,
     return true;
   }
 
-  if (enabled_.bigint && global.type == kWasmI64) {
+  if (enabled_.bigint() && global.type == kWasmI64) {
     Handle<BigInt> bigint;
 
     if (!BigInt::FromObject(isolate_, value).ToHandle(&bigint)) {
@@ -1174,7 +1174,7 @@ void InstanceBuilder::InitGlobals() {
                                        global.init.val.f64_const);
         break;
       case WasmInitExpr::kAnyRefConst:
-        DCHECK(enabled_.anyref);
+        DCHECK(enabled_.anyref());
         if (global.imported) break;  // We already initialized imported globals.
 
         tagged_globals_->set(global.offset,
@@ -1183,7 +1183,7 @@ void InstanceBuilder::InitGlobals() {
         break;
       case WasmInitExpr::kGlobalIndex: {
         if (global.type == ValueType::kWasmAnyRef) {
-          DCHECK(enabled_.anyref);
+          DCHECK(enabled_.anyref());
           int other_offset =
               module_->globals[global.init.val.global_index].offset;
 
@@ -1220,7 +1220,8 @@ Handle<JSArrayBuffer> InstanceBuilder::AllocateMemory(uint32_t initial_pages,
     thrower_->RangeError("Out of memory: wasm memory too large");
     return Handle<JSArrayBuffer>::null();
   }
-  const bool is_shared_memory = module_->has_shared_memory && enabled_.threads;
+  const bool is_shared_memory =
+      module_->has_shared_memory && enabled_.threads();
   Handle<JSArrayBuffer> mem_buffer;
   if (is_shared_memory) {
     if (!NewSharedArrayBuffer(isolate_, initial_pages * kWasmPageSize,

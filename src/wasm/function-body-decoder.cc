@@ -35,7 +35,7 @@ BytecodeIterator::BytecodeIterator(const byte* start, const byte* end,
                                    BodyLocalDecls* decls)
     : Decoder(start, end) {
   if (decls != nullptr) {
-    if (DecodeLocalDecls(kAllWasmFeatures, decls, start, end)) {
+    if (DecodeLocalDecls(WasmFeatures::All(), decls, start, end)) {
       pc_ += decls->encoded_size;
       if (pc_ > end_) pc_ = end_;
     }
@@ -63,7 +63,7 @@ std::pair<uint32_t, uint32_t> StackEffect(const WasmModule* module,
                                           const byte* end) {
   WasmFeatures unused_detected_features;
   WasmDecoder<Decoder::kNoValidate> decoder(
-      module, kAllWasmFeatures, &unused_detected_features, sig, pc, end);
+      module, WasmFeatures::All(), &unused_detected_features, sig, pc, end);
   return decoder.StackEffect(pc);
 }
 
@@ -99,7 +99,7 @@ bool PrintRawWasmCode(AccountingAllocator* allocator, const FunctionBody& body,
                       std::ostream& os, std::vector<int>* line_numbers) {
   Zone zone(allocator, ZONE_NAME);
   WasmFeatures unused_detected_features;
-  WasmDecoder<Decoder::kNoValidate> decoder(module, kAllWasmFeatures,
+  WasmDecoder<Decoder::kNoValidate> decoder(module, WasmFeatures::All(),
                                             &unused_detected_features, body.sig,
                                             body.start, body.end);
   int line_nr = 0;
@@ -203,7 +203,7 @@ bool PrintRawWasmCode(AccountingAllocator* allocator, const FunctionBody& body,
       case kExprIf:
       case kExprBlock:
       case kExprTry: {
-        BlockTypeImmediate<Decoder::kNoValidate> imm(kAllWasmFeatures, &i,
+        BlockTypeImmediate<Decoder::kNoValidate> imm(WasmFeatures::All(), &i,
                                                      i.pc());
         os << "   // @" << i.pc_offset();
         if (decoder.Complete(imm)) {
