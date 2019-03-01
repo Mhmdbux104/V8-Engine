@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d36ec3da_64ccda91",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3889,
+      "author": {
+        "id": 1322363
+      },
+      "writtenOn": "2019-03-01T19:54:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a108aa4f_17a0edb2",
+      "revId": "cb2e616c1c6dafa1845901bccdb996cc1087cb40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a3ab5076_6cd535d3",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 2
@@ -138,6 +156,24 @@
       "revId": "cb2e616c1c6dafa1845901bccdb996cc1087cb40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d99c3c8f_d928566a",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4026,
+      "author": {
+        "id": 1322363
+      },
+      "writtenOn": "2019-03-01T19:54:37Z",
+      "side": 1,
+      "message": "Actually, hitting failures in CQ on Linux. Not sure why it\u0027s Linux only. Enabled slow checks on my Windows devbox but didn\u0027t repro the failures. Attempted relaxing the asserts to allow for empty array but it only moved the failures to a later point. So back to having the branch.",
+      "parentUuid": "d7487b74_de5098b8",
+      "revId": "cb2e616c1c6dafa1845901bccdb996cc1087cb40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
