@@ -20,7 +20,7 @@ class BitVector;  // forward declaration
 namespace wasm {
 
 struct WasmModule;  // forward declaration of module interface.
-struct WasmFeatures;
+class WasmFeatures;
 
 // A wrapper around the signature and bytes of a function.
 struct FunctionBody {

@@ -165,7 +165,7 @@ class WasmCodeManagerTest : public TestWithContext,
     std::shared_ptr<WasmModule> module(new WasmModule);
     module->num_declared_functions = kNumFunctions;
     bool can_request_more = style == Growable;
-    return engine()->NewNativeModule(i_isolate(), kAllWasmFeatures, size,
+    return engine()->NewNativeModule(i_isolate(), WasmFeatures::All(), size,
                                      can_request_more, std::move(module));
   }
 

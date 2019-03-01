@@ -140,9 +140,9 @@ class CompilationStateImpl {
 
   void OnFinishedUnit(ExecutionTier, WasmCode*);
 
-  void ReportDetectedFeatures(const WasmFeatures& detected);
-  void OnBackgroundTaskStopped(const WasmFeatures& detected);
-  void PublishDetectedFeatures(Isolate* isolate, const WasmFeatures& detected);
+  void ReportDetectedFeatures(WasmFeatures detected);
+  void OnBackgroundTaskStopped(WasmFeatures detected);
+  void PublishDetectedFeatures(Isolate* isolate, WasmFeatures detected);
   void RestartBackgroundCompileTask();
   void RestartBackgroundTasks();
 
@@ -229,7 +229,7 @@ class CompilationStateImpl {
 
   // Features detected to be used in this module. Features can be detected
   // as a module is being compiled.
-  WasmFeatures detected_features_ = kNoWasmFeatures;
+  WasmFeatures detected_features_ = WasmFeatures::None();
 
   // Abstraction over the storage of the wire bytes. Held in a shared_ptr so
   // that background compilation jobs can keep the storage alive while
@@ -260,8 +260,8 @@ CompilationStateImpl* BackgroundCompileScope::compilation_state() {
   return Impl(native_module()->compilation_state());
 }
 
-void UpdateFeatureUseCounts(Isolate* isolate, const WasmFeatures& detected) {
-  if (detected.threads) {
+void UpdateFeatureUseCounts(Isolate* isolate, WasmFeatures detected) {
+  if (detected.threads()) {
     isolate->CountUsage(v8::Isolate::UseCounterFeature::kWasmThreadOpcodes);
   }
 }
@@ -539,7 +539,7 @@ void CompileSequentially(Isolate* isolate, NativeModule* native_module,
 
   ModuleWireBytes wire_bytes(native_module->wire_bytes());
   const WasmModule* module = native_module->module();
-  WasmFeatures detected = kNoWasmFeatures;
+  WasmFeatures detected = WasmFeatures::None();
   auto* comp_state = Impl(native_module->compilation_state());
   ExecutionTier tier =
       WasmCompilationUnit::GetDefaultExecutionTier(native_module->module());
@@ -651,7 +651,7 @@ class BackgroundCompileTask : public CancelableTask {
     std::shared_ptr<WireBytesStorage> wire_bytes;
     std::shared_ptr<const WasmModule> module;
 
-    WasmFeatures detected_features = kNoWasmFeatures;
+    WasmFeatures detected_features = WasmFeatures::None();
     double deadline = MonotonicallyIncreasingTimeInMs() + 50.0;
     while (true) {
       // Step 1 (synchronized): Get a WasmCompilationUnit, and initialize some
@@ -717,7 +717,7 @@ class BackgroundCompileTask : public CancelableTask {
 }  // namespace
 
 std::unique_ptr<NativeModule> CompileToNativeModule(
-    Isolate* isolate, const WasmFeatures& enabled, ErrorThrower* thrower,
+    Isolate* isolate, WasmFeatures enabled, ErrorThrower* thrower,
     std::shared_ptr<const WasmModule> module, const ModuleWireBytes& wire_bytes,
     Handle<FixedArray>* export_wrappers_out) {
   const WasmModule* wasm_module = module.get();
@@ -770,8 +770,8 @@ void CompileNativeModuleWithExplicitBoundsChecks(Isolate* isolate,
 }
 
 AsyncCompileJob::AsyncCompileJob(
-    Isolate* isolate, const WasmFeatures& enabled,
-    std::unique_ptr<byte[]> bytes_copy, size_t length, Handle<Context> context,
+    Isolate* isolate, WasmFeatures enabled, std::unique_ptr<byte[]> bytes_copy,
+    size_t length, Handle<Context> context,
     std::shared_ptr<CompilationResultResolver> resolver)
     : isolate_(isolate),
       enabled_features_(enabled),
@@ -1574,27 +1574,25 @@ void CompilationStateImpl::RestartBackgroundCompileTask() {
   }
 }
 
-void CompilationStateImpl::ReportDetectedFeatures(
-    const WasmFeatures& detected) {
+void CompilationStateImpl::ReportDetectedFeatures(WasmFeatures detected) {
   base::MutexGuard guard(&mutex_);
-  UnionFeaturesInto(&detected_features_, detected);
+  detected_features_ |= detected;
 }
 
-void CompilationStateImpl::OnBackgroundTaskStopped(
-    const WasmFeatures& detected) {
+void CompilationStateImpl::OnBackgroundTaskStopped(WasmFeatures detected) {
   base::MutexGuard guard(&mutex_);
   DCHECK_LE(1, num_background_tasks_);
   --num_background_tasks_;
-  UnionFeaturesInto(&detected_features_, detected);
+  detected_features_ |= detected;
 }
 
-void CompilationStateImpl::PublishDetectedFeatures(
-    Isolate* isolate, const WasmFeatures& detected) {
+void CompilationStateImpl::PublishDetectedFeatures(Isolate* isolate,
+                                                   WasmFeatures detected) {
   // Notifying the isolate of the feature counts must take place under
   // the mutex, because even if we have finished baseline compilation,
   // tiering compilations may still occur in the background.
   base::MutexGuard guard(&mutex_);
-  UnionFeaturesInto(&detected_features_, detected);
+  detected_features_ |= detected;
   UpdateFeatureUseCounts(isolate, detected_features_);
 }
 

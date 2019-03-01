@@ -21,7 +21,7 @@ namespace wasm {
 
 struct FunctionBody;
 struct WasmModule;
-struct WasmFeatures;
+class WasmFeatures;
 
 DecodeResult BuildTFGraph(AccountingAllocator* allocator,
                           const WasmFeatures& enabled, const WasmModule* module,

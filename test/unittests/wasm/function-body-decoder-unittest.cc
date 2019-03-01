@@ -200,16 +200,25 @@ class FunctionBodyDecoderTest : public TestWithZone {
 
 namespace {
 
-class EnableBoolScope {
+class WasmFeatureScope {
  public:
-  bool prev_;
-  bool* ptr_;
-  explicit EnableBoolScope(bool* ptr) : prev_(*ptr), ptr_(ptr) { *ptr = true; }
-  ~EnableBoolScope() { *ptr_ = prev_; }
+  explicit WasmFeatureScope(WasmFeatures* enabled_features,
+                            WasmFeatures::Feature feature)
+      : enabled_features_(enabled_features),
+        feature_(feature),
+        prev_value_(enabled_features->get(feature)) {
+    enabled_features->set(feature);
+  }
+  ~WasmFeatureScope() { enabled_features_->set(feature_, prev_value_); }
+
+ private:
+  WasmFeatures* const enabled_features_;
+  const WasmFeatures::Feature feature_;
+  const bool prev_value_;
 };
 
 #define WASM_FEATURE_SCOPE(feat) \
-  EnableBoolScope feat##_scope(&this->enabled_features_.feat);
+  WasmFeatureScope feat##_scope(&enabled_features_, WasmFeatures::k##feat);
 
 constexpr size_t kMaxByteSizedLeb128 = 127;
 
@@ -3015,7 +3024,7 @@ TEST_F(FunctionBodyDecoderTest, Regression709741) {
     FunctionBody body(sigs.v_v(), 0, code, code + i);
     WasmFeatures unused_detected_features;
     DecodeResult result =
-        VerifyWasmCode(zone()->allocator(), kAllWasmFeatures, nullptr,
+        VerifyWasmCode(zone()->allocator(), WasmFeatures::All(), nullptr,
                        &unused_detected_features, body);
     if (result.ok()) {
       std::ostringstream str;

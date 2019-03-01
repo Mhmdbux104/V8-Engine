@@ -1089,7 +1089,7 @@ void WebAssemblyMemory(const v8::FunctionCallbackInfo<v8::Value>& args) {
 
   bool is_shared_memory = false;
   auto enabled_features = i::wasm::WasmFeaturesFromIsolate(i_isolate);
-  if (enabled_features.threads) {
+  if (enabled_features.threads()) {
     // Shared property of descriptor
     Local<String> shared_key = v8_str(isolate, "shared");
     v8::MaybeLocal<v8::Value> maybe_value =
@@ -1215,7 +1215,7 @@ void WebAssemblyGlobal(const v8::FunctionCallbackInfo<v8::Value>& args) {
       int64_t i64_value = 0;
       if (!value->IsUndefined()) {
         auto enabled_features = i::wasm::WasmFeaturesFromIsolate(i_isolate);
-        if (!enabled_features.bigint) {
+        if (!enabled_features.bigint()) {
           thrower.TypeError("Can't set the value of i64 WebAssembly.Global");
           return;
         }
@@ -1511,7 +1511,7 @@ void WebAssemblyGlobalGetValueCommon(
       break;
     case i::wasm::kWasmI64: {
       auto enabled_features = i::wasm::WasmFeaturesFromIsolate(i_isolate);
-      if (enabled_features.bigint) {
+      if (enabled_features.bigint()) {
         Local<BigInt> value = BigInt::New(isolate, receiver->GetI64());
 
         return_value.Set(value);
@@ -1573,7 +1573,7 @@ void WebAssemblyGlobalSetValue(
     }
     case i::wasm::kWasmI64: {
       auto enabled_features = i::wasm::WasmFeaturesFromIsolate(i_isolate);
-      if (enabled_features.bigint) {
+      if (enabled_features.bigint()) {
         v8::Local<v8::BigInt> bigint_value;
         if (!args[0]->ToBigInt(context).ToLocal(&bigint_value)) return;
         receiver->SetI64(bigint_value->Int64Value());
@@ -1834,7 +1834,7 @@ void WasmJs::Install(Isolate* isolate, bool exposed_on_global_object) {
                         v8_str(isolate, "WebAssembly.Global"), ro_attributes);
 
   // Setup Exception
-  if (enabled_features.eh) {
+  if (enabled_features.eh()) {
     Handle<JSFunction> exception_constructor = InstallConstructorFunc(
         isolate, webassembly, "Exception", WebAssemblyException);
     context->set_wasm_exception_constructor(*exception_constructor);
