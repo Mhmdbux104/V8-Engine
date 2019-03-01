@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f09fb995_359782e7",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1493,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-03-01T17:50:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a64a4d0a_9d320816",
+      "range": {
+        "startLine": 1493,
+        "startChar": 28,
+        "endLine": 1493,
+        "endChar": 38
+      },
+      "revId": "7a8488087aec46328eecf1b6d4066241bf598feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd41e9aa_b058449f",
         "filename": "src/compiler/typer.cc",
         "patchSetId": 3
@@ -60,6 +84,30 @@
       "side": 1,
       "message": "I was also confused by this? So is this already doing the right thing with Builtins? In that case you can remove BuiltinFunctionIds",
       "parentUuid": "bd41e9aa_b058449f",
+      "range": {
+        "startLine": 1494,
+        "startChar": 9,
+        "endLine": 1494,
+        "endChar": 17
+      },
+      "revId": "7a8488087aec46328eecf1b6d4066241bf598feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3509e46c_989437da",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1494,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-03-01T17:50:06Z",
+      "side": 1,
+      "message": "Thanks for reviewing! IMO the set of builtins that has builtin-function-id is a subset of builtins with builtin-id. So that\u0027s why this is working. I\u0027m not certain it is the only part that needs builtin-function-id but will go ahead and remove it.",
+      "parentUuid": "435ecf22_71f193df",
       "range": {
         "startLine": 1494,
         "startChar": 9,
