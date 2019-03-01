@@ -2302,12 +2302,18 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     }
     case kX64F32x4Min: {
       DCHECK_EQ(i.OutputSimd128Register(), i.InputSimd128Register(0));
+      __ movaps(kScratchDoubleReg, i.InputSimd128Register(0));
+      __ cmpps(kScratchDoubleReg, kScratchDoubleReg, 4);  // Unordered?
       __ minps(i.OutputSimd128Register(), i.InputSimd128Register(1));
+      __ orps(i.OutputSimd128Register(), kScratchDoubleReg);  // re-NaN-imate.
       break;
     }
     case kX64F32x4Max: {
       DCHECK_EQ(i.OutputSimd128Register(), i.InputSimd128Register(0));
+      __ movaps(kScratchDoubleReg, i.InputSimd128Register(0));
+      __ cmpps(kScratchDoubleReg, kScratchDoubleReg, 4);  // Unordered?
       __ maxps(i.OutputSimd128Register(), i.InputSimd128Register(1));
+      __ orps(i.OutputSimd128Register(), kScratchDoubleReg);  // re-NaN-imate.
       break;
     }
     case kX64F32x4Eq: {
