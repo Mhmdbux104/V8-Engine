@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3a6169f_875d5d77",
+        "filename": "src/torque/ls/json.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-03-01T10:19:38Z",
+      "side": 1,
+      "message": "nit: Private fields should have an underscore in the end.",
+      "range": {
+        "startLine": 109,
+        "startChar": 9,
+        "endLine": 109,
+        "endChar": 16
+      },
+      "revId": "ae3445bd31fd70fc51684ff340b956b94738c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
