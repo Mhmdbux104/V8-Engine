@@ -4,6 +4,8 @@
 
 #include "src/wasm/module-compiler.h"
 
+#include <atomic>
+
 #include "src/api.h"
 #include "src/asmjs/asm-js.h"
 #include "src/base/enum-set.h"
@@ -142,8 +144,8 @@ class CompilationStateImpl {
 
   void ReportDetectedFeatures(WasmFeatures detected);
   void OnBackgroundTaskStopped(WasmFeatures detected);
-  void PublishDetectedFeatures(Isolate* isolate, WasmFeatures detected);
-  void RestartBackgroundCompileTask();
+  void PublishDetectedFeatures(Isolate*);
+  void SpawnBackgroundCompileTask();
   void RestartBackgroundTasks();
 
   void SetError(uint32_t func_index, const WasmError& error);
@@ -160,7 +162,6 @@ class CompilationStateImpl {
   }
 
   CompileMode compile_mode() const { return compile_mode_; }
-  WasmFeatures* detected_features() { return &detected_features_; }
 
   // Call {GetCompileError} from foreground threads only, since we access
   // NativeModule::wire_bytes, which is set from the foreground thread once the
@@ -215,6 +216,8 @@ class CompilationStateImpl {
   // For checking whether an error is set, relaxed semantics can be used.
   std::atomic<CompilationError*> compile_error_{nullptr};
 
+  std::atomic<int> num_background_tasks_{0};
+
   // This mutex protects all information of this {CompilationStateImpl} which is
   // being accessed concurrently.
   mutable base::Mutex mutex_;
@@ -225,11 +228,9 @@ class CompilationStateImpl {
   std::vector<std::unique_ptr<WasmCompilationUnit>> baseline_compilation_units_;
   std::vector<std::unique_ptr<WasmCompilationUnit>> tiering_compilation_units_;
 
-  int num_background_tasks_ = 0;
-
   // Features detected to be used in this module. Features can be detected
   // as a module is being compiled.
-  WasmFeatures detected_features_ = WasmFeatures::None();
+  std::atomic<WasmFeatures> detected_features_{WasmFeatures::None()};
 
   // Abstraction over the storage of the wire bytes. Held in a shared_ptr so
   // that background compilation jobs can keep the storage alive while
@@ -329,10 +330,12 @@ WasmCode* LazyCompileFunction(Isolate* isolate, NativeModule* native_module,
       WasmCompilationUnit::GetDefaultExecutionTier(native_module->module());
   WasmCompilationUnit unit(isolate->wasm_engine(), func_index, tier);
   CompilationEnv env = native_module->CreateCompilationEnv();
+  WasmFeatures detected_features;
   WasmCompilationResult result = unit.ExecuteCompilation(
       &env, native_module->compilation_state()->GetWireBytesStorage(),
-      isolate->counters(),
-      Impl(native_module->compilation_state())->detected_features());
+      isolate->counters(), &detected_features);
+  Impl(native_module->compilation_state())
+      ->ReportDetectedFeatures(detected_features);
   WasmCode* code = unit.Publish(std::move(result), native_module);
 
   // During lazy compilation, we should never get compilation errors. The module
@@ -530,7 +533,8 @@ void CompileInParallel(Isolate* isolate, NativeModule* native_module) {
   }
 
   // Publish features from the foreground and background tasks.
-  compilation_state->PublishDetectedFeatures(isolate, detected_features);
+  compilation_state->ReportDetectedFeatures(detected_features);
+  compilation_state->PublishDetectedFeatures(isolate);
 }
 
 void CompileSequentially(Isolate* isolate, NativeModule* native_module,
@@ -696,9 +700,8 @@ class BackgroundCompileTask : public CancelableTask {
         compile_scope.compilation_state()->OnFinishedUnit(
             unit->requested_tier(), code);
         if (deadline < MonotonicallyIncreasingTimeInMs()) {
-          compile_scope.compilation_state()->ReportDetectedFeatures(
+          compile_scope.compilation_state()->OnBackgroundTaskStopped(
               detected_features);
-          compile_scope.compilation_state()->RestartBackgroundCompileTask();
           return;
         }
 
@@ -933,8 +936,7 @@ void AsyncCompileJob::FinishCompile() {
   // We can only update the feature counts once the entire compile is done.
   auto compilation_state =
       Impl(module_object_->native_module()->compilation_state());
-  compilation_state->PublishDetectedFeatures(
-      isolate_, *compilation_state->detected_features());
+  compilation_state->PublishDetectedFeatures(isolate_);
 
   // TODO(bbudge) Allow deserialization without wrapper compilation, so we can
   // just compile wrappers here.
@@ -1569,7 +1571,7 @@ void CompilationStateImpl::OnFinishedUnit(ExecutionTier tier, WasmCode* code) {
   if (code != nullptr) native_module_->engine()->LogCode(code);
 }
 
-void CompilationStateImpl::RestartBackgroundCompileTask() {
+void CompilationStateImpl::SpawnBackgroundCompileTask() {
   auto task =
       native_module_->engine()->NewBackgroundCompileTask<BackgroundCompileTask>(
           background_compile_token_, async_counters_);
@@ -1583,48 +1585,56 @@ void CompilationStateImpl::RestartBackgroundCompileTask() {
 }
 
 void CompilationStateImpl::ReportDetectedFeatures(WasmFeatures detected) {
-  base::MutexGuard guard(&mutex_);
-  detected_features_ |= detected;
+  WasmFeatures old = detected_features_.load(std::memory_order_relaxed);
+  WasmFeatures merged = old | detected;
+  while (merged != old && !detected_features_.compare_exchange_weak(
+                              old, merged, std::memory_order_relaxed)) {
+    // {old} was updated by {compare_exchange_weak}. Recompute {merged} and
+    // retry.
+    merged |= old;
+  }
 }
 
 void CompilationStateImpl::OnBackgroundTaskStopped(WasmFeatures detected) {
-  base::MutexGuard guard(&mutex_);
-  DCHECK_LE(1, num_background_tasks_);
-  --num_background_tasks_;
-  detected_features_ |= detected;
+  int old_num_background_tasks =
+      num_background_tasks_.fetch_sub(1, std::memory_order_relaxed);
+  DCHECK_LE(1, old_num_background_tasks);
+  USE(old_num_background_tasks);
+  ReportDetectedFeatures(detected);
+  // After stopping a background task, check whether the available work
+  // requires spawning a new task.
+  RestartBackgroundTasks();
 }
 
-void CompilationStateImpl::PublishDetectedFeatures(Isolate* isolate,
-                                                   WasmFeatures detected) {
-  // Notifying the isolate of the feature counts must take place under
-  // the mutex, because even if we have finished baseline compilation,
-  // tiering compilations may still occur in the background.
-  base::MutexGuard guard(&mutex_);
-  detected_features_ |= detected;
-  UpdateFeatureUseCounts(isolate, detected_features_);
+void CompilationStateImpl::PublishDetectedFeatures(Isolate* isolate) {
+  UpdateFeatureUseCounts(isolate,
+                         detected_features_.load(std::memory_order_relaxed));
 }
 
 void CompilationStateImpl::RestartBackgroundTasks() {
-  int num_restart;
+  int needed_background_tasks;
   {
     base::MutexGuard guard(&mutex_);
     // No need to restart tasks if compilation already failed.
     if (failed()) return;
 
-    DCHECK_LE(num_background_tasks_, max_background_tasks_);
-    if (num_background_tasks_ == max_background_tasks_) return;
     size_t num_compilation_units =
         baseline_compilation_units_.size() + tiering_compilation_units_.size();
-    num_restart = max_background_tasks_ - num_background_tasks_;
-    DCHECK_LE(0, num_restart);
-    if (num_compilation_units < static_cast<size_t>(num_restart)) {
-      num_restart = static_cast<int>(num_compilation_units);
-    }
-    num_background_tasks_ += num_restart;
+    needed_background_tasks = static_cast<int>(std::min(
+        static_cast<size_t>(max_background_tasks_), num_compilation_units));
   }
 
-  for (; num_restart > 0; --num_restart) {
-    RestartBackgroundCompileTask();
+  int running_background_tasks =
+      num_background_tasks_.load(std::memory_order_relaxed);
+  while (running_background_tasks < needed_background_tasks &&
+         !num_background_tasks_.compare_exchange_weak(
+             running_background_tasks, needed_background_tasks,
+             std::memory_order_relaxed)) {
+    // {compare_exchange_weak} updated {running_background_tasks}; retry.
+  }
+  for (; running_background_tasks < needed_background_tasks;
+       ++running_background_tasks) {
+    SpawnBackgroundCompileTask();
   }
 }
 
