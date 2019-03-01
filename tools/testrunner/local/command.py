@@ -105,6 +105,7 @@ class BaseCommand(object):
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         env=self._get_env(),
+        shell=True,
       )
     except Exception as e:
       sys.stderr.write('Error executing: %s\n' % self)
