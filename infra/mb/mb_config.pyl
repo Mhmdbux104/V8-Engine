@@ -530,8 +530,9 @@
       'release_trybot', 'x86', 'v8_no_enable_embedded_builtins'],
     'release_x86_gcc': [
       'release_bot', 'x86', 'gcc'],
+    # TODO(machenbach): Enable back goma once supported.
     'release_x86_gcc_minimal_symbols': [
-      'release_bot', 'x86', 'gcc', 'minimal_symbols'],
+      'release', 'static', 'x86', 'gcc', 'minimal_symbols', 'no_goma'],
     'release_x86_gcc_no_goma': [
       'release', 'static', 'x86', 'gcc', 'no_goma'],
     'release_x86_gcmole': [
