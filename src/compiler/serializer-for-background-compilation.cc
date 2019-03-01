@@ -712,10 +712,19 @@ void SerializerForBackgroundCompilation::ProcessFeedbackForKeyedPropertyAccess(
   ProcessedFeedback& processed = broker()->GetOrCreateFeedback(nexus);
   MapHandles maps;
   nexus.ExtractMaps(&maps);
-  ProcessFeedbackMapsForElementAccess(broker()->isolate(), maps, &processed);
+  ProcessFeedbackMapsForElementAccess(broker(), maps, &processed);
 
   // TODO(neis): Have something like MapRef::SerializeForElementStore() and call
   // it for every receiver map in case of an element store.
+
+  // XXX
+  // SerializePrototype of base maps is needed even for loads.
+  // Actually even need that for non-receiver maps
+
+  for (ProcessedFeedback::MapIterator it = processed.all_maps(broker());
+       !it.done(); it.advance()) {
+    it.current().HasOnlyStablePrototypesWithFastElements(nullptr);
+  }
 }
 
 void SerializerForBackgroundCompilation::VisitLdaKeyedProperty(
@@ -728,6 +737,14 @@ void SerializerForBackgroundCompilation::VisitStaKeyedProperty(
     BytecodeArrayIterator* iterator) {
   environment()->accumulator_hints().Clear();
   ProcessFeedbackForKeyedPropertyAccess(iterator);
+
+  // XXX
+  const Hints& receiver =
+      environment()->register_hints(iterator->GetRegisterOperand(0));
+  for (Handle<Object> hint : receiver.constants()) {
+    ObjectRef constant(broker(), hint);
+    if (constant.IsJSTypedArray()) constant.AsJSTypedArray().Serialize();
+  }
 }
 
 void SerializerForBackgroundCompilation::VisitStaInArrayLiteral(
