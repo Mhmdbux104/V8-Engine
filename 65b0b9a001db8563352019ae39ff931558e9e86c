@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0f9a23e_0920f5cf",
+        "filename": "src/torque/ls/message-handler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-03-01T08:37:53Z",
+      "side": 1,
+      "message": "DBC: Oh man! :)",
+      "revId": "65b0b9a001db8563352019ae39ff931558e9e86c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
