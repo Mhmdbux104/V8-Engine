@@ -364,6 +364,10 @@
 # define V8_EXPORT
 #endif  // BUILDING_V8_SHARED
 
+#if V8_TARGET_ARCH_X64
+#define V8_OS_WIN64 true
+#endif
+
 #else  // V8_OS_WIN
 
 // Setup for Linux shared library export.
