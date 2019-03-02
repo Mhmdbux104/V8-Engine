@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e52262d_890236e0",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3702,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-03-02T14:04:26Z",
+      "side": 0,
+      "message": "By not setting this, I believe the value is undefined, which messes with the determinism of the snapshot. Can you instead remove this field in base.tq and change expected_nof_properties to be uint16 (please also add a comment that it can be resized back to uint8 if we need the space)?",
+      "range": {
+        "startLine": 3702,
+        "startChar": 11,
+        "endLine": 3702,
+        "endChar": 34
+      },
+      "revId": "b0bcd45d8341435a6f65988bde0a3b839d3797b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
