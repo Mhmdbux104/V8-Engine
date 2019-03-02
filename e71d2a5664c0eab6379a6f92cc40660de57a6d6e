@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed1d5da5_11b73a95",
+        "filename": "src/compiler/backend/ia32/code-generator-ia32.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1957,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-02T01:58:32Z",
+      "side": 1,
+      "message": "This works because two nans will not have the same encoding?",
+      "revId": "e71d2a5664c0eab6379a6f92cc40660de57a6d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fffa826f_5125c841",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-02T01:58:32Z",
+      "side": 1,
+      "message": "Is there any reason this should return WASM_ONE? This no longer uses the checking code that may not return WASM_ONE. This could either be a void function, or can return WASM_GET_[LOCAL/GLOBAL](param1) so it will return the actual value.",
+      "revId": "e71d2a5664c0eab6379a6f92cc40660de57a6d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f3bd0ac_4ed25b26",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-02T01:58:32Z",
+      "side": 1,
+      "message": "Similar comment as above, return value not needed here because it is not checked.",
+      "revId": "e71d2a5664c0eab6379a6f92cc40660de57a6d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55cfa0ec_f5fc632a",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-02T01:58:32Z",
+      "side": 1,
+      "message": "Here and other cases below too.",
+      "revId": "e71d2a5664c0eab6379a6f92cc40660de57a6d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
