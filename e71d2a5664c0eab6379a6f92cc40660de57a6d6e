@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6d40c64f_ecda1dff",
+        "filename": "src/compiler/backend/ia32/code-generator-ia32.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1957,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-03-02T16:10:25Z",
+      "side": 1,
+      "message": "This is pretty intricate code. minps doesn\u0027t propagate NaNs in the first argument, so we compare the first argument with itself here to generate all 1\u0027s for any NaNs there. Fortuitously, this bit pattern is a quiet NaN which is just what we want in the output. The or at the end converts any non-NaN result to NaN. Perhaps a comment would be a good idea.",
+      "parentUuid": "ed1d5da5_11b73a95",
+      "revId": "e71d2a5664c0eab6379a6f92cc40660de57a6d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fffa826f_5125c841",
         "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
         "patchSetId": 14
@@ -30,6 +48,24 @@
       "writtenOn": "2019-03-02T01:58:32Z",
       "side": 1,
       "message": "Is there any reason this should return WASM_ONE? This no longer uses the checking code that may not return WASM_ONE. This could either be a void function, or can return WASM_GET_[LOCAL/GLOBAL](param1) so it will return the actual value.",
+      "revId": "e71d2a5664c0eab6379a6f92cc40660de57a6d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f7be2d1_a0db6cd2",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-03-02T16:10:25Z",
+      "side": 1,
+      "message": "I tried void functions but they break the interpreter during compilation. I\u0027ll investigate a bit more.",
+      "parentUuid": "fffa826f_5125c841",
       "revId": "e71d2a5664c0eab6379a6f92cc40660de57a6d6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "62dc735e_4829b5b6",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-03-02T16:10:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8f3bd0ac_4ed25b26",
+      "revId": "e71d2a5664c0eab6379a6f92cc40660de57a6d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55cfa0ec_f5fc632a",
         "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
         "patchSetId": 14
@@ -67,6 +121,24 @@
       "revId": "e71d2a5664c0eab6379a6f92cc40660de57a6d6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "118083d9_3bcee4f6",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-03-02T16:10:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "55cfa0ec_f5fc632a",
+      "revId": "e71d2a5664c0eab6379a6f92cc40660de57a6d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
