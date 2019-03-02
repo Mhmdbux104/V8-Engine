@@ -46,6 +46,30 @@
       "revId": "b0bcd45d8341435a6f65988bde0a3b839d3797b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc53b1c4_425b4b37",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3702,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-03-02T14:16:08Z",
+      "side": 0,
+      "message": "I think we only read it in C++, but even if then I think only via the torque helpers, which would also be updated.",
+      "parentUuid": "c1c9b2c4_49418d44",
+      "range": {
+        "startLine": 3702,
+        "startChar": 11,
+        "endLine": 3702,
+        "endChar": 34
+      },
+      "revId": "b0bcd45d8341435a6f65988bde0a3b839d3797b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
