@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "312ec1fa_8588aebc",
+        "filename": "src/builtins/typed-array-every.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-03-04T12:27:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40993132_0311827c",
+      "range": {
+        "startLine": 12,
+        "startChar": 24,
+        "endLine": 12,
+        "endChar": 30
+      },
+      "revId": "82897ebe49d7324c166831292ca0016272b0723c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "52b86b74_4dccdbcb",
         "filename": "src/builtins/typed-array-every.tq",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-03-04T08:34:44Z",
       "side": 1,
       "message": "DBC: Its weird that we return True for detached arrays, but I guess that will be fixed once we throw a TypeError.",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 25,
+        "endChar": 15
+      },
+      "revId": "82897ebe49d7324c166831292ca0016272b0723c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e33c5d1_c0fcb4d2",
+        "filename": "src/builtins/typed-array-every.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-03-04T12:27:32Z",
+      "side": 1,
+      "message": "Yes, that\u0027s right...",
+      "parentUuid": "52b86b74_4dccdbcb",
       "range": {
         "startLine": 25,
         "startChar": 11,
@@ -68,6 +116,30 @@
       "revId": "82897ebe49d7324c166831292ca0016272b0723c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1719db21_6c87dd2b",
+        "filename": "src/builtins/typed-array-some.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-03-04T12:27:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2be2de5c_2a6cf71b",
+      "range": {
+        "startLine": 12,
+        "startChar": 24,
+        "endLine": 12,
+        "endChar": 30
+      },
+      "revId": "82897ebe49d7324c166831292ca0016272b0723c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
