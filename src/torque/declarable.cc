@@ -72,7 +72,7 @@ base::Optional<const Type*> Generic::InferTypeArgument(
     BasicTypeExpression* basic =
         BasicTypeExpression::DynamicCast(parameters[j]);
     if (basic && basic->namespace_qualification.empty() &&
-        !basic->is_constexpr && basic->name == type_name) {
+        !basic->is_constexpr && basic->name->value == type_name) {
       return arguments[i];
     }
   }

@@ -74,16 +74,16 @@ class Declarations {
   static Namespace* DeclareNamespace(const std::string& name);
 
   static const AbstractType* DeclareAbstractType(
-      const std::string& name, bool transient, std::string generated,
+      Identifier* name, bool transient, std::string generated,
       base::Optional<const AbstractType*> non_constexpr_version,
       const base::Optional<std::string>& parent = {});
 
   static void DeclareType(const std::string& name, const Type* type,
                           bool redeclaration);
 
-  static StructType* DeclareStruct(const std::string& name);
+  static StructType* DeclareStruct(Identifier* name);
 
-  static ClassType* DeclareClass(const Type* super, const std::string& name,
+  static ClassType* DeclareClass(const Type* super, Identifier* name,
                                  bool is_extern, bool transient,
                                  const std::string& generates);
 

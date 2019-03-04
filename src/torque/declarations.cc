@@ -78,7 +78,7 @@ const Type* Declarations::LookupGlobalType(const std::string& name) {
 const Type* Declarations::GetType(TypeExpression* type_expression) {
   if (auto* basic = BasicTypeExpression::DynamicCast(type_expression)) {
     std::string name =
-        (basic->is_constexpr ? CONSTEXPR_TYPE_PREFIX : "") + basic->name;
+        (basic->is_constexpr ? CONSTEXPR_TYPE_PREFIX : "") + basic->name->value;
     return LookupType(QualifiedName{basic->namespace_qualification, name});
   } else if (auto* union_type = UnionTypeExpression::cast(type_expression)) {
     return TypeOracle::GetUnionType(GetType(union_type->a),
@@ -147,10 +147,10 @@ Namespace* Declarations::DeclareNamespace(const std::string& name) {
 }
 
 const AbstractType* Declarations::DeclareAbstractType(
-    const std::string& name, bool transient, std::string generated,
+    Identifier* name, bool transient, std::string generated,
     base::Optional<const AbstractType*> non_constexpr_version,
     const base::Optional<std::string>& parent) {
-  CheckAlreadyDeclared<TypeAlias>(name, "type");
+  CheckAlreadyDeclared<TypeAlias>(name->value, "type");
   const Type* parent_type = nullptr;
   if (parent) {
     parent_type = LookupType(QualifiedName{*parent});
@@ -160,7 +160,7 @@ const AbstractType* Declarations::DeclareAbstractType(
   }
   const AbstractType* type = TypeOracle::GetAbstractType(
       parent_type, name, transient, generated, non_constexpr_version);
-  DeclareType(name, type, false);
+  DeclareType(name->value, type, false);
   return type;
 }
 
@@ -170,19 +170,18 @@ void Declarations::DeclareType(const std::string& name, const Type* type,
   Declare(name, std::unique_ptr<TypeAlias>(new TypeAlias(type, redeclaration)));
 }
 
-StructType* Declarations::DeclareStruct(const std::string& name) {
+StructType* Declarations::DeclareStruct(Identifier* name) {
   StructType* new_type = TypeOracle::GetStructType(name);
-  DeclareType(name, new_type, false);
+  DeclareType(name->value, new_type, false);
   return new_type;
 }
 
-ClassType* Declarations::DeclareClass(const Type* super_type,
-                                      const std::string& name, bool is_extern,
-                                      bool transient,
+ClassType* Declarations::DeclareClass(const Type* super_type, Identifier* name,
+                                      bool is_extern, bool transient,
                                       const std::string& generates) {
   ClassType* new_type = TypeOracle::GetClassType(super_type, name, is_extern,
                                                  transient, generates);
-  DeclareType(name, new_type, false);
+  DeclareType(name->value, new_type, false);
   return new_type;
 }
 

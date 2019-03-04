@@ -18,27 +18,29 @@ namespace torque {
 class TypeOracle : public ContextualClass<TypeOracle> {
  public:
   static const AbstractType* GetAbstractType(
-      const Type* parent, std::string name, bool transient,
+      const Type* parent, Identifier* name, bool transient,
       std::string generated,
       base::Optional<const AbstractType*> non_constexpr_version) {
     AbstractType* result =
-        new AbstractType(parent, transient, std::move(name),
+        new AbstractType(parent, name->pos, transient, name->value,
                          std::move(generated), non_constexpr_version);
     Get().nominal_types_.push_back(std::unique_ptr<AbstractType>(result));
     return result;
   }
 
-  static StructType* GetStructType(const std::string& name) {
-    StructType* result = new StructType(CurrentNamespace(), name);
+  static StructType* GetStructType(Identifier* name) {
+    StructType* result =
+        new StructType(CurrentNamespace(), name->pos, name->value);
     Get().struct_types_.push_back(std::unique_ptr<StructType>(result));
     return result;
   }
 
-  static ClassType* GetClassType(const Type* parent, const std::string& name,
+  static ClassType* GetClassType(const Type* parent, Identifier* name,
                                  bool is_extern, bool transient,
                                  const std::string& generates) {
-    ClassType* result = new ClassType(parent, CurrentNamespace(), name,
-                                      is_extern, transient, generates);
+    ClassType* result =
+        new ClassType(parent, name->pos, CurrentNamespace(), name->value,
+                      is_extern, transient, generates);
     Get().struct_types_.push_back(std::unique_ptr<ClassType>(result));
     return result;
   }

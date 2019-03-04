@@ -287,10 +287,11 @@ std::string StructType::ToExplicitString() const {
   return result.str();
 }
 
-ClassType::ClassType(const Type* parent, Namespace* nspace,
-                     const std::string& name, bool is_extern, bool transient,
-                     const std::string& generates)
-    : AggregateType(Kind::kClassType, parent, nspace, name),
+ClassType::ClassType(const Type* parent, SourcePosition declaration_position,
+                     Namespace* nspace, const std::string& name, bool is_extern,
+                     bool transient, const std::string& generates)
+    : AggregateType(Kind::kClassType, parent, declaration_position, nspace,
+                    name),
       is_extern_(is_extern),
       transient_(transient),
       size_(0),

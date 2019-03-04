@@ -128,10 +128,14 @@ class Type : public TypeBase {
   virtual const Type* NonConstexprVersion() const = 0;
   static const Type* CommonSupertype(const Type* a, const Type* b);
   void AddAlias(std::string alias) const { aliases_.insert(std::move(alias)); }
+  SourcePosition DeclarationPosition() const { return declaration_position_; }
 
  protected:
-  Type(TypeBase::Kind kind, const Type* parent)
-      : TypeBase(kind), parent_(parent) {}
+  Type(TypeBase::Kind kind, const Type* parent,
+       SourcePosition declaration_position)
+      : TypeBase(kind),
+        parent_(parent),
+        declaration_position_(declaration_position) {}
   const Type* parent() const { return parent_; }
   void set_parent(const Type* t) { parent_ = t; }
   int Depth() const;
@@ -145,6 +149,7 @@ class Type : public TypeBase {
   // If {parent_} is not nullptr, then this type is a subtype of {parent_}.
   const Type* parent_;
   mutable std::set<std::string> aliases_;
+  const SourcePosition declaration_position_;
 };
 
 using TypeVector = std::vector<const Type*>;
@@ -202,7 +207,7 @@ class TopType final : public Type {
  private:
   friend class TypeOracle;
   explicit TopType(std::string reason, const Type* source_type)
-      : Type(Kind::kTopType, nullptr),
+      : Type(Kind::kTopType, nullptr, SourcePosition::Invalid()),
         reason_(std::move(reason)),
         source_type_(source_type) {}
   std::string reason_;
@@ -235,10 +240,11 @@ class AbstractType final : public Type {
 
  private:
   friend class TypeOracle;
-  AbstractType(const Type* parent, bool transient, const std::string& name,
+  AbstractType(const Type* parent, SourcePosition declaration_position,
+               bool transient, const std::string& name,
                const std::string& generated_type,
                base::Optional<const AbstractType*> non_constexpr_version)
-      : Type(Kind::kAbstractType, parent),
+      : Type(Kind::kAbstractType, parent, declaration_position),
         transient_(transient),
         name_(name),
         generated_type_(generated_type),
@@ -293,7 +299,7 @@ class BuiltinPointerType final : public Type {
   friend class TypeOracle;
   BuiltinPointerType(const Type* parent, TypeVector parameter_types,
                      const Type* return_type, size_t function_pointer_type_id)
-      : Type(Kind::kBuiltinPointerType, parent),
+      : Type(Kind::kBuiltinPointerType, parent, SourcePosition::Invalid()),
         parameter_types_(parameter_types),
         return_type_(return_type),
         function_pointer_type_id_(function_pointer_type_id) {}
@@ -392,7 +398,8 @@ class UnionType final : public Type {
   }
 
  private:
-  explicit UnionType(const Type* t) : Type(Kind::kUnionType, t), types_({t}) {}
+  explicit UnionType(const Type* t)
+      : Type(Kind::kUnionType, t, t->DeclarationPosition()), types_({t}) {}
   void RecomputeParent();
 
   std::set<const Type*, TypeLess> types_;
@@ -434,9 +441,12 @@ class AggregateType : public Type {
   std::vector<const AggregateType*> GetHierarchy();
 
  protected:
-  AggregateType(Kind kind, const Type* parent, Namespace* nspace,
+  AggregateType(Kind kind, const Type* parent,
+                SourcePosition declaration_position, Namespace* nspace,
                 const std::string& name)
-      : Type(kind, parent), namespace_(nspace), name_(name) {}
+      : Type(kind, parent, declaration_position),
+        namespace_(nspace),
+        name_(name) {}
 
   void CheckForDuplicateFields();
 
@@ -455,8 +465,10 @@ class StructType final : public AggregateType {
 
  private:
   friend class TypeOracle;
-  StructType(Namespace* nspace, const std::string& name)
-      : AggregateType(Kind::kStructType, nullptr, nspace, name) {
+  StructType(Namespace* nspace, SourcePosition declaration_position,
+             const std::string& name)
+      : AggregateType(Kind::kStructType, nullptr, declaration_position, nspace,
+                      name) {
     CheckForDuplicateFields();
   }
 
@@ -488,8 +500,9 @@ class ClassType final : public AggregateType {
 
  private:
   friend class TypeOracle;
-  ClassType(const Type* parent, Namespace* nspace, const std::string& name,
-            bool is_extern, bool transient, const std::string& generates);
+  ClassType(const Type* parent, SourcePosition declaration_position,
+            Namespace* nspace, const std::string& name, bool is_extern,
+            bool transient, const std::string& generates);
 
   bool is_extern_;
   bool transient_;
