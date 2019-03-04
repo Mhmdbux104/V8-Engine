@@ -683,6 +683,61 @@ void SerializerForBackgroundCompilation::VisitConstructWithSpread(
   ProcessCallOrConstruct(callee, new_target, arguments, slot, true);
 }
 
+// XXX immutability requires more work. find Serialize calls that make it work
+// at the moment
+void SerializerForBackgroundCompilation::ProcessFeedbackForGlobalAccess(
+    FeedbackSlot slot) {
+  if (slot.IsInvalid()) return;
+  if (environment()->function().feedback_vector.is_null()) return;
+
+  FeedbackNexus nexus(environment()->function().feedback_vector, slot);
+  if (broker()->HasFeedback(nexus)) return;
+
+  ProcessedFeedback& processed = broker()->CreateEmptyFeedback(nexus);
+
+  if (nexus.ic_state() == MONOMORPHIC && !nexus.GetFeedback()->IsCleared()) {
+    Handle<Object> value(nexus.GetFeedback()->GetHeapObjectOrSmi(),
+                         broker()->isolate());
+    ProcessFeedbackValueForGlobalAccess(broker(), value, &processed);
+  }
+}
+
+void SerializerForBackgroundCompilation::VisitLdaGlobal(
+    BytecodeArrayIterator* iterator) {
+  Handle<Name> name(  // Ref?
+      Name::cast(iterator->GetConstantForIndexOperand(0)), broker()->isolate());
+  FeedbackSlot slot = iterator->GetSlotOperand(1);
+  ProcessFeedbackForGlobalAccess(slot);
+  environment()->accumulator_hints().Clear();
+}
+
+void SerializerForBackgroundCompilation::VisitLdaGlobalInsideTypeof(
+    BytecodeArrayIterator* iterator) {
+  Handle<Name> name(  // Ref?
+      Name::cast(iterator->GetConstantForIndexOperand(0)), broker()->isolate());
+  FeedbackSlot slot = iterator->GetSlotOperand(1);
+  ProcessFeedbackForGlobalAccess(slot);
+  environment()->accumulator_hints().Clear();
+}
+
+void SerializerForBackgroundCompilation::VisitLdaLookupGlobalSlot(
+    BytecodeArrayIterator* iterator) {
+  Handle<Name> name(  // Ref?
+      Name::cast(iterator->GetConstantForIndexOperand(0)), broker()->isolate());
+  FeedbackSlot slot = iterator->GetSlotOperand(1);
+  ProcessFeedbackForGlobalAccess(slot);
+  environment()->accumulator_hints().Clear();
+}
+
+void SerializerForBackgroundCompilation::VisitStaGlobal(
+    BytecodeArrayIterator* iterator) {
+  Handle<Name> name(  // Ref?
+      Name::cast(iterator->GetConstantForIndexOperand(0)), broker()->isolate());
+  FeedbackSlot slot = iterator->GetSlotOperand(1);
+  ProcessFeedbackForGlobalAccess(slot);
+}
+
+// Note: We never use the same feeedback slot in different access modes.
 void SerializerForBackgroundCompilation::ProcessFeedbackForKeyedPropertyAccess(
     FeedbackSlot slot, AccessMode mode) {
   if (slot.IsInvalid()) return;

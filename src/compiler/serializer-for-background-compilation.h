@@ -55,8 +55,6 @@ namespace compiler {
   V(CreateUnmappedArguments)        \
   V(LdaContextSlot)                 \
   V(LdaCurrentContextSlot)          \
-  V(LdaGlobal)                      \
-  V(LdaGlobalInsideTypeof)          \
   V(LdaImmutableContextSlot)        \
   V(LdaImmutableCurrentContextSlot) \
   V(LdaNamedProperty)               \
@@ -122,7 +120,10 @@ namespace compiler {
   V(ExtraWide)                     \
   V(Illegal)                       \
   V(LdaConstant)                   \
+  V(LdaGlobal)                     \
+  V(LdaGlobalInsideTypeof)         \
   V(LdaKeyedProperty)              \
+  V(LdaLookupGlobalSlot)           \
   V(LdaNull)                       \
   V(Ldar)                          \
   V(LdaSmi)                        \
@@ -131,6 +132,7 @@ namespace compiler {
   V(Mov)                           \
   V(Return)                        \
   V(StackCheck)                    \
+  V(StaGlobal)                     \
   V(StaInArrayLiteral)             \
   V(StaKeyedProperty)              \
   V(Star)                          \
@@ -245,6 +247,7 @@ class SerializerForBackgroundCompilation {
                            base::Optional<Hints> new_target,
                            const HintsVector& arguments, bool with_spread);
 
+  void ProcessFeedbackForGlobalAccess(FeedbackSlot slot);
   void ProcessFeedbackForKeyedPropertyAccess(FeedbackSlot slot,
                                              AccessMode mode);
 

@@ -2837,6 +2837,12 @@ void JSBoundFunctionRef::Serialize() {
   data()->AsJSBoundFunction()->Serialize(broker());
 }
 
+void PropertyCellRef::Serialize() {
+  if (broker()->mode() == JSHeapBroker::kDisabled) return;
+  CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
+  data()->AsPropertyCell()->Serialize(broker());
+}
+
 bool CanInlineElementAccess(MapRef const& map) {
   if (!map.IsJSObjectMap()) return false;
   if (map.is_access_check_needed()) return false;
@@ -2852,7 +2858,7 @@ bool CanInlineElementAccess(MapRef const& map) {
 }
 
 ProcessedFeedback::ProcessedFeedback(Zone* zone)
-    : receiver_maps(zone), transitions(zone) {}
+    : receiver_maps(zone), transitions(zone), stuff(zone) {}
 
 ProcessedFeedback::MapIterator::MapIterator(ProcessedFeedback const& processed,
                                             JSHeapBroker* broker)
@@ -2935,6 +2941,46 @@ void ProcessFeedbackMapsForElementAccess(JSHeapBroker* broker,
   }
 
   processed->Validate();
+}
+
+// XXX make member?
+void ProcessFeedbackValueForGlobalAccess(JSHeapBroker* broker,
+                                         Handle<Object> feedback,
+                                         ProcessedFeedback* processed) {
+  if (feedback->IsSmi()) {
+    // The wanted name belongs to a script-scope variable and the feedback tells
+    // us where to find its value.
+
+    int number = feedback->Number();
+    int const script_context_index =
+        FeedbackNexus::ContextIndexBits::decode(number);
+    int const context_slot_index = FeedbackNexus::SlotIndexBits::decode(number);
+    bool const immutable = FeedbackNexus::ImmutabilityBit::decode(number);
+    Handle<Context> context = ScriptContextTable::GetContext(
+        broker->isolate(),
+        broker->native_context().script_context_table().object(),
+        script_context_index);
+
+    {
+      ObjectRef contents(
+          broker, handle(context->get(context_slot_index), broker->isolate()));
+      CHECK(!contents.equals(
+          ObjectRef(broker, broker->isolate()->factory()->the_hole_value())));
+    }
+
+    // XXX
+    processed->stuff.push_back(feedback);
+    processed->stuff.push_back(context);
+    processed->stuff.push_back(
+        handle(Smi::FromInt(immutable), broker->isolate()));
+    return;
+  }
+
+  CHECK(feedback->IsPropertyCell());
+  // The wanted name belongs (or did belong) to a property on the global object
+  // and the feedback is the cell holding its value.
+  PropertyCellRef(broker, Handle<PropertyCell>::cast(feedback)).Serialize();
+  processed->stuff.push_back(feedback);
 }
 
 #undef BIMODAL_ACCESSOR

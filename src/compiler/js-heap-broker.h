@@ -191,6 +191,8 @@ class PropertyCellRef : public HeapObjectRef {
   Handle<PropertyCell> object() const;
 
   PropertyDetails property_details() const;
+
+  void Serialize();
   ObjectRef value() const;
 };
 
@@ -632,6 +634,7 @@ struct ProcessedFeedback {
 
   ZoneVector<Handle<Map>> receiver_maps;
   ZoneVector<std::pair<Handle<Map>, Handle<Map>>> transitions;
+  ZoneVector<Handle<Object>> stuff;  // XXX
 
   void Validate() {
     // No transition sources appear in {receiver_maps}.
@@ -762,6 +765,9 @@ Reduction NoChangeBecauseOfMissingData(JSHeapBroker* broker,
 bool CanInlineElementAccess(MapRef const& map);
 void ProcessFeedbackMapsForElementAccess(JSHeapBroker* broker,
                                          MapHandles const& maps,
+                                         ProcessedFeedback* processed);
+void ProcessFeedbackValueForGlobalAccess(JSHeapBroker* broker,
+                                         Handle<Object> value,
                                          ProcessedFeedback* processed);
 
 #define TRACE_BROKER(broker, x)                               \
