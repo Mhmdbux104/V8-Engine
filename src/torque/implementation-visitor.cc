@@ -551,6 +551,11 @@ const Type* ImplementationVisitor::Visit(
       ReportError(
           "cannot declare variable with constexpr type. Use 'const' instead.");
     }
+    if (GlobalContext::collect_language_server_data()) {
+      LanguageServerData::AddDefinition(
+          (*stmt->type)->pos,
+          Declarations::GetTypeDeclarationPosition(*stmt->type));
+    }
   }
   base::Optional<VisitResult> init_result;
   if (stmt->initializer) {

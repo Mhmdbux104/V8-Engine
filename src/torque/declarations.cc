@@ -59,10 +59,14 @@ std::vector<Declarable*> Declarations::LookupGlobalScope(
   return d;
 }
 
-const Type* Declarations::LookupType(const QualifiedName& name) {
+const TypeAlias* Declarations::LookupTypeAlias(const QualifiedName& name) {
   TypeAlias* declaration =
       EnsureUnique(FilterDeclarables<TypeAlias>(Lookup(name)), name, "type");
-  return declaration->type();
+  return declaration;
+}
+
+const Type* Declarations::LookupType(const QualifiedName& name) {
+  return LookupTypeAlias(name)->type();
 }
 
 const Type* Declarations::LookupType(std::string name) {
@@ -73,6 +77,17 @@ const Type* Declarations::LookupGlobalType(const std::string& name) {
   TypeAlias* declaration = EnsureUnique(
       FilterDeclarables<TypeAlias>(LookupGlobalScope(name)), name, "type");
   return declaration->type();
+}
+
+SourcePosition Declarations::GetTypeDeclarationPosition(
+    TypeExpression* type_expression) {
+  if (auto* basic = BasicTypeExpression::DynamicCast(type_expression)) {
+    std::string name =
+        (basic->is_constexpr ? CONSTEXPR_TYPE_PREFIX : "") + basic->name;
+    return LookupTypeAlias(QualifiedName{basic->namespace_qualification, name})
+        ->GetDeclarationPosition();
+  }
+  return SourcePosition::Invalid();
 }
 
 const Type* Declarations::GetType(TypeExpression* type_expression) {
@@ -147,10 +162,10 @@ Namespace* Declarations::DeclareNamespace(const std::string& name) {
 }
 
 const AbstractType* Declarations::DeclareAbstractType(
-    const std::string& name, bool transient, std::string generated,
+    const Identifier* name, bool transient, std::string generated,
     base::Optional<const AbstractType*> non_constexpr_version,
     const base::Optional<std::string>& parent) {
-  CheckAlreadyDeclared<TypeAlias>(name, "type");
+  CheckAlreadyDeclared<TypeAlias>(name->value, "type");
   const Type* parent_type = nullptr;
   if (parent) {
     parent_type = LookupType(QualifiedName{*parent});
@@ -159,29 +174,30 @@ const AbstractType* Declarations::DeclareAbstractType(
     generated = parent_type->GetGeneratedTNodeTypeName();
   }
   const AbstractType* type = TypeOracle::GetAbstractType(
-      parent_type, name, transient, generated, non_constexpr_version);
+      parent_type, name->value, transient, generated, non_constexpr_version);
   DeclareType(name, type, false);
   return type;
 }
 
-void Declarations::DeclareType(const std::string& name, const Type* type,
+void Declarations::DeclareType(const Identifier* name, const Type* type,
                                bool redeclaration) {
-  CheckAlreadyDeclared<TypeAlias>(name, "type");
-  Declare(name, std::unique_ptr<TypeAlias>(new TypeAlias(type, redeclaration)));
+  CheckAlreadyDeclared<TypeAlias>(name->value, "type");
+  Declare(name->value, std::unique_ptr<TypeAlias>(
+                           new TypeAlias(type, redeclaration, name->pos)));
 }
 
-StructType* Declarations::DeclareStruct(const std::string& name) {
-  StructType* new_type = TypeOracle::GetStructType(name);
+StructType* Declarations::DeclareStruct(const Identifier* name) {
+  StructType* new_type = TypeOracle::GetStructType(name->value);
   DeclareType(name, new_type, false);
   return new_type;
 }
 
 ClassType* Declarations::DeclareClass(const Type* super_type,
-                                      const std::string& name, bool is_extern,
+                                      const Identifier* name, bool is_extern,
                                       bool transient,
                                       const std::string& generates) {
-  ClassType* new_type = TypeOracle::GetClassType(super_type, name, is_extern,
-                                                 transient, generates);
+  ClassType* new_type = TypeOracle::GetClassType(
+      super_type, name->value, is_extern, transient, generates);
   DeclareType(name, new_type, false);
   return new_type;
 }
