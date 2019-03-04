@@ -217,6 +217,46 @@ TEST_F(RedundancyEliminationTest,
   }
 }
 
+TEST_F(RedundancyEliminationTest, CheckStringSubsumedByCheckOneByteString) {
+  TRACED_FOREACH(VectorSlotPair, feedback, vector_slot_pairs()) {
+    Node* value = Parameter(0);
+    Node* effect = graph()->start();
+    Node* control = graph()->start();
+
+    Node* check1 = effect = graph()->NewNode(simplified()->CheckOneByteString(),
+                                             value, effect, control);
+    Reduction r1 = Reduce(check1);
+    ASSERT_TRUE(r1.Changed());
+    EXPECT_EQ(r1.replacement(), check1);
+
+    Node* check2 = effect = graph()->NewNode(
+        simplified()->CheckString(feedback), value, effect, control);
+    Reduction r2 = Reduce(check2);
+    ASSERT_TRUE(r2.Changed());
+    EXPECT_EQ(r2.replacement(), check1);
+  }
+}
+
+TEST_F(RedundancyEliminationTest, CheckStringSubsumedByCheckTwoByteString) {
+  TRACED_FOREACH(VectorSlotPair, feedback, vector_slot_pairs()) {
+    Node* value = Parameter(0);
+    Node* effect = graph()->start();
+    Node* control = graph()->start();
+
+    Node* check1 = effect = graph()->NewNode(simplified()->CheckTwoByteString(),
+                                             value, effect, control);
+    Reduction r1 = Reduce(check1);
+    ASSERT_TRUE(r1.Changed());
+    EXPECT_EQ(r1.replacement(), check1);
+
+    Node* check2 = effect = graph()->NewNode(
+        simplified()->CheckString(feedback), value, effect, control);
+    Reduction r2 = Reduce(check2);
+    ASSERT_TRUE(r2.Changed());
+    EXPECT_EQ(r2.replacement(), check1);
+  }
+}
+
 // -----------------------------------------------------------------------------
 // CheckSymbol
 

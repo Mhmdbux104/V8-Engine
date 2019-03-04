@@ -3309,59 +3309,37 @@ TNode<String> CodeStubAssembler::AllocateSlicedTwoByteString(
 
 TNode<String> CodeStubAssembler::AllocateConsString(TNode<Uint32T> length,
                                                     TNode<String> left,
-                                                    TNode<String> right) {
+                                                    TNode<String> right,
+                                                    Variable* var_feedback) {
   // Added string can be a cons string.
   Comment("Allocating ConsString");
   Node* left_instance_type = LoadInstanceType(left);
   Node* right_instance_type = LoadInstanceType(right);
 
-  // Compute intersection and difference of instance types.
-  Node* anded_instance_types =
-      Word32And(left_instance_type, right_instance_type);
-  Node* xored_instance_types =
-      Word32Xor(left_instance_type, right_instance_type);
-
-  // We create a one-byte cons string if
-  // 1. both strings are one-byte, or
-  // 2. at least one of the strings is two-byte, but happens to contain only
-  //    one-byte characters.
-  // To do this, we check
-  // 1. if both strings are one-byte, or if the one-byte data hint is set in
-  //    both strings, or
-  // 2. if one of the strings has the one-byte data hint set and the other
-  //    string is one-byte.
+  // Determine the resulting ConsString map to use depending on whether
+  // any of {left} or {right} has two byte encoding.
   STATIC_ASSERT(kOneByteStringTag != 0);
-  STATIC_ASSERT(kOneByteDataHintTag != 0);
-  Label one_byte_map(this);
-  Label two_byte_map(this);
-  TVARIABLE(Map, result_map);
-  Label done(this, &result_map);
-  GotoIf(IsSetWord32(anded_instance_types,
-                     kStringEncodingMask | kOneByteDataHintTag),
-         &one_byte_map);
-  Branch(Word32NotEqual(Word32And(xored_instance_types,
-                                  Int32Constant(kStringEncodingMask |
-                                                kOneByteDataHintMask)),
-                        Int32Constant(kOneByteStringTag | kOneByteDataHintTag)),
-         &two_byte_map, &one_byte_map);
-
-  BIND(&one_byte_map);
-  {
-    Comment("One-byte ConsString");
-    result_map = CAST(LoadRoot(RootIndex::kConsOneByteStringMap));
-    Goto(&done);
-  }
-
-  BIND(&two_byte_map);
-  {
-    Comment("Two-byte ConsString");
-    result_map = CAST(LoadRoot(RootIndex::kConsStringMap));
-    Goto(&done);
-  }
-
-  BIND(&done);
+  STATIC_ASSERT(kTwoByteStringTag == 0);
+  Node* combined_instance_type =
+      Word32And(left_instance_type, right_instance_type);
+  TNode<Map> result_map = CAST(Select<Object>(
+      IsSetWord32(combined_instance_type, kStringEncodingMask),
+      [=] {
+        if (var_feedback != nullptr) {
+          var_feedback->Bind(
+              SmiConstant(BinaryOperationFeedback::kConsOneByteString));
+        }
+        return LoadRoot(RootIndex::kConsOneByteStringMap);
+      },
+      [=] {
+        if (var_feedback != nullptr) {
+          var_feedback->Bind(
+              SmiConstant(BinaryOperationFeedback::kConsTwoByteString));
+        }
+        return LoadRoot(RootIndex::kConsStringMap);
+      }));
   Node* result = AllocateInNewSpace(ConsString::kSize);
-  StoreMapNoWriteBarrier(result, result_map.value());
+  StoreMapNoWriteBarrier(result, result_map);
   StoreObjectFieldNoWriteBarrier(result, ConsString::kLengthOffset, length,
                                  MachineRepresentation::kWord32);
   StoreObjectFieldNoWriteBarrier(result, ConsString::kHashFieldOffset,
@@ -6085,12 +6063,6 @@ TNode<BoolT> CodeStubAssembler::IsOneByteStringInstanceType(
       Int32Constant(kOneByteStringTag));
 }
 
-TNode<BoolT> CodeStubAssembler::HasOnlyOneByteChars(
-    TNode<Int32T> instance_type) {
-  CSA_ASSERT(this, IsStringInstanceType(instance_type));
-  return IsSetWord32(instance_type, kStringEncodingMask | kOneByteDataHintMask);
-}
-
 TNode<BoolT> CodeStubAssembler::IsSequentialStringInstanceType(
     SloppyTNode<Int32T> instance_type) {
   CSA_ASSERT(this, IsStringInstanceType(instance_type));
@@ -7166,11 +7138,17 @@ void CodeStubAssembler::MaybeDerefIndirectStrings(Variable* var_left,
 }
 
 TNode<String> CodeStubAssembler::StringAdd(Node* context, TNode<String> left,
-                                           TNode<String> right) {
+                                           TNode<String> right,
+                                           Variable* var_feedback) {
   TVARIABLE(String, result);
   Label check_right(this), runtime(this, Label::kDeferred), cons(this),
       done(this, &result), done_native(this, &result);
   Counters* counters = isolate()->counters();
+
+  // Default to "String" feedback if we don't learn anything else below.
+  if (var_feedback != nullptr) {
+    var_feedback->Bind(SmiConstant(BinaryOperationFeedback::kString));
+  }
 
   TNode<Uint32T> left_length = LoadStringLengthAsWord32(left);
   GotoIfNot(Word32Equal(left_length, Uint32Constant(0)), &check_right);
@@ -7201,8 +7179,8 @@ TNode<String> CodeStubAssembler::StringAdd(Node* context, TNode<String> left,
     GotoIf(Uint32LessThan(new_length, Uint32Constant(ConsString::kMinLength)),
            &non_cons);
 
-    result =
-        AllocateConsString(new_length, var_left.value(), var_right.value());
+    result = AllocateConsString(new_length, var_left.value(), var_right.value(),
+                                var_feedback);
     Goto(&done_native);
 
     BIND(&non_cons);

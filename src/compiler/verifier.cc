@@ -1269,6 +1269,9 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
                         Type::Range(0.0, FixedArray::kMaxLength, zone));
       CheckTypeIs(node, Type::OtherInternal());
       break;
+    case IrOpcode::kNewConsOneByteString:
+    case IrOpcode::kNewConsTwoByteString:
+      break;
     case IrOpcode::kNewConsString:
       CheckValueInputIs(node, 0, TypeCache::Get()->kStringLengthType);
       CheckValueInputIs(node, 1, Type::String());
@@ -1445,6 +1448,14 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
     case IrOpcode::kCheckInternalizedString:
       CheckValueInputIs(node, 0, Type::Any());
       CheckTypeIs(node, Type::InternalizedString());
+      break;
+    case IrOpcode::kCheckOneByteString:
+      CheckValueInputIs(node, 0, Type::Any());
+      CheckTypeIs(node, Type::OneByteString());
+      break;
+    case IrOpcode::kCheckTwoByteString:
+      CheckValueInputIs(node, 0, Type::Any());
+      CheckTypeIs(node, Type::TwoByteString());
       break;
     case IrOpcode::kCheckMaps:
       CheckValueInputIs(node, 0, Type::Any());

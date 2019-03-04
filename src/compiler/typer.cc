@@ -1171,7 +1171,7 @@ Type Typer::Visitor::TypeJSNegate(Node* node) {
 }
 
 Type Typer::Visitor::TypeTypeOf(Node* node) {
-  return Type::InternalizedString();
+  return Type::InternalizedOneByteString();
 }
 
 
@@ -1638,7 +1638,7 @@ Type Typer::Visitor::JSCallTyper(Type fun, Typer* t) {
     case BuiltinFunctionId::kSetIteratorNext:
       return Type::OtherObject();
     case BuiltinFunctionId::kTypedArrayToStringTag:
-      return Type::Union(Type::InternalizedString(), Type::Undefined(),
+      return Type::Union(Type::InternalizedOneByteString(), Type::Undefined(),
                          t->zone());
 
     // Array functions.
@@ -2053,6 +2053,16 @@ Type Typer::Visitor::TypeCheckHeapObject(Node* node) {
 
 Type Typer::Visitor::TypeCheckIf(Node* node) { UNREACHABLE(); }
 
+Type Typer::Visitor::TypeCheckOneByteString(Node* node) {
+  Type arg = Operand(node, 0);
+  return Type::Intersect(arg, Type::OneByteString(), zone());
+}
+
+Type Typer::Visitor::TypeCheckTwoByteString(Node* node) {
+  Type arg = Operand(node, 0);
+  return Type::Intersect(arg, Type::TwoByteString(), zone());
+}
+
 Type Typer::Visitor::TypeCheckInternalizedString(Node* node) {
   Type arg = Operand(node, 0);
   return Type::Intersect(arg, Type::InternalizedString(), zone());
@@ -2290,7 +2300,21 @@ Type Typer::Visitor::TypeNewArgumentsElements(Node* node) {
   return Type::OtherInternal();
 }
 
-Type Typer::Visitor::TypeNewConsString(Node* node) { return Type::String(); }
+Type Typer::Visitor::TypeNewConsOneByteString(Node* node) { UNREACHABLE(); }
+
+Type Typer::Visitor::TypeNewConsTwoByteString(Node* node) { UNREACHABLE(); }
+
+Type Typer::Visitor::TypeNewConsString(Node* node) {
+  // TODO(bmeurer): remove this in favor of StringConcat
+  Type lhs = Operand(node, 1);
+  Type rhs = Operand(node, 2);
+  if (lhs.Is(Type::OneByteString()) && rhs.Is(Type::OneByteString())) {
+    return Type::OneByteString();
+  } else if (lhs.Is(Type::TwoByteString()) || rhs.Is(Type::TwoByteString())) {
+    return Type::TwoByteString();
+  }
+  return Type::String();
+}
 
 Type Typer::Visitor::TypeDelayedStringConstant(Node* node) {
   return Type::String();
