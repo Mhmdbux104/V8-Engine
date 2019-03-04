@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2187a70_35fef94d",
+        "filename": "src/builtins/typed-array-every.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-04T16:17:18Z",
+      "side": 1,
+      "message": "Is this pattern encapsulated in the ValidateTypedArray helper? Also in other files I guess.",
+      "revId": "356f3504a8d8f6c6f8727a133e9cdad037410554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
