@@ -60,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "ebf80b8a_92ca01e2",
+        "filename": "test/mjsunit/wasm/table.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2019-03-04T16:20:33Z",
+      "side": 1,
+      "message": "Yes, that make sense.",
+      "parentUuid": "012a836a_41acbfac",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 7
+      },
+      "revId": "a16c5b3d611f980482591a2c3f63b84b9aaff1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f632583_c4ed5f51",
         "filename": "test/mjsunit/wasm/table.js",
         "patchSetId": 1
@@ -80,6 +104,30 @@
       "revId": "a16c5b3d611f980482591a2c3f63b84b9aaff1ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dbcd874_f5f240fd",
+        "filename": "test/mjsunit/wasm/table.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2019-03-04T16:20:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f632583_c4ed5f51",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 3
+      },
+      "revId": "a16c5b3d611f980482591a2c3f63b84b9aaff1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
