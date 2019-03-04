@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b6138bb_3ed10df9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-04T10:25:14Z",
+      "side": 1,
+      "message": "Please extend the commit message. The description should let someone without prior context at least somewhat understand the background of a change. \n\nHere, it wouldn\u0027t hurt to mention that logic which previously used builtin_function_id now rely on the builtin_id instead. And 8 bits in the SFI were freed up.",
+      "revId": "67dec61d02d7cf5edbcc6ba7542268460a378de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96415897_ff049fcb",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-04T10:25:14Z",
+      "side": 1,
+      "message": "nit: Please capitalize the first word and end with a period.",
+      "revId": "67dec61d02d7cf5edbcc6ba7542268460a378de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9579f49d_ab667ef1",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-04T10:25:14Z",
+      "side": 1,
+      "message": "nit: let\u0027s put this on one line and end the sentence with a \u0027.\u0027",
+      "revId": "67dec61d02d7cf5edbcc6ba7542268460a378de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
