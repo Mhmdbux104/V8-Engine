@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a972698d_132f4a38",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-04T17:42:58Z",
+      "side": 1,
+      "message": "This may even be worth a CHECK. In any case, a DCHECK_LE(..) would create a nicer error message if it triggers.",
+      "range": {
+        "startLine": 548,
+        "startChar": 2,
+        "endLine": 548,
+        "endChar": 8
+      },
+      "revId": "0d188a59afa600856323fc7fe1e36354cb7654bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff8dfc46_428174cf",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-04T17:42:58Z",
+      "side": 1,
+      "message": "backing",
+      "range": {
+        "startLine": 251,
+        "startChar": 10,
+        "endLine": 251,
+        "endChar": 16
+      },
+      "revId": "0d188a59afa600856323fc7fe1e36354cb7654bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d8bde44_d5ebdf36",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-04T17:42:58Z",
+      "side": 1,
+      "message": "Could you add a comment that it is fine if shared_allocations_ already contains backing_store, because in that case {emplace} is just a no-op? I checked now twice what happens when {emplace} gets called with an already taken key. Maybe it also distracts others.",
+      "range": {
+        "startLine": 312,
+        "startChar": 24,
+        "endLine": 312,
+        "endChar": 31
+      },
+      "revId": "0d188a59afa600856323fc7fe1e36354cb7654bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "909cf8f0_7b68ab88",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-04T17:42:58Z",
+      "side": 1,
+      "message": "backing store",
+      "range": {
+        "startLine": 357,
+        "startChar": 31,
+        "endLine": 357,
+        "endChar": 38
+      },
+      "revId": "0d188a59afa600856323fc7fe1e36354cb7654bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "858aa234_1f82a741",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-04T17:42:58Z",
+      "side": 1,
+      "message": "This function also updates {isolates_updated_on_grow_}. I\u0027m wondering if this should be represented in the function name.",
+      "range": {
+        "startLine": 362,
+        "startChar": 24,
+        "endLine": 362,
+        "endChar": 45
+      },
+      "revId": "0d188a59afa600856323fc7fe1e36354cb7654bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6335f744_834321a3",
+        "filename": "test/mjsunit/wasm/grow-shared-memory.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-04T17:42:58Z",
+      "side": 1,
+      "message": "Instead of writing this code as a string, you can just define a normal function {assertTrue} and transform it into a string with {toString}. You can concatenate the strings of multiple functions I guess.\n\nfunction assertTrue(value, msg) { ... }\nlet workerHelpers \u003d assertTrue.toString();",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 3
+      },
+      "revId": "0d188a59afa600856323fc7fe1e36354cb7654bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eaeebfc2_0f80a0ad",
+        "filename": "test/mjsunit/wasm/grow-shared-memory.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-04T17:42:58Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "0d188a59afa600856323fc7fe1e36354cb7654bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94a91dc9_df68c3f2",
+        "filename": "test/mjsunit/wasm/grow-shared-memory.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-04T17:42:58Z",
+      "side": 1,
+      "message": "if you pick the right structure of obj, you could just import obj instead of a newly created object. I\u0027m not sure though if this is good for readability.",
+      "range": {
+        "startLine": 153,
+        "startChar": 36,
+        "endLine": 153,
+        "endChar": 39
+      },
+      "revId": "0d188a59afa600856323fc7fe1e36354cb7654bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
