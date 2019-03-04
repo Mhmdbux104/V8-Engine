@@ -45,10 +45,11 @@ class EmbedderDataSlot
 #endif
   static constexpr int kRequiredPtrAlignment = kSmiTagSize;
 
+  STATIC_ASSERT(kTaggedPayloadOffset ==
+                Internals::kEmbedderDataTaggedPayloadOffset);
+
   // Opaque type used for storing raw embedder data.
-  struct RawData {
-    const Address data_[kEmbedderDataSlotSizeInTaggedSlots];
-  };
+  typedef Address RawData;
 
   V8_INLINE Object load_tagged() const;
   V8_INLINE void store_smi(Smi value);
@@ -72,8 +73,7 @@ class EmbedderDataSlot
   V8_INLINE V8_WARN_UNUSED_RESULT bool store_aligned_pointer(void* ptr);
 
   V8_INLINE RawData load_raw(const DisallowHeapAllocation& no_gc) const;
-  V8_INLINE void store_raw(const RawData& data,
-                           const DisallowHeapAllocation& no_gc);
+  V8_INLINE void store_raw(RawData data, const DisallowHeapAllocation& no_gc);
 };
 
 }  // namespace internal
