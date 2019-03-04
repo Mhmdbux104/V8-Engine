@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f42d5e2e_9b57712f",
+        "filename": "test/mjsunit/wasm/js-api.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-04T15:53:52Z",
+      "side": 1,
+      "message": "Can you add a test which tests the maximum table size?",
+      "revId": "a16c5b3d611f980482591a2c3f63b84b9aaff1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "012a836a_41acbfac",
+        "filename": "test/mjsunit/wasm/table.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-04T15:53:52Z",
+      "side": 1,
+      "message": "There is really no need to define this constant. For kMaxUint32, having the value spelled out would be confusing, because most people don\u0027t know kMaxUint32 by heart. This number, however, is easy to read, and 1000000 is easier to read than k1M.\n\nTherefore, please use names for constants which describe their purpose, not their content.",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 7
+      },
+      "revId": "a16c5b3d611f980482591a2c3f63b84b9aaff1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f632583_c4ed5f51",
+        "filename": "test/mjsunit/wasm/table.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-04T15:53:52Z",
+      "side": 1,
+      "message": "Could you please clean up the code here and replace the {var}\u0027s with {const}?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 3
+      },
+      "revId": "a16c5b3d611f980482591a2c3f63b84b9aaff1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
