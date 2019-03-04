@@ -24,10 +24,10 @@ void SerializeToString(std::stringstream& str, const JsonValue& value) {
       str << StringLiteralQuote(value.string);
       break;
     case JsonValue::IS_NULL:
-      str << "\"null\"";
+      str << "null";
       break;
     case JsonValue::BOOL:
-      str << (value.flag ? "\"true\"" : "\"false\"");
+      str << (value.flag ? "true" : "false");
       break;
     case JsonValue::OBJECT: {
       str << "{";
