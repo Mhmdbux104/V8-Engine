@@ -80,7 +80,8 @@ std::string CurrentPositionAsString() {
 DEFINE_CONTEXTUAL_VARIABLE(LintErrorStatus)
 
 [[noreturn]] void ReportErrorString(const std::string& error) {
-  std::cerr << CurrentPositionAsString() << ": Torque error: " << error << "\n";
+  std::cerr << CurrentPositionAsString() << ": Torque error: " << error << "\n"
+            << std::flush;
   v8::base::OS::Abort();
 }
 
