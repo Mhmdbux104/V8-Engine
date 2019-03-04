@@ -3307,16 +3307,13 @@ TNode<String> CodeStubAssembler::AllocateSlicedTwoByteString(
                               offset);
 }
 
-TNode<String> CodeStubAssembler::AllocateConsString(RootIndex map_root_index,
+TNode<String> CodeStubAssembler::AllocateConsString(TNode<Map> map,
                                                     TNode<Uint32T> length,
                                                     TNode<String> first,
                                                     TNode<String> second,
                                                     AllocationFlags flags) {
-  DCHECK(map_root_index == RootIndex::kConsOneByteStringMap ||
-         map_root_index == RootIndex::kConsStringMap);
   Node* result = Allocate(ConsString::kSize, flags);
-  DCHECK(RootsTable::IsImmortalImmovable(map_root_index));
-  StoreMapNoWriteBarrier(result, map_root_index);
+  StoreMapNoWriteBarrier(result, map);
   StoreObjectFieldNoWriteBarrier(result, ConsString::kLengthOffset, length,
                                  MachineRepresentation::kWord32);
   StoreObjectFieldNoWriteBarrier(result, ConsString::kHashFieldOffset,
@@ -3324,29 +3321,13 @@ TNode<String> CodeStubAssembler::AllocateConsString(RootIndex map_root_index,
                                  MachineRepresentation::kWord32);
   bool const new_space = !(flags & kPretenured);
   if (new_space) {
-    StoreObjectFieldNoWriteBarrier(result, ConsString::kFirstOffset, first,
-                                   MachineRepresentation::kTagged);
-    StoreObjectFieldNoWriteBarrier(result, ConsString::kSecondOffset, second,
-                                   MachineRepresentation::kTagged);
+    StoreObjectFieldNoWriteBarrier(result, ConsString::kFirstOffset, first);
+    StoreObjectFieldNoWriteBarrier(result, ConsString::kSecondOffset, second);
   } else {
     StoreObjectField(result, ConsString::kFirstOffset, first);
     StoreObjectField(result, ConsString::kSecondOffset, second);
   }
   return CAST(result);
-}
-
-TNode<String> CodeStubAssembler::AllocateOneByteConsString(
-    TNode<Uint32T> length, TNode<String> first, TNode<String> second,
-    AllocationFlags flags) {
-  return AllocateConsString(RootIndex::kConsOneByteStringMap, length, first,
-                            second, flags);
-}
-
-TNode<String> CodeStubAssembler::AllocateTwoByteConsString(
-    TNode<Uint32T> length, TNode<String> first, TNode<String> second,
-    AllocationFlags flags) {
-  return AllocateConsString(RootIndex::kConsStringMap, length, first, second,
-                            flags);
 }
 
 TNode<String> CodeStubAssembler::NewConsString(TNode<Uint32T> length,
@@ -3377,8 +3358,8 @@ TNode<String> CodeStubAssembler::NewConsString(TNode<Uint32T> length,
   STATIC_ASSERT(kOneByteDataHintTag != 0);
   Label one_byte_map(this);
   Label two_byte_map(this);
-  TVARIABLE(String, result);
-  Label done(this, &result);
+  TVARIABLE(Map, result_map);
+  Label done(this, &result_map);
   GotoIf(IsSetWord32(anded_instance_types,
                      kStringEncodingMask | kOneByteDataHintTag),
          &one_byte_map);
@@ -3389,18 +3370,21 @@ TNode<String> CodeStubAssembler::NewConsString(TNode<Uint32T> length,
          &two_byte_map, &one_byte_map);
 
   BIND(&one_byte_map);
-  Comment("One-byte ConsString");
-  result = AllocateOneByteConsString(length, left, right, flags);
-  Goto(&done);
+  {
+    Comment("One-byte ConsString");
+    result_map = CAST(LoadRoot(RootIndex::kConsOneByteStringMap));
+    Goto(&done);
+  }
 
   BIND(&two_byte_map);
-  Comment("Two-byte ConsString");
-  result = AllocateTwoByteConsString(length, left, right, flags);
-  Goto(&done);
+  {
+    Comment("Two-byte ConsString");
+    result_map = CAST(LoadRoot(RootIndex::kConsStringMap));
+    Goto(&done);
+  }
 
   BIND(&done);
-
-  return result.value();
+  return AllocateConsString(result_map.value(), length, left, right, flags);
 }
 
 TNode<NameDictionary> CodeStubAssembler::AllocateNameDictionary(
