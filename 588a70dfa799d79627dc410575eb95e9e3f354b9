@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72ae5012_e2dab8d9",
+        "filename": "src/builtins/typed-array-slice.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-03-04T06:18:16Z",
+      "side": 1,
+      "message": "nit: Use braces if it does not fit on a single line.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 18
+      },
+      "revId": "588a70dfa799d79627dc410575eb95e9e3f354b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
