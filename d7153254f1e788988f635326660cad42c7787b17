@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0c27d8c_c6162783",
+        "filename": "test/mjsunit/compiler/string-startswith.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-03-04T07:04:57Z",
+      "side": 1,
+      "message": "return is missing",
+      "range": {
+        "startLine": 8,
+        "startChar": 33,
+        "endLine": 8,
+        "endChar": 39
+      },
+      "revId": "d7153254f1e788988f635326660cad42c7787b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
