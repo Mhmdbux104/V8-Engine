@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40993132_0311827c",
+        "filename": "src/builtins/typed-array-every.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-03-04T08:34:44Z",
+      "side": 1,
+      "message": "nit: Boolean",
+      "range": {
+        "startLine": 12,
+        "startChar": 24,
+        "endLine": 12,
+        "endChar": 30
+      },
+      "revId": "82897ebe49d7324c166831292ca0016272b0723c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52b86b74_4dccdbcb",
+        "filename": "src/builtins/typed-array-every.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-03-04T08:34:44Z",
+      "side": 1,
+      "message": "DBC: Its weird that we return True for detached arrays, but I guess that will be fixed once we throw a TypeError.",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 25,
+        "endChar": 15
+      },
+      "revId": "82897ebe49d7324c166831292ca0016272b0723c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2be2de5c_2a6cf71b",
+        "filename": "src/builtins/typed-array-some.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-03-04T08:34:44Z",
+      "side": 1,
+      "message": "nit: Boolean",
+      "range": {
+        "startLine": 12,
+        "startChar": 24,
+        "endLine": 12,
+        "endChar": 30
+      },
+      "revId": "82897ebe49d7324c166831292ca0016272b0723c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
