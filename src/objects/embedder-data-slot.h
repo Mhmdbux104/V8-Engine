@@ -30,25 +30,26 @@ class Object;
 // Storing heap object through this slot may require triggering write barriers
 // so this operation must be done via static store_tagged() methods.
 class EmbedderDataSlot
-    : public SlotBase<EmbedderDataSlot, Address, kEmbedderDataSlotSize> {
+    : public SlotBase<EmbedderDataSlot, Address, kTaggedSize> {
  public:
   EmbedderDataSlot() : SlotBase(kNullAddress) {}
   V8_INLINE EmbedderDataSlot(EmbedderDataArray array, int entry_index);
   V8_INLINE EmbedderDataSlot(JSObject object, int embedder_field_index);
 
-  // TODO(ishell): these offsets are currently little-endian specific.
-  // The less significant part contains tagged value and the other part
-  // contains the raw value.
+#ifdef V8_TARGET_LITTLE_ENDIAN
   static constexpr int kTaggedPayloadOffset = 0;
+#else
+  static constexpr int kTaggedPayloadOffset = kTaggedSize;
+#endif
+
 #ifdef V8_COMPRESS_POINTERS
-  static constexpr int kRawPayloadOffset = kTaggedSize;
+  // The raw payload is located in the other tagged part of the full pointer.
+  static constexpr int kRawPayloadOffset = kTaggedSize - kTaggedPayloadOffset;
 #endif
   static constexpr int kRequiredPtrAlignment = kSmiTagSize;
 
   // Opaque type used for storing raw embedder data.
-  struct RawData {
-    const Address data_[kEmbedderDataSlotSizeInTaggedSlots];
-  };
+  typedef Address RawData;
 
   V8_INLINE Object load_tagged() const;
   V8_INLINE void store_smi(Smi value);
@@ -72,8 +73,12 @@ class EmbedderDataSlot
   V8_INLINE V8_WARN_UNUSED_RESULT bool store_aligned_pointer(void* ptr);
 
   V8_INLINE RawData load_raw(const DisallowHeapAllocation& no_gc) const;
-  V8_INLINE void store_raw(const RawData& data,
-                           const DisallowHeapAllocation& no_gc);
+  V8_INLINE void store_raw(RawData data, const DisallowHeapAllocation& no_gc);
+
+ private:
+  // Stores given value to the embedder data slot in a concurrent-marker
+  // friendly manner (tagged part of the slot is written atomically).
+  V8_INLINE void gc_safe_store(Address value);
 };
 
 }  // namespace internal
