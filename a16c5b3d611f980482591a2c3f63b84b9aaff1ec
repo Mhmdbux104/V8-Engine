@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "97d3da36_6361096f",
+        "filename": "test/mjsunit/wasm/js-api.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2019-03-04T16:06:24Z",
+      "side": 1,
+      "message": "There\u0027s already one in the table.js file, I\u0027m fine adding one here too, should I do it?",
+      "parentUuid": "f42d5e2e_9b57712f",
+      "revId": "a16c5b3d611f980482591a2c3f63b84b9aaff1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "012a836a_41acbfac",
         "filename": "test/mjsunit/wasm/table.js",
         "patchSetId": 1
