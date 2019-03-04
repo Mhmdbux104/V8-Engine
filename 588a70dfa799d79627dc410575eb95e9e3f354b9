@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "adb6186f_e7ba296d",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-03-04T14:04:32Z",
+      "side": 1,
+      "message": "Eventually, yes, once all callers are in torque.",
+      "parentUuid": "f0f10c13_284aa734",
+      "revId": "588a70dfa799d79627dc410575eb95e9e3f354b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72ae5012_e2dab8d9",
         "filename": "src/builtins/typed-array-slice.tq",
         "patchSetId": 9
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "478efa38_ddc85582",
+        "filename": "src/builtins/typed-array-slice.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-03-04T14:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72ae5012_e2dab8d9",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 18
+      },
+      "revId": "588a70dfa799d79627dc410575eb95e9e3f354b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15ecc298_557d76a8",
         "filename": "src/builtins/typed-array-slice.tq",
         "patchSetId": 9
@@ -56,6 +98,24 @@
       "revId": "588a70dfa799d79627dc410575eb95e9e3f354b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb45ada6_a8340380",
+        "filename": "src/builtins/typed-array-slice.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-03-04T14:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15ecc298_557d76a8",
+      "revId": "588a70dfa799d79627dc410575eb95e9e3f354b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "bc934f43_3e4dc2c0",
+        "filename": "src/builtins/typed-array-slice.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-03-04T14:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e960d836_2275febd",
+      "revId": "588a70dfa799d79627dc410575eb95e9e3f354b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d54e76a8_cfe96537",
         "filename": "src/builtins/typed-array-slice.tq",
         "patchSetId": 9
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "4dc651b7_d23a99f1",
+        "filename": "src/builtins/typed-array-slice.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-03-04T14:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d54e76a8_cfe96537",
+      "revId": "588a70dfa799d79627dc410575eb95e9e3f354b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "699bec2c_d0be19d1",
         "filename": "src/builtins/typed-array-slice.tq",
         "patchSetId": 9
@@ -107,6 +203,24 @@
       "revId": "588a70dfa799d79627dc410575eb95e9e3f354b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04d23fb1_722ceaf6",
+        "filename": "src/builtins/typed-array-slice.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-03-04T14:04:32Z",
+      "side": 1,
+      "message": "Done, removed with the usage of ValidateTypedArray.",
+      "parentUuid": "699bec2c_d0be19d1",
+      "revId": "588a70dfa799d79627dc410575eb95e9e3f354b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
