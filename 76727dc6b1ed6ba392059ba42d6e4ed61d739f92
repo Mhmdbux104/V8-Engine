@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f80f2372_2620645b",
+        "filename": "test/unittests/torque/ls-message-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-03-04T12:59:28Z",
+      "side": 1,
+      "message": "assert false?",
+      "revId": "76727dc6b1ed6ba392059ba42d6e4ed61d739f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb7dc3f2_29eb58a6",
+        "filename": "test/unittests/torque/ls-message-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-03-04T12:59:28Z",
+      "side": 1,
+      "message": "Seems like you should use EXPECT_EQ for these line/col checks because EXPECT_* are non-fatal and you\u0027ll get the multiple errors if several fail, but ASSERT_* is fatal and you\u0027ll only get one error, the fix it, recompile and rerun, then get the next error.\n\nHere\u0027s a doc about it: https://github.com/google/googletest/blob/master/googletest/docs/primer.md#binary-comparison",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 13
+      },
+      "revId": "76727dc6b1ed6ba392059ba42d6e4ed61d739f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
