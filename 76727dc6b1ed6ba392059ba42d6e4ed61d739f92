@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b1d88365_1a142f31",
+        "filename": "test/unittests/torque/ls-message-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-03-04T15:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f80f2372_2620645b",
+      "revId": "76727dc6b1ed6ba392059ba42d6e4ed61d739f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb7dc3f2_29eb58a6",
         "filename": "test/unittests/torque/ls-message-unittest.cc",
         "patchSetId": 5
@@ -39,6 +57,30 @@
       "revId": "76727dc6b1ed6ba392059ba42d6e4ed61d739f92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e32ac61c_aaf4027f",
+        "filename": "test/unittests/torque/ls-message-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-03-04T15:07:02Z",
+      "side": 1,
+      "message": "Thanks, switched ASSERTs over to EXPECTs where it makes sense. Here and in the other test file.",
+      "parentUuid": "cb7dc3f2_29eb58a6",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 13
+      },
+      "revId": "76727dc6b1ed6ba392059ba42d6e4ed61d739f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
