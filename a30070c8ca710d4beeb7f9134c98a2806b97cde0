@@ -16,6 +16,24 @@
       "revId": "a30070c8ca710d4beeb7f9134c98a2806b97cde0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f67675d7_a4cb5439",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2019-03-04T12:54:41Z",
+      "side": 1,
+      "message": "Good catch, good that the commit failed.",
+      "parentUuid": "07a22ab7_43993f4a",
+      "revId": "a30070c8ca710d4beeb7f9134c98a2806b97cde0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
