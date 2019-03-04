@@ -93,35 +93,6 @@ class JSBinopReduction final {
            BothInputsMaybe(Type::Symbol());
   }
 
-  // Check if a string addition will definitely result in creating a ConsString,
-  // i.e. if the combined length of the resulting string exceeds the ConsString
-  // minimum length.
-  bool ShouldCreateConsString() {
-    DCHECK_EQ(IrOpcode::kJSAdd, node_->opcode());
-    DCHECK(OneInputIs(Type::String()));
-    if (BothInputsAre(Type::String()) ||
-        BinaryOperationHintOf(node_->op()) == BinaryOperationHint::kString) {
-      HeapObjectBinopMatcher m(node_);
-      JSHeapBroker* broker = lowering_->broker();
-      if (m.right().HasValue() && m.right().Ref(broker).IsString()) {
-        StringRef right_string = m.right().Ref(broker).AsString();
-        if (right_string.length() >= ConsString::kMinLength) return true;
-      }
-      if (m.left().HasValue() && m.left().Ref(broker).IsString()) {
-        StringRef left_string = m.left().Ref(broker).AsString();
-        if (left_string.length() >= ConsString::kMinLength) {
-          // The invariant for ConsString requires the left hand side to be
-          // a sequential or external string if the right hand side is the
-          // empty string. Since we don't know anything about the right hand
-          // side here, we must ensure that the left hand side satisfy the
-          // constraints independent of the right hand side.
-          return left_string.IsSeqString() || left_string.IsExternalString();
-        }
-      }
-    }
-    return false;
-  }
-
   // Inserts a CheckReceiver for the left input.
   void CheckLeftInputToReceiver() {
     Node* left_input = graph()->NewNode(simplified()->CheckReceiver(), left(),
@@ -188,6 +159,42 @@ class JSBinopReduction final {
     if (!right_type().Is(Type::Symbol())) {
       Node* right_input = graph()->NewNode(simplified()->CheckSymbol(), right(),
                                            effect(), control());
+      node_->ReplaceInput(1, right_input);
+      update_effect(right_input);
+    }
+  }
+
+  // Checks that both inputs are OneByteString, and if we don't know
+  // statically that one side is already a OneByteString, insert a
+  // CheckOneByteString node.
+  void CheckInputsToOneByteString() {
+    if (!left_type().Is(Type::OneByteString())) {
+      Node* left_input = graph()->NewNode(simplified()->CheckOneByteString(),
+                                          left(), effect(), control());
+      node_->ReplaceInput(0, left_input);
+      update_effect(left_input);
+    }
+    if (!right_type().Is(Type::OneByteString())) {
+      Node* right_input = graph()->NewNode(simplified()->CheckOneByteString(),
+                                           right(), effect(), control());
+      node_->ReplaceInput(1, right_input);
+      update_effect(right_input);
+    }
+  }
+
+  // Checks that both inputs are TwoByteString, and if we don't know
+  // statically that one side is already a TwoByteString, insert a
+  // CheckTwoByteString node.
+  void CheckInputsToTwoByteString() {
+    if (!left_type().Is(Type::TwoByteString())) {
+      Node* left_input = graph()->NewNode(simplified()->CheckTwoByteString(),
+                                          left(), effect(), control());
+      node_->ReplaceInput(0, left_input);
+      update_effect(left_input);
+    }
+    if (!right_type().Is(Type::TwoByteString())) {
+      Node* right_input = graph()->NewNode(simplified()->CheckTwoByteString(),
+                                           right(), effect(), control());
       node_->ReplaceInput(1, right_input);
       update_effect(right_input);
     }
@@ -524,7 +531,16 @@ Reduction JSTypedLowering::ReduceJSAdd(Node* node) {
   }
 
   // Always bake in String feedback into the graph.
-  if (BinaryOperationHintOf(node->op()) == BinaryOperationHint::kString) {
+  if (BinaryOperationHintOf(node->op()) ==
+      BinaryOperationHint::kConsOneByteString) {
+    r.CheckInputsToOneByteString();
+  } else if (BinaryOperationHintOf(node->op()) ==
+             BinaryOperationHint::kConsTwoByteString) {
+    r.CheckInputsToTwoByteString();
+  } else if (BinaryOperationHintOf(node->op()) ==
+                 BinaryOperationHint::kConsString ||
+             BinaryOperationHintOf(node->op()) ==
+                 BinaryOperationHint::kString) {
     r.CheckInputsToString();
   }
 
@@ -616,18 +632,47 @@ Reduction JSTypedLowering::ReduceJSAdd(Node* node) {
                            length, effect, control);
     }
 
+    if (BinaryOperationHintOf(node->op()) == BinaryOperationHint::kConsString ||
+        BinaryOperationHintOf(node->op()) ==
+            BinaryOperationHint::kConsOneByteString ||
+        BinaryOperationHintOf(node->op()) ==
+            BinaryOperationHint::kConsTwoByteString) {
+      Node* check = graph()->NewNode(
+          simplified()->NumberLessThan(),
+          jsgraph()->Constant(ConsString::kMinLength - 1), length);
+      effect = graph()->NewNode(
+          simplified()->CheckIf(DeoptimizeReason::kWrongLength), check, effect,
+          control);
+      length = effect = graph()->NewNode(
+          common()->TypeGuard(type_cache_->kConsStringLengthType), length,
+          effect, control);
+
+      check = graph()->NewNode(simplified()->NumberLessThan(),
+                               jsgraph()->ZeroConstant(), right_length);
+      effect = graph()->NewNode(
+          simplified()->CheckIf(DeoptimizeReason::kWrongLength), check, effect,
+          control);
+      // TODO(bmeurer): Ideally this should always use StringConcat and decide
+      // to optimize to NewConsString later during SimplifiedLowering, but for
+      // that to work we need to know that it's safe to create a ConsString.
+      Operator const* const op = simplified()->NewConsString();
+      Node* value = graph()->NewNode(op, length, r.left(), r.right());
+      ReplaceWithValue(node, value, effect, control);
+      return Replace(value);
+    }
+
     // TODO(bmeurer): Ideally this should always use StringConcat and decide to
     // optimize to NewConsString later during SimplifiedLowering, but for that
     // to work we need to know that it's safe to create a ConsString.
-    Operator const* const op = r.ShouldCreateConsString()
-                                   ? simplified()->NewConsString()
-                                   : simplified()->StringConcat();
+    Operator const* const op = simplified()->StringConcat();
     Node* value = graph()->NewNode(op, length, r.left(), r.right());
     ReplaceWithValue(node, value, effect, control);
     return Replace(value);
   }
 
   // We never get here when we had String feedback.
+  DCHECK_NE(BinaryOperationHint::kConsString,
+            BinaryOperationHintOf(node->op()));
   DCHECK_NE(BinaryOperationHint::kString, BinaryOperationHintOf(node->op()));
   if (r.OneInputIs(Type::String())) {
     StringAddFlags flags = STRING_ADD_CHECK_NONE;

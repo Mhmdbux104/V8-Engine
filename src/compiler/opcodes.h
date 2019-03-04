@@ -382,9 +382,11 @@
   V(CheckIf)                            \
   V(CheckMaps)                          \
   V(CheckNumber)                        \
-  V(CheckInternalizedString)            \
   V(CheckReceiver)                      \
   V(CheckReceiverOrNullOrUndefined)     \
+  V(CheckInternalizedString)            \
+  V(CheckOneByteString)                 \
+  V(CheckTwoByteString)                 \
   V(CheckString)                        \
   V(CheckSymbol)                        \
   V(CheckSmi)                           \
@@ -444,6 +446,8 @@
   V(NewDoubleElements)                  \
   V(NewSmiOrObjectElements)             \
   V(NewArgumentsElements)               \
+  V(NewConsOneByteString)               \
+  V(NewConsTwoByteString)               \
   V(NewConsString)                      \
   V(DelayedStringConstant)              \
   V(EnsureWritableFastElements)         \

@@ -2585,18 +2585,26 @@ class RepresentationSelector {
                          MachineRepresentation::kTaggedPointer);
       }
       case IrOpcode::kNewConsString: {
+        Type const first_type = TypeOf(node->InputAt(1));
+        Type const second_type = TypeOf(node->InputAt(2));
         ProcessInput(node, 0, UseInfo::TruncatingWord32());  // length
         ProcessInput(node, 1, UseInfo::AnyTagged());         // first
         ProcessInput(node, 2, UseInfo::AnyTagged());         // second
         SetOutput(node, MachineRepresentation::kTaggedPointer);
+        if (lower()) {
+          if (first_type.Is(Type::OneByteString()) &&
+              second_type.Is(Type::OneByteString())) {
+            NodeProperties::ChangeOp(
+                node, lowering->simplified()->NewConsOneByteString());
+          } else if (first_type.Is(Type::TwoByteString()) ||
+                     second_type.Is(Type::TwoByteString())) {
+            NodeProperties::ChangeOp(
+                node, lowering->simplified()->NewConsTwoByteString());
+          }
+        }
         return;
       }
       case IrOpcode::kStringConcat: {
-        // TODO(turbofan): We currently depend on having this first length input
-        // to make sure that the overflow check is properly scheduled before the
-        // actual string concatenation. We should also use the length to pass it
-        // to the builtin or decide in optimized code how to construct the
-        // resulting string (i.e. cons string or sequential string).
         ProcessInput(node, 0, UseInfo::TaggedSigned());  // length
         ProcessInput(node, 1, UseInfo::AnyTagged());     // first
         ProcessInput(node, 2, UseInfo::AnyTagged());     // second
@@ -2682,6 +2690,14 @@ class RepresentationSelector {
       }
       case IrOpcode::kCheckInternalizedString: {
         VisitCheck(node, Type::InternalizedString(), lowering);
+        return;
+      }
+      case IrOpcode::kCheckOneByteString: {
+        VisitCheck(node, Type::OneByteString(), lowering);
+        return;
+      }
+      case IrOpcode::kCheckTwoByteString: {
+        VisitCheck(node, Type::TwoByteString(), lowering);
         return;
       }
       case IrOpcode::kCheckNumber: {
