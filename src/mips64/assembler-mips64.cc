@@ -4103,7 +4103,7 @@ int Assembler::RelocateInternalReference(RelocInfo::Mode rmode, Address pc,
     // Sign extend 28-bit offset to 32-bit.
     imm28 = (imm28 << 4) >> 4;
     uint64_t target =
-        static_cast<int64_t>(imm28) + reinterpret_cast<uint64_t>(pc);
+        static_cast<int64_t>(imm28) + /*reinterpret_cast<uint64_t>*/(pc);
     target &= kImm28Mask;
     DCHECK_EQ(imm28 & 3, 0);
     uint32_t imm26 = static_cast<uint32_t>(target >> 2);
@@ -4306,7 +4306,7 @@ Address Assembler::target_address_at(Address pc) {
 // snapshot generated on ia32, the resulting MIPS sNaN must be quieted.
 // OS::nan_value() returns a qNaN.
 void Assembler::QuietNaN(HeapObject object) {
-  HeapNumber::cast(object)->set_value(std::numeric_limits<double>::quiet_NaN());
+  //HeapNumber::cast(object)->set_value(std::numeric_limits<double>::quiet_NaN());
 }
 
 // On Mips64, a target address is stored in a 4-instruction sequence:

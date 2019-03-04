@@ -2169,7 +2169,7 @@ T Simulator::ReadMem(int64_t addr, Instruction* instr) {
   }
   PrintF("Unaligned read of type sizeof(%ld) at 0x%08lx, pc=0x%08" V8PRIxPTR
          "\n",
-         sizeof(T), addr, reinterpret_cast<intptr_t>(instr));
+         sizeof(T), (uint64_t)addr, reinterpret_cast<intptr_t>(instr));
   base::OS::Abort();
   return 0;
 }
@@ -2188,7 +2188,7 @@ void Simulator::WriteMem(int64_t addr, T value, Instruction* instr) {
   }
   PrintF("Unaligned write of type sizeof(%ld) at 0x%08lx, pc=0x%08" V8PRIxPTR
          "\n",
-         sizeof(T), addr, reinterpret_cast<intptr_t>(instr));
+         sizeof(T), (uint64_t)addr, reinterpret_cast<intptr_t>(instr));
   base::OS::Abort();
 }
 
