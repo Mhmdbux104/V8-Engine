@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "44b85e75_b20f6bd5",
+        "filename": "src/compiler/backend/ia32/code-generator-ia32.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1957,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-04T18:41:17Z",
+      "side": 1,
+      "message": "Thanks for explaining, a comment would be useful.",
+      "parentUuid": "6d40c64f_ecda1dff",
+      "revId": "e71d2a5664c0eab6379a6f92cc40660de57a6d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fffa826f_5125c841",
         "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
         "patchSetId": 14
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "Compile fails here for the interpreter:\n\nhttps://cs.chromium.org/chromium/src/v8/test/cctest/wasm/wasm-run-utils.h?rcl\u003dd8b0d88de4b7d73ea02abb8511c146944d6ccf67\u0026l\u003d489\n\nI think this should be a separate issue if we decide to fix it.",
       "parentUuid": "1f7be2d1_a0db6cd2",
+      "revId": "e71d2a5664c0eab6379a6f92cc40660de57a6d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43f8f33f_9e3a1f6c",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-04T18:41:17Z",
+      "side": 1,
+      "message": "Tracking as a separate issue sgtm.",
+      "parentUuid": "114aab2c_7936c3d4",
       "revId": "e71d2a5664c0eab6379a6f92cc40660de57a6d6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
