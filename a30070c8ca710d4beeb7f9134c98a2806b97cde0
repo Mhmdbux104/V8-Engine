@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07a22ab7_43993f4a",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-04T12:51:56Z",
+      "side": 1,
+      "message": "Nit: End with a \u0027.\u0027",
+      "revId": "a30070c8ca710d4beeb7f9134c98a2806b97cde0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
