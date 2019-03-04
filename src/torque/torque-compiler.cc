@@ -21,7 +21,15 @@ namespace {
 void ReadAndParseTorqueFile(const std::string& path) {
   SourceId source_id = SourceFileMap::AddSource(path);
   CurrentSourceFile::Scope source_id_scope(source_id);
-  std::ifstream file_stream(path);
+  const char c_prefix[] = "/c%3A";
+  std::string fixed_path = path;
+  if (path.substr(0, sizeof(c_prefix) - 1) == c_prefix) {
+    fixed_path = "C:" + path.substr(sizeof(c_prefix) - 1);
+  }
+  std::ifstream file_stream(fixed_path);
+  if (!file_stream.good()) {
+    ReportErrorWithoutPosition("Cannot open file ", fixed_path);
+  }
   std::string file_content = {std::istreambuf_iterator<char>(file_stream),
                               std::istreambuf_iterator<char>()};
   ParseTorque(file_content);

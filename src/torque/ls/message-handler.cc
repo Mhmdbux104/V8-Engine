@@ -53,7 +53,13 @@ void WriteMessage(JsonValue& message) {
 
   Logger::Log("[outgoing] ", content, "\n\n");
 
-  std::cout << kContentLength << content.size() << "\r\n\r\n";
+  std::cout << kContentLength << content.size();
+#ifdef V8_OS_WIN
+  // On Windows, in text mode, \n is translated to \r\n.
+  std::cout << "\n\n";
+#else
+  std::cout << "\r\n\r\n";
+#endif
   std::cout << content << std::flush;
 }
 
