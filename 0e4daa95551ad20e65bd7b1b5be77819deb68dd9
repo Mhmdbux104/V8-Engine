@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "80cfce7a_483a4949",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2019-03-04T12:32:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43b5fd62_947365b2",
+      "revId": "0e4daa95551ad20e65bd7b1b5be77819deb68dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4413a276_7864590a",
         "filename": "src/builtins/setup-builtins-internal.cc",
         "patchSetId": 7
@@ -51,6 +69,24 @@
       "revId": "0e4daa95551ad20e65bd7b1b5be77819deb68dd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99d1ef18_d393952e",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2019-03-04T12:32:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "876af2bd_ad02bfcb",
+      "revId": "0e4daa95551ad20e65bd7b1b5be77819deb68dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
