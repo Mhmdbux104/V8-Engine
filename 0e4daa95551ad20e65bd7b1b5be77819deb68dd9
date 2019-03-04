@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43b5fd62_947365b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-04T09:19:14Z",
+      "side": 1,
+      "message": "mostly",
+      "revId": "0e4daa95551ad20e65bd7b1b5be77819deb68dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4413a276_7864590a",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-04T09:19:14Z",
+      "side": 1,
+      "message": "Let\u0027s just remove the DCHECK and this arg.",
+      "revId": "0e4daa95551ad20e65bd7b1b5be77819deb68dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
