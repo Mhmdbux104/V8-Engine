@@ -22,6 +22,30 @@
       "revId": "d7153254f1e788988f635326660cad42c7787b17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff9997f1_03e14dc3",
+        "filename": "test/mjsunit/compiler/string-startswith.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2019-03-04T07:11:35Z",
+      "side": 1,
+      "message": "Oof. I knew it had to be something silly.",
+      "parentUuid": "f0c27d8c_c6162783",
+      "range": {
+        "startLine": 8,
+        "startChar": 33,
+        "endLine": 8,
+        "endChar": 39
+      },
+      "revId": "d7153254f1e788988f635326660cad42c7787b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
