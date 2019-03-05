@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83ee682c_1ac5e214",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 6739,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-03-05T09:28:53Z",
+      "side": 1,
+      "message": "If we don\u0027t use this in Chromium anymore, we can mark this as V8_DEPRECATED already.",
+      "range": {
+        "startLine": 6739,
+        "startChar": 0,
+        "endLine": 6739,
+        "endChar": 17
+      },
+      "revId": "ee1ff590f12fdd8dca4584667f37bc05b986ecdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
