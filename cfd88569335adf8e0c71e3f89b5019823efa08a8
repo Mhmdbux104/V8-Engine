@@ -59,6 +59,24 @@
     },
     {
       "key": {
+        "uuid": "7e87d166_aea9358f",
+        "filename": "test/js-perf-test/RegExp/case_test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2019-03-05T21:47:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "394d6071_bc861572",
+      "revId": "cfd88569335adf8e0c71e3f89b5019823efa08a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77824587_e849c947",
         "filename": "test/js-perf-test/RegExp/case_test.js",
         "patchSetId": 2
@@ -76,6 +94,24 @@
     },
     {
       "key": {
+        "uuid": "d3be757f_8dbc2674",
+        "filename": "test/js-perf-test/RegExp/case_test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2019-03-05T21:47:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77824587_e849c947",
+      "revId": "cfd88569335adf8e0c71e3f89b5019823efa08a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "403f4f9f_c80bfc97",
         "filename": "test/js-perf-test/RegExp/case_test.js",
         "patchSetId": 2
@@ -90,6 +126,24 @@
       "revId": "cfd88569335adf8e0c71e3f89b5019823efa08a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "960caa0d_76dc089c",
+        "filename": "test/js-perf-test/RegExp/case_test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2019-03-05T21:47:25Z",
+      "side": 1,
+      "message": "no, we cannot use const since benchmarks are defined in some other files which will be loaded too.",
+      "parentUuid": "403f4f9f_c80bfc97",
+      "revId": "cfd88569335adf8e0c71e3f89b5019823efa08a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
