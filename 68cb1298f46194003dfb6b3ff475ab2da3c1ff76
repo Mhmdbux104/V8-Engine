@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9afa778_71850620",
+        "filename": "test/mjsunit/regress/regress-8947.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-05T13:37:06Z",
+      "side": 1,
+      "message": "nit: assertThrows allows you to specify the exception type and message you expect. The exception you expect here is subtle, if I understand the code correctly, so it would be a good hint for the reader to tell them what kind of exception is expected.",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 14
+      },
+      "revId": "68cb1298f46194003dfb6b3ff475ab2da3c1ff76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
