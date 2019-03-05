@@ -296,6 +296,35 @@ extern class JSAccessorPropertyDescriptor extends JSObject {
 
 extern class JSCollection extends JSObject { table: Object; }
 
+extern class JSDate extends JSObject {
+  value: Object;
+  year: Object;
+  month: Object;
+  day: Object;
+  weekday: Object;
+  hour: Object;
+  min: Object;
+  sec: Object;
+  cache_stamp: Object;
+}
+
+extern class JSAsyncFromSyncIterator extends JSObject {
+  sync_iterator: JSReceiver;
+  next: Object;
+}
+
+extern class JSStringIterator extends JSObject {
+  string: String;
+  next_index: Smi;
+}
+
+extern class JSDataPropertyDescriptor extends JSObject {
+  value: Object;
+  writable: Oddball;
+  enumerable: Oddball;
+  configurable: Oddball;
+}
+
 type JSDataView extends JSArrayBufferView generates 'TNode<JSDataView>';
 
 type InstanceType generates 'TNode<Int32T>' constexpr 'InstanceType';
