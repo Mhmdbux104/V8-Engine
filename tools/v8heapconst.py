@@ -342,8 +342,8 @@ KNOWN_MAPS = {
   ("RO_SPACE", 0x05b71): (165, "StoreHandler1Map"),
   ("RO_SPACE", 0x05bc1): (165, "StoreHandler2Map"),
   ("RO_SPACE", 0x05c11): (165, "StoreHandler3Map"),
-  ("MAP_SPACE", 0x00139): (1057, "ExternalMap"),
-  ("MAP_SPACE", 0x00189): (1073, "JSMessageObjectMap"),
+  ("MAP_SPACE", 0x40139): (1057, "ExternalMap"),
+  ("MAP_SPACE", 0x40189): (1073, "JSMessageObjectMap"),
 }
 
 # List of known V8 objects.
