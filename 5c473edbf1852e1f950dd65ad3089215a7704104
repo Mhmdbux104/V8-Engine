@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "22751340_5d8337ec",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-05T16:31:59Z",
+      "side": 1,
+      "message": "There are a couple of cases here for callbacks to FreeMemoryIfIsWasmMemory - \n - one of them internally on a heap tear down for JSArrayBuffer handles which destroy the memory objects associated with only the isolate that\u0027s being torn down that also shares that backing store\n - and the other one when ExternalizedContents are being destructed, the callback is triggered from Blink, and one that destroys all the memory objects that are associated with that backing store.  \n\nI also have a cautionary callback during isolate deinit to ensure that if there are any left over memory objects associated with that isolate, that for some reason did not get destroyed, the isolate cleans up after itself. I think this covers all the possible cases for the persistent handles to be cleaned up. One of the things I\u0027ve been thinking about is that it would be nice if we never really needed persistent handles, i.e. to store a different abstraction of the buffer as a bag of bits, so it\u0027s not a handle until it needs to be materialized, though I need more investigation on how to structure that.",
+      "parentUuid": "0b1bde82_f4816f9d",
+      "revId": "5c473edbf1852e1f950dd65ad3089215a7704104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "93ec4b8d_97a2334f",
         "filename": "src/wasm/wasm-memory.h",
         "patchSetId": 30
