@@ -2631,21 +2631,12 @@ IGNITION_HANDLER(CreateClosure, InterpreterAssembler) {
   Node* context = GetContext();
   Node* slot = BytecodeOperandIdx(1);
 
-  Label if_undefined(this), load_feedback_done(this);
+  Label if_undefined(this);
   Variable feedback_cell(this, MachineRepresentation::kTagged);
-  Node* feedback_vector = LoadFeedbackVectorUnchecked();
+  TNode<FixedArray> feedback_cell_array =
+      CAST(LoadFeedbackCellArray(LoadRegister(Register::function_closure())));
+  feedback_cell.Bind(LoadFixedArrayElement(feedback_cell_array, slot));
 
-  GotoIf(IsUndefined(feedback_vector), &if_undefined);
-  feedback_cell.Bind(LoadFeedbackVectorSlot(feedback_vector, slot));
-  Goto(&load_feedback_done);
-
-  BIND(&if_undefined);
-  {
-    feedback_cell.Bind(LoadRoot(RootIndex::kNoFeedbackCell));
-    Goto(&load_feedback_done);
-  }
-
-  BIND(&load_feedback_done);
   Label if_fast(this), if_slow(this, Label::kDeferred);
   Branch(IsSetWord32<CreateClosureFlags::FastNewClosureBit>(flags), &if_fast,
          &if_slow);

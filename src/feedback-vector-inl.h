@@ -31,6 +31,8 @@ CAST_ACCESSOR(FeedbackMetadata)
 
 INT32_ACCESSORS(FeedbackMetadata, slot_count, kSlotCountOffset)
 
+INT32_ACCESSORS(FeedbackMetadata, closure_slot_count, kClosureSlotCountOffset)
+
 int32_t FeedbackMetadata::synchronized_slot_count() const {
   return base::Acquire_Load(reinterpret_cast<const base::Atomic32*>(
       FIELD_ADDR(*this, kSlotCountOffset)));
@@ -94,6 +96,8 @@ int FeedbackMetadata::GetSlotSize(FeedbackSlotKind kind) {
 ACCESSORS(FeedbackVector, shared_function_info, SharedFunctionInfo,
           kSharedFunctionInfoOffset)
 WEAK_ACCESSORS(FeedbackVector, optimized_code_weak_or_smi, kOptimizedCodeOffset)
+ACCESSORS(FeedbackVector, feedback_cell_array, HeapObject,
+          kFeedbackCellArrayOffset)
 INT32_ACCESSORS(FeedbackVector, length, kLengthOffset)
 INT32_ACCESSORS(FeedbackVector, invocation_count, kInvocationCountOffset)
 INT32_ACCESSORS(FeedbackVector, profiler_ticks, kProfilerTicksOffset)
@@ -153,6 +157,24 @@ MaybeObject FeedbackVector::get(int index) const {
   DCHECK_LT(index, this->length());
   int offset = kFeedbackSlotsOffset + index * kTaggedSize;
   return RELAXED_READ_WEAK_FIELD(*this, offset);
+}
+
+MaybeObject FeedbackVector::GetMaybeFeedbackCell(int index) const {
+  DCHECK_GE(index, 0);
+  HeapObject cell_array = feedback_cell_array();
+  if (cell_array->IsUndefined()) {
+    return MaybeObject();
+  }
+  CHECK(cell_array->IsFixedArray());
+  return MaybeObject::FromObject(FixedArray::cast(cell_array).get(index));
+}
+
+Handle<FeedbackCell> FeedbackVector::GetFeedbackCell(int index) const {
+  DCHECK_GE(index, 0);
+  HeapObject cell_array = feedback_cell_array();
+  CHECK(cell_array->IsFixedArray());
+  return handle(FeedbackCell::cast(FixedArray::cast(cell_array).get(index)),
+                GetIsolate());
 }
 
 void FeedbackVector::Set(FeedbackSlot slot, MaybeObject value,

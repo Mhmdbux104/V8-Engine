@@ -161,10 +161,10 @@ Object DeclareGlobals(Isolate* isolate, Handle<FixedArray> declarations,
           isolate->factory()->no_feedback_cell();
       if (!feedback_vector.is_null()) {
         DCHECK(possibly_feedback_cell_slot->IsSmi());
-        FeedbackSlot feedback_cells_slot(
-            Smi::ToInt(*possibly_feedback_cell_slot));
         feedback_cell = Handle<FeedbackCell>(
-            FeedbackCell::cast(feedback_vector->Get(feedback_cells_slot)
+            FeedbackCell::cast(feedback_vector
+                                   ->GetMaybeFeedbackCell(
+                                       Smi::ToInt(*possibly_feedback_cell_slot))
                                    ->GetHeapObjectAssumeStrong()),
             isolate);
       }

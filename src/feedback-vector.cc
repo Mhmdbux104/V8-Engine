@@ -79,7 +79,8 @@ Handle<FeedbackMetadata> FeedbackMetadata::New(Isolate* isolate,
   Factory* factory = isolate->factory();
 
   const int slot_count = spec == nullptr ? 0 : spec->slots();
-  if (slot_count == 0) {
+  const int closure_slot_count = spec == nullptr ? 0 : spec->closure_slots();
+  if (slot_count == 0 && closure_slot_count == 0) {
     return factory->empty_feedback_metadata();
   }
 #ifdef DEBUG
@@ -95,7 +96,8 @@ Handle<FeedbackMetadata> FeedbackMetadata::New(Isolate* isolate,
   }
 #endif
 
-  Handle<FeedbackMetadata> metadata = factory->NewFeedbackMetadata(slot_count);
+  Handle<FeedbackMetadata> metadata =
+      factory->NewFeedbackMetadata(slot_count, closure_slot_count);
 
   // Initialize the slots. The raw data section has already been pre-zeroed in
   // NewFeedbackMetadata.
@@ -226,11 +228,24 @@ Handle<FeedbackVector> FeedbackVector::New(Isolate* isolate,
   DCHECK_EQ(vector->profiler_ticks(), 0);
   DCHECK_EQ(vector->deopt_count(), 0);
 
+  int num_closure_slots = shared->feedback_metadata()->closure_slot_count();
+  if (num_closure_slots != 0) {
+    Handle<FixedArray> feedback_cell_array =
+        factory->NewFixedArray(num_closure_slots, TENURED);
+    for (int i = 0; i < num_closure_slots; i++) {
+      Handle<FeedbackCell> cell =
+          factory->NewNoClosuresCell(factory->undefined_value());
+      feedback_cell_array->set(i, *cell);
+    }
+    vector->set_feedback_cell_array(*feedback_cell_array);
+  }
+
   // Ensure we can skip the write barrier
   Handle<Object> uninitialized_sentinel = UninitializedSentinel(isolate);
   DCHECK_EQ(ReadOnlyRoots(isolate).uninitialized_symbol(),
             *uninitialized_sentinel);
   Handle<Oddball> undefined_value = factory->undefined_value();
+
   for (int i = 0; i < slot_count;) {
     FeedbackSlot slot(i);
     FeedbackSlotKind kind = shared->feedback_metadata()->GetKind(slot);
