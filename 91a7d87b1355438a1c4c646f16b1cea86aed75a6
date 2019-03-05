@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53bafdfc_2ca48c31",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-05T09:11:33Z",
+      "side": 1,
+      "message": "Is there a tracking bug for this?",
+      "revId": "91a7d87b1355438a1c4c646f16b1cea86aed75a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a76e12db_49efc38e",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-05T09:11:33Z",
+      "side": 1,
+      "message": "q: why is this needed?",
+      "revId": "91a7d87b1355438a1c4c646f16b1cea86aed75a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f33decb_6e988386",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-05T09:11:33Z",
+      "side": 1,
+      "message": "I think source could be Undefined | String, and flags could be Undefined | Smi. \n\n(Object is fine, but since we are going through these again right now it may be nice to make these objects defs more precise.)",
+      "revId": "91a7d87b1355438a1c4c646f16b1cea86aed75a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9504d73_2416732a",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-05T09:11:33Z",
+      "side": 1,
+      "message": "All of these are in-object fields. I filed https://crbug.com/v8/8944 since it\u0027s not clear to me either how to best specify them; but we should at least stay consistent with JSRegExp above (i.e. either include them in the Torque def everywhere or don\u0027t).",
+      "revId": "91a7d87b1355438a1c4c646f16b1cea86aed75a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "255a4da5_f6faa994",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-05T09:11:33Z",
+      "side": 1,
+      "message": "Could this be a smi?",
+      "revId": "91a7d87b1355438a1c4c646f16b1cea86aed75a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e758eefc_fd59eb07",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-05T09:11:33Z",
+      "side": 1,
+      "message": "setter/getter/js_getter appear to be SmiZero | Foreign.",
+      "revId": "91a7d87b1355438a1c4c646f16b1cea86aed75a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3090932c_cec0299c",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-05T09:11:33Z",
+      "side": 1,
+      "message": "Let\u0027s preserve the comment that this is an in-object field.",
+      "revId": "91a7d87b1355438a1c4c646f16b1cea86aed75a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
