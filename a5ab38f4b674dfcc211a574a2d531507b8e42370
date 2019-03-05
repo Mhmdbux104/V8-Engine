@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef857644_0ff91546",
+        "filename": "src/builtins/growable-fixed-array.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-05T08:18:46Z",
+      "side": 1,
+      "message": "No shrink-to-fit? We should probably preserve that.",
+      "revId": "a5ab38f4b674dfcc211a574a2d531507b8e42370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99af7b9f_9d005448",
+        "filename": "src/builtins/typed-array-filter.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-05T08:18:46Z",
+      "side": 1,
+      "message": "ValidateTypedArray? :p",
+      "revId": "a5ab38f4b674dfcc211a574a2d531507b8e42370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d89cb192_027e3771",
+        "filename": "src/builtins/typed-array-filter.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-05T08:18:46Z",
+      "side": 1,
+      "message": "nit: \u0027otherwise ThrowTypeError(kCalledNonCallable, ...)\u0027? Any reason to avoid this pattern? Same for NotTypedArray.",
+      "revId": "a5ab38f4b674dfcc211a574a2d531507b8e42370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ba98962_6eb955f6",
+        "filename": "src/builtins/typed-array-filter.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-05T08:18:46Z",
+      "side": 1,
+      "message": "Ooh the witness contains a function pointer to the load function.. Awesome :) This pattern is really working out.",
+      "revId": "a5ab38f4b674dfcc211a574a2d531507b8e42370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "38883079_05c6fcee",
+        "filename": "src/builtins/typed-array-filter.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-05T08:18:46Z",
+      "side": 1,
+      "message": "Suggestion (not for this CL): let\u0027s make the context implicit for Call()",
+      "revId": "a5ab38f4b674dfcc211a574a2d531507b8e42370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "228a206d_ec704337",
+        "filename": "src/builtins/typed-array-filter.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-05T08:18:46Z",
+      "side": 1,
+      "message": "Let\u0027s leave TODOs here; e.g. GrowableFixedArray could construct the fixed typed array backing store directly.",
+      "revId": "a5ab38f4b674dfcc211a574a2d531507b8e42370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
