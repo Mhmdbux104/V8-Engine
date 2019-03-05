@@ -167,6 +167,7 @@ WasmMemoryTracker::~WasmMemoryTracker() {
   // is destroyed.
   DCHECK_EQ(reserved_address_space_, 0u);
   DCHECK_EQ(allocated_address_space_, 0u);
+  DCHECK(allocations_.empty());
 }
 
 void* WasmMemoryTracker::TryAllocateBackingStoreForTesting(
@@ -178,7 +179,8 @@ void* WasmMemoryTracker::TryAllocateBackingStoreForTesting(
 
 void WasmMemoryTracker::FreeBackingStoreForTesting(base::AddressRegion memory,
                                                    void* buffer_start) {
-  ReleaseAllocation(nullptr, buffer_start);
+  base::MutexGuard scope_lock(&mutex_);
+  ReleaseAllocation_Locked(nullptr, buffer_start);
   CHECK(FreePages(GetPlatformPageAllocator(),
                   reinterpret_cast<void*>(memory.begin()), memory.size()));
 }
@@ -219,10 +221,8 @@ void WasmMemoryTracker::RegisterAllocation(Isolate* isolate,
                                       buffer_start, buffer_length});
 }
 
-WasmMemoryTracker::AllocationData WasmMemoryTracker::ReleaseAllocation(
+WasmMemoryTracker::AllocationData WasmMemoryTracker::ReleaseAllocation_Locked(
     Isolate* isolate, const void* buffer_start) {
-  base::MutexGuard scope_lock(&mutex_);
-
   auto find_result = allocations_.find(buffer_start);
   CHECK_NE(find_result, allocations_.end());
 
@@ -259,6 +259,12 @@ bool WasmMemoryTracker::IsWasmMemory(const void* buffer_start) {
   return allocations_.find(buffer_start) != allocations_.end();
 }
 
+bool WasmMemoryTracker::IsWasmSharedMemory(const void* buffer_start) {
+  base::MutexGuard scope_lock(&mutex_);
+  const auto& result = allocations_.find(buffer_start);
+  return result->second.is_shared;
+}
+
 bool WasmMemoryTracker::HasFullGuardRegions(const void* buffer_start) {
   base::MutexGuard scope_lock(&mutex_);
   const auto allocation = allocations_.find(buffer_start);
@@ -276,13 +282,244 @@ bool WasmMemoryTracker::HasFullGuardRegions(const void* buffer_start) {
 
 bool WasmMemoryTracker::FreeMemoryIfIsWasmMemory(Isolate* isolate,
                                                  const void* buffer_start) {
-  if (IsWasmMemory(buffer_start)) {
-    const AllocationData allocation = ReleaseAllocation(isolate, buffer_start);
-    CHECK(FreePages(GetPlatformPageAllocator(), allocation.allocation_base,
-                    allocation.allocation_length));
+  base::MutexGuard scope_lock(&mutex_);
+  const auto& result = allocations_.find(buffer_start);
+  if (result == allocations_.end()) return false;
+  if (result->second.is_shared) {
+    // This is a shared WebAssembly.Memory allocation
+    FreeMemoryIfNotShared_Locked(isolate, buffer_start);
+    return true;
+  }
+  // This is a WebAssembly.Memory allocation
+  const AllocationData allocation =
+      ReleaseAllocation_Locked(isolate, buffer_start);
+  CHECK(FreePages(GetPlatformPageAllocator(), allocation.allocation_base,
+                  allocation.allocation_length));
+  return true;
+}
+
+void WasmMemoryTracker::RegisterWasmMemoryAsShared(
+    Handle<WasmMemoryObject> object, Isolate* isolate) {
+  const void* backing_store = object->array_buffer()->backing_store();
+  // TODO(V8:8810): This should be a DCHECK, currently some tests do not
+  // use a full WebAssembly.Memory, and fail on registering so return early.
+  if (!IsWasmMemory(backing_store)) return;
+  {
+    base::MutexGuard scope_lock(&mutex_);
+    // Register as shared allocation when it is post messaged. This happens only
+    // the first time a buffer is shared over Postmessage, and is erased when
+    // the allocation is released.
+    RegisterAllocationAsShared_Locked(backing_store);
+    // Add isolate to backing store mapping.
+    isolates_per_buffer_[backing_store].emplace(isolate);
+    // Track all the memory objects that are associated with this backing store.
+    RegisterWasmMemoryObject_Locked(object, isolate);
+  }
+}
+
+void WasmMemoryTracker::RegisterAllocationAsShared_Locked(
+    const void* backing_store) {
+  // Marks the allocation as shared
+  const auto& find_result = allocations_.find(backing_store);
+  CHECK_NE(find_result, allocations_.end());
+  find_result->second.is_shared = true;
+}
+
+void WasmMemoryTracker::RegisterWasmMemoryObject_Locked(
+    Handle<WasmMemoryObject> object, Isolate* isolate) {
+  DCHECK(object->array_buffer()->is_shared());
+
+  void* backing_store = object->array_buffer()->backing_store();
+  // Create persistent global handles for the memory objects that are shared
+  GlobalHandles* global_handles = isolate->global_handles();
+  object = global_handles->Create(*object);
+
+  // Add to shared_memory_map_ to track memory objects, instance objects
+  // that will need to be updated on a Grow call
+  shared_memory_map_[backing_store].push_back(
+      SharedMemoryObjectState(object, isolate));
+}
+
+void WasmMemoryTracker::TriggerSharedGrowInterruptOnAllIsolates(
+    Handle<JSArrayBuffer> old_buffer) {
+  // Request a GrowShareMemory interrupt on all the isolates that share
+  // the backing store.
+  base::MutexGuard scope_lock(&mutex_);
+  const auto& isolates = isolates_per_buffer_.find(old_buffer->backing_store());
+  for (const auto& isolate : isolates->second) {
+    isolate->stack_guard()->RequestGrowSharedMemory();
+  }
+}
+
+void WasmMemoryTracker::UpdateSharedMemoryStateOnInterrupt(Isolate* isolate,
+                                                           void* backing_store,
+                                                           size_t new_size) {
+  base::MutexGuard scope_lock(&mutex_);
+  // Update objects only if there are memory objects that share this backing
+  // store, and this isolate is marked as one of the isolates that shares this
+  // buffer.
+  if (MemoryObjectsNeedUpdate_Locked(isolate, backing_store)) {
+    UpdateMemoryObjectsForIsolate_Locked(isolate, backing_store, new_size);
+    // As the memory objects are updated, add this isolate to a set of isolates
+    // that are updated on grow. This state is maintained to track if all the
+    // isolates that share the isolate have hit a StackCheck.
+    isolates_updated_on_grow_[backing_store].emplace(isolate);
+  }
+}
+
+bool WasmMemoryTracker::AreAllIsolatesUpdated(const void* backing_store) {
+  base::MutexGuard scope_lock(&mutex_);
+  const auto& buffer_isolates = isolates_per_buffer_.find(backing_store);
+  // No isolates share this buffer.
+  if (buffer_isolates == isolates_per_buffer_.end()) return true;
+  const auto& updated_isolates = isolates_updated_on_grow_.find(backing_store);
+  // Some isolates share the buffer, but no isolates have been updated yet.
+  if (updated_isolates == isolates_updated_on_grow_.end()) return false;
+  if (buffer_isolates->second == updated_isolates->second) {
+    // If all the isolates that share this backing_store have hit a stack check,
+    // and the memory objects have been updated, remove the entry from the
+    // updatemap, and return true.
+    isolates_updated_on_grow_.erase(backing_store);
     return true;
   }
   return false;
+}
+
+void WasmMemoryTracker::ClearUpdatedInstancesOnPendingGrow(
+    const void* backing_store) {
+  base::MutexGuard scope_lock(&mutex_);
+  // On multiple grows to the same buffer, the entries for that buffer should be
+  // flushed. This is done so that any consecutive grows to the same buffer will
+  // update all instances that share this buffer.
+  const auto& value = isolates_updated_on_grow_.find(backing_store);
+  if (value != isolates_updated_on_grow_.end()) {
+    value->second.clear();
+  }
+}
+
+void WasmMemoryTracker::UpdateMemoryObjectsForIsolate_Locked(
+    Isolate* isolate, void* backing_store, size_t new_size) {
+  const auto& value = shared_memory_map_.find(backing_store);
+  CHECK(value != shared_memory_map_.end());
+  for (const auto& memory_obj_state : value->second) {
+    DCHECK_NE(memory_obj_state.isolate, nullptr);
+    if (isolate == memory_obj_state.isolate) {
+      HandleScope scope(isolate);
+      Handle<WasmMemoryObject> memory_object = memory_obj_state.memory_object;
+      DCHECK(memory_object->IsWasmMemoryObject());
+      DCHECK(memory_object->array_buffer()->is_shared());
+      // Permissions adjusted, but create a new buffer with new size
+      // and old attributes. Buffer has already been allocated,
+      // just create a new buffer with same backing store.
+      bool is_external = memory_object->array_buffer()->is_external();
+      Handle<JSArrayBuffer> new_buffer = SetupArrayBuffer(
+          isolate, backing_store, new_size, is_external, SharedFlag::kShared);
+      memory_obj_state.memory_object->update_instances(isolate, new_buffer);
+    }
+  }
+}
+
+bool WasmMemoryTracker::MemoryObjectsNeedUpdate_Locked(
+    Isolate* isolate, const void* backing_store) {
+  // Return true if this buffer has memory_objects it needs to update.
+  const auto& entry = shared_memory_map_.find(backing_store);
+  // Only update if the buffer has memory objects that need to be updated.
+  if (entry == shared_memory_map_.end() || entry->second.empty()) return false;
+  const auto& isolate_entry = isolates_per_buffer_.find(backing_store);
+  return (isolate_entry != isolates_per_buffer_.end() &&
+          isolate_entry->second.count(isolate) != 0);
+}
+
+void WasmMemoryTracker::FreeMemoryIfNotShared_Locked(
+    Isolate* isolate, const void* backing_store) {
+  RemoveSharedBufferState_Locked(isolate, backing_store);
+  if (CanFreeSharedMemory_Locked(backing_store)) {
+    const AllocationData allocation =
+        ReleaseAllocation_Locked(isolate, backing_store);
+    CHECK(FreePages(GetPlatformPageAllocator(), allocation.allocation_base,
+                    allocation.allocation_length));
+  }
+}
+
+bool WasmMemoryTracker::CanFreeSharedMemory_Locked(const void* backing_store) {
+  const auto& value = isolates_per_buffer_.find(backing_store);
+  // If no isolates share this buffer, backing store can be freed.
+  // Erase the buffer entry.
+  if (value == isolates_per_buffer_.end()) return true;
+  if (value->second.empty()) {
+    // If no isolates share this buffer, the global handles to memory objects
+    // associated with this buffer should have been destroyed.
+    DCHECK(shared_memory_map_.find(backing_store) == shared_memory_map_.end());
+    return true;
+  }
+  return false;
+}
+
+void WasmMemoryTracker::RemoveSharedBufferState_Locked(
+    Isolate* isolate, const void* backing_store) {
+  if (isolate != nullptr) {
+    DestroyMemoryObjectsAndRemoveIsolateEntry_Locked(isolate, backing_store);
+    RemoveIsolateFromBackingStore_Locked(isolate, backing_store);
+  } else {
+    // This happens for externalized contents cleanup shared memory state
+    // associated with this buffer across isolates.
+    DestroyMemoryObjectsAndRemoveIsolateEntry_Locked(backing_store);
+  }
+}
+
+void WasmMemoryTracker::DestroyMemoryObjectsAndRemoveIsolateEntry_Locked(
+    const void* backing_store) {
+  const auto& value = shared_memory_map_.find(backing_store);
+  if (value == shared_memory_map_.end()) return;
+  for (const auto& mem_obj_state : value->second) {
+    GlobalHandles::Destroy(mem_obj_state.memory_object.location());
+  }
+  value->second.clear();
+  // Remove isolate from backing store map.
+  isolates_per_buffer_.erase(backing_store);
+}
+
+void WasmMemoryTracker::DestroyMemoryObjectsAndRemoveIsolateEntry_Locked(
+    Isolate* isolate, const void* backing_store) {
+  // This gets called when an internal handle to the ArrayBuffer should be
+  // freed, on heap tear down for that isolate, remove the memory objects
+  // that are associated with this buffer and isolate.
+  const auto& value = shared_memory_map_.find(backing_store);
+  if (value == shared_memory_map_.end()) return;
+  for (auto it = value->second.begin(); it != value->second.end();) {
+    if (isolate == it->isolate) {
+      GlobalHandles::Destroy(it->memory_object.location());
+      it = value->second.erase(it);
+    } else {
+      ++it;
+    }
+  }
+}
+
+void WasmMemoryTracker::RemoveIsolateFromBackingStore_Locked(
+    Isolate* isolate, const void* backing_store) {
+  const auto& isolates = isolates_per_buffer_.find(backing_store);
+  if (isolates == isolates_per_buffer_.end() || isolates->second.empty())
+    return;
+  isolates->second.erase(isolate);
+}
+
+void WasmMemoryTracker::CleanupSharedMemoryDataOnIsolate(Isolate* isolate) {
+  base::MutexGuard scope_lock(&mutex_);
+  // This is possible for buffers that are externalized, and their handles have
+  // been freed, the backing store wasn't released because externalized contents
+  // were using it.
+  if (isolates_per_buffer_.empty()) return;
+  for (auto& entry : isolates_per_buffer_) {
+    if (entry.second.find(isolate) == entry.second.end()) continue;
+    const void* backing_store = entry.first;
+    entry.second.erase(isolate);
+    DestroyMemoryObjectsAndRemoveIsolateEntry_Locked(isolate, backing_store);
+  }
+  for (auto& buffer_isolates : isolates_updated_on_grow_) {
+    auto& isolates = buffer_isolates.second;
+    isolates.erase(isolate);
+  }
 }
 
 void WasmMemoryTracker::AddAddressSpaceSample(Isolate* isolate) {
