@@ -16,6 +16,23 @@
       "revId": "5c473edbf1852e1f950dd65ad3089215a7704104",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b211556_63108fa3",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-03-05T09:31:29Z",
+      "side": 1,
+      "message": "I am trying to reason through this to make sure we aren\u0027t introducing a leak here, since persistent handles are highly discouraged.\n\nJust to check my understanding; we are still in the situation where the embedder owns the backing store for shared memories because they are always externalized by making them shared. Therefore we are relying on a callback from the embedder to {FreeMemoryIfIsWasmMemory}, which will destroy the handle. But I am not sure if this callback happens on only one isolate or for every isolate that has shared a given backing store. If it\u0027s the latter, then I think we only unregister it once, leaving the other isolates\u0027 handles dangling.",
+      "revId": "5c473edbf1852e1f950dd65ad3089215a7704104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
