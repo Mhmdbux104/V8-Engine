@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "395208a7_2a9bcf86",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-05T08:21:40Z",
+      "side": 1,
+      "message": "I think you use \"isolate\" twice in this sentence, but one of the occurrences is a typo.",
+      "parentUuid": "21517deb_08225305",
+      "range": {
+        "startLine": 357,
+        "startChar": 31,
+        "endLine": 357,
+        "endChar": 38
+      },
+      "revId": "0d188a59afa600856323fc7fe1e36354cb7654bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "858aa234_1f82a741",
         "filename": "src/wasm/wasm-memory.cc",
         "patchSetId": 26
@@ -234,6 +258,30 @@
       "revId": "0d188a59afa600856323fc7fe1e36354cb7654bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "685d1cac_f0c29692",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-05T08:21:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6f834ad6_bd9abe89",
+      "range": {
+        "startLine": 362,
+        "startChar": 24,
+        "endLine": 362,
+        "endChar": 45
+      },
+      "revId": "0d188a59afa600856323fc7fe1e36354cb7654bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -319,6 +367,24 @@
     },
     {
       "key": {
+        "uuid": "99fa9579_cb2622fe",
+        "filename": "test/mjsunit/wasm/grow-shared-memory.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-05T08:21:40Z",
+      "side": 1,
+      "message": "I think it improves readability because you get syntax highlighting. Naturally it\u0027s longer because of the {toString} call. It\u0027s not a big issue, but if you don\u0027t care at all, then I think it\u0027s good to do it. Also because then others see this technique and use it as well.",
+      "parentUuid": "8a078c15_d2837de1",
+      "revId": "0d188a59afa600856323fc7fe1e36354cb7654bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "94a91dc9_df68c3f2",
         "filename": "test/mjsunit/wasm/grow-shared-memory.js",
         "patchSetId": 26
@@ -354,6 +420,30 @@
       "side": 1,
       "message": "Not sure I understand what you mean, could you explain with an example?",
       "parentUuid": "94a91dc9_df68c3f2",
+      "range": {
+        "startLine": 153,
+        "startChar": 36,
+        "endLine": 153,
+        "endChar": 39
+      },
+      "revId": "0d188a59afa600856323fc7fe1e36354cb7654bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbcb8f7c_52e3d95c",
+        "filename": "test/mjsunit/wasm/grow-shared-memory.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-05T08:21:40Z",
+      "side": 1,
+      "message": "If you use\nbuilder.addImportedMemory(\"imports\", \"memory\", 5, 100, \"shared\");\nand define obj as\nlet obj \u003d {imports: {memory: memory}, module: module},\nthen you can just write\nlet instance \u003d new WebAssembly.Instance(obj.module, obj);\nAs I wrote, I\u0027m not sure if this would be good for readability.",
+      "parentUuid": "7276580b_33cfd673",
       "range": {
         "startLine": 153,
         "startChar": 36,
