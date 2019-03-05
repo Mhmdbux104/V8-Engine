@@ -517,6 +517,61 @@ void WasmEngine::FreeNativeModule(NativeModule* native_module) {
   code_manager_.FreeNativeModule(native_module);
 }
 
+void WasmEngine::RegisterWasmMemoryAsShared(Handle<WasmMemoryObject> object,
+                                            Isolate* isolate) {
+  memory_tracker_.RegisterWasmMemoryAsShared(object, isolate);
+}
+
+void WasmEngine::SetPendingUpdateOnGrow(Handle<JSArrayBuffer> old_buffer,
+                                        size_t new_size) {
+  // Keep track of the new size of the buffer associated with each backing
+  // store.
+  AddBufferToGrowMap(old_buffer, new_size);
+  // Request interrupt to GROW_SHARED_MEMORY to other isolates
+  memory_tracker_.TriggerSharedGrowInterruptOnAllIsolates(old_buffer);
+}
+
+void WasmEngine::AddBufferToGrowMap(Handle<JSArrayBuffer> old_buffer,
+                                    size_t new_size) {
+  base::MutexGuard guard(&mutex_);
+  void* backing_store = old_buffer->backing_store();
+  auto entry = grow_update_map_.find(old_buffer->backing_store());
+  if (entry == grow_update_map_.end()) {
+    // No pending grow for this backing store, add to map.
+    grow_update_map_.emplace(backing_store, new_size);
+    return;
+  }
+  // If grow on the same buffer is requested before the update is complete,
+  // the new_size should always be greater or equal to the old_size. Equal
+  // in the case that grow(0) is called, but new buffer handles are mandated
+  // by the Spec.
+  CHECK_LE(entry->second, new_size);
+  entry->second = new_size;
+  // Flush instances_updated everytime a new grow size needs to be updates
+  memory_tracker_.ClearUpdatedInstancesOnPendingGrow(backing_store);
+}
+
+void WasmEngine::UpdateSharedMemoryInstances(Isolate* isolate) {
+  base::MutexGuard guard(&mutex_);
+  // For every buffer in the grow_entry_map_, update the size for all the
+  // memory objects associated with this isolate.
+  for (auto it = grow_update_map_.begin(); it != grow_update_map_.end();) {
+    memory_tracker_.UpdateSharedMemoryStateOnInterrupt(isolate, it->first,
+                                                       it->second);
+    // If all the isolates that share this buffer have hit a stack check, their
+    // memory objects are updated, and this grow entry can be erased.
+    if (memory_tracker_.AreAllIsolatesUpdated(it->first)) {
+      it = grow_update_map_.erase(it);
+    } else {
+      it++;
+    }
+  }
+}
+
+void WasmEngine::DeleteSharedMemoryObjectsOnIsolate(Isolate* isolate) {
+  memory_tracker_.CleanupSharedMemoryDataOnIsolate(isolate);
+}
+
 namespace {
 
 DEFINE_LAZY_LEAKY_OBJECT_GETTER(std::shared_ptr<WasmEngine>,
