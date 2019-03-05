@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bbfcb3c4_46e878fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1322363
+      },
+      "writtenOn": "2019-03-05T21:44:33Z",
+      "side": 1,
+      "message": "Should I use this one: https://bugs.chromium.org/p/v8/issues/detail?id\u003d7793? (PR https://chromium-review.googlesource.com/c/v8/v8/+/1490573 refers to it, but we\u0027ve submitted other ones without linking any bugs, e.g. https://chromium-review.googlesource.com/c/v8/v8/+/1500674)",
+      "parentUuid": "53bafdfc_2ca48c31",
+      "revId": "91a7d87b1355438a1c4c646f16b1cea86aed75a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a76e12db_49efc38e",
         "filename": "src/builtins/base.tq",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "91a7d87b1355438a1c4c646f16b1cea86aed75a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f312abd_84246508",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1322363
+      },
+      "writtenOn": "2019-03-05T21:44:33Z",
+      "side": 1,
+      "message": "otherwise get error: \"incomplete type \u0027v8::internal::JSRegExpStringIterator\u0027 used in type trait expression : bool_constant\u003c__is_base_of(_Base, _Derived)\u003e { // determine whether _Base is a base of or the same as _Derived\" when compiling gen/torque-generated/builtins-base-from-dsl-gen.cc.",
+      "parentUuid": "a76e12db_49efc38e",
+      "revId": "91a7d87b1355438a1c4c646f16b1cea86aed75a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "74dbf112_df9faa97",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1322363
+      },
+      "writtenOn": "2019-03-05T21:44:33Z",
+      "side": 1,
+      "message": "also added corresponding checks in JSRegExpVerify",
+      "parentUuid": "8f33decb_6e988386",
+      "revId": "91a7d87b1355438a1c4c646f16b1cea86aed75a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9504d73_2416732a",
         "filename": "src/builtins/base.tq",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "91a7d87b1355438a1c4c646f16b1cea86aed75a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c6a88e6_fa2b186e",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1322363
+      },
+      "writtenOn": "2019-03-05T21:44:33Z",
+      "side": 1,
+      "message": "My understanding was that offsets are used when creating the object and indices are used after that, thus too sets of constants, so it\u0027s different from JSRegExp. No?",
+      "parentUuid": "a9504d73_2416732a",
+      "revId": "91a7d87b1355438a1c4c646f16b1cea86aed75a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "ca76bd5a_a6aacf50",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1322363
+      },
+      "writtenOn": "2019-03-05T21:44:33Z",
+      "side": 1,
+      "message": "In class AccessorInfo have:  DECL_INT_ACCESSORS(flags) but cannot set type to int32 because then the fields aren\u0027t aligned. Set to Smi.",
+      "parentUuid": "255a4da5_f6faa994",
+      "revId": "91a7d87b1355438a1c4c646f16b1cea86aed75a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e758eefc_fd59eb07",
         "filename": "src/builtins/base.tq",
         "patchSetId": 1
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "10f16983_22d29965",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1322363
+      },
+      "writtenOn": "2019-03-05T21:44:33Z",
+      "side": 1,
+      "message": "How could a mistake like this (missing possible types in a union) be caught other than by code review? Why is there no compile error and no problems with snapshot generation?\n\nHow would it manifest itself at runtime?",
+      "parentUuid": "e758eefc_fd59eb07",
+      "revId": "91a7d87b1355438a1c4c646f16b1cea86aed75a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3090932c_cec0299c",
         "filename": "src/objects/js-regexp.h",
         "patchSetId": 1
@@ -118,6 +226,24 @@
       "revId": "91a7d87b1355438a1c4c646f16b1cea86aed75a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7c2add9_881cb8b9",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1322363
+      },
+      "writtenOn": "2019-03-05T21:44:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3090932c_cec0299c",
+      "revId": "91a7d87b1355438a1c4c646f16b1cea86aed75a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
