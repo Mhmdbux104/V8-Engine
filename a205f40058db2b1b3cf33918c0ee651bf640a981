@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bada9936_f9087d73",
+        "filename": "src/torque/torque-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-03-05T14:15:29Z",
+      "side": 1,
+      "message": "I don\u0027t think you use this default argument.",
+      "range": {
+        "startLine": 28,
+        "startChar": 28,
+        "endLine": 28,
+        "endChar": 60
+      },
+      "revId": "a205f40058db2b1b3cf33918c0ee651bf640a981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23976873_bf4939f0",
+        "filename": "test/unittests/torque/ls-server-data-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-03-05T14:15:29Z",
+      "side": 1,
+      "message": "This looks like a use-case for a raw string:\nR\"(\n      type void;\n      type never;\n      type T1 generates \u0027TNode\u003cObject\u003e\u0027;\n      type T2 generates \u0027TNode\u003cObject\u003e\u0027;\n      macro SomeMacro(a: T1, b: T2): T1 { return a; }\n)\"",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 56
+      },
+      "revId": "a205f40058db2b1b3cf33918c0ee651bf640a981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
