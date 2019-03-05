@@ -94,6 +94,30 @@
       "revId": "35221da30c19aba002cb6f57e7f415b7a2ccca1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8346b63e_b172ad81",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-03-05T16:18:12Z",
+      "side": 1,
+      "message": "The use case is the upcoming JS self-profiling API: https://github.com/vdjeric/js-self-profiling\n\nWe\u0027ve talked about limiting the number of simultaneous profilers - this could be done at the browser level in a spec-compliant way, i.e. the browser can decline to sample (reject the promise).\n\nWe would still want to support at least a handful of simultaneous profilers though. For that I think something along these lines makes sense, primarily just to stick to 1 extra thread, rather than 1 per profiler. I don\u0027t have a really strong opinion on the different options you\u0027ve discussed here but agree that we should do something about the worst-case e.g. 1000μs and 1001μs.\n\nI\u0027ll discuss the options with a few people too. Also adding Yang so he sees the current options.",
+      "parentUuid": "d0d29eb4_446ad77b",
+      "range": {
+        "startLine": 10,
+        "startChar": 35,
+        "endLine": 10,
+        "endChar": 58
+      },
+      "revId": "35221da30c19aba002cb6f57e7f415b7a2ccca1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
