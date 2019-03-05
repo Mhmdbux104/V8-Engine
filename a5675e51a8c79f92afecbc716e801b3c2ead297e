@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21e03af9_eaa0471a",
+        "filename": "test/mjsunit/wasm/table-limits.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-05T13:47:22Z",
+      "side": 1,
+      "message": "// With the flags we set the maximum table size to 10, so 11 is out-of-bounds.",
+      "range": {
+        "startLine": 9,
+        "startChar": 3,
+        "endLine": 9,
+        "endChar": 13
+      },
+      "revId": "a5675e51a8c79f92afecbc716e801b3c2ead297e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
