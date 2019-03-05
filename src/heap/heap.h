@@ -1395,6 +1395,32 @@ class Heap {
     }
   }
 
+  // TODO(hpayer): Remove this translation function as soon as all code is
+  // converted to use AllocationType. Also remove PretenureFlag and use
+  // Allocation Type instead.
+  static AllocationType SelectType(AllocationSpace space) {
+    switch (space) {
+      case NEW_SPACE:
+        return YOUNG_GENERATION_OBJECT;
+      case NEW_LO_SPACE:
+        return YOUNG_GENERATION_OBJECT;
+      case OLD_SPACE:
+        return OLD_GENERATION_OBJECT;
+      case LO_SPACE:
+        return OLD_GENERATION_OBJECT;
+      case CODE_SPACE:
+        return CODE_OBJECT;
+      case CODE_LO_SPACE:
+        return CODE_OBJECT;
+      case MAP_SPACE:
+        return MAP_OBJECT;
+      case RO_SPACE:
+        return READ_ONLY_OBJECT;
+      default:
+        UNREACHABLE();
+    }
+  }
+
   static size_t DefaultGetExternallyAllocatedMemoryInBytesCallback() {
     return 0;
   }
@@ -1684,7 +1710,7 @@ class Heap {
   // performed by the runtime and should not be bypassed (to extend this to
   // inlined allocations, use the Heap::DisableInlineAllocation() support).
   V8_WARN_UNUSED_RESULT inline AllocationResult AllocateRaw(
-      int size_in_bytes, AllocationSpace space,
+      int size_in_bytes, AllocationType type,
       AllocationAlignment aligment = kWordAligned);
 
   // This method will try to perform an allocation of a given size in a given

@@ -666,6 +666,15 @@ enum AllocationSpace {
 constexpr int kSpaceTagSize = 4;
 STATIC_ASSERT(FIRST_SPACE == 0);
 
+enum AllocationType {
+  YOUNG_GENERATION_OBJECT,  // Regular object allocated in NEW_SPACE or
+                            // NEW_LO_SPACE
+  OLD_GENERATION_OBJECT,    // Regular object allocated in OLD_SPACE or LO_SPACE
+  CODE_OBJECT,      // Code object allocated in CODE_SPACE or CODE_LO_SPACE
+  MAP_OBJECT,       // Map object allocated in MAP_SPACE
+  READ_ONLY_OBJECT  // Object allocated in RO_SPACE
+};
+
 // TODO(ishell): review and rename kWordAligned to kTaggedAligned.
 enum AllocationAlignment { kWordAligned, kDoubleAligned, kDoubleUnaligned };
 
