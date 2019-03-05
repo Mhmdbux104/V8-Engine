@@ -22,6 +22,30 @@
       "revId": "a5675e51a8c79f92afecbc716e801b3c2ead297e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47f08f7d_cc972d38",
+        "filename": "test/mjsunit/wasm/table-limits.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2019-03-05T14:41:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21e03af9_eaa0471a",
+      "range": {
+        "startLine": 9,
+        "startChar": 3,
+        "endLine": 9,
+        "endChar": 13
+      },
+      "revId": "a5675e51a8c79f92afecbc716e801b3c2ead297e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
