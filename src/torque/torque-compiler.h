@@ -23,6 +23,9 @@ struct TorqueCompilerOptions {
   static TorqueCompilerOptions Default() { return {"", false, false, false}; }
 };
 
+V8_EXPORT_PRIVATE void CompileTorque(
+    const std::string& source,
+    TorqueCompilerOptions = TorqueCompilerOptions::Default());
 void CompileTorque(std::vector<std::string> files,
                    TorqueCompilerOptions = TorqueCompilerOptions::Default());
 
