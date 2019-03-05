@@ -33,6 +33,41 @@
       "revId": "5c473edbf1852e1f950dd65ad3089215a7704104",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b1bde82_f4816f9d",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-03-05T11:38:40Z",
+      "side": 1,
+      "message": "Ok, I see there is a vector here.",
+      "parentUuid": "8b211556_63108fa3",
+      "revId": "5c473edbf1852e1f950dd65ad3089215a7704104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93ec4b8d_97a2334f",
+        "filename": "src/wasm/wasm-memory.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-03-05T11:38:40Z",
+      "side": 1,
+      "message": "Now that I understand this a bit better, what about inlining this information into AllocationData? That way there is a single place where all the information for both shared and non-shared allocations is centralized, and only a single lookup is necessary to find it. That also fits better with where I think we want to go long-term, which is to hand out a std::shared_ptr\u003cT\u003e when externalizing a buffer, and when the shared pointer\u0027s refcount drops to zero, the destructor of T does all the work to clean up the allocation.",
+      "revId": "5c473edbf1852e1f950dd65ad3089215a7704104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
