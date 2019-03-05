@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5de428e8_dcf9640d",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-03-05T09:14:59Z",
+      "side": 1,
+      "message": "I think it makes more sense to put all the memory-related methods added to the engine here on the WasmMemoryTracker instead. (several of these methods just forward on to the memory tracker anyway).",
+      "revId": "5c473edbf1852e1f950dd65ad3089215a7704104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
