@@ -385,6 +385,24 @@
     },
     {
       "key": {
+        "uuid": "f04d15fe_c6ae249e",
+        "filename": "test/mjsunit/wasm/grow-shared-memory.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-05T20:40:56Z",
+      "side": 1,
+      "message": "I kind of prefer having it as a template string -- it\u0027s a bit harder to read, but it\u0027s clearer what\u0027s used only by the worker. If we had it as a normal function, I\u0027d probably wonder if the main thread was using it.",
+      "parentUuid": "99fa9579_cb2622fe",
+      "revId": "0d188a59afa600856323fc7fe1e36354cb7654bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "94a91dc9_df68c3f2",
         "filename": "test/mjsunit/wasm/grow-shared-memory.js",
         "patchSetId": 26
