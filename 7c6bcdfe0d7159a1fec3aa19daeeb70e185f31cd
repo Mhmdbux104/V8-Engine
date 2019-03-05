@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7540afa_9271df25",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-05T03:18:04Z",
+      "side": 1,
+      "message": "nit: you don\u0027t need to check !empty here if you are going to clear it anyway.",
+      "revId": "7c6bcdfe0d7159a1fec3aa19daeeb70e185f31cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71450ded_8831ac50",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-05T03:18:04Z",
+      "side": 1,
+      "message": "nit: It\u0027s clearer changing this from `if (cond) return false; return true;` to `return !cond;`",
+      "revId": "7c6bcdfe0d7159a1fec3aa19daeeb70e185f31cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adef6da3_8efa31c5",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-05T03:18:04Z",
+      "side": 1,
+      "message": "nit: could rewrite as `isolates_updated_on_grow_[backing_store].emplace(isolate);`",
+      "revId": "7c6bcdfe0d7159a1fec3aa19daeeb70e185f31cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5da48936_3cb59d5e",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-05T03:18:04Z",
+      "side": 1,
+      "message": "The mutex is released and reacquired between `RemoveSharedBufferState` and `CanFreeSharedMemory`, and again for `ReleaseAllocation`. Can you move it out so it\u0027s only acquired once?",
+      "revId": "7c6bcdfe0d7159a1fec3aa19daeeb70e185f31cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e456240c_6471116d",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-05T03:18:04Z",
+      "side": 1,
+      "message": "It\u0027s a bit strange that `CanFreeSharedMemory` is modifying state.",
+      "revId": "7c6bcdfe0d7159a1fec3aa19daeeb70e185f31cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c68f623_d3875da2",
+        "filename": "test/mjsunit/wasm/grow-shared-memory.js",
+        "patchSetId": 28
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-05T03:18:04Z",
+      "side": 1,
+      "message": "`getMessage` blocks until the worker sends a message, and `terminate` below doesn\u0027t. So this test is basically the same as the test above.",
+      "revId": "7c6bcdfe0d7159a1fec3aa19daeeb70e185f31cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
