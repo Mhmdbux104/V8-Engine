@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6aa6916e_40e54c8a",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-03-05T13:36:03Z",
+      "side": 1,
+      "message": "See the heap verifiers in src/objects-debug.cc for more precise types, for example JSDate::JSDateVerify implies that a better type for value is (Undefined | Number).\nThe correct type for year is (Undefined | Smi | NaN) where NaN should be defined similar to Zero:\n\ntype NaN extends HeapNumber;",
+      "range": {
+        "startLine": 300,
+        "startChar": 9,
+        "endLine": 300,
+        "endChar": 15
+      },
+      "revId": "a49a333592a2be0c2592447322cbaef348f8d501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa1762b8_324214c8",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-03-05T13:36:03Z",
+      "side": 1,
+      "message": "Since JSDataPropertyDescriptor is essentially a normal JSObject, I think these fields should have type Object, since anyone can overwrite them with values different from Oddball.",
+      "range": {
+        "startLine": 323,
+        "startChar": 12,
+        "endLine": 323,
+        "endChar": 19
+      },
+      "revId": "a49a333592a2be0c2592447322cbaef348f8d501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
