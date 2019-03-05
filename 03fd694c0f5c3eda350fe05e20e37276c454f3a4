@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee352320_d69a46de",
+        "filename": "test/js-perf-test/RegExp/case_test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-03-05T09:30:24Z",
+      "side": 1,
+      "message": "non-Latin1 strings go through a separate code path. Do we want to test these as well?",
+      "range": {
+        "startLine": 11,
+        "startChar": 13,
+        "endLine": 11,
+        "endChar": 77
+      },
+      "revId": "03fd694c0f5c3eda350fe05e20e37276c454f3a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
