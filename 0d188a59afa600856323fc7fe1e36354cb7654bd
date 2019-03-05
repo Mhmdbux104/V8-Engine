@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "37a5ddd9_3bf44d25",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-05T02:30:43Z",
+      "side": 1,
+      "message": "Agree that this makes sense as a CHECK, changed to CHECK_LE.",
+      "parentUuid": "a972698d_132f4a38",
+      "range": {
+        "startLine": 548,
+        "startChar": 2,
+        "endLine": 548,
+        "endChar": 8
+      },
+      "revId": "0d188a59afa600856323fc7fe1e36354cb7654bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ff8dfc46_428174cf",
         "filename": "src/wasm/wasm-engine.h",
         "patchSetId": 26
@@ -45,6 +69,30 @@
       "revId": "0d188a59afa600856323fc7fe1e36354cb7654bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38788125_b8c53468",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-05T02:30:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff8dfc46_428174cf",
+      "range": {
+        "startLine": 251,
+        "startChar": 10,
+        "endLine": 251,
+        "endChar": 16
+      },
+      "revId": "0d188a59afa600856323fc7fe1e36354cb7654bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "34275788_986d49f5",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-05T02:30:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d8bde44_d5ebdf36",
+      "range": {
+        "startLine": 312,
+        "startChar": 24,
+        "endLine": 312,
+        "endChar": 31
+      },
+      "revId": "0d188a59afa600856323fc7fe1e36354cb7654bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "909cf8f0_7b68ab88",
         "filename": "src/wasm/wasm-memory.cc",
         "patchSetId": 26
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "21517deb_08225305",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-05T02:30:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "909cf8f0_7b68ab88",
+      "range": {
+        "startLine": 357,
+        "startChar": 31,
+        "endLine": 357,
+        "endChar": 38
+      },
+      "revId": "0d188a59afa600856323fc7fe1e36354cb7654bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "858aa234_1f82a741",
         "filename": "src/wasm/wasm-memory.cc",
         "patchSetId": 26
@@ -105,6 +201,30 @@
       "writtenOn": "2019-03-04T17:42:58Z",
       "side": 1,
       "message": "This function also updates {isolates_updated_on_grow_}. I\u0027m wondering if this should be represented in the function name.",
+      "range": {
+        "startLine": 362,
+        "startChar": 24,
+        "endLine": 362,
+        "endChar": 45
+      },
+      "revId": "0d188a59afa600856323fc7fe1e36354cb7654bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f834ad6_bd9abe89",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-05T02:30:43Z",
+      "side": 1,
+      "message": "I think it should be okay, because isolates_updated_on_grow_ is only cleared here when it has finished serving it\u0027s purpose, i.e. that all the isolates have hit a stack check. So it is still logically a part of this function.",
+      "parentUuid": "858aa234_1f82a741",
       "range": {
         "startLine": 362,
         "startChar": 24,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "12d73811_760473d1",
+        "filename": "test/mjsunit/wasm/grow-shared-memory.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-05T02:30:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6335f744_834321a3",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 3
+      },
+      "revId": "0d188a59afa600856323fc7fe1e36354cb7654bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eaeebfc2_0f80a0ad",
         "filename": "test/mjsunit/wasm/grow-shared-memory.js",
         "patchSetId": 26
@@ -157,6 +301,24 @@
     },
     {
       "key": {
+        "uuid": "8a078c15_d2837de1",
+        "filename": "test/mjsunit/wasm/grow-shared-memory.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-05T02:30:43Z",
+      "side": 1,
+      "message": "This seems more of a convention issue, do you think it improves the readability of tests? For single small functions it seems like more code to use toString. I don\u0027t have a strong opinion one way or another.",
+      "parentUuid": "eaeebfc2_0f80a0ad",
+      "revId": "0d188a59afa600856323fc7fe1e36354cb7654bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "94a91dc9_df68c3f2",
         "filename": "test/mjsunit/wasm/grow-shared-memory.js",
         "patchSetId": 26
@@ -168,6 +330,30 @@
       "writtenOn": "2019-03-04T17:42:58Z",
       "side": 1,
       "message": "if you pick the right structure of obj, you could just import obj instead of a newly created object. I\u0027m not sure though if this is good for readability.",
+      "range": {
+        "startLine": 153,
+        "startChar": 36,
+        "endLine": 153,
+        "endChar": 39
+      },
+      "revId": "0d188a59afa600856323fc7fe1e36354cb7654bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7276580b_33cfd673",
+        "filename": "test/mjsunit/wasm/grow-shared-memory.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-05T02:30:43Z",
+      "side": 1,
+      "message": "Not sure I understand what you mean, could you explain with an example?",
+      "parentUuid": "94a91dc9_df68c3f2",
       "range": {
         "startLine": 153,
         "startChar": 36,
