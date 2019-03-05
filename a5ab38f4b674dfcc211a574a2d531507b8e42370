@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "d1085667_cb4c9071",
+        "filename": "src/builtins/typed-array-filter.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-05T14:41:22Z",
+      "side": 1,
+      "message": "Ah I see, makes sense. Nitting (not necessary here but maybe for future code): IMO we should declare the type for src, it isn\u0027t immediately clear what EnsureAttached returns.",
+      "parentUuid": "4decb3b6_52d7801c",
+      "revId": "a5ab38f4b674dfcc211a574a2d531507b8e42370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d89cb192_027e3771",
         "filename": "src/builtins/typed-array-filter.tq",
         "patchSetId": 7
