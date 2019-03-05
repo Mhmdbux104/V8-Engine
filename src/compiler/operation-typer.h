@@ -61,6 +61,12 @@ class V8_EXPORT_PRIVATE OperationTyper {
   Type CheckBounds(Type index, Type length);
   Type CheckFloat64Hole(Type type);
   Type CheckNumber(Type type);
+  Type CheckInternalizedString(Type type);
+  Type CheckNonEmptyString(Type type);
+  Type CheckNonEmptyOneByteString(Type type);
+  Type CheckNonEmptyTwoByteString(Type type);
+  Type CheckString(Type type);
+
   Type ConvertTaggedHoleToUndefined(Type type);
 
   Type TypeTypeGuard(const Operator* sigma_op, Type input);

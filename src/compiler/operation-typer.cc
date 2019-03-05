@@ -1228,6 +1228,26 @@ Type OperationTyper::CheckNumber(Type type) {
   return Type::Intersect(type, Type::Number(), zone());
 }
 
+Type OperationTyper::CheckInternalizedString(Type type) {
+  return Type::Intersect(type, Type::InternalizedString(), zone());
+}
+
+Type OperationTyper::CheckNonEmptyString(Type type) {
+  return Type::Intersect(type, Type::NonEmptyString(), zone());
+}
+
+Type OperationTyper::CheckNonEmptyOneByteString(Type type) {
+  return Type::Intersect(type, Type::NonEmptyOneByteString(), zone());
+}
+
+Type OperationTyper::CheckNonEmptyTwoByteString(Type type) {
+  return Type::Intersect(type, Type::NonEmptyTwoByteString(), zone());
+}
+
+Type OperationTyper::CheckString(Type type) {
+  return Type::Intersect(type, Type::String(), zone());
+}
+
 Type OperationTyper::TypeTypeGuard(const Operator* sigma_op, Type input) {
   return Type::Intersect(input, TypeGuardTypeOf(sigma_op), zone());
 }
