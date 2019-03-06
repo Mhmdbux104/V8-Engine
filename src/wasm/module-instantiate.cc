@@ -1511,35 +1511,17 @@ bool LoadElemSegmentImpl(Isolate* isolate, Handle<WasmInstanceObject> instance,
           WasmInstanceObject::GetWasmExportedFunction(isolate, instance,
                                                       func_index);
       if (wasm_exported_function.is_null()) {
-        // No JSFunction entry yet exists for this function. Create one.
-        // TODO(titzer): We compile JS->wasm wrappers for functions are
-        // not exported but are in an exported table. This should be done
-        // at module compile time and cached instead.
-
-        Handle<Code> wrapper_code =
-            js_to_wasm_cache->GetOrCompileJSToWasmWrapper(
-                isolate, function->sig, function->imported);
-        MaybeHandle<String> func_name;
-        if (module->origin == kAsmJsOrigin) {
-          // For modules arising from asm.js, honor the names section.
-          auto module_object =
-              Handle<WasmModuleObject>(instance->module_object(), isolate);
-          WireBytesRef func_name_ref = module->LookupFunctionName(
-              ModuleWireBytes(module_object->native_module()->wire_bytes()),
-              func_index);
-          func_name = WasmModuleObject::ExtractUtf8StringFromModuleBytes(
-                          isolate, module_object, func_name_ref)
-                          .ToHandleChecked();
-        }
-        wasm_exported_function = WasmExportedFunction::New(
-            isolate, instance, func_name, func_index,
-            static_cast<int>(function->sig->parameter_count()), wrapper_code);
-        WasmInstanceObject::SetWasmExportedFunction(
-            isolate, instance, func_index,
-            wasm_exported_function.ToHandleChecked());
+        // Put (instance, func_index) as a placeholder into the table_index.
+        // The {WasmExportedFunction} will be created lazily.
+        table_instance.js_functions->set(
+            entry_index,
+            *isolate->factory()->NewTuple2(
+                instance, Handle<Smi>(Smi::FromInt(func_index), isolate),
+                NOT_TENURED));
+      } else {
+        table_instance.js_functions->set(
+            entry_index, *wasm_exported_function.ToHandleChecked());
       }
-      table_instance.js_functions->set(
-          entry_index, *wasm_exported_function.ToHandleChecked());
       // UpdateDispatchTables() updates all other dispatch tables, since
       // we have not yet added the dispatch table we are currently building.
       WasmTableObject::UpdateDispatchTables(
