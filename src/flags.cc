@@ -24,10 +24,12 @@ namespace internal {
 // Define all of our flags.
 #define FLAG_MODE_DEFINE
 #include "src/flag-definitions.h"  // NOLINT(build/include)
+#undef FLAG_MODE_DEFINE
 
 // Define all of our flags default values.
 #define FLAG_MODE_DEFINE_DEFAULTS
 #include "src/flag-definitions.h"  // NOLINT(build/include)
+#undef FLAG_MODE_DEFINE_DEFAULTS
 
 namespace {
 
@@ -59,51 +61,42 @@ struct Flag {
 
   const char* comment() const { return cmt_; }
 
-  bool* bool_variable() const {
-    DCHECK(type_ == TYPE_BOOL);
-    return reinterpret_cast<bool*>(valptr_);
+  template <typename T>
+  std::atomic<T>* as_atomic_value() const {
+    return reinterpret_cast<std::atomic<T>*>(valptr_);
   }
 
-  MaybeBoolFlag* maybe_bool_variable() const {
-    DCHECK(type_ == TYPE_MAYBE_BOOL);
-    return reinterpret_cast<MaybeBoolFlag*>(valptr_);
+#define DEFINE_ACCESSORS(Type, name, FlagType)                               \
+  Type get_##name() const {                                                  \
+    DCHECK_EQ(type_, FlagType);                                              \
+    return as_atomic_value<Type>()->load(std::memory_order_relaxed);         \
+  }                                                                          \
+  void set_##name(Type value) {                                              \
+    DCHECK_EQ(type_, FlagType);                                              \
+    return as_atomic_value<Type>()->store(value, std::memory_order_relaxed); \
   }
 
-  int* int_variable() const {
-    DCHECK(type_ == TYPE_INT);
-    return reinterpret_cast<int*>(valptr_);
-  }
+  DEFINE_ACCESSORS(bool, bool_value, TYPE_BOOL)
+  DEFINE_ACCESSORS(MaybeBoolFlag, maybe_bool_value, TYPE_MAYBE_BOOL)
+  DEFINE_ACCESSORS(int, int_value, TYPE_INT)
+  DEFINE_ACCESSORS(unsigned int, uint_value, TYPE_UINT)
+  DEFINE_ACCESSORS(uint64_t, uint64_value, TYPE_UINT64)
+  DEFINE_ACCESSORS(double, float_value, TYPE_FLOAT)
+  DEFINE_ACCESSORS(size_t, size_t_value, TYPE_SIZE_T)
 
-  unsigned int* uint_variable() const {
-    DCHECK(type_ == TYPE_UINT);
-    return reinterpret_cast<unsigned int*>(valptr_);
-  }
+#undef DEFINE_ACCESSORS
 
-  uint64_t* uint64_variable() const {
-    DCHECK(type_ == TYPE_UINT64);
-    return reinterpret_cast<uint64_t*>(valptr_);
-  }
-
-  double* float_variable() const {
-    DCHECK(type_ == TYPE_FLOAT);
-    return reinterpret_cast<double*>(valptr_);
-  }
-
-  size_t* size_t_variable() const {
-    DCHECK(type_ == TYPE_SIZE_T);
-    return reinterpret_cast<size_t*>(valptr_);
-  }
-
-  const char* string_value() const {
-    DCHECK(type_ == TYPE_STRING);
-    return *reinterpret_cast<const char**>(valptr_);
+  const char* get_string_value() const {
+    DCHECK_EQ(type_, TYPE_STRING);
+    return as_atomic_value<const char*>()->load(std::memory_order_relaxed);
   }
 
   void set_string_value(const char* value, bool owns_ptr) {
-    DCHECK(type_ == TYPE_STRING);
-    const char** ptr = reinterpret_cast<const char**>(valptr_);
-    if (owns_ptr_ && *ptr != nullptr) DeleteArray(*ptr);
-    *ptr = value;
+    DCHECK_EQ(type_, TYPE_STRING);
+    if (owns_ptr_) {
+      DeleteArray(get_string_value());
+    }
+    as_atomic_value<const char*>()->store(value, std::memory_order_relaxed);
     owns_ptr_ = owns_ptr;
   }
 
@@ -146,21 +139,21 @@ struct Flag {
   bool IsDefault() const {
     switch (type_) {
       case TYPE_BOOL:
-        return *bool_variable() == bool_default();
+        return get_bool_value() == bool_default();
       case TYPE_MAYBE_BOOL:
-        return maybe_bool_variable()->has_value == false;
+        return get_maybe_bool_value().has_value == false;
       case TYPE_INT:
-        return *int_variable() == int_default();
+        return get_int_value() == int_default();
       case TYPE_UINT:
-        return *uint_variable() == uint_default();
+        return get_uint_value() == uint_default();
       case TYPE_UINT64:
-        return *uint64_variable() == uint64_default();
+        return get_uint64_value() == uint64_default();
       case TYPE_FLOAT:
-        return *float_variable() == float_default();
+        return get_float_value() == float_default();
       case TYPE_SIZE_T:
-        return *size_t_variable() == size_t_default();
+        return get_size_t_value() == size_t_default();
       case TYPE_STRING: {
-        const char* str1 = string_value();
+        const char* str1 = get_string_value();
         const char* str2 = string_default();
         if (str2 == nullptr) return str1 == nullptr;
         if (str1 == nullptr) return str2 == nullptr;
@@ -174,25 +167,25 @@ struct Flag {
   void Reset() {
     switch (type_) {
       case TYPE_BOOL:
-        *bool_variable() = bool_default();
+        set_bool_value(bool_default());
         break;
       case TYPE_MAYBE_BOOL:
-        *maybe_bool_variable() = MaybeBoolFlag::Create(false, false);
+        set_maybe_bool_value(MaybeBoolFlag::Create(false, false));
         break;
       case TYPE_INT:
-        *int_variable() = int_default();
+        set_int_value(int_default());
         break;
       case TYPE_UINT:
-        *uint_variable() = uint_default();
+        set_uint_value(uint_default());
         break;
       case TYPE_UINT64:
-        *uint64_variable() = uint64_default();
+        set_uint64_value(uint64_default());
         break;
       case TYPE_FLOAT:
-        *float_variable() = float_default();
+        set_float_value(float_default());
         break;
       case TYPE_SIZE_T:
-        *size_t_variable() = size_t_default();
+        set_size_t_value(size_t_default());
         break;
       case TYPE_STRING:
         set_string_value(string_default(), false);
@@ -204,6 +197,7 @@ struct Flag {
 Flag flags[] = {
 #define FLAG_MODE_META
 #include "src/flag-definitions.h"  // NOLINT(build/include)
+#undef FLAG_MODE_META
 };
 
 const size_t num_flags = sizeof(flags) / sizeof(*flags);
@@ -232,30 +226,30 @@ static const char* Type2String(Flag::FlagType type) {
 std::ostream& operator<<(std::ostream& os, const Flag& flag) {  // NOLINT
   switch (flag.type()) {
     case Flag::TYPE_BOOL:
-      os << (*flag.bool_variable() ? "true" : "false");
+      os << (flag.get_bool_value() ? "true" : "false");
       break;
-    case Flag::TYPE_MAYBE_BOOL:
-      os << (flag.maybe_bool_variable()->has_value
-                 ? (flag.maybe_bool_variable()->value ? "true" : "false")
-                 : "unset");
+    case Flag::TYPE_MAYBE_BOOL: {
+      MaybeBoolFlag value = flag.get_maybe_bool_value();
+      os << (value.has_value ? (value.value ? "true" : "false") : "unset");
       break;
+    }
     case Flag::TYPE_INT:
-      os << *flag.int_variable();
+      os << flag.get_int_value();
       break;
     case Flag::TYPE_UINT:
-      os << *flag.uint_variable();
+      os << flag.get_uint_value();
       break;
     case Flag::TYPE_UINT64:
-      os << *flag.uint64_variable();
+      os << flag.get_uint64_value();
       break;
     case Flag::TYPE_FLOAT:
-      os << *flag.float_variable();
+      os << flag.get_float_value();
       break;
     case Flag::TYPE_SIZE_T:
-      os << *flag.size_t_variable();
+      os << flag.get_size_t_value();
       break;
     case Flag::TYPE_STRING: {
-      const char* str = flag.string_value();
+      const char* str = flag.get_string_value();
       os << (str ? str : "nullptr");
       break;
     }
@@ -271,7 +265,7 @@ std::vector<const char*>* FlagList::argv() {
     Flag* f = &flags[i];
     if (!f->IsDefault()) {
       {
-        bool disabled = f->type() == Flag::TYPE_BOOL && !*f->bool_variable();
+        bool disabled = f->type() == Flag::TYPE_BOOL && !f->get_bool_value();
         std::ostringstream os;
         os << (disabled ? "--no" : "--") << f->name();
         args->push_back(StrDup(os.str().c_str()));
@@ -429,35 +423,44 @@ int FlagList::SetFlagsFromCommandLine(int* argc,
       char* endp = const_cast<char*>("");  // *endp is only read
       switch (flag->type()) {
         case Flag::TYPE_BOOL:
-          *flag->bool_variable() = !negated;
+          flag->set_bool_value(!negated);
           break;
         case Flag::TYPE_MAYBE_BOOL:
-          *flag->maybe_bool_variable() = MaybeBoolFlag::Create(true, !negated);
+          flag->set_maybe_bool_value(MaybeBoolFlag::Create(true, !negated));
           break;
         case Flag::TYPE_INT:
-          *flag->int_variable() = static_cast<int>(strtol(value, &endp, 10));
+          flag->set_int_value(static_cast<int>(strtol(value, &endp, 10)));
           break;
-        case Flag::TYPE_UINT:
-          if (!TryParseUnsigned(flag, arg, value, &endp,
-                                flag->uint_variable())) {
+        case Flag::TYPE_UINT: {
+          unsigned uint_value;
+          if (TryParseUnsigned(flag, arg, value, &endp, &uint_value)) {
+            flag->set_uint_value(uint_value);
+          } else {
             return_code = j;
           }
           break;
-        case Flag::TYPE_UINT64:
-          if (!TryParseUnsigned(flag, arg, value, &endp,
-                                flag->uint64_variable())) {
+        }
+        case Flag::TYPE_UINT64: {
+          uint64_t uint64_value;
+          if (TryParseUnsigned(flag, arg, value, &endp, &uint64_value)) {
+            flag->set_uint64_value(uint64_value);
+          } else {
             return_code = j;
           }
           break;
+        }
         case Flag::TYPE_FLOAT:
-          *flag->float_variable() = strtod(value, &endp);
+          flag->set_float_value(strtod(value, &endp));
           break;
-        case Flag::TYPE_SIZE_T:
-          if (!TryParseUnsigned(flag, arg, value, &endp,
-                                flag->size_t_variable())) {
+        case Flag::TYPE_SIZE_T: {
+          size_t size_t_value;
+          if (TryParseUnsigned(flag, arg, value, &endp, &size_t_value)) {
+            flag->set_size_t_value(size_t_value);
+          } else {
             return_code = j;
           }
           break;
+        }
         case Flag::TYPE_STRING:
           flag->set_string_value(value ? StrDup(value) : nullptr, true);
           break;
@@ -610,8 +613,7 @@ void ComputeFlagListHash() {
   }
   for (size_t i = 0; i < num_flags; ++i) {
     Flag* current = &flags[i];
-    if (current->type() == Flag::TYPE_BOOL &&
-        current->bool_variable() == &FLAG_profile_deserialization) {
+    if (current->valptr_ == &FLAG_profile_deserialization) {
       // We want to be able to flip --profile-deserialization without
       // causing the code cache to get invalidated by this hash.
       continue;
