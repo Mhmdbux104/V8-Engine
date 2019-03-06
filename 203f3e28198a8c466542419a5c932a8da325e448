@@ -34,6 +34,24 @@
       "revId": "203f3e28198a8c466542419a5c932a8da325e448",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02099e4b_e4210df5",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 5
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-03-06T14:58:54Z",
+      "side": 1,
+      "message": "You\u0027re right. LG as is then!",
+      "parentUuid": "4e1212b3_2a75371a",
+      "revId": "203f3e28198a8c466542419a5c932a8da325e448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
