@@ -3708,7 +3708,8 @@ Reduction JSCallReducer::ReduceJSCall(Node* node,
       break;
   }
 
-  if (!FLAG_runtime_stats && shared.object()->IsApiFunction()) {
+  if (!FLAG_runtime_stats.load(std::memory_order_relaxed) &&
+      shared.object()->IsApiFunction()) {
     return ReduceCallApiFunction(node, shared);
   }
   return NoChange();

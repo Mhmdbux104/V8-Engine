@@ -33,16 +33,18 @@ void TracingCategoryObserver::OnTraceEnabled() {
   TRACE_EVENT_CATEGORY_GROUP_ENABLED(
       TRACE_DISABLED_BY_DEFAULT("v8.runtime_stats"), &enabled);
   if (enabled) {
-    base::AsAtomic32::Relaxed_Store(
-        &v8::internal::FLAG_runtime_stats,
-        (v8::internal::FLAG_runtime_stats | ENABLED_BY_TRACING));
+    v8::internal::FLAG_runtime_stats.store(
+        v8::internal::FLAG_runtime_stats.load(std::memory_order_relaxed) |
+            ENABLED_BY_TRACING,
+        std::memory_order_relaxed);
   }
   TRACE_EVENT_CATEGORY_GROUP_ENABLED(
       TRACE_DISABLED_BY_DEFAULT("v8.runtime_stats_sampling"), &enabled);
   if (enabled) {
-    base::AsAtomic32::Relaxed_Store(
-        &v8::internal::FLAG_runtime_stats,
-        v8::internal::FLAG_runtime_stats | ENABLED_BY_SAMPLING);
+    v8::internal::FLAG_runtime_stats.store(
+        v8::internal::FLAG_runtime_stats.load(std::memory_order_relaxed) |
+            ENABLED_BY_SAMPLING,
+        std::memory_order_relaxed);
   }
   TRACE_EVENT_CATEGORY_GROUP_ENABLED(TRACE_DISABLED_BY_DEFAULT("v8.gc_stats"),
                                      &enabled);
@@ -57,10 +59,10 @@ void TracingCategoryObserver::OnTraceEnabled() {
 }
 
 void TracingCategoryObserver::OnTraceDisabled() {
-  base::AsAtomic32::Relaxed_Store(
-      &v8::internal::FLAG_runtime_stats,
-      v8::internal::FLAG_runtime_stats &
-          ~(ENABLED_BY_TRACING | ENABLED_BY_SAMPLING));
+  v8::internal::FLAG_runtime_stats.store(
+      v8::internal::FLAG_runtime_stats.load(std::memory_order_relaxed) &
+          ~(ENABLED_BY_TRACING | ENABLED_BY_SAMPLING),
+      std::memory_order_relaxed);
   v8::internal::FLAG_gc_stats &= ~ENABLED_BY_TRACING;
   v8::internal::FLAG_ic_stats &= ~ENABLED_BY_TRACING;
 }
