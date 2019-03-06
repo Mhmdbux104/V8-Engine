@@ -529,7 +529,7 @@ TARGET_TEST_F(InterpreterAssemblerTest, CallRuntime) {
   }
 }
 
-TARGET_TEST_F(InterpreterAssemblerTest, LoadFeedbackVector) {
+/*TARGET_TEST_F(InterpreterAssemblerTest, LoadFeedbackVector) {
   TRACED_FOREACH(interpreter::Bytecode, bytecode, kBytecodes) {
     InterpreterAssemblerTestState state(this, bytecode);
     InterpreterAssemblerForTest m(&state, bytecode);
@@ -547,7 +547,7 @@ TARGET_TEST_F(InterpreterAssemblerTest, LoadFeedbackVector) {
         m.IsLoad(MachineType::AnyTagged(), load_vector_cell_matcher,
                  c::IsIntPtrConstant(Cell::kValueOffset - kHeapObjectTag)));
   }
-}
+}*/
 
 }  // namespace interpreter_assembler_unittest
 }  // namespace interpreter

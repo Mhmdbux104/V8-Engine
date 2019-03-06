@@ -10003,9 +10003,36 @@ TNode<Object> CodeStubAssembler::LoadFeedbackVectorUnchecked(
     SloppyTNode<JSFunction> closure) {
   TNode<FeedbackCell> feedback_cell =
       CAST(LoadObjectField(closure, JSFunction::kFeedbackCellOffset));
-  TNode<Object> maybe_vector =
-      LoadObjectField(feedback_cell, FeedbackCell::kValueOffset);
-  return maybe_vector;
+  TVARIABLE(Object, maybe_vector, UndefinedConstant());
+  Label done(this);
+  GotoIf(IsNoFeedbackCellMap(LoadMap(feedback_cell)), &done);
+  maybe_vector = LoadObjectField(feedback_cell, FeedbackCell::kValueOffset);
+  Goto(&done);
+
+  BIND(&done);
+  return maybe_vector.value();
+}
+
+TNode<HeapObject> CodeStubAssembler::LoadFeedbackCellArray(
+    SloppyTNode<JSFunction> closure) {
+  TNode<FeedbackCell> feedback_cell =
+      CAST(LoadObjectField(closure, JSFunction::kFeedbackCellOffset));
+  TVARIABLE(HeapObject, feedback_cell_array, UndefinedConstant());
+  Label end(this);
+
+  TNode<HeapObject> feedback_cell_value =
+      CAST(LoadObjectField(feedback_cell, FeedbackCell::kValueOffset));
+  // In lite mode, there is no feedback cell array.
+  GotoIf(IsUndefined(feedback_cell_value), &end);
+
+  // Load FeedbackCellArray from feedback vector.
+  TNode<FeedbackVector> vector = CAST(feedback_cell_value);
+  feedback_cell_array =
+      CAST(LoadObjectField(vector, FeedbackVector::kFeedbackCellArrayOffset));
+  Goto(&end);
+
+  BIND(&end);
+  return feedback_cell_array.value();
 }
 
 TNode<FeedbackVector> CodeStubAssembler::LoadFeedbackVectorForStub() {
