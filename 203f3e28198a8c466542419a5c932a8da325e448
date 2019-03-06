@@ -16,6 +16,24 @@
       "revId": "203f3e28198a8c466542419a5c932a8da325e448",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e1212b3_2a75371a",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 5
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-03-06T14:29:04Z",
+      "side": 1,
+      "message": "I see only two usages: release_x64_pointer_compression and release_simulate_arm64_pointer_compression. In this CL I\u0027m planning to enable ptr-compr only for x64 that\u0027s why I didn\u0027t modify release_simulate_arm64_pointer_compression.",
+      "parentUuid": "6e47b3a4_749e3ed1",
+      "revId": "203f3e28198a8c466542419a5c932a8da325e448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
