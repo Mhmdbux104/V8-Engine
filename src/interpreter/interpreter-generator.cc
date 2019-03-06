@@ -2633,10 +2633,11 @@ IGNITION_HANDLER(CreateClosure, InterpreterAssembler) {
 
   Label if_undefined(this), load_feedback_done(this);
   Variable feedback_cell(this, MachineRepresentation::kTagged);
-  Node* feedback_vector = LoadFeedbackVectorUnchecked();
+  TNode<HeapObject> feedback_cell_array =
+      LoadFeedbackCellArray(LoadRegister(Register::function_closure()));
 
-  GotoIf(IsUndefined(feedback_vector), &if_undefined);
-  feedback_cell.Bind(LoadFeedbackVectorSlot(feedback_vector, slot));
+  GotoIf(IsUndefined(feedback_cell_array), &if_undefined);
+  feedback_cell.Bind(LoadFixedArrayElement(CAST(feedback_cell_array), slot));
   Goto(&load_feedback_done);
 
   BIND(&if_undefined);
