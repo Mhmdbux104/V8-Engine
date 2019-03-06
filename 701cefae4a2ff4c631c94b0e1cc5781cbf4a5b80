@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9db593e1_0498ccae",
+        "filename": "src/assert-scope.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-03-06T12:41:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d03a0e39_a1030804",
+      "range": {
+        "startLine": 177,
+        "startChar": 6,
+        "endLine": 177,
+        "endChar": 37
+      },
+      "revId": "701cefae4a2ff4c631c94b0e1cc5781cbf4a5b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ebdcabb_eb10d5ff",
         "filename": "src/compiler/access-info.cc",
         "patchSetId": 9
@@ -59,6 +83,24 @@
     },
     {
       "key": {
+        "uuid": "29ead375_53a31dd3",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-03-06T12:41:48Z",
+      "side": 1,
+      "message": "I\u0027ve inlined the function where it\u0027s used (only one place) and put an #ifdef there.",
+      "parentUuid": "bbc058c3_3b22a8ec",
+      "revId": "701cefae4a2ff4c631c94b0e1cc5781cbf4a5b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "45fa95f1_5577c51f",
         "filename": "src/compiler/js-native-context-specialization.cc",
         "patchSetId": 9
@@ -70,6 +112,30 @@
       "writtenOn": "2019-03-05T12:58:55Z",
       "side": 1,
       "message": "Can we make ElementsTransition receive MapRefs instead of Handles? Would this be a separate \"brokerization\" task?",
+      "range": {
+        "startLine": 1622,
+        "startChar": 47,
+        "endLine": 1622,
+        "endChar": 65
+      },
+      "revId": "701cefae4a2ff4c631c94b0e1cc5781cbf4a5b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70b7e37d_f1b0807e",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1622,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-03-06T12:41:48Z",
+      "side": 1,
+      "message": "As discussed offline, whether or not we want the graph to carry Refs instead of Handles is a discussion for the future",
+      "parentUuid": "45fa95f1_5577c51f",
       "range": {
         "startLine": 1622,
         "startChar": 47,
@@ -105,6 +171,30 @@
     },
     {
       "key": {
+        "uuid": "7a4aad90_0ce2c503",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-03-06T12:41:48Z",
+      "side": 1,
+      "message": "There\u0027s no such situation (as witnessed by the CHECK), so this condition should just be (nexus.GetKeyType() \u003d\u003d PROPERTY). Thanks!",
+      "parentUuid": "c5b9b6cc_37046d23",
+      "range": {
+        "startLine": 696,
+        "startChar": 23,
+        "endLine": 696,
+        "endChar": 25
+      },
+      "revId": "701cefae4a2ff4c631c94b0e1cc5781cbf4a5b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4ff5db86_c2da9c7a",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 9
@@ -116,6 +206,30 @@
       "writtenOn": "2019-03-05T12:58:55Z",
       "side": 1,
       "message": "Just curious, why don\u0027t we do anything? Do we have a comment/doc explaining some policy?",
+      "range": {
+        "startLine": 720,
+        "startChar": 11,
+        "endLine": 720,
+        "endChar": 24
+      },
+      "revId": "701cefae4a2ff4c631c94b0e1cc5781cbf4a5b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff6b6a3e_7d745643",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-03-06T12:41:48Z",
+      "side": 1,
+      "message": "Added a comment.",
+      "parentUuid": "4ff5db86_c2da9c7a",
       "range": {
         "startLine": 720,
         "startChar": 11,
