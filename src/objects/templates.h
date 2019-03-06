@@ -26,18 +26,9 @@ class TemplateInfo : public Struct {
 
   DECL_CAST(TemplateInfo)
 
-  // Layout description.
-#define TEMPLATE_INFO_FIELDS(V)            \
-  V(kTagOffset, kTaggedSize)               \
-  V(kSerialNumberOffset, kTaggedSize)      \
-  V(kNumberOfProperties, kTaggedSize)      \
-  V(kPropertyListOffset, kTaggedSize)      \
-  V(kPropertyAccessorsOffset, kTaggedSize) \
-  /* Header size. */                       \
-  V(kHeaderSize, 0)
-
-  DEFINE_FIELD_OFFSET_CONSTANTS(HeapObject::kHeaderSize, TEMPLATE_INFO_FIELDS)
-#undef TEMPLATE_INFO_FIELDS
+  DEFINE_FIELD_OFFSET_CONSTANTS(HeapObject::kHeaderSize,
+                                TORQUE_GENERATED_TEMPLATE_INFO_FIELDS)
+  static const int kHeaderSize = kSize;
 
   static const int kFastTemplateInstantiationsCacheSize = 1 * KB;
 
