@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ac3d44d_9525adac",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-03-06T07:51:45Z",
+      "side": 1,
+      "message": "But this will be a bit confusing for developers who want to repro things in this revision with/without ptr compr. They might not intuitively get the inverse logic.\n\nYou could also set the default to true and just edit the mb_config.pyl file and set it to false there.",
+      "range": {
+        "startLine": 211,
+        "startChar": 2,
+        "endLine": 211,
+        "endChar": 64
+      },
+      "revId": "96d1862de424e2c7eed6b77d00bcfef420e0e403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
