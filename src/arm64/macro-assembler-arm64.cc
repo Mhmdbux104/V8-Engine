@@ -2958,17 +2958,19 @@ void MacroAssembler::CheckPageFlag(const Register& object,
   }
 }
 
-void TurboAssembler::CheckPageFlagSet(const Register& object,
-                                      const Register& scratch, int mask,
+void TurboAssembler::CheckPageFlagSet(const Register& object, int mask,
                                       Label* if_any_set) {
+  UseScratchRegisterScope temps(this);
+  Register scratch = temps.AcquireX();
   And(scratch, object, ~kPageAlignmentMask);
   Ldr(scratch, MemOperand(scratch, MemoryChunk::kFlagsOffset));
   TestAndBranchIfAnySet(scratch, mask, if_any_set);
 }
 
-void TurboAssembler::CheckPageFlagClear(const Register& object,
-                                        const Register& scratch, int mask,
+void TurboAssembler::CheckPageFlagClear(const Register& object, int mask,
                                         Label* if_all_clear) {
+  UseScratchRegisterScope temps(this);
+  Register scratch = temps.AcquireX();
   And(scratch, object, ~kPageAlignmentMask);
   Ldr(scratch, MemOperand(scratch, MemoryChunk::kFlagsOffset));
   TestAndBranchIfAllClear(scratch, mask, if_all_clear);
@@ -3124,12 +3126,9 @@ void MacroAssembler::RecordWrite(Register object, Register address,
     JumpIfSmi(value, &done);
   }
 
-  CheckPageFlagClear(value,
-                     value,  // Used as scratch.
-                     MemoryChunk::kPointersToHereAreInterestingMask, &done);
-  CheckPageFlagClear(object,
-                     value,  // Used as scratch.
-                     MemoryChunk::kPointersFromHereAreInterestingMask,
+  CheckPageFlagClear(value, MemoryChunk::kPointersToHereAreInterestingMask,
+                     &done);
+  CheckPageFlagClear(object, MemoryChunk::kPointersFromHereAreInterestingMask,
                      &done);
 
   // Record the actual write.

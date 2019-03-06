@@ -708,12 +708,10 @@ void InstructionSelector::VisitStore(Node* node) {
         record_write_mode = RecordWriteMode::kValueIsAny;
         break;
     }
-    InstructionOperand temps[] = {g.TempRegister(), g.TempRegister()};
-    size_t const temp_count = arraysize(temps);
     InstructionCode code = kArchStoreWithWriteBarrier;
     code |= AddressingModeField::encode(addressing_mode);
     code |= MiscField::encode(static_cast<int>(record_write_mode));
-    Emit(code, 0, nullptr, input_count, inputs, temp_count, temps);
+    Emit(code, 0, nullptr, input_count, inputs);
   } else {
     InstructionOperand inputs[4];
     size_t input_count = 0;
