@@ -225,7 +225,7 @@ TEST(TickEvents) {
   ProfilerEventsProcessor* processor =
       new SamplingEventsProcessor(CcTest::i_isolate(), generator,
                                   v8::base::TimeDelta::FromMicroseconds(100));
-  CpuProfiler profiler(isolate, profiles, generator, processor);
+  CpuProfiler profiler(isolate, kDebugNaming, profiles, generator, processor);
   profiles->StartProfiling("", false);
   processor->Start();
   ProfilerListener profiler_listener(isolate, processor);
@@ -294,7 +294,7 @@ TEST(Issue1398) {
   ProfilerEventsProcessor* processor =
       new SamplingEventsProcessor(CcTest::i_isolate(), generator,
                                   v8::base::TimeDelta::FromMicroseconds(100));
-  CpuProfiler profiler(isolate, profiles, generator, processor);
+  CpuProfiler profiler(isolate, kDebugNaming, profiles, generator, processor);
   profiles->StartProfiling("", false);
   processor->Start();
   ProfilerListener profiler_listener(isolate, processor);
@@ -1152,7 +1152,7 @@ static void TickLines(bool optimize) {
   ProfilerEventsProcessor* processor =
       new SamplingEventsProcessor(CcTest::i_isolate(), generator,
                                   v8::base::TimeDelta::FromMicroseconds(100));
-  CpuProfiler profiler(isolate, profiles, generator, processor);
+  CpuProfiler profiler(isolate, kDebugNaming, profiles, generator, processor);
   profiles->StartProfiling("", false);
   processor->Start();
   ProfilerListener profiler_listener(isolate, processor);
