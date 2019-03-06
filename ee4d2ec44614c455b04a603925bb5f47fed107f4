@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43e22671_3f1ea2a8",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1322363
+      },
+      "writtenOn": "2019-03-06T23:57:09Z",
+      "side": 1,
+      "message": "JS_module_namespace should also work (would it be preferred?)",
+      "range": {
+        "startLine": 184,
+        "startChar": 2,
+        "endLine": 184,
+        "endChar": 22
+      },
+      "revId": "ee4d2ec44614c455b04a603925bb5f47fed107f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4c094c2_5ae1571e",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1322363
+      },
+      "writtenOn": "2019-03-06T23:57:09Z",
+      "side": 1,
+      "message": "Add checks for the more specialized types into Script::ScriptVerify?",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 34
+      },
+      "revId": "ee4d2ec44614c455b04a603925bb5f47fed107f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6e4bd35_4dc937ab",
+        "filename": "src/objects/script-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1322363
+      },
+      "writtenOn": "2019-03-06T23:57:09Z",
+      "side": 1,
+      "message": "Name change because Torque cannot use keyword \"type\" as field name, correct?",
+      "range": {
+        "startLine": 32,
+        "startChar": 28,
+        "endLine": 32,
+        "endChar": 45
+      },
+      "revId": "ee4d2ec44614c455b04a603925bb5f47fed107f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
