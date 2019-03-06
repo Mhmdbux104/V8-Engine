@@ -214,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "4d82d79c_519a6a00",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-06T02:46:59Z",
+      "side": 1,
+      "message": "Fixed in the latest patch.",
+      "parentUuid": "395208a7_2a9bcf86",
+      "range": {
+        "startLine": 357,
+        "startChar": 31,
+        "endLine": 357,
+        "endChar": 38
+      },
+      "revId": "0d188a59afa600856323fc7fe1e36354cb7654bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "858aa234_1f82a741",
         "filename": "src/wasm/wasm-memory.cc",
         "patchSetId": 26
@@ -403,6 +427,24 @@
     },
     {
       "key": {
+        "uuid": "651e41a0_80f3928f",
+        "filename": "test/mjsunit/wasm/grow-shared-memory.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-06T02:46:59Z",
+      "side": 1,
+      "message": "I\u0027m going to leave it as is, to avoid any confusion as to where these functions are being called.",
+      "parentUuid": "f04d15fe_c6ae249e",
+      "revId": "0d188a59afa600856323fc7fe1e36354cb7654bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "94a91dc9_df68c3f2",
         "filename": "test/mjsunit/wasm/grow-shared-memory.js",
         "patchSetId": 26
@@ -462,6 +504,30 @@
       "side": 1,
       "message": "If you use\nbuilder.addImportedMemory(\"imports\", \"memory\", 5, 100, \"shared\");\nand define obj as\nlet obj \u003d {imports: {memory: memory}, module: module},\nthen you can just write\nlet instance \u003d new WebAssembly.Instance(obj.module, obj);\nAs I wrote, I\u0027m not sure if this would be good for readability.",
       "parentUuid": "7276580b_33cfd673",
+      "range": {
+        "startLine": 153,
+        "startChar": 36,
+        "endLine": 153,
+        "endChar": 39
+      },
+      "revId": "0d188a59afa600856323fc7fe1e36354cb7654bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d61c56ac_286db798",
+        "filename": "test/mjsunit/wasm/grow-shared-memory.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-06T02:46:59Z",
+      "side": 1,
+      "message": "Ah, I see what you mean. Agree that it\u0027s not quite as readable, I like the way it is because it\u0027s more clear how the instance is being constructed.",
+      "parentUuid": "fbcb8f7c_52e3d95c",
       "range": {
         "startLine": 153,
         "startChar": 36,
