@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "44582841_e057b35a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-06T08:19:51Z",
+      "side": 1,
+      "message": "Let\u0027s create a new one to track work on torque type defs: https://crbug.com/v8/8952",
+      "parentUuid": "bbfcb3c4_46e878fa",
+      "revId": "91a7d87b1355438a1c4c646f16b1cea86aed75a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a76e12db_49efc38e",
         "filename": "src/builtins/base.tq",
         "patchSetId": 1
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "otherwise get error: \"incomplete type \u0027v8::internal::JSRegExpStringIterator\u0027 used in type trait expression : bool_constant\u003c__is_base_of(_Base, _Derived)\u003e { // determine whether _Base is a base of or the same as _Derived\" when compiling gen/torque-generated/builtins-base-from-dsl-gen.cc.",
       "parentUuid": "a76e12db_49efc38e",
+      "revId": "91a7d87b1355438a1c4c646f16b1cea86aed75a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6cacfff_9cfa6ef5",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-06T08:19:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7f312abd_84246508",
       "revId": "91a7d87b1355438a1c4c646f16b1cea86aed75a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -107,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "b99cd44e_959ec223",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-06T08:19:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "74dbf112_df9faa97",
+      "revId": "91a7d87b1355438a1c4c646f16b1cea86aed75a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9504d73_2416732a",
         "filename": "src/builtins/base.tq",
         "patchSetId": 1
@@ -139,6 +193,24 @@
       "revId": "91a7d87b1355438a1c4c646f16b1cea86aed75a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6435f2ab_8ed80c3b",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-06T08:19:51Z",
+      "side": 1,
+      "message": "No; it\u0027s tricky. In this case we are just inconsistent about kSize and what is defined as offsets/indices. The source of truth is in bootstrapper.cc where object shape setup happens:\n\n    Handle\u003cMap\u003e initial_map \u003d factory()-\u003eNewMap(\n        JS_ARRAY_TYPE, JSRegExpResult::kSize, TERMINAL_FAST_ELEMENTS_KIND,\n        JSRegExpResult::kInObjectPropertyCount);\n\n-\u003e size is JSRegExpResult::kSize and we have JSRegExpResult::kInObjectPropertyCount in-object properties.\n\n    Handle\u003cJSFunction\u003e regexp_fun \u003d InstallFunction(\n        isolate_, global, \"RegExp\", JS_REGEXP_TYPE,\n        JSRegExp::kSize + JSRegExp::kInObjectFieldCount * kTaggedSize,\n        JSRegExp::kInObjectFieldCount, factory-\u003ethe_hole_value(),\n        Builtins::kRegExpConstructor);\n\n-\u003e size is JSRegExp::kSize + JSRegExp::kInObjectFieldCount * kTaggedSize and JSRegExp::kInObjectFieldCount in-object properties.\n\nLet\u0027s at least leave a TODO to make this more consistent.\n\nhttps://cs.chromium.org/chromium/src/v8/src/bootstrapper.cc?l\u003d4991\u0026rcl\u003d3e8a733af17a7812eba188dad612be503bd45c57\nhttps://cs.chromium.org/chromium/src/v8/src/bootstrapper.cc?l\u003d2460\u0026rcl\u003d3e8a733af17a7812eba188dad612be503bd45c57",
+      "parentUuid": "3c6a88e6_fa2b186e",
+      "revId": "91a7d87b1355438a1c4c646f16b1cea86aed75a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -177,6 +249,24 @@
     },
     {
       "key": {
+        "uuid": "2c572278_a966373e",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-06T08:19:51Z",
+      "side": 1,
+      "message": "The header is somewhat misleading, we use SMI_ACCESSORS in api-callbacks-inl.h (so Smi is correct).",
+      "parentUuid": "ca76bd5a_a6aacf50",
+      "revId": "91a7d87b1355438a1c4c646f16b1cea86aed75a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e758eefc_fd59eb07",
         "filename": "src/builtins/base.tq",
         "patchSetId": 1
@@ -206,6 +296,24 @@
       "side": 1,
       "message": "How could a mistake like this (missing possible types in a union) be caught other than by code review? Why is there no compile error and no problems with snapshot generation?\n\nHow would it manifest itself at runtime?",
       "parentUuid": "e758eefc_fd59eb07",
+      "revId": "91a7d87b1355438a1c4c646f16b1cea86aed75a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b66533ad_aeb2a555",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-06T08:19:51Z",
+      "side": 1,
+      "message": "Currently we only use these tq defs to generate offsets (DEFINE_FIELD_OFFSET_CONSTANTS) and afaik torque accessors. I assume if such an accessor were called during tests the cast would fail; but nobody uses tq accessors for AccessorInfo yet. \n\nSo currently, I wouldn\u0027t say we have test coverage of these defs yet.\n\nThis will become better once we extend their use, e.g. to auto-gen heap object verifiers.",
+      "parentUuid": "10f16983_22d29965",
       "revId": "91a7d87b1355438a1c4c646f16b1cea86aed75a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
