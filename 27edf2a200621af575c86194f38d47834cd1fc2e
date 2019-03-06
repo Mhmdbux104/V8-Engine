@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4c74fdf8_2b367c11",
+        "filename": "src/base/build_config.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-03-06T10:19:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cbfd16cd_b27de5fd",
+      "range": {
+        "startLine": 205,
+        "startChar": 7,
+        "endLine": 205,
+        "endChar": 23
+      },
+      "revId": "27edf2a200621af575c86194f38d47834cd1fc2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1174e42c_5aad1747",
         "filename": "src/globals.h",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "27edf2a200621af575c86194f38d47834cd1fc2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12ee53e1_d4c05b9b",
+        "filename": "src/globals.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-03-06T10:19:56Z",
+      "side": 1,
+      "message": "Done in a separate CL",
+      "parentUuid": "1174e42c_5aad1747",
+      "range": {
+        "startLine": 242,
+        "startChar": 42,
+        "endLine": 242,
+        "endChar": 48
+      },
+      "revId": "27edf2a200621af575c86194f38d47834cd1fc2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f6c2d808_5d876324",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-03-06T10:19:56Z",
+      "side": 1,
+      "message": "Done in a separate CL.",
+      "parentUuid": "f707dac8_1f317396",
+      "range": {
+        "startLine": 241,
+        "startChar": 8,
+        "endLine": 241,
+        "endChar": 9
+      },
+      "revId": "27edf2a200621af575c86194f38d47834cd1fc2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7153cac2_9ebd2d98",
         "filename": "src/heap/heap.h",
         "patchSetId": 8
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "aa7708ff_12de769c",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-03-06T10:19:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7153cac2_9ebd2d98",
+      "range": {
+        "startLine": 242,
+        "startChar": 50,
+        "endLine": 242,
+        "endChar": 51
+      },
+      "revId": "27edf2a200621af575c86194f38d47834cd1fc2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "802b9f45_cfc624ba",
         "filename": "src/objects/hash-table.h",
         "patchSetId": 8
@@ -114,6 +210,30 @@
       "revId": "27edf2a200621af575c86194f38d47834cd1fc2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7069c781_b8d63636",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-03-06T10:19:56Z",
+      "side": 1,
+      "message": "As discussed offline, it would be nice to remove the LO dependency.\nFor now I am expressing this in terms of kMaxRegularObjectSize",
+      "parentUuid": "802b9f45_cfc624ba",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 46
+      },
+      "revId": "27edf2a200621af575c86194f38d47834cd1fc2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
