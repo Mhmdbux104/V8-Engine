@@ -616,6 +616,8 @@ void ObjectStatsCollectorImpl::RecordVirtualFeedbackVectorDetails(
 
   size_t calculated_size = 0;
 
+  // TODO(mythria): Add support to collect size of FeedbackCellArray. Currently
+  // these will be reported along with other fixed arrays in FIXED_ARRAY_TYPE.
   // Log the feedback vector's header (fixed fields).
   size_t header_size = vector->slots_start().address() - vector->address();
   stats_->RecordVirtualObjectStats(ObjectStats::FEEDBACK_VECTOR_HEADER_TYPE,
