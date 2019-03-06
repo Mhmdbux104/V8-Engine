@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3e943524_ffc7a254",
+        "filename": "src/torque/torque-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-03-06T08:18:30Z",
+      "side": 1,
+      "message": "Removed Default() as its not used anywhere.",
+      "parentUuid": "bada9936_f9087d73",
+      "range": {
+        "startLine": 28,
+        "startChar": 28,
+        "endLine": 28,
+        "endChar": 60
+      },
+      "revId": "a205f40058db2b1b3cf33918c0ee651bf640a981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23976873_bf4939f0",
         "filename": "test/unittests/torque/ls-server-data-unittest.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "a205f40058db2b1b3cf33918c0ee651bf640a981",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5525d923_dbf86207",
+        "filename": "test/unittests/torque/ls-server-data-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-03-06T08:18:30Z",
+      "side": 1,
+      "message": "In that case all the column numbers would include indentation spaces, which would complicate the test even more. Leaving it as is for now, maybe a better pattern will emerge once a few tests are written.",
+      "parentUuid": "23976873_bf4939f0",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 56
+      },
+      "revId": "a205f40058db2b1b3cf33918c0ee651bf640a981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
