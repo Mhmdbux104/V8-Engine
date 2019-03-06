@@ -1108,11 +1108,10 @@ TNode<HeapObject> CodeStubAssembler::AllocateRaw(TNode<IntPtrT> size_in_bytes,
     Label next(this);
     GotoIf(IsRegularHeapObjectSize(size_in_bytes), &next);
 
-    TNode<Smi> runtime_flags = SmiConstant(
-        Smi::FromInt(AllocateDoubleAlignFlag::encode(needs_double_alignment) |
-                     AllocateTargetSpace::encode(AllocationSpace::LO_SPACE)));
-    result = CallRuntime(Runtime::kAllocateInTargetSpace, NoContextConstant(),
-                         SmiTag(size_in_bytes), runtime_flags);
+    result = CallRuntime(FLAG_young_generation_large_objects
+                             ? Runtime::kAllocateInYoungGeneration
+                             : Runtime::kAllocateInOldGeneration,
+                         NoContextConstant(), SmiTag(size_in_bytes));
     Goto(&out);
 
     BIND(&next);
@@ -1140,13 +1139,13 @@ TNode<HeapObject> CodeStubAssembler::AllocateRaw(TNode<IntPtrT> size_in_bytes,
   {
     if (flags & kPretenured) {
       TNode<Smi> runtime_flags = SmiConstant(Smi::FromInt(
-          AllocateDoubleAlignFlag::encode(needs_double_alignment) |
-          AllocateTargetSpace::encode(AllocationSpace::OLD_SPACE)));
-      result = CallRuntime(Runtime::kAllocateInTargetSpace, NoContextConstant(),
-                           SmiTag(size_in_bytes), runtime_flags);
+          AllocateDoubleAlignFlag::encode(needs_double_alignment)));
+      result =
+          CallRuntime(Runtime::kAllocateInOldGeneration, NoContextConstant(),
+                      SmiTag(size_in_bytes), runtime_flags);
     } else {
-      result = CallRuntime(Runtime::kAllocateInNewSpace, NoContextConstant(),
-                           SmiTag(size_in_bytes));
+      result = CallRuntime(Runtime::kAllocateInYoungGeneration,
+                           NoContextConstant(), SmiTag(size_in_bytes));
     }
     Goto(&out);
   }
