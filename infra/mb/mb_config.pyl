@@ -803,7 +803,10 @@
     },
 
     'v8_enable_pointer_compression': {
-      'gn_args': 'v8_enable_pointer_compression=true',
+      # TODO(v8:v7703): Make pointer compression bots testing non pointer
+      # compression mode while pointer compression is temporarily enabled
+      # on x64
+      'gn_args': 'v8_enable_pointer_compression=false',
     },
 
     'v8_enable_test_features': {
