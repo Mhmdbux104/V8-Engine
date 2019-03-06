@@ -1740,28 +1740,6 @@ Local<ObjectTemplate> Shell::CreateGlobalTemplate(Isolate* isolate) {
       String::NewFromUtf8(isolate, "setTimeout", NewStringType::kNormal)
           .ToLocalChecked(),
       FunctionTemplate::New(isolate, SetTimeout));
-  // Some Emscripten-generated code tries to call 'quit', which in turn would
-  // call C's exit(). This would lead to memory leaks, because there is no way
-  // we can terminate cleanly then, so we need a way to hide 'quit'.
-  if (!options.omit_quit) {
-    global_template->Set(
-        String::NewFromUtf8(isolate, "quit", NewStringType::kNormal)
-            .ToLocalChecked(),
-        FunctionTemplate::New(isolate, Quit));
-  }
-  Local<ObjectTemplate> test_template = ObjectTemplate::New(isolate);
-  global_template->Set(
-      String::NewFromUtf8(isolate, "testRunner", NewStringType::kNormal)
-          .ToLocalChecked(),
-      test_template);
-  test_template->Set(
-      String::NewFromUtf8(isolate, "notifyDone", NewStringType::kNormal)
-          .ToLocalChecked(),
-      FunctionTemplate::New(isolate, NotifyDone));
-  test_template->Set(
-      String::NewFromUtf8(isolate, "waitUntilDone", NewStringType::kNormal)
-          .ToLocalChecked(),
-      FunctionTemplate::New(isolate, WaitUntilDone));
   global_template->Set(
       String::NewFromUtf8(isolate, "version", NewStringType::kNormal)
           .ToLocalChecked(),
@@ -1771,100 +1749,146 @@ Local<ObjectTemplate> Shell::CreateGlobalTemplate(Isolate* isolate) {
       String::NewFromUtf8(isolate, "global", NewStringType::kNormal)
           .ToLocalChecked());
 
+  // Some Emscripten-generated code tries to call 'quit', which in turn would
+  // call C's exit(). This would lead to memory leaks, because there is no way
+  // we can terminate cleanly then, so we need a way to hide 'quit'.
+  if (!options.omit_quit) {
+    global_template->Set(
+        String::NewFromUtf8(isolate, "quit", NewStringType::kNormal)
+            .ToLocalChecked(),
+        FunctionTemplate::New(isolate, Quit));
+  }
+
+  // Bind the testRunner object.
+  {
+    Local<ObjectTemplate> test_template = ObjectTemplate::New(isolate);
+    global_template->Set(
+        String::NewFromUtf8(isolate, "testRunner", NewStringType::kNormal)
+            .ToLocalChecked(),
+        test_template);
+    test_template->Set(
+        String::NewFromUtf8(isolate, "notifyDone", NewStringType::kNormal)
+            .ToLocalChecked(),
+        FunctionTemplate::New(isolate, NotifyDone));
+    test_template->Set(
+        String::NewFromUtf8(isolate, "waitUntilDone", NewStringType::kNormal)
+            .ToLocalChecked(),
+        FunctionTemplate::New(isolate, WaitUntilDone));
+    // Reliable access to quit functionality. The "quit" method function
+    // installed on the global object can be hidden with the --omit-quit flag
+    // (e.g. on asan bots).
+    test_template->Set(
+        String::NewFromUtf8(isolate, "quit", NewStringType::kNormal)
+            .ToLocalChecked(),
+        FunctionTemplate::New(isolate, Quit));
+  }
+
   // Bind the Realm object.
-  Local<ObjectTemplate> realm_template = ObjectTemplate::New(isolate);
-  realm_template->Set(
-      String::NewFromUtf8(isolate, "current", NewStringType::kNormal)
-          .ToLocalChecked(),
-      FunctionTemplate::New(isolate, RealmCurrent));
-  realm_template->Set(
-      String::NewFromUtf8(isolate, "owner", NewStringType::kNormal)
-          .ToLocalChecked(),
-      FunctionTemplate::New(isolate, RealmOwner));
-  realm_template->Set(
-      String::NewFromUtf8(isolate, "global", NewStringType::kNormal)
-          .ToLocalChecked(),
-      FunctionTemplate::New(isolate, RealmGlobal));
-  realm_template->Set(
-      String::NewFromUtf8(isolate, "create", NewStringType::kNormal)
-          .ToLocalChecked(),
-      FunctionTemplate::New(isolate, RealmCreate));
-  realm_template->Set(
-      String::NewFromUtf8(isolate, "createAllowCrossRealmAccess",
-                          NewStringType::kNormal)
-          .ToLocalChecked(),
-      FunctionTemplate::New(isolate, RealmCreateAllowCrossRealmAccess));
-  realm_template->Set(
-      String::NewFromUtf8(isolate, "navigate", NewStringType::kNormal)
-          .ToLocalChecked(),
-      FunctionTemplate::New(isolate, RealmNavigate));
-  realm_template->Set(
-      String::NewFromUtf8(isolate, "dispose", NewStringType::kNormal)
-          .ToLocalChecked(),
-      FunctionTemplate::New(isolate, RealmDispose));
-  realm_template->Set(
-      String::NewFromUtf8(isolate, "switch", NewStringType::kNormal)
-          .ToLocalChecked(),
-      FunctionTemplate::New(isolate, RealmSwitch));
-  realm_template->Set(
-      String::NewFromUtf8(isolate, "eval", NewStringType::kNormal)
-          .ToLocalChecked(),
-      FunctionTemplate::New(isolate, RealmEval));
-  realm_template->SetAccessor(
-      String::NewFromUtf8(isolate, "shared", NewStringType::kNormal)
-          .ToLocalChecked(),
-      RealmSharedGet, RealmSharedSet);
-  global_template->Set(
-      String::NewFromUtf8(isolate, "Realm", NewStringType::kNormal)
-          .ToLocalChecked(),
-      realm_template);
+  {
+    Local<ObjectTemplate> realm_template = ObjectTemplate::New(isolate);
+    realm_template->Set(
+        String::NewFromUtf8(isolate, "current", NewStringType::kNormal)
+            .ToLocalChecked(),
+        FunctionTemplate::New(isolate, RealmCurrent));
+    realm_template->Set(
+        String::NewFromUtf8(isolate, "owner", NewStringType::kNormal)
+            .ToLocalChecked(),
+        FunctionTemplate::New(isolate, RealmOwner));
+    realm_template->Set(
+        String::NewFromUtf8(isolate, "global", NewStringType::kNormal)
+            .ToLocalChecked(),
+        FunctionTemplate::New(isolate, RealmGlobal));
+    realm_template->Set(
+        String::NewFromUtf8(isolate, "create", NewStringType::kNormal)
+            .ToLocalChecked(),
+        FunctionTemplate::New(isolate, RealmCreate));
+    realm_template->Set(
+        String::NewFromUtf8(isolate, "createAllowCrossRealmAccess",
+                            NewStringType::kNormal)
+            .ToLocalChecked(),
+        FunctionTemplate::New(isolate, RealmCreateAllowCrossRealmAccess));
+    realm_template->Set(
+        String::NewFromUtf8(isolate, "navigate", NewStringType::kNormal)
+            .ToLocalChecked(),
+        FunctionTemplate::New(isolate, RealmNavigate));
+    realm_template->Set(
+        String::NewFromUtf8(isolate, "dispose", NewStringType::kNormal)
+            .ToLocalChecked(),
+        FunctionTemplate::New(isolate, RealmDispose));
+    realm_template->Set(
+        String::NewFromUtf8(isolate, "switch", NewStringType::kNormal)
+            .ToLocalChecked(),
+        FunctionTemplate::New(isolate, RealmSwitch));
+    realm_template->Set(
+        String::NewFromUtf8(isolate, "eval", NewStringType::kNormal)
+            .ToLocalChecked(),
+        FunctionTemplate::New(isolate, RealmEval));
+    realm_template->SetAccessor(
+        String::NewFromUtf8(isolate, "shared", NewStringType::kNormal)
+            .ToLocalChecked(),
+        RealmSharedGet, RealmSharedSet);
+    global_template->Set(
+        String::NewFromUtf8(isolate, "Realm", NewStringType::kNormal)
+            .ToLocalChecked(),
+        realm_template);
+  }
 
-  Local<ObjectTemplate> performance_template = ObjectTemplate::New(isolate);
-  performance_template->Set(
-      String::NewFromUtf8(isolate, "now", NewStringType::kNormal)
-          .ToLocalChecked(),
-      FunctionTemplate::New(isolate, PerformanceNow));
-  global_template->Set(
-      String::NewFromUtf8(isolate, "performance", NewStringType::kNormal)
-          .ToLocalChecked(),
-      performance_template);
+  // Bind the performance object.
+  {
+    Local<ObjectTemplate> performance_template = ObjectTemplate::New(isolate);
+    performance_template->Set(
+        String::NewFromUtf8(isolate, "now", NewStringType::kNormal)
+            .ToLocalChecked(),
+        FunctionTemplate::New(isolate, PerformanceNow));
+    global_template->Set(
+        String::NewFromUtf8(isolate, "performance", NewStringType::kNormal)
+            .ToLocalChecked(),
+        performance_template);
+  }
 
-  Local<FunctionTemplate> worker_fun_template =
-      FunctionTemplate::New(isolate, WorkerNew);
-  Local<Signature> worker_signature =
-      Signature::New(isolate, worker_fun_template);
-  worker_fun_template->SetClassName(
-      String::NewFromUtf8(isolate, "Worker", NewStringType::kNormal)
-          .ToLocalChecked());
-  worker_fun_template->ReadOnlyPrototype();
-  worker_fun_template->PrototypeTemplate()->Set(
-      String::NewFromUtf8(isolate, "terminate", NewStringType::kNormal)
-          .ToLocalChecked(),
-      FunctionTemplate::New(isolate, WorkerTerminate, Local<Value>(),
-                            worker_signature));
-  worker_fun_template->PrototypeTemplate()->Set(
-      String::NewFromUtf8(isolate, "postMessage", NewStringType::kNormal)
-          .ToLocalChecked(),
-      FunctionTemplate::New(isolate, WorkerPostMessage, Local<Value>(),
-                            worker_signature));
-  worker_fun_template->PrototypeTemplate()->Set(
-      String::NewFromUtf8(isolate, "getMessage", NewStringType::kNormal)
-          .ToLocalChecked(),
-      FunctionTemplate::New(isolate, WorkerGetMessage, Local<Value>(),
-                            worker_signature));
-  worker_fun_template->InstanceTemplate()->SetInternalFieldCount(1);
-  global_template->Set(
-      String::NewFromUtf8(isolate, "Worker", NewStringType::kNormal)
-          .ToLocalChecked(),
-      worker_fun_template);
+  // Bind the Worker object.
+  {
+    Local<FunctionTemplate> worker_fun_template =
+        FunctionTemplate::New(isolate, WorkerNew);
+    Local<Signature> worker_signature =
+        Signature::New(isolate, worker_fun_template);
+    worker_fun_template->SetClassName(
+        String::NewFromUtf8(isolate, "Worker", NewStringType::kNormal)
+            .ToLocalChecked());
+    worker_fun_template->ReadOnlyPrototype();
+    worker_fun_template->PrototypeTemplate()->Set(
+        String::NewFromUtf8(isolate, "terminate", NewStringType::kNormal)
+            .ToLocalChecked(),
+        FunctionTemplate::New(isolate, WorkerTerminate, Local<Value>(),
+                              worker_signature));
+    worker_fun_template->PrototypeTemplate()->Set(
+        String::NewFromUtf8(isolate, "postMessage", NewStringType::kNormal)
+            .ToLocalChecked(),
+        FunctionTemplate::New(isolate, WorkerPostMessage, Local<Value>(),
+                              worker_signature));
+    worker_fun_template->PrototypeTemplate()->Set(
+        String::NewFromUtf8(isolate, "getMessage", NewStringType::kNormal)
+            .ToLocalChecked(),
+        FunctionTemplate::New(isolate, WorkerGetMessage, Local<Value>(),
+                              worker_signature));
+    worker_fun_template->InstanceTemplate()->SetInternalFieldCount(1);
+    global_template->Set(
+        String::NewFromUtf8(isolate, "Worker", NewStringType::kNormal)
+            .ToLocalChecked(),
+        worker_fun_template);
+  }
 
-  Local<ObjectTemplate> os_templ = ObjectTemplate::New(isolate);
-  AddOSMethods(isolate, os_templ);
-  global_template->Set(
-      String::NewFromUtf8(isolate, "os", NewStringType::kNormal)
-          .ToLocalChecked(),
-      os_templ);
+  // Bind the os object.
+  {
+    Local<ObjectTemplate> os_templ = ObjectTemplate::New(isolate);
+    AddOSMethods(isolate, os_templ);
+    global_template->Set(
+        String::NewFromUtf8(isolate, "os", NewStringType::kNormal)
+            .ToLocalChecked(),
+        os_templ);
+  }
 
+  // Bind the async_hooks object.
   if (i::FLAG_expose_async_hooks) {
     Local<ObjectTemplate> async_hooks_templ = ObjectTemplate::New(isolate);
     async_hooks_templ->Set(
