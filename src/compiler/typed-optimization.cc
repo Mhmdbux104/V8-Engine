@@ -491,10 +491,13 @@ Reduction TypedOptimization::ReduceStringLength(Node* node) {
       }
       break;
     }
+    // TODO(bmeurer): This seems to affect Octane/Splay negatively!?
+#if 0
     case IrOpcode::kStringConcat: {
       // The first value input to the {input} is the resulting length.
       return Replace(input->InputAt(0));
     }
+#endif
     default:
       break;
   }

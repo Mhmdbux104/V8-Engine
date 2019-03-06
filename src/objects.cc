@@ -2219,7 +2219,8 @@ int HeapObject::SizeFromMap(Map map) const {
     DCHECK_NE(instance_type, NATIVE_CONTEXT_TYPE);
     return Context::SizeFor(Context::unchecked_cast(*this)->length());
   }
-  if (instance_type == ONE_BYTE_STRING_TYPE ||
+  if (instance_type == EMPTY_STRING_TYPE ||
+      instance_type == ONE_BYTE_STRING_TYPE ||
       instance_type == ONE_BYTE_INTERNALIZED_STRING_TYPE) {
     // Strings may get concurrently truncated, hence we have to access its
     // length synchronized.

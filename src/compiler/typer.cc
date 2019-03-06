@@ -1120,6 +1120,7 @@ Type Typer::Visitor::JSShiftRightLogicalTyper(Type lhs, Type rhs, Typer* t) {
 Type Typer::Visitor::JSAddTyper(Type lhs, Type rhs, Typer* t) {
   lhs = ToPrimitive(lhs, t);
   rhs = ToPrimitive(rhs, t);
+  // TODO(bmeurer): Add support for OneByteString / TwoByteString here.
   if (lhs.Maybe(Type::String()) || rhs.Maybe(Type::String())) {
     if (lhs.Is(Type::String()) || rhs.Is(Type::String())) {
       return Type::String();
@@ -1171,7 +1172,7 @@ Type Typer::Visitor::TypeJSNegate(Node* node) {
 }
 
 Type Typer::Visitor::TypeTypeOf(Node* node) {
-  return Type::InternalizedString();
+  return Type::NonEmptyInternalizedOneByteString();
 }
 
 
@@ -1583,7 +1584,7 @@ Type Typer::Visitor::JSCallTyper(Type fun, Typer* t) {
     case BuiltinFunctionId::kNumberParseInt:
       return t->cache_->kIntegerOrMinusZeroOrNaN;
     case BuiltinFunctionId::kNumberToString:
-      return Type::String();
+      return Type::NonEmptyOneByteString();
 
     // String functions.
     case BuiltinFunctionId::kStringConstructor:
@@ -1638,7 +1639,7 @@ Type Typer::Visitor::JSCallTyper(Type fun, Typer* t) {
     case BuiltinFunctionId::kSetIteratorNext:
       return Type::OtherObject();
     case BuiltinFunctionId::kTypedArrayToStringTag:
-      return Type::Union(Type::InternalizedString(), Type::Undefined(),
+      return Type::Union(Type::InternalizedOneByteString(), Type::Undefined(),
                          t->zone());
 
     // Array functions.
@@ -1691,7 +1692,7 @@ Type Typer::Visitor::JSCallTyper(Type fun, Typer* t) {
     case BuiltinFunctionId::kObjectIsPrototypeOf:
       return Type::Boolean();
     case BuiltinFunctionId::kObjectToString:
-      return Type::String();
+      return Type::NonEmptyString();
 
     case BuiltinFunctionId::kPromiseAll:
       return Type::Receiver();
@@ -1948,7 +1949,12 @@ Type Typer::Visitor::TypeSpeculativeNumberLessThanOrEqual(Node* node) {
   return TypeBinaryOp(node, NumberLessThanOrEqualTyper);
 }
 
-Type Typer::Visitor::TypeStringConcat(Node* node) { return Type::String(); }
+Type Typer::Visitor::TypeStringConcat(Node* node) {
+  Type length = Operand(node, 0);
+  Type first = Operand(node, 1);
+  Type second = Operand(node, 2);
+  return typer_->operation_typer_.StringConcat(length, first, second);
+}
 
 Type Typer::Visitor::TypeStringToNumber(Node* node) {
   return TypeUnaryOp(node, ToNumber);
@@ -1996,18 +2002,20 @@ Type Typer::Visitor::TypeStringLessThanOrEqual(Node* node) {
 }
 
 Type Typer::Visitor::StringFromSingleCharCodeTyper(Type type, Typer* t) {
-  return Type::String();
+  return Type::NonEmptyString();
 }
 
 Type Typer::Visitor::StringFromSingleCodePointTyper(Type type, Typer* t) {
-  return Type::String();
+  return Type::NonEmptyString();
 }
 
 Type Typer::Visitor::TypeStringToLowerCaseIntl(Node* node) {
+  // TODO(bmeurer): Check input type (OneByte/TwoByte).
   return Type::String();
 }
 
 Type Typer::Visitor::TypeStringToUpperCaseIntl(Node* node) {
+  // TODO(bmeurer): Check input type (OneByte/TwoByte).
   return Type::String();
 }
 
@@ -2035,7 +2043,10 @@ Type Typer::Visitor::TypeStringLength(Node* node) {
   return typer_->cache_->kStringLengthType;
 }
 
-Type Typer::Visitor::TypeStringSubstring(Node* node) { return Type::String(); }
+Type Typer::Visitor::TypeStringSubstring(Node* node) {
+  // TODO(bmeurer): Check input type (OneByte/TwoByte).
+  return Type::String();
+}
 
 Type Typer::Visitor::TypePoisonIndex(Node* node) {
   return Type::Union(Operand(node, 0), typer_->cache_->kSingletonZero, zone());
@@ -2053,9 +2064,20 @@ Type Typer::Visitor::TypeCheckHeapObject(Node* node) {
 
 Type Typer::Visitor::TypeCheckIf(Node* node) { UNREACHABLE(); }
 
+Type Typer::Visitor::TypeCheckNonEmptyString(Node* node) {
+  return typer_->operation_typer_.CheckNonEmptyString(Operand(node, 0));
+}
+
+Type Typer::Visitor::TypeCheckNonEmptyOneByteString(Node* node) {
+  return typer_->operation_typer_.CheckNonEmptyOneByteString(Operand(node, 0));
+}
+
+Type Typer::Visitor::TypeCheckNonEmptyTwoByteString(Node* node) {
+  return typer_->operation_typer_.CheckNonEmptyTwoByteString(Operand(node, 0));
+}
+
 Type Typer::Visitor::TypeCheckInternalizedString(Node* node) {
-  Type arg = Operand(node, 0);
-  return Type::Intersect(arg, Type::InternalizedString(), zone());
+  return typer_->operation_typer_.CheckInternalizedString(Operand(node, 0));
 }
 
 Type Typer::Visitor::TypeCheckMaps(Node* node) { UNREACHABLE(); }
@@ -2082,8 +2104,7 @@ Type Typer::Visitor::TypeCheckSmi(Node* node) {
 }
 
 Type Typer::Visitor::TypeCheckString(Node* node) {
-  Type arg = Operand(node, 0);
-  return Type::Intersect(arg, Type::String(), zone());
+  return typer_->operation_typer_.CheckString(Operand(node, 0));
 }
 
 Type Typer::Visitor::TypeCheckSymbol(Node* node) {
@@ -2290,7 +2311,11 @@ Type Typer::Visitor::TypeNewArgumentsElements(Node* node) {
   return Type::OtherInternal();
 }
 
-Type Typer::Visitor::TypeNewConsString(Node* node) { return Type::String(); }
+Type Typer::Visitor::TypeNewConsString(Node* node) { UNREACHABLE(); }
+
+Type Typer::Visitor::TypeNewConsOneByteString(Node* node) { UNREACHABLE(); }
+
+Type Typer::Visitor::TypeNewConsTwoByteString(Node* node) { UNREACHABLE(); }
 
 Type Typer::Visitor::TypeDelayedStringConstant(Node* node) {
   return Type::String();
