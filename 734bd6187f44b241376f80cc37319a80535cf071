@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81d039e2_7803585b",
+        "filename": "test/unittests/wasm/streaming-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-06T11:19:00Z",
+      "side": 1,
+      "message": "Note: I removed a few unused bytes here to make computation of the error location easier.",
+      "revId": "734bd6187f44b241376f80cc37319a80535cf071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
