@@ -69,7 +69,10 @@ class FrameArray : public FixedArray {
 
   DECL_CAST(FrameArray)
 
- private:
+  // The following properties are exposed for an external tool
+  // (gen-postmortem-metadata), all other use cases should use the helper
+  // accessors.
+
   // The underlying fixed array embodies a captured stack trace. Frame i
   // occupies indices
   //
@@ -91,8 +94,8 @@ class FrameArray : public FixedArray {
 
   static const int kParametersOffset = 5;
 
+ private:
   static const int kElementsPerFrame = 6;
-
   // Array layout indices.
 
   static const int kFrameCountIndex = 0;
