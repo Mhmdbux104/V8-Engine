@@ -508,7 +508,7 @@ void RuntimeCallStats::Print(std::ostream& os) {
 }
 
 void RuntimeCallStats::Reset() {
-  if (V8_LIKELY(FLAG_runtime_stats == 0)) return;
+  if (V8_LIKELY(!FLAG_runtime_stats.load(std::memory_order_relaxed))) return;
 
   // In tracing, we only what to trace the time spent on top level trace events,
   // if runtime counter stack is not empty, we should clear the whole runtime
@@ -539,13 +539,13 @@ WorkerThreadRuntimeCallStats::~WorkerThreadRuntimeCallStats() {
 }
 
 base::Thread::LocalStorageKey WorkerThreadRuntimeCallStats::GetKey() {
-  DCHECK(FLAG_runtime_stats);
+  DCHECK(FLAG_runtime_stats.load(std::memory_order_relaxed));
   if (!tls_key_) tls_key_ = base::Thread::CreateThreadLocalKey();
   return *tls_key_;
 }
 
 RuntimeCallStats* WorkerThreadRuntimeCallStats::NewTable() {
-  DCHECK(FLAG_runtime_stats);
+  DCHECK(FLAG_runtime_stats.load(std::memory_order_relaxed));
   std::unique_ptr<RuntimeCallStats> new_table =
       base::make_unique<RuntimeCallStats>();
   RuntimeCallStats* result = new_table.get();
@@ -568,7 +568,7 @@ void WorkerThreadRuntimeCallStats::AddToMainTable(
 WorkerThreadRuntimeCallStatsScope::WorkerThreadRuntimeCallStatsScope(
     WorkerThreadRuntimeCallStats* worker_stats)
     : table_(nullptr) {
-  if (V8_LIKELY(!FLAG_runtime_stats)) return;
+  if (V8_LIKELY(!FLAG_runtime_stats.load(std::memory_order_relaxed))) return;
 
   table_ = reinterpret_cast<RuntimeCallStats*>(
       base::Thread::GetThreadLocal(worker_stats->GetKey()));
@@ -577,7 +577,7 @@ WorkerThreadRuntimeCallStatsScope::WorkerThreadRuntimeCallStatsScope(
     base::Thread::SetThreadLocal(worker_stats->GetKey(), table_);
   }
 
-  if (FLAG_runtime_stats &
+  if (FLAG_runtime_stats.load(std::memory_order_relaxed) &
       v8::tracing::TracingCategoryObserver::ENABLED_BY_TRACING) {
     table_->Reset();
   }
@@ -586,7 +586,7 @@ WorkerThreadRuntimeCallStatsScope::WorkerThreadRuntimeCallStatsScope(
 WorkerThreadRuntimeCallStatsScope::~WorkerThreadRuntimeCallStatsScope() {
   if (V8_LIKELY(table_ == nullptr)) return;
 
-  if ((FLAG_runtime_stats &
+  if ((FLAG_runtime_stats.load(std::memory_order_relaxed) &
        v8::tracing::TracingCategoryObserver::ENABLED_BY_TRACING)) {
     auto value = v8::tracing::TracedValue::Create();
     table_->Dump(value.get());

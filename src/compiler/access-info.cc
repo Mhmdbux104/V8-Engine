@@ -422,7 +422,9 @@ bool AccessInfoFactory::ComputeAccessorDescriptorAccessInfo(
     DCHECK_IMPLIES(lookup == CallOptimization::kHolderIsReceiver,
                    holder.is_null());
     DCHECK_IMPLIES(lookup == CallOptimization::kHolderFound, !holder.is_null());
-    if (V8_UNLIKELY(FLAG_runtime_stats)) return false;
+    if (V8_UNLIKELY(FLAG_runtime_stats.load(std::memory_order_relaxed))) {
+      return false;
+    }
   }
   if (access_mode == AccessMode::kLoad) {
     Handle<Name> cached_property_name;

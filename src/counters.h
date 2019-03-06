@@ -1130,11 +1130,12 @@ class WorkerThreadRuntimeCallStatsScope final {
   RuntimeCallStats* table_;
 };
 
-#define CHANGE_CURRENT_RUNTIME_COUNTER(runtime_call_stats, counter_id) \
-  do {                                                                 \
-    if (V8_UNLIKELY(FLAG_runtime_stats) && runtime_call_stats) {       \
-      runtime_call_stats->CorrectCurrentCounterId(counter_id);         \
-    }                                                                  \
+#define CHANGE_CURRENT_RUNTIME_COUNTER(runtime_call_stats, counter_id)     \
+  do {                                                                     \
+    if (V8_UNLIKELY(FLAG_runtime_stats.load(std::memory_order_relaxed)) && \
+        runtime_call_stats) {                                              \
+      runtime_call_stats->CorrectCurrentCounterId(counter_id);             \
+    }                                                                      \
   } while (false)
 
 #define TRACE_HANDLER_STATS(isolate, counter_name) \
@@ -1154,7 +1155,10 @@ class RuntimeCallTimerScope {
                                RuntimeCallCounterId counter_id);
   inline RuntimeCallTimerScope(RuntimeCallStats* stats,
                                RuntimeCallCounterId counter_id) {
-    if (V8_LIKELY(!FLAG_runtime_stats || stats == nullptr)) return;
+    if (V8_LIKELY(!FLAG_runtime_stats.load(std::memory_order_relaxed) ||
+                  stats == nullptr)) {
+      return;
+    }
     stats_ = stats;
     stats_->Enter(&timer_, counter_id);
   }
@@ -1672,7 +1676,9 @@ void HistogramTimer::Stop() {
 
 RuntimeCallTimerScope::RuntimeCallTimerScope(Isolate* isolate,
                                              RuntimeCallCounterId counter_id) {
-  if (V8_LIKELY(!FLAG_runtime_stats)) return;
+  if (V8_LIKELY(!FLAG_runtime_stats.load(std::memory_order_relaxed))) {
+    return;
+  }
   stats_ = isolate->counters()->runtime_call_stats();
   stats_->Enter(&timer_, counter_id);
 }

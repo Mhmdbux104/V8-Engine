@@ -105,8 +105,8 @@ struct MaybeBoolFlag {
     flag.value = value;
     return flag;
   }
-  bool has_value;
-  bool value;
+  unsigned has_value : 1;
+  unsigned value : 1;
 };
 #endif
 
@@ -153,6 +153,8 @@ struct MaybeBoolFlag {
   FLAG_READONLY(BOOL, bool, nam, def, cmt)
 #define DEFINE_MAYBE_BOOL(nam, cmt) \
   FLAG(MAYBE_BOOL, MaybeBoolFlag, nam, {false COMMA false}, cmt)
+#define DEFINE_ATOMIC_UINT(nam, def, cmt) \
+  FLAG(UINT, std::atomic_int, nam, {def}, cmt)
 #define DEFINE_INT(nam, def, cmt) FLAG(INT, int, nam, def, cmt)
 #define DEFINE_UINT(nam, def, cmt) FLAG(UINT, unsigned int, nam, def, cmt)
 #define DEFINE_UINT64(nam, def, cmt) FLAG(UINT64, uint64_t, nam, def, cmt)
@@ -1094,8 +1096,8 @@ DEFINE_BOOL(
 
 // runtime.cc
 DEFINE_BOOL(runtime_call_stats, false, "report runtime call counts and times")
-DEFINE_INT(runtime_stats, 0,
-           "internal usage only for controlling runtime statistics")
+DEFINE_ATOMIC_UINT(runtime_stats, 0,
+                   "internal usage only for controlling runtime statistics")
 DEFINE_VALUE_IMPLICATION(runtime_call_stats, runtime_stats, 1)
 
 // snapshot-common.cc
