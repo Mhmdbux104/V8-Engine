@@ -34,6 +34,24 @@
       "revId": "7177602aed5668345e770987f5633dc40dd07cad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4894db5b_fb1367af",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-03-06T14:48:26Z",
+      "side": 1,
+      "message": "Current code works fine for the use cases that we have, but I would still recommend rewriting it like that:\n\n  return \"\u0027%s\u0027\" % arg.replace(\"\u0027\", \"\u0027\\\"\u0027\\\"\u0027\")\n\nThis will ensure that $ENV_VARS are not evaluated and will correctly escape single quotes.",
+      "parentUuid": "28fb61cf_65160029",
+      "revId": "7177602aed5668345e770987f5633dc40dd07cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
