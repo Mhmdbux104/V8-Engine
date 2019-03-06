@@ -488,6 +488,9 @@ void BytecodeArray::BytecodeArrayVerify(Isolate* isolate) {
   CHECK(IsBytecodeArray());
   CHECK(constant_pool()->IsFixedArray());
   VerifyHeapPointer(isolate, constant_pool());
+  CHECK(source_position_table()->IsUndefined() ||
+        source_position_table()->IsByteArray());
+  CHECK(handler_table()->IsByteArray());
 }
 
 void FreeSpace::FreeSpaceVerify(Isolate* isolate) { CHECK(IsFreeSpace()); }
@@ -1362,6 +1365,7 @@ void JSFinalizationGroup::JSFinalizationGroupVerify(Isolate* isolate) {
   if (cleared_cells()->IsWeakCell()) {
     CHECK(WeakCell::cast(cleared_cells())->prev()->IsUndefined(isolate));
   }
+  CHECK(next()->IsUndefined(isolate) || next()->IsJSFinalizationGroup());
 }
 
 void JSFinalizationGroupCleanupIterator::

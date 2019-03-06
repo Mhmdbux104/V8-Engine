@@ -12,6 +12,7 @@
 #include 'src/objects/bigint.h'
 #include 'src/objects/js-generator.h'
 #include 'src/objects/js-promise.h'
+#include 'src/objects/js-weak-refs.h'
 #include 'src/objects/module.h'
 #include 'src/objects/stack-frame-info.h'
 
@@ -633,6 +634,52 @@ extern class PromiseReaction extends Struct {
   reject_handler: Callable | Undefined;
   fulfill_handler: Callable | Undefined;
   promise_or_capability: JSPromise | PromiseCapability | Undefined;
+}
+
+extern class WeakFixedArray extends HeapObject { length: Smi; }
+
+extern class WeakArrayList extends HeapObject {
+  capacity: Smi;
+  length: Smi;
+}
+
+extern class JSFinalizationGroup extends JSObject {
+  native_context: NativeContext;
+  cleanup: Object;
+  active_cells: Undefined | WeakCell;
+  cleared_cells: Undefined | WeakCell;
+  key_map: Object;  // ObjectHashMap
+  next: Undefined | JSFinalizationGroup;
+  flags: Smi;
+}
+
+extern class JSFinalizationGroupCleanupIterator extends JSObject {
+  finalization_group: JSFinalizationGroup;
+}
+
+extern class WeakCell extends HeapObject {
+  finalization_group: Undefined | JSFinalizationGroup;
+  target: Undefined | JSReceiver;
+  holdings: Object;
+  prev: Undefined | WeakCell;
+  next: Undefined | WeakCell;
+  key: Object;
+  key_list_prev: Undefined | WeakCell;
+  key_list_next: Undefined | WeakCell;
+}
+
+extern class JSWeakRef extends JSObject { target: Undefined | JSReceiver; }
+
+extern class BytecodeArray extends FixedArrayBase {
+  constant_pool: FixedArray;
+  handler_table: Object;
+  source_position_table: Object;
+  frame_size: int32;
+  parameter_size: int32;
+  incoming_new_target_or_generator_register: int32;
+  interrupt_budget: int32;
+  OSR_nesting_level: int8;
+  bytecode_age: int8;
 }
 
 extern macro Is64(): constexpr bool;
