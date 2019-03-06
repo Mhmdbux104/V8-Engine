@@ -147,15 +147,99 @@ class BacktrackStack {
   DISALLOW_COPY_AND_ASSIGN(BacktrackStack);
 };
 
+namespace {
+
+IrregexpInterpreter::Result CheckStackGuardStateRaw(
+    Isolate* isolate, ByteArray code_array, String subject_string,
+    intptr_t* code_array_reloc_offset, intptr_t* subject_string_reloc_offset) {
+  DisallowHeapAllocation no_gc;
+
+  DCHECK_EQ(*code_array_reloc_offset, 0);
+  DCHECK_EQ(*subject_string_reloc_offset, 0);
+
+  StackLimitCheck check(isolate);
+  if (check.JsHasOverflowed()) {
+    // A real stack overflow.
+    AllowHeapAllocation yes_gc;
+    isolate->StackOverflow();
+    return IrregexpInterpreter::EXCEPTION;
+  }
+
+  const bool was_one_byte =
+      String::IsOneByteRepresentationUnderneath(subject_string);
+
+  HandleScope handles(isolate);
+  Handle<ByteArray> code_array_handle(code_array, isolate);
+  Handle<String> subject_string_handle(subject_string, isolate);
+
+  Object result;
+  {
+    AllowHeapAllocation yes_gc;
+    result = isolate->stack_guard()->HandleInterrupts();
+  }
+
+  if (result->IsException(isolate)) {
+    return IrregexpInterpreter::EXCEPTION;
+  }
+
+  // If we changed between an LATIN1 and an UC16 string, we need to restart
+  // regexp matching with the appropriate template instantiation of RawMatch..
+  if (String::IsOneByteRepresentationUnderneath(*subject_string_handle) !=
+      was_one_byte) {
+    return IrregexpInterpreter::RETRY;
+  }
+
+  // Objects may have moved and we are about to continue interpreter execution.
+  // Calculate relocation offsets, to be applied by the caller.
+
+  *code_array_reloc_offset =
+      code_array_handle->address() - code_array->address();
+  *subject_string_reloc_offset =
+      subject_string_handle->address() - subject_string->address();
+
+  return IrregexpInterpreter::SUCCESS;
+}
 
 template <typename Char>
-static RegExpImpl::IrregexpResult RawMatch(Isolate* isolate,
-                                           const byte* code_base,
-                                           Vector<const Char> subject,
-                                           int* registers,
-                                           int current,
-                                           uint32_t current_char) {
-  const byte* pc = code_base;
+IrregexpInterpreter::Result CheckStackGuardState(
+    Isolate* isolate, ByteArray code_array, String subject_string,
+    const byte** code_array_out, const byte** pc_out,
+    Vector<const Char>* subject_string_out) {
+  intptr_t code_array_reloc_offset = 0;
+  intptr_t subject_string_reloc_offset = 0;
+
+  auto return_code = CheckStackGuardStateRaw(
+      isolate, code_array, subject_string, &code_array_reloc_offset,
+      &subject_string_reloc_offset);
+  if (return_code != IrregexpInterpreter::SUCCESS) return return_code;
+
+  // Apply relocations if needed.
+
+  if (code_array_reloc_offset != 0) {
+    code_array_out += code_array_reloc_offset;
+    pc_out += code_array_reloc_offset;
+  }
+
+  if (subject_string_reloc_offset != 0) {
+    *subject_string_out = Vector<const Char>(
+        subject_string_out->start() + subject_string_reloc_offset,
+        subject_string_out->size());
+  }
+
+  DCHECK_EQ(return_code, IrregexpInterpreter::SUCCESS);
+  return return_code;
+}
+
+template <typename Char>
+IrregexpInterpreter::Result RawMatch(Isolate* isolate, ByteArray code_array,
+                                     String subject_string,
+                                     Vector<const Char> subject, int* registers,
+                                     int current, uint32_t current_char) {
+  DisallowHeapAllocation no_gc;
+
+  const byte* pc = code_array->GetDataStartAddress();
+  const byte* code_base = pc;
+
   // BacktrackStack ensures that the memory allocated for the backtracking stack
   // is returned to the system or cached if there is no stack being cached at
   // the moment.
@@ -175,21 +259,24 @@ static RegExpImpl::IrregexpResult RawMatch(Isolate* isolate,
         UNREACHABLE();
       BYTECODE(PUSH_CP)
         if (--backtrack_stack_space < 0) {
-          return RegExpImpl::RE_EXCEPTION;
+          isolate->StackOverflow();
+          return IrregexpInterpreter::EXCEPTION;
         }
         *backtrack_sp++ = current;
         pc += BC_PUSH_CP_LENGTH;
         break;
       BYTECODE(PUSH_BT)
         if (--backtrack_stack_space < 0) {
-          return RegExpImpl::RE_EXCEPTION;
+          isolate->StackOverflow();
+          return IrregexpInterpreter::EXCEPTION;
         }
         *backtrack_sp++ = Load32Aligned(pc + 4);
         pc += BC_PUSH_BT_LENGTH;
         break;
       BYTECODE(PUSH_REGISTER)
         if (--backtrack_stack_space < 0) {
-          return RegExpImpl::RE_EXCEPTION;
+          isolate->StackOverflow();
+          return IrregexpInterpreter::EXCEPTION;
         }
         *backtrack_sp++ = registers[insn >> BYTECODE_SHIFT];
         pc += BC_PUSH_REGISTER_LENGTH;
@@ -227,21 +314,27 @@ static RegExpImpl::IrregexpResult RawMatch(Isolate* isolate,
         current = *backtrack_sp;
         pc += BC_POP_CP_LENGTH;
         break;
-      BYTECODE(POP_BT)
+        // clang-format off
+      BYTECODE(POP_BT) {
+        IrregexpInterpreter::Result return_code = CheckStackGuardState(
+            isolate, code_array, subject_string, &code_base, &pc, &subject);
+        if (return_code != IrregexpInterpreter::SUCCESS) return return_code;
+
         backtrack_stack_space++;
         --backtrack_sp;
         pc = code_base + *backtrack_sp;
         break;
-      BYTECODE(POP_REGISTER)
+      }
+      BYTECODE(POP_REGISTER)  // clang-format on
         backtrack_stack_space++;
         --backtrack_sp;
         registers[insn >> BYTECODE_SHIFT] = *backtrack_sp;
         pc += BC_POP_REGISTER_LENGTH;
         break;
       BYTECODE(FAIL)
-        return RegExpImpl::RE_FAILURE;
+      return IrregexpInterpreter::FAILURE;
       BYTECODE(SUCCEED)
-        return RegExpImpl::RE_SUCCESS;
+      return IrregexpInterpreter::SUCCESS;
       BYTECODE(ADVANCE_CP)
         current += insn >> BYTECODE_SHIFT;
         pc += BC_ADVANCE_CP_LENGTH;
@@ -584,38 +677,28 @@ static RegExpImpl::IrregexpResult RawMatch(Isolate* isolate,
   }
 }
 
+}  // namespace
 
-RegExpImpl::IrregexpResult IrregexpInterpreter::Match(
-    Isolate* isolate,
-    Handle<ByteArray> code_array,
-    Handle<String> subject,
-    int* registers,
-    int start_position) {
+// static
+IrregexpInterpreter::Result IrregexpInterpreter::Match(
+    Isolate* isolate, Handle<ByteArray> code_array, Handle<String> subject,
+    int* registers, int start_position) {
   DCHECK(subject->IsFlat());
 
   DisallowHeapAllocation no_gc;
-  const byte* code_base = code_array->GetDataStartAddress();
   uc16 previous_char = '\n';
   String::FlatContent subject_content = subject->GetFlatContent(no_gc);
   if (subject_content.IsOneByte()) {
     Vector<const uint8_t> subject_vector = subject_content.ToOneByteVector();
     if (start_position != 0) previous_char = subject_vector[start_position - 1];
-    return RawMatch(isolate,
-                    code_base,
-                    subject_vector,
-                    registers,
-                    start_position,
-                    previous_char);
+    return RawMatch(isolate, *code_array, *subject, subject_vector, registers,
+                    start_position, previous_char);
   } else {
     DCHECK(subject_content.IsTwoByte());
     Vector<const uc16> subject_vector = subject_content.ToUC16Vector();
     if (start_position != 0) previous_char = subject_vector[start_position - 1];
-    return RawMatch(isolate,
-                    code_base,
-                    subject_vector,
-                    registers,
-                    start_position,
-                    previous_char);
+    return RawMatch(isolate, *code_array, *subject, subject_vector, registers,
+                    start_position, previous_char);
   }
 }
 
