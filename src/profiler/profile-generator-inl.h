@@ -14,7 +14,7 @@ CodeEntry::CodeEntry(CodeEventListener::LogEventsAndTags tag, const char* name,
                      const char* resource_name, int line_number,
                      int column_number,
                      std::unique_ptr<SourcePositionTable> line_info,
-                     Address instruction_start)
+                     Address instruction_start, bool is_shared_cross_origin)
     : bit_field_(TagField::encode(tag) |
                  BuiltinIdField::encode(Builtins::builtin_count)),
       name_(name),
@@ -24,7 +24,8 @@ CodeEntry::CodeEntry(CodeEventListener::LogEventsAndTags tag, const char* name,
       script_id_(v8::UnboundScript::kNoScriptId),
       position_(0),
       line_info_(std::move(line_info)),
-      instruction_start_(instruction_start) {}
+      instruction_start_(instruction_start),
+      is_shared_cross_origin_(is_shared_cross_origin) {}
 
 inline CodeEntry* ProfileGenerator::FindEntry(Address address) {
   CodeEntry* entry = code_map_.FindEntry(address);
