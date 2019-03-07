@@ -66,6 +66,9 @@
 #define DEFINE_VALUE_IMPLICATION(whenflag, thenflag, value) \
   if (FLAG_##whenflag) FLAG_##thenflag = value;
 
+#define DEFINE_GENERIC_IMPLICATION(whenflag, statement) \
+  if (FLAG_##whenflag) statement;
+
 #define DEFINE_NEG_VALUE_IMPLICATION(whenflag, thenflag, value) \
   if (!FLAG_##whenflag) FLAG_##thenflag = value;
 
@@ -88,6 +91,10 @@
 
 #ifndef DEFINE_VALUE_IMPLICATION
 #define DEFINE_VALUE_IMPLICATION(whenflag, thenflag, value)
+#endif
+
+#ifndef DEFINE_GENERIC_IMPLICATION
+#define DEFINE_GENERIC_IMPLICATION(whenflag, statement)
 #endif
 
 #ifndef DEFINE_NEG_VALUE_IMPLICATION
@@ -1094,9 +1101,8 @@ DEFINE_BOOL(
 
 // runtime.cc
 DEFINE_BOOL(runtime_call_stats, false, "report runtime call counts and times")
-DEFINE_INT(runtime_stats, 0,
-           "internal usage only for controlling runtime statistics")
-DEFINE_VALUE_IMPLICATION(runtime_call_stats, runtime_stats, 1)
+DEFINE_GENERIC_IMPLICATION(runtime_call_stats,
+                           TracingFlags::runtime_stats.store(1))
 
 // snapshot-common.cc
 #ifdef V8_EMBEDDED_BUILTINS
@@ -1528,6 +1534,7 @@ DEFINE_BOOL(lite_mode, V8_LITE_BOOL,
 #undef DEFINE_NEG_IMPLICATION
 #undef DEFINE_NEG_VALUE_IMPLICATION
 #undef DEFINE_VALUE_IMPLICATION
+#undef DEFINE_GENERIC_IMPLICATION
 #undef DEFINE_ALIAS_BOOL
 #undef DEFINE_ALIAS_INT
 #undef DEFINE_ALIAS_STRING
