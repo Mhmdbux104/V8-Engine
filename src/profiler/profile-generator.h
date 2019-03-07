@@ -64,7 +64,8 @@ class CodeEntry {
                    int line_number = v8::CpuProfileNode::kNoLineNumberInfo,
                    int column_number = v8::CpuProfileNode::kNoColumnNumberInfo,
                    std::unique_ptr<SourcePositionTable> line_info = nullptr,
-                   Address instruction_start = kNullAddress);
+                   Address instruction_start = kNullAddress,
+                   bool is_shared_cross_origin = false);
 
   const char* name() const { return name_; }
   const char* resource_name() const { return resource_name_; }
@@ -74,6 +75,7 @@ class CodeEntry {
   int script_id() const { return script_id_; }
   void set_script_id(int script_id) { script_id_ = script_id; }
   int position() const { return position_; }
+  bool is_shared_cross_origin() { return is_shared_cross_origin_; }
   void set_position(int position) { position_ = position; }
   void set_bailout_reason(const char* bailout_reason) {
     EnsureRareData()->bailout_reason_ = bailout_reason;
@@ -208,6 +210,7 @@ class CodeEntry {
   int position_;
   std::unique_ptr<SourcePositionTable> line_info_;
   Address instruction_start_;
+  bool is_shared_cross_origin_;
   std::unique_ptr<RareData> rare_data_;
 
   DISALLOW_COPY_AND_ASSIGN(CodeEntry);
