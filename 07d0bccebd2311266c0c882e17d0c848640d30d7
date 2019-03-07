@@ -19,6 +19,75 @@
     },
     {
       "key": {
+        "uuid": "a73581f7_124c8d56",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-07T10:05:38Z",
+      "side": 1,
+      "message": "nit: Better just use {val-\u003eIsNull(isolate_)} instead.",
+      "range": {
+        "startLine": 874,
+        "startChar": 8,
+        "endLine": 874,
+        "endChar": 52
+      },
+      "revId": "07d0bccebd2311266c0c882e17d0c848640d30d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d5ee025_aa157046",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1555,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-07T10:05:38Z",
+      "side": 1,
+      "message": "nit: \"Create a {Tuple2} holding the information to lazily allocate one (or eagerly allocate on for asm.js code).\"",
+      "range": {
+        "startLine": 1555,
+        "startChar": 61,
+        "endLine": 1555,
+        "endChar": 72
+      },
+      "revId": "07d0bccebd2311266c0c882e17d0c848640d30d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb816d37_3756259a",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1563,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-07T10:05:38Z",
+      "side": 1,
+      "message": "nit: This pattern is not GC-safe, we really need GC-mole back. :/",
+      "range": {
+        "startLine": 1560,
+        "startChar": 0,
+        "endLine": 1563,
+        "endChar": 79
+      },
+      "revId": "07d0bccebd2311266c0c882e17d0c848640d30d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7a0f4d94_74edcfba",
         "filename": "src/wasm/module-instantiate.cc",
         "patchSetId": 2
@@ -47,6 +116,98 @@
       "writtenOn": "2019-03-07T09:58:48Z",
       "side": 1,
       "message": "Another way to do this is element.is_identical_to(isolate-\u003efactory()-\u003enull_value()). I am not sure which we prefer, as I didn\u0027t immediately find a consistent style in the code. But generally, I think is_identical_to() on handles is preferred.",
+      "revId": "07d0bccebd2311266c0c882e17d0c848640d30d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20ecbc57_40dc7c56",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-07T10:05:38Z",
+      "side": 1,
+      "message": "nit: Better just use {element-\u003eIsNull(isolate)} instead.",
+      "range": {
+        "startLine": 887,
+        "startChar": 6,
+        "endLine": 887,
+        "endChar": 67
+      },
+      "revId": "07d0bccebd2311266c0c882e17d0c848640d30d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "653b4a73_75edef26",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-07T10:05:38Z",
+      "side": 1,
+      "message": "nit: The cast below will implicitly perform this DCHECK already.",
+      "range": {
+        "startLine": 893,
+        "startChar": 2,
+        "endLine": 893,
+        "endChar": 30
+      },
+      "revId": "07d0bccebd2311266c0c882e17d0c848640d30d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e93adfb_1357648c",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-07T10:05:38Z",
+      "side": 1,
+      "message": "nit: The return type of the above {WasmInstanceObject::GetWasmExportedFunction} already is {MaybeHandle\u003cWasmExportedFunction\u003e}. I feel like this check here is redundant.",
+      "range": {
+        "startLine": 904,
+        "startChar": 6,
+        "endLine": 904,
+        "endChar": 60
+      },
+      "revId": "07d0bccebd2311266c0c882e17d0c848640d30d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e44ba252_3d0bf598",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-07T10:05:38Z",
+      "side": 1,
+      "message": "question: Is it possible to enable this check? If not, then I would vote for dropping it or leaving a TODO when to enable it.",
+      "range": {
+        "startLine": 912,
+        "startChar": 5,
+        "endLine": 912,
+        "endChar": 31
+      },
       "revId": "07d0bccebd2311266c0c882e17d0c848640d30d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
