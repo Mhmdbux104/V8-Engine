@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "75dd613e_c8ce327b",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1322363
+      },
+      "writtenOn": "2019-03-07T18:40:38Z",
+      "side": 1,
+      "message": "I\u0027d try: CHECK(line_offset()-\u003eIsSmi()); Etc.",
+      "parentUuid": "6dcec02b_7fc92cf2",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 34
+      },
+      "revId": "ee4d2ec44614c455b04a603925bb5f47fed107f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e6e4bd35_4dc937ab",
         "filename": "src/objects/script-inl.h",
         "patchSetId": 8
