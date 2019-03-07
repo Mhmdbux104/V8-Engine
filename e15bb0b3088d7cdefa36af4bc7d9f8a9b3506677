@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5663572_6b46c0b4",
+        "filename": "src/tracing/tracing-category-observer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-03-07T09:43:19Z",
+      "side": 0,
+      "message": "Flags should not be modified after startup. So I think this was a hack.\n\nSince only FLAG_runtime_stats is modified after startup, how about adding a global atomic only for runtime_stats? (that variable can be initialized from FLAG_runtime_stats at startup).\n\nThat way we would keep our flags simple and don\u0027t provide tools to modify flags after startup.",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 38,
+        "endChar": 65
+      },
+      "revId": "e15bb0b3088d7cdefa36af4bc7d9f8a9b3506677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
