@@ -16,6 +16,24 @@
       "revId": "13a0224bb0ffd759c57f552204877b1c24cd6646",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c1b78af_914438d2",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2019-03-07T23:31:52Z",
+      "side": 1,
+      "message": "I file a bug in https://unicode-org.atlassian.net/browse/ICU-20483 and if that got fixed in ICU in the future then we can remove some of the code here.",
+      "parentUuid": "e72b9c15_1282e677",
+      "revId": "13a0224bb0ffd759c57f552204877b1c24cd6646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
