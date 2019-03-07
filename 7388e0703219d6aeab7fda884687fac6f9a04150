@@ -16,6 +16,24 @@
       "revId": "7388e0703219d6aeab7fda884687fac6f9a04150",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97bbe8f4_cdcd44b3",
+        "filename": "src/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7382,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-07T12:16:39Z",
+      "side": 1,
+      "message": "Done. AFAICT this should hold. I added an appropriate check and will give it a shot.",
+      "parentUuid": "38cc36fc_6c9b7a3e",
+      "revId": "7388e0703219d6aeab7fda884687fac6f9a04150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
