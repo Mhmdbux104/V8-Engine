@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab2d9338_ec89dfc2",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-03-07T09:58:48Z",
+      "side": 1,
+      "message": "What about factoring out the code below into a method on the WasmTableObject which returns both the target instance and the function index (and thus hides the tuple2 special case)?",
+      "revId": "07d0bccebd2311266c0c882e17d0c848640d30d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a0f4d94_74edcfba",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1567,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-03-07T09:58:48Z",
+      "side": 1,
+      "message": "Same here. It\u0027d be nice to encapsulate the tuple2 special case only within the WasmTableObject.",
+      "revId": "07d0bccebd2311266c0c882e17d0c848640d30d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16c79dc7_64948d1b",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-03-07T09:58:48Z",
+      "side": 1,
+      "message": "Another way to do this is element.is_identical_to(isolate-\u003efactory()-\u003enull_value()). I am not sure which we prefer, as I didn\u0027t immediately find a consistent style in the code. But generally, I think is_identical_to() on handles is preferred.",
+      "revId": "07d0bccebd2311266c0c882e17d0c848640d30d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
