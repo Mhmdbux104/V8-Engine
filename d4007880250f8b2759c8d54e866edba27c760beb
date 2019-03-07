@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c18cd525_3430f319",
+        "filename": "test/mjsunit/compiler/string-startswith.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-03-07T09:16:39Z",
+      "side": 1,
+      "message": "You should have the --opt here.",
+      "range": {
+        "startLine": 5,
+        "startChar": 30,
+        "endLine": 5,
+        "endChar": 32
+      },
+      "revId": "d4007880250f8b2759c8d54e866edba27c760beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0617d03f_6ca8e94a",
+        "filename": "test/mjsunit/compiler/string-startswith.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-03-07T09:16:39Z",
+      "side": 1,
+      "message": "Add %PrepareFunctionForOptimization(foo); here; this will make the test resilient against GC interference.",
+      "revId": "d4007880250f8b2759c8d54e866edba27c760beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52cc146e_ff85e00f",
+        "filename": "test/mjsunit/compiler/string-startswith.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-03-07T09:16:39Z",
+      "side": 1,
+      "message": "This won\u0027t trigger your optimization, as {search} argument of foo is not detected to be constant. You need to inline it:\nfunction foo(string) { return string.startsWith(\u0027a\u0027); }\nand remove it as argument.",
+      "revId": "d4007880250f8b2759c8d54e866edba27c760beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "374abbee_95cd1687",
+        "filename": "test/mjsunit/compiler/string-startswith.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-03-07T09:16:39Z",
+      "side": 1,
+      "message": "The assertOptimized here still makes sense.",
+      "revId": "d4007880250f8b2759c8d54e866edba27c760beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
