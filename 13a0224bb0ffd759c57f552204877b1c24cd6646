@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e72b9c15_1282e677",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-03-07T23:08:41Z",
+      "side": 1,
+      "message": "I\u0027m sad about adding another hack here, but the alternative is to let ICU do the canonicalization and have a list of alternatives for the ones ICU fails... causing memory wastage *always*.\n\nI think I prefer the current solution where we trade perf if someone is using timezone against wasting memory always.",
+      "revId": "13a0224bb0ffd759c57f552204877b1c24cd6646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
