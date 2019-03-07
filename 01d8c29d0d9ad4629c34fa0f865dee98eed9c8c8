@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f69ed506_3d141fb9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-03-07T21:09:18Z",
+      "side": 1,
+      "message": "Please update the CL description to explain why this is being reverted",
+      "revId": "01d8c29d0d9ad4629c34fa0f865dee98eed9c8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
