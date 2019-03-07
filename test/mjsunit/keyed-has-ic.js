@@ -400,3 +400,23 @@ for (test in tests) {
   assertFalse(test(str, 0));
   assertFalse(test(str, 0));
 })();
+
+const heap_constant_ary = [0,1,2,3];
+
+(function() {
+
+  function test() {
+    return 1 in heap_constant_ary;
+  }
+
+  assertTrue(test());
+  assertTrue(test());
+  %OptimizeFunctionOnNextCall(test);
+  assertTrue(test());
+
+  heap_constant_ary[1] = 2;
+  assertTrue(test());
+  %OptimizeFunctionOnNextCall(test);
+  assertTrue(test());
+
+})()

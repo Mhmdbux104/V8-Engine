@@ -1744,7 +1744,8 @@ Reduction JSNativeContextSpecialization::ReduceElementAccess(
 Reduction JSNativeContextSpecialization::ReduceKeyedLoadFromHeapConstant(
     Node* node, Node* index, FeedbackNexus const& nexus, AccessMode access_mode,
     KeyedAccessLoadMode load_mode) {
-  DCHECK_EQ(node->opcode(), IrOpcode::kJSLoadProperty);
+  DCHECK(node->opcode() == IrOpcode::kJSLoadProperty ||
+         node->opcode() == IrOpcode::kJSHasProperty);
   Node* receiver = NodeProperties::GetValueInput(node, 0);
   Node* effect = NodeProperties::GetEffectInput(node);
   Node* control = NodeProperties::GetControlInput(node);
@@ -1846,7 +1847,7 @@ Reduction JSNativeContextSpecialization::ReduceKeyedAccess(
   Node* receiver = NodeProperties::GetValueInput(node, 0);
   Node* effect = NodeProperties::GetEffectInput(node);
 
-  if (access_mode == AccessMode::kLoad &&
+  if ((access_mode == AccessMode::kLoad || access_mode == AccessMode::kHas) &&
       receiver->opcode() == IrOpcode::kHeapConstant) {
     Reduction reduction = ReduceKeyedLoadFromHeapConstant(
         node, index, nexus, access_mode, load_mode);
