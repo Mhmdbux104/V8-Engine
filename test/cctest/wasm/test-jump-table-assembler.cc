@@ -16,7 +16,7 @@ namespace v8 {
 namespace internal {
 namespace wasm {
 
-#if 0
+#if 1
 #define TRACE(...) PrintF(__VA_ARGS__)
 #else
 #define TRACE(...)
