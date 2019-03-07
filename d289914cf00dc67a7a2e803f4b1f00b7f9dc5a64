@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f25c58c3_4297b24d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-03-07T16:35:13Z",
+      "side": 1,
+      "message": "You can just use \u0027heap\u0027 here.",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "d289914cf00dc67a7a2e803f4b1f00b7f9dc5a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "76d5cfcb_367dc60d",
         "filename": "src/heap/scavenger.h",
         "patchSetId": 3
@@ -13,6 +36,47 @@
       "writtenOn": "2019-03-07T15:41:06Z",
       "side": 1,
       "message": "Can you provide a hint on how to determine this value?",
+      "revId": "d289914cf00dc67a7a2e803f4b1f00b7f9dc5a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d6843fd_b7a34e5b",
+        "filename": "src/heap/scavenger.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-03-07T16:35:13Z",
+      "side": 1,
+      "message": "Since we are not using the worklist for workstealing, we can increase this number. E.g. 64, 128.\nThe tradeoff here per-thread memory usage vs malloc performance overhead.",
+      "parentUuid": "76d5cfcb_367dc60d",
+      "revId": "d289914cf00dc67a7a2e803f4b1f00b7f9dc5a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e8b1647_016a9010",
+        "filename": "src/heap/scavenger.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-03-07T16:35:13Z",
+      "side": 1,
+      "message": "Nit: let\u0027s call this EphemeronTableList to hint that it is a worklist similar to CopiedList.",
+      "range": {
+        "startLine": 31,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 21
+      },
       "revId": "d289914cf00dc67a7a2e803f4b1f00b7f9dc5a64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
