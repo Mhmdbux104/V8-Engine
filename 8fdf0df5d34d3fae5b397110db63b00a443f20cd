@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ce78f7d_2c2861f1",
+        "filename": "src/turbo-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-07T09:21:46Z",
+      "side": 1,
+      "message": "Comments are full sentences and should be formatted accordingly according to our style guide. In this case this means capitalizing the first word and adding a period.",
+      "revId": "8fdf0df5d34d3fae5b397110db63b00a443f20cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
