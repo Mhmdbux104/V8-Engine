@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76d5cfcb_367dc60d",
+        "filename": "src/heap/scavenger.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-03-07T15:41:06Z",
+      "side": 1,
+      "message": "Can you provide a hint on how to determine this value?",
+      "revId": "d289914cf00dc67a7a2e803f4b1f00b7f9dc5a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
