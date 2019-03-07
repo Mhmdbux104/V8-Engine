@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "40cdff15_33f3a835",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-03-07T18:43:29Z",
+      "side": 1,
+      "message": "I don\u0027t think it is correct though. The underline type is Smi but the return from line_offset() is int.",
+      "parentUuid": "75dd613e_c8ce327b",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 34
+      },
+      "revId": "ee4d2ec44614c455b04a603925bb5f47fed107f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e6e4bd35_4dc937ab",
         "filename": "src/objects/script-inl.h",
         "patchSetId": 8
