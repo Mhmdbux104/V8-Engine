@@ -964,6 +964,57 @@ void WasmTableObject::ClearDispatchTables(Isolate* isolate,
   }
 }
 
+void WasmTableObject::SetFunctionTablePlaceholder(
+    Isolate* isolate, Handle<WasmTableObject> table, int entry_index,
+    Handle<WasmInstanceObject> instance, int func_index) {
+  // Put (instance, func_index) as a Tuple2 into the table_index.
+  // The {WasmExportedFunction} will be created lazily.
+  Handle<Tuple2> tuple = isolate->factory()->NewTuple2(
+      instance, Handle<Smi>(Smi::FromInt(func_index), isolate), NOT_TENURED);
+  table->elements()->set(entry_index, *tuple);
+}
+
+bool WasmTableObject::FunctionTableEntryIsNull(Isolate* isolate,
+                                               Handle<WasmTableObject> table,
+                                               int index) {
+  DCHECK_LT(index, table->elements()->length());
+  return table->elements()->get(index)->IsNull(isolate);
+}
+
+MaybeHandle<WasmInstanceObject>
+WasmTableObject::GetInstanceOfFunctionTableEntry(Isolate* isolate,
+                                                 Handle<WasmTableObject> table,
+                                                 int index) {
+  // TODO(ahaas): Check the type of the table here when the table has a type.
+  DCHECK_LT(index, table->elements()->length());
+  Handle<Object> val(table->elements()->get(index), isolate);
+
+  if (WasmExportedFunction::IsWasmExportedFunction(*val)) {
+    auto target_func = Handle<WasmExportedFunction>::cast(val);
+    return handle(target_func->instance(), isolate);
+  } else if (val->IsTuple2()) {
+    auto tuple = Handle<Tuple2>::cast(val);
+    return handle(WasmInstanceObject::cast(tuple->value1()), isolate);
+  }
+  return {};
+}
+
+int WasmTableObject::GetFunctionIndexOfFunctionTableEntry(
+    Isolate* isolate, Handle<WasmTableObject> table, int index) {
+  // TODO(ahaas): Check the type of the table here when the table has a type.
+  DCHECK_LT(index, table->elements()->length());
+  Handle<Object> val(table->elements()->get(index), isolate);
+
+  if (WasmExportedFunction::IsWasmExportedFunction(*val)) {
+    auto target_func = Handle<WasmExportedFunction>::cast(val);
+    return target_func->function_index();
+  } else if (val->IsTuple2()) {
+    auto tuple = Handle<Tuple2>::cast(val);
+    return Smi::cast(tuple->value2()).value();
+  }
+  UNREACHABLE();
+}
+
 namespace {
 bool AdjustBufferPermissions(Isolate* isolate, Handle<JSArrayBuffer> old_buffer,
                              size_t new_size) {

@@ -295,6 +295,26 @@ class WasmTableObject : public JSObject {
   static void ClearDispatchTables(Isolate* isolate,
                                   Handle<WasmTableObject> table, int index);
 
+  static void SetFunctionTablePlaceholder(Isolate* isolate,
+                                          Handle<WasmTableObject> table,
+                                          int entry_index,
+                                          Handle<WasmInstanceObject> instance,
+                                          int func_index);
+
+  static bool FunctionTableEntryIsNull(Isolate* isolate,
+                                       Handle<WasmTableObject> table,
+                                       int index);
+
+  static Handle<WasmInstanceObject> GetFunctionIndexOfFunctionTableEntry(
+      Handle<WasmTableObject> table, int index);
+
+  static MaybeHandle<WasmInstanceObject> GetInstanceOfFunctionTableEntry(
+      Isolate* isolate, Handle<WasmTableObject> table, int index);
+
+  static int GetFunctionIndexOfFunctionTableEntry(Isolate* isolate,
+                                                  Handle<WasmTableObject> table,
+                                                  int index);
+
   OBJECT_CONSTRUCTORS(WasmTableObject, JSObject);
 };
 
