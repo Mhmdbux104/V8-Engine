@@ -164,6 +164,30 @@
       "revId": "ee4d2ec44614c455b04a603925bb5f47fed107f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88af9227_b9f539f4",
+        "filename": "src/objects/script-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-03-07T22:39:08Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "e6e4bd35_4dc937ab",
+      "range": {
+        "startLine": 32,
+        "startChar": 28,
+        "endLine": 32,
+        "endChar": 45
+      },
+      "revId": "ee4d2ec44614c455b04a603925bb5f47fed107f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
