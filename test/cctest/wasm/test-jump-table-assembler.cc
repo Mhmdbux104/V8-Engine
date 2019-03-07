@@ -32,9 +32,18 @@ constexpr int kJumpTableSlotCount = 128;
 constexpr uint32_t kJumpTableSize =
     JumpTableAssembler::SizeForNumberOfSlots(kJumpTableSlotCount);
 
+#if V8_TARGET_ARCH_MIPS64 || V8_TARGET_ARCH_MIPS
+//constexpr size_t kJRange= 256 * 1024 * 1024;
+#endif
+
 #if V8_TARGET_ARCH_ARM64
 constexpr uint32_t kAvailableBufferSlots =
     (kMaxWasmCodeMemory - kJumpTableSize) / AssemblerBase::kMinimalBufferSize;
+constexpr uint32_t kBufferSlotStartOffset =
+    RoundUp<AssemblerBase::kMinimalBufferSize>(kJumpTableSize);
+#elif V8_TARGET_ARCH_MIPS64 || V8_TARGET_ARCH_MIPS
+constexpr uint32_t kAvailableBufferSlots =
+    (64 * 1024 - kJumpTableSize) / AssemblerBase::kMinimalBufferSize;
 constexpr uint32_t kBufferSlotStartOffset =
     RoundUp<AssemblerBase::kMinimalBufferSize>(kJumpTableSize);
 #else
@@ -45,7 +54,7 @@ Address GenerateJumpTableThunk(
     Address jump_target, byte* thunk_slot_buffer,
     std::bitset<kAvailableBufferSlots>* used_slots,
     std::vector<std::unique_ptr<TestingAssemblerBuffer>>* thunk_buffers) {
-#if V8_TARGET_ARCH_ARM64
+#if V8_TARGET_ARCH_ARM64 || V8_TARGET_ARCH_MIPS64 || V8_TARGET_ARCH_MIPS
   // To guarantee that the branch range lies within the near-call range,
   // generate the thunk in the same (kMaxWasmCodeMemory-sized) buffer as the
   // jump_target itself.
@@ -58,9 +67,9 @@ Address GenerateJumpTableThunk(
   // Ensure a chance of completion without too much thrashing.
   DCHECK(used_slots->count() < (used_slots->size() / 2));
   int buffer_index;
-  do {
+  // do {
     buffer_index = rng->NextInt(kAvailableBufferSlots);
-  } while (used_slots->test(buffer_index));
+  // } while (used_slots->test(buffer_index));
   used_slots->set(buffer_index);
   byte* buffer =
       thunk_slot_buffer + buffer_index * AssemblerBase::kMinimalBufferSize;
@@ -213,6 +222,9 @@ TEST(JumpTablePatchingStress) {
   // that the jump table only supports {near_call} distances.
   STATIC_ASSERT(kMaxWasmCodeMemory >= kJumpTableSize);
   auto buffer = AllocateAssemblerBuffer(kMaxWasmCodeMemory);
+  byte* thunk_slot_buffer = buffer->start() + kBufferSlotStartOffset;
+#elif V8_TARGET_ARCH_MIPS64 || V8_TARGET_ARCH_MIPS
+  auto buffer = AllocateAssemblerBuffer(64 * 1024);
   byte* thunk_slot_buffer = buffer->start() + kBufferSlotStartOffset;
 #else
   auto buffer = AllocateAssemblerBuffer(kJumpTableSize);

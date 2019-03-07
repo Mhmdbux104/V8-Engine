@@ -4203,7 +4203,13 @@ void TurboAssembler::Jump(intptr_t target, RelocInfo::Mode rmode,
 void TurboAssembler::Jump(Address target, RelocInfo::Mode rmode, Condition cond,
                           Register rs, const Operand& rt, BranchDelaySlot bd) {
   DCHECK(!RelocInfo::IsCodeTarget(rmode));
-  Jump(static_cast<intptr_t>(target), rmode, cond, rs, rt, bd);
+  if (is_int16((static_cast<int64_t>(target) - reinterpret_cast<int64_t>(pc_))/4
+      - 1)) {
+     BranchShort(static_cast<int32_t>((static_cast<int64_t>(target) -
+                    reinterpret_cast<int64_t>(pc_))/4 - 1));
+  } else {
+    Jump(static_cast<intptr_t>(target), rmode, cond, rs, rt, bd);
+  }
 }
 
 void TurboAssembler::Jump(Handle<Code> code, RelocInfo::Mode rmode,
