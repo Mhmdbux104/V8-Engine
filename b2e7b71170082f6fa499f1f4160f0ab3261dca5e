@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c9d622b_4cbf98d5",
+        "filename": "tools/gcmole/gcmole-test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-07T14:36:20Z",
+      "side": 1,
+      "message": "nit: s/Site/Size/",
+      "range": {
+        "startLine": 36,
+        "startChar": 12,
+        "endLine": 36,
+        "endChar": 16
+      },
+      "revId": "b2e7b71170082f6fa499f1f4160f0ab3261dca5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
