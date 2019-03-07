@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b4d1bde7_ae457df6",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-07T13:24:21Z",
+      "side": 1,
+      "message": "As discussed offline, I want to do this change later in a separate CL. As mentioned in the comment, it would be great to have a function on the table object. However, at the moment we do not have a table object here, only the FixedArray of a table object.",
+      "parentUuid": "ab2d9338_ec89dfc2",
+      "revId": "07d0bccebd2311266c0c882e17d0c848640d30d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a73581f7_124c8d56",
         "filename": "src/wasm/module-instantiate.cc",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "07d0bccebd2311266c0c882e17d0c848640d30d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfdf1031_b9770a4e",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-07T13:24:21Z",
+      "side": 1,
+      "message": "Thanks. I thought that there should be a better way, but I couldn\u0027t find it.",
+      "parentUuid": "a73581f7_124c8d56",
+      "range": {
+        "startLine": 874,
+        "startChar": 8,
+        "endLine": 874,
+        "endChar": 52
+      },
+      "revId": "07d0bccebd2311266c0c882e17d0c848640d30d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "0705e5c0_252e71d5",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1555,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-07T13:24:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d5ee025_aa157046",
+      "range": {
+        "startLine": 1555,
+        "startChar": 61,
+        "endLine": 1555,
+        "endChar": 72
+      },
+      "revId": "07d0bccebd2311266c0c882e17d0c848640d30d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb816d37_3756259a",
         "filename": "src/wasm/module-instantiate.cc",
         "patchSetId": 2
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "ce65ce32_0a19283d",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1563,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-07T13:24:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb816d37_3756259a",
+      "range": {
+        "startLine": 1560,
+        "startChar": 0,
+        "endLine": 1563,
+        "endChar": 79
+      },
+      "revId": "07d0bccebd2311266c0c882e17d0c848640d30d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a0f4d94_74edcfba",
         "filename": "src/wasm/module-instantiate.cc",
         "patchSetId": 2
@@ -102,6 +192,24 @@
       "revId": "07d0bccebd2311266c0c882e17d0c848640d30d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e43e850_62ee8b51",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1567,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-07T13:24:21Z",
+      "side": 1,
+      "message": "I would like to do that together with the other TODO I added.",
+      "parentUuid": "7a0f4d94_74edcfba",
+      "revId": "07d0bccebd2311266c0c882e17d0c848640d30d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -187,6 +295,48 @@
     },
     {
       "key": {
+        "uuid": "dffb771a_1db741f9",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-07T13:24:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67288a36_531c5498",
+      "revId": "07d0bccebd2311266c0c882e17d0c848640d30d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6de034eb_70d98329",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-07T13:24:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7e161aa_69579883",
+      "range": {
+        "startLine": 887,
+        "startChar": 6,
+        "endLine": 887,
+        "endChar": 67
+      },
+      "revId": "07d0bccebd2311266c0c882e17d0c848640d30d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "653b4a73_75edef26",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 2
@@ -207,6 +357,30 @@
       "revId": "07d0bccebd2311266c0c882e17d0c848640d30d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "866420ff_54cfa4a2",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-07T13:24:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "653b4a73_75edef26",
+      "range": {
+        "startLine": 893,
+        "startChar": 2,
+        "endLine": 893,
+        "endChar": 30
+      },
+      "revId": "07d0bccebd2311266c0c882e17d0c848640d30d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -233,6 +407,30 @@
     },
     {
       "key": {
+        "uuid": "7d6e92ff_5b9ea559",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-07T13:24:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e93adfb_1357648c",
+      "range": {
+        "startLine": 904,
+        "startChar": 6,
+        "endLine": 904,
+        "endChar": 60
+      },
+      "revId": "07d0bccebd2311266c0c882e17d0c848640d30d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e44ba252_3d0bf598",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 2
@@ -253,6 +451,30 @@
       "revId": "07d0bccebd2311266c0c882e17d0c848640d30d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cad45ec_5cf47e0d",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-07T13:24:21Z",
+      "side": 1,
+      "message": "I forgot to remove this line. The assumption in the comment is actually not true.",
+      "parentUuid": "e44ba252_3d0bf598",
+      "range": {
+        "startLine": 912,
+        "startChar": 5,
+        "endLine": 912,
+        "endChar": 31
+      },
+      "revId": "07d0bccebd2311266c0c882e17d0c848640d30d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
