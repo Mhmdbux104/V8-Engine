@@ -145,6 +145,24 @@
     },
     {
       "key": {
+        "uuid": "67288a36_531c5498",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-07T10:06:36Z",
+      "side": 1,
+      "message": "I still vote for {element-\u003eIsNull(isolate)}. :)",
+      "parentUuid": "16c79dc7_64948d1b",
+      "revId": "07d0bccebd2311266c0c882e17d0c848640d30d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "653b4a73_75edef26",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 2
