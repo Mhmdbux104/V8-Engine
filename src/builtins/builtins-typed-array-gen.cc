@@ -10,7 +10,7 @@
 #include "src/builtins/growable-fixed-array-gen.h"
 #include "src/handles-inl.h"
 #include "src/heap/factory-inl.h"
-#include "torque-generated/builtins-typed-array-createtypedarray-from-dsl-gen.h"
+#include "torque-generated/builtins-base-from-dsl-gen.h"
 
 namespace v8 {
 namespace internal {
@@ -18,6 +18,8 @@ namespace internal {
 using compiler::Node;
 template <class T>
 using TNode = compiler::TNode<T>;
+using TypedArrayElementsInfo =
+    BaseBuiltinsFromDSLAssembler::TypedArrayElementsInfo;
 
 // This is needed for gc_mole which will compile this file without the full set
 // of GN defined macros.
@@ -117,34 +119,6 @@ TNode<JSArrayBuffer> TypedArrayBuiltinsAssembler::AllocateEmptyOnHeapBuffer(
 
   StoreObjectField(holder, JSArrayBufferView::kBufferOffset, buffer);
   return buffer;
-}
-
-TNode<FixedTypedArrayBase> TypedArrayBuiltinsAssembler::AllocateOnHeapElements(
-    TNode<Map> map, TNode<IntPtrT> total_size, TNode<Number> length) {
-  CSA_ASSERT(this, IntPtrGreaterThanOrEqual(total_size, IntPtrConstant(0)));
-
-  // Allocate a FixedTypedArray and set the length, base pointer and external
-  // pointer.
-  CSA_ASSERT(this, IsRegularHeapObjectSize(total_size));
-
-  TNode<Object> elements;
-
-  if (UnalignedLoadSupported(MachineRepresentation::kFloat64) &&
-      UnalignedStoreSupported(MachineRepresentation::kFloat64)) {
-    elements = AllocateInNewSpace(total_size);
-  } else {
-    elements = AllocateInNewSpace(total_size, kDoubleAlignment);
-  }
-
-  StoreMapNoWriteBarrier(elements, map);
-  StoreObjectFieldNoWriteBarrier(elements, FixedArray::kLengthOffset, length);
-  StoreObjectFieldNoWriteBarrier(
-      elements, FixedTypedArrayBase::kBasePointerOffset, elements);
-  StoreObjectFieldNoWriteBarrier(
-      elements, FixedTypedArrayBase::kExternalPointerOffset,
-      IntPtrConstant(FixedTypedArrayBase::ExternalPointerValueForOnHeapArray()),
-      MachineType::PointerRepresentation());
-  return CAST(elements);
 }
 
 TNode<RawPtrT> TypedArrayBuiltinsAssembler::LoadDataPtr(
@@ -269,8 +243,7 @@ TNode<IntPtrT> TypedArrayBuiltinsAssembler::GetTypedArrayElementSize(
   return element_size.value();
 }
 
-TypedArrayBuiltinsFromDSLAssembler::TypedArrayElementsInfo
-TypedArrayBuiltinsAssembler::GetTypedArrayElementsInfo(
+TypedArrayElementsInfo TypedArrayBuiltinsAssembler::GetTypedArrayElementsInfo(
     TNode<JSTypedArray> typed_array) {
   TNode<Int32T> elements_kind = LoadElementsKind(typed_array);
   TVARIABLE(UintPtrT, var_size_log2);
@@ -287,8 +260,8 @@ TypedArrayBuiltinsAssembler::GetTypedArrayElementsInfo(
         var_map = HeapConstant(map);
       });
 
-  return TypedArrayBuiltinsFromDSLAssembler::TypedArrayElementsInfo{
-      var_size_log2.value(), var_map.value(), elements_kind};
+  return TypedArrayElementsInfo{var_size_log2.value(), var_map.value(),
+                                elements_kind};
 }
 
 TNode<JSFunction> TypedArrayBuiltinsAssembler::GetDefaultConstructor(

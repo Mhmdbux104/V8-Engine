@@ -210,10 +210,115 @@ extern class JSBoundFunction extends JSObject {
 
 type Callable = JSFunction | JSBoundFunction | JSProxy;
 
+struct TypedArrayElementsInfo {
+  // Calculates the number of bytes required for specified number of elements.
+  CalculateByteLength(lengthSmi: PositiveSmi): uintptr labels IfInvalid {
+    const length = Convert<uintptr>(lengthSmi);
+    const byteLength = length << this.sizeLog2;
+    // If an overflow ocurred, the byte length exceeds
+    // JSArrayBuffer::kMaxByteLength and is invalid.
+    if (byteLength >>> this.sizeLog2 != length) goto IfInvalid;
+    return byteLength;
+  }
+
+  // Calculates the maximum number of elements supported by a specified number
+  // of bytes.
+  CalculateLength(byteLength: uintptr): PositiveSmi labels IfInvalid {
+    return TryUintPtrToPositiveSmi(byteLength >>> this.sizeLog2)
+        otherwise IfInvalid;
+  }
+
+  // Determines if `bytes` (byte offset or length) cannot be evenly divided by
+  // element size.
+  IsUnaligned(bytes: uintptr): bool {
+    // Exploits the fact the element size is a power of 2. Determining whether
+    // there is remainder (not aligned) can be achieved efficiently with bit
+    // masking. Shift is safe as sizeLog2 can be 3 at most (see
+    // ElementsKindToShiftSize).
+    return (bytes & ((1 << this.sizeLog2) - 1)) != 0;
+  }
+
+  sizeLog2: uintptr;
+  map: Map;
+  kind: ElementsKind;
+}
+
 extern class FixedTypedArrayBase extends FixedArrayBase {
-  base_pointer: Smi;
+  base_pointer: Object;
   external_pointer: RawPtr;
 }
+
+operator '.backing_store' macro LoadBackingStore(array: FixedTypedArrayBase):
+    RawPtr {
+  return BitcastTaggedToWord(array.base_pointer) + array.external_pointer;
+}
+
+// This is specialized method of retrieving the backing store pointer for on
+// heap allocated typed array buffer. On heap allocated buffer's backing
+// stores are a fixed offset from the pointer to a typed array's elements. See
+// NewFixedTypedArrayBaseForOnHeapBuffer().
+operator '.on_heap_backing_store' macro LoadOnHeapBackingStore(
+    array: FixedTypedArrayBase): RawPtr {
+  const backingStore: RawPtr = BitcastTaggedToWord(array) +
+      FixedTypedArrayBaseExternalPointerValueForOnHeapArray();
+  // Verify fast-path specialization yields the same result as the generic
+  // strategy for loading the backing store.
+  assert(array.backing_store == backingStore);
+  return backingStore;
+}
+
+macro NewFixedTypedArrayBaseForOnHeapBuffer(
+    elementsInfo: TypedArrayElementsInfo,
+    length: PositiveSmi): FixedTypedArrayBase {
+  const byteLength: uintptr =
+      elementsInfo.CalculateByteLength(length) otherwise unreachable;
+  const totalByteSize: intptr =
+      (kFixedTypedArrayBaseHeaderSize + kObjectAlignmentMask +
+       Convert<intptr>(byteLength)) &
+      ~kObjectAlignmentMask;
+  assert(totalByteSize >= 0);
+  assert(totalByteSize <= kMaxRegularHeapObjectSize);
+
+  let el: HeapObject;
+  if constexpr (IsUnalignedLoadStoreFloat64Supported()) {
+    el = AllocateInNewSpace(totalByteSize, kNone);
+  } else {
+    el = AllocateInNewSpace(totalByteSize, kDoubleAlignment);
+  }
+  el.map = elementsInfo.map;
+
+  const elements = %RawDownCast<FixedTypedArrayBase>(el);
+  elements.length = length;
+  elements.base_pointer = elements;
+  elements.external_pointer =
+      FixedTypedArrayBaseExternalPointerValueForOnHeapArray();
+
+  return elements;
+}
+
+macro NewFixedTypedArrayBaseForOffHeapBuffer(
+    map: Map, length: PositiveSmi, offHeapBackingStore: RawPtr,
+    byteOffset: uintptr): FixedTypedArrayBase {
+  const basePointer: Smi = 0;
+
+  // The max byteOffset is 8 * MaxSmi on the particular platform. 32 bit
+  // platforms are self-limiting, because we can't allocate an array bigger
+  // than our 32-bit arithmetic range anyway. 64 bit platforms could
+  // theoretically have an offset up to 2^35 - 1.
+  const externalPointer = offHeapBackingStore + Convert<intptr>(byteOffset);
+
+  // Assert no overflow has occurred. Only assert if the mock array buffer
+  // allocator is NOT used. When the mock array buffer is used, impossibly
+  // large allocations are allowed that would erroneously cause an overflow
+  // and this assertion to fail.
+  assert(
+      IsMockArrayBufferAllocatorFlag() ||
+      Convert<uintptr>(externalPointer) >=
+          Convert<uintptr>(offHeapBackingStore));
+
+  return new FixedTypedArrayBase{map, length, basePointer, externalPointer};
+}
+
 extern operator '.length_intptr' macro LoadAndUntagFixedArrayBaseLength(
     FixedArrayBase): intptr;
 
@@ -264,34 +369,7 @@ extern class JSArrayBufferView extends JSObject {
   byte_length: uintptr;
 }
 
-extern class JSTypedArray extends JSArrayBufferView {
-  AttachOffHeapBuffer(
-      buffer: JSArrayBuffer, map: Map, length: PositiveSmi,
-      byteOffset: uintptr): void {
-    const basePointer: Smi = 0;
-
-    // The max byteOffset is 8 * MaxSmi on the particular platform. 32 bit
-    // platforms are self-limiting, because we can't allocate an array bigger
-    // than our 32-bit arithmetic range anyway. 64 bit platforms could
-    // theoretically have an offset up to 2^35 - 1.
-    const backingStore = buffer.backing_store;
-    const externalPointer = backingStore + Convert<intptr>(byteOffset);
-
-    // Assert no overflow has occurred. Only assert if the mock array buffer
-    // allocator is NOT used. When the mock array buffer is used, impossibly
-    // large allocations are allowed that would erroneously cause an overflow
-    // and this assertion to fail.
-    assert(
-        IsMockArrayBufferAllocatorFlag() ||
-        Convert<uintptr>(externalPointer) >= Convert<uintptr>(backingStore));
-
-    this.buffer = buffer;
-    this.elements = new
-    FixedTypedArrayBase{map, length, basePointer, externalPointer};
-  }
-
-  length: Smi;
-}
+extern class JSTypedArray extends JSArrayBufferView { length: Smi; }
 
 extern class JSAccessorPropertyDescriptor extends JSObject {
   get: Object;
@@ -675,6 +753,8 @@ extern class BreakPoint extends Tuple2 {}
 extern class BreakPointInfo extends Tuple2 {}
 
 extern macro Is64(): constexpr bool;
+extern macro IsUnalignedLoadStoreFloat64Supported(): constexpr bool;
+extern macro FixedTypedArrayBaseExternalPointerValueForOnHeapArray(): RawPtr;
 
 extern macro SelectBooleanConstant(bool): Boolean;
 
@@ -754,7 +834,6 @@ extern transitioning runtime TransitionElementsKindWithKind(
 extern macro LoadBufferObject(RawPtr, constexpr int32): Object;
 extern macro LoadBufferPointer(RawPtr, constexpr int32): RawPtr;
 extern macro LoadBufferSmi(RawPtr, constexpr int32): Smi;
-extern macro LoadFixedTypedArrayOnHeapBackingStore(FixedTypedArrayBase): RawPtr;
 
 extern macro LoadRoot(constexpr RootIndex): Object;
 extern macro StoreRoot(constexpr RootIndex, Object): Object;
@@ -1604,6 +1683,7 @@ extern macro AllocateJSArray(constexpr ElementsKind, Map, intptr, Smi): JSArray;
 extern macro AllocateJSArray(constexpr ElementsKind, Map, Smi, Smi): JSArray;
 extern macro AllocateJSArray(Map, FixedArrayBase, Smi): JSArray;
 extern macro AllocateJSObjectFromMap(Map): JSObject;
+extern macro AllocateInNewSpace(intptr, constexpr AllocationFlags): HeapObject;
 
 extern macro LoadDoubleWithHoleCheck(FixedDoubleArray, Smi): float64
     labels IfHole;

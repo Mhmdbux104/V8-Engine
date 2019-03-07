@@ -1161,8 +1161,6 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
       MachineType machine_type = MachineType::Float64());
   TNode<RawPtrT> LoadFixedTypedArrayBackingStore(
       TNode<FixedTypedArrayBase> typed_array);
-  TNode<RawPtrT> LoadFixedTypedArrayOnHeapBackingStore(
-      TNode<FixedTypedArrayBase> typed_array);
   Node* LoadFixedTypedArrayElementAsTagged(
       Node* data_pointer, Node* index_node, ElementsKind elements_kind,
       ParameterMode parameter_mode = INTPTR_PARAMETERS);
@@ -2253,6 +2251,14 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                                   ElementsKind reference_kind);
   TNode<BoolT> IsElementsKindLessThanOrEqual(TNode<Int32T> target_kind,
                                              ElementsKind reference_kind);
+  bool IsUnalignedLoadStoreFloat64Supported() {
+    return UnalignedLoadSupported(MachineRepresentation::kFloat64) &&
+           UnalignedStoreSupported(MachineRepresentation::kFloat64);
+  }
+  TNode<RawPtrT> FixedTypedArrayBaseExternalPointerValueForOnHeapArray() {
+    return ReinterpretCast<RawPtrT>(IntPtrConstant(
+        FixedTypedArrayBase::ExternalPointerValueForOnHeapArray()));
+  }
 
   // String helpers.
   // Load a character from a String (might flatten a ConsString).
