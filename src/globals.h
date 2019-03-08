@@ -225,6 +225,8 @@ using AtomicTagged_t = base::AtomicWord;
 
 #endif  // V8_COMPRESS_POINTERS
 
+constexpr bool kBranchlessDecompression = false;
+
 STATIC_ASSERT(kTaggedSize == (1 << kTaggedSizeLog2));
 
 using AsAtomicTagged = base::AsAtomicPointerImpl<AtomicTagged_t>;

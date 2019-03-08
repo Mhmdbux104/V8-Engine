@@ -324,7 +324,8 @@ void InstructionSelector::VisitLoad(Node* node) {
   ArchOpcode opcode = GetLoadOpcode(load_rep);
   size_t temp_count = 0;
   InstructionOperand temps[1];
-  if (COMPRESS_POINTERS_BOOL && opcode == kX64MovqDecompressAnyTagged) {
+  if (COMPRESS_POINTERS_BOOL && kBranchlessDecompression &&
+      opcode == kX64MovqDecompressAnyTagged) {
     temps[temp_count++] = g.TempRegister();
   }
   DCHECK_LE(temp_count, arraysize(temps));
