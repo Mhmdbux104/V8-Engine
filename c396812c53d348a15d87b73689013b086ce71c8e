@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71713706_d153af4c",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-03-08T14:12:30Z",
+      "side": 1,
+      "message": "Nit: It\u0027s better if the comment stays with the lines it describes, e.g. below the new code.",
+      "revId": "c396812c53d348a15d87b73689013b086ce71c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92aa3d63_52a62c6f",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-03-08T14:12:30Z",
+      "side": 1,
+      "message": "This predicate doesn\u0027t ensure that the name is not an index. Instead TryToName should be used, for example see the usage in ObjectPrototypeHasOwnProperty. I think it\u0027s fine to omit the if_notinternalized parameter (therefore also bailing out to runtime in this case).",
+      "range": {
+        "startLine": 749,
+        "startChar": 9,
+        "endLine": 749,
+        "endChar": 71
+      },
+      "revId": "c396812c53d348a15d87b73689013b086ce71c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c1ba0ae_74fb2cdc",
+        "filename": "test/mjsunit/regress/regress-crbug-937618.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-03-08T14:12:30Z",
+      "side": 1,
+      "message": "Nit: Please give more descriptive names to this and the other test function, something along the lines of\ntestLookupElementInProxy\ntestLookupPropertyInProxy\n\nThis makes it easier if later the assertions are violated to immediately get an idea of the type of failure even by looking just at the top stack frame, and also way easier to find the faulty test just by its name.",
+      "range": {
+        "startLine": 15,
+        "startChar": 9,
+        "endLine": 15,
+        "endChar": 14
+      },
+      "revId": "c396812c53d348a15d87b73689013b086ce71c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
