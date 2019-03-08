@@ -16,6 +16,24 @@
       "revId": "356f3504a8d8f6c6f8727a133e9cdad037410554",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59fdfb1c_ef047e24",
+        "filename": "src/builtins/typed-array-every.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-03-08T14:52:23Z",
+      "side": 1,
+      "message": "Actually, the introduction of the AttachedJSTypedArray in a previous set of CLs plays \"crosswise\" with the ValidateTypedArray helper pattern. ValidateTypedArray checks for detachment, but I\u0027d like that check to result in a stronger transient type I can pass around. Since ValidateTypedArray() still has a life in CSA, it can\u0027t participant in the transient type dance, so I moved to a different implementation.",
+      "parentUuid": "a2187a70_35fef94d",
+      "revId": "356f3504a8d8f6c6f8727a133e9cdad037410554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
