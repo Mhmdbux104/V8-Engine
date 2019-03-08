@@ -15144,11 +15144,15 @@ void RunBeforeGC(v8::Isolate* isolate, v8::GCType type,
   string->MakeExternal(regexp_interruption_data.string_resource);
 }
 
-
 // Test that RegExp execution can be interrupted.  Specifically, we test
 // * interrupting with GC
 // * turn the subject string from one-byte internal to two-byte external string
 // * force termination
+//
+// TODO(jgruber): This test only reliably checks termination logic. GCs may not
+// actually move the code & string objects. And even with String::MakeExternal,
+// String::IsOneByteRepresentationUnderneath() still returns true and thus this
+// path is also untested. The TODO here is to fix this.
 TEST(RegExpInterruption) {
   LocalContext env;
   v8::HandleScope scope(env->GetIsolate());
