@@ -19,7 +19,9 @@
 #include "src/objects/js-date-time-format-inl.h"
 
 #include "unicode/calendar.h"
+#include "unicode/dtitvfmt.h"
 #include "unicode/dtptngen.h"
+#include "unicode/fieldpos.h"
 #include "unicode/gregocal.h"
 #include "unicode/smpdtfmt.h"
 #include "unicode/unistr.h"
@@ -950,6 +952,17 @@ std::unique_ptr<icu::SimpleDateFormat> CreateICUDateFormatFromCache(
       cache.Pointer()->Create(icu_locale, skeleton, generator));
 }
 
+std::unique_ptr<icu::DateIntervalFormat> CreateICUDateIntervalFormat(
+    const icu::Locale& icu_locale, const icu::UnicodeString& skeleton,
+    icu::DateTimePatternGenerator& generator) {
+  UErrorCode status = U_ZERO_ERROR;
+  std::unique_ptr<icu::DateIntervalFormat> date_interval_format(
+      icu::DateIntervalFormat::createInstance(skeleton, icu_locale, status));
+  if (U_FAILURE(status)) return std::unique_ptr<icu::DateIntervalFormat>();
+  CHECK_NOT_NULL(date_interval_format.get());
+  return date_interval_format;
+}
+
 Intl::HourCycle HourCycleFromPattern(const icu::UnicodeString pattern) {
   bool in_quote = false;
   for (int32_t i = 0; i < pattern.length(); i++) {
@@ -1082,6 +1095,18 @@ std::unique_ptr<icu::SimpleDateFormat> DateTimeStylePattern(
 
   return CreateICUDateFormatFromCache(icu_locale, ReplaceSkeleton(skeleton, hc),
                                       generator);
+}
+
+icu::UnicodeString SkeletonFromDateFormat(
+    const icu::SimpleDateFormat& icu_date_format) {
+  icu::UnicodeString pattern;
+  pattern = icu_date_format.toPattern(pattern);
+
+  UErrorCode status = U_ZERO_ERROR;
+  icu::UnicodeString skeleton =
+      icu::DateTimePatternGenerator::staticGetSkeleton(pattern, status);
+  CHECK(U_SUCCESS(status));
+  return skeleton;
 }
 
 class DateTimePatternGeneratorCache {
@@ -1266,6 +1291,7 @@ MaybeHandle<JSDateTimeFormat> JSDateTimeFormat::Initialize(
   DateTimeStyle date_style = DateTimeStyle::kUndefined;
   DateTimeStyle time_style = DateTimeStyle::kUndefined;
   std::unique_ptr<icu::SimpleDateFormat> icu_date_format;
+  std::unique_ptr<icu::DateIntervalFormat> icu_date_interval_format;
 
   if (FLAG_harmony_intl_datetime_style) {
     // 28. Let dateStyle be ? GetOption(options, "dateStyle", "string", «
@@ -1308,6 +1334,10 @@ MaybeHandle<JSDateTimeFormat> JSDateTimeFormat::Initialize(
         time_style != DateTimeStyle::kUndefined) {
       icu_date_format = DateTimeStylePattern(date_style, time_style, icu_locale,
                                              hc, *generator);
+      if (FLAG_harmony_intl_date_format_range) {
+        icu_date_interval_format = CreateICUDateIntervalFormat(
+            icu_locale, SkeletonFromDateFormat(*icu_date_format), *generator);
+      }
     }
   }
   // 33. Else,
@@ -1361,6 +1391,10 @@ MaybeHandle<JSDateTimeFormat> JSDateTimeFormat::Initialize(
         FATAL("Failed to create ICU date format, are ICU data files missing?");
       }
     }
+    if (FLAG_harmony_intl_date_format_range) {
+      icu_date_interval_format =
+          CreateICUDateIntervalFormat(icu_locale, skeleton_ustr, *generator);
+    }
 
     // g. If dateTimeFormat.[[Hour]] is not undefined, then
     if (!has_hour_option) {
@@ -1409,6 +1443,12 @@ MaybeHandle<JSDateTimeFormat> JSDateTimeFormat::Initialize(
       Managed<icu::SimpleDateFormat>::FromUniquePtr(isolate, 0,
                                                     std::move(icu_date_format));
   date_time_format->set_icu_simple_date_format(*managed_format);
+  if (FLAG_harmony_intl_date_format_range) {
+    Handle<Managed<icu::DateIntervalFormat>> managed_interval_format =
+        Managed<icu::DateIntervalFormat>::FromUniquePtr(
+            isolate, 0, std::move(icu_date_interval_format));
+    date_time_format->set_icu_date_interval_format(*managed_interval_format);
+  }
 
   return date_time_format;
 }
@@ -1543,6 +1583,36 @@ Handle<String> JSDateTimeFormat::HourCycleAsString() const {
     default:
       UNREACHABLE();
   }
+}
+
+MaybeHandle<String> JSDateTimeFormat::FormatRange(
+    Isolate* isolate, Handle<JSDateTimeFormat> date_time_format,
+    double x_date_value, double y_date_value) {
+  icu::DateIntervalFormat* date_interval_format =
+      date_time_format->icu_date_interval_format()->raw();
+  CHECK_NOT_NULL(date_interval_format);
+
+  icu::DateInterval interval(x_date_value, y_date_value);
+
+  icu::UnicodeString result;
+  icu::FieldPosition fpos;
+  UErrorCode status = U_ZERO_ERROR;
+  date_interval_format->format(&interval, result, fpos, status);
+  CHECK(U_SUCCESS(status));
+
+  return Intl::ToString(isolate, result);
+}
+
+MaybeHandle<Object> JSDateTimeFormat::FormatRangeToParts(
+    Isolate* isolate, Handle<JSDateTimeFormat> date_time_format,
+    double x_date_value, double y_date_value) {
+  Factory* factory = isolate->factory();
+  Handle<JSArray> result = factory->NewJSArray(0);
+
+  // TODO(ftang) To be implemented
+
+  JSObject::ValidateElements(*result);
+  return result;
 }
 
 }  // namespace internal
