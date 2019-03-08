@@ -16,6 +16,24 @@
       "revId": "f1ef62cd4937e5ddfb9595d8ba87605046d62af1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f32ad94_655ccacb",
+        "filename": "src/simulator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2019-03-08T14:48:00Z",
+      "side": 1,
+      "message": "Hello Jakob,\n\nFor AIX, C ABI requires FD to call a function.\n\nOn src/builtins/builtins-regexp-gen.cc:541, V8 is using \"CallCFunction9\" to call regexp code. CallCFunction assumes C ABI in which a FD is required. So we add \"function_descriptor\" back in src/regexp/ppc/regexp-macro-assembler-ppc.cc. Now regexp code has FD embedded in the beginning of the instructions, but all other generated code doesn\u0027t have a FD (generated dynamically here before call). Therefore, we need to make CallRegExp different from calling other generated code.\n\nThe reason of previous CL that removed FD in the generated code is the following:\n\n1. Embedding a FD requires relocating INTERNAL_REFERENCE\n2. Embedded builtins doesn\u0027t allow INTERNAL_REFERENCE\n\nHope that solve the question.\n\nThanks,\nJohn",
+      "parentUuid": "75c07376_9f3e1622",
+      "revId": "f1ef62cd4937e5ddfb9595d8ba87605046d62af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
