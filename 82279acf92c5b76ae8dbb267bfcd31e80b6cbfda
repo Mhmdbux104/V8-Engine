@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f4d6392_0896e199",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-08T16:27:50Z",
+      "side": 1,
+      "message": "nit: Shouldn\u0027t it be possible to use the existing operator for AllocationType here instead of casting to an int?",
+      "range": {
+        "startLine": 496,
+        "startChar": 15,
+        "endLine": 496,
+        "endChar": 31
+      },
+      "revId": "82279acf92c5b76ae8dbb267bfcd31e80b6cbfda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c2a0705_46408aa9",
+        "filename": "src/compiler/simplified-operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-08T16:27:50Z",
+      "side": 1,
+      "message": "nit: Shouldn\u0027t it be possible to use the existing operator for AllocationType here instead of casting to an int?",
+      "range": {
+        "startLine": 542,
+        "startChar": 38,
+        "endLine": 542,
+        "endChar": 54
+      },
+      "revId": "82279acf92c5b76ae8dbb267bfcd31e80b6cbfda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bcb0170_6b56cd94",
+        "filename": "src/interpreter/bytecode-flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-08T16:27:50Z",
+      "side": 1,
+      "message": "Ouch, nice catch! Good that it is a proper enum class now.",
+      "range": {
+        "startLine": 36,
+        "startChar": 27,
+        "endLine": 36,
+        "endChar": 37
+      },
+      "revId": "82279acf92c5b76ae8dbb267bfcd31e80b6cbfda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
