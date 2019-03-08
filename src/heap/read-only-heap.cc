@@ -17,6 +17,7 @@ ReadOnlyHeap* ReadOnlyHeap::GetOrCreateReadOnlyHeap(Heap* heap) {
 void ReadOnlyHeap::MaybeDeserialize(Isolate* isolate,
                                     ReadOnlyDeserializer* des) {
   des->DeserializeInto(isolate);
+  isolate->heap()->read_only_space()->MarkAsReadOnly();
 }
 
 void ReadOnlyHeap::OnHeapTearDown() {
