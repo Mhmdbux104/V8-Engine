@@ -16,6 +16,24 @@
       "revId": "a42877f7f7f2bd2db8fb32d92a9ee636cb6d9c62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2889b4bf_637ea4b2",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-08T10:26:38Z",
+      "side": 1,
+      "message": "Just measured on jsben.ch, and indeed spread seems to be slightly faster: http://jsben.ch/4kr63",
+      "parentUuid": "fc3296be_adfb4405",
+      "revId": "a42877f7f7f2bd2db8fb32d92a9ee636cb6d9c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
