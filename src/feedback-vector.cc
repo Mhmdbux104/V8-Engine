@@ -212,7 +212,8 @@ Handle<FeedbackVector> FeedbackVector::New(Isolate* isolate,
 
   const int slot_count = shared->feedback_metadata()->slot_count();
 
-  Handle<FeedbackVector> vector = factory->NewFeedbackVector(shared, TENURED);
+  Handle<FeedbackVector> vector =
+      factory->NewFeedbackVector(shared, AllocationType::kOld);
 
   DCHECK_EQ(vector->length(), slot_count);
 
