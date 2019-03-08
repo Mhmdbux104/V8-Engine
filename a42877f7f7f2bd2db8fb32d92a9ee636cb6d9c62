@@ -34,6 +34,24 @@
       "revId": "a42877f7f7f2bd2db8fb32d92a9ee636cb6d9c62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e578ec0_2ad8978c",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-03-08T10:48:09Z",
+      "side": 1,
+      "message": "I didn\u0027t really want to spend a lot of time on microbenchmarking, but TBH I have no idea what code that site generates or why they are even remotely close.\n\nlet a \u003d [];\n\nfunction runSpread() {\n//    a \u003d [];                                                                                                                                                                     \n    let f32_view \u003d new Float32Array(1)\n    let f32_bytes_view \u003d new Uint8Array(f32_view.buffer)\n\n    for (var i \u003d 0; i \u003c 100000; i++) {\n      a \u003d /*.push*/([27, ...f32_bytes_view]);\n    }\n}\n\nfunction runExplicit() {\n//    a \u003d [];                                                                                                                                                                     \n    let f32_view \u003d new Float32Array(1)\n    let f32_bytes_view \u003d new Uint8Array(f32_view.buffer)\n\n    for (var i \u003d 0; i \u003c 100000; i++) {\n      a \u003d /*.push*/([27, f32_bytes_view[0], f32_bytes_view[1], f32_bytes_view[2], f32_bytes_view[3]]);\n    }\n}\n\nfunction warm(f) {\n//    %NeverOptimizeFunction(f);                                                                                                                                                  \n    for (let i \u003d 0; i \u003c 50; i++) f();\n    %OptimizeFunctionOnNextCall(f);\n    for (let i \u003d 0; i \u003c 50; i++) f();\n}\n\nwarm(runSpread);\nwarm(runExplicit);\n\nfunction bench(f) {\n    let before \u003d performance.now();\n    f();\n    print(f.name + \" \u003d \" + (performance.now() - before));\n}\n\n\nbench(runSpread);\nbench(runExplicit);\n\n\nThis shows a ~2x difference, with explicit being faster, on both Ignition (the %NeverOptimizeFunction call enabled) and TurboFan. I see spread only being flakily faster for very small loop iteration sizes, and that is likely due to concurrent optimization.\n\nI think spread might make escape analysis challenging for TurboFan.\n\nRegardless, all of this is to say, don\u0027t trust microbenchmarks. If you are writing code specifically for performance, just make it explicit.",
+      "parentUuid": "2889b4bf_637ea4b2",
+      "revId": "a42877f7f7f2bd2db8fb32d92a9ee636cb6d9c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
