@@ -127,13 +127,22 @@ void LazyBuiltinsAssembler::CompileLazy(TNode<JSFunction> function) {
       CAST(LoadObjectField(function, JSFunction::kSharedFunctionInfoOffset));
   TNode<Code> sfi_code = GetSharedFunctionInfoCode(shared, &compile_function);
 
-  // Compile function if we don't have a valid feedback vector.
-  TNode<FeedbackVector> feedback_vector =
-      LoadFeedbackVector(function, &compile_function);
+  Label use_sfi_code(this);
+  Node* feedback_vector = LoadFeedbackVector(function);
+  // Compile function if we haven't initialized the closure's feedback cell.
+  GotoIf(IsUndefined(feedback_vector), &compile_function);
+
+  // When initialized, the feedback cell can either contain a FixedArray of
+  // feeback cells used by create closure calls in the function (when lazily
+  // allocating feedback vectors) or the feedback vector.
+  // If there is a feedback vector, check for optimized code.
+  GotoIfNot(IsFeedbackVector(feedback_vector), &use_sfi_code);
 
   // Is there an optimization marker or optimized code in the feedback vector?
-  MaybeTailCallOptimizedCodeSlot(function, feedback_vector);
+  MaybeTailCallOptimizedCodeSlot(function, CAST(feedback_vector));
+  Goto(&use_sfi_code);
 
+  BIND(&use_sfi_code);
   // If not, install the SFI's code entry and jump to that.
   CSA_ASSERT(this, WordNotEqual(sfi_code, HeapConstant(BUILTIN_CODE(
                                               isolate(), CompileLazy))));

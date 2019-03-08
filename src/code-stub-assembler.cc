@@ -9990,20 +9990,11 @@ TNode<BoolT> CodeStubAssembler::IsOffsetInBounds(SloppyTNode<IntPtrT> offset,
   return IntPtrLessThanOrEqual(offset, last_offset);
 }
 
-TNode<FeedbackVector> CodeStubAssembler::LoadFeedbackVector(
-    SloppyTNode<JSFunction> closure, Label* if_undefined) {
-  TNode<Object> maybe_vector = LoadFeedbackVectorUnchecked(closure);
-  if (if_undefined) {
-    GotoIf(IsUndefined(maybe_vector), if_undefined);
-  }
-  return CAST(maybe_vector);
-}
-
-TNode<Object> CodeStubAssembler::LoadFeedbackVectorUnchecked(
+TNode<HeapObject> CodeStubAssembler::LoadFeedbackVector(
     SloppyTNode<JSFunction> closure) {
   TNode<FeedbackCell> feedback_cell =
       CAST(LoadObjectField(closure, JSFunction::kFeedbackCellOffset));
-  TVARIABLE(Object, maybe_vector, UndefinedConstant());
+  TVARIABLE(HeapObject, maybe_vector, UndefinedConstant());
   Label done(this);
 
   // If the closure doesn't have a feedback vector allocated yet, return
@@ -10011,7 +10002,8 @@ TNode<Object> CodeStubAssembler::LoadFeedbackVectorUnchecked(
   // when there is no feedback vector, the feedback cell would contain an array
   // of feedback cells.
   GotoIf(IsNoFeedbackCellMap(LoadMap(feedback_cell)), &done);
-  maybe_vector = LoadObjectField(feedback_cell, FeedbackCell::kValueOffset);
+  maybe_vector =
+      CAST(LoadObjectField(feedback_cell, FeedbackCell::kValueOffset));
   Goto(&done);
 
   BIND(&done);
@@ -10039,7 +10031,7 @@ TNode<FixedArray> CodeStubAssembler::LoadClosureFeedbackArray(
 TNode<FeedbackVector> CodeStubAssembler::LoadFeedbackVectorForStub() {
   TNode<JSFunction> function =
       CAST(LoadFromParentFrame(JavaScriptFrameConstants::kFunctionOffset));
-  return LoadFeedbackVector(function);
+  return CAST(LoadFeedbackVector(function));
 }
 
 void CodeStubAssembler::UpdateFeedback(Node* feedback, Node* maybe_vector,

@@ -2859,14 +2859,10 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   // Load type feedback vector from the stub caller's frame.
   TNode<FeedbackVector> LoadFeedbackVectorForStub();
 
-  // Load type feedback vector for the given closure.
-  TNode<FeedbackVector> LoadFeedbackVector(SloppyTNode<JSFunction> closure,
-                                           Label* if_undefined = nullptr);
-
   // Load the object from feedback vector cell for the given closure.
-  // The returned object could be undefined if the closure does not have
-  // a feedback vector associated with it.
-  TNode<Object> LoadFeedbackVectorUnchecked(SloppyTNode<JSFunction> closure);
+  // The returned object could be a ClosureFeedbackArray if the closure does
+  // not have a feedback vector allocated yet.
+  TNode<HeapObject> LoadFeedbackVector(SloppyTNode<JSFunction> closure);
 
   TNode<FixedArray> LoadClosureFeedbackArray(SloppyTNode<JSFunction> closure,
                                              Label* if_undefined);
