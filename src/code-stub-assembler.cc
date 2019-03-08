@@ -7831,36 +7831,66 @@ TNode<Number> CodeStubAssembler::ToUint32(SloppyTNode<Context> context,
 
 TNode<String> CodeStubAssembler::ToString(SloppyTNode<Context> context,
                                           SloppyTNode<Object> input) {
-  Label is_number(this);
-  Label runtime(this, Label::kDeferred), done(this);
-  VARIABLE(result, MachineRepresentation::kTagged);
-  GotoIf(TaggedIsSmi(input), &is_number);
-
-  TNode<Map> input_map = LoadMap(CAST(input));
-  TNode<Int32T> input_instance_type = LoadMapInstanceType(input_map);
-
-  result.Bind(input);
-  GotoIf(IsStringInstanceType(input_instance_type), &done);
-
-  Label not_heap_number(this);
-  Branch(IsHeapNumberMap(input_map), &is_number, &not_heap_number);
-
-  BIND(&is_number);
-  TNode<Number> number_input = CAST(input);
-  result.Bind(NumberToString(number_input));
-  Goto(&done);
-
-  BIND(&not_heap_number);
+  VARIABLE(result, MachineRepresentation::kTagged, input);
+  Label loop(this, &result), done(this);
+  Goto(&loop);
+  BIND(&loop);
   {
-    GotoIfNot(InstanceTypeEqual(input_instance_type, ODDBALL_TYPE), &runtime);
-    result.Bind(LoadObjectField(CAST(input), Oddball::kToStringOffset));
-    Goto(&done);
-  }
+    // Load the current {input} value.
+    Node* input = result.value();
 
-  BIND(&runtime);
-  {
-    result.Bind(CallRuntime(Runtime::kToString, context, input));
-    Goto(&done);
+    // Dispatch based on the type of the {input.}
+    Label if_inputisnumber(this), if_inputisoddball(this),
+        if_inputissymbol(this), if_inputisreceiver(this, Label::kDeferred),
+        runtime(this, Label::kDeferred);
+    GotoIf(TaggedIsSmi(input), &if_inputisnumber);
+    Node* input_instance_type = LoadInstanceType(input);
+    STATIC_ASSERT(FIRST_NAME_TYPE == FIRST_TYPE);
+    GotoIf(IsStringInstanceType(input_instance_type), &done);
+    GotoIf(IsJSReceiverInstanceType(input_instance_type), &if_inputisreceiver);
+    GotoIf(IsHeapNumberInstanceType(input_instance_type), &if_inputisnumber);
+    GotoIf(IsOddballInstanceType(input_instance_type), &if_inputisoddball);
+    Branch(IsSymbolInstanceType(input_instance_type), &if_inputissymbol,
+           &runtime);
+
+    BIND(&if_inputisnumber);
+    {
+      // Convert the Number {input} to a String.
+      TNode<Number> number_input = CAST(input);
+      result.Bind(NumberToString(number_input));
+      Goto(&done);
+    }
+
+    BIND(&if_inputisoddball);
+    {
+      // Just return the {input}'s string representation.
+      result.Bind(LoadObjectField(input, Oddball::kToStringOffset));
+      Goto(&done);
+    }
+
+    BIND(&if_inputissymbol);
+    {
+      // Throw a type error when {input} is a Symbol.
+      ThrowTypeError(context, MessageTemplate::kSymbolToString);
+    }
+
+    BIND(&if_inputisreceiver);
+    {
+      // Convert the JSReceiver {input} to a primitive first,
+      // and then run the loop again with the new {input},
+      // which is then a primitive value.
+      result.Bind(CallBuiltin(Builtins::kNonPrimitiveToPrimitive_String,
+                              context, input));
+      Goto(&loop);
+    }
+
+    BIND(&runtime);
+    {
+      // We don't have a fast-path for BigInt currently, so just
+      // tail call to the %ToString runtime function here for now.
+      result.Bind(CallRuntime(Runtime::kToString, context, input));
+      Goto(&done);
+    }
   }
 
   BIND(&done);
