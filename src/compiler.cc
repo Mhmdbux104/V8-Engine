@@ -732,6 +732,9 @@ bool GetOptimizedCodeLater(OptimizedCompilationJob* job, Isolate* isolate) {
     compilation_info->closure()->ShortPrint();
     PrintF(" for concurrent optimization.\n");
   }
+
+  TRACE_EVENT_ASYNC_BEGIN0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
+                           "V8.ConcurrentOptimization", job);
   return true;
 }
 
@@ -2114,6 +2117,59 @@ bool Compiler::FinalizeOptimizedCompilationJob(OptimizedCompilationJob* job,
         compilation_info->closure()->ShortPrint();
         PrintF("]\n");
       }
+      auto value = v8::tracing::TracedValue::Create();
+      value->SetString("debugName",
+                       TRACE_STR_COPY(compilation_info->GetDebugName().get()));
+      value->SetInteger("optimizationId", compilation_info->optimization_id());
+      {
+        if (shared->script()->IsScript()) {
+          Script::PositionInfo pi;
+          Script script = Script::cast(shared->script());
+          script->GetPositionInfo(shared->StartPosition(), &pi,
+                                  Script::WITH_OFFSET);
+          value->BeginDictionary("sourcePosition");
+          if (script->name()->IsString()) {
+            value->SetString(
+                "file", TRACE_STR_COPY(
+                            String::cast(script->name())->ToCString().get()));
+          }
+          value->SetInteger("line", pi.line + 1);
+          value->SetInteger("column", pi.column + 1);
+          value->EndDictionary();
+        }
+      }
+      value->BeginArray("inlinedFunctions");
+      for (auto inlined_function : compilation_info->inlined_functions()) {
+        value->BeginDictionary();
+        value->SetString(
+            "debugName",
+            TRACE_STR_COPY(
+                inlined_function.shared_info->DebugName().ToCString().get()));
+        {
+          if (inlined_function.shared_info->script()->IsScript()) {
+            Script::PositionInfo pi;
+            Script script =
+                Script::cast(inlined_function.shared_info->script());
+            script->GetPositionInfo(
+                inlined_function.shared_info->StartPosition(), &pi,
+                Script::WITH_OFFSET);
+            value->BeginDictionary("sourcePosition");
+            if (script->name()->IsString()) {
+              value->SetString(
+                  "file", TRACE_STR_COPY(
+                              String::cast(script->name())->ToCString().get()));
+            }
+            value->SetInteger("line", pi.line + 1);
+            value->SetInteger("column", pi.column + 1);
+            value->EndDictionary();
+          }
+        }
+        value->EndDictionary();
+      }
+      value->EndArray();
+      TRACE_EVENT_ASYNC_END1(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
+                             "V8.ConcurrentOptimization", job, "function",
+                             std::move(value));
       compilation_info->closure()->set_code(*compilation_info->code());
       return CompilationJob::SUCCEEDED;
     }
