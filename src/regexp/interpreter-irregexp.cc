@@ -178,6 +178,7 @@ IrregexpInterpreter::Result RawMatch(Isolate* isolate, ByteArray code_array,
         UNREACHABLE();
       BYTECODE(PUSH_CP)
         if (--backtrack_stack_space < 0) {
+          isolate->StackOverflow();
           return IrregexpInterpreter::EXCEPTION;
         }
         *backtrack_sp++ = current;
@@ -185,6 +186,7 @@ IrregexpInterpreter::Result RawMatch(Isolate* isolate, ByteArray code_array,
         break;
       BYTECODE(PUSH_BT)
         if (--backtrack_stack_space < 0) {
+          isolate->StackOverflow();
           return IrregexpInterpreter::EXCEPTION;
         }
         *backtrack_sp++ = Load32Aligned(pc + 4);
@@ -192,6 +194,7 @@ IrregexpInterpreter::Result RawMatch(Isolate* isolate, ByteArray code_array,
         break;
       BYTECODE(PUSH_REGISTER)
         if (--backtrack_stack_space < 0) {
+          isolate->StackOverflow();
           return IrregexpInterpreter::EXCEPTION;
         }
         *backtrack_sp++ = registers[insn >> BYTECODE_SHIFT];
