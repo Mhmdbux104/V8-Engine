@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e966d3bc_93498f43",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1322312
+      },
+      "writtenOn": "2019-03-08T18:29:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71713706_d153af4c",
+      "revId": "c396812c53d348a15d87b73689013b086ce71c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92aa3d63_52a62c6f",
         "filename": "src/builtins/builtins-proxy-gen.cc",
         "patchSetId": 2
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "0309d14c_82e7164d",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1322312
+      },
+      "writtenOn": "2019-03-08T18:29:30Z",
+      "side": 1,
+      "message": "Done.\n\nFor reference, I had pulled this predicate out of TryToName because it seemed like this alone would be sufficient. TryToName only goes to the if_keyisindex label on this condition and on TryToIntptr, and TryToIntptr shouldn\u0027t ever hit since it is already guaranteed to be a name at this point.",
+      "parentUuid": "92aa3d63_52a62c6f",
+      "range": {
+        "startLine": 749,
+        "startChar": 9,
+        "endLine": 749,
+        "endChar": 71
+      },
+      "revId": "c396812c53d348a15d87b73689013b086ce71c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c1ba0ae_74fb2cdc",
         "filename": "test/mjsunit/regress/regress-crbug-937618.js",
         "patchSetId": 2
@@ -62,6 +104,30 @@
       "revId": "c396812c53d348a15d87b73689013b086ce71c8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c5ac659_5fbc0a00",
+        "filename": "test/mjsunit/regress/regress-crbug-937618.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1322312
+      },
+      "writtenOn": "2019-03-08T18:29:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c1ba0ae_74fb2cdc",
+      "range": {
+        "startLine": 15,
+        "startChar": 9,
+        "endLine": 15,
+        "endChar": 14
+      },
+      "revId": "c396812c53d348a15d87b73689013b086ce71c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
