@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3663f7f3_a8ea0ce9",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-03-08T09:46:35Z",
+      "side": 1,
+      "message": "This is in InterpreterEntryTrampoline. Here the no feedback check would get a bit more expensive. I am not sure using the NoFeedbackVectorMap for feedback cell would be much more faster though, since we still need to load the map of the FeedbackCell and then compare the instance type.",
+      "revId": "df8b77731a0b72da4c830bc4506759cffc41f612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fb5ff2e_0e9dc9f8",
+        "filename": "test/unittests/interpreter/interpreter-assembler-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-03-08T09:46:35Z",
+      "side": 1,
+      "message": "I think I need to fix this test to check if one of the values for the phi node is the load_feedback_vector_matcher. Earlier, the first value that was added was Undefined and now the first value that is added is the feedback vector. Since the check is on the loaded feedback vector now. I am not sure we can rely on the order always. I will fix it in the next patch.",
+      "revId": "df8b77731a0b72da4c830bc4506759cffc41f612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
