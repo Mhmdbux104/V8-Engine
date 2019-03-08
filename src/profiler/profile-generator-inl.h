@@ -47,6 +47,17 @@ inline unsigned ProfileNode::function_id() const {
   return tree_->GetFunctionId(this);
 }
 
+inline CpuProfileNode::Type ProfileNode::type() const {
+  if (entry_ == CodeEntry::program_entry()) return CpuProfileNode::kProgram;
+  if (entry_ == CodeEntry::idle_entry()) return CpuProfileNode::kIdle;
+  if (entry_ == CodeEntry::gc_entry()) return CpuProfileNode::kGC;
+  if (entry_ == CodeEntry::unresolved_entry())
+    return CpuProfileNode::kUnresolved;
+  if (entry_->builtin_id() != Builtins::builtin_count)
+    return CpuProfileNode::kBuiltin;
+  return CpuProfileNode::kScript;
+}
+
 inline Isolate* ProfileNode::isolate() const { return tree_->isolate(); }
 
 }  // namespace internal

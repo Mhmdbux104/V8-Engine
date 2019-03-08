@@ -10014,6 +10014,9 @@ unsigned CpuProfileNode::GetNodeId() const {
   return reinterpret_cast<const i::ProfileNode*>(this)->id();
 }
 
+CpuProfileNode::Type CpuProfileNode::GetNodeType() const {
+  return reinterpret_cast<const i::ProfileNode*>(this)->type();
+}
 
 int CpuProfileNode::GetChildrenCount() const {
   return static_cast<int>(

@@ -129,6 +129,15 @@ class V8_EXPORT CpuProfileNode {
     unsigned int hit_count;
   };
 
+  enum Type {
+    kScript = 0,
+    kBuiltin = 1,
+    kProgram = 2,
+    kIdle = 3,
+    kGC = 4,
+    kUnresolved = 5,
+  };
+
   /** Returns function name (empty string for anonymous functions.) */
   Local<String> GetFunctionName() const;
 
@@ -193,6 +202,11 @@ class V8_EXPORT CpuProfileNode {
 
   /** Returns id of the node. The id is unique within the tree */
   unsigned GetNodeId() const;
+
+  /**
+   * Returns the type of the function or VM state represented by this node.
+   */
+  Type GetNodeType() const;
 
   /** Returns child nodes count of the node. */
   int GetChildrenCount() const;

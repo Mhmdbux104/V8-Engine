@@ -244,6 +244,7 @@ class ProfileNode {
   int line_number() const {
     return line_number_ != 0 ? line_number_ : entry_->line_number();
   }
+  CpuProfileNode::Type type() const;
 
   unsigned int GetHitLineCount() const {
     return static_cast<unsigned int>(line_ticks_.size());
