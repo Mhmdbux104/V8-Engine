@@ -73,7 +73,6 @@ enum class PrimitiveType { kBoolean, kNumber, kString, kSymbol };
   V(MutableHeapNumberMap, mutable_heap_number_map, MutableHeapNumberMap)       \
   V(NanValue, nan_value, Nan)                                                  \
   V(NoClosuresCellMap, no_closures_cell_map, NoClosuresCellMap)                \
-  V(NoFeedbackCellMap, no_feedback_cell_map, NoFeedbackCellMap)                \
   V(NullValue, null_value, Null)                                               \
   V(OneClosureCellMap, one_closure_cell_map, OneClosureCellMap)                \
   V(PreparseDataMap, preparse_data_map, PreparseDataMap)                       \
@@ -2868,8 +2867,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   // a feedback vector associated with it.
   TNode<Object> LoadFeedbackVectorUnchecked(SloppyTNode<JSFunction> closure);
 
-  TNode<FixedArray> LoadFeedbackCellArray(SloppyTNode<JSFunction> closure,
-                                          Label* if_undefined);
+  TNode<FixedArray> LoadFeedbackCellArray(SloppyTNode<JSFunction> closure);
 
   // Update the type feedback vector.
   void UpdateFeedback(Node* feedback, Node* feedback_vector, Node* slot_id);

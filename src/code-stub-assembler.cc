@@ -10003,10 +10003,13 @@ TNode<Object> CodeStubAssembler::LoadFeedbackVectorUnchecked(
     SloppyTNode<JSFunction> closure) {
   TNode<FeedbackCell> feedback_cell =
       CAST(LoadObjectField(closure, JSFunction::kFeedbackCellOffset));
-  TVARIABLE(Object, maybe_vector, UndefinedConstant());
+  TVARIABLE(HeapObject, maybe_vector, UndefinedConstant());
   Label done(this);
-  GotoIf(IsNoFeedbackCellMap(LoadMap(feedback_cell)), &done);
-  maybe_vector = LoadObjectField(feedback_cell, FeedbackCell::kValueOffset);
+  maybe_vector =
+      CAST(LoadObjectField(feedback_cell, FeedbackCell::kValueOffset));
+  GotoIf(IsFeedbackVector(maybe_vector.value()), &done);
+
+  maybe_vector = UndefinedConstant();
   Goto(&done);
 
   BIND(&done);
@@ -10014,21 +10017,26 @@ TNode<Object> CodeStubAssembler::LoadFeedbackVectorUnchecked(
 }
 
 TNode<FixedArray> CodeStubAssembler::LoadFeedbackCellArray(
-    SloppyTNode<JSFunction> closure, Label* if_undefined) {
+    SloppyTNode<JSFunction> closure) {
   TNode<FeedbackCell> feedback_cell =
       CAST(LoadObjectField(closure, JSFunction::kFeedbackCellOffset));
   TNode<HeapObject> feedback_cell_value =
       CAST(LoadObjectField(feedback_cell, FeedbackCell::kValueOffset));
-  // TODO(mythria): Allocate feedback cell arrays in lite mode too. In lite
-  // mode, we want to allocate feedback vectors lazily. This requires that
-  // feedback cell arrays are allocated always.
-  GotoIf(IsUndefined(feedback_cell_value), if_undefined);
+  TVARIABLE(HeapObject, feedback_cell_array, feedback_cell_value);
+  Label end(this);
+
+  // When feedback vectors are not yet allocated feedback cell contains a
+  // an array of feedback cells used by create closures.
+  GotoIf(IsFixedArray(feedback_cell_value), &end);
 
   // Load FeedbackCellArray from feedback vector.
   TNode<FeedbackVector> vector = CAST(feedback_cell_value);
-  TNode<FixedArray> feedback_cell_array = CAST(LoadObjectField(
+  feedback_cell_array = CAST(LoadObjectField(
       vector, FeedbackVector::kCreateClosureFeedbackCellArrayOffset));
-  return feedback_cell_array;
+  Goto(&end);
+
+  BIND(&end);
+  return CAST(feedback_cell_array.value());
 }
 
 TNode<FeedbackVector> CodeStubAssembler::LoadFeedbackVectorForStub() {

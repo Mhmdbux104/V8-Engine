@@ -127,7 +127,9 @@ void LazyBuiltinsAssembler::CompileLazy(TNode<JSFunction> function) {
       CAST(LoadObjectField(function, JSFunction::kSharedFunctionInfoOffset));
   TNode<Code> sfi_code = GetSharedFunctionInfoCode(shared, &compile_function);
 
-  // Compile function if we don't have a valid feedback vector.
+  // TODO(mythria): Fix this to also consider the case where there is no
+  // feedback vector but the function is compiled. For ex: with lazy feedback
+  // allocation.
   TNode<FeedbackVector> feedback_vector =
       LoadFeedbackVector(function, &compile_function);
 
