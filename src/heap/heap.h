@@ -531,7 +531,7 @@ class Heap {
 
   size_t backing_store_bytes() const { return backing_store_bytes_; }
 
-  void CompactWeakArrayLists(PretenureFlag pretenure);
+  void CompactWeakArrayLists(AllocationType allocation);
 
   void AddRetainedMap(Handle<Map> map);
 
@@ -1382,20 +1382,6 @@ class Heap {
   Heap();
   ~Heap();
 
-  // Selects the proper allocation space based on the pretenuring decision.
-  static AllocationSpace SelectSpace(PretenureFlag pretenure) {
-    switch (pretenure) {
-      case TENURED_READ_ONLY:
-        return RO_SPACE;
-      case TENURED:
-        return OLD_SPACE;
-      case NOT_TENURED:
-        return NEW_SPACE;
-      default:
-        UNREACHABLE();
-    }
-  }
-
   // TODO(hpayer): Remove this translation function as soon as all code is
   // converted to use AllocationType. Also remove PretenureFlag and use
   // Allocation Type instead.
@@ -1422,8 +1408,9 @@ class Heap {
     }
   }
 
-  static bool IsRegularObjectAllocation(AllocationType type) {
-    return AllocationType::kYoung == type || AllocationType::kOld == type;
+  static bool IsRegularObjectAllocation(AllocationType allocation) {
+    return AllocationType::kYoung == allocation ||
+           AllocationType::kOld == allocation;
   }
 
   static size_t DefaultGetExternallyAllocatedMemoryInBytesCallback() {
@@ -1486,7 +1473,7 @@ class Heap {
 
   // Deopts all code that contains allocation instruction which are tenured or
   // not tenured. Moreover it clears the pretenuring allocation site statistics.
-  void ResetAllAllocationSitesDependentCode(PretenureFlag flag);
+  void ResetAllAllocationSitesDependentCode(AllocationType allocation);
 
   // Evaluates local pretenuring for the old space and calls
   // ResetAllTenuredAllocationSitesDependentCode if too many objects died in
@@ -1715,7 +1702,7 @@ class Heap {
   // performed by the runtime and should not be bypassed (to extend this to
   // inlined allocations, use the Heap::DisableInlineAllocation() support).
   V8_WARN_UNUSED_RESULT inline AllocationResult AllocateRaw(
-      int size_in_bytes, AllocationType type,
+      int size_in_bytes, AllocationType allocation,
       AllocationAlignment aligment = kWordAligned);
 
   // This method will try to perform an allocation of a given size of a given
@@ -1724,7 +1711,7 @@ class Heap {
   // times. If after that retry procedure the allocation still fails nullptr is
   // returned.
   HeapObject AllocateRawWithLightRetry(
-      int size, AllocationType type,
+      int size, AllocationType allocation,
       AllocationAlignment alignment = kWordAligned);
 
   // This method will try to perform an allocation of a given size of a given
@@ -1734,7 +1721,7 @@ class Heap {
   // garbage collection is triggered which tries to significantly reduce memory.
   // If the allocation still fails after that a fatal error is thrown.
   HeapObject AllocateRawWithRetryOrFail(
-      int size, AllocationType type,
+      int size, AllocationType allocation,
       AllocationAlignment alignment = kWordAligned);
   HeapObject AllocateRawCodeInLargeObjectSpace(int size);
 
