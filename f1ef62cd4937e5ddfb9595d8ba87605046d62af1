@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c997ff1c_61784bf8",
+        "filename": "src/simulator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2019-03-08T15:33:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f7d7d5d_28ac65de",
+      "revId": "f1ef62cd4937e5ddfb9595d8ba87605046d62af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e22a102e_ba04fd01",
         "filename": "src/simulator.h",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "f1ef62cd4937e5ddfb9595d8ba87605046d62af1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08434047_29d8c263",
+        "filename": "src/simulator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2019-03-08T15:33:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e22a102e_ba04fd01",
+      "revId": "f1ef62cd4937e5ddfb9595d8ba87605046d62af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -83,6 +119,24 @@
       "side": 1,
       "message": "Huh. So to rephrase, the problem is that we call irregexp code two ways: \n\n1. CallCFunction9 from CSA builtins\n2. Through GeneratedCode::Call from the runtime.\n\n1 is a standard C call and expects the target to contain a FD, 2 is our own impl where we dynamically generate a FD. So there\u0027s a mismatch between the two.\n\nCould you explain that in a comment? It\u0027s pretty subtle and will be hard to figure out without an explanation.",
       "parentUuid": "5f32ad94_655ccacb",
+      "revId": "f1ef62cd4937e5ddfb9595d8ba87605046d62af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d48224c8_625bbab6",
+        "filename": "src/simulator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2019-03-08T15:33:42Z",
+      "side": 1,
+      "message": "Yes, that sounds good. Thanks you!",
+      "parentUuid": "d616e7ac_dacd8aa0",
       "revId": "f1ef62cd4937e5ddfb9595d8ba87605046d62af1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
