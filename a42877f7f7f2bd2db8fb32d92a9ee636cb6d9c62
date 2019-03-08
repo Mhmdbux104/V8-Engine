@@ -52,6 +52,24 @@
       "revId": "a42877f7f7f2bd2db8fb32d92a9ee636cb6d9c62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01d5592c_15bd17cd",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-08T11:25:56Z",
+      "side": 1,
+      "message": "Uh, two sad things here:\n1) Someone builds a nice and easy to use benchmarking site which gives totally wrong results.\n2) We cannot write nice code because it\u0027s too slow (or at least slower than the ugly code).\n\nNot sure how much performance matters here, but switched back to explicitly enumerating the elements.",
+      "parentUuid": "7e578ec0_2ad8978c",
+      "revId": "a42877f7f7f2bd2db8fb32d92a9ee636cb6d9c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
