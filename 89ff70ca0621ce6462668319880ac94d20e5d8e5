@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d89c7131_793e0d60",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-08T09:35:17Z",
+      "side": 1,
+      "message": "Could be WeakArrayList | Zero (if not possible yet, please add a TODO)",
+      "revId": "89ff70ca0621ce6462668319880ac94d20e5d8e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50c3cbbb_d3a01578",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-08T09:35:17Z",
+      "side": 1,
+      "message": "q: just \u0027type\u0027 is not possible?",
+      "revId": "89ff70ca0621ce6462668319880ac94d20e5d8e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
