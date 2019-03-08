@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc3296be_adfb4405",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-03-08T10:15:24Z",
+      "side": 1,
+      "message": "The spread operator implicitly uses the iterator protocol, so it\u0027s likely this code is significantly less efficient than the previous version. Explicit is better here.",
+      "revId": "a42877f7f7f2bd2db8fb32d92a9ee636cb6d9c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
