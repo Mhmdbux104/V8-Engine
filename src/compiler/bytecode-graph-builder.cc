@@ -1512,16 +1512,16 @@ void BytecodeGraphBuilder::VisitCreateClosure() {
       isolate());
   FeedbackSlot slot = bytecode_iterator().GetSlotOperand(1);
   FeedbackNexus nexus(feedback_vector(), slot);
-  PretenureFlag tenured =
+  AllocationType allocation =
       interpreter::CreateClosureFlags::PretenuredBit::decode(
           bytecode_iterator().GetFlagOperand(2))
-          ? TENURED
-          : NOT_TENURED;
+          ? AllocationType::kOld
+          : AllocationType::kYoung;
   const Operator* op = javascript()->CreateClosure(
       shared_info, nexus.GetFeedbackCell(),
       handle(jsgraph()->isolate()->builtins()->builtin(Builtins::kCompileLazy),
              isolate()),
-      tenured);
+      allocation);
   Node* closure = NewNode(op);
   environment()->BindAccumulator(closure);
 }

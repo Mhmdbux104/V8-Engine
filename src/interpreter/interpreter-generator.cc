@@ -2624,7 +2624,7 @@ IGNITION_HANDLER(GetTemplateObject, InterpreterAssembler) {
 // CreateClosure <index> <slot> <tenured>
 //
 // Creates a new closure for SharedFunctionInfo at position |index| in the
-// constant pool and with the PretenureFlag <tenured>.
+// constant pool and with the AllocationType::kOld.
 IGNITION_HANDLER(CreateClosure, InterpreterAssembler) {
   Node* shared = LoadConstantPoolEntryAtOperandIndex(0);
   Node* flags = BytecodeOperandFlag(2);
