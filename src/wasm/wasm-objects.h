@@ -304,19 +304,15 @@ class WasmTableObject : public JSObject {
                                           Handle<WasmInstanceObject> instance,
                                           int func_index);
 
-  static bool FunctionTableEntryIsNull(Isolate* isolate,
-                                       Handle<WasmTableObject> table,
-                                       int index);
-
-  static Handle<WasmInstanceObject> GetFunctionIndexOfFunctionTableEntry(
-      Handle<WasmTableObject> table, int index);
-
-  static MaybeHandle<WasmInstanceObject> GetInstanceOfFunctionTableEntry(
-      Isolate* isolate, Handle<WasmTableObject> table, int index);
-
-  static int GetFunctionIndexOfFunctionTableEntry(Isolate* isolate,
-                                                  Handle<WasmTableObject> table,
-                                                  int index);
+  // This function reads the content of a function table entry and returns it
+  // through the out parameters {is_valid}, {is_null}, {instance}, and
+  // {function_index}.
+  static void GetFunctionTableEntry(Isolate* isolate,
+                                    Handle<WasmTableObject> table,
+                                    int entry_index, bool* is_valid,
+                                    bool* is_null,
+                                    MaybeHandle<WasmInstanceObject>* instance,
+                                    int* function_index);
 
   OBJECT_CONSTRUCTORS(WasmTableObject, JSObject);
 };

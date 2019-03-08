@@ -870,24 +870,23 @@ bool InstanceBuilder::ProcessImportedTable(Handle<WasmInstanceObject> instance,
   // Initialize the dispatch table with the (foreign) JS functions
   // that are already in the table.
   for (int i = 0; i < imported_table_size; ++i) {
-    // TODO(ahaas): Extract this code here into a function on WasmTableObject.
-    Handle<Object> val(table_object->elements()->get(i), isolate_);
-    if (WasmTableObject::FunctionTableEntryIsNull(isolate_, table_object, i)) {
-      continue;
-    }
-    MaybeHandle<WasmInstanceObject> maybe_target_instance =
-        WasmTableObject::GetInstanceOfFunctionTableEntry(isolate_, table_object,
-                                                         i);
-    Handle<WasmInstanceObject> target_instance;
-    if (!maybe_target_instance.ToHandle(&target_instance)) {
-      // No instance was attached to the table entry, which means that it is
-      // not a valid wasm function.
+    bool is_valid;
+    bool is_null;
+    MaybeHandle<WasmInstanceObject> maybe_target_instance;
+    int function_index;
+    WasmTableObject::GetFunctionTableEntry(isolate_, table_object, i, &is_valid,
+                                           &is_null, &maybe_target_instance,
+                                           &function_index);
+    if (!is_valid) {
       thrower_->LinkError("table import %d[%d] is not a wasm function",
                           import_index, i);
       return false;
     }
-    int function_index = WasmTableObject::GetFunctionIndexOfFunctionTableEntry(
-        isolate_, table_object, i);
+    if (is_null) continue;
+
+    Handle<WasmInstanceObject> target_instance =
+        maybe_target_instance.ToHandleChecked();
+
     FunctionSig* sig = target_instance->module_object()
                            ->module()
                            ->functions[function_index]
