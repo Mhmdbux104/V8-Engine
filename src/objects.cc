@@ -2397,7 +2397,12 @@ void HeapObject::RehashBasedOnMap(ReadOnlyRoots roots) {
       DCHECK_EQ(0, SmallOrderedNameDictionary::cast(*this)->NumberOfElements());
       break;
     default:
-      break;
+      // Rare case, rehashing read-only space strings before being sealed.
+      if (IsString()) {
+        String::cast(*this)->Hash();
+        break;
+      }
+      UNREACHABLE();
   }
 }
 
