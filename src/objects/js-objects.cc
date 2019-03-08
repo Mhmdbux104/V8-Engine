@@ -4927,26 +4927,60 @@ void JSFunction::MarkForOptimization(ConcurrencyMode mode) {
 }
 
 // static
+void JSFunction::EnsureClosureFeedbackCellArray(Handle<JSFunction> function) {
+  Isolate* const isolate = function->GetIsolate();
+  DCHECK(function->shared()->is_compiled());
+  DCHECK(function->shared()->HasFeedbackMetadata());
+  if (function->has_closure_feedback_cell_array() ||
+      function->has_feedback_vector())
+    return;
+  if (function->shared()->HasAsmWasmData()) return;
+
+  Handle<SharedFunctionInfo> shared(function->shared(), isolate);
+  DCHECK(function->shared()->HasBytecodeArray());
+  Handle<HeapObject> feedback_cell_array =
+      FeedbackVector::NewClosureFeedbackCellArray(isolate, shared);
+  if (function->raw_feedback_cell() == isolate->heap()->many_closures_cell()) {
+    Handle<FeedbackCell> feedback_cell =
+        isolate->factory()->NewOneClosureCell(feedback_cell_array);
+    function->set_raw_feedback_cell(*feedback_cell);
+  } else {
+    function->raw_feedback_cell()->set_value(*feedback_cell_array);
+  }
+}
+
+// static
 void JSFunction::EnsureFeedbackVector(Handle<JSFunction> function) {
   Isolate* const isolate = function->GetIsolate();
   DCHECK(function->shared()->is_compiled());
-  DCHECK(FLAG_lite_mode || function->shared()->HasFeedbackMetadata());
-  if (!function->has_feedback_vector() &&
-      function->shared()->HasFeedbackMetadata()) {
-    Handle<SharedFunctionInfo> shared(function->shared(), isolate);
-    if (!shared->HasAsmWasmData()) {
-      DCHECK(function->shared()->HasBytecodeArray());
-      Handle<FeedbackVector> feedback_vector =
-          FeedbackVector::New(isolate, shared);
-      if (function->raw_feedback_cell() ==
-          isolate->heap()->many_closures_cell()) {
-        Handle<FeedbackCell> feedback_cell =
-            isolate->factory()->NewOneClosureCell(feedback_vector);
-        function->set_raw_feedback_cell(*feedback_cell);
-      } else {
-        function->raw_feedback_cell()->set_value(*feedback_vector);
-      }
-    }
+  DCHECK(function->shared()->HasFeedbackMetadata());
+  if (function->has_feedback_vector()) return;
+  if (function->shared()->HasAsmWasmData()) return;
+
+  Handle<SharedFunctionInfo> shared(function->shared(), isolate);
+  Handle<FixedArray> closure_feedback_cell_array;
+  if (function->has_closure_feedback_cell_array()) {
+    closure_feedback_cell_array =
+        handle(function->closure_feedback_cell_array(), isolate);
+  }
+  DCHECK(function->shared()->HasBytecodeArray());
+  Handle<HeapObject> feedback_vector = FeedbackVector::NewFullVector(
+      isolate, shared, closure_feedback_cell_array);
+  if (function->raw_feedback_cell() == isolate->heap()->many_closures_cell()) {
+    Handle<FeedbackCell> feedback_cell =
+        isolate->factory()->NewOneClosureCell(feedback_vector);
+    function->set_raw_feedback_cell(*feedback_cell);
+  } else {
+    function->raw_feedback_cell()->set_value(*feedback_vector);
+  }
+}
+
+// static
+void JSFunction::InitializeClosureFeedbackCell(Handle<JSFunction> function) {
+  if (FLAG_lite_mode) {
+    EnsureClosureFeedbackCellArray(function);
+  } else {
+    EnsureFeedbackVector(function);
   }
 }
 
