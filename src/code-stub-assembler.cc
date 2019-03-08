@@ -10003,9 +10003,32 @@ TNode<Object> CodeStubAssembler::LoadFeedbackVectorUnchecked(
     SloppyTNode<JSFunction> closure) {
   TNode<FeedbackCell> feedback_cell =
       CAST(LoadObjectField(closure, JSFunction::kFeedbackCellOffset));
-  TNode<Object> maybe_vector =
-      LoadObjectField(feedback_cell, FeedbackCell::kValueOffset);
-  return maybe_vector;
+  TVARIABLE(Object, maybe_vector, UndefinedConstant());
+  Label done(this);
+  GotoIf(IsNoFeedbackCellMap(LoadMap(feedback_cell)), &done);
+  maybe_vector = LoadObjectField(feedback_cell, FeedbackCell::kValueOffset);
+  Goto(&done);
+
+  BIND(&done);
+  return maybe_vector.value();
+}
+
+TNode<FixedArray> CodeStubAssembler::LoadClosureFeedbackArray(
+    SloppyTNode<JSFunction> closure, Label* if_undefined) {
+  TNode<FeedbackCell> feedback_cell =
+      CAST(LoadObjectField(closure, JSFunction::kFeedbackCellOffset));
+  TNode<HeapObject> feedback_cell_value =
+      CAST(LoadObjectField(feedback_cell, FeedbackCell::kValueOffset));
+  // TODO(mythria): Allocate feedback cell arrays in lite mode too. In lite
+  // mode, we want to allocate feedback vectors lazily. This requires that
+  // feedback cell arrays are allocated always.
+  GotoIf(IsUndefined(feedback_cell_value), if_undefined);
+
+  // Load FeedbackCellArray from feedback vector.
+  TNode<FeedbackVector> vector = CAST(feedback_cell_value);
+  TNode<FixedArray> feedback_cell_array = CAST(
+      LoadObjectField(vector, FeedbackVector::kClosureFeedbackCellArrayOffset));
+  return feedback_cell_array;
 }
 
 TNode<FeedbackVector> CodeStubAssembler::LoadFeedbackVectorForStub() {
