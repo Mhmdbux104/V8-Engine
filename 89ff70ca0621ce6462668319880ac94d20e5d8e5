@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "33c1ca9f_f27c7408",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-03-08T20:16:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d89c7131_793e0d60",
+      "revId": "89ff70ca0621ce6462668319880ac94d20e5d8e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50c3cbbb_d3a01578",
         "filename": "src/builtins/base.tq",
         "patchSetId": 12
@@ -33,6 +51,24 @@
       "revId": "89ff70ca0621ce6462668319880ac94d20e5d8e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfd7e613_e2b26590",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-03-08T20:16:19Z",
+      "side": 1,
+      "message": "it will be Syntax error now since Torque parser confuses that \u0027type\u0027 with reserved keyword.",
+      "parentUuid": "50c3cbbb_d3a01578",
+      "revId": "89ff70ca0621ce6462668319880ac94d20e5d8e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

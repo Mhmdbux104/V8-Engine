@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "173e48ec_e332340b",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-03-08T20:16:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "596d38e3_3aed7351",
+      "range": {
+        "startLine": 184,
+        "startChar": 2,
+        "endLine": 184,
+        "endChar": 22
+      },
+      "revId": "ee4d2ec44614c455b04a603925bb5f47fed107f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4c094c2_5ae1571e",
         "filename": "src/builtins/base.tq",
         "patchSetId": 8
@@ -189,6 +213,30 @@
       "revId": "ee4d2ec44614c455b04a603925bb5f47fed107f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "195ceb1d_3e22ab49",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-03-08T20:16:19Z",
+      "side": 1,
+      "message": "Got it, thanks Jakob!",
+      "parentUuid": "41f8c5cc_930e29bf",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 34
+      },
+      "revId": "ee4d2ec44614c455b04a603925bb5f47fed107f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
