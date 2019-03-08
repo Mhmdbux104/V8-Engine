@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9c8707f_002a2ecf",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1386,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-03-08T13:46:53Z",
+      "side": 0,
+      "message": "Nice!",
+      "range": {
+        "startLine": 1386,
+        "startChar": 2,
+        "endLine": 1386,
+        "endChar": 63
+      },
+      "revId": "e762b7db23fe23a3f23737f1774bdcee43eb65c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
