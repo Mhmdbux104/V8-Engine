@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36713b3b_8cdb560c",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-03-08T09:11:23Z",
+      "side": 1,
+      "message": "I renamed this method to limit confusion.",
+      "range": {
+        "startLine": 511,
+        "startChar": 7,
+        "endLine": 511,
+        "endChar": 23
+      },
+      "revId": "9c907f4e740edf525775aa48162c9cb785bcade8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ec9814f_22468e35",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-03-08T09:11:23Z",
+      "side": 1,
+      "message": "I am not sure if it is safe to call this here; if not, we can always compute this values from object_size.",
+      "revId": "9c907f4e740edf525775aa48162c9cb785bcade8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
