@@ -16,6 +16,24 @@
       "revId": "802d464657ce4061e04c164af697bd6c5c2d0725",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "416a53a6_866eb80b",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1078,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-03-08T09:49:52Z",
+      "side": 1,
+      "message": "Yes, it should be safe and we can use it directly to compute the entries (as in the other patch)",
+      "parentUuid": "e27ed417_728c3fed",
+      "revId": "802d464657ce4061e04c164af697bd6c5c2d0725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -39,6 +39,24 @@
       "revId": "9c907f4e740edf525775aa48162c9cb785bcade8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99009388_db04bad2",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-03-08T09:49:52Z",
+      "side": 1,
+      "message": "Accessing capacity should be safe here because it is a simple load and the field is immutable after initialization.",
+      "parentUuid": "7ec9814f_22468e35",
+      "revId": "9c907f4e740edf525775aa48162c9cb785bcade8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
