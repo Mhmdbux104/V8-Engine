@@ -2881,6 +2881,15 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
       SimpleInstallGetter(isolate_, prototype,
                           factory->InternalizeUtf8String("format"),
                           Builtins::kDateTimeFormatPrototypeFormat, false);
+
+      if (FLAG_harmony_intl_date_format_range) {
+        SimpleInstallFunction(isolate_, prototype, "formatRange",
+                              Builtins::kDateTimeFormatPrototypeFormatRange, 2,
+                              false);
+        SimpleInstallFunction(
+            isolate_, prototype, "formatRangeToParts",
+            Builtins::kDateTimeFormatPrototypeFormatRangeToParts, 2, false);
+      }
     }
 
     {  // -- N u m b e r F o r m a t
@@ -4246,6 +4255,7 @@ EMPTY_INITIALIZE_GLOBAL_FOR_FEATURE(harmony_hashbang)
 
 #ifdef V8_INTL_SUPPORT
 EMPTY_INITIALIZE_GLOBAL_FOR_FEATURE(harmony_intl_bigint)
+EMPTY_INITIALIZE_GLOBAL_FOR_FEATURE(harmony_intl_date_format_range)
 EMPTY_INITIALIZE_GLOBAL_FOR_FEATURE(harmony_intl_datetime_style)
 #endif  // V8_INTL_SUPPORT
 
