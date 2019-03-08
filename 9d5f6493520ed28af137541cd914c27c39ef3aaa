@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b66b6eaf_ffb05cc8",
+        "filename": "src/builtins/array-shift.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-03-08T10:40:43Z",
+      "side": 1,
+      "message": "Yeah, I moved array::EnsureWriteableFastElements() into EnsureArrayPushable(). To *really* have a pushable array means that you don\u0027t have a COW array. Our previous definition of \"pushable\" was only concerned with attributes on the map.",
+      "parentUuid": "3dd65c0e_4800011d",
+      "range": {
+        "startLine": 12,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 0
+      },
+      "revId": "9d5f6493520ed28af137541cd914c27c39ef3aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87ed6088_f352b217",
         "filename": "src/builtins/array-shift.tq",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "9d5f6493520ed28af137541cd914c27c39ef3aaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9a3959d_e399e4bb",
+        "filename": "src/builtins/array-shift.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-03-08T10:40:43Z",
+      "side": 1,
+      "message": "Done as you suggested, added a length changing method on the witness that asserts we are pushable.",
+      "parentUuid": "87ed6088_f352b217",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 39
+      },
+      "revId": "9d5f6493520ed28af137541cd914c27c39ef3aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3dac90a8_7fc59a4e",
+        "filename": "src/builtins/array-shift.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-03-08T10:40:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d8121b3_b09aadc0",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 42
+      },
+      "revId": "9d5f6493520ed28af137541cd914c27c39ef3aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1857457a_a0c70d00",
         "filename": "src/builtins/array-shift.tq",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "9d5f6493520ed28af137541cd914c27c39ef3aaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "587257e0_65a47853",
+        "filename": "src/builtins/array-shift.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-03-08T10:40:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1857457a_a0c70d00",
+      "range": {
+        "startLine": 97,
+        "startChar": 27,
+        "endLine": 97,
+        "endChar": 39
+      },
+      "revId": "9d5f6493520ed28af137541cd914c27c39ef3aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "5f308443_97ef01f8",
+        "filename": "src/builtins/array-shift.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-03-08T10:40:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0735e1b3_2cb377d3",
+      "range": {
+        "startLine": 100,
+        "startChar": 39,
+        "endLine": 100,
+        "endChar": 51
+      },
+      "revId": "9d5f6493520ed28af137541cd914c27c39ef3aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e027ca5_d8b46eea",
         "filename": "src/builtins/array-shift.tq",
         "patchSetId": 4
@@ -137,6 +257,30 @@
       "revId": "9d5f6493520ed28af137541cd914c27c39ef3aaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9a9d9af_276be5eb",
+        "filename": "src/builtins/array-shift.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-03-08T10:40:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e027ca5_d8b46eea",
+      "range": {
+        "startLine": 110,
+        "startChar": 62,
+        "endLine": 110,
+        "endChar": 70
+      },
+      "revId": "9d5f6493520ed28af137541cd914c27c39ef3aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
