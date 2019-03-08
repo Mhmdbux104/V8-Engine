@@ -21,6 +21,7 @@
 #include "src/wasm/module-compiler.h"
 #include "src/wasm/module-decoder.h"
 #include "src/wasm/module-instantiate.h"
+#include "src/wasm/value-type.h"
 #include "src/wasm/wasm-code-manager.h"
 #include "src/wasm/wasm-engine.h"
 #include "src/wasm/wasm-limits.h"
@@ -776,9 +777,10 @@ bool WasmModuleObject::GetPositionInfo(uint32_t position,
   return true;
 }
 
-Handle<WasmTableObject> WasmTableObject::New(Isolate* isolate, uint32_t initial,
-                                             uint32_t maximum,
-                                             Handle<FixedArray>* js_functions) {
+Handle<WasmTableObject> WasmTableObject::New(Isolate* isolate,
+                                             wasm::ValueType type,
+                                             uint32_t initial, uint32_t maximum,
+                                             Handle<FixedArray>* elements) {
   Handle<JSFunction> table_ctor(
       isolate->native_context()->wasm_table_constructor(), isolate);
   auto table_obj = Handle<WasmTableObject>::cast(
@@ -789,13 +791,15 @@ Handle<WasmTableObject> WasmTableObject::New(Isolate* isolate, uint32_t initial,
   for (int i = 0; i < static_cast<int>(initial); ++i) {
     backing_store->set(i, null);
   }
+
+  table_obj->set_type(static_cast<int>(type));
   table_obj->set_elements(*backing_store);
   Handle<Object> max = isolate->factory()->NewNumberFromUint(maximum);
   table_obj->set_maximum_length(*max);
 
   table_obj->set_dispatch_tables(ReadOnlyRoots(isolate).empty_fixed_array());
-  if (js_functions != nullptr) {
-    *js_functions = backing_store;
+  if (elements != nullptr) {
+    *elements = backing_store;
   }
   return Handle<WasmTableObject>::cast(table_obj);
 }
@@ -849,15 +853,32 @@ void WasmTableObject::Grow(Isolate* isolate, uint32_t count) {
 }
 
 void WasmTableObject::Set(Isolate* isolate, Handle<WasmTableObject> table,
-                          uint32_t table_index, Handle<JSFunction> function) {
-  Handle<FixedArray> array(table->elements(), isolate);
-  if (function.is_null()) {
-    ClearDispatchTables(isolate, table, table_index);  // Degenerate case.
-    array->set(table_index, ReadOnlyRoots(isolate).null_value());
+                          int table_index, Handle<Object> element) {
+  Handle<FixedArray> elements(table->elements(), isolate);
+
+  if (table_index >= elements->length()) {
+    isolate->Throw(*isolate->factory()->NewRangeError(
+        MessageTemplate::kWasmTrapFuncInvalid));
+    return;
+  }
+  if (table->table_type() == wasm::kWasmAnyRef) {
+    elements->set(table_index, *element);
     return;
   }
 
-  auto exported_function = Handle<WasmExportedFunction>::cast(function);
+  if (element.is_null()) {
+    ClearDispatchTables(isolate, table, table_index);  // Degenerate case.
+    elements->set(table_index, ReadOnlyRoots(isolate).null_value());
+    return;
+  }
+
+  if (!WasmExportedFunction::IsWasmExportedFunction(*element)) {
+    isolate->Throw(
+        *isolate->factory()->NewTypeError(MessageTemplate::kInvalidArgument));
+    return;
+  }
+
+  auto exported_function = Handle<WasmExportedFunction>::cast(element);
   Handle<WasmInstanceObject> target_instance(exported_function->instance(),
                                              isolate);
   int func_index = exported_function->function_index();
@@ -867,7 +888,7 @@ void WasmTableObject::Set(Isolate* isolate, Handle<WasmTableObject> table,
   UpdateDispatchTables(isolate, table, table_index, wasm_function->sig,
                        handle(exported_function->instance(), isolate),
                        func_index);
-  array->set(table_index, *function);
+  elements->set(table_index, *element);
 }
 
 MaybeHandle<Object> WasmTableObject::Get(Isolate* isolate,
@@ -880,6 +901,11 @@ MaybeHandle<Object> WasmTableObject::Get(Isolate* isolate,
     return MaybeHandle<Object>();
   }
   Handle<Object> element(elements->get(table_index), isolate);
+
+  // First we handle the easy anyref table case.
+  if (table->table_type() == wasm::kWasmAnyRef) return element;
+
+  // Now we handle the anyfunc case.
   if (WasmExportedFunction::IsWasmExportedFunction(*element)) {
     return element;
   }
@@ -962,6 +988,57 @@ void WasmTableObject::ClearDispatchTables(Isolate* isolate,
     DCHECK_LT(index, target_instance->indirect_function_table_size());
     IndirectFunctionTableEntry(target_instance, index).clear();
   }
+}
+
+void WasmTableObject::SetFunctionTablePlaceholder(
+    Isolate* isolate, Handle<WasmTableObject> table, int entry_index,
+    Handle<WasmInstanceObject> instance, int func_index) {
+  // Put (instance, func_index) as a Tuple2 into the table_index.
+  // The {WasmExportedFunction} will be created lazily.
+  Handle<Tuple2> tuple = isolate->factory()->NewTuple2(
+      instance, Handle<Smi>(Smi::FromInt(func_index), isolate), NOT_TENURED);
+  table->elements()->set(entry_index, *tuple);
+}
+
+bool WasmTableObject::FunctionTableEntryIsNull(Isolate* isolate,
+                                               Handle<WasmTableObject> table,
+                                               int index) {
+  DCHECK_LT(index, table->elements()->length());
+  return table->elements()->get(index)->IsNull(isolate);
+}
+
+MaybeHandle<WasmInstanceObject>
+WasmTableObject::GetInstanceOfFunctionTableEntry(Isolate* isolate,
+                                                 Handle<WasmTableObject> table,
+                                                 int index) {
+  // TODO(ahaas): Check the type of the table here when the table has a type.
+  DCHECK_LT(index, table->elements()->length());
+  Handle<Object> val(table->elements()->get(index), isolate);
+
+  if (WasmExportedFunction::IsWasmExportedFunction(*val)) {
+    auto target_func = Handle<WasmExportedFunction>::cast(val);
+    return handle(target_func->instance(), isolate);
+  } else if (val->IsTuple2()) {
+    auto tuple = Handle<Tuple2>::cast(val);
+    return handle(WasmInstanceObject::cast(tuple->value1()), isolate);
+  }
+  return {};
+}
+
+int WasmTableObject::GetFunctionIndexOfFunctionTableEntry(
+    Isolate* isolate, Handle<WasmTableObject> table, int index) {
+  // TODO(ahaas): Check the type of the table here when the table has a type.
+  DCHECK_LT(index, table->elements()->length());
+  Handle<Object> val(table->elements()->get(index), isolate);
+
+  if (WasmExportedFunction::IsWasmExportedFunction(*val)) {
+    auto target_func = Handle<WasmExportedFunction>::cast(val);
+    return target_func->function_index();
+  } else if (val->IsTuple2()) {
+    auto tuple = Handle<Tuple2>::cast(val);
+    return Smi::cast(tuple->value2()).value();
+  }
+  UNREACHABLE();
 }
 
 namespace {
