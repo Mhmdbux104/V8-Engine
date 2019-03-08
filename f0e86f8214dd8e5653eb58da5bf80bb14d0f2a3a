@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad74eeda_d9c94133",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-03-08T10:22:44Z",
+      "side": 1,
+      "message": "I think the overall complexity will be much less if we reduce this down to one call, as the three calls have three prototypes, three implementations, and still force the caller to check the return values.\n\nAlso, I don\u0027t understand where there are two overloads of GetFunctionIndexOfFunctionTableEntry(), one which returns an instance?",
+      "revId": "f0e86f8214dd8e5653eb58da5bf80bb14d0f2a3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
