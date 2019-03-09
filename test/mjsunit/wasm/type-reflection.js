@@ -34,3 +34,32 @@ assertSame("anyfunc", table_type.element);
 assertThrows(
   () => Table.type(new Memory({initial:1})), TypeError,
   "WebAssembly.Table.type(): Argument 0 must be a WebAssembly.Table");
+
+let Global = WebAssembly.Global;
+let global = new Global({value: "i32", mutable: true});
+let global_type = Global.type(global);
+assertSame("i32", global_type.value);
+assertSame(true, global_type.mutable);
+global = new Global({value: "i32"});
+global_type = Global.type(global);
+assertSame("i32", global_type.value);
+assertSame(false, global_type.mutable);
+global = new Global({value: "i64"});
+global_type = Global.type(global);
+assertSame("i64", global_type.value);
+assertSame(false, global_type.mutable);
+global = new Global({value: "f32"});
+global_type = Global.type(global);
+assertSame("f32", global_type.value);
+assertSame(false, global_type.mutable);
+global = new Global({value: "f64"});
+global_type = Global.type(global);
+assertSame("f64", global_type.value);
+assertSame(false, global_type.mutable);
+global = new Global({value: "anyref"});
+global_type = Global.type(global);
+assertSame("anyref", global_type.value);
+assertSame(false, global_type.mutable);
+assertThrows(
+  () => Global.type(new Memory({initial:1})), TypeError,
+  "WebAssembly.Global.type(): Argument 0 must be a WebAssembly.Global");
