@@ -272,6 +272,8 @@ class WasmTableObject : public JSObject {
   inline uint32_t current_length();
   void Grow(Isolate* isolate, uint32_t count);
 
+  inline bool has_maximum_length();
+
   static Handle<WasmTableObject> New(Isolate* isolate, uint32_t initial,
                                      uint32_t maximum,
                                      Handle<FixedArray>* js_functions);

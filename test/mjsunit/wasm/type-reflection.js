@@ -8,15 +8,29 @@ load('test/mjsunit/wasm/wasm-module-builder.js');
 
 let Memory = WebAssembly.Memory;
 let mem = new Memory({initial: 1});
-let type = WebAssembly.Memory.type(mem);
-assertSame(1, type.minimum);
-assertSame(undefined, type.maximum);
+let mem_type = Memory.type(mem);
+assertSame(1, mem_type.minimum);
+assertSame(undefined, mem_type.maximum);
 mem = new Memory({initial: 2, maximum: 15});
-type = WebAssembly.Memory.type(mem);
-assertSame(2, type.minimum);
-assertSame(15, type.maximum);
+mem_type = Memory.type(mem);
+assertSame(2, mem_type.minimum);
+assertSame(15, mem_type.maximum);
 assertThrows(
-  () => WebAssembly.Memory.type(
-    new WebAssembly.Table({initial:1, element: "anyfunc"})),
+  () => Memory.type(new WebAssembly.Table({initial:1, element: "anyfunc"})),
   TypeError,
   "WebAssembly.Memory.type(): Argument 0 must be a WebAssembly.Memory");
+
+let Table = WebAssembly.Table;
+let table = new Table({initial: 1, element: "anyfunc"});
+let table_type = Table.type(table);
+assertSame(1, table_type.minimum);
+assertSame("anyfunc", table_type.element);
+assertSame(undefined, table_type.maximum);
+table = new Table({initial: 2, maximum: 15, element: "anyfunc"});
+table_type = Table.type(table);
+assertSame(2, table_type.minimum);
+assertSame(15, table_type.maximum);
+assertSame("anyfunc", table_type.element);
+assertThrows(
+  () => Table.type(new Memory({initial:1})), TypeError,
+  "WebAssembly.Table.type(): Argument 0 must be a WebAssembly.Table");

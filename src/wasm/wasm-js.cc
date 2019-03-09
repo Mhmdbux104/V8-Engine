@@ -192,6 +192,7 @@ Local<String> v8_str(Isolate* isolate, const char* str) {
 
 GET_FIRST_ARGUMENT_AS(Module)
 GET_FIRST_ARGUMENT_AS(Memory)
+GET_FIRST_ARGUMENT_AS(Table)
 
 #undef GET_FIRST_ARGUMENT_AS
 
@@ -1048,7 +1049,7 @@ void WebAssemblyTable(const v8::FunctionCallbackInfo<v8::Value>& args) {
     return;
   }
   // The descriptor's 'maximum'.
-  int64_t maximum = -1;
+  int64_t maximum = i::wasm::kV8InvalidMaxWasmTableSize;
   if (!GetOptionalIntegerProperty(isolate, &thrower, context, descriptor,
                                   v8_str(isolate, "maximum"), &maximum, initial,
                                   i::wasm::max_table_init_entries())) {
@@ -1430,6 +1431,49 @@ void WebAssemblyTableSet(const v8::FunctionCallbackInfo<v8::Value>& args) {
                               : i::Handle<i::JSFunction>::cast(value));
 }
 
+// WebAssembly.Table.type(WebAssembly.Table) -> TableType
+void WebAssemblyTableGetType(const v8::FunctionCallbackInfo<v8::Value>& args) {
+  HandleScope scope(args.GetIsolate());
+  v8::Isolate* isolate = args.GetIsolate();
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  ScheduledErrorThrower thrower(i_isolate, "WebAssembly.Table.type()");
+
+  auto maybe_table = GetFirstArgumentAsTable(args, &thrower);
+  if (thrower.error()) return;
+  i::Handle<i::WasmTableObject> receiver = maybe_table.ToHandleChecked();
+  v8::Local<v8::Object> ret = v8::Object::New(isolate);
+
+  // TODO(aseemgarg): update anyfunc to funcref
+  Maybe<bool> element_added = ret->CreateDataProperty(
+      isolate->GetCurrentContext(), v8_str(isolate, "element"),
+      v8_str(isolate, "anyfunc"));
+  if (!element_added.IsJust() || !element_added.FromJust()) {
+    return;
+  }
+
+  uint32_t curr_size = receiver->current_length();
+  DCHECK_LE(curr_size, std::numeric_limits<uint32_t>::max());
+  Maybe<bool> min_added = ret->CreateDataProperty(
+      isolate->GetCurrentContext(), v8_str(isolate, "minimum"),
+      v8::Integer::NewFromUnsigned(isolate, static_cast<uint32_t>(curr_size)));
+  if (!min_added.IsJust() || !min_added.FromJust()) {
+    return;
+  }
+
+  if (receiver->has_maximum_length()) {
+    uint64_t max_size = receiver->maximum_length()->Number();
+    Maybe<bool> max_added = ret->CreateDataProperty(
+        isolate->GetCurrentContext(), v8_str(isolate, "maximum"),
+        v8::Integer::NewFromUnsigned(isolate, static_cast<uint32_t>(max_size)));
+    if (!max_added.IsJust() || !max_added.FromJust()) {
+      return;
+    }
+  }
+
+  v8::ReturnValue<v8::Value> return_value = args.GetReturnValue();
+  return_value.Set(ret);
+}
+
 // WebAssembly.Memory.grow(num) -> num
 void WebAssemblyMemoryGrow(const v8::FunctionCallbackInfo<v8::Value>& args) {
   v8::Isolate* isolate = args.GetIsolate();
@@ -1511,13 +1555,12 @@ void WebAssemblyMemoryGetType(const v8::FunctionCallbackInfo<v8::Value>& args) {
   auto maybe_memory = GetFirstArgumentAsMemory(args, &thrower);
   if (thrower.error()) return;
   i::Handle<i::WasmMemoryObject> receiver = maybe_memory.ToHandleChecked();
+  v8::Local<v8::Object> ret = v8::Object::New(isolate);
 
   i::Handle<i::Object> buffer_obj(receiver->array_buffer(), i_isolate);
   DCHECK(buffer_obj->IsJSArrayBuffer());
   i::Handle<i::JSArrayBuffer> buffer(i::JSArrayBuffer::cast(*buffer_obj),
                                      i_isolate);
-  v8::Local<v8::Object> ret = v8::Object::New(isolate);
-
   uint64_t curr_size = buffer->byte_length() / i::wasm::kWasmPageSize;
   DCHECK_LE(curr_size, std::numeric_limits<uint32_t>::max());
   Maybe<bool> min_added = ret->CreateDataProperty(
@@ -1840,6 +1883,9 @@ void WasmJs::Install(Isolate* isolate, bool exposed_on_global_object) {
   InstallFunc(isolate, table_proto, "grow", WebAssemblyTableGrow, 1);
   InstallFunc(isolate, table_proto, "get", WebAssemblyTableGet, 1);
   InstallFunc(isolate, table_proto, "set", WebAssemblyTableSet, 2);
+  if (i::FLAG_experimental_wasm_type_reflection) {
+    InstallFunc(isolate, table_constructor, "type", WebAssemblyTableGetType, 1);
+  }
   JSObject::AddProperty(isolate, table_proto, factory->to_string_tag_symbol(),
                         v8_str(isolate, "WebAssembly.Table"), ro_attributes);
 

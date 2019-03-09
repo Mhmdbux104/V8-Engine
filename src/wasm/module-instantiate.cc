@@ -1363,8 +1363,9 @@ void InstanceBuilder::ProcessExports(Handle<WasmInstanceObject> instance) {
         TableInstance& table_instance = table_instances_[exp.index];
         const WasmTable& table = module_->tables[exp.index];
         if (table_instance.table_object.is_null()) {
-          uint32_t maximum = table.has_maximum_size ? table.maximum_size
-                                                    : FLAG_wasm_max_table_size;
+          uint32_t maximum = table.has_maximum_size
+                                 ? table.maximum_size
+                                 : kV8InvalidMaxWasmTableSize;
           table_instance.table_object =
               WasmTableObject::New(isolate_, table.initial_size, maximum,
                                    &table_instance.js_functions);
