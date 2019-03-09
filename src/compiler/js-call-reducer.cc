@@ -3625,6 +3625,8 @@ Reduction JSCallReducer::ReduceJSCall(Node* node,
       return ReduceStringPrototypeCharAt(node);
     case Builtins::kStringPrototypeStartsWith:
       return ReduceStringPrototypeStartsWith(node);
+    case Builtins::kStringPrototypeEndsWith:
+      return ReduceStringPrototypeEndsWith(node);
     case Builtins::kStringPrototypeCharCodeAt:
       return ReduceStringPrototypeStringAt(simplified()->StringCharCodeAt(),
                                            node);
@@ -5224,6 +5226,113 @@ Reduction JSCallReducer::ReduceStringPrototypeStartsWith(Node* node) {
                              vtrue, vfalse, control);
         effect =
             graph()->NewNode(common()->EffectPhi(2), etrue, efalse, control);
+
+        ReplaceWithValue(node, value, effect, control);
+        return Replace(value);
+      }
+    }
+  }
+
+  return NoChange();
+}
+
+// ES section 21.1.3.6
+// String.prototype.endsWith ( searchString [ , endPosition ] )
+Reduction JSCallReducer::ReduceStringPrototypeEndsWith(Node* node) {
+  DCHECK_EQ(IrOpcode::kJSCall, node->opcode());
+  CallParameters const& p = CallParametersOf(node->op());
+  if (p.speculation_mode() == SpeculationMode::kDisallowSpeculation) {
+    return NoChange();
+  }
+
+  Node* search_string = NodeProperties::GetValueInput(node, 2);
+
+  HeapObjectMatcher m(search_string);
+  if (m.HasValue()) {
+    ObjectRef target_ref = m.Ref(broker());
+    if (target_ref.IsString()) {
+      StringRef str = target_ref.AsString();
+      if (str.length() == 1) {
+        Node* string = NodeProperties::GetValueInput(node, 1);
+        Node* end_position = node->op()->ValueInputCount() >= 4
+                                 ? NodeProperties::GetValueInput(node, 3)
+                                 : jsgraph()->UndefinedConstant();
+
+        Node* effect = NodeProperties::GetEffectInput(node);
+        Node* control = NodeProperties::GetControlInput(node);
+
+        string = effect = graph()->NewNode(
+            simplified()->CheckString(p.feedback()), string, effect, control);
+
+        Node* string_length =
+            graph()->NewNode(simplified()->StringLength(), string);
+
+        // Branch 1: end_position = end_position || string_length
+        Node* check1 =
+            graph()->NewNode(simplified()->ReferenceEqual(), end_position,
+                             jsgraph()->UndefinedConstant());
+        Node* branch1 = graph()->NewNode(common()->Branch(BranchHint::kTrue),
+                                         check1, control);
+
+        // end_position is Undefined
+        Node* if_true1 = graph()->NewNode(common()->IfTrue(), branch1);
+        Node* etrue1 = effect;
+        Node* vtrue1 =
+            graph()->NewNode(simplified()->NumberSubtract(), string_length,
+                             jsgraph()->OneConstant());
+
+        // end_position is not Undefined
+        Node* if_false1 = graph()->NewNode(common()->IfFalse(), branch1);
+        Node* efalse1 = effect;
+        Node* vfalse1;
+        {
+          Node* end_position_number = graph()->NewNode(
+              simplified()->PlainPrimitiveToNumber(), end_position);
+          vfalse1 = graph()->NewNode(simplified()->NumberToUint32(),
+                                     end_position_number);
+        }
+
+        control = graph()->NewNode(common()->Merge(2), if_true1, if_false1);
+        Node* end_position_integer =
+            graph()->NewNode(common()->Phi(MachineRepresentation::kTagged, 2),
+                             vtrue1, vfalse1, control);
+        effect =
+            graph()->NewNode(common()->EffectPhi(2), etrue1, efalse1, control);
+
+        // Branch 2: if (string_length == 0) return false
+        Node* check2 =
+            graph()->NewNode(simplified()->NumberEqual(), string_length,
+                             jsgraph()->ZeroConstant());
+        Node* branch2 = graph()->NewNode(common()->Branch(BranchHint::kTrue),
+                                         check2, control);
+
+        // Length of {string} is zero.
+        Node* if_true2 = graph()->NewNode(common()->IfTrue(), branch2);
+        Node* etrue2 = effect;
+        Node* vtrue2 = jsgraph()->FalseConstant();
+
+        // Length of {string} is greater than zero.
+        Node* if_false2 = graph()->NewNode(common()->IfFalse(), branch2);
+        Node* efalse2 = effect;
+        Node* vfalse2;
+        {
+          Node* masked_position = graph()->NewNode(simplified()->PoisonIndex(),
+                                                   end_position_integer);
+          Node* string_first = efalse2 =
+              graph()->NewNode(simplified()->StringCharCodeAt(), string,
+                               masked_position, efalse2, control);
+
+          Node* search_first = jsgraph()->Constant(str.GetFirstChar());
+          vfalse2 = graph()->NewNode(simplified()->NumberEqual(), string_first,
+                                     search_first);
+        }
+
+        control = graph()->NewNode(common()->Merge(2), if_true2, if_false2);
+        Node* value =
+            graph()->NewNode(common()->Phi(MachineRepresentation::kTagged, 2),
+                             vtrue2, vfalse2, control);
+        effect =
+            graph()->NewNode(common()->EffectPhi(2), etrue2, efalse2, control);
 
         ReplaceWithValue(node, value, effect, control);
         return Replace(value);
