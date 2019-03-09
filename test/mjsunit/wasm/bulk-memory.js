@@ -336,65 +336,12 @@ function getMemoryFill(mem) {
   return builder.instantiate({'': {mem}}).exports.fill;
 }
 
-(function TestMemoryFill() {
-  const mem = new WebAssembly.Memory({initial: 1});
-  const memoryFill = getMemoryFill(mem);
-
-  const u8a = new Uint8Array(mem.buffer);
-
-  memoryFill(1, 33, 5);
-  assertBufferContents(u8a, [0, 33, 33, 33, 33, 33]);
-
-  memoryFill(4, 66, 4);
-  assertBufferContents(u8a, [0, 33, 33, 33, 66, 66, 66, 66]);
-
-  // Fill 0 bytes does nothing.
-  memoryFill(4, 66, 0);
-  assertBufferContents(u8a, [0, 33, 33, 33, 66, 66, 66, 66]);
-
-  // Fill 0 at end of memory region is OK.
-  memoryFill(kPageSize, 66, 0);
-})();
-
-(function TestMemoryFillValueWrapsToByte() {
-  const mem = new WebAssembly.Memory({initial: 1});
-  const memoryFill = getMemoryFill(mem);
-
-  const u8a = new Uint8Array(mem.buffer);
-
-  memoryFill(0, 1000, 3);
-  const expected = 1000 & 255;
-  assertBufferContents(u8a, [expected, expected, expected]);
-})();
-
-(function TestMemoryFillOutOfBoundsData() {
-  const mem = new WebAssembly.Memory({initial: 1});
-  const memoryFill = getMemoryFill(mem);
-  const v = 123;
-
-  // Write all values up to the out-of-bound access.
-  assertTraps(kTrapMemOutOfBounds, () => memoryFill(kPageSize - 5, v, 999));
-  const u8a = new Uint8Array(mem.buffer, kPageSize - 6);
-  assertBufferContents(u8a, [0, 123, 123, 123, 123, 123]);
-})();
-
-(function TestMemoryFillOutOfBounds() {
+(function TestMemoryFillOutOfBoundsGrow() {
   const mem = new WebAssembly.Memory({initial: 1});
   const memoryFill = getMemoryFill(mem);
   const v = 123;
 
   memoryFill(0, 0, kPageSize);
-
-  // Destination range must not be out of bounds.
-  assertTraps(kTrapMemOutOfBounds, () => memoryFill(1, v, kPageSize));
-  assertTraps(kTrapMemOutOfBounds, () => memoryFill(1000, v, kPageSize));
-  assertTraps(kTrapMemOutOfBounds, () => memoryFill(kPageSize, v, 1));
-
-  // Fill 0 out-of-bounds fails.
-  assertTraps(kTrapMemOutOfBounds, () => memoryFill(kPageSize + 1, v, 0));
-
-  // Make sure bounds aren't checked with 32-bit wrapping.
-  assertTraps(kTrapMemOutOfBounds, () => memoryFill(1, v, -1));
 
   mem.grow(1);
 
