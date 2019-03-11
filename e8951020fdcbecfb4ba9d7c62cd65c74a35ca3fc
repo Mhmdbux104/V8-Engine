@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72fa81cd_0a639053",
+        "filename": "src/objects-printer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1836,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-11T10:12:15Z",
+      "side": 1,
+      "message": "nit: I think this guard is implicitly subsumed by the iteration below, we could just drop it to make the code slightly simpler.",
+      "range": {
+        "startLine": 1836,
+        "startChar": 2,
+        "endLine": 1836,
+        "endChar": 23
+      },
+      "revId": "e8951020fdcbecfb4ba9d7c62cd65c74a35ca3fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02a79178_4dd7bbb3",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-11T10:12:15Z",
+      "side": 1,
+      "message": "question: Is this struct still used or can it be dropped now?",
+      "range": {
+        "startLine": 52,
+        "startChar": 7,
+        "endLine": 52,
+        "endChar": 20
+      },
+      "revId": "e8951020fdcbecfb4ba9d7c62cd65c74a35ca3fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9958cf23_87f0d5b0",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1569,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-11T10:12:15Z",
+      "side": 1,
+      "message": "nit: Curly brackets around condition body if longer than one line.",
+      "range": {
+        "startLine": 1569,
+        "startChar": 4,
+        "endLine": 1569,
+        "endChar": 17
+      },
+      "revId": "e8951020fdcbecfb4ba9d7c62cd65c74a35ca3fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af0a88cb_89f04af3",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1571,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-11T10:12:15Z",
+      "side": 1,
+      "message": "nit: Curly brackets around condition body if longer than one line.",
+      "range": {
+        "startLine": 1571,
+        "startChar": 4,
+        "endLine": 1571,
+        "endChar": 17
+      },
+      "revId": "e8951020fdcbecfb4ba9d7c62cd65c74a35ca3fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48c4dd03_f0c5b43b",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1607,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-11T10:12:15Z",
+      "side": 1,
+      "message": "nit: Variable looks unused now.",
+      "range": {
+        "startLine": 1607,
+        "startChar": 2,
+        "endLine": 1607,
+        "endChar": 59
+      },
+      "revId": "e8951020fdcbecfb4ba9d7c62cd65c74a35ca3fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
