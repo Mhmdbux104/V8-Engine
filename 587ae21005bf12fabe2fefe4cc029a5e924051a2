@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44f7a4cc_0a894b07",
+        "filename": "src/objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2363,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-03-11T19:30:05Z",
+      "side": 1,
+      "message": "You only need heap here to access InReadOnlySpace in the DCHECK below. You could just pass ReadOnlySpace and check Contains. Not sure it\u0027s worth it but reducing Heap dependencies is always nice.",
+      "range": {
+        "startLine": 2363,
+        "startChar": 40,
+        "endLine": 2363,
+        "endChar": 44
+      },
+      "revId": "587ae21005bf12fabe2fefe4cc029a5e924051a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
