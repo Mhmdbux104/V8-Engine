@@ -620,8 +620,23 @@ class InternalizedStringRef : public StringRef {
   static const uint32_t kNotAnArrayIndex = -1;  // 2^32-1 is not a valid index.
 };
 
-struct ProcessedFeedback {
-  explicit ProcessedFeedback(Zone* zone);
+class ProcessedFeedback : public ZoneObject {
+ public:
+  enum Kind { kElementAccess, kGlobalAccess };
+  Kind kind() const { return kind_; }
+
+ protected:
+  explicit ProcessedFeedback(Kind kind) : kind_(kind) {}
+
+ private:
+  Kind const kind_;
+};
+
+class ElementAccessFeedback : public ProcessedFeedback {
+ public:
+  explicit ElementAccessFeedback(Zone* zone);
+
+  static ElementAccessFeedback& cast(ProcessedFeedback& processed);
 
   // No transition sources appear in {receiver_maps}.
   // All transition targets appear in {receiver_maps}.
@@ -635,12 +650,12 @@ struct ProcessedFeedback {
     MapRef current() const;
 
    private:
-    friend struct ProcessedFeedback;
+    friend class ElementAccessFeedback;
 
-    explicit MapIterator(ProcessedFeedback const& processed,
+    explicit MapIterator(ElementAccessFeedback const& processed,
                          JSHeapBroker* broker);
 
-    ProcessedFeedback const& processed_;
+    ElementAccessFeedback const& processed_;
     JSHeapBroker* const broker_;
     size_t index_ = 0;
   };
@@ -679,7 +694,8 @@ class V8_EXPORT_PRIVATE JSHeapBroker : public NON_EXPORTED_BASE(ZoneObject) {
   // %ObjectPrototype%.
   bool IsArrayOrObjectPrototype(const JSObjectRef& object) const;
 
-  ProcessedFeedback& CreateEmptyFeedback(FeedbackNexus const& nexus);
+  ElementAccessFeedback& NewElementAccessFeedback(FeedbackNexus const& nexus);
+
   bool HasFeedback(FeedbackNexus const& nexus) const;
   ProcessedFeedback& GetFeedback(FeedbackNexus const& nexus);
 
@@ -719,7 +735,7 @@ class V8_EXPORT_PRIVATE JSHeapBroker : public NON_EXPORTED_BASE(ZoneObject) {
   StdoutStream trace_out_;
   unsigned trace_indentation_ = 0;
   PerIsolateCompilerCache* compiler_cache_;
-  ZoneUnorderedMap<FeedbackNexus, ProcessedFeedback, FeedbackNexusHash,
+  ZoneUnorderedMap<FeedbackNexus, ProcessedFeedback*, FeedbackNexusHash,
                    FeedbackNexusEqual>
       feedback_;
 
@@ -743,7 +759,7 @@ Reduction NoChangeBecauseOfMissingData(JSHeapBroker* broker,
 bool CanInlineElementAccess(MapRef const& map);
 void ProcessFeedbackMapsForElementAccess(JSHeapBroker* broker,
                                          MapHandles const& maps,
-                                         ProcessedFeedback* processed);
+                                         ElementAccessFeedback* processed);
 
 #define TRACE_BROKER(broker, x)                               \
   do {                                                        \
