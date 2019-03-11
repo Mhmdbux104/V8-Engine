@@ -22,6 +22,30 @@
       "revId": "23c7b18736e5177f821b34fe1e37b537e09d51b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2acdfd21_a5873a46",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-11T14:08:20Z",
+      "side": 1,
+      "message": "I don\u0027t see how that would ever go wrong...\nbut that sounds like famous last words, so why not keeping it :)\nDone.",
+      "parentUuid": "6df8b288_aceb793f",
+      "range": {
+        "startLine": 353,
+        "startChar": 12,
+        "endLine": 353,
+        "endChar": 16
+      },
+      "revId": "23c7b18736e5177f821b34fe1e37b537e09d51b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
