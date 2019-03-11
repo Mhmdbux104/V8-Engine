@@ -2855,24 +2855,26 @@ bool CanInlineElementAccess(MapRef const& map) {
   return false;
 }
 
-ProcessedFeedback::ProcessedFeedback(Zone* zone)
-    : receiver_maps(zone), transitions(zone) {}
+ElementAccessFeedback::ElementAccessFeedback(Zone* zone)
+    : ProcessedFeedback(kElementAccess),
+      receiver_maps(zone),
+      transitions(zone) {}
 
-ProcessedFeedback::MapIterator::MapIterator(ProcessedFeedback const& processed,
-                                            JSHeapBroker* broker)
+ElementAccessFeedback::MapIterator::MapIterator(
+    ElementAccessFeedback const& processed, JSHeapBroker* broker)
     : processed_(processed), broker_(broker) {
   CHECK_LT(processed.receiver_maps.size(),
            std::numeric_limits<size_t>::max() - processed.transitions.size());
 }
 
-bool ProcessedFeedback::MapIterator::done() const {
+bool ElementAccessFeedback::MapIterator::done() const {
   return index_ >=
          processed_.receiver_maps.size() + processed_.transitions.size();
 }
 
-void ProcessedFeedback::MapIterator::advance() { index_++; }
+void ElementAccessFeedback::MapIterator::advance() { index_++; }
 
-MapRef ProcessedFeedback::MapIterator::current() const {
+MapRef ElementAccessFeedback::MapIterator::current() const {
   CHECK(!done());
   size_t receiver_maps_size = processed_.receiver_maps.size();
   Handle<Map> map;
@@ -2884,16 +2886,23 @@ MapRef ProcessedFeedback::MapIterator::current() const {
   return MapRef(broker_, map);
 }
 
-ProcessedFeedback::MapIterator ProcessedFeedback::all_maps(
+ElementAccessFeedback::MapIterator ElementAccessFeedback::all_maps(
     JSHeapBroker* broker) const {
   return MapIterator(*this, broker);
 }
 
-ProcessedFeedback& JSHeapBroker::CreateEmptyFeedback(
+ElementAccessFeedback& ElementAccessFeedback::cast(
+    ProcessedFeedback& processed) {
+  DCHECK_EQ(processed.kind(), kElementAccess);
+  return *static_cast<ElementAccessFeedback*>(&processed);
+}
+
+ElementAccessFeedback& JSHeapBroker::NewElementAccessFeedback(
     FeedbackNexus const& nexus) {
-  auto insertion = feedback_.insert({nexus, ProcessedFeedback(zone())});
+  auto insertion =
+      feedback_.insert({nexus, new (zone()) ElementAccessFeedback(zone())});
   CHECK(insertion.second);
-  return insertion.first->second;
+  return ElementAccessFeedback::cast(*insertion.first->second);
 }
 
 bool JSHeapBroker::HasFeedback(FeedbackNexus const& nexus) const {
@@ -2903,12 +2912,12 @@ bool JSHeapBroker::HasFeedback(FeedbackNexus const& nexus) const {
 ProcessedFeedback& JSHeapBroker::GetFeedback(FeedbackNexus const& nexus) {
   auto it = feedback_.find(nexus);
   CHECK_NE(it, feedback_.end());
-  return it->second;
+  return *it->second;
 }
 
 void ProcessFeedbackMapsForElementAccess(JSHeapBroker* broker,
                                          MapHandles const& maps,
-                                         ProcessedFeedback* processed) {
+                                         ElementAccessFeedback* processed) {
   CHECK(processed->receiver_maps.empty());
   CHECK(processed->transitions.empty());
 
