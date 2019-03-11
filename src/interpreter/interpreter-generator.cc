@@ -2631,28 +2631,20 @@ IGNITION_HANDLER(CreateClosure, InterpreterAssembler) {
   Node* context = GetContext();
   Node* slot = BytecodeOperandIdx(1);
 
-  Label if_undefined(this), load_feedback_done(this);
-  Variable feedback_cell(this, MachineRepresentation::kTagged);
-  TNode<FixedArray> feedback_cell_array = LoadClosureFeedbackArray(
-      LoadRegister(Register::function_closure()), &if_undefined);
-  feedback_cell.Bind(LoadFixedArrayElement(feedback_cell_array, slot));
-  Goto(&load_feedback_done);
+  Label if_undefined(this);
+  TNode<FixedArray> feedback_cell_array =
+      LoadClosureFeedbackArray(LoadRegister(Register::function_closure()));
+  TNode<FeedbackCell> feedback_cell =
+      CAST(LoadFixedArrayElement(feedback_cell_array, slot));
 
-  BIND(&if_undefined);
-  {
-    feedback_cell.Bind(LoadRoot(RootIndex::kNoFeedbackCell));
-    Goto(&load_feedback_done);
-  }
-
-  BIND(&load_feedback_done);
   Label if_fast(this), if_slow(this, Label::kDeferred);
   Branch(IsSetWord32<CreateClosureFlags::FastNewClosureBit>(flags), &if_fast,
          &if_slow);
 
   BIND(&if_fast);
   {
-    Node* result = CallBuiltin(Builtins::kFastNewClosure, context, shared,
-                               feedback_cell.value());
+    Node* result =
+        CallBuiltin(Builtins::kFastNewClosure, context, shared, feedback_cell);
     SetAccumulator(result);
     Dispatch();
   }
@@ -2665,8 +2657,8 @@ IGNITION_HANDLER(CreateClosure, InterpreterAssembler) {
 
     BIND(&if_newspace);
     {
-      Node* result = CallRuntime(Runtime::kNewClosure, context, shared,
-                                 feedback_cell.value());
+      Node* result =
+          CallRuntime(Runtime::kNewClosure, context, shared, feedback_cell);
       SetAccumulator(result);
       Dispatch();
     }
@@ -2674,7 +2666,7 @@ IGNITION_HANDLER(CreateClosure, InterpreterAssembler) {
     BIND(&if_oldspace);
     {
       Node* result = CallRuntime(Runtime::kNewClosure_Tenured, context, shared,
-                                 feedback_cell.value());
+                                 feedback_cell);
       SetAccumulator(result);
       Dispatch();
     }
