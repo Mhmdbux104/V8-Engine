@@ -131,6 +131,8 @@ class ObjectRef {
   ObjectData* data_;  // Should be used only by object() getters.
 
  private:
+  friend class JSGlobalProxyRef;
+  friend class JSGlobalProxyData;
   JSHeapBroker* broker_;
 };
 
@@ -186,6 +188,8 @@ class PropertyCellRef : public HeapObjectRef {
   Handle<PropertyCell> object() const;
 
   PropertyDetails property_details() const;
+
+  void Serialize();
   ObjectRef value() const;
 };
 
@@ -603,6 +607,9 @@ class JSGlobalProxyRef : public JSObjectRef {
  public:
   using JSObjectRef::JSObjectRef;
   Handle<JSGlobalProxy> object() const;
+
+  base::Optional<PropertyCellRef> GetPropertyCell(NameRef const& name,
+                                                  bool serialize = false) const;
 };
 
 class CodeRef : public HeapObjectRef {
@@ -627,6 +634,7 @@ struct ProcessedFeedback {
   // All transition targets appear in {receiver_maps}.
   ZoneVector<Handle<Map>> receiver_maps;
   ZoneVector<std::pair<Handle<Map>, Handle<Map>>> transitions;
+  ZoneVector<Handle<Object>> stuff;  // XXX
 
   class MapIterator {
    public:
@@ -743,6 +751,9 @@ Reduction NoChangeBecauseOfMissingData(JSHeapBroker* broker,
 bool CanInlineElementAccess(MapRef const& map);
 void ProcessFeedbackMapsForElementAccess(JSHeapBroker* broker,
                                          MapHandles const& maps,
+                                         ProcessedFeedback* processed);
+void ProcessFeedbackValueForGlobalAccess(JSHeapBroker* broker,
+                                         Handle<Object> value,
                                          ProcessedFeedback* processed);
 
 #define TRACE_BROKER(broker, x)                               \

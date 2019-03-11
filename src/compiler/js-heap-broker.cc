@@ -1309,9 +1309,64 @@ void CellData::Serialize(JSHeapBroker* broker) {
 class JSGlobalProxyData : public JSObjectData {
  public:
   JSGlobalProxyData(JSHeapBroker* broker, ObjectData** storage,
-                    Handle<JSGlobalProxy> object)
-      : JSObjectData(broker, storage, object) {}
+                    Handle<JSGlobalProxy> object);
+
+  PropertyCellData* GetPropertyCell(JSHeapBroker* broker, NameData* name,
+                                    bool serialize);
+
+ private:
+  // Properties that either
+  // (1) are known to exist as property cells on the global object, or
+  // (2) are known not to (possibly they don't exist at all).
+  // In case (2), the second pair component is nullptr.
+  ZoneVector<std::pair<NameData*, PropertyCellData*>> properties_;
 };
+
+JSGlobalProxyData::JSGlobalProxyData(JSHeapBroker* broker, ObjectData** storage,
+                                     Handle<JSGlobalProxy> object)
+    : JSObjectData(broker, storage, object), properties_(broker->zone()) {}
+
+base::Optional<PropertyCellRef> GetPropertyCellFromHeap(JSHeapBroker* broker,
+                                                        Handle<Name> name) {
+  LookupIterator it(broker->isolate(),
+                    handle(broker->native_context().object()->global_object(),
+                           broker->isolate()),
+                    name, LookupIterator::OWN);
+  it.TryLookupCachedProperty();
+  if (it.state() == LookupIterator::DATA &&
+      it.GetHolder<JSObject>()->IsJSGlobalObject()) {
+    return PropertyCellRef(broker, it.GetPropertyCell());
+  }
+  return base::nullopt;
+}
+
+PropertyCellData* JSGlobalProxyData::GetPropertyCell(JSHeapBroker* broker,
+                                                     NameData* name,
+                                                     bool serialize) {
+  CHECK_NOT_NULL(name);
+  for (auto const& p : properties_) {
+    if (p.first == name) return p.second;
+  }
+
+  if (!serialize) {
+    AllowHandleAllocation handle_allocation_;
+    AllowHandleDereference handle_dereference_;
+    AllowHeapAllocation heap_allocation_;
+    TRACE(broker, "GetPropertyCell: missing knowledge about global property "
+                      << Brief(*name->object()) << "\n");
+    UNREACHABLE();  // return nullptr;
+  }
+
+  base::Optional<PropertyCellRef> cell =
+      GetPropertyCellFromHeap(broker, Handle<Name>::cast(name->object()));
+  PropertyCellData* result = nullptr;
+  if (cell.has_value()) {
+    cell->Serialize();
+    result = cell->data()->AsPropertyCell();
+  }
+  properties_.push_back({name, result});
+  return result;
+}
 
 class CodeData : public HeapObjectData {
  public:
@@ -2841,6 +2896,24 @@ void JSBoundFunctionRef::Serialize() {
   data()->AsJSBoundFunction()->Serialize(broker());
 }
 
+void PropertyCellRef::Serialize() {
+  if (broker()->mode() == JSHeapBroker::kDisabled) return;
+  CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
+  data()->AsPropertyCell()->Serialize(broker());
+}
+
+base::Optional<PropertyCellRef> JSGlobalProxyRef::GetPropertyCell(
+    NameRef const& name, bool serialize) const {
+  if (broker()->mode() == JSHeapBroker::kDisabled) {
+    return GetPropertyCellFromHeap(broker(), name.object());
+  }
+  PropertyCellData* property_cell_data =
+      data()->AsJSGlobalProxy()->GetPropertyCell(
+          broker(), name.data()->AsName(), serialize);
+  if (property_cell_data == nullptr) return base::nullopt;
+  return PropertyCellRef(broker(), property_cell_data);
+}
+
 bool CanInlineElementAccess(MapRef const& map) {
   if (!map.IsJSObjectMap()) return false;
   if (map.is_access_check_needed()) return false;
@@ -2856,7 +2929,7 @@ bool CanInlineElementAccess(MapRef const& map) {
 }
 
 ProcessedFeedback::ProcessedFeedback(Zone* zone)
-    : receiver_maps(zone), transitions(zone) {}
+    : receiver_maps(zone), transitions(zone), stuff(zone) {}
 
 ProcessedFeedback::MapIterator::MapIterator(ProcessedFeedback const& processed,
                                             JSHeapBroker* broker)
@@ -2951,6 +3024,49 @@ void ProcessFeedbackMapsForElementAccess(JSHeapBroker* broker,
         [&](Handle<Map> map) { return map.equals(transition.second); }));
   }
 #endif
+}
+
+// XXX make member?
+void ProcessFeedbackValueForGlobalAccess(JSHeapBroker* broker,
+                                         Handle<Object> feedback,
+                                         ProcessedFeedback* processed) {
+  CHECK(processed->stuff.empty());
+
+  if (feedback->IsSmi()) {
+    // The wanted name belongs to a script-scope variable and the feedback tells
+    // us where to find its value.
+
+    int number = feedback->Number();
+    int const script_context_index =
+        FeedbackNexus::ContextIndexBits::decode(number);
+    int const context_slot_index = FeedbackNexus::SlotIndexBits::decode(number);
+    bool const immutable = FeedbackNexus::ImmutabilityBit::decode(number);
+    Handle<Context> context = ScriptContextTable::GetContext(
+        broker->isolate(),
+        broker->native_context().script_context_table().object(),
+        script_context_index);
+
+    {
+      ObjectRef contents(
+          broker, handle(context->get(context_slot_index), broker->isolate()));
+      CHECK(!contents.equals(
+          ObjectRef(broker, broker->isolate()->factory()->the_hole_value())));
+    }
+
+    // XXX
+    processed->stuff.push_back(context);
+    processed->stuff.push_back(
+        handle(Smi::FromInt(context_slot_index), broker->isolate()));
+    processed->stuff.push_back(
+        handle(Smi::FromInt(immutable), broker->isolate()));
+    return;
+  }
+
+  CHECK(feedback->IsPropertyCell());
+  // The wanted name belongs (or did belong) to a property on the global object
+  // and the feedback is the cell holding its value.
+  PropertyCellRef(broker, Handle<PropertyCell>::cast(feedback)).Serialize();
+  processed->stuff.push_back(feedback);
 }
 
 #undef BIMODAL_ACCESSOR
