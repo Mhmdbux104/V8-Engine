@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4135158_a133c74d",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1521,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-11T20:47:58Z",
+      "side": 1,
+      "message": "why uint64_t?",
+      "range": {
+        "startLine": 1521,
+        "startChar": 2,
+        "endLine": 1521,
+        "endChar": 10
+      },
+      "revId": "f550f94e05ba12776d3fb319103a63c39b2c9972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b78888d_fb27a374",
+        "filename": "test/mjsunit/wasm/type-reflection.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-11T20:47:58Z",
+      "side": 1,
+      "message": "wrap tests in a immediately-executing function (see other tests for examples)",
+      "revId": "f550f94e05ba12776d3fb319103a63c39b2c9972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa2b4158_0cce96c9",
+        "filename": "test/mjsunit/wasm/type-reflection.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-11T20:47:58Z",
+      "side": 1,
+      "message": "I think we want to test that there aren\u0027t any other properties being added to this object too.",
+      "revId": "f550f94e05ba12776d3fb319103a63c39b2c9972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c4d5d7b_af2b345c",
+        "filename": "test/mjsunit/wasm/type-reflection.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-11T20:47:58Z",
+      "side": 1,
+      "message": "Write this as a separate test",
+      "revId": "f550f94e05ba12776d3fb319103a63c39b2c9972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
