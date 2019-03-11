@@ -81,6 +81,24 @@
       "revId": "efacde781cf7ed744e183b121c7b89ca6cdf6520",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc9f96d7_54ed8071",
+        "filename": "src/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2363,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-03-11T15:29:05Z",
+      "side": 1,
+      "message": "Not really. owner is the PagedSpace. We want to remove the PagedSpace\u0027s owner for ReadOnlySpace.",
+      "parentUuid": "734f8993_e69c2b05",
+      "revId": "efacde781cf7ed744e183b121c7b89ca6cdf6520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
