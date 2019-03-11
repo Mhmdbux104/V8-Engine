@@ -27,6 +27,7 @@
 #include "src/wasm/wasm-memory.h"
 #include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-objects-inl.h"
+#include "src/wasm/wasm-result.h"
 #include "src/wasm/wasm-text.h"
 
 #define TRACE(...)                                      \
@@ -872,11 +873,21 @@ void WasmTableObject::Set(Isolate* isolate, Handle<WasmTableObject> table,
 
 MaybeHandle<Object> WasmTableObject::Get(Isolate* isolate,
                                          Handle<WasmTableObject> table,
-                                         int table_index) {
+                                         uint32_t index) {
   Handle<FixedArray> elements(table->elements(), isolate);
+  wasm::ErrorThrower thrower(isolate, "WebAssembly.Table.get");
+  if (index > static_cast<uint32_t>(std::numeric_limits<int>::max())) {
+    thrower.RangeError(
+        "invalid index into function table (%u is not in [0, %d))", index,
+        elements->length());
+    return MaybeHandle<Object>();
+  }
+  // The FixedArray is addressed with int's.
+  int table_index = static_cast<int>(index);
   if (table_index >= elements->length()) {
-    isolate->Throw(*isolate->factory()->NewRangeError(
-        MessageTemplate::kWasmTrapFuncInvalid));
+    thrower.RangeError(
+        "invalid index into function table (%u is not in [0, %d))", index,
+        elements->length());
     return MaybeHandle<Object>();
   }
   Handle<Object> element(elements->get(table_index), isolate);
