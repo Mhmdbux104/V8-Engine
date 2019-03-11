@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "4921a916_d2caa426",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10012,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-03-11T15:17:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8291b2be_06126b7d",
+      "revId": "df8b77731a0b72da4c830bc4506759cffc41f612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee23afc8_d3beadd0",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 2
@@ -50,6 +68,24 @@
       "revId": "df8b77731a0b72da4c830bc4506759cffc41f612",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3afd0d34_4cc9e28a",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10019,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-03-11T15:17:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee23afc8_d3beadd0",
+      "revId": "df8b77731a0b72da4c830bc4506759cffc41f612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "c5c40c90_030f8dc9",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2870,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-03-11T15:17:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b8ac636_fd51493c",
+      "revId": "df8b77731a0b72da4c830bc4506759cffc41f612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3bc29c8f_829b98af",
         "filename": "src/compiler.cc",
         "patchSetId": 2
@@ -84,6 +138,24 @@
       "revId": "df8b77731a0b72da4c830bc4506759cffc41f612",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a4f7ca4_b7a8b574",
+        "filename": "src/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1308,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-03-11T15:17:01Z",
+      "side": 1,
+      "message": "Done. As discussed offline, renamed this to InitializeFeedbackCell.",
+      "parentUuid": "3bc29c8f_829b98af",
+      "revId": "df8b77731a0b72da4c830bc4506759cffc41f612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +193,24 @@
     },
     {
       "key": {
+        "uuid": "bed5762d_36d5300e",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-03-11T15:17:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61088525_9b61b5bf",
+      "revId": "df8b77731a0b72da4c830bc4506759cffc41f612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b273b48e_7fefd6ac",
         "filename": "src/runtime/runtime-scopes.cc",
         "patchSetId": 2
@@ -138,6 +228,24 @@
     },
     {
       "key": {
+        "uuid": "680a84a2_65efcdbf",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-03-11T15:17:01Z",
+      "side": 1,
+      "message": "Yes, we optimize by pre-initializing the feedback in some cases. https://cs.chromium.org/chromium/src/v8/src/runtime/runtime-scopes.cc?type\u003dcs\u0026q\u003dDeclareGlobal\u0026g\u003d0\u0026l\u003d130",
+      "parentUuid": "b273b48e_7fefd6ac",
+      "revId": "df8b77731a0b72da4c830bc4506759cffc41f612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0fb5ff2e_0e9dc9f8",
         "filename": "test/unittests/interpreter/interpreter-assembler-unittest.cc",
         "patchSetId": 2
@@ -152,6 +260,24 @@
       "revId": "df8b77731a0b72da4c830bc4506759cffc41f612",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d69cab0f_a4ccfc35",
+        "filename": "test/unittests/interpreter/interpreter-assembler-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-03-11T15:17:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fb5ff2e_0e9dc9f8",
+      "revId": "df8b77731a0b72da4c830bc4506759cffc41f612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
