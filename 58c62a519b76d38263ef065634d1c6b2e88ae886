@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5092d3ad_e3064dce",
+        "filename": "src/regexp/interpreter-irregexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-11T11:48:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "266c4bb6_d72c7588",
+      "revId": "58c62a519b76d38263ef065634d1c6b2e88ae886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0f962c9_47bf1add",
         "filename": "src/regexp/interpreter-irregexp.cc",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "84834c1f_c34d0287",
+        "filename": "src/regexp/interpreter-irregexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-11T11:48:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0f962c9_47bf1add",
+      "revId": "58c62a519b76d38263ef065634d1c6b2e88ae886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "deeb0571_aff37b66",
         "filename": "src/regexp/interpreter-irregexp.cc",
         "patchSetId": 4
@@ -50,6 +86,24 @@
       "revId": "58c62a519b76d38263ef065634d1c6b2e88ae886",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e8a0ae0_13eef0f2",
+        "filename": "src/regexp/interpreter-irregexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-11T11:48:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "deeb0571_aff37b66",
+      "revId": "58c62a519b76d38263ef065634d1c6b2e88ae886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "873bead5_5085ddc1",
+        "filename": "src/regexp/interpreter-irregexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-11T11:48:12Z",
+      "side": 1,
+      "message": "I rewrote this part. We have handles to the code and subject so things are a bit easier than in native irregexp execution. The new version just updates existing unhandlified references from the handles on each call. With this, we now correctly handle String shape changes (e.g. externalization).",
+      "parentUuid": "0e255571_20d295c8",
+      "range": {
+        "startLine": 195,
+        "startChar": 2,
+        "endLine": 195,
+        "endChar": 26
+      },
+      "revId": "58c62a519b76d38263ef065634d1c6b2e88ae886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "382d5b11_e6c13f78",
         "filename": "src/regexp/interpreter-irregexp.cc",
         "patchSetId": 4
@@ -99,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "9c13c9b2_f0d25c16",
+        "filename": "src/regexp/interpreter-irregexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-11T11:48:12Z",
+      "side": 1,
+      "message": "I renamed to HandleInterrupts / UpdateCodeAndSubjectReferences. The stack guard check is just a detail, interrupts are what we really care about.",
+      "parentUuid": "382d5b11_e6c13f78",
+      "range": {
+        "startLine": 203,
+        "startChar": 28,
+        "endLine": 203,
+        "endChar": 48
+      },
+      "revId": "58c62a519b76d38263ef065634d1c6b2e88ae886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca3b5498_da0579c4",
         "filename": "src/regexp/interpreter-irregexp.cc",
         "patchSetId": 4
@@ -110,6 +212,30 @@
       "writtenOn": "2019-03-11T10:38:50Z",
       "side": 1,
       "message": "I think it\u0027s meant to be DCHECK_EQ(expected, actual)?",
+      "range": {
+        "startLine": 228,
+        "startChar": 2,
+        "endLine": 228,
+        "endChar": 11
+      },
+      "revId": "58c62a519b76d38263ef065634d1c6b2e88ae886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52499e77_77203a3a",
+        "filename": "src/regexp/interpreter-irregexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-11T11:48:12Z",
+      "side": 1,
+      "message": "Yes I know, but that is not the way my brain works when writing/reading (in)equalities. `variable \u003d\u003d constant` is so much more natural. \n\nFor DCHECK_EQ and friends, I ignore expected/actual expectations and just write what feels best. My impression is that\u0027s how most people use these fns.",
+      "parentUuid": "ca3b5498_da0579c4",
       "range": {
         "startLine": 228,
         "startChar": 2,
@@ -145,6 +271,30 @@
     },
     {
       "key": {
+        "uuid": "cfd66517_74b74c52",
+        "filename": "src/regexp/jsregexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-11T11:48:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd8dcf5e_adb45e29",
+      "range": {
+        "startLine": 491,
+        "startChar": 64,
+        "endLine": 491,
+        "endChar": 69
+      },
+      "revId": "58c62a519b76d38263ef065634d1c6b2e88ae886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "374334d1_9889f107",
         "filename": "src/regexp/jsregexp.cc",
         "patchSetId": 4
@@ -165,6 +315,30 @@
       "revId": "58c62a519b76d38263ef065634d1c6b2e88ae886",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a6f9d98_d6ac636e",
+        "filename": "src/regexp/jsregexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-11T11:48:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "374334d1_9889f107",
+      "range": {
+        "startLine": 501,
+        "startChar": 10,
+        "endLine": 501,
+        "endChar": 25
+      },
+      "revId": "58c62a519b76d38263ef065634d1c6b2e88ae886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9a27270_9418ea6c",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 15124,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-11T11:48:12Z",
+      "side": 0,
+      "message": "For some reason, this test wasn\u0027t properly testing GC or externalization. Within irregexp execution, we\u0027d only see the final termination exception.\n\nI rewrote this test below as 3 separate tests that explicitly check gc / 1-byte extern / 2-byte externs.",
+      "revId": "516f7dd1569b18dde79685e20f11931c73c91cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

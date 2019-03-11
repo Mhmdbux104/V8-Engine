@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e471ced0_d5c69ea8",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 22860,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-11T11:48:12Z",
+      "side": 1,
+      "message": "For orientation: the main thread (MT) runs this eternal regexp. The interrupt thread (IT)\n\n1. waits until regexp execution has started (with some Sleep fudging), \n2. queues an interrupt for the test body, \n3. queues an interrupt to signal the sema\n4. and waits for the sema. The intended effect is that the IT only resumes execution once the MT has finished executing interrupts.\n5. Finally we wait a bit (to let regexp execution run a bit more), and then request thread termination.\n\nThe test body is GC / 1-byte / 2-byte subject externalization.",
+      "revId": "811bdadebb03734a3311033a314bb4ecf719e32f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
