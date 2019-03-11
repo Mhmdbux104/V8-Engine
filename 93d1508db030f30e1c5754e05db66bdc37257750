@@ -34,6 +34,24 @@
       "revId": "93d1508db030f30e1c5754e05db66bdc37257750",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9498ee25_658b3ed2",
+        "filename": "src/counters.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1294,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-03-11T15:32:51Z",
+      "side": 0,
+      "message": "Yeah, I think we should just rip it out. I was under the impression we had something similar for JS, but apparently not (and if we did have it in the JSSEntryStub, it would be relatively cheap). But we probably can\u0027t afford this for JS\u003c-\u003ewasm transitions just for stats.",
+      "parentUuid": "a2d82d78_07738db3",
+      "revId": "93d1508db030f30e1c5754e05db66bdc37257750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
