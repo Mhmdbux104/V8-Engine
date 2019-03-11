@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e3e5c02c_a41f1458",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-03-11T03:28:14Z",
+      "side": 1,
+      "message": "The use case is primarily if you have a sampling interval `s` such that 16ms \u003c\u003d s \u003c\u003d 100ms. Most of the time (~p75, particularly if the sampling interval aligns with the platform\u0027s clock interrupt interval), these samples will be delivered on time. If you don\u0027t care about exact sample timing in your profile, then the extra cycles spent busy-waiting aren\u0027t really necessary, and can cause starvation on single-thread machines.",
+      "parentUuid": "5c3c1371_df95d61a",
+      "revId": "88a263c8225614a337dae2f3454ea5970947308e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "80099959_96115d79",
         "filename": "include/v8-profiler.h",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "88a263c8225614a337dae2f3454ea5970947308e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96dc75b5_04d7b479",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-03-11T03:28:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "80099959_96115d79",
+      "revId": "88a263c8225614a337dae2f3454ea5970947308e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "36780ab4_c4133428",
+        "filename": "src/profiler/cpu-profiler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-03-11T03:28:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "57beb5d3_781f7356",
+      "revId": "88a263c8225614a337dae2f3454ea5970947308e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17cbe49e_7f900ff4",
         "filename": "test/cctest/test-cpu-profiler.cc",
         "patchSetId": 6
@@ -67,6 +121,24 @@
       "revId": "88a263c8225614a337dae2f3454ea5970947308e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2199ac5_9f5bc73c",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-03-11T03:28:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "17cbe49e_7f900ff4",
+      "revId": "88a263c8225614a337dae2f3454ea5970947308e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
