@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "119d5f1f_6e5917e1",
+        "filename": "src/regexp/interpreter-irregexp.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-03-11T15:51:28Z",
+      "side": 1,
+      "message": "Doesn\u0027t Flatten cause allocation/GC? It looks like this could cause code_array to move again and then code_base_out would be wrong? Plus we are in a no_gc scope.",
+      "range": {
+        "startLine": 205,
+        "startChar": 41,
+        "endLine": 205,
+        "endChar": 48
+      },
+      "revId": "6f35a913a592cdb939cdb79c40c94006583505f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
