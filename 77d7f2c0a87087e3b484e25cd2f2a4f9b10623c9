@@ -22,6 +22,30 @@
       "revId": "77d7f2c0a87087e3b484e25cd2f2a4f9b10623c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8dae82d_8ab7336e",
+        "filename": "src/heap-symbols.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2019-03-11T21:41:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6caf0225_5375fb4c",
+      "range": {
+        "startLine": 69,
+        "startChar": 7,
+        "endLine": 69,
+        "endChar": 20
+      },
+      "revId": "77d7f2c0a87087e3b484e25cd2f2a4f9b10623c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
