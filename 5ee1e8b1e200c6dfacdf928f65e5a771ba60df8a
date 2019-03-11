@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3435e2c5_ee37e72d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-03-11T16:08:11Z",
+      "side": 1,
+      "message": "This is actually not yet enabling CL but a CL that updates arm64 implementation.",
+      "revId": "5ee1e8b1e200c6dfacdf928f65e5a771ba60df8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
