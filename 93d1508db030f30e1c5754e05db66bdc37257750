@@ -16,6 +16,24 @@
       "revId": "93d1508db030f30e1c5754e05db66bdc37257750",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2d82d78_07738db3",
+        "filename": "src/counters.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1294,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-11T15:14:45Z",
+      "side": 0,
+      "message": "If we got any idea how to bring it back without too much performance penalty, we should open a bug about that. It\u0027s hard to design such a solution. It was removed 1.5 years ago because of the performance impact.\nDo you think we will be able to bring it back soon? Otherwise, I would vote for removing it now, and we can always bring it back later.",
+      "parentUuid": "6ff5ffcb_9caaa916",
+      "revId": "93d1508db030f30e1c5754e05db66bdc37257750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
