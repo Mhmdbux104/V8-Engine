@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "12234b60_4155a2a9",
+        "filename": "src/regexp/interpreter-irregexp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-11T10:24:26Z",
+      "side": 1,
+      "message": "Not a strong reason; 1. consistency with the NativeRegExpMacroAssembler, 2. less typing (IrregexpInterpreter::RETRY instead of IrregexpInterpreter::Result::RETRY), and 3. afaik easier implicit casts to int.",
+      "parentUuid": "73a314e1_09c31855",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 6
+      },
+      "revId": "63671f128600daaf348d65bebd22b97fe94f960e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "74e2404c_814cfe0f",
         "filename": "src/regexp/interpreter-irregexp.h",
         "patchSetId": 1
@@ -68,6 +92,30 @@
       "revId": "63671f128600daaf348d65bebd22b97fe94f960e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "196106b7_2f2db6bb",
+        "filename": "src/regexp/jsregexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-11T10:24:26Z",
+      "side": 1,
+      "message": "Yep good suggestion; that is coming in a follow-up, see https://chromium-review.googlesource.com/c/v8/v8/+/1511477/4/src/regexp/jsregexp.cc.",
+      "parentUuid": "e15eedf5_253b20bd",
+      "range": {
+        "startLine": 491,
+        "startChar": 8,
+        "endLine": 491,
+        "endChar": 14
+      },
+      "revId": "63671f128600daaf348d65bebd22b97fe94f960e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
