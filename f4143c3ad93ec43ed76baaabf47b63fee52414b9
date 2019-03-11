@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "edb533eb_e9a95286",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1454,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-11T20:58:45Z",
+      "side": 1,
+      "message": "Is it possible to share code w/ WebAssemblyMemoryGetType?",
+      "revId": "f4143c3ad93ec43ed76baaabf47b63fee52414b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71a56df8_b037c528",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1558,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-11T20:58:45Z",
+      "side": 1,
+      "message": "Make this change in the other CL instead? https://chromium-review.googlesource.com/c/v8/v8/+/1513152",
+      "revId": "f4143c3ad93ec43ed76baaabf47b63fee52414b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a121f7e_f31b96f1",
+        "filename": "src/wasm/wasm-limits.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-11T20:58:45Z",
+      "side": 1,
+      "message": "Using `Invalid` here seems strange to me. Maybe `Unspecified` or `Undefined` instead?",
+      "revId": "f4143c3ad93ec43ed76baaabf47b63fee52414b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ed55e8e_53e31325",
+        "filename": "src/wasm/wasm-limits.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-11T20:58:45Z",
+      "side": 1,
+      "message": "Also, I\u0027m not sure this is the right file for this definition. Maybe wasm-module.h or wasm-constants.h?",
+      "revId": "f4143c3ad93ec43ed76baaabf47b63fee52414b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7930757_46294573",
+        "filename": "src/wasm/wasm-objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-11T20:58:45Z",
+      "side": 1,
+      "message": "Is the FastUI2D necessary here?",
+      "revId": "f4143c3ad93ec43ed76baaabf47b63fee52414b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57924d70_c8b746d3",
+        "filename": "test/mjsunit/wasm/type-reflection.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-11T20:58:45Z",
+      "side": 1,
+      "message": "Same comment as other CL, please wrap these in functions.",
+      "revId": "f4143c3ad93ec43ed76baaabf47b63fee52414b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
