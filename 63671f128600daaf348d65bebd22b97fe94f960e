@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73a314e1_09c31855",
+        "filename": "src/regexp/interpreter-irregexp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-03-11T09:38:42Z",
+      "side": 1,
+      "message": "Any reason not to make this an enum class?",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 6
+      },
+      "revId": "63671f128600daaf348d65bebd22b97fe94f960e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74e2404c_814cfe0f",
+        "filename": "src/regexp/interpreter-irregexp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-03-11T09:38:42Z",
+      "side": 1,
+      "message": "Nice cleanup here too making these match",
+      "range": {
+        "startLine": 23,
+        "startChar": 51,
+        "endLine": 23,
+        "endChar": 61
+      },
+      "revId": "63671f128600daaf348d65bebd22b97fe94f960e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e15eedf5_253b20bd",
+        "filename": "src/regexp/jsregexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-03-11T09:38:42Z",
+      "side": 1,
+      "message": "Suggestion here: switch on result instead, with no default case. Then the compiler forces everyone to check this path when values are added or removed from the Result enum.",
+      "range": {
+        "startLine": 491,
+        "startChar": 8,
+        "endLine": 491,
+        "endChar": 14
+      },
+      "revId": "63671f128600daaf348d65bebd22b97fe94f960e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
