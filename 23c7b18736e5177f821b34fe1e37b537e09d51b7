@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6df8b288_aceb793f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-11T13:43:10Z",
+      "side": 1,
+      "message": "nit: Would it make sense to preserve the DCHECK_EQ(func_index, code-\u003eindex()) assertion here? Probably right after the CHECK below in line 360.",
+      "range": {
+        "startLine": 353,
+        "startChar": 12,
+        "endLine": 353,
+        "endChar": 16
+      },
+      "revId": "23c7b18736e5177f821b34fe1e37b537e09d51b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
