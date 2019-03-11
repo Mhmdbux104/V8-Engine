@@ -20,6 +20,7 @@
 #include "src/objects.h"
 #include "src/objects/arguments.h"
 #include "src/objects/data-handler.h"
+#include "src/objects/free-space.h"
 #include "src/objects/heap-number.h"
 #include "src/objects/js-array-buffer.h"
 #include "src/objects/js-collection.h"
@@ -42,6 +43,7 @@ class CallInterfaceDescriptor;
 class Callable;
 class Factory;
 class FinalizationGroupCleanupJobTask;
+class FreeSpace;
 class InterpreterData;
 class Isolate;
 class JSAsyncFunctionObject;

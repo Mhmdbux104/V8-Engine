@@ -40,15 +40,8 @@ class FreeSpace : public HeapObject {
   DECL_PRINTER(FreeSpace)
   DECL_VERIFIER(FreeSpace)
 
-  // Layout description.
-#define FREE_SPACE_FIELDS(V)  \
-  V(kSizeOffset, kTaggedSize) \
-  V(kNextOffset, kTaggedSize) \
-  /* Header size. */          \
-  V(kSize, 0)
-
-  DEFINE_FIELD_OFFSET_CONSTANTS(HeapObject::kHeaderSize, FREE_SPACE_FIELDS)
-#undef FREE_SPACE_FIELDS
+  DEFINE_FIELD_OFFSET_CONSTANTS(HeapObject::kHeaderSize,
+                                TORQUE_GENERATED_FREE_SPACE_FIELDS)
 
   OBJECT_CONSTRUCTORS(FreeSpace, HeapObject);
 };
