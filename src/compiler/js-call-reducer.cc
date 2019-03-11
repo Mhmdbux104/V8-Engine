@@ -5209,13 +5209,16 @@ Reduction JSCallReducer::ReduceStringPrototypeStartsWith(Node* node) {
         Node* efalse = effect;
         Node* vfalse;
         {
+          position = efalse = graph()->NewNode(
+              simplified()->CheckSmi(p.feedback()), position, efalse, control);
           Node* masked_position =
               graph()->NewNode(simplified()->PoisonIndex(), position);
+
           Node* string_first = efalse =
               graph()->NewNode(simplified()->StringCharCodeAt(), string,
                                masked_position, efalse, control);
-
           Node* search_first = jsgraph()->Constant(str.GetFirstChar());
+
           vfalse = graph()->NewNode(simplified()->NumberEqual(), string_first,
                                     search_first);
         }
