@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eee7f9d5_0bfdafd2",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2235,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-11T17:27:41Z",
+      "side": 1,
+      "message": "nit: I think this should be {code_desc.safepoint_table_offset} instead, to make sure we only try to disassemble the actual instructions. With {buffer_size} we will try to disassemble some data at the end that will just look like invalid instructions in the end. It should be possible to check this and check the difference by looking at the disassembly included in the JSON file.",
+      "range": {
+        "startLine": 2235,
+        "startChar": 68,
+        "endLine": 2235,
+        "endChar": 79
+      },
+      "revId": "fd381835c9cee71b63d26f12ee833862799e1e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da2812af_953061bd",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2458,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-11T17:27:41Z",
+      "side": 1,
+      "message": "nit: There are some hard limits in the instruction selector (I remember an upper limit for virtual registers count). While we should never hit them with the wrappers and I think it is safe to CHECK the instruction selection success there, I am not sure this holds for general wasm functions. For extreme cases we might abort module creation with an internal error. Hence I would vote to note change this method here.",
+      "range": {
+        "startLine": 2458,
+        "startChar": 2,
+        "endLine": 2458,
+        "endChar": 47
+      },
+      "revId": "fd381835c9cee71b63d26f12ee833862799e1e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2c6541b_9664d7dd",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6160,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-11T17:27:41Z",
+      "side": 1,
+      "message": "nit: Lets just use ZONE_NAME for the zone here.",
+      "range": {
+        "startLine": 6160,
+        "startChar": 13,
+        "endLine": 6160,
+        "endChar": 49
+      },
+      "revId": "fd381835c9cee71b63d26f12ee833862799e1e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3856469_5c181152",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6162,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-11T17:27:41Z",
+      "side": 1,
+      "message": "nit: Lets be explicit by using {wasm::Decoder::kValidate} here.",
+      "range": {
+        "startLine": 6162,
+        "startChar": 24,
+        "endLine": 6162,
+        "endChar": 54
+      },
+      "revId": "fd381835c9cee71b63d26f12ee833862799e1e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5235315_f9d66cee",
+        "filename": "src/wasm/function-compiler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-11T17:27:41Z",
+      "side": 1,
+      "message": "nit: Lets keep the forward declarations alpha-sorted.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 33
+      },
+      "revId": "fd381835c9cee71b63d26f12ee833862799e1e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca15907a_27cc543d",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-11T17:27:41Z",
+      "side": 1,
+      "message": "suggestion: Lets add a brief comment before this call explaining that ...\n\n// The interpreter entry is added with {kAnonymousFuncIndex} so that it will not replace existing code in the code table, only the jump table is redirected by {PublishInterpreterEntry}",
+      "range": {
+        "startLine": 588,
+        "startChar": 8,
+        "endLine": 588,
+        "endChar": 43
+      },
+      "revId": "fd381835c9cee71b63d26f12ee833862799e1e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
