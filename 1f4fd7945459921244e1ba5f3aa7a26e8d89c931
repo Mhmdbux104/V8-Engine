@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "292a5964_7d4b2671",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-03-11T11:44:48Z",
+      "side": 1,
+      "message": "If you add this to BROKER_SFI_FIELDS above, then you don\u0027t need to write anything else.",
+      "revId": "1f4fd7945459921244e1ba5f3aa7a26e8d89c931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67e85842_b24c182a",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-03-11T11:44:48Z",
+      "side": 1,
+      "message": "I don\u0027t understand this. We should never have a ref for a null-handle.",
+      "revId": "1f4fd7945459921244e1ba5f3aa7a26e8d89c931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
