@@ -79,6 +79,28 @@ class BuiltinSnapshotData final : public SnapshotData {
   // ... list of builtins offsets
 };
 
+#ifdef V8_EMBEDDED_RO_SPACE
+class EmbeddedReadOnlySpace final {
+ public:
+  static EmbeddedReadOnlySpace FromIsolate(Isolate* isolate);
+
+  const uint8_t* data() const { return data_; }
+  size_t size() const { return size_; }
+
+  void FixPointer(size_t blob_pos, size_t blob_to_pos);
+
+  void Print();
+
+ private:
+  EmbeddedReadOnlySpace(const uint8_t* data, size_t size);
+
+  const uint8_t* data_;
+  size_t size_;
+  std::vector<bool> pointer_bitmap_;
+  std::vector<bool> label_bitmap_;
+};
+#endif  // V8_EMBEDDED_RO_SPACE
+
 #ifdef V8_EMBEDDED_BUILTINS
 class EmbeddedData final {
  public:

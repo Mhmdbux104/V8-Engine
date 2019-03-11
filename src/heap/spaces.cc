@@ -3217,7 +3217,11 @@ void ReadOnlySpace::ClearStringPaddingIfNeeded() {
 
 void ReadOnlySpace::MarkAsReadOnly() {
   DCHECK(!is_marked_read_only_);
+  // TODO(delphick): perhaps guard some of this with if(generating snapshot)
   FreeLinearAllocationArea();
+  for (Page* page : *this) {
+    ShrinkPageToHighWaterMark(page);
+  }
   is_marked_read_only_ = true;
   SetPermissionsForPages(PageAllocator::kRead);
 }

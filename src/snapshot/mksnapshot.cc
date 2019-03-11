@@ -357,6 +357,14 @@ void WriteEmbeddedFile(v8::SnapshotCreator* creator, SnapshotWriter* writer) {
   writer->WriteEmbedded(&embedded_blob);
 }
 #endif  // V8_EMBEDDED_BUILTINS
+
+#ifdef V8_EMBEDDED_RO_SPACE
+void WriteEmbeddedROSpace(v8::SnapshotCreator* creator, SnapshotWriter* writer) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(creator->GetIsolate());
+  i::EmbeddedReadOnlySpace embedded_blob = i::EmbeddedReadOnlySpace::FromIsolate(isolate);
+  (void) embedded_blob;
+}
+#endif  // V8_EMBEDDED_RO_SPACE
 }  // namespace
 
 int main(int argc, char** argv) {
@@ -406,6 +414,9 @@ int main(int argc, char** argv) {
       // the warmed-up snapshot.
       if (!warmup_script) WriteEmbeddedFile(&snapshot_creator, &writer);
 #endif
+#ifdef V8_EMBEDDED_RO_SPACE
+      if (!warmup_script) WriteEmbeddedROSpace(&snapshot_creator, &writer);
+#endif
       blob = CreateSnapshotDataBlob(&snapshot_creator, embed_script.get());
     }
 
@@ -415,6 +426,7 @@ int main(int argc, char** argv) {
       v8::SnapshotCreator snapshot_creator(nullptr, &cold);
 #ifdef V8_EMBEDDED_BUILTINS
       WriteEmbeddedFile(&snapshot_creator, &writer);
+      WriteEmbeddedROSpace(&snapshot_creator, &writer);
 #endif
       blob = WarmUpSnapshotDataBlob(&snapshot_creator, warmup_script.get());
       delete[] cold.data;
