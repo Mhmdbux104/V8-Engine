@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90d79230_c4aa44a0",
+        "filename": "tools/windbg.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-03-11T18:34:15Z",
+      "side": 1,
+      "message": "Please include (very) basic usage instructions here, just in case someone finds this file in the future and wonders what it\u0027s for / how to use it. You can simply copy lines 7 through 15 of the commit description (\"Convenience script ... !help\").",
+      "revId": "78ac7f30f9311d5ac384ce08ce59f80250246627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac7e97e5_552549b6",
+        "filename": "tools/windbg.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-03-11T18:34:15Z",
+      "side": 1,
+      "message": "nit: unless I\u0027m missing something, this can be simplified to:\n\n  if (!filter || line.indexOf(filter) !\u003d 1) {",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 57
+      },
+      "revId": "78ac7f30f9311d5ac384ce08ce59f80250246627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77a05f5d_8a98dc49",
+        "filename": "tools/windbg.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-03-11T18:34:15Z",
+      "side": 1,
+      "message": "nit: Capitalization and punctuation please. Again for comments below.",
+      "range": {
+        "startLine": 110,
+        "startChar": 3,
+        "endLine": 110,
+        "endChar": 51
+      },
+      "revId": "78ac7f30f9311d5ac384ce08ce59f80250246627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
