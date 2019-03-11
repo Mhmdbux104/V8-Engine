@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dcc45786_6996076f",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-03-11T09:22:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f4d6392_0896e199",
+      "range": {
+        "startLine": 496,
+        "startChar": 15,
+        "endLine": 496,
+        "endChar": 31
+      },
+      "revId": "82279acf92c5b76ae8dbb267bfcd31e80b6cbfda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c2a0705_46408aa9",
         "filename": "src/compiler/simplified-operator.cc",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "f71293ff_8f574e4d",
+        "filename": "src/compiler/simplified-operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-03-11T09:22:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c2a0705_46408aa9",
+      "range": {
+        "startLine": 542,
+        "startChar": 38,
+        "endLine": 542,
+        "endChar": 54
+      },
+      "revId": "82279acf92c5b76ae8dbb267bfcd31e80b6cbfda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bcb0170_6b56cd94",
         "filename": "src/interpreter/bytecode-flags.cc",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2019-03-08T16:27:50Z",
       "side": 1,
       "message": "Ouch, nice catch! Good that it is a proper enum class now.",
+      "range": {
+        "startLine": 36,
+        "startChar": 27,
+        "endLine": 36,
+        "endChar": 37
+      },
+      "revId": "82279acf92c5b76ae8dbb267bfcd31e80b6cbfda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b605e54b_2605206e",
+        "filename": "src/interpreter/bytecode-flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-03-11T09:22:18Z",
+      "side": 1,
+      "message": ":)",
+      "parentUuid": "8bcb0170_6b56cd94",
       "range": {
         "startLine": 36,
         "startChar": 27,
