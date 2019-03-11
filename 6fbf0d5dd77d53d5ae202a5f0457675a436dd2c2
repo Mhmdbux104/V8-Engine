@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ac012c5_3f6d15bd",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2401,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-03-11T10:08:07Z",
+      "side": 1,
+      "message": "Instead of checking for IsString in default, can we have a case for String instance type and leave default as unreachable?",
+      "revId": "6fbf0d5dd77d53d5ae202a5f0457675a436dd2c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74b4318e_8259e9d9",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-03-11T10:08:07Z",
+      "side": 1,
+      "message": "May be one more line about where non read-only space strings are hashed for people like me :)",
+      "revId": "6fbf0d5dd77d53d5ae202a5f0457675a436dd2c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
