@@ -60,12 +60,48 @@ type Code extends AbstractCode generates 'TNode<Code>';
 type BuiltinPtr extends Smi generates 'TNode<BuiltinPtr>';
 type Context extends HeapObject generates 'TNode<Context>';
 type NativeContext extends Context;
-type String extends HeapObject generates 'TNode<String>';
 type Oddball extends HeapObject generates 'TNode<Oddball>';
 type HeapNumber extends HeapObject generates 'TNode<HeapNumber>';
 type Number = Smi | HeapNumber;
 type BigInt extends HeapObject generates 'TNode<BigInt>';
 type Numeric = Number | BigInt;
+
+extern class Name extends HeapObject { HashField: int32; }
+
+extern class Symbol extends Name {
+  Flags: int32;
+  Name: Object;
+}
+
+extern class String extends Name generates 'TNode<String>' {
+  Length: int32;
+}
+
+extern class ConsString extends String {
+  First: String;
+  Second: String;
+}
+
+extern class ExternalString extends String {
+  Resource: RawPtr;
+  ResourceData: RawPtr;
+}
+
+extern class ExternalOneByteString extends ExternalString {}
+extern class ExternalTwoByteString extends ExternalString {}
+
+extern class InternalizedString extends String {}
+
+extern class SeqString extends String {}
+extern class SeqOneByteString extends SeqString {}
+extern class SeqTwoByteString extends SeqString {}
+
+extern class SlicedString extends String {
+  Parent: String;
+  Offset: Smi;
+}
+
+extern class ThinString extends String { Actual: String; }
 
 // The HeapNumber value NaN
 type NaN extends HeapNumber;
