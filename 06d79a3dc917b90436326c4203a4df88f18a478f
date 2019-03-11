@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7bc0389_cdcb7728",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-11T14:58:47Z",
+      "side": 1,
+      "message": "As discussed offline: Now that we already know we will need to throw a different error (i.e. WasmRuntimeError instead of RangeError) when this is called from the runtime function, it might be better to hoist our the bounds checking to the callers. In here we would only (D)CHECK that we are in bounds and make it part of the contract that callers need to perform a bounds check. Since the bounds check is non-trivial, I would be happy with having a WasmTableObject::CheckBounds (or similarly named) helper that just does the comparisons, but leaves throwing an error to the caller. This predicated would also work well for the (D)CHECK mentioned above. WDYT?",
+      "range": {
+        "startLine": 879,
+        "startChar": 2,
+        "endLine": 879,
+        "endChar": 69
+      },
+      "revId": "06d79a3dc917b90436326c4203a4df88f18a478f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
