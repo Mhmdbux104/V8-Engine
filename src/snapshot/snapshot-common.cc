@@ -9,6 +9,7 @@
 #include "src/api.h"
 #include "src/base/platform/platform.h"
 #include "src/callable.h"
+#include "src/objects-body-descriptors-inl.h"
 #include "src/interface-descriptors.h"
 #include "src/objects-inl.h"
 #include "src/snapshot/builtin-deserializer.h"
@@ -292,6 +293,127 @@ v8::StartupData Snapshot::CreateSnapshotBlob(
   DCHECK_EQ(total_length, payload_offset);
   return result;
 }
+
+#ifdef V8_EMBEDDED_RO_SPACE
+class NormalizeReadOnlySpaceBlobVisitor : public ObjectVisitor {
+ public:
+  NormalizeReadOnlySpaceBlobVisitor(EmbeddedReadOnlySpace* blob, Page* page)
+      : blob_(blob), page_(page) {}
+
+  void VisitPointers(HeapObject* host, Object** start, Object **end) {
+    VisitPointers(host, reinterpret_cast<MaybeObject**>(start),
+                  reinterpret_cast<MaybeObject**>(end));
+  }
+  void VisitPointers(HeapObject* host, MaybeObject** start, MaybeObject **end) {
+    // iterate from start to end
+    // if SMI do nothing
+    for (MaybeObject** current = start; current != end; ++current) {
+      HeapObject* object;
+      if ((*current)->ToStrongOrWeakHeapObject(&object)) {
+        DCHECK(static_cast<ReadOnlySpace*>(page_->owner())->Contains(object->address()));
+        blob_->FixPointer(page_, reinterpret_cast<Address>(current), object->address());
+      }
+    }
+  }
+
+ private:
+  EmbeddedReadOnlySpace* blob_;
+  Page* page_;
+};
+
+// static
+EmbeddedReadOnlySpace EmbeddedReadOnlySpace::FromIsolate(Isolate* isolate) {
+  ReadOnlySpace* read_only_space = isolate->heap()->read_only_space();
+  // TODO(delphick): more than 1 page needed
+  Page *page1 = read_only_space->FirstPage();
+  DCHECK(!page1->is_anchor());
+  size_t blob_size = page1->size();
+  printf("Size is %0zx\n", blob_size);
+  uint8_t* blob = new uint8_t[blob_size];
+  EmbeddedReadOnlySpace d(isolate->heap(), blob, blob_size);
+  std::memcpy(blob, (uint8_t*)page1->address(), blob_size);
+
+  // visit every object in RO_SPACE
+  NormalizeReadOnlySpaceBlobVisitor visitor(&d, page1);
+  HeapObjectIterator it(page1);
+  for (HeapObject* object = it.Next(); object != nullptr; object = it.Next()) {
+    object->IterateFast(&visitor);
+  }
+
+  // find every pointer within it
+  // store the pointer as the offset from the start of the blob
+  // record the location of the pointer to add to the offset table
+
+  d.Print();
+
+  return d;
+}
+
+EmbeddedReadOnlySpace::EmbeddedReadOnlySpace(Heap* heap, const uint8_t* data,
+                                             size_t size)
+  : heap_(heap), data_(data), size_(size),
+    pointer_bitmap_(size / kPointerSize, false),
+    label_bitmap_(size / kPointerSize) {}
+
+void EmbeddedReadOnlySpace::FixPointer(Page* page, Address from, Address to) {
+  size_t blob_pos = from - page->address();
+  size_t blob_to_pos = to - page->address();
+
+  pointer_bitmap_[blob_pos / kPointerSize] = true;
+  if (!label_bitmap_[blob_to_pos / kPointerSize]) {
+    // New label we haven't see before so attempt to give it a name.
+    HeapObject* o = HeapObject::FromAddress(to);
+    std::string label;
+    if (o->IsString()) {
+      // TODO(FIX!): This generates invalid labels
+      label = std::string("known_string_") + static_cast<String*>(o)->ToAsciiArray();
+    } else {
+      for (int i = 0; i < static_cast<int>(Heap::kRootListLength); ++i) {
+        if (o == heap_->root(static_cast<Heap::RootListIndex>(i))) {
+          label = std::string("knownblob_") + std::to_string(i);
+          break;
+        }
+      }
+    }
+    if (!label.empty()) {
+      offset_label_map_[blob_to_pos] = label;
+    }
+    label_bitmap_[blob_to_pos / kPointerSize] = true;
+  }
+  Address address_to_fix = reinterpret_cast<Address>(data_ + blob_pos);
+  // NB: This is actually writing the untagged pointer
+  *reinterpret_cast<HeapObject**>(address_to_fix) =
+      reinterpret_cast<HeapObject*>(blob_to_pos);
+}
+
+void EmbeddedReadOnlySpace::PrintLabelForOffset(size_t offset) {
+  auto it = offset_label_map_.find(offset);
+  if (it != offset_label_map_.end()) {
+    printf("%s", it->second.c_str());
+  } else {
+    printf("label%06zx", offset);
+  }
+}
+
+void EmbeddedReadOnlySpace::Print() {
+  for (size_t i = 0; i < size_; i += kPointerSize) {
+    if (label_bitmap_[i / kPointerSize]) {
+      printf(".");
+      PrintLabelForOffset(i);
+      printf(": ");
+    }
+      size_t offset = *reinterpret_cast<const size_t *>(data_ + i);
+    if (pointer_bitmap_[i / kPointerSize]) {
+      printf(".quad .");
+      PrintLabelForOffset(offset);
+      printf(" + 1\n");
+    } else {
+      printf(".quad 0x%016zx\n", offset);
+    }
+  }
+}
+
+#endif  // V8_EMBEDDED_RO_SPACE
 
 #ifdef V8_EMBEDDED_BUILTINS
 namespace {
