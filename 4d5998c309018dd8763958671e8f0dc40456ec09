@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b16f277_6ce51507",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1256,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-11T10:35:04Z",
+      "side": 1,
+      "message": "non-actionable: We should eventually update the counter description of {WasmModuleCodeSizeMiB} on the Chromium side to reflect the new semantics. It is fine to do that only after we have settled on a concrete approach on the V8 side.",
+      "range": {
+        "startLine": 1256,
+        "startChar": 25,
+        "endLine": 1256,
+        "endChar": 39
+      },
+      "revId": "4d5998c309018dd8763958671e8f0dc40456ec09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81591545_3435f6a4",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-11T10:35:04Z",
+      "side": 1,
+      "message": "nit: It should be possible to mark this const I think.",
+      "range": {
+        "startLine": 364,
+        "startChar": 7,
+        "endLine": 364,
+        "endChar": 32
+      },
+      "revId": "4d5998c309018dd8763958671e8f0dc40456ec09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
