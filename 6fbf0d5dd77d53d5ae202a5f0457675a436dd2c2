@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ade7c9a0_1c1fc496",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-03-11T12:13:28Z",
+      "side": 1,
+      "message": "Done.\n\nI added OnBootstrapComplete instead, so I think it\u0027s best to keep these separate. This function will be removed soon anyway.",
+      "parentUuid": "67dc11d5_9879ce2d",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 36
+      },
+      "revId": "6fbf0d5dd77d53d5ae202a5f0457675a436dd2c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d384c9b_4671530a",
         "filename": "src/isolate.cc",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "6fbf0d5dd77d53d5ae202a5f0457675a436dd2c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "250153a0_1ac24b77",
+        "filename": "src/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3412,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-03-11T12:13:28Z",
+      "side": 1,
+      "message": "Done. My original plan was to only add that later.",
+      "parentUuid": "7d384c9b_4671530a",
+      "revId": "6fbf0d5dd77d53d5ae202a5f0457675a436dd2c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "105395d7_b1060e94",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2400,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-03-11T12:13:28Z",
+      "side": 1,
+      "message": "Done. Eventually we should be able to test if something is in read-only space without Heap.",
+      "parentUuid": "d05038de_76c0d83d",
+      "range": {
+        "startLine": 2400,
+        "startChar": 6,
+        "endLine": 2400,
+        "endChar": 74
+      },
+      "revId": "6fbf0d5dd77d53d5ae202a5f0457675a436dd2c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ac012c5_3f6d15bd",
         "filename": "src/objects.cc",
         "patchSetId": 2
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "7b86c33d_a551fc09",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2401,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-03-11T12:13:28Z",
+      "side": 1,
+      "message": "I wanted to be safe earlier - but since we now verify that \u0027this\u0027 is in read-only space - I now test for sensible string types.",
+      "parentUuid": "8ac012c5_3f6d15bd",
+      "revId": "6fbf0d5dd77d53d5ae202a5f0457675a436dd2c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74b4318e_8259e9d9",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 2
@@ -96,6 +180,24 @@
       "revId": "6fbf0d5dd77d53d5ae202a5f0457675a436dd2c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab4ca96a_3c1452ce",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-03-11T12:13:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74b4318e_8259e9d9",
+      "revId": "6fbf0d5dd77d53d5ae202a5f0457675a436dd2c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
