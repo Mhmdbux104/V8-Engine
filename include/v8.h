@@ -1566,9 +1566,10 @@ class V8_EXPORT ScriptCompiler {
   };
 
   enum CompileOptions {
-    kNoCompileOptions = 0,
-    kConsumeCodeCache,
-    kEagerCompile
+    kNoCompileOptions = 0x00,
+    kConsumeCodeCache = 0x01,
+    kEagerCompile = 0x02,
+    kSourcelessCodeCache = 0x04
   };
 
   /**
