@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ff5ffcb_9caaa916",
+        "filename": "src/counters.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1294,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-03-11T15:09:50Z",
+      "side": 0,
+      "message": "I think this one was aspirational, so I am on the fence about leaving it in, depending on if we decide to implement it, in which case I think it is better to leave it. Wdyt?",
+      "revId": "93d1508db030f30e1c5754e05db66bdc37257750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
