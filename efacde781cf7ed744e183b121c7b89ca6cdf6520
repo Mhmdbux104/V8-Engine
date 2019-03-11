@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e6ab9ef_5dbdbc8e",
+        "filename": "src/heap/read-only-heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-03-11T13:37:30Z",
+      "side": 1,
+      "message": "I\u0027m not keen on this name because we use bootstrapping to mean something else (which completes later). See src/bootstrapper.cc\n\nI think my previous suggestion was more clear.",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 28,
+        "endChar": 26
+      },
+      "revId": "efacde781cf7ed744e183b121c7b89ca6cdf6520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7baca9f0_db093bf6",
+        "filename": "src/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2363,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-03-11T13:37:30Z",
+      "side": 1,
+      "message": "We should probably avoid using Heap here.\n\nYou could change Heap::IsInReadOnlySpace to be static:\n\nstatic bool Heap::IsInReadOnlySpace(HeapObject o) const {\n  return Page::FromAddress(o.ptr())-\u003eowner()-\u003eidentity() \u003d\u003d RO_SPACE;\n}\n\nOr it could in ReadOnlyHeap.\n\nThis should probably be its own separate cleanup CL. It makes sense since RO_SPACE won\u0027t belong to Heap when you\u0027re done with all this.",
+      "revId": "efacde781cf7ed744e183b121c7b89ca6cdf6520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
