@@ -488,6 +488,10 @@ void BytecodeArray::BytecodeArrayVerify(Isolate* isolate) {
   CHECK(IsBytecodeArray());
   CHECK(constant_pool()->IsFixedArray());
   VerifyHeapPointer(isolate, constant_pool());
+  CHECK(source_position_table()->IsUndefined() ||
+        source_position_table()->IsByteArray() ||
+        source_position_table()->IsSourcePositionTableWithFrameCache());
+  CHECK(handler_table()->IsByteArray());
 }
 
 void FreeSpace::FreeSpaceVerify(Isolate* isolate) { CHECK(IsFreeSpace()); }
@@ -712,12 +716,15 @@ void FixedArray::FixedArrayVerify(Isolate* isolate) {
 }
 
 void WeakFixedArray::WeakFixedArrayVerify(Isolate* isolate) {
+  VerifySmiField(kLengthOffset);
   for (int i = 0; i < length(); i++) {
     MaybeObject::VerifyMaybeObjectPointer(isolate, Get(i));
   }
 }
 
 void WeakArrayList::WeakArrayListVerify(Isolate* isolate) {
+  VerifySmiField(kCapacityOffset);
+  VerifySmiField(kLengthOffset);
   for (int i = 0; i < length(); i++) {
     MaybeObject::VerifyMaybeObjectPointer(isolate, Get(i));
   }
@@ -1354,6 +1361,7 @@ void JSFinalizationGroup::JSFinalizationGroupVerify(Isolate* isolate) {
   CHECK(IsJSFinalizationGroup());
   JSObjectVerify(isolate);
   VerifyHeapPointer(isolate, cleanup());
+  VerifySmiField(kFlagsOffset);
   CHECK(active_cells()->IsUndefined(isolate) || active_cells()->IsWeakCell());
   if (active_cells()->IsWeakCell()) {
     CHECK(WeakCell::cast(active_cells())->prev()->IsUndefined(isolate));
@@ -1362,6 +1370,7 @@ void JSFinalizationGroup::JSFinalizationGroupVerify(Isolate* isolate) {
   if (cleared_cells()->IsWeakCell()) {
     CHECK(WeakCell::cast(cleared_cells())->prev()->IsUndefined(isolate));
   }
+  CHECK(next()->IsUndefined(isolate) || next()->IsJSFinalizationGroup());
 }
 
 void JSFinalizationGroupCleanupIterator::
