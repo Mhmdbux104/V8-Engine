@@ -3409,6 +3409,7 @@ bool Isolate::Init(ReadOnlyDeserializer* read_only_deserializer,
       read_only_heap->MaybeDeserialize(this, read_only_deserializer);
       startup_deserializer->DeserializeInto(this);
     }
+    read_only_heap->NotifySetupComplete();
     load_stub_cache_->Initialize();
     store_stub_cache_->Initialize();
     interpreter_->Initialize();
