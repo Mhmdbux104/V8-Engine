@@ -4159,6 +4159,43 @@ void TurboAssembler::LoadRootRegisterOffset(Register destination,
   }
 }
 
+void TurboAssembler::lock(Register address) {
+  Label check_lock;
+  bind(&check_lock);
+  ll(t9, MemOperand(address, 0));
+  bne(t9, zero_reg, &check_lock);
+  li(t9, 1);  // one instr. in delay slot.
+  sc(t9, MemOperand(address, 0));
+  beq(t9, zero_reg, &check_lock);
+  sync();
+}
+
+void TurboAssembler::unlock(Register address) {
+  sync();
+  sw(zero_reg, MemOperand(address, 0));
+}
+
+// 20 instrs
+void TurboAssembler::JumpVolatileTarget(Address target, RelocInfo::Mode rmode,
+          Condition cond, Register rs, const Operand& rt, BranchDelaySlot bd) {
+  DCHECK(!RelocInfo::IsCodeTarget(rmode));
+
+  Register scratch_address = at;
+  Address lock_bit_address = reinterpret_cast<Address>(&lock_bit);
+  // max 6 instrs
+  li(scratch_address, Operand(lock_bit_address, RelocInfo::NONE));
+
+  while (!__sync_bool_compare_and_swap(&lock_bit, 0, 1)) {
+  }
+
+  lock(scratch_address);  // 6 instrs
+  li(t9, Operand(target, rmode));  // 4 instrs
+  unlock(scratch_address);  // 2
+  while (!__sync_bool_compare_and_swap(&lock_bit, 1, 0)) {
+  }
+  Jump(t9, al, zero_reg, Operand(zero_reg), bd);  // 2
+}
+
 void TurboAssembler::Jump(Register target, Condition cond, Register rs,
                           const Operand& rt, BranchDelaySlot bd) {
   BlockTrampolinePoolScope block_trampoline_pool(this);
