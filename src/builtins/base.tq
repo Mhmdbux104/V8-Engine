@@ -146,6 +146,12 @@ extern class JSSloppyArgumentsObject extends JSArgumentsObjectWithLength {
   callee: Object;
 }
 
+extern class JSArrayIterator extends JSObject {
+  iterated_object: JSReceiver | JSTypedArray | JSArray;
+  next_index: Number;
+  kind: Object;
+}
+
 extern class JSArray extends JSObject {
   IsEmpty(): bool {
     return this.length == 0;
