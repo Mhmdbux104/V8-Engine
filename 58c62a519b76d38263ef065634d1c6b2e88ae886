@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "266c4bb6_d72c7588",
+        "filename": "src/regexp/interpreter-irregexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-03-11T10:38:50Z",
+      "side": 1,
+      "message": "a LATIN1 and a UC16 string",
+      "revId": "58c62a519b76d38263ef065634d1c6b2e88ae886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0f962c9_47bf1add",
+        "filename": "src/regexp/interpreter-irregexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-03-11T10:38:50Z",
+      "side": 1,
+      "message": "Remove extra full-stop",
+      "revId": "58c62a519b76d38263ef065634d1c6b2e88ae886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "deeb0571_aff37b66",
         "filename": "src/regexp/interpreter-irregexp.cc",
         "patchSetId": 4
@@ -13,6 +47,121 @@
       "writtenOn": "2019-03-08T16:22:47Z",
       "side": 1,
       "message": "TODO: Still need to handle moved backing stores.",
+      "revId": "58c62a519b76d38263ef065634d1c6b2e88ae886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e255571_20d295c8",
+        "filename": "src/regexp/interpreter-irregexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-03-11T10:38:50Z",
+      "side": 1,
+      "message": "The pointer arithmetic on both sides of the function call makes me nervous. Could you pass Address*s that are set by this function if code_array and subject_string (potentiall) move? Then the caller can unconditionally set code_array_out and subject_string_out. For pc_out, the caller can recalculate the offset by storing the offset of pc from code_array before calling this function.",
+      "range": {
+        "startLine": 195,
+        "startChar": 2,
+        "endLine": 195,
+        "endChar": 26
+      },
+      "revId": "58c62a519b76d38263ef065634d1c6b2e88ae886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "382d5b11_e6c13f78",
+        "filename": "src/regexp/interpreter-irregexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-03-11T10:38:50Z",
+      "side": 1,
+      "message": "I would call this function \u0027HandleInterrupts\u0027 or something a bit more high-level and then call CheckStackGuardStateRaw CheckStackGuardState, because it\u0027s the one which actually checks the stack guard.",
+      "range": {
+        "startLine": 203,
+        "startChar": 28,
+        "endLine": 203,
+        "endChar": 48
+      },
+      "revId": "58c62a519b76d38263ef065634d1c6b2e88ae886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca3b5498_da0579c4",
+        "filename": "src/regexp/interpreter-irregexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-03-11T10:38:50Z",
+      "side": 1,
+      "message": "I think it\u0027s meant to be DCHECK_EQ(expected, actual)?",
+      "range": {
+        "startLine": 228,
+        "startChar": 2,
+        "endLine": 228,
+        "endChar": 11
+      },
+      "revId": "58c62a519b76d38263ef065634d1c6b2e88ae886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd8dcf5e_adb45e29",
+        "filename": "src/regexp/jsregexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-03-11T10:38:50Z",
+      "side": 1,
+      "message": "Can you document on the definition of Match() that the caller is responsible for resetting raw_output in the case that Result is RETRY?",
+      "range": {
+        "startLine": 491,
+        "startChar": 64,
+        "endLine": 491,
+        "endChar": 69
+      },
+      "revId": "58c62a519b76d38263ef065634d1c6b2e88ae886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "374334d1_9889f107",
+        "filename": "src/regexp/jsregexp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-03-11T10:38:50Z",
+      "side": 1,
+      "message": "I\u0027d prefer to just `return result;` here too rather than add the mental overhead of calculating the fallthrough (however small)",
+      "range": {
+        "startLine": 501,
+        "startChar": 10,
+        "endLine": 501,
+        "endChar": 25
+      },
       "revId": "58c62a519b76d38263ef065634d1c6b2e88ae886",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
