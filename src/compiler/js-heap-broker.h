@@ -543,6 +543,8 @@ class SharedFunctionInfoRef : public HeapObjectRef {
 
   int builtin_id() const;
   BytecodeArrayRef GetBytecodeArray() const;
+  bool IsInlineable() const;
+
 #define DECL_ACCESSOR(type, name) type name() const;
   BROKER_SFI_FIELDS(DECL_ACCESSOR)
 #undef DECL_ACCESSOR

@@ -1162,6 +1162,7 @@ class SharedFunctionInfoData : public HeapObjectData {
 
   int builtin_id() const { return builtin_id_; }
   BytecodeArrayData* GetBytecodeArray() const { return GetBytecodeArray_; }
+  bool IsInlineable() const { return is_inlineable_; }
   void SetSerializedForCompilation(JSHeapBroker* broker,
                                    FeedbackVectorRef feedback);
   bool IsSerializedForCompilation(FeedbackVectorRef feedback) const;
@@ -1173,6 +1174,7 @@ class SharedFunctionInfoData : public HeapObjectData {
  private:
   int const builtin_id_;
   BytecodeArrayData* const GetBytecodeArray_;
+  bool is_inlineable_;
   ZoneUnorderedSet<Handle<FeedbackVector>, Handle<FeedbackVector>::hash,
                    Handle<FeedbackVector>::equal_to>
       serialized_for_compilation_;
@@ -1192,6 +1194,7 @@ SharedFunctionInfoData::SharedFunctionInfoData(
               ? broker->GetOrCreateData(object->GetBytecodeArray())
                     ->AsBytecodeArray()
               : nullptr),
+      is_inlineable_(object->IsInlineable()),
       serialized_for_compilation_(broker->zone())
 #define INIT_MEMBER(type, name) , name##_(object->name())
           BROKER_SFI_FIELDS(INIT_MEMBER)
@@ -2773,6 +2776,14 @@ void JSFunctionRef::Serialize() {
 
 bool JSFunctionRef::IsSerializedForCompilation() const {
   return shared().IsSerializedForCompilation(feedback_vector());
+}
+
+bool SharedFunctionInfoRef::IsInlineable() const {
+  if (broker()->mode() == JSHeapBroker::kSerializing) {
+    return Handle<SharedFunctionInfo>::cast(object())->IsInlineable();
+  }
+  CHECK_EQ(broker()->mode(), JSHeapBroker::kSerialized);
+  return data()->AsSharedFunctionInfo()->IsInlineable();
 }
 
 void SharedFunctionInfoRef::SetSerializedForCompilation(

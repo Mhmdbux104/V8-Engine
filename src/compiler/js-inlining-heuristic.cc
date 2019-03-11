@@ -106,7 +106,21 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
         candidate.functions[i].is_null()
             ? candidate.shared_info
             : handle(candidate.functions[i]->shared(), isolate());
-    candidate.can_inline_function[i] = shared->IsInlineable();
+    bool is_inlineable;
+    if (FLAG_concurrent_inlining) {
+      SharedFunctionInfoRef sfi_ref(broker(), shared);
+      is_inlineable = sfi_ref.IsInlineable();
+      if (!is_inlineable && sfi_ref.object().is_null()) {
+        is_inlineable = shared->IsInlineable();
+        TRACE_BROKER(
+            broker(),
+            "Would have missed opportunity to inline a function with SFI: "
+                << Brief(*shared));
+      }
+    } else {
+      is_inlineable = shared->IsInlineable();
+    }
+    candidate.can_inline_function[i] = is_inlineable;
     // Do not allow direct recursion i.e. f() -> f(). We still allow indirect
     // recurion like f() -> g() -> f(). The indirect recursion is helpful in
     // cases where f() is a small dispatch function that calls the appropriate
