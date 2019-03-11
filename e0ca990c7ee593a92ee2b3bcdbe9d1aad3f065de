@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4f42134_26db379c",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-11T15:45:51Z",
+      "side": 1,
+      "message": "Lets add a brief comment right above the DCHECK saying that \"callers need to perform a bounds check and raise the appropriate error\", so that people know what the contract is when/if this DCHECK fires.",
+      "range": {
+        "startLine": 885,
+        "startChar": 2,
+        "endLine": 885,
+        "endChar": 43
+      },
+      "revId": "e0ca990c7ee593a92ee2b3bcdbe9d1aad3f065de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
