@@ -1027,7 +1027,11 @@ class JSFunction : public JSObject {
   // feedback_vector() can be used once the function is compiled.
   inline FeedbackVector feedback_vector() const;
   inline bool has_feedback_vector() const;
+  inline bool has_closure_feedback_cell_array() const;
+  inline FixedArray closure_feedback_cell_array() const;
   static void EnsureFeedbackVector(Handle<JSFunction> function);
+  static void EnsureClosureFeedbackCellArray(Handle<JSFunction> function);
+  static void InitializeFeedbackCell(Handle<JSFunction> function);
 
   // Unconditionally clear the type feedback vector.
   void ClearTypeFeedbackInfo();
