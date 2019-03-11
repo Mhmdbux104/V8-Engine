@@ -360,6 +360,10 @@ class V8_EXPORT_PRIVATE NativeModule final {
 
   const char* GetRuntimeStubName(Address runtime_stub_entry) const;
 
+  // Sample the current code size of this modules to the given counters.
+  enum CodeSamplingTime : int8_t { kAfterBaseline, kSampling };
+  void SampleCodeSize(Counters*, CodeSamplingTime) const;
+
  private:
   friend class WasmCode;
   friend class WasmCodeManager;
