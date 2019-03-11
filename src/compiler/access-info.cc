@@ -260,7 +260,7 @@ bool AccessInfoFactory::ComputeElementAccessInfo(
 bool AccessInfoFactory::ComputeElementAccessInfos(
     FeedbackNexus nexus, MapHandles const& maps, AccessMode access_mode,
     ZoneVector<ElementAccessInfo>* access_infos) const {
-  ProcessedFeedback processed(broker()->zone());
+  ElementAccessFeedback processed(broker()->zone());
 
   if (FLAG_concurrent_inlining) {
     // TODO(neis): When concurrent inlining is ready,
@@ -276,7 +276,8 @@ bool AccessInfoFactory::ComputeElementAccessInfos(
     // serialization. Use that data! We still process the incoming {maps} (even
     // though we don't use them) so that we can print a comparison.
     ProcessFeedbackMapsForElementAccess(broker(), maps, &processed);
-    ProcessedFeedback const& preprocessed = broker()->GetFeedback(nexus);
+    ElementAccessFeedback const& preprocessed =
+        ElementAccessFeedback::cast(broker()->GetFeedback(nexus));
     TRACE_BROKER(broker(),
                  "ComputeElementAccessInfos: using preprocessed feedback "
                      << "(slot " << nexus.slot() << " of "
@@ -624,8 +625,9 @@ Maybe<ElementsKind> GeneralizeElementsKind(ElementsKind this_kind,
 }  // namespace
 
 bool AccessInfoFactory::ConsolidateElementLoad(
-    ProcessedFeedback const& processed, ElementAccessInfo* access_info) const {
-  ProcessedFeedback::MapIterator it = processed.all_maps(broker());
+    ElementAccessFeedback const& processed,
+    ElementAccessInfo* access_info) const {
+  ElementAccessFeedback::MapIterator it = processed.all_maps(broker());
   MapRef first_map = it.current();
   InstanceType instance_type = first_map.instance_type();
   ElementsKind elements_kind = first_map.elements_kind();

@@ -702,10 +702,10 @@ void SerializerForBackgroundCompilation::ProcessFeedbackForKeyedPropertyAccess(
 
   MapHandles maps;
   nexus.ExtractMaps(&maps);
-  ProcessedFeedback& processed = broker()->CreateEmptyFeedback(nexus);
+  ElementAccessFeedback& processed = broker()->NewElementAccessFeedback(nexus);
   ProcessFeedbackMapsForElementAccess(broker(), maps, &processed);
 
-  for (ProcessedFeedback::MapIterator it = processed.all_maps(broker());
+  for (ElementAccessFeedback::MapIterator it = processed.all_maps(broker());
        !it.done(); it.advance()) {
     switch (mode) {
       case AccessMode::kHas:
