@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e8dea7b_272fc291",
+        "filename": "test/mjsunit/regress/regress-940361.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-03-11T12:34:44Z",
+      "side": 1,
+      "message": "What user code led to this amusing shifting of the test method along the prototype chain?",
+      "revId": "823a5aeaf7af087a8c924003da2b272b459101a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
