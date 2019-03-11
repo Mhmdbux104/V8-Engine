@@ -2,6 +2,69 @@
   "comments": [
     {
       "key": {
+        "uuid": "67dc11d5_9879ce2d",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-03-11T10:11:50Z",
+      "side": 1,
+      "message": "read_only_heap_ ?\n\n(Better still use NotifySetupComplete from comment below which should do this).",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 36
+      },
+      "revId": "6fbf0d5dd77d53d5ae202a5f0457675a436dd2c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d384c9b_4671530a",
+        "filename": "src/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3412,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-03-11T10:11:50Z",
+      "side": 1,
+      "message": "The comment doesn\u0027t really make sense.\n\nI would change this else-block to say read_only_heap-\u003eNotifySetupComplete()  and then have that function call MarkAsReadOnly.",
+      "revId": "6fbf0d5dd77d53d5ae202a5f0457675a436dd2c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d05038de_76c0d83d",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2400,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-03-11T10:11:50Z",
+      "side": 1,
+      "message": "Given this comment I think you want a DCHECK in the if-block.\n\nAlso rehashing-\u003erehash and \"before being\" -\u003e \"before they are\"",
+      "range": {
+        "startLine": 2400,
+        "startChar": 6,
+        "endLine": 2400,
+        "endChar": 74
+      },
+      "revId": "6fbf0d5dd77d53d5ae202a5f0457675a436dd2c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8ac012c5_3f6d15bd",
         "filename": "src/objects.cc",
         "patchSetId": 2
