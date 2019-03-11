@@ -258,29 +258,32 @@ class WasmTableObject : public JSObject {
   // TODO(titzer): introduce DECL_I64_ACCESSORS macro
   DECL_ACCESSORS(maximum_length, Object)
   DECL_ACCESSORS(dispatch_tables, FixedArray)
+  DECL_INT_ACCESSORS(type)
 
 // Layout description.
 #define WASM_TABLE_OBJECT_FIELDS(V)     \
   V(kElementsOffset, kTaggedSize)       \
   V(kMaximumLengthOffset, kTaggedSize)  \
   V(kDispatchTablesOffset, kTaggedSize) \
+  V(kTypeOffset, kTaggedSize)           \
   V(kSize, 0)
 
   DEFINE_FIELD_OFFSET_CONSTANTS(JSObject::kHeaderSize, WASM_TABLE_OBJECT_FIELDS)
 #undef WASM_TABLE_OBJECT_FIELDS
 
   inline uint32_t current_length();
+  inline wasm::ValueType table_type();
   void Grow(Isolate* isolate, uint32_t count);
 
-  static Handle<WasmTableObject> New(Isolate* isolate, uint32_t initial,
-                                     uint32_t maximum,
-                                     Handle<FixedArray>* js_functions);
+  static Handle<WasmTableObject> New(Isolate* isolate, wasm::ValueType type,
+                                     uint32_t initial, uint32_t maximum,
+                                     Handle<FixedArray>* elements);
   static void AddDispatchTable(Isolate* isolate, Handle<WasmTableObject> table,
                                Handle<WasmInstanceObject> instance,
                                int table_index);
 
   static void Set(Isolate* isolate, Handle<WasmTableObject> table,
-                  uint32_t index, Handle<JSFunction> function);
+                  uint32_t index, Handle<Object> element);
 
   static MaybeHandle<Object> Get(Isolate* isolate,
                                  Handle<WasmTableObject> table,
@@ -294,6 +297,26 @@ class WasmTableObject : public JSObject {
 
   static void ClearDispatchTables(Isolate* isolate,
                                   Handle<WasmTableObject> table, int index);
+
+  static void SetFunctionTablePlaceholder(Isolate* isolate,
+                                          Handle<WasmTableObject> table,
+                                          int entry_index,
+                                          Handle<WasmInstanceObject> instance,
+                                          int func_index);
+
+  static bool FunctionTableEntryIsNull(Isolate* isolate,
+                                       Handle<WasmTableObject> table,
+                                       int index);
+
+  static Handle<WasmInstanceObject> GetFunctionIndexOfFunctionTableEntry(
+      Handle<WasmTableObject> table, int index);
+
+  static MaybeHandle<WasmInstanceObject> GetInstanceOfFunctionTableEntry(
+      Isolate* isolate, Handle<WasmTableObject> table, int index);
+
+  static int GetFunctionIndexOfFunctionTableEntry(Isolate* isolate,
+                                                  Handle<WasmTableObject> table,
+                                                  int index);
 
   OBJECT_CONSTRUCTORS(WasmTableObject, JSObject);
 };
