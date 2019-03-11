@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8db06ab4_340e21ff",
+        "filename": "src/counters.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1263,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-03-11T23:04:51Z",
+      "side": 1,
+      "message": "It looks like this changes the bucket layout for this histogram. Such changes are not backward-compatible; the histogram needs to be renamed whenever making such a change. Otherwise, the dashboards will attempt to combine two different bucket layouts, which tends to look rather nonsensical.\n\nIn general, please make sure to get a review from someone on the metrics team when making an implementation change to metrics.",
+      "range": {
+        "startLine": 1262,
+        "startChar": 0,
+        "endLine": 1263,
+        "endChar": 70
+      },
+      "revId": "1f6fc83046d2a046c7527ac3f4eccfd05bffa403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
