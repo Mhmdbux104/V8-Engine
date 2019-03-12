@@ -199,6 +199,11 @@ class BuildConfig(object):
     if self.arch in ['mips', 'mipsel', 'mips64', 'mips64el']:
       self.mips_arch_variant = build_config['mips_arch_variant']
       self.mips_use_msa = build_config['mips_use_msa']
+    # Export only for x64 windows target
+    if self.arch == 'x64' and utils.GuessOS() == 'windows' and 'v8_win64_unwinding_info' in build_config:
+      self.win64_unwinding_info = build_config['v8_win64_unwinding_info']
+    else:
+      self.win64_unwinding_info = False
 
   def __str__(self):
     detected_options = []
@@ -231,6 +236,8 @@ class BuildConfig(object):
       detected_options.append('lite_mode')
     if self.pointer_compression:
       detected_options.append('pointer_compression')
+    if self.win64_unwinding_info:
+      detected_options.append('win64_unwinding_info')
 
     return '\n'.join(detected_options)
 
@@ -684,6 +691,7 @@ class BaseTestRunner(object):
       "verify_csa": self.build_config.verify_csa,
       "lite_mode": self.build_config.lite_mode,
       "pointer_compression": self.build_config.pointer_compression,
+      "win64_unwinding_info": self.build_config.win64_unwinding_info,
     }
 
   def _create_test_config(self, options):

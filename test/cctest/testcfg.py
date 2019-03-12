@@ -83,6 +83,9 @@ class TestCase(testcase.TestCase):
         return [expectation_file]
     return []
 
+  def _get_suite_flags(self):
+    return ['--win64-unwinding-info']
+
 
 def GetSuite(*args, **kwargs):
   return TestSuite(*args, **kwargs)
