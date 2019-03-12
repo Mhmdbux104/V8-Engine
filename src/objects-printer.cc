@@ -2306,7 +2306,7 @@ void PreparseData::PreparseDataPrint(std::ostream& os) {  // NOLINT
   os << "\n - data_length: " << data_length();
   os << "\n - children_length: " << children_length();
   if (data_length() > 0) {
-    os << "\n - data-start: " << (address() + kDataStartOffset);
+    os << "\n - data-start: " << (address() + kSize);
   }
   if (children_length() > 0) {
     os << "\n - children-start: " << inner_start_offset();
