@@ -21,9 +21,11 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
-Int64Lowering::Int64Lowering(Graph* graph, MachineOperatorBuilder* machine,
-                             CommonOperatorBuilder* common, Zone* zone,
-                             Signature<MachineRepresentation>* signature)
+Int64Lowering::Int64Lowering(
+    Graph* graph, MachineOperatorBuilder* machine,
+    CommonOperatorBuilder* common, Zone* zone,
+    Signature<MachineRepresentation>* signature,
+    std::unique_ptr<Int64LoweringSpecialCase> special_case)
     : zone_(zone),
       graph_(graph),
       machine_(machine),
@@ -32,8 +34,9 @@ Int64Lowering::Int64Lowering(Graph* graph, MachineOperatorBuilder* machine,
       stack_(zone),
       replacements_(nullptr),
       signature_(signature),
-      placeholder_(graph->NewNode(common->Parameter(-2, "placeholder"),
-                                  graph->start())) {
+      placeholder_(
+          graph->NewNode(common->Parameter(-2, "placeholder"), graph->start())),
+      special_case_(std::move(special_case)) {
   DCHECK_NOT_NULL(graph);
   DCHECK_NOT_NULL(graph->end());
   replacements_ = zone->NewArray<Replacement>(graph->NodeCount());
@@ -284,16 +287,16 @@ void Int64Lowering::LowerNode(Node* node) {
     }
     case IrOpcode::kParameter: {
       DCHECK_EQ(1, node->InputCount());
+      int paramCount = static_cast<int>(signature()->parameter_count());
       // Only exchange the node if the parameter count actually changed. We do
       // not even have to do the default lowering because the the start node,
       // the only input of a parameter node, only changes if the parameter count
       // changes.
-      if (GetParameterCountAfterLowering(signature()) !=
-          static_cast<int>(signature()->parameter_count())) {
+      if (GetParameterCountAfterLowering(signature()) != paramCount) {
         int old_index = ParameterIndexOf(node->op());
-        // TODO(wasm): Make this part not wasm specific.
-        // Prevent special lowering of the instance parameter.
-        if (old_index == wasm::kWasmInstanceParameterIndex) {
+        // Prevent special lowering of wasm's instance or JS
+        // context/closure parameters.
+        if (old_index <= 0 || old_index > paramCount) {
           DefaultLowering(node);
           break;
         }
@@ -341,6 +344,56 @@ void Int64Lowering::LowerNode(Node* node) {
     case IrOpcode::kCall: {
       auto call_descriptor =
           const_cast<CallDescriptor*>(CallDescriptorOf(node->op()));
+
+      if (special_case_) {
+        // Special case for BigInt builtins in Wasm
+        // TODO(ssauleau): a few solutions were previously considered here:
+        //  - Matching on the description debug_name; however, relying on debug
+        //    logic is not a good idea.
+        //  - Create a placeholder Call node (in wasm-compiler.cc) with a
+        //    special target. How such a placeholder could fit nicely into the
+        //    existing system?
+        //  - Current implementation; cache the node in the wasm-compiler and
+        //    match its pointer against the current node here.
+        //
+        //  We should clean this up eventually.
+        if (call_descriptor == special_case_->bigint_to_i64_call_descriptor) {
+          DCHECK_NOT_NULL(special_case_->bigint_to_i64_new_target);
+          DCHECK_EQ(5, node->InputCount());
+
+          // change call target
+          node->ReplaceInput(0, special_case_->bigint_to_i64_new_target);
+
+          // wrap the node into a projection
+          ReplaceNodeWithProjections(node);
+
+          call_descriptor =
+              GetBigIntToI32PairDescriptor(zone(), call_descriptor);
+          NodeProperties::ChangeOp(node, common()->Call(call_descriptor));
+
+          // input does not change, the ouput does
+          DCHECK_EQ(5, node->InputCount());
+          break;  // no further lowering is needed
+        }
+
+        if (call_descriptor == special_case_->i64_to_bigint_call_descriptor) {
+          DCHECK_NOT_NULL(special_case_->i64_to_bigint_new_target);
+          DCHECK_EQ(4, node->InputCount());
+
+          // lower inputs
+          DefaultLowering(node);
+
+          // change call target
+          node->ReplaceInput(0, special_case_->i64_to_bigint_new_target);
+
+          call_descriptor = GetI64ToBigInt32Descriptor(zone(), call_descriptor);
+          NodeProperties::ChangeOp(node, common()->Call(call_descriptor));
+
+          DCHECK_EQ(5, node->InputCount());
+          break;  // no further lowering is needed
+        }
+      }
+
       bool returns_require_lowering =
           GetReturnCountAfterLowering(call_descriptor) !=
           static_cast<int>(call_descriptor->ReturnCount());
