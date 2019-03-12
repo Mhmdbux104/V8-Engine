@@ -3550,6 +3550,11 @@ const char* Heap::GarbageCollectionReasonToString(
 }
 
 bool Heap::Contains(HeapObject value) {
+  // ReadOnlyHeap pre-freeing read-only space means that we have to check this
+  // this separately.
+  if (read_only_space_ != nullptr && read_only_space_->Contains(value)) {
+    return true;
+  }
   if (memory_allocator()->IsOutsideAllocatedSpace(value->address())) {
     return false;
   }
@@ -4550,7 +4555,9 @@ void Heap::SetUp() {
 }
 
 void Heap::SetUpReadOnlyHeap(ReadOnlyHeap* ro_heap) {
-  DCHECK_NULL(read_only_space_);
+  // It might be tempting to check that read_only_space_ is null here.
+  // Unfortunately this method is called twice during initial shared
+  // ReadOnlyHeap setup.
   DCHECK_NOT_NULL(ro_heap);
   read_only_heap_ = ro_heap;
   space_[RO_SPACE] = read_only_space_ = ro_heap->read_only_space();

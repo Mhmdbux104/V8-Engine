@@ -2992,6 +2992,8 @@ class ReadOnlySpace : public PagedSpace {
 
   void ClearStringPaddingIfNeeded();
   void MarkAsReadOnly();
+  // Pre-frees the pages within the space to allow sharing between isolates.
+  void Forget();
 
   // During boot the free_space_map is created, and afterwards we may need
   // to write it into the free list nodes that were already created.
