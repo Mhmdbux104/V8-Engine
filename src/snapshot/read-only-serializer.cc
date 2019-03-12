@@ -26,7 +26,7 @@ ReadOnlySerializer::~ReadOnlySerializer() {
 }
 
 void ReadOnlySerializer::SerializeObject(HeapObject obj) {
-  CHECK(isolate()->heap()->InReadOnlySpace(obj));
+  CHECK(Heap::InReadOnlySpace(obj));
   CHECK_IMPLIES(obj->IsString(), obj->IsInternalizedString());
 
   if (SerializeHotObject(obj)) return;
@@ -80,7 +80,7 @@ bool ReadOnlySerializer::MustBeDeferred(HeapObject object) {
 
 bool ReadOnlySerializer::SerializeUsingReadOnlyObjectCache(
     SnapshotByteSink* sink, HeapObject obj) {
-  if (!isolate()->heap()->InReadOnlySpace(obj)) return false;
+  if (!Heap::InReadOnlySpace(obj)) return false;
 
   // Get the cache index and serialize it into the read-only snapshot if
   // necessary.

@@ -2360,8 +2360,7 @@ bool HeapObject::CanBeRehashed() const {
   return false;
 }
 
-void HeapObject::RehashBasedOnMap(Heap* heap) {
-  ReadOnlyRoots roots(heap);
+void HeapObject::RehashBasedOnMap(ReadOnlyRoots roots) {
   switch (map()->instance_type()) {
     case HASH_TABLE_TYPE:
       UNREACHABLE();
@@ -2400,7 +2399,7 @@ void HeapObject::RehashBasedOnMap(Heap* heap) {
     case ONE_BYTE_INTERNALIZED_STRING_TYPE:
     case INTERNALIZED_STRING_TYPE:
       // Rare case, rehash read-only space strings before they are sealed.
-      DCHECK(heap->InReadOnlySpace(*this));
+      DCHECK(Heap::InReadOnlySpace(*this));
       String::cast(*this)->Hash();
       break;
     default:

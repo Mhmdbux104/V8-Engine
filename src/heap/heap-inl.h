@@ -376,8 +376,9 @@ bool Heap::InToPage(HeapObject heap_object) {
 
 bool Heap::InOldSpace(Object object) { return old_space_->Contains(object); }
 
+// static
 bool Heap::InReadOnlySpace(Object object) {
-  return read_only_space_->Contains(object);
+  return Page::FromAddress(object.ptr())->owner()->identity() == RO_SPACE;
 }
 
 // static
