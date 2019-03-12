@@ -43,12 +43,17 @@ TSlot Deserializer::WriteAddress(TSlot dest, Address value) {
   return dest + (kSystemPointerSize / TSlot::kSlotDataSize);
 }
 
-void Deserializer::Initialize(Isolate* isolate) {
+void Deserializer::InitializeWithoutExternalReferenceTable(Isolate* isolate) {
   DCHECK_NULL(isolate_);
   DCHECK_NOT_NULL(isolate);
+  DCHECK_NULL(external_reference_table_);
   isolate_ = isolate;
   allocator()->Initialize(isolate->heap());
-  DCHECK_NULL(external_reference_table_);
+  CHECK_EQ(magic_number_, SerializedData::kMagicNumber);
+}
+
+void Deserializer::Initialize(Isolate* isolate) {
+  InitializeWithoutExternalReferenceTable(isolate);
   external_reference_table_ = isolate->external_reference_table();
 #ifdef DEBUG
   // Count the number of external references registered through the API.
@@ -59,7 +64,6 @@ void Deserializer::Initialize(Isolate* isolate) {
     }
   }
 #endif  // DEBUG
-  CHECK_EQ(magic_number_, SerializedData::kMagicNumber);
 }
 
 void Deserializer::Rehash() {

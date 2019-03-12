@@ -56,6 +56,7 @@ class Deserializer : public SerializerDeserializer {
     off_heap_backing_stores_.push_back(nullptr);
   }
 
+  void InitializeWithoutExternalReferenceTable(Isolate* isolate);
   void Initialize(Isolate* isolate);
   void DeserializeDeferredObjects();
 

@@ -15,7 +15,10 @@ namespace v8 {
 namespace internal {
 
 void ReadOnlyDeserializer::DeserializeInto(Isolate* isolate) {
-  Initialize(isolate);
+  // The read-only deserializer is run by read-only heap set-up before the heap
+  // is fully set up. External reference table relies on a few parts of this
+  // set-up (like old-space), so it is uninitialized at this point.
+  InitializeWithoutExternalReferenceTable(isolate);
 
   if (!allocator()->ReserveSpace()) {
     V8::FatalProcessOutOfMemory(isolate, "ReadOnlyDeserializer");
