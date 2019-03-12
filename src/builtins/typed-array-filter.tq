@@ -31,43 +31,44 @@ namespace typed_array_filter {
       const thisArg: Object = arguments[1];
 
       // 6. Let kept be a new empty List.
-      let kept = growable_fixed_array::NewGrowableFixedArray();
-      let witness = typed_array::NewAttachedJSTypedArrayWitness(src);
+      let iterator = typed_array::NewSuperFastJSTypedArrayIterator(src);
 
       // 7. Let k be 0.
       // 8. Let captured be 0.
       // 9. Repeat, while k < len
       for (let k: Smi = 0; k < len; k++) {
-        witness.Recheck() otherwise IsDetached;
-
         // a. Let Pk be ! ToString(k).
         // b. Let kValue be ? Get(O, Pk).
-        const value: Object = witness.Load(k);
+        const value: Numeric = iterator.Next() otherwise IsDetached;
 
         // c. Let selected be ToBoolean(? Call(callbackfn, T, « kValue, k, O
         // »)).
         const selected: Object =
-            Call(context, callbackfn, thisArg, value, k, witness.GetStable());
+            Call(context, callbackfn, thisArg, value, k, receiver);
 
         // d. If selected is true, then
         //    i. Append kValue to the end of kept.
         //   ii. Increase captured by 1.
-        if (BranchIfToBooleanIsTrue(selected)) kept.Push(value);
+        if (BranchIfToBooleanIsTrue(selected)) iterator.Accept();
 
         // e.Increase k by 1.
       }
 
       // 10. Let A be ? TypedArraySpeciesCreate(O, captured).
-      const lengthSmi: Smi = Convert<Smi>(kept.length);
+      const keptLength: PositiveSmi =
+          Convert<PositiveSmi>(iterator.keptOffset / iterator.elementByteSize);
       const typedArray: JSTypedArray =
           typed_array_createtypedarray::TypedArraySpeciesCreateByLength(
-              kBuiltinName, array, lengthSmi);
+              kBuiltinName, array, keptLength);
 
       // 11. Let n be 0.
       // 12. For each element e of kept, do
       //   a. Perform ! Set(A, ! ToString(n), e, true).
       //   b. Increment n by 1.
-      TypedArrayCopyElements(context, typedArray, kept.ToJSArray(), lengthSmi);
+      const keptByteLength: uintptr = Convert<uintptr>(iterator.keptOffset);
+      typed_array::CallCMemcpy(
+          typedArray.data_ptr, iterator.kept.on_heap_backing_store,
+          keptByteLength);
 
       // 13. Return A.
       return typedArray;

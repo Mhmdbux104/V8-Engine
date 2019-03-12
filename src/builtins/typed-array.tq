@@ -5,38 +5,6 @@
 #include 'src/builtins/builtins-typed-array-gen.h'
 
 namespace typed_array {
-  struct TypedArrayElementsInfo {
-    // Calculates the number of bytes required for specified number of elements.
-    CalculateByteLength(lengthSmi: PositiveSmi): uintptr labels IfInvalid {
-      const length = Convert<uintptr>(lengthSmi);
-      const byteLength = length << this.sizeLog2;
-      // If an overflow ocurred, the byte length exceeds
-      // JSArrayBuffer::kMaxByteLength and is invalid.
-      if (byteLength >>> this.sizeLog2 != length) goto IfInvalid;
-      return byteLength;
-    }
-
-    // Calculates the maximum number of elements supported by a specified number
-    // of bytes.
-    CalculateLength(byteLength: uintptr): PositiveSmi labels IfInvalid {
-      return TryUintPtrToPositiveSmi(byteLength >>> this.sizeLog2)
-          otherwise IfInvalid;
-    }
-
-    // Determines if `bytes` (byte offset or length) cannot be evenly divided by
-    // element size.
-    IsUnaligned(bytes: uintptr): bool {
-      // Exploits the fact the element size is a power of 2. Determining whether
-      // there is remainder (not aligned) can be achieved efficiently with bit
-      // masking. Shift is safe as sizeLog2 can be 3 at most (see
-      // ElementsKindToShiftSize).
-      return (bytes & ((1 << this.sizeLog2) - 1)) != 0;
-    }
-
-    sizeLog2: uintptr;
-    map: Map;
-    kind: ElementsKind;
-  }
   extern runtime TypedArraySortFast(Context, Object): JSTypedArray;
   extern macro TypedArrayBuiltinsAssembler::ValidateTypedArray(
       Context, Object, constexpr string): JSTypedArray;
@@ -55,11 +23,15 @@ namespace typed_array {
       ElementsKind): bool;
   extern macro LoadFixedTypedArrayElementAsTagged(
       RawPtr, Smi, constexpr ElementsKind, constexpr ParameterMode): Object;
+  extern macro LoadFixedTypedArrayElementAsTaggedAndStore(
+      constexpr ElementsKind, RawPtr, intptr, RawPtr, intptr): Numeric;
   extern macro StoreFixedTypedArrayElementFromTagged(
       Context, FixedTypedArrayBase, Smi, Object, constexpr ElementsKind,
       constexpr ParameterMode);
 
   type LoadFn = builtin(Context, JSTypedArray, Smi) => Object;
+  type LoadAndStoreFn = builtin(Context, Object, Object, Object, Object) =>
+      Numeric;
   type StoreFn = builtin(Context, JSTypedArray, Smi, Object) => Object;
 
   // These UnsafeCast specializations are necessary becuase there is no
@@ -117,6 +89,59 @@ namespace typed_array {
     };
   }
 
+  struct SuperFastJSTypedArrayIterator {
+    Next(implicit context: Context)(): Numeric
+        labels IfDetached {
+      if (IsDetachedBuffer(this.src.buffer)) goto IfDetached;
+
+      const fn: LoadAndStoreFn = this.loadAndStoreFn;
+      const result: Numeric =
+          fn(context, BitcastWordToTagged(this.src.data_ptr),
+             BitcastWordToTagged(this.srcOffset),
+             BitcastWordToTagged(this.kept.on_heap_backing_store),
+             BitcastWordToTagged(this.keptOffset));
+      this.srcOffset += this.elementByteSize;
+      return result;
+    }
+
+    Accept() {
+      this.keptOffset += this.elementByteSize;
+    }
+
+    loadAndStoreFn: LoadAndStoreFn;
+    src: JSTypedArray;
+    srcOffset: intptr;
+    kept: FixedTypedArrayBase;
+    keptOffset: intptr;
+    elementByteSize: intptr;
+  }
+
+  macro NewSuperFastJSTypedArrayIterator(src: AttachedJSTypedArray):
+      SuperFastJSTypedArrayIterator {
+    const loadFn: LoadAndStoreFn =
+        GetLoadAndStoreFnForElementsKind(src.elements_kind);
+    const srcOffset: intptr = 0;
+
+    const elementsInfo: TypedArrayElementsInfo = GetTypedArrayElementsInfo(src);
+    const length = Cast<PositiveSmi>(src.length) otherwise unreachable;
+    const kept: FixedTypedArrayBase =
+        NewFixedTypedArrayBaseForOnHeapBuffer(elementsInfo, length);
+    CallCMemset(
+        kept.on_heap_backing_store, 0,
+        elementsInfo.CalculateByteLength(length) otherwise unreachable);
+
+    const keptOffset: intptr = 0;
+    const elementByteSize: intptr = Convert<intptr>(elementsInfo.Size());
+    return SuperFastJSTypedArrayIterator{
+      loadFn,
+      src,
+      srcOffset,
+      kept,
+      keptOffset,
+      elementByteSize
+    };
+  }
+
   macro GetLoadFnForElementsKind(elementsKind: ElementsKind): LoadFn {
     if (IsElementsKindGreaterThan(elementsKind, UINT32_ELEMENTS)) {
       if (elementsKind == INT32_ELEMENTS) {
@@ -145,6 +170,41 @@ namespace typed_array {
         return LoadFixedElement<FixedInt16Array>;
       } else if (elementsKind == UINT32_ELEMENTS) {
         return LoadFixedElement<FixedUint32Array>;
+      } else {
+        unreachable;
+      }
+    }
+  }
+
+  macro GetLoadAndStoreFnForElementsKind(elementsKind: ElementsKind):
+      LoadAndStoreFn {
+    if (IsElementsKindGreaterThan(elementsKind, UINT32_ELEMENTS)) {
+      if (elementsKind == INT32_ELEMENTS) {
+        return LoadAndStoreFixedElement<FixedInt32Array>;
+      } else if (elementsKind == FLOAT32_ELEMENTS) {
+        return LoadAndStoreFixedElement<FixedFloat32Array>;
+      } else if (elementsKind == FLOAT64_ELEMENTS) {
+        return LoadAndStoreFixedElement<FixedFloat64Array>;
+      } else if (elementsKind == UINT8_CLAMPED_ELEMENTS) {
+        return LoadAndStoreFixedElement<FixedUint8ClampedArray>;
+      } else if (elementsKind == BIGUINT64_ELEMENTS) {
+        return LoadAndStoreFixedElement<FixedBigUint64Array>;
+      } else if (elementsKind == BIGINT64_ELEMENTS) {
+        return LoadAndStoreFixedElement<FixedBigInt64Array>;
+      } else {
+        unreachable;
+      }
+    } else {
+      if (elementsKind == UINT8_ELEMENTS) {
+        return LoadAndStoreFixedElement<FixedUint8Array>;
+      } else if (elementsKind == INT8_ELEMENTS) {
+        return LoadAndStoreFixedElement<FixedInt8Array>;
+      } else if (elementsKind == UINT16_ELEMENTS) {
+        return LoadAndStoreFixedElement<FixedUint16Array>;
+      } else if (elementsKind == INT16_ELEMENTS) {
+        return LoadAndStoreFixedElement<FixedInt16Array>;
+      } else if (elementsKind == UINT32_ELEMENTS) {
+        return LoadAndStoreFixedElement<FixedUint32Array>;
       } else {
         unreachable;
       }
@@ -190,6 +250,15 @@ namespace typed_array {
       context: Context, array: JSTypedArray, index: Smi): Object {
     return LoadFixedTypedArrayElementAsTagged(
         array.data_ptr, index, KindForArrayType<T>(), SMI_PARAMETERS);
+  }
+
+  builtin LoadAndStoreFixedElement<T: type>(
+      context: Context, srcPtrObj: Object, srcOffsetObj: Object,
+      destPtrObj: Object, destOffsetObj: Object): Numeric {
+    return LoadFixedTypedArrayElementAsTaggedAndStore(
+        KindForArrayType<T>(), BitcastTaggedToRawPtr(srcPtrObj),
+        BitcastTaggedToWord(srcOffsetObj), BitcastTaggedToRawPtr(destPtrObj),
+        BitcastTaggedToWord(destOffsetObj));
   }
 
   builtin StoreFixedElement<T: type>(
@@ -288,7 +357,8 @@ namespace typed_array {
     const obj: Object = receiver;
 
     // 3. Let buffer be ? ValidateTypedArray(obj).
-    //    ValidateTypedArray currently returns the array, not the ViewBuffer.
+    //    ValidateTypedArray currently returns the array, not the
+    //    ViewBuffer.
     const array: JSTypedArray =
         ValidateTypedArray(context, obj, '%TypedArray%.prototype.sort');
 

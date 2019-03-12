@@ -2013,27 +2013,6 @@ TNode<RawPtrT> CodeStubAssembler::LoadFixedTypedArrayBackingStore(
       IntPtrAdd(external_pointer, BitcastTaggedToWord(base_pointer)));
 }
 
-TNode<RawPtrT> CodeStubAssembler::LoadFixedTypedArrayOnHeapBackingStore(
-    TNode<FixedTypedArrayBase> typed_array) {
-  // This is specialized method of retrieving the backing store pointer for on
-  // heap allocated typed array buffer. On heap allocated buffer's backing
-  // stores are a fixed offset from the pointer to a typed array's elements. See
-  // TypedArrayBuiltinsAssembler::AllocateOnHeapElements().
-  TNode<WordT> backing_store =
-      IntPtrAdd(BitcastTaggedToWord(typed_array),
-                IntPtrConstant(
-                    FixedTypedArrayBase::ExternalPointerValueForOnHeapArray()));
-
-#ifdef DEBUG
-  // Verify that this is an on heap backing store.
-  TNode<RawPtrT> expected_backing_store_pointer =
-      LoadFixedTypedArrayBackingStore(typed_array);
-  CSA_ASSERT(this, WordEqual(backing_store, expected_backing_store_pointer));
-#endif
-
-  return UncheckedCast<RawPtrT>(backing_store);
-}
-
 Node* CodeStubAssembler::LoadFixedBigInt64ArrayElementAsTagged(
     Node* data_pointer, Node* offset) {
   if (Is64()) {
@@ -2054,6 +2033,48 @@ Node* CodeStubAssembler::LoadFixedBigInt64ArrayElementAsTagged(
     TNode<IntPtrT> high = UncheckedCast<IntPtrT>(
         Load(MachineType::UintPtr(), data_pointer,
              Int32Add(offset, Int32Constant(kSystemPointerSize))));
+#endif
+    return BigIntFromInt32Pair(low, high);
+  }
+}
+
+TNode<BigInt> CodeStubAssembler::LoadFixedBigInt64ArrayElementAsTaggedAndStore(
+    TNode<RawPtrT> src_pointer, TNode<IntPtrT> src_offset,
+    TNode<RawPtrT> dest_pointer, TNode<IntPtrT> dest_offset) {
+  if (Is64()) {
+    TNode<IntPtrT> value = UncheckedCast<IntPtrT>(
+        Load(MachineType::IntPtr(), src_pointer, src_offset));
+    StoreNoWriteBarrier(MachineRepresentation::kWord64, dest_pointer,
+                        dest_offset, value);
+    return BigIntFromInt64(value);
+  } else {
+    DCHECK(!Is64());
+#if defined(V8_TARGET_BIG_ENDIAN)
+    TNode<IntPtrT> high = UncheckedCast<IntPtrT>(
+        Load(MachineType::UintPtr(), src_pointer, src_offset));
+    TNode<IntPtrT> low = UncheckedCast<IntPtrT>(
+        Load(MachineType::UintPtr(), src_pointer,
+             Int32Add(UncheckedCast<Int32T>(src_offset),
+                      Int32Constant(kSystemPointerSize))));
+    StoreNoWriteBarrier(MachineRepresentation::kWord32, dest_pointer,
+                        Int32Add(ReinterpretCast<Int32T>(dest_offset),
+                                 Int32Constant(kSystemPointerSize)),
+                        low);
+    StoreNoWriteBarrier(MachineRepresentation::kWord32, dest_pointer,
+                        dest_offset, high);
+#else
+    TNode<IntPtrT> low = UncheckedCast<IntPtrT>(
+        Load(MachineType::UintPtr(), src_pointer, src_offset));
+    TNode<IntPtrT> high = UncheckedCast<IntPtrT>(
+        Load(MachineType::UintPtr(), src_pointer,
+             Int32Add(ReinterpretCast<Int32T>(src_offset),
+                      Int32Constant(kSystemPointerSize))));
+    StoreNoWriteBarrier(MachineRepresentation::kWord32, dest_pointer,
+                        dest_offset, low);
+    StoreNoWriteBarrier(MachineRepresentation::kWord32, dest_pointer,
+                        Int32Add(ReinterpretCast<Int32T>(dest_offset),
+                                 Int32Constant(kSystemPointerSize)),
+                        high);
 #endif
     return BigIntFromInt32Pair(low, high);
   }
@@ -2190,6 +2211,48 @@ Node* CodeStubAssembler::LoadFixedBigUint64ArrayElementAsTagged(
   }
 }
 
+TNode<BigInt> CodeStubAssembler::LoadFixedBigUint64ArrayElementAsTaggedAndStore(
+    TNode<RawPtrT> src_pointer, TNode<IntPtrT> src_offset,
+    TNode<RawPtrT> dest_pointer, TNode<IntPtrT> dest_offset) {
+  if (Is64()) {
+    TNode<UintPtrT> value = UncheckedCast<UintPtrT>(
+        Load(MachineType::UintPtr(), src_pointer, src_offset));
+    StoreNoWriteBarrier(MachineRepresentation::kWord64, dest_pointer,
+                        dest_offset, value);
+    return BigIntFromUint64(value);
+  } else {
+    DCHECK(!Is64());
+#if defined(V8_TARGET_BIG_ENDIAN)
+    TNode<UintPtrT> high = UncheckedCast<UintPtrT>(
+        Load(MachineType::UintPtr(), src_pointer, src_offset));
+    TNode<UintPtrT> low = UncheckedCast<UintPtrT>(
+        Load(MachineType::UintPtr(), src_pointer,
+             Int32Add(UncheckedCast<Int32T>(src_offset),
+                      Int32Constant(kSystemPointerSize))));
+    StoreNoWriteBarrier(MachineRepresentation::kWord32, dest_pointer,
+                        Int32Add(ReinterpretCast<Int32T>(dest_offset),
+                                 Int32Constant(kSystemPointerSize)),
+                        low);
+    StoreNoWriteBarrier(MachineRepresentation::kWord32, dest_pointer,
+                        dest_offset, high);
+#else
+    TNode<UintPtrT> low = UncheckedCast<UintPtrT>(
+        Load(MachineType::UintPtr(), src_pointer, src_offset));
+    TNode<UintPtrT> high = UncheckedCast<UintPtrT>(
+        Load(MachineType::UintPtr(), src_pointer,
+             Int32Add(ReinterpretCast<Int32T>(src_offset),
+                      Int32Constant(kSystemPointerSize))));
+    StoreNoWriteBarrier(MachineRepresentation::kWord32, dest_pointer,
+                        dest_offset, low);
+    StoreNoWriteBarrier(MachineRepresentation::kWord32, dest_pointer,
+                        Int32Add(ReinterpretCast<Int32T>(dest_offset),
+                                 Int32Constant(kSystemPointerSize)),
+                        high);
+#endif
+    return BigIntFromUint32Pair(low, high);
+  }
+}
+
 TNode<BigInt> CodeStubAssembler::BigIntFromUint32Pair(TNode<UintPtrT> low,
                                                       TNode<UintPtrT> high) {
   DCHECK(!Is64());
@@ -2263,6 +2326,79 @@ Node* CodeStubAssembler::LoadFixedTypedArrayElementAsTagged(
       return LoadFixedBigInt64ArrayElementAsTagged(data_pointer, offset);
     case BIGUINT64_ELEMENTS:
       return LoadFixedBigUint64ArrayElementAsTagged(data_pointer, offset);
+    default:
+      UNREACHABLE();
+  }
+}
+
+TNode<Numeric> CodeStubAssembler::LoadFixedTypedArrayElementAsTaggedAndStore(
+    ElementsKind elements_kind, TNode<RawPtrT> src_pointer,
+    TNode<IntPtrT> src_offset, TNode<RawPtrT> dest_pointer,
+    TNode<IntPtrT> dest_offset) {
+  switch (elements_kind) {
+    case UINT8_ELEMENTS: /* fall through */
+    case UINT8_CLAMPED_ELEMENTS: {
+      TNode<Int32T> el = UncheckedCast<Int32T>(
+          Load(MachineType::Uint8(), src_pointer, src_offset));
+      StoreNoWriteBarrier(MachineRepresentation::kWord8, dest_pointer,
+                          dest_offset, el);
+      return SmiFromInt32(el);
+    }
+    case INT8_ELEMENTS: {
+      TNode<Int32T> el = UncheckedCast<Int32T>(
+          Load(MachineType::Int8(), src_pointer, src_offset));
+      StoreNoWriteBarrier(MachineRepresentation::kWord8, dest_pointer,
+                          dest_offset, el);
+      return SmiFromInt32(el);
+    }
+    case UINT16_ELEMENTS: {
+      TNode<Int32T> el = UncheckedCast<Int32T>(
+          Load(MachineType::Uint16(), src_pointer, src_offset));
+      StoreNoWriteBarrier(MachineRepresentation::kWord16, dest_pointer,
+                          dest_offset, el);
+      return SmiFromInt32(el);
+    }
+    case INT16_ELEMENTS: {
+      TNode<Int32T> el = UncheckedCast<Int32T>(
+          Load(MachineType::Int16(), src_pointer, src_offset));
+      StoreNoWriteBarrier(MachineRepresentation::kWord16, dest_pointer,
+                          dest_offset, el);
+      return SmiFromInt32(el);
+    }
+    case UINT32_ELEMENTS: {
+      TNode<Uint32T> el = UncheckedCast<Uint32T>(
+          Load(MachineType::Uint32(), src_pointer, src_offset));
+      StoreNoWriteBarrier(MachineRepresentation::kWord32, dest_pointer,
+                          dest_offset, el);
+      return ChangeUint32ToTagged(el);
+    }
+    case INT32_ELEMENTS: {
+      TNode<Int32T> el = UncheckedCast<Int32T>(
+          Load(MachineType::Int32(), src_pointer, src_offset));
+      StoreNoWriteBarrier(MachineRepresentation::kWord32, dest_pointer,
+                          dest_offset, el);
+      return ChangeInt32ToTagged(el);
+    }
+    case FLOAT32_ELEMENTS: {
+      TNode<Float32T> el = UncheckedCast<Float32T>(
+          Load(MachineType::Float32(), src_pointer, src_offset));
+      StoreNoWriteBarrier(MachineRepresentation::kFloat32, dest_pointer,
+                          dest_offset, el);
+      return AllocateHeapNumberWithValue(ChangeFloat32ToFloat64(el));
+    }
+    case FLOAT64_ELEMENTS: {
+      TNode<Float64T> el = UncheckedCast<Float64T>(
+          Load(MachineType::Float64(), src_pointer, src_offset));
+      StoreNoWriteBarrier(MachineRepresentation::kFloat64, dest_pointer,
+                          dest_offset, el);
+      return AllocateHeapNumberWithValue(el);
+    }
+    case BIGINT64_ELEMENTS:
+      return LoadFixedBigInt64ArrayElementAsTaggedAndStore(
+          src_pointer, src_offset, dest_pointer, dest_offset);
+    case BIGUINT64_ELEMENTS:
+      return LoadFixedBigUint64ArrayElementAsTaggedAndStore(
+          src_pointer, src_offset, dest_pointer, dest_offset);
     default:
       UNREACHABLE();
   }

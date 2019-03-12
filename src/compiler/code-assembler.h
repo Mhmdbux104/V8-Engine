@@ -1096,6 +1096,12 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   TNode<RawPtrT> RawPtrAdd(TNode<IntPtrT> left, TNode<RawPtrT> right) {
     return ReinterpretCast<RawPtrT>(IntPtrAdd(left, right));
   }
+  TNode<RawPtrT> RawPtrAdd(TNode<RawPtrT> left, TNode<UintPtrT> right) {
+    return RawPtrAdd(left, Signed(right));
+  }
+  TNode<RawPtrT> RawPtrAdd(TNode<UintPtrT> left, TNode<RawPtrT> right) {
+    return RawPtrAdd(Signed(left), right);
+  }
 
   TNode<WordT> WordShl(SloppyTNode<WordT> value, int shift);
   TNode<WordT> WordShr(SloppyTNode<WordT> value, int shift);

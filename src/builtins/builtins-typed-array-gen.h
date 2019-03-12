@@ -6,15 +6,12 @@
 #define V8_BUILTINS_BUILTINS_TYPED_ARRAY_GEN_H_
 
 #include "src/code-stub-assembler.h"
-#include "torque-generated/builtins-typed-array-from-dsl-gen.h"
 
 namespace v8 {
 namespace internal {
 
 class TypedArrayBuiltinsAssembler : public CodeStubAssembler {
  public:
-  using ElementsInfo =
-      TypedArrayBuiltinsFromDSLAssembler::TypedArrayElementsInfo;
   explicit TypedArrayBuiltinsAssembler(compiler::CodeAssemblerState* state)
       : CodeStubAssembler(state) {}
 
@@ -40,10 +37,6 @@ class TypedArrayBuiltinsAssembler : public CodeStubAssembler {
                                                  TNode<JSTypedArray> holder,
                                                  TNode<UintPtrT> byte_length);
 
-  TNode<FixedTypedArrayBase> AllocateOnHeapElements(TNode<Map> map,
-                                                    TNode<IntPtrT> byte_length,
-                                                    TNode<Number> length);
-
   TNode<Map> LoadMapForType(TNode<JSTypedArray> array);
   TNode<BoolT> IsMockArrayBufferAllocatorFlag();
   TNode<UintPtrT> CalculateExternalPointer(TNode<UintPtrT> backing_store,
@@ -60,7 +53,8 @@ class TypedArrayBuiltinsAssembler : public CodeStubAssembler {
   TNode<IntPtrT> GetTypedArrayElementSize(TNode<Word32T> elements_kind);
 
   // Returns information (byte size and map) about a TypedArray's elements.
-  ElementsInfo GetTypedArrayElementsInfo(TNode<JSTypedArray> typed_array);
+  TypedArrayElementsInfo GetTypedArrayElementsInfo(
+      TNode<JSTypedArray> typed_array);
 
   TNode<JSFunction> GetDefaultConstructor(TNode<Context> context,
                                           TNode<JSTypedArray> exemplar);

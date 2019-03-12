@@ -1153,6 +1153,10 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                                           TNode<IntPtrT> index,
                                           Label* if_hole = nullptr);
 
+  TNode<RawPtrT> BitcastTaggedToRawPtr(TNode<Object> obj) {
+    return ReinterpretCast<RawPtrT>(obj);
+  }
+
   // Load Float64 value by |base| + |offset| address. If the value is a double
   // hole then jump to |if_hole|. If |machine_type| is None then only the hole
   // check is generated.
@@ -1161,11 +1165,19 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
       MachineType machine_type = MachineType::Float64());
   TNode<RawPtrT> LoadFixedTypedArrayBackingStore(
       TNode<FixedTypedArrayBase> typed_array);
-  TNode<RawPtrT> LoadFixedTypedArrayOnHeapBackingStore(
-      TNode<FixedTypedArrayBase> typed_array);
   Node* LoadFixedTypedArrayElementAsTagged(
       Node* data_pointer, Node* index_node, ElementsKind elements_kind,
       ParameterMode parameter_mode = INTPTR_PARAMETERS);
+  TNode<Numeric> LoadFixedTypedArrayElementAsTaggedAndStore(
+      ElementsKind elements_kind, TNode<RawPtrT> src_pointer,
+      TNode<IntPtrT> src_offset, TNode<RawPtrT> dest_pointer,
+      TNode<IntPtrT> dest_offset);
+  TNode<BigInt> LoadFixedBigInt64ArrayElementAsTaggedAndStore(
+      TNode<RawPtrT> src_pointer, TNode<IntPtrT> src_offset,
+      TNode<RawPtrT> dest_pointer, TNode<IntPtrT> dest_offset);
+  TNode<BigInt> LoadFixedBigUint64ArrayElementAsTaggedAndStore(
+      TNode<RawPtrT> src_pointer, TNode<IntPtrT> src_offset,
+      TNode<RawPtrT> dest_pointer, TNode<IntPtrT> dest_offset);
   TNode<Numeric> LoadFixedTypedArrayElementAsTagged(
       TNode<WordT> data_pointer, TNode<Smi> index, TNode<Int32T> elements_kind);
   // Parts of the above, factored out for readability:
@@ -2253,6 +2265,14 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                                   ElementsKind reference_kind);
   TNode<BoolT> IsElementsKindLessThanOrEqual(TNode<Int32T> target_kind,
                                              ElementsKind reference_kind);
+  bool IsUnalignedLoadStoreFloat64Supported() {
+    return UnalignedLoadSupported(MachineRepresentation::kFloat64) &&
+           UnalignedStoreSupported(MachineRepresentation::kFloat64);
+  }
+  TNode<RawPtrT> FixedTypedArrayBaseExternalPointerValueForOnHeapArray() {
+    return ReinterpretCast<RawPtrT>(IntPtrConstant(
+        FixedTypedArrayBase::ExternalPointerValueForOnHeapArray()));
+  }
 
   // String helpers.
   // Load a character from a String (might flatten a ConsString).
