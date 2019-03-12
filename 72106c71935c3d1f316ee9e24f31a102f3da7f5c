@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "2ff49667_460c5277",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-12T08:50:15Z",
+      "side": 1,
+      "message": "Nit: please add the tracking bug.",
+      "revId": "72106c71935c3d1f316ee9e24f31a102f3da7f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "899c1983_ab0d88a3",
         "filename": "src/builtins/base.tq",
         "patchSetId": 1
