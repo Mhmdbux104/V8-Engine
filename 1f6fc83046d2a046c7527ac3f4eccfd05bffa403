@@ -22,6 +22,30 @@
       "revId": "1f6fc83046d2a046c7527ac3f4eccfd05bffa403",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e75d0702_0d49f27d",
+        "filename": "src/counters.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1263,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-12T15:12:04Z",
+      "side": 1,
+      "message": "Thanks for the hint, will remember to add a metrics reviewer next time.\nI was not aware that this causes problems, I just saw that we do not really need this granularity in the data.\nWill upload another CL to change back to 64 buckets and add you as reviewer.",
+      "parentUuid": "8db06ab4_340e21ff",
+      "range": {
+        "startLine": 1262,
+        "startChar": 0,
+        "endLine": 1263,
+        "endChar": 70
+      },
+      "revId": "1f6fc83046d2a046c7527ac3f4eccfd05bffa403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
