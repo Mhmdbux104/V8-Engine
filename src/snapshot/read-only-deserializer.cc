@@ -15,7 +15,7 @@ namespace v8 {
 namespace internal {
 
 void ReadOnlyDeserializer::DeserializeInto(Isolate* isolate) {
-  Initialize(isolate);
+  InitializeWithoutExternalReferenceTable(isolate);
 
   if (!allocator()->ReserveSpace()) {
     V8::FatalProcessOutOfMemory(isolate, "ReadOnlyDeserializer");
