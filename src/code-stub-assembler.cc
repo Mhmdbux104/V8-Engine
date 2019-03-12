@@ -4172,18 +4172,20 @@ TNode<FixedArray> CodeStubAssembler::ExtractToFixedArray(
 
   BIND(&new_space_check);
   {
-    bool handle_old_space = true;
-    if (extract_flags & ExtractFixedArrayFlag::kNewSpaceAllocationOnly) {
-      handle_old_space = false;
-      CSA_ASSERT(this, Word32BinaryNot(FixedArraySizeDoesntFitInNewSpace(
-                           count, FixedArray::kHeaderSize, parameter_mode)));
-    } else {
-      int constant_count;
-      handle_old_space =
-          !TryGetIntPtrOrSmiConstantValue(count, &constant_count,
-                                          parameter_mode) ||
-          (constant_count >
-           FixedArray::GetMaxLengthForNewSpaceAllocation(PACKED_ELEMENTS));
+    bool handle_old_space = !FLAG_young_generation_large_objects;
+    if (!FLAG_young_generation_large_objects) {
+      if (extract_flags & ExtractFixedArrayFlag::kNewSpaceAllocationOnly) {
+        handle_old_space = false;
+        CSA_ASSERT(this, Word32BinaryNot(FixedArraySizeDoesntFitInNewSpace(
+                             count, FixedArray::kHeaderSize, parameter_mode)));
+      } else {
+        int constant_count;
+        handle_old_space =
+            !TryGetIntPtrOrSmiConstantValue(count, &constant_count,
+                                            parameter_mode) ||
+            (constant_count >
+             FixedArray::GetMaxLengthForNewSpaceAllocation(PACKED_ELEMENTS));
+      }
     }
 
     Label old_space(this, Label::kDeferred);
@@ -4192,7 +4194,7 @@ TNode<FixedArray> CodeStubAssembler::ExtractToFixedArray(
           capacity, &old_space, FixedArray::kHeaderSize, parameter_mode);
     }
 
-    Comment("Copy FixedArray new space");
+    Comment("Copy FixedArray in young generation");
     // We use PACKED_ELEMENTS to tell AllocateFixedArray and
     // CopyFixedArrayElements that we want a FixedArray.
     const ElementsKind to_kind = PACKED_ELEMENTS;
@@ -4223,7 +4225,7 @@ TNode<FixedArray> CodeStubAssembler::ExtractToFixedArray(
     if (handle_old_space) {
       BIND(&old_space);
       {
-        Comment("Copy FixedArray old space");
+        Comment("Copy FixedArray in old generation");
         Label copy_one_by_one(this);
 
         // Try to use memcpy if we don't need to convert holes to undefined.
