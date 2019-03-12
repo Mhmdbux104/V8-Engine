@@ -70,6 +70,30 @@
       "revId": "1f6fc83046d2a046c7527ac3f4eccfd05bffa403",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "41976d54_f44af1c2",
+        "filename": "src/counters.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1263,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-12T15:28:03Z",
+      "side": 1,
+      "message": "I guess requiring a metrics owner review for this file is too strong. Many counters have no corresponding histogram on the chromium side, so no review needed there.\nA comment sounds useful, but can easily be missed in this big file. Not sure if I would have seen it.\nSo I am not sure if there is anything reasonable we can do to avoid this in the future. But also, the damage is not that big IIUC. You only get some messed up data for some time.",
+      "parentUuid": "dfda8b93_b9e9e7a2",
+      "range": {
+        "startLine": 1262,
+        "startChar": 0,
+        "endLine": 1263,
+        "endChar": 70
+      },
+      "revId": "1f6fc83046d2a046c7527ac3f4eccfd05bffa403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
