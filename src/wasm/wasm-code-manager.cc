@@ -367,12 +367,9 @@ WasmCode::~WasmCode() {
 
 NativeModule::NativeModule(WasmEngine* engine, const WasmFeatures& enabled,
                            bool can_request_more, VirtualMemory code_space,
-                           std::shared_ptr<const WasmModule> module,
-                           std::shared_ptr<Counters> async_counters)
+                           std::shared_ptr<const WasmModule> module)
     : enabled_features_(enabled),
       module_(std::move(module)),
-      compilation_state_(
-          CompilationState::New(this, std::move(async_counters))),
       import_wrapper_cache_(std::unique_ptr<WasmImportWrapperCache>(
           new WasmImportWrapperCache(this))),
       free_code_space_(code_space.region()),
@@ -392,6 +389,15 @@ NativeModule::NativeModule(WasmEngine* engine, const WasmFeatures& enabled,
     jump_table_ = CreateEmptyJumpTable(
         JumpTableAssembler::SizeForNumberOfSlots(num_wasm_functions));
   }
+}
+
+void NativeModule::InitCompilationState(
+    const std::shared_ptr<NativeModule>& shared_this,
+    std::shared_ptr<Counters> async_counters) {
+  DCHECK_EQ(this, shared_this.get());
+  DCHECK_NULL(compilation_state_);
+  compilation_state_ =
+      CompilationState::New(shared_this, std::move(async_counters));
 }
 
 void NativeModule::ReserveCodeTableForTesting(uint32_t max_functions) {
@@ -1075,7 +1081,7 @@ size_t WasmCodeManager::EstimateNativeModuleNonCodeSize(
   return wasm_module_estimate + native_module_estimate;
 }
 
-std::unique_ptr<NativeModule> WasmCodeManager::NewNativeModule(
+std::shared_ptr<NativeModule> WasmCodeManager::NewNativeModule(
     WasmEngine* engine, Isolate* isolate, const WasmFeatures& enabled,
     size_t code_size_estimate, bool can_request_more,
     std::shared_ptr<const WasmModule> module) {
@@ -1111,9 +1117,10 @@ std::unique_ptr<NativeModule> WasmCodeManager::NewNativeModule(
   Address start = code_space.address();
   size_t size = code_space.size();
   Address end = code_space.end();
-  std::unique_ptr<NativeModule> ret(
+  std::shared_ptr<NativeModule> ret{
       new NativeModule(engine, enabled, can_request_more, std::move(code_space),
-                       std::move(module), isolate->async_counters()));
+                       std::move(module))};
+  ret->InitCompilationState(ret, isolate->async_counters());
   TRACE_HEAP("New NativeModule %p: Mem: %" PRIuPTR ",+%zu\n", ret.get(), start,
              size);
   base::MutexGuard lock(&native_modules_mutex_);
