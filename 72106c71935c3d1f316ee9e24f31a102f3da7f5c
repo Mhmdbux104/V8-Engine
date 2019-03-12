@@ -53,6 +53,29 @@
     },
     {
       "key": {
+        "uuid": "ff1b5109_f5ae0941",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-03-12T09:22:37Z",
+      "side": 1,
+      "message": "Isn\u0027t the \"generates \u0027TNode\u003cA\u003e\u0027\" for some class A implicit anyway?",
+      "range": {
+        "startLine": 76,
+        "startChar": 32,
+        "endLine": 76,
+        "endChar": 58
+      },
+      "revId": "72106c71935c3d1f316ee9e24f31a102f3da7f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f3334b14_121cfdb9",
         "filename": "src/builtins/base.tq",
         "patchSetId": 1
