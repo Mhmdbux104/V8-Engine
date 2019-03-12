@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87c9c08c_be6175d2",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 6355,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-12T14:15:08Z",
+      "side": 1,
+      "message": "Nit: New CSA code should use TNode\u003cT\u003e instead of SloppyTNode\u003cT\u003e, also below.",
+      "revId": "bf9da8c91fda22ac9439d2975c1eed4f354b1dfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b8324c2_ea719ce0",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 6369,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-12T14:15:08Z",
+      "side": 1,
+      "message": "Please either TNode\u003cUint32T\u003e or just inline into IsSetWord32",
+      "revId": "bf9da8c91fda22ac9439d2975c1eed4f354b1dfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
