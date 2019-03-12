@@ -3792,7 +3792,8 @@ void WasmGraphBuilder::LowerInt64() {
   if (mcgraph()->machine()->Is64()) return;
   Int64Lowering r(mcgraph()->graph(), mcgraph()->machine(), mcgraph()->common(),
                   mcgraph()->zone(),
-                  CreateMachineSignature(mcgraph()->zone(), sig_));
+                  CreateMachineSignature(mcgraph()->zone(), sig_),
+                  std::move(lowering_special_case_));
   r.LowerGraph();
 }
 
@@ -4682,7 +4683,50 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
         isolate_(jsgraph->isolate()),
         jsgraph_(jsgraph),
         stub_mode_(stub_mode),
-        enabled_features_(features) {}
+        enabled_features_(features) {
+    lowering_special_case_ = base::make_unique<Int64LoweringSpecialCase>();
+
+    lowering_special_case_->bigint_to_i64_call_descriptor =
+        GetBigIntToI64CallDescriptor();
+    lowering_special_case_->bigint_to_i64_new_target =
+        (stub_mode_ == StubCallMode::kCallWasmRuntimeStub)
+            ? mcgraph_->RelocatableIntPtrConstant(
+                  wasm::WasmCode::kWasmBigIntToI32Pair,
+                  RelocInfo::WASM_STUB_CALL)
+            : jsgraph->HeapConstant(BUILTIN_CODE(isolate_, BigIntToI32Pair));
+
+    lowering_special_case_->i64_to_bigint_call_descriptor =
+        GetI64ToBigIntCallDescriptor();
+    lowering_special_case_->i64_to_bigint_new_target =
+        (stub_mode_ == StubCallMode::kCallWasmRuntimeStub)
+            ? mcgraph_->RelocatableIntPtrConstant(
+                  wasm::WasmCode::kBigIntToWasmI6432, RelocInfo::WASM_STUB_CALL)
+            : jsgraph->HeapConstant(BUILTIN_CODE(isolate_, I64ToBigInt32));
+  }
+
+  CallDescriptor* GetI64ToBigIntCallDescriptor() {
+    BigIntToWasmI64Descriptor interface_descriptor;
+
+    return Linkage::GetStubCallDescriptor(
+        mcgraph()->zone(),                              // zone
+        interface_descriptor,                           // descriptor
+        interface_descriptor.GetStackParameterCount(),  // stack parameter count
+        CallDescriptor::kNoFlags,                       // flags
+        Operator::kNoProperties,                        // properties
+        stub_mode_);                                    // stub call mode
+  }
+
+  CallDescriptor* GetBigIntToI64CallDescriptor() {
+    BigIntToI64Descriptor interface_descriptor;
+
+    return Linkage::GetStubCallDescriptor(
+        mcgraph()->zone(),                              // zone
+        interface_descriptor,                           // descriptor
+        interface_descriptor.GetStackParameterCount(),  // stack parameter count
+        CallDescriptor::kNoFlags,                       // flags
+        Operator::kNoProperties,                        // properties
+        stub_mode_);                                    // stub call mode
+  }
 
   Node* BuildAllocateHeapNumberWithValue(Node* value, Node* control) {
     MachineOperatorBuilder* machine = mcgraph()->machine();
@@ -4954,47 +4998,31 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
   }
 
   Node* BuildChangeInt64ToBigInt(Node* input) {
-    BigIntToWasmI64Descriptor interface_descriptor;
-
-    auto call_descriptor = Linkage::GetStubCallDescriptor(
-        mcgraph()->zone(),                              // zone
-        interface_descriptor,                           // descriptor
-        interface_descriptor.GetStackParameterCount(),  // stack parameter count
-        CallDescriptor::kNoFlags,                       // flags
-        Operator::kNoProperties,                        // properties
-        stub_mode_);                                    // stub call mode
-
     Node* target =
         (stub_mode_ == StubCallMode::kCallWasmRuntimeStub)
             ? mcgraph()->RelocatableIntPtrConstant(
                   wasm::WasmCode::kBigIntToWasmI64, RelocInfo::WASM_STUB_CALL)
             : jsgraph()->HeapConstant(BUILTIN_CODE(isolate_, I64ToBigInt));
 
+    const Operator* call = mcgraph()->common()->Call(
+        lowering_special_case_->i64_to_bigint_call_descriptor);
+
     return SetEffect(
-        SetControl(graph()->NewNode(mcgraph()->common()->Call(call_descriptor),
-                                    target, input, Effect(), Control())));
+        SetControl(graph()->NewNode(call, target, input, Effect(), Control())));
   }
 
   Node* BuildChangeBigIntToInt64(Node* input, Node* context) {
-    BigIntToI64Descriptor interface_descriptor;
-
-    auto call_descriptor = Linkage::GetStubCallDescriptor(
-        mcgraph()->zone(),                              // zone
-        interface_descriptor,                           // descriptor
-        interface_descriptor.GetStackParameterCount(),  // stack parameter count
-        CallDescriptor::kNoFlags,                       // flags
-        Operator::kNoProperties,                        // properties
-        stub_mode_);                                    // stub call mode
-
     Node* target =
         (stub_mode_ == StubCallMode::kCallWasmRuntimeStub)
             ? mcgraph()->RelocatableIntPtrConstant(
                   wasm::WasmCode::kWasmBigIntToI64, RelocInfo::WASM_STUB_CALL)
             : jsgraph()->HeapConstant(BUILTIN_CODE(isolate_, BigIntToI64));
 
+    const Operator* call = mcgraph()->common()->Call(
+        lowering_special_case_->bigint_to_i64_call_descriptor);
+
     return SetEffect(SetControl(
-        graph()->NewNode(mcgraph()->common()->Call(call_descriptor), target,
-                         input, context, Effect(), Control())));
+        graph()->NewNode(call, target, input, context, Effect(), Control())));
   }
 
   Node* FromJS(Node* node, Node* js_context, wasm::ValueType type) {
@@ -5221,6 +5249,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     Node* jsval = sig_->return_count() == 0 ? jsgraph()->UndefinedConstant()
                                             : ToJS(rets[0], sig_->GetReturn());
     Return(jsval);
+    if (ContainsInt64(sig_)) LowerInt64();
   }
 
   bool BuildWasmImportCallWrapper(WasmImportCallKind kind) {
@@ -5547,7 +5576,8 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
       };
       Signature<MachineRepresentation> c_entry_sig(1, 2, sig_reps);
       Int64Lowering r(mcgraph()->graph(), mcgraph()->machine(),
-                      mcgraph()->common(), mcgraph()->zone(), &c_entry_sig);
+                      mcgraph()->common(), mcgraph()->zone(), &c_entry_sig,
+                      std::move(lowering_special_case_));
       r.LowerGraph();
     }
   }
@@ -6376,6 +6406,42 @@ CallDescriptor* GetI32WasmCallDescriptorForSimd(
   return ReplaceTypeInCallDescriptorWith(zone, call_descriptor, 4,
                                          MachineType::Simd128(),
                                          MachineRepresentation::kWord32);
+}
+
+CallDescriptor* GetBigIntToI32PairDescriptor(Zone* zone,
+                                             CallDescriptor* call_descriptor) {
+  BigIntToI32PairDescriptor new_call_descriptor;
+
+  StubCallMode stub_mode =
+      call_descriptor->kind() == CallDescriptor::kCallWasmFunction
+          ? StubCallMode::kCallWasmRuntimeStub
+          : StubCallMode::kCallCodeObject;
+
+  return Linkage::GetStubCallDescriptor(
+      zone,                                          // zone
+      new_call_descriptor,                           // descriptor
+      new_call_descriptor.GetStackParameterCount(),  // stack parameter count
+      CallDescriptor::kNoFlags,                      // flags
+      Operator::kNoProperties,                       // properties
+      stub_mode);                                    // stub call mode
+}
+
+CallDescriptor* GetI64ToBigInt32Descriptor(Zone* zone,
+                                           CallDescriptor* call_descriptor) {
+  BigIntToWasmI6432Descriptor new_call_descriptor;
+
+  StubCallMode stub_mode =
+      call_descriptor->kind() == CallDescriptor::kCallWasmFunction
+          ? StubCallMode::kCallWasmRuntimeStub
+          : StubCallMode::kCallCodeObject;
+
+  return Linkage::GetStubCallDescriptor(
+      zone,                                          // zone
+      new_call_descriptor,                           // descriptor
+      new_call_descriptor.GetStackParameterCount(),  // stack parameter count
+      CallDescriptor::kNoFlags,                      // flags
+      Operator::kNoProperties,                       // properties
+      stub_mode);                                    // stub call mode
 }
 
 AssemblerOptions WasmAssemblerOptions() {
