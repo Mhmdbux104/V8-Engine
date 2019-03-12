@@ -37,7 +37,8 @@ bool operator==(FieldAccess const& lhs, FieldAccess const& rhs) {
   // write barrier mode.
   return lhs.base_is_tagged == rhs.base_is_tagged && lhs.offset == rhs.offset &&
          lhs.map.address() == rhs.map.address() &&
-         lhs.machine_type == rhs.machine_type;
+         lhs.machine_type == rhs.machine_type &&
+         lhs.always_compressed == rhs.always_compressed;
 }
 
 size_t hash_value(FieldAccess const& access) {
@@ -45,7 +46,7 @@ size_t hash_value(FieldAccess const& access) {
   // really only relevant for eliminating loads and they don't care about the
   // write barrier mode.
   return base::hash_combine(access.base_is_tagged, access.offset,
-                            access.machine_type);
+                            access.machine_type, access.always_compressed);
 }
 
 size_t hash_value(LoadSensitivity load_sensitivity) {
@@ -82,6 +83,7 @@ std::ostream& operator<<(std::ostream& os, FieldAccess const& access) {
   if (FLAG_untrusted_code_mitigations) {
     os << ", " << access.load_sensitivity;
   }
+  os << ", " << access.always_compressed;
   os << "]";
   return os;
 }
