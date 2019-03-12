@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3b9af0c_17320951",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4560,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-03-12T16:45:52Z",
+      "side": 1,
+      "message": "change this too when you change the name above",
+      "range": {
+        "startLine": 4560,
+        "startChar": 12,
+        "endLine": 4560,
+        "endChar": 30
+      },
+      "revId": "90f3e3bbfdbe1953f6e83586364d54a33521752b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49c635a6_e4753a60",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-03-12T16:45:52Z",
+      "side": 1,
+      "message": "Remove Up since this is a setter, right?",
+      "range": {
+        "startLine": 587,
+        "startChar": 7,
+        "endLine": 587,
+        "endChar": 24
+      },
+      "revId": "90f3e3bbfdbe1953f6e83586364d54a33521752b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c550950a_01f8ae3f",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-03-12T16:45:52Z",
+      "side": 1,
+      "message": "memory\n\nHow about \"Sets up the heap memory without creating any objects\"",
+      "range": {
+        "startLine": 589,
+        "startChar": 13,
+        "endLine": 589,
+        "endChar": 20
+      },
+      "revId": "90f3e3bbfdbe1953f6e83586364d54a33521752b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2106541e_4b37b79e",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-03-12T16:45:52Z",
+      "side": 1,
+      "message": "Move this TODO to the header file.",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 71
+      },
+      "revId": "90f3e3bbfdbe1953f6e83586364d54a33521752b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5828cff_7b3d262d",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-03-12T16:45:52Z",
+      "side": 1,
+      "message": "can this not just be OnCreateHeapObjectsComplete?",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 48
+      },
+      "revId": "90f3e3bbfdbe1953f6e83586364d54a33521752b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6bff705_5b146623",
+        "filename": "src/heap/read-only-heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-03-12T16:45:52Z",
+      "side": 1,
+      "message": "nit: add \"the\" after requires",
+      "range": {
+        "startLine": 28,
+        "startChar": 49,
+        "endLine": 28,
+        "endChar": 67
+      },
+      "revId": "90f3e3bbfdbe1953f6e83586364d54a33521752b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea7797f5_8878cb86",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-03-12T16:45:52Z",
+      "side": 1,
+      "message": "This is pretty clunky.\n\nCan we just check if it exists? Or if it\u0027s initialized and skip it otherwise?\n\nIdeally we\u0027d scrap this, this since external_reference_table is accessible from isolate_ anyway, so we\u0027re doing this just so we can get calculate num_api_references which is only used in debug builds.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 51
+      },
+      "revId": "90f3e3bbfdbe1953f6e83586364d54a33521752b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
