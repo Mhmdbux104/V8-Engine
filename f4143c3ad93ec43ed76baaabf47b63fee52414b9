@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "01b99b7c_cfccb94a",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1370,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-12T10:49:09Z",
+      "side": 1,
+      "message": "instead of encoding the {has_maximum_size} flag in {maximum} through a special value, just add a {has_maximum} parameter to {WasmTableObject::New}. The {maximum_length} field of a WasmTableObject is of type {Object}, so you can just store {undefined} there if {has_maximum} is false. You can then use {maximum_length()-\u003eIsUndefined(isolate);} to check for undefined.",
+      "range": {
+        "startLine": 1370,
+        "startChar": 65,
+        "endLine": 1370,
+        "endChar": 72
+      },
+      "revId": "f4143c3ad93ec43ed76baaabf47b63fee52414b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61c78119_6e224ec1",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1443,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-12T10:49:09Z",
+      "side": 1,
+      "message": "I would prefer the name {table} or {table_object} instead of {receiver}.",
+      "range": {
+        "startLine": 1443,
+        "startChar": 32,
+        "endLine": 1443,
+        "endChar": 40
+      },
+      "revId": "f4143c3ad93ec43ed76baaabf47b63fee52414b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "edb533eb_e9a95286",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 1
@@ -53,6 +99,24 @@
     },
     {
       "key": {
+        "uuid": "195ad7b7_3c0bd470",
+        "filename": "src/wasm/wasm-limits.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-12T10:49:09Z",
+      "side": 1,
+      "message": "As mentioned above, I don\u0027t think we should encode the {has_maximum} flag as a special value in the {maximum_length} field of a WasmTableObject. Therefore it\u0027s not good to define this value here.",
+      "parentUuid": "8a121f7e_f31b96f1",
+      "revId": "f4143c3ad93ec43ed76baaabf47b63fee52414b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5ed55e8e_53e31325",
         "filename": "src/wasm/wasm-limits.h",
         "patchSetId": 1
@@ -87,6 +151,70 @@
     },
     {
       "key": {
+        "uuid": "0cb10883_4ef12151",
+        "filename": "src/wasm/wasm-objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-12T10:49:09Z",
+      "side": 1,
+      "message": "As mentioned above, you could just store {undefined} in {maximum_length()} if there is no maximum_length. You can then do {maximum_length()-\u003eIsUndefined(isolate)} to check if the table has a maximum_length.",
+      "parentUuid": "a7930757_46294573",
+      "revId": "f4143c3ad93ec43ed76baaabf47b63fee52414b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "048da298_ec43f02d",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-12T10:49:09Z",
+      "side": 1,
+      "message": "I don\u0027t think there is a reason for this function to be an inline function. Since most of the other functions here are defined statically, I think also this function should be a static function in wasm-objects.cc.",
+      "range": {
+        "startLine": 275,
+        "startChar": 2,
+        "endLine": 275,
+        "endChar": 8
+      },
+      "revId": "f4143c3ad93ec43ed76baaabf47b63fee52414b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b1f8c19_7ccba4e9",
+        "filename": "test/mjsunit/wasm/type-reflection.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-12T10:49:09Z",
+      "side": 1,
+      "message": "Same as below, I don\u0027t think this alias provides lots of value, but it makes the whole test more difficult to read. Please just skip it.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 32
+      },
+      "revId": "f4143c3ad93ec43ed76baaabf47b63fee52414b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "57924d70_c8b746d3",
         "filename": "test/mjsunit/wasm/type-reflection.js",
         "patchSetId": 1
@@ -98,6 +226,47 @@
       "writtenOn": "2019-03-11T20:58:45Z",
       "side": 1,
       "message": "Same comment as other CL, please wrap these in functions.",
+      "revId": "f4143c3ad93ec43ed76baaabf47b63fee52414b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48f098d8_78ad83d3",
+        "filename": "test/mjsunit/wasm/type-reflection.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-12T10:49:09Z",
+      "side": 1,
+      "message": "I think there is no reason to create an alias for WebAssembly.Table. Just use WebAssembly.Table all the time. It\u0027s not so much effort, and it makes the test much easier to read, because there is less state you have to keep in mind.",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 9
+      },
+      "revId": "f4143c3ad93ec43ed76baaabf47b63fee52414b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1caa0403_2a08f54e",
+        "filename": "test/mjsunit/wasm/type-reflection.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-12T10:49:09Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "57924d70_c8b746d3",
       "revId": "f4143c3ad93ec43ed76baaabf47b63fee52414b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
