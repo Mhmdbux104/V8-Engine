@@ -54,6 +54,13 @@ V8_PLATFORM_EXPORT bool PumpMessageLoop(
     MessageLoopBehavior behavior = MessageLoopBehavior::kDoNotWait);
 
 /**
+ * Blocks the thread until all tasks in the worker message loop finished.
+ */
+
+V8_PLATFORM_EXPORT void WaitForEmptyWorkerQueueForTesting(
+    v8::Platform* platform);
+
+/**
  * Runs pending idle tasks for at most |idle_time_in_seconds| seconds.
  *
  * The caller has to make sure that this is called from the right thread.
