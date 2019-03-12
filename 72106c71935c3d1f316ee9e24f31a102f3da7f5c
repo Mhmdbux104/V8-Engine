@@ -132,6 +132,24 @@
       "revId": "72106c71935c3d1f316ee9e24f31a102f3da7f5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b05d2bac_e0763fc3",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-12T12:08:20Z",
+      "side": 1,
+      "message": "Let\u0027s land this as-is for now, but please add\n\n // TODO(v8:8983): Add declaration for variable-sized region.\n\nSee https://crbug.com/v8/8983.",
+      "parentUuid": "a1e6dbe6_f74566fc",
+      "revId": "72106c71935c3d1f316ee9e24f31a102f3da7f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
