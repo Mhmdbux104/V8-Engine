@@ -5190,6 +5190,8 @@ Reduction JSCallReducer::ReduceStringPrototypeStartsWith(Node* node) {
         // Ensure that the {string} is actually a String.
         string = effect = graph()->NewNode(
             simplified()->CheckString(p.feedback()), string, effect, control);
+        position = efalse = graph()->NewNode(
+            simplified()->CheckSmi(p.feedback()), position, efalse, control);
 
         Node* string_length =
             graph()->NewNode(simplified()->StringLength(), string);
@@ -5211,11 +5213,12 @@ Reduction JSCallReducer::ReduceStringPrototypeStartsWith(Node* node) {
         {
           Node* masked_position =
               graph()->NewNode(simplified()->PoisonIndex(), position);
+
           Node* string_first = efalse =
               graph()->NewNode(simplified()->StringCharCodeAt(), string,
                                masked_position, efalse, control);
-
           Node* search_first = jsgraph()->Constant(str.GetFirstChar());
+
           vfalse = graph()->NewNode(simplified()->NumberEqual(), string_first,
                                     search_first);
         }
