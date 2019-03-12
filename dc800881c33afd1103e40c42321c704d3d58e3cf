@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe3048a0_e2e8fde7",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-12T15:34:08Z",
+      "side": 0,
+      "message": "Don\u0027t we catch these redundant casts somewhere in the compiler already? At least for csa CAST() I remember seeing redundancy errors.",
+      "revId": "dc800881c33afd1103e40c42321c704d3d58e3cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
