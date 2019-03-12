@@ -51,6 +51,11 @@ bool PumpMessageLoop(v8::Platform* platform, v8::Isolate* isolate,
                                                                   behavior);
 }
 
+void WaitForEmptyWorkerQueueForTesting(v8::Platform* platform) {
+  return static_cast<DefaultPlatform*>(platform)
+      ->WaitForEmptyWorkerQueueForTesting();
+}
+
 void RunIdleTasks(v8::Platform* platform, v8::Isolate* isolate,
                   double idle_time_in_seconds) {
   static_cast<DefaultPlatform*>(platform)->RunIdleTasks(isolate,
@@ -140,6 +145,12 @@ bool DefaultPlatform::PumpMessageLoop(v8::Isolate* isolate,
 
   task->Run();
   return true;
+}
+
+void DefaultPlatform::WaitForEmptyWorkerQueueForTesting() {
+  base::MutexGuard guard(&lock_);
+  if (worker_threads_task_runner_)
+    worker_threads_task_runner_->BlockUntilQueueEmptyForTesting();
 }
 
 void DefaultPlatform::RunIdleTasks(v8::Isolate* isolate,
