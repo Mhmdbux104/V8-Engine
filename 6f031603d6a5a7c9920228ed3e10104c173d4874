@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "742f0182_adf02391",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-12T11:52:03Z",
+      "side": 1,
+      "message": "nit: Lowercase \"a\" for consistency.",
+      "range": {
+        "startLine": 7,
+        "startChar": 15,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "6f031603d6a5a7c9920228ed3e10104c173d4874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e860de1a_bb9e0013",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2459,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-12T11:52:03Z",
+      "side": 1,
+      "message": "Lets undo this change, similar reasoning as in the previous CL, this only affects {kFunction} code kinds.",
+      "range": {
+        "startLine": 2459,
+        "startChar": 2,
+        "endLine": 2459,
+        "endChar": 47
+      },
+      "revId": "6f031603d6a5a7c9920228ed3e10104c173d4874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad15b393_35c90155",
+        "filename": "src/wasm/function-compiler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-12T11:52:03Z",
+      "side": 1,
+      "message": "nit: Looks like a stray change, the forward declaration already exists.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 33
+      },
+      "revId": "6f031603d6a5a7c9920228ed3e10104c173d4874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3020a6c2_40b82d44",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-12T11:52:03Z",
+      "side": 1,
+      "message": "nit: \"[...] interpreter entries that would overwrite existing code.\"",
+      "range": {
+        "startLine": 744,
+        "startChar": 35,
+        "endLine": 744,
+        "endChar": 55
+      },
+      "revId": "6f031603d6a5a7c9920228ed3e10104c173d4874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4aced04d_c9ffd359",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-12T11:52:03Z",
+      "side": 1,
+      "message": "nit: Likewise, looks like a stray change, doesn\u0027t seem to be needed.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 43
+      },
+      "revId": "6f031603d6a5a7c9920228ed3e10104c173d4874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
