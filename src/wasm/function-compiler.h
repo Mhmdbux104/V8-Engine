@@ -23,6 +23,7 @@ namespace compiler {
 class InterpreterCompilationUnit;
 class Pipeline;
 class TurbofanWasmCompilationUnit;
+class InterpreterCompilationUnit;
 }  // namespace compiler
 
 namespace wasm {

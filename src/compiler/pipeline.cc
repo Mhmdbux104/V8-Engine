@@ -2456,7 +2456,7 @@ void Pipeline::GenerateCodeForWasmFunction(
   pipeline.ComputeScheduledGraph();
 
   Linkage linkage(call_descriptor);
-  if (!pipeline.SelectInstructions(&linkage)) return;
+  CHECK(pipeline.SelectInstructions(&linkage));
   pipeline.AssembleCode(&linkage, instruction_buffer->CreateView());
 
   auto result = base::make_unique<wasm::WasmCompilationResult>();
@@ -2531,7 +2531,7 @@ bool PipelineImpl::SelectInstructions(Linkage* linkage) {
   auto call_descriptor = linkage->GetIncomingDescriptor();
   PipelineData* data = this->data_;
 
-  // We should have a scheduled graph.
+  // We should have a scheduled graph
   DCHECK_NOT_NULL(data->graph());
   DCHECK_NOT_NULL(data->schedule());
 

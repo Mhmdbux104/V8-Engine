@@ -14,6 +14,7 @@
 #include "src/heap/factory.h"
 #include "src/identity-map.h"
 #include "src/isolate.h"
+#include "src/wasm/function-body-decoder.h"
 #include "src/wasm/module-decoder.h"
 #include "src/wasm/wasm-code-manager.h"
 #include "src/wasm/wasm-interpreter.h"
@@ -593,7 +594,6 @@ void WasmDebugInfo::RedirectToInterpreter(Handle<WasmDebugInfo> debug_info,
         std::move(result.source_positions), wasm::WasmCode::kInterpreterEntry,
         wasm::WasmCode::kOther);
     DCHECK_NOT_NULL(wasm_code);
-
     native_module->PublishInterpreterEntry(wasm_code, func_index);
 
     Handle<Foreign> foreign_holder = isolate->factory()->NewForeign(
