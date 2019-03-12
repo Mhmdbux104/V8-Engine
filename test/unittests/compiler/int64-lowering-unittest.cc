@@ -39,25 +39,33 @@ class Int64LoweringTest : public GraphTest {
   MachineOperatorBuilder* machine() { return &machine_; }
 
   void LowerGraph(Node* node, Signature<MachineRepresentation>* signature) {
+    LowerGraph(node, signature, nullptr);
+  }
+
+  void LowerGraph(Node* node, Signature<MachineRepresentation>* signature,
+                  std::unique_ptr<Int64LoweringSpecialCase> special_case) {
     Node* zero = graph()->NewNode(common()->Int32Constant(0));
     Node* ret = graph()->NewNode(common()->Return(), zero, node,
                                  graph()->start(), graph()->start());
     NodeProperties::MergeControlToEnd(graph(), common(), ret);
 
-    Int64Lowering lowering(graph(), machine(), common(), zone(), signature);
+    Int64Lowering lowering(graph(), machine(), common(), zone(), signature,
+                           std::move(special_case));
     lowering.LowerGraph();
   }
 
-  void LowerGraph(Node* node, MachineRepresentation return_type,
-                  MachineRepresentation rep = MachineRepresentation::kWord32,
-                  int num_params = 0) {
+  void LowerGraph(
+      Node* node, MachineRepresentation return_type,
+      MachineRepresentation rep = MachineRepresentation::kWord32,
+      int num_params = 0,
+      std::unique_ptr<Int64LoweringSpecialCase> special_case = nullptr) {
     Signature<MachineRepresentation>::Builder sig_builder(zone(), 1,
                                                           num_params);
     sig_builder.AddReturn(return_type);
     for (int i = 0; i < num_params; i++) {
       sig_builder.AddParam(rep);
     }
-    LowerGraph(node, sig_builder.Build());
+    LowerGraph(node, sig_builder.Build(), std::move(special_case));
   }
 
   void CompareCallDescriptors(const CallDescriptor* lhs,
@@ -933,6 +941,75 @@ TEST_F(Int64LoweringTest, LoopCycle) {
   NodeProperties::ReplaceValueInput(compare, load, 0);
 
   LowerGraph(load, MachineRepresentation::kWord64);
+}
+
+TEST_F(Int64LoweringTest, WasmBigIntSpecialCaseBigIntToI64) {
+  Node* target = Int32Constant(0x1);
+  Node* context = Int32Constant(0x2);
+  Node* new_target = Int32Constant(0x3);
+  Node* bigint = Int32Constant(0x4);
+
+  // signature is tagged -> i64
+  wasm::FunctionSig::Builder sig_builder(zone(), 1, 1);
+  // FIXME(ssauleau): should be MachineRepresentation::kTagged
+  sig_builder.AddParam(wasm::kWasmI64);
+  sig_builder.AddReturn(wasm::kWasmI64);
+
+  auto call_descriptor =
+      compiler::GetWasmCallDescriptor(zone(), sig_builder.Build());
+
+  auto lowering_special_case_ = base::make_unique<Int64LoweringSpecialCase>();
+  lowering_special_case_->bigint_to_i64_call_descriptor = call_descriptor;
+  lowering_special_case_->bigint_to_i64_call_descriptor_new_target = new_target;
+
+  Node* call = graph()->NewNode(common()->Call(call_descriptor), target, bigint,
+                                context, graph()->start(), graph()->start());
+
+  LowerGraph(call, MachineRepresentation::kWord64,
+             MachineRepresentation::kTagged, 0,
+             std::move(lowering_special_case_));
+
+  EXPECT_THAT(call->InputAt(0),
+              new_target);  // should have changed the {target}
+  EXPECT_THAT(CallDescriptorOf(call->op())->ReturnCount(),
+              2);  // should have lowered down the return
+}
+
+TEST_F(Int64LoweringTest, WasmBigIntSpecialCaseI64ToBigInt) {
+  Node* target = Int32Constant(0x1);
+  Node* new_target = Int32Constant(0x3);
+  Node* i64 = Int64Constant(0x4);
+
+  // signature is i64 -> tagged
+  wasm::FunctionSig::Builder sig_builder(zone(), 1, 1);
+  sig_builder.AddParam(wasm::kWasmI64);
+  // FIXME(ssauleau): should be MachineRepresentation::kTagged
+  sig_builder.AddReturn(wasm::kWasmI64);
+
+  auto call_descriptor = Linkage::GetStubCallDescriptor(
+      zone(),                       // zone
+      BigIntToWasmI64Descriptor(),  // descriptor
+      BigIntToWasmI64Descriptor()
+          .GetStackParameterCount(),   // stack parameter count
+      CallDescriptor::kNoFlags,        // flags
+      Operator::kNoProperties,         // properties
+      StubCallMode::kCallCodeObject);  // stub call mode
+
+  auto lowering_special_case_ = base::make_unique<Int64LoweringSpecialCase>();
+  lowering_special_case_->i64_to_bigint_call_descriptor = call_descriptor;
+  lowering_special_case_->i64_to_bigint_call_descriptor_new_target = new_target;
+
+  Node* call = graph()->NewNode(common()->Call(call_descriptor), target, i64,
+                                graph()->start(), graph()->start());
+
+  LowerGraph(call, MachineRepresentation::kTagged,
+             MachineRepresentation::kWord64, 0,
+             std::move(lowering_special_case_));
+
+  EXPECT_THAT(call->InputAt(0),
+              new_target);  // should have changed the {target}
+  EXPECT_THAT(CallDescriptorOf(call->op())->InputCount(),
+              3);  // should have lowered down the i64 input
 }
 }  // namespace compiler
 }  // namespace internal
