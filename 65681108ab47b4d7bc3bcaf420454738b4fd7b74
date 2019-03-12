@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "225df82e_6f22acc6",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-03-12T19:33:23Z",
+      "side": 1,
+      "message": "Thinking on this more, I think this should go in ReadOnlyHeap.",
+      "range": {
+        "startLine": 933,
+        "startChar": 2,
+        "endLine": 933,
+        "endChar": 52
+      },
+      "revId": "65681108ab47b4d7bc3bcaf420454738b4fd7b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
