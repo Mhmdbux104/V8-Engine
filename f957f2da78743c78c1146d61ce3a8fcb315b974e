@@ -22,6 +22,30 @@
       "revId": "f957f2da78743c78c1146d61ce3a8fcb315b974e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41446871_1062d589",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5213,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-03-12T07:55:09Z",
+      "side": 1,
+      "message": "To clarify: The problem is that the current state does not look at the position argument if the length is of the string is zero. For some position arguments (see spec) we need to call ToInteger.\n\nPlease add a test case to this end: you need to pass an object {obj} as position that overrides obj[Symbol.toPrimitive] with a function from you and ensure that it gets called when you call \u0027\u0027.startsWith(\u0027a\u0027, obj).",
+      "parentUuid": "025d6845_6ddaa154",
+      "range": {
+        "startLine": 5212,
+        "startChar": 10,
+        "endLine": 5213,
+        "endChar": 79
+      },
+      "revId": "f957f2da78743c78c1146d61ce3a8fcb315b974e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
