@@ -6,6 +6,7 @@
 #include "src/feedback-vector-inl.h"
 #include "src/ic/handler-configuration-inl.h"
 #include "src/ic/ic-inl.h"
+#include "src/interpreter/interpreter.h"
 #include "src/objects.h"
 #include "src/objects/data-handler-inl.h"
 #include "src/objects/hash-table-inl.h"
@@ -304,13 +305,22 @@ Handle<FixedArray> FeedbackVector::NewClosureFeedbackCellArray(
 
   int num_feedback_cells =
       shared->feedback_metadata()->closure_feedback_cell_count();
-  if (num_feedback_cells == 0) {
-    return factory->empty_fixed_array();
-  }
 
   Handle<FixedArray> feedback_cell_array =
       factory->NewFixedArray(num_feedback_cells, AllocationType::kOld);
-  for (int i = 0; i < num_feedback_cells; i++) {
+  // Initialize header fields
+  // TODO(mythria): change AllocateVectorBudget -> some scale factor
+  // TODO(mythria): in some tests, shared doesn't have bytecode array. It has
+  // builtin.
+  int bytecode_array_size =
+      shared->HasBytecodeArray()
+          ? shared->GetBytecodeArray()->BytecodeArraySize()
+          : 0;
+  feedback_cell_array->set(
+      0, Smi::FromInt(interpreter::Interpreter::AllocateVectorBudget() *
+                      bytecode_array_size));
+  DCHECK_EQ(kNumHeaderFields, 1);
+  for (int i = kNumHeaderFields; i < num_feedback_cells; i++) {
     Handle<FeedbackCell> cell =
         factory->NewNoClosuresCell(factory->undefined_value());
     feedback_cell_array->set(i, *cell);

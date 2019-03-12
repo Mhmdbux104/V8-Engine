@@ -139,6 +139,8 @@ int Interpreter::InterruptBudget() {
   return FLAG_interrupt_budget;
 }
 
+int Interpreter::AllocateVectorBudget() { return 2; }
+
 namespace {
 
 void MaybePrintAst(ParseInfo* parse_info,
