@@ -171,6 +171,9 @@ declare_args() {
   # setting the "check_v8_header_includes" gclient variable to run a
   # specific hook).
   v8_check_header_includes = false
+  
+  # Enable the C/C++ Wasm API.
+  v8_wasm_c_api = false
 }
 
 # We reuse the snapshot toolchain for building torque and other generators to
@@ -3048,6 +3051,13 @@ v8_source_set("v8_base") {
       "src/s390/simulator-s390.cc",
       "src/s390/simulator-s390.h",
       "src/wasm/baseline/s390/liftoff-assembler-s390.h",
+    ]
+  }
+  
+  if (v8_wasm_c_api) {
+    sources += [
+      "src/wasm/c-api.cc",
+      "third_party/wasm-api/wasm.hh",
     ]
   }
 
