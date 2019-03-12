@@ -70,21 +70,15 @@ class PreparseData : public HeapObject {
   DECL_PRINTER(PreparseData)
   DECL_VERIFIER(PreparseData)
 
-// Layout description.
-#define PREPARSE_DATA_FIELDS(V)     \
-  V(kDataLengthOffset, kInt32Size)  \
-  V(kInnerLengthOffset, kInt32Size) \
-  /* Header size. */                \
-  V(kDataStartOffset, 0)            \
-  V(kHeaderSize, 0)
-
-  DEFINE_FIELD_OFFSET_CONSTANTS(HeapObject::kHeaderSize, PREPARSE_DATA_FIELDS)
-#undef PREPARSE_DATA_FIELDS
+  DEFINE_FIELD_OFFSET_CONSTANTS(HeapObject::kHeaderSize,
+                                TORQUE_GENERATED_PREPARSE_DATA_FIELDS)
+  // static const int kDataStartOffset = kSize;
+  // static const int kHeaderSize = kSize;
 
   class BodyDescriptor;
 
   static int InnerOffset(int data_length) {
-    return RoundUp(kDataStartOffset + data_length * kByteSize, kTaggedSize);
+    return RoundUp(kSize + data_length * kByteSize, kTaggedSize);
   }
 
   static int SizeFor(int data_length, int children_length) {

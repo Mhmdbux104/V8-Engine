@@ -62,7 +62,9 @@ type Context extends HeapObject generates 'TNode<Context>';
 type NativeContext extends Context;
 type String extends HeapObject generates 'TNode<String>';
 type Oddball extends HeapObject generates 'TNode<Oddball>';
-type HeapNumber extends HeapObject generates 'TNode<HeapNumber>';
+extern class HeapNumberBase extends HeapObject {}
+extern class HeapNumber extends HeapNumberBase {}
+extern class MutableHeapNumber extends HeapNumberBase {}
 type Number = Smi | HeapNumber;
 type BigInt extends HeapObject generates 'TNode<BigInt>';
 type Numeric = Number | BigInt;
@@ -146,6 +148,12 @@ extern class JSSloppyArgumentsObject extends JSArgumentsObjectWithLength {
   callee: Object;
 }
 
+extern class JSArrayIterator extends JSObject {
+  iterated_object: JSReceiver | JSTypedArray | JSArray;
+  next_index: Number;
+  kind: Object;
+}
+
 extern class JSArray extends JSObject {
   IsEmpty(): bool {
     return this.length == 0;
@@ -218,6 +226,11 @@ extern class Script extends Struct {
 type DebugInfo extends HeapObject;
 
 type ScopeInfo extends Object generates 'TNode<ScopeInfo>';
+
+extern class PreparseData extends HeapObject {
+  data_length: int32;
+  inner_length: int32;
+}
 
 extern class SharedFunctionInfo extends HeapObject {
   weak function_data: Object;

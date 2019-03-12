@@ -36,7 +36,7 @@ ObjectSlot PreparseData::inner_data_start() const {
 }
 
 void PreparseData::clear_padding() {
-  int data_end_offset = kDataStartOffset + data_length();
+  int data_end_offset = kSize + data_length();
   int padding_size = inner_start_offset() - data_end_offset;
   DCHECK_LE(0, padding_size);
   if (padding_size == 0) return;
@@ -46,21 +46,21 @@ void PreparseData::clear_padding() {
 byte PreparseData::get(int index) const {
   DCHECK_LE(0, index);
   DCHECK_LT(index, data_length());
-  int offset = kDataStartOffset + index * kByteSize;
+  int offset = kSize + index * kByteSize;
   return READ_BYTE_FIELD(*this, offset);
 }
 
 void PreparseData::set(int index, byte value) {
   DCHECK_LE(0, index);
   DCHECK_LT(index, data_length());
-  int offset = kDataStartOffset + index * kByteSize;
+  int offset = kSize + index * kByteSize;
   WRITE_BYTE_FIELD(*this, offset, value);
 }
 
 void PreparseData::copy_in(int index, const byte* buffer, int length) {
   DCHECK(index >= 0 && length >= 0 && length <= kMaxInt - index &&
          index + length <= this->data_length());
-  Address dst_addr = FIELD_ADDR(*this, kDataStartOffset + index * kByteSize);
+  Address dst_addr = FIELD_ADDR(*this, kSize + index * kByteSize);
   memcpy(reinterpret_cast<void*>(dst_addr), buffer, length);
 }
 
