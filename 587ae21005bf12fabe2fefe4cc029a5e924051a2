@@ -22,6 +22,30 @@
       "revId": "587ae21005bf12fabe2fefe4cc029a5e924051a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1aa1e635_a716da94",
+        "filename": "src/objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2363,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-03-12T11:28:45Z",
+      "side": 1,
+      "message": "Dan suggested a neat way to make InReadOnlySpace static. It would use the Page::FromAddress and check the owning space\u0027s identity. I\u0027ll make a separate CL that will make it so and change this back to taking ReadOnlyRoots.",
+      "parentUuid": "44f7a4cc_0a894b07",
+      "range": {
+        "startLine": 2363,
+        "startChar": 40,
+        "endLine": 2363,
+        "endChar": 44
+      },
+      "revId": "587ae21005bf12fabe2fefe4cc029a5e924051a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
