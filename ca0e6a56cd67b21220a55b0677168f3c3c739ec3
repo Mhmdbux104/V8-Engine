@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "daedfb20_91981010",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1552,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-12T12:23:05Z",
+      "side": 1,
+      "message": "Nice! I like this refactoring.",
+      "range": {
+        "startLine": 1552,
+        "startChar": 8,
+        "endLine": 1552,
+        "endChar": 52
+      },
+      "revId": "ca0e6a56cd67b21220a55b0677168f3c3c739ec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d71c825f_dc9de93d",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-12T12:23:05Z",
+      "side": 1,
+      "message": "I think after rebasing this CL we should follow the same pattern of using {IsInBounds} here that we already use in {WasmTableObject::Set}. WDYT?",
+      "range": {
+        "startLine": 861,
+        "startChar": 2,
+        "endLine": 861,
+        "endChar": 69
+      },
+      "revId": "ca0e6a56cd67b21220a55b0677168f3c3c739ec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9bd8d93_9541ab95",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-12T12:23:05Z",
+      "side": 1,
+      "message": "suggestion: We could name this accessors {raw_type} and the stricter accessor below s/table_type/type/ instead, to make it easier to pick the correct accessor. WDYT?",
+      "range": {
+        "startLine": 261,
+        "startChar": 21,
+        "endLine": 261,
+        "endChar": 25
+      },
+      "revId": "ca0e6a56cd67b21220a55b0677168f3c3c739ec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04937db8_94ab55fb",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-12T12:23:05Z",
+      "side": 1,
+      "message": "nit: This one look unimplemented, could we drop the declaration?",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 312,
+        "endChar": 48
+      },
+      "revId": "ca0e6a56cd67b21220a55b0677168f3c3c739ec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
