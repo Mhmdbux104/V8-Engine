@@ -32,6 +32,7 @@ class Operator;
 class SourcePositionTable;
 class WasmDecorator;
 enum class TrapId : uint32_t;
+struct Int64LoweringSpecialCase;
 }  // namespace compiler
 
 namespace wasm {
@@ -454,6 +455,8 @@ class WasmGraphBuilder {
 
   compiler::SourcePositionTable* const source_position_table_ = nullptr;
 
+  std::unique_ptr<Int64LoweringSpecialCase> lowering_special_case_;
+
   Node* NoContextConstant();
 
   Node* MemBuffer(uint32_t offset);
@@ -620,6 +623,12 @@ V8_EXPORT_PRIVATE CallDescriptor* GetI32WasmCallDescriptor(
     Zone* zone, CallDescriptor* call_descriptor);
 
 V8_EXPORT_PRIVATE CallDescriptor* GetI32WasmCallDescriptorForSimd(
+    Zone* zone, CallDescriptor* call_descriptor);
+
+V8_EXPORT_PRIVATE CallDescriptor* GetI64ToBigInt32Descriptor(
+    Zone* zone, CallDescriptor* call_descriptor);
+
+V8_EXPORT_PRIVATE CallDescriptor* GetBigIntToI32PairDescriptor(
     Zone* zone, CallDescriptor* call_descriptor);
 
 AssemblerOptions WasmAssemblerOptions();

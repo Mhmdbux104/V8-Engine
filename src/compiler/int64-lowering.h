@@ -20,11 +20,22 @@ class Signature;
 
 namespace compiler {
 
+// wasm-bigint needs special lowering
+struct V8_EXPORT_PRIVATE Int64LoweringSpecialCase {
+  CallDescriptor* bigint_to_i64_call_descriptor;
+  Node* bigint_to_i64_call_descriptor_new_target;
+
+  CallDescriptor* i64_to_bigint_call_descriptor;
+  Node* i64_to_bigint_call_descriptor_new_target;
+};
+
 class V8_EXPORT_PRIVATE Int64Lowering {
  public:
-  Int64Lowering(Graph* graph, MachineOperatorBuilder* machine,
-                CommonOperatorBuilder* common, Zone* zone,
-                Signature<MachineRepresentation>* signature);
+  Int64Lowering(
+      Graph* graph, MachineOperatorBuilder* machine,
+      CommonOperatorBuilder* common, Zone* zone,
+      Signature<MachineRepresentation>* signature,
+      std::unique_ptr<Int64LoweringSpecialCase> special_case = nullptr);
 
   void LowerGraph();
 
@@ -76,6 +87,9 @@ class V8_EXPORT_PRIVATE Int64Lowering {
   Replacement* replacements_;
   Signature<MachineRepresentation>* signature_;
   Node* placeholder_;
+
+  // owned by the wasm-compiler.cc
+  std::unique_ptr<Int64LoweringSpecialCase> special_case_;
 };
 
 }  // namespace compiler
