@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "3d7b2be9_d07bd84c",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-03-12T20:03:04Z",
+      "side": 1,
+      "message": "I roll back this change since it will need OddBall and other class to be torquefied as well",
+      "parentUuid": "62e0a00c_cfefe96a",
+      "revId": "76dc29ca1910160d6a10347f379bca64a627b64c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42c337d0_7a30b61d",
         "filename": "src/builtins/base.tq",
         "patchSetId": 6
