@@ -225,6 +225,10 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
 
   BailoutReason bailout_reason() const { return bailout_reason_; }
 
+  bool is_disable_future_optimization() const {
+    return GetFlag(kDisableFutureOptimization);
+  }
+
   int optimization_id() const {
     DCHECK(IsOptimizing());
     return optimization_id_;

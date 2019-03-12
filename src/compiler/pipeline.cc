@@ -83,6 +83,8 @@
 #include "src/ostreams.h"
 #include "src/parsing/parse-info.h"
 #include "src/register-configuration.h"
+#include "src/tracing/trace-event.h"
+#include "src/tracing/traced-value.h"
 #include "src/utils.h"
 #include "src/wasm/function-body-decoder.h"
 #include "src/wasm/function-compiler.h"
@@ -868,7 +870,11 @@ class PipelineCompilationJob final : public OptimizedCompilationJob {
         data_(&zone_stats_, function->GetIsolate(), compilation_info(),
               pipeline_statistics_.get()),
         pipeline_(&data_),
-        linkage_(nullptr) {}
+        linkage_(nullptr) {
+    TRACE_EVENT_ASYNC_BEGIN0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
+                             "V8.OptimizeFunction", this);
+  }
+  ~PipelineCompilationJob();
 
  protected:
   Status PrepareJobImpl(Isolate* isolate) final;
@@ -890,8 +896,68 @@ class PipelineCompilationJob final : public OptimizedCompilationJob {
   DISALLOW_COPY_AND_ASSIGN(PipelineCompilationJob);
 };
 
+namespace {
+
+void AppendToTracedValue(v8::tracing::TracedValue* value,
+                         Handle<SharedFunctionInfo> shared) {
+  value->SetString("debugName",
+                   TRACE_STR_COPY(shared->DebugName().ToCString().get()));
+  if (shared->HasInferredName()) {
+    value->SetString("inferredName",
+                     TRACE_STR_COPY(shared->inferred_name().ToCString().get()));
+  }
+  std::stringstream ost;
+  ost << shared->kind();
+  value->SetString("kind", TRACE_STR_COPY(ost.str().c_str()));
+  if (shared->script()->IsScript()) {
+    Script::PositionInfo pi;
+    Script script = Script::cast(shared->script());
+    script->GetPositionInfo(shared->StartPosition(), &pi, Script::WITH_OFFSET);
+    value->BeginDictionary("sourcePosition");
+    if (script->name()->IsString()) {
+      value->SetString(
+          "file",
+          TRACE_STR_COPY(String::cast(script->name())->ToCString().get()));
+    }
+    value->SetInteger("line", pi.line + 1);
+    value->SetInteger("column", pi.column + 1);
+    value->EndDictionary();
+  }
+}
+
+}  // namespace
+
+PipelineCompilationJob::~PipelineCompilationJob() {
+  // TODO(bmeurer): Don't do this unless the trace category is enabled.
+  auto value = v8::tracing::TracedValue::Create();
+  AppendToTracedValue(value.get(), compilation_info()->shared_info());
+  value->SetBoolean("osr", compilation_info()->is_osr());
+  value->SetBoolean("functionContextSpecialized",
+                    compilation_info()->is_function_context_specializing());
+  if (compilation_info()->bailout_reason() != BailoutReason::kNoReason) {
+    value->SetString("bailoutReason",
+                     GetBailoutReason(compilation_info()->bailout_reason()));
+    value->SetBoolean("disableFutureOptimization",
+                      compilation_info()->is_disable_future_optimization());
+  } else {
+    value->SetInteger("optimizationId", compilation_info()->optimization_id());
+    value->BeginArray("inlinedFunctions");
+    for (auto inlined_function : compilation_info()->inlined_functions()) {
+      value->BeginDictionary();
+      AppendToTracedValue(value.get(), inlined_function.shared_info);
+      value->EndDictionary();
+    }
+    value->EndArray();
+  }
+  TRACE_EVENT_ASYNC_END1(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
+                         "V8.OptimizeFunction", this, "function",
+                         std::move(value));
+}
+
 PipelineCompilationJob::Status PipelineCompilationJob::PrepareJobImpl(
     Isolate* isolate) {
+  TRACE_EVENT_ASYNC_STEP_INTO0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
+                               "V8.OptimizeFunction", this, "PrepareJob");
   if (compilation_info()->bytecode_array()->length() >
       kMaxBytecodeSizeForTurbofan) {
     return AbortOptimization(BailoutReason::kFunctionTooBig);
@@ -957,6 +1023,8 @@ PipelineCompilationJob::Status PipelineCompilationJob::PrepareJobImpl(
 }
 
 PipelineCompilationJob::Status PipelineCompilationJob::ExecuteJobImpl() {
+  TRACE_EVENT_ASYNC_STEP_INTO0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
+                               "V8.OptimizeFunction", this, "ExecuteJob");
   if (!pipeline_.OptimizeGraph(linkage_)) return FAILED;
   pipeline_.AssembleCode(linkage_);
   return SUCCEEDED;
@@ -964,6 +1032,8 @@ PipelineCompilationJob::Status PipelineCompilationJob::ExecuteJobImpl() {
 
 PipelineCompilationJob::Status PipelineCompilationJob::FinalizeJobImpl(
     Isolate* isolate) {
+  TRACE_EVENT_ASYNC_STEP_INTO0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
+                               "V8.OptimizeFunction", this, "FinalizeJob");
   MaybeHandle<Code> maybe_code = pipeline_.FinalizeCode();
   Handle<Code> code;
   if (!maybe_code.ToHandle(&code)) {
