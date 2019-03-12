@@ -5,6 +5,7 @@
 vars = {
   'checkout_instrumented_libraries': False,
   'chromium_url': 'https://chromium.googlesource.com',
+  'android_url': 'https://android.googlesource.com',
   'download_gcmole': False,
   'download_jsfunfuzz': False,
   'download_mips_toolchain': False,
@@ -123,8 +124,11 @@ deps = {
   },
   'v8/test/wasm-js/data':
     Var('chromium_url') + '/external/github.com/WebAssembly/spec.git' + '@' + 'a60f1523e53297af817fa1baac4c04377a0bd4fb',
+  'v8/third_party/perfetto':
+    Var('android_url') + '/platform/external/perfetto.git' + '@' + 'ad22645bad552745252f0016807d1fb3fcb2cb11',
+  'v8/third_party/protobuf':
+    Var('chromium_url') + '/external/github.com/google/protobuf'+ '@' + 'bdeb215cab2985195325fcd5e70c3fa751f46e0f',
 }
-
 recursedeps = [
   'v8/third_party/android_tools',
 ]
