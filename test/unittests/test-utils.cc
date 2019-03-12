@@ -33,7 +33,9 @@ IsolateWrapper::IsolateWrapper(bool enforce_pointer_compression)
 IsolateWrapper::~IsolateWrapper() {
   v8::Platform* platform = internal::V8::GetCurrentPlatform();
   CHECK_NOT_NULL(platform);
-  while (platform::PumpMessageLoop(platform, isolate_)) continue;
+  while (platform::PumpMessageLoop(platform, isolate_)) {
+    platform::WaitForEmptyWorkerQueueForTesting(platform);
+  }
   isolate_->Dispose();
   delete array_buffer_allocator_;
 }

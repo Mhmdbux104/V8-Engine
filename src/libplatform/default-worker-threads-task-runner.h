@@ -21,6 +21,7 @@ class V8_PLATFORM_EXPORT DefaultWorkerThreadsTaskRunner
 
   ~DefaultWorkerThreadsTaskRunner() override;
 
+  void BlockUntilQueueEmptyForTesting();
   void Terminate();
 
   // v8::TaskRunner implementation.
