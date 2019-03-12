@@ -72,6 +72,29 @@
     },
     {
       "key": {
+        "uuid": "83f4b04f_9a58ca5f",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-03-12T10:38:03Z",
+      "side": 1,
+      "message": "Currently this is the only thing synchronizing access to use_precise_sampling_ from the two threads. This seems fine in reality - a user could call this function while the profiling was running and we would even change the sleep vs. busy-wait strategy dynamically, although TSAN would complain about the racy read/write. You could either make this an atomic_bool and allow setting it while profiling, or just do nothing in this function is is_profiling_ \u003d\u003d true. The latter could be a bit confusing though.\n\nNot really a huge issue but might trip up a sanitizer one day down the track",
+      "range": {
+        "startLine": 344,
+        "startChar": 10,
+        "endLine": 344,
+        "endChar": 23
+      },
+      "revId": "88a263c8225614a337dae2f3454ea5970947308e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "57beb5d3_781f7356",
         "filename": "src/profiler/cpu-profiler.h",
         "patchSetId": 6
