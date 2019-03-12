@@ -9,6 +9,7 @@
 #include "src/compiler/node-properties.h"
 #include "src/compiler/node.h"
 #include "src/compiler/wasm-compiler.h"
+#include "src/interface-descriptors.h"
 #include "src/objects-inl.h"
 #include "src/signature.h"
 #include "src/wasm/value-type.h"
@@ -45,6 +46,23 @@ class Int64LoweringTest : public GraphTest {
     NodeProperties::MergeControlToEnd(graph(), common(), ret);
 
     Int64Lowering lowering(graph(), machine(), common(), zone(), signature);
+    lowering.LowerGraph();
+  }
+
+  void LowerGraphWithSpecialCase(
+      Node* node, std::unique_ptr<Int64LoweringSpecialCase> special_case) {
+    Node* zero = graph()->NewNode(common()->Int32Constant(0));
+    Node* ret = graph()->NewNode(common()->Return(), zero, node,
+                                 graph()->start(), graph()->start());
+    NodeProperties::MergeControlToEnd(graph(), common(), ret);
+
+    // Create a signature for the outer wasm<>js call; for these tests we focus
+    // on lowering the special cases rather than the wrapper node at the
+    // JavaScript boundaries.
+    Signature<MachineRepresentation>::Builder sig_builder(zone(), 0, 0);
+
+    Int64Lowering lowering(graph(), machine(), common(), zone(),
+                           sig_builder.Build(), std::move(special_case));
     lowering.LowerGraph();
   }
 
@@ -968,6 +986,66 @@ TEST_F(Int64LoweringTest, LoopCycle) {
 
   LowerGraph(load, MachineRepresentation::kWord64);
 }
+
+TEST_F(Int64LoweringTest, WasmBigIntSpecialCaseBigIntToI64) {
+  Node* target = Int32Constant(1);
+  Node* context = Int32Constant(2);
+  Node* new_target = Int32Constant(3);
+  Node* bigint = Int32Constant(4);
+
+  // signature of the builtin call is: tagged -> i64
+  CallDescriptor* call_descriptor = Linkage::GetStubCallDescriptor(
+      zone(),                   // zone
+      BigIntToI64Descriptor(),  // descriptor
+      BigIntToI64Descriptor()
+          .GetStackParameterCount(),   // stack parameter count
+      CallDescriptor::kNoFlags,        // flags
+      Operator::kNoProperties,         // properties
+      StubCallMode::kCallCodeObject);  // stub call mode
+
+  auto lowering_special_case = base::make_unique<Int64LoweringSpecialCase>();
+  lowering_special_case->bigint_to_i64_call_descriptor = call_descriptor;
+  lowering_special_case->bigint_to_i64_new_target = new_target;
+
+  Node* call = graph()->NewNode(common()->Call(call_descriptor), target, bigint,
+                                context, graph()->start(), graph()->start());
+
+  LowerGraphWithSpecialCase(call, std::move(lowering_special_case));
+
+  EXPECT_THAT(call->InputAt(0), new_target);
+  EXPECT_THAT(CallDescriptorOf(call->op())->ReturnCount(), 2);
+}
+
+TEST_F(Int64LoweringTest, WasmBigIntSpecialCaseI64ToBigInt) {
+  Node* target = Int32Constant(1);
+  Node* new_target = Int32Constant(2);
+  Node* i64 = Int64Constant(3);
+
+  // signature of the builtin call is: i64 -> tagged
+  CallDescriptor* call_descriptor = Linkage::GetStubCallDescriptor(
+      zone(),                   // zone
+      I64ToBigIntDescriptor(),  // descriptor
+      I64ToBigIntDescriptor()
+          .GetStackParameterCount(),   // stack parameter count
+      CallDescriptor::kNoFlags,        // flags
+      Operator::kNoProperties,         // properties
+      StubCallMode::kCallCodeObject);  // stub call mode
+
+  auto lowering_special_case = base::make_unique<Int64LoweringSpecialCase>();
+  lowering_special_case->i64_to_bigint_call_descriptor = call_descriptor;
+  lowering_special_case->i64_to_bigint_new_target = new_target;
+
+  Node* call = graph()->NewNode(common()->Call(call_descriptor), target, i64,
+                                graph()->start(), graph()->start());
+
+  LowerGraphWithSpecialCase(call, std::move(lowering_special_case));
+
+  EXPECT_THAT(call->InputAt(0), new_target);
+  EXPECT_THAT(CallDescriptorOf(call->op())->InputCount(), 3);
+}
+
+// FIXME(ssauleau): test a case where the special case are in wrapper nodes that
+// would need to be lowering down as well.
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8
