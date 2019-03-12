@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "ce9fc405_8254a03b",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-12T12:09:44Z",
+      "side": 1,
+      "message": "I created a tracking bug: https://crbug.com/v8/8983. Please add\n\n // TODO(v8:8983): Add declaration for variable-sized region.",
+      "parentUuid": "c31257d8_7ef197d2",
+      "revId": "37ffe6cde6c2bd5de18cd221d2249a6c712ceb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03e8b48c_7c0d068e",
         "filename": "src/builtins/base.tq",
         "patchSetId": 7
