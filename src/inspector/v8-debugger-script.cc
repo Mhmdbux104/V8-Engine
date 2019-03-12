@@ -111,6 +111,8 @@ void TranslateV8LocationToProtocolLocation(
   *loc = v8::debug::Location(lineNumber, columnNumber);
 }
 
+// size_t total_source = 0;
+
 class ActualScript : public V8DebuggerScript {
   friend class V8DebuggerScript;
 
@@ -127,9 +129,14 @@ class ActualScript : public V8DebuggerScript {
   bool isModule() const override { return m_isModule; }
 
   String16 source(size_t pos, size_t len) const override {
+    printf("accessing the source %d\n", !m_script.IsEmpty());
     v8::HandleScope scope(m_isolate);
     v8::Local<v8::String> v8Source;
-    if (!script()->Source().ToLocal(&v8Source)) return String16();
+    if (m_script.IsEmpty()) {
+      v8Source = m_source.Get(m_isolate);
+    } else {
+      if (!script()->Source().ToLocal(&v8Source)) return String16();
+    }
     if (pos >= static_cast<size_t>(v8Source->Length())) return String16();
     size_t substringLength =
         std::min(len, static_cast<size_t>(v8Source->Length()) - pos);
@@ -175,6 +182,7 @@ class ActualScript : public V8DebuggerScript {
       const v8::debug::Location& start, const v8::debug::Location& end,
       bool restrictToFunction,
       std::vector<v8::debug::BreakLocation>* locations) override {
+    if (m_script.IsEmpty()) return false;
     v8::HandleScope scope(m_isolate);
     v8::Local<v8::debug::Script> script = m_script.Get(m_isolate);
     std::vector<v8::debug::BreakLocation> allLocations;
@@ -211,6 +219,7 @@ class ActualScript : public V8DebuggerScript {
   }
 
   void resetBlackboxedStateCache() override {
+    if (m_script.IsEmpty()) return;
     v8::HandleScope scope(m_isolate);
     v8::debug::ResetBlackboxedStateCache(m_isolate, m_script.Get(m_isolate));
   }
@@ -293,8 +302,27 @@ class ActualScript : public V8DebuggerScript {
 
     m_isModule = script->IsModule();
 
+    v8::Local<v8::String> v8Source;
+    if (script->Source().ToLocal(&v8Source)) {
+      m_source.Reset(m_isolate, script->Source().ToLocalChecked());
+    }
     m_script.Reset(m_isolate, script);
-    m_script.AnnotateStrongRetainer(kGlobalDebuggerScriptHandleLabel);
+    // m_script.AnnotateStrongRetainer(kGlobalDebuggerScriptHandleLabel);
+    m_script.SetWeak(
+        this,
+        [](const v8::WeakCallbackInfo<ActualScript>& info) {
+          info.GetParameter()->WeakCallback(info);
+        },
+        v8::WeakCallbackType::kParameter);
+  }
+
+  void WeakCallback(const v8::WeakCallbackInfo<ActualScript>& info) {
+    printf("script collected hash:%s url:%s\n", m_hash.utf8().c_str(),
+           m_sourceMappingURL.utf8().c_str());
+    // total_source += m_source.Get(m_isolate)->Length();
+    // printf("total size of leaked sources %zu\n", total_source);
+    // script()->Source();
+    m_script.Reset();
   }
 
   String16 m_sourceMappingURL;
@@ -306,6 +334,7 @@ class ActualScript : public V8DebuggerScript {
   int m_endLine = 0;
   int m_endColumn = 0;
   v8::Global<v8::debug::Script> m_script;
+  v8::Global<v8::String> m_source;
 };
 
 class WasmVirtualScript : public V8DebuggerScript {
