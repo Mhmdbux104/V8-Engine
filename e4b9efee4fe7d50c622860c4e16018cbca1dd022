@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c17ac5f9_62e37619",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5297,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-03-12T07:56:54Z",
+      "side": 1,
+      "message": "This needs to move as described on the other CL.",
+      "range": {
+        "startLine": 5295,
+        "startChar": 10,
+        "endLine": 5297,
+        "endChar": 62
+      },
+      "revId": "e4b9efee4fe7d50c622860c4e16018cbca1dd022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a814a327_68c82ace",
+        "filename": "test/mjsunit/compiler/string-endswith.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-03-12T07:56:54Z",
+      "side": 1,
+      "message": "Please add a test-case for the NaN bug from the other CL, and a test-case that checks that ToInteger is called even if the receiver is the empty string (see other CL for more info).",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 5
+      },
+      "revId": "e4b9efee4fe7d50c622860c4e16018cbca1dd022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
