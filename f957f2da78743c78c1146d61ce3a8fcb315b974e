@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "025d6845_6ddaa154",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5213,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-03-12T07:49:47Z",
+      "side": 1,
+      "message": "This check is a little too late. If I look at https://tc39.github.io/ecma262/#sec-string.prototype.startswith, then we are obliged to check the position argument before checking for the string length, i.e. this check needs to move out of the branch.",
+      "range": {
+        "startLine": 5212,
+        "startChar": 10,
+        "endLine": 5213,
+        "endChar": 79
+      },
+      "revId": "f957f2da78743c78c1146d61ce3a8fcb315b974e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
