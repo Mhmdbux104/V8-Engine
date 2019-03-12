@@ -46,6 +46,30 @@
       "revId": "1f6fc83046d2a046c7527ac3f4eccfd05bffa403",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dfda8b93_b9e9e7a2",
+        "filename": "src/counters.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1263,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-12T15:14:51Z",
+      "side": 1,
+      "message": "Should we mentioned in a comment above this list that it is encouraged to add metrics reviewers? Or alternatively somehow match the counters.h file in the OWNERs rules? No strong opinion from my side, I was just wondering how to make sure metrics team is kept in the loop. WDYT?",
+      "parentUuid": "e75d0702_0d49f27d",
+      "range": {
+        "startLine": 1262,
+        "startChar": 0,
+        "endLine": 1263,
+        "endChar": 70
+      },
+      "revId": "1f6fc83046d2a046c7527ac3f4eccfd05bffa403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
