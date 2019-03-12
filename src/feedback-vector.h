@@ -157,6 +157,11 @@ class FeedbackVector : public HeapObject {
 
   DECL_CAST(FeedbackVector)
 
+  // TODO(mythria): may be it makes sense to move the feedback cell array into
+  // its own class so it won't be cleaner.
+  static const int kInterruptBudgetIndex = 0;
+  static const int kNumHeaderFields = 1;
+
   inline void ComputeCounts(int* with_type_info, int* generic,
                             int* vector_ic_count);
 
@@ -329,7 +334,8 @@ class FeedbackVector : public HeapObject {
 class V8_EXPORT_PRIVATE FeedbackVectorSpec {
  public:
   explicit FeedbackVectorSpec(Zone* zone)
-      : slot_kinds_(zone), num_closure_feedback_cells_(0) {
+      : slot_kinds_(zone),
+        num_closure_feedback_cells_(FeedbackVector::kNumHeaderFields) {
     slot_kinds_.reserve(16);
   }
 
