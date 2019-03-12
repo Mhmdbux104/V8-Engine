@@ -22,6 +22,30 @@
       "revId": "fe03fee8ecb52b7d1d9eaca12b362faa6682836e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ed081c2_098dfc72",
+        "filename": "test/mjsunit/wasm/compiled-module-serialization.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-12T15:44:13Z",
+      "side": 1,
+      "message": "Done, for both variables (or are they called constants now?).",
+      "parentUuid": "99b0a342_14d562ad",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 5
+      },
+      "revId": "fe03fee8ecb52b7d1d9eaca12b362faa6682836e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
