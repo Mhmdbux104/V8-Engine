@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22816954_dc912642",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-03-12T17:14:20Z",
+      "side": 1,
+      "message": "remove \"and cache\" or explain it fully (which I don\u0027t think is necessary).",
+      "revId": "b2d3a2344da5375fdf5dcfd70b677a1c53d6117e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb01543b_310a5670",
+        "filename": "src/base/once.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-03-12T17:14:20Z",
+      "side": 1,
+      "message": "highlight this change in description or factor it out",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 71
+      },
+      "revId": "b2d3a2344da5375fdf5dcfd70b677a1c53d6117e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77133249_b92416be",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3554,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-03-12T17:14:20Z",
+      "side": 1,
+      "message": "Change to \"Check RO_SPACE first because IsOutsideAllocatedSpace cannot account for a shared RO_SPACE.",
+      "range": {
+        "startLine": 3553,
+        "startChar": 0,
+        "endLine": 3554,
+        "endChar": 21
+      },
+      "revId": "b2d3a2344da5375fdf5dcfd70b677a1c53d6117e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3db3bda_542e115a",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4560,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-03-12T17:14:20Z",
+      "side": 1,
+      "message": "You could check then that it\u0027s called with the same values?",
+      "range": {
+        "startLine": 4558,
+        "startChar": 2,
+        "endLine": 4560,
+        "endChar": 24
+      },
+      "revId": "b2d3a2344da5375fdf5dcfd70b677a1c53d6117e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e77017e8_bcf6dc64",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-03-12T17:14:20Z",
+      "side": 1,
+      "message": "Interestingly, memcpy is defined in cstring. I had to look that up.",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 17
+      },
+      "revId": "b2d3a2344da5375fdf5dcfd70b677a1c53d6117e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11b8e1c6_7b5791cb",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-03-12T17:14:20Z",
+      "side": 1,
+      "message": "the style is to add \"  // V8_SHARED_RO_HEAP\" after #endif (note the two spaces. It\u0027s not applied consistently I admit, but try to add it for larger blocks like this one.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 6
+      },
+      "revId": "b2d3a2344da5375fdf5dcfd70b677a1c53d6117e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a97014c5_00cd8cb3",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2995,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-03-12T17:14:20Z",
+      "side": 1,
+      "message": "This is a very heap-specific jargon word. The caller of this function wants to know that it makes the heap forget about the pages for the purposes of memory accounting. E.g. it won\u0027t register the memory as leaked.",
+      "range": {
+        "startLine": 2995,
+        "startChar": 5,
+        "endLine": 2995,
+        "endChar": 14
+      },
+      "revId": "b2d3a2344da5375fdf5dcfd70b677a1c53d6117e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
