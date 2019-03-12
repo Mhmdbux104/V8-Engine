@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "0a7e0307_214c9f42",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-12T12:03:22Z",
+      "side": 1,
+      "message": "Same here (see WeakFixedArray below).",
+      "revId": "37ffe6cde6c2bd5de18cd221d2249a6c712ceb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c31257d8_7ef197d2",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-12T12:03:22Z",
+      "side": 1,
+      "message": "Should this look like the fixed array decl and include something similar to \u0027objects[length]: Object;\u0027 for MaybeObjects?\n\nIf we cannot do this at the moment, please file a bug (for variable-sized objects in torque declarations) and link it here.",
+      "revId": "37ffe6cde6c2bd5de18cd221d2249a6c712ceb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03e8b48c_7c0d068e",
         "filename": "src/builtins/base.tq",
         "patchSetId": 7
@@ -13,6 +47,30 @@
       "writtenOn": "2019-03-12T00:37:58Z",
       "side": 1,
       "message": "(test\\cctest\\test-js-weak-refs.cc) ConstructJSFinalizationGroup verifies the group before any of the fields are set:\n\n0:000\u003e dp 0x1432fb874a0 la\n00000143`2fb874a0  000002c1`bee0b179 00000181`d3d80c21\n00000143`2fb874b0  00000181`d3d80c21 00000181`d3d804d1\n00000143`2fb874c0  00000181`d3d804d1 00000181`d3d804d1\n00000143`2fb874d0  00000181`d3d804d1 00000181`d3d804d1\n00000143`2fb874e0  00000181`d3d804d1 00000181`d3d804d1\n0:000\u003e !job(0x0000181d3d804d1)\n#undefined\n\nIs this legitimate for non-test as well? Should I add \"Undefined\" as an option for native_context and flags as well?",
+      "range": {
+        "startLine": 764,
+        "startChar": 13,
+        "endLine": 764,
+        "endChar": 33
+      },
+      "revId": "37ffe6cde6c2bd5de18cd221d2249a6c712ceb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fac99904_5d8d70f3",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-12T12:03:22Z",
+      "side": 1,
+      "message": "It looks like the constructor does initialize at least the native context, cleanup, and flags:\n\nhttps://cs.chromium.org/chromium/src/v8/src/builtins/builtins-weak-refs.cc?l\u003d34\u0026rcl\u003d4e74864a971dc6992f308d476b1b7b779085ae14\n\nThat should also be happening in the test you linked.",
+      "parentUuid": "03e8b48c_7c0d068e",
       "range": {
         "startLine": 764,
         "startChar": 13,
@@ -42,6 +100,81 @@
         "endLine": 791,
         "endChar": 61
       },
+      "revId": "37ffe6cde6c2bd5de18cd221d2249a6c712ceb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6072c9f_7996f98f",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-12T12:03:22Z",
+      "side": 1,
+      "message": "Good point; we don\u0027t support this currently. In the long term, I think we should not derive from Tuple2. \n\nUntil then, a reasonable transition path might be what you are doing here, i.e. pass Struct::kHeaderSize instead of Tuple2::kHeaderSize in DEFINE_FIELD_OFFSET_CONSTANTS:\n\n DEFINE_FIELD_OFFSET_CONSTANTS(\n    Struct::kHeaderSize,\n    TORQUE_GENERATED_SOURCE_POSITION_TABLE_WITH_FRAME_CACHE_FIELDS)\n\nCould you open a bug about torque decls for objects derived from Tuple2 / Tuple3 and link to it from there?",
+      "parentUuid": "c61ab478_4ae5efa9",
+      "range": {
+        "startLine": 791,
+        "startChar": 47,
+        "endLine": 791,
+        "endChar": 61
+      },
+      "revId": "37ffe6cde6c2bd5de18cd221d2249a6c712ceb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12000e4e_4dc75295",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-12T12:03:22Z",
+      "side": 1,
+      "message": "Also here, bytecode array object sizes vary based on their contents. Please link to the tracking bug.",
+      "revId": "37ffe6cde6c2bd5de18cd221d2249a6c712ceb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1729dc04_b67672c8",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-12T12:03:22Z",
+      "side": 1,
+      "message": "These were declared as kIntSize, are we certain we can change this to int32 without breaking things?",
+      "revId": "37ffe6cde6c2bd5de18cd221d2249a6c712ceb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "348d17e5_74da28e6",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-12T12:03:22Z",
+      "side": 1,
+      "message": "nit: osr_nesting_level and update use sites.",
       "revId": "37ffe6cde6c2bd5de18cd221d2249a6c712ceb2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
