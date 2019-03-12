@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ac4ed9f_4b3cdcaa",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-12T12:26:30Z",
+      "side": 1,
+      "message": "We first need to load the builtin index here",
+      "revId": "7022c35970fa6a0bdf703e330c2894b8bed5b4d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d0c39a7_d8d295a0",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2080,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-12T12:26:30Z",
+      "side": 1,
+      "message": "Likewise, this is no longer the case",
+      "revId": "7022c35970fa6a0bdf703e330c2894b8bed5b4d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
