@@ -1011,45 +1011,31 @@ void WasmTableObject::SetFunctionTablePlaceholder(
   table->elements()->set(entry_index, *tuple);
 }
 
-bool WasmTableObject::FunctionTableEntryIsNull(Isolate* isolate,
-                                               Handle<WasmTableObject> table,
-                                               int index) {
-  DCHECK_LT(index, table->elements()->length());
-  return table->elements()->get(index)->IsNull(isolate);
-}
+void WasmTableObject::GetFunctionTableEntry(
+    Isolate* isolate, Handle<WasmTableObject> table, int entry_index,
+    bool* is_valid, bool* is_null, MaybeHandle<WasmInstanceObject>* instance,
+    int* function_index) {
+  DCHECK_EQ(table->type(), wasm::kWasmAnyFunc);
+  DCHECK_LT(entry_index, table->elements()->length());
+  // We initialize {is_valid} with {true}. We may change it later.
+  *is_valid = true;
+  Handle<Object> element(table->elements()->get(entry_index), isolate);
 
-MaybeHandle<WasmInstanceObject>
-WasmTableObject::GetInstanceOfFunctionTableEntry(Isolate* isolate,
-                                                 Handle<WasmTableObject> table,
-                                                 int index) {
-  // TODO(ahaas): Check the type of the table here when the table has a type.
-  DCHECK_LT(index, table->elements()->length());
-  Handle<Object> val(table->elements()->get(index), isolate);
+  *is_null = element->IsNull(isolate);
+  if (*is_null) return;
 
-  if (WasmExportedFunction::IsWasmExportedFunction(*val)) {
-    auto target_func = Handle<WasmExportedFunction>::cast(val);
-    return handle(target_func->instance(), isolate);
-  } else if (val->IsTuple2()) {
-    auto tuple = Handle<Tuple2>::cast(val);
-    return handle(WasmInstanceObject::cast(tuple->value1()), isolate);
+  if (WasmExportedFunction::IsWasmExportedFunction(*element)) {
+    auto target_func = Handle<WasmExportedFunction>::cast(element);
+    *instance = handle(target_func->instance(), isolate);
+    *function_index = target_func->function_index();
+    return;
+  } else if (element->IsTuple2()) {
+    auto tuple = Handle<Tuple2>::cast(element);
+    *instance = handle(WasmInstanceObject::cast(tuple->value1()), isolate);
+    *function_index = Smi::cast(tuple->value2()).value();
+    return;
   }
-  return {};
-}
-
-int WasmTableObject::GetFunctionIndexOfFunctionTableEntry(
-    Isolate* isolate, Handle<WasmTableObject> table, int index) {
-  // TODO(ahaas): Check the type of the table here when the table has a type.
-  DCHECK_LT(index, table->elements()->length());
-  Handle<Object> val(table->elements()->get(index), isolate);
-
-  if (WasmExportedFunction::IsWasmExportedFunction(*val)) {
-    auto target_func = Handle<WasmExportedFunction>::cast(val);
-    return target_func->function_index();
-  } else if (val->IsTuple2()) {
-    auto tuple = Handle<Tuple2>::cast(val);
-    return Smi::cast(tuple->value2()).value();
-  }
-  UNREACHABLE();
+  *is_valid = false;
 }
 
 namespace {
