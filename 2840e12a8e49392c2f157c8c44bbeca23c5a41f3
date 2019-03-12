@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f815295c_b6a7ca3a",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1659,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2019-03-12T20:47:35Z",
+      "side": 1,
+      "message": "We should unite these two mechanisms.",
+      "revId": "2840e12a8e49392c2f157c8c44bbeca23c5a41f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e82c3e6_99b244e0",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1682,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2019-03-12T20:47:35Z",
+      "side": 1,
+      "message": "Save this to m_totalSizeOfCollectedScripts to avoid going over all scripts and update in weak callback.",
+      "revId": "2840e12a8e49392c2f157c8c44bbeca23c5a41f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e996291a_20827544",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1687,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2019-03-12T20:47:35Z",
+      "side": 1,
+      "message": "// ------ Strategy! -------",
+      "revId": "2840e12a8e49392c2f157c8c44bbeca23c5a41f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21f9249e_80a7d406",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1701,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2019-03-12T20:47:35Z",
+      "side": 1,
+      "message": "// ----- End of Strategy! -----",
+      "revId": "2840e12a8e49392c2f157c8c44bbeca23c5a41f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04520cf1_b7f7f8e6",
+        "filename": "src/inspector/v8-debugger-agent-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2019-03-12T20:47:35Z",
+      "side": 1,
+      "message": "m_orderedAnonymousScripts;",
+      "range": {
+        "startLine": 206,
+        "startChar": 22,
+        "endLine": 206,
+        "endChar": 35
+      },
+      "revId": "2840e12a8e49392c2f157c8c44bbeca23c5a41f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62e52b6a_27682d6e",
+        "filename": "src/inspector/v8-debugger-script.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2019-03-12T20:47:35Z",
+      "side": 1,
+      "message": "Use m_source.",
+      "revId": "2840e12a8e49392c2f157c8c44bbeca23c5a41f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94d2b74d_3f0f4518",
+        "filename": "src/inspector/v8-debugger-script.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2019-03-12T20:47:35Z",
+      "side": 1,
+      "message": "Just use m_source.",
+      "revId": "2840e12a8e49392c2f157c8c44bbeca23c5a41f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8fea7cf_10b90edb",
+        "filename": "src/inspector/v8-debugger-script.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2019-03-12T20:47:35Z",
+      "side": 1,
+      "message": "Just use m_source.",
+      "revId": "2840e12a8e49392c2f157c8c44bbeca23c5a41f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
