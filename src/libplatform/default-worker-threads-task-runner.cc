@@ -23,6 +23,10 @@ DefaultWorkerThreadsTaskRunner::~DefaultWorkerThreadsTaskRunner() {
   // und the {WorkerThread} class is forward declared in the header file.
 }
 
+void DefaultWorkerThreadsTaskRunner::BlockUntilQueueEmptyForTesting() {
+  queue_.BlockUntilQueueEmptyForTesting();
+}
+
 void DefaultWorkerThreadsTaskRunner::Terminate() {
   base::MutexGuard guard(&lock_);
   terminated_ = true;

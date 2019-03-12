@@ -44,6 +44,7 @@ class V8_PLATFORM_EXPORT DefaultPlatform : public NON_EXPORTED_BASE(Platform) {
   bool PumpMessageLoop(
       v8::Isolate* isolate,
       MessageLoopBehavior behavior = MessageLoopBehavior::kDoNotWait);
+  void WaitForEmptyWorkerQueueForTesting();
 
   void RunIdleTasks(v8::Isolate* isolate, double idle_time_in_seconds);
 

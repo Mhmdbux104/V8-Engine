@@ -31,14 +31,12 @@ class V8_PLATFORM_EXPORT TaskQueue {
   // nullptr if the queue is terminated.
   std::unique_ptr<Task> GetNext();
 
+  void BlockUntilQueueEmptyForTesting();
+
   // Terminate the queue.
   void Terminate();
 
  private:
-  FRIEND_TEST(WorkerThreadTest, PostSingleTask);
-
-  void BlockUntilQueueEmptyForTesting();
-
   base::Semaphore process_queue_semaphore_;
   base::Mutex lock_;
   std::queue<std::unique_ptr<Task>> task_queue_;
