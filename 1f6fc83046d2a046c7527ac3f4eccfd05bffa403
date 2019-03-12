@@ -118,6 +118,30 @@
       "revId": "1f6fc83046d2a046c7527ac3f4eccfd05bffa403",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64ca88b2_86a289e4",
+        "filename": "src/counters.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1263,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-03-12T17:15:38Z",
+      "side": 1,
+      "message": "Hmm, could you clarify why some counters do not have mappings in histograms.xml on the Chromium side? If v8 is recording histograms, then we should make sure either (a) to map them, or (b) to record them as local-only histograms. I\u0027m not very familiar with this file, but it looks like either all of these counters are recording UMA-targeted histograms, or the UMA-targeted ones are at least grouped. (The very short and opaque macro names make it hard for me to confidently assess without deep-diving into the code.) It seems like we could probably add comments for the relevant groups, no?\n\n(That said, I don\u0027t feel strongly about comments in particular. As long as folks remember to add metrics reviewers for changes that affect metrics, I don\u0027t mind how we reach that state.)",
+      "parentUuid": "37554c6a_20df3df2",
+      "range": {
+        "startLine": 1262,
+        "startChar": 0,
+        "endLine": 1263,
+        "endChar": 70
+      },
+      "revId": "1f6fc83046d2a046c7527ac3f4eccfd05bffa403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
