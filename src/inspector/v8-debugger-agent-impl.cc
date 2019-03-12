@@ -58,6 +58,7 @@ static const size_t kBreakpointHintMaxLength = 128;
 static const intptr_t kBreakpointHintMaxSearchOffset = 80 * 10;
 
 static const int kMaxScriptFailedToParseScripts = 1000;
+static const size_t kMaxCollectedScriptsSize = 10 * v8::internal::MB;
 
 namespace {
 
@@ -370,6 +371,7 @@ Response V8DebuggerAgentImpl::disable() {
   m_blackboxPattern.reset();
   resetBlackboxedStateCache();
   m_scripts.clear();
+  m_scriptsList.clear();
   for (const auto& it : m_debuggerBreakpointIdToBreakpointId) {
     v8::debug::RemoveBreakpoint(m_isolate, it.first);
   }
@@ -1417,6 +1419,12 @@ void V8DebuggerAgentImpl::didParseSource(
       stack && !stack->isEmpty()
           ? stack->buildInspectorObjectImpl(m_debugger, 0)
           : nullptr;
+
+  if (scriptURL.isEmpty()) {
+    m_scriptsList.emplace_back(scriptId);
+    cleanUpOldCollectedScriptsIfNeeded();
+  }
+
   if (success) {
     // TODO(herhut, dgozman): Report correct length for WASM if needed for
     // coverage. Or do not send the length at all and change coverage instead.
@@ -1441,9 +1449,7 @@ void V8DebuggerAgentImpl::didParseSource(
         scriptRef->hash(), std::move(executionContextAuxDataParam),
         std::move(sourceMapURLParam), hasSourceURLParam, isModuleParam,
         scriptRef->length(), std::move(stackTrace));
-  }
 
-  if (!success) {
     if (scriptURL.isEmpty()) {
       m_failedToParseAnonymousScriptIds.push_back(scriptId);
       cleanupOldFailedToParseAnonymousScriptsIfNeeded();
@@ -1646,6 +1652,7 @@ void V8DebuggerAgentImpl::reset() {
   m_blackboxedPositions.clear();
   resetBlackboxedStateCache();
   m_scripts.clear();
+  m_scriptsList.clear();
   m_breakpointIdToDebuggerBreakpointIds.clear();
 }
 
@@ -1660,6 +1667,37 @@ void V8DebuggerAgentImpl::cleanupOldFailedToParseAnonymousScriptsIfNeeded() {
     String16 scriptId = m_failedToParseAnonymousScriptIds.front();
     m_failedToParseAnonymousScriptIds.pop_front();
     m_scripts.erase(scriptId);
+  }
+  for (auto it = m_scriptsList.begin(); it != m_scriptsList.end();) {
+    if (m_scripts.count(*it)) {
+      ++it;
+    } else {
+      it = m_scriptsList.erase(it);
+    }
+  }
+}
+
+void V8DebuggerAgentImpl::cleanUpOldCollectedScriptsIfNeeded() {
+  size_t totalSizeOfCollectedScripts = 0;
+  for (const String16& scriptId : m_scriptsList) {
+    const V8DebuggerScript* script = m_scripts[scriptId].get();
+    if (script->isCollected())
+      totalSizeOfCollectedScripts += script->length() * sizeof(uint16_t);
+  }
+  auto it = m_scriptsList.begin();
+  while (totalSizeOfCollectedScripts > kMaxCollectedScriptsSize &&
+         it != m_scriptsList.end()) {
+    const String16& scriptId = *it;
+    const V8DebuggerScript* script = m_scripts[scriptId].get();
+    if (script->isCollected()) {
+      DCHECK_GE(totalSizeOfCollectedScripts,
+                script->length() * sizeof(uint16_t));
+      totalSizeOfCollectedScripts -= script->length() * sizeof(uint16_t);
+      m_scripts.erase(scriptId);
+      it = m_scriptsList.erase(it);
+    } else {
+      ++it;
+    }
   }
 }
 

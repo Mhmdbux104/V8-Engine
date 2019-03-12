@@ -6,6 +6,7 @@
 #define V8_INSPECTOR_V8_DEBUGGER_AGENT_IMPL_H_
 
 #include <deque>
+#include <list>
 #include <unordered_map>
 #include <vector>
 
@@ -201,6 +202,9 @@ class V8DebuggerAgentImpl : public protocol::Debugger::Backend {
 
   std::deque<String16> m_failedToParseAnonymousScriptIds;
   void cleanupOldFailedToParseAnonymousScriptsIfNeeded();
+
+  std::list<String16> m_scriptsList;
+  void cleanUpOldCollectedScriptsIfNeeded();
 
   using BreakReason =
       std::pair<String16, std::unique_ptr<protocol::DictionaryValue>>;

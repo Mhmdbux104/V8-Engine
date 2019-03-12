@@ -70,6 +70,7 @@ class V8DebuggerScript {
   virtual bool isLiveEdit() const = 0;
   virtual bool isModule() const = 0;
   virtual bool isSourceLoadedLazily() const = 0;
+  virtual bool isCollected() const = 0;
   virtual int length() const = 0;
 
   void setSourceURL(const String16&);
