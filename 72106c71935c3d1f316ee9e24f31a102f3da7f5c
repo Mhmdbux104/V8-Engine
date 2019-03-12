@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "899c1983_ab0d88a3",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-12T08:49:40Z",
+      "side": 1,
+      "message": "Here and below, class property names should be lower case with underscores, e.g.: hash_field.",
+      "revId": "72106c71935c3d1f316ee9e24f31a102f3da7f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b38be5d3_a584355c",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-12T08:49:40Z",
+      "side": 1,
+      "message": "I wonder if it makes sense to mark this as abstract, at least with an \u0027// abstract\u0027 comment since we don\u0027t have language support currently. Also for other types that should never be instantiated.",
+      "revId": "72106c71935c3d1f316ee9e24f31a102f3da7f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3334b14_121cfdb9",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-12T08:49:40Z",
+      "side": 1,
+      "message": "Sequential strings are variable-sized objects similar to fixed arrays. I see that fixed arrays already have language support, their decl is\n\n extern class FixedArray extends FixedArrayBase { objects[length]: Object; }\n\nQ for torque language folks: should we do something similar for strings? Note that seq strings additionally need alignment to kObjectAlignmentBits.",
+      "revId": "72106c71935c3d1f316ee9e24f31a102f3da7f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
