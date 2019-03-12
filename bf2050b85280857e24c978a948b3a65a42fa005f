@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6107fb02_b1fd3525",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1518,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-12T15:40:53Z",
+      "side": 1,
+      "message": "nit: Just use {isolate-\u003efactory()-\u003enull_value()}, avoids a redundant handle creation.",
+      "range": {
+        "startLine": 1518,
+        "startChar": 2,
+        "endLine": 1518,
+        "endChar": 74
+      },
+      "revId": "bf2050b85280857e24c978a948b3a65a42fa005f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
