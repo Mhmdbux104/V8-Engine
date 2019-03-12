@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "72cb5012_16ab1788",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1322363
+      },
+      "writtenOn": "2019-03-12T22:09:03Z",
+      "side": 1,
+      "message": "Added \"todo\" with link to v8:8983",
+      "parentUuid": "0a7e0307_214c9f42",
+      "revId": "37ffe6cde6c2bd5de18cd221d2249a6c712ceb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c31257d8_7ef197d2",
         "filename": "src/builtins/base.tq",
         "patchSetId": 7
@@ -51,6 +69,24 @@
       "revId": "37ffe6cde6c2bd5de18cd221d2249a6c712ceb2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ed0a310_1ba19ce7",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1322363
+      },
+      "writtenOn": "2019-03-12T22:09:03Z",
+      "side": 1,
+      "message": "Added \"extern class MaybeObject extends Tagged {}\"\nand used it in \"objects[length]: MaybeObject\" for WeakFixedArray.\n\nWith these changes mksnapshot hits a read AV in a callstack under MarkCompactCollector::CollectGarbage trying to use a ptr_ from HeapObject where ptr_\u003d0xdeadbeedbeadbeed. The bad ptr is coming from slots in a FlexibleWeakBodyDescriptor. I don\u0027t understand how to educate users of WeakFixedArray to access the contained MaybeObject\u0027s properly... so just adding the \"todo\" for now.",
+      "parentUuid": "ce9fc405_8254a03b",
+      "revId": "37ffe6cde6c2bd5de18cd221d2249a6c712ceb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -101,6 +137,30 @@
     },
     {
       "key": {
+        "uuid": "7eef6d30_c64326c6",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1322363
+      },
+      "writtenOn": "2019-03-12T22:09:03Z",
+      "side": 1,
+      "message": "cctest.exe test-js-weak-refs/TestWeakCellUnregisterTwice --random-seed\u003d-966348813 --jitless --nohard-abort --enable-slow-asserts --verify-heap\n\ndoesn\u0027t invoke Builtin_FinalizationGroupConstructor. The callstack to create a JSFinalizationGroup:\n\n00 cctest!v8::internal::JSObject::New\n01 cctest!v8::internal::`anonymous namespace\u0027::ConstructJSFinalizationGroup\n02 cctest!v8::internal::TestTestWeakCellUnregisterTwice\n03 cctest!CcTest::Run\n\nThen ConstructJSFinalizationGroup immediately calls JSFinalizationGroupVerify. The memory snippet above shows that all proper fields of the group object are \"undefined\" at this point. The VERIFY_HEAP checks in test-js-weak-refs.cc cannot check anything meaningful at this point.",
+      "parentUuid": "fac99904_5d8d70f3",
+      "range": {
+        "startLine": 764,
+        "startChar": 13,
+        "endLine": 764,
+        "endChar": 33
+      },
+      "revId": "37ffe6cde6c2bd5de18cd221d2249a6c712ceb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c61ab478_4ae5efa9",
         "filename": "src/builtins/base.tq",
         "patchSetId": 7
@@ -148,6 +208,30 @@
     },
     {
       "key": {
+        "uuid": "a079c45d_57370c43",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1322363
+      },
+      "writtenOn": "2019-03-12T22:09:03Z",
+      "side": 1,
+      "message": "Filed v8:8987. Made SourcePositionTableWithFrameCache to derive from Struct.",
+      "parentUuid": "d6072c9f_7996f98f",
+      "range": {
+        "startLine": 791,
+        "startChar": 47,
+        "endLine": 791,
+        "endChar": 61
+      },
+      "revId": "37ffe6cde6c2bd5de18cd221d2249a6c712ceb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12000e4e_4dc75295",
         "filename": "src/builtins/base.tq",
         "patchSetId": 7
@@ -162,6 +246,24 @@
       "revId": "37ffe6cde6c2bd5de18cd221d2249a6c712ceb2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7b794eb_62799845",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1322363
+      },
+      "writtenOn": "2019-03-12T22:09:03Z",
+      "side": 1,
+      "message": "v8:8983 (also added a \"todo\" linking the same bug in base.tq)",
+      "parentUuid": "12000e4e_4dc75295",
+      "revId": "37ffe6cde6c2bd5de18cd221d2249a6c712ceb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -182,6 +284,24 @@
     },
     {
       "key": {
+        "uuid": "7bd2d706_42f3adf5",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1322363
+      },
+      "writtenOn": "2019-03-12T22:09:03Z",
+      "side": 1,
+      "message": "No, I am not certain about not breaking things with this change. In BytecodeArray::set_frame_size(int frame_size) have:\nDCHECK(IsAligned(frame_size, kSystemPointerSize));\nso the safe one would be defining it in Torque as Smi, right?",
+      "parentUuid": "1729dc04_b67672c8",
+      "revId": "37ffe6cde6c2bd5de18cd221d2249a6c712ceb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "348d17e5_74da28e6",
         "filename": "src/builtins/base.tq",
         "patchSetId": 7
@@ -196,6 +316,24 @@
       "revId": "37ffe6cde6c2bd5de18cd221d2249a6c712ceb2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae22e0d1_c2ae8c36",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1322363
+      },
+      "writtenOn": "2019-03-12T22:09:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "348d17e5_74da28e6",
+      "revId": "37ffe6cde6c2bd5de18cd221d2249a6c712ceb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
