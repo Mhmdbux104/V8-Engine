@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "deda66ec_18f83cb8",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-03-12T13:52:06Z",
+      "side": 1,
+      "message": "Why 5am specifically? :-)",
+      "range": {
+        "startLine": 1363,
+        "startChar": 50,
+        "endLine": 1363,
+        "endChar": 58
+      },
+      "revId": "9097f43900cc6edd94c4c9faddbbb8b83d436b6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
