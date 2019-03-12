@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03e8b48c_7c0d068e",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1322363
+      },
+      "writtenOn": "2019-03-12T00:37:58Z",
+      "side": 1,
+      "message": "(test\\cctest\\test-js-weak-refs.cc) ConstructJSFinalizationGroup verifies the group before any of the fields are set:\n\n0:000\u003e dp 0x1432fb874a0 la\n00000143`2fb874a0  000002c1`bee0b179 00000181`d3d80c21\n00000143`2fb874b0  00000181`d3d80c21 00000181`d3d804d1\n00000143`2fb874c0  00000181`d3d804d1 00000181`d3d804d1\n00000143`2fb874d0  00000181`d3d804d1 00000181`d3d804d1\n00000143`2fb874e0  00000181`d3d804d1 00000181`d3d804d1\n0:000\u003e !job(0x0000181d3d804d1)\n#undefined\n\nIs this legitimate for non-test as well? Should I add \"Undefined\" as an option for native_context and flags as well?",
+      "range": {
+        "startLine": 764,
+        "startChar": 13,
+        "endLine": 764,
+        "endChar": 33
+      },
+      "revId": "37ffe6cde6c2bd5de18cd221d2249a6c712ceb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c61ab478_4ae5efa9",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1322363
+      },
+      "writtenOn": "2019-03-12T00:37:58Z",
+      "side": 1,
+      "message": "Is this the correct way to specify types that derive from Tuple2? \n\nIn *.h for the class the initial offset is set to Struct::kHeaderSize, so the two fields below effectively overide value_1 and value_2 from Tuple2, but here it looks like they are being added.",
+      "range": {
+        "startLine": 791,
+        "startChar": 47,
+        "endLine": 791,
+        "endChar": 61
+      },
+      "revId": "37ffe6cde6c2bd5de18cd221d2249a6c712ceb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
