@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a2387b4_a2fb20a0",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 1075,
+      "author": {
+        "id": 1322312
+      },
+      "writtenOn": "2019-03-12T22:09:33Z",
+      "side": 1,
+      "message": "Making the property names lower-case caused a name conflict with this macro. The two load differnet types and changing the type cascades throughout array-join, so I thought it might make more sense to clean that up as a follow up CL, but if you prefer I can do in this CL instead.",
+      "revId": "3c68134f5aaa1ddbc20756b49b5472e534b41c29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
