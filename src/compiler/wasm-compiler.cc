@@ -5896,7 +5896,7 @@ wasm::WasmCode* CompileWasmImportCallWrapper(wasm::WasmEngine* wasm_engine,
 
   const char* func_name = "wasm-to-js";
 
-  // Schedule and compile to machine code.
+  // Schedule and source_posicompile to machine code.
   CallDescriptor* incoming =
       GetWasmCallDescriptor(&zone, sig, WasmGraphBuilder::kNoRetpoline,
                             WasmGraphBuilder::kExtraCallableParam);
