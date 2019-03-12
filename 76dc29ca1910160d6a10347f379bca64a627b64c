@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6fe3e531_8cf14fac",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-12T10:05:31Z",
+      "side": 1,
+      "message": "What about kValueOffset?",
+      "revId": "76dc29ca1910160d6a10347f379bca64a627b64c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42c337d0_7a30b61d",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-12T10:05:31Z",
+      "side": 1,
+      "message": "Both JSTypedArray and JSArray are JSReceiver subclasses, I\u0027d just leave this as JSReceiver.",
+      "revId": "76dc29ca1910160d6a10347f379bca64a627b64c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4ab69f9_5441e917",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-12T10:05:31Z",
+      "side": 1,
+      "message": "can probably be Smi",
+      "revId": "76dc29ca1910160d6a10347f379bca64a627b64c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9feb1f6_b1081762",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-12T10:05:31Z",
+      "side": 1,
+      "message": "Same comment here as for other variable-size objects, let\u0027s figure out how we want to declare these or at least associate them with a tracking bug.",
+      "revId": "76dc29ca1910160d6a10347f379bca64a627b64c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18337fba_f45bf690",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-12T10:05:31Z",
+      "side": 1,
+      "message": "Let\u0027s keep at least kDataStartOffset around, and leave its uses unchanged. The commented code here should be removed.",
+      "revId": "76dc29ca1910160d6a10347f379bca64a627b64c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
