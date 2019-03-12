@@ -95,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "77dfdc52_a3fec903",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-03-12T18:50:27Z",
+      "side": 1,
+      "message": "Any calls to set_use_precise_sampling should only take effect if the sampling thread is restarted -- use_precise_sampling_ is copied into the SamplingEventsProcessor when spinning up a new sampling thread (and there\u0027s no exposed setter), so I think we should be safe from data races.",
+      "parentUuid": "83f4b04f_9a58ca5f",
+      "range": {
+        "startLine": 344,
+        "startChar": 10,
+        "endLine": 344,
+        "endChar": 23
+      },
+      "revId": "88a263c8225614a337dae2f3454ea5970947308e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57beb5d3_781f7356",
         "filename": "src/profiler/cpu-profiler.h",
         "patchSetId": 6
