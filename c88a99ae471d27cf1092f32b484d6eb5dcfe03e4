@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80dee5bf_fe81de0f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-12T10:02:03Z",
+      "side": 1,
+      "message": "nit: I think we do try to abbreviate as \"Wasm\" (lowecase \"a\") to be consistent. I tried to find a FAQ, I vaguely remember there being an entry about that, but couldn\u0027t find anything. There is however a brief mention in the one-paragraph primer on the WebAssembly homepage: https://webassembly.org/",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 29
+      },
+      "revId": "c88a99ae471d27cf1092f32b484d6eb5dcfe03e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "015cb22a_1b37bd32",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2235,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-12T10:02:03Z",
+      "side": 1,
+      "message": "For the native stubs these two values (i.e. {instr_size} and {safepoint_table_offset}) will probably often fall together, because they tend to have little meta-data after the actual machine instructions in the instruction stream. But in general {instr_size} is the instructions _plus_ all the meta-data that we append after the actual machine instructions. Whenever the whole instruction stream is accesses (e.g. when it is copied around in memory) we do want to use {buffer + instr_size}. For the disassembly however I do believe that {buffer + safepoint_table_offset} is more accurate.",
+      "range": {
+        "startLine": 2235,
+        "startChar": 51,
+        "endLine": 2235,
+        "endChar": 78
+      },
+      "revId": "c88a99ae471d27cf1092f32b484d6eb5dcfe03e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ab47dcf_736f47c7",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-12T10:02:03Z",
+      "side": 1,
+      "message": "Just to double-check, is this new include really needed here?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 43
+      },
+      "revId": "c88a99ae471d27cf1092f32b484d6eb5dcfe03e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
