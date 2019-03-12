@@ -22,6 +22,30 @@
       "revId": "6a48f2cb6de33c78ca740c616455533a08185bc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d9881ee_9075248f",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-12T16:21:47Z",
+      "side": 1,
+      "message": "Good poignant question! Initially I thought the the following example would trigger a false negative, but now I tried it and it is actually correctly recognized by gcmole as an unsafe pattern. So I actually cannot even come up with a contrived example to make this happen. Maybe the TODO is not actionable after all. Here is the example I had in mind:\n\nclass SomeObject : public Object {\n public:\n  SomeObject\u0026 operator +\u003d(const Object\u0026 b);\n\n  DECL_CAST(SomeObject)\n\n  OBJECT_CONSTRUCTORS(SomeObject, Object);\n};\n\nvoid TestOperatorCall(Isolate* isolate) {\n  SomeObject obj;\n  Handle\u003cSomeObject\u003e so \u003d handle(obj, isolate);\n  Handle\u003cJSObject\u003e obj1 \u003d isolate-\u003efactory()-\u003eNewJSObjectWithNullProto();\n  so-\u003eoperator+\u003d(*CauseGC(obj1, isolate));\n}\n\nLong story short, as long as objects don\u0027t overload an assignment operator and do super crazy stuff with it, we should not see false negatives here (famous last words). ^^",
+      "parentUuid": "2c369537_7a93c872",
+      "range": {
+        "startLine": 901,
+        "startChar": 56,
+        "endLine": 901,
+        "endChar": 74
+      },
+      "revId": "6a48f2cb6de33c78ca740c616455533a08185bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
