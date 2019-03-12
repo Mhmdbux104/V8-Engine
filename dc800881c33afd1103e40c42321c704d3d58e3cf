@@ -16,6 +16,24 @@
       "revId": "dc800881c33afd1103e40c42321c704d3d58e3cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82e86eca_e1c44d16",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-03-12T15:41:01Z",
+      "side": 0,
+      "message": "%RawDownCast (which UnsafeCast) uses CAST under the hood. AFAICT the argument to UnsafeCast is upcast to Object though, so that information is lost when generating CSA.",
+      "parentUuid": "fe3048a0_e2e8fde7",
+      "revId": "dc800881c33afd1103e40c42321c704d3d58e3cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
