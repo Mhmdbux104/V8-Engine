@@ -4372,6 +4372,7 @@ void Genesis::InitializeGlobal_harmony_locale() {
   locale_fun->shared()->set_length(1);
   locale_fun->shared()->DontAdaptArguments();
 
+#if 0
   // Setup %LocalePrototype%.
   Handle<JSObject> prototype(JSObject::cast(locale_fun->instance_prototype()),
                              isolate());
@@ -4406,6 +4407,7 @@ void Genesis::InitializeGlobal_harmony_locale() {
                       Builtins::kLocalePrototypeNumeric, true);
   SimpleInstallGetter(isolate(), prototype, factory()->numberingSystem_string(),
                       Builtins::kLocalePrototypeNumberingSystem, true);
+#endif
 }
 
 void Genesis::InitializeGlobal_harmony_intl_segmenter() {
