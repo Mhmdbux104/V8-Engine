@@ -11,13 +11,21 @@ load('test/mjsunit/wasm/wasm-module-builder.js');
     assertThrows(
       () => WebAssembly.Memory.type(invalidInput), TypeError,
       "WebAssembly.Memory.type(): Argument 0 must be a WebAssembly.Memory");
+    assertThrows(
+      () => WebAssembly.Table.type(invalidInput), TypeError,
+        "WebAssembly.Table.type(): Argument 0 must be a WebAssembly.Table");
   });
 
   assertThrows(
     () => WebAssembly.Memory.type(
       new WebAssembly.Table({initial:1, element: "anyfunc"})),
-    TypeError,
-    "WebAssembly.Memory.type(): Argument 0 must be a WebAssembly.Memory");
+      TypeError,
+      "WebAssembly.Memory.type(): Argument 0 must be a WebAssembly.Memory");
+
+  assertThrows(
+    () => WebAssembly.Table.type(
+      new WebAssembly.Memory({initial:1})), TypeError,
+      "WebAssembly.Table.type(): Argument 0 must be a WebAssembly.Table");
 })();
 
 (function TestMemoryType() {
@@ -30,4 +38,19 @@ load('test/mjsunit/wasm/wasm-module-builder.js');
   assertEquals(2, type.minimum);
   assertEquals(15, type.maximum);
   assertEquals(2, Object.getOwnPropertyNames(type).length);
+})();
+
+(function TestTableType() {
+  let table = new WebAssembly.Table({initial: 1, element: "anyfunc"});
+  let type = WebAssembly.Table.type(table);
+  assertEquals(1, type.minimum);
+  assertEquals("anyfunc", type.element);
+  assertEquals(undefined, type.maximum);
+  assertEquals(2, Object.getOwnPropertyNames(type).length);
+  table = new WebAssembly.Table({initial: 2, maximum: 15, element: "anyfunc"});
+  type = WebAssembly.Table.type(table);
+  assertEquals(2, type.minimum);
+  assertEquals(15, type.maximum);
+  assertEquals("anyfunc", type.element);
+  assertEquals(3, Object.getOwnPropertyNames(type).length);
 })();
