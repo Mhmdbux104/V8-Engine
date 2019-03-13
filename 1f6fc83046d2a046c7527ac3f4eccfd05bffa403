@@ -142,6 +142,30 @@
       "revId": "1f6fc83046d2a046c7527ac3f4eccfd05bffa403",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "756291ef_589f4b62",
+        "filename": "src/counters.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1263,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-13T15:23:06Z",
+      "side": 1,
+      "message": "We have our own debug shell (called d8) which also exposes the histograms/counters via --dump-counters. We sometimes add counters and track them in v8 performance tests without exposing them as chromium histograms.\nI am not familiar with the concept of local-only histograms. But I am also not an expert on the counters integration with chromium, so if you propose a general change in how we handle that, I would propose to start an email thread about that on v8-dev@googlegroups.com.\n\nAnyway, thanks for all your comments on the different CLs, that was very helpful!",
+      "parentUuid": "64ca88b2_86a289e4",
+      "range": {
+        "startLine": 1262,
+        "startChar": 0,
+        "endLine": 1263,
+        "endChar": 70
+      },
+      "revId": "1f6fc83046d2a046c7527ac3f4eccfd05bffa403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
