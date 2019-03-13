@@ -19,6 +19,7 @@
 #include "src/roots.h"
 #include "src/v8memory.h"
 #include "src/wasm/wasm-code-manager.h"
+#include "src/wasm/wasm-limits.h"
 #include "src/wasm/wasm-module.h"
 
 // Has to be the last include (doesn't have include guards)
