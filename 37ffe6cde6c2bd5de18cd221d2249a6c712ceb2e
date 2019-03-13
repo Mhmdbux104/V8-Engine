@@ -185,6 +185,30 @@
     },
     {
       "key": {
+        "uuid": "d54b45c8_55562661",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1322363
+      },
+      "writtenOn": "2019-03-13T18:12:39Z",
+      "side": 1,
+      "message": "I\u0027d rather keep \"Undefined\" away from the torque defs if it\u0027s test only. I just cannot tighten the validations in JSFinalizationGroupVerify",
+      "parentUuid": "364ea542_8265394f",
+      "range": {
+        "startLine": 764,
+        "startChar": 13,
+        "endLine": 764,
+        "endChar": 33
+      },
+      "revId": "37ffe6cde6c2bd5de18cd221d2249a6c712ceb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c61ab478_4ae5efa9",
         "filename": "src/builtins/base.tq",
         "patchSetId": 7
@@ -338,6 +362,24 @@
       "side": 1,
       "message": "The IsAligned check above checks the value of frame_size, no? Smi would be wrong since then the field contents would be interpreted as tagged (and Smi size will diverge from int size with pointer compression).\n\nI don\u0027t think there\u0027s a reason for these to be IntSize vs. Int32Size. But the Torque and src/objects/ definitions should stay in sync. Wdyt about keeping these as int32 and also updating src/objects/code.h to kInt32Size?",
       "parentUuid": "7bd2d706_42f3adf5",
+      "revId": "37ffe6cde6c2bd5de18cd221d2249a6c712ceb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e95ece66_2428492c",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1322363
+      },
+      "writtenOn": "2019-03-13T18:12:39Z",
+      "side": 1,
+      "message": "When I look at other classes that use int32 fields, e.g. SharedFunctionInfoWithID::unique_id and SharedFunctionInfo::flags, the former is using DECL_INT_ACCESSORS and the latter is using DECL_INT32_ACCESSORS. I\u0027ll switch all accessors in BytecodeArray to use int32_t for consistency with Torque definitions but I\u0027m not completely clear on how to safely move \"int\" fields into Torque because it doesn\u0027t have kIntSize.\n\nNB: in builtins-object-gen.cc have code like this, which seems to indicate int32 is the correct choice for the move:\nNode* frame_size \u003d ChangeInt32ToIntPtr(LoadObjectField(\n      bytecode_array, BytecodeArray::kFrameSizeOffset, MachineType::Int32()));",
+      "parentUuid": "8248b1fb_e97e2d3b",
       "revId": "37ffe6cde6c2bd5de18cd221d2249a6c712ceb2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
