@@ -161,6 +161,30 @@
     },
     {
       "key": {
+        "uuid": "364ea542_8265394f",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-13T08:11:24Z",
+      "side": 1,
+      "message": "Ah okay; I don\u0027t know details about weak refs. Feel free to either investigate or keep these fields as \u0027Undefined | X\u0027.",
+      "parentUuid": "7eef6d30_c64326c6",
+      "range": {
+        "startLine": 764,
+        "startChar": 13,
+        "endLine": 764,
+        "endChar": 33
+      },
+      "revId": "37ffe6cde6c2bd5de18cd221d2249a6c712ceb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c61ab478_4ae5efa9",
         "filename": "src/builtins/base.tq",
         "patchSetId": 7
@@ -299,6 +323,24 @@
       "revId": "37ffe6cde6c2bd5de18cd221d2249a6c712ceb2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8248b1fb_e97e2d3b",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-13T08:11:24Z",
+      "side": 1,
+      "message": "The IsAligned check above checks the value of frame_size, no? Smi would be wrong since then the field contents would be interpreted as tagged (and Smi size will diverge from int size with pointer compression).\n\nI don\u0027t think there\u0027s a reason for these to be IntSize vs. Int32Size. But the Torque and src/objects/ definitions should stay in sync. Wdyt about keeping these as int32 and also updating src/objects/code.h to kInt32Size?",
+      "parentUuid": "7bd2d706_42f3adf5",
+      "revId": "37ffe6cde6c2bd5de18cd221d2249a6c712ceb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
