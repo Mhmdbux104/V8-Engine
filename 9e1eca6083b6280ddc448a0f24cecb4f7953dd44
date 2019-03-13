@@ -1,0 +1,231 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8480b10_a7235dd7",
+        "filename": "src/ast/ast-value-factory.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-03-13T01:05:31Z",
+      "side": 1,
+      "message": "Please store this in VariableProxy.bit_field_",
+      "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae38ed6e_8e1c803d",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-03-13T01:05:31Z",
+      "side": 1,
+      "message": "Where is this used?",
+      "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9999ae83_ad63b50a",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1501,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-03-13T01:05:31Z",
+      "side": 1,
+      "message": "Isn\u0027t this copying all unresolved private names from all the scopes to the class scope and not just the current scope?",
+      "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6df25061_a9d71b88",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2073,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-03-13T01:05:31Z",
+      "side": 1,
+      "message": "Why is this happening here? Shouldn\u0027t we just resovle the private fields after the class literal is parsed?",
+      "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc035c9c_e80551a1",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2377,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-03-13T01:05:31Z",
+      "side": 1,
+      "message": "Why is this function necessary? Why do we need to create a Declaration?",
+      "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab61e596_fcab7d30",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2383,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-03-13T01:05:31Z",
+      "side": 1,
+      "message": "There\u0027s no need to do a Lookup separately. You can try to declare the private name using private_name_map.Declare(..., was_added) which will tell you whether this private name exists already or not.",
+      "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7db3ab6_e060c2d9",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2458,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-03-13T01:05:31Z",
+      "side": 1,
+      "message": "Just use DeclarePrivateName(name), rest of the parameters are not necessary",
+      "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ca5588e_6cb8ced1",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-03-13T01:05:31Z",
+      "side": 1,
+      "message": "Why is this method necessary? VariableMode, VariableKind, InitializationFlag, MaybeAssignedFlag are all going to constant for private names. All of this can just be directly inlined into DeclarePrivateNameVariable. No need for the constants in this class too.",
+      "range": {
+        "startLine": 1177,
+        "startChar": 2,
+        "endLine": 1181,
+        "endChar": 48
+      },
+      "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7e0ce3d_2ea789c1",
+        "filename": "src/objects/scope-info.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-03-13T01:05:31Z",
+      "side": 1,
+      "message": "This should be a part of ScopeTypeField",
+      "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3c8358e_58a22924",
+        "filename": "src/parsing/expression-scope.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-03-13T01:05:31Z",
+      "side": 1,
+      "message": "Why do we need all this? Can private names occur in destructuring patterns?",
+      "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0450cdc_11e278f8",
+        "filename": "src/parsing/expression-scope.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-03-13T01:05:31Z",
+      "side": 1,
+      "message": "Why do we need to track the private name?",
+      "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b31bb9e_f9360f98",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2771,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-03-13T01:05:31Z",
+      "side": 1,
+      "message": "I don\u0027t think method is necessary at all. Just do scope()-\u003eDeclarePrivateName(name) in DeclareClassField.",
+      "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ed7e7af_68c68cbe",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-03-13T01:05:31Z",
+      "side": 1,
+      "message": "Why are you doing a lookup here? Isn\u0027t the preparser going to fail and run the full parser anyway?",
+      "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
