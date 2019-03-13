@@ -264,6 +264,24 @@
       "revId": "72106c71935c3d1f316ee9e24f31a102f3da7f5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe8b8afe_b7277353",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1322312
+      },
+      "writtenOn": "2019-03-13T20:28:11Z",
+      "side": 1,
+      "message": "It must have gotten discarded when I was messing around with the string.length stuff. Done for real this time.",
+      "parentUuid": "2a995c1d_1daafc94",
+      "revId": "72106c71935c3d1f316ee9e24f31a102f3da7f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

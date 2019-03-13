@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "c9ea922e_76d1e90f",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 1075,
+      "author": {
+        "id": 1322312
+      },
+      "writtenOn": "2019-03-13T20:28:11Z",
+      "side": 1,
+      "message": "It does not compile as-is with length as a uint32. Converting the relevant operations in array-join is mostly straightforward, except for the overflow checking where there are not already equivalent uint32 helpers.",
+      "parentUuid": "82e9a20a_433e6680",
+      "revId": "3c68134f5aaa1ddbc20756b49b5472e534b41c29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94c03a17_ea53c107",
         "filename": "src/objects/string.h",
         "patchSetId": 4
@@ -51,6 +69,24 @@
       "revId": "3c68134f5aaa1ddbc20756b49b5472e534b41c29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86c6fe37_db3d5517",
+        "filename": "src/objects/string.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1322312
+      },
+      "writtenOn": "2019-03-13T20:28:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94c03a17_ea53c107",
+      "revId": "3c68134f5aaa1ddbc20756b49b5472e534b41c29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
