@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a0280607_e8325e06",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1559,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-13T19:23:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c42f3772_58b13b09",
+      "range": {
+        "startLine": 1558,
+        "startChar": 0,
+        "endLine": 1559,
+        "endChar": 44
+      },
+      "revId": "046fe7fe535d6c01233bc692667ba5786127228b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e87622d_16974547",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2019-03-13T15:00:41Z",
       "side": 1,
       "message": "suggestion: Seems to only have one use-site. Are there plans to add more use-sites? Otherwise I\u0027d actually vote to inline this helper.",
+      "range": {
+        "startLine": 1624,
+        "startChar": 7,
+        "endLine": 1624,
+        "endChar": 45
+      },
+      "revId": "046fe7fe535d6c01233bc692667ba5786127228b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ecb6e4d_bfbb0616",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1624,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-13T19:23:59Z",
+      "side": 1,
+      "message": "Oops, this was meant to be used by memory.init as well. I\u0027ve added it there and moved a test over too.",
+      "parentUuid": "6e87622d_16974547",
       "range": {
         "startLine": 1624,
         "startChar": 7,
