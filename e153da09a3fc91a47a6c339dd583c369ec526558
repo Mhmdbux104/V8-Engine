@@ -16,6 +16,24 @@
       "revId": "e153da09a3fc91a47a6c339dd583c369ec526558",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6afc5552_3cc322d0",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-03-13T13:58:01Z",
+      "side": 1,
+      "message": "Isolate::external_reference_table already has a DCHECK checking that.",
+      "parentUuid": "9299d035_a07dae7b",
+      "revId": "e153da09a3fc91a47a6c339dd583c369ec526558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
