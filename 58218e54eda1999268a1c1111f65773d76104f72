@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ae8466b_a0c925c1",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-03-13T15:10:54Z",
+      "side": 0,
+      "message": "I see that we\u0027ve already bailed out of compilation in case the map was not stable. Still, isn\u0027t it good keep the assumption here in case someone refactors the code above?\nOr in other words, what will happen if we call DependOnStableMap for a map that is not stable?",
+      "range": {
+        "startLine": 952,
+        "startChar": 10,
+        "endLine": 952,
+        "endChar": 16
+      },
+      "revId": "58218e54eda1999268a1c1111f65773d76104f72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d653450_64f53aec",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-03-13T15:10:54Z",
+      "side": 0,
+      "message": "Shouldn\u0027t these DCHECKs also be moved to ProcessFeedbackForGlobalAccess?",
+      "range": {
+        "startLine": 1009,
+        "startChar": 2,
+        "endLine": 1010,
+        "endChar": 71
+      },
+      "revId": "58218e54eda1999268a1c1111f65773d76104f72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
