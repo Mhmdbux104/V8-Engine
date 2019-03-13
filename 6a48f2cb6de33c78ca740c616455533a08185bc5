@@ -46,6 +46,30 @@
       "revId": "6a48f2cb6de33c78ca740c616455533a08185bc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9deea49_0e5b731b",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-13T09:51:41Z",
+      "side": 1,
+      "message": "Done. As discussed yesterday, I added a test case to exemplify the problem I had in mind. The operator in the test case is now a regular assignment operator (not the +\u003d compound assignment) and it accesses the old \"this\" value which at that point has become stale. It shows the case where gcmole would currently produce a false negative.\n\nKeeping the TODO as is and adding the test.",
+      "parentUuid": "3d9881ee_9075248f",
+      "range": {
+        "startLine": 901,
+        "startChar": 56,
+        "endLine": 901,
+        "endChar": 74
+      },
+      "revId": "6a48f2cb6de33c78ca740c616455533a08185bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
