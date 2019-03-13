@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "569131f1_4e3fb476",
+        "filename": "src/heap/read-only-heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-03-13T15:07:13Z",
+      "side": 1,
+      "message": "this is still called by nosnap builds thought isn\u0027t it?",
+      "range": {
+        "startLine": 31,
+        "startChar": 13,
+        "endLine": 31,
+        "endChar": 23
+      },
+      "revId": "27ffba314b2ee3e471ce1017e6b98341cf928852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9070b4fd_fb0eec2c",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2995,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-03-13T15:07:13Z",
+      "side": 1,
+      "message": "nit: bookkeeping",
+      "range": {
+        "startLine": 2995,
+        "startChar": 47,
+        "endLine": 2995,
+        "endChar": 57
+      },
+      "revId": "27ffba314b2ee3e471ce1017e6b98341cf928852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
