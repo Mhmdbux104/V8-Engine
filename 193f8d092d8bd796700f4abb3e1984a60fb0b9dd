@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0dca68ae_cacf4e88",
+        "filename": "gni/proto_library.gni",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002871
+      },
+      "writtenOn": "2019-03-13T15:31:21Z",
+      "side": 1,
+      "message": "nit 2019",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "193f8d092d8bd796700f4abb3e1984a60fb0b9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
