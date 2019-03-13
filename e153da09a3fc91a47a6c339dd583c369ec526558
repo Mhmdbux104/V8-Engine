@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9299d035_a07dae7b",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-03-13T10:03:35Z",
+      "side": 1,
+      "message": "If I understand correctly, external_reference_table would be uninitialized when deserializing read-only space. Is it better we add a DCHECK here that we won\u0027t need this during read-only space deserialization? I guess we can just check for: isolate-\u003eisolate_data()-\u003eexternal_reference_table()-\u003eis_initialized()",
+      "revId": "e153da09a3fc91a47a6c339dd583c369ec526558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
