@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd47c777_84a9adfe",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3555,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-03-13T19:45:58Z",
+      "side": 1,
+      "message": "As discussed offline: A shared RO_SPACE is not really part of the heap anymore. Various callers of this function already assume implicitly or explicitly that the object is not in RO_SPACE. I would propose to remove RO_SPACE from Heap::Contains which will allow us to check if something is allocated on the managed heap.\n\nI am wondering if read_only_heap_ should be part of isolate since this is a shared instance across isolates.",
+      "range": {
+        "startLine": 3555,
+        "startChar": 5,
+        "endLine": 3555,
+        "endChar": 6
+      },
+      "revId": "595def69eb9ede4e56a14298f16267b2b516e1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4991f4d3_cd13bb66",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3564,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-03-13T19:45:58Z",
+      "side": 1,
+      "message": "read_only_space is still queried here.",
+      "range": {
+        "startLine": 3564,
+        "startChar": 40,
+        "endLine": 3564,
+        "endChar": 56
+      },
+      "revId": "595def69eb9ede4e56a14298f16267b2b516e1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
