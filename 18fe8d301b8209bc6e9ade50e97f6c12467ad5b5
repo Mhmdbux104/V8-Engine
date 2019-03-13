@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "257546ad_86c498af",
+        "filename": "test/mjsunit/regress/regress-939746.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-03-13T07:41:46Z",
+      "side": 1,
+      "message": "We need this to execute in optimized code. You need to wrap it into a function and use optimize function on next call. Please also use %PrepareFunctionForOptimization(foo); as in the other CL to prevent GC interference.",
+      "revId": "18fe8d301b8209bc6e9ade50e97f6c12467ad5b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
