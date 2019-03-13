@@ -281,6 +281,13 @@ domain Debugger
       # call stacks (default).
       integer maxDepth
 
+  # Sets maximum size of collected (not referenced by other heap objects) scripts that debugger will hold.
+  experimental command setMaxCollectedScriptsSize
+    parameters
+      # The maximum size in bytes of collected script to be held by debugger.
+      # Puts no limit if size is set to zero (default behavior).
+      number size
+
   # Replace previous blackbox patterns with passed ones. Forces backend to skip stepping/pausing in
   # scripts with url matching one of the patterns. VM will try to leave blackboxed script by
   # performing 'step in' several times, finally resorting to 'step out' if unsuccessful.

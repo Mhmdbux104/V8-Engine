@@ -114,6 +114,7 @@ class V8DebuggerAgentImpl : public protocol::Debugger::Backend {
   Response setReturnValue(
       std::unique_ptr<protocol::Runtime::CallArgument> newValue) override;
   Response setAsyncCallStackDepth(int depth) override;
+  Response setMaxCollectedScriptsSize(double size) override;
   Response setBlackboxPatterns(
       std::unique_ptr<protocol::Array<String16>> patterns) override;
   Response setBlackboxedRanges(
@@ -150,6 +151,8 @@ class V8DebuggerAgentImpl : public protocol::Debugger::Backend {
                             const v8::debug::Location& end);
 
   bool acceptsPause(bool isOOMBreak) const;
+
+  void scriptCollected(const String16& scriptId);
 
   v8::Isolate* isolate() { return m_isolate; }
 
@@ -199,8 +202,9 @@ class V8DebuggerAgentImpl : public protocol::Debugger::Backend {
   BreakpointIdToDebuggerBreakpointIdsMap m_breakpointIdToDebuggerBreakpointIds;
   DebuggerBreakpointIdToBreakpointIdMap m_debuggerBreakpointIdToBreakpointId;
 
-  std::deque<String16> m_failedToParseAnonymousScriptIds;
-  void cleanupOldFailedToParseAnonymousScriptsIfNeeded();
+  size_t m_maxCollectedScriptsSize = 0;
+  size_t m_collectedScriptsSize = 0;
+  std::deque<String16> m_collectedScriptsList;
 
   using BreakReason =
       std::pair<String16, std::unique_ptr<protocol::DictionaryValue>>;
