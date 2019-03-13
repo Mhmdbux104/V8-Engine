@@ -4364,6 +4364,7 @@ void Genesis::InitializeGlobal_harmony_locale() {
           factory()->InternalizeUtf8String("Intl"))
           .ToHandleChecked());
 
+#if 0
   Handle<JSFunction> locale_fun = InstallFunction(
       isolate(), intl, "Locale", JS_INTL_LOCALE_TYPE, JSLocale::kSize, 0,
       factory()->the_hole_value(), Builtins::kLocaleConstructor);
@@ -4406,6 +4407,7 @@ void Genesis::InitializeGlobal_harmony_locale() {
                       Builtins::kLocalePrototypeNumeric, true);
   SimpleInstallGetter(isolate(), prototype, factory()->numberingSystem_string(),
                       Builtins::kLocalePrototypeNumberingSystem, true);
+#endif
 }
 
 void Genesis::InitializeGlobal_harmony_intl_segmenter() {
