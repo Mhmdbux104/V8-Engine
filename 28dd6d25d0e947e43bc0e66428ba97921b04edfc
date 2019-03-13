@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6dc678ff_becdbd28",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-03-13T17:06:36Z",
+      "side": 1,
+      "message": "What happens if you put this include in base.tq instead? Does that work?",
+      "revId": "28dd6d25d0e947e43bc0e66428ba97921b04edfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
