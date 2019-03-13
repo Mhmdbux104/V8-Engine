@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "44cfa21d_8193e823",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-03-13T16:53:33Z",
+      "side": 1,
+      "message": "Unfortunately, read-only space is needed by SetUpSpaces, but cannot be constructed without certain other parts of Heap being set-up, these parts go in SetUp. Another way to tackle this might have been to construct read-only heap inside the single SetUp, but this gets messy and involves stuff like passing SetUp the read-only deserializer, so we decided against it.",
+      "parentUuid": "49579363_fb703a8d",
+      "range": {
+        "startLine": 590,
+        "startChar": 7,
+        "endLine": 590,
+        "endChar": 18
+      },
+      "revId": "e153da09a3fc91a47a6c339dd583c369ec526558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9299d035_a07dae7b",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 4
