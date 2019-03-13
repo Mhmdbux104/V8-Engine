@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2cf6ef57_a78a892a",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-03-13T14:30:30Z",
+      "side": 1,
+      "message": "nit: this is now stale",
+      "range": {
+        "startLine": 10,
+        "startChar": 30,
+        "endLine": 10,
+        "endChar": 55
+      },
+      "revId": "b55c0a6d894127906fe1258f9a85a7be7ebeadef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19ca0d34_65449bb9",
+        "filename": "src/snapshot/startup-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-03-13T14:30:30Z",
+      "side": 1,
+      "message": "maybe worth checking some of the other includes of this to see if they\u0027re only here for the old Heap::InReadOnlySpace check.",
+      "range": {
+        "startLine": 12,
+        "startChar": 10,
+        "endLine": 12,
+        "endChar": 30
+      },
+      "revId": "b55c0a6d894127906fe1258f9a85a7be7ebeadef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
