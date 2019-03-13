@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ec75fad5_098f4849",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-03-13T15:11:40Z",
+      "side": 1,
+      "message": "Didn\u0027t even realise I copied that comment. I don\u0027t feel it\u0027s necessary to include for read-only-heap because the usage is much simpler to find.",
+      "parentUuid": "2cf6ef57_a78a892a",
+      "range": {
+        "startLine": 10,
+        "startChar": 30,
+        "endLine": 10,
+        "endChar": 55
+      },
+      "revId": "b55c0a6d894127906fe1258f9a85a7be7ebeadef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19ca0d34_65449bb9",
         "filename": "src/snapshot/startup-serializer.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "b55c0a6d894127906fe1258f9a85a7be7ebeadef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11f5b99f_54dd7d7b",
+        "filename": "src/snapshot/startup-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-03-13T15:11:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19ca0d34_65449bb9",
+      "range": {
+        "startLine": 12,
+        "startChar": 10,
+        "endLine": 12,
+        "endChar": 30
+      },
+      "revId": "b55c0a6d894127906fe1258f9a85a7be7ebeadef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
