@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4d0ebad_2df9ddf8",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-13T13:41:30Z",
+      "side": 1,
+      "message": "Nit: Please update the terminology to young_generation/old_generation.",
+      "revId": "d0c4ed9ce54dfe0429e36775f38455a968aadc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dda2d45_ffb712fd",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-13T13:41:30Z",
+      "side": 1,
+      "message": "AFAICT this could just be \n\n if (FLAG_young_generation_large_objects) {\n   Goto(\u0026if_new_generation);\n } else {\n     Branch(IsRegularHeapObjectSize(SmiToIntPtr(size_in_bytes)), \u0026if_new_generation,\n         \u0026if_old_generation);\n }",
+      "revId": "d0c4ed9ce54dfe0429e36775f38455a968aadc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6727997_31f3bc4a",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-13T13:41:30Z",
+      "side": 1,
+      "message": "Suggestion: Just Return(CallRuntime(...)), also below.",
+      "revId": "d0c4ed9ce54dfe0429e36775f38455a968aadc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "054839a3_e8ce5204",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-13T13:41:30Z",
+      "side": 1,
+      "message": "nit: CSA::SelectConstant is a bit simpler than a TVARIABLE + branch + labels.",
+      "revId": "d0c4ed9ce54dfe0429e36775f38455a968aadc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45e7d134_4863d3fb",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-13T13:41:30Z",
+      "side": 1,
+      "message": "nit: encode(true)",
+      "revId": "d0c4ed9ce54dfe0429e36775f38455a968aadc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72b20004_82f929af",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-13T13:41:30Z",
+      "side": 1,
+      "message": "Let\u0027s push this into the AllocateRaw builtin, that way we don\u0027t need the new kLargeObjectYoungGeneration enum value.",
+      "revId": "d0c4ed9ce54dfe0429e36775f38455a968aadc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44a61032_8565b4db",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-13T13:41:30Z",
+      "side": 1,
+      "message": "Let\u0027s put this next to the other kAllocateX builtins.",
+      "revId": "d0c4ed9ce54dfe0429e36775f38455a968aadc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfed993a_5b308c03",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2931,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-13T13:41:30Z",
+      "side": 1,
+      "message": "Thanks for these tests! Please also add one for \u0027kPretenured | kAllowLargeObjectAllocation\u0027 where the requested size is less than kMaxRegularHeapObjectSize. The expected space would be OLD_SPACE.\n\nSame above, with expected spaces NEW_SPACE for AllocateFixedArrayLargeOldSpace and AllocateFixedArrayLargeNewSpace.",
+      "revId": "d0c4ed9ce54dfe0429e36775f38455a968aadc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
