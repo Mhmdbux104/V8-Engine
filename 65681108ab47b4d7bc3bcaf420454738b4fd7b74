@@ -22,6 +22,23 @@
       "revId": "65681108ab47b4d7bc3bcaf420454738b4fd7b74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46450507_26ec52e1",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-03-13T10:11:55Z",
+      "side": 1,
+      "message": "I think multi-line loops need \u0027{\u0027 and  \u0027}\u0027",
+      "revId": "65681108ab47b4d7bc3bcaf420454738b4fd7b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
