@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "49579363_fb703a8d",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-03-13T16:31:52Z",
+      "side": 1,
+      "message": "Can we keep SetUpSpaces within SetUp?",
+      "range": {
+        "startLine": 590,
+        "startChar": 7,
+        "endLine": 590,
+        "endChar": 18
+      },
+      "revId": "e153da09a3fc91a47a6c339dd583c369ec526558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9299d035_a07dae7b",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 4
