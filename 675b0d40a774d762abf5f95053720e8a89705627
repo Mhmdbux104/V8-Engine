@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5a532200_ac9f2ff5",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2019-03-13T23:50:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baee33c0_ceca3adf",
+      "range": {
+        "startLine": 962,
+        "startChar": 5,
+        "endLine": 962,
+        "endChar": 23
+      },
+      "revId": "675b0d40a774d762abf5f95053720e8a89705627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb5fae7c_214c032b",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "8216377a_0f6ca855",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2019-03-13T23:50:24Z",
+      "side": 1,
+      "message": "As discussed offline, the spec is not backward compatible. Added TODO on the function to update once this issue is resolved in the CG.\nThe comment should stay here as it\u0027s done similarly for other properties too.",
+      "parentUuid": "eb5fae7c_214c032b",
+      "range": {
+        "startLine": 1035,
+        "startChar": 46,
+        "endLine": 1035,
+        "endChar": 66
+      },
+      "revId": "675b0d40a774d762abf5f95053720e8a89705627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "acaccd14_68dbe8e5",
         "filename": "test/mjsunit/wasm/type-reflection.js",
         "patchSetId": 5
@@ -62,6 +110,24 @@
       "revId": "675b0d40a774d762abf5f95053720e8a89705627",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "450de2d3_841cff4a",
+        "filename": "test/mjsunit/wasm/type-reflection.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2019-03-13T23:50:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acaccd14_68dbe8e5",
+      "revId": "675b0d40a774d762abf5f95053720e8a89705627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "fac50e9f_57e96267",
+        "filename": "test/mjsunit/wasm/type-reflection.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2019-03-13T23:50:24Z",
+      "side": 1,
+      "message": "removed.",
+      "parentUuid": "1cf21952_ef772e98",
+      "range": {
+        "startLine": 17,
+        "startChar": 31,
+        "endLine": 17,
+        "endChar": 34
+      },
+      "revId": "675b0d40a774d762abf5f95053720e8a89705627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "860d2d5a_5b0ab4fc",
         "filename": "test/mjsunit/wasm/type-reflection.js",
         "patchSetId": 5
@@ -102,6 +192,24 @@
       "revId": "675b0d40a774d762abf5f95053720e8a89705627",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6157b16_54bb3ae7",
+        "filename": "test/mjsunit/wasm/type-reflection.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2019-03-13T23:50:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "860d2d5a_5b0ab4fc",
+      "revId": "675b0d40a774d762abf5f95053720e8a89705627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
