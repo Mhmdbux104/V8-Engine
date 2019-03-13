@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb23ea82_fdf7af46",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1059,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-03-13T23:59:59Z",
+      "side": 1,
+      "message": "This comment should go on the function itself, not its callers.",
+      "revId": "912c65bbb72e89550789c019fdf7b07c66ef3a2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
