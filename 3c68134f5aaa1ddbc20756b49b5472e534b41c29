@@ -16,6 +16,41 @@
       "revId": "3c68134f5aaa1ddbc20756b49b5472e534b41c29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82e9a20a_433e6680",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 1075,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-13T08:15:55Z",
+      "side": 1,
+      "message": "Ack that\u0027s fine. Does compilation of array-join fail with length as uint32?",
+      "parentUuid": "6a2387b4_a2fb20a0",
+      "revId": "3c68134f5aaa1ddbc20756b49b5472e534b41c29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "94c03a17_ea53c107",
+        "filename": "src/objects/string.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-13T08:15:55Z",
+      "side": 1,
+      "message": "nit: preserve the comment please.",
+      "revId": "3c68134f5aaa1ddbc20756b49b5472e534b41c29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
