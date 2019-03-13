@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "080987ad_4adde0f0",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-03-13T14:03:26Z",
+      "side": 1,
+      "message": "I think that\u0027s a great idea.",
+      "parentUuid": "225df82e_6f22acc6",
+      "range": {
+        "startLine": 933,
+        "startChar": 2,
+        "endLine": 933,
+        "endChar": 52
+      },
+      "revId": "65681108ab47b4d7bc3bcaf420454738b4fd7b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46450507_26ec52e1",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "65681108ab47b4d7bc3bcaf420454738b4fd7b74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "350dff21_7ee32fea",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-03-13T14:03:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46450507_26ec52e1",
+      "revId": "65681108ab47b4d7bc3bcaf420454738b4fd7b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
