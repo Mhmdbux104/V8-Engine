@@ -16,6 +16,24 @@
       "revId": "b8114cdabf407c10b159b0c19e9897e25a676a78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "531b0335_e47289aa",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1240175
+      },
+      "writtenOn": "2019-03-13T11:16:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e705c110_203ba719",
+      "revId": "b8114cdabf407c10b159b0c19e9897e25a676a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
