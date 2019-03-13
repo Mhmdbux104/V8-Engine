@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c42f3772_58b13b09",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1559,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-13T15:00:41Z",
+      "side": 1,
+      "message": "nit: I think we should move this comment into (or right in front of) the new {EffectiveAddress} helper.",
+      "range": {
+        "startLine": 1558,
+        "startChar": 0,
+        "endLine": 1559,
+        "endChar": 44
+      },
+      "revId": "046fe7fe535d6c01233bc692667ba5786127228b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e87622d_16974547",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1624,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-13T15:00:41Z",
+      "side": 1,
+      "message": "suggestion: Seems to only have one use-site. Are there plans to add more use-sites? Otherwise I\u0027d actually vote to inline this helper.",
+      "range": {
+        "startLine": 1624,
+        "startChar": 7,
+        "endLine": 1624,
+        "endChar": 45
+      },
+      "revId": "046fe7fe535d6c01233bc692667ba5786127228b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
