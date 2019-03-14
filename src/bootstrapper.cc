@@ -4357,6 +4357,7 @@ void Genesis::InitializeGlobal_harmony_weak_refs() {
 void Genesis::InitializeGlobal_harmony_locale() {
   if (!FLAG_harmony_locale) return;
 
+#if 0
   Handle<JSObject> intl = Handle<JSObject>::cast(
       JSReceiver::GetProperty(
           isolate(),
@@ -4406,6 +4407,7 @@ void Genesis::InitializeGlobal_harmony_locale() {
                       Builtins::kLocalePrototypeNumeric, true);
   SimpleInstallGetter(isolate(), prototype, factory()->numberingSystem_string(),
                       Builtins::kLocalePrototypeNumberingSystem, true);
+#endif
 }
 
 void Genesis::InitializeGlobal_harmony_intl_segmenter() {
