@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5149ca3_e5ce8e79",
+        "filename": "tools/gcmole/package.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-03-14T12:00:32Z",
+      "side": 1,
+      "message": "This part is probably not needed, but you can keep it. We use the counterpart of this: https://cs.chromium.org/chromium/src/v8/DEPS?q\u003ddownload_gcmole\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d8 i.e. upload_to_google_storage to upload. This creates the package and the sha1 from a folder.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 63
+      },
+      "revId": "a9d08f5ac0467a9242b9c262e279b8783a40cf76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
