@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc812bd9_164937df",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-03-14T05:13:11Z",
+      "side": 1,
+      "message": "Curious what you think about this.  Is this making a builtin call tooo easy?",
+      "revId": "4657ccbb870cae339eb881eb595eeb2a938cfb7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
