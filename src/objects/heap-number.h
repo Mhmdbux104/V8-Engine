@@ -6,6 +6,7 @@
 #define V8_OBJECTS_HEAP_NUMBER_H_
 
 #include "src/objects/heap-object.h"
+#include "torque-generated/class-definitions-from-dsl.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
@@ -29,8 +30,8 @@ class HeapNumberBase : public HeapObject {
   inline int get_exponent();
   inline int get_sign();
 
-  // Layout description.
-  static const int kValueOffset = HeapObject::kHeaderSize;
+  DEFINE_FIELD_OFFSET_CONSTANTS(HeapObject::kHeaderSize,
+                                TORQUE_GENERATED_HEAP_NUMBER_BASE_FIELDS)
   // IEEE doubles are two 32 bit words.  The first is just mantissa, the second
   // is a mixture of sign, exponent and mantissa. The offsets of two 32 bit
   // words within double numbers are endian dependent and they are set
@@ -45,7 +46,6 @@ class HeapNumberBase : public HeapObject {
 #error Unknown byte ordering
 #endif
 
-  static const int kSize = kValueOffset + kDoubleSize;
   static const uint32_t kSignMask = 0x80000000u;
   static const uint32_t kExponentMask = 0x7ff00000u;
   static const uint32_t kMantissaMask = 0xfffffu;
