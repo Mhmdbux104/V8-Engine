@@ -24,27 +24,36 @@ namespace {
 
 int CollectFunctions(Node* node, Handle<JSFunction>* functions,
                      Handle<BytecodeArray>* bytecode, int functions_size,
-                     Handle<SharedFunctionInfo>& shared, Isolate* isolate) {
+                     Handle<SharedFunctionInfo>& shared, Isolate* isolate,
+                     JSInliningHeuristic::CandidateType* type) {
   DCHECK_NE(0, functions_size);
   HeapObjectMatcher m(node);
   if (m.HasValue() && m.Value()->IsJSFunction()) {
-    functions[0] = Handle<JSFunction>::cast(m.Value());
-    if (functions[0]->shared()->HasBytecodeArray()) {
-      bytecode[0] = handle(functions[0]->shared()->GetBytecodeArray(), isolate);
+    Handle<JSFunction> function = Handle<JSFunction>::cast(m.Value());
+    if (!function->shared()->IsInlineable()) {
+      return 0;
     }
+
+    *type = JSInliningHeuristic::CandidateType::kPolymorphic;
+    functions[0] = function;
+    bytecode[0] = handle(function->shared()->GetBytecodeArray(), isolate);
     return 1;
   }
   if (m.IsPhi()) {
+    *type = JSInliningHeuristic::CandidateType::kPolymorphic;
     int const value_input_count = m.node()->op()->ValueInputCount();
     if (value_input_count > functions_size) return 0;
     for (int n = 0; n < value_input_count; ++n) {
       HeapObjectMatcher m(node->InputAt(n));
       if (!m.HasValue() || !m.Value()->IsJSFunction()) return 0;
-      functions[n] = Handle<JSFunction>::cast(m.Value());
-      if (functions[n]->shared()->HasBytecodeArray()) {
-        bytecode[n] =
-            handle(functions[n]->shared()->GetBytecodeArray(), isolate);
+
+      Handle<JSFunction> function = Handle<JSFunction>::cast(m.Value());
+      if (!function->shared()->IsInlineable()) {
+        continue;
       }
+
+      functions[n] = function;
+      bytecode[n] = handle(function->shared()->GetBytecodeArray(), isolate);
     }
     return value_input_count;
   }
@@ -52,9 +61,12 @@ int CollectFunctions(Node* node, Handle<JSFunction>* functions,
     CreateClosureParameters const& p = CreateClosureParametersOf(m.op());
     functions[0] = Handle<JSFunction>::null();
     shared = p.shared_info();
-    if (shared->HasBytecodeArray()) {
-      bytecode[0] = handle(shared->GetBytecodeArray(), isolate);
+    if (!shared->IsInlineable()) {
+      return 0;
     }
+
+    *type = JSInliningHeuristic::CandidateType::kMonomorphic;
+    bytecode[0] = handle(shared->GetBytecodeArray(), isolate);
     return 1;
   }
   return 0;
@@ -62,12 +74,10 @@ int CollectFunctions(Node* node, Handle<JSFunction>* functions,
 
 bool IsSmallInlineFunction(Handle<BytecodeArray> bytecode) {
   // Forcibly inline small functions.
-  // Don't forcibly inline functions that weren't compiled yet.
-  if (!bytecode.is_null() &&
-      bytecode->length() <= FLAG_max_inlined_bytecode_size_small) {
-    return true;
-  }
-  return false;
+  // All functions reaching this predicate should already be compiled.
+  CHECK(!bytecode.is_null());
+
+  return bytecode->length() <= FLAG_max_inlined_bytecode_size_small;
 }
 
 }  // namespace
@@ -83,9 +93,9 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
   Node* callee = node->InputAt(0);
   Candidate candidate;
   candidate.node = node;
-  candidate.num_functions =
-      CollectFunctions(callee, candidate.functions, candidate.bytecode,
-                       kMaxCallPolymorphism, candidate.shared_info, isolate());
+  candidate.num_functions = CollectFunctions(
+      callee, candidate.functions, candidate.bytecode, kMaxCallPolymorphism,
+      candidate.shared_info, isolate(), &candidate.type);
   if (candidate.num_functions == 0) {
     return NoChange();
   } else if (candidate.num_functions > 1 && !FLAG_polymorphic_inlining) {
@@ -102,12 +112,21 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
   FrameStateInfo const& frame_info = FrameStateInfoOf(frame_state->op());
   Handle<SharedFunctionInfo> frame_shared_info;
   for (int i = 0; i < candidate.num_functions; ++i) {
+    if (candidate.functions[i].is_null()) {
+      continue;
+    }
+
     Handle<SharedFunctionInfo> shared =
-        candidate.functions[i].is_null()
+        candidate.type == CandidateType::kMonomorphic
             ? candidate.shared_info
             : handle(candidate.functions[i]->shared(), isolate());
     SharedFunctionInfoRef sfi_ref(broker(), shared);
-    candidate.can_inline_function[i] = sfi_ref.IsInlineable();
+
+    // At this point all candidates should be inlineable, but the flag can be
+    // switched back to `false` for recursive inlining, see below.
+    CHECK(sfi_ref.IsInlineable());
+    candidate.can_inline_function[i] = true;
+
     // Do not allow direct recursion i.e. f() -> f(). We still allow indirect
     // recurion like f() -> g() -> f(). The indirect recursion is helpful in
     // cases where f() is a small dispatch function that calls the appropriate
@@ -705,10 +724,15 @@ void JSInliningHeuristic::PrintCandidates() {
        << candidate.node->op()->mnemonic()
        << ", frequency: " << candidate.frequency << std::endl;
     for (int i = 0; i < candidate.num_functions; ++i) {
+      if (candidate.functions[i].is_null()) {
+        continue;
+      }
+
       Handle<SharedFunctionInfo> shared =
-          candidate.functions[i].is_null()
+          candidate.type == CandidateType::kMonomorphic
               ? candidate.shared_info
               : handle(candidate.functions[i]->shared(), isolate());
+
       PrintF("  - size:%d, name: %s\n", candidate.bytecode[i]->length(),
              shared->DebugName()->ToCString().get());
     }
