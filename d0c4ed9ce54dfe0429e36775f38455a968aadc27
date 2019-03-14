@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "b4b0d2e7_40544c19",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1324852
+      },
+      "writtenOn": "2019-03-14T11:53:04Z",
+      "side": 1,
+      "message": "If the check is moved to Builtins::kAllocateRaw, then the test AllocateFixedArrayLargeAllowLargeInOldGeneration fails on this assertion:\nhttps://cs.chromium.org/chromium/src/v8/src/runtime/runtime-internal.cc?g\u003d0\u0026l\u003d285\nIIUC, that\u0027s because the generated target code for this builtin was already compiled as part of snapshot, always assuming FLAG_young_generation_large_objects set as true.",
+      "parentUuid": "3b5a49b3_196f03a9",
+      "revId": "d0c4ed9ce54dfe0429e36775f38455a968aadc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d6727997_31f3bc4a",
         "filename": "src/builtins/builtins-internal-gen.cc",
         "patchSetId": 5
