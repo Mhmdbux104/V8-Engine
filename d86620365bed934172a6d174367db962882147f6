@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50462a5c_d579b7ec",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-14T08:14:35Z",
+      "side": 1,
+      "message": "Nit: I asked in the team chat yesterday: It is better to use {IsUndefined(isolate)} here instead of {IsUndefined()}. {IsUndefined()} loads the isolate from the HeapObject and then calls {IsUndefined(isolate)}. Since we have the isolate available here, we can pass it in directly.",
+      "range": {
+        "startLine": 845,
+        "startChar": 40,
+        "endLine": 845,
+        "endChar": 53
+      },
+      "revId": "d86620365bed934172a6d174367db962882147f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ca3d7d1_f7200725",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1353,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-14T08:14:35Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 1353,
+        "startChar": 51,
+        "endLine": 1353,
+        "endChar": 64
+      },
+      "revId": "d86620365bed934172a6d174367db962882147f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
