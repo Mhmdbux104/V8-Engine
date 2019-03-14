@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "457cd534_f69985a7",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2942,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-03-14T11:53:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "18ffe1d7_16fd80b9",
+      "range": {
+        "startLine": 2942,
+        "startChar": 19,
+        "endLine": 2942,
+        "endChar": 30
+      },
+      "revId": "6fc2f2001c4f93a230095a8330fdf1c64c78e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f1af4a7_6e387215",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 5
@@ -187,6 +211,30 @@
       "revId": "6fc2f2001c4f93a230095a8330fdf1c64c78e851",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf41987e_d1a54886",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3031,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-03-14T11:53:24Z",
+      "side": 1,
+      "message": "Ack, sounds reasonable.",
+      "parentUuid": "c1c514d8_e9cde9cb",
+      "range": {
+        "startLine": 3031,
+        "startChar": 53,
+        "endLine": 3031,
+        "endChar": 71
+      },
+      "revId": "6fc2f2001c4f93a230095a8330fdf1c64c78e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -237,6 +285,30 @@
     },
     {
       "key": {
+        "uuid": "f6630da0_bf3aee99",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3051,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-03-14T11:53:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f0c3dc14_e9ddcc14",
+      "range": {
+        "startLine": 3051,
+        "startChar": 45,
+        "endLine": 3051,
+        "endChar": 55
+      },
+      "revId": "6fc2f2001c4f93a230095a8330fdf1c64c78e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08d7fe00_d8642871",
         "filename": "src/compiler/js-heap-broker.h",
         "patchSetId": 5
@@ -281,6 +353,30 @@
       "revId": "6fc2f2001c4f93a230095a8330fdf1c64c78e851",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c0728ad_d40cd752",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-03-14T11:53:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d5ac8473_b885c64a",
+      "range": {
+        "startLine": 689,
+        "startChar": 15,
+        "endLine": 689,
+        "endChar": 21
+      },
+      "revId": "6fc2f2001c4f93a230095a8330fdf1c64c78e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -336,6 +432,24 @@
       "side": 1,
       "message": "For StaKeyed I\u0027ve explained it last time, and I had assumed StaGlobal behaves the same but it turns out StaGlobal doesn\u0027t write the accumulator. I\u0027ll remove the Clear.",
       "parentUuid": "0997926e_87c74675",
+      "revId": "6fc2f2001c4f93a230095a8330fdf1c64c78e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ee6e674_f9494242",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-03-14T11:53:24Z",
+      "side": 1,
+      "message": "Thanks.\n\nSide-observation: In general we might do over-clearing for the sake of not over-copying unnecessary data. Still, if we go too far with that, it might be harder to later find that a performance regression was caused by clearing something necessary from the Environment. So IMO we should constantly have this trade-off in mind and look as carefully as possible when deciding what to clear, as we currently do when deciding what to serialize.",
+      "parentUuid": "ef77206d_81ee7393",
       "revId": "6fc2f2001c4f93a230095a8330fdf1c64c78e851",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
