@@ -2993,7 +2993,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                             Builtins::kRelativeTimeFormatPrototypeFormatToParts,
                             2, false);
     }
-
+#if 0
     {  // -- L i s t F o r m a t
       Handle<JSFunction> list_format_fun = InstallFunction(
           isolate(), intl, "ListFormat", JS_INTL_LIST_FORMAT_TYPE,
@@ -3020,6 +3020,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                             Builtins::kListFormatPrototypeFormatToParts, 1,
                             false);
     }
+#endif
   }
 #endif  // V8_INTL_SUPPORT
 
