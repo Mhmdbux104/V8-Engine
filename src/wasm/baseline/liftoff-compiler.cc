@@ -786,6 +786,28 @@ class LiftoffCompiler {
   }
 
   template <ValueType src_type, ValueType result_type, typename EmitFn>
+  void EmitBinOpOperand(EmitFn fn) {
+    static constexpr RegClass src_rc = reg_class_for(src_type);
+    static constexpr RegClass result_rc = reg_class_for(result_type);
+
+    LiftoffOperand rhs = __ PopToOperand();
+    LiftoffRegister lhs =
+        __ PopToRegister(rhs.IsRegister() ? LiftoffRegList::ForRegs(rhs.reg())
+                                          : LiftoffRegList{});
+
+    // Try to re-use either the lhs or rhs register if possible.
+    LiftoffRegister dst =
+        src_rc == result_rc
+            ? rhs.IsRegister()
+                  ? __ GetUnusedRegister(result_rc, {lhs, rhs.reg()})
+                  : __ GetUnusedRegister(result_rc, {lhs})
+            : __ GetUnusedRegister(result_rc);
+
+    fn(dst, lhs, rhs);
+    __ PushRegister(result_type, dst);
+  }
+
+  template <ValueType src_type, ValueType result_type, typename EmitFn>
   void EmitBinOp(EmitFn fn) {
     static constexpr RegClass src_rc = reg_class_for(src_type);
     static constexpr RegClass result_rc = reg_class_for(result_type);
@@ -835,6 +857,12 @@ class LiftoffCompiler {
     return EmitBinOp<kWasmI64, kWasmI64>(                                    \
         [=](LiftoffRegister dst, LiftoffRegister lhs, LiftoffRegister rhs) { \
           __ emit_##fn(dst, lhs, rhs);                                       \
+        });
+#define CASE_I64_BINOP_OPND(opcode, fn)                                     \
+  case WasmOpcode::kExpr##opcode:                                           \
+    return EmitBinOpOperand<kWasmI64, kWasmI64>(                            \
+        [=](LiftoffRegister dst, LiftoffRegister lhs, LiftoffOperand rhs) { \
+          __ emit_##fn(dst, lhs, rhs);                                      \
         });
 #define CASE_FLOAT_BINOP(opcode, type, fn)                                   \
   case WasmOpcode::kExpr##opcode:                                            \
@@ -910,7 +938,7 @@ class LiftoffCompiler {
       CASE_I32_CMPOP(I32LeU, kUnsignedLessEqual)
       CASE_I32_CMPOP(I32GeS, kSignedGreaterEqual)
       CASE_I32_CMPOP(I32GeU, kUnsignedGreaterEqual)
-      CASE_I64_BINOP(I64Add, i64_add)
+      CASE_I64_BINOP_OPND(I64Add, i64_add)
       CASE_I64_BINOP(I64Sub, i64_sub)
       CASE_I64_BINOP(I64Mul, i64_mul)
       CASE_I64_CMPOP(I64Eq, kEqual)
@@ -1061,6 +1089,7 @@ class LiftoffCompiler {
     }
 #undef CASE_I32_BINOP
 #undef CASE_I64_BINOP
+#undef CASE_I64_BINOP_OPND
 #undef CASE_FLOAT_BINOP
 #undef CASE_I32_CMPOP
 #undef CASE_I64_CMPOP
@@ -1552,9 +1581,12 @@ class LiftoffCompiler {
       index = pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
       if (index != old_index) __ Move(index, old_index, kWasmI32);
     }
+
     Register tmp = __ GetUnusedRegister(kGpReg, pinned).gp();
-    __ LoadConstant(LiftoffRegister(tmp), WasmValue(*offset));
-    __ emit_ptrsize_add(index, index, tmp);
+    __ emit_ptrsize_add(
+        index, index,
+        __ LoadConstantOperand(WasmValue{*offset}, LiftoffRegister(tmp)));
+
     LOAD_INSTANCE_FIELD(tmp, MemoryMask, kSystemPointerSize);
     __ emit_ptrsize_and(index, index, tmp);
     *offset = 0;

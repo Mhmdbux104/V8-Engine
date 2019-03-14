@@ -267,6 +267,14 @@ void LiftoffAssembler::LoadConstant(LiftoffRegister reg, WasmValue value,
   }
 }
 
+LiftoffOperand LiftoffAssembler::LoadConstantOperand(
+    WasmValue value, base::Optional<LiftoffRegister> tmp_reg,
+    RelocInfo::Mode rmode) {
+  DCHECK(tmp_reg);
+  LoadConstant(*tmp_reg, value, rmode);
+  return LiftoffOperand(*tmp_reg);
+}
+
 void LiftoffAssembler::LoadFromInstance(Register dst, uint32_t offset,
                                         int size) {
   DCHECK_LE(offset, kMaxInt);
@@ -786,8 +794,9 @@ void LiftoffAssembler::emit_i32_shr(Register dst, Register src, int amount) {
 }
 
 void LiftoffAssembler::emit_i64_add(LiftoffRegister dst, LiftoffRegister lhs,
-                                    LiftoffRegister rhs) {
-  liftoff::I64Binop<&Assembler::add, &Assembler::adc>(this, dst, lhs, rhs);
+                                    LiftoffOperand rhs) {
+  liftoff::I64Binop<&Assembler::add, &Assembler::adc>(this, dst, lhs,
+                                                      rhs.reg());
 }
 
 void LiftoffAssembler::emit_i64_sub(LiftoffRegister dst, LiftoffRegister lhs,

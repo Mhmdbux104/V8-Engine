@@ -514,13 +514,26 @@ LiftoffRegister LiftoffAssembler::PopToRegister(LiftoffRegList pinned) {
       return slot.reg();
     case VarState::kIntConst: {
       RegClass rc =
-          kNeedI64RegPair && slot.type() == kWasmI64 ? kGpRegPair : kGpReg;
+          (kNeedI64RegPair && slot.type() == kWasmI64) ? kGpRegPair : kGpReg;
       LiftoffRegister reg = GetUnusedRegister(rc, pinned);
       LoadConstant(reg, slot.constant());
       return reg;
     }
   }
   UNREACHABLE();
+}
+
+LiftoffOperand LiftoffAssembler::PopToOperand(LiftoffRegList pinned) {
+  DCHECK(!cache_state_.stack_state.empty());
+  VarState slot = cache_state_.stack_state.back();
+  if (slot.loc() == VarState::kIntConst) {
+    cache_state_.stack_state.pop_back();
+    RegClass rc =
+        (kNeedI64RegPair && slot.type() == kWasmI64) ? kGpRegPair : kGpReg;
+    LiftoffRegister reg = GetUnusedRegister(rc, pinned);
+    return LoadConstantOperand(slot.constant(), reg);
+  }
+  return LiftoffOperand(PopToRegister(pinned));
 }
 
 void LiftoffAssembler::MergeFullStackWith(const CacheState& target,

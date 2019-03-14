@@ -9,6 +9,7 @@
 #include <memory>
 
 #include "src/base/bits.h"
+#include "src/base/optional.h"
 #include "src/base/small-vector.h"
 #include "src/frames.h"
 #include "src/macro-assembler.h"
@@ -251,6 +252,7 @@ class LiftoffAssembler : public TurboAssembler {
   ~LiftoffAssembler() override;
 
   LiftoffRegister PopToRegister(LiftoffRegList pinned = {});
+  LiftoffOperand PopToOperand(LiftoffRegList pinned = {});
 
   void PushRegister(ValueType type, LiftoffRegister reg) {
     DCHECK_EQ(reg_class_for(type), reg.reg_class());
@@ -358,6 +360,11 @@ class LiftoffAssembler : public TurboAssembler {
 
   inline void LoadConstant(LiftoffRegister, WasmValue,
                            RelocInfo::Mode rmode = RelocInfo::NONE);
+  // Load a constant either into the register provided or as an immediate in
+  // a LiftoffOperand.
+  inline LiftoffOperand LoadConstantOperand(
+      WasmValue value, base::Optional<LiftoffRegister> temp_reg,
+      RelocInfo::Mode rmode = RelocInfo::NONE);
   inline void LoadFromInstance(Register dst, uint32_t offset, int size);
   inline void LoadTaggedPointerFromInstance(Register dst, uint32_t offset);
   inline void SpillInstance(Register instance);
@@ -418,7 +425,7 @@ class LiftoffAssembler : public TurboAssembler {
 
   // i64 binops.
   inline void emit_i64_add(LiftoffRegister dst, LiftoffRegister lhs,
-                           LiftoffRegister rhs);
+                           LiftoffOperand rhs);
   inline void emit_i64_sub(LiftoffRegister dst, LiftoffRegister lhs,
                            LiftoffRegister rhs);
   inline void emit_i64_mul(LiftoffRegister dst, LiftoffRegister lhs,
@@ -449,12 +456,11 @@ class LiftoffAssembler : public TurboAssembler {
 
   inline void emit_i32_to_intptr(Register dst, Register src);
 
-  inline void emit_ptrsize_add(Register dst, Register lhs, Register rhs) {
+  inline void emit_ptrsize_add(Register dst, Register lhs, LiftoffOperand rhs) {
     if (kSystemPointerSize == 8) {
-      emit_i64_add(LiftoffRegister(dst), LiftoffRegister(lhs),
-                   LiftoffRegister(rhs));
+      emit_i64_add(LiftoffRegister(dst), LiftoffRegister(lhs), rhs);
     } else {
-      emit_i32_add(dst, lhs, rhs);
+      emit_i32_add(dst, lhs, rhs.reg().gp());
     }
   }
   inline void emit_ptrsize_sub(Register dst, Register lhs, Register rhs) {

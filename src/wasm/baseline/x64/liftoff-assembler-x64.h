@@ -184,6 +184,14 @@ void LiftoffAssembler::LoadConstant(LiftoffRegister reg, WasmValue value,
   }
 }
 
+LiftoffOperand LiftoffAssembler::LoadConstantOperand(
+    WasmValue value, base::Optional<LiftoffRegister> tmp_reg,
+    RelocInfo::Mode rmode) {
+  DCHECK(tmp_reg);
+  LoadConstant(*tmp_reg, value, rmode);
+  return LiftoffOperand(*tmp_reg);
+}
+
 void LiftoffAssembler::LoadFromInstance(Register dst, uint32_t offset,
                                         int size) {
   DCHECK_LE(offset, kMaxInt);
@@ -696,7 +704,8 @@ bool LiftoffAssembler::emit_i32_popcnt(Register dst, Register src) {
 }
 
 void LiftoffAssembler::emit_i64_add(LiftoffRegister dst, LiftoffRegister lhs,
-                                    LiftoffRegister rhs) {
+                                    LiftoffOperand rhs_op) {
+  LiftoffRegister rhs = rhs_op.reg();
   if (lhs.gp() != dst.gp()) {
     leaq(dst.gp(), Operand(lhs.gp(), rhs.gp(), times_1, 0));
   } else {

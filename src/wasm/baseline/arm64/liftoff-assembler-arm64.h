@@ -112,6 +112,10 @@ inline MemOperand GetMemOp(LiftoffAssembler* assm,
   return MemOperand(addr.X(), offset_imm);
 }
 
+inline Operand GetOperand64(LiftoffOperand rhs) {
+  return rhs.IsRegister() ? rhs.reg().gp().X() : Operand(Immediate(rhs.imm()));
+}
+
 }  // namespace liftoff
 
 int LiftoffAssembler::PrepareStackFrame() {
@@ -175,6 +179,28 @@ void LiftoffAssembler::LoadConstant(LiftoffRegister reg, WasmValue value,
     default:
       UNREACHABLE();
   }
+}
+
+LiftoffOperand LiftoffAssembler::LoadConstantOperand(
+    WasmValue value, base::Optional<LiftoffRegister> tmp_reg,
+    RelocInfo::Mode rmode) {
+  switch (value.type()) {
+    case kWasmI32:
+      return LiftoffOperand(value.to_i32());
+    case kWasmI64: {
+      int32_t value_i32 = static_cast<int32_t>(value.to_i64());
+      if (value_i32 == value.to_i64()) {
+        return LiftoffOperand(value_i32);
+      }
+      break;
+    }
+    default:
+      break;
+  }
+
+  DCHECK(tmp_reg);
+  LoadConstant(*tmp_reg, value, rmode);
+  return LiftoffOperand(*tmp_reg);
 }
 
 void LiftoffAssembler::LoadFromInstance(Register dst, uint32_t offset,
@@ -382,6 +408,11 @@ void LiftoffAssembler::FillI64Half(Register, uint32_t index, RegPairHalf) {
                                      Register rhs) {             \
     instruction(dst.W(), lhs.W(), rhs.W());                      \
   }
+#define I64_BINOP_OPND(name, instruction)                                      \
+  void LiftoffAssembler::emit_##name(LiftoffRegister dst, LiftoffRegister lhs, \
+                                     LiftoffOperand rhs) {                     \
+    instruction(dst.gp().X(), lhs.gp().X(), liftoff::GetOperand64(rhs));       \
+  }
 #define I64_BINOP(name, instruction)                                           \
   void LiftoffAssembler::emit_##name(LiftoffRegister dst, LiftoffRegister lhs, \
                                      LiftoffRegister rhs) {                    \
@@ -448,7 +479,7 @@ I32_BINOP(i32_xor, Eor)
 I32_SHIFTOP(i32_shl, Lsl)
 I32_SHIFTOP(i32_sar, Asr)
 I32_SHIFTOP_I(i32_shr, Lsr)
-I64_BINOP(i64_add, Add)
+I64_BINOP_OPND(i64_add, Add)
 I64_BINOP(i64_sub, Sub)
 I64_BINOP(i64_mul, Mul)
 I64_BINOP(i64_and, And)
@@ -486,6 +517,7 @@ FP64_UNOP(f64_sqrt, Fsqrt)
 
 #undef I32_BINOP
 #undef I64_BINOP
+#undef I64_BINOP_OPND
 #undef FP32_BINOP
 #undef FP32_UNOP
 #undef FP64_BINOP

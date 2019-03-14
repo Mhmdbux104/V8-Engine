@@ -359,6 +359,39 @@ inline std::ostream& operator<<(std::ostream& os, LiftoffRegList reglist) {
   return os << "}";
 }
 
+class LiftoffOperand {
+ public:
+  explicit LiftoffOperand(Register reg)
+      : tag(Tag::Reg), reg_(LiftoffRegister{reg}) {}
+  explicit LiftoffOperand(LiftoffRegister reg) : tag(Tag::Reg), reg_(reg) {}
+  explicit LiftoffOperand(int32_t imm32) : tag(Tag::Imm32), imm32_(imm32) {}
+
+  LiftoffRegister reg() const {
+    DCHECK(IsRegister());
+    return reg_;
+  }
+
+  int32_t imm() const {
+    DCHECK_EQ(Tag::Imm32, tag);
+    return imm32_;
+  }
+
+  bool IsRegister() const { return tag == Tag::Reg; }
+
+ private:
+  enum class Tag {
+    Reg,
+    Imm32,
+  };
+
+  Tag tag;
+
+  union {
+    LiftoffRegister reg_;
+    int32_t imm32_;
+  };
+};
+
 }  // namespace wasm
 }  // namespace internal
 }  // namespace v8
