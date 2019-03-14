@@ -403,6 +403,9 @@ void InstructionSelector::VisitStore(Node* node) {
       case kPointerWriteBarrier:
         record_write_mode = RecordWriteMode::kValueIsPointer;
         break;
+      case kEphemeronKeyWriteBarrier:
+        record_write_mode = RecordWriteMode::kValueIsEphemeronKey;
+        break;
       case kFullWriteBarrier:
         record_write_mode = RecordWriteMode::kValueIsAny;
         break;

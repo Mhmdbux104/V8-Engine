@@ -35,7 +35,12 @@ namespace internal {
 namespace compiler {
 
 // Modes for ArchStoreWithWriteBarrier below.
-enum class RecordWriteMode { kValueIsMap, kValueIsPointer, kValueIsAny };
+enum class RecordWriteMode {
+  kValueIsMap,
+  kValueIsPointer,
+  kValueIsAny,
+  kValueIsEphemeronKey
+};
 
 // Target-specific opcodes that specify which assembly sequence to emit.
 // Most opcodes specify a single instruction.
