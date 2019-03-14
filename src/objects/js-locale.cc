@@ -30,6 +30,7 @@ namespace internal {
 
 namespace {
 
+#if 0
 // Helper function to check a locale is valid. It will return false if
 // the length of the extension fields are incorrect. For example, en-u-a or
 // en-u-co-b will return false.
@@ -125,6 +126,8 @@ Maybe<bool> InsertOptionsIntoLocale(Isolate* isolate,
   return Just(true);
 }
 
+#endif
+
 Handle<Object> UnicodeKeywordValue(Isolate* isolate, Handle<JSLocale> locale,
                                    const char* key) {
   icu::Locale* icu_locale = locale->icu_locale()->raw();
@@ -140,6 +143,7 @@ Handle<Object> UnicodeKeywordValue(Isolate* isolate, Handle<JSLocale> locale,
   return isolate->factory()->NewStringFromAsciiChecked(value.c_str());
 }
 
+#if 0
 bool InRange(size_t value, size_t start, size_t end) {
   return (start <= value) && (value <= end);
 }
@@ -389,6 +393,7 @@ Maybe<std::string> ApplyOptionsToTag(Isolate* isolate, Handle<String> tag,
   // 13.  Return CanonicalizeLanguageTag(tag).
   return Intl::CanonicalizeLanguageTag(isolate, replaced);
 }
+#endif
 
 }  // namespace
 
@@ -396,6 +401,7 @@ MaybeHandle<JSLocale> JSLocale::Initialize(Isolate* isolate,
                                            Handle<JSLocale> locale,
                                            Handle<String> locale_str,
                                            Handle<JSReceiver> options) {
+#if 0
   Maybe<std::string> maybe_locale =
       ApplyOptionsToTag(isolate, locale_str, options);
   MAYBE_RETURN(maybe_locale, MaybeHandle<JSLocale>());
@@ -421,6 +427,7 @@ MaybeHandle<JSLocale> JSLocale::Initialize(Isolate* isolate,
       Managed<icu::Locale>::FromRawPtr(isolate, 0, icu_locale.clone());
   locale->set_icu_locale(*managed_locale);
 
+#endif
   return locale;
 }
 
