@@ -696,6 +696,47 @@ TF_BUILTIN(AllocateInOldGeneration, CodeStubAssembler) {
                   SmiFromIntPtr(requested_size), SmiConstant(0));
 }
 
+TF_BUILTIN(AllocateRaw, CodeStubAssembler) {
+  TNode<Smi> size_in_bytes = CAST(Parameter(Descriptor::kRequestedSize));
+  TNode<Smi> flags = CAST(Parameter(Descriptor::kFlags));
+
+  Label if_out_of_memory(this, Label::kDeferred);
+
+  GotoIfNot(TaggedIsPositiveSmi(size_in_bytes), &if_out_of_memory);
+
+  Label if_old_generation(this, Label::kDeferred), if_new_generation(this);
+
+  GotoIf(IsSetSmi(flags, kPretenured), &if_old_generation);
+  GotoIf(IsSetSmi(flags, kLargeObjectYoungGeneration), &if_new_generation);
+
+  Branch(IsRegularHeapObjectSize(SmiToIntPtr(size_in_bytes)),
+         &if_new_generation, &if_old_generation);
+
+  BIND(&if_new_generation);
+  {
+    Return(CallRuntime(Runtime::kAllocateInYoungGeneration, NoContextConstant(),
+                       size_in_bytes));
+  }
+
+  BIND(&if_old_generation);
+  {
+    TNode<Smi> alignment_flag = SelectConstant(
+        IsSetSmi(flags, kDoubleAlignment),
+        SmiConstant(Smi::FromInt(AllocateDoubleAlignFlag::encode(true))),
+        SmiConstant(0));
+
+    Return(CallRuntime(Runtime::kAllocateInOldGeneration, NoContextConstant(),
+                       size_in_bytes, alignment_flag));
+  }
+
+  BIND(&if_out_of_memory);
+  {
+    CallRuntime(Runtime::kFatalProcessOutOfMemoryInAllocateRaw,
+                NoContextConstant());
+    Unreachable();
+  }
+}
+
 TF_BUILTIN(Abort, CodeStubAssembler) {
   TNode<Smi> message_id = CAST(Parameter(Descriptor::kMessageOrMessageId));
   TailCallRuntime(Runtime::kAbort, NoContextConstant(), message_id);

@@ -2873,6 +2873,87 @@ TEST(AllocateStruct) {
   }
 }
 
+namespace {
+
+constexpr int kRegularSize = kMaxRegularHeapObjectSize / 2;
+constexpr int kLargeSize = kMaxRegularHeapObjectSize + kTaggedSize;
+
+void TestAllocateFixedArrayWithFlags(int size,
+                                     CodeStubAssembler::AllocationFlags flags,
+                                     AllocationSpace expected_space) {
+  Isolate* isolate(CcTest::InitIsolateOnce());
+
+  constexpr int kNumParams = 1;
+  CodeAssemblerTester asm_tester(isolate, kNumParams);
+  {
+    CodeStubAssembler m(asm_tester.state());
+
+    TNode<Smi> size = m.CAST(m.Parameter(0));
+    Node* array = m.AllocateFixedArray(
+        PACKED_ELEMENTS, size, CodeStubAssembler::SMI_PARAMETERS, flags);
+    m.FillFixedArrayWithSmiZero(m.UncheckedCast<FixedArray>(array),
+                                m.SmiUntag(size));
+
+    m.Return(m.UncheckedCast<FixedArray>(array));
+  }
+  FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
+
+  const int nelements = size / ElementsKindToByteSize(PACKED_ELEMENTS);
+  Handle<Object> result =
+      ft.Call(handle(Smi::FromInt(nelements), isolate)).ToHandleChecked();
+
+  CHECK(MemoryChunk::FromAddress(result->ptr())->owner()->identity() ==
+        expected_space);
+}
+
+}  // namespace
+
+TEST(AllocateFixedArrayRegularPretenured) {
+  TestAllocateFixedArrayWithFlags(kRegularSize, CodeStubAssembler::kPretenured,
+                                  OLD_SPACE);
+}
+
+TEST(AllocateFixedArrayRegularPretenuredAllowLarge) {
+  TestAllocateFixedArrayWithFlags(
+      kRegularSize,
+      CodeStubAssembler::kPretenured |
+          CodeStubAssembler::kAllowLargeObjectAllocation,
+      OLD_SPACE);
+}
+
+TEST(AllocateFixedArrayRegularAllowLargeInOldGeneration) {
+  FLAG_young_generation_large_objects = false;
+  TestAllocateFixedArrayWithFlags(
+      kRegularSize, CodeStubAssembler::kAllowLargeObjectAllocation, NEW_SPACE);
+}
+
+TEST(AllocateFixedArrayRegularAllowLargeInNewGeneration) {
+  FLAG_young_generation_large_objects = true;
+  TestAllocateFixedArrayWithFlags(
+      kRegularSize, CodeStubAssembler::kAllowLargeObjectAllocation, NEW_SPACE);
+}
+
+TEST(AllocateFixedArrayLargeAllowLargeInOldGeneration) {
+  FLAG_young_generation_large_objects = false;
+  TestAllocateFixedArrayWithFlags(
+      kLargeSize, CodeStubAssembler::kAllowLargeObjectAllocation, LO_SPACE);
+}
+
+TEST(AllocateFixedArrayLargeAllowLargeInNewGeneration) {
+  FLAG_young_generation_large_objects = true;
+  TestAllocateFixedArrayWithFlags(
+      kLargeSize, CodeStubAssembler::kAllowLargeObjectAllocation, NEW_LO_SPACE);
+}
+
+TEST(AllocateFixedArrayLargePretenuredAllowLargeInNewGeneration) {
+  FLAG_young_generation_large_objects = true;
+  TestAllocateFixedArrayWithFlags(
+      kLargeSize,
+      CodeStubAssembler::kPretenured |
+          CodeStubAssembler::kAllowLargeObjectAllocation,
+      LO_SPACE);
+}
+
 TEST(GotoIfNotWhiteSpaceOrLineTerminator) {
   Isolate* isolate(CcTest::InitIsolateOnce());
 
