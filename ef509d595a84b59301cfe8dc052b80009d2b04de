@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7590c201_7383c8d5",
+        "filename": "test/mjsunit/wasm/type-reflection.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-14T00:44:55Z",
+      "side": 1,
+      "message": "Might be better to separate the tests that require anyref into their own file, so we know that type reflection works without anyref enabled.",
+      "revId": "ef509d595a84b59301cfe8dc052b80009d2b04de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acd31f31_49b5e10a",
+        "filename": "test/mjsunit/wasm/type-reflection.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-14T00:44:55Z",
+      "side": 1,
+      "message": "This is a little hard to read without newlines between separate tests.",
+      "revId": "ef509d595a84b59301cfe8dc052b80009d2b04de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
