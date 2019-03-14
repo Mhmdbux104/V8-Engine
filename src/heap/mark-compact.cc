@@ -1086,8 +1086,11 @@ class MarkCompactWeakObjectRetainer : public WeakObjectRetainer {
 
 class RecordMigratedSlotVisitor : public ObjectVisitor {
  public:
-  explicit RecordMigratedSlotVisitor(MarkCompactCollector* collector)
-      : collector_(collector) {}
+  explicit RecordMigratedSlotVisitor(
+      MarkCompactCollector* collector,
+      EphemeronRememberedSet* ephemeron_remembered_set)
+      : collector_(collector),
+        ephemeron_remembered_set_(ephemeron_remembered_set) {}
 
   inline void VisitPointer(HeapObject host, ObjectSlot p) final {
     DCHECK(!HasWeakHeapObjectTag(*p));
@@ -1111,6 +1114,26 @@ class RecordMigratedSlotVisitor : public ObjectVisitor {
     while (start < end) {
       VisitPointer(host, start);
       ++start;
+    }
+  }
+
+  inline void VisitEphemeron(HeapObject host, int index, ObjectSlot key,
+                             ObjectSlot value) override {
+    DCHECK(host->IsEphemeronHashTable());
+    VisitPointer(host, value);
+    // std::cout << "RecordMigratedSlotVisitor::VisitEphemeron(host=" <<
+    // std::hex
+    //           << host.address() << std::dec << ", " << index << ")"
+    //           << std::endl;
+
+    if (ephemeron_remembered_set_ && Heap::InYoungGeneration(*key) &&
+        !Heap::InYoungGeneration(host)) {
+      auto table = EphemeronHashTable::unchecked_cast(host);
+      auto s =
+          ephemeron_remembered_set_->insert({table, std::set<int>()}).first;
+      s->second.insert(index);
+    } else {
+      VisitPointer(host, key);
     }
   }
 
@@ -1157,6 +1180,7 @@ class RecordMigratedSlotVisitor : public ObjectVisitor {
   }
 
   MarkCompactCollector* collector_;
+  EphemeronRememberedSet* ephemeron_remembered_set_;
 };
 
 class MigrationObserver {
@@ -1219,6 +1243,7 @@ class EvacuateVisitorBase : public HeapObjectVisitor {
       base->heap_->CopyBlock(dst_addr, src_addr, size);
       if (mode != MigrationMode::kFast)
         base->ExecuteMigrationObservers(dest, src, dst, size);
+      // TODO(sigurds)
       dst->IterateBodyFast(dst->map(), size, base->record_visitor_);
     } else if (dest == CODE_SPACE) {
       DCHECK_CODEOBJECT_SIZE(size, base->heap_->code_space());
@@ -1455,7 +1480,9 @@ class EvacuateRecordOnlyVisitor final : public HeapObjectVisitor {
   explicit EvacuateRecordOnlyVisitor(Heap* heap) : heap_(heap) {}
 
   inline bool Visit(HeapObject object, int size) override {
-    RecordMigratedSlotVisitor visitor(heap_->mark_compact_collector());
+    CHECK(!object->IsEphemeronHashTable());
+    RecordMigratedSlotVisitor visitor(heap_->mark_compact_collector(),
+                                      &heap_->ephemeron_remembered_set_);
     object->IterateBodyFast(&visitor);
     return true;
   }
@@ -2253,6 +2280,15 @@ void MarkCompactCollector::ClearWeakCollections() {
       }
     }
   }
+
+  for (auto it = heap_->ephemeron_remembered_set_.begin();
+       it != heap_->ephemeron_remembered_set_.end();) {
+    if (!non_atomic_marking_state()->IsBlackOrGrey(it->first)) {
+      it = heap_->ephemeron_remembered_set_.erase(it);
+    } else {
+      ++it;
+    }
+  }
 }
 
 void MarkCompactCollector::ClearWeakReferences() {
@@ -2746,6 +2782,7 @@ void Evacuator::EvacuatePage(MemoryChunk* chunk) {
 }
 
 void Evacuator::Finalize() {
+  // HERE
   local_allocator_.Finalize();
   heap()->tracer()->AddCompactionEvent(duration_, bytes_compacted_);
   heap()->IncrementPromotedObjectsSize(new_space_visitor_.promoted_size() +
@@ -2763,16 +2800,32 @@ void Evacuator::Finalize() {
 
 class FullEvacuator : public Evacuator {
  public:
-  FullEvacuator(MarkCompactCollector* collector,
-                RecordMigratedSlotVisitor* record_visitor)
-      : Evacuator(collector->heap(), record_visitor), collector_(collector) {}
+  explicit FullEvacuator(MarkCompactCollector* collector)
+      : Evacuator(collector->heap(), &record_visitor_),
+        record_visitor_(collector, &ephemeron_remembered_set_),
+        collector_(collector) {}
 
   GCTracer::BackgroundScope::ScopeId GetBackgroundTracingScope() override {
     return GCTracer::BackgroundScope::MC_BACKGROUND_EVACUATE_COPY;
   }
 
+  inline void Finalize() {
+    Evacuator::Finalize();
+    for (auto it = ephemeron_remembered_set_.begin();
+         it != ephemeron_remembered_set_.end(); ++it) {
+      auto insert_result =
+          heap()->ephemeron_remembered_set_.insert({it->first, {}});
+      // Entry for {table} was already present, append the entries.
+      for (int entry : it->second) {
+        insert_result.first->second.insert(entry);
+      }
+    }
+  }
+
  protected:
   void RawEvacuatePage(MemoryChunk* chunk, intptr_t* live_bytes) override;
+  EphemeronRememberedSet ephemeron_remembered_set_;
+  RecordMigratedSlotVisitor record_visitor_;
 
   MarkCompactCollector* collector_;
 };
@@ -2859,7 +2912,6 @@ class PageEvacuationTask : public ItemParallelJob::Task {
 template <class Evacuator, class Collector>
 void MarkCompactCollectorBase::CreateAndExecuteEvacuationTasks(
     Collector* collector, ItemParallelJob* job,
-    RecordMigratedSlotVisitor* record_visitor,
     MigrationObserver* migration_observer, const intptr_t live_bytes) {
   // Used for trace summary.
   double compaction_speed = 0;
@@ -2874,7 +2926,7 @@ void MarkCompactCollectorBase::CreateAndExecuteEvacuationTasks(
       NumberOfParallelCompactionTasks(job->NumberOfItems());
   Evacuator** evacuators = new Evacuator*[wanted_num_tasks];
   for (int i = 0; i < wanted_num_tasks; i++) {
-    evacuators[i] = new Evacuator(collector, record_visitor);
+    evacuators[i] = new Evacuator(collector);
     if (profiling) evacuators[i]->AddObserver(&profiling_observer);
     if (migration_observer != nullptr)
       evacuators[i]->AddObserver(migration_observer);
@@ -2956,9 +3008,8 @@ void MarkCompactCollector::EvacuatePagesInParallel() {
 
   if (evacuation_job.NumberOfItems() == 0) return;
 
-  RecordMigratedSlotVisitor record_visitor(this);
-  CreateAndExecuteEvacuationTasks<FullEvacuator>(
-      this, &evacuation_job, &record_visitor, nullptr, live_bytes);
+  CreateAndExecuteEvacuationTasks<FullEvacuator>(this, &evacuation_job, nullptr,
+                                                 live_bytes);
   PostProcessEvacuationCandidates();
 }
 
@@ -3502,6 +3553,62 @@ int MarkCompactCollector::CollectOldSpaceArrayBufferTrackerItems(
   return pages;
 }
 
+class EphemeronTableUpdatingItem : public UpdatingItem {
+ public:
+  enum EvacuationState { kRegular, kAborted };
+
+  explicit EphemeronTableUpdatingItem(Heap* heap) : heap_(heap) {}
+  ~EphemeronTableUpdatingItem() override = default;
+
+  void Process() override {
+    TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
+                 "EphemeronTableUpdatingItem::Process");
+
+    // HERE only forwarding
+    // std::cout << "Forwarding " << std::dec
+    //          << heap_->ephemeron_remembered_set_.size() << " EHTs.\n";
+    for (auto it = heap_->ephemeron_remembered_set_.begin();
+         it != heap_->ephemeron_remembered_set_.end();) {
+      EphemeronHashTable table = it->first;
+      auto& indices = it->second;
+      //  std::cout << "Forwarding " << std::dec << indices.size()
+      //            << " pointers for EHT " << std::hex << table.address()
+      //           << std::dec << std::endl;
+      for (auto iti = indices.begin(); iti != indices.end();) {
+        ObjectSlot key_slot =
+            table->RawFieldOfElementAt(EphemeronHashTable::EntryToIndex(*iti));
+        Object key = *key_slot;
+        if (key->IsHeapObject()) {
+          HeapObject keyh = HeapObject::unchecked_cast(key);
+          HeapObjectSlot key_slot_heap(key_slot);
+          MapWord map_word = keyh->map_word();
+          if (map_word.IsForwardingAddress()) {
+            keyh = map_word.ToForwardingAddress();
+            HeapObjectReference::Update(key_slot_heap, keyh);
+          }
+
+          if (!heap_->InYoungGeneration(keyh)) {
+            iti = indices.erase(iti);
+          } else {
+            ++iti;
+          }
+        } else {
+          iti = indices.erase(iti);
+        }
+      }
+      if (indices.size() == 0) {
+        it = heap_->ephemeron_remembered_set_.erase(it);
+      } else {
+        ++it;
+      }
+      // table->Print();
+    }
+  }
+
+ private:
+  Heap* const heap_;
+};
+
 void MarkCompactCollector::UpdatePointersAfterEvacuation() {
   TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_EVACUATE_UPDATE_POINTERS);
 
@@ -3540,6 +3647,7 @@ void MarkCompactCollector::UpdatePointersAfterEvacuation() {
           isolate(),
           GCTracer::BackgroundScope::MC_BACKGROUND_EVACUATE_UPDATE_POINTERS));
     }
+    updating_job.AddItem(new EphemeronTableUpdatingItem(heap()));
     updating_job.Run();
   }
 
@@ -4027,7 +4135,7 @@ class YoungGenerationRecordMigratedSlotVisitor final
  public:
   explicit YoungGenerationRecordMigratedSlotVisitor(
       MarkCompactCollector* collector)
-      : RecordMigratedSlotVisitor(collector) {}
+      : RecordMigratedSlotVisitor(collector, nullptr) {}
 
   void VisitCodeTarget(Code host, RelocInfo* rinfo) final { UNREACHABLE(); }
   void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) final {
@@ -4651,9 +4759,10 @@ namespace {
 
 class YoungGenerationEvacuator : public Evacuator {
  public:
-  YoungGenerationEvacuator(MinorMarkCompactCollector* collector,
-                           RecordMigratedSlotVisitor* record_visitor)
-      : Evacuator(collector->heap(), record_visitor), collector_(collector) {}
+  explicit YoungGenerationEvacuator(MinorMarkCompactCollector* collector)
+      : Evacuator(collector->heap(), &record_visitor_),
+        record_visitor_(collector->heap()->mark_compact_collector()),
+        collector_(collector) {}
 
   GCTracer::BackgroundScope::ScopeId GetBackgroundTracingScope() override {
     return GCTracer::BackgroundScope::MINOR_MC_BACKGROUND_EVACUATE_COPY;
@@ -4662,6 +4771,7 @@ class YoungGenerationEvacuator : public Evacuator {
  protected:
   void RawEvacuatePage(MemoryChunk* chunk, intptr_t* live_bytes) override;
 
+  YoungGenerationRecordMigratedSlotVisitor record_visitor_;
   MinorMarkCompactCollector* collector_;
 };
 
@@ -4767,10 +4877,8 @@ void MinorMarkCompactCollector::EvacuatePagesInParallel() {
 
   YoungGenerationMigrationObserver observer(heap(),
                                             heap()->mark_compact_collector());
-  YoungGenerationRecordMigratedSlotVisitor record_visitor(
-      heap()->mark_compact_collector());
   CreateAndExecuteEvacuationTasks<YoungGenerationEvacuator>(
-      this, &evacuation_job, &record_visitor, &observer, live_bytes);
+      this, &evacuation_job, &observer, live_bytes);
 }
 
 int MinorMarkCompactCollector::CollectNewSpaceArrayBufferTrackerItems(

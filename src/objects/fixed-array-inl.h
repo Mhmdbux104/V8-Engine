@@ -139,6 +139,10 @@ void FixedArray::set(int index, Object value) {
 
 void FixedArray::set(int index, Object value, WriteBarrierMode mode) {
   DCHECK_NE(map(), GetReadOnlyRoots().fixed_cow_array_map());
+  // if (IsEphemeronHashTable() && !value->IsSmi()) {
+  //   std::cout << "FixedArray::set " << std::dec << index << " ";
+  //   value.Print();
+  // }
   DCHECK_GE(index, 0);
   DCHECK_LT(index, this->length());
   int offset = kHeaderSize + index * kTaggedSize;

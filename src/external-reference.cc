@@ -17,6 +17,7 @@
 #include "src/heap/heap.h"
 // For IncrementalMarking::RecordWriteFromCode. TODO(jkummerow): Drop.
 #include "src/heap/heap-inl.h"
+#include "src/heap/heap-write-barrier-inl.h"
 #include "src/ic/stub-cache.h"
 #include "src/interpreter/interpreter.h"
 #include "src/isolate.h"
@@ -242,6 +243,18 @@ ExternalReference ExternalReference::store_buffer_overflow_function() {
 
 FUNCTION_REFERENCE(delete_handle_scope_extensions,
                    HandleScope::DeleteExtensions)
+
+static void GenerationalEphemeronKeyBarrierSlowWrapper(Address raw_object,
+                                                       Address address,
+                                                       Address raw_value) {
+  EphemeronHashTable table = EphemeronHashTable::cast(Object(raw_object));
+  HeapObject value = HeapObject::cast(Object(raw_value));
+  Heap::GenerationalEphemeronKeyBarrierSlow(table, address, value);
+  heap_internals::MarkingBarrierInternal(table, address, value);
+}
+
+FUNCTION_REFERENCE(ephemeron_key_barrier_slow,
+                   GenerationalEphemeronKeyBarrierSlowWrapper)
 
 FUNCTION_REFERENCE(get_date_field_function, JSDate::GetField)
 

@@ -96,10 +96,11 @@ RUNTIME_FUNCTION(Runtime_WeakCollectionSet) {
   DCHECK(EphemeronHashTableShape::IsLive(ReadOnlyRoots(isolate), *key));
   Handle<EphemeronHashTable> table(
       EphemeronHashTable::cast(weak_collection->table()), isolate);
+  // TODO(v8:8557): Re-enable once the fast-path works again.
   // Should only be called when rehashing or resizing the table is necessary.
   // See EphemeronHashTable::Put() and HashTable::HasSufficientCapacityToAdd().
-  DCHECK((table->NumberOfDeletedElements() << 1) > table->NumberOfElements() ||
-         !table->HasSufficientCapacityToAdd(1));
+  // DCHECK((table->NumberOfDeletedElements() << 1) > table->NumberOfElements()
+  // || !table->HasSufficientCapacityToAdd(1));
 #endif
 
   JSWeakCollection::Set(weak_collection, key, value, hash);

@@ -3741,6 +3741,11 @@ class SlotVerifyingVisitor : public ObjectVisitor {
     }
   }
 
+ protected:
+  bool InUntypedSet(ObjectSlot slot) {
+    return untyped_->count(slot.address()) > 0;
+  }
+
  private:
   bool InTypedSet(SlotType type, Address slot) {
     return typed_->count(std::make_pair(type, slot)) > 0;
@@ -3760,6 +3765,13 @@ class OldToNewSlotVerifyingVisitor : public SlotVerifyingVisitor {
                    Heap::InToPage(target));
     return target->IsStrongOrWeak() && Heap::InYoungGeneration(target) &&
            !Heap::InYoungGeneration(host);
+  }
+
+  void VisitEphemeron(HeapObject host, int index, ObjectSlot key,
+                      ObjectSlot target) override {
+    // Keys are handled separately and should never appear in this set.
+    CHECK(!InUntypedSet(key));
+    VisitPointer(host, target);
   }
 };
 
@@ -5775,6 +5787,20 @@ void Heap::GenerationalBarrierSlow(HeapObject object, Address slot,
                                    HeapObject value) {
   Heap* heap = Heap::FromWritableHeapObject(object);
   heap->store_buffer()->InsertEntry(slot);
+}
+
+void Heap::GenerationalEphemeronKeyBarrierSlow(EphemeronHashTable table,
+                                               Address slot, HeapObject value) {
+  Heap* heap = Heap::FromWritableHeapObject(table);
+  // std::cout << "GenerationalEphemeronKeyBarrierSlow: " << std::hex
+  //           << table.address();
+  // std::cout << std::endl;
+
+  int slot_index = static_cast<int>(
+      (slot - table.address() - EphemeronHashTable::kHeaderSize) / kTaggedSize);
+  int entry = EphemeronHashTable::IndexToEntry(slot_index);
+  auto it = heap->ephemeron_remembered_set_.insert({table, {}});
+  it.first->second.insert(entry);
 }
 
 void Heap::GenerationalBarrierForElementsSlow(Heap* heap, FixedArray array,
