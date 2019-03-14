@@ -354,6 +354,11 @@ DEFINE_INT(interrupt_budget, 144 * KB,
 #undef FLAG
 #define FLAG FLAG_FULL
 
+DEFINE_INT(collect_feedback_scale_factor, 6,
+           "Scale factor used to compute the budget after which v8 starts"
+           "collecting type feedback")
+DEFINE_BOOL(lazy_feedback_allocation, true, "Allocate feedback vectors lazily")
+
 // Flags for Ignition.
 DEFINE_BOOL(ignition_elide_noneffectful_bytecodes, true,
             "elide bytecodes which won't have any external effect")
@@ -1217,7 +1222,7 @@ DEFINE_NEG_IMPLICATION(jitless, wasm_lazy_compilation)
 DEFINE_BOOL(opt, !V8_LITE_BOOL, "use adaptive optimizations")
 
 // Enable use of inline caches to optimize object access operations.
-DEFINE_BOOL(use_ic, !V8_LITE_BOOL, "use inline caching")
+DEFINE_BOOL(use_ic, true, "use inline caching")
 
 // Favor memory over execution speed.
 DEFINE_BOOL(optimize_for_size, V8_LITE_BOOL,
@@ -1527,6 +1532,7 @@ DEFINE_IMPLICATION(unbox_double_fields, track_double_fields)
 DEFINE_BOOL(lite_mode, V8_LITE_BOOL,
             "enables trade-off of performance for memory savings "
             "(Lite mode only)")
+DEFINE_IMPLICATION(lite_mode, lazy_feedback_allocation)
 
 // Cleanup...
 #undef FLAG_FULL
