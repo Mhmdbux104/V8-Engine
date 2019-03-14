@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0a07c465_258e7a18",
+        "filename": "tools/gcmole/README",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-14T13:18:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0fbf727_73a4ac8c",
+      "range": {
+        "startLine": 79,
+        "startChar": 15,
+        "endLine": 79,
+        "endChar": 48
+      },
+      "revId": "a9d08f5ac0467a9242b9c262e279b8783a40cf76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5149ca3_e5ce8e79",
         "filename": "tools/gcmole/package.sh",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "a9d08f5ac0467a9242b9c262e279b8783a40cf76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f555a548_9df023af",
+        "filename": "tools/gcmole/package.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-14T13:18:37Z",
+      "side": 1,
+      "message": "Ack. Good to know. I\u0027ll still leave it as is because it makes it easier for me to \"package up\" the binaries plus headers into a single convenient file that I can copy around.",
+      "parentUuid": "d5149ca3_e5ce8e79",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 63
+      },
+      "revId": "a9d08f5ac0467a9242b9c262e279b8783a40cf76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
