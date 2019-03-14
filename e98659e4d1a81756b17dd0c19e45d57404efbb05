@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "154ed52d_5d28fe44",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2874,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-03-14T13:34:28Z",
+      "side": 1,
+      "message": "Ouch, is it a big problem to represent this with a separate bool and integer?\n\nIf you really believe this needs to be packed, please use BitField, just like we do everywhere else.",
+      "range": {
+        "startLine": 2874,
+        "startChar": 27,
+        "endLine": 2874,
+        "endChar": 64
+      },
+      "revId": "e98659e4d1a81756b17dd0c19e45d57404efbb05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48b4e137_0784a7a9",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3060,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-03-14T13:34:28Z",
+      "side": 1,
+      "message": "Nit: How about \n\nCHECK(feedback_value-\u003eIsPropertyCell()); \n\ninstead of the if?",
+      "range": {
+        "startLine": 3060,
+        "startChar": 2,
+        "endLine": 3060,
+        "endChar": 39
+      },
+      "revId": "e98659e4d1a81756b17dd0c19e45d57404efbb05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
