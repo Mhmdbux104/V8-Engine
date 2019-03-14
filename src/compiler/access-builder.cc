@@ -50,6 +50,14 @@ FieldAccess AccessBuilder::ForMap() {
   return access;
 }
 
+// static
+FieldAccess AccessBuilder::ForCompressedMap() {
+  FieldAccess access = {kTaggedBase,           HeapObject::kMapOffset,
+                        MaybeHandle<Name>(),   MaybeHandle<Map>(),
+                        Type::OtherInternal(), MachineType::Uint32(),
+                        kMapWriteBarrier,      LoadSensitivity::kUnsafe};
+  return access;
+}
 
 // static
 FieldAccess AccessBuilder::ForHeapNumberValue() {

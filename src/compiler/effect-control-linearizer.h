@@ -36,7 +36,8 @@ class V8_EXPORT_PRIVATE EffectControlLinearizer {
   EffectControlLinearizer(JSGraph* graph, Schedule* schedule, Zone* temp_zone,
                           SourcePositionTable* source_positions,
                           NodeOriginTable* node_origins,
-                          MaskArrayIndexEnable mask_array_index);
+                          MaskArrayIndexEnable mask_array_index,
+                          std::vector<Handle<Map>>* maps);
 
   void Run();
 
@@ -232,6 +233,7 @@ class V8_EXPORT_PRIVATE EffectControlLinearizer {
   CommonOperatorBuilder* common() const;
   SimplifiedOperatorBuilder* simplified() const;
   MachineOperatorBuilder* machine() const;
+  std::vector<Handle<Map>>* maps() { return maps_; }
 
   GraphAssembler* gasm() { return &graph_assembler_; }
 
@@ -244,6 +246,7 @@ class V8_EXPORT_PRIVATE EffectControlLinearizer {
   NodeOriginTable* node_origins_;
   GraphAssembler graph_assembler_;
   Node* frame_state_zapper_;  // For tracking down compiler::Node::New crashes.
+  std::vector<Handle<Map>>* maps_;
 };
 
 }  // namespace compiler
