@@ -77,6 +77,7 @@ class V8_EXPORT_PRIVATE InstructionOperand {
   INSTRUCTION_OPERAND_PREDICATE(Allocated, ALLOCATED)
 #undef INSTRUCTION_OPERAND_PREDICATE
 
+  inline bool IsConstantOperand() const;
   inline bool IsAnyLocationOperand() const;
   inline bool IsLocationOperand() const;
   inline bool IsFPLocationOperand() const;
@@ -538,6 +539,10 @@ class AllocatedOperand : public LocationOperand {
 };
 
 #undef INSTRUCTION_OPERAND_CASTS
+
+bool InstructionOperand::IsConstantOperand() const {
+  return this->kind() == CONSTANT;
+}
 
 bool InstructionOperand::IsAnyLocationOperand() const {
   return this->kind() >= FIRST_LOCATION_OPERAND_KIND;
