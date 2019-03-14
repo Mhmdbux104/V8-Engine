@@ -63,6 +63,30 @@
       "revId": "3940bf8b961207daca7c5f32d0fa669c5904b21f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b95c5f0_c7e6e681",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-03-14T13:38:43Z",
+      "side": 1,
+      "message": "In the multiarch build we make for clusterfuzz to compare architectures we cycle over x64, x86, arm and arm64 as v8_current_cpu to make several subbuilds. Currently this change breaks it because it switches on ptr-comp for all of them.\n\nOtherwise, there is no build setting AFAIK where v8_current_cpu deviates from v8_target_cpu. E.g. when cross-compiling arm64 we have:\n- host build with target_cpu\u003darm64,v8_target_cpu\u003darm64,current_cpu\u003dx64,v8_current_cpu\u003darm64\n- target build with target_cpu\u003darm64,v8_target_cpu\u003darm64,current_cpu\u003darm64,v8_current_cpu\u003darm64",
+      "parentUuid": "78d4faad_75cfc109",
+      "range": {
+        "startLine": 211,
+        "startChar": 34,
+        "endLine": 211,
+        "endChar": 47
+      },
+      "revId": "3940bf8b961207daca7c5f32d0fa669c5904b21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
