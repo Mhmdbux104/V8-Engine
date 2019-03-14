@@ -190,6 +190,30 @@
       "revId": "1f6fc83046d2a046c7527ac3f4eccfd05bffa403",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d549366_03497d83",
+        "filename": "src/counters.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1263,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-14T14:34:21Z",
+      "side": 1,
+      "message": "Thanks, that\u0027s good to know. I somehow assumed that only the histograms listed in the histograms.xml file will get uploaded.\nOne metric (out of several) which only exists on the v8 side is \"V8.LiftoffCompileMicroSeconds\".",
+      "parentUuid": "efa9a55c_bace4435",
+      "range": {
+        "startLine": 1262,
+        "startChar": 0,
+        "endLine": 1263,
+        "endChar": 70
+      },
+      "revId": "1f6fc83046d2a046c7527ac3f4eccfd05bffa403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
