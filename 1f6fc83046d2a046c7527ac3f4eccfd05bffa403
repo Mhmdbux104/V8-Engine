@@ -166,6 +166,30 @@
       "revId": "1f6fc83046d2a046c7527ac3f4eccfd05bffa403",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "efa9a55c_bace4435",
+        "filename": "src/counters.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1263,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-03-14T00:55:19Z",
+      "side": 1,
+      "message": "Got it. Could you please point me to an example metric that\u0027s only used for v8 performance tests? I can then try to do some tracing through the code to see if anything looks misconfigured, and worth starting a thread about.\n\nTo give a brief summary: All histograms are recorded locally, and hence use local resources on the user\u0027s machine. Optionally, histograms can also be uploaded to UMA servers; most are. This is controlled from C++; it doesn\u0027t matter whether the metric appears in histograms.xml, we will upload it regardless. Mapping a metric in histograms.xml provides the metadata that\u0027s needed to enable viewing the metric on our dashboards.",
+      "parentUuid": "756291ef_589f4b62",
+      "range": {
+        "startLine": 1262,
+        "startChar": 0,
+        "endLine": 1263,
+        "endChar": 70
+      },
+      "revId": "1f6fc83046d2a046c7527ac3f4eccfd05bffa403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
