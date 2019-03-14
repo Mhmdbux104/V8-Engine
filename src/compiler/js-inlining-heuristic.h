@@ -35,6 +35,10 @@ class JSInliningHeuristic final : public AdvancedReducer {
   // and inlines call sites that the heuristic determines to be important.
   void Finalize() final;
 
+  // TODO(mslekova): Refactor CollectFunctions into a method and put this back
+  // to private.
+  enum class CandidateType { kMonomorphic, kPolymorphic };
+
  private:
   // This limit currently matches what the old compiler did. We may want to
   // re-evaluate and come up with a proper limit for TurboFan.
@@ -50,13 +54,16 @@ class JSInliningHeuristic final : public AdvancedReducer {
     Handle<BytecodeArray> bytecode[kMaxCallPolymorphism];
     // TODO(2206): For now polymorphic inlining is treated orthogonally to
     // inlining based on SharedFunctionInfo. This should be unified and the
-    // above array should be switched to SharedFunctionInfo instead. Currently
-    // we use {num_functions == 1 && functions[0].is_null()} as an indicator.
+    // above array should be switched to SharedFunctionInfo instead. Previously
+    // we used {num_functions == 1 && functions[0].is_null()} as an indicator,
+    // but now {type == kMonomorphic} indicates this, as the functions array
+    // might contain null'ed gaps.
     Handle<SharedFunctionInfo> shared_info;
     int num_functions;
     Node* node = nullptr;     // The call site at which to inline.
     CallFrequency frequency;  // Relative frequency of this call site.
     int total_size = 0;
+    CandidateType type = CandidateType::kPolymorphic;
   };
 
   // Comparator for candidates.
