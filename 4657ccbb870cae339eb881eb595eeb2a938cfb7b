@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "847f3633_721b2fe9",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-03-14T13:42:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "36cff3c6_df0afb52",
+      "revId": "4657ccbb870cae339eb881eb595eeb2a938cfb7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dbb4a6f0_d07b0d1a",
         "filename": "src/builtins/string-html.tq",
         "patchSetId": 5
@@ -48,6 +66,24 @@
       "writtenOn": "2019-03-14T08:30:50Z",
       "side": 1,
       "message": "Not sure it matters much, but these are now ConsStrings instead of std::string concatenation.",
+      "revId": "4657ccbb870cae339eb881eb595eeb2a938cfb7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a491e9d7_b6c2b99c",
+        "filename": "src/builtins/string-html.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-03-14T13:42:35Z",
+      "side": 1,
+      "message": "This was an intentional trade-off to achieve the built-in size reduction, one single TFS to service all these functions.",
+      "parentUuid": "dbb4a6f0_d07b0d1a",
       "revId": "4657ccbb870cae339eb881eb595eeb2a938cfb7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -68,6 +104,24 @@
       "revId": "4657ccbb870cae339eb881eb595eeb2a938cfb7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb51922c_589a2f5a",
+        "filename": "src/builtins/string-html.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-03-14T13:42:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0b6996f_7aba9992",
+      "revId": "4657ccbb870cae339eb881eb595eeb2a938cfb7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
