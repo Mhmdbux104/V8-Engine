@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3a1b7c2c_3033e7eb",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1324852
+      },
+      "writtenOn": "2019-03-14T00:27:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4d0ebad_2df9ddf8",
+      "revId": "d0c4ed9ce54dfe0429e36775f38455a968aadc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4dda2d45_ffb712fd",
         "filename": "src/builtins/builtins-internal-gen.cc",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2019-03-13T13:41:30Z",
       "side": 1,
       "message": "AFAICT this could just be \n\n if (FLAG_young_generation_large_objects) {\n   Goto(\u0026if_new_generation);\n } else {\n     Branch(IsRegularHeapObjectSize(SmiToIntPtr(size_in_bytes)), \u0026if_new_generation,\n         \u0026if_old_generation);\n }",
+      "revId": "d0c4ed9ce54dfe0429e36775f38455a968aadc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e88fb54_e8074c0d",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1324852
+      },
+      "writtenOn": "2019-03-14T00:27:41Z",
+      "side": 1,
+      "message": "I tried this first and it didn\u0027t work. My understanding (rather assumption) is that the FLAG_* is a compile-time constant that\u0027s fixed at the time of creating snapshot. So running d8 with/without --young-generation-large-objects won\u0027t affect the behavior. Please correct me if I\u0027m wrong.",
+      "parentUuid": "4dda2d45_ffb712fd",
       "revId": "d0c4ed9ce54dfe0429e36775f38455a968aadc27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "166c6655_9d6f0444",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1324852
+      },
+      "writtenOn": "2019-03-14T00:27:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6727997_31f3bc4a",
+      "revId": "d0c4ed9ce54dfe0429e36775f38455a968aadc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "054839a3_e8ce5204",
         "filename": "src/builtins/builtins-internal-gen.cc",
         "patchSetId": 5
@@ -67,6 +121,24 @@
       "revId": "d0c4ed9ce54dfe0429e36775f38455a968aadc27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "371c8f2a_8561c648",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1324852
+      },
+      "writtenOn": "2019-03-14T00:27:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "054839a3_e8ce5204",
+      "revId": "d0c4ed9ce54dfe0429e36775f38455a968aadc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "b6d21421_6d0f422c",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1324852
+      },
+      "writtenOn": "2019-03-14T00:27:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45e7d134_4863d3fb",
+      "revId": "d0c4ed9ce54dfe0429e36775f38455a968aadc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72b20004_82f929af",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 5
@@ -98,6 +188,24 @@
       "writtenOn": "2019-03-13T13:41:30Z",
       "side": 1,
       "message": "Let\u0027s push this into the AllocateRaw builtin, that way we don\u0027t need the new kLargeObjectYoungGeneration enum value.",
+      "revId": "d0c4ed9ce54dfe0429e36775f38455a968aadc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7342d48a_4c6e74c1",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1324852
+      },
+      "writtenOn": "2019-03-14T00:27:41Z",
+      "side": 1,
+      "message": "I don\u0027t like the idea of introducing this enum value either..",
+      "parentUuid": "72b20004_82f929af",
       "revId": "d0c4ed9ce54dfe0429e36775f38455a968aadc27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "b8c76d2f_01d9223c",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1324852
+      },
+      "writtenOn": "2019-03-14T00:27:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44a61032_8565b4db",
+      "revId": "d0c4ed9ce54dfe0429e36775f38455a968aadc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bfed993a_5b308c03",
         "filename": "test/cctest/test-code-stub-assembler.cc",
         "patchSetId": 5
@@ -135,6 +261,24 @@
       "revId": "d0c4ed9ce54dfe0429e36775f38455a968aadc27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c1dcfd0_8da4d1c5",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2931,
+      "author": {
+        "id": 1324852
+      },
+      "writtenOn": "2019-03-14T00:27:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfed993a_5b308c03",
+      "revId": "d0c4ed9ce54dfe0429e36775f38455a968aadc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
