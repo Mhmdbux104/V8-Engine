@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc1a36fc_5f9cdd92",
+        "filename": "src/objects/string.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-14T07:54:15Z",
+      "side": 1,
+      "message": "Nit: \u0027//\u0027-style comments according to the style guide :) We only use /* */ where necessary, e.g. inside macro definitions.",
+      "revId": "93fa68f9de80d1c339acfd24c3b2345eb6c5588c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
