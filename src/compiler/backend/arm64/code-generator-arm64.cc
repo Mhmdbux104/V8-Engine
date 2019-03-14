@@ -299,10 +299,11 @@ class OutOfLineRecordWrite final : public OutOfLineCode {
       // Just encode the stub index. This will be patched when the code
       // is added to the native module and copied into wasm code space.
       __ CallRecordWriteStub(object_, scratch1_, remembered_set_action,
-                             save_fp_mode, wasm::WasmCode::kWasmRecordWrite);
+                             save_fp_mode, wasm::WasmCode::kWasmRecordWrite,
+                             info()->counters());
     } else {
       __ CallRecordWriteStub(object_, scratch1_, remembered_set_action,
-                             save_fp_mode);
+                             save_fp_mode, info()->counters());
     }
     if (must_save_lr_) {
       __ Pop(padreg, lr);

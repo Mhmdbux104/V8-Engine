@@ -8,6 +8,7 @@
 #include <memory>
 
 #include "src/bailout-reason.h"
+#include "src/counters.h"
 #include "src/frames.h"
 #include "src/globals.h"
 #include "src/handles.h"
@@ -64,7 +65,8 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
                            Handle<JSFunction> closure);
   // Construct a compilation info for stub compilation, Wasm, and testing.
   OptimizedCompilationInfo(Vector<const char> debug_name, Zone* zone,
-                           Code::Kind code_kind);
+                           Code::Kind code_kind,
+                           base::Optional<Counters*> counters = base::nullopt);
 
   ~OptimizedCompilationInfo();
 
@@ -81,6 +83,7 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
   void set_builtin_index(int32_t index) { builtin_index_ = index; }
   BailoutId osr_offset() const { return osr_offset_; }
   JavaScriptFrame* osr_frame() const { return osr_frame_; }
+  base::Optional<Counters*> counters() const { return counters_; }
 
   // Flags used by optimized compilation.
 
@@ -265,7 +268,8 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
   }
 
  private:
-  OptimizedCompilationInfo(Code::Kind code_kind, Zone* zone);
+  OptimizedCompilationInfo(Code::Kind code_kind, Zone* zone,
+                           base::Optional<Counters*> counters);
   void ConfigureFlags();
 
   void SetFlag(Flag flag) { flags_ |= flag; }
@@ -315,6 +319,9 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
 
   Vector<const char> debug_name_;
   std::unique_ptr<char[]> trace_turbo_filename_;
+
+  // Set of counters that can be used when no isolate is available.
+  base::Optional<Counters*> counters_;
 
   DISALLOW_COPY_AND_ASSIGN(OptimizedCompilationInfo);
 };

@@ -12,6 +12,7 @@
 #include "src/bailout-reason.h"
 #include "src/base/flags.h"
 #include "src/contexts.h"
+#include "src/counters.h"
 #include "src/globals.h"
 #include "src/x64/assembler-x64.h"
 
@@ -433,10 +434,12 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
 
   void CallRecordWriteStub(Register object, Register address,
                            RememberedSetAction remembered_set_action,
-                           SaveFPRegsMode fp_mode);
+                           SaveFPRegsMode fp_mode,
+                           base::Optional<Counters*> counters = base::nullopt);
   void CallRecordWriteStub(Register object, Register address,
                            RememberedSetAction remembered_set_action,
-                           SaveFPRegsMode fp_mode, Address wasm_target);
+                           SaveFPRegsMode fp_mode, Address wasm_target,
+                           base::Optional<Counters*> counters = base::nullopt);
 
   void MoveNumber(Register dst, double value);
   void MoveNonSmi(Register dst, double value);
@@ -508,6 +511,9 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   void DecompressAnyTagged(Register destination, Operand field_operand,
                            Register scratch);
 
+  void IncrementCounter(StatsCounter* counter, int value);
+  void DecrementCounter(StatsCounter* counter, int value);
+
  protected:
   static const int kSmiShift = kSmiTagSize + kSmiShiftSize;
   int smi_count = 0;
@@ -520,7 +526,8 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   void CallRecordWriteStub(Register object, Register address,
                            RememberedSetAction remembered_set_action,
                            SaveFPRegsMode fp_mode, Handle<Code> code_target,
-                           Address wasm_target);
+                           Address wasm_target,
+                           base::Optional<Counters*> counters = base::nullopt);
 };
 
 // MacroAssembler implements a collection of frequently used macros.
@@ -838,11 +845,6 @@ class V8_EXPORT_PRIVATE MacroAssembler : public TurboAssembler {
   // Jump to a runtime routines
   void JumpToExternalReference(const ExternalReference& ext,
                                bool builtin_exit_frame = false);
-
-  // ---------------------------------------------------------------------------
-  // StatsCounter support
-  void IncrementCounter(StatsCounter* counter, int value);
-  void DecrementCounter(StatsCounter* counter, int value);
 
   // ---------------------------------------------------------------------------
   // In-place weak references.

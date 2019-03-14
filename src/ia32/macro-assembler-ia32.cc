@@ -383,25 +383,27 @@ void TurboAssembler::RestoreRegisters(RegList registers) {
 
 void TurboAssembler::CallRecordWriteStub(
     Register object, Register address,
-    RememberedSetAction remembered_set_action, SaveFPRegsMode fp_mode) {
+    RememberedSetAction remembered_set_action, SaveFPRegsMode fp_mode,
+    base::Optional<Counters*> counters) {
   CallRecordWriteStub(
       object, address, remembered_set_action, fp_mode,
       isolate()->builtins()->builtin_handle(Builtins::kRecordWrite),
-      kNullAddress);
+      kNullAddress, counters);
 }
 
 void TurboAssembler::CallRecordWriteStub(
     Register object, Register address,
     RememberedSetAction remembered_set_action, SaveFPRegsMode fp_mode,
-    Address wasm_target) {
+    Address wasm_target, base::Optional<Counters*> counters) {
   CallRecordWriteStub(object, address, remembered_set_action, fp_mode,
-                      Handle<Code>::null(), wasm_target);
+                      Handle<Code>::null(), wasm_target, counters);
 }
 
 void TurboAssembler::CallRecordWriteStub(
     Register object, Register address,
     RememberedSetAction remembered_set_action, SaveFPRegsMode fp_mode,
-    Handle<Code> code_target, Address wasm_target) {
+    Handle<Code> code_target, Address wasm_target,
+    base::Optional<Counters*> counters) {
   DCHECK_NE(code_target.is_null(), wasm_target == kNullAddress);
   // TODO(albertnetymk): For now we ignore remembered_set_action and fp_mode,
   // i.e. always emit remember set and save FP registers in RecordWriteStub. If
@@ -435,6 +437,14 @@ void TurboAssembler::CallRecordWriteStub(
     wasm_call(wasm_target, RelocInfo::WASM_STUB_CALL);
   } else {
     Call(code_target, RelocInfo::CODE_TARGET);
+  }
+
+  if (counters.has_value()) {
+    // Count number of write barriers in generated code.
+    counters.value()->write_barriers_static()->Increment();
+    // Re-use stub parameter as a scratch.
+    IncrementCounter(counters.value()->write_barriers_dynamic(), 1,
+                     object_parameter);
   }
 
   RestoreRegisters(registers);
@@ -485,10 +495,6 @@ void MacroAssembler::RecordWrite(Register object, Register address,
   CallRecordWriteStub(object, address, remembered_set_action, fp_mode);
 
   bind(&done);
-
-  // Count number of write barriers in generated code.
-  isolate()->counters()->write_barriers_static()->Increment();
-  IncrementCounter(isolate()->counters()->write_barriers_dynamic(), 1, value);
 
   // Clobber clobbered registers when running with the debug-code flag
   // turned on to provoke errors.
@@ -1690,7 +1696,7 @@ void MacroAssembler::LoadWeakValue(Register in_out, Label* target_if_cleared) {
   and_(in_out, Immediate(~kWeakHeapObjectMask));
 }
 
-void MacroAssembler::IncrementCounter(StatsCounter* counter, int value,
+void TurboAssembler::IncrementCounter(StatsCounter* counter, int value,
                                       Register scratch) {
   DCHECK_GT(value, 0);
   if (FLAG_native_code_counters && counter->Enabled()) {
@@ -1704,7 +1710,7 @@ void MacroAssembler::IncrementCounter(StatsCounter* counter, int value,
   }
 }
 
-void MacroAssembler::DecrementCounter(StatsCounter* counter, int value,
+void TurboAssembler::DecrementCounter(StatsCounter* counter, int value,
                                       Register scratch) {
   DCHECK_GT(value, 0);
   if (FLAG_native_code_counters && counter->Enabled()) {
