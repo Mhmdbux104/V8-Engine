@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab4d9372_02f0c83b",
+        "filename": "BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-03-14T09:51:19Z",
+      "side": 1,
+      "message": "This should probably say v8_current_cpu to work with the multiarch build. In all other cases, the v8_current_cpu should match the v8_target_cpu, e.g. when cross compiling.\n\nThis is similar to how embedded builtins was enabled:\nhttps://chromium.googlesource.com/v8/v8/+/1e748ba83c437b1aa9e914df2dc10399a1f977da%5E%21/#F0",
+      "range": {
+        "startLine": 211,
+        "startChar": 34,
+        "endLine": 211,
+        "endChar": 47
+      },
+      "revId": "589d1a6b753e2bb4a5d732f49cd7f4724099b6b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
