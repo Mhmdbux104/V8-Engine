@@ -289,6 +289,7 @@ class PipelineData {
   Zone* codegen_zone() const { return codegen_zone_; }
   InstructionSequence* sequence() const { return sequence_; }
   Frame* frame() const { return frame_; }
+  std::vector<Handle<Map>>* maps() { return &maps_; }
 
   Zone* register_allocation_zone() const { return register_allocation_zone_; }
   RegisterAllocationData* register_allocation_data() const {
@@ -490,6 +491,7 @@ class PipelineData {
   CompilationDependencies* dependencies_ = nullptr;
   JSHeapBroker* broker_ = nullptr;
   Frame* frame_ = nullptr;
+  std::vector<Handle<Map>> maps_;
 
   // All objects in the following group of fields are allocated in
   // register_allocation_zone_. They are all set to nullptr when the zone is
@@ -985,7 +987,7 @@ PipelineCompilationJob::Status PipelineCompilationJob::FinalizeJobImpl(
 void PipelineCompilationJob::RegisterWeakObjectsInOptimizedCode(
     Handle<Code> code, Isolate* isolate) {
   DCHECK(code->is_optimized_code());
-  std::vector<Handle<Map>> maps;
+  std::vector<Handle<Map>> found_maps;
   {
     DisallowHeapAllocation no_gc;
     int const mode_mask = RelocInfo::ModeMask(RelocInfo::EMBEDDED_OBJECT);
@@ -996,12 +998,20 @@ void PipelineCompilationJob::RegisterWeakObjectsInOptimizedCode(
         Handle<HeapObject> object(HeapObject::cast(it.rinfo()->target_object()),
                                   isolate);
         if (object->IsMap()) {
-          maps.push_back(Handle<Map>::cast(object));
+          found_maps.push_back(Handle<Map>::cast(object));
         }
       }
     }
   }
-  for (Handle<Map> map : maps) {
+
+  // Additionally, gather maps from data.
+  for (Handle<Map> map : *(data_.maps())) {
+    if (code->IsWeakObjectInOptimizedCode(*map)) {
+      found_maps.push_back(map);
+    }
+  }
+
+  for (Handle<Map> map : found_maps) {
     isolate->heap()->AddRetainedMap(map);
   }
   code->set_can_have_weak_objects(true);
@@ -1378,7 +1388,7 @@ struct EffectControlLinearizationPhase {
       // - introduce effect phis and rewire effects to get SSA again.
       EffectControlLinearizer linearizer(
           data->jsgraph(), schedule, temp_zone, data->source_positions(),
-          data->node_origins(), mask_array_index);
+          data->node_origins(), mask_array_index, data->maps());
       linearizer.Run();
     }
     {
