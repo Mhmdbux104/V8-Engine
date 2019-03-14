@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "52e2bc15_895bab3d",
+        "filename": "test/mjsunit/wasm/type-reflection.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2019-03-14T01:02:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7590c201_7383c8d5",
+      "revId": "ef509d595a84b59301cfe8dc052b80009d2b04de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "acd31f31_49b5e10a",
         "filename": "test/mjsunit/wasm/type-reflection.js",
         "patchSetId": 8
@@ -33,6 +51,24 @@
       "revId": "ef509d595a84b59301cfe8dc052b80009d2b04de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c24885b5_140bf956",
+        "filename": "test/mjsunit/wasm/type-reflection.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2019-03-14T01:02:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acd31f31_49b5e10a",
+      "revId": "ef509d595a84b59301cfe8dc052b80009d2b04de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
