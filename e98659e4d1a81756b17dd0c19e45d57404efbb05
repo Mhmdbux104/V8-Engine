@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "be407b0a_6bbce8bc",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2874,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-03-14T14:05:01Z",
+      "side": 1,
+      "message": "Ok, using the existing bit field definitions. It\u0027s not a big problem but it\u0027s wasteful in particular in the case of a property cell where we don\u0027t have either value.",
+      "parentUuid": "154ed52d_5d28fe44",
+      "range": {
+        "startLine": 2874,
+        "startChar": 27,
+        "endLine": 2874,
+        "endChar": 64
+      },
+      "revId": "e98659e4d1a81756b17dd0c19e45d57404efbb05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "48b4e137_0784a7a9",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 6
@@ -69,6 +93,30 @@
       "revId": "e98659e4d1a81756b17dd0c19e45d57404efbb05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77d3c93f_f2672eca",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3060,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-03-14T14:05:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48b4e137_0784a7a9",
+      "range": {
+        "startLine": 3060,
+        "startChar": 2,
+        "endLine": 3060,
+        "endChar": 39
+      },
+      "revId": "e98659e4d1a81756b17dd0c19e45d57404efbb05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
