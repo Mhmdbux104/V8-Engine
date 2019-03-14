@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7d1ebbd4_fb5b62f9",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2868,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-03-14T10:41:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0bfdae22_57580ea7",
+      "range": {
+        "startLine": 2865,
+        "startChar": 0,
+        "endLine": 2868,
+        "endChar": 26
+      },
+      "revId": "6fc2f2001c4f93a230095a8330fdf1c64c78e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "962049ad_ed21928f",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a655763f_b1987d69",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2879,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-03-14T10:41:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "962049ad_ed21928f",
+      "range": {
+        "startLine": 2879,
+        "startChar": 27,
+        "endLine": 2879,
+        "endChar": 37
+      },
+      "revId": "6fc2f2001c4f93a230095a8330fdf1c64c78e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7857c30_3939ec93",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 5
@@ -59,6 +107,30 @@
       "writtenOn": "2019-03-13T15:10:54Z",
       "side": 1,
       "message": "How do we ensure that this is never called twice with the same FeedbackSource (except for the CHECK in it)?",
+      "range": {
+        "startLine": 2942,
+        "startChar": 19,
+        "endLine": 2942,
+        "endChar": 30
+      },
+      "revId": "6fc2f2001c4f93a230095a8330fdf1c64c78e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18ffe1d7_16fd80b9",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2942,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-03-14T10:41:39Z",
+      "side": 1,
+      "message": "We only call it when HasFeedback says false.",
+      "parentUuid": "a7857c30_3939ec93",
       "range": {
         "startLine": 2942,
         "startChar": 19,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "c1c514d8_e9cde9cb",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3031,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-03-14T10:41:39Z",
+      "side": 1,
+      "message": "Hmm, I see your point. But I\u0027d prefer to have just a single point that needs to deal with MaybeObject and possibly weak references. Think of nexus.GetFeedback()-\u003eGetHeapObjectOrSmi() as \"give me whatever object is in the feedback slot if it hasn\u0027t been cleared\".",
+      "parentUuid": "4f1af4a7_6e387215",
+      "range": {
+        "startLine": 3031,
+        "startChar": 53,
+        "endLine": 3031,
+        "endChar": 71
+      },
+      "revId": "6fc2f2001c4f93a230095a8330fdf1c64c78e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "97ee7b7a_1d7126c3",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 5
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "f0c3dc14_e9ddcc14",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3051,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-03-14T10:41:39Z",
+      "side": 1,
+      "message": "No, we don\u0027t need the context chain. Eventually we should call SerializeSlot(context_slot_index) or something like that, if immutable is true. That\u0027s the TODO(neis, mvstanton) that I added somewhere.",
+      "parentUuid": "97ee7b7a_1d7126c3",
+      "range": {
+        "startLine": 3051,
+        "startChar": 45,
+        "endLine": 3051,
+        "endChar": 55
+      },
+      "revId": "6fc2f2001c4f93a230095a8330fdf1c64c78e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "08d7fe00_d8642871",
         "filename": "src/compiler/js-heap-broker.h",
         "patchSetId": 5
@@ -128,6 +248,30 @@
       "writtenOn": "2019-03-13T15:10:54Z",
       "side": 1,
       "message": "For my better understanding, what does the name \"Source\" mean in this case? I understand this class name as \"something that will give me feedback\", but then it\u0027s actually used to query the broker for feedback, so clearly my interpretation was wrong.",
+      "range": {
+        "startLine": 689,
+        "startChar": 15,
+        "endLine": 689,
+        "endChar": 21
+      },
+      "revId": "6fc2f2001c4f93a230095a8330fdf1c64c78e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5ac8473_b885c64a",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-03-14T10:41:39Z",
+      "side": 1,
+      "message": "It represents the place where the feedback is taken from in order to be processed. Later on you can ask the broker to hand out that processed feedback for the given source.",
+      "parentUuid": "08d7fe00_d8642871",
       "range": {
         "startLine": 689,
         "startChar": 15,
@@ -174,6 +318,24 @@
       "writtenOn": "2019-03-13T15:10:54Z",
       "side": 1,
       "message": "Similar to my question from last time, why does a store visitor clear the accumulator?",
+      "revId": "6fc2f2001c4f93a230095a8330fdf1c64c78e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef77206d_81ee7393",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-03-14T10:41:39Z",
+      "side": 1,
+      "message": "For StaKeyed I\u0027ve explained it last time, and I had assumed StaGlobal behaves the same but it turns out StaGlobal doesn\u0027t write the accumulator. I\u0027ll remove the Clear.",
+      "parentUuid": "0997926e_87c74675",
       "revId": "6fc2f2001c4f93a230095a8330fdf1c64c78e851",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
