@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "d0fbf727_73a4ac8c",
+        "filename": "tools/gcmole/README",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-03-14T12:10:40Z",
+      "side": 1,
+      "message": "Nit: Maybe add a note that this assumes the existence of the folder that bootstrap.sh is using - third_party/llvm+clang-build.",
+      "range": {
+        "startLine": 79,
+        "startChar": 15,
+        "endLine": 79,
+        "endChar": 48
+      },
+      "revId": "a9d08f5ac0467a9242b9c262e279b8783a40cf76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d5149ca3_e5ce8e79",
         "filename": "tools/gcmole/package.sh",
         "patchSetId": 2
