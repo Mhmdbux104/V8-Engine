@@ -209,6 +209,30 @@
     },
     {
       "key": {
+        "uuid": "c41cf8d9_7a87ef9d",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-14T07:42:55Z",
+      "side": 1,
+      "message": "AFAIK somewhere in the future we may start generating object verifiers from torque definitions, at that point we\u0027d have to take another look. Please leave a TODO explaining the discrepancy :)",
+      "parentUuid": "d54b45c8_55562661",
+      "range": {
+        "startLine": 764,
+        "startChar": 13,
+        "endLine": 764,
+        "endChar": 33
+      },
+      "revId": "37ffe6cde6c2bd5de18cd221d2249a6c712ceb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c61ab478_4ae5efa9",
         "filename": "src/builtins/base.tq",
         "patchSetId": 7
@@ -380,6 +404,24 @@
       "side": 1,
       "message": "When I look at other classes that use int32 fields, e.g. SharedFunctionInfoWithID::unique_id and SharedFunctionInfo::flags, the former is using DECL_INT_ACCESSORS and the latter is using DECL_INT32_ACCESSORS. I\u0027ll switch all accessors in BytecodeArray to use int32_t for consistency with Torque definitions but I\u0027m not completely clear on how to safely move \"int\" fields into Torque because it doesn\u0027t have kIntSize.\n\nNB: in builtins-object-gen.cc have code like this, which seems to indicate int32 is the correct choice for the move:\nNode* frame_size \u003d ChangeInt32ToIntPtr(LoadObjectField(\n      bytecode_array, BytecodeArray::kFrameSizeOffset, MachineType::Int32()));",
       "parentUuid": "8248b1fb_e97e2d3b",
+      "revId": "37ffe6cde6c2bd5de18cd221d2249a6c712ceb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "985cfb2c_2ecf79f7",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-14T07:42:55Z",
+      "side": 1,
+      "message": "My impression is: for kIntSize object fields, \u0027kIntSize\u0027 was not chosen on purpose over \u0027kInt32Size\u0027. When we come across such fields we should consider changing them to kInt32Size, although we\u0027ll have to evaluate each one.",
+      "parentUuid": "e95ece66_2428492c",
       "revId": "37ffe6cde6c2bd5de18cd221d2249a6c712ceb2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
