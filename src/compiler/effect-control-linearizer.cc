@@ -18,6 +18,8 @@
 #include "src/objects/heap-number.h"
 #include "src/objects/oddball.h"
 
+#include "src/ptr-compr-inl.h"
+
 namespace v8 {
 namespace internal {
 namespace compiler {
@@ -1524,11 +1526,22 @@ void EffectControlLinearizer::LowerCheckMaps(Node* node, Node* frame_state) {
     auto done = __ MakeLabel();
 
     // Load the current map of the {value}.
+#ifdef V8_COMPRESS_POINTERS
+    Node* value_map = __ LoadField(AccessBuilder::ForCompressedMap(), value);
+#else
     Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
+#endif
 
     for (size_t i = 0; i < map_count; ++i) {
+#ifdef V8_COMPRESS_POINTERS
+      AllowHandleDereference allow_map_dereference;
+      int32_t int32Map = static_cast<int32_t>(CompressTagged(maps[i]->ptr()));
+      Node* map = __ Uint32Constant(int32Map);
+      Node* check = __ Word32Equal(value_map, map);
+#else
       Node* map = __ HeapConstant(maps[i]);
       Node* check = __ WordEqual(value_map, map);
+#endif
       if (i == map_count - 1) {
         __ DeoptimizeIfNot(DeoptimizeReason::kWrongMap, p.feedback(), check,
                            frame_state, IsSafetyCheck::kCriticalSafetyCheck);
@@ -1551,11 +1564,22 @@ Node* EffectControlLinearizer::LowerCompareMaps(Node* node) {
   auto done = __ MakeLabel(MachineRepresentation::kBit);
 
   // Load the current map of the {value}.
+#ifdef V8_COMPRESS_POINTERS
+  Node* value_map = __ LoadField(AccessBuilder::ForCompressedMap(), value);
+#else
   Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
+#endif
 
   for (size_t i = 0; i < map_count; ++i) {
+#ifdef V8_COMPRESS_POINTERS
+    AllowHandleDereference allow_map_dereference;
+    int32_t int32Map = static_cast<int32_t>(CompressTagged(maps[i]->ptr()));
+    Node* map = __ Uint32Constant(int32Map);
+    Node* check = __ Word32Equal(value_map, map);
+#else
     Node* map = __ HeapConstant(maps[i]);
     Node* check = __ WordEqual(value_map, map);
+#endif
     auto next_map = __ MakeLabel();
     auto passed = __ MakeLabel();
     __ Branch(check, &passed, &next_map, IsSafetyCheck::kCriticalSafetyCheck);
