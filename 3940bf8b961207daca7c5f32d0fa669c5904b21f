@@ -39,6 +39,30 @@
       "revId": "3940bf8b961207daca7c5f32d0fa669c5904b21f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78d4faad_75cfc109",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-03-14T13:24:22Z",
+      "side": 1,
+      "message": "Why current though? Don\u0027t we only want to enable if the target platform is x64?",
+      "parentUuid": "15868f89_ecda901e",
+      "range": {
+        "startLine": 211,
+        "startChar": 34,
+        "endLine": 211,
+        "endChar": 47
+      },
+      "revId": "3940bf8b961207daca7c5f32d0fa669c5904b21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
