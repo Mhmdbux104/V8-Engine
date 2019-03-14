@@ -62,7 +62,8 @@ type Context extends HeapObject generates 'TNode<Context>';
 type NativeContext extends Context;
 type String extends HeapObject generates 'TNode<String>';
 type Oddball extends HeapObject generates 'TNode<Oddball>';
-type HeapNumber extends HeapObject generates 'TNode<HeapNumber>';
+extern class HeapNumberBase extends HeapObject { value: float64; }
+extern class HeapNumber extends HeapObject {}
 type Number = Smi | HeapNumber;
 type BigInt extends HeapObject generates 'TNode<BigInt>';
 type Numeric = Number | BigInt;
