@@ -204,6 +204,7 @@ class OutOfLineCode : public ZoneObject {
   Label* exit() { return &exit_; }
   const Frame* frame() const { return frame_; }
   TurboAssembler* tasm() { return tasm_; }
+  OptimizedCompilationInfo* info() { return info_; }
   OutOfLineCode* next() const { return next_; }
 
  private:
@@ -211,6 +212,7 @@ class OutOfLineCode : public ZoneObject {
   Label exit_;
   const Frame* const frame_;
   TurboAssembler* const tasm_;
+  OptimizedCompilationInfo* const info_;
   OutOfLineCode* const next_;
 };
 

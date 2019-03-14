@@ -14,6 +14,7 @@
 #include "src/arm64/assembler-arm64.h"
 #include "src/bailout-reason.h"
 #include "src/base/bits.h"
+#include "src/counters.h"
 #include "src/globals.h"
 
 // Simulator specific helpers.
@@ -742,10 +743,12 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
 
   void CallRecordWriteStub(Register object, Register address,
                            RememberedSetAction remembered_set_action,
-                           SaveFPRegsMode fp_mode);
+                           SaveFPRegsMode fp_mode,
+                           base::Optional<Counters*> counters = base::nullopt);
   void CallRecordWriteStub(Register object, Register address,
                            RememberedSetAction remembered_set_action,
-                           SaveFPRegsMode fp_mode, Address wasm_target);
+                           SaveFPRegsMode fp_mode, Address wasm_target,
+                           base::Optional<Counters*> counters = base::nullopt);
 
   // Alternative forms of Push and Pop, taking a RegList or CPURegList that
   // specifies the registers that are to be pushed or popped. Higher-numbered
@@ -1202,6 +1205,11 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   void DecompressAnyTagged(const Register& destination,
                            const MemOperand& field_operand);
 
+  void IncrementCounter(StatsCounter* counter, int value, Register scratch1,
+                        Register scratch2);
+  void DecrementCounter(StatsCounter* counter, int value, Register scratch1,
+                        Register scratch2);
+
  protected:
   // The actual Push and Pop implementations. These don't generate any code
   // other than that required for the push or pop. This allows
@@ -1272,7 +1280,8 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   void CallRecordWriteStub(Register object, Register address,
                            RememberedSetAction remembered_set_action,
                            SaveFPRegsMode fp_mode, Handle<Code> code_target,
-                           Address wasm_target);
+                           Address wasm_target,
+                           base::Optional<Counters*> counters = base::nullopt);
 };
 
 class V8_EXPORT_PRIVATE MacroAssembler : public TurboAssembler {
@@ -1906,14 +1915,6 @@ class V8_EXPORT_PRIVATE MacroAssembler : public TurboAssembler {
   // ---------------------------------------------------------------------------
   // In-place weak references.
   void LoadWeakValue(Register out, Register in, Label* target_if_cleared);
-
-  // ---------------------------------------------------------------------------
-  // StatsCounter support
-
-  void IncrementCounter(StatsCounter* counter, int value, Register scratch1,
-                        Register scratch2);
-  void DecrementCounter(StatsCounter* counter, int value, Register scratch1,
-                        Register scratch2);
 
   // ---------------------------------------------------------------------------
   // Garbage collector support (GC).

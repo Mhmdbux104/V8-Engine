@@ -11,6 +11,7 @@
 
 #include "src/assembler.h"
 #include "src/bailout-reason.h"
+#include "src/counters.h"
 #include "src/globals.h"
 #include "src/ia32/assembler-ia32.h"
 
@@ -384,10 +385,12 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
 
   void CallRecordWriteStub(Register object, Register address,
                            RememberedSetAction remembered_set_action,
-                           SaveFPRegsMode fp_mode);
+                           SaveFPRegsMode fp_mode,
+                           base::Optional<Counters*> counters = base::nullopt);
   void CallRecordWriteStub(Register object, Register address,
                            RememberedSetAction remembered_set_action,
-                           SaveFPRegsMode fp_mode, Address wasm_target);
+                           SaveFPRegsMode fp_mode, Address wasm_target,
+                           base::Optional<Counters*> counters = base::nullopt);
 
   // Calculate how much stack space (in bytes) are required to store caller
   // registers excluding those specified in the arguments.
@@ -422,7 +425,11 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   void CallRecordWriteStub(Register object, Register address,
                            RememberedSetAction remembered_set_action,
                            SaveFPRegsMode fp_mode, Handle<Code> code_target,
-                           Address wasm_target);
+                           Address wasm_target,
+                           base::Optional<Counters*> counters = base::nullopt);
+
+  void IncrementCounter(StatsCounter* counter, int value, Register scratch);
+  void DecrementCounter(StatsCounter* counter, int value, Register scratch);
 };
 
 // MacroAssembler implements a collection of frequently used macros.
@@ -664,12 +671,6 @@ class V8_EXPORT_PRIVATE MacroAssembler : public TurboAssembler {
   // ---------------------------------------------------------------------------
   // In-place weak references.
   void LoadWeakValue(Register in_out, Label* target_if_cleared);
-
-  // ---------------------------------------------------------------------------
-  // StatsCounter support
-
-  void IncrementCounter(StatsCounter* counter, int value, Register scratch);
-  void DecrementCounter(StatsCounter* counter, int value, Register scratch);
 
   static int SafepointRegisterStackIndex(Register reg) {
     return SafepointRegisterStackIndex(reg.code());

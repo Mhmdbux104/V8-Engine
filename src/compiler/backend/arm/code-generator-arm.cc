@@ -227,10 +227,11 @@ class OutOfLineRecordWrite final : public OutOfLineCode {
     }
     if (stub_mode_ == StubCallMode::kCallWasmRuntimeStub) {
       __ CallRecordWriteStub(object_, scratch1_, remembered_set_action,
-                             save_fp_mode, wasm::WasmCode::kWasmRecordWrite);
+                             save_fp_mode, wasm::WasmCode::kWasmRecordWrite,
+                             info()->counters());
     } else {
       __ CallRecordWriteStub(object_, scratch1_, remembered_set_action,
-                             save_fp_mode);
+                             save_fp_mode, info()->counters());
     }
     if (must_save_lr_) {
       __ Pop(lr);

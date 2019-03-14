@@ -1247,7 +1247,10 @@ void CodeGenerator::ResetSpeculationPoison() {
 }
 
 OutOfLineCode::OutOfLineCode(CodeGenerator* gen)
-    : frame_(gen->frame()), tasm_(gen->tasm()), next_(gen->ools_) {
+    : frame_(gen->frame()),
+      tasm_(gen->tasm()),
+      info_(gen->info()),
+      next_(gen->ools_) {
   gen->ools_ = this;
 }
 

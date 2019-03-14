@@ -18,7 +18,8 @@ namespace internal {
 OptimizedCompilationInfo::OptimizedCompilationInfo(
     Zone* zone, Isolate* isolate, Handle<SharedFunctionInfo> shared,
     Handle<JSFunction> closure)
-    : OptimizedCompilationInfo(Code::OPTIMIZED_FUNCTION, zone) {
+    : OptimizedCompilationInfo(Code::OPTIMIZED_FUNCTION, zone,
+                               isolate->counters()) {
   DCHECK(shared->is_compiled());
   bytecode_array_ = handle(shared->GetBytecodeArray(), isolate);
   shared_info_ = shared;
@@ -36,17 +37,18 @@ OptimizedCompilationInfo::OptimizedCompilationInfo(
 }
 
 OptimizedCompilationInfo::OptimizedCompilationInfo(
-    Vector<const char> debug_name, Zone* zone, Code::Kind code_kind)
-    : OptimizedCompilationInfo(code_kind, zone) {
+    Vector<const char> debug_name, Zone* zone, Code::Kind code_kind,
+    base::Optional<Counters*> counters)
+    : OptimizedCompilationInfo(code_kind, zone, counters) {
   debug_name_ = debug_name;
 
   SetTracingFlags(
       PassesFilter(debug_name, CStrVector(FLAG_trace_turbo_filter)));
 }
 
-OptimizedCompilationInfo::OptimizedCompilationInfo(Code::Kind code_kind,
-                                                   Zone* zone)
-    : code_kind_(code_kind), zone_(zone) {
+OptimizedCompilationInfo::OptimizedCompilationInfo(
+    Code::Kind code_kind, Zone* zone, base::Optional<Counters*> counters)
+    : code_kind_(code_kind), zone_(zone), counters_(counters) {
   ConfigureFlags();
 }
 

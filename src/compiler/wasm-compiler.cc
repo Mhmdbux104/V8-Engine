@@ -6095,7 +6095,7 @@ wasm::WasmCompilationResult TurbofanWasmCompilationUnit::ExecuteCompilation(
           InstructionSelector::AlignmentRequirements()));
 
   OptimizedCompilationInfo info(GetDebugName(&zone, wasm_unit_->func_index_),
-                                &zone, Code::WASM_FUNCTION);
+                                &zone, Code::WASM_FUNCTION, counters);
   if (env->runtime_exception_support) {
     info.SetWasmRuntimeExceptionSupport();
   }
