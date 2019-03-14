@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4274148a_b8cf7d46",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1018,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-03-14T18:54:16Z",
+      "side": 1,
+      "message": "Please add a TODO to update this message when the spec issue is resolved.",
+      "revId": "d9317e6d8507f0c0918cc126bcdcf545c5c9bb18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
