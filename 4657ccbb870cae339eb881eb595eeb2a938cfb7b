@@ -16,6 +16,58 @@
       "revId": "4657ccbb870cae339eb881eb595eeb2a938cfb7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36cff3c6_df0afb52",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-14T08:30:50Z",
+      "side": 1,
+      "message": "I\u0027m not worried about the builtin call, that should be fast enough. But we may end up creating large unbalanced cons string trees... :) I\u0027ve been thinking about moving RegExp @@replace over recently, and we\u0027d need something like a StringBuilder in TQ for that.\n\nAnyways; calling StringAdd for \u0027+\u0027 lgtm for now.",
+      "parentUuid": "fc812bd9_164937df",
+      "revId": "4657ccbb870cae339eb881eb595eeb2a938cfb7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbb4a6f0_d07b0d1a",
+        "filename": "src/builtins/string-html.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-14T08:30:50Z",
+      "side": 1,
+      "message": "Not sure it matters much, but these are now ConsStrings instead of std::string concatenation.",
+      "revId": "4657ccbb870cae339eb881eb595eeb2a938cfb7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0b6996f_7aba9992",
+        "filename": "src/builtins/string-html.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-14T08:30:50Z",
+      "side": 1,
+      "message": "We\u0027ll need to update all of these in bootstrapper for arg adaption \u003d false. Seems like we don\u0027t have tests for this? :)",
+      "revId": "4657ccbb870cae339eb881eb595eeb2a938cfb7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
