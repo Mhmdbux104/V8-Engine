@@ -55,5 +55,10 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
   if (compiles) {
     i::wasm::fuzzer::InterpretAndExecuteModule(i_isolate, module_object);
   }
+  // Finally, collect garbage such that coverage for that is evenly distributed
+  // across all test cases, and to allow running multiple tests in a row without
+  // aggregating garbage.
+  isolate->RequestGarbageCollectionForTesting(
+      v8::Isolate::kFullGarbageCollection);
   return 0;
 }
