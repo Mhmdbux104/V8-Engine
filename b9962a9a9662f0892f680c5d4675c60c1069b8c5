@@ -34,6 +34,24 @@
       "revId": "b9962a9a9662f0892f680c5d4675c60c1069b8c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "184746ef_39a2b635",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-03-14T11:00:59Z",
+      "side": 0,
+      "message": "sigurds@ and jarin@ agree with this.\nFrame.h https://cs.corp.google.com/cobalt/v8/src/compiler/frame.h?l\u003d130 says that \"Slots are pointer sized\"",
+      "parentUuid": "550ed6aa_9152ba13",
+      "revId": "b9962a9a9662f0892f680c5d4675c60c1069b8c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
