@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4a8fa6d_09e76c28",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1655,
+      "author": {
+        "id": 1115999
+      },
+      "writtenOn": "2019-03-15T21:00:24Z",
+      "side": 1,
+      "message": "How about we cache the script for N Mb since its collection?",
+      "range": {
+        "startLine": 1655,
+        "startChar": 26,
+        "endLine": 1655,
+        "endChar": 41
+      },
+      "revId": "48471ef905668a4bb45fc24ab61c9348bf62827d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33ec9354_9ecce794",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1666,
+      "author": {
+        "id": 1115999
+      },
+      "writtenOn": "2019-03-15T21:00:24Z",
+      "side": 1,
+      "message": "m_cachedScriptSize",
+      "range": {
+        "startLine": 1666,
+        "startChar": 4,
+        "endLine": 1666,
+        "endChar": 26
+      },
+      "revId": "48471ef905668a4bb45fc24ab61c9348bf62827d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43d507b3_419382ac",
+        "filename": "src/inspector/v8-debugger-agent-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1115999
+      },
+      "writtenOn": "2019-03-15T21:00:24Z",
+      "side": 1,
+      "message": "m_ordinalToCollectedScriptId",
+      "range": {
+        "startLine": 208,
+        "startChar": 26,
+        "endLine": 208,
+        "endChar": 53
+      },
+      "revId": "48471ef905668a4bb45fc24ab61c9348bf62827d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
