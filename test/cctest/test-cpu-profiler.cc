@@ -1891,6 +1891,7 @@ static void CheckFunctionDetails(v8::Isolate* isolate,
   CHECK_EQ(script_id, node->GetScriptId());
   CHECK_EQ(line, node->GetLineNumber());
   CHECK_EQ(column, node->GetColumnNumber());
+  CHECK_EQ(v8::CpuProfileNode::kScript, node->GetSourceType());
 }
 
 TEST(FunctionDetails) {
