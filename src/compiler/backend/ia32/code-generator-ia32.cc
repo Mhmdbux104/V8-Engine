@@ -1953,47 +1953,58 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     }
     case kSSEF32x4Min: {
       DCHECK_EQ(i.OutputSimd128Register(), i.InputSimd128Register(0));
-      // minps doesn't propagate NaN lanes in the first source. Compare this
-      // with itself to generate 1's in those lanes (quiet NaNs) and or them
-      // with the result of minps to simulate NaN propagation.
-      __ movaps(kScratchDoubleReg, i.InputSimd128Register(0));
-      __ cmpps(kScratchDoubleReg, kScratchDoubleReg, 0x4);
+      // minps doesn't propagate NaNs or -0's in its first operand. Do minps
+      // in both orders and orps the results together. This will propagate NaNs
+      // and signed 0's while leaving correct lanes unchanged.
+      __ movaps(kScratchDoubleReg, i.InputSimd128Register(1));
+      __ minps(kScratchDoubleReg, i.OutputSimd128Register());
       __ minps(i.OutputSimd128Register(), i.InputSimd128Register(1));
       __ orps(i.OutputSimd128Register(), kScratchDoubleReg);
-
       break;
     }
     case kAVXF32x4Min: {
       CpuFeatureScope avx_scope(tasm(), AVX);
-      // See comment above for minps and NaN propagation.
-      __ vcmpneqps(kScratchDoubleReg, i.InputSimd128Register(0),
-                   i.InputSimd128Register(0));  // Is NaN?
+      // See comment above for correction of minps.
+      __ movups(kScratchDoubleReg, i.InputOperand(1));
+      __ vminps(kScratchDoubleReg, kScratchDoubleReg,
+                i.InputSimd128Register(0));
       __ vminps(i.OutputSimd128Register(), i.InputSimd128Register(0),
                 i.InputOperand(1));
       __ vorps(i.OutputSimd128Register(), i.OutputSimd128Register(),
-               kScratchDoubleReg);  // re-NaN-imate.
+               kScratchDoubleReg);
       break;
     }
     case kSSEF32x4Max: {
       DCHECK_EQ(i.OutputSimd128Register(), i.InputSimd128Register(0));
-      // maxps doesn't propagate NaN lanes in the first source. Compare this
-      // with itself to generate 1's in those lanes (quiet NaNs) and or them
-      // with the result of maxps to simulate NaN propagation.
-      __ movaps(kScratchDoubleReg, i.InputSimd128Register(0));
-      __ cmpps(kScratchDoubleReg, kScratchDoubleReg, 0x4);
+      // maxps doesn't propagate NaNs or +0's in its first operand. Do maxps
+      // in both orders. xorps the results to get the differences, orps to
+      // propagate NaNs, isolate the high bits and andnps to propagate +0's.
+      // These leave the correct lanes unchanged.
+      __ movaps(kScratchDoubleReg, i.InputSimd128Register(1));
+      __ maxps(kScratchDoubleReg, i.OutputSimd128Register());
       __ maxps(i.OutputSimd128Register(), i.InputSimd128Register(1));
-      __ orps(i.OutputSimd128Register(), kScratchDoubleReg);
+      __ xorps(i.OutputSimd128Register(), kScratchDoubleReg);
+      __ orps(kScratchDoubleReg, i.OutputSimd128Register());
+      __ psrld(i.OutputSimd128Register(), 31);
+      __ pslld(i.OutputSimd128Register(), 31);
+      __ andnps(i.OutputSimd128Register(), kScratchDoubleReg);
       break;
     }
     case kAVXF32x4Max: {
       CpuFeatureScope avx_scope(tasm(), AVX);
-      // See comment above for maxps and NaN propagation.
-      __ vcmpneqps(kScratchDoubleReg, i.InputSimd128Register(0),
-                   i.InputSimd128Register(0));
+      // See comment above for correction of maxps.
+      __ vmovups(kScratchDoubleReg, i.InputOperand(1));
+      __ vmaxps(kScratchDoubleReg, kScratchDoubleReg,
+                i.InputSimd128Register(0));
       __ vmaxps(i.OutputSimd128Register(), i.InputSimd128Register(0),
                 i.InputOperand(1));
-      __ vorps(i.OutputSimd128Register(), i.OutputSimd128Register(),
-               kScratchDoubleReg);
+      __ vxorps(i.OutputSimd128Register(), i.OutputSimd128Register(),
+                kScratchDoubleReg);
+      __ vorps(kScratchDoubleReg, kScratchDoubleReg, i.OutputSimd128Register());
+      __ vpsrld(i.OutputSimd128Register(), i.OutputSimd128Register(), 31);
+      __ vpslld(i.OutputSimd128Register(), i.OutputSimd128Register(), 31);
+      __ vandnps(i.OutputSimd128Register(), i.OutputSimd128Register(),
+                 kScratchDoubleReg);
       break;
     }
     case kSSEF32x4Eq: {
