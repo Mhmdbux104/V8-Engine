@@ -522,6 +522,8 @@ void RunF32x4BinOpTest(ExecutionTier execution_tier, LowerSimd lower_simd,
           CHECK(std::isnan(actual));
         } else {
           CHECK_EQ(expected, actual);
+          // The sign of 0's must match.
+          CHECK_EQ(std::signbit(expected), std::signbit(actual));
         }
       }
     }
