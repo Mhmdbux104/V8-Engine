@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "8d63d21f_34c788c8",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-03-15T23:04:39Z",
+      "side": 1,
+      "message": "In `GetClassScope()` which finds the closest outer class scope",
+      "parentUuid": "ae38ed6e_8e1c803d",
+      "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9999ae83_ad63b50a",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 8
@@ -47,6 +65,24 @@
       "writtenOn": "2019-03-13T01:05:31Z",
       "side": 1,
       "message": "Isn\u0027t this copying all unresolved private names from all the scopes to the class scope and not just the current scope?",
+      "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a889953_928e74ed",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1501,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-03-15T23:04:39Z",
+      "side": 1,
+      "message": "I am currently switching to doing this whenever a method is preparsed..then every time this is run, only the private names pushed in the function which the current DeclartionScope belongs to will be migrated - although the private names that cannot be resolved previously will be migrated again even if they are already in the correct zone.",
+      "parentUuid": "9999ae83_ad63b50a",
       "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "ddde9f43_a1db392b",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2073,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-03-15T23:04:39Z",
+      "side": 1,
+      "message": "Right, I\u0027ll see if it\u0027s safe to remove this when we resolve the names after parsing the class literals.",
+      "parentUuid": "6df25061_a9d71b88",
+      "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bc035c9c_e80551a1",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 8
@@ -81,6 +135,24 @@
       "writtenOn": "2019-03-13T01:05:31Z",
       "side": 1,
       "message": "Why is this function necessary? Why do we need to create a Declaration?",
+      "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01a38466_d9b42011",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2377,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-03-15T23:04:39Z",
+      "side": 1,
+      "message": "This is to track the declarations in Scope::decls_ - but that seems to be only useful for checking conflicting `var` declarations? Then it should be fine to remove this.",
+      "parentUuid": "bc035c9c_e80551a1",
       "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -104,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "2866bd76_d25be2b1",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2383,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-03-15T23:04:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ab61e596_fcab7d30",
+      "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7db3ab6_e060c2d9",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 8
@@ -118,6 +208,24 @@
       "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff1eaf4a_ffef2f4c",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2458,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-03-15T23:04:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f7db3ab6_e060c2d9",
+      "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
