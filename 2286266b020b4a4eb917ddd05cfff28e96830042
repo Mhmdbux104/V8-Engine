@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09efadd6_0dd13e5a",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 1101,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-03-15T03:37:14Z",
+      "side": 1,
+      "message": "I was thinking this might be common enough this would save some cycles burned jumping to TFS StringAdd and loading the string length. One thing I was concerned about was it might throw off this counter: https://cs.chromium.org/chromium/src/v8/src/code-stub-assembler.cc?l\u003d7269\u0026rcl\u003d3f6dd8f7b0462a669f3ed1c52519d19625a42d42\n\nNo strong feelings, happy to revert.",
+      "revId": "2286266b020b4a4eb917ddd05cfff28e96830042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
