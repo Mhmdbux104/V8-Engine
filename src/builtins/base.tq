@@ -1097,6 +1097,8 @@ extern builtin StringAdd_CheckNone(implicit context: Context)(
     String, String): String;
 operator '+' macro StringAdd(implicit context: Context)(
     a: String, b: String): String {
+  if (a == kEmptyString) return b;
+  if (b == kEmptyString) return a;
   return StringAdd_CheckNone(a, b);
 }
 
