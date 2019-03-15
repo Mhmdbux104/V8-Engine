@@ -126,6 +126,24 @@
     },
     {
       "key": {
+        "uuid": "6014491e_261c2fa1",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1324852
+      },
+      "writtenOn": "2019-03-15T14:39:00Z",
+      "side": 1,
+      "message": "CSA::AllocateRaw is still called (as a C++ function) in the tests:\n- TestAllocateFixedArrayWithFlags\n- CSA::AllocateFixedArray\n- CSA::Allocate\n- CSA::AllocateRawAligned/AllocateRawDoubleAligned\n- CSA::AllocateRaw\n\n, whereas Builtins::kAllocateRaw is already compiled with fixed FLAG_young_generation_large_objects.",
+      "parentUuid": "4e65353c_44df07a9",
+      "revId": "d0c4ed9ce54dfe0429e36775f38455a968aadc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d6727997_31f3bc4a",
         "filename": "src/builtins/builtins-internal-gen.cc",
         "patchSetId": 5
