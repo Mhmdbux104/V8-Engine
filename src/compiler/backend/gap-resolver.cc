@@ -96,9 +96,16 @@ void GapResolver::Resolve(ParallelMove* moves) {
   for (auto it = moves->begin(); it != moves->end();) {
     MoveOperands* move = *it;
     if (move->IsRedundant()) {
-      *it = moves->back();
-      moves->pop_back();
-      continue;
+      // If on the last element, just pop it and break from the loop, as the
+      // iterator is invalidated by modifying the current element.
+      if (it == moves->end() - 1) {
+        moves->pop_back();
+        break;
+      } else {
+        *it = moves->back();
+        moves->pop_back();
+        continue;
+      }
     }
     source_kinds.Add(GetKind(move->source()));
     destination_kinds.Add(GetKind(move->destination()));
