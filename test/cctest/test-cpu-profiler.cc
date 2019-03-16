@@ -225,7 +225,7 @@ TEST(TickEvents) {
   ProfilerEventsProcessor* processor =
       new SamplingEventsProcessor(CcTest::i_isolate(), generator,
                                   v8::base::TimeDelta::FromMicroseconds(100));
-  CpuProfiler profiler(isolate, profiles, generator, processor);
+  CpuProfiler profiler(isolate, kDebugNaming, profiles, generator, processor);
   profiles->StartProfiling("", false);
   processor->Start();
   ProfilerListener profiler_listener(isolate, processor);
@@ -294,7 +294,7 @@ TEST(Issue1398) {
   ProfilerEventsProcessor* processor =
       new SamplingEventsProcessor(CcTest::i_isolate(), generator,
                                   v8::base::TimeDelta::FromMicroseconds(100));
-  CpuProfiler profiler(isolate, profiles, generator, processor);
+  CpuProfiler profiler(isolate, kDebugNaming, profiles, generator, processor);
   profiles->StartProfiling("", false);
   processor->Start();
   ProfilerListener profiler_listener(isolate, processor);
@@ -1152,7 +1152,7 @@ static void TickLines(bool optimize) {
   ProfilerEventsProcessor* processor =
       new SamplingEventsProcessor(CcTest::i_isolate(), generator,
                                   v8::base::TimeDelta::FromMicroseconds(100));
-  CpuProfiler profiler(isolate, profiles, generator, processor);
+  CpuProfiler profiler(isolate, kDebugNaming, profiles, generator, processor);
   profiles->StartProfiling("", false);
   processor->Start();
   ProfilerListener profiler_listener(isolate, processor);
@@ -2821,6 +2821,137 @@ TEST(FastStopProfiling) {
   double duration = platform->CurrentClockTimeMillis() - start;
 
   CHECK_LT(duration, kWaitThreshold.InMillisecondsF());
+}
+
+TEST(StandardNaming) {
+  LocalContext env;
+  i::Isolate* isolate = CcTest::i_isolate();
+  i::HandleScope scope(isolate);
+
+  const char* source = R"(
+  function doWork(n = 1e6) {
+    let x = 1;
+    for (let i = 0; i < n; i++) {
+      x += x * x * x;
+    }
+    return x;
+  }
+
+  (function testDeclarationNamedFunction() {
+    function declNamed() {
+      doWork();
+    }
+    declNamed();
+  })();
+
+  (function testExpressionNamedFunction() {
+    (function exprNamed() {
+      doWork();
+    })();
+  })();
+
+  (function testAssignmentUnnamedFunction() {
+    let assignNamed = function() {
+      doWork();
+    }
+    assignNamed();
+  })();
+
+  (function testAssignmentNamedFunction() {
+    let assignNamed = function exprNamed() {
+      doWork();
+    }
+    assignNamed();
+  })();
+
+  (function testPropertyNamedFunction() {
+    let object = {
+      propNamed: function () {
+        doWork();
+      }
+    };
+    object.propNamed();
+  })();
+
+  (function testAssignmentPropertyNamedFunction() {
+    let object = {};
+    object.propNamed = function () {
+      doWork();
+    };
+    object.propNamed();
+  })();
+
+  (function testNestedAnonymousFunction() {
+    (function () {
+      doWork();
+    })();
+  })();
+
+  (function testOverriddenNameFunction() {
+    function originalNamed() {
+      doWork();
+    }
+    originalNamed.name = "newNamed";
+    originalNamed();
+  })();
+  )";
+
+  v8::CpuProfiler* profiler =
+      v8::CpuProfiler::New(env->GetIsolate(), kStandardNaming);
+
+  const auto profile_name = v8_str("");
+  profiler->StartProfiling(profile_name);
+  CompileRun(source);
+  auto* profile = profiler->StopProfiling(profile_name);
+  reinterpret_cast<i::CpuProfile*>(profile)->Print();
+  auto* root = profile->GetTopDownRoot();
+
+  // Script root is an anonymous function with name "".
+  auto* toplevel = FindChild(root, "");
+  CHECK(toplevel);
+
+  // Function declarations with an explicit name should use that name.
+  auto* decl_named_test =
+      GetChild(env.local(), toplevel, "testDeclarationNamedFunction");
+  CHECK(FindChild(decl_named_test, "declNamed"));
+
+  // Function expressions with an explicit name should use that name.
+  auto* expr_named_test =
+      GetChild(env.local(), toplevel, "testExpressionNamedFunction");
+  CHECK(FindChild(expr_named_test, "exprNamed"));
+
+  // Unnamed assigned function expressions should use the name of its binding.
+  auto* assign_unnamed_test =
+      GetChild(env.local(), toplevel, "testAssignmentUnnamedFunction");
+  CHECK(FindChild(assign_unnamed_test, "assignNamed"));
+
+  // Named assigned function expressions should use their own name.
+  auto* assign_named_test =
+      GetChild(env.local(), toplevel, "testAssignmentNamedFunction");
+  CHECK(FindChild(assign_named_test, "exprNamed"));
+
+  // Functions in object properties should use the property name.
+  auto* prop_named_test =
+      GetChild(env.local(), toplevel, "testPropertyNamedFunction");
+  CHECK(FindChild(prop_named_test, "propNamed"));
+
+  // Functions assigned to object properties should use the function's name.
+  // In kDebugNaming mode, this is set to object.propNamed.
+  auto* prop_assignment_named_test =
+      GetChild(env.local(), toplevel, "testAssignmentPropertyNamedFunction");
+  CHECK(FindChild(prop_assignment_named_test, ""));
+
+  // Anonymous functions should not infer a name from their scope.
+  auto* nested_anonymous_test =
+      GetChild(env.local(), toplevel, "testNestedAnonymousFunction");
+  CHECK(FindChild(nested_anonymous_test, ""));
+
+  // Overriding the "name" property should not be represented in profiles.
+  auto* overridden_name_test =
+      GetChild(env.local(), toplevel, "testOverriddenNameFunction");
+  CHECK(FindChild(overridden_name_test, "originalNamed"));
+
+  profiler->Dispose();
 }
 
 enum class EntryCountMode { kAll, kOnlyInlined };
