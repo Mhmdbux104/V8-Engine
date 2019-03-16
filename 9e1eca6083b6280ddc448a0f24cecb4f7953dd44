@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0e3ff69c_60a7ceac",
+        "filename": "src/ast/ast-value-factory.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-03-16T00:14:51Z",
+      "side": 1,
+      "message": "This was changed from using the bit field in https://chromium-review.googlesource.com/c/v8/v8/+/1400841 - the changes here can be probably removed now though, it\u0027s not currently used by this CL.",
+      "parentUuid": "d8480b10_a7235dd7",
+      "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae38ed6e_8e1c803d",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 8
@@ -252,6 +270,30 @@
     },
     {
       "key": {
+        "uuid": "6ad3efc9_9cb65c29",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-03-16T00:14:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2ca5588e_6cb8ced1",
+      "range": {
+        "startLine": 1177,
+        "startChar": 2,
+        "endLine": 1181,
+        "endChar": 48
+      },
+      "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c7e0ce3d_2ea789c1",
         "filename": "src/objects/scope-info.h",
         "patchSetId": 8
@@ -280,6 +322,24 @@
       "writtenOn": "2019-03-13T01:05:31Z",
       "side": 1,
       "message": "Why do we need all this? Can private names occur in destructuring patterns?",
+      "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e16a0620_b2f9184c",
+        "filename": "src/parsing/expression-scope.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-03-16T00:14:51Z",
+      "side": 1,
+      "message": "This is to mimic what was previously done in `ExpressionScope::ExpressionFromIdentifier`. Should I just inline this in `ParsePropertyOrPrivatePropertyName`?",
+      "parentUuid": "d3c8358e_58a22924",
       "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -320,6 +380,24 @@
     },
     {
       "key": {
+        "uuid": "bb01b78b_7353d0bb",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2771,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-03-16T00:14:51Z",
+      "side": 1,
+      "message": "It looks like we need to track the declarations for the bytecode expectation tests, or otherwise it will complain about the constant pool entry for the private name is missing? Not sure if it\u0027s just the test that needs to be updated.",
+      "parentUuid": "6b31bb9e_f9360f98",
+      "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0ed7e7af_68c68cbe",
         "filename": "src/parsing/preparser.h",
         "patchSetId": 8
@@ -334,6 +412,24 @@
       "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09b21835_3817711f",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-03-16T00:14:51Z",
+      "side": 1,
+      "message": "Right, this should be removed.",
+      "parentUuid": "0ed7e7af_68c68cbe",
+      "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
