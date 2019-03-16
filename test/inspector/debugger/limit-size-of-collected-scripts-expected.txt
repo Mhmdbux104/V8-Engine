@@ -1,0 +1,9 @@
+Checks that inspector does not retain old collected scripts.
+
+Limit scripts cache size to 10MB
+Generate 5 scripts 1MB each
+Generate 20 more scripts 1MB each
+Check that earlier scripts are gone
+Total size: 0
+Check that some of the scripts are still there
+Total scripts size > 8.5MB: true
