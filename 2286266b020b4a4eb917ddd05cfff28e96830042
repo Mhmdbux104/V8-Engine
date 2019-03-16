@@ -39,6 +39,30 @@
       "revId": "2286266b020b4a4eb917ddd05cfff28e96830042",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cecd168c_1426f676",
+        "filename": "src/builtins/string-repeat.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-03-16T23:36:59Z",
+      "side": 1,
+      "message": "Yup, for(;;) is a thing. :)\nI tried using a for-loop, but I couldn\u0027t figure out a way that preserved the early exit strategy that avoids `powerOfTwoRepeats \u003d powerOfTwoRepeats + powerOfTwoRepeats;` on the last iteration.",
+      "parentUuid": "66a662ee_12717def",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 15,
+        "endChar": 16
+      },
+      "revId": "2286266b020b4a4eb917ddd05cfff28e96830042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
