@@ -1417,33 +1417,18 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kSSEFloat32Min: {
-      Label compare_swap, done_compare;
+      XMMRegister dst = i.OutputDoubleRegister();
+      DCHECK_EQ(dst, i.InputDoubleRegister(0));
       if (instr->InputAt(1)->IsFPRegister()) {
-        __ Ucomiss(i.InputDoubleRegister(0), i.InputDoubleRegister(1));
-      } else {
-        __ Ucomiss(i.InputDoubleRegister(0), i.InputOperand(1));
-      }
-      auto ool =
-          new (zone()) OutOfLineLoadFloat32NaN(this, i.OutputDoubleRegister());
-      __ j(parity_even, ool->entry());
-      __ j(below, &done_compare, Label::kNear);
-      __ j(above, &compare_swap, Label::kNear);
-      if (instr->InputAt(1)->IsFPRegister()) {
-        __ Movmskps(kScratchRegister, i.InputDoubleRegister(1));
+        __ movaps(kScratchDoubleReg, i.InputDoubleRegister(1));
+        __ minps(kScratchDoubleReg, dst);
+        __ minps(dst, i.InputDoubleRegister(1));
       } else {
         __ Movss(kScratchDoubleReg, i.InputOperand(1));
-        __ Movmskps(kScratchRegister, kScratchDoubleReg);
+        __ minps(kScratchDoubleReg, dst);
+        __ minps(dst, i.InputOperand(1));
       }
-      __ testl(kScratchRegister, Immediate(1));
-      __ j(zero, &done_compare, Label::kNear);
-      __ bind(&compare_swap);
-      if (instr->InputAt(1)->IsFPRegister()) {
-        __ Movss(i.InputDoubleRegister(0), i.InputDoubleRegister(1));
-      } else {
-        __ Movss(i.InputDoubleRegister(0), i.InputOperand(1));
-      }
-      __ bind(&done_compare);
-      __ bind(ool->exit());
+      __ orps(dst, kScratchDoubleReg);
       break;
     }
     case kSSEFloat64Max: {
@@ -1472,33 +1457,18 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kSSEFloat64Min: {
-      Label compare_swap, done_compare;
+      XMMRegister dst = i.OutputDoubleRegister();
+      DCHECK_EQ(dst, i.InputDoubleRegister(0));
       if (instr->InputAt(1)->IsFPRegister()) {
-        __ Ucomisd(i.InputDoubleRegister(0), i.InputDoubleRegister(1));
-      } else {
-        __ Ucomisd(i.InputDoubleRegister(0), i.InputOperand(1));
-      }
-      auto ool =
-          new (zone()) OutOfLineLoadFloat64NaN(this, i.OutputDoubleRegister());
-      __ j(parity_even, ool->entry());
-      __ j(below, &done_compare, Label::kNear);
-      __ j(above, &compare_swap, Label::kNear);
-      if (instr->InputAt(1)->IsFPRegister()) {
-        __ Movmskpd(kScratchRegister, i.InputDoubleRegister(1));
+        __ movapd(kScratchDoubleReg, i.InputDoubleRegister(1));
+        __ minpd(kScratchDoubleReg, dst);
+        __ minpd(dst, i.InputDoubleRegister(1));
       } else {
         __ Movsd(kScratchDoubleReg, i.InputOperand(1));
-        __ Movmskpd(kScratchRegister, kScratchDoubleReg);
+        __ minpd(kScratchDoubleReg, dst);
+        __ minpd(dst, i.InputOperand(1));
       }
-      __ testl(kScratchRegister, Immediate(1));
-      __ j(zero, &done_compare, Label::kNear);
-      __ bind(&compare_swap);
-      if (instr->InputAt(1)->IsFPRegister()) {
-        __ Movsd(i.InputDoubleRegister(0), i.InputDoubleRegister(1));
-      } else {
-        __ Movsd(i.InputDoubleRegister(0), i.InputOperand(1));
-      }
-      __ bind(&done_compare);
-      __ bind(ool->exit());
+      __ orpd(dst, kScratchDoubleReg);
       break;
     }
     case kSSEFloat64Abs: {
@@ -2302,24 +2272,29 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     }
     case kX64F32x4Min: {
       DCHECK_EQ(i.OutputSimd128Register(), i.InputSimd128Register(0));
-      // minps doesn't propagate NaN lanes in the first source. Compare this
-      // with itself to generate 1's in those lanes (quiet NaNs) and or them
-      // with the result of minps to simulate NaN propagation.
-      __ movaps(kScratchDoubleReg, i.InputSimd128Register(0));
-      __ cmpps(kScratchDoubleReg, kScratchDoubleReg, 0x4);
+      // minps doesn't propagate NaNs or -0's in its first operand. Do minps
+      // in both orders and orps the results together. This will propagate NaNs
+      // and signed 0's while leaving correct lanes unchanged.
+      __ movaps(kScratchDoubleReg, i.InputSimd128Register(1));
+      __ minps(kScratchDoubleReg, i.OutputSimd128Register());
       __ minps(i.OutputSimd128Register(), i.InputSimd128Register(1));
       __ orps(i.OutputSimd128Register(), kScratchDoubleReg);
       break;
     }
     case kX64F32x4Max: {
       DCHECK_EQ(i.OutputSimd128Register(), i.InputSimd128Register(0));
-      // maxps doesn't propagate NaN lanes in the first source. Compare this
-      // with itself to generate 1's in those lanes (quiet NaNs) and or them
-      // with the result of maxps to simulate NaN propagation.
-      __ movaps(kScratchDoubleReg, i.InputSimd128Register(0));
-      __ cmpps(kScratchDoubleReg, kScratchDoubleReg, 0x4);
+      // maxps doesn't propagate NaNs or +0's in its first operand. Do maxps
+      // in both orders. xorps the results to get the differences, orps to
+      // propagate NaNs, isolate the high bits and andnps to propagate +0's.
+      // These leave the correct lanes unchanged.
+      __ movaps(kScratchDoubleReg, i.InputSimd128Register(1));
+      __ maxps(kScratchDoubleReg, i.OutputSimd128Register());
       __ maxps(i.OutputSimd128Register(), i.InputSimd128Register(1));
-      __ orps(i.OutputSimd128Register(), kScratchDoubleReg);
+      __ xorps(i.OutputSimd128Register(), kScratchDoubleReg);
+      __ orps(kScratchDoubleReg, i.OutputSimd128Register());
+      __ psrld(i.OutputSimd128Register(), 31);
+      __ pslld(i.OutputSimd128Register(), 31);
+      __ andnps(i.OutputSimd128Register(), kScratchDoubleReg);
       break;
     }
     case kX64F32x4Eq: {
