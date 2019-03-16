@@ -4159,6 +4159,47 @@ void TurboAssembler::LoadRootRegisterOffset(Register destination,
   }
 }
 
+void TurboAssembler::lock(Register address) {
+  Label check_lock;
+  bind(&check_lock);
+  ll(t9, MemOperand(address, 0));
+  bne(t9, zero_reg, &check_lock);
+  li(t9, 1);  // one instr. in delay slot.
+  sc(t9, MemOperand(address, 0));
+  beq(t9, zero_reg, &check_lock);
+  synci();
+}
+
+// we do not use this directly, we can put the 'sw' instrcution
+// in the jump slot. see JumpVolatileTarget.
+void TurboAssembler::unlock(Register address) {
+  sync();
+  sw(zero_reg, MemOperand(address, 0));
+}
+
+// 19 instrs
+void TurboAssembler::JumpVolatileTarget(Address target, RelocInfo::Mode rmode,
+          Condition cond, Register rs, const Operand& rt, BranchDelaySlot bd) {
+  DCHECK(!RelocInfo::IsCodeTarget(rmode));
+
+  Register scratch_address = at;
+  Address lock_bit_address = reinterpret_cast<Address>(&lock_bit);
+  // max 6 instrs
+  li(scratch_address, Operand(lock_bit_address, RelocInfo::NONE));
+
+  lock(scratch_address);  // 6 instrs
+
+  while (!__sync_bool_compare_and_swap(&lock_bit, 0, 1)) {
+  }
+
+  li(t9, Operand(target, rmode));  // 4 instrs
+
+  jr(t9);
+  sw(zero_reg, MemOperand(at, 0));  // unlock, in daley slot.
+  while (!__sync_bool_compare_and_swap(&lock_bit, 1, 0)) {
+  }
+}
+
 void TurboAssembler::Jump(Register target, Condition cond, Register rs,
                           const Operand& rt, BranchDelaySlot bd) {
   BlockTrampolinePoolScope block_trampoline_pool(this);

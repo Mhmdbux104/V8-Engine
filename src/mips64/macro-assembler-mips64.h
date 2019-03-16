@@ -73,6 +73,9 @@ Register GetRegisterThatIsNotOneOf(Register reg1,
                                    Register reg5 = no_reg,
                                    Register reg6 = no_reg);
 
+// 0 : not lock  1 : locked
+static volatile int lock_bit = 0;
+
 // -----------------------------------------------------------------------------
 // Static helper functions.
 
@@ -238,6 +241,10 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
 #define COND_ARGS Condition cond = al, Register rs = zero_reg, \
   const Operand& rt = Operand(zero_reg), BranchDelaySlot bd = PROTECT
 
+  void lock(Register lock_bit);
+  void unlock(Register lock_bit);
+
+  void JumpVolatileTarget(Address target, RelocInfo::Mode rmode, COND_ARGS);
   void Jump(Register target, COND_ARGS);
   void Jump(intptr_t target, RelocInfo::Mode rmode, COND_ARGS);
   void Jump(Address target, RelocInfo::Mode rmode, COND_ARGS);

@@ -1852,6 +1852,13 @@ void Assembler::jr(Register rs) {
 }
 
 
+void Assembler::jr_hb(Register rs) {
+  BlockTrampolinePoolScope block_trampoline_pool(this);
+  GenInstrRegister(SPECIAL, rs, zero_reg, zero_reg, 0x10, JALR);
+  BlockTrampolinePoolFor(1);  // For associated delay slot.
+}
+
+
 void Assembler::jalr(Register rs, Register rd) {
   DCHECK(rs.code() != rd.code());
   BlockTrampolinePoolScope block_trampoline_pool(this);
@@ -2678,6 +2685,10 @@ void Assembler::tne(Register rs, Register rt, uint16_t code) {
 void Assembler::sync() {
   Instr sync_instr = SPECIAL | SYNC;
   emit(sync_instr);
+}
+
+void Assembler::synci() {
+  GenInstrImmediate(REGIMM, zero_reg, SYNCI, 0);
 }
 
 // Move from HI/LO register.

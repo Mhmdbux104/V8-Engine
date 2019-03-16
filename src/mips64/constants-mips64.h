@@ -610,6 +610,7 @@ enum SecondaryField : uint32_t {
   BGEZALL = ((2U << 3) + 3) << 16,
   DAHI = ((0U << 3) + 6) << 16,
   DATI = ((3U << 3) + 6) << 16,
+  SYNCI = 0x1FU << 16,
 
   // COP1 Encoding of rs Field.
   MFC1 = ((0U << 3) + 0) << 21,

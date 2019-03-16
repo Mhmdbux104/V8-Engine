@@ -487,6 +487,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
 
   void jalr(Register rs, Register rd = ra);
   void jr(Register target);
+  void jr_hb(Register target);
   void jic(Register rt, int16_t offset);
   void jialc(Register rt, int16_t offset);
 
@@ -632,6 +633,9 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
 
   // Memory barrier instruction.
   void sync();
+
+  // Flush icache instruction.
+  void synci();
 
   // Move from HI/LO register.
   void mfhi(Register rd);

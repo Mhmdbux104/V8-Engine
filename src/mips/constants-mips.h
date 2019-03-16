@@ -580,6 +580,7 @@ enum SecondaryField : uint32_t {
   BLTZAL = ((2U << 3) + 0) << 16,
   BGEZAL = ((2U << 3) + 1) << 16,
   BGEZALL = ((2U << 3) + 3) << 16,
+  SYNCI = 0x1FU << 16,
 
   // COP1 Encoding of rs Field.
   MFC1 = ((0U << 3) + 0) << 21,
