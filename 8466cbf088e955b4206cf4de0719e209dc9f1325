@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "58ee4145_67ed9c41",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-03-16T00:55:12Z",
+      "side": 1,
+      "message": "I think symbolicate is the right verb here, there\u0027s some prior art elsewhere in Chromium (https://cs.chromium.org/chromium/src/tools/mac/symbolicate_crash.py?type\u003dcs\u0026q\u003dsymbolicate\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d65).",
+      "parentUuid": "7d35ea49_99d6440e",
+      "range": {
+        "startLine": 140,
+        "startChar": 29,
+        "endLine": 140,
+        "endChar": 40
+      },
+      "revId": "8466cbf088e955b4206cf4de0719e209dc9f1325",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3be7eff3_68c00aea",
         "filename": "src/profiler/profile-generator-inl.h",
         "patchSetId": 3
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "94bae7d0_3105f071",
+        "filename": "src/profiler/profile-generator-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-03-16T00:55:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3be7eff3_68c00aea",
+      "revId": "8466cbf088e955b4206cf4de0719e209dc9f1325",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "673288f9_6c62c9be",
         "filename": "src/profiler/profile-generator-inl.h",
         "patchSetId": 3
@@ -56,6 +98,24 @@
       "revId": "8466cbf088e955b4206cf4de0719e209dc9f1325",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "840497bb_7f605751",
+        "filename": "src/profiler/profile-generator-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-03-16T00:55:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "673288f9_6c62c9be",
+      "revId": "8466cbf088e955b4206cf4de0719e209dc9f1325",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
