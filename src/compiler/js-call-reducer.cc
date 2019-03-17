@@ -5174,8 +5174,10 @@ Reduction JSCallReducer::ReduceStringPrototypeStartsWith(Node* node) {
     return NoChange();
   }
 
+  // 1. Let O be ? RequireObjectCoercible(this value).
   Node* string = NodeProperties::GetValueInput(node, 1);
   Node* search_string = NodeProperties::GetValueInput(node, 2);
+  // 7. Assert: If position is undefined, then pos is 0.
   Node* position = node->op()->ValueInputCount() >= 4
                        ? NodeProperties::GetValueInput(node, 3)
                        : jsgraph()->ZeroConstant();
@@ -5185,35 +5187,45 @@ Reduction JSCallReducer::ReduceStringPrototypeStartsWith(Node* node) {
   HeapObjectMatcher m(search_string);
   if (m.HasValue()) {
     ObjectRef target_ref = m.Ref(broker());
+    // 5. Let searchStr be ? ToString(searchString).
     if (target_ref.IsString()) {
       StringRef str = target_ref.AsString();
       if (str.length() == 1) {
-        // Ensure that the {string} is actually a String.
+        // 2. Let S be ? ToString(O).
         string = effect = graph()->NewNode(
             simplified()->CheckString(p.feedback()), string, effect, control);
+        // 6. Let pos be ? ToInteger(position).
         position = effect = graph()->NewNode(
             simplified()->CheckSmi(p.feedback()), position, effect, control);
 
+        // 8. Let len be the length of S.
         Node* string_length =
             graph()->NewNode(simplified()->StringLength(), string);
-        Node* check =
-            graph()->NewNode(simplified()->NumberEqual(), string_length,
-                             jsgraph()->ZeroConstant());
+        // 9. Let start be min(max(pos, 0), len).
+        Node* unsigned_position = graph()->NewNode(
+            simplified()->NumberMax(), position, jsgraph()->ZeroConstant());
+        Node* start = graph()->NewNode(simplified()->NumberMin(),
+                                       unsigned_position, string_length);
+
+        // 11. If searchLength + start is greater than len, return false.
+        Node* index_val = graph()->NewNode(simplified()->NumberAdd(), start,
+                                           jsgraph()->OneConstant());
+        Node* check = graph()->NewNode(simplified()->NumberLessThan(),
+                                       string_length, index_val);
         Node* branch = graph()->NewNode(common()->Branch(BranchHint::kTrue),
                                         check, control);
 
-        // Length of {string} is zero.
+        // Return false
         Node* if_true = graph()->NewNode(common()->IfTrue(), branch);
         Node* etrue = effect;
         Node* vtrue = jsgraph()->FalseConstant();
 
-        // Length of {string} is greater than zero.
         Node* if_false = graph()->NewNode(common()->IfFalse(), branch);
         Node* efalse = effect;
         Node* vfalse;
         {
           Node* masked_position =
-              graph()->NewNode(simplified()->PoisonIndex(), position);
+              graph()->NewNode(simplified()->PoisonIndex(), start);
           Node* string_first = efalse =
               graph()->NewNode(simplified()->StringCharCodeAt(), string,
                                masked_position, efalse, control);
