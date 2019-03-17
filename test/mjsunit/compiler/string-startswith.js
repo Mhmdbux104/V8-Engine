@@ -5,7 +5,7 @@
 // Flags: --allow-natives-syntax --opt
 
 (function() {
-  function foo(string) { return string.startsWith('a'); }
+  function foo(string, pos) { return string.startsWith('a', pos); }
 
   %PrepareFunctionForOptimization(foo);
   assertEquals(false, foo(''));
@@ -18,4 +18,14 @@
   assertEquals(false, foo('ba'));
   assertEquals(true, foo('abc'));
   assertOptimized(foo);
+})();
+
+(function() {
+  function g(n) { return "abc".startsWith("a", n); }
+
+  %PrepareFunctionForOptimization(g);
+  g(1);
+  g(2);
+  %OptimizeFunctionOnNextCall(g);
+  g(3);
 })();
