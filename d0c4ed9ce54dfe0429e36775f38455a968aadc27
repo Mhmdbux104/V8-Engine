@@ -144,6 +144,24 @@
     },
     {
       "key": {
+        "uuid": "fe29593f_2da9b4ef",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-18T09:03:47Z",
+      "side": 1,
+      "message": "Hannes confirmed a few days ago that FLAG_young_generation_large_objects is intended to be fixed at compile-time. The runtime value should never differ from the compile-time value. He will change its definition to use DEFINE_BOOL_READONLY in flag-definitions.h. \n\nSo I don\u0027t think there is a problem with referencing the flag value directly here. Do you agree?",
+      "parentUuid": "6014491e_261c2fa1",
+      "revId": "d0c4ed9ce54dfe0429e36775f38455a968aadc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d6727997_31f3bc4a",
         "filename": "src/builtins/builtins-internal-gen.cc",
         "patchSetId": 5
