@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe1f69f4_28a98509",
+        "filename": "src/builtins/builtins-async-iterator-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-03-18T07:06:14Z",
+      "side": 1,
+      "message": "According to the spec change, the following lines should be marked with\n// Let valueWrapper be PromiseResolve(%Promise%, « value »).\n// IfAbruptRejectPromise(valueWrapper, promiseCapability).",
+      "range": {
+        "startLine": 140,
+        "startChar": 2,
+        "endLine": 140,
+        "endChar": 53
+      },
+      "revId": "26be0d1452d3a16d416a342d6c42521870c66d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f0a5c62_d98f2797",
+        "filename": "test/mjsunit/harmony/async-iterators-resolve.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-03-18T07:06:14Z",
+      "side": 1,
+      "message": "Nit: 2019",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "26be0d1452d3a16d416a342d6c42521870c66d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
