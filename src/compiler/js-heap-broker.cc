@@ -2768,6 +2768,7 @@ void NativeContextData::Serialize(JSHeapBroker* broker) {
 
 void JSFunctionRef::Serialize() {
   if (broker()->mode() == JSHeapBroker::kDisabled) return;
+  if (broker()->mode() == JSHeapBroker::kSerialized) return;
   CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
   data()->AsJSFunction()->Serialize(broker());
 }
