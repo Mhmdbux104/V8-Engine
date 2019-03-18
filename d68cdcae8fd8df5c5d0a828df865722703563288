@@ -46,6 +46,30 @@
       "revId": "d68cdcae8fd8df5c5d0a828df865722703563288",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4da3ec5_eab5afa8",
+        "filename": "src/compiler/types.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-03-18T12:36:45Z",
+      "side": 0,
+      "message": "The idea here was that if we had a string then it must also contain the internalized bits (so that we account for possible internalization). Would it be too hard to enforce similar invariants for your new zoo of bitset types?",
+      "parentUuid": "e894bb02_4acc95f1",
+      "range": {
+        "startLine": 400,
+        "startChar": 2,
+        "endLine": 400,
+        "endChar": 67
+      },
+      "revId": "d68cdcae8fd8df5c5d0a828df865722703563288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
