@@ -354,7 +354,7 @@ DEFINE_INT(interrupt_budget, 144 * KB,
 #undef FLAG
 #define FLAG FLAG_FULL
 
-DEFINE_INT(collect_feedback_scale_factor, 6,
+DEFINE_INT(collect_feedback_scale_factor, 2,
            "Scale factor used to compute the budget after which v8 starts"
            "collecting type feedback")
 DEFINE_BOOL(lazy_feedback_allocation, true, "Allocate feedback vectors lazily")
