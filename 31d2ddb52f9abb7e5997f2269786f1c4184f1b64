@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9ec1227_03e391e6",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 10390,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-18T09:19:56Z",
+      "side": 1,
+      "message": "Nit: static_cast\u003cint\u003e \nNit2: what are the types of both sides? we only need one cast, right?\nNit3: Casts will not be needed once both HeapNumber and Oddball are in Torque, right? Let\u0027s add a TODO to remove them?",
+      "revId": "31d2ddb52f9abb7e5997f2269786f1c4184f1b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
