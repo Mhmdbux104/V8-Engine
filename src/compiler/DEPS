@@ -1,0 +1,11 @@
+# Copyright 2015 the V8 project authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+specific_include_rules = {
+  # Clients of this interface shouldn't depend on lots of compiler internals.
+  # Do not include anything from src/compiler here!
+  "code-assembler.h": [
+    "-src/compiler",
+  ],
+}
