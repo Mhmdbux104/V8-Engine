@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb3e1361_2df7ec38",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-03-18T14:13:13Z",
+      "side": 1,
+      "message": "@Benedikt Please double-check if that\u0027s the behaviour we want, as previously it seems we counted the small functions towards the budget.",
+      "range": {
+        "startLine": 672,
+        "startChar": 0,
+        "endLine": 673,
+        "endChar": 30
+      },
+      "revId": "1b766cf477e994e5c3e72d39098aa5cfd57ccdcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
