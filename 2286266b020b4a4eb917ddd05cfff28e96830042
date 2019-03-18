@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "888faf4c_d7705dc5",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 1101,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-03-18T12:35:26Z",
+      "side": 1,
+      "message": "Done, reverted.",
+      "parentUuid": "366ca1d3_876cdf69",
+      "revId": "2286266b020b4a4eb917ddd05cfff28e96830042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66a662ee_12717def",
         "filename": "src/builtins/string-repeat.tq",
         "patchSetId": 2
