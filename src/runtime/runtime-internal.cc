@@ -13,6 +13,7 @@
 #include "src/conversions.h"
 #include "src/counters.h"
 #include "src/debug/debug.h"
+#include "src/feedback-vector-inl.h"
 #include "src/frames-inl.h"
 #include "src/isolate-inl.h"
 #include "src/message-template.h"
@@ -268,6 +269,22 @@ RUNTIME_FUNCTION(Runtime_StackGuard) {
   }
 
   return isolate->stack_guard()->HandleInterrupts();
+}
+
+RUNTIME_FUNCTION(Runtime_BytecodeBudgetInterrupt) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(JSFunction, function, 0);
+  if (!function->has_feedback_vector()) {
+    JSFunction::EnsureFeedbackVector(function);
+    function->feedback_vector()->set_invocation_count(1);
+    return ReadOnlyRoots(isolate).undefined_value();
+  }
+  // Handle interrupts.
+  {
+    SealHandleScope shs(isolate);
+    return isolate->stack_guard()->HandleInterrupts();
+  }
 }
 
 RUNTIME_FUNCTION(Runtime_Interrupt) {
