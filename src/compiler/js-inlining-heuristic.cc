@@ -96,7 +96,7 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
     return NoChange();
   }
 
-  bool can_inline = false, small_inline = true;
+  bool can_inline = false, force_inline_small = true;
   candidate.total_size = 0;
   Node* frame_state = NodeProperties::GetFrameStateInput(node);
   FrameStateInfo const& frame_info = FrameStateInfoOf(frame_state->op());
@@ -128,8 +128,9 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
       can_inline = true;
       candidate.total_size += bytecode->length();
     }
-    if (!IsSmallInlineFunction(bytecode)) {
-      small_inline = false;
+    // We don't force inline small functions if any of them is not inlineable
+    if (!IsSmallInlineFunction(bytecode) || !candidate.can_inline_function[i]) {
+      force_inline_small = false;
     }
   }
   if (!can_inline) return NoChange();
@@ -164,8 +165,8 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
   }
 
   // Forcibly inline small functions here. In the case of polymorphic inlining
-  // small_inline is set only when all functions are small.
-  if (small_inline &&
+  // force_inline_small is set only when all functions are small.
+  if (force_inline_small &&
       cumulative_count_ < FLAG_max_inlined_bytecode_size_absolute) {
     TRACE("Inlining small function(s) at call site #%d:%s\n", node->id(),
           node->op()->mnemonic());
