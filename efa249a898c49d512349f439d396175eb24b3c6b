@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "866b7b9b_6cbdd9aa",
+        "filename": "src/objects/object-macros-undef.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-03-18T19:01:38Z",
+      "side": 0,
+      "message": "I removed unused macros.",
+      "revId": "efa249a898c49d512349f439d396175eb24b3c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
