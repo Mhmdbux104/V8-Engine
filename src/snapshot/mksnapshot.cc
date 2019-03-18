@@ -9,6 +9,7 @@
 #include "include/libplatform/libplatform.h"
 #include "src/assembler-arch.h"
 #include "src/base/platform/platform.h"
+#include "src/d8.h"  // For CStringHasher.
 #include "src/flags.h"
 #include "src/msan.h"
 #include "src/snapshot/embedded-file-writer.h"
@@ -246,6 +247,10 @@ void WriteEmbeddedFile(i::EmbeddedFileWriter* writer) {
 }
 }  // namespace
 
+typedef std::unordered_map<const char*, int, v8::CStringHasher, i::StringEquals>
+    CounterMap;
+CounterMap* counter_map_;
+
 int main(int argc, char** argv) {
   v8::base::EnsureConsoleOutput();
 
@@ -287,7 +292,18 @@ int main(int argc, char** argv) {
     i::DisableEmbeddedBlobRefcounting();
     v8::StartupData blob;
     {
+      counter_map_ = new CounterMap();
       v8::Isolate* isolate = v8::Isolate::Allocate();
+      if (i::FLAG_native_code_counters || i::FLAG_dump_counters ||
+          i::FLAG_dump_counters_nvp) {
+        isolate->SetCounterFunction([](const char* name) -> int* {
+          auto map_entry = counter_map_->find(name);
+          if (map_entry == counter_map_->end()) {
+            counter_map_->emplace(name, 0);
+          }
+          return &counter_map_->at(name);
+        });
+      }
       if (i::FLAG_embedded_builtins) {
         // Set code range such that relative jumps for builtins to
         // builtin calls in the snapshot are possible.
@@ -307,6 +323,44 @@ int main(int argc, char** argv) {
         WriteEmbeddedFile(&embedded_writer);
       }
       blob = CreateSnapshotDataBlob(&snapshot_creator, embed_script.get());
+      if (i::FLAG_dump_counters || i::FLAG_dump_counters_nvp) {
+        std::vector<std::pair<const char*, int>> counters(counter_map_->begin(),
+                                                          counter_map_->end());
+        std::sort(counters.begin(), counters.end(),
+                  [](const std::pair<const char*, int>& lhs,
+                     const std::pair<const char*, int>& rhs) {
+                    return strcmp(lhs.first, rhs.first) < 0;
+                  });
+
+        if (i::FLAG_dump_counters_nvp) {
+          // Dump counters as name-value pairs.
+          for (auto counter : counters) {
+            printf("\"%s\"=%i\n", counter.first, counter.second);
+          }
+        } else {
+          // Dump counters in formatted boxes.
+          printf(
+              "+---------------------------------------------------------------"
+              "-+"
+              "-------------+\n");
+          printf(
+              "| Name                                                          "
+              " |"
+              " Value       |\n");
+          printf(
+              "+---------------------------------------------------------------"
+              "-+"
+              "-------------+\n");
+          for (auto counter : counters) {
+            printf("| %-62s | %11i |\n", counter.first, counter.second);
+          }
+          printf(
+              "+---------------------------------------------------------------"
+              "-+"
+              "-------------+\n");
+        }
+      }
+      delete counter_map_;
     }
 
     if (warmup_script) {
