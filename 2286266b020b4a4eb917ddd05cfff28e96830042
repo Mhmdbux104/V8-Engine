@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "366ca1d3_876cdf69",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 1101,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-18T10:17:38Z",
+      "side": 1,
+      "message": "I\u0027m not worried about the counter, but not sure this is worth it. The builtin call is cheap and somehow I don\u0027t think we\u0027ll try to add empty strings often enough for this to pay off(?) So slight pref for reverting.",
+      "parentUuid": "09efadd6_0dd13e5a",
+      "revId": "2286266b020b4a4eb917ddd05cfff28e96830042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "66a662ee_12717def",
         "filename": "src/builtins/string-repeat.tq",
         "patchSetId": 2
