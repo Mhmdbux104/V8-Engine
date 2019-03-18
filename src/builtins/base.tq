@@ -67,7 +67,9 @@ extern class Oddball extends HeapObject {
   type_of: String;
   kind: Smi;
 }
-type HeapNumber extends HeapObject generates 'TNode<HeapNumber>';
+extern class HeapNumberBase extends HeapObject { value: float64; }
+extern class HeapNumber extends HeapObject {}
+extern class MutableHeapNumber extends HeapNumberBase {}
 type Number = Smi | HeapNumber;
 type BigInt extends HeapObject generates 'TNode<BigInt>';
 type Numeric = Number | BigInt;
@@ -319,6 +321,11 @@ type FixedTypedArray extends FixedTypedArrayBase
 extern class SloppyArgumentsElements extends FixedArray {}
 type NumberDictionary extends HeapObject
     generates 'TNode<NumberDictionary>';
+
+extern class FreeSpace extends HeapObject {
+  size: Smi;
+  next: Object;
+}
 
 // %RawDownCast should *never* be used anywhere in Torque code except for
 // in Torque-based UnsafeCast operators preceeded by an appropriate
