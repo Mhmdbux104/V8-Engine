@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "241cea12_f4226bd7",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-03-18T14:42:04Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be of type FreeSpace? If that is currently not possible in Torque, kindly file a bug and reference it here. Also HeapObject might be better in that case.",
+      "range": {
+        "startLine": 321,
+        "startChar": 8,
+        "endLine": 321,
+        "endChar": 14
+      },
+      "revId": "31d2ddb52f9abb7e5997f2269786f1c4184f1b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b9ec1227_03e391e6",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 7
@@ -13,6 +36,23 @@
       "writtenOn": "2019-03-18T09:19:56Z",
       "side": 1,
       "message": "Nit: static_cast\u003cint\u003e \nNit2: what are the types of both sides? we only need one cast, right?\nNit3: Casts will not be needed once both HeapNumber and Oddball are in Torque, right? Let\u0027s add a TODO to remove them?",
+      "revId": "31d2ddb52f9abb7e5997f2269786f1c4184f1b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a892a4b_ee2f863b",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-03-18T14:42:04Z",
+      "side": 1,
+      "message": "Does it make sense to include \"VerifyHeapPointer(isolate, next());\" here?",
       "revId": "31d2ddb52f9abb7e5997f2269786f1c4184f1b64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
