@@ -57,18 +57,32 @@ CAST_ACCESSOR(AsmWasmData)
   }                                                    \
   ACCESSORS(holder, name, type, offset)
 
-#define READ_PRIMITIVE_FIELD(p, type, offset) \
-  (*reinterpret_cast<type const*>(FIELD_ADDR(p, offset)))
-
-#define WRITE_PRIMITIVE_FIELD(p, type, offset, value) \
-  (*reinterpret_cast<type*>(FIELD_ADDR(p, offset)) = value)
-
-#define PRIMITIVE_ACCESSORS(holder, name, type, offset) \
-  type holder::name() const {                           \
-    return READ_PRIMITIVE_FIELD(*this, type, offset);   \
-  }                                                     \
-  void holder::set_##name(type value) {                 \
-    WRITE_PRIMITIVE_FIELD(*this, type, offset, value);  \
+#define PRIMITIVE_ACCESSORS(holder, name, type, offset)                       \
+  type holder::name() const {                                                 \
+    if (COMPRESS_POINTERS_BOOL && sizeof(type) > kTaggedSize) {               \
+      /* TODO(ishell, v8:8875): When pointer compression is enabled the    */ \
+      /* [u]intptr_t fields (external pointers) are only kTaggedSize       */ \
+      /* aligned so in order to avoid undefined behavior we have to access */ \
+      /* these values from C++ using the respective macros although both   */ \
+      /* x64 and arm64 architectures (where pointer compression supported) */ \
+      /* allow unaligned access. */                                           \
+      return ReadUnalignedValue<type>(FIELD_ADDR(*this, offset));             \
+    } else {                                                                  \
+      return *reinterpret_cast<type const*>(FIELD_ADDR(*this, offset));       \
+    }                                                                         \
+  }                                                                           \
+  void holder::set_##name(type value) {                                       \
+    if (COMPRESS_POINTERS_BOOL && sizeof(type) > kTaggedSize) {               \
+      /* TODO(ishell, v8:8875): When pointer compression is enabled the    */ \
+      /* [u]intptr_t fields (external pointers) are only kTaggedSize       */ \
+      /* aligned so in order to avoid undefined behavior we have to access */ \
+      /* these values from C++ using the respective macros although both   */ \
+      /* x64 and arm64 architectures (where pointer compression supported) */ \
+      /* allow unaligned access. */                                           \
+      WriteUnalignedValue<type>(FIELD_ADDR(*this, offset), value);            \
+    } else {                                                                  \
+      *reinterpret_cast<type*>(FIELD_ADDR(*this, offset)) = value;            \
+    }                                                                         \
   }
 
 // WasmModuleObject
