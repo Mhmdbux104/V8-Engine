@@ -91,6 +91,9 @@ declare_args() {
   # Enable code comments for builtins in the snapshot (impacts performance).
   v8_enable_snapshot_code_comments = false
 
+  # Enable native counters from the snapshot (impacts performance).
+  v8_enable_snapshot_native_code_counters = false
+
   # Enable code-generation-time checking of types in the CodeStubAssembler.
   v8_enable_verify_csa = false
 
@@ -1171,6 +1174,10 @@ template("run_mksnapshot") {
       args += [ "--code-comments" ]
     }
 
+    if (v8_enable_snapshot_native_code_counters) {
+      args += [ "--native-code-counters" ]
+    }
+
     if (v8_enable_fast_mksnapshot) {
       args += [
         "--no-turbo-rewrite-far-jumps",
@@ -1989,6 +1996,7 @@ v8_source_set("v8_base") {
     "src/conversions-inl.h",
     "src/conversions.cc",
     "src/conversions.h",
+    "src/counters-definitions.h",
     "src/counters-inl.h",
     "src/counters.cc",
     "src/counters.h",
