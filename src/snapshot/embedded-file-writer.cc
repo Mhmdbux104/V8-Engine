@@ -590,7 +590,7 @@ void PlatformDependentEmbeddedFileWriter::DeclareFunctionBegin(
     const char* name) {
   DeclareLabel(name);
 
-#if defined(V8_OS_WIN)
+#if defined(V8_TARGET_OS_WIN)
 #if defined(V8_TARGET_ARCH_ARM64)
   // Windows ARM64 assembly is in GAS syntax, but ".type" is invalid directive
   // in PE/COFF for Windows.
