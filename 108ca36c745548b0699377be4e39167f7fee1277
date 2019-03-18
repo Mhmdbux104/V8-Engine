@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4dff6fe4_38cf3e62",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1529,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-03-18T18:07:03Z",
+      "side": 1,
+      "message": "Let\u0027s also DCHECK_NE(dst, src)",
+      "revId": "108ca36c745548b0699377be4e39167f7fee1277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "861aca82_adfd7f2e",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-03-18T18:07:03Z",
+      "side": 1,
+      "message": "DCHECK_NE",
+      "range": {
+        "startLine": 1533,
+        "startChar": 2,
+        "endLine": 1533,
+        "endChar": 8
+      },
+      "revId": "108ca36c745548b0699377be4e39167f7fee1277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
