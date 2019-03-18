@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19168bde_9ce8d60c",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1593,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-18T09:11:15Z",
+      "side": 1,
+      "message": "nit: Replace \u0027is a builtin\u0027 with \u0027is an off-heap trampoline\u0027.\n\nAlso in other files.",
+      "revId": "b05c5170afed76e1f1f65a899d38ea6c3e0880e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "135e3559_5eefc93c",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1600,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-18T09:11:15Z",
+      "side": 1,
+      "message": "s/A non-builtin Code object/Not an off-heap trampoline/",
+      "revId": "b05c5170afed76e1f1f65a899d38ea6c3e0880e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a21e3d6a_b28f76a2",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1606,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-18T09:11:15Z",
+      "side": 1,
+      "message": "s/A builtin Code object/An off-heap trampoline/",
+      "revId": "b05c5170afed76e1f1f65a899d38ea6c3e0880e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
