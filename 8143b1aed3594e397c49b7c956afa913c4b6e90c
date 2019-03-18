@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07f525c0_06374de8",
+        "filename": "test/mjsunit/wasm/exceptions-global.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-18T16:43:15Z",
+      "side": 1,
+      "message": "What about the other tests in anyref-globals.js? Imported mutable and immutable globals, ...?",
+      "range": {
+        "startLine": 40,
+        "startChar": 26,
+        "endLine": 40,
+        "endChar": 30
+      },
+      "revId": "8143b1aed3594e397c49b7c956afa913c4b6e90c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
