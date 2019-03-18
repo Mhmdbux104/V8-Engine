@@ -116,6 +116,24 @@
       "revId": "31d2ddb52f9abb7e5997f2269786f1c4184f1b64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d46cbe0_c9623eb9",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-03-18T20:59:51Z",
+      "side": 1,
+      "message": "Got bunch of crash: https://ci.chromium.org/p/v8/builders/try.triggered/v8_linux64_dbg_ng_triggered/b8918619461868011856",
+      "parentUuid": "306ab982_7d99d4ee",
+      "revId": "31d2ddb52f9abb7e5997f2269786f1c4184f1b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
