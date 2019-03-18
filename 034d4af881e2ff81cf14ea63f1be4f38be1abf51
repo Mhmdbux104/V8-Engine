@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2d4ba65_bea755bc",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1698,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-03-18T07:03:04Z",
+      "side": 1,
+      "message": "Why is this non-empty string? \"[]\".toString() is an empty string, no?",
+      "range": {
+        "startLine": 1698,
+        "startChar": 13,
+        "endLine": 1698,
+        "endChar": 35
+      },
+      "revId": "034d4af881e2ff81cf14ea63f1be4f38be1abf51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fbe8d7c_237ba054",
+        "filename": "src/compiler/types.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-03-18T07:03:04Z",
+      "side": 1,
+      "message": "Do you have any evidence this is harming us? I would prefer to not bake in subtle invariants here unless there is string evidence this is harming us.",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 33
+      },
+      "revId": "034d4af881e2ff81cf14ea63f1be4f38be1abf51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
