@@ -483,7 +483,7 @@ int JSStackFrame::GetPromiseIndex() const {
 }
 
 bool JSStackFrame::IsNative() {
-  return HasScript() && GetScript()->type() == Script::TYPE_NATIVE;
+  return !function_->shared()->IsUserJavaScript();
 }
 
 bool JSStackFrame::IsToplevel() {
