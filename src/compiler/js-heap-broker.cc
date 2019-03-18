@@ -325,12 +325,20 @@ class JSFunctionData : public JSObjectData {
   }
 
   void Serialize(JSHeapBroker* broker);
+  bool IsSerializedForInlining() const {
+    return serialized_ && shared_ != nullptr && feedback_vector_ != nullptr;
+  }
 
   ContextData* context() const { return context_; }
   NativeContextData* native_context() const { return native_context_; }
   MapData* initial_map() const { return initial_map_; }
   ObjectData* prototype() const { return prototype_; }
-  SharedFunctionInfoData* shared() const { return shared_; }
+  SharedFunctionInfoData* shared() const {
+    if (!shared_ && FLAG_trace_heap_broker) {
+      printf("Missing SFI for JSFunction at: %p\n", this);
+    }
+    return shared_;
+  }
   FeedbackVectorData* feedback_vector() const { return feedback_vector_; }
   int initial_map_instance_size_with_min_slack() const {
     CHECK(serialized_);
@@ -2773,6 +2781,8 @@ void JSFunctionRef::Serialize() {
 }
 
 bool JSFunctionRef::IsSerializedForCompilation() const {
+  if (broker()->mode() == JSHeapBroker::kDisabled) return true;
+  if (!data()->AsJSFunction()->IsSerializedForInlining()) return false;
   return shared().IsSerializedForCompilation(feedback_vector());
 }
 
