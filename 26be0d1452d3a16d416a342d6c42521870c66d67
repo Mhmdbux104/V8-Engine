@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1b07c3c9_0d46091a",
+        "filename": "src/builtins/builtins-async-iterator-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-03-18T17:34:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe1f69f4_28a98509",
+      "range": {
+        "startLine": 140,
+        "startChar": 2,
+        "endLine": 140,
+        "endChar": 53
+      },
+      "revId": "26be0d1452d3a16d416a342d6c42521870c66d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f0a5c62_d98f2797",
         "filename": "test/mjsunit/harmony/async-iterators-resolve.js",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "26be0d1452d3a16d416a342d6c42521870c66d67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfe0cbcc_ba6f40e5",
+        "filename": "test/mjsunit/harmony/async-iterators-resolve.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-03-18T17:34:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f0a5c62_d98f2797",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "26be0d1452d3a16d416a342d6c42521870c66d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
