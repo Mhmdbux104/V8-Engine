@@ -22,6 +22,30 @@
       "revId": "1b766cf477e994e5c3e72d39098aa5cfd57ccdcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d79fda79_fcbe3360",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-03-18T14:28:19Z",
+      "side": 1,
+      "message": "Interesting. So we ignored the budget for the checking, but then counted them. That sounds like someone should audit and unify this overall :-)",
+      "parentUuid": "bb3e1361_2df7ec38",
+      "range": {
+        "startLine": 672,
+        "startChar": 0,
+        "endLine": 673,
+        "endChar": 30
+      },
+      "revId": "1b766cf477e994e5c3e72d39098aa5cfd57ccdcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
