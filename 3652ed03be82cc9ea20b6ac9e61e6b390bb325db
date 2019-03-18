@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b4af5649_37b63f4a",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-03-18T15:00:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01bbe30d_d1a90e40",
+      "range": {
+        "startLine": 57,
+        "startChar": 47,
+        "endLine": 57,
+        "endChar": 68
+      },
+      "revId": "3652ed03be82cc9ea20b6ac9e61e6b390bb325db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "713c2394_67162e54",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "3652ed03be82cc9ea20b6ac9e61e6b390bb325db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8ab1fe5_b9102090",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-03-18T15:00:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "713c2394_67162e54",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 7
+      },
+      "revId": "3652ed03be82cc9ea20b6ac9e61e6b390bb325db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1ef01e93_45d48b07",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1540,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-03-18T15:00:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2e9c569_86669ea3",
+      "range": {
+        "startLine": 1540,
+        "startChar": 6,
+        "endLine": 1540,
+        "endChar": 15
+      },
+      "revId": "3652ed03be82cc9ea20b6ac9e61e6b390bb325db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80f0a898_6ff45ff9",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "93729c6d_f530d242",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1544,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-03-18T15:00:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80f0a898_6ff45ff9",
+      "range": {
+        "startLine": 1544,
+        "startChar": 7,
+        "endLine": 1544,
+        "endChar": 52
+      },
+      "revId": "3652ed03be82cc9ea20b6ac9e61e6b390bb325db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "edf895ab_b1886e40",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 3
@@ -108,6 +204,24 @@
       "revId": "3652ed03be82cc9ea20b6ac9e61e6b390bb325db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf45a63f_b3729ff7",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1546,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-03-18T15:00:05Z",
+      "side": 1,
+      "message": "Not a good reason for this. I\u0027ve declared them Int32Constants.",
+      "parentUuid": "edf895ab_b1886e40",
+      "revId": "3652ed03be82cc9ea20b6ac9e61e6b390bb325db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "f70c93d6_b42779b9",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1581,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-03-18T15:00:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46e8cff3_9acf47e8",
+      "range": {
+        "startLine": 1581,
+        "startChar": 4,
+        "endLine": 1581,
+        "endChar": 13
+      },
+      "revId": "3652ed03be82cc9ea20b6ac9e61e6b390bb325db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64ce1bea_b488416b",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 3
@@ -154,6 +292,30 @@
       "revId": "3652ed03be82cc9ea20b6ac9e61e6b390bb325db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb7fc77c_29ec874c",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1587,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-03-18T15:00:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64ce1bea_b488416b",
+      "range": {
+        "startLine": 1587,
+        "startChar": 15,
+        "endLine": 1587,
+        "endChar": 29
+      },
+      "revId": "3652ed03be82cc9ea20b6ac9e61e6b390bb325db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "60990fba_b26f38b9",
+        "filename": "src/compiler/effect-control-linearizer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-03-18T15:00:05Z",
+      "side": 1,
+      "message": "I\u0027m going with embedded_maps, which has some danger of being an overloaded concept, but indeed, it\u0027s better than the banal \"maps\".",
+      "parentUuid": "ef1d84ab_232d4c72",
+      "range": {
+        "startLine": 40,
+        "startChar": 26,
+        "endLine": 40,
+        "endChar": 56
+      },
+      "revId": "3652ed03be82cc9ea20b6ac9e61e6b390bb325db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94ff96a5_8f3bf1c0",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 3
@@ -200,6 +386,30 @@
       "revId": "3652ed03be82cc9ea20b6ac9e61e6b390bb325db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "140882f1_652872c4",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-03-18T15:00:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94ff96a5_8f3bf1c0",
+      "range": {
+        "startLine": 990,
+        "startChar": 27,
+        "endLine": 990,
+        "endChar": 33
+      },
+      "revId": "3652ed03be82cc9ea20b6ac9e61e6b390bb325db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
