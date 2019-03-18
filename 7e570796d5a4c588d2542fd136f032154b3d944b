@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25402a39_d1ba1326",
+        "filename": "src/compiler/DEPS",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-18T12:00:28Z",
+      "side": 1,
+      "message": "nit: s/here/in the following headers/",
+      "range": {
+        "startLine": 6,
+        "startChar": 44,
+        "endLine": 6,
+        "endChar": 48
+      },
+      "revId": "7e570796d5a4c588d2542fd136f032154b3d944b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
