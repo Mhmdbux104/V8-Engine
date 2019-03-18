@@ -180,7 +180,8 @@ const char* HeapEntry::TypeAsString() {
   }
 }
 
-HeapSnapshot::HeapSnapshot(HeapProfiler* profiler) : profiler_(profiler) {
+HeapSnapshot::HeapSnapshot(HeapProfiler* profiler)
+    : profiler_(profiler), omit_user_roots_(FLAG_full_heap_snapshots) {
   // It is very important to keep objects that form a heap snapshot
   // as small as possible. Check assumptions about data structure sizes.
   STATIC_ASSERT((kSystemPointerSize == 4 && sizeof(HeapGraphEdge) == 12) ||
@@ -1681,6 +1682,10 @@ void V8HeapExplorer::SetGcSubrootReference(Root root, const char* description,
         edge_type, description, child_entry, names_);
   }
 
+  // For full heap snapshots we do not emit user roots but rather rely on
+  // regular GC roots to retain objects.
+  if (FLAG_full_heap_snapshots) return;
+
   // Add a shortcut to JS global object reference at snapshot root.
   // That allows the user to easily find global objects. They are
   // also used as starting points in distance calculations.
@@ -2402,6 +2407,8 @@ void HeapSnapshotJSONSerializer::SerializeSnapshot() {
     count = static_cast<uint32_t>(tracker->function_info_list().size());
   }
   writer_->AddNumber(count);
+  writer_->AddString(", \"omit_user_roots\":");
+  writer_->AddString(snapshot_->omit_user_roots() ? "true" : "false");
 }
 
 
