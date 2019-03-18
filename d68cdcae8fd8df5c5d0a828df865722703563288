@@ -22,6 +22,30 @@
       "revId": "d68cdcae8fd8df5c5d0a828df865722703563288",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e894bb02_4acc95f1",
+        "filename": "src/compiler/types.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-03-18T10:15:21Z",
+      "side": 0,
+      "message": "The invariant doesn\u0027t hold anymore. We cannot eliminate checks on sequences of a + b + c then.",
+      "parentUuid": "7eb9c1b9_28771f1d",
+      "range": {
+        "startLine": 400,
+        "startChar": 2,
+        "endLine": 400,
+        "endChar": 67
+      },
+      "revId": "d68cdcae8fd8df5c5d0a828df865722703563288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
