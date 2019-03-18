@@ -222,14 +222,7 @@ Handle<FixedArray> ClosureFeedbackCellArray::New(
   DCHECK(
       shared->HasBytecodeArray() ||
       (shared->HasBuiltinId() && shared->builtin_id() == Builtins::kIllegal));
-  int bytecode_array_size =
-      shared->HasBytecodeArray()
-          ? shared->GetBytecodeArray()->BytecodeArraySize()
-          : 0;
-  feedback_cell_array->set(
-      0, Smi::FromInt(
-             interpreter::Interpreter::ScaleFactorForCollectFeedbackBudget() *
-             bytecode_array_size));
+  feedback_cell_array->set(0, Smi::FromInt(512));
   DCHECK_EQ(kNumHeaderFields, 1);
   for (int i = kNumHeaderFields; i < num_feedback_cells; i++) {
     Handle<FeedbackCell> cell =
