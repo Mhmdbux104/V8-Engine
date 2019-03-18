@@ -5,6 +5,9 @@
 // Flags: --allow-natives-syntax
 
 function* generator(a) {
+  // let gen = a.pop();
+  // foo = gen.next.bind(gen);
+  // foo();
   a.pop().next();
 }
 
@@ -17,8 +20,11 @@ function prepareGenerators(n) {
 }
 
 var gens1 = prepareGenerators(10);
+// 11
 assertDoesNotThrow(() => gens1.pop().next());
+// 0
 
+%DebugPrint(generator);
 %OptimizeFunctionOnNextCall(generator);
 
 var gens2 = prepareGenerators(200000);
