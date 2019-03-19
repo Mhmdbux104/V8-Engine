@@ -1730,6 +1730,15 @@ void ModuleInfoEntry::ModuleInfoEntryPrint(std::ostream& os) {  // NOLINT
   os << "\n";
 }
 
+void HTMLModuleScriptEntry::HTMLModuleScriptEntryPrint(
+    std::ostream& os) {  // NOLINT
+  HeapObject::PrintHeader(os, "HTMLModuleScriptEntry");
+  os << "\n - is_inline: " << is_inline();
+  os << "\n - module_record: " << Brief(module_record());
+  os << "\n - source_name: " << Brief(source_name());
+  os << "\n";
+}
+
 void Module::ModulePrint(std::ostream& os) {  // NOLINT
   PrintHeader(os, "Module");
   os << "\n - origin: " << Brief(script()->GetNameOrSourceURL());

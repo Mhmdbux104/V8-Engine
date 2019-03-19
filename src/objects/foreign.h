@@ -14,6 +14,8 @@
 namespace v8 {
 namespace internal {
 
+class Factory;
+
 // Foreign describes objects pointing from JavaScript to C structures.
 class Foreign : public HeapObject {
  public:

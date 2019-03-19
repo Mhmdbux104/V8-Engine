@@ -2241,6 +2241,27 @@ Local<Primitive> PrimitiveArray::Get(Isolate* v8_isolate, int index) {
   return ToApiHandle<Primitive>(i_item);
 }
 
+bool HTMLModuleScriptEntry::GetIsInline() const {
+  i::Handle<i::HTMLModuleScriptEntry> self = Utils::OpenHandle(this);
+  return self->is_inline();
+}
+
+Local<Module> HTMLModuleScriptEntry::GetModuleRecord() const {
+  i::Handle<i::HTMLModuleScriptEntry> self = Utils::OpenHandle(this);
+  i::Isolate* isolate = self->GetIsolate();
+  i::Handle<i::Module> module_record(i::Module::cast(self->module_record()),
+                                     isolate);
+  return v8::Utils::ToLocal(module_record);
+}
+
+Local<String> HTMLModuleScriptEntry::GetSourceName() const {
+  i::Handle<i::HTMLModuleScriptEntry> self = Utils::OpenHandle(this);
+  i::Isolate* isolate = self->GetIsolate();
+  i::Handle<i::String> source_name(i::String::cast(self->source_name()),
+                                   isolate);
+  return ToApiHandle<String>(source_name);
+}
+
 Module::Status Module::GetStatus() const {
   i::Handle<i::Module> self = Utils::OpenHandle(this);
   switch (self->status()) {
@@ -2261,6 +2282,17 @@ Module::Status Module::GetStatus() const {
   UNREACHABLE();
 }
 
+Module::Type Module::GetType() const {
+  i::Handle<i::Module> self = Utils::OpenHandle(this);
+  switch (self->type()) {
+    case i::Module::kScript:
+      return kScript;
+    case i::Module::kHTML:
+      return kHTML;
+  }
+  UNREACHABLE();
+}
+
 Local<Value> Module::GetException() const {
   Utils::ApiCheck(GetStatus() == kErrored, "v8::Module::GetException",
                   "Module status must be kErrored");
@@ -2270,12 +2302,17 @@ Local<Value> Module::GetException() const {
 }
 
 int Module::GetModuleRequestsLength() const {
+  if (GetType() == kHTML) {
+    i::Handle<i::Module> self = Utils::OpenHandle(this);
+    return self->script_entries()->length();
+  }
   i::Handle<i::Module> self = Utils::OpenHandle(this);
   return self->info()->module_requests()->length();
 }
 
 Local<String> Module::GetModuleRequest(int i) const {
   CHECK_GE(i, 0);
+  DCHECK(GetType() == kScript);
   i::Handle<i::Module> self = Utils::OpenHandle(this);
   i::Isolate* isolate = self->GetIsolate();
   i::Handle<i::FixedArray> module_requests(self->info()->module_requests(),
@@ -2287,8 +2324,17 @@ Local<String> Module::GetModuleRequest(int i) const {
 Location Module::GetModuleRequestLocation(int i) const {
   CHECK_GE(i, 0);
   i::Isolate* isolate = Utils::OpenHandle(this)->GetIsolate();
-  i::HandleScope scope(isolate);
   i::Handle<i::Module> self = Utils::OpenHandle(this);
+  if (GetType() == kHTML) {
+    i::Handle<i::HTMLModuleScriptEntry> html_module_script_entry(
+        i::HTMLModuleScriptEntry::cast(self->script_entries()->get(i)),
+        isolate);
+    return v8::Location(html_module_script_entry->line(),
+                        html_module_script_entry->column());
+  }
+
+  i::HandleScope scope(isolate);
+
   i::Handle<i::FixedArray> module_request_positions(
       self->info()->module_request_positions(), isolate);
   CHECK_LT(i, module_request_positions->length());
@@ -2297,6 +2343,18 @@ Location Module::GetModuleRequestLocation(int i) const {
   i::Script::PositionInfo info;
   i::Script::GetPositionInfo(script, position, &info, i::Script::WITH_OFFSET);
   return v8::Location(info.line, info.column);
+}
+
+Local<v8::HTMLModuleScriptEntry> Module::GetScriptEntry(int i) const {
+  CHECK_GE(i, 0);
+  DCHECK(GetType() == kHTML);
+  i::Handle<i::Module> self = Utils::OpenHandle(this);
+  i::Isolate* isolate = self->GetIsolate();
+  i::Handle<i::FixedArray> script_entries(self->script_entries(), isolate);
+  CHECK_LT(i, script_entries->length());
+  i::Handle<i::HTMLModuleScriptEntry> script_entry(
+      i::HTMLModuleScriptEntry::cast(script_entries->get(i)), isolate);
+  return v8::Utils::ToLocal(script_entry);
 }
 
 Local<Value> Module::GetModuleNamespace() {
@@ -2331,11 +2389,10 @@ Maybe<bool> Module::InstantiateModule(Local<Context> context,
   return Just(true);
 }
 
-MaybeLocal<Value> Module::Evaluate(Local<Context> context) {
+bool Module::Evaluate(Local<Context> context) {
   auto isolate = reinterpret_cast<i::Isolate*>(context->GetIsolate());
   TRACE_EVENT_CALL_STATS_SCOPED(isolate, "v8", "V8.Execute");
-  ENTER_V8(isolate, context, Module, Evaluate, MaybeLocal<Value>(),
-           InternalEscapableScope);
+  ENTER_V8(isolate, context, Module, Evaluate, false, InternalEscapableScope);
   i::HistogramTimerScope execute_timer(isolate->counters()->execute(), true);
   i::AggregatingHistogramTimerScope timer(isolate->counters()->compile_lazy());
   i::TimerEventScope<i::TimerEventExecute> timer_scope(isolate);
@@ -2344,10 +2401,28 @@ MaybeLocal<Value> Module::Evaluate(Local<Context> context) {
   // It's an API error to call Evaluate before Instantiate.
   CHECK_GE(self->status(), i::Module::kInstantiated);
 
-  Local<Value> result;
-  has_pending_exception = !ToLocal(i::Module::Evaluate(isolate, self), &result);
-  RETURN_ON_FAILED_EXECUTION(Value);
-  RETURN_ESCAPED(result);
+  has_pending_exception = !i::Module::Evaluate(isolate, self);
+  if (has_pending_exception) {
+    call_depth_scope.Escape();
+  }
+
+  return !has_pending_exception;
+}
+
+Local<Module> Factory::CreateNewHTMLModule(
+    Isolate* isolate, Local<Value> document, const std::vector<bool>& is_inline,
+    const std::vector<Local<String>>& source_urls,
+    const std::vector<Local<Module>>& v8_modules,
+    const std::vector<v8::Location>& locations) {
+  auto i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
+  DCHECK_EQ(is_inline.size(), source_urls.size());
+  DCHECK_EQ(source_urls.size(), v8_modules.size());
+  DCHECK_EQ(v8_modules.size(), locations.size());
+  i::Handle<i::Object> document_object = Utils::OpenHandle(*document);
+  return v8::Utils::ToLocal(
+      i::Handle<i::Module>(i_isolate->factory()->NewHTMLModule(
+          document_object, is_inline, source_urls, v8_modules, locations)));
 }
 
 namespace {

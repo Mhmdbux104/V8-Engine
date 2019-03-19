@@ -19,11 +19,14 @@ namespace internal {
 OBJECT_CONSTRUCTORS_IMPL(Module, Struct)
 OBJECT_CONSTRUCTORS_IMPL(ModuleInfoEntry, Struct)
 OBJECT_CONSTRUCTORS_IMPL(JSModuleNamespace, JSObject)
+OBJECT_CONSTRUCTORS_IMPL(HTMLModuleScriptEntry, Struct)
 
 NEVER_READ_ONLY_SPACE_IMPL(Module)
 
 CAST_ACCESSOR(Module)
 ACCESSORS(Module, code, Object, kCodeOffset)
+ACCESSORS(Module, document, Object, kDocumentOffset)
+ACCESSORS(Module, script_entries, FixedArray, kScriptEntriesOffset)
 ACCESSORS(Module, exports, ObjectHashTable, kExportsOffset)
 ACCESSORS(Module, regular_exports, FixedArray, kRegularExportsOffset)
 ACCESSORS(Module, regular_imports, FixedArray, kRegularImportsOffset)
@@ -33,6 +36,7 @@ ACCESSORS(Module, script, Script, kScriptOffset)
 ACCESSORS(Module, exception, Object, kExceptionOffset)
 ACCESSORS(Module, import_meta, Object, kImportMetaOffset)
 SMI_ACCESSORS(Module, status, kStatusOffset)
+SMI_ACCESSORS(Module, type, kTypeOffset)
 SMI_ACCESSORS(Module, dfs_index, kDfsIndexOffset)
 SMI_ACCESSORS(Module, dfs_ancestor_index, kDfsAncestorIndexOffset)
 SMI_ACCESSORS(Module, hash, kHashOffset)
@@ -57,6 +61,15 @@ SMI_ACCESSORS(ModuleInfoEntry, end_pos, kEndPosOffset)
 
 OBJECT_CONSTRUCTORS_IMPL(ModuleInfo, FixedArray)
 CAST_ACCESSOR(ModuleInfo)
+
+NEVER_READ_ONLY_SPACE_IMPL(HTMLModuleScriptEntry)
+CAST_ACCESSOR(HTMLModuleScriptEntry)
+SMI_ACCESSORS(HTMLModuleScriptEntry, bit_field, kBitFieldOffset)
+BOOL_ACCESSORS(HTMLModuleScriptEntry, bit_field, is_inline, kIsInlineBit)
+ACCESSORS(HTMLModuleScriptEntry, module_record, Object, kModuleRecordOffset)
+ACCESSORS(HTMLModuleScriptEntry, source_name, Object, kSourceNameOffset)
+SMI_ACCESSORS(HTMLModuleScriptEntry, line, kLineOffset)
+SMI_ACCESSORS(HTMLModuleScriptEntry, column, kColumnOffset)
 
 FixedArray ModuleInfo::module_requests() const {
   return FixedArray::cast(get(kModuleRequestsIndex));

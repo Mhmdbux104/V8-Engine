@@ -168,6 +168,7 @@
 //         - PromiseResolveThenableJobTask
 //       - Module
 //       - ModuleInfoEntry
+//       - HTMLModuleScriptEntry
 //     - FeedbackCell
 //     - FeedbackVector
 //     - PreparseData
@@ -274,6 +275,7 @@ class KeyAccumulator;
 class LayoutDescriptor;
 class LookupIterator;
 class FieldType;
+class HTMLModuleScriptEntry;
 class Module;
 class ModuleInfoEntry;
 class MutableHeapNumber;

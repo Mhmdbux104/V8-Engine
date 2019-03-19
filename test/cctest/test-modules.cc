@@ -214,7 +214,7 @@ TEST(ModuleEvaluation) {
                                 CompileSpecifierAsModuleResolveCallback)
             .FromJust());
   CHECK_EQ(Module::kInstantiated, module->GetStatus());
-  CHECK(!module->Evaluate(env.local()).IsEmpty());
+  CHECK(module->Evaluate(env.local()));
   CHECK_EQ(Module::kEvaluated, module->GetStatus());
   ExpectInt32("Object.expando", 10);
 
@@ -242,7 +242,7 @@ TEST(ModuleEvaluationError) {
 
   {
     v8::TryCatch inner_try_catch(isolate);
-    CHECK(module->Evaluate(env.local()).IsEmpty());
+    CHECK(!module->Evaluate(env.local()));
     CHECK(inner_try_catch.HasCaught());
     CHECK(inner_try_catch.Exception()->StrictEquals(v8_str("boom")));
     CHECK_EQ(Module::kErrored, module->GetStatus());
@@ -253,7 +253,7 @@ TEST(ModuleEvaluationError) {
 
   {
     v8::TryCatch inner_try_catch(isolate);
-    CHECK(module->Evaluate(env.local()).IsEmpty());
+    CHECK(!module->Evaluate(env.local()));
     CHECK(inner_try_catch.HasCaught());
     CHECK(inner_try_catch.Exception()->StrictEquals(v8_str("boom")));
     CHECK_EQ(Module::kErrored, module->GetStatus());
@@ -303,9 +303,9 @@ TEST(ModuleEvaluationCompletion1) {
                                   CompileSpecifierAsModuleResolveCallback)
               .FromJust());
     CHECK_EQ(Module::kInstantiated, module->GetStatus());
-    CHECK(module->Evaluate(env.local()).ToLocalChecked()->IsUndefined());
+    CHECK(module->Evaluate(env.local()));
     CHECK_EQ(Module::kEvaluated, module->GetStatus());
-    CHECK(module->Evaluate(env.local()).ToLocalChecked()->IsUndefined());
+    CHECK(module->Evaluate(env.local()));
     CHECK_EQ(Module::kEvaluated, module->GetStatus());
   }
 
@@ -349,11 +349,9 @@ TEST(ModuleEvaluationCompletion2) {
                                   CompileSpecifierAsModuleResolveCallback)
               .FromJust());
     CHECK_EQ(Module::kInstantiated, module->GetStatus());
-    CHECK(module->Evaluate(env.local())
-              .ToLocalChecked()
-              ->StrictEquals(v8_str("gaga")));
+    CHECK(module->Evaluate(env.local()));
     CHECK_EQ(Module::kEvaluated, module->GetStatus());
-    CHECK(module->Evaluate(env.local()).ToLocalChecked()->IsUndefined());
+    CHECK(module->Evaluate(env.local()));
     CHECK_EQ(Module::kEvaluated, module->GetStatus());
   }
 
@@ -436,7 +434,7 @@ TEST(ModuleNamespace) {
 
   CHECK(!try_catch.HasCaught());
   CHECK_EQ(Module::kInstantiated, module->GetStatus());
-  module->Evaluate(env.local()).ToLocalChecked();
+  CHECK(module->Evaluate(env.local()));
   CHECK_EQ(Module::kEvaluated, module->GetStatus());
 
   // geta

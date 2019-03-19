@@ -25436,9 +25436,7 @@ TEST(ModuleCodeCache) {
           module->GetUnboundModuleScript();
 
       // Evaluate for possible lazy compilation.
-      Local<Value> completion_value =
-          module->Evaluate(context).ToLocalChecked();
-      CHECK_EQ(42, completion_value->Int32Value(context).FromJust());
+      CHECK(module->Evaluate(context));
 
       // Now create the cache. Note that it is freed, obscurely, when
       // ScriptCompiler::Source goes out of scope below.
@@ -25467,9 +25465,7 @@ TEST(ModuleCodeCache) {
                                                       source, cache);
       }
 
-      Local<Value> completion_value =
-          module->Evaluate(context).ToLocalChecked();
-      CHECK_EQ(42, completion_value->Int32Value(context).FromJust());
+      CHECK(module->Evaluate(context));
     }
     isolate->Dispose();
   }
@@ -25501,9 +25497,7 @@ TEST(CodeCacheModuleScriptMismatch) {
           module->GetUnboundModuleScript();
 
       // Evaluate for possible lazy compilation.
-      Local<Value> completion_value =
-          module->Evaluate(context).ToLocalChecked();
-      CHECK_EQ(42, completion_value->Int32Value(context).FromJust());
+      CHECK(module->Evaluate(context));
 
       // Now create the cache. Note that it is freed, obscurely, when
       // ScriptCompiler::Source goes out of scope below.
@@ -25597,9 +25591,7 @@ TEST(CodeCacheScriptModuleMismatch) {
 
       CHECK(cache->rejected);
 
-      Local<Value> completion_value =
-          module->Evaluate(context).ToLocalChecked();
-      CHECK_EQ(42, completion_value->Int32Value(context).FromJust());
+      CHECK(module->Evaluate(context));
     }
     isolate->Dispose();
   }
@@ -25635,10 +25627,7 @@ TEST(InvalidCodeCacheDataInCompileModule) {
       .ToChecked();
 
   CHECK(cached_data->rejected);
-  CHECK_EQ(42, module->Evaluate(context)
-                   .ToLocalChecked()
-                   ->Int32Value(context)
-                   .FromJust());
+  CHECK(module->Evaluate(context));
 }
 
 void TestInvalidCacheData(v8::ScriptCompiler::CompileOptions option) {
@@ -27327,8 +27316,7 @@ TEST(ImportMeta) {
 
   module->InstantiateModule(context.local(), UnexpectedModuleResolveCallback)
       .ToChecked();
-  Local<Value> result = module->Evaluate(context.local()).ToLocalChecked();
-  CHECK(result->StrictEquals(Local<v8::Value>::Cast(v8::Utils::ToLocal(meta))));
+  CHECK(module->Evaluate(context.local()));
 }
 
 TEST(GetModuleNamespace) {
@@ -27347,7 +27335,7 @@ TEST(GetModuleNamespace) {
       v8::ScriptCompiler::CompileModule(isolate, &source).ToLocalChecked();
   module->InstantiateModule(context.local(), UnexpectedModuleResolveCallback)
       .ToChecked();
-  module->Evaluate(context.local()).ToLocalChecked();
+  CHECK(module->Evaluate(context.local()));
 
   Local<Value> ns_val = module->GetModuleNamespace();
   CHECK(ns_val->IsModuleNamespaceObject());

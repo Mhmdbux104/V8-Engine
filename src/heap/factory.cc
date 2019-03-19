@@ -3,9 +3,11 @@
 // found in the LICENSE file.
 
 #include "src/heap/factory.h"
-
+#include <vector>
 #include "src/accessors.h"
 #include "src/allocation-site-scopes.h"
+#include "src/api-inl.h"
+#include "src/api.h"
 #include "src/ast/ast-source-ranges.h"
 #include "src/ast/ast.h"
 #include "src/base/bits.h"
@@ -3238,6 +3240,45 @@ Handle<Module> Factory::NewModule(Handle<SharedFunctionInfo> code) {
   module->set_requested_modules(*requested_modules);
   module->set_script(Script::cast(code->script()));
   module->set_status(Module::kUninstantiated);
+  module->set_type(Module::kScript);
+  module->set_exception(roots.the_hole_value());
+  module->set_import_meta(roots.the_hole_value());
+  module->set_dfs_index(-1);
+  module->set_dfs_ancestor_index(-1);
+  return module;
+}
+
+Handle<Module> Factory::NewHTMLModule(
+    Handle<Object> document, const std::vector<bool>& is_inline,
+    const std::vector<Local<v8::String>>& source_urls,
+    const std::vector<Local<v8::Module>>& v8_modules,
+    const std::vector<v8::Location>& locations) {
+  Handle<FixedArray> script_entries =
+      is_inline.size() > 0 ? NewFixedArray(static_cast<int>(is_inline.size()))
+                           : empty_fixed_array();
+  Handle<FixedArray> requested_modules =
+      is_inline.size() > 0 ? NewFixedArray(static_cast<int>(is_inline.size()))
+                           : empty_fixed_array();
+  Handle<ObjectHashTable> exports = ObjectHashTable::New(isolate(), 0);
+  ReadOnlyRoots roots(isolate());
+  Handle<Module> module = Handle<Module>::cast(NewStruct(MODULE_TYPE));
+  for (size_t i = 0; i < is_inline.size(); i++) {
+    Handle<HTMLModuleScriptEntry> script_entry = HTMLModuleScriptEntry::New(
+        isolate(), is_inline[i],
+        is_inline[i] ? Utils::OpenHandle(*v8_modules[i]) : Handle<i::Module>(),
+        is_inline[i] ? Handle<i::String>() : Utils::OpenHandle(*source_urls[i]),
+        locations[i].GetLineNumber(), locations[i].GetColumnNumber());
+    script_entries->set(static_cast<int>(i), *script_entry);
+  }
+
+  module->set_document(*document);
+  module->set_hash(isolate()->GenerateIdentityHash(Smi::kMaxValue));
+  module->set_module_namespace(roots.undefined_value());
+  module->set_script_entries(*script_entries);
+  module->set_requested_modules(*requested_modules);
+  module->set_exports(*exports);
+  module->set_status(Module::kUninstantiated);
+  module->set_type(Module::kHTML);
   module->set_exception(roots.the_hole_value());
   module->set_import_meta(roots.the_hole_value());
   module->set_dfs_index(-1);

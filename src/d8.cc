@@ -854,15 +854,15 @@ void Shell::DoHostImportModuleDynamically(void* import_data) {
     return;
   }
 
-  MaybeLocal<Value> maybe_result;
+  bool evaluate_succeeded = false;
   if (root_module->InstantiateModule(realm, ResolveModuleCallback)
           .FromMaybe(false)) {
-    maybe_result = root_module->Evaluate(realm);
+    evaluate_succeeded = root_module->Evaluate(realm);
     EmptyMessageQueues(isolate);
   }
 
   Local<Value> module;
-  if (!maybe_result.ToLocal(&module)) {
+  if (!evaluate_succeeded) {
     DCHECK(try_catch.HasCaught());
     resolver->Reject(realm, try_catch.Exception()).ToChecked();
     return;
@@ -894,14 +894,14 @@ bool Shell::ExecuteModule(Isolate* isolate, const char* file_name) {
     return false;
   }
 
-  MaybeLocal<Value> maybe_result;
+  bool evaluate_succeeded = false;
   if (root_module->InstantiateModule(realm, ResolveModuleCallback)
           .FromMaybe(false)) {
-    maybe_result = root_module->Evaluate(realm);
+    evaluate_succeeded = root_module->Evaluate(realm);
     EmptyMessageQueues(isolate);
   }
   Local<Value> result;
-  if (!maybe_result.ToLocal(&result)) {
+  if (!evaluate_succeeded) {
     DCHECK(try_catch.HasCaught());
     // Print errors that happened during execution.
     ReportException(isolate, &try_catch);

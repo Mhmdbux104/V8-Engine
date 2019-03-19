@@ -1731,6 +1731,19 @@ void ModuleInfoEntry::ModuleInfoEntryVerify(Isolate* isolate) {
                 local_name()->IsUndefined(isolate));
 }
 
+void HTMLModuleScriptEntry::HTMLModuleScriptEntryVerify(Isolate* isolate) {
+  CHECK(IsHTMLModuleScriptEntry());
+
+  VerifySmiField(kBitFieldOffset);
+  CHECK(module_record()->IsNull(isolate) || module_record()->IsModule());
+  CHECK(source_name()->IsNull(isolate) || source_name()->IsString());
+
+  CHECK_IMPLIES(is_inline(),
+                !module_record()->IsNull() && source_name()->IsNull());
+  CHECK_IMPLIES(!is_inline(),
+                module_record()->IsNull() && !source_name()->IsNull());
+}
+
 void Module::ModuleVerify(Isolate* isolate) {
   CHECK(IsModule());
 
