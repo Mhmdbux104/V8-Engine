@@ -10,6 +10,7 @@
 #include 'src/objects.h'
 #include 'src/objects/arguments.h'
 #include 'src/objects/bigint.h'
+#include 'src/objects/free-space.h'
 #include 'src/objects/js-generator.h'
 #include 'src/objects/js-promise.h'
 #include 'src/objects/js-regexp-string-iterator.h'
@@ -67,7 +68,10 @@ extern class Oddball extends HeapObject {
   type_of: String;
   kind: Smi;
 }
-type HeapNumber extends HeapObject generates 'TNode<HeapNumber>';
+extern class HeapNumberBase extends HeapObject { value: float64; }
+// For HeapNumber, define value as const when possible.
+extern class HeapNumber extends HeapNumberBase {}
+extern class MutableHeapNumber extends HeapNumberBase {}
 type Number = Smi | HeapNumber;
 type BigInt extends HeapObject generates 'TNode<BigInt>';
 type Numeric = Number | BigInt;
@@ -319,6 +323,11 @@ type FixedTypedArray extends FixedTypedArrayBase
 extern class SloppyArgumentsElements extends FixedArray {}
 type NumberDictionary extends HeapObject
     generates 'TNode<NumberDictionary>';
+
+extern class FreeSpace extends HeapObject {
+  size: Smi;
+  next: FreeSpace;
+}
 
 // %RawDownCast should *never* be used anywhere in Torque code except for
 // in Torque-based UnsafeCast operators preceeded by an appropriate
@@ -1272,6 +1281,12 @@ Cast<HeapNumber>(o: HeapObject): HeapNumber
   goto CastError;
 }
 
+Cast<MutableHeapNumber>(o: HeapObject): MutableHeapNumber
+    labels CastError {
+  if (IsMutableHeapNumber(o)) return %RawDownCast<MutableHeapNumber>(o);
+  goto CastError;
+}
+
 Cast<Map>(implicit context: Context)(o: HeapObject): Map
     labels CastError {
   if (IsMap(o)) return %RawDownCast<Map>(o);
@@ -1360,6 +1375,7 @@ extern macro SmiUntag(Smi): intptr;
 extern macro SmiToInt32(Smi): int32;
 extern macro RoundIntPtrToFloat64(intptr): float64;
 extern macro LoadHeapNumberValue(HeapNumber): float64;
+extern macro LoadMutableHeapNumberValue(MutableHeapNumber): float64;
 extern macro ChangeFloat32ToFloat64(float32): float64;
 extern macro ChangeNumberToFloat64(Number): float64;
 extern macro ChangeFloat64ToUintPtr(float64): uintptr;
@@ -1986,6 +2002,7 @@ extern macro IsJSReceiver(HeapObject): bool;
 extern macro TaggedIsCallable(Object): bool;
 extern macro IsDetachedBuffer(JSArrayBuffer): bool;
 extern macro IsHeapNumber(HeapObject): bool;
+extern macro IsMutableHeapNumber(HeapObject): bool;
 extern macro IsFixedArray(HeapObject): bool;
 extern macro IsNumber(Object): bool;
 extern macro IsJSArrayMap(Map): bool;
