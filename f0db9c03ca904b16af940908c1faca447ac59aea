@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "71e1a9b1_880cd37d",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-03-19T19:40:54Z",
+      "side": 1,
+      "message": "Thanks for your comments:\n- added comment to slipt between mutable and immutable HeapNumber when possible\n- added Cast\u003cMutableHeapNumber\u003e",
+      "parentUuid": "2b6140dd_77fc56aa",
+      "range": {
+        "startLine": 70,
+        "startChar": 36,
+        "endLine": 70,
+        "endChar": 46
+      },
+      "revId": "f0db9c03ca904b16af940908c1faca447ac59aea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "58861151_35f7c4db",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 11
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "d011fc5d_b0d3efbf",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 10391,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-03-19T19:40:54Z",
+      "side": 1,
+      "message": "It will complain (only for gcc build when -Werror\u003denum-compare is on) that it is the comparison between 2 different enums.\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket.appspot.com/8918534492981684320/+/steps/build/0/steps/compile/0/stdout",
+      "parentUuid": "58861151_35f7c4db",
+      "range": {
+        "startLine": 10391,
+        "startChar": 33,
+        "endLine": 10391,
+        "endChar": 43
+      },
+      "revId": "f0db9c03ca904b16af940908c1faca447ac59aea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c453930_0ba01080",
         "filename": "src/compiler/code-assembler.h",
         "patchSetId": 11
@@ -59,6 +107,30 @@
       "writtenOn": "2019-03-19T12:58:20Z",
       "side": 1,
       "message": "naively, this seems to create a header-file dependency that is a bit overkill. I don\u0027t see FreeSpace or corresponding offsets used in this file. I think this header should only included at the specific sites where needed, not in code-assembler.h that is included everywhere. Is that possible?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 35
+      },
+      "revId": "f0db9c03ca904b16af940908c1faca447ac59aea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "557e9fd3_4d868318",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-03-19T19:40:54Z",
+      "side": 1,
+      "message": "move it to base.tq now",
+      "parentUuid": "3c453930_0ba01080",
       "range": {
         "startLine": 23,
         "startChar": 0,
