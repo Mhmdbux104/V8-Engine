@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e18bfa8_6257b5cc",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 5809,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-03-19T13:06:00Z",
+      "side": 1,
+      "message": "Lets DCHECK that the key is in the young generation.",
+      "range": {
+        "startLine": 5809,
+        "startChar": 2,
+        "endLine": 5809,
+        "endChar": 5
+      },
+      "revId": "28d4c4b5e55a46891a4977745e55a297cea32cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b3fbd90_6b467b26",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-03-19T13:06:00Z",
+      "side": 1,
+      "message": "Please add a comment describing what values it stores.",
+      "range": {
+        "startLine": 208,
+        "startChar": 25,
+        "endLine": 208,
+        "endChar": 50
+      },
+      "revId": "28d4c4b5e55a46891a4977745e55a297cea32cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1276419_a68bbc33",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-03-19T13:06:00Z",
+      "side": 1,
+      "message": "DCHECK",
+      "range": {
+        "startLine": 1123,
+        "startChar": 4,
+        "endLine": 1123,
+        "endChar": 9
+      },
+      "revId": "28d4c4b5e55a46891a4977745e55a297cea32cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ed22d2f_4be2dd59",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3564,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-03-19T13:06:00Z",
+      "side": 1,
+      "message": "Could you please add a comment that the table has moved and its moved copy was added to the ephemeron_remembered_set by the record migrated slots visitor?",
+      "range": {
+        "startLine": 3564,
+        "startChar": 8,
+        "endLine": 3564,
+        "endChar": 56
+      },
+      "revId": "28d4c4b5e55a46891a4977745e55a297cea32cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "605a7395_2cee9987",
+        "filename": "src/objects.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-03-19T13:06:00Z",
+      "side": 1,
+      "message": "Let\u0027s add a DCHECK to runtime function that this mode is not used. (it should be used only in turbofan).",
+      "range": {
+        "startLine": 195,
+        "startChar": 1,
+        "endLine": 195,
+        "endChar": 37
+      },
+      "revId": "28d4c4b5e55a46891a4977745e55a297cea32cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
