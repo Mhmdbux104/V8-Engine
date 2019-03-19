@@ -46,6 +46,30 @@
       "revId": "910dd4978faf4be74041eefec0a9db0d444d00ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eaa8e07f_d87ec55b",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2019-03-19T11:49:23Z",
+      "side": 1,
+      "message": "Actually, while playing with this some more, I realise we could probably just use `std::string` instead of `const char*` as keys to the counter map both here and in D8. Removing the need for a CString hasher all together.",
+      "parentUuid": "26130b41_a6198ae4",
+      "range": {
+        "startLine": 12,
+        "startChar": 28,
+        "endLine": 12,
+        "endChar": 41
+      },
+      "revId": "910dd4978faf4be74041eefec0a9db0d444d00ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
