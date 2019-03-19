@@ -22,6 +22,30 @@
       "revId": "910dd4978faf4be74041eefec0a9db0d444d00ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26130b41_a6198ae4",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2019-03-19T11:41:46Z",
+      "side": 1,
+      "message": "Ah yes, how about even \"src/string-hasher.h\"?",
+      "parentUuid": "a37f585e_7de9e3ac",
+      "range": {
+        "startLine": 12,
+        "startChar": 28,
+        "endLine": 12,
+        "endChar": 41
+      },
+      "revId": "910dd4978faf4be74041eefec0a9db0d444d00ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
