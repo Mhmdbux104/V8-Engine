@@ -6,31 +6,6 @@
 
 load("test/mjsunit/wasm/wasm-module-builder.js");
 
-(function TestTableCopyInbounds() {
-  print(arguments.callee.name);
-  let builder = new WasmModuleBuilder();
-  let sig_v_iii = builder.addType(kSig_v_iii);
-  let kTableSize = 5;
-
-  builder.setTableBounds(kTableSize, kTableSize);
-
-  builder.addFunction("copy", sig_v_iii)
-    .addBody([
-      kExprGetLocal, 0,
-      kExprGetLocal, 1,
-      kExprGetLocal, 2,
-      kNumericPrefix, kExprTableCopy, kTableZero, kTableZero])
-    .exportAs("copy");
-
-  let instance = builder.instantiate();
-  let copy = instance.exports.copy;
-  for (let i = 0; i <= kTableSize; i++) {
-    copy(0, 0, i); // nop
-    copy(0, i, kTableSize - i);
-    copy(i, 0, kTableSize - i);
-  }
-})();
-
 function addFunction(builder, k) {
   let m = builder.addFunction("", kSig_i_v)
       .addBody([...wasmI32Const(k)]);
