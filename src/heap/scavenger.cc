@@ -98,6 +98,19 @@ class IterateAndScavengePromotedObjectsVisitor final : public ObjectVisitor {
     HandleSlot(host, FullHeapObjectSlot(&heap_object), heap_object);
   }
 
+  inline void VisitEphemeron(HeapObject obj, int entry, ObjectSlot key,
+                             ObjectSlot value) override {
+    DCHECK(Heap::IsLargeObject(obj) || obj->IsEphemeronHashTable());
+    VisitPointer(obj, value);
+
+    if (ObjectInYoungGeneration(*key)) {
+      EphemeronHashTable table = EphemeronHashTable::unchecked_cast(obj);
+      scavenger_->RememberPromotedEphemeron(table, entry);
+    } else {
+      VisitPointer(obj, key);
+    }
+  }
+
  private:
   template <typename TSlot>
   V8_INLINE void VisitPointersImpl(HeapObject host, TSlot start, TSlot end) {
@@ -392,6 +405,12 @@ void Scavenger::IterateAndScavengePromotedObject(HeapObject target, Map map,
   target->IterateBodyFast(map, size, &visitor);
 }
 
+void Scavenger::RememberPromotedEphemeron(EphemeronHashTable table, int entry) {
+  auto indices =
+      ephemeron_remembered_set_.insert({table, std::unordered_set<int>()});
+  indices.first->second.insert(entry);
+}
+
 void Scavenger::AddPageToSweeperIfNecessary(MemoryChunk* page) {
   AllocationSpace space = page->owner()->identity();
   if ((space == OLD_SPACE) && !page->SweepingDone()) {
@@ -460,9 +479,11 @@ void ScavengerCollector::ProcessWeakReferences(
   ScavengeWeakObjectRetainer weak_object_retainer;
   heap_->ProcessYoungWeakReferences(&weak_object_retainer);
   ClearYoungEphemerons(ephemeron_table_list);
+  ClearOldEphemerons();
 }
 
-// Clears ephemerons contained in {EphemeronHashTable}s in young generation.
+// Clear ephemeron entries from EphemeronHashTables in new-space whenever the
+// entry has a dead new-space key.
 void ScavengerCollector::ClearYoungEphemerons(
     EphemeronTableList* ephemeron_table_list) {
   ephemeron_table_list->Iterate([this](EphemeronHashTable table) {
@@ -483,6 +504,44 @@ void ScavengerCollector::ClearYoungEphemerons(
   ephemeron_table_list->Clear();
 }
 
+// Clear ephemeron entries from EphemeronHashTables in old-space whenever the
+// entry has a dead new-space key.
+void ScavengerCollector::ClearOldEphemerons() {
+  for (auto it = heap_->ephemeron_remembered_set_.begin();
+       it != heap_->ephemeron_remembered_set_.end();) {
+    EphemeronHashTable table = it->first;
+    auto& indices = it->second;
+    for (auto iti = indices.begin(); iti != indices.end();) {
+      ObjectSlot key_slot =
+          table->RawFieldOfElementAt(EphemeronHashTable::EntryToIndex(*iti));
+      Object key = *key_slot;
+      if (key->IsHeapObject()) {
+        HeapObjectSlot key_slot_heap(key_slot);
+        if (IsUnscavengedHeapObjectSlot(heap_, key_slot)) {
+          table->RemoveEntry(*iti);
+          iti = indices.erase(iti);
+        } else {
+          HeapObject forwarded = ForwardingAddress(HeapObject::cast(key));
+          HeapObjectReference::Update(key_slot_heap, forwarded);
+          if (!Heap::InYoungGeneration(forwarded)) {
+            iti = indices.erase(iti);
+          } else {
+            ++iti;
+          }
+        }
+      } else {
+        iti = indices.erase(iti);
+      }
+    }
+
+    if (indices.size() == 0) {
+      it = heap_->ephemeron_remembered_set_.erase(it);
+    } else {
+      ++it;
+    }
+  }
+}
+
 void Scavenger::Finalize() {
   heap()->MergeAllocationSitePretenuringFeedback(local_pretenuring_feedback_);
   heap()->IncrementSemiSpaceCopiedObjectSize(copied_size_);
@@ -490,6 +549,14 @@ void Scavenger::Finalize() {
   collector_->MergeSurvivingNewLargeObjects(surviving_new_large_objects_);
   allocator_.Finalize();
   ephemeron_table_list_.FlushToGlobal();
+  for (auto it = ephemeron_remembered_set_.begin();
+       it != ephemeron_remembered_set_.end(); ++it) {
+    auto insert_result = heap()->ephemeron_remembered_set_.insert(
+        {it->first, std::unordered_set<int>()});
+    for (int entry : it->second) {
+      insert_result.first->second.insert(entry);
+    }
+  }
 }
 
 void Scavenger::AddEphemeronHashTable(EphemeronHashTable table) {
