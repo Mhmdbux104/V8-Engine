@@ -111,6 +111,30 @@
       "revId": "3940bf8b961207daca7c5f32d0fa669c5904b21f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63ed11c4_ed2ae7ca",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-03-19T11:24:59Z",
+      "side": 1,
+      "message": "The idea was to enable ptr-compr only on x64 but not on arm64 (even with simulator). Shouldn\u0027t we use v8_target_cpu in that case?",
+      "parentUuid": "bd21a0d4_95ef4e45",
+      "range": {
+        "startLine": 211,
+        "startChar": 34,
+        "endLine": 211,
+        "endChar": 47
+      },
+      "revId": "3940bf8b961207daca7c5f32d0fa669c5904b21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
