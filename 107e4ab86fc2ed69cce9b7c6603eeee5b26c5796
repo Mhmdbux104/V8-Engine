@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6dacb00_3d76b69f",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5179,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-03-19T14:57:01Z",
+      "side": 1,
+      "message": "You need to check the node-\u003eop()-\u003eValueInputCount() before you can do that. String#startsWith should return false if node-\u003eop()-\u003eValueInputCount() \u003c 3. You can see a similar check in\nReduceMathUnary in this file, but you need to use jsgraph()-\u003eFalseConstant().\n\nPlease also add a unittest to this end. You need to ensure the following function is called after optimization:\n\nfunction f() {\n  return \"abc\".startsWith();\n}",
+      "range": {
+        "startLine": 5179,
+        "startChar": 2,
+        "endLine": 5179,
+        "endChar": 63
+      },
+      "revId": "107e4ab86fc2ed69cce9b7c6603eeee5b26c5796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d4c19e9_c8706ceb",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5180,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-03-19T14:57:01Z",
+      "side": 1,
+      "message": "if position is not passed at all, then pos is zero. \n\nNote that the case where undefined is passed does not get optimized: In that case the NodeProperties::GetValueInput(node, 3) is the node representing the undefined value (which will fail the CheckSmi below).",
+      "range": {
+        "startLine": 5180,
+        "startChar": 31,
+        "endLine": 5180,
+        "endChar": 40
+      },
+      "revId": "107e4ab86fc2ed69cce9b7c6603eeee5b26c5796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d058628_b0b3c581",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5190,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-03-19T14:57:01Z",
+      "side": 1,
+      "message": "I don\u0027t think the comments referring to the spec make this more readable, please remove them.",
+      "revId": "107e4ab86fc2ed69cce9b7c6603eeee5b26c5796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c88bcdb5_396aab5d",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5208,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-03-19T14:57:01Z",
+      "side": 1,
+      "message": "It suffices to check that start is less than string_length, because that ensures that it is a valid index (given the checks above).",
+      "revId": "107e4ab86fc2ed69cce9b7c6603eeee5b26c5796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db0d191e_33014964",
+        "filename": "test/mjsunit/compiler/string-startswith.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-03-19T14:57:01Z",
+      "side": 1,
+      "message": "add assertEquals to check the return value for all three calls.",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 7
+      },
+      "revId": "107e4ab86fc2ed69cce9b7c6603eeee5b26c5796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b536870c_3bbd2bb8",
+        "filename": "test/mjsunit/compiler/string-startswith.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-03-19T14:57:01Z",
+      "side": 1,
+      "message": "There are checks missing that call \"abc\".startsWith() in optimized code.\nThere are checks missing that you put in the regression test that also got reverted.",
+      "revId": "107e4ab86fc2ed69cce9b7c6603eeee5b26c5796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
