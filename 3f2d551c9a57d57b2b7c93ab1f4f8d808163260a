@@ -22,6 +22,30 @@
       "revId": "3f2d551c9a57d57b2b7c93ab1f4f8d808163260a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6b77042_7d8e3bf2",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1844,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-03-19T09:57:33Z",
+      "side": 1,
+      "message": "Good catch!",
+      "parentUuid": "cc90362c_4c304001",
+      "range": {
+        "startLine": 1844,
+        "startChar": 41,
+        "endLine": 1844,
+        "endChar": 51
+      },
+      "revId": "3f2d551c9a57d57b2b7c93ab1f4f8d808163260a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
