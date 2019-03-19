@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "cf745076_05ac4471",
+        "filename": "src/external-reference-table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2019-03-19T13:32:19Z",
+      "side": 1,
+      "message": "Yeah the problem is that counters in the snapshot are enabled at compile time, so we have to support the case where the builtins try to increment a counter that the embedder isn\u0027t actually collecting. So we need a dynamic redirection which is what we\u0027re doing here. Maybe there\u0027s a better approach we could do, I\u0027m not sure.",
+      "parentUuid": "9b7c2391_89529b4c",
+      "revId": "910dd4978faf4be74041eefec0a9db0d444d00ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "11a86dd1_04960f6d",
         "filename": "src/external-reference-table.h",
         "patchSetId": 2
@@ -47,6 +65,30 @@
       "writtenOn": "2019-03-19T13:19:34Z",
       "side": 1,
       "message": "Since we have the GN flag. What if we guard the native counter support with a compile time flag that depends on the GN flag? That way we wouldn\u0027t need the dummy counter and there would be no overhead for production versions.",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 36
+      },
+      "revId": "910dd4978faf4be74041eefec0a9db0d444d00ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc34902d_3f4c1078",
+        "filename": "src/external-reference-table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2019-03-19T13:32:19Z",
+      "side": 1,
+      "message": "I did this in a previous version but then I thought that since we only have 11 counters used from native code, it wouldn\u0027t be a problem to increase the size of the external reference table and avoid ifdefs. I\u0027m happy to add this back in.",
+      "parentUuid": "11a86dd1_04960f6d",
       "range": {
         "startLine": 99,
         "startChar": 2,
@@ -166,6 +208,30 @@
       "side": 1,
       "message": "This will happen in an upcoming PS?",
       "parentUuid": "b7ca9dca_2ef2b4dc",
+      "range": {
+        "startLine": 12,
+        "startChar": 28,
+        "endLine": 12,
+        "endChar": 41
+      },
+      "revId": "910dd4978faf4be74041eefec0a9db0d444d00ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22e4d415_bd41274c",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2019-03-19T13:32:19Z",
+      "side": 1,
+      "message": "Yeah, I\u0027m on it! :-)",
+      "parentUuid": "0bfc931f_c147c968",
       "range": {
         "startLine": 12,
         "startChar": 28,
