@@ -135,6 +135,30 @@
       "revId": "3940bf8b961207daca7c5f32d0fa669c5904b21f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "236a13b2_ba8526be",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-03-19T13:52:00Z",
+      "side": 1,
+      "message": "On arm64 v8_current_cpu will be arm64 for simulator and native case and also for host case in cross-build. Therefore v8_current_cpu is the right switch.",
+      "parentUuid": "63ed11c4_ed2ae7ca",
+      "range": {
+        "startLine": 211,
+        "startChar": 34,
+        "endLine": 211,
+        "endChar": 47
+      },
+      "revId": "3940bf8b961207daca7c5f32d0fa669c5904b21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
