@@ -16,6 +16,24 @@
       "revId": "3f35cafad10fcd7f5f2faeb740a5c29114a1a418",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "266c5643_ffed65ca",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2410,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-03-19T09:21:02Z",
+      "side": 1,
+      "message": "Yes, that works if I properly fix up the embedder roots to be synthetic, just like V8 roots.",
+      "parentUuid": "f2b0cb81_dea3d648",
+      "revId": "3f35cafad10fcd7f5f2faeb740a5c29114a1a418",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
