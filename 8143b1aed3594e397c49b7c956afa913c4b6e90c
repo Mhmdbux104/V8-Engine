@@ -22,6 +22,30 @@
       "revId": "8143b1aed3594e397c49b7c956afa913c4b6e90c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6845f231_22e62fd9",
+        "filename": "test/mjsunit/wasm/exceptions-global.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-19T09:29:49Z",
+      "side": 1,
+      "message": "Done. I added another line about importing globals. In general I didn\u0027t intend to replicate _all_ tests in anyref-globals.js, only a selected subset. Specifically the ones that might/should behave differently or are implemented differently than general anyref.",
+      "parentUuid": "07f525c0_06374de8",
+      "range": {
+        "startLine": 40,
+        "startChar": 26,
+        "endLine": 40,
+        "endChar": 30
+      },
+      "revId": "8143b1aed3594e397c49b7c956afa913c4b6e90c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
