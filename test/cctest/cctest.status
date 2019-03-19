@@ -115,6 +115,9 @@
   # https://crbug.com/v8/8919
   'test-platform/StackAlignment': [PASS, ['not is_clang', SKIP]],
 
+  # BUG(v8:9016). Wasm interpreter does not call_indirect on modified tables.
+  'test-run-wasm-bulk-memory/RunWasmInterpreter_TableCopyCalls': [SKIP],
+
   ############################################################################
   # Slow tests.
   'test-debug/CallFunctionInDebugger': [PASS, ['mode == debug', SLOW]],
