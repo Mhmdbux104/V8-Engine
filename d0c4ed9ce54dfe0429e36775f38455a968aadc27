@@ -162,6 +162,24 @@
     },
     {
       "key": {
+        "uuid": "fbe41065_43f4e2de",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1324852
+      },
+      "writtenOn": "2019-03-19T14:29:37Z",
+      "side": 1,
+      "message": "If the flag is fixed at V8\u0027s build time, then it should definitely be fine. Thanks. That also means that the tests test-code-stub-assembler as well as test-heap should be changed.",
+      "parentUuid": "fe29593f_2da9b4ef",
+      "revId": "d0c4ed9ce54dfe0429e36775f38455a968aadc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d6727997_31f3bc4a",
         "filename": "src/builtins/builtins-internal-gen.cc",
         "patchSetId": 5
