@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75dbbd83_d4ca8391",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2225,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-03-19T16:41:51Z",
+      "side": 1,
+      "message": "nit: InputSimd128Register",
+      "range": {
+        "startLine": 2225,
+        "startChar": 49,
+        "endLine": 2225,
+        "endChar": 68
+      },
+      "revId": "4d35e2deec5ada19490e8dc6bd2e2e8b3b760ff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
