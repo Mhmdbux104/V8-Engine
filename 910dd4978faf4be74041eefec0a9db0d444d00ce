@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "1610bd98_cea54713",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-19T13:08:47Z",
+      "side": 1,
+      "message": "q: Is it possible to explain in a word or 2 what native counters are?",
+      "revId": "910dd4978faf4be74041eefec0a9db0d444d00ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b7c2391_89529b4c",
+        "filename": "src/external-reference-table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-19T13:08:47Z",
+      "side": 1,
+      "message": "Not sure I understand; if counters are disabled, do we care about the value and potential overflows of dummy_stats_counter?",
+      "revId": "910dd4978faf4be74041eefec0a9db0d444d00ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a37f585e_7de9e3ac",
         "filename": "src/snapshot/mksnapshot.cc",
         "patchSetId": 2
@@ -94,6 +128,30 @@
       "revId": "910dd4978faf4be74041eefec0a9db0d444d00ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bfc931f_c147c968",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-19T13:08:47Z",
+      "side": 1,
+      "message": "This will happen in an upcoming PS?",
+      "parentUuid": "b7ca9dca_2ef2b4dc",
+      "range": {
+        "startLine": 12,
+        "startChar": 28,
+        "endLine": 12,
+        "endChar": 41
+      },
+      "revId": "910dd4978faf4be74041eefec0a9db0d444d00ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
