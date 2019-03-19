@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "44e05406_101ad52b",
+        "filename": "src/external-reference-table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-19T13:47:04Z",
+      "side": 1,
+      "message": "I got that part, but why the type size static assert? If we are incrementing dummy, do we care about overflows? We only need to make sure the macro assembler does not try to inc/dec more than 32 bits, right?",
+      "parentUuid": "cf745076_05ac4471",
+      "revId": "910dd4978faf4be74041eefec0a9db0d444d00ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "11a86dd1_04960f6d",
         "filename": "src/external-reference-table.h",
         "patchSetId": 2
