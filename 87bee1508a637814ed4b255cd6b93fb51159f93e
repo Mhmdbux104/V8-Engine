@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "351661be_886e81ed",
+        "filename": "src/snapshot/embedded-file-writer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-19T12:13:56Z",
+      "side": 1,
+      "message": "Please also update other references to V8_OS_WIN in this file.",
+      "revId": "87bee1508a637814ed4b255cd6b93fb51159f93e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
