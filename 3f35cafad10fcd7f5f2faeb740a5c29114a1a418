@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2b0cb81_dea3d648",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2410,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-03-19T01:44:19Z",
+      "side": 1,
+      "message": "Why do you need that? Just putting no synthetic edges into the root object (as you did in 1687) should be enough.",
+      "revId": "3f35cafad10fcd7f5f2faeb740a5c29114a1a418",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
