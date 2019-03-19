@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "0015e39d_af3a22cc",
+        "filename": "src/external-reference-table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2019-03-19T15:41:03Z",
+      "side": 1,
+      "message": "Ah right, yeah that\u0027s true. I added the static_assert because I was a bit uncomfortable casting a `uint32_t*` to `int*` below. I\u0027ll remove it since it\u0027s not actually useful.\n\nIt would be good to make it explicit that the CSA/macro-assembler should deal with a 32-bit value but I\u0027m not quite sure how. Do you think a comment here will be enough? I just thought about using typed nodes in CSA but we do not have a \"uint32_t*\" type.",
+      "parentUuid": "44e05406_101ad52b",
+      "revId": "910dd4978faf4be74041eefec0a9db0d444d00ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "11a86dd1_04960f6d",
         "filename": "src/external-reference-table.h",
         "patchSetId": 2
