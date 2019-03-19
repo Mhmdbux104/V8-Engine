@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "745780cd_bc4ab0e9",
+        "filename": "src/wasm/wasm-objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-19T09:34:25Z",
+      "side": 1,
+      "message": "nit: \"alignof(type)\" would semantically fit better.",
+      "revId": "83ade9b1d76029828135861c9f18e655d37e6acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa2f21e2_e1fd5a64",
+        "filename": "src/wasm/wasm-objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-19T09:34:25Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "83ade9b1d76029828135861c9f18e655d37e6acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
