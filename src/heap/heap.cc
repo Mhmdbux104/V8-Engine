@@ -3741,6 +3741,11 @@ class SlotVerifyingVisitor : public ObjectVisitor {
     }
   }
 
+ protected:
+  bool InUntypedSet(ObjectSlot slot) {
+    return untyped_->count(slot.address()) > 0;
+  }
+
  private:
   bool InTypedSet(SlotType type, Address slot) {
     return typed_->count(std::make_pair(type, slot)) > 0;
@@ -3760,6 +3765,25 @@ class OldToNewSlotVerifyingVisitor : public SlotVerifyingVisitor {
                    Heap::InToPage(target));
     return target->IsStrongOrWeak() && Heap::InYoungGeneration(target) &&
            !Heap::InYoungGeneration(host);
+  }
+
+  void VisitEphemeron(HeapObject host, int index, ObjectSlot key,
+                      ObjectSlot target) override {
+    // Keys are handled separately and should never appear in this set.
+    CHECK(!InUntypedSet(key));
+    Object k = *key;
+    if (!ObjectInYoungGeneration(host) && ObjectInYoungGeneration(k)) {
+      Heap* heap = Heap::FromWritableHeapObject(host);
+      EphemeronHashTable table = EphemeronHashTable::cast(host);
+      auto it = heap->ephemeron_remembered_set_.find(table);
+      CHECK(it != heap->ephemeron_remembered_set_.end());
+      int slot_index = static_cast<int>(
+          (key.address() - table.address() - EphemeronHashTable::kHeaderSize) /
+          kTaggedSize);
+      int entry = EphemeronHashTable::IndexToEntry(slot_index);
+      CHECK(it->second.find(entry) != it->second.end());
+    }
+    VisitPointer(host, target);
   }
 };
 
@@ -5775,6 +5799,28 @@ void Heap::GenerationalBarrierSlow(HeapObject object, Address slot,
                                    HeapObject value) {
   Heap* heap = Heap::FromWritableHeapObject(object);
   heap->store_buffer()->InsertEntry(slot);
+}
+
+void Heap::RecordEphemeronKeyWrite(EphemeronHashTable table, Address slot) {
+  int slot_index = static_cast<int>(
+      (slot - table.address() - EphemeronHashTable::kHeaderSize) / kTaggedSize);
+  int entry = EphemeronHashTable::IndexToEntry(slot_index);
+  // std::cout << "   entry: " << std::dec << entry << std::endl;
+  auto it =
+      ephemeron_remembered_set_.insert({table, std::unordered_set<int>()});
+  it.first->second.insert(entry);
+}
+
+void Heap::EphemeronKeyBarrierFromCode(Address raw_object,
+                                       Address key_slot_address,
+                                       Isolate* isolate) {
+  EphemeronHashTable table = EphemeronHashTable::cast(Object(raw_object));
+  if (!ObjectInYoungGeneration(table)) {
+    isolate->heap()->RecordEphemeronKeyWrite(table, key_slot_address);
+  }
+  MaybeObjectSlot key_slot(key_slot_address);
+  isolate->heap()->incremental_marking()->RecordMaybeWeakWrite(table, key_slot,
+                                                               *key_slot);
 }
 
 void Heap::GenerationalBarrierForElementsSlow(Heap* heap, FixedArray array,
