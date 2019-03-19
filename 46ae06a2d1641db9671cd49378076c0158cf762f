@@ -33,6 +33,24 @@
       "revId": "46ae06a2d1641db9671cd49378076c0158cf762f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7514be60_a67cfc7b",
+        "filename": "test/cctest/wasm/wasm-run-utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-19T13:18:25Z",
+      "side": 1,
+      "message": "It should be possible to use {WasmTableObject::SetFunctionTablePlaceholder}. It looks like you have all the information here that you need: isolate, table_obj, index in the table, and function index.",
+      "parentUuid": "69ce26a7_557398c6",
+      "revId": "46ae06a2d1641db9671cd49378076c0158cf762f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
