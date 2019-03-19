@@ -134,6 +134,24 @@
       "revId": "31d2ddb52f9abb7e5997f2269786f1c4184f1b64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2c55226_d9e26fe5",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-03-19T05:59:06Z",
+      "side": 1,
+      "message": "Ack, I am not very familiar with the GC, so this might be the reason why it wasn\u0027t in here in the first place.",
+      "parentUuid": "0d46cbe0_c9623eb9",
+      "revId": "31d2ddb52f9abb7e5997f2269786f1c4184f1b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
