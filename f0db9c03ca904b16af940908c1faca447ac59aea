@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b6140dd_77fc56aa",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-03-19T12:58:20Z",
+      "side": 1,
+      "message": "I am not sure that we should introduce this split between mutable and immutable HeapNumber here yet (but soon!). The reason is that I think the following is slightly better:\n\nextern class HeapNumber extends HeapObject { const value: float64; }\nextern class MutableHeapNumber extends HeapObject { value: float64; }\n\nHowever, constant fields are not yet supported and in flight:\n\nhttps://chromium-review.googlesource.com/1526016\n\nSo, for now, perhaps just the simple port of HeapObject without const and the Mutable variant makes sense:\n\nextern class HeapNumber extends HeapObject { value: float64; }\n\nAlso, the Cast\u003cMutableHeapObject\u003e operator would be missing in your CL (to keep in mind for the later version of it when const fields are supported).",
+      "range": {
+        "startLine": 70,
+        "startChar": 36,
+        "endLine": 70,
+        "endChar": 46
+      },
+      "revId": "f0db9c03ca904b16af940908c1faca447ac59aea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58861151_35f7c4db",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 10391,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-03-19T12:58:20Z",
+      "side": 1,
+      "message": "Here and elsewhere, why is the static cast needed? It seems that both kValueOffset and kToNumberRawOffset are both defined by the DEFINE_FIELD_OFFSET_CONSTANTS, so their types should be the same.",
+      "range": {
+        "startLine": 10391,
+        "startChar": 33,
+        "endLine": 10391,
+        "endChar": 43
+      },
+      "revId": "f0db9c03ca904b16af940908c1faca447ac59aea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c453930_0ba01080",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-03-19T12:58:20Z",
+      "side": 1,
+      "message": "naively, this seems to create a header-file dependency that is a bit overkill. I don\u0027t see FreeSpace or corresponding offsets used in this file. I think this header should only included at the specific sites where needed, not in code-assembler.h that is included everywhere. Is that possible?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 35
+      },
+      "revId": "f0db9c03ca904b16af940908c1faca447ac59aea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
