@@ -22,6 +22,30 @@
       "revId": "0dd3bd3ed733ecb125948a431369bc9e33e1bced",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fbd1166_43e31602",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5526,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-20T19:30:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "694c10af_1527003c",
+      "range": {
+        "startLine": 5526,
+        "startChar": 43,
+        "endLine": 5526,
+        "endChar": 44
+      },
+      "revId": "0dd3bd3ed733ecb125948a431369bc9e33e1bced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
