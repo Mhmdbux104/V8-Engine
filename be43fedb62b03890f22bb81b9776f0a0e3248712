@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88f9628c_b0e2ac02",
+        "filename": "src/builtins/regexp-replace.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-03-20T13:51:22Z",
+      "side": 1,
+      "message": "This looks to be unused",
+      "revId": "be43fedb62b03890f22bb81b9776f0a0e3248712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7b7e743_89540868",
+        "filename": "src/builtins/regexp-replace.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-03-20T13:51:22Z",
+      "side": 1,
+      "message": "This could be `const`",
+      "revId": "be43fedb62b03890f22bb81b9776f0a0e3248712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b83bc87_c73dfe1e",
+        "filename": "src/builtins/regexp-replace.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-03-20T13:51:22Z",
+      "side": 1,
+      "message": "I\u0027m wondering if we should do something similar to Arrays and have a transient type (FastJSRegExp).\nSo this would become...\n\n  const fastRx \u003d Cast\u003cFastJSRegExp\u003e(rx) otherwise Runtime;\n  return RegExpReplace(context, fastRx, s, replaceValue);",
+      "revId": "be43fedb62b03890f22bb81b9776f0a0e3248712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
