@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83ff1cf7_0a1e0f3e",
+        "filename": "src/messages.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-03-20T10:27:23Z",
+      "side": 1,
+      "message": "Open to suggestions, \u0027AppendFrameString\u0027 might be a better name.",
+      "range": {
+        "startLine": 88,
+        "startChar": 15,
+        "endLine": 88,
+        "endChar": 23
+      },
+      "revId": "edd7e7ae6391b265ac94960981438bf805c6fa3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

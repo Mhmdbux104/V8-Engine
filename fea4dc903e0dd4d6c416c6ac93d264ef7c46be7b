@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6beadbe_efe16982",
+        "filename": "src/messages.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1052,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-03-20T10:27:23Z",
+      "side": 1,
+      "message": "Unsure where ToString() can throw here. If it does, there might be half a message appended though. Is that a blocker for this CL?",
+      "revId": "fea4dc903e0dd4d6c416c6ac93d264ef7c46be7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
