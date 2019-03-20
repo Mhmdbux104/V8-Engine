@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "81480461_a14bc65f",
+        "filename": "src/builtins/regexp-replace.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-03-20T14:33:27Z",
+      "side": 1,
+      "message": "nit: Context could be implicit.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 63
+      },
+      "revId": "be43fedb62b03890f22bb81b9776f0a0e3248712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "88f9628c_b0e2ac02",
         "filename": "src/builtins/regexp-replace.tq",
         "patchSetId": 1
@@ -65,6 +88,29 @@
       "side": 1,
       "message": "I considered that, and for a simple usage like this it would be okay.\n\nBut going further, my hope is that we could merge slow \u0026 fast path impls and rely on function pointers to swap out behavior. And a transient type wouldn\u0027t help there without further scaffolding.\n\nSo atm it seems unclear what our pattern will be which is why I just did a straight port of BranchIfFastRegExp.",
       "parentUuid": "9b83bc87_c73dfe1e",
+      "revId": "be43fedb62b03890f22bb81b9776f0a0e3248712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "073741eb_34fdba46",
+        "filename": "src/builtins/regexp-replace.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-03-20T14:33:27Z",
+      "side": 1,
+      "message": "nit: Should we preserve the comment that this checks for an unmodified JSRegExp?",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 47
+      },
       "revId": "be43fedb62b03890f22bb81b9776f0a0e3248712",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
