@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8473d95_d91b46c9",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-20T09:24:43Z",
+      "side": 1,
+      "message": "Just for readability, could you perhaps add the fields that are being initialized as comments?\n\n new JSProxyRevocableResult{\n   GetProxyRevocableResultMap(),  // HeapObject.map\n   kEmptyFixedARray,              // JSReceiver.properties_or_hash\n   ...",
+      "revId": "09d40d300d2887a14f2aa39d37004695ce6d0fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41a41e90_ae3df49e",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-20T09:24:43Z",
+      "side": 1,
+      "message": "revocable",
+      "revId": "09d40d300d2887a14f2aa39d37004695ce6d0fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6fa4eaa_ccb8af37",
+        "filename": "src/builtins/proxy-revocable.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-20T09:24:43Z",
+      "side": 1,
+      "message": "Suggestion: create wrapper torque macros for both of these that take an implicit Context and just forward to the extern macros.",
+      "revId": "09d40d300d2887a14f2aa39d37004695ce6d0fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f220ab8f_684ffc83",
+        "filename": "src/builtins/proxy-revocable.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-20T09:24:43Z",
+      "side": 1,
+      "message": "Could this take a JSReceiver?",
+      "revId": "09d40d300d2887a14f2aa39d37004695ce6d0fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fcc315c_0058470f",
+        "filename": "src/builtins/proxy-revocable.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-20T09:24:43Z",
+      "side": 1,
+      "message": "dead code?",
+      "revId": "09d40d300d2887a14f2aa39d37004695ce6d0fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8b63036_d162eb19",
+        "filename": "src/builtins/proxy-revocable.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-20T09:24:43Z",
+      "side": 1,
+      "message": "This already contains the smi check (what happens internally is we first cast Object-\u003eHeapObject and then HeapObject-\u003eJSReceiver). So the TaggedIsSmi check above is redundant.",
+      "revId": "09d40d300d2887a14f2aa39d37004695ce6d0fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0f9cead_4ce7fc76",
+        "filename": "src/builtins/proxy-revocable.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-20T09:24:43Z",
+      "side": 1,
+      "message": "Same here",
+      "revId": "09d40d300d2887a14f2aa39d37004695ce6d0fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d84a2c4d_72cabfb3",
+        "filename": "src/builtins/proxy-revocable.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-20T09:24:43Z",
+      "side": 1,
+      "message": "Looks like this could be a JSFunction?",
+      "revId": "09d40d300d2887a14f2aa39d37004695ce6d0fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a935fb5_4fec6832",
+        "filename": "src/builtins/proxy-revocable.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-20T09:24:43Z",
+      "side": 1,
+      "message": "Why not pull this into NewJSProxyRevocableResult(proxy, revoke)?",
+      "revId": "09d40d300d2887a14f2aa39d37004695ce6d0fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
