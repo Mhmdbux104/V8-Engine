@@ -2149,29 +2149,30 @@ void JSCollator::JSCollatorVerify(Isolate* isolate) {
 
 void JSDateTimeFormat::JSDateTimeFormatVerify(Isolate* isolate) {
   JSObjectVerify(isolate);
-  VerifyObjectField(isolate, kICULocaleOffset);
-  VerifyObjectField(isolate, kICUSimpleDateFormatOffset);
+  VerifyObjectField(isolate, kIcuLocaleOffset);
+  VerifyObjectField(isolate, kIcuSimpleDateFormatOffset);
   VerifyObjectField(isolate, kBoundFormatOffset);
+
   VerifyObjectField(isolate, kFlagsOffset);
 }
 
 void JSListFormat::JSListFormatVerify(Isolate* isolate) {
   JSObjectVerify(isolate);
   VerifyObjectField(isolate, kLocaleOffset);
-  VerifyObjectField(isolate, kICUFormatterOffset);
+  VerifyObjectField(isolate, kIcuFormatterOffset);
   VerifyObjectField(isolate, kFlagsOffset);
 }
 
 void JSLocale::JSLocaleVerify(Isolate* isolate) {
   JSObjectVerify(isolate);
-  VerifyObjectField(isolate, kICULocaleOffset);
+  VerifyObjectField(isolate, kIcuLocaleOffset);
 }
 
 void JSNumberFormat::JSNumberFormatVerify(Isolate* isolate) {
   CHECK(IsJSNumberFormat());
   JSObjectVerify(isolate);
   VerifyObjectField(isolate, kLocaleOffset);
-  VerifyObjectField(isolate, kICUNumberFormatOffset);
+  VerifyObjectField(isolate, kIcuNumberFormatOffset);
   VerifyObjectField(isolate, kBoundFormatOffset);
   VerifyObjectField(isolate, kFlagsOffset);
 }
@@ -2181,20 +2182,20 @@ void JSPluralRules::JSPluralRulesVerify(Isolate* isolate) {
   JSObjectVerify(isolate);
   VerifyObjectField(isolate, kLocaleOffset);
   VerifyObjectField(isolate, kFlagsOffset);
-  VerifyObjectField(isolate, kICUPluralRulesOffset);
-  VerifyObjectField(isolate, kICUDecimalFormatOffset);
+  VerifyObjectField(isolate, kIcuPluralRulesOffset);
+  VerifyObjectField(isolate, kIcuDecimalFormatOffset);
 }
 
 void JSRelativeTimeFormat::JSRelativeTimeFormatVerify(Isolate* isolate) {
   JSObjectVerify(isolate);
   VerifyObjectField(isolate, kLocaleOffset);
-  VerifyObjectField(isolate, kICUFormatterOffset);
+  VerifyObjectField(isolate, kIcuFormatterOffset);
   VerifyObjectField(isolate, kFlagsOffset);
 }
 
 void JSSegmentIterator::JSSegmentIteratorVerify(Isolate* isolate) {
   JSObjectVerify(isolate);
-  VerifyObjectField(isolate, kICUBreakIteratorOffset);
+  VerifyObjectField(isolate, kIcuBreakIteratorOffset);
   VerifyObjectField(isolate, kUnicodeStringOffset);
   VerifyObjectField(isolate, kFlagsOffset);
 }
@@ -2202,7 +2203,7 @@ void JSSegmentIterator::JSSegmentIteratorVerify(Isolate* isolate) {
 void JSSegmenter::JSSegmenterVerify(Isolate* isolate) {
   JSObjectVerify(isolate);
   VerifyObjectField(isolate, kLocaleOffset);
-  VerifyObjectField(isolate, kICUBreakIteratorOffset);
+  VerifyObjectField(isolate, kIcuBreakIteratorOffset);
   VerifyObjectField(isolate, kFlagsOffset);
 }
 #endif  // V8_INTL_SUPPORT
