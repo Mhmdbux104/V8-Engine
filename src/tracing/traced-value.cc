@@ -106,6 +106,14 @@ void TracedValue::SetString(const char* name, const char* value) {
   EscapeAndAppendString(value, &data_);
 }
 
+void TracedValue::SetValue(const char* name, TracedValue* value) {
+  DCHECK_CURRENT_CONTAINER_IS(kStackTypeDict);
+  WriteName(name);
+  std::string tmp;
+  value->AppendAsTraceFormat(&tmp);
+  data_ += tmp;
+}
+
 void TracedValue::BeginDictionary(const char* name) {
   DCHECK_CURRENT_CONTAINER_IS(kStackTypeDict);
   DEBUG_PUSH_CONTAINER(kStackTypeDict);

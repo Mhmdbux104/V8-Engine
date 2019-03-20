@@ -33,6 +33,7 @@ class TracedValue : public ConvertableToTraceFormat {
   void SetString(const char* name, const std::string& value) {
     SetString(name, value.c_str());
   }
+  void SetValue(const char* name, TracedValue* value);
   void BeginDictionary(const char* name);
   void BeginArray(const char* name);
 

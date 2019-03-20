@@ -4894,6 +4894,40 @@ uint32_t SharedFunctionInfo::Hash() {
   return static_cast<uint32_t>(base::hash_combine(start_pos, script_id));
 }
 
+std::unique_ptr<v8::tracing::TracedValue> SharedFunctionInfo::ToTracedValue() {
+  auto value = v8::tracing::TracedValue::Create();
+  value->SetString("name", TRACE_STR_COPY(DebugName()->ToCString().get()));
+  value->SetInteger("formalParameterCount", internal_formal_parameter_count());
+  value->SetString("languageMode", LanguageMode2String(language_mode()));
+  value->SetString("kind", FunctionKind2String(kind()));
+  if (script()->IsScript()) {
+    value->BeginDictionary("sourcePosition");
+    value->BeginDictionary("script");
+    value->SetInteger("id", Script::cast(script())->id());
+    if (Script::cast(script())->name()->IsString()) {
+      String scriptName = String::cast(Script::cast(script())->name());
+      value->SetString("name", TRACE_STR_COPY(scriptName->ToCString().get()));
+    }
+    value->EndDictionary();
+    int start_position = StartPosition();
+    if (start_position != kNoSourcePosition) {
+      value->SetInteger("startPosition", start_position);
+    }
+    int end_position = EndPosition();
+    if (end_position != kNoSourcePosition) {
+      value->SetInteger("endPosition", end_position);
+    }
+    Script::PositionInfo info;
+    if (Script::cast(script())->GetPositionInfo(start_position, &info,
+                                                Script::WITH_OFFSET)) {
+      value->SetInteger("line", info.line + 1);
+      value->SetInteger("column", info.column + 1);
+    }
+    value->EndDictionary();
+  }
+  return value;
+}
+
 Code SharedFunctionInfo::GetCode() const {
   // ======
   // NOTE: This chain of checks MUST be kept in sync with the equivalent CSA
