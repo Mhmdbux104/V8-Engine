@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "46f095ee_b4fde6b5",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2073,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-03-20T14:46:29Z",
+      "side": 1,
+      "message": "This is necessary when we reparse a function (without parsing the whole class) to generate code or when compiling for `eval()` that access private names. I moved this to `DeclarationScope::AllocateVariables` instead since all unresolved private names added from the function should be in the closest outer class scope.",
+      "parentUuid": "ddde9f43_a1db392b",
+      "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bc035c9c_e80551a1",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 8
@@ -174,6 +192,24 @@
       "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ec348c6_e9bcb809",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2377,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-03-20T14:46:29Z",
+      "side": 1,
+      "message": "It seems fine to not track the declarations - that\u0027ll remove duplicate context slot stores in the bytecode too for variables that are not actually declarations.",
+      "parentUuid": "01a38466_d9b42011",
+      "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -346,6 +382,24 @@
     },
     {
       "key": {
+        "uuid": "c47e38f6_ab1a1ce9",
+        "filename": "src/parsing/expression-scope.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-03-20T14:46:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e16a0620_b2f9184c",
+      "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0450cdc_11e278f8",
         "filename": "src/parsing/expression-scope.h",
         "patchSetId": 8
@@ -360,6 +414,24 @@
       "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06d2c2b3_733ad633",
+        "filename": "src/parsing/expression-scope.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-03-20T14:46:29Z",
+      "side": 1,
+      "message": "Indeed, this is unnecessary. Removed.",
+      "parentUuid": "f0450cdc_11e278f8",
+      "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -395,6 +467,24 @@
       "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b59f7b90_0259e067",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2771,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-03-20T14:46:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb01b78b_7353d0bb",
+      "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
