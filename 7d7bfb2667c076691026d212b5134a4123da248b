@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebc8e1e3_aed9bb05",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 14
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-03-20T18:21:24Z",
+      "side": 1,
+      "message": "Sorry, perhaps I wasn\u0027t completely clear, but for now I would remove the MutableHeapObject and MutableHeapObject classes completely, and just have the single definition for HeapNumber for how. That\u0027s equivalent to what the current implementation does, and let\u0027s keep it just do that for now.\n\nSo, just:\n\nextern class HeapNumber extends HeapObject { value: float64; }\n\nfor all of this.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 56
+      },
+      "revId": "7d7bfb2667c076691026d212b5134a4123da248b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45161854_5b30aebd",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 10392,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-03-20T18:21:24Z",
+      "side": 1,
+      "message": "I think it makes sense to define a new macro STATIC_ASSERT_FIELD_OFFSETS_EQUAL that does the static_cast magic for comparing/verifying that offsets are the same. You probably want to define it where DEFINE_FIELD_OFFSET_CONSTANTS is defined.\n\nThis would then become:\nSTATIC_ASSERT_FIELD_OFFSETS_EQUAL(HeapNumber::kValueOffset, Oddball:kToNumberRawOffset);",
+      "range": {
+        "startLine": 10392,
+        "startChar": 16,
+        "endLine": 10392,
+        "endChar": 23
+      },
+      "revId": "7d7bfb2667c076691026d212b5134a4123da248b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d682f7e_b32b4363",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-03-20T18:21:24Z",
+      "side": 1,
+      "message": "This is an addition, can you provide context about why you\u0027re adding this additional check now?",
+      "range": {
+        "startLine": 496,
+        "startChar": 17,
+        "endLine": 496,
+        "endChar": 28
+      },
+      "revId": "7d7bfb2667c076691026d212b5134a4123da248b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f3c1299_6cf14e6e",
+        "filename": "src/objects.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4638,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-03-20T18:21:24Z",
+      "side": 1,
+      "message": "Is there a reason that you use naked casts here rather than static_casts like the other call sites? It would be better to be consistent.",
+      "revId": "7d7bfb2667c076691026d212b5134a4123da248b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
