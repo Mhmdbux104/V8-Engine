@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3b11ac2_9c654414",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-03-20T13:54:54Z",
+      "side": 0,
+      "message": "I had a comment on an earlier CL but I might not have sent it. Can we rename  this variable to make it more clear that it is the destination of the copy?",
+      "revId": "15b98839321fcd74270de4ff319bd4b0fdbfd737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "411a6494_4bc8de92",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-03-20T13:54:54Z",
+      "side": 0,
+      "message": "Here as well.",
+      "revId": "15b98839321fcd74270de4ff319bd4b0fdbfd737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
