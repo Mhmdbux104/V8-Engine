@@ -10,6 +10,7 @@
 #include "src/objects-inl.h"
 #include "src/objects/shared-function-info.h"
 #include "src/source-position.h"
+#include "src/tracing/traced-value.h"
 #include "src/wasm/function-compiler.h"
 
 namespace v8 {
@@ -211,6 +212,35 @@ OptimizedCompilationInfo::InlinedFunctionHolder::InlinedFunctionHolder(
   position.position = pos;
   // initialized when generating the deoptimization literals
   position.inlined_function_id = DeoptimizationData::kNotInlinedIndex;
+}
+
+std::unique_ptr<v8::tracing::TracedValue>
+OptimizedCompilationInfo::ToTracedValue() {
+  auto value = v8::tracing::TracedValue::Create();
+  value->SetBoolean("osr", is_osr());
+  value->SetBoolean("functionContextSpecialized",
+                    is_function_context_specializing());
+  if (has_shared_info()) {
+    value->SetValue("function", shared_info()->ToTracedValue().get());
+  }
+  if (bailout_reason() != BailoutReason::kNoReason) {
+    value->SetString("bailoutReason", GetBailoutReason(bailout_reason()));
+    value->SetBoolean("disableFutureOptimization",
+                      is_disable_future_optimization());
+  } else {
+    value->SetInteger("optimizationId", optimization_id());
+    value->BeginArray("inlinedFunctions");
+    for (auto inlined_function : inlined_functions()) {
+      value->BeginDictionary();
+      value->SetValue("function",
+                      inlined_function.shared_info->ToTracedValue().get());
+      // TODO(bmeurer): Also include the source position from the
+      // {inlined_function} here as dedicated "sourcePosition" field.
+      value->EndDictionary();
+    }
+    value->EndArray();
+  }
+  return value;
 }
 
 }  // namespace internal
