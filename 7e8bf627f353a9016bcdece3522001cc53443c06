@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d227a08e_8bb003d3",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-03-20T01:46:08Z",
+      "side": 1,
+      "message": "To my taste the flag name is misleading. One may think that without this flag the snapshot is missing some objects.\nHow about \"raw heap snapshot\" or \"pure\" or similar?",
+      "revId": "7e8bf627f353a9016bcdece3522001cc53443c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
