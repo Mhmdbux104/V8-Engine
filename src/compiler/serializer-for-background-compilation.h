@@ -84,6 +84,7 @@ namespace compiler {
   V(JumpIfUndefinedConstant)
 
 #define INGORED_BYTECODE_LIST(V) \
+  V(StackCheck)                  \
   V(TestEqual)                   \
   V(TestEqualStrict)             \
   V(TestLessThan)                \
@@ -116,7 +117,9 @@ namespace compiler {
   V(ConstructWithSpread)             \
   V(CreateClosure)                   \
   V(ExtraWide)                       \
+  V(GetSuperConstructor)             \
   V(Illegal)                         \
+  V(LdaFalse)                        \
   V(LdaConstant)                     \
   V(LdaGlobal)                       \
   V(LdaGlobalInsideTypeof)           \
@@ -128,11 +131,12 @@ namespace compiler {
   V(LdaNull)                         \
   V(Ldar)                            \
   V(LdaSmi)                          \
+  V(LdaTheHole)                      \
+  V(LdaTrue)                         \
   V(LdaUndefined)                    \
   V(LdaZero)                         \
   V(Mov)                             \
   V(Return)                          \
-  V(StackCheck)                      \
   V(StaGlobal)                       \
   V(StaInArrayLiteral)               \
   V(StaKeyedProperty)                \
