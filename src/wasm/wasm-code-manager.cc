@@ -114,33 +114,67 @@ Address WasmCode::code_comments() const {
   return kNullAddress;
 }
 
-size_t WasmCode::trap_handler_index() const {
-  CHECK(HasTrapHandlerIndex());
-  return static_cast<size_t>(trap_handler_index_);
-}
+namespace {
+int RegisterTrapHandlerData(
+    Vector<ProtectedInstructionData> protected_instructions,
+    Vector<const uint8_t> instructions) {
+  if (protected_instructions.is_empty()) return -1;
 
-void WasmCode::set_trap_handler_index(size_t value) {
-  trap_handler_index_ = value;
-}
+  Address base = reinterpret_cast<Address>(instructions.start());
 
-void WasmCode::RegisterTrapHandlerData() {
-  DCHECK(!HasTrapHandlerIndex());
-  if (kind() != WasmCode::kFunction) return;
-  if (protected_instructions_.is_empty()) return;
-
-  Address base = instruction_start();
-
-  size_t size = instructions().size();
+  size_t size = instructions.size();
   const int index =
-      RegisterHandlerData(base, size, protected_instructions().size(),
-                          protected_instructions().start());
+      RegisterHandlerData(base, size, protected_instructions.size(),
+                          protected_instructions.start());
 
   // TODO(eholk): if index is negative, fail.
   CHECK_LE(0, index);
-  set_trap_handler_index(static_cast<size_t>(index));
+  return index;
+}
+}  // namespace
+
+WasmCode::WasmCode(NativeModule* native_module, uint32_t index,
+                   Vector<byte> instructions, uint32_t stack_slots,
+                   uint32_t tagged_parameter_slots,
+                   size_t safepoint_table_offset, size_t handler_table_offset,
+                   size_t constant_pool_offset, size_t code_comments_offset,
+                   size_t unpadded_binary_size,
+                   OwnedVector<ProtectedInstructionData> protected_instructions,
+                   OwnedVector<const byte> reloc_info,
+                   OwnedVector<const byte> source_position_table, Kind kind,
+                   Tier tier)
+    : instructions_(instructions),
+      reloc_info_(std::move(reloc_info)),
+      source_position_table_(std::move(source_position_table)),
+      native_module_(native_module),
+      index_(index),
+      kind_(kind),
+      constant_pool_offset_(constant_pool_offset),
+      stack_slots_(stack_slots),
+      tagged_parameter_slots_(tagged_parameter_slots),
+      safepoint_table_offset_(safepoint_table_offset),
+      handler_table_offset_(handler_table_offset),
+      code_comments_offset_(code_comments_offset),
+      unpadded_binary_size_(unpadded_binary_size),
+      trap_handler_index_(RegisterTrapHandlerData(
+          protected_instructions.as_vector(), instructions)),
+      protected_instructions_(std::move(protected_instructions)),
+      tier_(tier) {
+  DCHECK_LE(safepoint_table_offset, unpadded_binary_size);
+  DCHECK_LE(handler_table_offset, unpadded_binary_size);
+  DCHECK_LE(code_comments_offset, unpadded_binary_size);
+  DCHECK_LE(constant_pool_offset, unpadded_binary_size);
+  DCHECK_IMPLIES(kind != WasmCode::kFunction, !has_trap_handler_index());
 }
 
-bool WasmCode::HasTrapHandlerIndex() const { return trap_handler_index_ >= 0; }
+size_t WasmCode::trap_handler_index() const {
+  CHECK(has_trap_handler_index());
+  return static_cast<size_t>(trap_handler_index_);
+}
+
+bool WasmCode::has_trap_handler_index() const {
+  return trap_handler_index_ >= 0;
+}
 
 bool WasmCode::ShouldBeLogged(Isolate* isolate) {
   // The return value is cached in {WasmEngine::IsolateData::log_codes}. Ensure
@@ -363,7 +397,7 @@ const char* GetWasmCodeKindAsString(WasmCode::Kind kind) {
 }
 
 WasmCode::~WasmCode() {
-  if (HasTrapHandlerIndex()) {
+  if (has_trap_handler_index()) {
     CHECK_LT(trap_handler_index(),
              static_cast<size_t>(std::numeric_limits<int>::max()));
     trap_handler::ReleaseHandlerData(static_cast<int>(trap_handler_index()));
@@ -603,7 +637,7 @@ WasmCode* NativeModule::AddAndPublishAnonymousCode(Handle<Code> code,
 std::unique_ptr<WasmCode> NativeModule::AddCode(
     uint32_t index, const CodeDesc& desc, uint32_t stack_slots,
     uint32_t tagged_parameter_slots,
-    OwnedVector<trap_handler::ProtectedInstructionData> protected_instructions,
+    OwnedVector<ProtectedInstructionData> protected_instructions,
     OwnedVector<const byte> source_position_table, WasmCode::Kind kind,
     WasmCode::Tier tier) {
   return AddCodeWithCodeSpace(index, desc, stack_slots, tagged_parameter_slots,
@@ -677,8 +711,6 @@ std::unique_ptr<WasmCode> NativeModule::AddCodeWithCodeSpace(
   code->MaybePrint();
   code->Validate();
 
-  code->RegisterTrapHandlerData();
-
   return code;
 }
 
@@ -735,8 +767,6 @@ WasmCode* NativeModule::AddDeserializedCode(
       code_comments_offset, unpadded_binary_size,
       std::move(protected_instructions), std::move(reloc_info),
       std::move(source_position_table), kind, tier}};
-
-  code->RegisterTrapHandlerData();
 
   // Note: we do not flush the i-cache here, since the code needs to be
   // relocated anyway. The caller is responsible for flushing the i-cache later.
