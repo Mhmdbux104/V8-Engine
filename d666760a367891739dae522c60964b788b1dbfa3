@@ -16,6 +16,24 @@
       "revId": "d666760a367891739dae522c60964b788b1dbfa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dc5219a_d8a95957",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-20T12:38:45Z",
+      "side": 0,
+      "message": "Ack, moving the memcpy up (here and elsewhere). Note that the code is currently still relocated after adding it, because relocation accesses some information via the WasmCode (constant pool, reloc info).\nI will try to also move relocation before WasmCode allocation in a follow-up CL.",
+      "parentUuid": "a586e7c1_bd40b11f",
+      "revId": "d666760a367891739dae522c60964b788b1dbfa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
