@@ -162,37 +162,15 @@ class V8_EXPORT_PRIVATE WasmCode final {
            OwnedVector<trap_handler::ProtectedInstructionData>
                protected_instructions,
            OwnedVector<const byte> reloc_info,
-           OwnedVector<const byte> source_position_table, Kind kind, Tier tier)
-      : instructions_(instructions),
-        reloc_info_(std::move(reloc_info)),
-        source_position_table_(std::move(source_position_table)),
-        native_module_(native_module),
-        index_(index),
-        kind_(kind),
-        constant_pool_offset_(constant_pool_offset),
-        stack_slots_(stack_slots),
-        tagged_parameter_slots_(tagged_parameter_slots),
-        safepoint_table_offset_(safepoint_table_offset),
-        handler_table_offset_(handler_table_offset),
-        code_comments_offset_(code_comments_offset),
-        unpadded_binary_size_(unpadded_binary_size),
-        protected_instructions_(std::move(protected_instructions)),
-        tier_(tier) {
-    DCHECK_LE(safepoint_table_offset, unpadded_binary_size);
-    DCHECK_LE(handler_table_offset, unpadded_binary_size);
-    DCHECK_LE(code_comments_offset, unpadded_binary_size);
-    DCHECK_LE(constant_pool_offset, unpadded_binary_size);
-  }
+           OwnedVector<const byte> source_position_table, Kind kind, Tier tier);
 
   // Code objects that have been registered with the global trap handler within
   // this process, will have a {trap_handler_index} associated with them.
-  size_t trap_handler_index() const;
-  void set_trap_handler_index(size_t);
-  bool HasTrapHandlerIndex() const;
-
-  // Register protected instruction information with the trap handler. Sets
-  // trap_handler_index.
-  void RegisterTrapHandlerData();
+  size_t trap_handler_index() const {
+    CHECK(has_trap_handler_index());
+    return static_cast<size_t>(trap_handler_index_);
+  }
+  bool has_trap_handler_index() const { return trap_handler_index_ >= 0; }
 
   Vector<byte> instructions_;
   OwnedVector<const byte> reloc_info_;
@@ -212,7 +190,7 @@ class V8_EXPORT_PRIVATE WasmCode final {
   size_t handler_table_offset_ = 0;
   size_t code_comments_offset_ = 0;
   size_t unpadded_binary_size_ = 0;
-  intptr_t trap_handler_index_ = -1;
+  int trap_handler_index_ = -1;
   OwnedVector<trap_handler::ProtectedInstructionData> protected_instructions_;
   Tier tier_;
 
