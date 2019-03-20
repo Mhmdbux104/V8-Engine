@@ -50,6 +50,24 @@
       "revId": "be43fedb62b03890f22bb81b9776f0a0e3248712",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1ce3a24_c8d7d59b",
+        "filename": "src/builtins/regexp-replace.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-20T14:13:48Z",
+      "side": 1,
+      "message": "I considered that, and for a simple usage like this it would be okay.\n\nBut going further, my hope is that we could merge slow \u0026 fast path impls and rely on function pointers to swap out behavior. And a transient type wouldn\u0027t help there without further scaffolding.\n\nSo atm it seems unclear what our pattern will be which is why I just did a straight port of BranchIfFastRegExp.",
+      "parentUuid": "9b83bc87_c73dfe1e",
+      "revId": "be43fedb62b03890f22bb81b9776f0a0e3248712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
