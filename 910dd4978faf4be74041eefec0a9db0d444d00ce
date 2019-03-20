@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "df6d0d0c_d0c1f8bb",
+        "filename": "src/external-reference-table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-20T08:50:10Z",
+      "side": 1,
+      "message": "Yes a comment in CSA and the macro assemblers pointing to dummy_stats_counter_ sgtm.",
+      "parentUuid": "0015e39d_af3a22cc",
+      "revId": "910dd4978faf4be74041eefec0a9db0d444d00ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "11a86dd1_04960f6d",
         "filename": "src/external-reference-table.h",
         "patchSetId": 2
