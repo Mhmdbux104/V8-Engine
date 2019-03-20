@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce05421b_e1e02a45",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-20T08:35:23Z",
+      "side": 1,
+      "message": "Is this problem fixed with https://crrev.com/c/1531137?",
+      "range": {
+        "startLine": 119,
+        "startChar": 66,
+        "endLine": 119,
+        "endChar": 70
+      },
+      "revId": "ba8640ae21bc52183fb03d1a08098fa1bd8491df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
