@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6043c4c_22922e8b",
+        "filename": "src/wasm/wasm-interpreter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-03-20T08:01:25Z",
+      "side": 0,
+      "message": "It\u0027s really great that you make the effort to remove this! Thank you very much!",
+      "range": {
+        "startLine": 206,
+        "startChar": 7,
+        "endLine": 206,
+        "endChar": 30
+      },
+      "revId": "9a05c175de880d5681e26c1f88bed8ea9223f476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
