@@ -218,11 +218,13 @@ TEST(TestTracingController) {
   TRACE_EVENT0("cat", "v8.Test2");
   TRACE_EVENT0("v8", "v8.Test3");
   tracing_controller->StopTracing();
+  printf("stop tracing\n");
 
   CHECK_EQ(2u, writer->events().size());
   CHECK_EQ(std::string("v8.Test"), writer->events()[0]);
   CHECK_EQ(std::string("v8.Test3"), writer->events()[1]);
 
+  printf("set platform back\n");
   i::V8::SetPlatformForTesting(old_platform);
 }
 
@@ -484,6 +486,8 @@ TEST(AddTraceEventMultiThreaded) {
   TraceConfig* trace_config = new TraceConfig();
   trace_config->AddIncludedCategory("v8");
   tracing_controller->StartTracing(trace_config);
+  // TODO(petermarshall): Remove. Should work without this.
+  base::OS::Sleep(base::TimeDelta::FromMilliseconds(100));
 
   TraceWritingThread thread(tracing_controller);
   thread.StartSynchronously();
