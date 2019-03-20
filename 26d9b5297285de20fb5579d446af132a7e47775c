@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c76a95e_a06d27fa",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1423,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-20T10:51:31Z",
+      "side": 1,
+      "message": "note: Normally I\u0027d alpha-sort this, but I followed the same order as in the BUILTIN_LIST_BASE above for consistency.",
+      "range": {
+        "startLine": 1423,
+        "startChar": 8,
+        "endLine": 1423,
+        "endChar": 30
+      },
+      "revId": "26d9b5297285de20fb5579d446af132a7e47775c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
