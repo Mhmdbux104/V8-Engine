@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8155a2a_c99ca3e5",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1422,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-03-20T22:28:30Z",
+      "side": 1,
+      "message": "Why the change to AstNodeFactory?",
+      "range": {
+        "startLine": 1422,
+        "startChar": 44,
+        "endLine": 1422,
+        "endChar": 58
+      },
+      "revId": "49ac1b21c6a26e70ea242d7f42e026d864280215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0258376f_7bd3babe",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1935,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-03-20T22:28:30Z",
+      "side": 1,
+      "message": "Can this be a void function now?",
+      "range": {
+        "startLine": 1935,
+        "startChar": 0,
+        "endLine": 1935,
+        "endChar": 4
+      },
+      "revId": "49ac1b21c6a26e70ea242d7f42e026d864280215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a113f86_edc7cea2",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2359,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-03-20T22:28:30Z",
+      "side": 1,
+      "message": "HasPrivateNames() set off an alarm in me that this might be an expensive operation -- v8\u0027s naming convention is to use pascal case for expensive operations, and snake case for cheap ops. Checking for a nullptr should be super cheap and the occupancy check is redundant. Do you think it might be better to just inline the nullptr check here (and in Print()) and remove this function?",
+      "range": {
+        "startLine": 2359,
+        "startChar": 7,
+        "endLine": 2359,
+        "endChar": 22
+      },
+      "revId": "49ac1b21c6a26e70ea242d7f42e026d864280215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2762490e_ab83fa9f",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2390,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-03-20T22:28:30Z",
+      "side": 1,
+      "message": "It might be useful to DCHECK them here",
+      "revId": "49ac1b21c6a26e70ea242d7f42e026d864280215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9803d0e3_9ed2bb66",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2400,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-03-20T22:28:30Z",
+      "side": 1,
+      "message": "Why script_scope()? I\u0027m not sure what happens for modules -- do we have an outer script_scope for a module_scope too? Can you double check + add test?",
+      "range": {
+        "startLine": 2400,
+        "startChar": 36,
+        "endLine": 2400,
+        "endChar": 51
+      },
+      "revId": "49ac1b21c6a26e70ea242d7f42e026d864280215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06f0a2bb_83fd4558",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-03-20T22:28:30Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 1201,
+        "startChar": 33,
+        "endLine": 1201,
+        "endChar": 38
+      },
+      "revId": "49ac1b21c6a26e70ea242d7f42e026d864280215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac986d77_89e89d79",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2784,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-03-20T22:28:30Z",
+      "side": 1,
+      "message": "Do you think it might better to create the Variable* and then create a proxy from it? Then you don\u0027t have to the binding here.",
+      "revId": "49ac1b21c6a26e70ea242d7f42e026d864280215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b7433f9_9d34db7d",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2785,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-03-20T22:28:30Z",
+      "side": 1,
+      "message": "Any reason to do this here and not in DeclarePrivateName?",
+      "revId": "49ac1b21c6a26e70ea242d7f42e026d864280215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
