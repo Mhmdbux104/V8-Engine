@@ -518,8 +518,9 @@ WasmCode* NativeModule::AddAndPublishAnonymousCode(Handle<Code> code,
   // we do not apply the on-heap reloc info to the off-heap instructions.
   const size_t relocation_size =
       code->is_off_heap_trampoline() ? 0 : code->relocation_size();
-  OwnedVector<byte> reloc_info = OwnedVector<byte>::New(relocation_size);
+  OwnedVector<byte> reloc_info;
   if (relocation_size > 0) {
+    reloc_info = OwnedVector<byte>::New(relocation_size);
     memcpy(reloc_info.start(), code->relocation_start(), relocation_size);
   }
   Handle<ByteArray> source_pos_table(code->SourcePositionTable(),
@@ -550,6 +551,33 @@ WasmCode* NativeModule::AddAndPublishAnonymousCode(Handle<Code> code,
 
   Vector<uint8_t> code_space = AllocateForCode(instructions.size());
   memcpy(code_space.begin(), instructions.start(), instructions.size());
+
+  // Apply the relocation delta by iterating over the RelocInfo.
+  intptr_t delta =
+      reinterpret_cast<Address>(code_space.begin()) - code->InstructionStart();
+  int mode_mask = RelocInfo::kApplyMask |
+                  RelocInfo::ModeMask(RelocInfo::WASM_STUB_CALL);
+  Address constant_pool_start =
+      reinterpret_cast<Address>(code_space.begin()) + constant_pool_offset;
+  RelocIterator orig_it(*code, mode_mask);
+  for (RelocIterator it(code_space, reloc_info.as_vector(), constant_pool_start,
+                        mode_mask);
+       !it.done(); it.next(), orig_it.next()) {
+    RelocInfo::Mode mode = it.rinfo()->rmode();
+    if (RelocInfo::IsWasmStubCall(mode)) {
+      uint32_t stub_call_tag = orig_it.rinfo()->wasm_call_tag();
+      DCHECK_LT(stub_call_tag, WasmCode::kRuntimeStubCount);
+      Address entry = runtime_stub_entry(
+          static_cast<WasmCode::RuntimeStubId>(stub_call_tag));
+      it.rinfo()->set_wasm_stub_call_address(entry, SKIP_ICACHE_FLUSH);
+    } else {
+      it.rinfo()->apply(delta);
+    }
+  }
+
+  // Flush the i-cache after relocation.
+  FlushInstructionCache(code_space.start(), code_space.size());
+
   std::unique_ptr<WasmCode> new_code{new WasmCode{
       this,                                     // native_module
       WasmCode::kAnonymousFuncIndex,            // index
@@ -566,30 +594,6 @@ WasmCode* NativeModule::AddAndPublishAnonymousCode(Handle<Code> code,
       std::move(source_pos),                    // source positions
       kind,                                     // kind
       WasmCode::kOther}};                       // tier
-
-  // Apply the relocation delta by iterating over the RelocInfo.
-  intptr_t delta = new_code->instruction_start() - code->InstructionStart();
-  int mode_mask = RelocInfo::kApplyMask |
-                  RelocInfo::ModeMask(RelocInfo::WASM_STUB_CALL);
-  RelocIterator orig_it(*code, mode_mask);
-  for (RelocIterator it(new_code->instructions(), new_code->reloc_info(),
-                        new_code->constant_pool(), mode_mask);
-       !it.done(); it.next(), orig_it.next()) {
-    RelocInfo::Mode mode = it.rinfo()->rmode();
-    if (RelocInfo::IsWasmStubCall(mode)) {
-      uint32_t stub_call_tag = orig_it.rinfo()->wasm_call_tag();
-      DCHECK_LT(stub_call_tag, WasmCode::kRuntimeStubCount);
-      Address entry = runtime_stub_entry(
-          static_cast<WasmCode::RuntimeStubId>(stub_call_tag));
-      it.rinfo()->set_wasm_stub_call_address(entry, SKIP_ICACHE_FLUSH);
-    } else {
-      it.rinfo()->apply(delta);
-    }
-  }
-
-  // Flush the i-cache after relocation.
-  FlushInstructionCache(new_code->instructions().start(),
-                        new_code->instructions().size());
   new_code->MaybePrint(name);
   new_code->Validate();
 
@@ -636,19 +640,15 @@ std::unique_ptr<WasmCode> NativeModule::AddCodeWithCodeSpace(
 
   memcpy(code_space.begin(), desc.buffer, static_cast<size_t>(desc.instr_size));
 
-  std::unique_ptr<WasmCode> code{new WasmCode{
-      this, index, code_space, stack_slots, tagged_parameter_slots,
-      safepoint_table_offset, handler_table_offset, constant_pool_offset,
-      code_comments_offset, instr_size, std::move(protected_instructions),
-      std::move(reloc_info), std::move(source_position_table), kind, tier}};
-
   // Apply the relocation delta by iterating over the RelocInfo.
-  intptr_t delta = code->instructions().start() - desc.buffer;
+  intptr_t delta = code_space.begin() - desc.buffer;
   int mode_mask = RelocInfo::kApplyMask |
                   RelocInfo::ModeMask(RelocInfo::WASM_CALL) |
                   RelocInfo::ModeMask(RelocInfo::WASM_STUB_CALL);
-  for (RelocIterator it(code->instructions(), code->reloc_info(),
-                        code->constant_pool(), mode_mask);
+  Address constant_pool_start =
+      reinterpret_cast<Address>(code_space.begin()) + constant_pool_offset;
+  for (RelocIterator it(code_space, reloc_info.as_vector(), constant_pool_start,
+                        mode_mask);
        !it.done(); it.next()) {
     RelocInfo::Mode mode = it.rinfo()->rmode();
     if (RelocInfo::IsWasmCall(mode)) {
@@ -667,8 +667,13 @@ std::unique_ptr<WasmCode> NativeModule::AddCodeWithCodeSpace(
   }
 
   // Flush the i-cache after relocation.
-  FlushInstructionCache(code->instructions().start(),
-                        code->instructions().size());
+  FlushInstructionCache(code_space.start(), code_space.size());
+
+  std::unique_ptr<WasmCode> code{new WasmCode{
+      this, index, code_space, stack_slots, tagged_parameter_slots,
+      safepoint_table_offset, handler_table_offset, constant_pool_offset,
+      code_comments_offset, instr_size, std::move(protected_instructions),
+      std::move(reloc_info), std::move(source_position_table), kind, tier}};
   code->MaybePrint();
   code->Validate();
 
