@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4fde4aa6_5984717d",
+        "filename": "src/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2034,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-03-20T14:55:44Z",
+      "side": 1,
+      "message": "Switching back, on second thought I\u0027d rather crash than not printing anything.",
+      "parentUuid": "787ad66f_4d37225f",
+      "revId": "fea4dc903e0dd4d6c416c6ac93d264ef7c46be7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6beadbe_efe16982",
         "filename": "src/messages.cc",
         "patchSetId": 2
@@ -51,6 +69,24 @@
       "revId": "fea4dc903e0dd4d6c416c6ac93d264ef7c46be7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6959e075_862cb1cb",
+        "filename": "src/messages.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1052,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-03-20T14:55:44Z",
+      "side": 1,
+      "message": "For less confusion I adjusted the comment inside the if.",
+      "parentUuid": "44f37aca_68580880",
+      "revId": "fea4dc903e0dd4d6c416c6ac93d264ef7c46be7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
