@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a449372b_302b2559",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 14
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-03-20T19:52:35Z",
+      "side": 1,
+      "message": "I removed MutableHeapNumber from base.tq. Do you want to remove HeapNumberBase as well?",
+      "parentUuid": "ebc8e1e3_aed9bb05",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 56
+      },
+      "revId": "7d7bfb2667c076691026d212b5134a4123da248b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "45161854_5b30aebd",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 14
@@ -45,6 +69,30 @@
       "revId": "7d7bfb2667c076691026d212b5134a4123da248b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c78c22bc_14e2ba75",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 10392,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-03-20T19:52:35Z",
+      "side": 1,
+      "message": "great idea",
+      "parentUuid": "45161854_5b30aebd",
+      "range": {
+        "startLine": 10392,
+        "startChar": 16,
+        "endLine": 10392,
+        "endChar": 23
+      },
+      "revId": "7d7bfb2667c076691026d212b5134a4123da248b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "050edef5_2b74290d",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-03-20T19:52:35Z",
+      "side": 1,
+      "message": "I thought we want to verify the field type in object layout here. Will remove if it is unnecessary",
+      "parentUuid": "3d682f7e_b32b4363",
+      "range": {
+        "startLine": 496,
+        "startChar": 17,
+        "endLine": 496,
+        "endChar": 28
+      },
+      "revId": "7d7bfb2667c076691026d212b5134a4123da248b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8f3c1299_6cf14e6e",
         "filename": "src/objects.cc",
         "patchSetId": 14
@@ -82,6 +154,24 @@
       "writtenOn": "2019-03-20T18:21:24Z",
       "side": 1,
       "message": "Is there a reason that you use naked casts here rather than static_casts like the other call sites? It would be better to be consistent.",
+      "revId": "7d7bfb2667c076691026d212b5134a4123da248b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05e441a9_9c1b302f",
+        "filename": "src/objects.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4638,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-03-20T19:52:35Z",
+      "side": 1,
+      "message": "my bad :(",
+      "parentUuid": "8f3c1299_6cf14e6e",
       "revId": "7d7bfb2667c076691026d212b5134a4123da248b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
