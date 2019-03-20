@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "478b8621_830438ee",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-03-20T18:44:01Z",
+      "side": 1,
+      "message": "Drive-by-fix which only breaks in the case we rely on valid (reloc) slot recording in the young generation.",
+      "range": {
+        "startLine": 739,
+        "startChar": 35,
+        "endLine": 739,
+        "endChar": 47
+      },
+      "revId": "c490b009ca0efa9f65d9dccda496ea0136b67ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
