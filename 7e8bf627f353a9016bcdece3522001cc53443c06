@@ -16,6 +16,24 @@
       "revId": "7e8bf627f353a9016bcdece3522001cc53443c06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6470fb32_d09df808",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-03-20T08:50:31Z",
+      "side": 1,
+      "message": "Yeah, I like your suggestion better. I renamed to \"v8_enable_raw_heap_snapshots\" (gn) and \"raw_heap_snapshots\" (read only flag).",
+      "parentUuid": "d227a08e_8bb003d3",
+      "revId": "7e8bf627f353a9016bcdece3522001cc53443c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
