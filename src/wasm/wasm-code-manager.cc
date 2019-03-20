@@ -605,6 +605,18 @@ std::unique_ptr<WasmCode> NativeModule::AddCode(
     OwnedVector<trap_handler::ProtectedInstructionData> protected_instructions,
     OwnedVector<const byte> source_position_table, WasmCode::Kind kind,
     WasmCode::Tier tier) {
+  return AddCodeWithCodeSpace(index, desc, stack_slots, tagged_parameter_slots,
+                              std::move(protected_instructions),
+                              std::move(source_position_table), kind, tier,
+                              AllocateForCode(desc.instr_size));
+}
+
+std::unique_ptr<WasmCode> NativeModule::AddCodeWithCodeSpace(
+    uint32_t index, const CodeDesc& desc, uint32_t stack_slots,
+    uint32_t tagged_parameter_slots,
+    OwnedVector<ProtectedInstructionData> protected_instructions,
+    OwnedVector<const byte> source_position_table, WasmCode::Kind kind,
+    WasmCode::Tier tier, Vector<uint8_t> code_space) {
   OwnedVector<byte> reloc_info;
   if (desc.reloc_size > 0) {
     reloc_info = OwnedVector<byte>::New(desc.reloc_size);
@@ -626,11 +638,10 @@ std::unique_ptr<WasmCode> NativeModule::AddCode(
   const size_t instr_size = static_cast<size_t>(desc.instr_size);
 
   std::unique_ptr<WasmCode> code{new WasmCode{
-      this, index, AllocateForCode(desc.instr_size), stack_slots,
-      tagged_parameter_slots, safepoint_table_offset, handler_table_offset,
-      constant_pool_offset, code_comments_offset, instr_size,
-      std::move(protected_instructions), std::move(reloc_info),
-      std::move(source_position_table), kind, tier}};
+      this, index, code_space, stack_slots, tagged_parameter_slots,
+      safepoint_table_offset, handler_table_offset, constant_pool_offset,
+      code_comments_offset, instr_size, std::move(protected_instructions),
+      std::move(reloc_info), std::move(source_position_table), kind, tier}};
 
   memcpy(code->instructions().start(), desc.buffer,
          static_cast<size_t>(desc.instr_size));
@@ -669,6 +680,10 @@ std::unique_ptr<WasmCode> NativeModule::AddCode(
 
 WasmCode* NativeModule::PublishCode(std::unique_ptr<WasmCode> code) {
   base::MutexGuard lock(&allocation_mutex_);
+  return PublishCodeLocked(std::move(code));
+}
+
+WasmCode* NativeModule::PublishCodeLocked(std::unique_ptr<WasmCode> code) {
   if (!code->protected_instructions_.is_empty()) {
     code->RegisterTrapHandlerData();
   }
@@ -1229,17 +1244,49 @@ WasmCode::Kind GetCodeKindForExecutionTier(ExecutionTier tier) {
 }  // namespace
 
 WasmCode* NativeModule::AddCompiledCode(WasmCompilationResult result) {
-  DCHECK(result.succeeded());
+  return AddCompiledCode({&result, 1})[0];
+}
 
-  DCHECK_EQ(result.code_desc.buffer, result.instr_buffer.get());
-  std::unique_ptr<WasmCode> code = AddCode(
-      result.func_index, result.code_desc, result.frame_slot_count,
-      result.tagged_parameter_slots, std::move(result.protected_instructions),
-      std::move(result.source_positions),
-      GetCodeKindForExecutionTier(result.result_tier),
-      GetCodeTierForExecutionTier(result.result_tier));
+std::vector<WasmCode*> NativeModule::AddCompiledCode(
+    Vector<WasmCompilationResult> results) {
+  DCHECK(!results.is_empty());
+  // First, allocate code space for all the results.
+  size_t total_code_space = 0;
+  for (auto& result : results) {
+    DCHECK(result.succeeded());
+    total_code_space += RoundUp<kCodeAlignment>(result.code_desc.instr_size);
+  }
+  Vector<byte> code_space = AllocateForCode(total_code_space);
 
-  return PublishCode(std::move(code));
+  std::vector<std::unique_ptr<WasmCode>> generated_code;
+  generated_code.reserve(results.size());
+
+  // Now copy the generated code into the code space and relocate it.
+  for (auto& result : results) {
+    DCHECK_EQ(result.code_desc.buffer, result.instr_buffer.get());
+    size_t code_size = RoundUp<kCodeAlignment>(result.code_desc.instr_size);
+    Vector<byte> this_code_space = code_space.SubVector(0, code_size);
+    code_space += code_size;
+    generated_code.emplace_back(AddCodeWithCodeSpace(
+        result.func_index, result.code_desc, result.frame_slot_count,
+        result.tagged_parameter_slots, std::move(result.protected_instructions),
+        std::move(result.source_positions),
+        GetCodeKindForExecutionTier(result.result_tier),
+        GetCodeTierForExecutionTier(result.result_tier), this_code_space));
+  }
+  DCHECK_EQ(0, code_space.size());
+
+  // Under the {allocation_mutex_}, publish the code.
+  std::vector<WasmCode*> returned_code;
+  returned_code.reserve(results.size());
+  {
+    base::MutexGuard lock(&allocation_mutex_);
+    for (auto& result : generated_code) {
+      returned_code.push_back(PublishCodeLocked(std::move(result)));
+    }
+  }
+
+  return returned_code;
 }
 
 void WasmCodeManager::FreeNativeModule(NativeModule* native_module) {
