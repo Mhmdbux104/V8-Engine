@@ -22,6 +22,30 @@
       "revId": "1e8e08012c4f25ea6005c549938ae0c17edfc8ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8e6aa29_32ad9125",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-03-20T11:27:09Z",
+      "side": 1,
+      "message": "As discussed offline, I\u0027m going to handle this in a follow-up CL.",
+      "parentUuid": "68f8933b_c73e60f4",
+      "range": {
+        "startLine": 218,
+        "startChar": 14,
+        "endLine": 218,
+        "endChar": 21
+      },
+      "revId": "1e8e08012c4f25ea6005c549938ae0c17edfc8ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
