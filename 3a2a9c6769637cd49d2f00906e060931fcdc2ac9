@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebeef1d9_aaa494f6",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-03-20T15:14:11Z",
+      "side": 1,
+      "message": "Let\u0027s insert a bounds CHECK before doing the get.",
+      "revId": "3a2a9c6769637cd49d2f00906e060931fcdc2ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bddb940_6a0b0a1c",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-03-20T15:14:11Z",
+      "side": 1,
+      "message": "Nit: I\u0027ve tried to keep the class declarations very short and moved all definitions except trivial ones outside of the class.",
+      "revId": "3a2a9c6769637cd49d2f00906e060931fcdc2ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b834b4e0_6689651f",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2926,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-03-20T15:14:11Z",
+      "side": 1,
+      "message": "How about renaming this to GetConstantValue and making it return an Optional instead of having the CHECK.\n\n\"Give me the value of this global variable if it\u0027s guaranteed to be constant\"\n\nThat\u0027s a nice encapsulation of the technical fact that we only have this knowledge in the script context case, and it simplifies the call-site in LdaGlobal visitor.",
+      "revId": "3a2a9c6769637cd49d2f00906e060931fcdc2ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "654bae1d_6dd7a07f",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3079,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-03-20T15:14:11Z",
+      "side": 1,
+      "message": "For non-global context-allocated variables we can have the hole in their slots. So I think the answer is no.",
+      "revId": "3a2a9c6769637cd49d2f00906e060931fcdc2ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9828a9c3_7f5b61cc",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3085,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-03-20T15:14:11Z",
+      "side": 1,
+      "message": "Nit: ContextRef context_ref(this, context);",
+      "revId": "3a2a9c6769637cd49d2f00906e060931fcdc2ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7faa1d77_d9443145",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3088,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-03-20T15:14:11Z",
+      "side": 1,
+      "message": "Could you move the printing into SerializeSlot? It already prints something (line 417).",
+      "revId": "3a2a9c6769637cd49d2f00906e060931fcdc2ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a14d83e_2a019031",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-03-20T15:14:11Z",
+      "side": 1,
+      "message": "Please group them as follows:\n\nSerializeCOntextChain\nprevious\n\nSerializeSlot\nget\n\nThen it\u0027s easier to see what provides what.",
+      "revId": "3a2a9c6769637cd49d2f00906e060931fcdc2ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a898500_d04dda64",
+        "filename": "src/compiler/serializer-for-background-compilation.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-03-20T15:14:11Z",
+      "side": 1,
+      "message": "I would prefer if this returned the whole processed feedback, i.e.\nGlobalAccessFeedback const* ProcessFeedbackForGlobalAccess(...)\n(analogous to JSHeapBroker::ProcessFeedbackForGlobalAccess).",
+      "revId": "3a2a9c6769637cd49d2f00906e060931fcdc2ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
