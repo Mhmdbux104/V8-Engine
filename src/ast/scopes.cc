@@ -23,6 +23,11 @@
 namespace v8 {
 namespace internal {
 
+namespace {
+typedef base::ThreadedList<VariableProxy, VariableProxy::UnresolvedNext>
+    UnresolvedList;
+}  // anonymous namespace
+
 // ----------------------------------------------------------------------------
 // Implementation of LocalsMap
 //
@@ -137,6 +142,16 @@ ModuleScope::ModuleScope(Isolate* isolate, Handle<ScopeInfo> scope_info,
                          AstValueFactory* avfactory)
     : DeclarationScope(avfactory->zone(), MODULE_SCOPE, scope_info),
       module_descriptor_(nullptr) {
+  set_language_mode(LanguageMode::kStrict);
+}
+
+ClassScope::ClassScope(Zone* zone, Scope* outer_scope)
+    : Scope(zone, outer_scope, CLASS_SCOPE) {
+  set_language_mode(LanguageMode::kStrict);
+}
+
+ClassScope::ClassScope(Zone* zone, Handle<ScopeInfo> scope_info)
+    : Scope(zone, CLASS_SCOPE, scope_info) {
   set_language_mode(LanguageMode::kStrict);
 }
 
@@ -322,6 +337,8 @@ Scope* Scope::DeserializeScopeChain(Isolate* isolate, Zone* zone,
     } else if (scope_info->scope_type() == EVAL_SCOPE) {
       outer_scope = new (zone)
           DeclarationScope(zone, EVAL_SCOPE, handle(scope_info, isolate));
+    } else if (scope_info->scope_type() == CLASS_SCOPE) {
+      outer_scope = new (zone) ClassScope(zone, handle(scope_info, isolate));
     } else if (scope_info->scope_type() == BLOCK_SCOPE) {
       if (scope_info->is_declaration_scope()) {
         outer_scope = new (zone)
@@ -389,6 +406,16 @@ ModuleScope* Scope::AsModuleScope() {
 const ModuleScope* Scope::AsModuleScope() const {
   DCHECK(is_module_scope());
   return static_cast<const ModuleScope*>(this);
+}
+
+ClassScope* Scope::AsClassScope() {
+  DCHECK(is_class_scope());
+  return static_cast<ClassScope*>(this);
+}
+
+const ClassScope* Scope::AsClassScope() const {
+  DCHECK(is_class_scope());
+  return static_cast<const ClassScope*>(this);
 }
 
 void DeclarationScope::DeclareSloppyBlockFunction(
@@ -623,6 +650,8 @@ Scope* Scope::FinalizeBlockScope() {
       (is_declaration_scope() && AsDeclarationScope()->calls_sloppy_eval())) {
     return this;
   }
+
+  DCHECK(!is_class_scope());
 
   // Remove this scope from outer scope.
   outer_scope()->RemoveInnerScope(this);
@@ -1126,6 +1155,14 @@ bool DeclarationScope::AllocateVariables(ParseInfo* info) {
   // to ensure that UpdateNeedsHoleCheck() can detect import variables.
   if (is_module_scope()) AsModuleScope()->AllocateModuleVariables();
 
+  ClassScope* closest_class_scope = GetClassScope();
+  if (closest_class_scope != nullptr &&
+      closest_class_scope->HasUnresolvedPrivateNames()) {
+    if (!closest_class_scope->ResolvePrivateNamesRecursively(info)) {
+      return false;
+    }
+  }
+
   if (!ResolveVariablesRecursively(info)) {
     DCHECK(info->pending_error_handler()->has_pending_error());
     return false;
@@ -1206,6 +1243,17 @@ int Scope::ContextChainLengthUntilOutermostSloppyEval() const {
   }
 
   return result;
+}
+
+ClassScope* Scope::GetClassScope() {
+  Scope* scope = this;
+  while (scope != nullptr && !scope->is_class_scope()) {
+    scope = scope->outer_scope();
+  }
+  if (scope != nullptr && scope->is_class_scope()) {
+    return scope->AsClassScope();
+  }
+  return nullptr;
 }
 
 DeclarationScope* Scope::GetDeclarationScope() {
@@ -1345,8 +1393,7 @@ void Scope::AnalyzePartially(DeclarationScope* max_outer_scope,
         // Don't copy unresolved references to the script scope, unless it's a
         // reference to a private name or method. In that case keep it so we
         // can fail later.
-        if (!max_outer_scope->outer_scope()->is_script_scope() ||
-            proxy->IsPrivateName()) {
+        if (!max_outer_scope->outer_scope()->is_script_scope()) {
           VariableProxy* copy = ast_node_factory->CopyVariableProxy(proxy);
           new_unresolved_list->Add(copy);
         }
@@ -1368,9 +1415,14 @@ Handle<StringSet> DeclarationScope::CollectNonLocals(
   return non_locals;
 }
 
-void DeclarationScope::ResetAfterPreparsing(AstValueFactory* ast_value_factory,
+void DeclarationScope::ResetAfterPreparsing(AstNodeFactory* ast_node_factory,
                                             bool aborted) {
   DCHECK(is_function_scope());
+
+  ClassScope* closest_class_scope = GetClassScope();
+  if (closest_class_scope != nullptr) {
+    closest_class_scope->MigrateUnresolvedPrivateNames(ast_node_factory);
+  }
 
   // Reset all non-trivial members.
   params_.Clear();
@@ -1382,16 +1434,18 @@ void DeclarationScope::ResetAfterPreparsing(AstValueFactory* ast_value_factory,
   rare_data_ = nullptr;
   has_rest_ = false;
 
-  DCHECK_NE(zone_, ast_value_factory->zone());
+  DCHECK_NE(zone_, ast_node_factory->zone());
   zone_->ReleaseMemory();
 
   if (aborted) {
     // Prepare scope for use in the outer zone.
-    zone_ = ast_value_factory->zone();
+    zone_ = ast_node_factory->zone();
+    DCHECK_EQ(ast_node_factory->zone(),
+              ast_node_factory->ast_value_factory()->zone());
     variables_.Reset(ZoneAllocationPolicy(zone_));
     if (!IsArrowFunction(function_kind_)) {
       has_simple_parameters_ = true;
-      DeclareDefaultFunctionVariables(ast_value_factory);
+      DeclareDefaultFunctionVariables(ast_node_factory->ast_value_factory());
     }
   } else {
     // Make sure this scope isn't used for allocation anymore.
@@ -1461,7 +1515,7 @@ void DeclarationScope::AnalyzePartially(Parser* parser,
   }
 #endif
 
-  ResetAfterPreparsing(ast_node_factory->ast_value_factory(), false);
+  ResetAfterPreparsing(ast_node_factory, false);
 
   unresolved_list_ = std::move(new_unresolved_list);
 }
@@ -1483,6 +1537,8 @@ const char* Header(ScopeType scope_type, FunctionKind function_kind,
     case SCRIPT_SCOPE: return "global";
     case CATCH_SCOPE: return "catch";
     case BLOCK_SCOPE: return is_declaration_scope ? "varblock" : "block";
+    case CLASS_SCOPE:
+      return "class";
     case WITH_SCOPE: return "with";
   }
   UNREACHABLE();
@@ -1662,6 +1718,14 @@ void Scope::Print(int n) {
     PrintMap(n1, "// dynamic vars:\n", &variables_, false, function);
   }
 
+  if (is_class_scope()) {
+    ClassScope* class_scope = AsClassScope();
+    if (class_scope->HasPrivateNames()) {
+      PrintMap(n1, "// private name vars:\n", class_scope->private_name_map(),
+               true, function);
+    }
+  }
+
   // Print inner scopes (disable by providing negative n).
   if (n >= 0) {
     for (Scope* scope = inner_scope_; scope != nullptr;
@@ -1777,7 +1841,6 @@ Variable* Scope::Lookup(VariableProxy* proxy, Scope* scope,
   if (mode == kParsedScope && !scope->is_script_scope()) {
     return nullptr;
   }
-  if (V8_UNLIKELY(proxy->IsPrivateName())) return nullptr;
 
   // No binding has been found. Declare a variable on the global object.
   return scope->AsDeclarationScope()->DeclareDynamicGlobal(
@@ -1868,14 +1931,7 @@ bool Scope::ResolveVariable(ParseInfo* info, VariableProxy* proxy) {
   DCHECK(info->script_scope()->is_script_scope());
   DCHECK(!proxy->is_resolved());
   Variable* var = Lookup<kParsedScope>(proxy, this, nullptr);
-  if (var == nullptr) {
-    DCHECK(proxy->IsPrivateName());
-    info->pending_error_handler()->ReportMessageAt(
-        proxy->position(), proxy->position() + 1,
-        MessageTemplate::kInvalidPrivateFieldResolution, proxy->raw_name(),
-        kSyntaxError);
-    return false;
-  }
+  DCHECK_NOT_NULL(var);
   ResolveTo(info, proxy, var);
   return true;
 }
@@ -1967,7 +2023,7 @@ void Scope::ResolveTo(ParseInfo* info, VariableProxy* proxy, Variable* var) {
   proxy->BindTo(var);
 }
 
-bool Scope::ResolvePreparsedVariable(VariableProxy* proxy, Scope* scope,
+void Scope::ResolvePreparsedVariable(VariableProxy* proxy, Scope* scope,
                                      Scope* end) {
   // Resolve the variable in all parsed scopes to force context allocation.
   for (; scope != end; scope = scope->outer_scope_) {
@@ -1977,25 +2033,10 @@ bool Scope::ResolvePreparsedVariable(VariableProxy* proxy, Scope* scope,
       if (!var->is_dynamic()) {
         var->ForceContextAllocation();
         if (proxy->is_assigned()) var->set_maybe_assigned();
+        return;
       }
-      return true;
     }
   }
-
-  if (!proxy->IsPrivateName()) return true;
-
-  // If we're resolving a private name, throw an exception of we didn't manage
-  // to resolve. In case of eval, also look in all outer scope-info backed
-  // scopes except for the script scope. Don't throw an exception if a reference
-  // was found.
-  Scope* start = scope;
-  for (; !scope->is_script_scope(); scope = scope->outer_scope_) {
-    if (scope->LookupInScopeInfo(proxy->raw_name(), start) != nullptr) {
-      return true;
-    }
-  }
-
-  return false;
 }
 
 bool Scope::ResolveVariablesRecursively(ParseInfo* info) {
@@ -2003,6 +2044,7 @@ bool Scope::ResolveVariablesRecursively(ParseInfo* info) {
   // Lazy parsed declaration scopes are already partially analyzed. If there are
   // unresolved references remaining, they just need to be resolved in outer
   // scopes.
+
   if (WasLazilyParsed(this)) {
     DCHECK_EQ(variables_.occupancy(), 0);
     Scope* end = info->scope();
@@ -2010,14 +2052,7 @@ bool Scope::ResolveVariablesRecursively(ParseInfo* info) {
     if (!end->is_script_scope()) end = end->outer_scope();
 
     for (VariableProxy* proxy : unresolved_list_) {
-      if (!ResolvePreparsedVariable(proxy, outer_scope(), end)) {
-        info->pending_error_handler()->ReportMessageAt(
-            proxy->position(), proxy->position() + 1,
-            MessageTemplate::kInvalidPrivateFieldResolution, proxy->raw_name(),
-            kSyntaxError);
-        DCHECK(proxy->IsPrivateName());
-        return false;
-      }
+      ResolvePreparsedVariable(proxy, outer_scope(), end);
     }
   } else {
     // Resolve unresolved variables for this scope.
@@ -2301,6 +2336,196 @@ int Scope::ContextLocalCount() const {
       function != nullptr && function->IsContextSlot();
   return num_heap_slots() - Context::MIN_CONTEXT_SLOTS -
          (is_function_var_in_context ? 1 : 0);
+}
+
+Variable* ClassScope::DeclarePrivateName(const AstRawString* name,
+                                         bool* was_added) {
+  Variable* result = EnsureRareData()->private_name_map.Declare(
+      zone(), this, name, VariableMode::kConst, NORMAL_VARIABLE,
+      InitializationFlag::kNeedsInitialization,
+      MaybeAssignedFlag::kMaybeAssigned, was_added);
+  if (*was_added) {
+    locals_.Add(result);
+  }
+  return result;
+}
+
+Variable* ClassScope::LookupPrivateName(const AstRawString* name) {
+  if (!HasPrivateNames()) {
+    return nullptr;
+  }
+  return private_name_map()->Lookup(name);
+}
+
+void ClassScope::AddUnresolvedPrivateName(VariableProxy* proxy) {
+  // During a reparse, already_resolved_ may be true here
+  DCHECK(!proxy->is_resolved());
+  DCHECK(proxy->IsPrivateName());
+  EnsureRareData()->unresolved_private_names.Add(proxy);
+}
+
+Variable* ClassScope::LookupPrivateNameInScopeInfo(const AstRawString* name) {
+  DCHECK(!scope_info_.is_null());
+  DCHECK_NULL(LookupPrivateName(name));
+  DisallowHeapAllocation no_gc;
+
+  String name_handle = *name->string();
+  VariableMode mode;
+  InitializationFlag init_flag;
+  MaybeAssignedFlag maybe_assigned_flag;
+  int index = ScopeInfo::ContextSlotIndex(*scope_info_, name_handle, &mode,
+                                          &init_flag, &maybe_assigned_flag);
+  if (index < 0) {
+    // Private names should only be allocated in the context.
+    return nullptr;
+  }
+
+  // Add the found private name to the map to speed up subsequent
+  // lookups for the same name.
+  // We dsicard the mode and flags found in the scope info because those
+  // are constants for private names.
+  bool was_added;
+  Variable* var = DeclarePrivateName(name, &was_added);
+  DCHECK(was_added);
+  var->AllocateTo(VariableLocation::CONTEXT, index);
+  return var;
+}
+
+bool ClassScope::ResolvePrivateName(VariableProxy* proxy) {
+  DCHECK(!proxy->is_resolved());
+
+  for (Scope* scope = this; !scope->is_script_scope();
+       scope = scope->outer_scope_) {
+    if (!scope->is_class_scope()) continue;  // Only search in class scopes
+    ClassScope* class_scope = scope->AsClassScope();
+    // Try finding it in private name maps first.
+    Variable* var = class_scope->LookupPrivateName(proxy->raw_name());
+    // If the variable cannot be found in the map, try scope info.
+    if (var == nullptr && !class_scope->scope_info_.is_null()) {
+      var = class_scope->LookupPrivateNameInScopeInfo(proxy->raw_name());
+    }
+    if (var != nullptr) {
+      var->set_is_used();
+      var->ForceContextAllocation();
+      proxy->BindTo(var);
+      return true;
+    }
+  }
+  return false;
+}
+
+bool ClassScope::HasPrivateNames() {
+  if (rare_data_ == nullptr) {
+    return false;
+  }
+  return rare_data_->private_name_map.occupancy() > 0;
+}
+
+bool ClassScope::HasUnresolvedPrivateNames() {
+  if (rare_data_ == nullptr) {
+    return false;
+  }
+  return !rare_data_->unresolved_private_names.is_empty();
+}
+
+VariableMap* ClassScope::private_name_map() {
+  if (rare_data_ == nullptr) {
+    return nullptr;
+  }
+  return &(rare_data_->private_name_map);
+}
+
+UnresolvedList* ClassScope::unresolved_private_names() {
+  if (rare_data_ == nullptr) {
+    return nullptr;
+  }
+  return &(rare_data_->unresolved_private_names);
+}
+
+bool ClassScope::ResolvePrivateNamesRecursively(ParseInfo* info) {
+  if (!HasUnresolvedPrivateNames()) {
+    return true;
+  }
+  UnresolvedList* list = unresolved_private_names();
+
+  for (VariableProxy* proxy : *list) {
+    if (!ResolvePrivateName(proxy)) {
+      info->pending_error_handler()->ReportMessageAt(
+          proxy->position(), proxy->position() + 1,
+          MessageTemplate::kInvalidPrivateFieldResolution, proxy->raw_name(),
+          kSyntaxError);
+      return false;
+    }
+  }
+
+  // By now all unresolved private names should be resolved so
+  // clear the list.
+  list->Clear();
+  return true;
+}
+
+VariableProxy* ClassScope::ResolvePrivateNamesPartially(
+    bool try_in_current_scope) {
+  if (!HasUnresolvedPrivateNames()) {
+    return nullptr;
+  }
+  ClassScope* outer_class_scope =
+      outer_scope_ == nullptr ? nullptr : outer_scope_->GetClassScope();
+
+  UnresolvedList* list = unresolved_private_names();
+  if (!try_in_current_scope && outer_class_scope == nullptr) {
+    return list->first();
+  }
+
+  for (VariableProxy* proxy = list->first(); proxy != nullptr;) {
+    DCHECK(proxy->IsPrivateName());
+    VariableProxy* next = proxy->next_unresolved();
+    // If the variable cannot be resolved immediately using existing
+    // known private names, push it to the outer class scope.
+    if (!try_in_current_scope || !ResolvePrivateName(proxy)) {
+      DCHECK(list->Remove(proxy));
+      // There's no outer class scope so we are certain that the
+      // variable cannot be resolved later.
+      if (outer_class_scope == nullptr) {
+        return proxy;
+      }
+      outer_class_scope->AddUnresolvedPrivateName(proxy);
+    }
+    proxy = next;
+  }
+
+  // By now all private names that cannot be resolved should be
+  // pushed to the outer scope, so clear the list.
+  list->Clear();
+  return nullptr;
+}
+
+void ClassScope::MigrateUnresolvedPrivateNames(
+    AstNodeFactory* ast_node_factory) {
+  if (!HasUnresolvedPrivateNames()) {
+    return;
+  }
+
+  // This will try to resolve the private names that can be immediately
+  // resolved and only migrate the ones that cannot.
+  UnresolvedList new_unresolved_list;
+  UnresolvedList* list = unresolved_private_names();
+  for (VariableProxy* proxy = list->first(); proxy != nullptr;) {
+    DCHECK(proxy->IsPrivateName());
+    DCHECK(!proxy->is_resolved());
+    VariableProxy* next = proxy->next_unresolved();
+    if (!ResolvePrivateName(proxy)) {
+      VariableProxy* copy = ast_node_factory->CopyVariableProxy(proxy);
+      new_unresolved_list.Add(copy);
+    }
+    proxy = next;
+  }
+
+  // Since this is only called during preparsing to find errors,
+  // it's fine to discard the resolvable private names in the zone
+  // that's about to be reset.
+  list->Clear();
+  *list = std::move(new_unresolved_list);
 }
 
 }  // namespace internal
