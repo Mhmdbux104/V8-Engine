@@ -286,7 +286,9 @@ class ContextRef : public HeapObjectRef {
   using HeapObjectRef::HeapObjectRef;
   Handle<Context> object() const;
 
-  void Serialize();
+  void SerializeContextChain();
+  void SerializeSlot(int index);
+
   ContextRef previous() const;
   ObjectRef get(int index) const;
 };
@@ -650,6 +652,8 @@ class GlobalAccessFeedback : public ProcessedFeedback {
   ContextRef script_context() const;
   int slot_index() const;
   bool immutable() const;
+
+  ObjectRef GetImmutableScriptContextValue() const;
 
  private:
   ObjectRef const cell_or_context_;

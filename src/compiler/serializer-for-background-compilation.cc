@@ -683,27 +683,34 @@ void SerializerForBackgroundCompilation::VisitConstructWithSpread(
   ProcessCallOrConstruct(callee, new_target, arguments, slot, true);
 }
 
-void SerializerForBackgroundCompilation::ProcessFeedbackForGlobalAccess(
+base::Optional<ObjectRef>
+SerializerForBackgroundCompilation::ProcessFeedbackForGlobalAccess(
     FeedbackSlot slot) {
-  if (slot.IsInvalid()) return;
-  if (environment()->function().feedback_vector.is_null()) return;
+  if (slot.IsInvalid()) return base::Optional<ObjectRef>();
+  if (environment()->function().feedback_vector.is_null()) {
+    return base::Optional<ObjectRef>();
+  }
   FeedbackSource source(environment()->function().feedback_vector, slot);
   if (!broker()->HasFeedback(source)) {
-    broker()->SetFeedback(source,
-                          broker()->ProcessFeedbackForGlobalAccess(source));
+    const GlobalAccessFeedback* feedback =
+        broker()->ProcessFeedbackForGlobalAccess(source);
+    broker()->SetFeedback(source, feedback);
+    if (feedback->IsScriptContextSlot() && feedback->immutable()) {
+      // We may be able to contribute to accumulator constant hints.
+      return feedback->GetImmutableScriptContextValue();
+    }
   }
-  // TODO(neis, mvstanton): In the case of an immutable script context slot, we
-  // must also serialize that slot such that ContextRef::get can retrieve the
-  // value.
+  return base::Optional<ObjectRef>();
 }
 
 void SerializerForBackgroundCompilation::VisitLdaGlobal(
     BytecodeArrayIterator* iterator) {
   FeedbackSlot slot = iterator->GetSlotOperand(1);
-  ProcessFeedbackForGlobalAccess(slot);
-  // TODO(neis, mvstanton): In the case of an immutable script context slot, add
-  // the value as constant hint here and below
   environment()->accumulator_hints().Clear();
+  base::Optional<ObjectRef> obj = ProcessFeedbackForGlobalAccess(slot);
+  if (obj.has_value()) {
+    environment()->accumulator_hints().AddConstant(obj->object());
+  }
 }
 
 void SerializerForBackgroundCompilation::VisitLdaGlobalInsideTypeof(

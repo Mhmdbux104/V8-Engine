@@ -406,34 +406,48 @@ class ContextData : public HeapObjectData {
  public:
   ContextData(JSHeapBroker* broker, ObjectData** storage,
               Handle<Context> object);
-  void Serialize(JSHeapBroker* broker);
+  void SerializeContextChain(JSHeapBroker* broker);
 
   ContextData* previous() const {
     CHECK(serialized_);
     return previous_;
   }
 
+  void SerializeSlot(JSHeapBroker* broker, int index) {
+    TraceScope tracer(broker, this, "ContextData::SerializeSlot");
+    Handle<Context> context = Handle<Context>::cast(object());
+    ObjectData* odata = broker->GetOrCreateData(context->get(index));
+    slots_.insert(std::make_pair(index, odata));
+  }
+
+  ObjectData* GetSlot(int index) {
+    auto search = slots_.find(index);
+    CHECK(search != slots_.end());
+    return search->second;
+  }
+
  private:
+  ZoneMap<int, ObjectData*> slots_;
   bool serialized_ = false;
   ContextData* previous_ = nullptr;
 };
 
 ContextData::ContextData(JSHeapBroker* broker, ObjectData** storage,
                          Handle<Context> object)
-    : HeapObjectData(broker, storage, object) {}
+    : HeapObjectData(broker, storage, object), slots_(broker->zone()) {}
 
-void ContextData::Serialize(JSHeapBroker* broker) {
+void ContextData::SerializeContextChain(JSHeapBroker* broker) {
   if (serialized_) return;
   serialized_ = true;
 
-  TraceScope tracer(broker, this, "ContextData::Serialize");
+  TraceScope tracer(broker, this, "ContextData::SerializeContextChain");
   Handle<Context> context = Handle<Context>::cast(object());
 
   DCHECK_NULL(previous_);
   // Context::previous DCHECK-fails when called on the native context.
   if (!context->IsNativeContext()) {
     previous_ = broker->GetOrCreateData(context->previous())->AsContext();
-    previous_->Serialize(broker);
+    previous_->SerializeContextChain(broker);
   }
 }
 
@@ -1574,10 +1588,13 @@ ContextRef ContextRef::previous() const {
 
 // Not needed for TypedLowering.
 ObjectRef ContextRef::get(int index) const {
-  AllowHandleAllocation handle_allocation;
-  AllowHandleDereference handle_dereference;
-  Handle<Object> value(object()->get(index), broker()->isolate());
-  return ObjectRef(broker(), value);
+  if (broker()->mode() == JSHeapBroker::kDisabled) {
+    AllowHandleAllocation handle_allocation;
+    AllowHandleDereference handle_dereference;
+    Handle<Object> value(object()->get(index), broker()->isolate());
+    return ObjectRef(broker(), value);
+  }
+  return ObjectRef(broker(), data()->AsContext()->GetSlot(index));
 }
 
 JSHeapBroker::JSHeapBroker(Isolate* isolate, Zone* broker_zone)
@@ -2813,10 +2830,16 @@ void ModuleRef::Serialize() {
   data()->AsModule()->Serialize(broker());
 }
 
-void ContextRef::Serialize() {
+void ContextRef::SerializeContextChain() {
   if (broker()->mode() == JSHeapBroker::kDisabled) return;
   CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
-  data()->AsContext()->Serialize(broker());
+  data()->AsContext()->SerializeContextChain(broker());
+}
+
+void ContextRef::SerializeSlot(int index) {
+  if (broker()->mode() == JSHeapBroker::kDisabled) return;
+  CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
+  data()->AsContext()->SerializeSlot(broker(), index);
 }
 
 void NativeContextRef::Serialize() {
@@ -2896,6 +2919,11 @@ int GlobalAccessFeedback::slot_index() const {
 bool GlobalAccessFeedback::immutable() const {
   CHECK(IsScriptContextSlot());
   return FeedbackNexus::ImmutabilityBit::decode(index_and_immutable_);
+}
+
+ObjectRef GlobalAccessFeedback::GetImmutableScriptContextValue() const {
+  CHECK(IsScriptContextSlot() && immutable());
+  return script_context().get(slot_index());
 }
 
 ElementAccessFeedback::ElementAccessFeedback(Zone* zone)
@@ -3048,13 +3076,20 @@ GlobalAccessFeedback const* JSHeapBroker::ProcessFeedbackForGlobalAccess(
         isolate(), native_context().script_context_table().object(),
         script_context_index);
     {
+      // TODO(mvstanton): Does this check belong in ContextRef::SerializeSlot?
       ObjectRef contents(this,
                          handle(context->get(context_slot_index), isolate()));
       CHECK(!contents.equals(
           ObjectRef(this, isolate()->factory()->the_hole_value())));
     }
-    return new (zone()) GlobalAccessFeedback(ContextRef(this, context),
-                                             context_slot_index, immutable);
+    ContextRef context_ref = ContextRef(this, context);
+    if (immutable) {
+      TRACE(this,
+            "Serializing script context slot " << context_slot_index << ".");
+      context_ref.SerializeSlot(context_slot_index);
+    }
+    return new (zone())
+        GlobalAccessFeedback(context_ref, context_slot_index, immutable);
   }
 
   CHECK(feedback_value->IsPropertyCell());
