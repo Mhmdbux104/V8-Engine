@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a586e7c1_bd40b11f",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-03-20T12:11:38Z",
+      "side": 0,
+      "message": "I think it would be nicer to memcpy the code over before constructing the WasmCode object. That way the WasmCode object is \"more complete\" at initialization--we\u0027ll then get the invariant that we never (or should never) write to the code in a WasmCode object.",
+      "revId": "d666760a367891739dae522c60964b788b1dbfa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

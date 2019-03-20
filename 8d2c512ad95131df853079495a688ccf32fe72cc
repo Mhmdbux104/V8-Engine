@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "245dc1c6_2e430e0a",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-03-20T12:11:38Z",
+      "side": 1,
+      "message": "What about \"CopyAndRelocateCode\"?",
+      "revId": "8d2c512ad95131df853079495a688ccf32fe72cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa074c24_c642b9cc",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-03-20T12:11:38Z",
+      "side": 1,
+      "message": "Is there a DCHECK we can add at the mutex is held?",
+      "revId": "8d2c512ad95131df853079495a688ccf32fe72cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
