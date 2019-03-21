@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d319c7f4_1450d10a",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 17
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-03-21T14:44:57Z",
+      "side": 1,
+      "message": "Please remove HeapNumberBase altogether, I don\u0027t think it\u0027s useful or used (yet).",
+      "range": {
+        "startLine": 71,
+        "startChar": 13,
+        "endLine": 71,
+        "endChar": 27
+      },
+      "revId": "734f9dc72fcc3b55e0c2b224d76495a4b75c5f72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
