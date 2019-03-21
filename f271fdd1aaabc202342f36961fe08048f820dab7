@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "de5ee122_b1e07c40",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1424,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-03-21T23:16:32Z",
+      "side": 1,
+      "message": "\u003e Existing live non-preparsed references will be recreated\n\nHow would those be generated? If the reference is created in a function, then it should be preparsed with lazy parsing. If it\u0027s created in an initializer before the declaration of the field, then it would result in an error. I am trying to write a test, but can\u0027t think of any.",
+      "parentUuid": "56008c68_5da19191",
+      "revId": "f271fdd1aaabc202342f36961fe08048f820dab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ca0ad218_394eda1c",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 20
@@ -30,6 +48,24 @@
       "writtenOn": "2019-03-21T12:01:12Z",
       "side": 1,
       "message": "Shouldn\u0027t that have been reset?",
+      "revId": "f271fdd1aaabc202342f36961fe08048f820dab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "733ae12a_fe26dc24",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2361,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-03-21T23:16:32Z",
+      "side": 1,
+      "message": "\u003e Shouldn\u0027t that have been reset?\n\nOnly the DeclarationScope will be reset, the outer ClassScope deserialized from scope info will by default have already_resolved_ set to true, and that is expected by multiple DCHECKs currently.",
+      "parentUuid": "ca0ad218_394eda1c",
       "revId": "f271fdd1aaabc202342f36961fe08048f820dab7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +123,24 @@
     },
     {
       "key": {
+        "uuid": "2cc74029_86acabba",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2463,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-03-21T23:16:32Z",
+      "side": 1,
+      "message": "Maybe `start_from_outer_scopes` would be better?",
+      "parentUuid": "c03984b1_3d24a8f1",
+      "revId": "f271fdd1aaabc202342f36961fe08048f820dab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "336ae65f_b898602f",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 20
@@ -98,6 +152,24 @@
       "writtenOn": "2019-03-21T12:01:12Z",
       "side": 1,
       "message": "This seems like an unnecessary optimization that\u0027s actually incorrect(?): Resolve will mark the variable as used, and this resolution can resolve to the wrong variable. E.g.,:\n\nclass A {\n  #x\n  class B {\n    () { #x } \u003c- if preparsed will resolve to A::#x not B::#x with this code,\n                 and B::#x stays unused. \n    #x\n  }\n}",
+      "revId": "f271fdd1aaabc202342f36961fe08048f820dab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90894f6d_71d17432",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2505,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-03-21T23:16:32Z",
+      "side": 1,
+      "message": "I believe since this only happens during preparsing, when the function executes, #x will be re-resolved again and it would be resolve to the correct #x (found in B\u0027s scope info) during code generation.\n\nIf we only resolve this to the #x of A only during preparsing, during that time we are just trying to discover unresolvable variables for errors, and since A contains #x, we can be sure that the reference #x is resolvable and discard it during the reset.\n\nThe variable proxies bound should be discarded after preparsing right?",
+      "parentUuid": "336ae65f_b898602f",
       "revId": "f271fdd1aaabc202342f36961fe08048f820dab7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
