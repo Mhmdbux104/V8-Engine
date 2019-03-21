@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f463dee2_320ccae4",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1422,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-03-21T02:09:20Z",
+      "side": 1,
+      "message": "Only AstNodeFactory is allowed to access the copy constructor of VariableProxy at the moment, this looks like a common pattern among the AST types.",
+      "parentUuid": "d8155a2a_c99ca3e5",
+      "range": {
+        "startLine": 1422,
+        "startChar": 44,
+        "endLine": 1422,
+        "endChar": 58
+      },
+      "revId": "49ac1b21c6a26e70ea242d7f42e026d864280215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0258376f_7bd3babe",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 18
@@ -45,6 +69,30 @@
       "revId": "49ac1b21c6a26e70ea242d7f42e026d864280215",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21df2e76_4c6a85e1",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1935,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-03-21T02:09:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0258376f_7bd3babe",
+      "range": {
+        "startLine": 1935,
+        "startChar": 0,
+        "endLine": 1935,
+        "endChar": 4
+      },
+      "revId": "49ac1b21c6a26e70ea242d7f42e026d864280215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7641512f_97cbaef9",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2359,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-03-21T02:09:20Z",
+      "side": 1,
+      "message": "Thanks, didn\u0027t know about the convention. I\u0027ll inline those, but it might be worth keeping `has_unresolved_private_names()` as it\u0027s used in many places to return early.",
+      "parentUuid": "8a113f86_edc7cea2",
+      "range": {
+        "startLine": 2359,
+        "startChar": 7,
+        "endLine": 2359,
+        "endChar": 22
+      },
+      "revId": "49ac1b21c6a26e70ea242d7f42e026d864280215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2762490e_ab83fa9f",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 18
@@ -85,6 +157,24 @@
       "revId": "49ac1b21c6a26e70ea242d7f42e026d864280215",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e83d6e3c_db8d90d7",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2390,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-03-21T02:09:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2762490e_ab83fa9f",
+      "revId": "49ac1b21c6a26e70ea242d7f42e026d864280215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "fe3e4203_954f8ea6",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2400,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-03-21T02:09:20Z",
+      "side": 1,
+      "message": "\u003e do we have an outer script_scope for a module_scope too?\n\nIt is currently the case.\n\nhttps://cs.chromium.org/chromium/src/v8/src/parsing/preparser.cc?q\u003dNewModuleScope\u0026sq\u003dpackage:chromium\u0026dr\u003dC\u0026l\u003d86\nhttps://cs.chromium.org/chromium/src/v8/src/parsing/parser.cc?q\u003dNewModuleScope\u0026sq\u003dpackage:chromium\u0026dr\u003dC\u0026l\u003d551\n\nI added a test in the message tests since when the topmost scope is reached, this is supposed to fail.",
+      "parentUuid": "9803d0e3_9ed2bb66",
+      "range": {
+        "startLine": 2400,
+        "startChar": 36,
+        "endLine": 2400,
+        "endChar": 51
+      },
+      "revId": "49ac1b21c6a26e70ea242d7f42e026d864280215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06f0a2bb_83fd4558",
         "filename": "src/ast/scopes.h",
         "patchSetId": 18
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "c2360724_ff194188",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-03-21T02:09:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06f0a2bb_83fd4558",
+      "range": {
+        "startLine": 1201,
+        "startChar": 33,
+        "endLine": 1201,
+        "endChar": 38
+      },
+      "revId": "49ac1b21c6a26e70ea242d7f42e026d864280215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac986d77_89e89d79",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 18
@@ -151,6 +289,24 @@
     },
     {
       "key": {
+        "uuid": "58f334f1_2d51ed46",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2784,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-03-21T02:09:20Z",
+      "side": 1,
+      "message": "Good idea, thanks",
+      "parentUuid": "ac986d77_89e89d79",
+      "revId": "49ac1b21c6a26e70ea242d7f42e026d864280215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b7433f9_9d34db7d",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 18
@@ -165,6 +321,24 @@
       "revId": "49ac1b21c6a26e70ea242d7f42e026d864280215",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67150886_4d4c2f4e",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2785,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-03-21T02:09:20Z",
+      "side": 1,
+      "message": "It should be fine to call this in DeclarePrivateName()",
+      "parentUuid": "3b7433f9_9d34db7d",
+      "revId": "49ac1b21c6a26e70ea242d7f42e026d864280215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

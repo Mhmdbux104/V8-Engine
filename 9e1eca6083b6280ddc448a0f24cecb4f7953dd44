@@ -347,6 +347,24 @@
     },
     {
       "key": {
+        "uuid": "51d5240c_47bdee9e",
+        "filename": "src/objects/scope-info.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-03-21T02:09:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7e0ce3d_2ea789c1",
+      "revId": "9e1eca6083b6280ddc448a0f24cecb4f7953dd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3c8358e_58a22924",
         "filename": "src/parsing/expression-scope.h",
         "patchSetId": 8
