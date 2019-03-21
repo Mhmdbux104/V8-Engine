@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "7f3581d7_b2e64320",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-03-21T01:54:11Z",
+      "side": 1,
+      "message": "But this is incorrect as per the spec. We need to follow the exact ordering correctly as per the spec, as the incorrect behavior is observable.",
+      "parentUuid": "be9c36e0_23c8db73",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 55
+      },
+      "revId": "14da3b958dda8936e44284082eef63a384634c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fcc99a85_346cf83d",
         "filename": "src/builtins/builtins-intl.cc",
         "patchSetId": 8
@@ -78,6 +102,24 @@
       "side": 1,
       "message": "See step 2 and 4 in https://rawgit.com/fabalbon/proposal-intl-DateTimeFormat-formatRange/master/out/#sec-partitiondatetimerangepattern",
       "parentUuid": "fcc99a85_346cf83d",
+      "revId": "14da3b958dda8936e44284082eef63a384634c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ac0fce4_a7509ae5",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-03-21T01:54:11Z",
+      "side": 1,
+      "message": "Same here. This is observable.",
+      "parentUuid": "91f44960_9b0a79eb",
       "revId": "14da3b958dda8936e44284082eef63a384634c30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
