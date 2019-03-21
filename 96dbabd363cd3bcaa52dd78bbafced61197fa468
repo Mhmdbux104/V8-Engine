@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb9ea818_4bc366ab",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1106,
+      "author": {
+        "id": 1290495
+      },
+      "writtenOn": "2019-03-21T18:46:51Z",
+      "side": 1,
+      "message": "I\u0027m not sure if you can use staticGetSkeleton(), or if you should instantiate the icu::DateTimePatternGenerator for a specific locale, and then call getSkeleton().\n\nI would assume that going from a pattern to a skeleton is locale dependent, but, OTOH, I\u0027m not exactly sure how staticGetSkeleton() works. The documentation of that method is not very descriptive.",
+      "range": {
+        "startLine": 1106,
+        "startChar": 37,
+        "endLine": 1106,
+        "endChar": 54
+      },
+      "revId": "96dbabd363cd3bcaa52dd78bbafced61197fa468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
