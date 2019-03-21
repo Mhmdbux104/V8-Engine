@@ -17,6 +17,7 @@
 #include "src/objects/smi.h"
 #include "src/register-configuration.h"
 #include "src/safepoint-table.h"
+#include "src/snapshot/embedded-data.h"
 #include "src/snapshot/snapshot.h"
 #include "src/string-stream.h"
 #include "src/visitors.h"
