@@ -140,6 +140,29 @@ int VSNPrintF(Vector<char> str, const char* format, va_list args) {
   return base::OS::VSNPrintF(str.start(), str.length(), format, args);
 }
 
+std::string StringPrintF(const char* format, ...) {
+  char stack_buffer[128];
+  char* buffer = stack_buffer;
+  int size = arraysize(stack_buffer);
+  for (;;) {
+    va_list arguments;
+    va_start(arguments, format);
+    int n = VSNPrintF(Vector<char>(buffer, size), format, arguments);
+    va_end(arguments);
+
+    if (n >= 0) {
+      std::string result(buffer, n);
+      if (buffer != stack_buffer) DeleteArray(buffer);
+      return result;
+    } else {
+      int new_size = size + (size >> 1) + 32;
+      char* new_buffer = NewArray<char>(new_size);
+      if (buffer != stack_buffer) DeleteArray(buffer);
+      buffer = new_buffer;
+      size = new_size;
+    }
+  }
+}
 
 void StrNCpy(Vector<char> dest, const char* src, size_t n) {
   base::OS::StrNCpy(dest.start(), dest.length(), src, n);
