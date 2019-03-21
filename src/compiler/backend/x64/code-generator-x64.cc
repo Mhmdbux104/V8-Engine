@@ -1392,60 +1392,60 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kSSEFloat32Max: {
-      Label compare_swap, done_compare;
+      XMMRegister dst = i.OutputDoubleRegister();
+      DCHECK_EQ(dst, i.InputDoubleRegister(0));
+      // The maxps instruction doesn't propagate NaNs and +0's in its first
+      // operand. Perform maxps in both orders, merge the resuls, and adjust.
       if (instr->InputAt(1)->IsFPRegister()) {
-        __ Ucomiss(i.InputDoubleRegister(0), i.InputDoubleRegister(1));
+        XMMRegister src1 = i.InputDoubleRegister(1);
+        __ movaps(kScratchDoubleReg, src1);
+        __ maxps(kScratchDoubleReg, dst);
+        __ maxps(dst, src1);
       } else {
-        __ Ucomiss(i.InputDoubleRegister(0), i.InputOperand(1));
+        Operand src1 = i.InputOperand(1);
+        __ movups(kScratchDoubleReg, src1);
+        __ maxps(kScratchDoubleReg, dst);
+        __ maxps(dst, src1);
       }
-      auto ool =
-          new (zone()) OutOfLineLoadFloat32NaN(this, i.OutputDoubleRegister());
-      __ j(parity_even, ool->entry());
-      __ j(above, &done_compare, Label::kNear);
-      __ j(below, &compare_swap, Label::kNear);
-      __ Movmskps(kScratchRegister, i.InputDoubleRegister(0));
-      __ testl(kScratchRegister, Immediate(1));
-      __ j(zero, &done_compare, Label::kNear);
-      __ bind(&compare_swap);
-      if (instr->InputAt(1)->IsFPRegister()) {
-        __ Movss(i.InputDoubleRegister(0), i.InputDoubleRegister(1));
-      } else {
-        __ Movss(i.InputDoubleRegister(0), i.InputOperand(1));
-      }
-      __ bind(&done_compare);
-      __ bind(ool->exit());
+      // Find discrepancies.
+      __ xorps(kScratchDoubleReg, dst);
+      // Propagate NaNs, which may be non-canonical.
+      __ orps(dst, kScratchDoubleReg);
+      // Propagate sign discrepancy. NaNs and correct lanes are preserved.
+      __ subps(dst, kScratchDoubleReg);
+      // Canonicalize NaNs by clearing the payload. Sign is non-deterministic.
+      __ movaps(kScratchDoubleReg, dst);
+      __ cmpps(dst, dst, 4);
+      __ psrld(dst, 10);
+      __ andnps(dst, kScratchDoubleReg);
       break;
     }
     case kSSEFloat32Min: {
-      Label compare_swap, done_compare;
+      XMMRegister dst = i.OutputDoubleRegister();
+      DCHECK_EQ(dst, i.InputDoubleRegister(0));
+      // The minps instruction doesn't propagate NaNs and +0's in its first
+      // operand. Perform minps in both orders, merge the resuls, and adjust.
       if (instr->InputAt(1)->IsFPRegister()) {
-        __ Ucomiss(i.InputDoubleRegister(0), i.InputDoubleRegister(1));
+        XMMRegister src1 = i.InputDoubleRegister(1);
+        __ movaps(kScratchDoubleReg, src1);
+        __ minps(kScratchDoubleReg, dst);
+        __ minps(dst, src1);
       } else {
-        __ Ucomiss(i.InputDoubleRegister(0), i.InputOperand(1));
+        Operand src1 = i.InputOperand(1);
+        __ movups(kScratchDoubleReg, src1);
+        __ minps(kScratchDoubleReg, dst);
+        __ minps(dst, src1);
       }
-      auto ool =
-          new (zone()) OutOfLineLoadFloat32NaN(this, i.OutputDoubleRegister());
-      __ j(parity_even, ool->entry());
-      __ j(below, &done_compare, Label::kNear);
-      __ j(above, &compare_swap, Label::kNear);
-      if (instr->InputAt(1)->IsFPRegister()) {
-        __ Movmskps(kScratchRegister, i.InputDoubleRegister(1));
-      } else {
-        __ Movss(kScratchDoubleReg, i.InputOperand(1));
-        __ Movmskps(kScratchRegister, kScratchDoubleReg);
-      }
-      __ testl(kScratchRegister, Immediate(1));
-      __ j(zero, &done_compare, Label::kNear);
-      __ bind(&compare_swap);
-      if (instr->InputAt(1)->IsFPRegister()) {
-        __ Movss(i.InputDoubleRegister(0), i.InputDoubleRegister(1));
-      } else {
-        __ Movss(i.InputDoubleRegister(0), i.InputOperand(1));
-      }
-      __ bind(&done_compare);
-      __ bind(ool->exit());
+      // propagate -0's and NaNs, which may be non-canonical.
+      __ orps(dst, kScratchDoubleReg);
+      // Canonicalize NaNs by clearing the payload. Sign is non-deterministic.
+      __ movaps(kScratchDoubleReg, dst);
+      __ cmpps(dst, dst, 4);
+      __ psrld(dst, 10);
+      __ andnps(dst, kScratchDoubleReg);
       break;
     }
+
     case kSSEFloat64Max: {
       Label compare_swap, done_compare;
       if (instr->InputAt(1)->IsFPRegister()) {
@@ -1472,33 +1472,18 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kSSEFloat64Min: {
-      Label compare_swap, done_compare;
+      XMMRegister dst = i.OutputDoubleRegister();
+      DCHECK_EQ(dst, i.InputDoubleRegister(0));
       if (instr->InputAt(1)->IsFPRegister()) {
-        __ Ucomisd(i.InputDoubleRegister(0), i.InputDoubleRegister(1));
-      } else {
-        __ Ucomisd(i.InputDoubleRegister(0), i.InputOperand(1));
-      }
-      auto ool =
-          new (zone()) OutOfLineLoadFloat64NaN(this, i.OutputDoubleRegister());
-      __ j(parity_even, ool->entry());
-      __ j(below, &done_compare, Label::kNear);
-      __ j(above, &compare_swap, Label::kNear);
-      if (instr->InputAt(1)->IsFPRegister()) {
-        __ Movmskpd(kScratchRegister, i.InputDoubleRegister(1));
+        __ movapd(kScratchDoubleReg, i.InputDoubleRegister(1));
+        __ minpd(kScratchDoubleReg, dst);
+        __ minpd(dst, i.InputDoubleRegister(1));
       } else {
         __ Movsd(kScratchDoubleReg, i.InputOperand(1));
-        __ Movmskpd(kScratchRegister, kScratchDoubleReg);
+        __ minpd(kScratchDoubleReg, dst);
+        __ minpd(dst, i.InputOperand(1));
       }
-      __ testl(kScratchRegister, Immediate(1));
-      __ j(zero, &done_compare, Label::kNear);
-      __ bind(&compare_swap);
-      if (instr->InputAt(1)->IsFPRegister()) {
-        __ Movsd(i.InputDoubleRegister(0), i.InputDoubleRegister(1));
-      } else {
-        __ Movsd(i.InputDoubleRegister(0), i.InputOperand(1));
-      }
-      __ bind(&done_compare);
-      __ bind(ool->exit());
+      __ orpd(dst, kScratchDoubleReg);
       break;
     }
     case kSSEFloat64Abs: {
@@ -2347,25 +2332,43 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kX64F32x4Min: {
-      DCHECK_EQ(i.OutputSimd128Register(), i.InputSimd128Register(0));
-      // minps doesn't propagate NaN lanes in the first source. Compare this
-      // with itself to generate 1's in those lanes (quiet NaNs) and or them
-      // with the result of minps to simulate NaN propagation.
-      __ movaps(kScratchDoubleReg, i.InputSimd128Register(0));
-      __ cmpps(kScratchDoubleReg, kScratchDoubleReg, 0x4);
-      __ minps(i.OutputSimd128Register(), i.InputSimd128Register(1));
-      __ orps(i.OutputSimd128Register(), kScratchDoubleReg);
+      XMMRegister src1 = i.InputSimd128Register(1),
+                  dst = i.OutputSimd128Register();
+      DCHECK_EQ(dst, i.InputSimd128Register(0));
+      // The minps instruction doesn't propagate NaNs and +0's in its first
+      // operand. Perform minps in both orders, merge the resuls, and adjust.
+      __ movaps(kScratchDoubleReg, src1);
+      __ minps(kScratchDoubleReg, dst);
+      __ minps(dst, src1);
+      // propagate -0's and NaNs, which may be non-canonical.
+      __ orps(dst, kScratchDoubleReg);
+      // Canonicalize NaNs by clearing the payload. Sign is non-deterministic.
+      __ movaps(kScratchDoubleReg, dst);
+      __ cmpps(dst, dst, 4);
+      __ psrld(dst, 10);
+      __ andnps(dst, kScratchDoubleReg);
       break;
     }
     case kX64F32x4Max: {
-      DCHECK_EQ(i.OutputSimd128Register(), i.InputSimd128Register(0));
-      // maxps doesn't propagate NaN lanes in the first source. Compare this
-      // with itself to generate 1's in those lanes (quiet NaNs) and or them
-      // with the result of maxps to simulate NaN propagation.
-      __ movaps(kScratchDoubleReg, i.InputSimd128Register(0));
-      __ cmpps(kScratchDoubleReg, kScratchDoubleReg, 0x4);
-      __ maxps(i.OutputSimd128Register(), i.InputSimd128Register(1));
-      __ orps(i.OutputSimd128Register(), kScratchDoubleReg);
+      XMMRegister src1 = i.InputSimd128Register(1),
+                  dst = i.OutputSimd128Register();
+      DCHECK_EQ(dst, i.InputSimd128Register(0));
+      // The maxps instruction doesn't propagate NaNs and +0's in its first
+      // operand. Perform maxps in both orders, merge the resuls, and adjust.
+      __ movaps(kScratchDoubleReg, src1);
+      __ maxps(kScratchDoubleReg, dst);
+      __ maxps(dst, src1);
+      // Find discrepancies.
+      __ xorps(kScratchDoubleReg, dst);
+      // Propagate NaNs, which may be non-canonical.
+      __ orps(dst, kScratchDoubleReg);
+      // Propagate sign discrepancy. NaNs and correct lanes are preserved.
+      __ subps(dst, kScratchDoubleReg);
+      // Canonicalize NaNs by clearing the payload. Sign is non-deterministic.
+      __ movaps(kScratchDoubleReg, dst);
+      __ cmpps(dst, dst, 4);
+      __ psrld(dst, 10);
+      __ andnps(dst, kScratchDoubleReg);
       break;
     }
     case kX64F32x4Eq: {
