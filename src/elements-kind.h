@@ -41,6 +41,10 @@ enum ElementsKind : uint8_t {
   PACKED_DOUBLE_ELEMENTS,
   HOLEY_DOUBLE_ELEMENTS,
 
+  // The sealed, frozen kind for packed elements.
+  PACKED_SEALED_ELEMENTS,
+  PACKED_FROZEN_ELEMENTS,
+
   // The "slow" kind.
   DICTIONARY_ELEMENTS,
 
@@ -69,6 +73,7 @@ enum ElementsKind : uint8_t {
   FIRST_FIXED_TYPED_ARRAY_ELEMENTS_KIND = UINT8_ELEMENTS,
   LAST_FIXED_TYPED_ARRAY_ELEMENTS_KIND = BIGINT64_ELEMENTS,
   TERMINAL_FAST_ELEMENTS_KIND = HOLEY_ELEMENTS,
+  LAST_FROZEN_ELEMENTS_KIND = PACKED_FROZEN_ELEMENTS,
 
 // Alias for kSystemPointerSize-sized elements
 #ifdef V8_COMPRESS_POINTERS
@@ -124,7 +129,7 @@ inline bool IsTerminalElementsKind(ElementsKind kind) {
 
 inline bool IsFastElementsKind(ElementsKind kind) {
   STATIC_ASSERT(FIRST_FAST_ELEMENTS_KIND == 0);
-  return kind <= HOLEY_DOUBLE_ELEMENTS;
+  return kind <= LAST_FAST_ELEMENTS_KIND;
 }
 
 inline bool IsTransitionElementsKind(ElementsKind kind) {
@@ -145,6 +150,10 @@ inline bool IsFixedFloatElementsKind(ElementsKind kind) {
 
 inline bool IsDoubleOrFloatElementsKind(ElementsKind kind) {
   return IsDoubleElementsKind(kind) || IsFixedFloatElementsKind(kind);
+}
+
+inline bool IsFrozenOrSealedElementsKind(ElementsKind kind) {
+  return kind == PACKED_FROZEN_ELEMENTS || kind == PACKED_SEALED_ELEMENTS;
 }
 
 inline bool IsSmiOrObjectElementsKind(ElementsKind kind) {
