@@ -9,6 +9,7 @@
 #include <cstring>
 
 #include "src/globals.h"
+#include "src/snapshot/embedded-data.h"
 #include "src/snapshot/snapshot.h"
 #include "src/source-position-table.h"
 
