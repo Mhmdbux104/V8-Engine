@@ -86,6 +86,8 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   const DeclarationScope* AsDeclarationScope() const;
   ModuleScope* AsModuleScope();
   const ModuleScope* AsModuleScope() const;
+  ClassScope* AsClassScope();
+  const ClassScope* AsClassScope() const;
 
   class Snapshot final {
    public:
@@ -347,9 +349,12 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   bool is_module_scope() const { return scope_type_ == MODULE_SCOPE; }
   bool is_script_scope() const { return scope_type_ == SCRIPT_SCOPE; }
   bool is_catch_scope() const { return scope_type_ == CATCH_SCOPE; }
-  bool is_block_scope() const { return scope_type_ == BLOCK_SCOPE; }
+  bool is_block_scope() const {
+    return scope_type_ == BLOCK_SCOPE || scope_type_ == CLASS_SCOPE;
+  }
   bool is_with_scope() const { return scope_type_ == WITH_SCOPE; }
   bool is_declaration_scope() const { return is_declaration_scope_; }
+  bool is_class_scope() const { return scope_type_ == CLASS_SCOPE; }
 
   bool inner_scope_calls_eval() const { return inner_scope_calls_eval_; }
   bool IsAsmModule() const;
@@ -455,6 +460,10 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   // The number of contexts between this and the outermost context that has a
   // sloppy eval call. One if this->calls_sloppy_eval().
   int ContextChainLengthUntilOutermostSloppyEval() const;
+
+  // Find the closest class scope in the current scope and outer scopes. If no
+  // class scope is found, nullptr will be returned.
+  ClassScope* GetClassScope();
 
   // Find the first function, script, eval or (declaration) block scope. This is
   // the scope where var declarations will be hoisted to in the implementation.
@@ -589,11 +598,10 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   static Variable* LookupSloppyEval(VariableProxy* proxy, Scope* scope,
                                     Scope* outer_scope_end, Scope* entry_point,
                                     bool force_context_allocation);
-  static bool ResolvePreparsedVariable(VariableProxy* proxy, Scope* scope,
+  static void ResolvePreparsedVariable(VariableProxy* proxy, Scope* scope,
                                        Scope* end);
   void ResolveTo(ParseInfo* info, VariableProxy* proxy, Variable* var);
-  V8_WARN_UNUSED_RESULT bool ResolveVariable(ParseInfo* info,
-                                             VariableProxy* proxy);
+  void ResolveVariable(ParseInfo* info, VariableProxy* proxy);
   V8_WARN_UNUSED_RESULT bool ResolveVariablesRecursively(ParseInfo* info);
 
   // Finds free variables of this scope. This mutates the unresolved variables
@@ -638,6 +646,7 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   void SetDefaults();
 
   friend class DeclarationScope;
+  friend class ClassScope;
   friend class ScopeTestHelper;
 
   Zone* zone_;
@@ -993,7 +1002,7 @@ class V8_EXPORT_PRIVATE DeclarationScope : public Scope {
   V8_INLINE void AllocateParameterLocals();
   V8_INLINE void AllocateReceiver();
 
-  void ResetAfterPreparsing(AstValueFactory* ast_value_factory, bool aborted);
+  void ResetAfterPreparsing(AstNodeFactory* ast_value_factory, bool aborted);
 
   bool is_skipped_function() const { return is_skipped_function_; }
   void set_is_skipped_function(bool is_skipped_function) {
@@ -1154,6 +1163,75 @@ class ModuleScope final : public DeclarationScope {
 
  private:
   ModuleDescriptor* const module_descriptor_;
+};
+
+class V8_EXPORT_PRIVATE ClassScope : public Scope {
+ public:
+  ClassScope(Zone* zone, Scope* outer_scope);
+  // Deserialization.
+  ClassScope(Zone* zone, Handle<ScopeInfo> scope_info);
+  // Declare a private name in the private name map and add it to the
+  // local variables of this scope.
+  Variable* DeclarePrivateName(const AstRawString* name, bool* was_added);
+  void AddUnresolvedPrivateName(VariableProxy* proxy);
+
+  // Try resolving all unresolved private names found in the current scope
+  // recursively. Called from DeclarationScope::AllocateVariables()
+  // when reparsing a method to generate code or when eval() is called
+  // to access private names.
+  // If there are any private names that cannot be resolved, returns false.
+  V8_WARN_UNUSED_RESULT bool ResolvePrivateNamesRecursively(ParseInfo* info);
+
+  // Called after the entire class literal is parsed. Tries to resolve
+  // all unresolved private names in this class scope with all existing
+  // known private names (declared in this scope or outer class scopes).
+  // If try_in_current_scope is false, only try in the outer class scopes.
+  // If there are any private names that cannot be resolved right now,
+  // push them to the outer class scope if there is one.
+  // If there are private names that cannot be resolved for certain
+  // (for example, when there is no outer class scope), return the first
+  // unresolvable private name. Otherwise returns nullptr.
+  VariableProxy* ResolvePrivateNamesPartially(bool try_in_current_scope);
+
+  // When a method is preparsed, DeclarationScope::ResetAfterPreparsing will
+  // be called to reset the zone of its scope. This migrates any
+  // unresolved private names accessed inside the method to the correct
+  // zone so that they are still valid when ResolvePrivateNamesPartially
+  // is called after the entire class literal is parsed.
+  void MigrateUnresolvedPrivateNames(AstNodeFactory* ast_node_factory);
+
+  bool has_unresolved_private_names();
+  VariableMap* private_name_map();
+  UnresolvedList* unresolved_private_names();
+
+ private:
+  friend class Scope;
+  // Find the private name declared in the private name map first,
+  // if it cannot be found there, try scope info if there is any.
+  // Returns false if it cannot be found.
+  bool ResolvePrivateName(VariableProxy* proxy);
+  // Lookup a private name from the private name map of the current scope.
+  Variable* LookupPrivateName(const AstRawString* name);
+  // Lookup a private name from the scope info of the current scope.
+  Variable* LookupPrivateNameInScopeInfo(const AstRawString* name);
+
+  typedef base::ThreadedList<VariableProxy, VariableProxy::UnresolvedNext>
+      UnresolvedList;
+
+  struct RareData : public ZoneObject {
+    explicit RareData(Zone* zone) : private_name_map(zone) {}
+    UnresolvedList unresolved_private_names;
+    VariableMap private_name_map;
+  };
+
+  V8_INLINE RareData* EnsureRareData() {
+    if (rare_data_ == nullptr) {
+      rare_data_ = new (zone_) RareData(zone_);
+    }
+    return rare_data_;
+  }
+
+  RareData* rare_data_ = nullptr;
 };
 
 }  // namespace internal
