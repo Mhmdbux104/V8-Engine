@@ -1,0 +1,222 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6dee3475_a6d6e3a0",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-03-21T15:36:11Z",
+      "side": 1,
+      "message": "I think if you add a new category you also need to add it to https://cs.chromium.org/chromium/src/base/trace_event/builtin_categories.h?l\u003d199\u0026rcl\u003d84a90012847c864b15a9c4bbf0a0dc36a00061b0\n\nSo that it can be selected in chrome. Maybe somewhere else too? Who knows.\n\nAlso: what is the distinction between what ends up in v8.compile and what ends up in v8.compile.turbofan? Can you document that in the CL description?",
+      "revId": "6eb2ea85723947542f73941af4948a8421aeda93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "042b6a56_1c5630dd",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-03-21T15:36:11Z",
+      "side": 1,
+      "message": "I can\u0027t find the definition of this in V8?",
+      "range": {
+        "startLine": 907,
+        "startChar": 2,
+        "endLine": 907,
+        "endChar": 24
+      },
+      "revId": "6eb2ea85723947542f73941af4948a8421aeda93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d917d373_9591dee4",
+        "filename": "src/globals.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-03-21T15:36:11Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be nice if the language provided this for you *cough* rust\u0027s  #[derive(Debug)] \n *cough*",
+      "range": {
+        "startLine": 333,
+        "startChar": 0,
+        "endLine": 345,
+        "endChar": 1
+      },
+      "revId": "6eb2ea85723947542f73941af4948a8421aeda93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46c16ab2_51e48433",
+        "filename": "src/objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4900,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-03-21T15:36:11Z",
+      "side": 1,
+      "message": "You can remove v8:: from v8::tracing::TracedValue pretty much everywhere",
+      "range": {
+        "startLine": 4900,
+        "startChar": 15,
+        "endLine": 4900,
+        "endChar": 39
+      },
+      "revId": "6eb2ea85723947542f73941af4948a8421aeda93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c41ed7c_c6146ac0",
+        "filename": "src/objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4900,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-03-21T15:36:11Z",
+      "side": 1,
+      "message": "Can you call this traced_value or something else. \u0027value\u0027 is about as useful as \u0027var\u0027 or \u0027data\u0027",
+      "range": {
+        "startLine": 4900,
+        "startChar": 7,
+        "endLine": 4900,
+        "endChar": 12
+      },
+      "revId": "6eb2ea85723947542f73941af4948a8421aeda93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7c2bcc8_2b9c08ab",
+        "filename": "src/objects/script.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-03-21T15:36:11Z",
+      "side": 1,
+      "message": "If you make this constexpr can you initialize it here?",
+      "revId": "6eb2ea85723947542f73941af4948a8421aeda93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fa39f5b_a1f195d9",
+        "filename": "src/optimized-compilation-info.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-03-21T15:36:11Z",
+      "side": 1,
+      "message": "I don\u0027t know if this should be auto const\u0026 or not",
+      "range": {
+        "startLine": 233,
+        "startChar": 9,
+        "endLine": 233,
+        "endChar": 13
+      },
+      "revId": "6eb2ea85723947542f73941af4948a8421aeda93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f32c427_87c71621",
+        "filename": "src/optimized-compilation-info.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-03-21T15:36:11Z",
+      "side": 1,
+      "message": "I would call this future_optimization_disabled",
+      "range": {
+        "startLine": 233,
+        "startChar": 7,
+        "endLine": 233,
+        "endChar": 37
+      },
+      "revId": "6eb2ea85723947542f73941af4948a8421aeda93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8de75cb5_ae6d6067",
+        "filename": "src/utils.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-03-21T15:36:11Z",
+      "side": 1,
+      "message": "Do you really need to add this? If so can you add unit tests because I\u0027m scared by it",
+      "range": {
+        "startLine": 143,
+        "startChar": 12,
+        "endLine": 143,
+        "endChar": 24
+      },
+      "revId": "6eb2ea85723947542f73941af4948a8421aeda93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81ab49ce_090e03b1",
+        "filename": "src/utils.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-03-21T15:36:11Z",
+      "side": 1,
+      "message": "safer? Also this comment needs expanding, what does that mean?",
+      "range": {
+        "startLine": 928,
+        "startChar": 8,
+        "endLine": 928,
+        "endChar": 14
+      },
+      "revId": "6eb2ea85723947542f73941af4948a8421aeda93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
