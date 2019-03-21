@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dcd5e8b5_ef89e3c5",
+        "filename": "src/counters-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2019-03-21T16:22:59Z",
+      "side": 1,
+      "message": "Note I\u0027ve added a TODO here. The write_barriers_static counter is confusing at the moment because it will not count stores from turbofan. We should either teach turbofan about it or just remove it, as discussed here https://chromium-review.googlesource.com/c/v8/v8/+/1524483/2#message-1e865fa7f95d66a61e1e00eb3fb548c5382c0774",
+      "revId": "9128f310cd698cadea22797df4c6dfb6ef904798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
