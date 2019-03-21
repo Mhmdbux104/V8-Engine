@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56008c68_5da19191",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1424,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-03-21T12:01:12Z",
+      "side": 1,
+      "message": "This list can contain variables already in this zone; and they will be copied again in the same zone. I\u0027m pretty sure this is not only wasteful, but also incorrect: Existing live non-preparsed references will be recreated. That means that the original versions won\u0027t ever resolve, which will lead to issues when generating code.\n\nThe problem is that we always immediately push unresolved variables to the parent when we\u0027re done with a class. But that can cross a preparse boundary. We shouldn\u0027t do it that way, but rather hook into AnalyzePartially to gather unresolved variables and copy them over there.",
+      "revId": "f271fdd1aaabc202342f36961fe08048f820dab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca0ad218_394eda1c",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2361,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-03-21T12:01:12Z",
+      "side": 1,
+      "message": "Shouldn\u0027t that have been reset?",
+      "revId": "f271fdd1aaabc202342f36961fe08048f820dab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db40a127_cff7c1ae",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2411,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-03-21T12:01:12Z",
+      "side": 1,
+      "message": "Aren\u0027t all this variables already forced context allocated when declared (line 2349)?",
+      "revId": "f271fdd1aaabc202342f36961fe08048f820dab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5020a1ce_5ca2cd7a",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2440,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-03-21T12:01:12Z",
+      "side": 1,
+      "message": "This function doesn\u0027t recurse?",
+      "revId": "f271fdd1aaabc202342f36961fe08048f820dab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c03984b1_3d24a8f1",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2463,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-03-21T12:01:12Z",
+      "side": 1,
+      "message": "It\u0027s not exactly clear what \"try_in_current_scope\" means.",
+      "revId": "f271fdd1aaabc202342f36961fe08048f820dab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "336ae65f_b898602f",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2505,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-03-21T12:01:12Z",
+      "side": 1,
+      "message": "This seems like an unnecessary optimization that\u0027s actually incorrect(?): Resolve will mark the variable as used, and this resolution can resolve to the wrong variable. E.g.,:\n\nclass A {\n  #x\n  class B {\n    () { #x } \u003c- if preparsed will resolve to A::#x not B::#x with this code,\n                 and B::#x stays unused. \n    #x\n  }\n}",
+      "revId": "f271fdd1aaabc202342f36961fe08048f820dab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0e942b7_d66f4a55",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-03-21T12:01:12Z",
+      "side": 1,
+      "message": "We can simply check scope_type() \u003d\u003d CLASS_SCOPE",
+      "revId": "f271fdd1aaabc202342f36961fe08048f820dab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70364f66_70e09a93",
+        "filename": "src/objects/scope-info.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-03-21T12:01:12Z",
+      "side": 1,
+      "message": "scope-\u003escope_type() will be CLASS_SCOPE, which is already encoded in ScopeTypeField?",
+      "revId": "f271fdd1aaabc202342f36961fe08048f820dab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed00ca09_39b532cd",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 2176,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-03-21T12:01:12Z",
+      "side": 1,
+      "message": "class_info-\u003ehas_private_members |\u003d prop_info-\u003eis_private;",
+      "revId": "f271fdd1aaabc202342f36961fe08048f820dab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ae74fd7_c736c4a4",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 4299,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-03-21T12:01:12Z",
+      "side": 1,
+      "message": "Why is this condition added? Can\u0027t you simply continue running without early returning the failure expression?",
+      "revId": "f271fdd1aaabc202342f36961fe08048f820dab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2ab236d_f88b6b01",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 4317,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-03-21T12:01:12Z",
+      "side": 1,
+      "message": "This interaction is a little weird, but I suppose we can\u0027t trigger failures from the scope ...",
+      "revId": "f271fdd1aaabc202342f36961fe08048f820dab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddea2805_80209fcc",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2779,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-03-21T12:01:12Z",
+      "side": 1,
+      "message": "When does end_position() return kNoSourcePosition in the parser?",
+      "revId": "f271fdd1aaabc202342f36961fe08048f820dab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
