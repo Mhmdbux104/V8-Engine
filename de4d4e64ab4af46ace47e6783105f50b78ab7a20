@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "159cdb9d_2c670742",
+        "filename": "src/base/debug/stack_trace_win.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1326189
+      },
+      "writtenOn": "2019-03-21T21:46:19Z",
+      "side": 1,
+      "message": "FYI, this code is essentially verbatim from STL documentation (http://www.cplusplus.com/reference/string/basic_string/find_last_of/) and I\u0027ve verified in a simple console app that it works as expected with GetModuleFileName().",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 73
+      },
+      "revId": "de4d4e64ab4af46ace47e6783105f50b78ab7a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
