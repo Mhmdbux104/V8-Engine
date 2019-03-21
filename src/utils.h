@@ -925,6 +925,9 @@ int PRINTF_FORMAT(2, 3) SNPrintF(Vector<char> str, const char* format, ...);
 V8_EXPORT_PRIVATE int PRINTF_FORMAT(2, 0)
     VSNPrintF(Vector<char> str, const char* format, va_list args);
 
+// Even safter formatting printf.
+std::string PRINTF_FORMAT(1, 2) StringPrintF(const char* format, ...);
+
 void StrNCpy(Vector<char> dest, const char* src, size_t n);
 
 // Our version of fflush.
