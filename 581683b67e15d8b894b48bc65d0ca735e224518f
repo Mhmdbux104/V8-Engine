@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ccc19d7_719741ec",
+        "filename": "test/js-perf-test/JSTests1.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-03-21T15:14:14Z",
+      "side": 1,
+      "message": "I assume due to this name, the uploaded paths will be the same as before...",
+      "range": {
+        "startLine": 3,
+        "startChar": 11,
+        "endLine": 3,
+        "endChar": 18
+      },
+      "revId": "581683b67e15d8b894b48bc65d0ca735e224518f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
