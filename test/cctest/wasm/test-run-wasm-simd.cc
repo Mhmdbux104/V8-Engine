@@ -520,8 +520,21 @@ void RunF32x4BinOpTest(ExecutionTier execution_tier, LowerSimd lower_simd,
         float actual = ReadLittleEndianValue<float>(&g[i]);
         if (std::isnan(expected)) {
           CHECK(std::isnan(actual));
+          printf(
+              "x=%e,y=%e,expected=%e,actual=%e,expected_bits=%x,actual_bits=%"
+              "x\n",
+              x, y, expected, actual, bit_cast<int32_t>(expected),
+              bit_cast<int32_t>(actual));
+          // Finally, check that NaN outputs are canonical. The sign bit is
+          // allowed to be non-deterministic.
+          uint32_t expected_bits = bit_cast<uint32_t>(expected) & ~0x80000000;
+          uint32_t actual_bits = bit_cast<uint32_t>(actual) & ~0x80000000;
+          CHECK_EQ(expected_bits, actual_bits);
         } else {
+          printf("x=%e,y=%e,expected=%e,actual=%e\n", x, y, expected, actual);
           CHECK_EQ(expected, actual);
+          // The sign of 0's must match.
+          CHECK_EQ(std::signbit(expected), std::signbit(actual));
         }
       }
     }
