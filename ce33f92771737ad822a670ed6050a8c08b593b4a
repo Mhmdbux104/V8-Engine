@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e527930a_a5b80966",
+        "filename": "src/x64/macro-assembler-x64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-03-21T13:35:53Z",
+      "side": 1,
+      "message": "Please, remove the parameter if no caller uses it.",
+      "range": {
+        "startLine": 512,
+        "startChar": 27,
+        "endLine": 512,
+        "endChar": 62
+      },
+      "revId": "ce33f92771737ad822a670ed6050a8c08b593b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
