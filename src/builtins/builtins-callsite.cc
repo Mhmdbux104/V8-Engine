@@ -46,6 +46,7 @@ int GetFrameIndex(Isolate* isolate, Handle<JSObject> object) {
 
 BUILTIN(CallSitePrototypeGetColumnNumber) {
   HandleScope scope(isolate);
+  wasm::WasmCodeRefScope code_ref_scope;
   CHECK_CALLSITE(recv, "getColumnNumber");
   FrameArrayIterator it(isolate, GetFrameArray(isolate, recv),
                         GetFrameIndex(isolate, recv));
@@ -54,6 +55,7 @@ BUILTIN(CallSitePrototypeGetColumnNumber) {
 
 BUILTIN(CallSitePrototypeGetEvalOrigin) {
   HandleScope scope(isolate);
+  wasm::WasmCodeRefScope code_ref_scope;
   CHECK_CALLSITE(recv, "getEvalOrigin");
   FrameArrayIterator it(isolate, GetFrameArray(isolate, recv),
                         GetFrameIndex(isolate, recv));
@@ -62,6 +64,7 @@ BUILTIN(CallSitePrototypeGetEvalOrigin) {
 
 BUILTIN(CallSitePrototypeGetFileName) {
   HandleScope scope(isolate);
+  wasm::WasmCodeRefScope code_ref_scope;
   CHECK_CALLSITE(recv, "getFileName");
   FrameArrayIterator it(isolate, GetFrameArray(isolate, recv),
                         GetFrameIndex(isolate, recv));
@@ -70,6 +73,7 @@ BUILTIN(CallSitePrototypeGetFileName) {
 
 BUILTIN(CallSitePrototypeGetFunction) {
   HandleScope scope(isolate);
+  wasm::WasmCodeRefScope code_ref_scope;
   CHECK_CALLSITE(recv, "getFunction");
   FrameArrayIterator it(isolate, GetFrameArray(isolate, recv),
                         GetFrameIndex(isolate, recv));
@@ -81,6 +85,7 @@ BUILTIN(CallSitePrototypeGetFunction) {
 
 BUILTIN(CallSitePrototypeGetFunctionName) {
   HandleScope scope(isolate);
+  wasm::WasmCodeRefScope code_ref_scope;
   CHECK_CALLSITE(recv, "getFunctionName");
   FrameArrayIterator it(isolate, GetFrameArray(isolate, recv),
                         GetFrameIndex(isolate, recv));
@@ -89,6 +94,7 @@ BUILTIN(CallSitePrototypeGetFunctionName) {
 
 BUILTIN(CallSitePrototypeGetLineNumber) {
   HandleScope scope(isolate);
+  wasm::WasmCodeRefScope code_ref_scope;
   CHECK_CALLSITE(recv, "getLineNumber");
   FrameArrayIterator it(isolate, GetFrameArray(isolate, recv),
                         GetFrameIndex(isolate, recv));
@@ -97,6 +103,7 @@ BUILTIN(CallSitePrototypeGetLineNumber) {
 
 BUILTIN(CallSitePrototypeGetMethodName) {
   HandleScope scope(isolate);
+  wasm::WasmCodeRefScope code_ref_scope;
   CHECK_CALLSITE(recv, "getMethodName");
   FrameArrayIterator it(isolate, GetFrameArray(isolate, recv),
                         GetFrameIndex(isolate, recv));
@@ -105,6 +112,7 @@ BUILTIN(CallSitePrototypeGetMethodName) {
 
 BUILTIN(CallSitePrototypeGetPosition) {
   HandleScope scope(isolate);
+  wasm::WasmCodeRefScope code_ref_scope;
   CHECK_CALLSITE(recv, "getPosition");
   FrameArrayIterator it(isolate, GetFrameArray(isolate, recv),
                         GetFrameIndex(isolate, recv));
@@ -113,6 +121,7 @@ BUILTIN(CallSitePrototypeGetPosition) {
 
 BUILTIN(CallSitePrototypeGetPromiseIndex) {
   HandleScope scope(isolate);
+  wasm::WasmCodeRefScope code_ref_scope;
   CHECK_CALLSITE(recv, "getPromiseIndex");
   FrameArrayIterator it(isolate, GetFrameArray(isolate, recv),
                         GetFrameIndex(isolate, recv));
@@ -121,6 +130,7 @@ BUILTIN(CallSitePrototypeGetPromiseIndex) {
 
 BUILTIN(CallSitePrototypeGetScriptNameOrSourceURL) {
   HandleScope scope(isolate);
+  wasm::WasmCodeRefScope code_ref_scope;
   CHECK_CALLSITE(recv, "getScriptNameOrSourceUrl");
   FrameArrayIterator it(isolate, GetFrameArray(isolate, recv),
                         GetFrameIndex(isolate, recv));
@@ -129,6 +139,7 @@ BUILTIN(CallSitePrototypeGetScriptNameOrSourceURL) {
 
 BUILTIN(CallSitePrototypeGetThis) {
   HandleScope scope(isolate);
+  wasm::WasmCodeRefScope code_ref_scope;
   CHECK_CALLSITE(recv, "getThis");
   FrameArrayIterator it(isolate, GetFrameArray(isolate, recv),
                         GetFrameIndex(isolate, recv));
@@ -140,6 +151,7 @@ BUILTIN(CallSitePrototypeGetThis) {
 
 BUILTIN(CallSitePrototypeGetTypeName) {
   HandleScope scope(isolate);
+  wasm::WasmCodeRefScope code_ref_scope;
   CHECK_CALLSITE(recv, "getTypeName");
   FrameArrayIterator it(isolate, GetFrameArray(isolate, recv),
                         GetFrameIndex(isolate, recv));
@@ -148,6 +160,7 @@ BUILTIN(CallSitePrototypeGetTypeName) {
 
 BUILTIN(CallSitePrototypeIsAsync) {
   HandleScope scope(isolate);
+  wasm::WasmCodeRefScope code_ref_scope;
   CHECK_CALLSITE(recv, "isAsync");
   FrameArrayIterator it(isolate, GetFrameArray(isolate, recv),
                         GetFrameIndex(isolate, recv));
@@ -156,6 +169,7 @@ BUILTIN(CallSitePrototypeIsAsync) {
 
 BUILTIN(CallSitePrototypeIsConstructor) {
   HandleScope scope(isolate);
+  wasm::WasmCodeRefScope code_ref_scope;
   CHECK_CALLSITE(recv, "isConstructor");
   FrameArrayIterator it(isolate, GetFrameArray(isolate, recv),
                         GetFrameIndex(isolate, recv));
@@ -164,6 +178,7 @@ BUILTIN(CallSitePrototypeIsConstructor) {
 
 BUILTIN(CallSitePrototypeIsEval) {
   HandleScope scope(isolate);
+  wasm::WasmCodeRefScope code_ref_scope;
   CHECK_CALLSITE(recv, "isEval");
   FrameArrayIterator it(isolate, GetFrameArray(isolate, recv),
                         GetFrameIndex(isolate, recv));
@@ -172,6 +187,7 @@ BUILTIN(CallSitePrototypeIsEval) {
 
 BUILTIN(CallSitePrototypeIsNative) {
   HandleScope scope(isolate);
+  wasm::WasmCodeRefScope code_ref_scope;
   CHECK_CALLSITE(recv, "isNative");
   FrameArrayIterator it(isolate, GetFrameArray(isolate, recv),
                         GetFrameIndex(isolate, recv));
@@ -180,6 +196,7 @@ BUILTIN(CallSitePrototypeIsNative) {
 
 BUILTIN(CallSitePrototypeIsPromiseAll) {
   HandleScope scope(isolate);
+  wasm::WasmCodeRefScope code_ref_scope;
   CHECK_CALLSITE(recv, "isPromiseAll");
   FrameArrayIterator it(isolate, GetFrameArray(isolate, recv),
                         GetFrameIndex(isolate, recv));
@@ -188,6 +205,7 @@ BUILTIN(CallSitePrototypeIsPromiseAll) {
 
 BUILTIN(CallSitePrototypeIsToplevel) {
   HandleScope scope(isolate);
+  wasm::WasmCodeRefScope code_ref_scope;
   CHECK_CALLSITE(recv, "isToplevel");
   FrameArrayIterator it(isolate, GetFrameArray(isolate, recv),
                         GetFrameIndex(isolate, recv));
@@ -196,6 +214,7 @@ BUILTIN(CallSitePrototypeIsToplevel) {
 
 BUILTIN(CallSitePrototypeToString) {
   HandleScope scope(isolate);
+  wasm::WasmCodeRefScope code_ref_scope;
   CHECK_CALLSITE(recv, "toString");
   FrameArrayIterator it(isolate, GetFrameArray(isolate, recv),
                         GetFrameIndex(isolate, recv));
