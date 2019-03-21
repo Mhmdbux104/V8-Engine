@@ -10,6 +10,7 @@
 #include "src/deoptimizer.h"
 #include "src/heap/heap-write-barrier-inl.h"
 #include "src/objects/code-inl.h"
+#include "src/snapshot/serializer.h"
 #include "src/snapshot/snapshot.h"
 
 namespace v8 {

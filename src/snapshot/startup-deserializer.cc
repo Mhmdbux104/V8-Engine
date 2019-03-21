@@ -7,6 +7,7 @@
 #include "src/api.h"
 #include "src/assembler-inl.h"
 #include "src/heap/heap-inl.h"
+#include "src/log.h"
 #include "src/snapshot/snapshot.h"
 #include "src/v8threads.h"
 
