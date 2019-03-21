@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d663e914_1e9d6cff",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-03-21T08:15:20Z",
+      "side": 1,
+      "message": "Uh this one is clever. Great catch!",
+      "range": {
+        "startLine": 333,
+        "startChar": 17,
+        "endLine": 333,
+        "endChar": 18
+      },
+      "revId": "b0c814fc8f92eac0b17286158d369a0e284ae056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
