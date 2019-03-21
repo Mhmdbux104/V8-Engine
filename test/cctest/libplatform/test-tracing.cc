@@ -218,11 +218,13 @@ TEST(TestTracingController) {
   TRACE_EVENT0("cat", "v8.Test2");
   TRACE_EVENT0("v8", "v8.Test3");
   tracing_controller->StopTracing();
+  printf("stop tracing\n");
 
   CHECK_EQ(2u, writer->events().size());
   CHECK_EQ(std::string("v8.Test"), writer->events()[0]);
   CHECK_EQ(std::string("v8.Test3"), writer->events()[1]);
 
+  printf("set platform back\n");
   i::V8::SetPlatformForTesting(old_platform);
 }
 
@@ -328,6 +330,7 @@ TEST(TestTracingControllerMultipleArgsAndCopy) {
   }
 
   std::string trace_str = stream.str();
+  printf("JSON:\n\n%s\n\n", trace_str.c_str());
 
   std::vector<std::string> all_args, all_names, all_cats;
   GetJSONStrings(all_args, trace_str, "\"args\"", "{", "}");
@@ -484,6 +487,8 @@ TEST(AddTraceEventMultiThreaded) {
   TraceConfig* trace_config = new TraceConfig();
   trace_config->AddIncludedCategory("v8");
   tracing_controller->StartTracing(trace_config);
+  // TODO(petermarshall): Remove. Should work without this.
+  base::OS::Sleep(base::TimeDelta::FromMilliseconds(100));
 
   TraceWritingThread thread(tracing_controller);
   thread.StartSynchronously();
