@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5564feaf_b36de805",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-03-21T20:34:27Z",
+      "side": 1,
+      "message": "Yes, the idea is to add this to Chrome eventually, and of course have detailed documentation.",
+      "parentUuid": "6dee3475_a6d6e3a0",
+      "revId": "6eb2ea85723947542f73941af4948a8421aeda93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "042b6a56_1c5630dd",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 11
@@ -30,6 +48,30 @@
       "writtenOn": "2019-03-21T15:36:11Z",
       "side": 1,
       "message": "I can\u0027t find the definition of this in V8?",
+      "range": {
+        "startLine": 907,
+        "startChar": 2,
+        "endLine": 907,
+        "endChar": 24
+      },
+      "revId": "6eb2ea85723947542f73941af4948a8421aeda93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2732375c_ee6988ba",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-03-21T20:34:27Z",
+      "side": 1,
+      "message": "trace_event_common.h :-)",
+      "parentUuid": "042b6a56_1c5630dd",
       "range": {
         "startLine": 907,
         "startChar": 2,
