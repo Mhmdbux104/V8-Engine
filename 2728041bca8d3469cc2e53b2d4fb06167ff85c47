@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6dfa295d_a468bc0c",
+        "filename": "BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 1300,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-21T15:27:17Z",
+      "side": 1,
+      "message": "Unfortunately snapshot-empty.cc ends up needing torque-generated code through includes :[",
+      "revId": "2728041bca8d3469cc2e53b2d4fb06167ff85c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c043bc4_923f109a",
+        "filename": "BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-21T15:27:17Z",
+      "side": 1,
+      "message": "fyi: I have a follow-up that refactors icu public_deps a bit s.t. we don\u0027t need the \u0027if (v8_enable_i18n_support)\u0027 everywhere. \n\nAFAICT public_deps are misused here anyways. In most cases we don\u0027t care if it\u0027s added to the immediate descendant\u0027s deps, we just want to include icu ourselves.",
+      "revId": "2728041bca8d3469cc2e53b2d4fb06167ff85c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3186352_b9542a26",
+        "filename": "BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 1872,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-03-21T15:27:17Z",
+      "side": 1,
+      "message": "This is the only diff to the v8_compiler target below.",
+      "revId": "2728041bca8d3469cc2e53b2d4fb06167ff85c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
