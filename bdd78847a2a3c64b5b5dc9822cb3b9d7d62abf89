@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "67437b97_8ed33a00",
+        "filename": "test/mjsunit/elements-kind.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-03-22T09:49:49Z",
+      "side": 1,
+      "message": "That\u0027s probably a good guess. My impression is that this test looks so unhappy, so full of ad-hoc movements here and there because it\u0027s just using whatever tools are available to it in an mjsunit context to shift objects from one state to another in order to test. \n\nSince the environment changes over time, many of these adaptations become nonsensical.",
+      "parentUuid": "3e2d0933_8824e932",
+      "revId": "bdd78847a2a3c64b5b5dc9822cb3b9d7d62abf89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "477944fd_55309f62",
         "filename": "test/mjsunit/elements-kind.js",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "b8088811_db28f7d3",
+        "filename": "test/mjsunit/elements-kind.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-03-22T09:49:49Z",
+      "side": 1,
+      "message": "Maybe...",
+      "parentUuid": "477944fd_55309f62",
+      "revId": "bdd78847a2a3c64b5b5dc9822cb3b9d7d62abf89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3165120e_42a11bad",
         "filename": "test/mjsunit/elements-kind.js",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2019-03-21T15:29:07Z",
       "side": 1,
       "message": "OptimizeFunctionOnNextCall wouldn\u0027t optimize if NeverOptimize marker is set: https://cs.chromium.org/chromium/src/v8/src/runtime/runtime-test.cc?q\u003druntime-test.\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d251\nI added this, so we don\u0027t optimize functions in lite mode. Also from the NeverOptimizeFunction name this was the intended behaviour :). \n\nIIUC, NeverOptimizeFunction was used here, so we don\u0027t optimize till we actually ask it to optimize, so we can ensure that we test unoptimized code. Given we call it only 3 times, it should be Ok. May be we can assertUnoptimized before we call OptimizeFunctionOnNextCall to be sure.\n\nIs there any other reason we want NeverOptimizeFunction here? If it is needed I can add a new function to explicitly override the marker something like (ResetNeverOptimizeFunction). I am also OK with changing the OptimizeFunctionOnNextCall to override the marker. It was just a bit counter intuitive to me :).\n\nAny suggestions?",
+      "revId": "bdd78847a2a3c64b5b5dc9822cb3b9d7d62abf89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ce04839_b98061de",
+        "filename": "test/mjsunit/elements-kind.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-03-22T09:49:49Z",
+      "side": 1,
+      "message": "I think go ahead and remove the call. If I am the one who added it years ago, I bet my line of thinking was like this: \"everything would be easy if it weren\u0027t for --stress-opt and --always-opt. With those flags I need to sometimes prevent optimization in order to make sure it happens later.\"\n\nSince then I\u0027ve decided that as long as the optimization is tested somewhere (I guess the default, non-always-opt case), then it\u0027s good enough. Attempting to micro-manage these state changes from javascript is very clumsy, and leads to perplexing code.",
+      "parentUuid": "3165120e_42a11bad",
       "revId": "bdd78847a2a3c64b5b5dc9822cb3b9d7d62abf89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
