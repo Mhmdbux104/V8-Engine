@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ea8b10c_69e06cb5",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2291,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-22T08:26:32Z",
+      "side": 1,
+      "message": "FYI: I am no expert on SIMD semantics, so I can only rubber-stamp this. It seems counter-intuitive to handle all cases as i32x4, but if that work, I like it!",
+      "revId": "08ec3c4bb7f1b0a57883cfb207447bc1fb116bb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fe04619_bbfef767",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2292,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-22T08:26:32Z",
+      "side": 1,
+      "message": "This whole loop could be rewritten to:\nbool res \u003d s.val[0] | s.val[1] | s.val[2] | s.val[3];",
+      "revId": "08ec3c4bb7f1b0a57883cfb207447bc1fb116bb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce0af60e_9992d40f",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2302,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-22T08:26:32Z",
+      "side": 1,
+      "message": "This loop could be:\nbool res \u003d ~(s.val[0] \u0026 s.val[1] \u0026 s.val[2] \u0026 s.val[3]);",
+      "revId": "08ec3c4bb7f1b0a57883cfb207447bc1fb116bb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
