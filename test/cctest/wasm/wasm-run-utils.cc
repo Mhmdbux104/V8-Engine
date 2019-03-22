@@ -48,6 +48,7 @@ TestingModuleBuilder::TestingModuleBuilder(
     CodeSpaceMemoryModificationScope modification_scope(isolate_->heap());
     auto kind = compiler::GetWasmImportCallKind(maybe_import->js_function,
                                                 maybe_import->sig, false);
+    WasmCodeRefScope wasm_code_ref_scope;
     auto import_wrapper = native_module_->import_wrapper_cache()->GetOrCompile(
         isolate_->wasm_engine(), isolate_->counters(), kind, maybe_import->sig);
 
@@ -498,6 +499,7 @@ void WasmFunctionCompiler::Build(const byte* start, const byte* end) {
   WasmCompilationResult result = unit.ExecuteCompilation(
       &env, native_module->compilation_state()->GetWireBytesStorage(),
       isolate()->counters(), &unused_detected_features);
+  WasmCodeRefScope code_ref_scope;
   WasmCode* code = native_module->AddCompiledCode(std::move(result));
   DCHECK_NOT_NULL(code);
   if (WasmCode::ShouldBeLogged(isolate())) code->LogCode(isolate());

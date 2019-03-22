@@ -3887,6 +3887,7 @@ Handle<StackFrameInfo> Factory::NewStackFrameInfo() {
 
 Handle<StackFrameInfo> Factory::NewStackFrameInfo(
     Handle<FrameArray> frame_array, int index) {
+  wasm::WasmCodeRefScope wasm_code_ref_scope;
   FrameArrayIterator it(isolate(), frame_array, index);
   DCHECK(it.HasFrame());
 
