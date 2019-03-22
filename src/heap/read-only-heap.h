@@ -6,8 +6,8 @@
 #define V8_HEAP_READ_ONLY_HEAP_H_
 
 #include "src/base/macros.h"
-#include "src/heap/heap.h"
 #include "src/objects.h"
+#include "src/objects/heap-object.h"
 #include "src/roots.h"
 
 namespace v8 {
@@ -37,6 +37,14 @@ class ReadOnlyHeap final {
 
   // Returns whether the object resides in the read-only space.
   static bool Contains(Object object);
+  // Get read-only roots from an appropriate root list. Shared read-only root
+  // list if the shared read-only heap has been initialized or the isolate
+  // specific roots table.
+  static ReadOnlyRoots GetReadOnlyRoots(HeapObject object);
+
+  // Clear any shared read-only heap artifacts for testing, forcing read-only
+  // heap to be re-created on next set up.
+  static void ClearSharedHeapForTest();
 
   std::vector<Object>* read_only_object_cache() {
     return &read_only_object_cache_;
@@ -45,6 +53,7 @@ class ReadOnlyHeap final {
 
  private:
   static ReadOnlyHeap* Init(Isolate* isolate, ReadOnlyDeserializer* des);
+  void Seal();
 
   bool deserializing_ = false;
   ReadOnlySpace* read_only_space_ = nullptr;

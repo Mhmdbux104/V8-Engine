@@ -476,7 +476,10 @@ class MemoryChunk {
   size_t size() const { return size_; }
   void set_size(size_t size) { size_ = size; }
 
-  inline Heap* heap() const { return heap_; }
+  inline Heap* heap() const {
+    DCHECK_NOT_NULL(heap_);
+    return heap_;
+  }
 
   Heap* synchronized_heap();
 
@@ -1001,7 +1004,10 @@ class Space : public Malloced {
     external_backing_store_bytes_ = nullptr;
   }
 
-  Heap* heap() const { return heap_; }
+  Heap* heap() const {
+    DCHECK_NOT_NULL(heap_);
+    return heap_;
+  }
 
   // Identity used in error reporting.
   AllocationSpace identity() { return id_; }
@@ -1105,7 +1111,11 @@ class Space : public Malloced {
   static const intptr_t kIdOffset = 9 * kSystemPointerSize;
 
   bool allocation_observers_paused_;
+
+ protected:
   Heap* heap_;
+
+ private:
   AllocationSpace id_;
 
   // Keeps track of committed memory in a space.
@@ -2977,7 +2987,7 @@ class ReadOnlySpace : public PagedSpace {
       space_->MarkAsReadWrite();
     }
 
-    ~WritableScope() { space_->MarkAsReadOnly(); }
+    ~WritableScope() { space_->MarkAsReadOnly(false); }
 
    private:
     ReadOnlySpace* space_;
@@ -2988,14 +2998,14 @@ class ReadOnlySpace : public PagedSpace {
   // TODO(v8:7464): Remove this once PagedSpace::TearDown no longer writes to
   // memory_chunk_list_.
   ~ReadOnlySpace() override { MarkAsReadWrite(); }
+  void TearDown();
 
   bool writable() const { return !is_marked_read_only_; }
 
   void ClearStringPaddingIfNeeded();
-  void MarkAsReadOnly();
-  // Make the heap forget the space for memory bookkeeping purposes
-  // (e.g. prevent space's memory from registering as leaked).
-  void Forget();
+  // Make the space read-only optionally forgetting it for memory bookkeeping
+  // purposes (e.g. prevent space's memory from registering as leaked).
+  void MarkAsReadOnly(bool forget);
 
   // During boot the free_space_map is created, and afterwards we may need
   // to write it into the free list nodes that were already created.
@@ -3003,9 +3013,11 @@ class ReadOnlySpace : public PagedSpace {
 
  private:
   void MarkAsReadWrite();
-  void SetPermissionsForPages(PageAllocator::Permission access);
+  void SetPermissionsForPages(MemoryAllocator* memory_allocator,
+                              PageAllocator::Permission access);
 
   bool is_marked_read_only_ = false;
+
   //
   // String padding must be cleared just before serialization and therefore the
   // string padding in the space will already have been cleared if the space was
