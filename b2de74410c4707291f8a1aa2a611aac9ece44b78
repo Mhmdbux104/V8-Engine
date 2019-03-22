@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6950cb2a_16cae329",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-03-22T12:21:55Z",
+      "side": 0,
+      "message": "Wow, this block and the corresponding one below are so nicely cleaned up by the ReduceGlobalAccess call!",
+      "range": {
+        "startLine": 788,
+        "startChar": 0,
+        "endLine": 797,
+        "endChar": 43
+      },
+      "revId": "b2de74410c4707291f8a1aa2a611aac9ece44b78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
