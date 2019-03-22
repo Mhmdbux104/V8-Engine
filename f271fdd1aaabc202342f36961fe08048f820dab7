@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "602bad68_9ba009a9",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2411,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-03-22T23:44:27Z",
+      "side": 1,
+      "message": "Yes, this should be unnecessary",
+      "parentUuid": "db40a127_cff7c1ae",
+      "revId": "f271fdd1aaabc202342f36961fe08048f820dab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5020a1ce_5ca2cd7a",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 20
@@ -103,6 +121,24 @@
       "revId": "f271fdd1aaabc202342f36961fe08048f820dab7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0adac6b_cd63de83",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2440,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-03-22T23:44:27Z",
+      "side": 1,
+      "message": "I renamed this to `ResolvePrivateNames()`",
+      "parentUuid": "5020a1ce_5ca2cd7a",
+      "revId": "f271fdd1aaabc202342f36961fe08048f820dab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -135,6 +171,24 @@
       "side": 1,
       "message": "Maybe `start_from_outer_scopes` would be better?",
       "parentUuid": "c03984b1_3d24a8f1",
+      "revId": "f271fdd1aaabc202342f36961fe08048f820dab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "345c54bc_19b3f3dc",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2463,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-03-22T23:44:27Z",
+      "side": 1,
+      "message": "I\u0027ve renamed this to `start_from_outer_scopes` (the opposite of the previous one)",
+      "parentUuid": "2cc74029_86acabba",
       "revId": "f271fdd1aaabc202342f36961fe08048f820dab7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -193,6 +247,24 @@
     },
     {
       "key": {
+        "uuid": "38b36ca2_68ed3bdd",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-03-22T23:44:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0e942b7_d66f4a55",
+      "revId": "f271fdd1aaabc202342f36961fe08048f820dab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70364f66_70e09a93",
         "filename": "src/objects/scope-info.h",
         "patchSetId": 20
@@ -207,6 +279,24 @@
       "revId": "f271fdd1aaabc202342f36961fe08048f820dab7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8da5e5b2_51b7bad3",
+        "filename": "src/objects/scope-info.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-03-22T23:44:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70364f66_70e09a93",
+      "revId": "f271fdd1aaabc202342f36961fe08048f820dab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -227,6 +317,24 @@
     },
     {
       "key": {
+        "uuid": "4710f81e_4f9864ca",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 2176,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-03-22T23:44:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed00ca09_39b532cd",
+      "revId": "f271fdd1aaabc202342f36961fe08048f820dab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ae74fd7_c736c4a4",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 20
@@ -241,6 +349,24 @@
       "revId": "f271fdd1aaabc202342f36961fe08048f820dab7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76e6c0f8_ebe7728b",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 4299,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-03-22T23:44:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ae74fd7_c736c4a4",
+      "revId": "f271fdd1aaabc202342f36961fe08048f820dab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -275,6 +401,24 @@
       "revId": "f271fdd1aaabc202342f36961fe08048f820dab7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc20f217_7d10896c",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2779,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-03-22T23:44:27Z",
+      "side": 1,
+      "message": "It seems fine to remove the condition here. I\u0027ve removed this.",
+      "parentUuid": "ddea2805_80209fcc",
+      "revId": "f271fdd1aaabc202342f36961fe08048f820dab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
