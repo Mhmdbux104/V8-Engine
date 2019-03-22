@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15f0fcb8_12f85b79",
+        "filename": "BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-03-22T12:46:31Z",
+      "side": 1,
+      "message": "This code looks identical to the else case in: https://cs.chromium.org/chromium/src/v8/BUILD.gn?l\u003d688\n\nBelow you remove the default_optimization and instead add this. Isn\u0027t this a noop except on full debug? If you only want to affect full debug builds (note for that we only have one builder: https://ci.chromium.org/p/v8/builders/luci.v8.ci/V8%20Linux%20-%20full%20debug), you could also instead use a condition `is_debug \u0026\u0026 !v8_optimized_debug` below in line 1871 and keep the default otherwise.",
+      "revId": "b110805bf4dd22c0b162d97584b9c51a4e2ab69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
