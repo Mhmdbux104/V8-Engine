@@ -245,6 +245,7 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
   // Record build time into correct bucket, then build instance.
   TimedHistogramScope wasm_instantiate_module_time_scope(SELECT_WASM_COUNTER(
       isolate_->counters(), module_->origin, wasm_instantiate, module_time));
+  WasmCodeRefScope wasm_code_ref_scope;
 
   //--------------------------------------------------------------------------
   // Allocate the memory array buffer.

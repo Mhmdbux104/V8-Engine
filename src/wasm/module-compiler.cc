@@ -322,6 +322,7 @@ void CompileLazy(Isolate* isolate, NativeModule* native_module,
       &env, native_module->compilation_state()->GetWireBytesStorage(),
       isolate->counters(),
       Impl(native_module->compilation_state())->detected_features());
+  WasmCodeRefScope code_ref_scope;
   WasmCode* code = native_module->AddCompiledCode(std::move(result));
 
   // During lazy compilation, we should never get compilation errors. The module
@@ -482,6 +483,7 @@ bool FetchAndExecuteCompilationUnit(CompilationEnv* env,
   WasmCompilationResult result = unit->ExecuteCompilation(
       env, compilation_state->GetWireBytesStorage(), counters, detected);
 
+  WasmCodeRefScope code_ref_scope;
   if (result.succeeded()) {
     WasmCode* code = native_module->AddCompiledCode(std::move(result));
     compilation_state->OnFinishedUnit(result.requested_tier, code);
@@ -733,6 +735,7 @@ class BackgroundCompileTask : public CancelableTask {
       // (synchronized): Publish the compilation result and get the next unit.
       {
         BackgroundCompileScope compile_scope(token_);
+        WasmCodeRefScope code_ref_scope;
         if (compile_scope.cancelled()) return;
         if (!results_to_publish.back().succeeded()) {
           // Compile error.

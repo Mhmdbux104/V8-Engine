@@ -230,6 +230,7 @@ void WasmCompilationUnit::CompileWasmFunction(Isolate* isolate,
   WasmCompilationResult result = unit.ExecuteCompilation(
       &env, native_module->compilation_state()->GetWireBytesStorage(),
       isolate->counters(), detected);
+  WasmCodeRefScope code_ref_scope;
   if (result.succeeded()) {
     native_module->AddCompiledCode(std::move(result));
   } else {

@@ -5,6 +5,7 @@
 #include "test/unittests/test-utils.h"
 #include "testing/gmock/include/gmock/gmock.h"
 
+#include "src/base/optional.h"
 #include "src/wasm/function-compiler.h"
 #include "src/wasm/jump-table-assembler.h"
 #include "src/wasm/wasm-code-manager.h"
@@ -209,6 +210,7 @@ TEST_P(WasmCodeManagerTest, AllocateAndGoOverLimit) {
   NativeModulePtr native_module = AllocModule(1 * page(), GetParam());
   CHECK(native_module);
   CHECK_EQ(0, manager()->remaining_uncommitted_code_space());
+  WasmCodeRefScope code_ref_scope;
   uint32_t index = 0;
   WasmCode* code = AddCode(native_module.get(), index++, 1 * kCodeAlignment);
   CHECK_NOT_NULL(code);
@@ -237,6 +239,7 @@ TEST_P(WasmCodeManagerTest, TotalLimitIrrespectiveOfModuleCount) {
   NativeModulePtr nm2 = AllocModule(2 * page(), GetParam());
   CHECK(nm1);
   CHECK(nm2);
+  WasmCodeRefScope code_ref_scope;
   WasmCode* code = AddCode(nm1.get(), 0, 2 * page() - kJumpTableSize);
   CHECK_NOT_NULL(code);
   ASSERT_DEATH_IF_SUPPORTED(AddCode(nm2.get(), 0, 2 * page() - kJumpTableSize),
@@ -256,6 +259,7 @@ TEST_P(WasmCodeManagerTest, GrowingVsFixedModule) {
         "OOM in NativeModule::AllocateForCode");
   } else {
     // The module grows by one page. One page remains uncommitted.
+    WasmCodeRefScope code_ref_scope;
     CHECK_NOT_NULL(
         AddCode(nm.get(), 0, remaining_space_in_module + kCodeAlignment));
     CHECK_EQ(manager()->remaining_uncommitted_code_space(), 1 * page());
@@ -265,6 +269,7 @@ TEST_P(WasmCodeManagerTest, GrowingVsFixedModule) {
 TEST_P(WasmCodeManagerTest, CommitIncrements) {
   SetMaxCommittedMemory(10 * page());
   NativeModulePtr nm = AllocModule(3 * page(), GetParam());
+  WasmCodeRefScope code_ref_scope;
   WasmCode* code = AddCode(nm.get(), 0, kCodeAlignment);
   CHECK_NOT_NULL(code);
   CHECK_EQ(manager()->remaining_uncommitted_code_space(), 9 * page());
@@ -281,6 +286,7 @@ TEST_P(WasmCodeManagerTest, Lookup) {
 
   NativeModulePtr nm1 = AllocModule(1 * page(), GetParam());
   NativeModulePtr nm2 = AllocModule(1 * page(), GetParam());
+  base::Optional<WasmCodeRefScope> code_ref_scope{base::in_place};
   WasmCode* code1_0 = AddCode(nm1.get(), 0, kCodeAlignment);
   CHECK_EQ(nm1.get(), code1_0->native_module());
   WasmCode* code1_1 = AddCode(nm1.get(), 1, kCodeAlignment);
@@ -312,6 +318,8 @@ TEST_P(WasmCodeManagerTest, Lookup) {
   Address mid_code1_1 =
       code1_1->instruction_start() + (code1_1->instructions().size() / 2);
   CHECK_EQ(code1_1, manager()->LookupCode(mid_code1_1));
+  // Reset the code ref scope before {nm1} dies.
+  code_ref_scope.reset();
   nm1.reset();
   CHECK_NULL(manager()->LookupCode(mid_code1_1));
 }
@@ -321,6 +329,7 @@ TEST_P(WasmCodeManagerTest, LookupWorksAfterRewrite) {
 
   NativeModulePtr nm1 = AllocModule(1 * page(), GetParam());
 
+  WasmCodeRefScope code_ref_scope;
   WasmCode* code0 = AddCode(nm1.get(), 0, kCodeAlignment);
   WasmCode* code1 = AddCode(nm1.get(), 1, kCodeAlignment);
   CHECK_EQ(0, code0->index());
