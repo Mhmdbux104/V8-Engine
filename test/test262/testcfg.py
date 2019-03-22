@@ -50,7 +50,6 @@ FEATURE_FLAGS = {
   'class-static-fields-private': '--harmony-private-fields',
   'String.prototype.matchAll': '--harmony-string-matchall',
   'Symbol.matchAll': '--harmony-string-matchall',
-  'numeric-separator-literal': '--harmony-numeric-separator',
   'Intl.Locale': '--harmony-locale',
   'Intl.Segmenter': '--harmony-intl-segmenter',
   'Symbol.prototype.description': '--harmony-symbol-description',

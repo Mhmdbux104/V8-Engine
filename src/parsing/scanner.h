@@ -412,12 +412,6 @@ class Scanner {
   void set_allow_harmony_private_fields(bool allow) {
     allow_harmony_private_fields_ = allow;
   }
-  bool allow_harmony_numeric_separator() const {
-    return allow_harmony_numeric_separator_;
-  }
-  void set_allow_harmony_numeric_separator(bool allow) {
-    allow_harmony_numeric_separator_ = allow;
-  }
 
   const Utf16CharacterStream* stream() const { return source_; }
 
@@ -814,7 +808,6 @@ class Scanner {
 
   // Harmony flags to allow ESNext features.
   bool allow_harmony_private_fields_;
-  bool allow_harmony_numeric_separator_;
 
   const bool is_module_;
 

@@ -28,7 +28,7 @@
 [
 
 [ALWAYS, {
-  ###################### MISSING ES6 FEATURES #######################
+  #################### MISSING ES.NEXT FEATURES #####################
 
   # https://code.google.com/p/v8/issues/detail?id=4248
   'language/expressions/compound-assignment/S11.13.2_A5.*': [FAIL],
@@ -550,6 +550,9 @@
   'language/expressions/prefix-increment/arguments-nostrict': [SKIP],
   'language/expressions/prefix-increment/eval': [SKIP],
   'language/expressions/prefix-increment/eval-nostrict': [SKIP],
+
+  # https://bugs.chromium.org/p/v8/issues/detail?id=7317
+  'language/literals/numeric/*': [SKIP],
 
   ######################## NEEDS INVESTIGATION ###########################
 

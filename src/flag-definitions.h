@@ -229,8 +229,7 @@ DEFINE_IMPLICATION(harmony_private_methods, harmony_private_fields)
 #endif
 
 // Features that are complete (but still behind --harmony/es-staging flag).
-#define HARMONY_STAGED_BASE(V) \
-  V(harmony_numeric_separator, "harmony numeric separator between digits")
+#define HARMONY_STAGED_BASE(V)
 
 #ifdef V8_INTL_SUPPORT
 #define HARMONY_STAGED(V)          \

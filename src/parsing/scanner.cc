@@ -160,7 +160,6 @@ bool Scanner::BookmarkScope::HasBeenApplied() const {
 Scanner::Scanner(Utf16CharacterStream* source, bool is_module)
     : source_(source),
       found_html_comment_(false),
-      allow_harmony_numeric_separator_(false),
       is_module_(is_module),
       octal_pos_(Location::invalid()),
       octal_message_(MessageTemplate::kNone) {
@@ -672,80 +671,15 @@ Handle<String> Scanner::SourceMappingUrl(Isolate* isolate) const {
   return tmp;
 }
 
-bool Scanner::ScanDigitsWithNumericSeparators(bool (*predicate)(uc32 ch),
-                                              bool is_check_first_digit) {
-  // we must have at least one digit after 'x'/'b'/'o'
-  if (is_check_first_digit && !predicate(c0_)) return false;
-
-  bool separator_seen = false;
-  while (predicate(c0_) || c0_ == '_') {
-    if (c0_ == '_') {
-      Advance();
-      if (c0_ == '_') {
-        ReportScannerError(Location(source_pos(), source_pos() + 1),
-                           MessageTemplate::kContinuousNumericSeparator);
-        return false;
-      }
-      separator_seen = true;
-      continue;
-    }
-    separator_seen = false;
-    AddLiteralCharAdvance();
-  }
-
-  if (separator_seen) {
-    ReportScannerError(Location(source_pos(), source_pos() + 1),
-                       MessageTemplate::kTrailingNumericSeparator);
-    return false;
-  }
-
-  return true;
-}
-
 bool Scanner::ScanDecimalDigits() {
-  if (allow_harmony_numeric_separator()) {
-    return ScanDigitsWithNumericSeparators(&IsDecimalDigit, false);
-  }
   while (IsDecimalDigit(c0_)) {
     AddLiteralCharAdvance();
   }
   return true;
 }
 
-bool Scanner::ScanDecimalAsSmiWithNumericSeparators(uint64_t* value) {
-  bool separator_seen = false;
-  while (IsDecimalDigit(c0_) || c0_ == '_') {
-    if (c0_ == '_') {
-      Advance();
-      if (c0_ == '_') {
-        ReportScannerError(Location(source_pos(), source_pos() + 1),
-                           MessageTemplate::kContinuousNumericSeparator);
-        return false;
-      }
-      separator_seen = true;
-      continue;
-    }
-    separator_seen = false;
-    *value = 10 * *value + (c0_ - '0');
-    uc32 first_char = c0_;
-    Advance();
-    AddLiteralChar(first_char);
-  }
-
-  if (separator_seen) {
-    ReportScannerError(Location(source_pos(), source_pos() + 1),
-                       MessageTemplate::kTrailingNumericSeparator);
-    return false;
-  }
-
-  return true;
-}
 
 bool Scanner::ScanDecimalAsSmi(uint64_t* value) {
-  if (allow_harmony_numeric_separator()) {
-    return ScanDecimalAsSmiWithNumericSeparators(value);
-  }
-
   while (IsDecimalDigit(c0_)) {
     *value = 10 * *value + (c0_ - '0');
     uc32 first_char = c0_;
@@ -756,10 +690,6 @@ bool Scanner::ScanDecimalAsSmi(uint64_t* value) {
 }
 
 bool Scanner::ScanBinaryDigits() {
-  if (allow_harmony_numeric_separator()) {
-    return ScanDigitsWithNumericSeparators(&IsBinaryDigit, true);
-  }
-
   // we must have at least one binary digit after 'b'/'B'
   if (!IsBinaryDigit(c0_)) {
     return false;
@@ -772,10 +702,6 @@ bool Scanner::ScanBinaryDigits() {
 }
 
 bool Scanner::ScanOctalDigits() {
-  if (allow_harmony_numeric_separator()) {
-    return ScanDigitsWithNumericSeparators(&IsOctalDigit, true);
-  }
-
   // we must have at least one octal digit after 'o'/'O'
   if (!IsOctalDigit(c0_)) {
     return false;
@@ -808,10 +734,6 @@ bool Scanner::ScanImplicitOctalDigits(int start_pos,
 }
 
 bool Scanner::ScanHexDigits() {
-  if (allow_harmony_numeric_separator()) {
-    return ScanDigitsWithNumericSeparators(&IsHexDigit, true);
-  }
-
   // we must have at least one hex digit after 'x'/'X'
   if (!IsHexDigit(c0_)) {
     return false;
@@ -841,9 +763,6 @@ Token::Value Scanner::ScanNumber(bool seen_period) {
   if (seen_period) {
     // we have already seen a decimal point of the float
     AddLiteralChar('.');
-    if (allow_harmony_numeric_separator() && c0_ == '_') {
-      return Token::ILLEGAL;
-    }
     // we know we have at least one digit
     if (!ScanDecimalDigits()) return Token::ILLEGAL;
   } else {
@@ -875,10 +794,6 @@ Token::Value Scanner::ScanNumber(bool seen_period) {
         }
       } else if (IsNonOctalDecimalDigit(c0_)) {
         kind = DECIMAL_WITH_LEADING_ZERO;
-      } else if (allow_harmony_numeric_separator() && c0_ == '_') {
-        ReportScannerError(Location(source_pos(), source_pos() + 1),
-                           MessageTemplate::kZeroDigitNumericSeparator);
-        return Token::ILLEGAL;
       }
     }
 
@@ -906,9 +821,6 @@ Token::Value Scanner::ScanNumber(bool seen_period) {
       if (c0_ == '.') {
         seen_period = true;
         AddLiteralCharAdvance();
-        if (allow_harmony_numeric_separator() && c0_ == '_') {
-          return Token::ILLEGAL;
-        }
         if (!ScanDecimalDigits()) return Token::ILLEGAL;
       }
     }
