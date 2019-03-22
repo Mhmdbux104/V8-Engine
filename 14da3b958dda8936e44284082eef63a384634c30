@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "1c42e287_be59b54a",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-03-22T00:29:32Z",
+      "side": 1,
+      "message": "The ToNumber call is observable.\n\nlet d \u003d new Intl.DateTimeFormat();\nd.formatRange(undefined, { get [Symbol.toPrimitive]() { console.log(\"foo\"); return {}} })\n\nwill not log the \"foo\" in your earlier implementation. Can you add a test for this?",
+      "parentUuid": "caaf727d_5e1ce2ca",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 55
+      },
+      "revId": "14da3b958dda8936e44284082eef63a384634c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fcc99a85_346cf83d",
         "filename": "src/builtins/builtins-intl.cc",
         "patchSetId": 8
