@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85bf002d_a9605dc6",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-03-22T09:23:01Z",
+      "side": 1,
+      "message": "Nit: feedback",
+      "range": {
+        "startLine": 798,
+        "startChar": 31,
+        "endLine": 798,
+        "endChar": 40
+      },
+      "revId": "4e9cf716d1997868bf61ebb072fef2cf44922d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
