@@ -651,12 +651,18 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
   const Operator* ChangeTaggedToInt64();
   const Operator* ChangeTaggedToUint32();
   const Operator* ChangeTaggedToFloat64();
+  const Operator* ChangeTaggedToCompressed();
+  const Operator* ChangeTaggedSignedToCompressedSigned();
+  const Operator* ChangeTaggedPointerToCompressedPointer();
   const Operator* ChangeTaggedToTaggedSigned();
   const Operator* ChangeInt31ToTaggedSigned();
   const Operator* ChangeInt32ToTagged();
   const Operator* ChangeInt64ToTagged();
   const Operator* ChangeUint32ToTagged();
   const Operator* ChangeUint64ToTagged();
+  const Operator* ChangeCompressedToTagged();
+  const Operator* ChangeCompressedSignedToTaggedSigned();
+  const Operator* ChangeCompressedPointerToTaggedPointer();
   const Operator* ChangeFloat64ToTagged(CheckForMinusZeroMode);
   const Operator* ChangeFloat64ToTaggedPointer();
   const Operator* ChangeTaggedToBit();
