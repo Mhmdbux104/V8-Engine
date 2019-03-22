@@ -971,6 +971,10 @@ NativeModule::~NativeModule() {
   // NativeModule or freeing anything.
   compilation_state_->AbortCompilation();
   engine_->FreeNativeModule(this);
+  // Free the import wrapper cache before releasing the {WasmCode} objects in
+  // {owned_code_}. The destructor of {WasmImportWrapperCache} still needs to
+  // decrease reference counts on the {WasmCode} objects.
+  import_wrapper_cache_.reset();
 }
 
 WasmCodeManager::WasmCodeManager(WasmMemoryTracker* memory_tracker,
@@ -1400,6 +1404,19 @@ void WasmCodeRefScope::AddRef(WasmCode* code) {
   // DCHECK_NOT_NULL(current_scope);
   if (!current_scope) return;
   auto entry = current_scope->code_ptrs_.insert(code);
+  // If we added a new entry, increment the ref counter.
+  if (entry.second) code->IncRef();
+}
+
+WasmCodeRefs::~WasmCodeRefs() {
+  std::vector<WasmCode*> ptrs;
+  ptrs.reserve(code_ptrs_.size());
+  ptrs.assign(code_ptrs_.begin(), code_ptrs_.end());
+  DecrementRefCount(std::move(ptrs));
+}
+
+void WasmCodeRefs::AddRef(WasmCode* code) {
+  auto entry = code_ptrs_.insert(code);
   // If we added a new entry, increment the ref counter.
   if (entry.second) code->IncRef();
 }
