@@ -620,6 +620,23 @@ class V8_EXPORT_PRIVATE WasmCodeRefScope {
   DISALLOW_COPY_AND_ASSIGN(WasmCodeRefScope);
 };
 
+// {WasmCodeRefs} keeps {WasmCode} objects alive without participating in the
+// stack of {WasmCodeRefScope}s. References need to be added explicitly via
+// {AddRef}.
+class WasmCodeRefs {
+ public:
+  WasmCodeRefs() = default;
+
+  ~WasmCodeRefs();
+
+  void AddRef(WasmCode*);
+
+ private:
+  friend class WasmCodeRefScope;
+
+  std::unordered_set<WasmCode*> code_ptrs_;
+};
+
 // Similarly to a global handle, a {GlobalWasmCodeRef} stores a single
 // ref-counted pointer to a {WasmCode} object.
 class GlobalWasmCodeRef {

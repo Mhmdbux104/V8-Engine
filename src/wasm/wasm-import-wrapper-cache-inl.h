@@ -25,8 +25,11 @@ class WasmImportWrapperCache {
     if (cached == nullptr) {
       // TODO(wasm): no need to hold the lock while compiling an import wrapper.
       bool source_positions = native_module_->module()->origin == kAsmJsOrigin;
+      // Keep the {WasmCode} alive until it is added to {code_refs_}.
+      WasmCodeRefScope code_ref_scope;
       cached = compiler::CompileWasmImportCallWrapper(
           wasm_engine, native_module_, kind, sig, source_positions);
+      code_refs_.AddRef(cached);
       counters->wasm_generated_code_size()->Increment(
           cached->instructions().length());
       counters->wasm_reloc_size()->Increment(cached->reloc_info().length());
@@ -36,10 +39,12 @@ class WasmImportWrapperCache {
 
  private:
   friend class NativeModule;
+  using CacheKey = std::pair<uint8_t, FunctionSig>;
+
   mutable base::Mutex mutex_;
   NativeModule* native_module_;
-  using CacheKey = std::pair<uint8_t, FunctionSig>;
   std::unordered_map<CacheKey, WasmCode*, base::hash<CacheKey>> entry_map_;
+  WasmCodeRefs code_refs_;
 
   explicit WasmImportWrapperCache(NativeModule* native_module)
       : native_module_(native_module) {}
