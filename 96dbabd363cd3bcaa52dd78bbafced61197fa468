@@ -22,6 +22,30 @@
       "revId": "96dbabd363cd3bcaa52dd78bbafced61197fa468",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a30be18_d494cb09",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1106,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2019-03-22T01:21:00Z",
+      "side": 1,
+      "message": "\u003eI would assume that going from a pattern to a skeleton locale dependent.\nWhy is that? That part of design was reviewed by ICU folks in our intl-lib 2019-02-19 design review meeting and icu folks there didn\u0027t raise any issue. (The only issue of using that is raised by me and the AI of that is \"2. DateTimePatternGenerator::staticGetSkeleton won\u0027t strip off \u0027a\u0027 and \u0027B\u0027 from pattern. File ICU-20437 \"",
+      "parentUuid": "eb9ea818_4bc366ab",
+      "range": {
+        "startLine": 1106,
+        "startChar": 37,
+        "endLine": 1106,
+        "endChar": 54
+      },
+      "revId": "96dbabd363cd3bcaa52dd78bbafced61197fa468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
