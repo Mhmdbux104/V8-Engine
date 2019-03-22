@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "7772f6e5_9b878634",
+        "filename": "tools/tracing/proto-converter/proto-to-json.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-03-22T11:50:57Z",
+      "side": 1,
+      "message": "Maybe add \"TODO: replace with Array#flat once it lands in Node.js\"",
+      "revId": "0c61a644c8b8b4ea2633d66373f33000a46f0d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "940cac5c_723ae6f9",
         "filename": "tools/tracing/proto-converter/proto-to-json.ts",
         "patchSetId": 3
@@ -47,6 +64,23 @@
       "writtenOn": "2019-03-22T11:47:52Z",
       "side": 1,
       "message": "These could all just be `if`s, since you `return` from each branch.",
+      "revId": "0c61a644c8b8b4ea2633d66373f33000a46f0d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b4458df_96455b79",
+        "filename": "tools/tracing/proto-converter/proto-to-json.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-03-22T11:50:57Z",
+      "side": 1,
+      "message": "i \u003c numDirectoriesToStrip + 1\n\n-\u003e\n\ni \u003c\u003d numDirectoriesToStrip",
       "revId": "0c61a644c8b8b4ea2633d66373f33000a46f0d86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
