@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f46a8fc_9bb4a719",
+        "filename": "tools/tracing/proto-converter/package.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-03-22T11:47:52Z",
+      "side": 1,
+      "message": "Is the goal to publish this to npm? If not, you can remove this field (along with version+description+author+keywords+scripts, and even main) and just use \"private\": true.",
+      "revId": "0c61a644c8b8b4ea2633d66373f33000a46f0d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d76be62_69e1d967",
+        "filename": "tools/tracing/proto-converter/proto-to-json.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-03-22T11:47:52Z",
+      "side": 1,
+      "message": "You could codify the Node.js version in a .nvmrc file, and add the `nvm install` step to the setup below.",
+      "revId": "0c61a644c8b8b4ea2633d66373f33000a46f0d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "940cac5c_723ae6f9",
+        "filename": "tools/tracing/proto-converter/proto-to-json.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-03-22T11:47:52Z",
+      "side": 1,
+      "message": "These could all just be `if`s, since you `return` from each branch.",
+      "revId": "0c61a644c8b8b4ea2633d66373f33000a46f0d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
