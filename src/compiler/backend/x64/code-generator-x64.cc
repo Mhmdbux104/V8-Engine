@@ -1392,113 +1392,114 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kSSEFloat32Max: {
-      Label compare_swap, done_compare;
+      XMMRegister dst = i.OutputDoubleRegister();
+      DCHECK_EQ(dst, i.InputDoubleRegister(0));
+      // The maxps instruction doesn't propagate NaNs and +0's in its first
+      // operand. Perform maxps in both orders, merge the resuls, and adjust.
       if (instr->InputAt(1)->IsFPRegister()) {
-        __ Ucomiss(i.InputDoubleRegister(0), i.InputDoubleRegister(1));
+        XMMRegister src1 = i.InputDoubleRegister(1);
+        __ movaps(kScratchDoubleReg, src1);
+        __ maxps(kScratchDoubleReg, dst);
+        __ maxps(dst, src1);
       } else {
-        __ Ucomiss(i.InputDoubleRegister(0), i.InputOperand(1));
+        Operand src1 = i.InputOperand(1);
+        __ Movss(kScratchDoubleReg, src1);
+        __ maxss(kScratchDoubleReg, dst);
+        __ maxss(dst, src1);
       }
-      auto ool =
-          new (zone()) OutOfLineLoadFloat32NaN(this, i.OutputDoubleRegister());
-      __ j(parity_even, ool->entry());
-      __ j(above, &done_compare, Label::kNear);
-      __ j(below, &compare_swap, Label::kNear);
-      __ Movmskps(kScratchRegister, i.InputDoubleRegister(0));
-      __ testl(kScratchRegister, Immediate(1));
-      __ j(zero, &done_compare, Label::kNear);
-      __ bind(&compare_swap);
-      if (instr->InputAt(1)->IsFPRegister()) {
-        __ Movss(i.InputDoubleRegister(0), i.InputDoubleRegister(1));
-      } else {
-        __ Movss(i.InputDoubleRegister(0), i.InputOperand(1));
-      }
-      __ bind(&done_compare);
-      __ bind(ool->exit());
+      // Find discrepancies.
+      __ xorps(kScratchDoubleReg, dst);
+      // Propagate NaNs, which may be non-canonical.
+      __ orps(dst, kScratchDoubleReg);
+      // Propagate sign discrepancy. NaNs and correct lanes are preserved.
+      __ subps(dst, kScratchDoubleReg);
+      // Canonicalize NaNs by clearing the payload. Sign is non-deterministic.
+      __ movaps(kScratchDoubleReg, dst);
+      __ cmpps(dst, dst, 4);
+      __ psrld(dst, 10);
+      __ andnps(dst, kScratchDoubleReg);
       break;
     }
     case kSSEFloat32Min: {
-      Label compare_swap, done_compare;
+      XMMRegister dst = i.OutputDoubleRegister();
+      DCHECK_EQ(dst, i.InputDoubleRegister(0));
+      // The minps instruction doesn't propagate NaNs and +0's in its first
+      // operand. Perform minps in both orders, merge the resuls, and adjust.
       if (instr->InputAt(1)->IsFPRegister()) {
-        __ Ucomiss(i.InputDoubleRegister(0), i.InputDoubleRegister(1));
+        XMMRegister src1 = i.InputDoubleRegister(1);
+        __ movaps(kScratchDoubleReg, src1);
+        __ minss(kScratchDoubleReg, dst);
+        __ minss(dst, src1);
       } else {
-        __ Ucomiss(i.InputDoubleRegister(0), i.InputOperand(1));
+        Operand src1 = i.InputOperand(1);
+        __ Movss(kScratchDoubleReg, src1);
+        __ minss(kScratchDoubleReg, dst);
+        __ minss(dst, src1);
       }
-      auto ool =
-          new (zone()) OutOfLineLoadFloat32NaN(this, i.OutputDoubleRegister());
-      __ j(parity_even, ool->entry());
-      __ j(below, &done_compare, Label::kNear);
-      __ j(above, &compare_swap, Label::kNear);
-      if (instr->InputAt(1)->IsFPRegister()) {
-        __ Movmskps(kScratchRegister, i.InputDoubleRegister(1));
-      } else {
-        __ Movss(kScratchDoubleReg, i.InputOperand(1));
-        __ Movmskps(kScratchRegister, kScratchDoubleReg);
-      }
-      __ testl(kScratchRegister, Immediate(1));
-      __ j(zero, &done_compare, Label::kNear);
-      __ bind(&compare_swap);
-      if (instr->InputAt(1)->IsFPRegister()) {
-        __ Movss(i.InputDoubleRegister(0), i.InputDoubleRegister(1));
-      } else {
-        __ Movss(i.InputDoubleRegister(0), i.InputOperand(1));
-      }
-      __ bind(&done_compare);
-      __ bind(ool->exit());
+      // propagate -0's and NaNs, which may be non-canonical.
+      __ orps(dst, kScratchDoubleReg);
+      // Canonicalize NaNs by clearing the payload. Sign is non-deterministic.
+      __ movaps(kScratchDoubleReg, dst);
+      __ cmpps(dst, dst, 4);
+      __ orps(kScratchDoubleReg, dst);
+      __ psrld(dst, 10);
+      __ andnps(dst, kScratchDoubleReg);
       break;
     }
+
     case kSSEFloat64Max: {
-      Label compare_swap, done_compare;
+      XMMRegister dst = i.OutputDoubleRegister();
+      DCHECK_EQ(dst, i.InputDoubleRegister(0));
+      // The maxpd instruction doesn't propagate NaNs and +0's in its first
+      // operand. Perform maxpd in both orders, merge the resuls, and adjust.
       if (instr->InputAt(1)->IsFPRegister()) {
-        __ Ucomisd(i.InputDoubleRegister(0), i.InputDoubleRegister(1));
+        XMMRegister src1 = i.InputDoubleRegister(1);
+        __ movapd(kScratchDoubleReg, src1);
+        __ maxsd(kScratchDoubleReg, dst);
+        __ maxsd(dst, src1);
       } else {
-        __ Ucomisd(i.InputDoubleRegister(0), i.InputOperand(1));
+        Operand src1 = i.InputOperand(1);
+        __ Movsd(kScratchDoubleReg, src1);
+        __ maxsd(kScratchDoubleReg, dst);
+        __ maxsd(dst, src1);
       }
-      auto ool =
-          new (zone()) OutOfLineLoadFloat64NaN(this, i.OutputDoubleRegister());
-      __ j(parity_even, ool->entry());
-      __ j(above, &done_compare, Label::kNear);
-      __ j(below, &compare_swap, Label::kNear);
-      __ Movmskpd(kScratchRegister, i.InputDoubleRegister(0));
-      __ testl(kScratchRegister, Immediate(1));
-      __ j(zero, &done_compare, Label::kNear);
-      __ bind(&compare_swap);
-      if (instr->InputAt(1)->IsFPRegister()) {
-        __ Movsd(i.InputDoubleRegister(0), i.InputDoubleRegister(1));
-      } else {
-        __ Movsd(i.InputDoubleRegister(0), i.InputOperand(1));
-      }
-      __ bind(&done_compare);
-      __ bind(ool->exit());
+      // Find discrepancies.
+      __ xorpd(kScratchDoubleReg, dst);
+      // Propagate NaNs, which may be non-canonical.
+      __ orpd(dst, kScratchDoubleReg);
+      // Propagate sign discrepancy. NaNs and correct lanes are preserved.
+      __ Subsd(dst, kScratchDoubleReg);
+      // Canonicalize NaNs by clearing the payload. Sign is non-deterministic.
+      __ movapd(kScratchDoubleReg, dst);
+      __ cmppd(dst, dst, 4);
+      __ psrlq(dst, 13);
+      __ andnpd(dst, kScratchDoubleReg);
       break;
     }
     case kSSEFloat64Min: {
-      Label compare_swap, done_compare;
+      XMMRegister dst = i.OutputDoubleRegister();
+      DCHECK_EQ(dst, i.InputDoubleRegister(0));
+      // The minpd instruction doesn't propagate NaNs and +0's in its first
+      // operand. Perform minpd in both orders, merge the resuls, and adjust.
       if (instr->InputAt(1)->IsFPRegister()) {
-        __ Ucomisd(i.InputDoubleRegister(0), i.InputDoubleRegister(1));
+        XMMRegister src1 = i.InputDoubleRegister(1);
+        __ movaps(kScratchDoubleReg, src1);
+        __ minsd(kScratchDoubleReg, dst);
+        __ minsd(dst, src1);
       } else {
-        __ Ucomisd(i.InputDoubleRegister(0), i.InputOperand(1));
+        Operand src1 = i.InputOperand(1);
+        __ Movsd(kScratchDoubleReg, src1);
+        __ minsd(kScratchDoubleReg, dst);
+        __ minsd(dst, src1);
       }
-      auto ool =
-          new (zone()) OutOfLineLoadFloat64NaN(this, i.OutputDoubleRegister());
-      __ j(parity_even, ool->entry());
-      __ j(below, &done_compare, Label::kNear);
-      __ j(above, &compare_swap, Label::kNear);
-      if (instr->InputAt(1)->IsFPRegister()) {
-        __ Movmskpd(kScratchRegister, i.InputDoubleRegister(1));
-      } else {
-        __ Movsd(kScratchDoubleReg, i.InputOperand(1));
-        __ Movmskpd(kScratchRegister, kScratchDoubleReg);
-      }
-      __ testl(kScratchRegister, Immediate(1));
-      __ j(zero, &done_compare, Label::kNear);
-      __ bind(&compare_swap);
-      if (instr->InputAt(1)->IsFPRegister()) {
-        __ Movsd(i.InputDoubleRegister(0), i.InputDoubleRegister(1));
-      } else {
-        __ Movsd(i.InputDoubleRegister(0), i.InputOperand(1));
-      }
-      __ bind(&done_compare);
-      __ bind(ool->exit());
+      // propagate -0's and NaNs, which may be non-canonical.
+      __ orpd(dst, kScratchDoubleReg);
+      // Canonicalize NaNs by clearing the payload. Sign is non-deterministic.
+      __ movapd(kScratchDoubleReg, dst);
+      __ cmppd(dst, dst, 4);
+      __ orpd(kScratchDoubleReg, dst);
+      __ psrlq(dst, 13);
+      __ andnpd(dst, kScratchDoubleReg);
       break;
     }
     case kSSEFloat64Abs: {
