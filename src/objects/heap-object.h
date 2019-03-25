@@ -20,7 +20,7 @@ class Heap;
 
 // HeapObject is the superclass for all classes describing heap allocated
 // objects.
-class HeapObject : public Object {
+class V8_EXPORT_PRIVATE HeapObject : public Object {
  public:
   bool is_null() const { return ptr() == kNullAddress; }
 
