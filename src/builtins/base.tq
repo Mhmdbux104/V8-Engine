@@ -2,19 +2,24 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include 'src/builtins/builtins-utils-gen.h'
-#include 'src/builtins/builtins.h'
-#include 'src/code-factory.h'
-#include 'src/elements-kind.h'
-#include 'src/heap/factory-inl.h'
-#include 'src/objects.h'
-#include 'src/objects/arguments.h'
-#include 'src/objects/bigint.h'
-#include 'src/objects/js-generator.h'
-#include 'src/objects/js-promise.h'
-#include 'src/objects/js-regexp-string-iterator.h'
-#include 'src/objects/module.h'
-#include 'src/objects/stack-frame-info.h'
+// #include directives are included during Torque compilation to support
+// preprocessor directives such as #ifdef. Plain 'include' (without #) indicates
+// files that should be included in the generated .cc files.
+#include "src/globals.h"
+
+include 'src/builtins/builtins-utils-gen.h';
+include 'src/builtins/builtins.h';
+include 'src/code-factory.h';
+include 'src/elements-kind.h';
+include 'src/heap/factory-inl.h';
+include 'src/objects.h';
+include 'src/objects/arguments.h';
+include 'src/objects/bigint.h';
+include 'src/objects/js-generator.h';
+include 'src/objects/js-promise.h';
+include 'src/objects/js-regexp-string-iterator.h';
+include 'src/objects/module.h';
+include 'src/objects/stack-frame-info.h';
 
 type Arguments constexpr 'CodeStubArguments*';
 type void;
@@ -301,10 +306,9 @@ extern class SharedFunctionInfo extends HeapObject {
   expected_nof_properties: uint16;
   function_token_offset: int16;
   flags: int32;
-}
-
-extern class SharedFunctionInfoWithID extends SharedFunctionInfo {
+#if V8_SFI_HAS_UNIQUE_ID
   unique_id: int32;
+#endif
 }
 
 extern class JSFunction extends JSObject {

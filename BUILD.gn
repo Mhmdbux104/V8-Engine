@@ -1003,6 +1003,54 @@ torque_namespaces = [
   "typed-array-subarray",
 ]
 
+action("preprocess_torque") {
+  visibility = [ ":*" ]  # Only targets in this file can depend on this.
+
+  script = "tools/torque/preprocess-torque-file.py"
+
+  sources = torque_files
+
+  main_output = "$target_gen_dir/torque-generated/tq-src-writer.cc"
+
+  outputs = [
+    main_output,
+  ]
+  args = []
+  foreach(in_file, torque_files) {
+    name_part = get_path_info(in_file, "name")
+    out_file = "$target_gen_dir/torque-generated/tq-src-writer-$name_part.cc"
+    outputs += [ out_file ]
+    args += [
+      rebase_path(in_file, root_build_dir),
+      rebase_path(out_file, root_build_dir),
+    ]
+  }
+  args += [ rebase_path(main_output, root_build_dir) ]
+}
+
+action("generate_torque_source") {
+  visibility = [ ":*" ]  # Only targets in this file can depend on this.
+
+  deps = [
+    ":torque_source_generator($v8_generator_toolchain)",
+  ]
+
+  script = "tools/run.py"
+
+  outputs = []
+  args =
+      [ "./" + rebase_path(
+            get_label_info(":torque_source_generator($v8_generator_toolchain)",
+                           "root_out_dir") + "/torque_source_generator",
+            root_build_dir) ]
+  foreach(tq_file, torque_files) {
+    name_part = get_path_info(tq_file, "name")
+    out_file = "$target_gen_dir/torque-generated/$name_part-gen.tq"
+    outputs += [ out_file ]
+    args += [ rebase_path(out_file, root_build_dir) ]
+  }
+}
+
 action("run_torque") {
   visibility = [
     ":*",
@@ -1011,12 +1059,13 @@ action("run_torque") {
   ]
 
   deps = [
+    ":generate_torque_source",
     ":torque($v8_generator_toolchain)",
   ]
 
   script = "tools/run.py"
 
-  sources = torque_files
+  sources = get_target_outputs(":generate_torque_source")
 
   outputs = [
     "$target_gen_dir/torque-generated/builtin-definitions-from-dsl.h",
@@ -1037,7 +1086,7 @@ action("run_torque") {
     rebase_path("$target_gen_dir/torque-generated", root_build_dir),
   ]
 
-  foreach(file, torque_files) {
+  foreach(file, get_target_outputs(":generate_torque_source")) {
     args += [ rebase_path(file, root_build_dir) ]
   }
 }
@@ -3548,6 +3597,18 @@ if (current_toolchain == v8_generator_toolchain) {
     deps = [
       ":v8_libbase",
       "//build/win:default_exe_manifest",
+    ]
+  }
+
+  v8_executable("torque_source_generator") {
+    visibility = [ ":*" ]  # Only targets in this file can depend on this.
+
+    sources = get_target_outputs(":preprocess_torque")
+
+    configs = [ ":internal_config" ]
+
+    deps = [
+      ":preprocess_torque",
     ]
   }
 }
