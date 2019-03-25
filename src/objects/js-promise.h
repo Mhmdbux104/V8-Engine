@@ -24,7 +24,7 @@ namespace internal {
 // We also overlay the result and reactions fields on the JSPromise, since
 // the reactions are only necessary for pending promises, whereas the result
 // is only meaningful for settled promises.
-class JSPromise : public JSObject {
+class V8_EXPORT_PRIVATE JSPromise : public JSObject {
  public:
   // [reactions_or_result]: Smi 0 terminated list of PromiseReaction objects
   // in case the JSPromise was not settled yet, otherwise the result.

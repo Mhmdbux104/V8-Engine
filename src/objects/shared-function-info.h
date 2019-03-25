@@ -221,7 +221,7 @@ class InterpreterData : public Struct {
 
 // SharedFunctionInfo describes the JSFunction information that can be
 // shared by multiple instances of the function.
-class SharedFunctionInfo : public HeapObject {
+class V8_EXPORT_PRIVATE SharedFunctionInfo : public HeapObject {
  public:
   NEVER_READ_ONLY_SPACE
   static constexpr Object const kNoSharedNameSentinel = Smi::kZero;

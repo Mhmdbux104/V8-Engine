@@ -541,7 +541,7 @@ ShouldThrow GetShouldThrow(Isolate* isolate, Maybe<ShouldThrow> should_throw);
 // There must only be a single data member in Object: the Address ptr,
 // containing the tagged heap pointer that this Object instance refers to.
 // For a design overview, see https://goo.gl/Ph4CGz.
-class Object {
+class V8_EXPORT_PRIVATE Object {
  public:
   constexpr Object() : ptr_(kNullAddress) {}
   explicit constexpr Object(Address ptr) : ptr_(ptr) {}

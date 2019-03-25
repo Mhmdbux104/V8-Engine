@@ -24,7 +24,8 @@ class Handle;
 class Isolate;
 
 template <typename Derived, typename Shape>
-class Dictionary : public HashTable<Derived, Shape> {
+class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) Dictionary
+    : public HashTable<Derived, Shape> {
   typedef HashTable<Derived, Shape> DerivedHashTable;
 
  public:
@@ -125,7 +126,8 @@ class NameDictionaryShape : public BaseDictionaryShape<Handle<Name>> {
 };
 
 template <typename Derived, typename Shape>
-class BaseNameDictionary : public Dictionary<Derived, Shape> {
+class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) BaseNameDictionary
+    : public Dictionary<Derived, Shape> {
   typedef typename Shape::Key Key;
 
  public:
@@ -192,7 +194,12 @@ class BaseNameDictionary : public Dictionary<Derived, Shape> {
   OBJECT_CONSTRUCTORS(BaseNameDictionary, Dictionary<Derived, Shape>);
 };
 
-class NameDictionary
+class NameDictionary;
+
+extern template class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
+    BaseNameDictionary<NameDictionary, NameDictionaryShape>;
+
+class V8_EXPORT_PRIVATE NameDictionary
     : public BaseNameDictionary<NameDictionary, NameDictionaryShape> {
  public:
   DECL_CAST(NameDictionary)
@@ -228,7 +235,12 @@ class GlobalDictionaryShape : public NameDictionaryShape {
   static inline RootIndex GetMapRootIndex();
 };
 
-class GlobalDictionary
+class GlobalDictionary;
+
+extern template class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
+    BaseNameDictionary<GlobalDictionary, GlobalDictionaryShape>;
+
+class V8_EXPORT_PRIVATE GlobalDictionary
     : public BaseNameDictionary<GlobalDictionary, GlobalDictionaryShape> {
  public:
   DECL_CAST(GlobalDictionary)
@@ -364,6 +376,30 @@ class NumberDictionary
   OBJECT_CONSTRUCTORS(NumberDictionary,
                       Dictionary<NumberDictionary, NumberDictionaryShape>);
 };
+
+// extern template class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
+//     BaseNameDictionary<NameDictionary, NameDictionaryShape>;
+
+// extern template class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
+//     BaseNameDictionary<GlobalDictionary, GlobalDictionaryShape>;
+
+// extern template class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
+//     Dictionary<NameDictionary, NameDictionaryShape>;
+
+// extern template class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
+//     Dictionary<GlobalDictionary, GlobalDictionaryShape>;
+
+// extern template class EXPORT_TEMPLATE_DECLARE(
+//     V8_EXPORT_PRIVATE) HashTable<NumberDictionary, NumberDictionaryShape>;
+
+// extern template class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
+//     Dictionary<NumberDictionary, NumberDictionaryShape>;
+
+// extern template class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
+//     HashTable<SimpleNumberDictionary, SimpleNumberDictionaryShape>;
+
+// extern template class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
+//     Dictionary<SimpleNumberDictionary, SimpleNumberDictionaryShape>;
 
 }  // namespace internal
 }  // namespace v8
