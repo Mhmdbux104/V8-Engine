@@ -18,7 +18,7 @@ class PropertyCell : public HeapObject {
   // [name]: the name of the global property.
   DECL_ACCESSORS(name, Name)
   // [property_details]: details of the global property.
-  DECL_ACCESSORS(property_details_raw, Object)
+  DECL_ACCESSORS(property_details_raw, Smi)
   // [value]: value of the global property.
   DECL_ACCESSORS(value, Object)
   // [dependent_code]: dependent code that depends on the type of the global
@@ -56,17 +56,9 @@ class PropertyCell : public HeapObject {
   DECL_PRINTER(PropertyCell)
   DECL_VERIFIER(PropertyCell)
 
-// Layout description.
-#define PROPERTY_CELL_FIELDS(V)        \
-  V(kDetailsOffset, kTaggedSize)       \
-  V(kNameOffset, kTaggedSize)          \
-  V(kValueOffset, kTaggedSize)         \
-  V(kDependentCodeOffset, kTaggedSize) \
-  /* Total size. */                    \
-  V(kSize, 0)
-
-  DEFINE_FIELD_OFFSET_CONSTANTS(HeapObject::kHeaderSize, PROPERTY_CELL_FIELDS)
-#undef PROPERTY_CELL_FIELDS
+  DEFINE_FIELD_OFFSET_CONSTANTS(HeapObject::kHeaderSize,
+                                TORQUE_GENERATED_PROPERTY_CELL_FIELDS)
+  static constexpr int kDetailsOffset = kPropertyDetailsRawOffset;
 
   typedef FixedBodyDescriptor<kNameOffset, kSize, kSize> BodyDescriptor;
 
