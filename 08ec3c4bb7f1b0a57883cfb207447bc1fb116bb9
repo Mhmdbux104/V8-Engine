@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a2252df4_c5095c2b",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2291,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-25T20:45:55Z",
+      "side": 1,
+      "message": "This works for AnyTrue because if any bits of the 128 bit vector is set, it should return true. I misunderstood AllTrue to be all 128bits set or not instead of whether each individual lane was set, so reverted back to the original implementation with a minor modification to keep a boolean result. This needs to be fixed in the Intel backend as well, and I\u0027ll be doing that as follow up - Arm works correctly.",
+      "parentUuid": "4ea8b10c_69e06cb5",
+      "revId": "08ec3c4bb7f1b0a57883cfb207447bc1fb116bb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5fe04619_bbfef767",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "60232c8d_ff6b1d4d",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2292,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-25T20:45:55Z",
+      "side": 1,
+      "message": "Oops, yes. Thanks for catching! Done.",
+      "parentUuid": "5fe04619_bbfef767",
+      "revId": "08ec3c4bb7f1b0a57883cfb207447bc1fb116bb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ce0af60e_9992d40f",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2019-03-22T08:26:32Z",
       "side": 1,
       "message": "This loop could be:\nbool res \u003d ~(s.val[0] \u0026 s.val[1] \u0026 s.val[2] \u0026 s.val[3]);",
+      "revId": "08ec3c4bb7f1b0a57883cfb207447bc1fb116bb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a88cb78_19f6af36",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2302,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-25T20:45:55Z",
+      "side": 1,
+      "message": "Edited as per previous comment.",
+      "parentUuid": "ce0af60e_9992d40f",
       "revId": "08ec3c4bb7f1b0a57883cfb207447bc1fb116bb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
