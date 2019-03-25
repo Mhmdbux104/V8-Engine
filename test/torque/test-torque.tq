@@ -777,6 +777,28 @@ namespace test {
     i: uintptr;
   }
 
+  // This class should throw alignment errors if the preprocessor isn't working.
+  extern class PreprocessingTest extends JSObject {
+#if false
+    a: int8;
+#else
+    a: int16;
+#endif
+    b: int16;
+#if false
+    c: int8;
+#endif
+    d: int32;
+#if \
+    \
+    true
+    e: int8;
+    f: int8;
+#endif
+    g: int16;
+    h: int32;
+  }
+
   macro TestClassWithAllTypesLoadsAndStores(
       t: TestClassWithAllTypes, r: RawPtr, v1: int8, v2: uint8, v3: int16,
       v4: uint16) {

@@ -1656,7 +1656,8 @@ struct TorqueGrammar : Grammar {
             &parameterListAllowVararg, &optionalReturnType, optionalLabelList,
             &block},
            MakeSpecializationDeclaration),
-      Rule({Token("#include"), &externalString}, MakeCppIncludeDeclaration)};
+      Rule({Token("include"), &externalString, Token(";")},
+           MakeCppIncludeDeclaration)};
 
   // Result: Declaration*
   Symbol namespaceDeclaration = {
