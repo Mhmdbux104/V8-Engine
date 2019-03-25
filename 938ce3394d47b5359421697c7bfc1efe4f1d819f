@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee7f9472_36c4a7a4",
+        "filename": "src/runtime-profiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-03-25T13:02:58Z",
+      "side": 1,
+      "message": "Do we even need to print out all the IC stats? (Since they are not really used for anything...)",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 78
+      },
+      "revId": "938ce3394d47b5359421697c7bfc1efe4f1d819f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
