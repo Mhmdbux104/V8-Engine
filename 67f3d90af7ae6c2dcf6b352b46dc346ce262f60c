@@ -16,6 +16,24 @@
       "revId": "67f3d90af7ae6c2dcf6b352b46dc346ce262f60c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "059a331e_5663973f",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-03-25T13:56:47Z",
+      "side": 1,
+      "message": "We have to add a new AccessorInfo property to Function object and this will be a correctness issue.\nAnd it\u0027s also a bit hard because |key| is a template argument which is either an unsigned (for NumberDictionary) or Handle\u003cName\u003e. I\u0027d suggest to leave it as is.",
+      "parentUuid": "b7cf8767_947a78f0",
+      "revId": "67f3d90af7ae6c2dcf6b352b46dc346ce262f60c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
