@@ -180,7 +180,7 @@ typedef std::vector<Handle<Map>> MapHandles;
 // | TaggedPointer | [dependent_code]                            |
 // +---------------+---------------------------------------------+
 
-class Map : public HeapObject {
+class V8_EXPORT_PRIVATE Map : public HeapObject {
  public:
   // Instance size.
   // Size in bytes or kVariableSizeSentinel if instances do not have
