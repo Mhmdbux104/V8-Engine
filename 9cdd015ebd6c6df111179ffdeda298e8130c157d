@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3434cb2_f2fd26c3",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5224,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-03-25T09:31:36Z",
+      "side": 1,
+      "message": "This can be simplified: The position is in bounds if unsigned_position \u003c string_length.",
+      "range": {
+        "startLine": 5218,
+        "startChar": 8,
+        "endLine": 5224,
+        "endChar": 65
+      },
+      "revId": "9cdd015ebd6c6df111179ffdeda298e8130c157d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ab22722_50c50860",
+        "filename": "test/mjsunit/compiler/string-startswith.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-03-25T09:31:36Z",
+      "side": 1,
+      "message": "Great! Please also add the same where \"abc\" is \"cba\" instead!",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 5
+      },
+      "revId": "9cdd015ebd6c6df111179ffdeda298e8130c157d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
