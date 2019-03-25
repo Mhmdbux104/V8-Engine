@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "baeb2fc3_0ae59578",
+        "filename": "test/mjsunit/prototype-arity.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-03-25T12:05:58Z",
+      "side": 1,
+      "message": "How about wrapping these calls into try-catch?",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 5
+      },
+      "revId": "ccb3897f481f4469a6e258fe116737946498eebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f42f7091_7ed4e82e",
+        "filename": "test/mjsunit/prototype-arity.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-03-25T12:05:58Z",
+      "side": 1,
+      "message": "Can\u0027t this be a string? Or perhaps even template string instantiation with three args so that you do not have to do the little replace dance?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 1
+      },
+      "revId": "ccb3897f481f4469a6e258fe116737946498eebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
