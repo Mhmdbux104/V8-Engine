@@ -2,9 +2,9 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include 'src/builtins/builtins-collections-gen.h'
+include 'src/builtins/builtins-collections-gen.h'
 
-namespace collections {
+    namespace collections {
   macro LoadKeyValuePairNoSideEffects(implicit context: Context)(o: Object):
       KeyValuePair
       labels MayHaveSideEffects {

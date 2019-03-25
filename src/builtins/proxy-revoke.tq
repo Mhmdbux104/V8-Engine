@@ -2,10 +2,9 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include 'src/builtins/builtins-proxy-gen.h'
+include 'src/builtins/builtins-proxy-gen.h'
 
-namespace proxy {
-
+    namespace proxy {
   macro ValidateProxy(context: Context, o: Object, method: String): JSProxy {
     try {
       return Cast<JSProxy>(o) otherwise CastError;

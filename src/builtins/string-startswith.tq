@@ -2,11 +2,11 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include 'src/builtins/builtins-regexp-gen.h'
+include 'src/builtins/builtins-regexp-gen.h'
 
-namespace string {
-  extern macro RegExpBuiltinsAssembler::IsRegExp(implicit context:
-                                                     Context)(Object): bool;
+    namespace string {
+  extern macro RegExpBuiltinsAssembler::IsRegExp(implicit context: Context)(
+      Object): bool;
 
   // TODO(ryzokuken): Add RequireObjectCoercible to base.tq and update callsites
   macro RequireObjectCoercible(implicit context: Context)(argument: Object):

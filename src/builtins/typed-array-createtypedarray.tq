@@ -2,11 +2,11 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include 'src/builtins/builtins-constructor-gen.h'
+include 'src/builtins/builtins-constructor-gen.h'
 
-namespace typed_array_createtypedarray {
-  extern builtin IterableToListMayPreserveHoles(Context, Object, Callable):
-      JSArray;
+    namespace typed_array_createtypedarray {
+  extern builtin IterableToListMayPreserveHoles(
+      Context, Object, Callable): JSArray;
 
   extern macro ConstructorBuiltinsAssembler::EmitFastNewObject(
       implicit context: Context)(JSFunction, JSReceiver): JSTypedArray;
@@ -23,8 +23,8 @@ namespace typed_array_createtypedarray {
 
   extern runtime ThrowInvalidTypedArrayAlignment(implicit context: Context)(
       Map, String): never;
-  extern runtime TypedArrayCopyElements(Context, JSTypedArray, Object, Number):
-      void;
+  extern runtime TypedArrayCopyElements(
+      Context, JSTypedArray, Object, Number): void;
 
   macro CalculateTotalElementsByteSize(byteLength: intptr): intptr {
     return (kFixedTypedArrayBaseHeaderSize + kObjectAlignmentMask +
@@ -371,8 +371,8 @@ namespace typed_array_createtypedarray {
     }
   }
 
-  transitioning macro TypedArraySpeciesCreateByLength(implicit context:
-                                                          Context)(
+  transitioning macro TypedArraySpeciesCreateByLength(
+      implicit context: Context)(
       methodName: constexpr string, exemplar: JSTypedArray,
       length: Smi): JSTypedArray {
     assert(Is<PositiveSmi>(length));

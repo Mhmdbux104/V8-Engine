@@ -2,9 +2,9 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include 'src/builtins/builtins-typed-array-gen.h'
+include 'src/builtins/builtins-typed-array-gen.h'
 
-namespace typed_array_reduceright {
+    namespace typed_array_reduceright {
   const kBuiltinName: constexpr string = '%TypedArray%.prototype.reduceRight';
 
   transitioning macro ReduceRightAllElements(implicit context: Context)(

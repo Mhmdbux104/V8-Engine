@@ -2,9 +2,9 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include 'src/builtins/builtins-typed-array-gen.h'
+include 'src/builtins/builtins-typed-array-gen.h'
 
-namespace typed_array_some {
+    namespace typed_array_some {
   const kBuiltinName: constexpr string = '%TypedArray%.prototype.some';
 
   transitioning macro SomeAllElements(implicit context: Context)(
@@ -27,8 +27,8 @@ namespace typed_array_some {
 
   // https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.some
   transitioning javascript builtin
-  TypedArrayPrototypeSome(implicit context:
-                              Context)(receiver: Object, ...arguments): Object {
+  TypedArrayPrototypeSome(implicit context: Context)(
+      receiver: Object, ...arguments): Object {
     // arguments[0] = callback
     // arguments[1] = thisArg.
     try {
