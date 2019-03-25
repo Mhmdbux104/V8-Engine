@@ -22,6 +22,30 @@
       "revId": "de4d4e64ab4af46ace47e6783105f50b78ab7a20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37493b62_1bf1c0cd",
+        "filename": "src/base/debug/stack_trace_win.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-03-25T16:05:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "159cdb9d_2c670742",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 73
+      },
+      "revId": "de4d4e64ab4af46ace47e6783105f50b78ab7a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
