@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "4e155111_7e90a71f",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1424,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-03-25T10:49:38Z",
+      "side": 1,
+      "message": "Two lazy methods? During ResetAfterPreparsing of the second method it\u0027ll find unresolved private references from the first method.",
+      "parentUuid": "de5ee122_b1e07c40",
+      "revId": "f271fdd1aaabc202342f36961fe08048f820dab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ca0ad218_394eda1c",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 20
@@ -69,6 +87,24 @@
       "revId": "f271fdd1aaabc202342f36961fe08048f820dab7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f463f6d_a0d1e67b",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2361,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-03-25T10:49:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "733ae12a_fe26dc24",
+      "revId": "f271fdd1aaabc202342f36961fe08048f820dab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -224,6 +260,24 @@
       "side": 1,
       "message": "I believe since this only happens during preparsing, when the function executes, #x will be re-resolved again and it would be resolve to the correct #x (found in B\u0027s scope info) during code generation.\n\nIf we only resolve this to the #x of A only during preparsing, during that time we are just trying to discover unresolvable variables for errors, and since A contains #x, we can be sure that the reference #x is resolvable and discard it during the reset.\n\nThe variable proxies bound should be discarded after preparsing right?",
       "parentUuid": "336ae65f_b898602f",
+      "revId": "f271fdd1aaabc202342f36961fe08048f820dab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c2c472f_48e52bea",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2505,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-03-25T10:49:38Z",
+      "side": 1,
+      "message": "Even if this isn\u0027t observable right now, we shouldn\u0027t have this temporary invalid behavior. E.g., an optimization could be: don\u0027t serialize data about preparsed variables if they are unused. That would make preparse data inconsistent after this change.",
+      "parentUuid": "90894f6d_71d17432",
       "revId": "f271fdd1aaabc202342f36961fe08048f820dab7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
