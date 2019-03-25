@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "107cc778_8e9f3c74",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-03-25T12:31:21Z",
+      "side": 1,
+      "message": "Changed to v8.compile in separate CL.",
+      "parentUuid": "d5d806fa_066e4200",
+      "revId": "6eb2ea85723947542f73941af4948a8421aeda93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "042b6a56_1c5630dd",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 11
@@ -114,6 +132,30 @@
       "side": 1,
       "message": "ohh it\u0027s pulled in from chromium via DEPS. OK I get it. Weird that vscode didn\u0027t find it in search until I went to the file",
       "parentUuid": "2732375c_ee6988ba",
+      "range": {
+        "startLine": 907,
+        "startChar": 2,
+        "endLine": 907,
+        "endChar": 24
+      },
+      "revId": "6eb2ea85723947542f73941af4948a8421aeda93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b50f207_fe6ca1cd",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-03-25T12:31:21Z",
+      "side": 1,
+      "message": "🙈",
+      "parentUuid": "0de1e738_3f902371",
       "range": {
         "startLine": 907,
         "startChar": 2,
