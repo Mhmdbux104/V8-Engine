@@ -11,7 +11,7 @@
 namespace v8 {
 namespace internal {
 
-class BitVector : public ZoneObject {
+class V8_EXPORT_PRIVATE BitVector : public ZoneObject {
  public:
   union DataStorage {
     uintptr_t* ptr_;    // valid if data_length_ > 1

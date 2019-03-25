@@ -59,7 +59,7 @@ namespace internal {
 //                      of the removed holes.
 //   [kPrefixSize + 3 + NumberOfRemovedHoles()..length]: Not used
 template <class Derived, int entrysize>
-class OrderedHashTable : public FixedArray {
+class V8_EXPORT_PRIVATE OrderedHashTable : public FixedArray {
  public:
   // Returns an OrderedHashTable (possibly |table|) with enough space
   // to add at least one new element.
@@ -229,7 +229,8 @@ class OrderedHashTable : public FixedArray {
   friend class OrderedNameDictionaryHandler;
 };
 
-class OrderedHashSet : public OrderedHashTable<OrderedHashSet, 1> {
+class V8_EXPORT_PRIVATE OrderedHashSet
+    : public OrderedHashTable<OrderedHashSet, 1> {
  public:
   DECL_CAST(OrderedHashSet)
 
@@ -253,7 +254,8 @@ class OrderedHashSet : public OrderedHashTable<OrderedHashSet, 1> {
   OBJECT_CONSTRUCTORS(OrderedHashSet, OrderedHashTable<OrderedHashSet, 1>);
 };
 
-class OrderedHashMap : public OrderedHashTable<OrderedHashMap, 2> {
+class V8_EXPORT_PRIVATE OrderedHashMap
+    : public OrderedHashTable<OrderedHashMap, 2> {
  public:
   DECL_CAST(OrderedHashMap)
 
@@ -569,7 +571,8 @@ class SmallOrderedHashTable : public HeapObject {
   OBJECT_CONSTRUCTORS(SmallOrderedHashTable, HeapObject);
 };
 
-class SmallOrderedHashSet : public SmallOrderedHashTable<SmallOrderedHashSet> {
+class V8_EXPORT_PRIVATE SmallOrderedHashSet
+    : public SmallOrderedHashTable<SmallOrderedHashSet> {
  public:
   DECL_CAST(SmallOrderedHashSet)
 
@@ -595,7 +598,8 @@ class SmallOrderedHashSet : public SmallOrderedHashTable<SmallOrderedHashSet> {
                       SmallOrderedHashTable<SmallOrderedHashSet>);
 };
 
-class SmallOrderedHashMap : public SmallOrderedHashTable<SmallOrderedHashMap> {
+class V8_EXPORT_PRIVATE SmallOrderedHashMap
+    : public SmallOrderedHashTable<SmallOrderedHashMap> {
  public:
   DECL_CAST(SmallOrderedHashMap)
 
@@ -630,7 +634,7 @@ class SmallOrderedHashMap : public SmallOrderedHashTable<SmallOrderedHashMap> {
 // OrderedHashSetBase class as a base class for the two tables and use
 // that instead of a HeapObject here.
 template <class SmallTable, class LargeTable>
-class OrderedHashTableHandler {
+class V8_EXPORT_PRIVATE OrderedHashTableHandler {
  public:
   typedef int Entry;
 
@@ -644,7 +648,7 @@ class OrderedHashTableHandler {
       SmallOrderedHashTable<SmallTable>::kGrowthHack << 1;
 };
 
-class OrderedHashMapHandler
+class V8_EXPORT_PRIVATE OrderedHashMapHandler
     : public OrderedHashTableHandler<SmallOrderedHashMap, OrderedHashMap> {
  public:
   static Handle<HeapObject> Add(Isolate* isolate, Handle<HeapObject> table,
@@ -653,7 +657,7 @@ class OrderedHashMapHandler
       Isolate* isolate, Handle<SmallOrderedHashMap> table);
 };
 
-class OrderedHashSetHandler
+class V8_EXPORT_PRIVATE OrderedHashSetHandler
     : public OrderedHashTableHandler<SmallOrderedHashSet, OrderedHashSet> {
  public:
   static Handle<HeapObject> Add(Isolate* isolate, Handle<HeapObject> table,
@@ -662,7 +666,7 @@ class OrderedHashSetHandler
       Isolate* isolate, Handle<SmallOrderedHashSet> table);
 };
 
-class OrderedNameDictionary
+class V8_EXPORT_PRIVATE OrderedNameDictionary
     : public OrderedHashTable<OrderedNameDictionary, 3> {
  public:
   DECL_CAST(OrderedNameDictionary)
@@ -712,7 +716,7 @@ class OrderedNameDictionary
                       OrderedHashTable<OrderedNameDictionary, 3>);
 };
 
-class OrderedNameDictionaryHandler
+class V8_EXPORT_PRIVATE OrderedNameDictionaryHandler
     : public OrderedHashTableHandler<SmallOrderedNameDictionary,
                                      OrderedNameDictionary> {
  public:
@@ -754,7 +758,7 @@ class OrderedNameDictionaryHandler
       Isolate* isolate, Handle<SmallOrderedNameDictionary> table);
 };
 
-class SmallOrderedNameDictionary
+class V8_EXPORT_PRIVATE SmallOrderedNameDictionary
     : public SmallOrderedHashTable<SmallOrderedNameDictionary> {
  public:
   DECL_CAST(SmallOrderedNameDictionary)
