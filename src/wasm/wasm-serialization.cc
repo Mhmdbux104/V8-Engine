@@ -625,8 +625,8 @@ MaybeHandle<WasmModuleObject> DeserializeNativeModule(
       std::move(wire_bytes_copy), script, Handle<ByteArray>::null());
   NativeModule* native_module = module_object->native_module();
 
-  if (FLAG_wasm_lazy_compilation) {
-    native_module->SetLazyBuiltin();
+  if (FLAG_wasm_lazy_compilation || enabled_features.compilation_hints) {
+    native_module->UseLazyStubs();
   }
   NativeModuleDeserializer deserializer(native_module);
 

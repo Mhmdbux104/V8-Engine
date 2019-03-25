@@ -433,17 +433,26 @@ WasmCode* NativeModule::AddCodeForTesting(Handle<Code> code) {
   return AddAndPublishAnonymousCode(code, WasmCode::kFunction);
 }
 
-void NativeModule::SetLazyBuiltin() {
-  uint32_t num_wasm_functions = module_->num_declared_functions;
-  if (num_wasm_functions == 0) return;
-  // Fill the jump table with jumps to the lazy compile stub.
-  Address lazy_compile_target = runtime_stub_entry(WasmCode::kWasmCompileLazy);
-  for (uint32_t i = 0; i < num_wasm_functions; ++i) {
-    JumpTableAssembler::EmitLazyCompileJumpSlot(
-        jump_table_->instruction_start(), i,
-        i + module_->num_imported_functions, lazy_compile_target,
-        WasmCode::kNoFlushICache);
+void NativeModule::UseLazyStubs() {
+  uint32_t start = module_->num_imported_functions;
+  uint32_t end = start + module_->num_declared_functions;
+  for (uint32_t func_index = start; func_index < end; func_index++) {
+    UseLazyStub(func_index);
   }
+}
+
+void NativeModule::UseLazyStub(uint32_t func_index) {
+  DCHECK_LE(module_->num_imported_functions, func_index);
+  DCHECK_LE(func_index,
+            module_->num_imported_functions + module_->num_declared_functions);
+
+  // Add jump table entry for jump to the lazy compile stub.
+  uint32_t slot_index = func_index - module_->num_imported_functions;
+  DCHECK_NE(runtime_stub_entry(WasmCode::kWasmCompileLazy), kNullAddress);
+  JumpTableAssembler::EmitLazyCompileJumpSlot(
+      jump_table_->instruction_start(), slot_index, func_index,
+      runtime_stub_entry(WasmCode::kWasmCompileLazy), WasmCode::kNoFlushICache);
+
   FlushInstructionCache(jump_table_->instructions().start(),
                         jump_table_->instructions().size());
 }
@@ -671,6 +680,44 @@ WasmCode* NativeModule::PublishCode(std::unique_ptr<WasmCode> code) {
   base::MutexGuard lock(&allocation_mutex_);
   return PublishCodeLocked(std::move(code));
 }
+
+namespace {
+WasmCode::Tier GetCodeTierForExecutionTier(ExecutionTier tier) {
+  switch (tier) {
+    case ExecutionTier::kInterpreter:
+      return WasmCode::Tier::kOther;
+    case ExecutionTier::kBaseline:
+      return WasmCode::Tier::kLiftoff;
+    case ExecutionTier::kOptimized:
+      return WasmCode::Tier::kTurbofan;
+  }
+}
+
+WasmCode::Kind GetCodeKindForExecutionTier(ExecutionTier tier) {
+  switch (tier) {
+    case ExecutionTier::kInterpreter:
+      return WasmCode::Kind::kInterpreterEntry;
+    case ExecutionTier::kBaseline:
+    case ExecutionTier::kOptimized:
+      return WasmCode::Kind::kFunction;
+  }
+}
+
+ExecutionTier GetExecutionTier(WasmCode* code) {
+  switch (code->tier()) {
+    case WasmCode::Tier::kLiftoff:
+      DCHECK(code->kind() == WasmCode::Kind::kFunction);
+      return ExecutionTier::kBaseline;
+    case WasmCode::Tier::kTurbofan:
+      DCHECK(code->kind() == WasmCode::Kind::kFunction);
+      return ExecutionTier::kOptimized;
+    case WasmCode::Tier::kOther:
+      DCHECK(code->kind() == WasmCode::Kind::kInterpreterEntry);
+      return ExecutionTier::kInterpreter;
+  }
+  UNREACHABLE();
+}
+}  // namespace
 
 WasmCode* NativeModule::PublishCodeLocked(std::unique_ptr<WasmCode> code) {
   // The caller must hold the {allocation_mutex_}, thus we fail to lock it here.
@@ -1202,34 +1249,11 @@ void NativeModule::SampleCodeSize(
   histogram->AddSample(code_size_mb);
 }
 
-namespace {
-WasmCode::Tier GetCodeTierForExecutionTier(ExecutionTier tier) {
-  switch (tier) {
-    case ExecutionTier::kInterpreter:
-      return WasmCode::Tier::kOther;
-    case ExecutionTier::kBaseline:
-      return WasmCode::Tier::kLiftoff;
-    case ExecutionTier::kOptimized:
-      return WasmCode::Tier::kTurbofan;
-  }
-}
-
-WasmCode::Kind GetCodeKindForExecutionTier(ExecutionTier tier) {
-  switch (tier) {
-    case ExecutionTier::kInterpreter:
-      return WasmCode::Kind::kInterpreterEntry;
-    case ExecutionTier::kBaseline:
-    case ExecutionTier::kOptimized:
-      return WasmCode::Kind::kFunction;
-  }
-}
-}  // namespace
-
-WasmCode* NativeModule::AddCompiledCode(WasmCompilationResult result) {
+WasmCodeUpdate NativeModule::AddCompiledCode(WasmCompilationResult result) {
   return AddCompiledCode({&result, 1})[0];
 }
 
-std::vector<WasmCode*> NativeModule::AddCompiledCode(
+std::vector<WasmCodeUpdate> NativeModule::AddCompiledCode(
     Vector<WasmCompilationResult> results) {
   DCHECK(!results.is_empty());
   // First, allocate code space for all the results.
@@ -1259,16 +1283,24 @@ std::vector<WasmCode*> NativeModule::AddCompiledCode(
   DCHECK_EQ(0, code_space.size());
 
   // Under the {allocation_mutex_}, publish the code.
-  std::vector<WasmCode*> returned_code;
-  returned_code.reserve(results.size());
+  std::vector<WasmCodeUpdate> code_updates;
+  code_updates.reserve(results.size());
   {
     base::MutexGuard lock(&allocation_mutex_);
     for (auto& result : generated_code) {
-      returned_code.push_back(PublishCodeLocked(std::move(result)));
+      WasmCode* prior_code = code(result->index());
+      base::Optional<ExecutionTier> prior_tier =
+          prior_code != nullptr ? GetExecutionTier(prior_code)
+                                : base::Optional<ExecutionTier>();
+      WasmCodeUpdate update;
+      update.code = PublishCodeLocked(std::move(result));
+      update.tier = GetExecutionTier(update.code);
+      update.prior_tier = prior_tier;
+      code_updates.push_back(std::move(update));
     }
   }
 
-  return returned_code;
+  return code_updates;
 }
 
 void WasmCodeManager::FreeNativeModule(NativeModule* native_module) {
