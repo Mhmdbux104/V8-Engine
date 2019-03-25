@@ -103,7 +103,7 @@ class ExistingCodeLogger {
 
 enum class LogSeparator;
 
-class Logger : public CodeEventListener {
+class V8_EXPORT_PRIVATE Logger : public CodeEventListener {
  public:
   enum StartEnd { START = 0, END = 1, STAMP = 2 };
 
@@ -386,7 +386,7 @@ class TimerEventScope {
   Isolate* isolate_;
 };
 
-class CodeEventLogger : public CodeEventListener {
+class V8_EXPORT_PRIVATE CodeEventLogger : public CodeEventListener {
  public:
   explicit CodeEventLogger(Isolate* isolate);
   ~CodeEventLogger() override;

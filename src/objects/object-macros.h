@@ -494,7 +494,8 @@
                       static_cast<base::Atomic8>(value));
 
 #ifdef VERIFY_HEAP
-#define DECL_VERIFIER(Name) void Name##Verify(Isolate* isolate);
+#define DECL_VERIFIER(Name) \
+  V8_EXPORT_PRIVATE void Name##Verify(Isolate* isolate);
 #else
 #define DECL_VERIFIER(Name)
 #endif

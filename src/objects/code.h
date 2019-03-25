@@ -29,7 +29,7 @@ class Register;
 }
 
 // Code describes objects with on-the-fly generated machine code.
-class Code : public HeapObject {
+class V8_EXPORT_PRIVATE Code : public HeapObject {
  public:
   NEVER_READ_ONLY_SPACE
   // Opaque data type for encapsulating code flags like kind, inline
@@ -801,8 +801,8 @@ class BytecodeArray : public FixedArrayBase {
   void CopyBytecodesTo(BytecodeArray to);
 
   // Bytecode aging
-  bool IsOld() const;
-  void MakeOlder();
+  V8_EXPORT_PRIVATE bool IsOld() const;
+  V8_EXPORT_PRIVATE void MakeOlder();
 
   // Clear uninitialized padding space. This ensures that the snapshot content
   // is deterministic.
@@ -909,7 +909,7 @@ class DeoptimizationData : public FixedArray {
                                         AllocationType allocation);
 
   // Return an empty DeoptimizationData.
-  static Handle<DeoptimizationData> Empty(Isolate* isolate);
+  V8_EXPORT_PRIVATE static Handle<DeoptimizationData> Empty(Isolate* isolate);
 
   DECL_CAST(DeoptimizationData)
 

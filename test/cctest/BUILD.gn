@@ -371,7 +371,7 @@ v8_source_set("cctest_sources") {
     ":cctest_headers",
     ":resources",
     "..:common_test_headers",
-    "../..:v8_initializers",
+    "../..:v8_for_testing",
     "../..:v8_libbase",
     "../..:v8_libplatform",
     "../..:wasm_module_runner",
@@ -382,15 +382,6 @@ v8_source_set("cctest_sources") {
   deps = [
     "../..:run_torque",
   ]
-
-  if (is_component_build) {
-    # cctest can't be built against a shared library, so we
-    # need to depend on the underlying static target in that case.
-    deps += [ "../..:v8_maybe_snapshot" ]
-    defines += [ "BUILDING_V8_SHARED" ]
-  } else {
-    deps += [ "../..:v8" ]
-  }
 
   if (v8_enable_i18n_support) {
     defines += [ "V8_INTL_SUPPORT" ]

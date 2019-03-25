@@ -19,7 +19,7 @@ class WeakCell;
 
 // FinalizationGroup object from the JS Weak Refs spec proposal:
 // https://github.com/tc39/proposal-weakrefs
-class JSFinalizationGroup : public JSObject {
+class V8_EXPORT_PRIVATE JSFinalizationGroup : public JSObject {
  public:
   DECL_PRINTER(JSFinalizationGroup)
   DECL_VERIFIER(JSFinalizationGroup)
@@ -83,7 +83,7 @@ class JSFinalizationGroup : public JSObject {
 };
 
 // Internal object for storing weak references in JSFinalizationGroup.
-class WeakCell : public HeapObject {
+class V8_EXPORT_PRIVATE WeakCell : public HeapObject {
  public:
   DECL_PRINTER(WeakCell)
   DECL_VERIFIER(WeakCell)
@@ -138,7 +138,7 @@ class WeakCell : public HeapObject {
   OBJECT_CONSTRUCTORS(WeakCell, HeapObject);
 };
 
-class JSWeakRef : public JSObject {
+class V8_EXPORT_PRIVATE JSWeakRef : public JSObject {
  public:
   DECL_PRINTER(JSWeakRef)
   DECL_VERIFIER(JSWeakRef)
