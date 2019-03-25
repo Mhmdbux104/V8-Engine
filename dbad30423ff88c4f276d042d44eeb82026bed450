@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9acb5ae9_d6628a83",
+        "filename": "src/asmjs/asm-parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-25T12:41:14Z",
+      "side": 1,
+      "message": "Can we add a bit of documentation about these different kinds? If I understand correctly, we can still have kRegular blocks with names, e.g. for while loops. But for \"plain blocks\", i.e. just \"{foo;}\" we would not create any block, right? So this would trivially be skipped when looking up the break depth. Is there a test case for that?",
+      "revId": "dbad30423ff88c4f276d042d44eeb82026bed450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
