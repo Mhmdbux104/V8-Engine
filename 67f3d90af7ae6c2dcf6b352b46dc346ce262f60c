@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7cf8767_947a78f0",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-03-25T13:33:22Z",
+      "side": 1,
+      "message": "We should probably DCHECK that this is the \"length\" property, otherwise it\u0027ll bite us down the line when someone else adds another AccessorInfo-style property.",
+      "revId": "67f3d90af7ae6c2dcf6b352b46dc346ce262f60c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
