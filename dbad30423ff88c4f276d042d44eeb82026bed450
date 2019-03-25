@@ -16,6 +16,24 @@
       "revId": "dbad30423ff88c4f276d042d44eeb82026bed450",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "487ec311_c291dc97",
+        "filename": "src/asmjs/asm-parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-25T13:21:59Z",
+      "side": 1,
+      "message": "Done. Agreed. Also had to reverse-engineer the mechanism here first. Documentation would have helped. I have added some more documentation here (plus the one I already added to {Find[Continue|Break]LabelDepth} before).",
+      "parentUuid": "9acb5ae9_d6628a83",
+      "revId": "dbad30423ff88c4f276d042d44eeb82026bed450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
