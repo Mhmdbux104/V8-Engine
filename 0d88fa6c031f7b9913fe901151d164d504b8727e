@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8259b6f_ef6beb00",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-03-25T14:08:13Z",
+      "side": 0,
+      "message": "Does this code path also need an upref?",
+      "revId": "0d88fa6c031f7b9913fe901151d164d504b8727e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
