@@ -10,10 +10,7 @@
 
 #include "src/tracing/trace-event.h"
 
-#define GET_TRACE_OBJECTS_LIST platform.GetMockTraceObjects()
-
-#define GET_TRACE_OBJECT(Index) GET_TRACE_OBJECTS_LIST->at(Index)
-
+namespace {
 
 struct MockTraceObject {
   char phase;
@@ -33,8 +30,6 @@ struct MockTraceObject {
         flags(flags),
         timestamp(timestamp) {}
 };
-
-typedef std::vector<MockTraceObject*> MockTraceObjectList;
 
 class MockTracingController : public v8::TracingController {
  public:
@@ -84,10 +79,12 @@ class MockTracingController : public v8::TracingController {
     }
   }
 
-  MockTraceObjectList* GetMockTraceObjects() { return &trace_object_list_; }
+  const std::vector<MockTraceObject*>& GetMockTraceObjects() const {
+    return trace_object_list_;
+  }
 
  private:
-  MockTraceObjectList trace_object_list_;
+  std::vector<MockTraceObject*> trace_object_list_;
 
   DISALLOW_COPY_AND_ASSIGN(MockTracingController);
 };
@@ -104,14 +101,19 @@ class MockTracingPlatform : public TestPlatform {
     return &tracing_controller_;
   }
 
-  MockTraceObjectList* GetMockTraceObjects() {
-    return tracing_controller_.GetMockTraceObjects();
+  size_t NumberOfTraceObjects() {
+    return tracing_controller_.GetMockTraceObjects().size();
+  }
+
+  MockTraceObject* GetTraceObject(size_t index) {
+    return tracing_controller_.GetMockTraceObjects().at(index);
   }
 
  private:
   MockTracingController tracing_controller_;
 };
 
+}  // namespace
 
 TEST(TraceEventDisabledCategory) {
   MockTracingPlatform platform;
@@ -119,9 +121,8 @@ TEST(TraceEventDisabledCategory) {
   // Disabled category, will not add events.
   TRACE_EVENT_BEGIN0("cat", "e1");
   TRACE_EVENT_END0("cat", "e1");
-  CHECK(GET_TRACE_OBJECTS_LIST->empty());
+  CHECK_EQ(0, platform.NumberOfTraceObjects());
 }
-
 
 TEST(TraceEventNoArgs) {
   MockTracingPlatform platform;
@@ -130,16 +131,15 @@ TEST(TraceEventNoArgs) {
   TRACE_EVENT_BEGIN0("v8-cat", "e1");
   TRACE_EVENT_END0("v8-cat", "e1");
 
-  CHECK_EQ(2, GET_TRACE_OBJECTS_LIST->size());
-  CHECK_EQ('B', GET_TRACE_OBJECT(0)->phase);
-  CHECK_EQ("e1", GET_TRACE_OBJECT(0)->name);
-  CHECK_EQ(0, GET_TRACE_OBJECT(0)->num_args);
+  CHECK_EQ(2, platform.NumberOfTraceObjects());
+  CHECK_EQ('B', platform.GetTraceObject(0)->phase);
+  CHECK_EQ("e1", platform.GetTraceObject(0)->name);
+  CHECK_EQ(0, platform.GetTraceObject(0)->num_args);
 
-  CHECK_EQ('E', GET_TRACE_OBJECT(1)->phase);
-  CHECK_EQ("e1", GET_TRACE_OBJECT(1)->name);
-  CHECK_EQ(0, GET_TRACE_OBJECT(1)->num_args);
+  CHECK_EQ('E', platform.GetTraceObject(1)->phase);
+  CHECK_EQ("e1", platform.GetTraceObject(1)->name);
+  CHECK_EQ(0, platform.GetTraceObject(1)->num_args);
 }
-
 
 TEST(TraceEventWithOneArg) {
   MockTracingPlatform platform;
@@ -149,14 +149,13 @@ TEST(TraceEventWithOneArg) {
   TRACE_EVENT_BEGIN1("v8-cat", "e2", "arg1", "abc");
   TRACE_EVENT_END1("v8-cat", "e2", "arg1", "abc");
 
-  CHECK_EQ(4, GET_TRACE_OBJECTS_LIST->size());
+  CHECK_EQ(4, platform.NumberOfTraceObjects());
 
-  CHECK_EQ(1, GET_TRACE_OBJECT(0)->num_args);
-  CHECK_EQ(1, GET_TRACE_OBJECT(1)->num_args);
-  CHECK_EQ(1, GET_TRACE_OBJECT(2)->num_args);
-  CHECK_EQ(1, GET_TRACE_OBJECT(3)->num_args);
+  CHECK_EQ(1, platform.GetTraceObject(0)->num_args);
+  CHECK_EQ(1, platform.GetTraceObject(1)->num_args);
+  CHECK_EQ(1, platform.GetTraceObject(2)->num_args);
+  CHECK_EQ(1, platform.GetTraceObject(3)->num_args);
 }
-
 
 TEST(TraceEventWithTwoArgs) {
   MockTracingPlatform platform;
@@ -166,34 +165,32 @@ TEST(TraceEventWithTwoArgs) {
   TRACE_EVENT_BEGIN2("v8-cat", "e2", "arg1", "abc", "arg2", 43);
   TRACE_EVENT_END2("v8-cat", "e2", "arg1", "abc", "arg2", 43);
 
-  CHECK_EQ(4, GET_TRACE_OBJECTS_LIST->size());
+  CHECK_EQ(4, platform.NumberOfTraceObjects());
 
-  CHECK_EQ(2, GET_TRACE_OBJECT(0)->num_args);
-  CHECK_EQ(2, GET_TRACE_OBJECT(1)->num_args);
-  CHECK_EQ(2, GET_TRACE_OBJECT(2)->num_args);
-  CHECK_EQ(2, GET_TRACE_OBJECT(3)->num_args);
+  CHECK_EQ(2, platform.GetTraceObject(0)->num_args);
+  CHECK_EQ(2, platform.GetTraceObject(1)->num_args);
+  CHECK_EQ(2, platform.GetTraceObject(2)->num_args);
+  CHECK_EQ(2, platform.GetTraceObject(3)->num_args);
 }
-
 
 TEST(ScopedTraceEvent) {
   MockTracingPlatform platform;
 
   { TRACE_EVENT0("v8-cat", "e"); }
 
-  CHECK_EQ(1, GET_TRACE_OBJECTS_LIST->size());
-  CHECK_EQ(0, GET_TRACE_OBJECT(0)->num_args);
+  CHECK_EQ(1, platform.NumberOfTraceObjects());
+  CHECK_EQ(0, platform.GetTraceObject(0)->num_args);
 
   { TRACE_EVENT1("v8-cat", "e1", "arg1", "abc"); }
 
-  CHECK_EQ(2, GET_TRACE_OBJECTS_LIST->size());
-  CHECK_EQ(1, GET_TRACE_OBJECT(1)->num_args);
+  CHECK_EQ(2, platform.NumberOfTraceObjects());
+  CHECK_EQ(1, platform.GetTraceObject(1)->num_args);
 
   { TRACE_EVENT2("v8-cat", "e1", "arg1", "abc", "arg2", 42); }
 
-  CHECK_EQ(3, GET_TRACE_OBJECTS_LIST->size());
-  CHECK_EQ(2, GET_TRACE_OBJECT(2)->num_args);
+  CHECK_EQ(3, platform.NumberOfTraceObjects());
+  CHECK_EQ(2, platform.GetTraceObject(2)->num_args);
 }
-
 
 TEST(TestEventWithFlow) {
   MockTracingPlatform platform;
@@ -209,16 +206,15 @@ TEST(TestEventWithFlow) {
   }
   { TRACE_EVENT_WITH_FLOW0("v8-cat", "f3", bind_id, TRACE_EVENT_FLAG_FLOW_IN); }
 
-  CHECK_EQ(3, GET_TRACE_OBJECTS_LIST->size());
-  CHECK_EQ(bind_id, GET_TRACE_OBJECT(0)->bind_id);
-  CHECK_EQ(TRACE_EVENT_FLAG_FLOW_OUT, GET_TRACE_OBJECT(0)->flags);
-  CHECK_EQ(bind_id, GET_TRACE_OBJECT(1)->bind_id);
+  CHECK_EQ(3, platform.NumberOfTraceObjects());
+  CHECK_EQ(bind_id, platform.GetTraceObject(0)->bind_id);
+  CHECK_EQ(TRACE_EVENT_FLAG_FLOW_OUT, platform.GetTraceObject(0)->flags);
+  CHECK_EQ(bind_id, platform.GetTraceObject(1)->bind_id);
   CHECK_EQ(TRACE_EVENT_FLAG_FLOW_IN | TRACE_EVENT_FLAG_FLOW_OUT,
-           GET_TRACE_OBJECT(1)->flags);
-  CHECK_EQ(bind_id, GET_TRACE_OBJECT(2)->bind_id);
-  CHECK_EQ(TRACE_EVENT_FLAG_FLOW_IN, GET_TRACE_OBJECT(2)->flags);
+           platform.GetTraceObject(1)->flags);
+  CHECK_EQ(bind_id, platform.GetTraceObject(2)->bind_id);
+  CHECK_EQ(TRACE_EVENT_FLAG_FLOW_IN, platform.GetTraceObject(2)->flags);
 }
-
 
 TEST(TestEventWithId) {
   MockTracingPlatform platform;
@@ -227,11 +223,11 @@ TEST(TestEventWithId) {
   TRACE_EVENT_ASYNC_BEGIN0("v8-cat", "a1", event_id);
   TRACE_EVENT_ASYNC_END0("v8-cat", "a1", event_id);
 
-  CHECK_EQ(2, GET_TRACE_OBJECTS_LIST->size());
-  CHECK_EQ(TRACE_EVENT_PHASE_ASYNC_BEGIN, GET_TRACE_OBJECT(0)->phase);
-  CHECK_EQ(event_id, GET_TRACE_OBJECT(0)->id);
-  CHECK_EQ(TRACE_EVENT_PHASE_ASYNC_END, GET_TRACE_OBJECT(1)->phase);
-  CHECK_EQ(event_id, GET_TRACE_OBJECT(1)->id);
+  CHECK_EQ(2, platform.NumberOfTraceObjects());
+  CHECK_EQ(TRACE_EVENT_PHASE_ASYNC_BEGIN, platform.GetTraceObject(0)->phase);
+  CHECK_EQ(event_id, platform.GetTraceObject(0)->id);
+  CHECK_EQ(TRACE_EVENT_PHASE_ASYNC_END, platform.GetTraceObject(1)->phase);
+  CHECK_EQ(event_id, platform.GetTraceObject(1)->id);
 }
 
 TEST(TestEventWithTimestamp) {
@@ -248,19 +244,19 @@ TEST(TestEventWithTimestamp) {
   TRACE_EVENT_COPY_NESTABLE_ASYNC_END_WITH_TIMESTAMP0("v8-cat", "end", 5,
                                                       32832);
 
-  CHECK_EQ(5, GET_TRACE_OBJECTS_LIST->size());
+  CHECK_EQ(5, platform.NumberOfTraceObjects());
 
-  CHECK_EQ(1729, GET_TRACE_OBJECT(0)->timestamp);
-  CHECK_EQ(0, GET_TRACE_OBJECT(0)->num_args);
+  CHECK_EQ(1729, platform.GetTraceObject(0)->timestamp);
+  CHECK_EQ(0, platform.GetTraceObject(0)->num_args);
 
-  CHECK_EQ(4104, GET_TRACE_OBJECT(1)->timestamp);
-  CHECK_EQ(1, GET_TRACE_OBJECT(1)->num_args);
+  CHECK_EQ(4104, platform.GetTraceObject(1)->timestamp);
+  CHECK_EQ(1, platform.GetTraceObject(1)->num_args);
 
-  CHECK_EQ(13832, GET_TRACE_OBJECT(2)->timestamp);
-  CHECK_EQ(2, GET_TRACE_OBJECT(2)->num_args);
+  CHECK_EQ(13832, platform.GetTraceObject(2)->timestamp);
+  CHECK_EQ(2, platform.GetTraceObject(2)->num_args);
 
-  CHECK_EQ(20683, GET_TRACE_OBJECT(3)->timestamp);
-  CHECK_EQ(32832, GET_TRACE_OBJECT(4)->timestamp);
+  CHECK_EQ(20683, platform.GetTraceObject(3)->timestamp);
+  CHECK_EQ(32832, platform.GetTraceObject(4)->timestamp);
 }
 
 TEST(BuiltinsIsTraceCategoryEnabled) {
@@ -342,7 +338,7 @@ TEST(BuiltinsTrace) {
                       .As<v8::Boolean>();
 
     CHECK(!result->BooleanValue(isolate));
-    CHECK_EQ(0, GET_TRACE_OBJECTS_LIST->size());
+    CHECK_EQ(0, platform.NumberOfTraceObjects());
   }
 
   // Test with enabled category
@@ -361,12 +357,12 @@ TEST(BuiltinsTrace) {
                       .As<v8::Boolean>();
 
     CHECK(result->BooleanValue(isolate));
-    CHECK_EQ(1, GET_TRACE_OBJECTS_LIST->size());
+    CHECK_EQ(1, platform.NumberOfTraceObjects());
 
-    CHECK_EQ(123, GET_TRACE_OBJECT(0)->id);
-    CHECK_EQ('b', GET_TRACE_OBJECT(0)->phase);
-    CHECK_EQ("name", GET_TRACE_OBJECT(0)->name);
-    CHECK_EQ(1, GET_TRACE_OBJECT(0)->num_args);
+    CHECK_EQ(123, platform.GetTraceObject(0)->id);
+    CHECK_EQ('b', platform.GetTraceObject(0)->phase);
+    CHECK_EQ("name", platform.GetTraceObject(0)->name);
+    CHECK_EQ(1, platform.GetTraceObject(0)->num_args);
   }
 
   // Test with enabled utf8 category
@@ -385,11 +381,11 @@ TEST(BuiltinsTrace) {
                       .As<v8::Boolean>();
 
     CHECK(result->BooleanValue(isolate));
-    CHECK_EQ(2, GET_TRACE_OBJECTS_LIST->size());
+    CHECK_EQ(2, platform.NumberOfTraceObjects());
 
-    CHECK_EQ(123, GET_TRACE_OBJECT(1)->id);
-    CHECK_EQ('b', GET_TRACE_OBJECT(1)->phase);
-    CHECK_EQ("name\u20ac", GET_TRACE_OBJECT(1)->name);
-    CHECK_EQ(1, GET_TRACE_OBJECT(1)->num_args);
+    CHECK_EQ(123, platform.GetTraceObject(1)->id);
+    CHECK_EQ('b', platform.GetTraceObject(1)->phase);
+    CHECK_EQ("name\u20ac", platform.GetTraceObject(1)->name);
+    CHECK_EQ(1, platform.GetTraceObject(1)->num_args);
   }
 }
