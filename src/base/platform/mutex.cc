@@ -6,8 +6,12 @@
 
 #include <errno.h>
 
+#include <iostream>
+
 namespace v8 {
 namespace base {
+
+Mutex debug_print;
 
 #if V8_OS_POSIX
 
@@ -52,13 +56,14 @@ static V8_INLINE void DestroyNativeHandle(pthread_mutex_t* mutex) {
   USE(result);
 }
 
-
-static V8_INLINE void LockNativeHandle(pthread_mutex_t* mutex) {
+static V8_INLINE void LockNativeHandle(pthread_mutex_t* mutex,
+                                       uint32_t mutex_id) {
   int result = pthread_mutex_lock(mutex);
+  if (result != 0)
+    std::cout << "LockNativeHandle fails on mutex_id=" << mutex_id << std::endl;
   DCHECK_EQ(0, result);
   USE(result);
 }
-
 
 static V8_INLINE void UnlockNativeHandle(pthread_mutex_t* mutex) {
   int result = pthread_mutex_unlock(mutex);
@@ -76,8 +81,16 @@ static V8_INLINE bool TryLockNativeHandle(pthread_mutex_t* mutex) {
   return true;
 }
 
+uint32_t next_mutex_id = 0;
 
 Mutex::Mutex() {
+  mutex_id = next_mutex_id++;
+  if (mutex_id == 235 || mutex_id == 239 || mutex_id == 243 ||
+      mutex_id == 259 || mutex_id == 251) {
+    debug_print.Lock();
+    std::cout << "Mutex::Mutex/" << mutex_id << std::endl;
+    debug_print.Unlock();
+  }
   InitializeNativeHandle(&native_handle_);
 #ifdef DEBUG
   level_ = 0;
@@ -86,24 +99,48 @@ Mutex::Mutex() {
 
 
 Mutex::~Mutex() {
+  if (mutex_id == 235 || mutex_id == 239 || mutex_id == 243 ||
+      mutex_id == 259 || mutex_id == 251) {
+    debug_print.Lock();
+    std::cout << "Mutex::~Mutex/" << mutex_id << std::endl;
+    debug_print.Unlock();
+  }
   DestroyNativeHandle(&native_handle_);
   DCHECK_EQ(0, level_);
 }
 
 
 void Mutex::Lock() {
-  LockNativeHandle(&native_handle_);
+  if (mutex_id == 235 || mutex_id == 239 || mutex_id == 243 ||
+      mutex_id == 259 || mutex_id == 251) {
+    debug_print.Lock();
+    std::cout << "Mutex::Lock/" << mutex_id << std::endl;
+    debug_print.Unlock();
+  }
+  LockNativeHandle(&native_handle_, mutex_id);
   AssertUnheldAndMark();
 }
 
 
 void Mutex::Unlock() {
+  if (mutex_id == 235 || mutex_id == 239 || mutex_id == 243 ||
+      mutex_id == 259 || mutex_id == 251) {
+    debug_print.Lock();
+    std::cout << "Mutex::Unlock/" << mutex_id << std::endl;
+    debug_print.Unlock();
+  }
   AssertHeldAndUnmark();
   UnlockNativeHandle(&native_handle_);
 }
 
 
 bool Mutex::TryLock() {
+  if (mutex_id == 235 || mutex_id == 239 || mutex_id == 243 ||
+      mutex_id == 259 || mutex_id == 251) {
+    debug_print.Lock();
+    std::cout << "Mutex::TryLock/" << mutex_id << std::endl;
+    debug_print.Unlock();
+  }
   if (!TryLockNativeHandle(&native_handle_)) {
     return false;
   }
@@ -127,7 +164,7 @@ RecursiveMutex::~RecursiveMutex() {
 
 
 void RecursiveMutex::Lock() {
-  LockNativeHandle(&native_handle_);
+  LockNativeHandle(&native_handle_, 0);
 #ifdef DEBUG
   DCHECK_LE(0, level_);
   level_++;

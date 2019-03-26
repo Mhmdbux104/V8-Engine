@@ -67,7 +67,10 @@ class V8_BASE_EXPORT Mutex final {
     return native_handle_;
   }
 
+  uint32_t id() { return mutex_id; }
+
  private:
+  uint32_t mutex_id;
   NativeHandle native_handle_;
 #ifdef DEBUG
   int level_;
