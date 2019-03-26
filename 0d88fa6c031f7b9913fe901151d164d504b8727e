@@ -16,6 +16,24 @@
       "revId": "0d88fa6c031f7b9913fe901151d164d504b8727e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a832f971_3ee294d4",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-26T10:53:24Z",
+      "side": 0,
+      "message": "This code path also uses PublishCodeLocked, so we already upref :)",
+      "parentUuid": "a8259b6f_ef6beb00",
+      "revId": "0d88fa6c031f7b9913fe901151d164d504b8727e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
