@@ -16,6 +16,24 @@
       "revId": "ae30d25721de2dda2231fa7e5439876fcd222922",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e528cab3_10a6e2c8",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-26T14:18:07Z",
+      "side": 1,
+      "message": "Ack, that makes sense. Requires exposing the DecrementRefCount method, made it a static method on WasmCode now.",
+      "parentUuid": "5c24a61b_ff72e266",
+      "revId": "ae30d25721de2dda2231fa7e5439876fcd222922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
