@@ -89,8 +89,8 @@ struct PreparseByteDataConstants {
       4 * kVarint32MaxSize + 1 * kUint8Size;
 };
 
-class PreparseDataBuilder : public ZoneObject,
-                            public PreparseByteDataConstants {
+class V8_EXPORT_PRIVATE PreparseDataBuilder : public ZoneObject,
+                                              public PreparseByteDataConstants {
  public:
   // Create a PreparseDataBuilder object which will collect data as we
   // parse.
@@ -271,8 +271,8 @@ class ConsumedPreparseData {
  public:
   // Creates a ConsumedPreparseData representing the data of an on-heap
   // PreparseData |data|.
-  static std::unique_ptr<ConsumedPreparseData> For(Isolate* isolate,
-                                                   Handle<PreparseData> data);
+  V8_EXPORT_PRIVATE static std::unique_ptr<ConsumedPreparseData> For(
+      Isolate* isolate, Handle<PreparseData> data);
 
   // Creates a ConsumedPreparseData representing the data of an off-heap
   // ZonePreparseData |data|.

@@ -31,7 +31,7 @@ class StringSet;
 class VariableProxy;
 
 // A hash map to support fast variable declaration and lookup.
-class VariableMap: public ZoneHashMap {
+class V8_EXPORT_PRIVATE VariableMap : public ZoneHashMap {
  public:
   explicit VariableMap(Zone* zone);
 
