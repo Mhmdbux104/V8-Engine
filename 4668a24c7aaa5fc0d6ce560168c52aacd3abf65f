@@ -1,0 +1,175 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64e329f3_8e1ae149",
+        "filename": "src/wasm/compilation-environment.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-26T15:22:40Z",
+      "side": 1,
+      "message": "If you ask me, we could just drop the parameter names. They don\u0027t add any value here. But note that the style guide is not clear on that, and different people have different opinions ;)",
+      "range": {
+        "startLine": 123,
+        "startChar": 1,
+        "endLine": 124,
+        "endChar": 68
+      },
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c399a2d_fa2120db",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-26T15:22:40Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 68
+      },
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57d11fb6_70543f00",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-26T15:22:40Z",
+      "side": 1,
+      "message": "Is there a reason to not just merge the lazy units with the top tier units? Shouldn\u0027t they be the same priority? Or is this about ordering? Would switching from a stack (in the form of std::vector) to a queue help?",
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25575453_afba0e6c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-26T15:22:40Z",
+      "side": 1,
+      "message": "While we refactor this, we should drop the {Isolate} parameter. Just pass {Counters} and {AccountingAllocator} directly.",
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6685cc5_36ccb30f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-26T15:22:40Z",
+      "side": 1,
+      "message": "I don\u0027t thiks it\u0027s worth having this as a separate method. Just call {ValidateSequentially} followed by {native_module-\u003eUseLazyStub}. No need for the error check, since the module won\u0027t be used in the error case anyway, so it does not matter whether we set the lazy stub or not.",
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b041176_8672553b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-26T15:22:40Z",
+      "side": 1,
+      "message": "nit: wasm_module",
+      "range": {
+        "startLine": 609,
+        "startChar": 7,
+        "endLine": 609,
+        "endChar": 17
+      },
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32910a1a_b82c339f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1693,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-26T15:22:40Z",
+      "side": 1,
+      "message": "Looks like this DCHECK becomes too complex to serve any purpose any more. Just remove it.",
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67c8f8ed_24c74af9",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-26T15:22:40Z",
+      "side": 1,
+      "message": "Argh, we should really try to merge ExecutionTier with WasmCode::Tier. Can you leave a TODO(wasm) somewhere please?",
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4d5c0aa_5d31e2be",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-26T15:22:40Z",
+      "side": 1,
+      "message": "suggestion: Add parenthesis around the method name to improve readability of the comment: \"({UseLazyStubs})\".",
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
