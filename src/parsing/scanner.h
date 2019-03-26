@@ -204,7 +204,7 @@ class Utf16CharacterStream {
 // ----------------------------------------------------------------------------
 // JavaScript Scanner.
 
-class Scanner {
+class V8_EXPORT_PRIVATE Scanner {
  public:
   // Scoped helper for a re-settable bookmark.
   class BookmarkScope {

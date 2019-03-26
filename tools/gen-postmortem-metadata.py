@@ -393,12 +393,12 @@ def load_objects_from_file(objfilename, checktypes):
                         typestr += line;
                         continue;
 
-                match = re.match('class (\w[^:]*)(: public (\w[^{]*))?\s*{\s*',
+                match = re.match('class( V8_EXPORT(_PRIVATE)?)? (\w[^:]*)(: public (\w[^{]*))?\s*{\s*',
                     line);
 
                 if (match):
-                        klass = match.group(1).strip();
-                        pklass = match.group(3);
+                        klass = match.group(3).strip();
+                        pklass = match.group(5);
                         if (pklass):
                                 pklass = pklass.strip();
                         klasses[klass] = { 'parent': pklass };
