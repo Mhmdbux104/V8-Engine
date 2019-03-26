@@ -52,6 +52,24 @@
       "revId": "0d88fa6c031f7b9913fe901151d164d504b8727e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "520e2d71_ad5cb8c9",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-26T17:08:34Z",
+      "side": 0,
+      "message": "The contract is that the code is put in the top-most surrounding {WasmCodeRefScope} by the code that \"produces\" the {WasmCode*}.\nI added a comment now that this happens inside {PublishCodeLocked}.",
+      "parentUuid": "1d2b25f7_51000361",
+      "revId": "0d88fa6c031f7b9913fe901151d164d504b8727e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
