@@ -22,6 +22,30 @@
       "revId": "00a9b6448f56c7b0de89b9011b70df75af9d911c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2af0a3d_79764d17",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-03-26T18:33:27Z",
+      "side": 1,
+      "message": "Yeah, I was kind of surprised about this too -- but constexpr doesn\u0027t work either. It seems that this was fixed in C++17 though: https://en.cppreference.com/w/cpp/language/static#Constant_static_members",
+      "parentUuid": "ac61eba0_cb5e4730",
+      "range": {
+        "startLine": 31,
+        "startChar": 32,
+        "endLine": 31,
+        "endChar": 42
+      },
+      "revId": "00a9b6448f56c7b0de89b9011b70df75af9d911c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
