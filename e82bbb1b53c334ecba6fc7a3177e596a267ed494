@@ -139,6 +139,24 @@
       "revId": "e82bbb1b53c334ecba6fc7a3177e596a267ed494",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a54174d_465c68d8",
+        "filename": "test/unittests/wasm/wasm-code-manager-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-03-26T14:34:30Z",
+      "side": 1,
+      "message": "I don\u0027t feel strongly here, but it is nice to avoid base::Optional, since it kind of screws up the lexical nesting of scopes.",
+      "parentUuid": "4e6cda0d_b0f406ea",
+      "revId": "e82bbb1b53c334ecba6fc7a3177e596a267ed494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
