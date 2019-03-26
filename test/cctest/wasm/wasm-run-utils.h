@@ -546,6 +546,7 @@ class WasmRunner : public WasmRunnerBase {
   Handle<Code> GetWrapperCode() { return wrapper_.GetWrapperCode(); }
 
  private:
+  wasm::WasmCodeRefScope code_ref_scope_;
   std::vector<Handle<JSFunction>> jsfuncs_;
 };
 

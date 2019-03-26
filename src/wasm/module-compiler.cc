@@ -322,6 +322,7 @@ void CompileLazy(Isolate* isolate, NativeModule* native_module,
       &env, native_module->compilation_state()->GetWireBytesStorage(),
       isolate->counters(),
       Impl(native_module->compilation_state())->detected_features());
+  WasmCodeRefScope code_ref_scope;
   WasmCode* code = native_module->AddCompiledCode(std::move(result));
 
   // During lazy compilation, we should never get compilation errors. The module
@@ -483,6 +484,7 @@ bool FetchAndExecuteCompilationUnit(CompilationEnv* env,
       env, compilation_state->GetWireBytesStorage(), counters, detected);
 
   if (result.succeeded()) {
+    WasmCodeRefScope code_ref_scope;
     WasmCode* code = native_module->AddCompiledCode(std::move(result));
     compilation_state->OnFinishedUnit(result.requested_tier, code);
   } else {
@@ -700,6 +702,7 @@ class BackgroundCompileTask : public CancelableTask {
     auto publish_results =
         [&results_to_publish](BackgroundCompileScope* compile_scope) {
           if (results_to_publish.empty()) return;
+          WasmCodeRefScope code_ref_scope;
           // TODO(clemensh): Refactor {OnFinishedUnit} and remove this.
           std::vector<ExecutionTier> requested_tiers;
           requested_tiers.reserve(results_to_publish.size());
@@ -1682,6 +1685,8 @@ void CompilationStateImpl::OnFinishedUnit(ExecutionTier tier, WasmCode* code) {
     callbacks_.clear();
   }
 
+  // TODO(wasm): Logging does not need to happen under the log, and it also
+  // feels like does not really belong here.
   if (code != nullptr) native_module_->engine()->LogCode(code);
 }
 
