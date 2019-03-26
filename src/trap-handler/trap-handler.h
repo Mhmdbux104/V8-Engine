@@ -62,7 +62,7 @@ void V8_EXPORT_PRIVATE ReleaseHandlerData(int index);
 #define THREAD_LOCAL __thread
 #endif
 
-extern bool g_is_trap_handler_enabled;
+V8_EXPORT_PRIVATE extern bool g_is_trap_handler_enabled;
 // Enables trap handling for WebAssembly bounds checks.
 //
 // use_v8_handler indicates that V8 should install its own handler

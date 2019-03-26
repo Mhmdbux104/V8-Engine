@@ -24,7 +24,8 @@ void ManagedObjectFinalizerSecondPass(const v8::WeakCallbackInfo<void>& data) {
 
 // Called by the GC in its first pass when a Managed<CppType> is
 // garbage collected.
-void ManagedObjectFinalizer(const v8::WeakCallbackInfo<void>& data) {
+void V8_EXPORT_PRIVATE
+ManagedObjectFinalizer(const v8::WeakCallbackInfo<void>& data) {
   auto destructor =
       reinterpret_cast<ManagedPtrDestructor*>(data.GetParameter());
   GlobalHandles::Destroy(destructor->global_handle_location_);

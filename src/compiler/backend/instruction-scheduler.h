@@ -26,7 +26,7 @@ enum ArchOpcodeFlags {
                                  // zero.
 };
 
-class InstructionScheduler final : public ZoneObject {
+class V8_EXPORT_PRIVATE InstructionScheduler final : public ZoneObject {
  public:
   InstructionScheduler(Zone* zone, InstructionSequence* sequence);
 
