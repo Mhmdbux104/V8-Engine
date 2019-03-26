@@ -128,7 +128,8 @@ class CompilationStateImpl {
   // Set the number of compilations unit expected to be executed. Needs to be
   // set before {AddCompilationUnits} is run, which triggers background
   // compilation.
-  void SetNumberOfFunctionsToCompile(int num_functions);
+  void SetNumberOfFunctionsToCompile(uint32_t num_functions,
+                                     uint32_t num_lazy_functions);
 
   // Add the callback function to be called on compilation events. Needs to be
   // set before {AddCompilationUnits} is run to ensure that it receives all
@@ -138,10 +139,12 @@ class CompilationStateImpl {
   // Inserts new functions to compile and kicks off compilation.
   void AddCompilationUnits(
       std::vector<std::unique_ptr<WasmCompilationUnit>>& baseline_units,
-      std::vector<std::unique_ptr<WasmCompilationUnit>>& tiering_units);
+      std::vector<std::unique_ptr<WasmCompilationUnit>>& top_tier_units);
+  void AddLazyCompilationUnit(std::unique_ptr<WasmCompilationUnit> lazy_unit);
   std::unique_ptr<WasmCompilationUnit> GetNextCompilationUnit();
 
-  void OnFinishedUnit(ExecutionTier, WasmCode*);
+  void OnFinishedUnit(WasmCompilationResult result);
+  void OnFinishedUnits(Vector<WasmCompilationResult> result_vector);
 
   void ReportDetectedFeatures(const WasmFeatures& detected);
   void OnBackgroundTaskStopped(const WasmFeatures& detected);
@@ -157,9 +160,9 @@ class CompilationStateImpl {
 
   bool baseline_compilation_finished() const {
     base::MutexGuard guard(&callbacks_mutex_);
-    return outstanding_baseline_units_ == 0 ||
-           (compile_mode_ == CompileMode::kTiering &&
-            outstanding_tiering_units_ == 0);
+    DCHECK_LE(outstanding_baseline_criterions_,
+              outstanding_top_tier_criterions_);
+    return outstanding_baseline_criterions_ == 0;
   }
 
   CompileMode compile_mode() const { return compile_mode_; }
@@ -195,7 +198,8 @@ class CompilationStateImpl {
   // Protected by {mutex_}:
 
   std::vector<std::unique_ptr<WasmCompilationUnit>> baseline_compilation_units_;
-  std::vector<std::unique_ptr<WasmCompilationUnit>> tiering_compilation_units_;
+  std::vector<std::unique_ptr<WasmCompilationUnit>> top_tier_compilation_units_;
+  std::vector<std::unique_ptr<WasmCompilationUnit>> lazy_compilation_units_;
 
   int num_background_tasks_ = 0;
 
@@ -222,8 +226,8 @@ class CompilationStateImpl {
   // Callback functions to be called on compilation events.
   std::vector<CompilationState::callback_t> callbacks_;
 
-  int outstanding_baseline_units_ = 0;
-  int outstanding_tiering_units_ = 0;
+  int outstanding_baseline_criterions_ = 0;
+  int outstanding_top_tier_criterions_ = 0;
 
   // End of fields protected by {callbacks_mutex_}.
   //////////////////////////////////////////////////////////////////////////////
@@ -275,8 +279,12 @@ void CompilationState::AddCallback(CompilationState::callback_t callback) {
 
 bool CompilationState::failed() const { return Impl(this)->failed(); }
 
-void CompilationState::OnFinishedUnit(ExecutionTier tier, WasmCode* code) {
-  Impl(this)->OnFinishedUnit(tier, code);
+void CompilationState::OnFinishedUnit(WasmCompilationResult result) {
+  Impl(this)->OnFinishedUnit(std::move(result));
+}
+
+void CompilationState::OnFinishedUnits(Vector<WasmCompilationResult> results) {
+  Impl(this)->OnFinishedUnits(std::move(results));
 }
 
 // static
@@ -290,67 +298,10 @@ std::unique_ptr<CompilationState> CompilationState::New(
 // End of PIMPL implementation of {CompilationState}.
 //////////////////////////////////////////////////////
 
-void CompileLazy(Isolate* isolate, NativeModule* native_module,
-                 uint32_t func_index) {
-  Counters* counters = isolate->counters();
-  HistogramTimerScope lazy_time_scope(counters->wasm_lazy_compilation_time());
-
-  DCHECK(!native_module->lazy_compile_frozen());
-
-  base::ElapsedTimer compilation_timer;
-
-  NativeModuleModificationScope native_module_modification_scope(native_module);
-
-  DCHECK(!native_module->has_code(static_cast<uint32_t>(func_index)));
-
-  compilation_timer.Start();
-
-  TRACE_LAZY("Compiling wasm-function#%d.\n", func_index);
-
-  const uint8_t* module_start = native_module->wire_bytes().start();
-
-  const WasmFunction* func = &native_module->module()->functions[func_index];
-  FunctionBody func_body{func->sig, func->code.offset(),
-                         module_start + func->code.offset(),
-                         module_start + func->code.end_offset()};
-
-  ExecutionTier tier =
-      WasmCompilationUnit::GetDefaultExecutionTier(native_module->module());
-  WasmCompilationUnit unit(isolate->wasm_engine(), func_index, tier);
-  CompilationEnv env = native_module->CreateCompilationEnv();
-  WasmCompilationResult result = unit.ExecuteCompilation(
-      &env, native_module->compilation_state()->GetWireBytesStorage(),
-      isolate->counters(),
-      Impl(native_module->compilation_state())->detected_features());
-  WasmCode* code = native_module->AddCompiledCode(std::move(result));
-
-  // During lazy compilation, we should never get compilation errors. The module
-  // was verified before starting execution with lazy compilation.
-  // This might be OOM, but then we cannot continue execution anyway.
-  // TODO(clemensh): According to the spec, we can actually skip validation at
-  // module creation time, and return a function that always traps here.
-  CHECK(!native_module->compilation_state()->failed());
-
-  // The code we just produced should be the one that was requested.
-  DCHECK_EQ(func_index, code->index());
-
-  if (WasmCode::ShouldBeLogged(isolate)) code->LogCode(isolate);
-
-  int64_t func_size =
-      static_cast<int64_t>(func->code.end_offset() - func->code.offset());
-  int64_t compilation_time = compilation_timer.Elapsed().InMicroseconds();
-
-  counters->wasm_lazily_compiled_functions()->Increment();
-
-  counters->wasm_lazy_compilation_throughput()->AddSample(
-      compilation_time != 0 ? static_cast<int>(func_size / compilation_time)
-                            : 0);
-}
-
 namespace {
 
-ExecutionTier apply_hint_to_execution_tier(WasmCompilationHintTier hint,
-                                           ExecutionTier default_tier) {
+ExecutionTier ApplyHintToExecutionTier(WasmCompilationHintTier hint,
+                                       ExecutionTier default_tier) {
   switch (hint) {
     case WasmCompilationHintTier::kDefault:
       return default_tier;
@@ -360,6 +311,75 @@ ExecutionTier apply_hint_to_execution_tier(WasmCompilationHintTier hint,
       return ExecutionTier::kBaseline;
     case WasmCompilationHintTier::kOptimized:
       return ExecutionTier::kOptimized;
+  }
+  UNREACHABLE();
+}
+
+const WasmCompilationHint* GetCompilationHint(const WasmModule* module,
+                                              uint32_t func_index) {
+  CHECK_LE(module->num_imported_functions, func_index);
+  uint32_t hint_index = func_index - module->num_imported_functions;
+  const std::vector<WasmCompilationHint>& compilation_hints =
+      module->compilation_hints;
+  if (hint_index < compilation_hints.size()) {
+    return &(compilation_hints[hint_index]);
+  }
+  return nullptr;
+}
+
+bool IsLazyCompilation(const WasmModule* module,
+                       const WasmFeatures& enabled_features,
+                       uint32_t func_index) {
+  if (enabled_features.compilation_hints) {
+    const WasmCompilationHint* hint = GetCompilationHint(module, func_index);
+    if (hint != nullptr) {
+      return hint->strategy == WasmCompilationHintStrategy::kLazy;
+    }
+  }
+  return false;
+}
+
+struct ExecutionTierPair {
+  ExecutionTier baseline_tier;
+  ExecutionTier top_tier;
+};
+
+ExecutionTierPair GetRequestedExecutionTiers(
+    const WasmModule* module, CompileMode compile_mode,
+    const WasmFeatures& enabled_features, uint32_t func_index) {
+  ExecutionTierPair result;
+  switch (compile_mode) {
+    case CompileMode::kRegular:
+      result.baseline_tier =
+          WasmCompilationUnit::GetDefaultExecutionTier(module);
+      result.top_tier = result.baseline_tier;
+      return result;
+    case CompileMode::kTiering:
+
+      // Default tiering behaviour.
+      result.baseline_tier = ExecutionTier::kBaseline;
+      result.top_tier = ExecutionTier::kOptimized;
+
+      // Check if compilation hints override default tiering behaviour.
+      if (enabled_features.compilation_hints) {
+        const WasmCompilationHint* hint =
+            GetCompilationHint(module, func_index);
+        if (hint != nullptr) {
+          result.baseline_tier =
+              ApplyHintToExecutionTier(hint->first_tier, result.baseline_tier);
+          result.top_tier =
+              ApplyHintToExecutionTier(hint->second_tier, result.top_tier);
+        }
+      }
+
+      // Correct top tier if necessary.
+      static_assert(ExecutionTier::kInterpreter < ExecutionTier::kBaseline &&
+                        ExecutionTier::kBaseline < ExecutionTier::kOptimized,
+                    "Assume an order on execution tiers");
+      if (result.baseline_tier > result.top_tier) {
+        result.top_tier = result.baseline_tier;
+      }
+      return result;
   }
   UNREACHABLE();
 }
@@ -376,49 +396,14 @@ class CompilationUnitBuilder {
         default_tier_(WasmCompilationUnit::GetDefaultExecutionTier(
             native_module->module())) {}
 
-  void AddUnit(uint32_t func_index) {
-    switch (compilation_state()->compile_mode()) {
-      case CompileMode::kRegular:
-        baseline_units_.emplace_back(CreateUnit(func_index, default_tier_));
-        return;
-      case CompileMode::kTiering:
-
-        // Default tiering behaviour.
-        ExecutionTier first_tier = ExecutionTier::kBaseline;
-        ExecutionTier second_tier = ExecutionTier::kOptimized;
-
-        // Check if compilation hints override default tiering behaviour.
-        if (native_module_->enabled_features().compilation_hints) {
-          // Find compilation hint.
-          CHECK_LE(native_module_->num_imported_functions(), func_index);
-          uint32_t hint_index =
-              func_index - native_module_->num_imported_functions();
-          const std::vector<WasmCompilationHint>& compilation_hints =
-              native_module_->module()->compilation_hints;
-          if (hint_index < compilation_hints.size()) {
-            WasmCompilationHint hint = compilation_hints[hint_index];
-
-            // Apply compilation hint.
-            first_tier =
-                apply_hint_to_execution_tier(hint.first_tier, first_tier);
-            second_tier =
-                apply_hint_to_execution_tier(hint.second_tier, second_tier);
-          }
-        }
-
-        // Create compilation units and suppress duplicate compilation.
-        baseline_units_.emplace_back(
-            CreateUnit(func_index, std::move(first_tier)));
-        static_assert(ExecutionTier::kInterpreter < ExecutionTier::kBaseline &&
-                          ExecutionTier::kBaseline < ExecutionTier::kOptimized,
-                      "Assume an order on execution tiers");
-        if (first_tier < second_tier) {
-          tiering_units_.emplace_back(
-              CreateUnit(func_index, std::move(second_tier)));
-        }
-        return;
+  void AddUnits(uint32_t func_index) {
+    ExecutionTierPair tiers = GetRequestedExecutionTiers(
+        native_module_->module(), compilation_state()->compile_mode(),
+        native_module_->enabled_features(), func_index);
+    baseline_units_.emplace_back(CreateUnit(func_index, tiers.baseline_tier));
+    if (tiers.baseline_tier != tiers.top_tier) {
+      tiering_units_.emplace_back(CreateUnit(func_index, tiers.top_tier));
     }
-    UNREACHABLE();
   }
 
   bool Commit() {
@@ -451,10 +436,77 @@ class CompilationUnitBuilder {
   std::vector<std::unique_ptr<WasmCompilationUnit>> tiering_units_;
 };
 
-bool compile_lazy(const WasmModule* module) {
-  return FLAG_wasm_lazy_compilation ||
-         (FLAG_asm_wasm_lazy_compilation && module->origin == kAsmJsOrigin);
+}  // namespace
+
+void CompileLazy(Isolate* isolate, NativeModule* native_module,
+                 uint32_t func_index) {
+  Counters* counters = isolate->counters();
+  HistogramTimerScope lazy_time_scope(counters->wasm_lazy_compilation_time());
+
+  DCHECK(!native_module->lazy_compile_frozen());
+
+  base::ElapsedTimer compilation_timer;
+
+  NativeModuleModificationScope native_module_modification_scope(native_module);
+
+  DCHECK(!native_module->has_code(static_cast<uint32_t>(func_index)));
+
+  compilation_timer.Start();
+
+  TRACE_LAZY("Compiling wasm-function#%d.\n", func_index);
+
+  const uint8_t* module_start = native_module->wire_bytes().start();
+
+  const WasmFunction* func = &native_module->module()->functions[func_index];
+  FunctionBody func_body{func->sig, func->code.offset(),
+                         module_start + func->code.offset(),
+                         module_start + func->code.end_offset()};
+
+  CompilationStateImpl* compilation_state =
+      Impl(native_module->compilation_state());
+  ExecutionTierPair tiers = GetRequestedExecutionTiers(
+      native_module->module(), compilation_state->compile_mode(),
+      native_module->enabled_features(), func_index);
+
+  WasmCompilationUnit baseline_unit(isolate->wasm_engine(), func_index,
+                                    tiers.baseline_tier);
+  CompilationEnv env = native_module->CreateCompilationEnv();
+  WasmCompilationResult result = baseline_unit.ExecuteCompilation(
+      &env, compilation_state->GetWireBytesStorage(), isolate->counters(),
+      compilation_state->detected_features());
+  WasmCodeUpdate update = native_module->AddCompiledCode(std::move(result));
+  WasmCode* code = update.code;
+
+  if (tiers.baseline_tier != tiers.top_tier) {
+    auto tiering_unit = base::make_unique<WasmCompilationUnit>(
+        isolate->wasm_engine(), func_index, tiers.top_tier);
+    compilation_state->AddLazyCompilationUnit(std::move(tiering_unit));
+  }
+
+  // During lazy compilation, we should never get compilation errors. The module
+  // was verified before starting execution with lazy compilation.
+  // This might be OOM, but then we cannot continue execution anyway.
+  // TODO(clemensh): According to the spec, we can actually skip validation at
+  // module creation time, and return a function that always traps here.
+  CHECK(!compilation_state->failed());
+
+  // The code we just produced should be the one that was requested.
+  DCHECK_EQ(func_index, code->index());
+
+  if (WasmCode::ShouldBeLogged(isolate)) code->LogCode(isolate);
+
+  int64_t func_size =
+      static_cast<int64_t>(func->code.end_offset() - func->code.offset());
+  int64_t compilation_time = compilation_timer.Elapsed().InMicroseconds();
+
+  counters->wasm_lazily_compiled_functions()->Increment();
+
+  counters->wasm_lazy_compilation_throughput()->AddSample(
+      compilation_time != 0 ? static_cast<int>(func_size / compilation_time)
+                            : 0);
 }
+
+namespace {
 
 void RecordStats(const Code code, Counters* counters) {
   counters->wasm_generated_code_size()->Increment(code->body_size());
@@ -477,35 +529,113 @@ bool FetchAndExecuteCompilationUnit(CompilationEnv* env,
 
   std::unique_ptr<WasmCompilationUnit> unit =
       compilation_state->GetNextCompilationUnit();
+
   if (unit == nullptr) return false;
 
   WasmCompilationResult result = unit->ExecuteCompilation(
       env, compilation_state->GetWireBytesStorage(), counters, detected);
 
   if (result.succeeded()) {
-    WasmCode* code = native_module->AddCompiledCode(std::move(result));
-    compilation_state->OnFinishedUnit(result.requested_tier, code);
+    compilation_state->OnFinishedUnit(std::move(result));
   } else {
     compilation_state->SetError();
   }
-
   return true;
 }
 
-void InitializeCompilationUnits(NativeModule* native_module,
+void ValidateSequentially(Isolate* isolate, NativeModule* native_module,
+                          uint32_t func_index, ErrorThrower* thrower) {
+  DCHECK(!thrower->error());
+
+  const WasmModule* module = native_module->module();
+  ModuleWireBytes wire_bytes{native_module->wire_bytes()};
+  const WasmFunction* func = &module->functions[func_index];
+
+  Vector<const uint8_t> code = wire_bytes.GetFunctionBytes(func);
+  FunctionBody body{func->sig, func->code.offset(), code.start(), code.end()};
+  DecodeResult result;
+  {
+    auto time_counter = SELECT_WASM_COUNTER(isolate->counters(), module->origin,
+                                            wasm_decode, function_time);
+
+    TimedHistogramScope wasm_decode_function_time_scope(time_counter);
+    WasmFeatures detected;
+    result =
+        VerifyWasmCode(isolate->allocator(), native_module->enabled_features(),
+                       module, &detected, body);
+  }
+  if (result.failed()) {
+    WasmName name = wire_bytes.GetNameOrNull(func, module);
+    if (name.start() == nullptr) {
+      thrower->CompileError("Compiling function #%d failed: %s @+%u",
+                            func_index, result.error().message().c_str(),
+                            result.error().offset());
+    } else {
+      TruncatedUserString<> name(wire_bytes.GetNameOrNull(func, module));
+      thrower->CompileError("Compiling function #%d:\"%.*s\" failed: %s @+%u",
+                            func_index, name.length(), name.start(),
+                            result.error().message().c_str(),
+                            result.error().offset());
+    }
+  }
+}
+
+void ValidateSequentially(Isolate* isolate, NativeModule* native_module,
+                          ErrorThrower* thrower) {
+  DCHECK(!thrower->error());
+
+  uint32_t start = native_module->module()->num_imported_functions;
+  uint32_t end = start + native_module->module()->num_declared_functions;
+  for (uint32_t func_index = start; func_index < end; func_index++) {
+    ValidateSequentially(isolate, native_module, func_index, thrower);
+    if (thrower->error()) break;
+  }
+}
+
+void ValidateSequentiallyAndUseLazyStub(Isolate* isolate,
+                                        NativeModule* native_module,
+                                        ErrorThrower* thrower,
+                                        uint32_t func_index) {
+  ValidateSequentially(isolate, native_module, func_index, thrower);
+  if (thrower->error()) return;
+  native_module->UseLazyStub(func_index);
+}
+
+void InitializeCompilationUnits(Isolate* isolate, NativeModule* native_module,
+                                ErrorThrower* thrower,
                                 WasmEngine* wasm_engine) {
+  // Set number of functions that must be compiled to consider the module fully
+  // compiled.
+  auto wasmModule = native_module->module();
+  uint32_t num_functions = wasmModule->num_declared_functions;
+  uint32_t num_lazy_functions =
+      native_module->enabled_features().compilation_hints
+          ? wasmModule->num_lazy_compilation_hints
+          : 0;
+  CompilationStateImpl* compilation_state =
+      Impl(native_module->compilation_state());
+  compilation_state->SetNumberOfFunctionsToCompile(num_functions,
+                                                   num_lazy_functions);
+
   ModuleWireBytes wire_bytes(native_module->wire_bytes());
   const WasmModule* module = native_module->module();
   CompilationUnitBuilder builder(native_module, wasm_engine);
   uint32_t start = module->num_imported_functions;
   uint32_t end = start + module->num_declared_functions;
-  for (uint32_t i = start; i < end; ++i) {
-    builder.AddUnit(i);
+  for (uint32_t func_index = start; func_index < end; func_index++) {
+    if (IsLazyCompilation(module, native_module->enabled_features(),
+                          func_index)) {
+      ValidateSequentiallyAndUseLazyStub(isolate, native_module, thrower,
+                                         func_index);
+    } else {
+      builder.AddUnits(func_index);
+    }
   }
   builder.Commit();
 }
 
-void CompileInParallel(Isolate* isolate, NativeModule* native_module) {
+void CompileInParallel(Isolate* isolate, NativeModule* native_module,
+                       ErrorThrower* thrower) {
   // Data structures for the parallel compilation.
 
   //-----------------------------------------------------------------------
@@ -525,16 +655,14 @@ void CompileInParallel(Isolate* isolate, NativeModule* native_module) {
   CompilationStateImpl* compilation_state =
       Impl(native_module->compilation_state());
   DCHECK_GE(kMaxInt, native_module->module()->num_declared_functions);
-  int num_wasm_functions =
-      static_cast<int>(native_module->module()->num_declared_functions);
-  compilation_state->SetNumberOfFunctionsToCompile(num_wasm_functions);
 
   // 1) The main thread allocates a compilation unit for each wasm function
   //    and stores them in the vector {compilation_units} within the
   //    {compilation_state}. By adding units to the {compilation_state}, new
   //    {BackgroundCompileTask} instances are spawned which run on
   //    background threads.
-  InitializeCompilationUnits(native_module, isolate->wasm_engine());
+  InitializeCompilationUnits(isolate, native_module, thrower,
+                             isolate->wasm_engine());
 
   // 2) The background threads and the main thread pick one compilation unit at
   //    a time and execute the parallel phase of the compilation unit.
@@ -573,46 +701,9 @@ void CompileSequentially(Isolate* isolate, NativeModule* native_module) {
   UpdateFeatureUseCounts(isolate, detected);
 }
 
-void ValidateSequentially(Isolate* isolate, NativeModule* native_module,
-                          ErrorThrower* thrower) {
-  DCHECK(!thrower->error());
-
-  ModuleWireBytes wire_bytes{native_module->wire_bytes()};
-  const WasmModule* module = native_module->module();
-  uint32_t start = module->num_imported_functions;
-  uint32_t end = start + module->num_declared_functions;
-  for (uint32_t i = start; i < end; ++i) {
-    const WasmFunction* func = &module->functions[i];
-
-    Vector<const uint8_t> code = wire_bytes.GetFunctionBytes(func);
-    FunctionBody body{func->sig, func->code.offset(), code.start(), code.end()};
-    DecodeResult result;
-    {
-      auto time_counter = SELECT_WASM_COUNTER(
-          isolate->counters(), module->origin, wasm_decode, function_time);
-
-      TimedHistogramScope wasm_decode_function_time_scope(time_counter);
-      WasmFeatures detected;
-      result = VerifyWasmCode(isolate->allocator(),
-                              native_module->enabled_features(), module,
-                              &detected, body);
-    }
-    if (result.failed()) {
-      WasmName name = wire_bytes.GetNameOrNull(func, module);
-      if (name.start() == nullptr) {
-        thrower->CompileError("Compiling function #%d failed: %s @+%u", i,
-                              result.error().message().c_str(),
-                              result.error().offset());
-      } else {
-        TruncatedUserString<> name(wire_bytes.GetNameOrNull(func, module));
-        thrower->CompileError("Compiling function #%d:\"%.*s\" failed: %s @+%u",
-                              i, name.length(), name.start(),
-                              result.error().message().c_str(),
-                              result.error().offset());
-      }
-      break;
-    }
-  }
+bool compile_lazy(const WasmModule* module) {
+  return FLAG_wasm_lazy_compilation ||
+         (FLAG_asm_wasm_lazy_compilation && module->origin == kAsmJsOrigin);
 }
 
 void CompileNativeModule(Isolate* isolate, ErrorThrower* thrower,
@@ -631,8 +722,7 @@ void CompileNativeModule(Isolate* isolate, ErrorThrower* thrower,
       ValidateSequentially(isolate, native_module, thrower);
       if (thrower->error()) return;
     }
-
-    native_module->SetLazyBuiltin();
+    native_module->UseLazyStubs();
   } else {
     size_t funcs_to_compile =
         wasm_module->functions.size() - wasm_module->num_imported_functions;
@@ -642,7 +732,7 @@ void CompileNativeModule(Isolate* isolate, ErrorThrower* thrower,
         V8::GetCurrentPlatform()->NumberOfWorkerThreads() > 0;
 
     if (compile_parallel) {
-      CompileInParallel(isolate, native_module);
+      CompileInParallel(isolate, native_module, thrower);
     } else {
       CompileSequentially(isolate, native_module);
     }
@@ -700,26 +790,9 @@ class BackgroundCompileTask : public CancelableTask {
     auto publish_results =
         [&results_to_publish](BackgroundCompileScope* compile_scope) {
           if (results_to_publish.empty()) return;
-          // TODO(clemensh): Refactor {OnFinishedUnit} and remove this.
-          std::vector<ExecutionTier> requested_tiers;
-          requested_tiers.reserve(results_to_publish.size());
-          for (auto& result : results_to_publish) {
-            requested_tiers.push_back(result.requested_tier);
-          }
-
-          std::vector<WasmCode*> generated_code =
-              compile_scope->native_module()->AddCompiledCode(
-                  VectorOf(results_to_publish));
+          compile_scope->compilation_state()->OnFinishedUnits(
+              VectorOf(results_to_publish));
           results_to_publish.clear();
-
-          // Account for the finished compilation units.
-          // TODO(clemensh): This takes a lock on each invokation. Only do this
-          // once and pass accumulated counts.
-          DCHECK_EQ(generated_code.size(), requested_tiers.size());
-          for (size_t i = 0; i < generated_code.size(); ++i) {
-            compile_scope->compilation_state()->OnFinishedUnit(
-                requested_tiers[i], generated_code[i]);
-          }
         };
 
     bool compilation_failed = false;
@@ -1278,11 +1351,14 @@ class AsyncCompileJob::PrepareAndStartCompile : public CompileStep {
       // InitializeCompilationUnits always returns 0 for streaming compilation,
       // then DoAsync would do the same as NextStep already.
 
-      compilation_state->SetNumberOfFunctionsToCompile(
-          module_->num_declared_functions);
       // Add compilation units and kick off compilation.
-      InitializeCompilationUnits(job->native_module_.get(),
-                                 job->isolate()->wasm_engine());
+      auto isolate = job->isolate();
+      ErrorThrower thrower(isolate, "WebAssembly.compile()");
+      InitializeCompilationUnits(isolate, job->native_module_.get(), &thrower,
+                                 isolate->wasm_engine());
+      if (thrower.error()) {
+        job->DoSync<CompileFailed>();
+      }
     }
   }
 };
@@ -1448,11 +1524,19 @@ bool AsyncStreamingProcessor::ProcessCodeSectionHeader(
   // task.
   job_->DoImmediately<AsyncCompileJob::PrepareAndStartCompile>(
       decoder_.shared_module(), false);
-  job_->native_module_->compilation_state()->SetWireBytesStorage(
-      std::move(wire_bytes_storage));
-
   auto* compilation_state = Impl(job_->native_module_->compilation_state());
-  compilation_state->SetNumberOfFunctionsToCompile(functions_count);
+  compilation_state->SetWireBytesStorage(std::move(wire_bytes_storage));
+
+  // Set number of functions that must be compiled to consider the module fully
+  // compiled.
+  auto wasmModule = job_->native_module_->module();
+  uint32_t num_functions = wasmModule->num_declared_functions;
+  auto enabled_features = job_->native_module_->enabled_features();
+  uint32_t num_lazy_functions = enabled_features.compilation_hints
+                                    ? wasmModule->num_lazy_compilation_hints
+                                    : 0;
+  compilation_state->SetNumberOfFunctionsToCompile(num_functions,
+                                                   num_lazy_functions);
 
   // Set outstanding_finishers_ to 2, because both the AsyncCompileJob and the
   // AsyncStreamingProcessor have to finish.
@@ -1470,11 +1554,22 @@ bool AsyncStreamingProcessor::ProcessFunctionBody(Vector<const uint8_t> bytes,
   decoder_.DecodeFunctionBody(
       num_functions_, static_cast<uint32_t>(bytes.length()), offset, false);
 
-  int index = num_functions_ + decoder_.module()->num_imported_functions;
-  compilation_unit_builder_->AddUnit(index);
+  uint32_t func_index =
+      num_functions_ + decoder_.module()->num_imported_functions;
+
+  NativeModule* native_module = job_->native_module_.get();
+  if (IsLazyCompilation(native_module->module(),
+                        native_module->enabled_features(), func_index)) {
+    ErrorThrower thrower(job_->isolate(), "WebAssembly.compile()");
+    ValidateSequentiallyAndUseLazyStub(job_->isolate(), native_module, &thrower,
+                                       func_index);
+    if (thrower.error()) return false;
+  } else {
+    compilation_unit_builder_->AddUnits(func_index);
+  }
+
   ++num_functions_;
-  // This method always succeeds. The return value is necessary to comply with
-  // the StreamingProcessor interface.
+
   return true;
 }
 
@@ -1574,14 +1669,14 @@ void CompilationStateImpl::AbortCompilation() {
   callbacks_.clear();
 }
 
-void CompilationStateImpl::SetNumberOfFunctionsToCompile(int num_functions) {
+void CompilationStateImpl::SetNumberOfFunctionsToCompile(
+    uint32_t num_functions, uint32_t num_lazy_functions) {
   DCHECK(!failed());
   base::MutexGuard guard(&callbacks_mutex_);
-  outstanding_baseline_units_ = num_functions;
 
-  if (compile_mode_ == CompileMode::kTiering) {
-    outstanding_tiering_units_ = num_functions;
-  }
+  uint32_t num_functions_to_compile = num_functions - num_lazy_functions;
+  outstanding_baseline_criterions_ = num_functions_to_compile;
+  outstanding_top_tier_criterions_ = num_functions_to_compile;
 }
 
 void CompilationStateImpl::AddCallback(CompilationState::callback_t callback) {
@@ -1591,30 +1686,44 @@ void CompilationStateImpl::AddCallback(CompilationState::callback_t callback) {
 
 void CompilationStateImpl::AddCompilationUnits(
     std::vector<std::unique_ptr<WasmCompilationUnit>>& baseline_units,
-    std::vector<std::unique_ptr<WasmCompilationUnit>>& tiering_units) {
+    std::vector<std::unique_ptr<WasmCompilationUnit>>& top_tier_units) {
   {
     base::MutexGuard guard(&mutex_);
 
-    DCHECK_LE(tiering_units.size(), baseline_units.size());
     DCHECK_IMPLIES(compile_mode_ == CompileMode::kTiering &&
-                       !native_module_->enabled_features().compilation_hints,
-                   tiering_units.size() == baseline_units.size());
-    DCHECK_IMPLIES(compile_mode_ == CompileMode::kTiering &&
-                       !native_module_->enabled_features().compilation_hints,
-                   tiering_units.back()->tier() == ExecutionTier::kOptimized);
+                       !native_module_->enabled_features().compilation_hints &&
+                       !FLAG_wasm_lazy_compilation &&
+                       !FLAG_asm_wasm_lazy_compilation,
+                   top_tier_units.back()->tier() == ExecutionTier::kOptimized &&
+                       top_tier_units.size() == baseline_units.size());
     DCHECK_IMPLIES(compile_mode_ == CompileMode::kRegular,
-                   tiering_compilation_units_.empty());
+                   top_tier_compilation_units_.empty());
 
     baseline_compilation_units_.insert(
         baseline_compilation_units_.end(),
         std::make_move_iterator(baseline_units.begin()),
         std::make_move_iterator(baseline_units.end()));
-    if (!tiering_units.empty()) {
-      tiering_compilation_units_.insert(
-          tiering_compilation_units_.end(),
-          std::make_move_iterator(tiering_units.begin()),
-          std::make_move_iterator(tiering_units.end()));
+    if (!top_tier_units.empty()) {
+      top_tier_compilation_units_.insert(
+          top_tier_compilation_units_.end(),
+          std::make_move_iterator(top_tier_units.begin()),
+          std::make_move_iterator(top_tier_units.end()));
     }
+  }
+
+  RestartBackgroundTasks();
+}
+
+void CompilationStateImpl::AddLazyCompilationUnit(
+    std::unique_ptr<WasmCompilationUnit> lazy_unit) {
+  {
+    base::MutexGuard guard(&mutex_);
+
+    DCHECK(compile_mode_ == CompileMode::kTiering);
+    DCHECK(FLAG_wasm_lazy_compilation || FLAG_asm_wasm_lazy_compilation ||
+           native_module_->enabled_features().compilation_hints);
+
+    lazy_compilation_units_.emplace_back(std::move(lazy_unit));
   }
 
   RestartBackgroundTasks();
@@ -1624,65 +1733,117 @@ std::unique_ptr<WasmCompilationUnit>
 CompilationStateImpl::GetNextCompilationUnit() {
   base::MutexGuard guard(&mutex_);
 
-  std::vector<std::unique_ptr<WasmCompilationUnit>>& units =
-      baseline_compilation_units_.empty() ? tiering_compilation_units_
-                                          : baseline_compilation_units_;
+  std::vector<std::unique_ptr<WasmCompilationUnit>>* units = nullptr;
 
-  if (!units.empty()) {
-    std::unique_ptr<WasmCompilationUnit> unit = std::move(units.back());
-    units.pop_back();
-    return unit;
+  if (!baseline_compilation_units_.empty()) {
+    units = &baseline_compilation_units_;
+  } else if (!top_tier_compilation_units_.empty()) {
+    units = &top_tier_compilation_units_;
+  } else if (!lazy_compilation_units_.empty()) {
+    units = &lazy_compilation_units_;
+  } else {
+    return std::unique_ptr<WasmCompilationUnit>();
   }
+  DCHECK_NOT_NULL(units);
+  DCHECK(!units->empty());
 
-  return std::unique_ptr<WasmCompilationUnit>();
+  std::unique_ptr<WasmCompilationUnit> unit = std::move(units->back());
+  units->pop_back();
+  return unit;
 }
 
-void CompilationStateImpl::OnFinishedUnit(ExecutionTier tier, WasmCode* code) {
-  // This mutex guarantees that events happen in the right order.
+void CompilationStateImpl::OnFinishedUnit(WasmCompilationResult result) {
+  OnFinishedUnits({&result, 1});
+}
+
+void CompilationStateImpl::OnFinishedUnits(
+    Vector<WasmCompilationResult> result_vector) {
   base::MutexGuard guard(&callbacks_mutex_);
 
-  // If we are *not* compiling in tiering mode, then all units are counted as
-  // baseline units.
-  bool is_tiering_mode = compile_mode_ == CompileMode::kTiering;
-  bool is_tiering_unit = is_tiering_mode && tier == ExecutionTier::kOptimized;
+  // Assume an order of execution tiers that represents the quality of their
+  // generated code.
+  static_assert(ExecutionTier::kInterpreter < ExecutionTier::kBaseline &&
+                    ExecutionTier::kBaseline < ExecutionTier::kOptimized,
+                "Assume an order on execution tiers");
 
-  // Sanity check: If we are not in tiering mode, there cannot be outstanding
-  // tiering units.
-  DCHECK_IMPLIES(!is_tiering_mode, outstanding_tiering_units_ == 0);
+  auto module = native_module_->module();
+  auto enabled_features = native_module_->enabled_features();
 
-  bool baseline_finished = false;
-  bool tiering_finished = false;
-  if (is_tiering_unit) {
-    DCHECK_LT(0, outstanding_tiering_units_);
-    --outstanding_tiering_units_;
-    tiering_finished = outstanding_tiering_units_ == 0;
-    // If baseline compilation has not finished yet, then also trigger
-    // {kFinishedBaselineCompilation}.
-    baseline_finished = tiering_finished && outstanding_baseline_units_ > 0;
-  } else {
-    DCHECK_LT(0, outstanding_baseline_units_);
-    --outstanding_baseline_units_;
-    // If we are in tiering mode and tiering finished before, then do not
-    // trigger baseline finished.
-    baseline_finished = outstanding_baseline_units_ == 0 &&
-                        (!is_tiering_mode || outstanding_tiering_units_ > 0);
-    // If we are not tiering, then we also trigger the "top tier finished"
-    // event when baseline compilation is finished.
-    tiering_finished = baseline_finished && !is_tiering_mode;
+  for (WasmCompilationResult& result : result_vector) {
+    DCHECK(result.succeeded());
+
+    WasmCodeUpdate code_update =
+        native_module_->AddCompiledCode(std::move(result));
+    DCHECK_NOT_NULL(code_update.code);
+    native_module_->engine()->LogCode(code_update.code);
+
+    uint32_t func_index = result.func_index;
+    ExecutionTierPair requested_tiers = GetRequestedExecutionTiers(
+        module, compile_mode(), enabled_features, func_index);
+    DCHECK_LE(result.requested_tier, result.result_tier);
+    DCHECK_EQ(result.result_tier, code_update.tier);
+
+    // Reconstruct state before code update.
+    bool had_reached_baseline_criterion = code_update.prior_tier.has_value();
+    bool had_reached_top_tier_criterion =
+        code_update.prior_tier.has_value() &&
+        code_update.prior_tier.value() >= requested_tiers.top_tier;
+    DCHECK_IMPLIES(
+        had_reached_baseline_criterion,
+        code_update.prior_tier.has_value() &&
+            code_update.prior_tier.value() >= requested_tiers.baseline_tier);
+
+    // Deduce if we have satisfied any new criteria.
+    bool reaches_baseline_criterion = !had_reached_baseline_criterion;
+    bool reaches_top_tier_criterion =
+        !had_reached_top_tier_criterion &&
+        code_update.tier >= requested_tiers.top_tier;
+    DCHECK_IMPLIES(reaches_baseline_criterion,
+                   code_update.tier >= requested_tiers.baseline_tier);
+    DCHECK_IMPLIES(reaches_top_tier_criterion, had_reached_baseline_criterion ||
+                                                   reaches_baseline_criterion);
+
+    // Remember criteria state before code update.
+    bool had_finished_baseline_criterions =
+        outstanding_baseline_criterions_ == 0;
+    bool had_finished_top_tier_criterions =
+        outstanding_top_tier_criterions_ == 0;
+
+    // Update baseline and tiering criteria.
+    if (!IsLazyCompilation(module, enabled_features, result.func_index)) {
+      if (reaches_baseline_criterion) {
+        outstanding_baseline_criterions_--;
+      }
+      if (reaches_top_tier_criterion) {
+        outstanding_top_tier_criterions_--;
+      }
+    }
+    DCHECK_LE(outstanding_baseline_criterions_,
+              outstanding_top_tier_criterions_);
+
+    // Deduce if we have satisfied all criteria of one sort just now.
+    bool finishes_baseline_criterions = !had_finished_baseline_criterions &&
+                                        outstanding_baseline_criterions_ == 0;
+    bool finishes_top_tier_criterions = !had_finished_top_tier_criterions &&
+                                        outstanding_top_tier_criterions_ == 0;
+    DCHECK_IMPLIES(
+        finishes_top_tier_criterions,
+        had_finished_baseline_criterions || finishes_baseline_criterions);
+
+    // Trigger callbacks.
+    if (finishes_baseline_criterions) {
+      for (auto& callback : callbacks_) {
+        callback(CompilationEvent::kFinishedBaselineCompilation);
+      }
+    }
+    if (finishes_top_tier_criterions) {
+      for (auto& callback : callbacks_) {
+        callback(CompilationEvent::kFinishedTopTierCompilation);
+      }
+      // Clear the callbacks because no more events will be delivered.
+      callbacks_.clear();
+    }
   }
-
-  if (baseline_finished) {
-    for (auto& callback : callbacks_)
-      callback(CompilationEvent::kFinishedBaselineCompilation);
-  }
-  if (tiering_finished) {
-    for (auto& callback : callbacks_)
-      callback(CompilationEvent::kFinishedTopTierCompilation);
-    // Clear the callbacks because no more events will be delivered.
-    callbacks_.clear();
-  }
-
-  if (code != nullptr) native_module_->engine()->LogCode(code);
 }
 
 void CompilationStateImpl::RestartBackgroundCompileTask() {
@@ -1732,7 +1893,7 @@ void CompilationStateImpl::RestartBackgroundTasks() {
     DCHECK_LE(num_background_tasks_, max_background_tasks_);
     if (num_background_tasks_ == max_background_tasks_) return;
     size_t num_compilation_units =
-        baseline_compilation_units_.size() + tiering_compilation_units_.size();
+        baseline_compilation_units_.size() + top_tier_compilation_units_.size();
     num_restart = max_background_tasks_ - num_background_tasks_;
     DCHECK_LE(0, num_restart);
     if (num_compilation_units < static_cast<size_t>(num_restart)) {
