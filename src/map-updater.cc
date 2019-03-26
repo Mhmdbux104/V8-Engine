@@ -223,7 +223,8 @@ MapUpdater::State MapUpdater::TryReconfigureToDataFieldInplace() {
   PropertyDetails old_details =
       old_descriptors_->GetDetails(modified_descriptor_);
   Representation old_representation = old_details.representation();
-  if (!old_representation.IsNone()) {
+  if (!old_representation.IsNone() &&
+      (!new_representation_.IsTagged() || !old_representation.IsSmi())) {
     return state_;  // Not done yet.
   }
 

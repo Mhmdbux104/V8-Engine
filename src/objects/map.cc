@@ -748,16 +748,22 @@ void Map::UpdateFieldType(Isolate* isolate, int descriptor, Handle<Name> name,
     DescriptorArray descriptors = current->instance_descriptors();
     PropertyDetails details = descriptors->GetDetails(descriptor);
 
-    // Currently constness change implies map change.
+    // Currently constness or representation change implies map change.
     DCHECK_IMPLIES(new_constness != details.constness(),
                    FLAG_modify_map_inplace);
+    DCHECK_IMPLIES(!new_representation.Equals(details.representation()) &&
+                       !details.representation().IsNone(),
+                   FLAG_modify_map_inplace);
 
-    // It is allowed to change representation here only from None to something.
+    // It is allowed to change representation here only from None
+    // to something or from Smi or HeapObject to Tagged.
     DCHECK(details.representation().Equals(new_representation) ||
-           details.representation().IsNone());
+           details.representation().IsNone() ||
+           (details.representation().IsSmi() && new_representation.IsTagged()));
 
     // Skip if already updated the shared descriptor.
     if ((FLAG_modify_map_inplace && new_constness != details.constness()) ||
+        !new_representation.Equals(details.representation()) ||
         descriptors->GetFieldType(descriptor) != *new_wrapped_type.object()) {
       DCHECK_IMPLIES(!FLAG_track_constant_fields,
                      new_constness == PropertyConstness::kMutable);
