@@ -395,12 +395,14 @@ NativeModule::NativeModule(WasmEngine* engine, const WasmFeatures& enabled,
   if (num_wasm_functions > 0) {
     code_table_.reset(new WasmCode* [num_wasm_functions] {});
 
+    WasmCodeRefScope code_ref_scope;
     jump_table_ = CreateEmptyJumpTable(
         JumpTableAssembler::SizeForNumberOfSlots(num_wasm_functions));
   }
 }
 
 void NativeModule::ReserveCodeTableForTesting(uint32_t max_functions) {
+  WasmCodeRefScope code_ref_scope;
   DCHECK_LE(num_functions(), max_functions);
   WasmCode** new_table = new WasmCode* [max_functions] {};
   if (module_->num_declared_functions > 0) {
@@ -436,6 +438,7 @@ WasmCode* NativeModule::AddCodeForTesting(Handle<Code> code) {
 void NativeModule::SetLazyBuiltin() {
   uint32_t num_wasm_functions = module_->num_declared_functions;
   if (num_wasm_functions == 0) return;
+  WasmCodeRefScope code_ref_scope;
   // Fill the jump table with jumps to the lazy compile stub.
   Address lazy_compile_target = runtime_stub_entry(WasmCode::kWasmCompileLazy);
   for (uint32_t i = 0; i < num_wasm_functions; ++i) {
@@ -453,6 +456,7 @@ void NativeModule::SetLazyBuiltin() {
 void NativeModule::SetRuntimeStubs(Isolate* isolate) {
   DCHECK_EQ(kNullAddress, runtime_stub_entries_[0]);  // Only called once.
 #ifdef V8_EMBEDDED_BUILTINS
+  WasmCodeRefScope code_ref_scope;
   WasmCode* jump_table =
       CreateEmptyJumpTable(JumpTableAssembler::SizeForNumberOfStubSlots(
           WasmCode::kRuntimeStubCount));
