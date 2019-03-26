@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9fdf14e_7c566ae9",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-26T12:39:28Z",
+      "side": 1,
+      "message": "The style guide recommends against else after return.",
+      "revId": "a6592260d20f30e03068e0c5ccbc078c2590c6ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89896c49_24325f8d",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-26T12:39:28Z",
+      "side": 1,
+      "message": "This check is not needed. If the slot holds kIntConst and it\u0027s i64, this means that the constant is an int32_t. See LiftoffCompiler::I64Const.",
+      "revId": "a6592260d20f30e03068e0c5ccbc078c2590c6ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f7773f9_97ff91ad",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-26T12:39:28Z",
+      "side": 1,
+      "message": "Please name this rhs_slot.",
+      "revId": "a6592260d20f30e03068e0c5ccbc078c2590c6ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "041c0984_2c2ba368",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-26T12:39:28Z",
+      "side": 1,
+      "message": "After adressing the comments above, the check is really just if the slot holds an kIntConst, so no need for a helper method or the Optional.",
+      "revId": "a6592260d20f30e03068e0c5ccbc078c2590c6ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10f42d4b_be8e0b40",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-26T12:39:28Z",
+      "side": 1,
+      "message": "Just use \"LiftoffRegList::ForRegs(lhs)\" instead of \"pinned\", and drop that local variable.",
+      "revId": "a6592260d20f30e03068e0c5ccbc078c2590c6ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
