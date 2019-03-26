@@ -61,7 +61,7 @@ class PropertyAccessBuilder {
 
   Node* TryBuildLoadConstantDataField(Handle<Name> name,
                                       PropertyAccessInfo const& access_info,
-                                      Node* receiver);
+                                      Node* holder);
   // Returns a node with the holder for the property access described by
   // {access_info}.
   Node* ResolveHolder(PropertyAccessInfo const& access_info, Node* receiver);

@@ -195,18 +195,25 @@ Node* PropertyAccessBuilder::ResolveHolder(
 }
 
 Node* PropertyAccessBuilder::TryBuildLoadConstantDataField(
-    Handle<Name> name, PropertyAccessInfo const& access_info, Node* receiver) {
+    Handle<Name> name, PropertyAccessInfo const& access_info, Node* holder) {
   // Optimize immutable property loads.
-  HeapObjectMatcher m(receiver);
+  HeapObjectMatcher m(holder);
   if (m.HasValue() && m.Value()->IsJSObject()) {
-    // Make sure the actual map of the receiver is among the maps in
-    // {access_info}.
-    Handle<Map> receiver_map = handle(m.Value()->map(), isolate());
-    if (std::find_if(access_info.receiver_maps().begin(),
-                     access_info.receiver_maps().end(), [&](Handle<Map> map) {
-                       return map.address() == receiver_map.address();
-                     }) == access_info.receiver_maps().end()) {
-      return nullptr;
+    Handle<JSObject> access_info_holder;
+    if (access_info.holder().ToHandle(&access_info_holder)) {
+      // If {access_info} has a holder, make sure it is the same as the {holder}
+      // that was passed in.
+      CHECK_EQ(m.Value().address(), access_info_holder.address());
+    } else {
+      // Access info is for the receiver, let us make sure the actual
+      // map of the receiver is among the maps in {access_info}.
+      Handle<Map> receiver_map = handle(m.Value()->map(), isolate());
+      if (std::find_if(access_info.receiver_maps().begin(),
+                       access_info.receiver_maps().end(), [&](Handle<Map> map) {
+                         return map.address() == receiver_map.address();
+                       }) == access_info.receiver_maps().end()) {
+        return nullptr;
+      }
     }
     // TODO(ishell): Use something simpler like
     //
