@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb0f9b98_21fe07e6",
+        "filename": "src/frames.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1840,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-03-26T12:54:33Z",
+      "side": 1,
+      "message": "Does the comment imply that there is always an outer code ref scope (perhaps part of the Summarize() below)? If so, it might be better to encode this as an assertion.",
+      "revId": "e82bbb1b53c334ecba6fc7a3177e596a267ed494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c2179d5_16c651b1",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-03-26T12:54:33Z",
+      "side": 1,
+      "message": "Could this go into the true branch below? And actually...we don\u0027t use the return value, so I am wondering if there should be an API version that doesn\u0027t return the code pointer at all.",
+      "revId": "e82bbb1b53c334ecba6fc7a3177e596a267ed494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d406eef9_aa949524",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-03-26T12:54:33Z",
+      "side": 1,
+      "message": "Can you move this down to the lowest point, where code ptrs start appearing?",
+      "revId": "e82bbb1b53c334ecba6fc7a3177e596a267ed494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "300f6b84_9ac90e03",
+        "filename": "test/unittests/wasm/wasm-code-manager-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-03-26T12:54:33Z",
+      "side": 1,
+      "message": "What about just nesting the scope and allowing mid_code1_1 to escape the scope?",
+      "revId": "e82bbb1b53c334ecba6fc7a3177e596a267ed494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

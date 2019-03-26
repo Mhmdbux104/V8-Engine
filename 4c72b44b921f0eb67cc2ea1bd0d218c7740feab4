@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f454d471_ace0390f",
+        "filename": "src/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-03-26T12:54:33Z",
+      "side": 0,
+      "message": "CaptureStackTrace has its own scope, so is one needed here?",
+      "revId": "4c72b44b921f0eb67cc2ea1bd0d218c7740feab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "428ff673_a73cd084",
+        "filename": "src/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1749,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-03-26T12:54:33Z",
+      "side": 0,
+      "message": "Hmm. FoundHandler() stuffs a raw pc into the isolate for unwinding. Is this safe after the code ref scope goes away?",
+      "revId": "4c72b44b921f0eb67cc2ea1bd0d218c7740feab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d7f938c_5060cc4d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-03-26T12:54:33Z",
+      "side": 0,
+      "message": "OnFinishedUnit() doesn\u0027t use the code ptr except for logging. Wdyt of refactoring this in the future to put logging into the native module?",
+      "revId": "4c72b44b921f0eb67cc2ea1bd0d218c7740feab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
