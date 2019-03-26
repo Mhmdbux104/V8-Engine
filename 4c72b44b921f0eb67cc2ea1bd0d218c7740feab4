@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "457e37eb_0436ce6f",
+        "filename": "src/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-26T13:55:49Z",
+      "side": 0,
+      "message": "Good catch, this is indeed redundant. Removed.",
+      "parentUuid": "f454d471_ace0390f",
+      "revId": "4c72b44b921f0eb67cc2ea1bd0d218c7740feab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "428ff673_a73cd084",
         "filename": "src/isolate.cc",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "7e40b5bd_36129ac5",
+        "filename": "src/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1749,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-26T13:55:49Z",
+      "side": 0,
+      "message": "Yes, it\u0027s safe, since the pc is part of the wasm code which is currently being executed, so that cannot die anyway. I added a comment about this.\nThis is another location where WasmNoKeepAliveCodeRefScope would suffice.",
+      "parentUuid": "428ff673_a73cd084",
+      "revId": "4c72b44b921f0eb67cc2ea1bd0d218c7740feab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d7f938c_5060cc4d",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 5
@@ -50,6 +86,24 @@
       "revId": "4c72b44b921f0eb67cc2ea1bd0d218c7740feab4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40872d95_31094bdb",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-26T13:55:49Z",
+      "side": 0,
+      "message": "Ack.\n1) Moved the scope to the true branch\n2) Added a TODO in OnFinishedUnit to move logging out of there.",
+      "parentUuid": "2d7f938c_5060cc4d",
+      "revId": "4c72b44b921f0eb67cc2ea1bd0d218c7740feab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

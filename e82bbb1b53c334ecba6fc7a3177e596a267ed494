@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7ea95b0a_bcd14660",
+        "filename": "src/frames.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1840,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-26T13:55:49Z",
+      "side": 1,
+      "message": "This means that we do not actually need to increase the ref-count here, since it can never reach zero anyway (since the code is currently being executed, and the FrameSummary is not serialized or stored permanently).\nWe need to have a WasmCodeRefScope anyway since that is checked in {WasmCodeRefScope::AddRef}, called in {NativeModule::Lookup}.\n\nThis is one of the places for which I previously used the WasmNoKeepAliveCodeRefScope. I still think it\u0027s worth enforcing that *some* scope exists, and then at the instantiation of each scope think about lifetime of the involved WasmCode objects.\nWasmNoKeepAliveCodeRefScope would have documented implicitly that no ref-count increment is needed, and instead of that I am now using WasmCodeRefScope plus a comment.",
+      "parentUuid": "cb0f9b98_21fe07e6",
+      "revId": "e82bbb1b53c334ecba6fc7a3177e596a267ed494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6c2179d5_16c651b1",
         "filename": "src/wasm/function-compiler.cc",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "e82bbb1b53c334ecba6fc7a3177e596a267ed494",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7085c74_c749dd50",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-26T13:55:49Z",
+      "side": 1,
+      "message": "Ack, moved it to the true branch. A separate API version would be a performance optimization, and it\u0027s unclear if that\u0027s worth it. This method is only used for sequential compilation anyway.",
+      "parentUuid": "6c2179d5_16c651b1",
+      "revId": "e82bbb1b53c334ecba6fc7a3177e596a267ed494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "143f7c04_47ceed7d",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-26T13:55:49Z",
+      "side": 1,
+      "message": "Turns out this is redundant now. Removed it :)\nFor explanation: When adding the scopes, I checked the code manually for occurences of WasmCode*, added scopes, then I enabled the check that a scope always exists. This showed me all the places I missed, so I added a few more scopes. Now it turns out some of them got redundant :/",
+      "parentUuid": "d406eef9_aa949524",
+      "revId": "e82bbb1b53c334ecba6fc7a3177e596a267ed494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "300f6b84_9ac90e03",
         "filename": "test/unittests/wasm/wasm-code-manager-unittest.cc",
         "patchSetId": 5
@@ -64,6 +118,24 @@
       "writtenOn": "2019-03-26T12:54:33Z",
       "side": 1,
       "message": "What about just nesting the scope and allowing mid_code1_1 to escape the scope?",
+      "revId": "e82bbb1b53c334ecba6fc7a3177e596a267ed494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e6cda0d_b0f406ea",
+        "filename": "test/unittests/wasm/wasm-code-manager-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-26T13:55:49Z",
+      "side": 1,
+      "message": "That would work, but requires more code churn (putting everything in a scope). In the end, I liked the Optional better. So you want the scope?",
+      "parentUuid": "300f6b84_9ac90e03",
       "revId": "e82bbb1b53c334ecba6fc7a3177e596a267ed494",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
