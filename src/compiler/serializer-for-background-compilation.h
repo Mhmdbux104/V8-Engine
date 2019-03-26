@@ -85,7 +85,7 @@ namespace compiler {
   V(JumpIfUndefined)              \
   V(JumpIfUndefinedConstant)
 
-#define INGORED_BYTECODE_LIST(V) \
+#define IGNORED_BYTECODE_LIST(V) \
   V(TestEqual)                   \
   V(TestEqualStrict)             \
   V(TestLessThan)                \
@@ -143,7 +143,7 @@ namespace compiler {
   CLEAR_ACCUMULATOR_LIST(V)          \
   CONDITIONAL_JUMPS_LIST(V)          \
   UNCONDITIONAL_JUMPS_LIST(V)        \
-  INGORED_BYTECODE_LIST(V)
+  IGNORED_BYTECODE_LIST(V)
 
 class JSHeapBroker;
 
