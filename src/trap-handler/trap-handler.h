@@ -69,10 +69,7 @@ extern bool g_is_trap_handler_enabled;
 // rather than relying on the embedder to do it.
 bool EnableTrapHandler(bool use_v8_handler);
 
-inline bool IsTrapHandlerEnabled() {
-  DCHECK_IMPLIES(g_is_trap_handler_enabled, V8_TRAP_HANDLER_SUPPORTED);
-  return g_is_trap_handler_enabled;
-}
+V8_EXPORT_PRIVATE bool IsTrapHandlerEnabled();
 
 extern THREAD_LOCAL int g_thread_in_wasm_code;
 
@@ -86,19 +83,9 @@ V8_NOINLINE V8_EXPORT_PRIVATE int* GetThreadInWasmThreadLocalAddress();
 // handler, we have to make sure that asan shadow memory is not accessed here.
 DISABLE_ASAN inline bool IsThreadInWasm() { return g_thread_in_wasm_code; }
 
-inline void SetThreadInWasm() {
-  if (IsTrapHandlerEnabled()) {
-    DCHECK(!IsThreadInWasm());
-    g_thread_in_wasm_code = true;
-  }
-}
+V8_EXPORT_PRIVATE void SetThreadInWasm();
 
-inline void ClearThreadInWasm() {
-  if (IsTrapHandlerEnabled()) {
-    DCHECK(IsThreadInWasm());
-    g_thread_in_wasm_code = false;
-  }
-}
+V8_EXPORT_PRIVATE void ClearThreadInWasm();
 
 bool RegisterDefaultTrapHandler();
 V8_EXPORT_PRIVATE void RemoveTrapHandler();
