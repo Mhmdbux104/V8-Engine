@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c24a61b_ff72e266",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-03-26T13:00:53Z",
+      "side": 1,
+      "message": "What about just doing this in the destructor of the import wrapper cache (it already has a map of all the code ptrs it knows)? Then we don\u0027t need the extra WasmCodeRefs class. We can always add the utility later if we have another situation where we have a list of code refs to keep alive.",
+      "revId": "ae30d25721de2dda2231fa7e5439876fcd222922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
