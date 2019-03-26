@@ -236,6 +236,20 @@ void ReleaseHandlerData(int index) {
 
 int* GetThreadInWasmThreadLocalAddress() { return &g_thread_in_wasm_code; }
 
+void SetThreadInWasm() {
+  if (IsTrapHandlerEnabled()) {
+    DCHECK(!IsThreadInWasm());
+    g_thread_in_wasm_code = true;
+  }
+}
+
+void ClearThreadInWasm() {
+  if (IsTrapHandlerEnabled()) {
+    DCHECK(IsThreadInWasm());
+    g_thread_in_wasm_code = false;
+  }
+}
+
 size_t GetRecoveredTrapCount() {
   return gRecoveredTrapCount.load(std::memory_order_relaxed);
 }
