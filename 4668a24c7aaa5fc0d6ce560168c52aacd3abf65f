@@ -162,6 +162,47 @@
     },
     {
       "key": {
+        "uuid": "b0ff468b_583cd939",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1693,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-27T17:42:37Z",
+      "side": 1,
+      "message": "+1 to removing it.",
+      "parentUuid": "32910a1a_b82c339f",
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adc2ed09_7adae03a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1722,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-27T17:42:37Z",
+      "side": 1,
+      "message": "nit: DCHECK_EQ for better error messages instead.",
+      "range": {
+        "startLine": 1722,
+        "startChar": 4,
+        "endLine": 1722,
+        "endChar": 10
+      },
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7fedb58a_93adaf24",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 11
@@ -176,6 +217,52 @@
       "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37a17e21_d9d1eb33",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-27T17:42:37Z",
+      "side": 1,
+      "message": "Should this be DCHECK_LT (strictly less than)?",
+      "range": {
+        "startLine": 446,
+        "startChar": 2,
+        "endLine": 446,
+        "endChar": 11
+      },
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27808f69_efc5d814",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-27T17:42:37Z",
+      "side": 1,
+      "message": "nit: Now that we are not calling this in a loop we can just pass {kFlushICache} instead and avoid the explicit call to {FlushInstructionCache} with a larger region below. If we wanted to preserve this optimization we would need to thread through the {FlushICache} mode from {UseLazyStubs} to {UseLazyStub} instead.",
+      "range": {
+        "startLine": 454,
+        "startChar": 54,
+        "endLine": 454,
+        "endChar": 78
+      },
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -207,6 +294,24 @@
       "writtenOn": "2019-03-27T14:19:48Z",
       "side": 1,
       "message": "It\u0027s not clear to me what exactly this bool should express. From the name I would say it tells whether it\u0027s allowed to call {GetExecutionTier} on {old_code} and/or {code}, but then I don\u0027t see why all these checks are needed. {GetExecutionTier} seems to handle the {WasmCode::Tier::kOther} case. Can this be simplified somehow so it\u0027s more understandable?",
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1113803a_d3539bd6",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-27T17:42:37Z",
+      "side": 1,
+      "message": "+1 to simplifying this. My understanding is that there are certain conditions under which we cannot rely solely on the \"tier\" to decide whether to upgrade which this predicate tries to cover. Could we make it so that this predicate does not use the tier? I think that would simplify it and any tier-based decision should be fully covered by the exisiting {code_upgrade} below already.",
+      "parentUuid": "c9d9fe50_4e5279a7",
       "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -264,6 +369,29 @@
       "writtenOn": "2019-03-26T15:22:40Z",
       "side": 1,
       "message": "suggestion: Add parenthesis around the method name to improve readability of the comment: \"({UseLazyStubs})\".",
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36af4d3d_c1e95c32",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-27T17:42:37Z",
+      "side": 1,
+      "message": "Looks like a rebase leftover, is this change needed?",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 73
+      },
       "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
