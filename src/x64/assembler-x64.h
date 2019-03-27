@@ -1051,6 +1051,8 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
 
   void andpd(XMMRegister dst, XMMRegister src);
   void andpd(XMMRegister dst, Operand src);
+  void andnpd(XMMRegister dst, XMMRegister src);
+  void andnpd(XMMRegister dst, Operand src);
   void orpd(XMMRegister dst, XMMRegister src);
   void orpd(XMMRegister dst, Operand src);
   void xorpd(XMMRegister dst, XMMRegister src);
