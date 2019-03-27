@@ -3138,7 +3138,7 @@ Node* EffectControlLinearizer::LowerNewDoubleElements(Node* node) {
                   __ Int32Constant(FixedDoubleArray::kHeaderSize));
 
   // Allocate the result and initialize the header.
-  Node* result = __ Allocate(allocation, size);
+  Node* result = __ Allocate(allocation, ChangeInt32ToIntPtr(size));
   __ StoreField(AccessBuilder::ForMap(), result,
                 __ FixedDoubleArrayMapConstant());
   __ StoreField(AccessBuilder::ForFixedArrayLength(), result,
@@ -3146,27 +3146,24 @@ Node* EffectControlLinearizer::LowerNewDoubleElements(Node* node) {
 
   // Initialize the backing store with holes.
   STATIC_ASSERT(HeapNumber::kValueOffset == Oddball::kToNumberRawOffset);
-  Node* limit = ChangeUint32ToUintPtr(length);
   Node* the_hole =
       __ LoadField(AccessBuilder::ForHeapNumberValue(), __ TheHoleConstant());
-  auto loop = __ MakeLoopLabel(MachineType::PointerRepresentation());
-  __ Goto(&loop, __ IntPtrConstant(0));
+  auto loop = __ MakeLoopLabel(MachineRepresentation::kWord32);
+  __ Goto(&loop, __ Int32Constant(0));
   __ Bind(&loop);
   {
     // Check if we've initialized everything.
     Node* index = loop.PhiAt(0);
-    Node* check = __ UintLessThan(index, limit);
+    Node* check = __ Int32LessThan(index, length);
     __ GotoIfNot(check, &done, result);
 
-    // Storing "the_hole" doesn't need a write barrier.
-    StoreRepresentation rep(MachineRepresentation::kFloat64, kNoWriteBarrier);
-    Node* offset = __ IntAdd(
-        __ WordShl(index, __ IntPtrConstant(kDoubleSizeLog2)),
-        __ IntPtrConstant(FixedDoubleArray::kHeaderSize - kHeapObjectTag));
-    __ Store(rep, result, offset, the_hole);
+    ElementAccess const access = {kTaggedBase, FixedDoubleArray::kHeaderSize,
+                                  Type::NumberOrHole(), MachineType::Float64(),
+                                  kNoWriteBarrier};
+    __ StoreElement(access, result, index, the_hole);
 
     // Advance the {index}.
-    index = __ IntAdd(index, __ IntPtrConstant(1));
+    index = __ Int32Add(index, __ IntPtrConstant(1));
     __ Goto(&loop, index);
   }
 
@@ -3189,32 +3186,30 @@ Node* EffectControlLinearizer::LowerNewSmiOrObjectElements(Node* node) {
                   __ Int32Constant(FixedArray::kHeaderSize));
 
   // Allocate the result and initialize the header.
-  Node* result = __ Allocate(allocation, size);
+  Node* result = __ Allocate(allocation, ChangeInt32ToIntPtr(size));
   __ StoreField(AccessBuilder::ForMap(), result, __ FixedArrayMapConstant());
   __ StoreField(AccessBuilder::ForFixedArrayLength(), result,
                 ChangeInt32ToSmi(length));
 
   // Initialize the backing store with holes.
-  Node* limit = ChangeUint32ToUintPtr(length);
   Node* the_hole = __ TheHoleConstant();
-  auto loop = __ MakeLoopLabel(MachineType::PointerRepresentation());
-  __ Goto(&loop, __ IntPtrConstant(0));
+  auto loop = __ MakeLoopLabel(MachineRepresentation::kWord32);
+  __ Goto(&loop, __ Int32Constant(0));
   __ Bind(&loop);
   {
     // Check if we've initialized everything.
     Node* index = loop.PhiAt(0);
-    Node* check = __ UintLessThan(index, limit);
+    Node* check = __ Int32LessThan(index, length);
     __ GotoIfNot(check, &done, result);
 
     // Storing "the_hole" doesn't need a write barrier.
-    StoreRepresentation rep(MachineRepresentation::kTagged, kNoWriteBarrier);
-    Node* offset =
-        __ IntAdd(__ WordShl(index, __ IntPtrConstant(kTaggedSizeLog2)),
-                  __ IntPtrConstant(FixedArray::kHeaderSize - kHeapObjectTag));
-    __ Store(rep, result, offset, the_hole);
+    ElementAccess const access = {kTaggedBase, FixedArray::kHeaderSize,
+                                  Type::Any(), MachineType::AnyTagged(),
+                                  kNoWriteBarrier};
+    __ StoreElement(access, result, index, the_hole);
 
     // Advance the {index}.
-    index = __ IntAdd(index, __ IntPtrConstant(1));
+    index = __ Int32Add(index, __ Int32Constant(1));
     __ Goto(&loop, index);
   }
 
@@ -3298,7 +3293,7 @@ Node* EffectControlLinearizer::LowerNewConsString(Node* node) {
 Node* EffectControlLinearizer::AllocateConsString(Node* map, Node* length,
                                                   Node* first, Node* second) {
   Node* result =
-      __ Allocate(AllocationType::kYoung, __ Int32Constant(ConsString::kSize));
+      __ Allocate(AllocationType::kYoung, __ IntPtrConstant(ConsString::kSize));
   __ StoreField(AccessBuilder::ForMap(), result, map);
   __ StoreField(AccessBuilder::ForNameHashField(), result,
                 __ Int32Constant(Name::kEmptyHashField));
@@ -3556,7 +3551,7 @@ Node* EffectControlLinearizer::LowerStringFromSingleCharCode(Node* node) {
       // Allocate a new SeqOneByteString for {code}.
       Node* vtrue2 =
           __ Allocate(AllocationType::kYoung,
-                      __ Int32Constant(SeqOneByteString::SizeFor(1)));
+                      __ IntPtrConstant(SeqOneByteString::SizeFor(1)));
       __ StoreField(AccessBuilder::ForMap(), vtrue2,
                     __ HeapConstant(factory()->one_byte_string_map()));
       __ StoreField(AccessBuilder::ForNameHashField(), vtrue2,
@@ -3579,8 +3574,9 @@ Node* EffectControlLinearizer::LowerStringFromSingleCharCode(Node* node) {
   __ Bind(&if_not_one_byte);
   {
     // Allocate a new SeqTwoByteString for {code}.
-    Node* vfalse1 = __ Allocate(AllocationType::kYoung,
-                                __ Int32Constant(SeqTwoByteString::SizeFor(1)));
+    Node* vfalse1 =
+        __ Allocate(AllocationType::kYoung,
+                    __ IntPtrConstant(SeqTwoByteString::SizeFor(1)));
     __ StoreField(AccessBuilder::ForMap(), vfalse1,
                   __ HeapConstant(factory()->string_map()));
     __ StoreField(AccessBuilder::ForNameHashField(), vfalse1,
@@ -3681,7 +3677,7 @@ Node* EffectControlLinearizer::LowerStringFromSingleCodePoint(Node* node) {
         // Allocate a new SeqOneByteString for {code}.
         Node* vtrue2 =
             __ Allocate(AllocationType::kYoung,
-                        __ Int32Constant(SeqOneByteString::SizeFor(1)));
+                        __ IntPtrConstant(SeqOneByteString::SizeFor(1)));
         __ StoreField(AccessBuilder::ForMap(), vtrue2,
                       __ HeapConstant(factory()->one_byte_string_map()));
         __ StoreField(AccessBuilder::ForNameHashField(), vtrue2,
@@ -3706,7 +3702,7 @@ Node* EffectControlLinearizer::LowerStringFromSingleCodePoint(Node* node) {
       // Allocate a new SeqTwoByteString for {code}.
       Node* vfalse1 =
           __ Allocate(AllocationType::kYoung,
-                      __ Int32Constant(SeqTwoByteString::SizeFor(1)));
+                      __ IntPtrConstant(SeqTwoByteString::SizeFor(1)));
       __ StoreField(AccessBuilder::ForMap(), vfalse1,
                     __ HeapConstant(factory()->string_map()));
       __ StoreField(AccessBuilder::ForNameHashField(), vfalse1,
@@ -3752,8 +3748,9 @@ Node* EffectControlLinearizer::LowerStringFromSingleCodePoint(Node* node) {
     }
 
     // Allocate a new SeqTwoByteString for {code}.
-    Node* vfalse0 = __ Allocate(AllocationType::kYoung,
-                                __ Int32Constant(SeqTwoByteString::SizeFor(2)));
+    Node* vfalse0 =
+        __ Allocate(AllocationType::kYoung,
+                    __ IntPtrConstant(SeqTwoByteString::SizeFor(2)));
     __ StoreField(AccessBuilder::ForMap(), vfalse0,
                   __ HeapConstant(factory()->string_map()));
     __ StoreField(AccessBuilder::ForNameHashField(), vfalse0,
@@ -3983,7 +3980,7 @@ void EffectControlLinearizer::LowerCheckEqualsSymbol(Node* node,
 
 Node* EffectControlLinearizer::AllocateHeapNumberWithValue(Node* value) {
   Node* result =
-      __ Allocate(AllocationType::kYoung, __ Int32Constant(HeapNumber::kSize));
+      __ Allocate(AllocationType::kYoung, __ IntPtrConstant(HeapNumber::kSize));
   __ StoreField(AccessBuilder::ForMap(), result, __ HeapNumberMapConstant());
   __ StoreField(AccessBuilder::ForHeapNumberValue(), result, value);
   return result;
