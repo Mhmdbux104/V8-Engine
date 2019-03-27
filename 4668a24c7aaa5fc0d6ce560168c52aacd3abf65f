@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ce1695bc_be7c4765",
+        "filename": "src/wasm/compilation-environment.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-03-27T21:23:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "64e329f3_8e1ae149",
+      "range": {
+        "startLine": 123,
+        "startChar": 1,
+        "endLine": 124,
+        "endChar": 68
+      },
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c399a2d_fa2120db",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 11
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7f1e060c_312838cf",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-03-27T21:23:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6c399a2d_fa2120db",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 68
+      },
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57d11fb6_70543f00",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 11
@@ -62,6 +110,24 @@
       "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a30a56e_cdf89c7d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-03-27T21:23:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "57d11fb6_70543f00",
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "d313291d_39ec47d8",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-03-27T21:23:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "25575453_afba0e6c",
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6685cc5_36ccb30f",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 11
@@ -93,6 +177,24 @@
       "writtenOn": "2019-03-26T15:22:40Z",
       "side": 1,
       "message": "I don\u0027t thiks it\u0027s worth having this as a separate method. Just call {ValidateSequentially} followed by {native_module-\u003eUseLazyStub}. No need for the error check, since the module won\u0027t be used in the error case anyway, so it does not matter whether we set the lazy stub or not.",
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7073e760_6af457bd",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-03-27T21:23:27Z",
+      "side": 1,
+      "message": "I\u0027m not sure if I understand this correctly. I still think the error check is needed for lazily compiled functions that we want to validate on module load.",
+      "parentUuid": "a6685cc5_36ccb30f",
       "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -122,6 +224,30 @@
     },
     {
       "key": {
+        "uuid": "a75374df_de379065",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-03-27T21:23:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5b041176_8672553b",
+      "range": {
+        "startLine": 609,
+        "startChar": 7,
+        "endLine": 609,
+        "endChar": 17
+      },
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9816e56e_914aefd9",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 11
@@ -142,6 +268,30 @@
       "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26704632_fea043b4",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1532,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-03-27T21:23:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9816e56e_914aefd9",
+      "range": {
+        "startLine": 1532,
+        "startChar": 7,
+        "endLine": 1532,
+        "endChar": 17
+      },
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -180,6 +330,24 @@
     },
     {
       "key": {
+        "uuid": "6929e6f2_e82c16b9",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1693,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-03-27T21:23:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "32910a1a_b82c339f",
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "adc2ed09_7adae03a",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 11
@@ -214,6 +382,24 @@
       "writtenOn": "2019-03-27T14:19:48Z",
       "side": 1,
       "message": "Thanks for these DCHECKs. They make this code way more trustworthy!",
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "deb85f93_e0000a60",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1789,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-03-27T21:23:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7fedb58a_93adaf24",
       "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -283,6 +469,24 @@
     },
     {
       "key": {
+        "uuid": "17e46ad6_32bd31b6",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-03-27T21:23:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "67c8f8ed_24c74af9",
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9d9fe50_4e5279a7",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 11
@@ -318,6 +522,24 @@
     },
     {
       "key": {
+        "uuid": "fbb297c3_0f8f8446",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-03-27T21:23:27Z",
+      "side": 1,
+      "message": "I simplified it and will upload it as soon as I have fixed an unrelated bug. Hope it\u0027s better understandable now. The problem is that in some cases the execution tier is unknown (at least to me).",
+      "parentUuid": "c9d9fe50_4e5279a7",
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a553e352_d11f2c46",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 11
@@ -341,6 +563,30 @@
     },
     {
       "key": {
+        "uuid": "23d0afff_99c5c7f1",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-03-27T21:23:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a553e352_d11f2c46",
+      "range": {
+        "startLine": 746,
+        "startChar": 8,
+        "endLine": 746,
+        "endChar": 29
+      },
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ef00185_5ce0c596",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 11
@@ -352,6 +598,24 @@
       "writtenOn": "2019-03-27T14:19:48Z",
       "side": 1,
       "message": "This looks incorrect, in the case where the code table was not updated. You should use the return value of {PublishCodeLocked} instead.\nAlso, I wonder if it wouldn\u0027t be cleaner to return the WasmCodeUpdate from PublishCodeLocked directly.",
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e06f67c3_9fd52b6e",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-03-27T21:23:27Z",
+      "side": 1,
+      "message": "(1) This behaviour was actually intended. The caller is interested in the tier that produced the currently \"best\" code. Should we pass the attributes of interest separately in WasmCodeUpdate? Wouldn\u0027t it make sense to return the \"best\" WasmCode?\n\n(2) If we return WasmCodeUpdate from PublishCodeLocked directly we\u0027d have to extract the WasmCode* in other places or return WasmCodeUpdate there as well. How far should we go?",
+      "parentUuid": "9ef00185_5ce0c596",
       "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -372,6 +636,24 @@
       "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dd127ae_4c8f3f8c",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-03-27T21:23:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e4d5c0aa_5d31e2be",
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
