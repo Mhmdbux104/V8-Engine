@@ -177,6 +177,24 @@
       "revId": "1c35c6e0cbdce8edf76d2f2cbe7df7faa6f1406c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "134ef5cb_74867858",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2019-03-27T15:44:20Z",
+      "side": 1,
+      "message": "I agree, is it OK to land this CL?\n\nThanks a lot for the reviews!",
+      "parentUuid": "70a77ee2_4ffc7f17",
+      "revId": "1c35c6e0cbdce8edf76d2f2cbe7df7faa6f1406c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
