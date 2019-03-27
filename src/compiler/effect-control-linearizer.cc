@@ -3195,26 +3195,24 @@ Node* EffectControlLinearizer::LowerNewSmiOrObjectElements(Node* node) {
                 ChangeInt32ToSmi(length));
 
   // Initialize the backing store with holes.
-  Node* limit = ChangeUint32ToUintPtr(length);
   Node* the_hole = __ TheHoleConstant();
-  auto loop = __ MakeLoopLabel(MachineType::PointerRepresentation());
-  __ Goto(&loop, __ IntPtrConstant(0));
+  auto loop = __ MakeLoopLabel(MachineRepresentation::kWord32);
+  __ Goto(&loop, __ Int32Constant(0));
   __ Bind(&loop);
   {
     // Check if we've initialized everything.
     Node* index = loop.PhiAt(0);
-    Node* check = __ UintLessThan(index, limit);
+    Node* check = __ Int32LessThan(index, length);
     __ GotoIfNot(check, &done, result);
 
     // Storing "the_hole" doesn't need a write barrier.
-    StoreRepresentation rep(MachineRepresentation::kTagged, kNoWriteBarrier);
-    Node* offset =
-        __ IntAdd(__ WordShl(index, __ IntPtrConstant(kTaggedSizeLog2)),
-                  __ IntPtrConstant(FixedArray::kHeaderSize - kHeapObjectTag));
-    __ Store(rep, result, offset, the_hole);
+    ElementAccess const access = {kTaggedBase, FixedArray::kHeaderSize,
+                                  Type::Any(), MachineType::AnyTagged(),
+                                  kNoWriteBarrier};
+    __ StoreElement(access, result, index, the_hole);
 
     // Advance the {index}.
-    index = __ IntAdd(index, __ IntPtrConstant(1));
+    index = __ Int32Add(index, __ Int32Constant(1));
     __ Goto(&loop, index);
   }
 
