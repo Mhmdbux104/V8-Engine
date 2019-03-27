@@ -195,6 +195,15 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> Invoke(Isolate* isolate,
     if ((!params.is_construct || function->IsConstructor()) &&
         function->shared()->IsApiFunction() &&
         !function->shared()->BreakAtEntry()) {
+      Context context = function->context();
+      if (FLAG_throw_invoke_detached &&
+          !context.native_context().has_extension()) {
+        THROW_NEW_ERROR(
+            isolate,
+            NewTypeError(MessageTemplate::kCalledFunctionFromDetachedContext),
+            Object);
+      }
+      DCHECK(context.native_context().has_extension());
       SaveAndSwitchContext save(isolate, function->context());
       DCHECK(function->context()->global_object()->IsJSGlobalObject());
 

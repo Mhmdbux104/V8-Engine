@@ -548,7 +548,7 @@ class Context : public HeapObject {
 
   inline bool has_extension();
   inline HeapObject extension();
-  inline void set_extension(HeapObject object);
+  inline void set_extension(Object object);
   JSObject extension_object();
   JSReceiver extension_receiver();
   ScopeInfo scope_info();
@@ -568,6 +568,8 @@ class Context : public HeapObject {
   // Returns a JSGlobalProxy object or null.
   JSGlobalProxy global_proxy();
   void set_global_proxy(JSGlobalProxy global);
+
+  inline void detach();
 
   // Get the JSGlobalObject object.
   V8_EXPORT_PRIVATE JSGlobalObject global_object();

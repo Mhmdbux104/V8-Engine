@@ -955,9 +955,11 @@ void V8HeapExplorer::ExtractContextReferences(HeapEntry* entry,
       FixedArray::OffsetOfElementAt(Context::SCOPE_INFO_INDEX));
   SetInternalReference(entry, "previous", context->get(Context::PREVIOUS_INDEX),
                        FixedArray::OffsetOfElementAt(Context::PREVIOUS_INDEX));
-  SetInternalReference(entry, "extension",
-                       context->get(Context::EXTENSION_INDEX),
-                       FixedArray::OffsetOfElementAt(Context::EXTENSION_INDEX));
+  if (context->has_extension()) {
+    SetInternalReference(
+        entry, "extension", context->get(Context::EXTENSION_INDEX),
+        FixedArray::OffsetOfElementAt(Context::EXTENSION_INDEX));
+  }
   SetInternalReference(
       entry, "native_context", context->get(Context::NATIVE_CONTEXT_INDEX),
       FixedArray::OffsetOfElementAt(Context::NATIVE_CONTEXT_INDEX));

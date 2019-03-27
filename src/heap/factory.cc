@@ -1472,7 +1472,7 @@ Handle<NativeContext> Factory::NewNativeContext() {
                  NativeContext::NATIVE_CONTEXT_SLOTS, AllocationType::kOld));
   context->set_scope_info(ReadOnlyRoots(isolate()).empty_scope_info());
   context->set_previous(Context::unchecked_cast(Smi::zero()));
-  context->set_extension(*the_hole_value());
+  context->set_extension(Smi::zero());
   context->set_native_context(*context);
   context->set_errors_thrown(Smi::zero());
   context->set_math_random_index(Smi::zero());
@@ -1490,7 +1490,7 @@ Handle<Context> Factory::NewScriptContext(Handle<NativeContext> outer,
       variadic_part_length, AllocationType::kOld);
   context->set_scope_info(*scope_info);
   context->set_previous(*outer);
-  context->set_extension(*the_hole_value());
+  context->set_extension(Smi::zero());
   context->set_native_context(*outer);
   DCHECK(context->IsScriptContext());
   return context;
@@ -1539,7 +1539,7 @@ Handle<Context> Factory::NewFunctionContext(Handle<Context> outer,
                  variadic_part_length, AllocationType::kYoung);
   context->set_scope_info(*scope_info);
   context->set_previous(*outer);
-  context->set_extension(*the_hole_value());
+  context->set_extension(Smi::zero());
   context->set_native_context(outer->native_context());
   return context;
 }
@@ -1556,7 +1556,7 @@ Handle<Context> Factory::NewCatchContext(Handle<Context> previous,
       variadic_part_length, AllocationType::kYoung);
   context->set_scope_info(*scope_info);
   context->set_previous(*previous);
-  context->set_extension(*the_hole_value());
+  context->set_extension(Smi::zero());
   context->set_native_context(previous->native_context());
   context->set(Context::THROWN_OBJECT_INDEX, *thrown_object);
   return context;
@@ -1569,9 +1569,9 @@ Handle<Context> Factory::NewDebugEvaluateContext(Handle<Context> previous,
                                                  Handle<StringSet> whitelist) {
   STATIC_ASSERT(Context::WHITE_LIST_INDEX == Context::MIN_CONTEXT_SLOTS + 1);
   DCHECK(scope_info->IsDebugEvaluateScope());
-  Handle<HeapObject> ext = extension.is_null()
-                               ? Handle<HeapObject>::cast(the_hole_value())
-                               : Handle<HeapObject>::cast(extension);
+  Handle<Object> ext = extension.is_null()
+                           ? Handle<Object>(Smi::zero(), isolate())
+                           : Handle<Object>::cast(extension);
   // TODO(ishell): Take the details from DebugEvaluateContextContext class.
   int variadic_part_length = Context::MIN_CONTEXT_SLOTS + 2;
   Handle<Context> c = NewContext(RootIndex::kDebugEvaluateContextMap,
@@ -1611,7 +1611,7 @@ Handle<Context> Factory::NewBlockContext(Handle<Context> previous,
       variadic_part_length, AllocationType::kYoung);
   context->set_scope_info(*scope_info);
   context->set_previous(*previous);
-  context->set_extension(*the_hole_value());
+  context->set_extension(Smi::zero());
   context->set_native_context(previous->native_context());
   return context;
 }
@@ -1624,7 +1624,7 @@ Handle<Context> Factory::NewBuiltinContext(Handle<NativeContext> native_context,
       variadic_part_length, AllocationType::kYoung);
   context->set_scope_info(ReadOnlyRoots(isolate()).empty_scope_info());
   context->set_previous(*native_context);
-  context->set_extension(*the_hole_value());
+  context->set_extension(Smi::zero());
   context->set_native_context(*native_context);
   return context;
 }
