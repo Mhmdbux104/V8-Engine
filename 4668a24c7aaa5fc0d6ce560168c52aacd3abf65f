@@ -122,6 +122,29 @@
     },
     {
       "key": {
+        "uuid": "9816e56e_914aefd9",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1532,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-27T14:19:48Z",
+      "side": 1,
+      "message": "nit: \"wasm_module\", or just \"module\"",
+      "range": {
+        "startLine": 1532,
+        "startChar": 7,
+        "endLine": 1532,
+        "endChar": 17
+      },
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "32910a1a_b82c339f",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 11
@@ -139,6 +162,23 @@
     },
     {
       "key": {
+        "uuid": "7fedb58a_93adaf24",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1789,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-27T14:19:48Z",
+      "side": 1,
+      "message": "Thanks for these DCHECKs. They make this code way more trustworthy!",
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67c8f8ed_24c74af9",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 11
@@ -150,6 +190,63 @@
       "writtenOn": "2019-03-26T15:22:40Z",
       "side": 1,
       "message": "Argh, we should really try to merge ExecutionTier with WasmCode::Tier. Can you leave a TODO(wasm) somewhere please?",
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9d9fe50_4e5279a7",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-27T14:19:48Z",
+      "side": 1,
+      "message": "It\u0027s not clear to me what exactly this bool should express. From the name I would say it tells whether it\u0027s allowed to call {GetExecutionTier} on {old_code} and/or {code}, but then I don\u0027t see why all these checks are needed. {GetExecutionTier} seems to handle the {WasmCode::Tier::kOther} case. Can this be simplified somehow so it\u0027s more understandable?",
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a553e352_d11f2c46",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-27T14:19:48Z",
+      "side": 1,
+      "message": "Please use {old_code} here.",
+      "range": {
+        "startLine": 746,
+        "startChar": 8,
+        "endLine": 746,
+        "endChar": 29
+      },
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ef00185_5ce0c596",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-27T14:19:48Z",
+      "side": 1,
+      "message": "This looks incorrect, in the case where the code table was not updated. You should use the return value of {PublishCodeLocked} instead.\nAlso, I wonder if it wouldn\u0027t be cleaner to return the WasmCodeUpdate from PublishCodeLocked directly.",
       "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
