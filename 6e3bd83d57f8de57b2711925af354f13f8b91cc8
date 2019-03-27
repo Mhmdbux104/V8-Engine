@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9da92bb8_16144872",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-03-27T16:30:44Z",
+      "side": 1,
+      "message": "Nit: SetSamplingInterval()",
+      "revId": "6e3bd83d57f8de57b2711925af354f13f8b91cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2c5c259_c3decd49",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-03-27T16:30:44Z",
+      "side": 1,
+      "message": "Maybe rename this requested_sampling_interval? There are a lot of intervals floating around here",
+      "range": {
+        "startLine": 390,
+        "startChar": 49,
+        "endLine": 390,
+        "endChar": 66
+      },
+      "revId": "6e3bd83d57f8de57b2711925af354f13f8b91cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab050e8a_d12949f7",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-03-27T16:30:44Z",
+      "side": 1,
+      "message": "This was kind of confusing to read because it relies on knowing that the internal representation of TimeDelta is in microseconds stored in an integer and therefore this is integer division. E.g. if the internal representation was actually in nanoseconds then this would be wrong (I think?)",
+      "range": {
+        "startLine": 395,
+        "startChar": 32,
+        "endLine": 395,
+        "endChar": 77
+      },
+      "revId": "6e3bd83d57f8de57b2711925af354f13f8b91cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36ef2f35_9752659a",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-03-27T16:30:44Z",
+      "side": 1,
+      "message": "Can you add the type here, we don\u0027t use auto much (I agree it\u0027s easy to read here though)",
+      "range": {
+        "startLine": 459,
+        "startChar": 2,
+        "endLine": 459,
+        "endChar": 6
+      },
+      "revId": "6e3bd83d57f8de57b2711925af354f13f8b91cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6e470e4_030d8328",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2828,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-03-27T16:30:44Z",
+      "side": 1,
+      "message": "Nice tests thanks",
+      "revId": "6e3bd83d57f8de57b2711925af354f13f8b91cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
