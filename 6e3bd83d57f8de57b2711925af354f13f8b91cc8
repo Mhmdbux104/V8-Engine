@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8cc680d1_8b9eb3fc",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-03-27T18:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9da92bb8_16144872",
+      "revId": "6e3bd83d57f8de57b2711925af354f13f8b91cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2c5c259_c3decd49",
         "filename": "src/profiler/cpu-profiler.cc",
         "patchSetId": 10
@@ -39,6 +57,30 @@
       "revId": "6e3bd83d57f8de57b2711925af354f13f8b91cc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52fd5761_6f033741",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-03-27T18:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2c5c259_c3decd49",
+      "range": {
+        "startLine": 390,
+        "startChar": 49,
+        "endLine": 390,
+        "endChar": 66
+      },
+      "revId": "6e3bd83d57f8de57b2711925af354f13f8b91cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "56dac2c0_46fee396",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-03-27T18:14:09Z",
+      "side": 1,
+      "message": "I believe as long as the underlying unit is shared and integral (which many methods of TimeDelta depend on already), this should be fine as we don\u0027t depend on any properties of the underlying unit -- only the number of \"base sampling interval\" units that divided (rounded down) the requested sampling interval. I split this out to make it more clear.",
+      "parentUuid": "ab050e8a_d12949f7",
+      "range": {
+        "startLine": 395,
+        "startChar": 32,
+        "endLine": 395,
+        "endChar": 77
+      },
+      "revId": "6e3bd83d57f8de57b2711925af354f13f8b91cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36ef2f35_9752659a",
         "filename": "src/profiler/cpu-profiler.cc",
         "patchSetId": 10
@@ -85,6 +151,30 @@
       "revId": "6e3bd83d57f8de57b2711925af354f13f8b91cc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2763a659_dfcb502c",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-03-27T18:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36ef2f35_9752659a",
+      "range": {
+        "startLine": 459,
+        "startChar": 2,
+        "endLine": 459,
+        "endChar": 6
+      },
+      "revId": "6e3bd83d57f8de57b2711925af354f13f8b91cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
