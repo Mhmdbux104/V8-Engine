@@ -195,6 +195,24 @@
       "revId": "1c35c6e0cbdce8edf76d2f2cbe7df7faa6f1406c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7860530d_f5f39bb2",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-03-27T16:08:49Z",
+      "side": 1,
+      "message": "The raw pointer is fine by me, thanks for looking into it. Still LGTM :)",
+      "parentUuid": "fc765975_80bb1c83",
+      "revId": "1c35c6e0cbdce8edf76d2f2cbe7df7faa6f1406c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
