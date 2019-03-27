@@ -116,12 +116,14 @@ DeclarationScope::DeclarationScope(Zone* zone,
 
 DeclarationScope::DeclarationScope(Zone* zone, Scope* outer_scope,
                                    ScopeType scope_type,
-                                   FunctionKind function_kind)
+                                   FunctionKind function_kind,
+                                   NormalFunctionType type)
     : Scope(zone, outer_scope, scope_type),
       function_kind_(function_kind),
       params_(4, zone) {
   DCHECK_NE(scope_type, SCRIPT_SCOPE);
   SetDefaults();
+  is_function_expression_ = type == NormalFunctionType::kExpression;
 }
 
 ModuleScope::ModuleScope(DeclarationScope* script_scope,
@@ -212,6 +214,7 @@ void DeclarationScope::SetDefaults() {
   was_lazily_parsed_ = false;
   is_skipped_function_ = false;
   preparse_data_builder_ = nullptr;
+  is_function_expression_ = false;
 #ifdef DEBUG
   DeclarationScope* outer_declaration_scope =
       outer_scope_ ? outer_scope_->GetDeclarationScope() : nullptr;
