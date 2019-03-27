@@ -1051,6 +1051,8 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
 
   void andpd(XMMRegister dst, XMMRegister src);
   void andpd(XMMRegister dst, Operand src);
+  void andnpd(XMMRegister dst, XMMRegister src);
+  void andnpd(XMMRegister dst, Operand src);
   void orpd(XMMRegister dst, XMMRegister src);
   void orpd(XMMRegister dst, Operand src);
   void xorpd(XMMRegister dst, XMMRegister src);
@@ -1446,10 +1448,12 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   void vss(byte op, XMMRegister dst, XMMRegister src1, Operand src2);
 
   void vmovaps(XMMRegister dst, XMMRegister src) { vps(0x28, dst, xmm0, src); }
+  void vmovaps(XMMRegister dst, Operand src) { vps(0x28, dst, xmm0, src); }
   void vmovups(XMMRegister dst, XMMRegister src) { vps(0x10, dst, xmm0, src); }
   void vmovups(XMMRegister dst, Operand src) { vps(0x10, dst, xmm0, src); }
   void vmovups(Operand dst, XMMRegister src) { vps(0x11, src, xmm0, dst); }
   void vmovapd(XMMRegister dst, XMMRegister src) { vpd(0x28, dst, xmm0, src); }
+  void vmovapd(XMMRegister dst, Operand src) { vpd(0x28, dst, xmm0, src); }
   void vmovupd(XMMRegister dst, Operand src) { vpd(0x10, dst, xmm0, src); }
   void vmovupd(Operand dst, XMMRegister src) { vpd(0x11, src, xmm0, dst); }
   void vmovmskps(Register dst, XMMRegister src) {
