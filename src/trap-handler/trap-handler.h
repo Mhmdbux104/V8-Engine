@@ -87,14 +87,14 @@ V8_NOINLINE V8_EXPORT_PRIVATE int* GetThreadInWasmThreadLocalAddress();
 DISABLE_ASAN inline bool IsThreadInWasm() { return g_thread_in_wasm_code; }
 
 inline void SetThreadInWasm() {
-  if (IsTrapHandlerEnabled()) {
+  if (V8_TRAP_HANDLER_SUPPORTED) {
     DCHECK(!IsThreadInWasm());
     g_thread_in_wasm_code = true;
   }
 }
 
 inline void ClearThreadInWasm() {
-  if (IsTrapHandlerEnabled()) {
+  if (V8_TRAP_HANDLER_SUPPORTED) {
     DCHECK(IsThreadInWasm());
     g_thread_in_wasm_code = false;
   }
