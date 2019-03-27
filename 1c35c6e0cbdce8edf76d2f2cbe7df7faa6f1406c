@@ -87,6 +87,24 @@
       "revId": "1c35c6e0cbdce8edf76d2f2cbe7df7faa6f1406c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a08f5589_2e8c0891",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2019-03-27T13:18:46Z",
+      "side": 1,
+      "message": "The reason it\u0027s a global is that the `CounterLookupCallback` has a \"int* f(const* char name)\" signature (see https://chromium.googlesource.com/v8/v8/+/52d14460296443f4b9addc207193b6c235237058/include/v8.h#6628 ). So we cannot capture anything about the current state inside the callback, hence using a global variable to hold the counter map pointer. I\u0027m afraid we have the same problem with d8.",
+      "parentUuid": "24107ba6_12dff922",
+      "revId": "1c35c6e0cbdce8edf76d2f2cbe7df7faa6f1406c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
