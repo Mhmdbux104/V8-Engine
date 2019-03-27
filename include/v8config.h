@@ -7,6 +7,10 @@
 
 // clang-format off
 
+#if defined(BUILDING_V8_SHARED) && defined(USING_V8_SHARED)
+#error Cannot build and use V8 shared library at once.
+#endif
+
 // Platform headers for feature detection below.
 #if defined(__ANDROID__)
 # include <sys/cdefs.h>
