@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a589f30c_00e4c3d0",
+        "filename": "src/d8.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2125,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-03-27T13:04:42Z",
+      "side": 1,
+      "message": "Can you address this issue for this patch?",
+      "parentUuid": "5ec5b135_5e2e9300",
+      "revId": "1c35c6e0cbdce8edf76d2f2cbe7df7faa6f1406c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "df987eca_9329a67c",
         "filename": "src/snapshot/mksnapshot.cc",
         "patchSetId": 11
@@ -48,6 +66,24 @@
       "side": 1,
       "message": "mmm I\u0027m getting a \"error: declaration requires an exit-time destructor [-Werror,-Wexit-time-destructors]\" if I try to do that. And interestingly, doing the same thing in d8 doesn\u0027t trigger the warning.\n\nIt turns out the warning in enabled in BUILD.gn for the \"internal_config\":\n\n```\nconfig(\"internal_config\") {\n  defines \u003d []\n  visibility \u003d [ \":*\" ]  # Only targets in this file can depend on this.\n\n  configs \u003d [\n    \"//build/config/compiler:wexit_time_destructors\",\n    \":internal_config_base\",\n    \":v8_header_features\",\n  ]\n\n  if (is_component_build) {\n    defines +\u003d [ \"BUILDING_V8_SHARED\" ]\n  }\n}\n```\n\nAnd mksnapshot uses this config, but d8 doesn\u0027t.\n\nI suppose this warning only makes sense for libv8 and co, not for the d8 and mksnapshot executables, I can disable it for mksnapshot.\nWhat do you think?",
       "parentUuid": "df987eca_9329a67c",
+      "revId": "1c35c6e0cbdce8edf76d2f2cbe7df7faa6f1406c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24107ba6_12dff922",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-03-27T13:04:42Z",
+      "side": 1,
+      "message": "I\u0027m against doing that, because we should avoid exit-time destructors and manage life-times explicitly. Why is counter_map_ a global?",
+      "parentUuid": "c642e8d4_dc3e4a86",
       "revId": "1c35c6e0cbdce8edf76d2f2cbe7df7faa6f1406c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
