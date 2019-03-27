@@ -123,6 +123,24 @@
       "revId": "1c35c6e0cbdce8edf76d2f2cbe7df7faa6f1406c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc765975_80bb1c83",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2019-03-27T13:43:57Z",
+      "side": 1,
+      "message": "Out of curiosity, I enabled the warning globally by moving it to `internal_config_base` and as a result we fail to build d8, cctest, unittests and v8_fuzzer. I suppose this should be a separate CL if we want to fix those.\n\nIn the meantime, should we stay with the raw pointer option for mksnapshot? I\u0027m afraid I can\u0027t think of a better solution which doesn\u0027t involve changing the V8 API to take a `std::function\u003cint*(const* char)` :-).",
+      "parentUuid": "a08f5589_2e8c0891",
+      "revId": "1c35c6e0cbdce8edf76d2f2cbe7df7faa6f1406c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
