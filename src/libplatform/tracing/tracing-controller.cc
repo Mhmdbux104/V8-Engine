@@ -28,6 +28,7 @@
 #include "perfetto/tracing/core/trace_packet.h"
 #include "perfetto/tracing/core/trace_writer.h"
 #include "perfetto/tracing/core/tracing_service.h"
+#include "src/libplatform/tracing/perfetto-json-consumer.h"
 #endif  // V8_USE_PERFETTO
 
 namespace v8 {
@@ -154,45 +155,6 @@ class PerfettoProducer : public ::perfetto::Producer {
              const ::perfetto::DataSourceInstanceID*, size_t) override {}
 };
 
-class PerfettoConsumer : public ::perfetto::Consumer {
- public:
-  std::unique_ptr<::perfetto::TracingService::ConsumerEndpoint> svc_endpoint;
-
- private:
-  void OnConnect() override { base::OS::Print("V8 consumer connected\n"); }
-  void OnDisconnect() override {
-    base::OS::Print("V8 consumer disconnected\n");
-  }
-  void OnTracingDisabled() override {
-    base::OS::Print("V8 consumer trace disabled");
-  }
-
-  // Note: this callback will never be seen because in EnableTracing we set
-  // write_into_file=true. That flag essentially tells the service to directly
-  // write into the passed file descriptor, instead of returning the trace
-  // contents via IPC (which is what this method does).
-  void OnTraceData(std::vector<::perfetto::TracePacket> packets,
-                   bool has_more) override {
-    base::OS::Print("V8 consumer packets %zu %d\n", packets.size(), has_more);
-  }
-
-  void OnDetach(bool success) override {
-    base::OS::Print("V8 consumer OnDetach\n");
-  }
-
-  void OnAttach(bool success, const ::perfetto::TraceConfig&) override {
-    base::OS::Print("V8 consumer OnAttach\n");
-  }
-
-  void OnTraceStats(bool success, const ::perfetto::TraceStats&) override {
-    base::OS::Print("V8 consumer OnTraceStats\n");
-  }
-
-  void OnObservableEvents(const ::perfetto::ObservableEvents&) override {
-    base::OS::Print("V8 consumer OnObservableEvents\n");
-  }
-};
-
 class PerfettoTracingContext {
  public:
   static PerfettoTracingContext* GetInstance() {
@@ -202,7 +164,7 @@ class PerfettoTracingContext {
 
   void SetUp(std::unique_ptr<::perfetto::TracingService> service,
              std::unique_ptr<PerfettoProducer> producer,
-             std::unique_ptr<PerfettoConsumer> consumer) {
+             std::unique_ptr<PerfettoJSONConsumer> consumer) {
     service_ = std::move(service);
     producer_ = std::move(producer);
     consumer_ = std::move(consumer);
@@ -218,7 +180,7 @@ class PerfettoTracingContext {
     task_runner_->FinishImmediateTasks();
     set_recording(false);
 
-    PerfettoConsumer* consumer = consumer_.release();
+    PerfettoJSONConsumer* consumer = consumer_.release();
     PerfettoProducer* producer = producer_.release();
     ::perfetto::TracingService* service = service_.release();
 
@@ -227,7 +189,10 @@ class PerfettoTracingContext {
       // final Flush() on each writer as well.
       writers_to_finalize_.clear();
 
-      consumer->~PerfettoConsumer();
+      // Trigger the consumer to finish.
+      consumer->svc_endpoint->ReadBuffers();
+
+      consumer->~PerfettoJSONConsumer();
       // TODO(petermarshall): Destroying the producer on the task runner thread
       // causes thread checker issues because the owned SharedMemoryArbiterImpl
       // was created on the main thread (see crbug.com/935550).
@@ -238,6 +203,8 @@ class PerfettoTracingContext {
     // Finish the above task, and any callbacks that were triggered.
     task_runner_->FinishImmediateTasksAndTerminate();
     task_runner_.reset();
+
+    trace_file_.close();
   }
 
   ~PerfettoTracingContext() { base::Thread::DeleteThreadLocalKey(tls_writer_); }
@@ -262,6 +229,11 @@ class PerfettoTracingContext {
     return writer;
   }
 
+  std::ofstream& trace_file() {
+    if (!trace_file_.is_open()) trace_file_.open("v8_perfetto_trace.json");
+    return trace_file_;
+  }
+
   PerfettoTaskRunner* task_runner() {
     // |task_runner_| will be nullptr after TearDown() is called but before
     // SetUp() is called. We intialize it lazily here because SetUp() is called
@@ -272,7 +244,7 @@ class PerfettoTracingContext {
     return task_runner_.get();
   }
   PerfettoProducer* producer() const { return producer_.get(); }
-  PerfettoConsumer* consumer() const { return consumer_.get(); }
+  PerfettoJSONConsumer* consumer() const { return consumer_.get(); }
   ::perfetto::TracingService* service() const { return service_.get(); }
 
   // TODO(petermarshall): relaxed?
@@ -287,11 +259,14 @@ class PerfettoTracingContext {
 
   std::unique_ptr<::perfetto::TracingService> service_;
   std::unique_ptr<PerfettoProducer> producer_;
-  std::unique_ptr<PerfettoConsumer> consumer_;
+  std::unique_ptr<PerfettoJSONConsumer> consumer_;
   std::unique_ptr<PerfettoTaskRunner> task_runner_;
   base::Thread::LocalStorageKey tls_writer_;
   std::vector<std::unique_ptr<::perfetto::TraceWriter>> writers_to_finalize_;
   std::atomic_bool recording_{false};
+
+  // TODO(petermarshall): pass this in instead.
+  std::ofstream trace_file_;
 };
 
 void PerfettoProducer::OnConnect() {
@@ -562,10 +537,11 @@ void TracingController::StartTracing(TraceConfig* trace_config) {
     std::unique_ptr<::perfetto::SharedMemory::Factory> shmem_factory =
         base::make_unique<PerfettoShmemFactory>();
     base::OS::Print("TracingController::StartTracing CreateInstance\n");
+
     ctx->SetUp(::perfetto::TracingService::CreateInstance(
                    std::move(shmem_factory), ctx->task_runner()),
                base::make_unique<PerfettoProducer>(),
-               base::make_unique<PerfettoConsumer>());
+               base::make_unique<PerfettoJSONConsumer>(ctx->trace_file()));
     base::OS::Print("TracingController::StartTracing CreateInstance done\n");
 
     // TODO(petermarshall): We can't just short-circuit the producer and
@@ -591,8 +567,8 @@ void TracingController::StartTracing(TraceConfig* trace_config) {
     ::perfetto::TraceConfig trace_config;
 
     // Enable long tracing mode with continuous draining into file.
-    trace_config.set_write_into_file(true);
-    trace_config.set_file_write_period_ms(10);
+    // trace_config.set_write_into_file(true);
+    // trace_config.set_file_write_period_ms(100);
 
     trace_config.add_buffers()->set_size_kb(4096);
     auto* ds_config = trace_config.add_data_sources()->mutable_config();
@@ -600,10 +576,10 @@ void TracingController::StartTracing(TraceConfig* trace_config) {
 
     // Here you could set all the params from |trace_config|.
 
-    ::perfetto::base::ScopedFile fd(
-        open("v8_trace.proto", O_RDWR | O_CREAT | O_TRUNC, 0644));
+    // ::perfetto::base::ScopedFile fd(
+    //     open("v8_trace.proto", O_RDWR | O_CREAT | O_TRUNC, 0644));
     base::OS::Print("TracingController::StartTracing EnableTracing\n");
-    ctx->consumer()->svc_endpoint->EnableTracing(trace_config, std::move(fd));
+    ctx->consumer()->svc_endpoint->EnableTracing(trace_config);
     base::OS::Print("TracingController::StartTracing EnableTracing done\n");
   });
 
