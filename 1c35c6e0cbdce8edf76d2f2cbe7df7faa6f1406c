@@ -159,6 +159,24 @@
       "revId": "1c35c6e0cbdce8edf76d2f2cbe7df7faa6f1406c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70a77ee2_4ffc7f17",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-03-27T15:01:44Z",
+      "side": 1,
+      "message": "I see. I\u0027m leaning towards the naked pointer, but I am OK with it either way. We can\u0027t change the V8 API easily I guess.",
+      "parentUuid": "fc765975_80bb1c83",
+      "revId": "1c35c6e0cbdce8edf76d2f2cbe7df7faa6f1406c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
