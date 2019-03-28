@@ -22,6 +22,30 @@
       "revId": "e13b97af84a45f8e3078590252a83ac7b9abdffa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fe1e088_1bf9b8c6",
+        "filename": "test/mjsunit/wasm/bigint-i64-to-imported-js-func.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2019-03-28T14:11:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b41acfc_ba7e86f4",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "e13b97af84a45f8e3078590252a83ac7b9abdffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
