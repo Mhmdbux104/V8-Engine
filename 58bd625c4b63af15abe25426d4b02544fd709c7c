@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e241045b_aa92af0e",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-03-28T15:52:58Z",
+      "side": 1,
+      "message": "Is there a reason to add this to v8::TickSample instead of just v8::internal::TickSample? e.g. timestamp is only a field of the latter. If we don\u0027t strictly need to change the API here then I\u0027d avoid it. Also it looks like v8::CpuProfiler doesn\u0027t actually use v8::TickSample through the API... weird",
+      "range": {
+        "startLine": 121,
+        "startChar": 10,
+        "endLine": 121,
+        "endChar": 27
+      },
+      "revId": "58bd625c4b63af15abe25426d4b02544fd709c7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed533b5f_91834c3a",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-03-28T15:52:58Z",
+      "side": 1,
+      "message": "Can you use a brace{} or static_cast please? https://google.github.io/styleguide/cppguide.html#Casting",
+      "revId": "58bd625c4b63af15abe25426d4b02544fd709c7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
