@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "481ea316_90ee8eeb",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2356,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-03-28T21:24:10Z",
+      "side": 1,
+      "message": "Could we make this a test for all relational ops?",
+      "range": {
+        "startLine": 2356,
+        "startChar": 0,
+        "endLine": 2356,
+        "endChar": 1
+      },
+      "revId": "f7adc13a946744d6c9bc70bf58dc5ea8709e50ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
