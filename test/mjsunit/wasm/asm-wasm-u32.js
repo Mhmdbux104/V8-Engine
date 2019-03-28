@@ -27,7 +27,9 @@ function RunAsmJsTest(asmfunc, expect) {
 
   print("Testing " + asmfunc.name + " (js)...");
   var js_module = eval("(" + nonasm_source + ")")(stdlib);
+  print("BEFORE");
   expect(js_module);
+  print("AFTER");
 
   print("Testing " + asmfunc.name + " (asm.js)...");
   var asm_module = asmfunc(stdlib);
@@ -221,9 +223,14 @@ var funcs = [
 
 (function () {
   for (func of funcs) {
+    // print(func);
     RunAsmJsTest(WrapInAsmModule(func), function (module) {
+      print(typeof(func), func);
+      // print(inputs);
       for (a of inputs) {
+        // print(typeof(a), a);
         for (b of inputs) {
+          // print(typeof(func), func);
           var expected = func(a, b);
           assertEquals(expected, module.main(a, b));
         }

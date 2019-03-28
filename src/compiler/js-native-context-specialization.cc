@@ -2413,6 +2413,47 @@ JSNativeContextSpecialization::BuildPropertyStore(
           DCHECK_EQ(MachineRepresentation::kTagged, field_representation);
         }
         break;
+      // case MachineRepresentation::kCompressedSigned:
+      // case MachineRepresentation::kCompressedPointer:
+      case MachineRepresentation::kCompressed:
+        if (store_to_constant_field) {
+          DCHECK(!access_info.HasTransitionMap());
+          // If the field is constant check that the value we are going
+          // to store matches current value.
+          Node* current_value = effect = graph()->NewNode(
+              simplified()->LoadField(field_access), storage, effect, control);
+
+          Node* check = graph()->NewNode(simplified()->ReferenceEqual(),
+                                         current_value, value);
+          effect = graph()->NewNode(
+              simplified()->CheckIf(DeoptimizeReason::kWrongValue), check,
+              effect, control);
+          return ValueEffectControl(value, effect, control);
+        }
+
+        if (field_representation == MachineRepresentation::kCompressedSigned) {
+          value = effect = graph()->NewNode(
+              simplified()->CheckSmi(VectorSlotPair()), value, effect, control);
+          field_access.write_barrier_kind = kNoWriteBarrier;
+
+        } else if (field_representation ==
+                   MachineRepresentation::kCompressedPointer) {
+          // Ensure that {value} is a HeapObject.
+          value = access_builder.BuildCheckHeapObject(value, &effect, control);
+          Handle<Map> field_map;
+          if (access_info.field_map().ToHandle(&field_map)) {
+            // Emit a map check for the value.
+            effect = graph()->NewNode(
+                simplified()->CheckMaps(CheckMapsFlag::kNone,
+                                        ZoneHandleSet<Map>(field_map)),
+                value, effect, control);
+          }
+          field_access.write_barrier_kind = kPointerWriteBarrier;
+
+        } else {
+          DCHECK_EQ(MachineRepresentation::kCompressed, field_representation);
+        }
+        break;
       case MachineRepresentation::kNone:
       case MachineRepresentation::kBit:
       case MachineRepresentation::kWord8:
@@ -2424,7 +2465,7 @@ JSNativeContextSpecialization::BuildPropertyStore(
       // TODO(solanes): Create the code for the compressed values
       case MachineRepresentation::kCompressedSigned:
       case MachineRepresentation::kCompressedPointer:
-      case MachineRepresentation::kCompressed:
+        // case MachineRepresentation::kCompressed:
         UNREACHABLE();
         break;
     }

@@ -172,6 +172,7 @@ bool PropertyAccessInfo::Merge(PropertyAccessInfo const* that,
                   !IsAnyTagged(that->field_representation_)) {
                 return false;
               }
+              // TODO(solanes):  here?
               this->field_representation_ = MachineRepresentation::kTagged;
             }
             if (this->field_map_.address() != that->field_map_.address()) {
@@ -317,7 +318,9 @@ bool AccessInfoFactory::ComputeDataFieldAccessInfo(
   FieldIndex field_index =
       FieldIndex::ForPropertyIndex(*map, index, details_representation);
   Type field_type = Type::NonInternal();
-  MachineRepresentation field_representation = MachineRepresentation::kTagged;
+  // TODO(solanes):  here and below
+  MachineRepresentation field_representation =
+      MachineRepresentation::kCompressed;
   MaybeHandle<Map> field_map;
   if (details_representation.IsSmi()) {
     field_type = Type::SignedSmall();
