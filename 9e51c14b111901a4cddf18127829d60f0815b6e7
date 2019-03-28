@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74a6270b_1a1742a6",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-03-28T16:28:49Z",
+      "side": 1,
+      "message": "What I mean by this, is that we are going through tagged always to make sure we have things working. In the future, we should skip the tagged step and go directly to compressed.",
+      "range": {
+        "startLine": 654,
+        "startChar": 4,
+        "endLine": 654,
+        "endChar": 47
+      },
+      "revId": "9e51c14b111901a4cddf18127829d60f0815b6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fcde3d3_0ae24602",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-03-28T16:28:49Z",
+      "side": 1,
+      "message": "The same with these intermediate nodes. We should be able to go from Compressed to X (e.g from Compressed to Float32).",
+      "range": {
+        "startLine": 733,
+        "startChar": 10,
+        "endLine": 733,
+        "endChar": 27
+      },
+      "revId": "9e51c14b111901a4cddf18127829d60f0815b6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
