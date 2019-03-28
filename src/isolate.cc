@@ -3434,6 +3434,12 @@ bool Isolate::Init(ReadOnlyDeserializer* read_only_deserializer,
     interpreter_->Initialize();
     heap_.NotifyDeserializationComplete();
   }
+#ifdef VERIFY_HEAP
+  if (FLAG_verify_heap) {
+    heap_.VerifyReadOnlyHeap();
+  }
+#endif
+
   delete setup_delegate_;
   setup_delegate_ = nullptr;
 
