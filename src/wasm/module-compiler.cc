@@ -336,15 +336,14 @@ void CompileLazy(Isolate* isolate, NativeModule* native_module,
 
   if (WasmCode::ShouldBeLogged(isolate)) code->LogCode(isolate);
 
-  int64_t func_size =
-      static_cast<int64_t>(func->code.end_offset() - func->code.offset());
-  int64_t compilation_time = compilation_timer.Elapsed().InMicroseconds();
+  int64_t func_bytes = static_cast<int64_t>(func->code.length());
+  int64_t compilation_micros = compilation_timer.Elapsed().InMicroseconds();
 
   counters->wasm_lazily_compiled_functions()->Increment();
 
-  counters->wasm_lazy_compilation_throughput()->AddSample(
-      compilation_time != 0 ? static_cast<int>(func_size / compilation_time)
-                            : 0);
+  int throughput_sample = static_cast<int>(
+      1000 * func_bytes / (compilation_micros ? compilation_micros : 1));
+  counters->wasm_lazy_compilation_throughput()->AddSample(throughput_sample);
 }
 
 namespace {
