@@ -219,6 +219,24 @@
     },
     {
       "key": {
+        "uuid": "85fea6db_cdb7d33d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-03-28T17:49:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "de732ae8_74cee05c",
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b041176_8672553b",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 11
@@ -389,6 +407,30 @@
     },
     {
       "key": {
+        "uuid": "3c0e1274_7dc84e00",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1722,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-03-28T17:49:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "adc2ed09_7adae03a",
+      "range": {
+        "startLine": 1722,
+        "startChar": 4,
+        "endLine": 1722,
+        "endChar": 10
+      },
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fedb58a_93adaf24",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 11
@@ -447,6 +489,30 @@
     },
     {
       "key": {
+        "uuid": "c679bb22_b73e2360",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-03-28T17:49:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "37a17e21_d9d1eb33",
+      "range": {
+        "startLine": 446,
+        "startChar": 2,
+        "endLine": 446,
+        "endChar": 11
+      },
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27808f69_efc5d814",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 11
@@ -467,6 +533,30 @@
       "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dedae99_79496185",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-03-28T17:49:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "27808f69_efc5d814",
+      "range": {
+        "startLine": 454,
+        "startChar": 54,
+        "endLine": 454,
+        "endChar": 78
+      },
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -658,6 +748,24 @@
     },
     {
       "key": {
+        "uuid": "09a7f468_9d0e1a73",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-03-28T17:49:22Z",
+      "side": 1,
+      "message": "(1) I changed it back closer to the original semantics. The only thing that changed is that we can no longer guarantee tier \u003e\u003d prior_tier. It works though :) \n(2) Ack",
+      "parentUuid": "03d4ccfb_783d5ad6",
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4d5c0aa_5d31e2be",
         "filename": "src/wasm/wasm-code-manager.h",
         "patchSetId": 11
@@ -713,6 +821,30 @@
       "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2081f12_e80e7aea",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-03-28T17:49:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "36af4d3d_c1e95c32",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 73
+      },
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
