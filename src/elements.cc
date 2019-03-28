@@ -2915,8 +2915,10 @@ class TypedElementsAccessor
 
   static uint32_t GetCapacityImpl(JSObject holder,
                                   FixedArrayBase backing_store) {
-    if (WasDetached(holder)) return 0;
-    return backing_store->length();
+    JSTypedArray typed_array = JSTypedArray::cast(holder);
+    if (WasDetached(typed_array)) return 0;
+    // TODO(4153): We need to support arbitrary size_t here.
+    return static_cast<uint32_t>(typed_array->length_value());
   }
 
   static uint32_t NumberOfElementsImpl(JSObject receiver,
