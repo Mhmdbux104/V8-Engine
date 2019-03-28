@@ -16,6 +16,24 @@
       "revId": "cbc5be23c20e069ae6da9a864f2ceb7bf6ea508b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a904d34f_61e96017",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1334495
+      },
+      "writtenOn": "2019-03-28T12:02:42Z",
+      "side": 1,
+      "message": "Thanks! I was looking at WasmValue, didn\u0027t think to check the VarState for methods.",
+      "parentUuid": "fa076cb0_e9305015",
+      "revId": "cbc5be23c20e069ae6da9a864f2ceb7bf6ea508b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
