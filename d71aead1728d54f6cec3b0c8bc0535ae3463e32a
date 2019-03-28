@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7b124af_5f408c2e",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1472,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-03-28T10:32:55Z",
+      "side": 1,
+      "message": "I think this should be __ ChangeCompressedSignedToTaggedSigned(value).",
+      "range": {
+        "startLine": 1472,
+        "startChar": 17,
+        "endLine": 1472,
+        "endChar": 22
+      },
+      "revId": "d71aead1728d54f6cec3b0c8bc0535ae3463e32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b0ae9ad_f373f2d0",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1494,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-03-28T10:32:55Z",
+      "side": 1,
+      "message": "value -\u003e __ ChangeTaggedSignedToCompressedSigned(value)",
+      "revId": "d71aead1728d54f6cec3b0c8bc0535ae3463e32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a62a44e0_38096176",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2553,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-03-28T10:32:55Z",
+      "side": 1,
+      "message": "return __ ChangeCompressedSignedToTaggedSigned(value);",
+      "range": {
+        "startLine": 2553,
+        "startChar": 9,
+        "endLine": 2553,
+        "endChar": 14
+      },
+      "revId": "d71aead1728d54f6cec3b0c8bc0535ae3463e32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62dd94cc_5ee29188",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2564,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-03-28T10:32:55Z",
+      "side": 1,
+      "message": "return __ ChangeCompressedPointerToTaggedPointer(value);",
+      "range": {
+        "startLine": 2564,
+        "startChar": 9,
+        "endLine": 2564,
+        "endChar": 14
+      },
+      "revId": "d71aead1728d54f6cec3b0c8bc0535ae3463e32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "443f4052_5e3580a3",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2576,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-03-28T10:32:55Z",
+      "side": 1,
+      "message": "return __ ChangeTaggedSignedToCompressedSigned(value);",
+      "range": {
+        "startLine": 2576,
+        "startChar": 9,
+        "endLine": 2576,
+        "endChar": 15
+      },
+      "revId": "d71aead1728d54f6cec3b0c8bc0535ae3463e32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c4a057f_efa3d38d",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2587,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-03-28T10:32:55Z",
+      "side": 1,
+      "message": "return __ ChangeTaggedPointerToCompressedPointer(value);",
+      "range": {
+        "startLine": 2587,
+        "startChar": 9,
+        "endLine": 2587,
+        "endChar": 14
+      },
+      "revId": "d71aead1728d54f6cec3b0c8bc0535ae3463e32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
