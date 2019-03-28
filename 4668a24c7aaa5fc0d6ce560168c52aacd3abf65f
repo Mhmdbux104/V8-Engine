@@ -201,6 +201,24 @@
     },
     {
       "key": {
+        "uuid": "de732ae8_74cee05c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-28T13:10:35Z",
+      "side": 1,
+      "message": "The error check in this method just avoids the installation of the lazy stub. And in the error case it should not make a difference whether we installed the lazy stub or not, since that code will not be executed anyway, right? So we can just skip the check (line 600). And then inline this method into all callers.",
+      "parentUuid": "7073e760_6af457bd",
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5b041176_8672553b",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 11
@@ -616,6 +634,24 @@
       "side": 1,
       "message": "(1) This behaviour was actually intended. The caller is interested in the tier that produced the currently \"best\" code. Should we pass the attributes of interest separately in WasmCodeUpdate? Wouldn\u0027t it make sense to return the \"best\" WasmCode?\n\n(2) If we return WasmCodeUpdate from PublishCodeLocked directly we\u0027d have to extract the WasmCode* in other places or return WasmCodeUpdate there as well. How far should we go?",
       "parentUuid": "9ef00185_5ce0c596",
+      "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03d4ccfb_783d5ad6",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-28T13:10:35Z",
+      "side": 1,
+      "message": "Hm, that changes the semantics. Currently, the returned vector contains exactly the same WasmCode pointers that were passed. Where do callers need the \"best\" code instead of the just generated code? From the name \"AddCompiledCode\", I would expect it to return the added code.\n\nRegarding (2), which places would that be? It seems to me that PublishCodeLocked is the place where the WasmCodeUpdate information would naturally be generated. Callers that only need the WasmCode* can just extract that.",
+      "parentUuid": "e06f67c3_9fd52b6e",
       "revId": "4668a24c7aaa5fc0d6ce560168c52aacd3abf65f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
