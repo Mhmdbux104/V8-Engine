@@ -2337,6 +2337,24 @@ WASM_SIMD_TEST(BitSelect) {
   DCHECK_EQ(0x01020304, r.Call(0xFFFFFFFF));
 }
 
+WASM_SIMD_TEST_NO_LOWERING(I8x16LeUMixed) {
+  WasmRunner<int32_t, int32_t, int32_t> r(execution_tier, lower_simd);
+  byte value1 = 0, value2 = 1;
+  byte temp1 = r.AllocateLocal(kWasmS128);
+  byte temp2 = r.AllocateLocal(kWasmS128);
+  byte temp3 = r.AllocateLocal(kWasmS128);
+  BUILD(r, WASM_SET_LOCAL(temp1, WASM_SIMD_I8x16_SPLAT(WASM_GET_LOCAL(value1))),
+        WASM_SET_LOCAL(temp2, WASM_SIMD_I16x8_SPLAT(WASM_GET_LOCAL(value2))),
+        WASM_SET_LOCAL(temp3,
+                       WASM_SIMD_BINOP(kExprI8x16LeU, WASM_GET_LOCAL(temp1),
+                                       WASM_GET_LOCAL(temp2))),
+        WASM_SIMD_I8x16_EXTRACT_LANE(0, WASM_GET_LOCAL(temp3)));
+
+  // First word comparison, Local1: ff ff ff ff, Local2: ff 7f ff 7f
+  // I16x8Le result: 0 I8x16Le result: ff
+  DCHECK_EQ(-1, r.Call(0xff, 0x7fff));
+}
+
 #undef WASM_SIMD_TEST
 #undef WASM_SIMD_CHECK_LANE
 #undef TO_BYTE
