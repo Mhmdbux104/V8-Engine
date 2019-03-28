@@ -413,7 +413,7 @@ extern class JSTypedArray extends JSArrayBufferView {
 
     this.buffer = buffer;
     this.elements = new
-    FixedTypedArrayBase{map, length, basePointer, externalPointer};
+    FixedTypedArrayBase{map, 0, basePointer, externalPointer};
   }
 
   length: Smi;
