@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa076cb0_e9305015",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-28T09:58:21Z",
+      "side": 1,
+      "message": "Just assign from \"rhs_slot.i32_const()\" here, and skip the whole if statement below.",
+      "revId": "cbc5be23c20e069ae6da9a864f2ceb7bf6ea508b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
