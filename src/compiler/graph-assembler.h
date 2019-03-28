@@ -40,7 +40,9 @@ namespace compiler {
   V(Float64Abs)                          \
   V(Word32ReverseBytes)                  \
   V(Word64ReverseBytes)                  \
-  V(Float64SilenceNaN)
+  V(Float64SilenceNaN)                   \
+  V(ChangeCompressedToTagged)            \
+  V(ChangeTaggedSignedToCompressedSigned)
 
 #define PURE_ASSEMBLER_MACH_BINOP_LIST(V) \
   V(WordShl)                              \
