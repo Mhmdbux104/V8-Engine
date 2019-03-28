@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e44cd6f_e39f11b8",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3149,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-03-28T11:54:03Z",
+      "side": 1,
+      "message": "A different fix here would be to request Word representation for the length input in SimplifiedLowering. Not sure which approach is better, I lean towards the representation selection approach.",
+      "revId": "536a419bab3bd0d5ace60bfe01ab7f5a948b4576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18ef59e6_09aa8d70",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3172,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-03-28T11:54:03Z",
+      "side": 1,
+      "message": "StoreElement requires the index to be Word representation, so index and limit should stay Word (aka MachineRepresentation::Pointer()).",
+      "revId": "536a419bab3bd0d5ace60bfe01ab7f5a948b4576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
