@@ -16,6 +16,24 @@
       "revId": "4218a9d4b5ced5bca4cef34399aa0a07f2e80a67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2746d2de_25b9ebd7",
+        "filename": "src/compiler/memory-optimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-03-28T06:22:30Z",
+      "side": 1,
+      "message": "I think it would only make sense if more than one reducer use such property.",
+      "parentUuid": "a807ac46_9f15d192",
+      "revId": "4218a9d4b5ced5bca4cef34399aa0a07f2e80a67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
