@@ -936,12 +936,12 @@ Handle<ModuleInfo> ModuleInfo::New(Isolate* isolate, Zone* zone,
   }
 
   Handle<ModuleInfo> result = isolate->factory()->NewModuleInfo();
-  result->set(kModuleRequestsIndex, *module_requests);
-  result->set(kSpecialExportsIndex, *special_exports);
-  result->set(kRegularExportsIndex, *regular_exports);
-  result->set(kNamespaceImportsIndex, *namespace_imports);
-  result->set(kRegularImportsIndex, *regular_imports);
-  result->set(kModuleRequestPositionsIndex, *module_request_positions);
+  result->set_module_requests(*module_requests);
+  result->set_special_exports(*special_exports);
+  result->set_regular_exports(*regular_exports);
+  result->set_namespace_imports(*namespace_imports);
+  result->set_regular_imports(*regular_imports);
+  result->set_module_request_positions(*module_request_positions);
   return result;
 }
 

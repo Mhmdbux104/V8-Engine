@@ -2649,8 +2649,10 @@ Handle<ScopeInfo> Factory::NewScopeInfo(int length) {
 }
 
 Handle<ModuleInfo> Factory::NewModuleInfo() {
-  return NewFixedArrayWithMap<ModuleInfo>(
-      RootIndex::kModuleInfoMap, ModuleInfo::kLength, AllocationType::kOld);
+  Handle<Map> map = module_info_map();
+  Handle<ModuleInfo> result(ModuleInfo::cast(New(map, AllocationType::kOld)),
+                            isolate());
+  return result;
 }
 
 Handle<PreparseData> Factory::NewPreparseData(int data_length,

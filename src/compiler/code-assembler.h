@@ -22,6 +22,8 @@
 #include "src/objects/data-handler.h"
 #include "src/objects/heap-number.h"
 #include "src/objects/js-array-buffer.h"
+#include "src/objects/js-break-iterator.h"
+#include "src/objects/js-collator.h"
 #include "src/objects/js-collection.h"
 #include "src/objects/js-proxy.h"
 #include "src/objects/map.h"
