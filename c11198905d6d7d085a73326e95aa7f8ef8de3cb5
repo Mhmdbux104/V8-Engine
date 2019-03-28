@@ -1,0 +1,233 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c81bd1c4_5d0fc42a",
+        "filename": "src/heap/read-only-heap.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-03-28T19:10:22Z",
+      "side": 1,
+      "message": "Please add a comment describing Seal.",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 6
+      },
+      "revId": "c11198905d6d7d085a73326e95aa7f8ef8de3cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6942a32_bf32ca31",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-03-28T19:10:22Z",
+      "side": 1,
+      "message": "Let\u0027s flip all to keep the check uniform.\n\nAND/OR\n\nIf we can remove it from the HeapObject iterator: CHECK_NE(RO_SPACE, owner-\u003eidentity());",
+      "revId": "c11198905d6d7d085a73326e95aa7f8ef8de3cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c75fca0_11b8af9c",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-03-28T19:10:22Z",
+      "side": 1,
+      "message": "Actually: how about removing RO space from the heap object iterator in a separate CL before landing this CL? Then we don\u0027t need to deal with it here. It should be possible to do this right away. Can you try?",
+      "revId": "c11198905d6d7d085a73326e95aa7f8ef8de3cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5c09363_d958889b",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1998,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-03-28T19:10:22Z",
+      "side": 1,
+      "message": "why isolate?",
+      "range": {
+        "startLine": 1998,
+        "startChar": 21,
+        "endLine": 1998,
+        "endChar": 25
+      },
+      "revId": "c11198905d6d7d085a73326e95aa7f8ef8de3cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f90aa0d_8211a128",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1999,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-03-28T19:10:22Z",
+      "side": 1,
+      "message": "That looks nice :)",
+      "range": {
+        "startLine": 1999,
+        "startChar": 12,
+        "endLine": 1999,
+        "endChar": 24
+      },
+      "revId": "c11198905d6d7d085a73326e95aa7f8ef8de3cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f08ffda_8e95b4b3",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2008,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-03-28T19:10:22Z",
+      "side": 1,
+      "message": "why isolate?",
+      "range": {
+        "startLine": 2008,
+        "startChar": 8,
+        "endLine": 2008,
+        "endChar": 15
+      },
+      "revId": "c11198905d6d7d085a73326e95aa7f8ef8de3cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f3aeb53_fbda90ba",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3305,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-03-28T19:10:22Z",
+      "side": 1,
+      "message": "needs",
+      "range": {
+        "startLine": 3305,
+        "startChar": 33,
+        "endLine": 3305,
+        "endChar": 34
+      },
+      "revId": "c11198905d6d7d085a73326e95aa7f8ef8de3cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3a4cf81_834ee0cc",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3380,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-03-28T19:10:22Z",
+      "side": 1,
+      "message": "I am confused here. We PreFreeMemory and then set permission to readable?",
+      "revId": "c11198905d6d7d085a73326e95aa7f8ef8de3cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "608351aa_e5abc478",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 3000,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-03-28T19:10:22Z",
+      "side": 1,
+      "message": "MarkAsReadOnly does not work as a name anymore. This method is now doing way more. Maybe it should also be called Seal...",
+      "revId": "c11198905d6d7d085a73326e95aa7f8ef8de3cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35847e2b_fa43237b",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 3000,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-03-28T19:10:22Z",
+      "side": 1,
+      "message": "bool forget should be an enum class.",
+      "range": {
+        "startLine": 3000,
+        "startChar": 26,
+        "endLine": 3000,
+        "endChar": 27
+      },
+      "revId": "c11198905d6d7d085a73326e95aa7f8ef8de3cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c8a0d94_d87b52d0",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 6323,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-03-28T19:10:22Z",
+      "side": 1,
+      "message": "General testing comment: Do you want to create separate tests which test the clearing and re-creation?",
+      "range": {
+        "startLine": 6323,
+        "startChar": 0,
+        "endLine": 6323,
+        "endChar": 4
+      },
+      "revId": "c11198905d6d7d085a73326e95aa7f8ef8de3cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
