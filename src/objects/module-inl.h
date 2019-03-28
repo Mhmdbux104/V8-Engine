@@ -55,32 +55,16 @@ SMI_ACCESSORS(ModuleInfoEntry, cell_index, kCellIndexOffset)
 SMI_ACCESSORS(ModuleInfoEntry, beg_pos, kBegPosOffset)
 SMI_ACCESSORS(ModuleInfoEntry, end_pos, kEndPosOffset)
 
-OBJECT_CONSTRUCTORS_IMPL(ModuleInfo, FixedArray)
+OBJECT_CONSTRUCTORS_IMPL(ModuleInfo, HeapObject)
 CAST_ACCESSOR(ModuleInfo)
 
-FixedArray ModuleInfo::module_requests() const {
-  return FixedArray::cast(get(kModuleRequestsIndex));
-}
-
-FixedArray ModuleInfo::special_exports() const {
-  return FixedArray::cast(get(kSpecialExportsIndex));
-}
-
-FixedArray ModuleInfo::regular_exports() const {
-  return FixedArray::cast(get(kRegularExportsIndex));
-}
-
-FixedArray ModuleInfo::regular_imports() const {
-  return FixedArray::cast(get(kRegularImportsIndex));
-}
-
-FixedArray ModuleInfo::namespace_imports() const {
-  return FixedArray::cast(get(kNamespaceImportsIndex));
-}
-
-FixedArray ModuleInfo::module_request_positions() const {
-  return FixedArray::cast(get(kModuleRequestPositionsIndex));
-}
+ACCESSORS(ModuleInfo, module_requests, FixedArray, kModuleRequestsOffset)
+ACCESSORS(ModuleInfo, special_exports, FixedArray, kSpecialExportsOffset)
+ACCESSORS(ModuleInfo, regular_exports, FixedArray, kRegularExportsOffset)
+ACCESSORS(ModuleInfo, regular_imports, FixedArray, kRegularImportsOffset)
+ACCESSORS(ModuleInfo, namespace_imports, FixedArray, kNamespaceImportsOffset)
+ACCESSORS(ModuleInfo, module_request_positions, FixedArray,
+          kModuleRequestPositionsOffset)
 
 #ifdef DEBUG
 bool ModuleInfo::Equals(ModuleInfo other) const {
