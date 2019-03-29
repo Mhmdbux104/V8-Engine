@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e5588379_763883db",
+        "filename": "test/mjsunit/prototype-arity.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-03-29T09:15:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baeb2fc3_0ae59578",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 5
+      },
+      "revId": "ccb3897f481f4469a6e258fe116737946498eebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f42f7091_7ed4e82e",
         "filename": "test/mjsunit/prototype-arity.js",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-03-25T12:05:58Z",
       "side": 1,
       "message": "Can\u0027t this be a string? Or perhaps even template string instantiation with three args so that you do not have to do the little replace dance?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 1
+      },
+      "revId": "ccb3897f481f4469a6e258fe116737946498eebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9edad81_6f5280a4",
+        "filename": "test/mjsunit/prototype-arity.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-03-29T09:15:15Z",
+      "side": 1,
+      "message": "I prefer it this way, because it is easier to edit. I\u0027d like to leave it as it is, are you OK with it?",
+      "parentUuid": "f42f7091_7ed4e82e",
       "range": {
         "startLine": 17,
         "startChar": 0,
