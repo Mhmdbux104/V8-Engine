@@ -1,0 +1,299 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1529e18e_c1c68349",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-29T12:12:54Z",
+      "side": 1,
+      "message": "There is a general goal to avoid unsigned types if possible. We were not really following this in the past, but we are trying to get better :)\nThe style guide also recommends against unsigned, except for bitfields and other special cases: https://google.github.io/styleguide/cppguide.html#Integer_Types\n\nThus I would like to keep int here, and if that requires too many cases, maybe turn more other places to int as well. Or keep static casts for now, and clean up in a future CL. Or just place a TODO(wasm) :)",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9208c17a_8a2c776d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-29T12:12:54Z",
+      "side": 1,
+      "message": "I like the renaming from \"tiering\" to \"top_tier\", but I am not sure about \"units\" to \"criterions\". This still counts the number of *functions* that did not reach a certain criterion, right? So how about \"outstanding_{baseline,top_tier}_functions_\"?",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7260d00e_d3759a4a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-29T12:12:54Z",
+      "side": 1,
+      "message": "No need to std::move here.",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95e6bcb2_1011848b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-29T12:12:54Z",
+      "side": 1,
+      "message": "nit: DCHECK_LE, for performance reasons.",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bed3dfb_8cf81975",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-29T12:12:54Z",
+      "side": 1,
+      "message": "nit: no need for parenthesis.",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9775349b_01ae0c8d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-29T12:12:54Z",
+      "side": 1,
+      "message": "style guide sais: no else after return.\nJust make the first line \"if (...) return true;\".",
+      "range": {
+        "startLine": 338,
+        "startChar": 0,
+        "endLine": 339,
+        "endChar": 50
+      },
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "148174c3_0e5f0140",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-29T12:12:54Z",
+      "side": 1,
+      "message": "return hint !\u003d nullptr \u0026\u0026 hint-\u003estrategy \u003d\u003d ...",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ba40a0b_50e397a1",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-29T12:12:54Z",
+      "side": 1,
+      "message": "Hm, I think the previous split actually made sence: First update the NativeModule, then update the CompilationState. Is there a reason to unify this into one method? It seems that we could take the {WasmCodeUpdate} from {AddCompiledCode} and pass it to {OnFinishedUnit}, and similarly for the versions that work on vectors.",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46e2d526_6c4fb1d5",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-29T12:12:54Z",
+      "side": 1,
+      "message": "Is this check needed? If compilation hints are disabled, the whole section should have been skipped, right? If so, we could just make this a DCHECK.",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd25b0aa_f57a6cce",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1357,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-29T12:12:54Z",
+      "side": 1,
+      "message": "Is this path tested? It looks like the thrower would still throw the error in its destructor, which is not wanted.\nOverall, I think the ErrorThrower is not needed here. We only need to know whether an error was detected early during initialization of the compilation units. Could we just return a boolean value from {InitializeCompilationUnits}? Internally, it could still use the ErrorThrower for now.",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aff48b31_0cf7cd9e",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1534,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-29T12:12:54Z",
+      "side": 1,
+      "message": "Same here:\nIs this check needed? If compilation hints are disabled, the whole section should have been skipped, right? If so, we could just make this a DCHECK.",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70499874_16d0aca2",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1567,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-29T12:12:54Z",
+      "side": 1,
+      "message": "Here again, the thrower will still throw the error in the destructor. Please add tests to cover this.",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bcfe9af_56b81e19",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-29T12:12:54Z",
+      "side": 1,
+      "message": "nit: You could shorten this to a nice and clean \"return {}\".",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97e85915_f7880a3a",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-29T12:12:54Z",
+      "side": 1,
+      "message": "Is it needed to check both here? Shouldn\u0027t tier\u003d\u003dkLiftoff imply kind\u003d\u003dkFunction?\nCould we make this a switch over tier then?",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed993ec0_60338e5d",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-29T12:12:54Z",
+      "side": 1,
+      "message": "According to the style guide, this needs curly braces. Can potentially be avoided by using a switch as suggested above.",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbe77a23_05d1d6e5",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-29T12:12:54Z",
+      "side": 1,
+      "message": "again \"return {}\"",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5acb7ab8_5cf4defe",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1306,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-29T12:12:54Z",
+      "side": 1,
+      "message": "why did you split this in two lines? I liked it more in one line :)",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
