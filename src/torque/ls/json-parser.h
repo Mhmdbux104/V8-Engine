@@ -6,14 +6,28 @@
 #define V8_TORQUE_LS_JSON_PARSER_H_
 
 #include "src/base/macros.h"
+#include "src/base/optional.h"
 #include "src/torque/ls/json.h"
+#include "src/torque/utils.h"
 
 namespace v8 {
 namespace internal {
 namespace torque {
 namespace ls {
 
-V8_EXPORT_PRIVATE JsonValue ParseJson(const std::string& input);
+struct JsonParserResult {
+  JsonParserResult() = default;
+  JsonParserResult(JsonParserResult& other) = delete;
+  JsonParserResult& operator=(JsonParserResult& other) = delete;
+
+  JsonParserResult(JsonParserResult&& other) V8_NOEXCEPT = default;
+  JsonParserResult& operator=(JsonParserResult&& other) V8_NOEXCEPT = default;
+
+  base::Optional<TorqueError> error;
+  JsonValue value;
+};
+
+V8_EXPORT_PRIVATE JsonParserResult ParseJson(const std::string& input);
 
 }  // namespace ls
 }  // namespace torque
