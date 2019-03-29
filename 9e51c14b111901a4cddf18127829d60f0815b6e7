@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6121bf27_f38ac51f",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-03-29T11:15:02Z",
+      "side": 1,
+      "message": "I like the policy of going through the forms even though we know shortcuts are available (and will eventually be used). +1 :)",
+      "parentUuid": "74a6270b_1a1742a6",
+      "range": {
+        "startLine": 654,
+        "startChar": 4,
+        "endLine": 654,
+        "endChar": 47
+      },
+      "revId": "9e51c14b111901a4cddf18127829d60f0815b6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fcde3d3_0ae24602",
         "filename": "src/compiler/representation-change.cc",
         "patchSetId": 5
