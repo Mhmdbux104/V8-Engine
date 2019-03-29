@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c6539a91_69e5aa57",
+        "filename": "src/compiler/escape-analysis.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-29T12:31:39Z",
+      "side": 1,
+      "message": "Not sure, in this case it\u0027s enough if this is private. But it also does not hurt if it\u0027s public, so I moved it down.",
+      "parentUuid": "ad03782c_9bba70b9",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 47
+      },
+      "revId": "891bfaa99524cfbdc129df4231e5dc1eb1ecc368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "582ffa06_433dd05e",
         "filename": "src/compiler/node-origin-table.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "891bfaa99524cfbdc129df4231e5dc1eb1ecc368",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee202864_0656e98e",
+        "filename": "src/compiler/node-origin-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-03-29T12:31:39Z",
+      "side": 1,
+      "message": "None, fixed. Thanks for catching.",
+      "parentUuid": "582ffa06_433dd05e",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "891bfaa99524cfbdc129df4231e5dc1eb1ecc368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
