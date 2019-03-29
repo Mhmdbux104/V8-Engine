@@ -742,8 +742,11 @@ class FrameArrayBuilder {
         isolate_->factory()->NewFixedArray(frame_count);
 
     for (int i = 0; i < frame_count; ++i) {
-      // Caching stack frames only happens for non-Wasm frames.
-      if (!elements_->IsAnyWasmFrame(i)) {
+      // Caching stack frames only happens for non-Wasm and non-builtin frames.
+      const bool cache_frame =
+          !elements_->IsAnyWasmFrame(i) &&
+          !elements_->Function(i)->shared()->HasBuiltinId();
+      if (cache_frame) {
         MaybeHandle<StackTraceFrame> maybe_frame =
             StackFrameCacheHelper::LookupCachedFrame(
                 isolate_, handle(elements_->Code(i), isolate_),
@@ -759,7 +762,7 @@ class FrameArrayBuilder {
           isolate_->factory()->NewStackTraceFrame(elements_, i);
       stack_trace->set(i, *frame);
 
-      if (!elements_->IsAnyWasmFrame(i)) {
+      if (cache_frame) {
         StackFrameCacheHelper::CacheFrameAndUpdateCache(
             isolate_, handle(elements_->Code(i), isolate_),
             Smi::ToInt(elements_->Offset(i)), frame);
@@ -970,7 +973,6 @@ struct CaptureStackTraceOptions {
   FrameArrayBuilder::FrameFilterMode filter_mode;
 
   bool capture_builtin_exit_frames;
-  bool capture_only_frames_subject_to_debugging;
   bool async_stack_trace;
 
   enum CaptureResult { RAW_FRAME_ARRAY, STACK_TRACE_FRAME_ARRAY };
@@ -1004,10 +1006,6 @@ Handle<Object> CaptureStackTrace(Isolate* isolate, Handle<Object> caller,
         StandardFrame::cast(frame)->Summarize(&frames);
         for (size_t i = frames.size(); i-- != 0 && !builder.full();) {
           auto& summary = frames[i];
-          if (options.capture_only_frames_subject_to_debugging &&
-              !summary.is_subject_to_debugging()) {
-            continue;
-          }
           summary.EnsureSourcePositionsAvailable();
 
           if (summary.IsJavaScript()) {
@@ -1124,7 +1122,6 @@ Handle<Object> Isolate::CaptureSimpleStackTrace(Handle<JSReceiver> error_object,
   options.capture_builtin_exit_frames = true;
   options.async_stack_trace = FLAG_async_stack_traces;
   options.filter_mode = FrameArrayBuilder::CURRENT_SECURITY_CONTEXT;
-  options.capture_only_frames_subject_to_debugging = false;
   options.capture_result = CaptureStackTraceOptions::RAW_FRAME_ARRAY;
 
   return CaptureStackTrace(this, caller, options);
@@ -1220,7 +1217,6 @@ Handle<FixedArray> Isolate::CaptureCurrentStackTrace(
       (stack_trace_options & StackTrace::kExposeFramesAcrossSecurityOrigins)
           ? FrameArrayBuilder::ALL
           : FrameArrayBuilder::CURRENT_SECURITY_CONTEXT;
-  options.capture_only_frames_subject_to_debugging = true;
   options.capture_result = CaptureStackTraceOptions::STACK_TRACE_FRAME_ARRAY;
 
   return Handle<FixedArray>::cast(

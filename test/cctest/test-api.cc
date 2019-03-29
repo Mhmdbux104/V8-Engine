@@ -17011,14 +17011,24 @@ void PromiseRejectCallback(v8::PromiseRejectMessage reject_message) {
       if (!stack_trace.IsEmpty()) {
         promise_reject_frame_count = stack_trace->GetFrameCount();
         if (promise_reject_frame_count > 0) {
-          CHECK(stack_trace->GetFrame(CcTest::isolate(), 0)
-                    ->GetScriptName()
+          // Get the top most frame in the "pro" script. Sometimes the
+          // topmost frame will be the "reject" builtin.
+          v8::Local<v8::StackFrame> frame;
+          for (int i = 0; i < promise_reject_frame_count; ++i) {
+            frame = stack_trace->GetFrame(CcTest::isolate(), i);
+
+            if (!frame->GetScriptName().IsEmpty() &&
+                frame->GetScriptName()
+                    ->Equals(context, v8_str("pro"))
+                    .FromJust()) {
+              break;
+            }
+          }
+          CHECK(frame->GetScriptName()
                     ->Equals(context, v8_str("pro"))
                     .FromJust());
-          promise_reject_line_number =
-              stack_trace->GetFrame(CcTest::isolate(), 0)->GetLineNumber();
-          promise_reject_column_number =
-              stack_trace->GetFrame(CcTest::isolate(), 0)->GetColumn();
+          promise_reject_line_number = frame->GetLineNumber();
+          promise_reject_column_number = frame->GetColumn();
         } else {
           promise_reject_line_number = -1;
           promise_reject_column_number = -1;
@@ -17340,7 +17350,7 @@ TEST(PromiseRejectCallback) {
   CHECK(!GetPromise("t0")->HasHandler());
   CHECK_EQ(1, promise_reject_counter);
   CHECK_EQ(0, promise_revoke_counter);
-  CHECK_EQ(2, promise_reject_frame_count);
+  CHECK_EQ(3, promise_reject_frame_count);
   CHECK_EQ(3, promise_reject_line_number);
   CHECK_EQ(5, promise_reject_column_number);
   CHECK_EQ(3, promise_reject_msg_line_number);
@@ -17430,7 +17440,7 @@ TEST(PromiseRejectCallback) {
   CHECK(!GetPromise("t1")->HasHandler());
   CHECK_EQ(1, promise_reject_counter);
   CHECK_EQ(0, promise_revoke_counter);
-  CHECK_EQ(2, promise_reject_frame_count);
+  CHECK_EQ(3, promise_reject_frame_count);
   CHECK_EQ(5, promise_reject_line_number);
   CHECK_EQ(10, promise_reject_column_number);
   CHECK_EQ(2, promise_reject_msg_line_number);
