@@ -13,6 +13,8 @@
 #include 'src/objects/js-generator.h'
 #include 'src/objects/js-promise.h'
 #include 'src/objects/js-regexp-string-iterator.h'
+#include 'src/objects/js-break-iterator.h'
+#include 'src/objects/js-collator.h'
 #include 'src/objects/module.h'
 #include 'src/objects/stack-frame-info.h'
 
@@ -188,6 +190,8 @@ extern class JSSloppyArgumentsObject extends JSArgumentsObjectWithLength {
   callee: Object;
 }
 
+extern class JSStrictArgumentsObject extends JSArgumentsObjectWithLength {}
+
 extern class JSArrayIterator extends JSObject {
   iterated_object: JSReceiver;
   next_index: Number;
@@ -227,7 +231,46 @@ transient type FastJSArrayWithNoCustomIteration extends FastJSArray;
 
 type NoSharedNameSentinel extends Smi;
 
-type JSModuleNamespace extends JSObject;
+type ModuleInfo extends FixedArray;
+extern class Module extends Struct {
+  Code: SharedFunctionInfo | SharedFunctionInfo | JSFunction |
+      JSGeneratorObject | ModuleInfo;
+  exports: Object;
+  regular_exports: FixedArray;
+  regular_imports: FixedArray;
+  hash: Smi;
+  status: Smi;
+  module_namespace: HeapObject;
+  requested_modules: FixedArray;
+  dfs_index: Smi;
+  dfs_ancestor_index: Smi;
+  exception: Object;
+  script: Script;
+  import_meta: Hole | JSObject;
+}
+
+extern class JSModuleNamespace extends JSObject {
+  module: Module;
+  in_object_fields: RawPtr;
+}
+
+extern class JSCollator extends JSObject {
+  icu_collator: Foreign;  // Managed<icu::Collator>
+  bound_compare: Undefined | JSFunction;
+}
+
+extern class JSV8BreakIterator extends JSObject {
+  locale: String;
+  break_iterator: Foreign;  // Managed<icu::BreakIterator>;
+  unicode_string: Foreign;  // Managed<icu::UnicodeString>;
+  bound_adopt_text: Undefined | JSFunction;
+  bound_first: Undefined | JSFunction;
+  bound_next: Undefined | JSFunction;
+  bound_current: Undefined | JSFunction;
+  bound_break_type: Undefined | JSFunction;
+  break_iterator_type: Smi;
+}
+
 type WeakArrayList extends HeapObject;
 
 extern class JSWeakCollection extends JSObject { table: Object; }
