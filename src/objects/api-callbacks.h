@@ -6,6 +6,7 @@
 #define V8_OBJECTS_API_CALLBACKS_H_
 
 #include "src/objects/struct.h"
+#include "torque-generated/class-definitions-from-dsl.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
@@ -180,9 +181,8 @@ class CallHandlerInfo : public Tuple3 {
 
   Address redirected_callback() const;
 
-  static const int kCallbackOffset = kValue1Offset;
-  static const int kJsCallbackOffset = kValue2Offset;
-  static const int kDataOffset = kValue3Offset;
+  DEFINE_FIELD_OFFSET_CONSTANTS(Tuple3::kHeaderSize,
+                                TORQUE_GENERATED_CALL_HANDLER_INFO_FIELDS)
 
   OBJECT_CONSTRUCTORS(CallHandlerInfo, Tuple3);
 };
