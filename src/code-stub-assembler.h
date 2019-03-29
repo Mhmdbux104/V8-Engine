@@ -18,6 +18,7 @@
 #include "src/objects/bigint.h"
 #include "src/objects/shared-function-info.h"
 #include "src/objects/smi.h"
+#include "src/objects/template-objects.h"
 #include "src/roots.h"
 
 #include "torque-generated/builtins-base-from-dsl-gen.h"

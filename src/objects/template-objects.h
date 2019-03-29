@@ -7,6 +7,7 @@
 
 #include "src/objects/fixed-array.h"
 #include "src/objects/struct.h"
+#include "torque-generated/class-definitions-from-dsl.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
@@ -51,8 +52,8 @@ class TemplateObjectDescription final : public Tuple2 {
 
   DECL_CAST(TemplateObjectDescription)
 
-  static constexpr int kRawStringsOffset = kValue1Offset;
-  static constexpr int kCookedStringsOffset = kValue2Offset;
+  DEFINE_FIELD_OFFSET_CONSTANTS(
+      Tuple2::kHeaderSize, TORQUE_GENERATED_TEMPLATE_OBJECT_DESCRIPTION_FIELDS)
 
   OBJECT_CONSTRUCTORS(TemplateObjectDescription, Tuple2);
 };

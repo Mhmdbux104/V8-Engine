@@ -31,26 +31,25 @@ BIT_FIELD_ACCESSORS(ClassBoilerplate, flags, install_class_name_accessor,
 BIT_FIELD_ACCESSORS(ClassBoilerplate, flags, arguments_count,
                     ClassBoilerplate::Flags::ArgumentsCountBits)
 
-SMI_ACCESSORS(ClassBoilerplate, flags,
-              FixedArray::OffsetOfElementAt(kFlagsIndex))
+SMI_ACCESSORS(ClassBoilerplate, flags, kFlagsOffset)
 
 ACCESSORS(ClassBoilerplate, static_properties_template, Object,
-          FixedArray::OffsetOfElementAt(kClassPropertiesTemplateIndex))
+          kStaticPropertiesTemplateOffset)
 
 ACCESSORS(ClassBoilerplate, static_elements_template, Object,
-          FixedArray::OffsetOfElementAt(kClassElementsTemplateIndex))
+          kStaticElementsTemplateOffset)
 
 ACCESSORS(ClassBoilerplate, static_computed_properties, FixedArray,
-          FixedArray::OffsetOfElementAt(kClassComputedPropertiesIndex))
+          kStaticComputedPropertiesOffset)
 
 ACCESSORS(ClassBoilerplate, instance_properties_template, Object,
-          FixedArray::OffsetOfElementAt(kPrototypePropertiesTemplateIndex))
+          kInstancePropertiesTemplateOffset)
 
 ACCESSORS(ClassBoilerplate, instance_elements_template, Object,
-          FixedArray::OffsetOfElementAt(kPrototypeElementsTemplateIndex))
+          kInstanceElementsTemplateOffset)
 
 ACCESSORS(ClassBoilerplate, instance_computed_properties, FixedArray,
-          FixedArray::OffsetOfElementAt(kPrototypeComputedPropertiesIndex))
+          kInstanceComputedPropertiesOffset)
 
 OBJECT_CONSTRUCTORS_IMPL(ArrayBoilerplateDescription, Struct)
 

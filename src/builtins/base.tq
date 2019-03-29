@@ -598,6 +598,29 @@ extern class ClassPositions extends Struct {
   end: Smi;
 }
 
+extern class TemplateList extends FixedArray {}
+
+extern class TemplateObjectDescription extends Tuple2 {
+  raw_strings: FixedArray;
+  cooked_strings: FixedArray;
+}
+
+extern class CallHandlerInfo extends Tuple3 {
+  callback: Object;
+  js_callback: Object;
+  data: Object;
+}
+
+extern class ClassBoilerplate extends FixedArray {
+  flags: Smi;
+  static_properties_template: Object;
+  static_elements_template: Object;
+  static_computed_properties: FixedArray;
+  instance_properties_template: Object;
+  instance_elements_template: Object;
+  instance_computed_properties: FixedArray;
+}
+
 extern class WasmExceptionTag extends Struct { index: Smi; }
 
 const kSmiTagSize: constexpr int31 generates 'kSmiTagSize';

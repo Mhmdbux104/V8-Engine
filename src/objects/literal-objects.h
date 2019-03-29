@@ -7,6 +7,7 @@
 
 #include "src/objects/fixed-array.h"
 #include "src/objects/struct.h"
+#include "torque-generated/class-definitions-from-dsl.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
@@ -133,22 +134,15 @@ class ClassBoilerplate : public FixedArray {
   static Handle<ClassBoilerplate> BuildClassBoilerplate(Isolate* isolate,
                                                         ClassLiteral* expr);
 
-  enum {
-    kFlagsIndex,
-    kClassPropertiesTemplateIndex,
-    kClassElementsTemplateIndex,
-    kClassComputedPropertiesIndex,
-    kPrototypePropertiesTemplateIndex,
-    kPrototypeElementsTemplateIndex,
-    kPrototypeComputedPropertiesIndex,
-    kBoileplateLength  // last element
-  };
 
   static const int kFullComputedEntrySize = 2;
+  static const int kBoilerplateLength = kSize;
+
+  DEFINE_FIELD_OFFSET_CONSTANTS(FixedArray::kHeaderSize,
+                                TORQUE_GENERATED_CLASS_BOILERPLATE_FIELDS)
 
  private:
   DECL_INT_ACCESSORS(flags)
-
   OBJECT_CONSTRUCTORS(ClassBoilerplate, FixedArray);
 };
 
