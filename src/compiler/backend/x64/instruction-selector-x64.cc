@@ -1268,41 +1268,41 @@ void InstructionSelector::VisitChangeUint32ToUint64(Node* node) {
 void InstructionSelector::VisitChangeTaggedToCompressed(Node* node) {
   X64OperandGenerator g(this);
   Node* value = node->InputAt(0);
-  Emit(kX64CompressAny, g.DefineAsRegister(node), g.Use(value));
+  Emit(kX64CompressAny, g.DefineAsRegister(node), g.UseRegister(value));
 }
 
 void InstructionSelector::VisitChangeTaggedPointerToCompressedPointer(
     Node* node) {
   X64OperandGenerator g(this);
   Node* value = node->InputAt(0);
-  Emit(kX64CompressPointer, g.DefineAsRegister(node), g.Use(value));
+  Emit(kX64CompressPointer, g.DefineAsRegister(node), g.UseRegister(value));
 }
 
 void InstructionSelector::VisitChangeTaggedSignedToCompressedSigned(
     Node* node) {
   X64OperandGenerator g(this);
   Node* value = node->InputAt(0);
-  Emit(kX64CompressSigned, g.DefineAsRegister(node), g.Use(value));
+  Emit(kX64CompressSigned, g.DefineAsRegister(node), g.UseRegister(value));
 }
 
 void InstructionSelector::VisitChangeCompressedToTagged(Node* node) {
   X64OperandGenerator g(this);
   Node* const value = node->InputAt(0);
-  Emit(kX64DecompressAny, g.DefineAsRegister(node), g.Use(value));
+  Emit(kX64DecompressAny, g.DefineAsRegister(node), g.UseRegister(value));
 }
 
 void InstructionSelector::VisitChangeCompressedPointerToTaggedPointer(
     Node* node) {
   X64OperandGenerator g(this);
   Node* const value = node->InputAt(0);
-  Emit(kX64DecompressPointer, g.DefineAsRegister(node), g.Use(value));
+  Emit(kX64DecompressPointer, g.DefineAsRegister(node), g.UseRegister(value));
 }
 
 void InstructionSelector::VisitChangeCompressedSignedToTaggedSigned(
     Node* node) {
   X64OperandGenerator g(this);
   Node* const value = node->InputAt(0);
-  Emit(kX64DecompressSigned, g.DefineAsRegister(node), g.Use(value));
+  Emit(kX64DecompressSigned, g.DefineAsRegister(node), g.UseRegister(value));
 }
 
 namespace {
