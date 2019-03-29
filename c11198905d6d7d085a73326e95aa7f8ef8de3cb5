@@ -2,6 +2,69 @@
   "comments": [
     {
       "key": {
+        "uuid": "c33d1624_4dfcf1ec",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-03-29T10:29:39Z",
+      "side": 1,
+      "message": "The double negative here is quite confusing.\n\n\"The shared read-only heap should only be reused when deserializing.\"\n\nAnd perhaps add another sentence to say way.",
+      "revId": "c11198905d6d7d085a73326e95aa7f8ef8de3cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da13d5ce_e4e7db2a",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-03-29T10:29:39Z",
+      "side": 1,
+      "message": "This const is redundant since it\u0027s just a local variable. I would inline the call to \"MarkAsReadOnly\" (after renaming with Hannes\u0027 suggestion) into both sides of the #ifdef",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 7
+      },
+      "revId": "c11198905d6d7d085a73326e95aa7f8ef8de3cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "097721e0_7c8a395a",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-03-29T10:29:39Z",
+      "side": 1,
+      "message": "why can\u0027t you just delete it now?",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 94,
+        "endChar": 45
+      },
+      "revId": "c11198905d6d7d085a73326e95aa7f8ef8de3cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c81bd1c4_5d0fc42a",
         "filename": "src/heap/read-only-heap.h",
         "patchSetId": 7
