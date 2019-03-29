@@ -22,6 +22,30 @@
       "revId": "f7adc13a946744d6c9bc70bf58dc5ea8709e50ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fec73977_5db35e00",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2356,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-03-29T00:22:17Z",
+      "side": 1,
+      "message": "Added tests for all I8x16, and 16x8 relational ops - don\u0027t think this particular test would be to be very useful for 32x4 type, but let me know if you\u0027d like me to add that as well.",
+      "parentUuid": "481ea316_90ee8eeb",
+      "range": {
+        "startLine": 2356,
+        "startChar": 0,
+        "endLine": 2356,
+        "endChar": 1
+      },
+      "revId": "f7adc13a946744d6c9bc70bf58dc5ea8709e50ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
