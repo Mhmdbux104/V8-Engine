@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "8e05b09b_001b2f69",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-29T12:54:14Z",
+      "side": 1,
+      "message": "+1, I like the \"function\" postfix more as well.",
+      "parentUuid": "9208c17a_8a2c776d",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7260d00e_d3759a4a",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 13
@@ -274,6 +292,29 @@
       "writtenOn": "2019-03-29T12:12:54Z",
       "side": 1,
       "message": "again \"return {}\"",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fff1e56f_c26684a1",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-29T12:54:14Z",
+      "side": 1,
+      "message": "Nice! This is much easier to read and understand now. I like it. Thanks!",
+      "range": {
+        "startLine": 741,
+        "startChar": 4,
+        "endLine": 744,
+        "endChar": 58
+      },
       "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
