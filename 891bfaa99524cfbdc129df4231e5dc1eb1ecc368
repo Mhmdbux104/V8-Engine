@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad03782c_9bba70b9",
+        "filename": "src/compiler/escape-analysis.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-29T12:27:49Z",
+      "side": 1,
+      "message": "nit: While you are here, shouldn\u0027t this be in the public section (i.e. two lines down)?",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 47
+      },
+      "revId": "891bfaa99524cfbdc129df4231e5dc1eb1ecc368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "582ffa06_433dd05e",
+        "filename": "src/compiler/node-origin-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-29T12:27:49Z",
+      "side": 1,
+      "message": "nit: What is the difference to just \"enum OriginKind { ... }\" here?",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "891bfaa99524cfbdc129df4231e5dc1eb1ecc368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
