@@ -22,6 +22,30 @@
       "revId": "5df1ffd174dbc0046f31579528c248df3e10b45f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccff20e4_bde1039a",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1208,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-03-29T12:09:05Z",
+      "side": 1,
+      "message": "Done. Agreed. I was wondering the same thing. Switched to {IsReferenceType} now.",
+      "parentUuid": "4f204180_462f2f51",
+      "range": {
+        "startLine": 1207,
+        "startChar": 12,
+        "endLine": 1208,
+        "endChar": 52
+      },
+      "revId": "5df1ffd174dbc0046f31579528c248df3e10b45f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
