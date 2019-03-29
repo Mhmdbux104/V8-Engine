@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28469aa8_976c39ec",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1529,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-03-29T09:58:55Z",
+      "side": 1,
+      "message": "Why aren\u0027t we using MarkAsReference? Here and below.",
+      "range": {
+        "startLine": 1529,
+        "startChar": 13,
+        "endLine": 1529,
+        "endChar": 25
+      },
+      "revId": "711705d9fb959ee103c9438c731ee857c81e2671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
