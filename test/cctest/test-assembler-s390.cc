@@ -605,6 +605,41 @@ TEST(12) {
   CHECK_EQ(0, static_cast<int>(res));
 }
 
+// simd basics
+TEST(13) {
+  CcTest::InitializeVM();
+  Isolate* isolate = CcTest::i_isolate();
+  HandleScope scope(isolate);
+
+  Assembler assm(AssemblerOptions{});
+
+  __ lgr(r3, r2);
+  __ vrepi(d2, Operand(100), Condition(2));
+  __ vrepi(d3, Operand(250), Condition(2));
+  __ vlvg(d4, r3, MemOperand(r0, 2), Condition(2));
+  __ vrep(d4, d4, Operand(2), Condition(2));
+  __ lay(sp, MemOperand(sp, -kSimd128Size));
+  __ vst(d4, MemOperand(sp), Condition(0));
+  __ va(d2, d2, d3, Condition(0), Condition(0), Condition(2));
+  __ vl(d3, MemOperand(sp), Condition(0));
+  __ lay(sp, MemOperand(sp, kSimd128Size));
+  __ vs(d2, d2, d3, Condition(0), Condition(0), Condition(2));
+  __ vml(d3, d3, d2, Condition(0), Condition(0), Condition(2));
+  __ vlgv(r2, d3, MemOperand(r0, 3), Condition(2));
+  __ b(r14);
+
+  CodeDesc desc;
+  assm.GetCode(isolate, &desc);
+  Handle<Code> code =
+      isolate->factory()->NewCode(desc, Code::STUB, Handle<Code>());
+#ifdef DEBUG
+  code->Print();
+#endif
+  auto f = GeneratedCode<F1>::FromCode(*code);
+  intptr_t res = reinterpret_cast<intptr_t>(f.Call(50, 0, 0, 0, 0));
+  ::printf("f() = %" V8PRIxPTR "\n", res);
+  CHECK_EQ(15000, static_cast<int>(res));
+}
 
 #undef __
 
