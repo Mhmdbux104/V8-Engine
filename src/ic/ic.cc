@@ -1256,6 +1256,10 @@ bool IsOutOfBoundsAccess(Handle<Object> receiver, uint32_t index) {
   uint32_t length = 0;
   if (receiver->IsJSArray()) {
     JSArray::cast(*receiver)->length()->ToArrayLength(&length);
+  } else if (receiver->IsJSTypedArray()) {
+    // TODO(bmeurer, v8:4153): Avoid cast to uint32_t here.
+    length =
+        static_cast<uint32_t>(JSTypedArray::cast(*receiver)->length_value());
   } else if (receiver->IsString()) {
     length = String::cast(*receiver)->length();
   } else if (receiver->IsJSObject()) {

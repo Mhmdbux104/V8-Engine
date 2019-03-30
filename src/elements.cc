@@ -2915,8 +2915,10 @@ class TypedElementsAccessor
 
   static uint32_t GetCapacityImpl(JSObject holder,
                                   FixedArrayBase backing_store) {
-    if (WasDetached(holder)) return 0;
-    return backing_store->length();
+    JSTypedArray typed_array = JSTypedArray::cast(holder);
+    if (WasDetached(typed_array)) return 0;
+    // TODO(bmeurer, v8:4153): We need to support arbitrary size_t here.
+    return static_cast<uint32_t>(typed_array->length_value());
   }
 
   static uint32_t NumberOfElementsImpl(JSObject receiver,
@@ -2988,23 +2990,24 @@ class TypedElementsAccessor
                                        Handle<Object> value,
                                        uint32_t start_from, uint32_t length) {
     DisallowHeapAllocation no_gc;
+    JSTypedArray typed_array = JSTypedArray::cast(*receiver);
 
     // TODO(caitp): return Just(false) here when implementing strict throwing on
     // detached views.
-    if (WasDetached(*receiver)) {
+    if (WasDetached(typed_array)) {
       return Just(value->IsUndefined(isolate) && length > start_from);
     }
 
-    BackingStore elements = BackingStore::cast(receiver->elements());
-    if (value->IsUndefined(isolate) &&
-        length > static_cast<uint32_t>(elements->length())) {
+    BackingStore elements = BackingStore::cast(typed_array->elements());
+    if (value->IsUndefined(isolate) && length > typed_array->length_value()) {
       return Just(true);
     }
     ctype typed_search_value;
     // Prototype has no elements, and not searching for the hole --- limit
     // search to backing store length.
-    if (static_cast<uint32_t>(elements->length()) < length) {
-      length = elements->length();
+    if (typed_array->length_value() < length) {
+      // TODO(bmeurer, v8:4153): Don't cast to uint32_t here.
+      length = static_cast<uint32_t>(typed_array->length_value());
     }
 
     if (Kind == BIGINT64_ELEMENTS || Kind == BIGUINT64_ELEMENTS) {
@@ -3050,10 +3053,11 @@ class TypedElementsAccessor
                                          Handle<Object> value,
                                          uint32_t start_from, uint32_t length) {
     DisallowHeapAllocation no_gc;
+    JSTypedArray typed_array = JSTypedArray::cast(*receiver);
 
-    if (WasDetached(*receiver)) return Just<int64_t>(-1);
+    if (WasDetached(typed_array)) return Just<int64_t>(-1);
 
-    BackingStore elements = BackingStore::cast(receiver->elements());
+    BackingStore elements = BackingStore::cast(typed_array->elements());
     ctype typed_search_value;
 
     if (Kind == BIGINT64_ELEMENTS || Kind == BIGUINT64_ELEMENTS) {
@@ -3085,8 +3089,9 @@ class TypedElementsAccessor
 
     // Prototype has no elements, and not searching for the hole --- limit
     // search to backing store length.
-    if (static_cast<uint32_t>(elements->length()) < length) {
-      length = elements->length();
+    if (typed_array->length_value() < length) {
+      // TODO(bmeurer, v8:4153): Don't cast to uint32_t here.
+      length = static_cast<uint32_t>(typed_array->length_value());
     }
 
     for (uint32_t k = start_from; k < length; ++k) {
@@ -3100,9 +3105,11 @@ class TypedElementsAccessor
                                              Handle<Object> value,
                                              uint32_t start_from) {
     DisallowHeapAllocation no_gc;
-    DCHECK(!WasDetached(*receiver));
+    JSTypedArray typed_array = JSTypedArray::cast(*receiver);
 
-    BackingStore elements = BackingStore::cast(receiver->elements());
+    DCHECK(!WasDetached(typed_array));
+
+    BackingStore elements = BackingStore::cast(typed_array->elements());
     ctype typed_search_value;
 
     if (Kind == BIGINT64_ELEMENTS || Kind == BIGUINT64_ELEMENTS) {
@@ -3132,8 +3139,7 @@ class TypedElementsAccessor
       }
     }
 
-    DCHECK_LT(start_from, elements->length());
-
+    DCHECK_LT(start_from, typed_array->length_value());
     uint32_t k = start_from;
     do {
       ctype element_k = elements->get_scalar(k);
@@ -3144,11 +3150,13 @@ class TypedElementsAccessor
 
   static void ReverseImpl(JSObject receiver) {
     DisallowHeapAllocation no_gc;
-    DCHECK(!WasDetached(receiver));
+    JSTypedArray typed_array = JSTypedArray::cast(receiver);
 
-    BackingStore elements = BackingStore::cast(receiver->elements());
+    DCHECK(!WasDetached(typed_array));
 
-    uint32_t len = elements->length();
+    BackingStore elements = BackingStore::cast(typed_array->elements());
+
+    size_t len = typed_array->length_value();
     if (len == 0) return;
 
     ctype* data = static_cast<ctype*>(elements->DataPtr());

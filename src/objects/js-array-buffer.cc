@@ -181,8 +181,7 @@ Handle<JSArrayBuffer> JSTypedArray::MaterializeArrayBuffer(
          fixed_typed_array->DataSize());
   Handle<FixedTypedArrayBase> new_elements =
       isolate->factory()->NewFixedTypedArrayWithExternalPointer(
-          fixed_typed_array->length(), typed_array->type(),
-          static_cast<uint8_t*>(buffer->backing_store()));
+          typed_array->type(), static_cast<uint8_t*>(buffer->backing_store()));
 
   typed_array->set_elements(*new_elements);
   DCHECK(!typed_array->is_on_heap());
