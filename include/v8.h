@@ -2285,6 +2285,11 @@ class V8_EXPORT Value : public Data {
   bool IsSymbol() const;
 
   /**
+   * Returns true if this value is a Private.
+   */
+  bool IsPrivate() const;
+
+  /**
    * Returns true if this value is a function.
    */
   bool IsFunction() const;
@@ -2536,6 +2541,8 @@ class V8_EXPORT Value : public Data {
   V8_WARN_UNUSED_RESULT MaybeLocal<Uint32> ToUint32(
       Local<Context> context) const;
   V8_WARN_UNUSED_RESULT MaybeLocal<Int32> ToInt32(Local<Context> context) const;
+  V8_WARN_UNUSED_RESULT MaybeLocal<Private> ToPrivate(
+      Local<Context> context) const;
 
   Local<Boolean> ToBoolean(Isolate* isolate) const;
   V8_DEPRECATE_SOON("Use maybe version",
@@ -3099,7 +3106,7 @@ class V8_EXPORT Symbol : public Name {
  *
  * This is an experimental feature. Use at your own risk.
  */
-class V8_EXPORT Private : public Data {
+class V8_EXPORT Private : public Value {
  public:
   /**
    * Returns the print name string of the private symbol, or undefined if none.
@@ -3123,14 +3130,13 @@ class V8_EXPORT Private : public Data {
    */
   static Local<Private> ForApi(Isolate* isolate, Local<String> name);
 
-  V8_INLINE static Private* Cast(Data* data);
+  V8_INLINE static Private* Cast(Value* value);
 
  private:
   Private();
 
-  static void CheckCast(Data* that);
+  static void CheckCast(Value* that);
 };
-
 
 /**
  * A JavaScript number value (ECMA-262, 4.3.20)
@@ -3512,6 +3518,16 @@ class V8_EXPORT Object : public Value {
                          Local<Value> value);
   Maybe<bool> DeletePrivate(Local<Context> context, Local<Private> key);
   MaybeLocal<Value> GetPrivate(Local<Context> context, Local<Private> key);
+
+  /**
+   * Returns an array containing the private names defined in this object
+   * as v8::Private.
+   * This does not include the private symbols set using v8::Private
+   * from the API directly, it only includes the the ones added
+   * using private class fields.
+   */
+  V8_WARN_UNUSED_RESULT MaybeLocal<Array> GetPrivateNames(
+      Local<Context> context);
 
   /**
    * Returns an array containing the names of the enumerable properties
@@ -10492,14 +10508,12 @@ Symbol* Symbol::Cast(v8::Value* value) {
   return static_cast<Symbol*>(value);
 }
 
-
-Private* Private::Cast(Data* data) {
+Private* Private::Cast(Value* value) {
 #ifdef V8_ENABLE_CHECKS
-  CheckCast(data);
+  CheckCast(value);
 #endif
-  return reinterpret_cast<Private*>(data);
+  return reinterpret_cast<Private*>(value);
 }
-
 
 Number* Number::Cast(v8::Value* value) {
 #ifdef V8_ENABLE_CHECKS

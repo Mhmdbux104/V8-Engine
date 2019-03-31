@@ -822,6 +822,7 @@ class RuntimeCallTimer final {
   V(Object_ToInteger)                                      \
   V(Object_ToNumber)                                       \
   V(Object_ToObject)                                       \
+  V(Object_ToPrivate)                                      \
   V(Object_ToString)                                       \
   V(Object_ToUint32)                                       \
   V(Persistent_New)                                        \

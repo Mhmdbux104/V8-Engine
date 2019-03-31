@@ -3403,6 +3403,14 @@ bool Value::IsNumber() const {
   return Utils::OpenHandle(this)->IsNumber();
 }
 
+bool Value::IsPrivate() const {
+  auto value = Utils::OpenHandle(this);
+  if (!value->IsSymbol()) {
+    return false;
+  }
+  return i::Handle<i::Symbol>::cast(value)->is_private();
+}
+
 bool Value::IsBigInt() const { return Utils::OpenHandle(this)->IsBigInt(); }
 
 bool Value::IsProxy() const { return Utils::OpenHandle(this)->IsJSProxy(); }
@@ -3570,6 +3578,21 @@ MaybeLocal<BigInt> Value::ToBigInt(Local<Context> context) const {
   RETURN_ESCAPED(result);
 }
 
+MaybeLocal<Private> Value::ToPrivate(Local<Context> context) const {
+  PREPARE_FOR_EXECUTION(context, Object, ToPrivate, Private);
+  i::Handle<i::Object> obj = Utils::OpenHandle(this);
+  if (!obj->IsSymbol()) {
+    return MaybeLocal<Private>();
+  }
+  i::Handle<i::Symbol> sym = i::Handle<i::Symbol>::cast(obj);
+  if (!sym->is_private()) {
+    return MaybeLocal<Private>();
+  }
+  Local<Private> result = ToApiHandle<Private>(sym);
+  RETURN_ON_FAILED_EXECUTION(Private);
+  RETURN_ESCAPED(result);
+}
+
 bool Value::BooleanValue(Isolate* v8_isolate) const {
   return Utils::OpenHandle(this)->BooleanValue(
       reinterpret_cast<i::Isolate*>(v8_isolate));
@@ -3713,15 +3736,13 @@ void v8::Symbol::CheckCast(v8::Value* that) {
                   "Could not convert to symbol");
 }
 
-
-void v8::Private::CheckCast(v8::Data* that) {
+void v8::Private::CheckCast(v8::Value* that) {
   i::Handle<i::Object> obj = Utils::OpenHandle(that);
   Utils::ApiCheck(obj->IsSymbol() &&
                   i::Handle<i::Symbol>::cast(obj)->is_private(),
                   "v8::Private::Cast",
                   "Could not convert to private");
 }
-
 
 void v8::Number::CheckCast(v8::Value* that) {
   i::Handle<i::Object> obj = Utils::OpenHandle(that);
@@ -4443,6 +4464,24 @@ MaybeLocal<Array> v8::Object::GetOwnPropertyNames(
                           v8::IndexFilter::kIncludeIndices, key_conversion);
 }
 
+MaybeLocal<Array> v8::Object::GetPrivateNames(Local<Context> context) {
+  PREPARE_FOR_EXECUTION(context, Object, GetPropertyNames, Array);
+  auto self = Utils::OpenHandle(this);
+
+  i::PropertyFilter key_filter = i::PropertyFilter::PRIVATE_NAMES_ONLY;
+  i::KeyCollectionMode mode = i::KeyCollectionMode::kOwnOnly;
+  i::GetKeysConversion conv = i::GetKeysConversion::kConvertToString;
+  i::Handle<i::FixedArray> keys;
+  ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, keys, i::KeyAccumulator::GetKeys(self, mode, key_filter, conv),
+      MaybeLocal<Array>());
+  has_pending_exception =
+      !i::KeyAccumulator::GetKeys(self, mode, key_filter, conv).ToHandle(&keys);
+  RETURN_ON_FAILED_EXECUTION(Array);
+  auto result = isolate->factory()->NewJSArrayWithElements(keys);
+  RETURN_ESCAPED(Utils::ToLocal(result));
+}
+
 MaybeLocal<String> v8::Object::ObjectProtoToString(Local<Context> context) {
   PREPARE_FOR_EXECUTION(context, Object, ObjectProtoToString, String);
   auto self = Utils::OpenHandle(this);
@@ -4510,6 +4549,9 @@ Maybe<bool> v8::Object::DeletePrivate(Local<Context> context,
                      i::HandleScope);
   auto self = Utils::OpenHandle(this);
   auto key_obj = Utils::OpenHandle(*key);
+  if (i::Handle<i::Symbol>::cast(key_obj)->is_private_name()) {
+    return Nothing<bool>();
+  }
   Maybe<bool> result = i::Runtime::DeleteObjectProperty(
       isolate, self, key_obj, i::LanguageMode::kSloppy);
   has_pending_exception = result.IsNothing();

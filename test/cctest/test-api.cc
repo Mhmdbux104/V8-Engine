@@ -3457,6 +3457,107 @@ THREADED_TEST(PrivatePropertiesOnProxies) {
            child->GetOwnPropertyNames(env.local()).ToLocalChecked()->Length());
 }
 
+THREADED_TEST(PrivateField) {
+  LocalContext env;
+  v8::Isolate* isolate = env->GetIsolate();
+  v8::HandleScope scope(isolate);
+
+  v8::Local<v8::Value> result = CompileRun("new (class { #foo = 1938; })");
+  CHECK(result->IsObject());
+  v8::Local<v8::Object> obj = result.As<v8::Object>();
+
+  // Check GetPrivateNames returns the private names correctly.
+  v8::Local<v8::Array> private_names =
+      obj->GetPrivateNames(env.local()).ToLocalChecked();
+  CHECK_EQ(1u, private_names->Length());
+
+  v8::Local<v8::Value> field_v =
+      private_names->Get(env.local(), 0).ToLocalChecked();
+  CHECK(field_v->IsPrivate());
+  v8::Local<v8::Private> field = field_v.As<v8::Private>();
+
+  CHECK(
+      field->Name()
+          ->Equals(env.local(), v8::String::NewFromUtf8(
+                                    isolate, "#foo", v8::NewStringType::kNormal)
+                                    .ToLocalChecked())
+          .FromJust());
+
+  // Check ToPrivate() works for private names.
+  CHECK(field_v->ToPrivate(env.local()).ToLocalChecked()->StrictEquals(field));
+
+  CHECK(obj->HasPrivate(env.local(), field).FromJust());
+  CHECK_EQ(1938, obj->GetPrivate(env.local(), field)
+                     .ToLocalChecked()
+                     ->Int32Value(env.local())
+                     .FromJust());
+
+  // Private names are not counted as normal property names.
+  CHECK_EQ(0u,
+           obj->GetOwnPropertyNames(env.local()).ToLocalChecked()->Length());
+  CHECK_EQ(0u, obj->GetPropertyNames(env.local()).ToLocalChecked()->Length());
+
+  CcTest::CollectAllGarbage();
+
+  // Test that properties set using v8::Private do not show up as private names.
+  v8::Local<v8::Private> priv = v8::Private::New(isolate, v8_str("my-private"));
+  CHECK(obj->SetPrivate(env.local(), priv, v8::Integer::New(isolate, 2002))
+            .FromJust());
+  CHECK(obj->HasPrivate(env.local(), priv).FromJust());
+  CHECK_EQ(2002, obj->GetPrivate(env.local(), priv)
+                     .ToLocalChecked()
+                     ->Int32Value(env.local())
+                     .FromJust());
+  CHECK_EQ(0u,
+           obj->GetOwnPropertyNames(env.local()).ToLocalChecked()->Length());
+  CHECK_EQ(0u, obj->GetPropertyNames(env.local()).ToLocalChecked()->Length());
+
+  {
+    v8::Local<v8::Array> private_names =
+        obj->GetPrivateNames(env.local()).ToLocalChecked();
+    CHECK_EQ(1u, private_names->Length());
+
+    v8::Local<v8::Private> field2 = private_names->Get(env.local(), 0)
+                                        .ToLocalChecked()
+                                        ->ToPrivate(env.local())
+                                        .ToLocalChecked();
+    CHECK(field2->StrictEquals(field));
+    CHECK_EQ(1938, obj->GetPrivate(env.local(), field2)
+                       .ToLocalChecked()
+                       ->Int32Value(env.local())
+                       .FromJust());
+  }
+
+  // Test that v8::Private for fields cannot be deleted
+  CHECK(obj->DeletePrivate(env.local(), field).IsNothing());
+  CHECK(obj->HasPrivate(env.local(), field).FromJust());
+
+  // Delete the normal v8::Private to force the object into slow paths.
+  CHECK(obj->DeletePrivate(env.local(), priv).FromJust());
+  CHECK(!obj->HasPrivate(env.local(), priv).FromJust());
+
+  {
+    v8::Local<v8::Array> private_names =
+        obj->GetPrivateNames(env.local()).ToLocalChecked();
+    CHECK_EQ(1u, private_names->Length());
+
+    v8::Local<v8::Private> field2 = private_names->Get(env.local(), 0)
+                                        .ToLocalChecked()
+                                        ->ToPrivate(env.local())
+                                        .ToLocalChecked();
+    CHECK_EQ(1938, obj->GetPrivate(env.local(), field2)
+                       .ToLocalChecked()
+                       ->Int32Value(env.local())
+                       .FromJust());
+    CHECK(obj->SetPrivate(env.local(), field2, v8::Integer::New(isolate, 1503))
+              .FromJust());
+    CHECK(obj->HasPrivate(env.local(), field2).FromJust());
+    CHECK_EQ(1503, obj->GetPrivate(env.local(), field2)
+                       .ToLocalChecked()
+                       ->Int32Value(env.local())
+                       .FromJust());
+  }
+}
 
 THREADED_TEST(PrivateProperties) {
   LocalContext env;
@@ -3467,6 +3568,16 @@ THREADED_TEST(PrivateProperties) {
   v8::Local<v8::Private> priv1 = v8::Private::New(isolate);
   v8::Local<v8::Private> priv2 =
       v8::Private::New(isolate, v8_str("my-private"));
+
+  v8::Local<v8::Value> priv1_v = priv1;
+  v8::Local<v8::Value> priv2_v = priv2;
+  CHECK(priv1_v->IsPrivate());
+  CHECK(priv2_v->IsPrivate());
+
+  CHECK(priv1_v.As<v8::Private>()->StrictEquals(priv1));
+  CHECK(priv1_v->ToPrivate(env.local()).ToLocalChecked()->StrictEquals(priv1));
+  CHECK(priv2_v.As<v8::Private>()->StrictEquals(priv2));
+  CHECK(priv2_v->ToPrivate(env.local()).ToLocalChecked()->StrictEquals(priv2));
 
   CcTest::CollectAllGarbage();
 
@@ -3509,7 +3620,6 @@ THREADED_TEST(PrivateProperties) {
            obj->GetOwnPropertyNames(env.local()).ToLocalChecked()->Length());
   CHECK_EQ(num_props + 1,
            obj->GetPropertyNames(env.local()).ToLocalChecked()->Length());
-
   CcTest::CollectAllGarbage();
 
   // Add another property and delete it afterwards to force the object in

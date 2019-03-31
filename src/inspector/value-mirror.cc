@@ -1393,14 +1393,12 @@ std::vector<PrivatePropertyMirror> ValueMirror::getPrivateProperties(
       continue;
     }
 
-    // Weirdly, v8::Private is set to be a subclass of v8::Data and
-    // not v8::Value, meaning, we first need to upcast to v8::Data
-    // and then downcast to v8::Private. Changing the hierarchy is a
-    // breaking change now. Not sure if that's possible.
-    //
-    // TODO(gsathya): Add an IsPrivate method to the v8::Private and
-    // assert here.
-    v8::Local<v8::Private> private_field = v8::Local<v8::Private>::Cast(name);
+    DCHECK(name->IsPrivate());
+    v8::Local<v8::Private> private_field;
+    if (!name->ToPrivate(context).ToLocal(&private_field)) {
+      tryCatch.Reset();
+      continue;
+    }
     v8::Local<v8::Value> private_name = private_field->Name();
     DCHECK(!private_name->IsUndefined());
 
