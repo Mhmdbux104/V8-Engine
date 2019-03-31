@@ -3457,6 +3457,60 @@ THREADED_TEST(PrivatePropertiesOnProxies) {
            child->GetOwnPropertyNames(env.local()).ToLocalChecked()->Length());
 }
 
+THREADED_TEST(PrivateEntries) {
+  LocalContext env;
+  v8::Isolate* isolate = env->GetIsolate();
+  v8::HandleScope scope(isolate);
+
+  v8::Local<v8::Value> result =
+      CompileRun("new (class { #foo = 2018; #bar = 2019; })");
+  CHECK(result->IsObject());
+  v8::Local<v8::Object> obj = result.As<v8::Object>();
+
+  // Check GetPrivateEntries returns the private names correctly.
+  v8::Local<v8::Array> private_entries =
+      obj->GetPrivateEntries(env.local()).ToLocalChecked();
+  CHECK_EQ(4u, private_entries->Length());
+
+  v8::Local<v8::String> name = private_entries->Get(env.local(), 0)
+                                   .ToLocalChecked()
+                                   ->ToString(env.local())
+                                   .ToLocalChecked();
+  CHECK(
+      name->Equals(env.local(), v8::String::NewFromUtf8(
+                                    isolate, "#foo", v8::NewStringType::kNormal)
+                                    .ToLocalChecked())
+          .FromJust());
+  CHECK_EQ(2018, private_entries->Get(env.local(), 1)
+                     .ToLocalChecked()
+                     ->Int32Value(env.local())
+                     .FromJust());
+
+  name = private_entries->Get(env.local(), 2)
+             .ToLocalChecked()
+             ->ToString(env.local())
+             .ToLocalChecked();
+  CHECK(
+      name->Equals(env.local(), v8::String::NewFromUtf8(
+                                    isolate, "#bar", v8::NewStringType::kNormal)
+                                    .ToLocalChecked())
+          .FromJust());
+  CHECK_EQ(2019, private_entries->Get(env.local(), 3)
+                     .ToLocalChecked()
+                     ->Int32Value(env.local())
+                     .FromJust());
+
+  v8::Local<v8::Private> priv = v8::Private::New(isolate, v8_str("my-private"));
+  CHECK(obj->SetPrivate(env.local(), priv, v8::Integer::New(isolate, 1503))
+            .FromJust());
+  // Check that v8::Private set using the API does not count.
+  CHECK_EQ(4u, obj->GetPrivateEntries(env.local()).ToLocalChecked()->Length());
+
+  // Force the object into slow paths and check again.
+  CHECK(obj->DeletePrivate(env.local(), priv).FromJust());
+  CHECK(!obj->HasPrivate(env.local(), priv).FromJust());
+  CHECK_EQ(4u, obj->GetPrivateEntries(env.local()).ToLocalChecked()->Length());
+}
 
 THREADED_TEST(PrivateProperties) {
   LocalContext env;
@@ -3500,9 +3554,10 @@ THREADED_TEST(PrivateProperties) {
            obj->GetOwnPropertyNames(env.local()).ToLocalChecked()->Length());
   unsigned num_props =
       obj->GetPropertyNames(env.local()).ToLocalChecked()->Length();
-  CHECK(obj->Set(env.local(), v8::String::NewFromUtf8(
-                                  isolate, "bla", v8::NewStringType::kNormal)
-                                  .ToLocalChecked(),
+  CHECK(obj->Set(env.local(),
+                 v8::String::NewFromUtf8(isolate, "bla",
+                                         v8::NewStringType::kNormal)
+                     .ToLocalChecked(),
                  v8::Integer::New(isolate, 20))
             .FromJust());
   CHECK_EQ(1u,
@@ -3551,7 +3606,6 @@ THREADED_TEST(PrivateProperties) {
            child->GetOwnPropertyNames(env.local()).ToLocalChecked()->Length());
 }
 
-
 THREADED_TEST(GlobalSymbols) {
   LocalContext env;
   v8::Isolate* isolate = env->GetIsolate();
@@ -3592,7 +3646,7 @@ THREADED_TEST(GlobalSymbolsNoContext) {
   CHECK(!glob_api->SameValue(glob));
 }
 
-static void CheckWellKnownSymbol(v8::Local<v8::Symbol>(*getter)(v8::Isolate*),
+static void CheckWellKnownSymbol(v8::Local<v8::Symbol> (*getter)(v8::Isolate*),
                                  const char* name) {
   LocalContext env;
   v8::Isolate* isolate = env->GetIsolate();
@@ -3609,7 +3663,6 @@ static void CheckWellKnownSymbol(v8::Local<v8::Symbol>(*getter)(v8::Isolate*),
   CHECK(value->SameValue(symbol));
 }
 
-
 THREADED_TEST(WellKnownSymbols) {
   CheckWellKnownSymbol(v8::Symbol::GetIterator, "Symbol.iterator");
   CheckWellKnownSymbol(v8::Symbol::GetUnscopables, "Symbol.unscopables");
@@ -3623,7 +3676,6 @@ THREADED_TEST(WellKnownSymbols) {
   CheckWellKnownSymbol(v8::Symbol::GetToPrimitive, "Symbol.toPrimitive");
   CheckWellKnownSymbol(v8::Symbol::GetToStringTag, "Symbol.toStringTag");
 }
-
 
 THREADED_TEST(GlobalPrivates) {
   i::FLAG_allow_natives_syntax = true;
@@ -3648,7 +3700,6 @@ THREADED_TEST(GlobalPrivates) {
       env->Global()->Get(env.local(), v8_str("intern")).ToLocalChecked();
   CHECK(!obj->Has(env.local(), intern).FromJust());
 }
-
 
 class ScopedArrayBufferContents {
  public:
@@ -3677,7 +3728,6 @@ static void CheckInternalFieldsAreZero(v8::Local<T> value) {
                     .FromJust());
   }
 }
-
 
 THREADED_TEST(ArrayBuffer_ApiInternalToExternal) {
   LocalContext env;
@@ -3715,12 +3765,10 @@ THREADED_TEST(ArrayBuffer_ApiInternalToExternal) {
   CHECK_EQ(0xDD, result->Int32Value(env.local()).FromJust());
 }
 
-
 THREADED_TEST(ArrayBuffer_JSInternalToExternal) {
   LocalContext env;
   v8::Isolate* isolate = env->GetIsolate();
   v8::HandleScope handle_scope(isolate);
-
 
   v8::Local<v8::Value> result = CompileRun(
       "var ab1 = new ArrayBuffer(2);"
@@ -3757,7 +3805,6 @@ THREADED_TEST(ArrayBuffer_JSInternalToExternal) {
   result = CompileRun("u8_a[0] + u8_a[1]");
   CHECK_EQ(0xDD, result->Int32Value(env.local()).FromJust());
 }
-
 
 THREADED_TEST(ArrayBuffer_External) {
   LocalContext env;
@@ -3995,7 +4042,6 @@ class ScopedSharedArrayBufferContents {
   const v8::SharedArrayBuffer::Contents contents_;
 };
 
-
 THREADED_TEST(SharedArrayBuffer_ApiInternalToExternal) {
   i::FLAG_harmony_sharedarraybuffer = true;
   LocalContext env;
@@ -4033,13 +4079,11 @@ THREADED_TEST(SharedArrayBuffer_ApiInternalToExternal) {
   CHECK_EQ(0xDD, result->Int32Value(env.local()).FromJust());
 }
 
-
 THREADED_TEST(SharedArrayBuffer_JSInternalToExternal) {
   i::FLAG_harmony_sharedarraybuffer = true;
   LocalContext env;
   v8::Isolate* isolate = env->GetIsolate();
   v8::HandleScope handle_scope(isolate);
-
 
   v8::Local<v8::Value> result = CompileRun(
       "var ab1 = new SharedArrayBuffer(2);"
@@ -4077,7 +4121,6 @@ THREADED_TEST(SharedArrayBuffer_JSInternalToExternal) {
   CHECK_EQ(0xDD, result->Int32Value(env.local()).FromJust());
 }
 
-
 THREADED_TEST(SharedArrayBuffer_External) {
   i::FLAG_harmony_sharedarraybuffer = true;
   LocalContext env;
@@ -4110,7 +4153,6 @@ THREADED_TEST(SharedArrayBuffer_External) {
   result = CompileRun("u8_b[0] + u8_b[1]");
   CHECK_EQ(0xDD, result->Int32Value(env.local()).FromJust());
 }
-
 
 THREADED_TEST(HiddenProperties) {
   LocalContext env;
@@ -4197,7 +4239,6 @@ THREADED_TEST(HiddenProperties) {
   CHECK(!obj->HasPrivate(env.local(), key).FromJust());
 }
 
-
 THREADED_TEST(Regress97784) {
   // Regression test for crbug.com/97784
   // Messing with the Object.prototype should not have effect on
@@ -4218,8 +4259,8 @@ THREADED_TEST(Regress97784) {
       "     set: function() { set_called = true; }})");
 
   CHECK(!obj->HasPrivate(env.local(), key).FromJust());
-  // Make sure that the getter and setter from Object.prototype is not invoked.
-  // If it did we would have full access to the hidden properties in
+  // Make sure that the getter and setter from Object.prototype is not
+  // invoked. If it did we would have full access to the hidden properties in
   // the accessor.
   CHECK(
       obj->SetPrivate(env.local(), key, v8::Integer::New(env->GetIsolate(), 42))
@@ -4230,7 +4271,6 @@ THREADED_TEST(Regress97784) {
                    ->Int32Value(env.local())
                    .FromJust());
 }
-
 
 THREADED_TEST(External) {
   v8::HandleScope scope(CcTest::isolate());
@@ -4272,7 +4312,6 @@ THREADED_TEST(External) {
   i::DeleteArray(data);
 }
 
-
 THREADED_TEST(GlobalHandle) {
   v8::Isolate* isolate = CcTest::isolate();
   v8::Persistent<String> global;
@@ -4295,7 +4334,6 @@ THREADED_TEST(GlobalHandle) {
   }
   global.Reset();
 }
-
 
 THREADED_TEST(ResettingGlobalHandle) {
   v8::Isolate* isolate = CcTest::isolate();
@@ -4324,7 +4362,6 @@ THREADED_TEST(ResettingGlobalHandle) {
   CHECK_EQ(global_handles->handles_count(), initial_handle_count - 1);
 }
 
-
 THREADED_TEST(ResettingGlobalHandleToEmpty) {
   v8::Isolate* isolate = CcTest::isolate();
   v8::Persistent<String> global;
@@ -4348,12 +4385,10 @@ THREADED_TEST(ResettingGlobalHandleToEmpty) {
   CHECK_EQ(global_handles->handles_count(), initial_handle_count - 1);
 }
 
-
 template <class T>
 static v8::Global<T> PassUnique(v8::Global<T> unique) {
   return unique.Pass();
 }
-
 
 template <class T>
 static v8::Global<T> ReturnUnique(v8::Isolate* isolate,
@@ -4361,7 +4396,6 @@ static v8::Global<T> ReturnUnique(v8::Isolate* isolate,
   v8::Global<String> unique(isolate, global);
   return unique.Pass();
 }
-
 
 THREADED_TEST(Global) {
   v8::Isolate* isolate = CcTest::isolate();
@@ -4412,13 +4446,11 @@ THREADED_TEST(Global) {
   global.Reset();
 }
 
-
 namespace {
 
 class TwoPassCallbackData;
 void FirstPassCallback(const v8::WeakCallbackInfo<TwoPassCallbackData>& data);
 void SecondPassCallback(const v8::WeakCallbackInfo<TwoPassCallbackData>& data);
-
 
 class TwoPassCallbackData {
  public:
@@ -4430,9 +4462,9 @@ class TwoPassCallbackData {
     HandleScope scope(isolate);
     i::ScopedVector<char> buffer(40);
     i::SNPrintF(buffer, "%p", static_cast<void*>(this));
-    auto string =
-        v8::String::NewFromUtf8(isolate, buffer.start(),
-                                v8::NewStringType::kNormal).ToLocalChecked();
+    auto string = v8::String::NewFromUtf8(isolate, buffer.start(),
+                                          v8::NewStringType::kNormal)
+                      .ToLocalChecked();
     cell_.Reset(isolate, string);
     (*instance_counter_)++;
   }
@@ -4477,7 +4509,6 @@ class TwoPassCallbackData {
   int* instance_counter_;
 };
 
-
 void SecondPassCallback(const v8::WeakCallbackInfo<TwoPassCallbackData>& data) {
   ApiTestFuzzer::Fuzz();
   bool trigger_gc = data.GetParameter()->trigger_gc();
@@ -4489,14 +4520,12 @@ void SecondPassCallback(const v8::WeakCallbackInfo<TwoPassCallbackData>& data) {
   CcTest::CollectAllGarbage();
 }
 
-
 void FirstPassCallback(const v8::WeakCallbackInfo<TwoPassCallbackData>& data) {
   data.GetParameter()->FirstPass();
   data.SetSecondPassCallback(SecondPassCallback);
 }
 
 }  // namespace
-
 
 TEST(TwoPassPhantomCallbacks) {
   auto isolate = CcTest::isolate();
@@ -4511,7 +4540,6 @@ TEST(TwoPassPhantomCallbacks) {
   EmptyMessageQueues(isolate);
   CHECK_EQ(0, instance_counter);
 }
-
 
 TEST(TwoPassPhantomCallbacksNestedGc) {
   auto isolate = CcTest::isolate();
@@ -4531,11 +4559,9 @@ TEST(TwoPassPhantomCallbacksNestedGc) {
   CHECK_EQ(0, instance_counter);
 }
 
-
 namespace {
 
 void* IntKeyToVoidPointer(int key) { return reinterpret_cast<void*>(key << 1); }
-
 
 Local<v8::Object> NewObjectForIntKey(
     v8::Isolate* isolate, const v8::Global<v8::ObjectTemplate>& templ,
@@ -4545,7 +4571,6 @@ Local<v8::Object> NewObjectForIntKey(
   obj->SetAlignedPointerInInternalField(0, IntKeyToVoidPointer(key));
   return obj;
 }
-
 
 template <typename K, typename V>
 class PhantomStdMapTraits : public v8::StdMapTraits<K, V> {
@@ -4586,7 +4611,6 @@ class PhantomStdMapTraits : public v8::StdMapTraits<K, V> {
     DisposeCallbackData(info.GetParameter());
   }
 };
-
 
 template <typename Map>
 void TestGlobalValueMap() {
@@ -4655,17 +4679,16 @@ void TestGlobalValueMap() {
 
 }  // namespace
 
-
 TEST(GlobalValueMap) {
   // Default case, w/o weak callbacks:
   TestGlobalValueMap<v8::StdGlobalValueMap<int, v8::Object>>();
 
   // Custom traits with weak callbacks:
   typedef v8::GlobalValueMap<int, v8::Object,
-                             PhantomStdMapTraits<int, v8::Object>> WeakMap;
+                             PhantomStdMapTraits<int, v8::Object>>
+      WeakMap;
   TestGlobalValueMap<WeakMap>();
 }
-
 
 TEST(PersistentValueVector) {
   LocalContext env;
@@ -4709,7 +4732,6 @@ TEST(PersistentValueVector) {
   CHECK_EQ(handle_count, global_handles->handles_count());
 }
 
-
 THREADED_TEST(GlobalHandleUpcast) {
   v8::Isolate* isolate = CcTest::isolate();
   v8::HandleScope scope(isolate);
@@ -4721,7 +4743,6 @@ THREADED_TEST(GlobalHandleUpcast) {
   CHECK(global_string == v8::Persistent<String>::Cast(global_value));
   global_string.Reset();
 }
-
 
 THREADED_TEST(HandleEquality) {
   v8::Isolate* isolate = CcTest::isolate();
@@ -4760,14 +4781,12 @@ THREADED_TEST(HandleEquality) {
   global2.Reset();
 }
 
-
 THREADED_TEST(LocalHandle) {
   v8::HandleScope scope(CcTest::isolate());
   v8::Local<String> local =
       v8::Local<String>::New(CcTest::isolate(), v8_str("str"));
   CHECK_EQ(3, local->Length());
 }
-
 
 class WeakCallCounter {
  public:
@@ -4781,7 +4800,6 @@ class WeakCallCounter {
   int number_of_weak_calls_;
 };
 
-
 template <typename T>
 struct WeakCallCounterAndPersistent {
   explicit WeakCallCounterAndPersistent(WeakCallCounter* counter)
@@ -4789,7 +4807,6 @@ struct WeakCallCounterAndPersistent {
   WeakCallCounter* counter;
   v8::Persistent<T> handle;
 };
-
 
 template <typename T>
 static void WeakPointerCallback(
@@ -4811,7 +4828,6 @@ THREADED_TEST(ScriptException) {
   CHECK_EQ(0, strcmp(*exception_value, "panama!"));
 }
 
-
 TEST(TryCatchCustomException) {
   LocalContext env;
   v8::Isolate* isolate = env->GetIsolate();
@@ -4830,14 +4846,13 @@ TEST(TryCatchCustomException) {
             .FromJust());
 }
 
-
 bool message_received;
-
 
 static void check_message_0(v8::Local<v8::Message> message,
                             v8::Local<Value> data) {
-  CHECK_EQ(5.76, data->NumberValue(CcTest::isolate()->GetCurrentContext())
-                     .FromJust());
+  CHECK_EQ(
+      5.76,
+      data->NumberValue(CcTest::isolate()->GetCurrentContext()).FromJust());
   CHECK_EQ(6.75, message->GetScriptOrigin()
                      .ResourceName()
                      ->NumberValue(CcTest::isolate()->GetCurrentContext())
@@ -4845,7 +4860,6 @@ static void check_message_0(v8::Local<v8::Message> message,
   CHECK(!message->IsSharedCrossOrigin());
   message_received = true;
 }
-
 
 THREADED_TEST(MessageHandler0) {
   message_received = false;
@@ -4861,7 +4875,6 @@ THREADED_TEST(MessageHandler0) {
   CcTest::isolate()->RemoveMessageListeners(check_message_0);
 }
 
-
 static void check_message_1(v8::Local<v8::Message> message,
                             v8::Local<Value> data) {
   CHECK(data->IsNumber());
@@ -4870,7 +4883,6 @@ static void check_message_1(v8::Local<v8::Message> message,
   CHECK(!message->IsSharedCrossOrigin());
   message_received = true;
 }
-
 
 TEST(MessageHandler1) {
   message_received = false;
@@ -4883,7 +4895,6 @@ TEST(MessageHandler1) {
   // clear out the message listener
   CcTest::isolate()->RemoveMessageListeners(check_message_1);
 }
-
 
 static void check_message_2(v8::Local<v8::Message> message,
                             v8::Local<Value> data) {
@@ -4901,7 +4912,6 @@ static void check_message_2(v8::Local<v8::Message> message,
   CHECK(!message->IsSharedCrossOrigin());
   message_received = true;
 }
-
 
 TEST(MessageHandler2) {
   message_received = false;
@@ -4924,7 +4934,6 @@ TEST(MessageHandler2) {
   CcTest::isolate()->RemoveMessageListeners(check_message_2);
 }
 
-
 static void check_message_3(v8::Local<v8::Message> message,
                             v8::Local<Value> data) {
   CHECK(message->IsSharedCrossOrigin());
@@ -4940,7 +4949,6 @@ static void check_message_3(v8::Local<v8::Message> message,
                      .FromJust());
   message_received = true;
 }
-
 
 TEST(MessageHandler3) {
   message_received = false;
@@ -4962,7 +4970,6 @@ TEST(MessageHandler3) {
   isolate->RemoveMessageListeners(check_message_3);
 }
 
-
 static void check_message_4(v8::Local<v8::Message> message,
                             v8::Local<Value> data) {
   CHECK(!message->IsSharedCrossOrigin());
@@ -4972,7 +4979,6 @@ static void check_message_4(v8::Local<v8::Message> message,
                      .FromJust());
   message_received = true;
 }
-
 
 TEST(MessageHandler4) {
   message_received = false;
@@ -4993,7 +4999,6 @@ TEST(MessageHandler4) {
   isolate->RemoveMessageListeners(check_message_4);
 }
 
-
 static void check_message_5a(v8::Local<v8::Message> message,
                              v8::Local<Value> data) {
   CHECK(message->IsSharedCrossOrigin());
@@ -5004,7 +5009,6 @@ static void check_message_5a(v8::Local<v8::Message> message,
   message_received = true;
 }
 
-
 static void check_message_5b(v8::Local<v8::Message> message,
                              v8::Local<Value> data) {
   CHECK(!message->IsSharedCrossOrigin());
@@ -5014,7 +5018,6 @@ static void check_message_5b(v8::Local<v8::Message> message,
                      .FromJust());
   message_received = true;
 }
-
 
 TEST(MessageHandler5) {
   message_received = false;
@@ -5046,7 +5049,6 @@ TEST(MessageHandler5) {
   // clear out the message listener
   isolate->RemoveMessageListeners(check_message_5b);
 }
-
 
 THREADED_TEST(GetSetProperty) {
   LocalContext context;
@@ -5118,7 +5120,6 @@ THREADED_TEST(GetSetProperty) {
                    ->Int32Value(context.local())
                    .FromJust());
 }
-
 
 THREADED_TEST(PropertyAttributes) {
   LocalContext context;
@@ -5204,7 +5205,6 @@ THREADED_TEST(PropertyAttributes) {
   try_catch.Reset();
 }
 
-
 THREADED_TEST(Array) {
   LocalContext context;
   v8::HandleScope scope(context->GetIsolate());
@@ -5260,7 +5260,6 @@ THREADED_TEST(Array) {
                   .FromJust());
 }
 
-
 void HandleF(const v8::FunctionCallbackInfo<v8::Value>& args) {
   v8::EscapableHandleScope scope(args.GetIsolate());
   ApiTestFuzzer::Fuzz();
@@ -5271,7 +5270,6 @@ void HandleF(const v8::FunctionCallbackInfo<v8::Value>& args) {
   }
   args.GetReturnValue().Set(scope.Escape(result));
 }
-
 
 THREADED_TEST(Vector) {
   v8::Isolate* isolate = CcTest::isolate();
@@ -5340,7 +5338,6 @@ THREADED_TEST(Vector) {
                    ->Int32Value(context.local())
                    .FromJust());
 }
-
 
 THREADED_TEST(FunctionCall) {
   LocalContext context;
@@ -5486,7 +5483,6 @@ THREADED_TEST(FunctionCall) {
   CHECK(r10->StrictEquals(v8::True(isolate)));
 }
 
-
 THREADED_TEST(ConstructCall) {
   LocalContext context;
   v8::Isolate* isolate = context->GetIsolate();
@@ -5569,7 +5565,6 @@ THREADED_TEST(ConstructCall) {
                       .FromJust());
 }
 
-
 THREADED_TEST(ConversionNumber) {
   LocalContext env;
   v8::Isolate* isolate = env->GetIsolate();
@@ -5621,7 +5616,6 @@ THREADED_TEST(ConversionNumber) {
   CHECK_EQ(-1431655765, obj->ToInt32(env.local()).ToLocalChecked()->Value());
   CHECK_EQ(2863311531, obj->ToUint32(env.local()).ToLocalChecked()->Value());
 }
-
 
 THREADED_TEST(isNumberType) {
   LocalContext env;
@@ -5757,12 +5751,10 @@ THREADED_TEST(ConversionException) {
   CheckUncle(isolate, &try_catch);
 }
 
-
 void ThrowFromC(const v8::FunctionCallbackInfo<v8::Value>& args) {
   ApiTestFuzzer::Fuzz();
   args.GetIsolate()->ThrowException(v8_str("konto"));
 }
-
 
 void CCatcher(const v8::FunctionCallbackInfo<v8::Value>& args) {
   if (args.Length() < 1) {
@@ -5778,7 +5770,6 @@ void CCatcher(const v8::FunctionCallbackInfo<v8::Value>& args) {
   CHECK(!try_catch.HasCaught() || result.IsEmpty());
   args.GetReturnValue().Set(try_catch.HasCaught());
 }
-
 
 THREADED_TEST(APICatch) {
   v8::Isolate* isolate = CcTest::isolate();
@@ -5800,7 +5791,6 @@ THREADED_TEST(APICatch) {
   CHECK(thrown->BooleanValue(isolate));
 }
 
-
 THREADED_TEST(APIThrowTryCatch) {
   v8::Isolate* isolate = CcTest::isolate();
   v8::HandleScope scope(isolate);
@@ -5812,7 +5802,6 @@ THREADED_TEST(APIThrowTryCatch) {
   CompileRun("ThrowFromC();");
   CHECK(try_catch.HasCaught());
 }
-
 
 // Test that a try-finally block doesn't shadow a try-catch block
 // when setting up an external handler.
@@ -5838,7 +5827,6 @@ TEST(TryCatchInTryFinally) {
   CHECK(result->IsTrue());
 }
 
-
 static void check_custom_error_tostring(v8::Local<v8::Message> message,
                                         v8::Local<v8::Value> data) {
   const char* uncaught_error = "Uncaught MyError toString";
@@ -5847,7 +5835,6 @@ static void check_custom_error_tostring(v8::Local<v8::Message> message,
                      v8_str(uncaught_error))
             .FromJust());
 }
-
 
 TEST(CustomErrorToString) {
   LocalContext context;
@@ -5866,7 +5853,6 @@ TEST(CustomErrorToString) {
   context->GetIsolate()->RemoveMessageListeners(check_custom_error_tostring);
 }
 
-
 static void check_custom_error_message(v8::Local<v8::Message> message,
                                        v8::Local<v8::Value> data) {
   const char* uncaught_error = "Uncaught MyError: my message";
@@ -5876,7 +5862,6 @@ static void check_custom_error_message(v8::Local<v8::Message> message,
                      v8_str(uncaught_error))
             .FromJust());
 }
-
 
 TEST(CustomErrorMessage) {
   LocalContext context;
@@ -5920,7 +5905,6 @@ TEST(CustomErrorMessage) {
   context->GetIsolate()->RemoveMessageListeners(check_custom_error_message);
 }
 
-
 static void check_custom_rethrowing_message(v8::Local<v8::Message> message,
                                             v8::Local<v8::Value> data) {
   CHECK(data->IsExternal());
@@ -5938,7 +5922,6 @@ static void check_custom_rethrowing_message(v8::Local<v8::Message> message,
                      v8::Integer::NewFromUnsigned(CcTest::isolate(), 42))
             .FromJust());
 }
-
 
 TEST(CustomErrorRethrowsOnToString) {
   int callcount = 0;
@@ -5976,13 +5959,11 @@ TEST(CustomErrorRethrowsOnToStringInsideVerboseTryCatch) {
       check_custom_rethrowing_message);
 }
 
-
 static void receive_message(v8::Local<v8::Message> message,
                             v8::Local<v8::Value> data) {
   message->Get();
   message_received = true;
 }
-
 
 TEST(APIThrowMessage) {
   message_received = false;
@@ -5997,7 +5978,6 @@ TEST(APIThrowMessage) {
   CHECK(message_received);
   isolate->RemoveMessageListeners(receive_message);
 }
-
 
 TEST(APIThrowMessageAndVerboseTryCatch) {
   message_received = false;
@@ -6017,7 +5997,6 @@ TEST(APIThrowMessageAndVerboseTryCatch) {
   isolate->RemoveMessageListeners(receive_message);
 }
 
-
 TEST(APIStackOverflowAndVerboseTryCatch) {
   message_received = false;
   LocalContext context;
@@ -6031,7 +6010,6 @@ TEST(APIStackOverflowAndVerboseTryCatch) {
   CHECK(message_received);
   context->GetIsolate()->RemoveMessageListeners(receive_message);
 }
-
 
 THREADED_TEST(ExternalScriptException) {
   v8::Isolate* isolate = CcTest::isolate();
@@ -6048,7 +6026,6 @@ THREADED_TEST(ExternalScriptException) {
   String::Utf8Value exception_value(isolate, try_catch.Exception());
   CHECK_EQ(0, strcmp("konto", *exception_value));
 }
-
 
 void CThrowCountDown(const v8::FunctionCallbackInfo<v8::Value>& args) {
   ApiTestFuzzer::Fuzz();
@@ -6088,7 +6065,6 @@ void CThrowCountDown(const v8::FunctionCallbackInfo<v8::Value>& args) {
   }
 }
 
-
 void JSCheck(const v8::FunctionCallbackInfo<v8::Value>& args) {
   ApiTestFuzzer::Fuzz();
   CHECK_EQ(3, args.Length());
@@ -6103,7 +6079,6 @@ void JSCheck(const v8::FunctionCallbackInfo<v8::Value>& args) {
     CHECK_NE(count, expected);
   }
 }
-
 
 THREADED_TEST(EvalInTryFinally) {
   LocalContext context;
@@ -6120,22 +6095,21 @@ THREADED_TEST(EvalInTryFinally) {
   CHECK(!try_catch.HasCaught());
 }
 
-
 // This test works by making a stack of alternating JavaScript and C
 // activations.  These activations set up exception handlers with regular
 // intervals, one interval for C activations and another for JavaScript
 // activations.  When enough activations have been created an exception is
-// thrown and we check that the right activation catches the exception and that
-// no other activations do.  The right activation is always the topmost one with
-// a handler, regardless of whether it is in JavaScript or C.
+// thrown and we check that the right activation catches the exception and
+// that no other activations do.  The right activation is always the topmost
+// one with a handler, regardless of whether it is in JavaScript or C.
 //
 // The notation used to describe a test case looks like this:
 //
 //    *JS[4] *C[3] @JS[2] C[1] JS[0]
 //
-// Each entry is an activation, either JS or C.  The index is the count at that
-// level.  Stars identify activations with exception handlers, the @ identifies
-// the exception handler that should catch the exception.
+// Each entry is an activation, either JS or C.  The index is the count at
+// that level.  Stars identify activations with exception handlers, the @
+// identifies the exception handler that should catch the exception.
 //
 // BUG(271): Some of the exception propagation does not work on the
 // ARM simulator because the simulator separates the C++ stack and the
@@ -6164,7 +6138,8 @@ TEST(ExceptionOrder) {
       "      check(true, count, expected);"
       "    }"
       "  } else {"
-      "    return CThrowCountDown(count - 1, jsInterval, cInterval, expected);"
+      "    return CThrowCountDown(count - 1, jsInterval, cInterval, "
+      "expected);"
       "  }"
       "}");
   Local<Function> fun = Local<Function>::Cast(
@@ -6200,13 +6175,11 @@ TEST(ExceptionOrder) {
   fun->Call(context.local(), fun, argc, a5).ToLocalChecked();
 }
 
-
 void ThrowValue(const v8::FunctionCallbackInfo<v8::Value>& args) {
   ApiTestFuzzer::Fuzz();
   CHECK_EQ(1, args.Length());
   args.GetIsolate()->ThrowException(args[0]);
 }
-
 
 THREADED_TEST(ThrowValues) {
   v8::Isolate* isolate = CcTest::isolate();
@@ -6250,7 +6223,6 @@ THREADED_TEST(ThrowValues) {
             ->IsUndefined());
 }
 
-
 THREADED_TEST(CatchZero) {
   LocalContext context;
   v8::HandleScope scope(context->GetIsolate());
@@ -6266,7 +6238,6 @@ THREADED_TEST(CatchZero) {
   CHECK_EQ(0, try_catch.Exception()->Int32Value(context.local()).FromJust());
 }
 
-
 THREADED_TEST(CatchExceptionFromWith) {
   LocalContext context;
   v8::HandleScope scope(context->GetIsolate());
@@ -6275,7 +6246,6 @@ THREADED_TEST(CatchExceptionFromWith) {
   CompileRun("var o = {}; with (o) { throw 42; }");
   CHECK(try_catch.HasCaught());
 }
-
 
 THREADED_TEST(TryCatchAndFinallyHidingException) {
   LocalContext context;
@@ -6287,11 +6257,9 @@ THREADED_TEST(TryCatchAndFinallyHidingException) {
   CHECK(!try_catch.HasCaught());
 }
 
-
 void WithTryCatch(const v8::FunctionCallbackInfo<v8::Value>& args) {
   v8::TryCatch try_catch(args.GetIsolate());
 }
-
 
 THREADED_TEST(TryCatchAndFinally) {
   LocalContext context;
@@ -6314,7 +6282,6 @@ THREADED_TEST(TryCatchAndFinally) {
   CHECK(try_catch.HasCaught());
 }
 
-
 static void TryCatchNested1Helper(int depth) {
   if (depth > 0) {
     v8::TryCatch try_catch(CcTest::isolate());
@@ -6327,7 +6294,6 @@ static void TryCatchNested1Helper(int depth) {
   }
 }
 
-
 static void TryCatchNested2Helper(int depth) {
   if (depth > 0) {
     v8::TryCatch try_catch(CcTest::isolate());
@@ -6339,7 +6305,6 @@ static void TryCatchNested2Helper(int depth) {
     CompileRun("throw 'E2';");
   }
 }
-
 
 TEST(TryCatchNested) {
   v8::V8::Initialize();
@@ -6367,7 +6332,6 @@ TEST(TryCatchNested) {
   }
 }
 
-
 void TryCatchMixedNestingCheck(v8::TryCatch* try_catch) {
   CHECK(try_catch->HasCaught());
   Local<Message> message = try_catch->Message();
@@ -6382,7 +6346,6 @@ void TryCatchMixedNestingCheck(v8::TryCatch* try_catch) {
                   .FromJust());
 }
 
-
 void TryCatchMixedNestingHelper(
     const v8::FunctionCallbackInfo<v8::Value>& args) {
   ApiTestFuzzer::Fuzz();
@@ -6392,7 +6355,6 @@ void TryCatchMixedNestingHelper(
   TryCatchMixedNestingCheck(&try_catch);
   try_catch.ReThrow();
 }
-
 
 // This test ensures that an outer TryCatch in the following situation:
 //   C++/TryCatch -> JS -> C++/TryCatch -> JS w/ SyntaxError
@@ -6412,14 +6374,12 @@ TEST(TryCatchMixedNesting) {
   TryCatchMixedNestingCheck(&try_catch);
 }
 
-
 void TryCatchNativeHelper(const v8::FunctionCallbackInfo<v8::Value>& args) {
   ApiTestFuzzer::Fuzz();
   v8::TryCatch try_catch(args.GetIsolate());
   args.GetIsolate()->ThrowException(v8_str("boom"));
   CHECK(try_catch.HasCaught());
 }
-
 
 TEST(TryCatchNative) {
   v8::Isolate* isolate = CcTest::isolate();
@@ -6434,7 +6394,6 @@ TEST(TryCatchNative) {
   CHECK(!try_catch.HasCaught());
 }
 
-
 void TryCatchNativeResetHelper(
     const v8::FunctionCallbackInfo<v8::Value>& args) {
   ApiTestFuzzer::Fuzz();
@@ -6444,7 +6403,6 @@ void TryCatchNativeResetHelper(
   try_catch.Reset();
   CHECK(!try_catch.HasCaught());
 }
-
 
 TEST(TryCatchNativeReset) {
   v8::Isolate* isolate = CcTest::isolate();
@@ -6458,7 +6416,6 @@ TEST(TryCatchNativeReset) {
   CompileRun("TryCatchNativeResetHelper();");
   CHECK(!try_catch.HasCaught());
 }
-
 
 THREADED_TEST(Equality) {
   LocalContext context;
@@ -6609,7 +6566,6 @@ THREADED_TEST(MultiRun) {
   }
 }
 
-
 static void GetXValue(Local<Name> name,
                       const v8::PropertyCallbackInfo<v8::Value>& info) {
   ApiTestFuzzer::Fuzz();
@@ -6620,7 +6576,6 @@ static void GetXValue(Local<Name> name,
             .FromJust());
   info.GetReturnValue().Set(name);
 }
-
 
 THREADED_TEST(SimplePropertyRead) {
   LocalContext context;
@@ -6638,7 +6593,6 @@ THREADED_TEST(SimplePropertyRead) {
     CHECK(result->Equals(context.local(), v8_str("x")).FromJust());
   }
 }
-
 
 THREADED_TEST(DefinePropertyOnAPIAccessor) {
   LocalContext context;
@@ -6692,7 +6646,6 @@ THREADED_TEST(DefinePropertyOnAPIAccessor) {
            strcmp(*exception_value, "TypeError: Cannot redefine property: x"));
 }
 
-
 THREADED_TEST(DefinePropertyOnDefineGetterSetter) {
   v8::Isolate* isolate = CcTest::isolate();
   v8::HandleScope scope(isolate);
@@ -6742,7 +6695,6 @@ THREADED_TEST(DefinePropertyOnDefineGetterSetter) {
            strcmp(*exception_value, "TypeError: Cannot redefine property: x"));
 }
 
-
 static v8::Local<v8::Object> GetGlobalProperty(LocalContext* context,
                                                char const* name) {
   return v8::Local<v8::Object>::Cast(
@@ -6751,7 +6703,6 @@ static v8::Local<v8::Object> GetGlobalProperty(LocalContext* context,
           ->Get(CcTest::isolate()->GetCurrentContext(), v8_str(name))
           .ToLocalChecked());
 }
-
 
 THREADED_TEST(DefineAPIAccessorOnObject) {
   v8::Isolate* isolate = CcTest::isolate();
@@ -6845,7 +6796,6 @@ THREADED_TEST(DefineAPIAccessorOnObject) {
   ExpectString("obj2.x", "z");
 }
 
-
 THREADED_TEST(DontDeleteAPIAccessorsCannotBeOverriden) {
   v8::Isolate* isolate = CcTest::isolate();
   v8::HandleScope scope(isolate);
@@ -6904,7 +6854,6 @@ THREADED_TEST(DontDeleteAPIAccessorsCannotBeOverriden) {
   }
 }
 
-
 static void Get239Value(Local<Name> name,
                         const v8::PropertyCallbackInfo<v8::Value>& info) {
   ApiTestFuzzer::Fuzz();
@@ -6915,7 +6864,6 @@ static void Get239Value(Local<Name> name,
             .FromJust());
   info.GetReturnValue().Set(name);
 }
-
 
 THREADED_TEST(ElementAPIAccessor) {
   v8::Isolate* isolate = CcTest::isolate();
@@ -6944,9 +6892,7 @@ THREADED_TEST(ElementAPIAccessor) {
   ExpectString("obj2['239']", "239");
 }
 
-
 v8::Persistent<Value> xValue;
-
 
 static void SetXValue(Local<Name> name, Local<Value> value,
                       const v8::PropertyCallbackInfo<void>& info) {
@@ -6957,7 +6903,6 @@ static void SetXValue(Local<Name> name, Local<Value> value,
   CHECK(xValue.IsEmpty());
   xValue.Reset(info.GetIsolate(), value);
 }
-
 
 THREADED_TEST(SimplePropertyWrite) {
   v8::Isolate* isolate = CcTest::isolate();
@@ -6981,7 +6926,6 @@ THREADED_TEST(SimplePropertyWrite) {
   }
 }
 
-
 THREADED_TEST(SetterOnly) {
   v8::Isolate* isolate = CcTest::isolate();
   v8::HandleScope scope(isolate);
@@ -7004,7 +6948,6 @@ THREADED_TEST(SetterOnly) {
   }
 }
 
-
 THREADED_TEST(NoAccessors) {
   v8::Isolate* isolate = CcTest::isolate();
   v8::HandleScope scope(isolate);
@@ -7022,7 +6965,6 @@ THREADED_TEST(NoAccessors) {
     script->Run(context.local()).ToLocalChecked();
   }
 }
-
 
 THREADED_TEST(MultiContexts) {
   v8::Isolate* isolate = CcTest::isolate();
@@ -7075,7 +7017,6 @@ THREADED_TEST(MultiContexts) {
                   .FromJust());
 }
 
-
 THREADED_TEST(FunctionPrototypeAcrossContexts) {
   // Make sure that functions created by cloning boilerplates cannot
   // communicate through their __proto__ field.
@@ -7112,7 +7053,6 @@ THREADED_TEST(FunctionPrototypeAcrossContexts) {
           .As<v8::Object>();
   CHECK(!proto1->Has(env1.local(), v8_str("custom")).FromJust());
 }
-
 
 THREADED_TEST(Regress892105) {
   // Make sure that object and array literals created by cloning
@@ -7187,14 +7127,12 @@ THREADED_TEST(UndetectableObject) {
   ExpectBoolean("undefined==undetectable", true);
   ExpectBoolean("undetectable==undetectable", true);
 
-
   ExpectBoolean("undetectable===null", false);
   ExpectBoolean("null===undetectable", false);
   ExpectBoolean("undetectable===undefined", false);
   ExpectBoolean("undefined===undetectable", false);
   ExpectBoolean("undetectable===undetectable", true);
 }
-
 
 THREADED_TEST(VoidLiteral) {
   LocalContext env;
@@ -7245,7 +7183,6 @@ THREADED_TEST(VoidLiteral) {
       "})()",
       "ReferenceError: x is not defined");
 }
-
 
 THREADED_TEST(ExtensibleOnUndetectable) {
   LocalContext env;
@@ -7360,12 +7297,10 @@ TEST(PersistentHandles) {
   p_templ.Reset();
 }
 
-
 static void HandleLogDelegator(
     const v8::FunctionCallbackInfo<v8::Value>& args) {
   ApiTestFuzzer::Fuzz();
 }
-
 
 THREADED_TEST(GlobalObjectTemplate) {
   v8::Isolate* isolate = CcTest::isolate();
@@ -7378,12 +7313,10 @@ THREADED_TEST(GlobalObjectTemplate) {
   CompileRun("JSNI_Log('LOG')");
 }
 
-
 static const char* kSimpleExtensionSource =
     "function Foo() {"
     "  return 4;"
     "}";
-
 
 TEST(SimpleExtensions) {
   v8::HandleScope handle_scope(CcTest::isolate());
@@ -7398,7 +7331,6 @@ TEST(SimpleExtensions) {
             .FromJust());
 }
 
-
 static const char* kStackTraceFromExtensionSource =
     "function foo() {"
     "  throw new Error();"
@@ -7406,7 +7338,6 @@ static const char* kStackTraceFromExtensionSource =
     "function bar() {"
     "  foo();"
     "}";
-
 
 TEST(StackTraceInExtension) {
   v8::HandleScope handle_scope(CcTest::isolate());
@@ -7425,7 +7356,6 @@ TEST(StackTraceInExtension) {
   CHECK_NE(-1, v8_run_int32value(v8_compile("error.stack.indexOf('user')")));
 }
 
-
 TEST(NullExtensions) {
   v8::HandleScope handle_scope(CcTest::isolate());
   v8::RegisterExtension(v8::base::make_unique<Extension>("nulltest", nullptr));
@@ -7443,7 +7373,6 @@ static const char* kEmbeddedExtensionSource =
     "$%% THIS IS A SERIES OF NON-nullptr-TERMINATED STRINGS.";
 static const int kEmbeddedExtensionSourceValidLen = 34;
 
-
 TEST(ExtensionMissingSourceLength) {
   v8::HandleScope handle_scope(CcTest::isolate());
   v8::RegisterExtension(v8::base::make_unique<Extension>(
@@ -7453,7 +7382,6 @@ TEST(ExtensionMissingSourceLength) {
   v8::Local<Context> context = Context::New(CcTest::isolate(), &extensions);
   CHECK_NULL(*context);
 }
-
 
 TEST(ExtensionWithSourceLength) {
   for (int source_len = kEmbeddedExtensionSourceValidLen - 1;
@@ -7480,13 +7408,11 @@ TEST(ExtensionWithSourceLength) {
   }
 }
 
-
 static const char* kEvalExtensionSource1 =
     "function UseEval1() {"
     "  var x = 42;"
     "  return eval('x');"
     "}";
-
 
 static const char* kEvalExtensionSource2 =
     "(function() {"
@@ -7496,7 +7422,6 @@ static const char* kEvalExtensionSource2 =
     "  }"
     "  this.UseEval2 = e;"
     "})()";
-
 
 TEST(UseEvalFromExtension) {
   v8::HandleScope handle_scope(CcTest::isolate());
@@ -7516,13 +7441,11 @@ TEST(UseEvalFromExtension) {
             .FromJust());
 }
 
-
 static const char* kWithExtensionSource1 =
     "function UseWith1() {"
     "  var x = 42;"
     "  with({x:87}) { return x; }"
     "}";
-
 
 static const char* kWithExtensionSource2 =
     "(function() {"
@@ -7532,7 +7455,6 @@ static const char* kWithExtensionSource2 =
     "  }"
     "  this.UseWith2 = e;"
     "})()";
-
 
 TEST(UseWithFromExtension) {
   v8::HandleScope handle_scope(CcTest::isolate());
@@ -7552,7 +7474,6 @@ TEST(UseWithFromExtension) {
             .FromJust());
 }
 
-
 TEST(AutoExtensions) {
   v8::HandleScope handle_scope(CcTest::isolate());
   auto extension =
@@ -7566,9 +7487,7 @@ TEST(AutoExtensions) {
             .FromJust());
 }
 
-
 static const char* kSyntaxErrorInExtensionSource = "[";
-
 
 // Test that a syntax error in an extension does not cause a fatal
 // error but results in an empty context.
@@ -7582,9 +7501,7 @@ TEST(SyntaxErrorExtensions) {
   CHECK(context.IsEmpty());
 }
 
-
 static const char* kExceptionInExtensionSource = "throw 42";
-
 
 // Test that an exception when installing an extension does not cause
 // a fatal error but results in an empty context.
@@ -7620,7 +7537,6 @@ TEST(NativeCallInExtensions) {
             .FromJust());
 }
 
-
 class NativeFunctionExtension : public Extension {
  public:
   NativeFunctionExtension(const char* name, const char* source,
@@ -7640,7 +7556,6 @@ class NativeFunctionExtension : public Extension {
   v8::FunctionCallback function_;
 };
 
-
 TEST(NativeFunctionDeclaration) {
   v8::HandleScope handle_scope(CcTest::isolate());
   const char* name = "nativedecl";
@@ -7655,7 +7570,6 @@ TEST(NativeFunctionDeclaration) {
             .FromJust());
 }
 
-
 TEST(NativeFunctionDeclarationError) {
   v8::HandleScope handle_scope(CcTest::isolate());
   const char* name = "nativedeclerr";
@@ -7667,7 +7581,6 @@ TEST(NativeFunctionDeclarationError) {
   v8::Local<Context> context = Context::New(CcTest::isolate(), &extensions);
   CHECK(context.IsEmpty());
 }
-
 
 TEST(NativeFunctionDeclarationErrorEscape) {
   v8::HandleScope handle_scope(CcTest::isolate());
@@ -7682,7 +7595,6 @@ TEST(NativeFunctionDeclarationErrorEscape) {
   CHECK(context.IsEmpty());
 }
 
-
 static void CheckDependencies(const char* name, const char* expected) {
   v8::HandleScope handle_scope(CcTest::isolate());
   v8::ExtensionConfiguration config(1, &name);
@@ -7694,7 +7606,6 @@ static void CheckDependencies(const char* name, const char* expected) {
                                         .ToLocalChecked())
           .FromJust());
 }
-
 
 /*
  * Configuration:
@@ -7734,7 +7645,6 @@ THREADED_TEST(ExtensionDependency) {
           .FromJust());
 }
 
-
 static const char* kExtensionTestScript =
     "native function A();"
     "native function B();"
@@ -7744,7 +7654,6 @@ static const char* kExtensionTestScript =
     "  if (i == 1) return B();"
     "  if (i == 2) return C();"
     "}";
-
 
 static void CallFun(const v8::FunctionCallbackInfo<v8::Value>& args) {
   ApiTestFuzzer::Fuzz();
@@ -7759,14 +7668,12 @@ static void CallFun(const v8::FunctionCallbackInfo<v8::Value>& args) {
   args.GetReturnValue().Set(args.Data());
 }
 
-
 class FunctionExtension : public Extension {
  public:
   FunctionExtension() : Extension("functiontest", kExtensionTestScript) {}
   v8::Local<v8::FunctionTemplate> GetNativeFunctionTemplate(
       v8::Isolate* isolate, v8::Local<String> name) override;
 };
-
 
 static int lookup_count = 0;
 v8::Local<v8::FunctionTemplate> FunctionExtension::GetNativeFunctionTemplate(
@@ -7786,7 +7693,6 @@ v8::Local<v8::FunctionTemplate> FunctionExtension::GetNativeFunctionTemplate(
   }
 }
 
-
 THREADED_TEST(FunctionLookup) {
   v8::RegisterExtension(v8::base::make_unique<FunctionExtension>());
   v8::HandleScope handle_scope(CcTest::isolate());
@@ -7804,7 +7710,6 @@ THREADED_TEST(FunctionLookup) {
             ->Equals(context.local(), CompileRun("Foo(2)"))
             .FromJust());
 }
-
 
 THREADED_TEST(NativeFunctionConstructCall) {
   v8::RegisterExtension(v8::base::make_unique<FunctionExtension>());
@@ -7827,7 +7732,6 @@ THREADED_TEST(NativeFunctionConstructCall) {
   }
 }
 
-
 static const char* last_location;
 static const char* last_message;
 void StoringErrorCallback(const char* location, const char* message) {
@@ -7836,7 +7740,6 @@ void StoringErrorCallback(const char* location, const char* message) {
     last_message = message;
   }
 }
-
 
 // ErrorReporting creates a circular extensions configuration and
 // tests that the fatal error handler gets called.  This renders V8
