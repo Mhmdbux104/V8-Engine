@@ -795,6 +795,7 @@ class RuntimeCallTimer final {
   V(Object_Get)                                            \
   V(Object_GetOwnPropertyDescriptor)                       \
   V(Object_GetOwnPropertyNames)                            \
+  V(Object_GetPrivateEntries)                              \
   V(Object_GetPropertyAttributes)                          \
   V(Object_GetPropertyNames)                               \
   V(Object_GetRealNamedProperty)                           \
