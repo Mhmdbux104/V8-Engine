@@ -3514,6 +3514,17 @@ class V8_EXPORT Object : public Value {
   MaybeLocal<Value> GetPrivate(Local<Context> context, Local<Private> key);
 
   /**
+   * Returns array of private fields defined in this object. Result has
+   * the following format: [<name>, <value>,...,<name>, <value>].
+   * The names are v8::String and values are v8::Value.
+   * This does not include the private properties set using v8::Private
+   * in the API directly, it only includes the the ones added
+   * using private class fields.
+   */
+  V8_WARN_UNUSED_RESULT MaybeLocal<Array> GetPrivateEntries(
+      Local<Context> context);
+
+  /**
    * Returns an array containing the names of the enumerable properties
    * of this object, including properties from prototype objects.  The
    * array returned by this method contains the same values as would

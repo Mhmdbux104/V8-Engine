@@ -4443,6 +4443,29 @@ MaybeLocal<Array> v8::Object::GetOwnPropertyNames(
                           v8::IndexFilter::kIncludeIndices, key_conversion);
 }
 
+MaybeLocal<Array> v8::Object::GetPrivateEntries(Local<Context> context) {
+  PREPARE_FOR_EXECUTION(context, Object, GetPrivateEntries, Array);
+  auto self = Utils::OpenHandle(this);
+
+  i::Handle<i::FixedArray> entries;
+  has_pending_exception =
+      !i::JSReceiver::GetPrivateEntries(isolate, self).ToHandle(&entries);
+  RETURN_ON_FAILED_EXECUTION(Array);
+
+  int length = entries->length();
+  for (int i = 0; i < length; i += 2) {
+    i::Object name = entries->get(i);
+    DCHECK(name->IsSymbol());
+    DCHECK(i::Symbol::cast(name)->is_private_name());
+    i::Object name_str = i::Symbol::cast(name)->name();
+    DCHECK(name_str->IsString());
+    entries->set(i, name_str);
+  }
+
+  auto result = isolate->factory()->NewJSArrayWithElements(entries);
+  RETURN_ESCAPED(Utils::ToLocal(result));
+}
+
 MaybeLocal<String> v8::Object::ObjectProtoToString(Local<Context> context) {
   PREPARE_FOR_EXECUTION(context, Object, ObjectProtoToString, String);
   auto self = Utils::OpenHandle(this);

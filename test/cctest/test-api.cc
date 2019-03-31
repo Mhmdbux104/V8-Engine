@@ -3457,6 +3457,60 @@ THREADED_TEST(PrivatePropertiesOnProxies) {
            child->GetOwnPropertyNames(env.local()).ToLocalChecked()->Length());
 }
 
+THREADED_TEST(PrivateEntries) {
+  LocalContext env;
+  v8::Isolate* isolate = env->GetIsolate();
+  v8::HandleScope scope(isolate);
+
+  v8::Local<v8::Value> result =
+      CompileRun("new (class { #foo = 2018; #bar = 2019; })");
+  CHECK(result->IsObject());
+  v8::Local<v8::Object> obj = result.As<v8::Object>();
+
+  // Check GetPrivateEntries returns the private names correctly.
+  v8::Local<v8::Array> private_entries =
+      obj->GetPrivateEntries(env.local()).ToLocalChecked();
+  CHECK_EQ(4u, private_entries->Length());
+
+  v8::Local<v8::String> name = private_entries->Get(env.local(), 0)
+                                   .ToLocalChecked()
+                                   ->ToString(env.local())
+                                   .ToLocalChecked();
+  CHECK(
+      name->Equals(env.local(), v8::String::NewFromUtf8(
+                                    isolate, "#foo", v8::NewStringType::kNormal)
+                                    .ToLocalChecked())
+          .FromJust());
+  CHECK_EQ(2018, private_entries->Get(env.local(), 1)
+                     .ToLocalChecked()
+                     ->Int32Value(env.local())
+                     .FromJust());
+
+  name = private_entries->Get(env.local(), 2)
+             .ToLocalChecked()
+             ->ToString(env.local())
+             .ToLocalChecked();
+  CHECK(
+      name->Equals(env.local(), v8::String::NewFromUtf8(
+                                    isolate, "#bar", v8::NewStringType::kNormal)
+                                    .ToLocalChecked())
+          .FromJust());
+  CHECK_EQ(2019, private_entries->Get(env.local(), 3)
+                     .ToLocalChecked()
+                     ->Int32Value(env.local())
+                     .FromJust());
+
+  v8::Local<v8::Private> priv = v8::Private::New(isolate, v8_str("my-private"));
+  CHECK(obj->SetPrivate(env.local(), priv, v8::Integer::New(isolate, 1503))
+            .FromJust());
+  // Check that v8::Private set using the API does not count.
+  CHECK_EQ(4u, obj->GetPrivateEntries(env.local()).ToLocalChecked()->Length());
+
+  // Force the object into slow paths and check again.
+  CHECK(obj->DeletePrivate(env.local(), priv).FromJust());
+  CHECK(!obj->HasPrivate(env.local(), priv).FromJust());
+  CHECK_EQ(4u, obj->GetPrivateEntries(env.local()).ToLocalChecked()->Length());
+}
 
 THREADED_TEST(PrivateProperties) {
   LocalContext env;
