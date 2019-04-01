@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0fc8c2db_602700a8",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-01T11:43:06Z",
+      "side": 1,
+      "message": "Yes, done both (comment + DCHECK).",
+      "parentUuid": "bd247a2a_0da5119b",
+      "range": {
+        "startLine": 317,
+        "startChar": 7,
+        "endLine": 317,
+        "endChar": 35
+      },
+      "revId": "01ce7aeb2c4920fa23956410905d11ff5e8994c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33cfbef5_829afb02",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "01ce7aeb2c4920fa23956410905d11ff5e8994c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f3ca6ad_921877a6",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1870,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-01T11:43:06Z",
+      "side": 1,
+      "message": "This is a quite common fast path, hence I added the explicit early return. It avoids reading the atomic units counters in {GetTotalSize}. I moved it above the {failed()} check now and extended the comment to mention that it\u0027s an explicit fast path.",
+      "parentUuid": "33cfbef5_829afb02",
+      "range": {
+        "startLine": 1868,
+        "startChar": 0,
+        "endLine": 1870,
+        "endChar": 42
+      },
+      "revId": "01ce7aeb2c4920fa23956410905d11ff5e8994c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
