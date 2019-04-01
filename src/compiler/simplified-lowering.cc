@@ -489,6 +489,10 @@ class RepresentationSelector {
                                           FeedbackTypeOf(node->InputAt(2)));
         break;
 
+      case IrOpcode::kStringLength:
+        new_type = op_typer_.StringLength(input0_type);
+        break;
+
       case IrOpcode::kPhi: {
         new_type = TypePhi(node);
         if (!type.IsInvalid()) {

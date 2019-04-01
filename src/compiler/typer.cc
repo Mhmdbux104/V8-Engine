@@ -2041,7 +2041,8 @@ Type Typer::Visitor::TypeStringIndexOf(Node* node) {
 }
 
 Type Typer::Visitor::TypeStringLength(Node* node) {
-  return typer_->cache_->kStringLengthType;
+  Type string = Operand(node, 0);
+  return typer_->operation_typer_.StringLength(string);
 }
 
 Type Typer::Visitor::TypeStringSubstring(Node* node) { return Type::String(); }

@@ -126,6 +126,10 @@ class V8_EXPORT_PRIVATE TypeCache final {
   Type const kConsStringLengthType =
       CreateRange(ConsString::kMinLength, ConsString::kMaxLength);
 
+  // The String::length property always contains a smi in the range
+  // [1, String::kMaxLength] for non-empty strings.
+  Type const kNonEmptyStringLengthType = CreateRange(1.0, String::kMaxLength);
+
   // A time value always contains a tagged number in the range
   // [-kMaxTimeInMs, kMaxTimeInMs].
   Type const kTimeValueType =

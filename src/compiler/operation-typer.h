@@ -59,6 +59,7 @@ class V8_EXPORT_PRIVATE OperationTyper {
 
   // String operators.
   Type StringConcat(Type length, Type first, Type second);
+  Type StringLength(Type string);
 
   // Check operators.
   Type CheckBounds(Type index, Type length);

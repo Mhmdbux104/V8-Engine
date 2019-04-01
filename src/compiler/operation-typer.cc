@@ -1228,6 +1228,22 @@ Type OperationTyper::StringConcat(Type length, Type first, Type second) {
   return type;
 }
 
+Type OperationTyper::StringLength(Type string) {
+  DCHECK(string.Is(Type::String()));
+  if (string.IsNone()) return Type::None();
+  if (string.IsHeapConstant()) {
+    StringRef string_ref = string.AsHeapConstant()->Ref().AsString();
+    return Type::Range(string_ref.length(), string_ref.length(), zone());
+  }
+  if (string.Is(Type::EmptyString())) {
+    return cache_->kSingletonZero;
+  }
+  if (string.Is(Type::NonEmptyString())) {
+    return cache_->kNonEmptyStringLengthType;
+  }
+  return cache_->kStringLengthType;
+}
+
 Type OperationTyper::CheckBounds(Type index, Type length) {
   DCHECK(length.Is(cache_->kPositiveSafeInteger));
   if (length.Is(cache_->kSingletonZero)) return Type::None();
