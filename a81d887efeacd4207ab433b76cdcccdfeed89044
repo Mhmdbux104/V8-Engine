@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f5aa9be_15ee31cf",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-04-01T23:02:15Z",
+      "side": 1,
+      "message": "Can this be moved to scopes.h and remove the one inside v8::Scope?",
+      "revId": "a81d887efeacd4207ab433b76cdcccdfeed89044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3ceb289_8c4dae77",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2443,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-04-01T23:02:15Z",
+      "side": 1,
+      "message": "Can you use proxy-\u003elocation() here?",
+      "revId": "a81d887efeacd4207ab433b76cdcccdfeed89044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "049d2511_a5257034",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2482,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-04-01T23:02:15Z",
+      "side": 1,
+      "message": "nit: can be combined with the declaration",
+      "revId": "a81d887efeacd4207ab433b76cdcccdfeed89044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "006e8121_0a5777ce",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2493,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-04-01T23:02:15Z",
+      "side": 1,
+      "message": "nit: return ResolvePrivateNamesPartially(...);",
+      "range": {
+        "startLine": 2488,
+        "startChar": 1,
+        "endLine": 2493,
+        "endChar": 0
+      },
+      "revId": "a81d887efeacd4207ab433b76cdcccdfeed89044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
