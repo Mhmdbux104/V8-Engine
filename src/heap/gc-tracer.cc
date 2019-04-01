@@ -176,7 +176,7 @@ void GCTracer::ResetForTesting() {
   current_ = Event(Event::START, GarbageCollectionReason::kTesting, nullptr);
   current_.end_time = heap_->MonotonicallyIncreasingTimeInMs();
   previous_ = current_;
-  ResetIncrementalMarkingCounters();
+  ResetMarkingCounters();
   allocation_time_ms_ = 0.0;
   new_space_allocation_counter_bytes_ = 0.0;
   old_generation_allocation_counter_bytes_ = 0.0;
@@ -265,11 +265,8 @@ void GCTracer::Start(GarbageCollector collector,
   }
 }
 
-void GCTracer::ResetIncrementalMarkingCounters() {
-  if (incremental_marking_duration_ > 0) {
-    heap_->isolate()->counters()->incremental_marking_sum()->AddSample(
-        static_cast<int>(incremental_marking_duration_));
-  }
+void GCTracer::ResetMarkingCounters() {
+  atomic_marking_bytes_ = 0;
   incremental_marking_bytes_ = 0;
   incremental_marking_duration_ = 0;
   for (int i = 0; i < Scope::NUMBER_OF_INCREMENTAL_SCOPES; i++) {
@@ -330,7 +327,7 @@ void GCTracer::Stop(GarbageCollector collector) {
       recorded_incremental_mark_compacts_.Push(
           MakeBytesAndDuration(current_.end_object_size, duration));
       RecordGCSumCounters(duration);
-      ResetIncrementalMarkingCounters();
+      ResetMarkingCounters();
       combined_mark_compact_speed_cache_ = 0.0;
       FetchBackgroundMarkCompactCounters();
       break;
@@ -342,7 +339,7 @@ void GCTracer::Stop(GarbageCollector collector) {
       recorded_mark_compacts_.Push(
           MakeBytesAndDuration(current_.end_object_size, duration));
       RecordGCSumCounters(duration);
-      ResetIncrementalMarkingCounters();
+      ResetMarkingCounters();
       combined_mark_compact_speed_cache_ = 0.0;
       FetchBackgroundMarkCompactCounters();
       break;
@@ -433,6 +430,10 @@ void GCTracer::AddIncrementalMarkingStep(double duration, size_t bytes) {
     incremental_marking_bytes_ += bytes;
     incremental_marking_duration_ += duration;
   }
+}
+
+void GCTracer::AddAtomicPauseMarkingBytes(size_t bytes) {
+  atomic_marking_bytes_ += bytes;
 }
 
 void GCTracer::Output(const char* format, ...) const {
@@ -1127,6 +1128,20 @@ void GCTracer::RecordGCPhasesHistograms(TimedHistogram* gc_timer) {
         static_cast<int>(current_.scopes[Scope::MC_PROLOGUE]));
     counters->gc_finalize_sweep()->AddSample(
         static_cast<int>(current_.scopes[Scope::MC_SWEEP]));
+    if (incremental_marking_duration_ > 0) {
+      heap_->isolate()->counters()->incremental_marking_sum()->AddSample(
+          static_cast<int>(incremental_marking_duration_));
+    }
+    const double overall_marking_time =
+        incremental_marking_duration_ + current_.scopes[Scope::MC_MARK];
+    heap_->isolate()->counters()->gc_marking_sum()->AddSample(
+        static_cast<int>(overall_marking_time));
+    const size_t overall_marked_bytes =
+        incremental_marking_bytes_ + atomic_marking_bytes_;
+    const double overall_marking_speed =
+        static_cast<double>(overall_marked_bytes) / overall_marking_time * 1000;
+    heap_->isolate()->counters()->gc_marking_speed()->AddSample(
+        static_cast<int>(overall_marking_speed));
     DCHECK_EQ(Scope::LAST_TOP_MC_SCOPE, Scope::MC_SWEEP);
   } else if (gc_timer == counters->gc_scavenger()) {
     counters->gc_scavenger_scavenge_main()->AddSample(

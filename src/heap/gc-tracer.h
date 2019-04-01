@@ -230,6 +230,7 @@ class V8_EXPORT_PRIVATE GCTracer {
 
   // Log an incremental marking step.
   void AddIncrementalMarkingStep(double duration, size_t bytes);
+  void AddAtomicPauseMarkingBytes(size_t bytes);
 
   // Compute the average incremental marking speed in bytes/millisecond.
   // Returns 0 if no events have been recorded.
@@ -355,7 +356,7 @@ class V8_EXPORT_PRIVATE GCTracer {
                              const BytesAndDuration& initial, double time_ms);
 
   void ResetForTesting();
-  void ResetIncrementalMarkingCounters();
+  void ResetMarkingCounters();
   void RecordIncrementalMarkingSpeed(size_t bytes, double duration);
   void RecordMutatorUtilization(double mark_compactor_end_time,
                                 double mark_compactor_duration);
@@ -405,6 +406,9 @@ class V8_EXPORT_PRIVATE GCTracer {
   // Size of incremental marking steps (in bytes) accumulated since the end of
   // the last mark compact GC.
   size_t incremental_marking_bytes_;
+  // Size of marked bytes accumulated in the atomic pause of the last mark
+  // compact GC.
+  size_t atomic_marking_bytes_;
 
   // Duration of incremental marking steps since the end of the last mark-
   // compact event.

@@ -1680,6 +1680,7 @@ template <MarkCompactCollector::MarkingWorklistProcessingMode mode>
 void MarkCompactCollector::ProcessMarkingWorklistInternal() {
   HeapObject object;
   MarkCompactMarkingVisitor visitor(this, marking_state());
+  size_t processed_bytes = 0;
   while (!(object = marking_worklist()->Pop()).is_null()) {
     DCHECK(!object->IsFiller());
     DCHECK(object->IsHeapObject());
@@ -1692,8 +1693,9 @@ void MarkCompactCollector::ProcessMarkingWorklistInternal() {
     }
     Map map = object->map();
     MarkObject(object, map);
-    visitor.Visit(map, object);
+    processed_bytes += visitor.Visit(map, object);
   }
+  heap()->tracer()->AddAtomicPauseMarkingBytes(processed_bytes);
 }
 
 bool MarkCompactCollector::ProcessEphemeron(HeapObject key, HeapObject value) {
