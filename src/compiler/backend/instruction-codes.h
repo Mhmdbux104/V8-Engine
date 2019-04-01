@@ -75,6 +75,7 @@ inline RecordWriteMode WriteBarrierKindToRecordWriteMode(
   V(ArchLookupSwitch)                     \
   V(ArchTableSwitch)                      \
   V(ArchNop)                              \
+  V(ArchParameter)                        \
   V(ArchDebugAbort)                       \
   V(ArchDebugBreak)                       \
   V(ArchComment)                          \

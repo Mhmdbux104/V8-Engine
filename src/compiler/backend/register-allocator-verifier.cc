@@ -37,7 +37,8 @@ void VerifyAllocatedGaps(const Instruction* instr, const char* caller_info) {
     for (const MoveOperands* move : *moves) {
       if (move->IsRedundant()) continue;
       CHECK_WITH_MSG(
-          move->source().IsAllocated() || move->source().IsConstant(),
+          move->source().IsAllocated() || move->source().IsConstant() ||
+              (move->IsRematerialized() && move->source().IsImmediate()),
           caller_info);
       CHECK_WITH_MSG(move->destination().IsAllocated(), caller_info);
     }
@@ -287,14 +288,25 @@ void BlockAssessments::PerformParallelMoves(const ParallelMove* moves) {
   CHECK(map_for_moves_.empty());
   for (MoveOperands* move : *moves) {
     if (move->IsEliminated() || move->IsRedundant()) continue;
-    auto it = map_.find(move->source());
-    // The RHS of a parallel move should have been already assessed.
-    CHECK(it != map_.end());
-    // The LHS of a parallel move should not have been assigned in this
-    // parallel move.
-    CHECK(map_for_moves_.find(move->destination()) == map_for_moves_.end());
-    // Copy the assessment to the destination.
-    map_for_moves_[move->destination()] = it->second;
+    if (move->IsRematerialized()) {
+      // The LHS of a parallel move should not have been assigned in this
+      // parallel move.
+      CHECK(map_for_moves_.find(move->destination()) == map_for_moves_.end());
+      // Take the assessment from the original instruction that has been
+      // rematerialized. This is the value that would have been spilled to
+      // the stack if we hadn't been rematerializing.
+      map_for_moves_[move->destination()] =
+          new (zone_) FinalAssessment(move->vreg());
+    } else {
+      auto it = map_.find(move->source());
+      // The RHS of a parallel move should have been already assessed.
+      CHECK(it != map_.end());
+      // The LHS of a parallel move should not have been assigned in this
+      // parallel move.
+      CHECK(map_for_moves_.find(move->destination()) == map_for_moves_.end());
+      // Copy the assessment to the destination.
+      map_for_moves_[move->destination()] = it->second;
+    }
   }
   for (auto pair : map_for_moves_) {
     map_[pair.first] = pair.second;

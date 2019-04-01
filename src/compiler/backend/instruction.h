@@ -136,6 +136,9 @@ class V8_EXPORT_PRIVATE InstructionOperand {
 };
 
 using InstructionOperandVector = ZoneVector<InstructionOperand>;
+class MoveOperands;
+class Instruction;
+class LifetimePosition;
 
 std::ostream& operator<<(std::ostream&, const InstructionOperand&);
 
@@ -655,18 +658,62 @@ struct CompareOperandModuloType {
   }
 };
 
+class RegisterAllocationData;
+
 class V8_EXPORT_PRIVATE MoveOperands final
     : public NON_EXPORTED_BASE(ZoneObject) {
  public:
   MoveOperands(const InstructionOperand& source,
-               const InstructionOperand& destination)
-      : source_(source), destination_(destination) {
+               const InstructionOperand& destination, int vreg)
+      : source_(source),
+        destination_(destination),
+        rematerialized_(nullptr),
+        rematerialized_index_(-1),
+        vreg_(vreg),
+        input_vreg_(-1),
+        source_is_gap_move_(false),
+        omitted_(false) {
     DCHECK(!source.IsInvalid() && !destination.IsInvalid());
+  }
+  MoveOperands(const InstructionOperand& source,
+               const InstructionOperand& destination, Instruction* remat,
+               int remat_idx, int remat_vreg, bool source_is_gap_move,
+               bool omitted, int input_vreg)
+      : source_(source),
+        destination_(destination),
+        rematerialized_(remat),
+        rematerialized_index_(remat_idx),
+        vreg_(remat_vreg),
+        input_vreg_(input_vreg),
+        source_is_gap_move_(source_is_gap_move),
+        omitted_(omitted) {
+    DCHECK(!source.IsInvalid() && !destination.IsInvalid());
+    if (remat != nullptr) {
+      DCHECK_NE(remat_idx, -1);
+      DCHECK_NE(remat_vreg, -1);
+    }
   }
 
   const InstructionOperand& source() const { return source_; }
   InstructionOperand& source() { return source_; }
-  void set_source(const InstructionOperand& operand) { source_ = operand; }
+  bool source_is_gap_move() const { return source_is_gap_move_; }
+  void set_source_is_gap_move(bool val = true) { source_is_gap_move_ = val; }
+  inline void set_source(const InstructionOperand& operand);
+  inline void set_source_from(const MoveOperands* other, Zone* zone);
+  Instruction* rematerialized() const { return rematerialized_; }
+  int rematerialized_index() const { return rematerialized_index_; }
+  bool IsRematerialized() const { return (rematerialized_ != nullptr); }
+  int vreg() const { return vreg_; }
+  int input_vreg() const { return input_vreg_; }
+  bool omitted() const { return omitted_; }
+  void set_omitted(bool val) { omitted_ = val; }
+  void RevertToSlotLoad(const InstructionOperand spill_operand) {
+    source_ = spill_operand;
+    rematerialized_ = nullptr;
+    rematerialized_index_ = -1;
+    input_vreg_ = -1;
+    omitted_ = false;
+  }
 
   const InstructionOperand& destination() const { return destination_; }
   InstructionOperand& destination() { return destination_; }
@@ -682,10 +729,11 @@ class V8_EXPORT_PRIVATE MoveOperands final
   void SetPending() { destination_ = InstructionOperand(); }
 
   // A move is redundant if it's been eliminated or if its source and
-  // destination are the same.
+  // destination are the same and it's not a rematerialization.
   bool IsRedundant() const {
     DCHECK_IMPLIES(!destination_.IsInvalid(), !destination_.IsConstant());
-    return IsEliminated() || source_.EqualsCanonicalized(destination_);
+    return IsEliminated() ||
+           (source_.EqualsCanonicalized(destination_) && !IsRematerialized());
   }
 
   // We clear both operands to indicate move that's been eliminated.
@@ -701,6 +749,12 @@ class V8_EXPORT_PRIVATE MoveOperands final
  private:
   InstructionOperand source_;
   InstructionOperand destination_;
+  Instruction* rematerialized_;
+  int rematerialized_index_;
+  int vreg_;
+  int input_vreg_;
+  bool source_is_gap_move_;
+  bool omitted_;
 
   DISALLOW_COPY_AND_ASSIGN(MoveOperands);
 };
@@ -714,20 +768,32 @@ class V8_EXPORT_PRIVATE ParallelMove final
   explicit ParallelMove(Zone* zone) : ZoneVector<MoveOperands*>(zone) {}
 
   MoveOperands* AddMove(const InstructionOperand& from,
-                        const InstructionOperand& to) {
-    Zone* zone = get_allocator().zone();
-    return AddMove(from, to, zone);
-  }
-
-  MoveOperands* AddMove(const InstructionOperand& from,
-                        const InstructionOperand& to,
-                        Zone* operand_allocation_zone) {
+                        const InstructionOperand& to, int vreg,
+                        bool omit_spill = false) {
     if (from.EqualsCanonicalized(to)) return nullptr;
-    MoveOperands* move = new (operand_allocation_zone) MoveOperands(from, to);
+    Zone* zone = get_allocator().zone();
+    MoveOperands* move = new (zone) MoveOperands(from, to, vreg);
+    if (omit_spill) move->set_omitted(true);
     if (empty()) reserve(4);
     push_back(move);
     return move;
   }
+
+  MoveOperands* AddMove(const InstructionOperand& from,
+                        const InstructionOperand& to,
+                        Instruction* rematerialized, int rematerialized_index,
+                        int vreg, bool source_is_gap_move, bool omitted,
+                        int input_vreg, Zone* zone) {
+    if (zone == nullptr) zone = get_allocator().zone();
+    MoveOperands* move =
+        new (zone) MoveOperands(from, to, rematerialized, rematerialized_index,
+                                vreg, source_is_gap_move, omitted, input_vreg);
+    if (empty()) reserve(4);
+    push_back(move);
+    return move;
+  }
+
+  void RevertToSlotLoad(MoveOperands* move, RegisterAllocationData* data) const;
 
   bool IsRedundant() const;
 
@@ -735,7 +801,8 @@ class V8_EXPORT_PRIVATE ParallelMove final
   // ParallelMove.  move->source() may be changed.  Any MoveOperands added to
   // to_eliminate must be Eliminated.
   void PrepareInsertAfter(MoveOperands* move,
-                          ZoneVector<MoveOperands*>* to_eliminate) const;
+                          ZoneVector<MoveOperands*>* to_eliminate,
+                          RegisterAllocationData* data, Zone* zone) const;
 
  private:
   DISALLOW_COPY_AND_ASSIGN(ParallelMove);
@@ -860,13 +927,30 @@ class V8_EXPORT_PRIVATE Instruction final {
     reference_map_ = map;
   }
 
+  Instruction* Duplicate(InstructionOperand output, Zone* zone) {
+    DCHECK_EQ(OutputCount(), 1);
+    DCHECK_EQ(TempCount(), 0);
+    size_t input_count = InputCount();
+    InstructionOperand* inputs = (input_count > 0) ? InputAt(0) : nullptr;
+    return New(zone, opcode(), 1, &output, input_count, inputs, 0, nullptr);
+  }
+
+  bool IsEliminated() { return EliminatedField::decode(bit_field_); }
+
+  void Eliminate() {
+    bit_field_ |= EliminatedField::encode(true);
+    reference_map_ = nullptr;
+  }
+
   void OverwriteWithNop() {
     opcode_ = ArchOpcodeField::encode(kArchNop);
     bit_field_ = 0;
     reference_map_ = nullptr;
   }
 
-  bool IsNop() const { return arch_opcode() == kArchNop; }
+  bool IsNop() const {
+    return arch_opcode() == kArchNop || arch_opcode() == kArchParameter;
+  }
 
   bool IsDeoptimizeCall() const {
     return arch_opcode() == ArchOpcode::kArchDeoptimize ||
@@ -932,6 +1016,7 @@ class V8_EXPORT_PRIVATE Instruction final {
   using OutputCountField = BitField<size_t, 0, 8>;
   using InputCountField = BitField<size_t, 8, 16>;
   using TempCountField = BitField<size_t, 24, 6>;
+  using EliminatedField = BitField<size_t, 31, 1>;
 
   static const size_t kMaxOutputCount = OutputCountField::kMax;
   static const size_t kMaxInputCount = InputCountField::kMax;
@@ -1644,6 +1729,35 @@ class V8_EXPORT_PRIVATE InstructionSequence final
 
 V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream&,
                                            const InstructionSequence&);
+
+void MoveOperands::set_source(const InstructionOperand& operand) {
+  // Update the rematerialized instruction's input operand if necessary
+  if (rematerialized_ != nullptr) {
+    if ((rematerialized_->InputCount() > 0) &&
+        rematerialized_->InputAt(0)->Equals(source_)) {
+      *rematerialized_->InputAt(0) = operand;
+    }
+  }
+  source_ = operand;
+}
+
+void MoveOperands::set_source_from(const MoveOperands* other, Zone* zone) {
+  if (other->IsRematerialized()) {
+    // todo: At the moment don't let one remat instruction be the input to
+    // another-> This will need to be fixed in the future
+    CHECK(!IsRematerialized());
+    // Note: The output operand for this move may be different from the one
+    // that we're copying from, so we can't just use its rematerialized
+    // instruction
+    rematerialized_ = other->rematerialized_->Duplicate(destination_, zone);
+    rematerialized_index_ = other->rematerialized_index_;
+    vreg_ = other->vreg_;
+    input_vreg_ = other->input_vreg_;
+    source_ = other->source_;
+  } else {
+    set_source(other->source_);
+  }
+}
 
 }  // namespace compiler
 }  // namespace internal

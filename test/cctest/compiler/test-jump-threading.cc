@@ -105,7 +105,7 @@ class TestCode : public HandleAndZoneScope {
                   const InstructionOperand& to) {
     sequence_.InstructionAt(index)
         ->GetOrCreateParallelMove(Instruction::START, main_zone())
-        ->AddMove(from, to);
+        ->AddMove(from, to, -1);
   }
 };
 

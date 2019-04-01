@@ -91,6 +91,33 @@ int GetByteWidth(MachineRepresentation rep) {
   UNREACHABLE();
 }
 
+enum {
+  NON_REMATERIALIZABLE,
+  TRIVIALLY_REMATERIALIZABLE,
+  REMATERIALIZABLE_WITH_INPUT,
+  IS_REMATERIALIZATION_INPUT
+};
+
+std::pair<int, Instruction::GapPosition> ComputeGapMovePosition(
+    RegisterAllocationData* data, const InstructionBlock* block,
+    const InstructionBlock* pred) {
+  int gap_index;
+  Instruction::GapPosition position;
+  if (block->PredecessorCount() == 1) {
+    gap_index = block->first_instruction_index();
+    position = Instruction::START;
+  } else {
+    DCHECK_EQ(1, pred->SuccessorCount());
+    DCHECK(!data->code()
+                ->InstructionAt(pred->last_instruction_index())
+                ->HasReferenceMap());
+    gap_index = pred->last_instruction_index();
+    position = Instruction::END;
+  }
+
+  return std::make_pair(gap_index, position);
+}
+
 }  // namespace
 
 class LiveRangeBound {
@@ -136,6 +163,10 @@ class LiveRangeBoundArray {
     for (LiveRange *i = range; i != nullptr; i = i->next(), ++curr, ++length_) {
       new (curr) LiveRangeBound(i, i->spilled());
     }
+  }
+
+  TopLevelLiveRange* GetTopLevel() const {
+    return static_cast<TopLevelLiveRange*>(start_[0].range_);
   }
 
   LiveRangeBound* Find(const LifetimePosition position) const {
@@ -244,8 +275,237 @@ struct DelayedInsertionMapCompare {
   }
 };
 
-using DelayedInsertionMap = ZoneMap<DelayedInsertionMapKey, InstructionOperand,
-                                    DelayedInsertionMapCompare>;
+using DelayedInsertionMap =
+    ZoneMap<DelayedInsertionMapKey, MoveOperands*, DelayedInsertionMapCompare>;
+
+class Rematerializer : public ZoneObject {
+ public:
+  Rematerializer(RegisterAllocationData* data, TopLevelLiveRange* range);
+
+  bool CanRematerializeAt(LifetimePosition& pos) {
+    if (!CanRematerialize()) return false;
+    if (!NeedsInput()) return true;
+    return (FindRangeFor(pos) != nullptr) || CanRematerializeIfInputMissing();
+  }
+
+  InstructionOperand GetInputOperandAt(LifetimePosition& pos,
+                                       InstructionOperand default_input) {
+    if (pos.value() != cached_position_.value()) {
+      LiveRange* range = FindRangeFor(pos);
+      USE(range);
+      DCHECK((range != nullptr) || CanRematerializeIfInputMissing());
+    }
+    return cached_input_operand_;
+  }
+
+  MoveOperands* RematerializeInstruction(TopLevelLiveRange* top_range,
+                                         LifetimePosition& pos,
+                                         InstructionOperand prev,
+                                         InstructionOperand curr);
+
+  bool CanRematerialize() const { return CanRematerializeField::decode(bits_); }
+
+  bool NeedsInput() { return (input_range_ != nullptr); }
+  TopLevelLiveRange* InputRange() { return input_range_; }
+
+  bool EliminateBaseInstruction() {
+    Instruction* instr = data_->code()->InstructionAt(base_instr_idx_);
+    return data_->rematerializer().Eliminate(instr);
+  }
+
+ private:
+  LiveRange* FindRangeFor(LifetimePosition& pos);
+
+  bool CanRematerializeIfInputMissing() {
+    Instruction* instr = data_->code()->InstructionAt(base_instr_idx_);
+    return (data_->rematerializer().CanRematerializeIfInputMissing(instr));
+  }
+
+  void SetCanRematerialize(bool value) {
+    bits_ = CanRematerializeField::update(bits_, value);
+  }
+
+  typedef BitField<bool, 0, 1> CanRematerializeField;
+
+  uint32_t bits_;
+  TopLevelLiveRange* input_range_;
+  int base_instr_idx_;
+  InstructionOperand cached_input_operand_;
+  LifetimePosition cached_position_;
+  RegisterAllocationData* data_;
+};
+
+Rematerializer::Rematerializer(RegisterAllocationData* data,
+                               TopLevelLiveRange* range)
+    : bits_(0), input_range_(nullptr), base_instr_idx_(-1), data_(data) {
+  if (!range->IsEmpty() && (range->Start().IsInstructionPosition() ||
+                            range->GeneratedByPreviousInstruction())) {
+    base_instr_idx_ = range->Start().ToInstructionIndex();
+    if (range->GeneratedByPreviousInstruction()) base_instr_idx_--;
+    Instruction* base_instr = data->code()->InstructionAt(base_instr_idx_);
+    DCHECK(data->rematerializer().CanRematerialize(base_instr));
+    SetCanRematerialize(true);
+
+    TRACE("Rematerializer: Looking at instr at %d, vreg %d\n",
+          range->Start().value(), range->vreg());
+
+    if (base_instr->InputCount() != 0) {
+      if (base_instr->InputAt(0)->IsRegister()) {
+        // The base instruction which we would like to rematerialize has a
+        // register input (instruction-rematerializer.cc checks that only
+        // the first input is a register, all others must be constants or
+        // immediates).
+        //
+        // Find the live range that this register is mapped to at this point
+        // so that we can work out whether that range is live later on when
+        // we are trying to rematerialize the value.
+        LifetimePosition base_pos =
+            LifetimePosition::InstructionFromInstructionIndex(base_instr_idx_);
+
+        TRACE(
+            "Rematerializer:  Looking for live range with register %s at "
+            "base instruction's position %d\n",
+            Registers::Name(
+                LocationOperand::cast(base_instr->InputAt(0))->register_code()),
+            base_pos.value());
+
+        for (TopLevelLiveRange* top_range : data->live_ranges()) {
+          if (top_range == nullptr) continue;
+          if (top_range == range) continue;
+          LiveRange* r = top_range;
+          while (r != nullptr) {
+            if (r->HasRegisterAssigned() &&
+                r->GetAssignedOperand().Equals(*base_instr->InputAt(0))) {
+              UsePosition* use = r->NextUsePosition(base_pos);
+              if (use != nullptr && use->pos().value() == base_pos.value()) {
+                TRACE(
+                    "Rematerializer:    Range %d:%d has the right "
+                    "register assigned and has a use at this position, "
+                    "using vreg %d\n",
+                    top_range->vreg(), r->relative_id(), top_range->vreg());
+                input_range_ = top_range;
+                input_range_->SetIsRematerializationInput(true);
+                break;
+              }
+            }
+            r = r->next();
+          }
+          if (input_range_) break;
+        }
+      } else if (base_instr->InputAt(0)->IsUnallocated()) {
+        UnallocatedOperand* op =
+            UnallocatedOperand::cast(base_instr->InputAt(0));
+        if (op->HasRegisterPolicy()) {
+          input_range_ = data->live_ranges()[op->virtual_register()];
+          input_range_->SetIsRematerializationInput(true);
+          TRACE("Rematerializer:  Range has unallocated operand with vreg=%d\n",
+                op->virtual_register());
+        }
+      }
+
+      if (input_range_) {
+        TRACE(
+            "Rematerializer:  Instruction has an input register which "
+            "is vreg %d\n",
+            input_range_->vreg());
+
+        // Find the instruction which generates the input range
+        Instruction* input_instr = nullptr;
+        LifetimePosition pos = input_range_->Start();
+        if (pos.IsInstructionPosition() && pos.IsStart())
+          input_instr = data->code()->InstructionAt(pos.ToInstructionIndex());
+        else if (input_range_->GeneratedByPreviousInstruction())
+          input_instr =
+              data->code()->InstructionAt(pos.ToInstructionIndex() - 1);
+        if (data->rematerializer().CanRematerializeWithInput(base_instr,
+                                                             input_instr)) {
+          TRACE(
+              "Rematerializer:  Rematerializer is happy to rematerialize "
+              "with this input\n");
+        } else {
+          TRACE(
+              "Rematerializer:  Rematerializer can't rematerialize with "
+              "this input\n");
+          SetCanRematerialize(false);
+        }
+      } else {
+        TRACE(
+            "Rematerializer:  Instruction has an input register but I "
+            "couldn't work out which vreg it is\n");
+        SetCanRematerialize(false);
+      }
+    }
+  }
+}
+
+LiveRange* Rematerializer::FindRangeFor(LifetimePosition& pos) {
+  DCHECK_NOT_NULL(input_range_);
+  // We know the top-level live-range that we need for the input in order to
+  // rematerialize this instruction. See if we can find it live in a register
+  // at the point where we want to rematerialize.
+
+  TRACE("FindRangeFor: Checking position %d\n", pos.value());
+  cached_input_operand_ = InstructionOperand();
+  LiveRange* range = input_range_;
+  while (range) {
+    TRACE("FindRangeFor:  Range %d:%d, start %d, end %d\n",
+          range->TopLevel()->vreg(), range->relative_id(),
+          range->Start().value(), range->End().value());
+    if (range->Start() > pos) break;
+    if (range->Covers(pos) && range->HasRegisterAssigned()) {
+      TRACE(
+          "FindRangeFor: Found live range %d:%d which is in register %s "
+          "at this position (start pos %d)\n",
+          range->TopLevel()->vreg(), range->relative_id(),
+          Registers::Name(LocationOperand::cast(range->GetAssignedOperand())
+                              .register_code()),
+          range->Start().value());
+
+      cached_position_ = pos;
+      cached_input_operand_ = range->GetAssignedOperand();
+      range->SetHasRematerializationUse(true);
+      return range;
+    }
+    range = range->next();
+  }
+  return nullptr;
+}
+
+MoveOperands* Rematerializer::RematerializeInstruction(
+    TopLevelLiveRange* top_range, LifetimePosition& pos,
+    InstructionOperand prev, InstructionOperand curr) {
+  Instruction* base_instr = data_->code()->InstructionAt(base_instr_idx_);
+  TRACE(
+      "RematerializeInstruction: Rematerializing instruction %d in Gap "
+      "at %d\n",
+      base_instr_idx_, pos.value());
+
+  Instruction* remat;
+  if (NeedsInput()) {
+    remat = data_->rematerializer().Rematerialize(base_instr, curr,
+                                                  GetInputOperandAt(pos, prev));
+    DCHECK_GT(remat->InputCount(), 0);
+
+    // The rematerialized instruction should have one register input (which
+    // must be the first input), with all other inputs being constants or
+    // immediates (this is checked in instruction-rematerializer.cc).
+    //
+    // Make this input register the source of the move that we record here,
+    // so that the instruction gets output in the correct order with regard
+    // to other gap moves.
+
+    InstructionOperand remat_input = *remat->InputAt(0);
+    DCHECK(remat_input.Equals(GetInputOperandAt(pos, prev)) ||
+           CanRematerializeIfInputMissing());
+    prev = remat_input;
+  } else {
+    remat = data_->rematerializer().Rematerialize(base_instr, curr);
+  }
+  int input_vreg = NeedsInput() ? input_range_->vreg() : -1;
+  return new (data_->code()->zone())
+      MoveOperands(prev, curr, remat, base_instr_idx_, top_range->vreg(), false,
+                   false, input_vreg);
+}
 
 UsePosition::UsePosition(LifetimePosition pos, InstructionOperand* operand,
                          void* hint, UsePositionHintType hint_type)
@@ -388,6 +648,7 @@ LiveRange::LiveRange(int relative_id, MachineRepresentation rep,
       first_pos_(nullptr),
       top_level_(top_level),
       next_(nullptr),
+      rematerialization_input_positions_(nullptr),
       current_interval_(nullptr),
       last_processed_use_(nullptr),
       current_hint_position_(nullptr),
@@ -396,6 +657,14 @@ LiveRange::LiveRange(int relative_id, MachineRepresentation rep,
   bits_ = AssignedRegisterField::encode(kUnassignedRegister) |
           RepresentationField::encode(rep) |
           ControlFlowRegisterHint::encode(kUnassignedRegister);
+}
+
+void LiveRange::AddRematerializationInputPosition(LifetimePosition pos,
+                                                  Zone* zone) {
+  UsePosition* p =
+      new (zone) UsePosition(pos, nullptr, nullptr, UsePositionHintType::kNone);
+  p->set_next(rematerialization_input_positions_);
+  rematerialization_input_positions_ = p;
 }
 
 void LiveRange::VerifyPositions() const {
@@ -873,8 +1142,32 @@ TopLevelLiveRange::TopLevelLiveRange(int vreg, MachineRepresentation rep)
       last_pos_(nullptr),
       last_child_covers_(this),
       splinter_(nullptr),
-      has_preassigned_slot_(false) {
+      has_preassigned_slot_(false),
+      bits2_(0),
+      rematerializer_(nullptr) {
   bits_ |= SpillTypeField::encode(SpillType::kNoSpillType);
+}
+
+void TopLevelLiveRange::InitializeRematerializer(RegisterAllocationData* data) {
+  if (CheckedCanRematerializeField::decode(bits2_)) return;
+  bits2_ = CheckedCanRematerializeField::update(bits2_, true);
+  if (IsEmpty()) return;
+
+  int base_instr_idx = Start().ToInstructionIndex();
+  if (GeneratedByPreviousInstruction()) base_instr_idx--;
+  Instruction* base_instr = data->code()->InstructionAt(base_instr_idx);
+  bool can_rematerialize = data->rematerializer().CanRematerialize(base_instr);
+  if (can_rematerialize) {
+    rematerializer_ = new (data->allocation_zone()) Rematerializer(data, this);
+    if (!rematerializer_->CanRematerialize()) rematerializer_ = nullptr;
+  }
+}
+
+Rematerializer* TopLevelLiveRange::GetRematerializer(
+    RegisterAllocationData* data) {
+  if (!CheckedCanRematerializeField::decode(bits2_))
+    InitializeRematerializer(data);
+  return rematerializer_;
 }
 
 #if DEBUG
@@ -919,7 +1212,7 @@ void TopLevelLiveRange::CommitSpillMoves(RegisterAllocationData* data,
       if (found) continue;
     }
     if (!has_preassigned_slot()) {
-      move->AddMove(*to_spill->operand, op);
+      move->AddMove(*to_spill->operand, op, vreg(), OmitSpill());
     }
   }
 }
@@ -1468,8 +1761,8 @@ void RegisterAllocationData::PhiMapValue::CommitAssignment(
 
 RegisterAllocationData::RegisterAllocationData(
     const RegisterConfiguration* config, Zone* zone, Frame* frame,
-    InstructionSequence* code, RegisterAllocationFlags flags,
-    const char* debug_name)
+    InstructionSequence* code, RegisterAllocationFlags flags, Code::Kind kind,
+    CallDescriptor* descr, const char* debug_name)
     : allocation_zone_(zone),
       frame_(frame),
       code_(code),
@@ -1496,6 +1789,7 @@ RegisterAllocationData::RegisterAllocationData(
       preassigned_slot_ranges_(zone),
       spill_state_(code->InstructionBlockCount(), ZoneVector<LiveRange*>(zone),
                    zone),
+      rematerializer_(code, kind, descr),
       flags_(flags) {
   if (!kSimpleFPAliasing) {
     fixed_float_live_ranges_.resize(
@@ -1522,10 +1816,18 @@ RegisterAllocationData::RegisterAllocationData(
 
 MoveOperands* RegisterAllocationData::AddGapMove(
     int index, Instruction::GapPosition position,
-    const InstructionOperand& from, const InstructionOperand& to) {
+    const InstructionOperand& from, const InstructionOperand& to, int vreg) {
   Instruction* instr = code()->InstructionAt(index);
   ParallelMove* moves = instr->GetOrCreateParallelMove(position, code_zone());
-  return moves->AddMove(from, to);
+  return moves->AddMove(from, to, vreg);
+}
+
+MoveOperands* RegisterAllocationData::AddGapMove(
+    int index, Instruction::GapPosition position, MoveOperands* move) {
+  Instruction* instr = code()->InstructionAt(index);
+  ParallelMove* moves = instr->GetOrCreateParallelMove(position, code_zone());
+  moves->push_back(move);
+  return move;
 }
 
 MachineRepresentation RegisterAllocationData::RepresentationFor(
@@ -1861,7 +2163,8 @@ void ConstraintBuilder::MeetRegisterConstraintsForLastInstructionInBlock(
         // and insert a gap move from the fixed output to the operand.
         UnallocatedOperand output_copy(UnallocatedOperand::REGISTER_OR_SLOT,
                                        output_vreg);
-        data()->AddGapMove(gap_index, Instruction::START, *output, output_copy);
+        data()->AddGapMove(gap_index, Instruction::START, *output, output_copy,
+                           output_vreg);
       }
     }
 
@@ -1919,7 +2222,8 @@ void ConstraintBuilder::MeetConstraintsAfter(int instr_index) {
         assigned = true;
       }
       data()->AddGapMove(instr_index + 1, Instruction::START, *first_output,
-                         output_copy);
+                         output_copy, first_output->virtual_register());
+      range->SetGeneratedByPreviousInstruction(true);
     }
     // Make sure we add a gap move for spilling (if we have not done
     // so already).
@@ -1946,7 +2250,8 @@ void ConstraintBuilder::MeetConstraintsBefore(int instr_index) {
                                     input_vreg);
       bool is_tagged = code()->IsReference(input_vreg);
       AllocateFixed(cur_input, instr_index, is_tagged, true);
-      data()->AddGapMove(instr_index, Instruction::END, input_copy, *cur_input);
+      data()->AddGapMove(instr_index, Instruction::END, input_copy, *cur_input,
+                         input_vreg);
     }
   }
   // Handle "output same as input" for second instruction.
@@ -1964,8 +2269,8 @@ void ConstraintBuilder::MeetConstraintsBefore(int instr_index) {
                                   input_vreg);
     *cur_input =
         UnallocatedOperand(*cur_input, second_output->virtual_register());
-    MoveOperands* gap_move = data()->AddGapMove(instr_index, Instruction::END,
-                                                input_copy, *cur_input);
+    MoveOperands* gap_move = data()->AddGapMove(
+        instr_index, Instruction::END, input_copy, *cur_input, input_vreg);
     DCHECK_NOT_NULL(gap_move);
     if (code()->IsReference(input_vreg) && !code()->IsReference(output_vreg)) {
       if (second->HasReferenceMap()) {
@@ -2005,7 +2310,8 @@ void ConstraintBuilder::ResolvePhis(const InstructionBlock* block) {
       UnallocatedOperand input(UnallocatedOperand::REGISTER_OR_SLOT,
                                phi->operands()[i]);
       MoveOperands* move = data()->AddGapMove(
-          cur_block->last_instruction_index(), Instruction::END, input, output);
+          cur_block->last_instruction_index(), Instruction::END, input, output,
+          input.virtual_register());
       map_value->AddOperand(&move->destination());
       DCHECK(!code()
                   ->InstructionAt(cur_block->last_instruction_index())
@@ -3584,6 +3890,7 @@ void LinearScanAllocator::AllocateRegisters() {
     CHECK_EQ(live_ranges_size,
              data()->live_ranges().size());  // TODO(neis): crbug.com/831822
     if (!CanProcessRange(range)) continue;
+    range->InitializeRematerializer(data());
     for (LiveRange* to_add = range; to_add != nullptr;
          to_add = to_add->next()) {
       if (!to_add->spilled()) {
@@ -4136,7 +4443,8 @@ bool LinearScanAllocator::TryAllocatePreferredReg(
 }
 
 int LinearScanAllocator::PickRegisterThatIsAvailableLongest(
-    LiveRange* current, int hint_reg,
+    LiveRange* current, int hint_reg, UsePosition* register_use,
+    const Vector<int>* rematerializable,
     const Vector<LifetimePosition>& free_until_pos) {
   int num_regs = 0;  // used only for the call to GetFPRegisterSet.
   int num_codes = num_allocatable_registers();
@@ -4166,6 +4474,56 @@ int LinearScanAllocator::PickRegisterThatIsAvailableLongest(
     // byte addressable registers in ia32 first.
     int candidate_free = free_until_pos[code].ToInstructionIndex();
     TRACE("Register %s in free until %d\n", RegisterName(code), candidate_free);
+
+    if (rematerializable != nullptr) {
+      // If the value is trivially rematerializable, just use it
+      int remat = rematerializable->at(code);
+      if ((register_use != nullptr) &&
+          ((remat & (1 << TRIVIALLY_REMATERIALIZABLE)) != 0)) {
+        TRACE(
+            "PickRegisterThatIsAvailableLongest: Prefering reg %d over "
+            "reg %d because it's trivially rematerializable\n",
+            code, reg);
+        TRACE(
+            "PickRegisterThatIsAvailableLongest:  Reg's free_until_pos "
+            "is %d, current range start is %d, current range register use "
+            "is at %d\n",
+            free_until_pos[code].value(), current->Start().value(),
+            register_use->pos().value());
+        if (free_until_pos[code].value() == register_use->pos().value() + 4) {
+          reg = code;
+          break;
+        }
+      }
+
+      // If use-positions are the same, prefer to use registers where the value
+      // can be rematerialized.
+      if (free_until_pos[code] == free_until_pos[reg] &&
+          ((remat & (1 << REMATERIALIZABLE_WITH_INPUT)) != 0)) {
+        TRACE(
+            "PickRegisterThatIsAvailableLongest: Prefering reg %d over "
+            "reg %d because it's rematerializable with input and used at "
+            "the same point\n",
+            code, reg);
+        reg = code;
+        current_free = candidate_free;
+        continue;
+      }
+
+      // If use-positions are the same, prefer to use registers which are not
+      // rematerialization inputs
+      if (free_until_pos[code] == free_until_pos[reg] &&
+          ((remat & (1 << IS_REMATERIALIZATION_INPUT)) != 0)) {
+        TRACE(
+            "PickRegisterThatIsAvailableLongest: Prefering not to use "
+            "reg %d over reg %d because it's a rematerialization input "
+            "and used at the same point\n",
+            code, reg);
+        current_free = candidate_free;
+        continue;
+      }
+    }
+
     if ((candidate_free > current_free) ||
         (candidate_free == current_free && reg != hint_reg &&
          (data()->HasFixedUse(current->representation(), reg) &&
@@ -4186,8 +4544,8 @@ bool LinearScanAllocator::TryAllocateFreeReg(
       current->FirstHintPosition(&hint_reg) != nullptr ||
       current->RegisterFromBundle(&hint_reg);
 
-  int reg =
-      PickRegisterThatIsAvailableLongest(current, hint_reg, free_until_pos);
+  int reg = PickRegisterThatIsAvailableLongest(current, hint_reg, nullptr,
+                                               nullptr, free_until_pos);
 
   LifetimePosition pos = free_until_pos[reg];
 
@@ -4235,6 +4593,8 @@ void LinearScanAllocator::AllocateBlockedReg(LiveRange* current,
       use_pos(LifetimePosition::MaxPosition());
   EmbeddedVector<LifetimePosition, RegisterConfiguration::kMaxRegisters>
       block_pos(LifetimePosition::MaxPosition());
+  EmbeddedVector<int, RegisterConfiguration::kMaxRegisters> rematerializable(
+      1 << NON_REMATERIALIZABLE);
 
   for (LiveRange* range : active_live_ranges()) {
     int cur_reg = range->assigned_register();
@@ -4266,6 +4626,25 @@ void LinearScanAllocator::AllocateBlockedReg(LiveRange* current,
                   range->NextLifetimePositionRegisterIsBeneficial(
                       current->Start()));
         }
+      }
+    }
+
+    if (!is_fixed_or_cant_spill) {
+      Rematerializer* rm = range->TopLevel()->GetRematerializer(data());
+      if (rm && rm->CanRematerialize()) {
+        TRACE("AllocateBlockedReg: Reg %d (range %d) is rematerializable %s\n",
+              cur_reg, range->TopLevel()->vreg(),
+              rm->NeedsInput() ? "with input" : "trivially");
+        rematerializable[cur_reg] =
+            1 << (rm->NeedsInput() ? REMATERIALIZABLE_WITH_INPUT
+                                   : TRIVIALLY_REMATERIALIZABLE);
+      }
+      if (range->TopLevel()->IsRematerializationInput()) {
+        rematerializable[cur_reg] |= 1 << IS_REMATERIALIZATION_INPUT;
+        TRACE(
+            "AllocateBlockedReg: Reg %d (range %d) is an input to a "
+            "rematerialization\n",
+            cur_reg, range->TopLevel()->vreg());
       }
     }
   }
@@ -4320,7 +4699,8 @@ void LinearScanAllocator::AllocateBlockedReg(LiveRange* current,
   current->RegisterFromControlFlow(&hint_reg) ||
       register_use->HintRegister(&hint_reg) ||
       current->RegisterFromBundle(&hint_reg);
-  int reg = PickRegisterThatIsAvailableLongest(current, hint_reg, use_pos);
+  int reg = PickRegisterThatIsAvailableLongest(current, hint_reg, register_use,
+                                               &rematerializable, use_pos);
 
   if (use_pos[reg] < register_use->pos()) {
     // If there is a gap position before the next register use, we can
@@ -4588,11 +4968,326 @@ void SpillSlotLocator::LocateSpillSlots() {
         range->IsSpilledOnlyInDeferredBlocks(data())) {
       continue;
     }
+    if (range->OmitSpill()) continue;
+
     TopLevelLiveRange::SpillMoveInsertionList* spills =
         range->GetSpillMoveInsertionLocations(data());
     DCHECK_NOT_NULL(spills);
     for (; spills != nullptr; spills = spills->next) {
       code->GetInstructionBlock(spills->gap_index)->mark_needs_frame();
+    }
+  }
+}
+
+RematerializationInputChecker::RematerializationInputChecker(
+    RegisterAllocationData* data)
+    : data_(data) {}
+
+void RematerializationInputChecker::CheckInputsAt(LifetimePosition p,
+                                                  TopLevelLiveRange* top_range,
+                                                  InstructionOperand op) {
+  if (p.IsGapPosition()) {
+    ParallelMove* moves =
+        data()
+            ->code()
+            ->InstructionAt(p.ToInstructionIndex())
+            ->GetOrCreateParallelMove(
+                p.IsStart() ? Instruction::START : Instruction::END,
+                data()->code_zone());
+
+    // Find the MoveOperand involving this vreg, if any
+    DCHECK(op.IsRegister());
+    MoveOperands* this_vreg = nullptr;
+    for (MoveOperands* move : *moves) {
+      if (move->vreg() == top_range->vreg() && op.Equals(move->destination())) {
+        this_vreg = move;
+        break;
+      }
+    }
+    if (!this_vreg) return;
+
+    // If any rematerialization MoveOperands exist in this gap which use this
+    // vreg as input, and they require this register as input, mark them as
+    // source_is_gap_move to ensure that the moves are emitted in the correct
+    // order.
+    for (MoveOperands* move : *moves) {
+      if (move->IsRematerialized() && move != this_vreg) {
+        TopLevelLiveRange* remat_range = data()->live_ranges()[move->vreg()];
+        Rematerializer* rm = remat_range->GetRematerializer(data());
+        DCHECK_NOT_NULL(rm);
+
+        if (rm->NeedsInput() && rm->InputRange() == top_range) {
+          if (move->source().Equals(this_vreg->destination()))
+            move->set_source_is_gap_move();
+        }
+      }
+    }
+  }
+}
+
+void RematerializationInputChecker::CheckRematerializationInputs(
+    Zone* local_zone) {
+  // For each TopLevelLiveRange which is marked as being an input to a
+  // rematerialization, go through all of the sub-ranges and see if any
+  // of them are used as a rematerialization input within the same gap
+  // where the range starts. If so, mark the corresponding rematerialization
+  // with the "source_is_gap_move" flag.
+  for (TopLevelLiveRange* top_range : data()->live_ranges()) {
+    if (top_range == nullptr) continue;
+    if (!top_range->IsRematerializationInput()) continue;
+    TRACE("%s: Checking vreg %d which is a rematerialization input\n", __func__,
+          top_range->vreg());
+
+    for (LiveRange* range = top_range; range != nullptr;
+         range = range->next()) {
+      InstructionOperand assigned = range->GetAssignedOperand();
+      DCHECK(!assigned.IsUnallocated());
+
+      if (assigned.IsRegister()) {
+        TRACE("%s:  Range %d:%d has register %s assigned\n", __func__,
+              top_range->vreg(), range->relative_id(),
+              Registers::Name(LocationOperand::cast(assigned).register_code()));
+        for (UsePosition* pos = range->first_pos(); pos != nullptr;
+             pos = pos->next()) {
+          if (!pos->HasOperand()) continue;
+          CheckInputsAt(pos->pos(), top_range, assigned);
+        }
+        for (UsePosition* pos = range->GetRematerializationInputPositions();
+             pos != nullptr; pos = pos->next()) {
+          CheckInputsAt(pos->pos(), top_range, assigned);
+        }
+      }
+    }
+  }
+}
+
+OperandRematerializer::OperandRematerializer(RegisterAllocationData* data)
+    : data_(data) {}
+
+bool OperandRematerializer::CanEagerlyResolveControlFlow(
+    const InstructionBlock* block) const {
+  if (block->PredecessorCount() != 1) return false;
+  return block->predecessors()[0].IsNext(block->rpo_number());
+}
+
+void OperandRematerializer::CheckRematerializationInSpilledRange(
+    TopLevelLiveRange* top_range, LiveRange* range, Rematerializer* rm) {
+  if (range->spilled()) {
+    // See if there are any register uses within this range (these tend
+    // to be MoveOperands inserted due to fixed register constraints in
+    // MeetConstraintsBefore or MeetConstraintsAfter, or by ResolvePhis)
+    const UsePosition* use = range->NextUsePosition(range->Start());
+    while (use != nullptr) {
+      LifetimePosition pos = use->pos();
+      TRACE("%s: Found use in spilled range at %d\n", __func__, pos.value());
+
+      top_range->SetHasLoad(true);
+      if (rm->CanRematerializeAt(pos)) {
+        // The value can be rematerialized here
+        TRACE("%s: Can rematerialize value (vreg %d) in Gap at %d\n", __func__,
+              top_range->vreg(), pos.value());
+      } else {
+        top_range->SetHasNonRematerializedLoad(true);
+      }
+      use = use->next();
+    }
+  }
+}
+
+void OperandRematerializer::FindRematerializableOperands(Zone* local_zone) {
+  if (data()->code()->GetDeoptimizationEntryCount() > 0) {
+    // The function can deoptimize, so values need to be stored to their
+    // stack-slots where the deoptimizer can find them. Don't do the
+    // OmitSpill analysis.
+    return;
+  }
+
+  // Find TopLevelLiveRanges where all uses can be rematerialized, and mark
+  // them with the OmitSpill flag. Also, if the spill is going to be omitted
+  // because all uses are rematerialized and there are no register uses of
+  // the initial value, eliminate the instruction which generates the value
+  // in the first place.
+  //
+  // This code is very similar to ConnectRanges and ResolveControlFlow
+  // in terms of how it finds where MoveOperands will need to be inserted
+  // in order to make ranges live.
+  for (TopLevelLiveRange* top_range : data()->live_ranges()) {
+    if (top_range == nullptr) continue;
+    top_range->SetHasNonRematerializedLoad(false);
+    top_range->SetHasLoad(false);
+    Rematerializer* rm = top_range->GetRematerializer(data());
+    if (rm == nullptr) continue;
+
+    LiveRange* first_range = top_range;
+    for (LiveRange* second_range = first_range->next(); second_range != nullptr;
+         first_range = second_range, second_range = second_range->next()) {
+      LifetimePosition pos = second_range->Start();
+      CheckRematerializationInSpilledRange(top_range, first_range, rm);
+
+      if (second_range->spilled() || (first_range->End() != pos) ||
+          (data()->IsBlockBoundary(pos) &&
+           !CanEagerlyResolveControlFlow(
+               GetInstructionBlock(data()->code(), pos))))
+        continue;
+
+      // Record whether there's a use of the register value of top_range when
+      // connecting to this range
+      if (first_range == top_range && first_range->HasRegisterAssigned() &&
+          second_range->HasRegisterAssigned()) {
+        top_range->SetFirstRangeRegisterRequired(true);
+      }
+
+      if (first_range->spilled() && second_range->HasRegisterAssigned()) {
+        DCHECK(!first_range->HasRegisterAssigned());
+        DCHECK(!second_range->spilled());
+        top_range->SetHasLoad(true);
+
+        if (rm->CanRematerializeAt(pos)) {
+          // The value can be rematerialized here
+          TRACE("%s: Can rematerialize value (vreg %d) in Gap at %d\n",
+                __func__, top_range->vreg(), pos.value());
+        } else {
+          top_range->SetHasNonRematerializedLoad(true);
+        }
+      }
+    }
+    CheckRematerializationInSpilledRange(top_range, first_range, rm);
+  }
+
+  LiveRangeFinder finder(data(), local_zone);
+  ZoneVector<BitVector*>& live_in_sets = data()->live_in_sets();
+  for (const InstructionBlock* block : data()->code()->instruction_blocks()) {
+    if (CanEagerlyResolveControlFlow(block)) continue;
+    BitVector* live = live_in_sets[block->rpo_number().ToInt()];
+    BitVector::Iterator iterator(live);
+    while (!iterator.Done()) {
+      int vreg = iterator.Current();
+      LiveRangeBoundArray* array = finder.ArrayFor(vreg);
+
+      TopLevelLiveRange* top_range = array->GetTopLevel();
+      Rematerializer* rm = top_range->GetRematerializer(data());
+      if (rm == nullptr) {
+        iterator.Advance();
+        continue;
+      }
+
+      for (const RpoNumber& pred : block->predecessors()) {
+        FindResult result;
+        const InstructionBlock* pred_block =
+            data()->code()->InstructionBlockAt(pred);
+        if (!array->FindConnectableSubranges(block, pred_block, &result)) {
+          continue;
+        }
+
+        // Record whether there's a use of the register value of top_range when
+        // connecting to this range
+        if (result.pred_cover_ == top_range &&
+            result.pred_cover_->HasRegisterAssigned() &&
+            result.cur_cover_->HasRegisterAssigned()) {
+          top_range->SetFirstRangeRegisterRequired(true);
+        }
+
+        bool pred_spilled = result.pred_cover_->spilled();
+        bool cur_register = result.cur_cover_->HasRegisterAssigned();
+
+        if (pred_spilled && cur_register) {
+          // We're doing a reload.
+          // We don't need to, if:
+          // 1) there's no register use in this block, and
+          // 2) the range ends before the block does, and
+          // 3) we don't have a successor, or the successor is spilled, and
+          // 4) the range is not used as a rematerialization input
+          LifetimePosition block_start =
+              LifetimePosition::GapFromInstructionIndex(block->code_start());
+          LifetimePosition block_end =
+              LifetimePosition::GapFromInstructionIndex(block->code_end());
+          const LiveRange* current = result.cur_cover_;
+          // TODO(herhut): This is not the successor if we have control flow!
+          const LiveRange* successor = current->next();
+          if (current->End() < block_end &&
+              !current->HasRematerializationUse() &&
+              (successor == nullptr || successor->spilled())) {
+            // verify point 1: no register use. We can go to the end of the
+            // range, since it's all within the block.
+
+            bool uses_reg = false;
+            for (const UsePosition* use = current->NextUsePosition(block_start);
+                 use != nullptr; use = use->next()) {
+              if (use->operand()->IsAnyRegister()) {
+                uses_reg = true;
+                break;
+              }
+            }
+            if (!uses_reg) continue;
+          }
+          DCHECK_EQ(current->TopLevel(), top_range);
+        }
+
+        if (pred_spilled && cur_register) {
+          DCHECK(!result.pred_cover_->HasRegisterAssigned());
+          DCHECK(!result.cur_cover_->spilled());
+
+          top_range->SetHasLoad(true);
+
+          auto move_pos_parts =
+              ComputeGapMovePosition(data(), block, pred_block);
+          LifetimePosition move_pos =
+              LifetimePosition::GapFromInstructionIndex(move_pos_parts.first);
+          if (move_pos_parts.second == Instruction::END)
+            move_pos = move_pos.End();
+
+          if (rm->CanRematerializeAt(move_pos)) {
+            // The value can be rematerialized here
+            TRACE("%s: Can rematerialize value (vreg %d) in Gap at %d\n",
+                  __func__, top_range->vreg(), move_pos.value());
+          } else {
+            top_range->SetHasNonRematerializedLoad(true);
+          }
+        }
+      }
+      iterator.Advance();
+    }
+  }
+
+  // Mark rematerializable ranges where all loads are rematerialized as
+  // OmitSpill
+  for (TopLevelLiveRange* top_range : data()->live_ranges()) {
+    if (top_range == nullptr) continue;
+    Rematerializer* rm = top_range->GetRematerializer(data());
+    if (rm == nullptr) continue;
+
+    if (rm->NeedsInput() &&
+        (rm->InputRange()->GetRematerializer(data()) != nullptr)) {
+      // Don't allow chained rematerializations to be marked as OmitSpill,
+      // in case we need to turn them back to loads from the spill-slot due
+      // to the first rematerialization being eliminated in PrepareInsertAfter.
+      top_range->SetHasNonRematerializedLoad(true);
+    }
+
+    if (top_range->HasLoad() && !top_range->HasNonRematerializedLoad()) {
+      TRACE(
+          "%s: TopRange(vreg %d): All loads are rematerialized (or there "
+          "aren't any), marking as OmitSpill\n",
+          __func__, top_range->vreg());
+      top_range->SetOmitSpill(true, data());
+
+      // All loads from the stack slot have been rematerialized and the spill
+      // to the stack slot is being omitted. If the first range doesn't have
+      // any register uses apart from the definition, and there are no
+      // connecting ranges that have reg-reg copies, then we can omit the
+      // instruction that generates the value in the first place as well.
+      UsePosition* use = top_range->NextUsePosition(top_range->Start().Next());
+      if (use == nullptr && !top_range->FirstRangeRegisterRequired()) {
+        TRACE(
+            "%s: TopRange(vreg %d) appears not to any uses in the first "
+            "range and is not used as input to another range, eliminating "
+            "instruction\n",
+            __func__, top_range->vreg());
+        DCHECK_NULL(top_range->first_pos()->next());
+
+        if (rm->EliminateBaseInstruction())
+          top_range->SetBaseInstructionEliminated(true);
+      }
     }
   }
 }
@@ -4764,7 +5459,8 @@ void ReferenceMapPopulator::PopulateReferenceMaps() {
     InstructionOperand spill_operand;
     if (((range->HasSpillOperand() &&
           !range->GetSpillOperand()->IsConstant()) ||
-         range->HasSpillRange())) {
+         range->HasSpillRange()) &&
+        !range->OmitSpill()) {
       if (range->HasSpillOperand()) {
         spill_operand = *range->GetSpillOperand();
       } else {
@@ -4776,67 +5472,72 @@ void ReferenceMapPopulator::PopulateReferenceMaps() {
     }
 
     LiveRange* cur = range;
-    // Step through the safe points to see whether they are in the range.
-    for (auto it = first_it; it != reference_maps->end(); ++it) {
-      ReferenceMap* map = *it;
-      int safe_point = map->instruction_position();
+    if (range->BaseInstructionEliminated()) cur = cur->next();
 
-      // The safe points are sorted so we can stop searching here.
-      if (safe_point - 1 > end) break;
+    if (cur != nullptr) {
+      // Step through the safe points to see whether they are in the range.
+      for (auto it = first_it; it != reference_maps->end(); ++it) {
+        ReferenceMap* map = *it;
+        int safe_point = map->instruction_position();
 
-      // Advance to the next active range that covers the current
-      // safe point position.
-      LifetimePosition safe_point_pos =
-          LifetimePosition::InstructionFromInstructionIndex(safe_point);
+        // The safe points are sorted so we can stop searching here.
+        if (safe_point - 1 > end) break;
 
-      // Search for the child range (cur) that covers safe_point_pos. If we
-      // don't find it before the children pass safe_point_pos, keep cur at
-      // the last child, because the next safe_point_pos may be covered by cur.
-      // This may happen if cur has more than one interval, and the current
-      // safe_point_pos is in between intervals.
-      // For that reason, cur may be at most the last child.
-      DCHECK_NOT_NULL(cur);
-      DCHECK(safe_point_pos >= cur->Start() || range == cur);
-      bool found = false;
-      while (!found) {
-        if (cur->Covers(safe_point_pos)) {
-          found = true;
-        } else {
-          LiveRange* next = cur->next();
-          if (next == nullptr || next->Start() > safe_point_pos) {
-            break;
+        // Advance to the next active range that covers the current
+        // safe point position.
+        LifetimePosition safe_point_pos =
+            LifetimePosition::InstructionFromInstructionIndex(safe_point);
+
+        // Search for the child range (cur) that covers safe_point_pos. If we
+        // don't find it before the children pass safe_point_pos, keep cur at
+        // the last child, because the next safe_point_pos may be covered by
+        // cur.
+        // This may happen if cur has more than one interval, and the current
+        // safe_point_pos is in between intervals.
+        // For that reason, cur may be at most the last child.
+        DCHECK_NOT_NULL(cur);
+        DCHECK(safe_point_pos >= cur->Start() || range == cur);
+        bool found = false;
+        while (!found) {
+          if (cur->Covers(safe_point_pos)) {
+            found = true;
+          } else {
+            LiveRange* next = cur->next();
+            if (next == nullptr || next->Start() > safe_point_pos) {
+              break;
+            }
+            cur = next;
           }
-          cur = next;
         }
-      }
 
-      if (!found) {
-        continue;
-      }
+        if (!found) {
+          continue;
+        }
 
-      // Check if the live range is spilled and the safe point is after
-      // the spill position.
-      int spill_index = range->IsSpilledOnlyInDeferredBlocks(data())
-                            ? cur->Start().ToInstructionIndex()
-                            : range->spill_start_index();
+        // Check if the live range is spilled and the safe point is after
+        // the spill position.
+        int spill_index = range->IsSpilledOnlyInDeferredBlocks(data())
+                              ? cur->Start().ToInstructionIndex()
+                              : range->spill_start_index();
 
-      if (!spill_operand.IsInvalid() && safe_point >= spill_index) {
-        TRACE("Pointer for range %d (spilled at %d) at safe point %d\n",
-              range->vreg(), spill_index, safe_point);
-        map->RecordReference(AllocatedOperand::cast(spill_operand));
-      }
+        if (!spill_operand.IsInvalid() && safe_point >= spill_index) {
+          TRACE("Pointer for range %d (spilled at %d) at safe point %d\n",
+                range->vreg(), spill_index, safe_point);
+          map->RecordReference(AllocatedOperand::cast(spill_operand));
+        }
 
-      if (!cur->spilled()) {
-        TRACE(
-            "Pointer in register for range %d:%d (start at %d) "
-            "at safe point %d\n",
-            range->vreg(), cur->relative_id(), cur->Start().value(),
-            safe_point);
-        InstructionOperand operand = cur->GetAssignedOperand();
-        DCHECK(!operand.IsStackSlot());
-        DCHECK(CanBeTaggedOrCompressedPointer(
-            AllocatedOperand::cast(operand).representation()));
-        map->RecordReference(AllocatedOperand::cast(operand));
+        if (!cur->spilled()) {
+          TRACE(
+              "Pointer in register for range %d:%d (start at %d) "
+              "at safe point %d\n",
+              range->vreg(), cur->relative_id(), cur->Start().value(),
+              safe_point);
+          InstructionOperand operand = cur->GetAssignedOperand();
+          DCHECK(!operand.IsStackSlot());
+          DCHECK(CanBeTaggedOrCompressedPointer(
+              AllocatedOperand::cast(operand).representation()));
+          map->RecordReference(AllocatedOperand::cast(operand));
+        }
       }
     }
   }
@@ -4862,6 +5563,10 @@ void LiveRangeConnector::ResolveControlFlow(Zone* local_zone) {
     while (!iterator.Done()) {
       int vreg = iterator.Current();
       LiveRangeBoundArray* array = finder.ArrayFor(vreg);
+
+      TopLevelLiveRange* top_range = array->GetTopLevel();
+      Rematerializer* rm = top_range->GetRematerializer(data());
+
       for (const RpoNumber& pred : block->predecessors()) {
         FindResult result;
         const InstructionBlock* pred_block = code()->InstructionBlockAt(pred);
@@ -4876,7 +5581,8 @@ void LiveRangeConnector::ResolveControlFlow(Zone* local_zone) {
           // We don't need to, if:
           // 1) there's no register use in this block, and
           // 2) the range ends before the block does, and
-          // 3) we don't have a successor, or the successor is spilled.
+          // 3) we don't have a successor, or the successor is spilled, and
+          // 4) the range is not used as a rematerialization input
           LifetimePosition block_start =
               LifetimePosition::GapFromInstructionIndex(block->code_start());
           LifetimePosition block_end =
@@ -4885,6 +5591,7 @@ void LiveRangeConnector::ResolveControlFlow(Zone* local_zone) {
           // TODO(herhut): This is not the successor if we have control flow!
           const LiveRange* successor = current->next();
           if (current->End() < block_end &&
+              !current->HasRematerializationUse() &&
               (successor == nullptr || successor->spilled())) {
             // verify point 1: no register use. We can go to the end of the
             // range, since it's all within the block.
@@ -4899,19 +5606,27 @@ void LiveRangeConnector::ResolveControlFlow(Zone* local_zone) {
             }
             if (!uses_reg) continue;
           }
+          DCHECK_EQ(current->TopLevel(), top_range);
+
+          auto move_pos_parts =
+              ComputeGapMovePosition(data(), block, pred_block);
+          LifetimePosition move_pos =
+              LifetimePosition::GapFromInstructionIndex(move_pos_parts.first);
+          if (move_pos_parts.second == Instruction::END)
+            move_pos = move_pos.End();
+
           if (current->TopLevel()->IsSpilledOnlyInDeferredBlocks(data()) &&
-              pred_block->IsDeferred()) {
+              pred_block->IsDeferred() &&
+              ((rm == nullptr) || !rm->CanRematerializeAt(move_pos))) {
             // The spill location should be defined in pred_block, so add
             // pred_block to the list of blocks requiring a spill operand.
-            TRACE("Adding B%d to list of spill blocks for %d\n",
-                  pred_block->rpo_number().ToInt(),
-                  current->TopLevel()->vreg());
             current->TopLevel()
                 ->GetListOfBlocksRequiringSpillOperands(data())
                 ->Add(pred_block->rpo_number().ToInt());
           }
         }
-        int move_loc = ResolveControlFlow(block, cur_op, pred_block, pred_op);
+        int move_loc = ResolveControlFlow(block, cur_op, pred_block, pred_op,
+                                          top_range, result.cur_cover_);
         USE(move_loc);
         DCHECK_IMPLIES(
             result.cur_cover_->TopLevel()->IsSpilledOnlyInDeferredBlocks(
@@ -4935,28 +5650,75 @@ void LiveRangeConnector::ResolveControlFlow(Zone* local_zone) {
       continue;
     CommitSpillsInDeferredBlocks(top, finder.ArrayFor(top->vreg()), local_zone);
   }
+  TRACE("ResolveControlFlow: End\n");
 }
 
 int LiveRangeConnector::ResolveControlFlow(const InstructionBlock* block,
                                            const InstructionOperand& cur_op,
                                            const InstructionBlock* pred,
-                                           const InstructionOperand& pred_op) {
+                                           const InstructionOperand& pred_op,
+                                           TopLevelLiveRange* top_range,
+                                           LiveRange* range) {
   DCHECK(!pred_op.Equals(cur_op));
   int gap_index;
   Instruction::GapPosition position;
-  if (block->PredecessorCount() == 1) {
-    gap_index = block->first_instruction_index();
-    position = Instruction::START;
+  auto move_pos = ComputeGapMovePosition(data(), block, pred);
+  gap_index = move_pos.first;
+  position = move_pos.second;
+
+  LifetimePosition pos = LifetimePosition::GapFromInstructionIndex(gap_index);
+  if (position == Instruction::END) pos = pos.End();
+  Rematerializer* rm = top_range->GetRematerializer(data());
+  if ((rm != nullptr) && rm->CanRematerializeAt(pos) && cur_op.IsRegister() &&
+      !pred_op.IsRegister()) {
+    MoveOperands* move =
+        rm->RematerializeInstruction(top_range, pos, pred_op, cur_op);
+    data()->AddGapMove(gap_index, position, move);
   } else {
-    DCHECK_EQ(1, pred->SuccessorCount());
-    DCHECK(!code()
-                ->InstructionAt(pred->last_instruction_index())
-                ->HasReferenceMap());
-    gap_index = pred->last_instruction_index();
-    position = Instruction::END;
+    data()->AddGapMove(gap_index, position, pred_op, cur_op, top_range->vreg());
   }
-  data()->AddGapMove(gap_index, position, pred_op, cur_op);
+
+  if (top_range->IsRematerializationInput() && range->HasRegisterAssigned()) {
+    range->AddRematerializationInputPosition(pos, data()->allocation_zone());
+  }
+
   return gap_index;
+}
+
+void LiveRangeConnector::CheckRematerializationInSpilledRange(
+    TopLevelLiveRange* top_range, LiveRange* range, Rematerializer* rm) {
+  if (!range->spilled() || (rm == nullptr)) return;
+
+  // See if there are any register uses within this range
+  const UsePosition* use = range->NextUsePosition(range->Start());
+  while (use != nullptr) {
+    LifetimePosition pos = use->pos();
+    TRACE("%s: Found use in spilled range at %d\n", __func__, pos.value());
+
+    top_range->SetHasLoad(true);
+    if (rm->CanRematerializeAt(pos)) {
+      // Find the current MoveOperands object for this use, replace it with
+      // a rematerialization
+      ParallelMove* moves =
+          code()
+              ->InstructionAt(pos.ToInstructionIndex())
+              ->GetOrCreateParallelMove(
+                  pos.IsStart() ? Instruction::START : Instruction::END,
+                  code_zone());
+      for (MoveOperands* move : *moves) {
+        if ((move->vreg() == top_range->vreg()) &&
+            move->source().EqualsCanonicalized(*use->operand()) &&
+            move->source().IsStackSlot() && move->destination().IsRegister()) {
+          MoveOperands* m = rm->RematerializeInstruction(
+              top_range, pos, move->source(), move->destination());
+          moves->push_back(m);
+          move->Eliminate();
+          break;
+        }
+      }
+    }
+    use = use->next();
+  }
 }
 
 void LiveRangeConnector::ConnectRanges(Zone* local_zone) {
@@ -4967,9 +5729,11 @@ void LiveRangeConnector::ConnectRanges(Zone* local_zone) {
              data()->live_ranges().size());  // TODO(neis): crbug.com/831822
     if (top_range == nullptr) continue;
     bool connect_spilled = top_range->IsSpilledOnlyInDeferredBlocks(data());
+    Rematerializer* rm = top_range->GetRematerializer(data());
     LiveRange* first_range = top_range;
     for (LiveRange *second_range = first_range->next(); second_range != nullptr;
          first_range = second_range, second_range = second_range->next()) {
+      CheckRematerializationInSpilledRange(top_range, first_range, rm);
       LifetimePosition pos = second_range->Start();
       // Add gap move if the two live ranges touch and there is no block
       // boundary.
@@ -4985,16 +5749,9 @@ void LiveRangeConnector::ConnectRanges(Zone* local_zone) {
       bool delay_insertion = false;
       Instruction::GapPosition gap_pos;
       int gap_index = pos.ToInstructionIndex();
-      if (connect_spilled && !prev_operand.IsAnyRegister() &&
-          cur_operand.IsAnyRegister()) {
-        const InstructionBlock* block = code()->GetInstructionBlock(gap_index);
-        DCHECK(block->IsDeferred());
-        // Performing a reload in this block, meaning the spill operand must
-        // be defined here.
-        top_range->GetListOfBlocksRequiringSpillOperands(data())->Add(
-            block->rpo_number().ToInt());
-      }
+      int original_gap_index = gap_index;
 
+      // Work out where we will actually insert the move, update pos
       if (pos.IsGapPosition()) {
         gap_pos = pos.IsStart() ? Instruction::START : Instruction::END;
       } else {
@@ -5005,6 +5762,25 @@ void LiveRangeConnector::ConnectRanges(Zone* local_zone) {
         }
         gap_pos = delay_insertion ? Instruction::END : Instruction::START;
       }
+      pos = LifetimePosition::GapFromInstructionIndex(gap_index);
+      if (gap_pos == Instruction::END) pos = pos.End();
+
+      // See if we can rematerialize here
+      bool can_remat_this_range =
+          (rm != nullptr) && rm->CanRematerializeAt(pos) &&
+          cur_operand.IsRegister() && !prev_operand.IsRegister();
+
+      if (connect_spilled && !prev_operand.IsAnyRegister() &&
+          cur_operand.IsAnyRegister() && !can_remat_this_range) {
+        const InstructionBlock* block =
+            code()->GetInstructionBlock(original_gap_index);
+        DCHECK(block->IsDeferred());
+        // Performing a reload in this block, meaning the spill operand must
+        // be defined here.
+        top_range->GetListOfBlocksRequiringSpillOperands(data())->Add(
+            block->rpo_number().ToInt());
+      }
+
       // Reloads or spills for spilled in deferred blocks ranges must happen
       // only in deferred blocks.
       DCHECK_IMPLIES(connect_spilled && !(prev_operand.IsAnyRegister() &&
@@ -5014,13 +5790,27 @@ void LiveRangeConnector::ConnectRanges(Zone* local_zone) {
       ParallelMove* move =
           code()->InstructionAt(gap_index)->GetOrCreateParallelMove(
               gap_pos, code_zone());
+      MoveOperands* m;
+      if (can_remat_this_range) {
+        m = rm->RematerializeInstruction(top_range, pos, prev_operand,
+                                         cur_operand);
+      } else {
+        m = new (code_zone())
+            MoveOperands(prev_operand, cur_operand, top_range->vreg());
+      }
       if (!delay_insertion) {
-        move->AddMove(prev_operand, cur_operand);
+        move->push_back(m);
       } else {
         delayed_insertion_map.insert(
-            std::make_pair(std::make_pair(move, prev_operand), cur_operand));
+            std::make_pair(std::make_pair(move, prev_operand), m));
+      }
+      if (top_range->IsRematerializationInput() &&
+          second_range->HasRegisterAssigned()) {
+        second_range->AddRematerializationInputPosition(
+            pos, data()->allocation_zone());
       }
     }
+    CheckRematerializationInSpilledRange(top_range, first_range, rm);
   }
   if (delayed_insertion_map.empty()) return;
   // Insert all the moves which should occur after the stored move.
@@ -5046,9 +5836,8 @@ void LiveRangeConnector::ConnectRanges(Zone* local_zone) {
       moves = it->first.first;
     }
     // Gather all MoveOperands for a single ParallelMove.
-    MoveOperands* move =
-        new (code_zone()) MoveOperands(it->first.second, it->second);
-    moves->PrepareInsertAfter(move, &to_eliminate);
+    MoveOperands* move = it->second;
+    moves->PrepareInsertAfter(move, &to_eliminate, data(), data()->code_zone());
     to_insert.push_back(move);
   }
 }
@@ -5121,7 +5910,7 @@ void LiveRangeConnector::CommitSpillsInDeferredBlocks(
                 spill_block_number.ToInt());
           data()->AddGapMove(spill_block->first_instruction_index(),
                              Instruction::GapPosition::START, pred_op,
-                             spill_operand);
+                             spill_operand, range->vreg());
           done_moves.insert(std::make_pair(spill_block_number, range->vreg()));
           spill_block->mark_needs_frame();
         }

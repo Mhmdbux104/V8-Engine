@@ -169,7 +169,7 @@ class InterpreterState {
     for (auto& value : is.values_) {
       InstructionOperand source = FromKey(value.second);
       InstructionOperand destination = FromKey(value.first);
-      os << space << MoveOperands{source, destination};
+      os << space << MoveOperands{source, destination, -1};
       space = " ";
     }
     return os;
@@ -186,21 +186,25 @@ class MoveInterpreter : public GapResolver::Assembler {
   void AssembleMove(InstructionOperand* source,
                     InstructionOperand* destination) override {
     ParallelMove* moves = new (zone_) ParallelMove(zone_);
-    moves->AddMove(*source, *destination);
+    moves->AddMove(*source, *destination, -1);
     state_.ExecuteInParallel(moves);
   }
 
   void AssembleSwap(InstructionOperand* source,
                     InstructionOperand* destination) override {
     ParallelMove* moves = new (zone_) ParallelMove(zone_);
-    moves->AddMove(*source, *destination);
-    moves->AddMove(*destination, *source);
+    moves->AddMove(*source, *destination, -1);
+    moves->AddMove(*destination, *source, -1);
     state_.ExecuteInParallel(moves);
   }
 
   void AssembleParallelMove(const ParallelMove* moves) {
     state_.ExecuteInParallel(moves);
   }
+
+  void AssembleRematerialization(Instruction* instr) override {}
+
+  void AssembleRematerializationSwap(Instruction* instr) override {}
 
   InterpreterState state() const { return state_; }
 
@@ -227,7 +231,7 @@ class ParallelMoveCreator : public HandleAndZoneScope {
     for (int i = 0; i < size; ++i) {
       MachineRepresentation rep = RandomRepresentation();
       MoveOperands mo(CreateRandomOperand(true, rep),
-                      CreateRandomOperand(false, rep));
+                      CreateRandomOperand(false, rep), -1);
       if (mo.IsRedundant()) continue;
 
       const InstructionOperand& dst = mo.destination();
@@ -274,7 +278,7 @@ class ParallelMoveCreator : public HandleAndZoneScope {
       }
 
       if (!reject) {
-        parallel_move->AddMove(mo.source(), mo.destination());
+        parallel_move->AddMove(mo.source(), mo.destination(), -1);
       }
     }
     return parallel_move;
@@ -287,7 +291,7 @@ class ParallelMoveCreator : public HandleAndZoneScope {
     for (size_t i = 0; i < operand_pairs.size(); i += 2) {
       const InstructionOperand& dst = operand_pairs[i];
       const InstructionOperand& src = operand_pairs[i + 1];
-      parallel_move->AddMove(src, dst);
+      parallel_move->AddMove(src, dst, -1);
     }
     return parallel_move;
   }

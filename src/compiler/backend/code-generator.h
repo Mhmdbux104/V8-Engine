@@ -320,6 +320,9 @@ class CodeGenerator final : public GapResolver::Assembler {
                     InstructionOperand* destination) final;
   void AssembleSwap(InstructionOperand* source,
                     InstructionOperand* destination) final;
+  // Interface used by the gap resolver to emit rematerializations
+  void AssembleRematerialization(Instruction* instr) final;
+  void AssembleRematerializationSwap(Instruction* instr) final;
 
   // ===========================================================================
   // =================== Jump table construction methods. ======================

@@ -24,6 +24,10 @@ class GapResolver final {
     // Assemble swap.
     virtual void AssembleSwap(InstructionOperand* source,
                               InstructionOperand* destination) = 0;
+
+    // Assemble rematerialization
+    virtual void AssembleRematerialization(Instruction* instr) = 0;
+    virtual void AssembleRematerializationSwap(Instruction* instr) = 0;
   };
 
   explicit GapResolver(Assembler* assembler)
