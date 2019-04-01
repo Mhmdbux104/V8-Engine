@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "338096ba_5a039b3e",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-04-01T13:45:10Z",
+      "side": 1,
+      "message": "What about maintaining a list of dead code objects per native module? Better asymptotic complexity due to lack of sorting.",
+      "revId": "cb8d2e168e4f04702ef59f7d4de8df3f49fbf7b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
