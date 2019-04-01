@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1db8b042_dde0662a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-01T08:26:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1529e18e_c1c68349",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9208c17a_8a2c776d",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 13
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "120022ec_e8ec5120",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-01T08:26:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9208c17a_8a2c776d",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7260d00e_d3759a4a",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 13
@@ -68,6 +104,24 @@
       "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aeae5844_7edd7749",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-01T08:26:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7260d00e_d3759a4a",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "2dda4fad_85ac5724",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-01T08:26:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "95e6bcb2_1011848b",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bed3dfb_8cf81975",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 13
@@ -102,6 +174,24 @@
       "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd97b763_b3d7d67e",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-01T08:26:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7bed3dfb_8cf81975",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -128,6 +218,30 @@
     },
     {
       "key": {
+        "uuid": "769827e6_8f2b99b3",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-01T08:26:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9775349b_01ae0c8d",
+      "range": {
+        "startLine": 338,
+        "startChar": 0,
+        "endLine": 339,
+        "endChar": 50
+      },
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "148174c3_0e5f0140",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 13
@@ -142,6 +256,24 @@
       "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70ed2df8_26885b4d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-01T08:26:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "148174c3_0e5f0140",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -162,6 +294,24 @@
     },
     {
       "key": {
+        "uuid": "641de8e8_193f653b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-01T08:26:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8ba40a0b_50e397a1",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46e2d526_6c4fb1d5",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 13
@@ -176,6 +326,24 @@
       "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bce46473_02e52395",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-01T08:26:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "46e2d526_6c4fb1d5",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -196,6 +364,24 @@
     },
     {
       "key": {
+        "uuid": "e50761eb_d0443ad7",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1357,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-01T08:26:44Z",
+      "side": 1,
+      "message": "As discussed offline with Michael, I added a DCHECK asserting that this happens only with compilation hints and a TODO for test coverage.",
+      "parentUuid": "cd25b0aa_f57a6cce",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aff48b31_0cf7cd9e",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 13
@@ -210,6 +396,24 @@
       "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49e6b7e8_5647410e",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1534,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-01T08:26:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aff48b31_0cf7cd9e",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -230,6 +434,24 @@
     },
     {
       "key": {
+        "uuid": "cc757aa6_71462dda",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1567,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-01T08:26:44Z",
+      "side": 1,
+      "message": "As discussed offline with Michael, I added a DCHECK asserting that this happens only with compilation hints and a TODO for test coverage.",
+      "parentUuid": "70499874_16d0aca2",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2bcfe9af_56b81e19",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 13
@@ -244,6 +466,24 @@
       "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "518cdc7b_6a1aa276",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-01T08:26:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2bcfe9af_56b81e19",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -264,6 +504,24 @@
     },
     {
       "key": {
+        "uuid": "963586d8_1783b879",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-01T08:26:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "97e85915_f7880a3a",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed993ec0_60338e5d",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 13
@@ -281,6 +539,24 @@
     },
     {
       "key": {
+        "uuid": "b24d8857_9c162a27",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-01T08:26:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ed993ec0_60338e5d",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cbe77a23_05d1d6e5",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 13
@@ -295,6 +571,24 @@
       "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ad619b3_f7ed249f",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-01T08:26:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cbe77a23_05d1d6e5",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -321,6 +615,30 @@
     },
     {
       "key": {
+        "uuid": "7ceceaf4_7ce07cbc",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-01T08:26:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fff1e56f_c26684a1",
+      "range": {
+        "startLine": 741,
+        "startChar": 4,
+        "endLine": 744,
+        "endChar": 58
+      },
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5acb7ab8_5cf4defe",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 13
@@ -335,6 +653,24 @@
       "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1a875d6_97e61589",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1306,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-01T08:26:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5acb7ab8_5cf4defe",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
