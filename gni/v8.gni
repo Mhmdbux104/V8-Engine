@@ -178,7 +178,11 @@ template("v8_executable") {
     configs += invoker.configs
     if (is_linux) {
       # For enabling ASLR.
-      ldflags = [ "-pie" ]
+      if (defined(ldflags)) {
+        ldflags += [ "-pie" ]
+      } else {
+        ldflags = [ "-pie" ]
+      }
     }
     if (defined(testonly) && testonly && v8_code_coverage) {
       # Only add code coverage cflags for non-test files for performance
