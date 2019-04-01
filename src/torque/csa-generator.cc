@@ -145,14 +145,15 @@ void CSAGenerator::ProcessArgumentsCommon(
     std::vector<std::string>* constexpr_arguments, Stack<std::string>* stack) {
   for (auto it = parameter_types.rbegin(); it != parameter_types.rend(); ++it) {
     const Type* type = *it;
-    VisitResult arg;
-    if (type->IsConstexpr()) {
-      args->push_back(std::move(constexpr_arguments->back()));
+    size_t constexpr_count = type->GetConstexprValueCount();
+    for (size_t i = 0; i < constexpr_count; ++i) {
+      args->push_back(constexpr_arguments->back());
       constexpr_arguments->pop_back();
-    } else {
+    }
+    if (!type->IsConstexpr()) {
       std::stringstream s;
       size_t slot_count = LoweredSlotCount(type);
-      VisitResult arg = VisitResult(type, stack->TopRange(slot_count));
+      VisitResult arg = VisitResult(type, stack->TopRange(slot_count), {});
       EmitCSAValue(arg, *stack, s);
       args->push_back(s.str());
       stack->PopMany(slot_count);
