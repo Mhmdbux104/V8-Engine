@@ -63,6 +63,10 @@ const char* VFPRegisters::Name(int reg, bool is_double) {
   return names_[reg + (is_double ? kNumVFPSingleRegisters : 0)];
 }
 
+const char* Registers::Name(int reg) {
+  DCHECK((0 <= reg) && (reg < kNumRegisters));
+  return names_[reg];
+}
 
 int VFPRegisters::Number(const char* name, bool* is_double) {
   for (int i = 0; i < kNumVFPRegisters; i++) {
