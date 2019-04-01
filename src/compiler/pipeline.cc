@@ -408,7 +408,8 @@ class PipelineData {
     DCHECK_NULL(register_allocation_data_);
     register_allocation_data_ = new (register_allocation_zone())
         RegisterAllocationData(config, register_allocation_zone(), frame(),
-                               sequence(), flags, debug_name());
+                               sequence(), flags, info_->code_kind(),
+                               call_descriptor, debug_name());
   }
 
   void InitializeOsrHelper() {
@@ -1769,6 +1770,24 @@ struct LocateSpillSlotsPhase {
   }
 };
 
+struct FindRematerializationsPhase {
+  static const char* phase_name() { return "find rematerializations"; }
+
+  void Run(PipelineData* data, Zone* temp_zone) {
+    OperandRematerializer rematerializer(data->register_allocation_data());
+    rematerializer.FindRematerializableOperands(temp_zone);
+  }
+};
+
+struct CheckRematerializationInputsPhase {
+  static const char* phase_name() { return "check rematerialization inputs"; }
+
+  void Run(PipelineData* data, Zone* temp_zone) {
+    RematerializationInputChecker checker(data->register_allocation_data());
+    checker.CheckRematerializationInputs(temp_zone);
+  }
+};
+
 struct DecideSpillingModePhase {
   static const char* phase_name() { return "V8.TFDecideSpillingMode"; }
 
@@ -1832,7 +1851,8 @@ struct OptimizeMovesPhase {
   static const char* phase_name() { return "V8.TFOptimizeMoves"; }
 
   void Run(PipelineData* data, Zone* temp_zone) {
-    MoveOptimizer move_optimizer(temp_zone, data->sequence());
+    MoveOptimizer move_optimizer(temp_zone, data->sequence(),
+                                 data->register_allocation_data());
     move_optimizer.Run();
   }
 };
@@ -2943,6 +2963,7 @@ void PipelineImpl::AllocateRegisters(const RegisterConfiguration* config,
   }
 
   Run<DecideSpillingModePhase>();
+  Run<FindRematerializationsPhase>();
   Run<AssignSpillSlotsPhase>();
   Run<CommitAssignmentPhase>();
 
@@ -2958,6 +2979,7 @@ void PipelineImpl::AllocateRegisters(const RegisterConfiguration* config,
   Run<ConnectRangesPhase>();
 
   Run<ResolveControlFlowPhase>();
+  Run<CheckRematerializationInputsPhase>();
   if (FLAG_turbo_move_optimization) {
     Run<OptimizeMovesPhase>();
   }

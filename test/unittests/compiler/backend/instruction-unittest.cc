@@ -45,7 +45,7 @@ class InstructionTest : public TestWithZone {
       const std::vector<InstructionOperand>& operand_pairs) {
     ParallelMove* parallel_move = new (zone()) ParallelMove(zone());
     for (size_t i = 0; i < operand_pairs.size(); i += 2)
-      parallel_move->AddMove(operand_pairs[i + 1], operand_pairs[i]);
+      parallel_move->AddMove(operand_pairs[i + 1], operand_pairs[i], -1);
     return parallel_move;
   }
 };
@@ -136,12 +136,12 @@ TEST_F(InstructionTest, PrepareInsertAfter) {
     };
 
     ParallelMove* pm = CreateParallelMove(moves);
-    MoveOperands m1(r1, r2);  // r2 <- r1
-    pm->PrepareInsertAfter(&m1, &to_eliminate);
+    MoveOperands m1(r1, r2, -1);  // r2 <- r1
+    pm->PrepareInsertAfter(&m1, &to_eliminate, nullptr, zone());
     CHECK(m1.source().Equals(r0));
     CHECK(Contains(&to_eliminate, r2, r0));
-    MoveOperands m2(d1, d2);  // d2 <- d1
-    pm->PrepareInsertAfter(&m2, &to_eliminate);
+    MoveOperands m2(d1, d2, -1);  // d2 <- d1
+    pm->PrepareInsertAfter(&m2, &to_eliminate, nullptr, zone());
     CHECK(m2.source().Equals(d0));
     CHECK(Contains(&to_eliminate, d2, d0));
   }
@@ -163,8 +163,8 @@ TEST_F(InstructionTest, PrepareInsertAfter) {
       };
 
       ParallelMove* pm = CreateParallelMove(moves);
-      MoveOperands m1(d1, d0);  // d0 <- d1
-      pm->PrepareInsertAfter(&m1, &to_eliminate);
+      MoveOperands m1(d1, d0, -1);  // d0 <- d1
+      pm->PrepareInsertAfter(&m1, &to_eliminate, nullptr, zone());
       CHECK(Contains(&to_eliminate, s0, s2));
       CHECK(Contains(&to_eliminate, s1, s2));
     }

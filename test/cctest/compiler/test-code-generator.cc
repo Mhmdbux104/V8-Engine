@@ -844,11 +844,11 @@ class TestEnvironment : public HandleAndZoneScope {
     for (int i = 0; i < size;) {
       MachineRepresentation rep = CreateRandomMachineRepresentation();
       MoveOperands mo(CreateRandomOperand(kNone, rep),
-                      CreateRandomOperand(kCannotBeConstant, rep));
+                      CreateRandomOperand(kCannotBeConstant, rep), -1);
       // It isn't valid to call `AssembleMove` and `AssembleSwap` with redundant
       // moves.
       if (mo.IsRedundant()) continue;
-      parallel_move->AddMove(mo.source(), mo.destination());
+      parallel_move->AddMove(mo.source(), mo.destination(), -1);
       // Iterate only when a move was created.
       i++;
     }
@@ -863,7 +863,7 @@ class TestEnvironment : public HandleAndZoneScope {
       MachineRepresentation rep = CreateRandomMachineRepresentation();
       InstructionOperand lhs = CreateRandomOperand(kCannotBeConstant, rep);
       InstructionOperand rhs = CreateRandomOperand(kCannotBeConstant, rep);
-      MoveOperands mo(lhs, rhs);
+      MoveOperands mo(lhs, rhs, -1);
       // It isn't valid to call `AssembleMove` and `AssembleSwap` with redundant
       // moves.
       if (mo.IsRedundant()) continue;
@@ -872,7 +872,7 @@ class TestEnvironment : public HandleAndZoneScope {
       if (lhs.IsStackSlot() || lhs.IsFPStackSlot()) {
         std::swap(lhs, rhs);
       }
-      parallel_move->AddMove(lhs, rhs);
+      parallel_move->AddMove(lhs, rhs, -1);
       // Iterate only when a swap was created.
       i++;
     }
@@ -1345,20 +1345,19 @@ TEST(AssembleTailCallGap) {
     instr
         ->GetOrCreateParallelMove(Instruction::FIRST_GAP_POSITION,
                                   env.main_zone())
-        ->AddMove(r3, slot_0);
+        ->AddMove(r3, slot_0, -1);
     instr
         ->GetOrCreateParallelMove(Instruction::FIRST_GAP_POSITION,
                                   env.main_zone())
-        ->AddMove(r2, slot_1);
+        ->AddMove(r2, slot_1, -1);
     instr
         ->GetOrCreateParallelMove(Instruction::FIRST_GAP_POSITION,
                                   env.main_zone())
-        ->AddMove(r1, slot_2);
+        ->AddMove(r1, slot_2, -1);
     instr
         ->GetOrCreateParallelMove(Instruction::FIRST_GAP_POSITION,
                                   env.main_zone())
-        ->AddMove(r0, slot_3);
-
+        ->AddMove(r0, slot_3, -1);
     c.CheckAssembleTailCallGaps(instr, first_slot + 4,
                                 CodeGeneratorTester::kRegisterPush);
     Handle<Code> code = c.Finalize();
@@ -1374,20 +1373,19 @@ TEST(AssembleTailCallGap) {
     instr
         ->GetOrCreateParallelMove(Instruction::FIRST_GAP_POSITION,
                                   env.main_zone())
-        ->AddMove(slot_minus_4, slot_0);
+        ->AddMove(slot_minus_4, slot_0, -1);
     instr
         ->GetOrCreateParallelMove(Instruction::FIRST_GAP_POSITION,
                                   env.main_zone())
-        ->AddMove(slot_minus_3, slot_1);
+        ->AddMove(slot_minus_3, slot_1, -1);
     instr
         ->GetOrCreateParallelMove(Instruction::FIRST_GAP_POSITION,
                                   env.main_zone())
-        ->AddMove(slot_minus_2, slot_2);
+        ->AddMove(slot_minus_2, slot_2, -1);
     instr
         ->GetOrCreateParallelMove(Instruction::FIRST_GAP_POSITION,
                                   env.main_zone())
-        ->AddMove(slot_minus_1, slot_3);
-
+        ->AddMove(slot_minus_1, slot_3, -1);
     c.CheckAssembleTailCallGaps(instr, first_slot + 4,
                                 CodeGeneratorTester::kStackSlotPush);
     Handle<Code> code = c.Finalize();
@@ -1403,20 +1401,19 @@ TEST(AssembleTailCallGap) {
     instr
         ->GetOrCreateParallelMove(Instruction::FIRST_GAP_POSITION,
                                   env.main_zone())
-        ->AddMove(slot_minus_2, slot_0);
+        ->AddMove(slot_minus_2, slot_0, -1);
     instr
         ->GetOrCreateParallelMove(Instruction::FIRST_GAP_POSITION,
                                   env.main_zone())
-        ->AddMove(r1, slot_1);
+        ->AddMove(r1, slot_1, -1);
     instr
         ->GetOrCreateParallelMove(Instruction::FIRST_GAP_POSITION,
                                   env.main_zone())
-        ->AddMove(slot_minus_1, slot_2);
+        ->AddMove(slot_minus_1, slot_2, -1);
     instr
         ->GetOrCreateParallelMove(Instruction::FIRST_GAP_POSITION,
                                   env.main_zone())
-        ->AddMove(r0, slot_3);
-
+        ->AddMove(r0, slot_3, -1);
     c.CheckAssembleTailCallGaps(instr, first_slot + 4,
                                 CodeGeneratorTester::kScalarPush);
     Handle<Code> code = c.Finalize();

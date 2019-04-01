@@ -10,6 +10,11 @@
 #include "src/base/enum-set.h"
 #include "src/register-configuration.h"
 
+#define TRACE(...)                             \
+  do {                                         \
+    if (FLAG_trace_alloc) PrintF(__VA_ARGS__); \
+  } while (false)
+
 namespace v8 {
 namespace internal {
 namespace compiler {
@@ -68,7 +73,8 @@ MoveOperands* Split(MoveOperands* move, MachineRepresentation smaller_rep,
     src_index += src_step;
     dst_index += dst_step;
     moves->AddMove(AllocatedOperand(src_kind, smaller_rep, src_index),
-                   AllocatedOperand(dst_kind, smaller_rep, dst_index));
+                   AllocatedOperand(dst_kind, smaller_rep, dst_index),
+                   move->vreg());
   }
   // Return the first fragment.
   return move;
@@ -114,7 +120,13 @@ void GapResolver::Resolve(ParallelMove* moves) {
   if ((source_kinds & destination_kinds).empty() || moves->size() < 2) {
     // Fast path for non-conflicting parallel moves.
     for (MoveOperands* move : *moves) {
-      assembler_->AssembleMove(&move->source(), &move->destination());
+      if (move->IsRematerialized())
+        assembler_->AssembleRematerialization(move->rematerialized());
+      else if (!move->omitted())
+        assembler_->AssembleMove(&move->source(), &move->destination());
+      else
+        TRACE("Resolve: Omitting unnecessary spill for vreg %d\n",
+              move->vreg());
     }
     return;
   }
@@ -169,6 +181,18 @@ void GapResolver::PerformMove(ParallelMove* moves, MoveOperands* move) {
   const bool is_fp_loc_move =
       !kSimpleFPAliasing && destination.IsFPLocationOperand();
 
+  // If this move has the source_is_gap_move flag, then we need to perform
+  // the move that sets up the source before this one.
+  if (move->source_is_gap_move()) {
+    for (size_t i = 0; i < moves->size(); ++i) {
+      auto other = (*moves)[i];
+      if (other->IsEliminated()) continue;
+      if (other->IsPending()) continue;
+      if (other->destination().InterferesWith(source))
+        PerformMove(moves, other);
+    }
+  }
+
   // Perform a depth-first traversal of the move graph to resolve dependencies.
   // Any unperformed, unpending move with a source the same as this one's
   // destination blocks this one so recursively perform all such moves.
@@ -176,7 +200,8 @@ void GapResolver::PerformMove(ParallelMove* moves, MoveOperands* move) {
     auto other = (*moves)[i];
     if (other->IsEliminated()) continue;
     if (other->IsPending()) continue;
-    if (other->source().InterferesWith(destination)) {
+    if (other->source().InterferesWith(destination) &&
+        !other->source_is_gap_move()) {
       if (is_fp_loc_move &&
           LocationOperand::cast(other->source()).representation() >
               split_rep_) {
@@ -203,9 +228,11 @@ void GapResolver::PerformMove(ParallelMove* moves, MoveOperands* move) {
   // This move's source may have changed due to swaps to resolve cycles and so
   // it may now be the last move in the cycle.  If so remove it.
   source = move->source();
-  if (source.EqualsCanonicalized(destination)) {
-    move->Eliminate();
-    return;
+  if (!move->IsRematerialized()) {
+    if (source.EqualsCanonicalized(destination)) {
+      move->Eliminate();
+      return;
+    }
   }
 
   // We are about to resolve this move and don't need it marked as pending, so
@@ -215,23 +242,71 @@ void GapResolver::PerformMove(ParallelMove* moves, MoveOperands* move) {
   // The move may be blocked on a (at most one) pending move, in which case we
   // have a cycle.  Search for such a blocking move and perform a swap to
   // resolve it.
+  // Note, we may find the move we're processing if it's a rematerialization
+  // and the source and destination operands are the same.
   auto blocker =
       std::find_if(moves->begin(), moves->end(), [&](MoveOperands* move) {
         return !move->IsEliminated() &&
-               move->source().InterferesWith(destination);
+               move->source().InterferesWith(destination) &&
+               !move->source_is_gap_move();
       });
-  if (blocker == moves->end()) {
+  if (blocker == moves->end() ||
+      (move->IsRematerialized() && *blocker == move)) {
     // The easy case: This move is not blocked.
-    assembler_->AssembleMove(&source, &destination);
+    if (move->IsRematerialized())
+      assembler_->AssembleRematerialization(move->rematerialized());
+    else if (!move->omitted())
+      assembler_->AssembleMove(&source, &destination);
+    else
+      TRACE("PerformMove: Omitting unnecessary spill for vreg %d\n",
+            move->vreg());
     move->Eliminate();
     return;
   }
 
-  // Ensure source is a register or both are stack slots, to limit swap cases.
-  if (source.IsStackSlot() || source.IsFPStackSlot()) {
-    std::swap(source, destination);
+  if (move->IsRematerialized()) {
+    // We have a rematerialization involving a swap. Unlike with a
+    // non-rematerialized move, both values are not still available after
+    // doing the move. This means that we can't just update the source
+    // operands of other moves in this gap to refer to the new location
+    // of that value - it doesn't exist any more.
+    //
+    // We therefore need to find any such moves and perform them first.
+    // The value which was in the destination will be available in the source
+    // location, but the value which was in the source will NOT be available
+    // in the destination. Find and process any moves that require the source
+    // value.
+    for (auto other : *moves) {
+      if (other->IsEliminated()) continue;
+      if (other == move || other == *blocker) continue;
+      if (source.EqualsCanonicalized(other->source()))
+        PerformMove(moves, other);
+    }
+
+    // Assemble rematerialization, and move original value in destination to
+    // source when done. Note: rematerializations always have a register as
+    // destination, and may have a register or stack-slot as source. If the
+    // source is a stack-slot, the rematerialized instruction doesn't actually
+    // use it, it's just the stack-slot that the value was spilled to.
+    //
+    // In that case, we can just write the destination value to the stack-slot
+    // and then do a normal rematerialization. It's only in the register to
+    // register case that we need to use AssembleRematerializaationSwap.
+    DCHECK(destination.IsRegister());
+    if (source.IsStackSlot()) {
+      assembler_->AssembleMove(&destination, &source);
+      assembler_->AssembleRematerialization(move->rematerialized());
+    } else {
+      DCHECK(source.IsRegister());
+      assembler_->AssembleRematerializationSwap(move->rematerialized());
+    }
+  } else {
+    // Ensure source is a register or both are stack slots, to limit swap cases.
+    if (source.IsStackSlot() || source.IsFPStackSlot()) {
+      std::swap(source, destination);
+    }
+    assembler_->AssembleSwap(&source, &destination);
   }
-  assembler_->AssembleSwap(&source, &destination);
   move->Eliminate();
 
   // Update outstanding moves whose source may now have been moved.
@@ -259,6 +334,7 @@ void GapResolver::PerformMove(ParallelMove* moves, MoveOperands* move) {
   } else {
     for (auto other : *moves) {
       if (other->IsEliminated()) continue;
+      if (other->IsRematerialized() && other->source_is_gap_move()) continue;
       if (source.EqualsCanonicalized(other->source())) {
         other->set_source(destination);
       } else if (destination.EqualsCanonicalized(other->source())) {
@@ -270,3 +346,4 @@ void GapResolver::PerformMove(ParallelMove* moves, MoveOperands* move) {
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8
+#undef TRACE

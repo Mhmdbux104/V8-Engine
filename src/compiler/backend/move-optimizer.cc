@@ -15,10 +15,20 @@ namespace {
 struct MoveKey {
   InstructionOperand source;
   InstructionOperand destination;
+  int rematerialized_index;
+  bool source_is_gap_move;
+  bool omitted;
 };
 
 struct MoveKeyCompare {
   bool operator()(const MoveKey& a, const MoveKey& b) const {
+    // If the index is the same, the instruction and vreg will also
+    // be the same.
+    if (a.rematerialized_index != b.rematerialized_index)
+      return (a.rematerialized_index < b.rematerialized_index);
+    if (a.source_is_gap_move != b.source_is_gap_move)
+      return (!a.source_is_gap_move && b.source_is_gap_move);
+    if (a.omitted != b.omitted) return (!a.omitted && b.omitted);
     if (a.source.EqualsCanonicalized(b.source)) {
       return a.destination.CompareCanonicalized(b.destination);
     }
@@ -48,6 +58,8 @@ class OperandSet {
     }
     return false;
   }
+
+  bool Empty() const { return (set_->size() == 0); }
 
   bool ContainsOpOrAlias(const InstructionOperand& op) const {
     if (Contains(op)) return true;
@@ -124,11 +136,21 @@ int FindFirstNonEmptySlot(const Instruction* instr) {
   return i;
 }
 
+void InitMoveKey(MoveKey& key, const MoveOperands* move) {
+  key.source = move->source();
+  key.destination = move->destination();
+  key.rematerialized_index = move->rematerialized_index();
+  key.source_is_gap_move = move->source_is_gap_move();
+  key.omitted = move->omitted();
+}
+
 }  // namespace
 
-MoveOptimizer::MoveOptimizer(Zone* local_zone, InstructionSequence* code)
+MoveOptimizer::MoveOptimizer(Zone* local_zone, InstructionSequence* code,
+                             RegisterAllocationData* data)
     : local_zone_(local_zone),
       code_(code),
+      data_(data),
       local_vector_(local_zone),
       operand_buffer1(local_zone),
       operand_buffer2(local_zone) {}
@@ -240,6 +262,11 @@ void MoveOptimizer::MigrateMoves(Instruction* to, Instruction* from) {
     // We assume CompressMoves has happened before this, which means we don't
     // have more than one assignment to dest.
     src_cant_be.InsertOp(move->destination());
+    // If rematerializing and source_is_gap_move, don't allow the move which
+    // loads the input value to be migrated.
+    if (move->IsRematerialized() && move->source_is_gap_move()) {
+      dst_cant_be.InsertOp(move->source());
+    }
   }
 
   ZoneSet<MoveKey, MoveKeyCompare> move_candidates(local_zone());
@@ -248,7 +275,8 @@ void MoveOptimizer::MigrateMoves(Instruction* to, Instruction* from) {
   for (MoveOperands* move : *from_moves) {
     if (move->IsRedundant()) continue;
     if (!dst_cant_be.ContainsOpOrAlias(move->destination())) {
-      MoveKey key = {move->source(), move->destination()};
+      MoveKey key;
+      InitMoveKey(key, move);
       move_candidates.insert(key);
     }
   }
@@ -273,9 +301,13 @@ void MoveOptimizer::MigrateMoves(Instruction* to, Instruction* from) {
   ParallelMove to_move(local_zone());
   for (MoveOperands* move : *from_moves) {
     if (move->IsRedundant()) continue;
-    MoveKey key = {move->source(), move->destination()};
+    MoveKey key;
+    InitMoveKey(key, move);
     if (move_candidates.find(key) != move_candidates.end()) {
-      to_move.AddMove(move->source(), move->destination(), code_zone());
+      to_move.AddMove(move->source(), move->destination(),
+                      move->rematerialized(), move->rematerialized_index(),
+                      move->vreg(), move->source_is_gap_move(), move->omitted(),
+                      move->input_vreg(), code_zone());
       move->Eliminate();
     }
   }
@@ -302,7 +334,7 @@ void MoveOptimizer::CompressMoves(ParallelMove* left, MoveOpVector* right) {
     // merging the two gaps.
     for (MoveOperands* move : *right) {
       if (move->IsRedundant()) continue;
-      left->PrepareInsertAfter(move, &eliminated);
+      left->PrepareInsertAfter(move, &eliminated, data_, code_->zone());
     }
     // Eliminate dead moves.
     for (MoveOperands* to_eliminate : eliminated) {
@@ -406,9 +438,8 @@ void MoveOptimizer::OptimizeMerge(InstructionBlock* block) {
     }
     for (const MoveOperands* move : *instr->parallel_moves()[0]) {
       if (move->IsRedundant()) continue;
-      InstructionOperand src = move->source();
-      InstructionOperand dst = move->destination();
-      MoveKey key = {src, dst};
+      MoveKey key;
+      InitMoveKey(key, move);
       auto res = move_map.insert(std::make_pair(key, 1));
       if (!res.second) {
         res.first->second++;
@@ -427,6 +458,7 @@ void MoveOptimizer::OptimizeMerge(InstructionBlock* block) {
     // Moves that are unique to each predecessor won't be pushed to the common
     // successor.
     OperandSet conflicting_srcs(&operand_buffer1);
+    OperandSet conflicting_dests(&operand_buffer2);
     for (auto iter = move_map.begin(), end = move_map.end(); iter != end;) {
       auto current = iter;
       ++iter;
@@ -437,14 +469,21 @@ void MoveOptimizer::OptimizeMerge(InstructionBlock* block) {
         // moves staying behind can't appear as a source of a common move,
         // because the move staying behind will clobber this destination.
         conflicting_srcs.InsertOp(dest);
+
+        // Similarly, we can't move any moves which set up the input of a move
+        // that isn't going to be moved.
+        if (current->first.source_is_gap_move)
+          conflicting_dests.InsertOp(current->first.source);
         move_map.erase(current);
       }
     }
 
     bool changed = false;
     do {
-      // If a common move can't be pushed to the common successor, then its
-      // destination also can't appear as source to any move being pushed.
+      // If a move can't be pushed to the common successor, then its
+      // destination also can't appear as source to any move being pushed,
+      // and if it's source_is_gap_move, its source also can't appear as
+      // the destination of any move being pushed..
       changed = false;
       for (auto iter = move_map.begin(), end = move_map.end(); iter != end;) {
         auto current = iter;
@@ -452,6 +491,12 @@ void MoveOptimizer::OptimizeMerge(InstructionBlock* block) {
         DCHECK_EQ(block->PredecessorCount(), current->second);
         if (conflicting_srcs.ContainsOpOrAlias(current->first.source)) {
           conflicting_srcs.InsertOp(current->first.destination);
+          move_map.erase(current);
+          changed = true;
+        }
+        if (conflicting_dests.ContainsOpOrAlias(current->first.destination)) {
+          if (current->first.source_is_gap_move)
+            conflicting_dests.InsertOp(current->first.source);
           move_map.erase(current);
           changed = true;
         }
@@ -477,11 +522,15 @@ void MoveOptimizer::OptimizeMerge(InstructionBlock* block) {
     const InstructionBlock* pred = code()->InstructionBlockAt(pred_index);
     for (MoveOperands* move : *LastInstruction(pred)->parallel_moves()[0]) {
       if (move->IsRedundant()) continue;
-      MoveKey key = {move->source(), move->destination()};
+      MoveKey key;
+      InitMoveKey(key, move);
       auto it = move_map.find(key);
       if (it != move_map.end()) {
         if (first_iteration) {
-          moves->AddMove(move->source(), move->destination());
+          moves->AddMove(move->source(), move->destination(),
+                         move->rematerialized(), move->rematerialized_index(),
+                         move->vreg(), move->source_is_gap_move(),
+                         move->omitted(), move->input_vreg(), code_zone());
         }
         move->Eliminate();
       }
@@ -516,6 +565,7 @@ bool LoadCompare(const MoveOperands* a, const MoveOperands* b) {
 // slot and keep remaining moves in the first slot.
 void MoveOptimizer::FinalizeMoves(Instruction* instr) {
   MoveOpVector& loads = local_vector();
+  MoveOpVector rematerializations(local_zone());
   DCHECK(loads.empty());
 
   ParallelMove* parallel_moves = instr->parallel_moves()[0];
@@ -523,6 +573,10 @@ void MoveOptimizer::FinalizeMoves(Instruction* instr) {
   // Find all the loads.
   for (MoveOperands* move : *parallel_moves) {
     if (move->IsRedundant()) continue;
+    if (move->IsRematerialized()) {
+      rematerializations.push_back(move);
+      continue;
+    }
     if (move->source().IsConstant() || IsSlot(move->source())) {
       loads.push_back(move);
     }
@@ -541,10 +595,20 @@ void MoveOptimizer::FinalizeMoves(Instruction* instr) {
     }
     // Nothing to be gained from splitting here.
     if (IsSlot(group_begin->destination())) continue;
+
+    // Find any rematerializations that use this load's destination, change
+    // them to use the group_begin's destination instead.
+    for (MoveOperands* remat : rematerializations) {
+      if (remat->source().EqualsCanonicalized(load->destination())) {
+        remat->set_source(group_begin->destination());
+      }
+    }
+
     // Insert new move into slot 1.
     ParallelMove* slot_1 = instr->GetOrCreateParallelMove(
         static_cast<Instruction::GapPosition>(1), code_zone());
-    slot_1->AddMove(group_begin->destination(), load->destination());
+    slot_1->AddMove(group_begin->destination(), load->destination(),
+                    load->vreg());
     load->Eliminate();
   }
   loads.clear();

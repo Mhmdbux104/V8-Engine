@@ -211,10 +211,13 @@ class FrameAccessState : public ZoneObject {
       : frame_(frame),
         access_frame_with_fp_(false),
         sp_delta_(0),
+        frame_destroyed_(false),
         has_frame_(false) {}
 
   const Frame* frame() const { return frame_; }
   V8_EXPORT_PRIVATE void MarkHasFrame(bool state);
+  void MarkFrameDestroyed() { frame_destroyed_ = true; }
+  bool IsFrameDestroyed() { return frame_destroyed_; }
 
   int sp_delta() const { return sp_delta_; }
   void ClearSPDelta() { sp_delta_ = 0; }
@@ -250,6 +253,7 @@ class FrameAccessState : public ZoneObject {
   const Frame* const frame_;
   bool access_frame_with_fp_;
   int sp_delta_;
+  bool frame_destroyed_;
   bool has_frame_;
 };
 }  // namespace compiler
