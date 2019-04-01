@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd247a2a_0da5119b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-04-01T09:22:48Z",
+      "side": 1,
+      "message": "nit: Lets add a short comment saying that callers need to hold/acquire the {mutex_} before calling this, especially since there are two mutexes going on in this class. Or alternatively (or additionally), would it be safe to add a {DCHECK(!mutex_.TryLock())} at the beginning of the function?",
+      "range": {
+        "startLine": 317,
+        "startChar": 7,
+        "endLine": 317,
+        "endChar": 35
+      },
+      "revId": "01ce7aeb2c4920fa23956410905d11ff5e8994c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33cfbef5_829afb02",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1870,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-04-01T09:22:48Z",
+      "side": 1,
+      "message": "suggestion: This seems to be already subsumed by the loop below. Would it make sense to drop this early return but preserve this useful comment right in front of the loop?",
+      "range": {
+        "startLine": 1868,
+        "startChar": 0,
+        "endLine": 1870,
+        "endChar": 42
+      },
+      "revId": "01ce7aeb2c4920fa23956410905d11ff5e8994c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
