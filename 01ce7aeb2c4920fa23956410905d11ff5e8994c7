@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "c53d0c4b_43f5e65e",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-04-01T12:19:50Z",
+      "side": 1,
+      "message": "nit: This constant is consistently used in its +1\u0027ed version or compared against with {\u003c\u003d}. I would vote to change the semantics of this constant to kNumberOfTiers and set it to 2.",
+      "range": {
+        "startLine": 223,
+        "startChar": 61,
+        "endLine": 223,
+        "endChar": 73
+      },
+      "revId": "01ce7aeb2c4920fa23956410905d11ff5e8994c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e418a9f_b007769b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-04-01T12:19:50Z",
+      "side": 1,
+      "message": "nit: Not sure it makes sense to have a constant for this, all the other loops use a for-of style iteration over the {num_units_} array which would always start with 0 anyways. This constant seems to give the false impression as if the starting index was configurable somehow. Should we just drop the constant and hard-code {0} here instead?",
+      "range": {
+        "startLine": 239,
+        "startChar": 20,
+        "endLine": 239,
+        "endChar": 28
+      },
+      "revId": "01ce7aeb2c4920fa23956410905d11ff5e8994c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd247a2a_0da5119b",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 3
@@ -46,6 +92,29 @@
       "revId": "01ce7aeb2c4920fa23956410905d11ff5e8994c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "774310b9_e3023acd",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-04-01T12:19:50Z",
+      "side": 1,
+      "message": "suggestion: Lets add a brief comment here mentioning that this task-id might/will actually collide with one of the background tasks. As discussed, all that will happen is a contention on the queue for that particular task which we happily accept for this path. There are a bunch of TODOs about this path and how to improve it at the call-site anyways.",
+      "range": {
+        "startLine": 645,
+        "startChar": 16,
+        "endLine": 645,
+        "endChar": 33
+      },
+      "revId": "01ce7aeb2c4920fa23956410905d11ff5e8994c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
