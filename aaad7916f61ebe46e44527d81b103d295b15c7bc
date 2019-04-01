@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ecbf7773_e42bcb4d",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2132,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-04-01T18:12:18Z",
+      "side": 1,
+      "message": "Can you add a comment here explaining the rationale behind running this phase (sort of) again at this point? That\u0027ll save us some time in the future when we will inevitably wonder why we do this twice :-)",
+      "revId": "aaad7916f61ebe46e44527d81b103d295b15c7bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
