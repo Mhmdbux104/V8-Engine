@@ -145,14 +145,15 @@ void CSAGenerator::ProcessArgumentsCommon(
     std::vector<std::string>* constexpr_arguments, Stack<std::string>* stack) {
   for (auto it = parameter_types.rbegin(); it != parameter_types.rend(); ++it) {
     const Type* type = *it;
-    VisitResult arg;
-    if (type->IsConstexpr()) {
-      args->push_back(std::move(constexpr_arguments->back()));
+    size_t constexpr_count = type->GetConstexprValueCount();
+    for (size_t i = 0; i < constexpr_count; ++i) {
+      args->push_back(constexpr_arguments->back());
       constexpr_arguments->pop_back();
-    } else {
+    }
+    if (!type->IsConstexpr()) {
       std::stringstream s;
       size_t slot_count = LoweredSlotCount(type);
-      VisitResult arg = VisitResult(type, stack->TopRange(slot_count));
+      VisitResult arg = VisitResult(type, stack->TopRange(slot_count), {});
       EmitCSAValue(arg, *stack, s);
       args->push_back(s.str());
       stack->PopMany(slot_count);
@@ -248,18 +249,18 @@ void CSAGenerator::EmitInstruction(const CallIntrinsicInstruction& instruction,
     // Special case classes that may not always have a fixed size (e.g.
     // JSObjects). Their size must be fetched from the map.
     if (class_type != TypeOracle::GetJSObjectType()) {
-      out_ << "CodeStubAssembler(state_).IntPtrConstant((";
+      out_ << " CodeStubAssembler(state_).IntPtrConstant((";
       args[0] = std::to_string(class_type->size());
     } else {
-      out_ << "CodeStubAssembler(state_).TimesTaggedSize(CodeStubAssembler("
+      out_ << " CodeStubAssembler(state_).TimesTaggedSize(CodeStubAssembler("
               "state_).LoadMapInstanceSizeInWords(";
     }
   } else if (instruction.intrinsic->ExternalName() == "%Allocate") {
     out_ << "ca_.UncheckedCast<" << return_type->GetGeneratedTNodeTypeName()
-         << ">(CodeStubAssembler(state_).Allocate";
+         << ">( CodeStubAssembler(state_).Allocate";
   } else if (instruction.intrinsic->ExternalName() ==
              "%AllocateInternalClass") {
-    out_ << "CodeStubAssembler(state_).AllocateUninitializedFixedArray";
+    out_ << " CodeStubAssembler(state_).AllocateUninitializedFixedArray";
   } else {
     ReportError("no built in intrinsic with name " +
                 instruction.intrinsic->ExternalName());
@@ -276,9 +277,9 @@ void CSAGenerator::EmitInstruction(const CallIntrinsicInstruction& instruction,
     out_ << ");\n";
   }
   if (instruction.intrinsic->ExternalName() == "%Allocate") {
-    out_ << "    CodeStubAssembler(state_).InitializeFieldsWithRoot("
+    out_ << "     CodeStubAssembler(state_).InitializeFieldsWithRoot("
          << results[0] << ", ";
-    out_ << "CodeStubAssembler(state_).IntPtrConstant("
+    out_ << " CodeStubAssembler(state_).IntPtrConstant("
          << std::to_string(ClassType::cast(return_type)->size()) << "), ";
     PrintCommaSeparatedList(out_, args);
     out_ << ", RootIndex::kUndefinedValue);\n";
@@ -435,7 +436,7 @@ void CSAGenerator::EmitInstruction(const CallBuiltinInstruction& instruction,
   std::vector<const Type*> result_types =
       LowerType(instruction.builtin->signature().return_type);
   if (instruction.is_tailcall) {
-    out_ << "   CodeStubAssembler(state_).TailCallBuiltin(Builtins::k"
+    out_ << "    CodeStubAssembler(state_).TailCallBuiltin(Builtins::k"
          << instruction.builtin->ExternalName() << ", ";
     PrintCommaSeparatedList(out_, arguments);
     out_ << ");\n";
@@ -454,7 +455,7 @@ void CSAGenerator::EmitInstruction(const CallBuiltinInstruction& instruction,
       stack->Push(result_name);
       out_ << "    " << result_name << " = ";
       if (generated_type != "Object") out_ << "TORQUE_CAST(";
-      out_ << "CodeStubAssembler(state_).CallBuiltin(Builtins::k"
+      out_ << " CodeStubAssembler(state_).CallBuiltin(Builtins::k"
            << instruction.builtin->ExternalName() << ", ";
       PrintCommaSeparatedList(out_, arguments);
       if (generated_type != "Object") out_ << ")";
@@ -464,7 +465,7 @@ void CSAGenerator::EmitInstruction(const CallBuiltinInstruction& instruction,
       DCHECK_EQ(0, result_types.size());
       // TODO(tebbi): Actually, builtins have to return a value, so we should
       // not have to handle this case.
-      out_ << "    CodeStubAssembler(state_).CallBuiltin(Builtins::k"
+      out_ << "     CodeStubAssembler(state_).CallBuiltin(Builtins::k"
            << instruction.builtin->ExternalName() << ", ";
       PrintCommaSeparatedList(out_, arguments);
       out_ << ");\n";
@@ -495,7 +496,7 @@ void CSAGenerator::EmitInstruction(
   out_ << "    compiler::TNode<" << generated_type << "> " << stack->Top()
        << " = ";
   if (generated_type != "Object") out_ << "TORQUE_CAST(";
-  out_ << "CodeStubAssembler(state_).CallBuiltinPointer(Builtins::"
+  out_ << " CodeStubAssembler(state_).CallBuiltinPointer(Builtins::"
           "CallableFor(ca_."
           "isolate(),"
           "ExampleBuiltinForTorqueFunctionPointerType("
@@ -561,7 +562,7 @@ void CSAGenerator::EmitInstruction(const CallRuntimeInstruction& instruction,
     ReportError("runtime function must have at most one result");
   }
   if (instruction.is_tailcall) {
-    out_ << "    CodeStubAssembler(state_).TailCallRuntime(Runtime::k"
+    out_ << "     CodeStubAssembler(state_).TailCallRuntime(Runtime::k"
          << instruction.runtime_function->ExternalName() << ", ";
     PrintCommaSeparatedList(out_, arguments);
     out_ << ");\n";
@@ -578,19 +579,19 @@ void CSAGenerator::EmitInstruction(const CallRuntimeInstruction& instruction,
     if (result_types.size() == 1) {
       stack->Push(result_name);
       out_ << "    " << result_name
-           << " = TORQUE_CAST(CodeStubAssembler(state_).CallRuntime(Runtime::k"
+           << " = TORQUE_CAST( CodeStubAssembler(state_).CallRuntime(Runtime::k"
            << instruction.runtime_function->ExternalName() << ", ";
       PrintCommaSeparatedList(out_, arguments);
       out_ << "));\n";
       out_ << "    USE(" << result_name << ");\n";
     } else {
       DCHECK_EQ(0, result_types.size());
-      out_ << "    CodeStubAssembler(state_).CallRuntime(Runtime::k"
+      out_ << "     CodeStubAssembler(state_).CallRuntime(Runtime::k"
            << instruction.runtime_function->ExternalName() << ", ";
       PrintCommaSeparatedList(out_, arguments);
       out_ << ");\n";
       if (return_type == TypeOracle::GetNeverType()) {
-        out_ << "    CodeStubAssembler(state_).Unreachable();\n";
+        out_ << "     CodeStubAssembler(state_).Unreachable();\n";
       } else {
         DCHECK(return_type == TypeOracle::GetVoidType());
       }
@@ -652,7 +653,7 @@ void CSAGenerator::EmitInstruction(const ReturnInstruction& instruction,
   if (*linkage_ == Builtin::kVarArgsJavaScript) {
     out_ << "    " << ARGUMENTS_VARIABLE_STRING << "->PopAndReturn(";
   } else {
-    out_ << "    CodeStubAssembler(state_).Return(";
+    out_ << "     CodeStubAssembler(state_).Return(";
   }
   out_ << stack->Pop() << ");\n";
 }
@@ -660,7 +661,7 @@ void CSAGenerator::EmitInstruction(const ReturnInstruction& instruction,
 void CSAGenerator::EmitInstruction(
     const PrintConstantStringInstruction& instruction,
     Stack<std::string>* stack) {
-  out_ << "    CodeStubAssembler(state_).Print("
+  out_ << "     CodeStubAssembler(state_).Print("
        << StringLiteralQuote(instruction.message) << ");\n";
 }
 
@@ -669,16 +670,16 @@ void CSAGenerator::EmitInstruction(const AbortInstruction& instruction,
   switch (instruction.kind) {
     case AbortInstruction::Kind::kUnreachable:
       DCHECK(instruction.message.empty());
-      out_ << "    CodeStubAssembler(state_).Unreachable();\n";
+      out_ << "     CodeStubAssembler(state_).Unreachable();\n";
       break;
     case AbortInstruction::Kind::kDebugBreak:
       DCHECK(instruction.message.empty());
-      out_ << "    CodeStubAssembler(state_).DebugBreak();\n";
+      out_ << "     CodeStubAssembler(state_).DebugBreak();\n";
       break;
     case AbortInstruction::Kind::kAssertionFailure: {
       std::string file =
           StringLiteralQuote(SourceFileMap::GetSource(instruction.pos.source));
-      out_ << "    CodeStubAssembler(state_).FailAssert("
+      out_ << "     CodeStubAssembler(state_).FailAssert("
            << StringLiteralQuote(instruction.message) << ", " << file << ", "
            << instruction.pos.start.line + 1 << ");\n";
       break;
@@ -710,7 +711,7 @@ void CSAGenerator::EmitInstruction(
     out_ << field.name_and_type.type->GetGeneratedTypeName() << " "
          << result_name << " = ca_.UncheckedCast<"
          << field.name_and_type.type->GetGeneratedTNodeTypeName()
-         << ">(CodeStubAssembler(state_).LoadObjectField(" << stack->Top()
+         << ">( CodeStubAssembler(state_).LoadObjectField(" << stack->Top()
          << ", " << field.aggregate->GetGeneratedTNodeTypeName() << "::k"
          << CamelifyString(field.name_and_type.name) << "Offset, "
          << machine_type + "));\n";
@@ -718,7 +719,7 @@ void CSAGenerator::EmitInstruction(
     out_ << field.name_and_type.type->GetGeneratedTypeName() << " "
          << result_name << " = ca_.UncheckedCast<"
          << field.name_and_type.type->GetGeneratedTNodeTypeName()
-         << ">(CodeStubAssembler(state_).UnsafeLoadFixedArrayElement("
+         << ">( CodeStubAssembler(state_).UnsafeLoadFixedArrayElement("
          << stack->Top() << ", " << (field.offset / kTaggedSize) << "));\n";
   }
   stack->Poke(stack->AboveTop() - 1, result_name);
@@ -734,10 +735,10 @@ void CSAGenerator::EmitInstruction(
   if (instruction.class_type->IsExtern()) {
     if (field.name_and_type.type->IsSubtypeOf(TypeOracle::GetTaggedType())) {
       if (field.offset == 0) {
-        out_ << "    CodeStubAssembler(state_).StoreMap(" << object << ", "
+        out_ << "     CodeStubAssembler(state_).StoreMap(" << object << ", "
              << value << ");\n";
       } else {
-        out_ << "    CodeStubAssembler(state_).StoreObjectField(" << object
+        out_ << "     CodeStubAssembler(state_).StoreObjectField(" << object
              << ", " << field.offset << ", " << value << ");\n";
       }
     } else {
@@ -749,12 +750,12 @@ void CSAGenerator::EmitInstruction(
       if (field.offset == 0) {
         ReportError("the first field in a class object must be a map");
       }
-      out_ << "    CodeStubAssembler(state_).StoreObjectFieldNoWriteBarrier("
+      out_ << "     CodeStubAssembler(state_).StoreObjectFieldNoWriteBarrier("
            << object << ", " << field.offset << ", " << value << ", "
            << machine_type << ".representation());\n";
     }
   } else {
-    out_ << "    CodeStubAssembler(state_).UnsafeStoreFixedArrayElement("
+    out_ << "     CodeStubAssembler(state_).UnsafeStoreFixedArrayElement("
          << object << ", " << (field.offset / kTaggedSize) << ", " << value
          << ");\n";
   }
