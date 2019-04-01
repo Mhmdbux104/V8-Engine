@@ -697,12 +697,14 @@ struct NameAndTypeExpression {
 
 struct StructFieldExpression {
   NameAndTypeExpression name_and_type;
+  bool is_const;
 };
 
 struct ClassFieldExpression {
   NameAndTypeExpression name_and_type;
   base::Optional<std::string> index;
   bool weak;
+  bool is_const;
 };
 
 struct LabelAndTypes {
