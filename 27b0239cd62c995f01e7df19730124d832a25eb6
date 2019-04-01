@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9655b31f_0788449a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-01T11:27:15Z",
+      "side": 1,
+      "message": "Why did you switch back to \"Isolate*\" here?\nCan we switch back to the previous version (patch set 13)?\nThe background is that we want to remove dependences on the Isolate as much as possible, so we shouldn\u0027t introduce new Isolate*.",
+      "revId": "27b0239cd62c995f01e7df19730124d832a25eb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

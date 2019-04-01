@@ -195,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "89e6b29a_8b6dc791",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-01T11:27:15Z",
+      "side": 1,
+      "message": "I meant the other parenthesis, sorry. The ones you removed are indeed needed (by style guide), but \"\u0026(compilation_hints[hint_index])\" can be written as \"\u0026compilation_hints[hint_index]\".",
+      "parentUuid": "fd97b763_b3d7d67e",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9775349b_01ae0c8d",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 13
@@ -382,6 +400,24 @@
     },
     {
       "key": {
+        "uuid": "012bdd27_d975c84f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1357,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-01T11:27:15Z",
+      "side": 1,
+      "message": "Ack, thanks!",
+      "parentUuid": "e50761eb_d0443ad7",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aff48b31_0cf7cd9e",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 13
@@ -452,6 +488,24 @@
     },
     {
       "key": {
+        "uuid": "e32299f8_1200e777",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1567,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-01T11:27:15Z",
+      "side": 1,
+      "message": "Ack, thanks!",
+      "parentUuid": "cc757aa6_71462dda",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2bcfe9af_56b81e19",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 13
@@ -516,6 +570,24 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "97e85915_f7880a3a",
+      "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53cf867c_40b57f39",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-01T11:27:15Z",
+      "side": 1,
+      "message": "Thanks, much nicer!",
+      "parentUuid": "963586d8_1783b879",
       "revId": "c4b93ab10aa9c1c52a0c47e7a7a88e7ae7a6da49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
