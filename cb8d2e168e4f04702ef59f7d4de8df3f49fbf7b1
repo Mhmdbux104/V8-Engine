@@ -16,6 +16,24 @@
       "revId": "cb8d2e168e4f04702ef59f7d4de8df3f49fbf7b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "663fbd00_4f30e275",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-01T15:30:02Z",
+      "side": 1,
+      "message": "I was trying to optimize memory usage here, but that\u0027s probably not worth it :)\nIn the most common case, there are no dead code objects anyway.\nMaintaining a map of native modules to vectors of dead code now, that makes the code a lot simpler.",
+      "parentUuid": "338096ba_5a039b3e",
+      "revId": "cb8d2e168e4f04702ef59f7d4de8df3f49fbf7b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
