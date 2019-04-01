@@ -265,11 +265,12 @@ class ImplementationVisitor : public FileVisitor {
 
   size_t InitializeAggregateHelper(
       const AggregateType* aggregate_type, VisitResult allocate_result,
-      const InitializerResults& initializer_results);
+      const InitializerResults& initializer_results,
+      std::vector<std::string>* constexpr_values);
 
-  void InitializeAggregate(const AggregateType* aggregate_type,
-                           VisitResult allocate_result,
-                           const InitializerResults& initializer_results);
+  VisitResult InitializeAggregate(
+      const AggregateType* aggregate_type, VisitResult allocate_result,
+      const InitializerResults& initializer_results);
 
   VisitResult TemporaryUninitializedStruct(const StructType* struct_type,
                                            const std::string& reason);
@@ -355,6 +356,7 @@ class ImplementationVisitor : public FileVisitor {
                               BindingsManager<LocalLabel>);
   DECLARE_CONTEXTUAL_VARIABLE(CurrentCallable, Callable*);
   DECLARE_CONTEXTUAL_VARIABLE(CurrentReturnValue, base::Optional<VisitResult>);
+  DECLARE_CONTEXTUAL_VARIABLE(CurrentReturnCount, size_t);
 
   // A BindingsManagersScope has to be active for local bindings to be created.
   // Shadowing an existing BindingsManagersScope by creating a new one hides all
@@ -403,8 +405,10 @@ class ImplementationVisitor : public FileVisitor {
       visitor_->assembler().DeleteRange(
           StackRange{base_, result.stack_range().begin()});
       base_ = visitor_->assembler().CurrentStack().AboveTop();
-      return VisitResult(result.type(), visitor_->assembler().TopRange(
-                                            result.stack_range().Size()));
+      return VisitResult(
+          result.type(),
+          visitor_->assembler().TopRange(result.stack_range().Size()),
+          result.constexpr_values());
     }
 
     void Close() {
@@ -521,8 +525,11 @@ class ImplementationVisitor : public FileVisitor {
   std::vector<Binding<LocalLabel>*> LabelsFromIdentifiers(
       const std::vector<std::string>& names);
 
-  StackRange LowerParameter(const Type* type, const std::string& parameter_name,
-                            Stack<std::string>* lowered_parameters);
+  std::pair<base::Optional<StackRange>, std::vector<std::string>>
+  LowerParameter(const Type* type, const std::string& parameter_name,
+                 Stack<std::string>* lowered_parameters,
+                 Stack<const Type*>* lowered_parameters_types,
+                 base::Optional<std::vector<VisitResult>*> arguments);
 
   void LowerLabelParameter(const Type* type, const std::string& parameter_name,
                            std::vector<std::string>* lowered_parameters);
@@ -553,7 +560,8 @@ class ImplementationVisitor : public FileVisitor {
   void SetReturnValue(VisitResult return_value) {
     base::Optional<VisitResult>& current_return_value =
         CurrentReturnValue::Get();
-    DCHECK_IMPLIES(current_return_value, *current_return_value == return_value);
+    DCHECK_IMPLIES(current_return_value, current_return_value->stack_range() ==
+                                             return_value.stack_range());
     current_return_value = std::move(return_value);
   }
 
