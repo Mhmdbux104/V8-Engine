@@ -56,7 +56,8 @@ class RelocInfo {
 
     CODE_TARGET,
     RELATIVE_CODE_TARGET,  // LAST_CODE_TARGET_MODE
-    EMBEDDED_OBJECT,       // LAST_GCED_ENUM
+    COMPRESSED_EMBEDDED_OBJECT,
+    EMBEDDED_OBJECT,  // LAST_GCED_ENUM
 
     WASM_CALL,  // FIRST_SHAREABLE_RELOC_MODE
     WASM_STUB_CALL,
@@ -131,6 +132,12 @@ class RelocInfo {
   }
   static constexpr bool IsEmbeddedObject(Mode mode) {
     return mode == EMBEDDED_OBJECT;
+  }
+  static constexpr bool IsCompressedEmbeddedObject(Mode mode) {
+    return mode == COMPRESSED_EMBEDDED_OBJECT;
+  }
+  static constexpr bool IsEmbeddedObjectMode(Mode mode) {
+    return mode > LAST_CODE_TARGET_MODE && mode <= LAST_GCED_ENUM;
   }
   static constexpr bool IsRuntimeEntry(Mode mode) {
     return mode == RUNTIME_ENTRY;
@@ -316,6 +323,7 @@ class RelocInfo {
   // Code::CopyFromNoFlush after code generation.
   static int PostCodegenRelocationMask() {
     return ModeMask(RelocInfo::CODE_TARGET) |
+           ModeMask(RelocInfo::COMPRESSED_EMBEDDED_OBJECT) |
            ModeMask(RelocInfo::EMBEDDED_OBJECT) |
            ModeMask(RelocInfo::RUNTIME_ENTRY) |
            ModeMask(RelocInfo::RELATIVE_CODE_TARGET) | kApplyMask;

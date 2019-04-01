@@ -1000,10 +1000,13 @@ void PipelineCompilationJob::RegisterWeakObjectsInOptimizedCode(
   std::vector<Handle<Map>> retained_maps;
   {
     DisallowHeapAllocation no_gc;
-    int const mode_mask = RelocInfo::ModeMask(RelocInfo::EMBEDDED_OBJECT);
+    int const mode_mask =
+        RelocInfo::ModeMask(RelocInfo::EMBEDDED_OBJECT) |
+        RelocInfo::ModeMask(RelocInfo::COMPRESSED_EMBEDDED_OBJECT);
     for (RelocIterator it(*code, mode_mask); !it.done(); it.next()) {
       RelocInfo::Mode mode = it.rinfo()->rmode();
-      if (mode == RelocInfo::EMBEDDED_OBJECT &&
+      if ((mode == RelocInfo::EMBEDDED_OBJECT ||
+           mode == RelocInfo::COMPRESSED_EMBEDDED_OBJECT) &&
           code->IsWeakObjectInOptimizedCode(it.rinfo()->target_object())) {
         Handle<HeapObject> object(HeapObject::cast(it.rinfo()->target_object()),
                                   isolate);
