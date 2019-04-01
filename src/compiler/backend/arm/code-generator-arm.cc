@@ -8,6 +8,7 @@
 #include "src/boxed-float.h"
 #include "src/compiler/backend/code-generator-impl.h"
 #include "src/compiler/backend/gap-resolver.h"
+#include "src/compiler/backend/instruction-rematerializer.h"
 #include "src/compiler/node-matchers.h"
 #include "src/compiler/osr.h"
 #include "src/double.h"
@@ -532,6 +533,7 @@ void CodeGenerator::AssemblePrepareTailCall() {
   if (frame_access_state()->has_frame()) {
     __ ldr(lr, MemOperand(fp, StandardFrameConstants::kCallerPCOffset));
     __ ldr(fp, MemOperand(fp, StandardFrameConstants::kCallerFPOffset));
+    frame_access_state()->MarkFrameDestroyed();
   }
   frame_access_state()->SetFrameAccessToSP();
 }
@@ -722,6 +724,9 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
   __ MaybeCheckConstPool();
   InstructionCode opcode = instr->opcode();
   ArchOpcode arch_opcode = ArchOpcodeField::decode(opcode);
+
+  if (instr->IsEliminated()) return kSuccess;
+
   switch (arch_opcode) {
     case kArchCallCodeObject: {
       if (instr->InputAt(0)->IsImmediate()) {
@@ -928,6 +933,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       DCHECK_EQ(LeaveCC, i.OutputSBit());
       unwinding_info_writer_.MarkBlockWillExit();
       break;
+    case kArchParameter:
     case kArchNop:
       // don't emit code for nops.
       DCHECK_EQ(LeaveCC, i.OutputSBit());
@@ -3194,6 +3200,172 @@ void CodeGenerator::AssembleReturn(InstructionOperand* pop) {
 }
 
 void CodeGenerator::FinishCode() { __ CheckConstPool(true, false); }
+
+void CodeGenerator::AssembleRematerialization(Instruction* instr) {
+  if (instr->InputCount() > 0) {
+    // Note: Some code in the MoveOperand handling may have changed our input
+    // register to refer to a stack slot. If that happens, load the value into
+    // our output register and use that as the input register as well
+    InstructionOperand* input_reg = instr->InputAt(0);
+    if (input_reg->IsStackSlot() || input_reg->IsConstant()) {
+      AssembleMove(input_reg, instr->Output());
+      *input_reg = *instr->Output();
+    }
+  }
+
+  // Note: This should match src/compiler/arm/instruction-rematerializer.cc
+  ArmOperandConverter i(this, instr);
+  InstructionCode opcode = instr->opcode();
+  ArchOpcode arch_opcode = ArchOpcodeField::decode(opcode);
+
+  switch (arch_opcode) {
+    case kArchStackPointer:
+      __ mov(i.OutputRegister(), sp);
+      break;
+    case kArchFramePointer:
+      __ mov(i.OutputRegister(), fp);
+      break;
+    case kArchParentFramePointer:
+      if (frame_access_state()->has_frame()) {
+        __ ldr(i.OutputRegister(), MemOperand(fp, 0));
+      } else {
+        __ mov(i.OutputRegister(), fp);
+      }
+      break;
+    case kArmAdd:
+      __ add(i.OutputRegister(), i.InputRegister(0), i.InputOperand2(1),
+             LeaveCC);
+      break;
+    case kArmAnd:
+      __ and_(i.OutputRegister(), i.InputRegister(0), i.InputOperand2(1),
+              LeaveCC);
+      break;
+    case kArmBic:
+      __ bic(i.OutputRegister(), i.InputRegister(0), i.InputOperand2(1),
+             LeaveCC);
+      break;
+    case kArmOrr:
+      __ orr(i.OutputRegister(), i.InputRegister(0), i.InputOperand2(1),
+             LeaveCC);
+      break;
+    case kArmEor:
+      __ eor(i.OutputRegister(), i.InputRegister(0), i.InputOperand2(1),
+             LeaveCC);
+      break;
+    case kArmSub:
+      __ sub(i.OutputRegister(), i.InputRegister(0), i.InputOperand2(1),
+             LeaveCC);
+      break;
+    case kArmRsb:
+      __ rsb(i.OutputRegister(), i.InputRegister(0), i.InputOperand2(1),
+             LeaveCC);
+      break;
+    case kArmBfc: {
+      CpuFeatureScope scope(tasm(), ARMv7);
+      __ bfc(i.OutputRegister(), i.InputInt8(1), i.InputInt8(2));
+      break;
+    }
+    case kArmUbfx: {
+      CpuFeatureScope scope(tasm(), ARMv7);
+      __ ubfx(i.OutputRegister(), i.InputRegister(0), i.InputInt8(1),
+              i.InputInt8(2));
+      break;
+    }
+    case kArmSbfx: {
+      CpuFeatureScope scope(tasm(), ARMv7);
+      __ sbfx(i.OutputRegister(), i.InputRegister(0), i.InputInt8(1),
+              i.InputInt8(2));
+      break;
+    }
+    case kArmSxtb:
+      __ sxtb(i.OutputRegister(), i.InputRegister(0), i.InputInt32(1));
+      break;
+    case kArmSxth:
+      __ sxth(i.OutputRegister(), i.InputRegister(0), i.InputInt32(1));
+      break;
+    case kArmUxtb:
+      __ uxtb(i.OutputRegister(), i.InputRegister(0), i.InputInt32(1));
+      break;
+    case kArmUxth:
+      __ uxth(i.OutputRegister(), i.InputRegister(0), i.InputInt32(1));
+      break;
+    case kArmMov:
+      __ Move(i.OutputRegister(), i.InputOperand2(0), i.OutputSBit());
+      break;
+    case kArmMvn:
+      __ mvn(i.OutputRegister(), i.InputOperand2(0), i.OutputSBit());
+      break;
+    case kArmRbit: {
+      CpuFeatureScope scope(tasm(), ARMv7);
+      __ rbit(i.OutputRegister(), i.InputRegister(0));
+      break;
+    }
+    case kArmClz:
+      __ clz(i.OutputRegister(), i.InputRegister(0));
+      break;
+    case kArchParameter: {
+      int orig_reg = MiscField::decode(opcode);
+      if (orig_reg == kInterpreterBytecodeArrayRegister.code()) {
+        Register pframe = fp;
+        if (frame_access_state()->has_frame()) {
+          __ ldr(i.OutputRegister(), MemOperand(fp, 0));
+          pframe = i.OutputRegister();
+        }
+        __ ldr(i.OutputRegister(),
+               MemOperand(pframe,
+                          InterpreterFrameConstants::kBytecodeArrayFromFp));
+      }
+      break;
+    }
+    case kArmLdr: {
+      // Rematerialize the ParentFramePointer if necessary
+      if (instr->InputAt(0)->IsImmediate() || instr->InputAt(0)->IsConstant()) {
+        if (frame_access_state()->has_frame() &&
+            !frame_access_state()->IsFrameDestroyed()) {
+          __ ldr(i.OutputRegister(), MemOperand(fp, 0));
+        } else {
+          __ mov(i.OutputRegister(), fp);
+        }
+        *instr->InputAt(0) = *instr->Output();
+      }
+      // Do the load
+      __ ldr(i.OutputRegister(), i.InputOffset());
+      EmitWordLoadPoisoningIfNeeded(this, opcode, i);
+      break;
+    }
+    default:
+      std::ostringstream os;
+      ArchOpcode arch_opcode = ArchOpcodeField::decode(instr->opcode());
+      os << arch_opcode;
+      PrintF(
+          "Unsupported instruction for rematerialization: "
+          "'%s' (instr %p)\n",
+          os.str().c_str(), instr);
+      UNREACHABLE();
+  }
+}
+
+void CodeGenerator::AssembleRematerializationSwap(Instruction* instr) {
+  // Assemble rematerialization, and move original value in destination to
+  // source when done
+
+  // Note: Both the input and output are registers (checked in gap-resolver.cc)
+  DCHECK_GT(instr->InputCount(), 0);
+  InstructionOperand source = *instr->InputAt(0);
+  InstructionOperand destination = *instr->Output();
+  DCHECK(source.IsRegister());
+  DCHECK(destination.IsRegister());
+
+  // Use the scratch register to store the value while we rematerialize the
+  // value (note: this means that AssembleRematerialization can't use the
+  // scratch register)
+  ArmOperandConverter g(this, nullptr);
+  UseScratchRegisterScope temps(tasm());
+  Register temp = temps.Acquire();
+  __ mov(temp, g.ToRegister(&destination));
+  AssembleRematerialization(instr);
+  __ mov(g.ToRegister(&source), temp);
+}
 
 void CodeGenerator::AssembleMove(InstructionOperand* source,
                                  InstructionOperand* destination) {

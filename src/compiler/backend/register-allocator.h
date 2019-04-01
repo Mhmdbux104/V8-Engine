@@ -7,6 +7,7 @@
 
 #include "src/base/bits.h"
 #include "src/base/compiler-specific.h"
+#include "src/compiler/backend/instruction-rematerializer.h"
 #include "src/compiler/backend/instruction.h"
 #include "src/flags.h"
 #include "src/globals.h"
@@ -111,6 +112,12 @@ class LifetimePosition final {
     DCHECK(IsValid());
     DCHECK_LE(kHalfStep, value_);
     return LifetimePosition(Start().value_ - kHalfStep);
+  }
+
+  // Returns the next lifetime position
+  LifetimePosition Next() const {
+    DCHECK(IsValid());
+    return LifetimePosition(value_ + 1);
   }
 
   // Constructs the lifetime position which does not correspond to any
@@ -237,7 +244,8 @@ class RegisterAllocationData final : public ZoneObject {
   RegisterAllocationData(const RegisterConfiguration* config,
                          Zone* allocation_zone, Frame* frame,
                          InstructionSequence* code,
-                         RegisterAllocationFlags flags,
+                         RegisterAllocationFlags flags, Code::Kind kind,
+                         CallDescriptor* descr,
                          const char* debug_name = nullptr);
 
   const ZoneVector<TopLevelLiveRange*>& live_ranges() const {
@@ -296,7 +304,9 @@ class RegisterAllocationData final : public ZoneObject {
 
   MoveOperands* AddGapMove(int index, Instruction::GapPosition position,
                            const InstructionOperand& from,
-                           const InstructionOperand& to);
+                           const InstructionOperand& to, int vreg);
+  MoveOperands* AddGapMove(int index, Instruction::GapPosition position,
+                           MoveOperands* move);
 
   bool ExistsUseWithoutDefinition();
   bool RangesDefinedInDeferredStayInDeferred();
@@ -328,6 +338,8 @@ class RegisterAllocationData final : public ZoneObject {
 
   void ResetSpillState() { spill_state_.clear(); }
 
+  InstructionRematerializer& rematerializer() { return rematerializer_; }
+
  private:
   int GetNextLiveRangeId();
 
@@ -353,6 +365,7 @@ class RegisterAllocationData final : public ZoneObject {
   int virtual_register_count_;
   RangesWithPreassignedSlots preassigned_slot_ranges_;
   ZoneVector<ZoneVector<LiveRange*>> spill_state_;
+  InstructionRematerializer rematerializer_;
   RegisterAllocationFlags flags_;
 
   DISALLOW_COPY_AND_ASSIGN(RegisterAllocationData);
@@ -487,6 +500,7 @@ class SpillRange;
 class RegisterAllocationData;
 class TopLevelLiveRange;
 class LiveRangeBundle;
+class Rematerializer;
 
 // Representation of SSA values' live ranges as a collection of (continuous)
 // intervals over the instruction ordering.
@@ -636,6 +650,18 @@ class V8_EXPORT_PRIVATE LiveRange : public NON_EXPORTED_BASE(ZoneObject) {
   bool RegisterFromBundle(int* hint) const;
   void UpdateBundleRegister(int reg) const;
 
+  void AddRematerializationInputPosition(LifetimePosition pos, Zone* zone);
+  UsePosition* GetRematerializationInputPositions() {
+    return rematerialization_input_positions_;
+  }
+
+  bool HasRematerializationUse() const {
+    return HasRematerializationUseField::decode(bits_);
+  }
+  void SetHasRematerializationUse(bool value) {
+    bits_ = HasRematerializationUseField::update(bits_, value);
+  }
+
  private:
   friend class TopLevelLiveRange;
   explicit LiveRange(int relative_id, MachineRepresentation rep,
@@ -659,6 +685,7 @@ class V8_EXPORT_PRIVATE LiveRange : public NON_EXPORTED_BASE(ZoneObject) {
   using RecombineField = BitField<bool, 21, 1>;
   using ControlFlowRegisterHint = BitField<uint8_t, 22, 6>;
   // Bit 28 is used by TopLevelLiveRange.
+  typedef BitField<bool, 29, 1> HasRematerializationUseField;
 
   // Unique among children and splinters of the same virtual register.
   int relative_id_;
@@ -668,6 +695,7 @@ class V8_EXPORT_PRIVATE LiveRange : public NON_EXPORTED_BASE(ZoneObject) {
   UsePosition* first_pos_;
   TopLevelLiveRange* top_level_;
   LiveRange* next_;
+  UsePosition* rematerialization_input_positions_;
   // This is used as a cache, it doesn't affect correctness.
   mutable UseInterval* current_interval_;
   // This is used as a cache, it doesn't affect correctness.
@@ -960,6 +988,48 @@ class V8_EXPORT_PRIVATE TopLevelLiveRange final : public LiveRange {
     return list_of_blocks_requiring_spill_operands_;
   }
 
+  bool HasLoad() const { return HasLoadField::decode(bits2_); }
+  void SetHasLoad(bool value) { bits2_ = HasLoadField::update(bits2_, value); }
+  bool FirstRangeRegisterRequired() const {
+    return FirstRangeRegisterRequiredField::decode(bits2_);
+  }
+  void SetFirstRangeRegisterRequired(bool value) {
+    bits2_ = FirstRangeRegisterRequiredField::update(bits2_, value);
+  }
+  bool HasNonRematerializedLoad() const {
+    return NonRematerializedLoadField::decode(bits2_);
+  }
+  void SetHasNonRematerializedLoad(bool value) {
+    bits2_ = NonRematerializedLoadField::update(bits2_, value);
+  }
+  bool IsRematerializationInput() const {
+    return IsRematerializationInputField::decode(bits2_);
+  }
+  void SetIsRematerializationInput(bool value) {
+    bits2_ = IsRematerializationInputField::update(bits2_, value);
+  }
+  bool GeneratedByPreviousInstruction() const {
+    return GeneratedByPreviousInstructionField::decode(bits2_);
+  }
+  void SetGeneratedByPreviousInstruction(bool value) {
+    bits2_ = GeneratedByPreviousInstructionField::update(bits2_, value);
+  }
+  bool BaseInstructionEliminated() const {
+    return BaseInstructionEliminatedField::decode(bits2_);
+  }
+  void SetBaseInstructionEliminated(bool value) {
+    bits2_ = BaseInstructionEliminatedField::update(bits2_, value);
+  }
+  bool OmitSpill() const { return OmitSpillField::decode(bits2_); }
+  void SetOmitSpill(bool value, const RegisterAllocationData* data) {
+    bits2_ = OmitSpillField::update(bits2_, value);
+    if (value && !IsSpilledOnlyInDeferredBlocks(data)) {
+      spill_start_index_ = -1;
+    }
+  }
+  void InitializeRematerializer(RegisterAllocationData* data);
+  Rematerializer* GetRematerializer(RegisterAllocationData* data);
+
  private:
   friend class LiveRange;
   void SetSplinteredFrom(TopLevelLiveRange* splinter_parent);
@@ -992,6 +1062,18 @@ class V8_EXPORT_PRIVATE TopLevelLiveRange final : public LiveRange {
   LiveRange* last_child_covers_;
   TopLevelLiveRange* splinter_;
   bool has_preassigned_slot_;
+
+  typedef BitField<bool, 0, 1> NonRematerializedLoadField;
+  typedef BitField<bool, 1, 1> HasLoadField;
+  typedef BitField<bool, 2, 1> OmitSpillField;
+  typedef BitField<bool, 3, 1> CheckedCanRematerializeField;
+  typedef BitField<bool, 4, 1> IsRematerializationInputField;
+  typedef BitField<bool, 5, 1> GeneratedByPreviousInstructionField;
+  typedef BitField<bool, 6, 1> FirstRangeRegisterRequiredField;
+  typedef BitField<bool, 7, 1> BaseInstructionEliminatedField;
+
+  uint32_t bits2_;
+  Rematerializer* rematerializer_;
 
   DISALLOW_COPY_AND_ASSIGN(TopLevelLiveRange);
 };
@@ -1333,7 +1415,8 @@ class LinearScanAllocator final : public RegisterAllocator {
   // Helper methods for allocating registers.
   bool TryReuseSpillForPhi(TopLevelLiveRange* range);
   int PickRegisterThatIsAvailableLongest(
-      LiveRange* current, int hint_reg,
+      LiveRange* current, int hint_reg, UsePosition* register_use,
+      const Vector<int>* rematerializable,
       const Vector<LifetimePosition>& free_until_pos);
   bool TryAllocateFreeReg(LiveRange* range,
                           const Vector<LifetimePosition>& free_until_pos);
@@ -1395,6 +1478,39 @@ class SpillSlotLocator final : public ZoneObject {
   DISALLOW_COPY_AND_ASSIGN(SpillSlotLocator);
 };
 
+class RematerializationInputChecker final : public ZoneObject {
+ public:
+  explicit RematerializationInputChecker(RegisterAllocationData* data);
+
+  void CheckRematerializationInputs(Zone* local_zone);
+
+ private:
+  void CheckInputsAt(LifetimePosition pos, TopLevelLiveRange* top_range,
+                     InstructionOperand operand);
+
+  RegisterAllocationData* data() const { return data_; }
+  RegisterAllocationData* const data_;
+
+  DISALLOW_COPY_AND_ASSIGN(RematerializationInputChecker);
+};
+
+class OperandRematerializer final : public ZoneObject {
+ public:
+  explicit OperandRematerializer(RegisterAllocationData* data);
+
+  void FindRematerializableOperands(Zone* local_zone);
+
+ private:
+  RegisterAllocationData* data() const { return data_; }
+  RegisterAllocationData* const data_;
+  bool CanEagerlyResolveControlFlow(const InstructionBlock* block) const;
+  void CheckRematerializationInSpilledRange(TopLevelLiveRange* top_range,
+                                            LiveRange* range,
+                                            Rematerializer* rm);
+
+  DISALLOW_COPY_AND_ASSIGN(OperandRematerializer);
+};
+
 class OperandAssigner final : public ZoneObject {
  public:
   explicit OperandAssigner(RegisterAllocationData* data);
@@ -1434,6 +1550,7 @@ class ReferenceMapPopulator final : public ZoneObject {
 };
 
 class LiveRangeBoundArray;
+class Rematerializer;
 // Insert moves of the form
 //
 //          Operand(child_(k+1)) = Operand(child_k)
@@ -1461,14 +1578,25 @@ class LiveRangeConnector final : public ZoneObject {
 
   bool CanEagerlyResolveControlFlow(const InstructionBlock* block) const;
 
+  void CheckRematerializationInSpilledRange(TopLevelLiveRange* top_range,
+                                            LiveRange* range,
+                                            Rematerializer* rm);
+
   int ResolveControlFlow(const InstructionBlock* block,
                          const InstructionOperand& cur_op,
                          const InstructionBlock* pred,
-                         const InstructionOperand& pred_op);
+                         const InstructionOperand& pred_op,
+                         TopLevelLiveRange* top_range, LiveRange* range);
 
   void CommitSpillsInDeferredBlocks(TopLevelLiveRange* range,
                                     LiveRangeBoundArray* array,
                                     Zone* temp_zone);
+
+  MoveOperands* RematerializeInstruction(ParallelMove* move,
+                                         Instruction* base_instr,
+                                         int base_instr_idx,
+                                         InstructionOperand prev_operand,
+                                         InstructionOperand cur_operand);
 
   RegisterAllocationData* const data_;
 

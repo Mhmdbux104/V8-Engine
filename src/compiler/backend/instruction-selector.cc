@@ -2488,7 +2488,7 @@ void InstructionSelector::VisitParameter(Node* node) {
                 linkage()->GetParameterSecondaryLocation(index))
           : g.DefineAsLocation(node, linkage()->GetParameterLocation(index));
 
-  Emit(kArchNop, op);
+  Emit(kArchParameter, op);
 }
 
 namespace {

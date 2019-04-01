@@ -25,7 +25,7 @@ class MoveOptimizerTest : public InstructionSequenceTest {
   void AddMove(Instruction* instr, TestOperand from, TestOperand to,
                Instruction::GapPosition pos = Instruction::START) {
     auto parallel_move = instr->GetOrCreateParallelMove(pos, zone());
-    parallel_move->AddMove(ConvertMoveArg(from), ConvertMoveArg(to));
+    parallel_move->AddMove(ConvertMoveArg(from), ConvertMoveArg(to), -1);
   }
 
   int NonRedundantSize(ParallelMove* moves) {
@@ -57,7 +57,7 @@ class MoveOptimizerTest : public InstructionSequenceTest {
           << "----- Instruction sequence before move optimization -----\n"
           << *sequence();
     }
-    MoveOptimizer move_optimizer(zone(), sequence());
+    MoveOptimizer move_optimizer(zone(), sequence(), nullptr);
     move_optimizer.Run();
     if (FLAG_trace_turbo) {
       StdoutStream{}

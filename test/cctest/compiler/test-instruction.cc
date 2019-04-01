@@ -263,7 +263,7 @@ TEST(InstructionAddGapMove) {
     UnallocatedOperand op1 = R.Unallocated(index++);
     UnallocatedOperand op2 = R.Unallocated(index++);
     instr->GetOrCreateParallelMove(TestInstr::START, R.zone())
-        ->AddMove(op1, op2);
+        ->AddMove(op1, op2, -1);
     ParallelMove* move = instr->GetParallelMove(TestInstr::START);
     CHECK(move);
     CHECK_EQ(1u, move->size());
