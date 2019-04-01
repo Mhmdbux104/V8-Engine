@@ -162,6 +162,30 @@
       "revId": "01ce7aeb2c4920fa23956410905d11ff5e8994c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e62a430_33d944fb",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1870,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-04-01T12:21:07Z",
+      "side": 1,
+      "message": "Ack. Didn\u0027t realize this was an optimization. Thanks for adapting the comment, that makes it clearer.",
+      "parentUuid": "9f3ca6ad_921877a6",
+      "range": {
+        "startLine": 1868,
+        "startChar": 0,
+        "endLine": 1870,
+        "endChar": 42
+      },
+      "revId": "01ce7aeb2c4920fa23956410905d11ff5e8994c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
