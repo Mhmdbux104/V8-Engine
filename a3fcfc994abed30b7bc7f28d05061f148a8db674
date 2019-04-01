@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b180a5ee_160b9e27",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-04-01T11:42:40Z",
+      "side": 1,
+      "message": "Note that I changed this to a MemCopy as you suggested because I assume that the DCHECK_NE(dst_array, src_array) ensures that the two fixed arrays do not overlap.",
+      "revId": "a3fcfc994abed30b7bc7f28d05061f148a8db674",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
