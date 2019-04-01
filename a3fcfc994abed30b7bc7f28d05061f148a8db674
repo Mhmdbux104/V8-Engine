@@ -16,6 +16,24 @@
       "revId": "a3fcfc994abed30b7bc7f28d05061f148a8db674",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51c58911_7ef1f6a0",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-04-01T11:56:22Z",
+      "side": 1,
+      "message": "That\u0027s not enough, no?\n\nWe could still have Heap::CopyElements(src +1, src, 0, source_len -1) which would pass the DCHECK and be unsafe?\n\nWe should probably build a DCHECK that makes sure that dst_array is not in the range of [src_array + src_index, src_array + src_index + len[ or something similar.",
+      "parentUuid": "b180a5ee_160b9e27",
+      "revId": "a3fcfc994abed30b7bc7f28d05061f148a8db674",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
