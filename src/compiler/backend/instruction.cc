@@ -6,6 +6,7 @@
 
 #include <iomanip>
 
+#include "src/compiler/backend/register-allocator.h"
 #include "src/compiler/common-operator.h"
 #include "src/compiler/graph.h"
 #include "src/compiler/schedule.h"
@@ -250,13 +251,25 @@ std::ostream& operator<<(std::ostream& os, const InstructionOperand& op) {
 }
 
 void MoveOperands::Print() const {
-  StdoutStream{} << destination() << " = " << source() << std::endl;
+  StdoutStream os;
+  os << destination() << " = ";
+  if (rematerialized_)
+    os << "(rematerialize instr " << rematerialized_index_ << ", from:)";
+  os << source() << std::endl;
 }
 
 std::ostream& operator<<(std::ostream& os, const MoveOperands& mo) {
   os << mo.destination();
   if (!mo.source().Equals(mo.destination())) {
-    os << " = " << mo.source();
+    os << " = ";
+    if (mo.IsRematerialized()) {
+      os << "(rematerialize instr " << mo.rematerialized_index()
+         << ", input = " << mo.source()
+         << ", source_is_gap_move = " << (mo.source_is_gap_move() ? "1" : "0")
+         << ")";
+    } else {
+      os << mo.source();
+    }
   }
   return os << ";";
 }
@@ -268,21 +281,57 @@ bool ParallelMove::IsRedundant() const {
   return true;
 }
 
-void ParallelMove::PrepareInsertAfter(
-    MoveOperands* move, ZoneVector<MoveOperands*>* to_eliminate) const {
+void ParallelMove::RevertToSlotLoad(MoveOperands* move,
+                                    RegisterAllocationData* data) const {
+  // We can't update the source of a rematerialization with another
+  // rematerialization, because the actual rematerialization operation
+  // needs to happen, not just taking the source operand.
+  //
+  // Fall back to making this a load from the spill slot instead (note:
+  // in order to allow to happen, we don't allow OmitSpill for potentially
+  // chained rematerializations)
+  TopLevelLiveRange* top_range = data->GetOrCreateLiveRangeFor(move->vreg());
+
+  InstructionOperand spill_operand;
+  if (top_range->HasSpillOperand()) {
+    spill_operand = *top_range->TopLevel()->GetSpillOperand();
+  } else if (top_range->TopLevel()->HasSpillRange()) {
+    spill_operand = top_range->TopLevel()->GetSpillRangeOperand();
+  }
+  DCHECK(!spill_operand.IsInvalid());
+  move->RevertToSlotLoad(spill_operand);
+}
+
+void ParallelMove::PrepareInsertAfter(MoveOperands* move,
+                                      ZoneVector<MoveOperands*>* to_eliminate,
+                                      RegisterAllocationData* data,
+                                      Zone* zone) const {
   bool no_aliasing =
       kSimpleFPAliasing || !move->destination().IsFPLocationOperand();
   MoveOperands* replacement = nullptr;
   MoveOperands* eliminated = nullptr;
+  bool seen_rematerialization = false;
   for (MoveOperands* curr : *this) {
     if (curr->IsEliminated()) continue;
+    if (curr->IsRematerialized()) seen_rematerialization = true;
     if (curr->destination().EqualsCanonicalized(move->source())) {
-      // We must replace move's source with curr's destination in order to
-      // insert it into this ParallelMove.
-      DCHECK(!replacement);
-      replacement = curr;
-      if (no_aliasing && eliminated != nullptr) break;
-    } else if (curr->destination().InterferesWith(move->destination())) {
+      bool allow_replacement = true;
+      if (move->IsRematerialized()) {
+        if (move->input_vreg() == -1) {
+          allow_replacement = false;
+        } else {
+          allow_replacement = (move->input_vreg() == curr->vreg());
+        }
+      }
+      if (allow_replacement) {
+        // We must replace move's source with curr's source in order to
+        // insert it into this ParallelMove.
+        DCHECK(!replacement);
+        replacement = curr;
+        if (no_aliasing && eliminated != nullptr) break;
+      }
+    }
+    if (curr->destination().InterferesWith(move->destination())) {
       // We can eliminate curr, since move overwrites at least a part of its
       // destination, implying its value is no longer live.
       eliminated = curr;
@@ -290,7 +339,32 @@ void ParallelMove::PrepareInsertAfter(
       if (no_aliasing && replacement != nullptr) break;
     }
   }
-  if (replacement != nullptr) move->set_source(replacement->source());
+  if (replacement != nullptr) {
+    if (move->IsRematerialized() && replacement->IsRematerialized()) {
+      RevertToSlotLoad(move, data);
+    } else {
+      move->set_source_from(replacement, zone);
+    }
+  }
+  if (eliminated != nullptr && seen_rematerialization) {
+    for (MoveOperands* curr : *this) {
+      if (curr == eliminated) continue;
+      if (!curr->IsRematerialized()) continue;
+      if (!curr->source_is_gap_move()) continue;
+      if (!curr->source().EqualsCanonicalized(eliminated->destination()))
+        continue;
+      if (eliminated->IsRematerialized()) {
+        RevertToSlotLoad(curr, data);
+      } else {
+        // Update the source of the rematerialization to the source of the move
+        // that's being eliminated, and clear the source_is_gap_move flag so
+        // that if there's an unrelated load into that location, the
+        // rematerialization happens before it.
+        curr->set_source_from(eliminated, zone);
+        curr->set_source_is_gap_move(false);
+      }
+    }
+  }
 }
 
 ExplicitOperand::ExplicitOperand(LocationKind kind, MachineRepresentation rep,

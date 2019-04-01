@@ -40,6 +40,7 @@ int Frame::AlignFrame(int alignment) {
 void FrameAccessState::MarkHasFrame(bool state) {
   has_frame_ = state;
   SetFrameAccessToDefault();
+  frame_destroyed_ = false;
 }
 
 void FrameAccessState::SetFrameAccessToDefault() {

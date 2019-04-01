@@ -15,7 +15,8 @@ namespace compiler {
 
 class V8_EXPORT_PRIVATE MoveOptimizer final {
  public:
-  MoveOptimizer(Zone* local_zone, InstructionSequence* code);
+  MoveOptimizer(Zone* local_zone, InstructionSequence* code,
+                RegisterAllocationData* data);
   void Run();
 
  private:
@@ -51,6 +52,7 @@ class V8_EXPORT_PRIVATE MoveOptimizer final {
 
   Zone* const local_zone_;
   InstructionSequence* const code_;
+  RegisterAllocationData* const data_;
   MoveOpVector local_vector_;
 
   // Reusable buffers for storing operand sets. We need at most two sets
