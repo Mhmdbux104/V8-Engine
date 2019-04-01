@@ -34,6 +34,24 @@
       "revId": "a3fcfc994abed30b7bc7f28d05061f148a8db674",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfb37c0d_943d2281",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-04-01T12:26:09Z",
+      "side": 1,
+      "message": "Ok, I\u0027ll revert to the MemMove and add a todo.",
+      "parentUuid": "51c58911_7ef1f6a0",
+      "revId": "a3fcfc994abed30b7bc7f28d05061f148a8db674",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
