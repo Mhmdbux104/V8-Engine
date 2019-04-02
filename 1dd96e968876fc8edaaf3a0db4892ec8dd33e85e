@@ -1,0 +1,379 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42cf74d0_7d490d0e",
+        "filename": "src/arm/assembler-arm-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-02T15:41:04Z",
+      "side": 1,
+      "message": "IsEmbeddedObjectMode(mode)",
+      "revId": "1dd96e968876fc8edaaf3a0db4892ec8dd33e85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8b3c34c_16bd4c76",
+        "filename": "src/arm/assembler-arm-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-02T15:41:04Z",
+      "side": 1,
+      "message": "Just\n  Object o(Decompress...);",
+      "range": {
+        "startLine": 107,
+        "startChar": 12,
+        "endLine": 107,
+        "endChar": 34
+      },
+      "revId": "1dd96e968876fc8edaaf3a0db4892ec8dd33e85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "216fda39_cfa623de",
+        "filename": "src/arm/assembler-arm-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-02T15:41:04Z",
+      "side": 1,
+      "message": "This can be done by allocating handle in a handle scope:\n  Handle\u003cBlah\u003e handle(raw_blah, isolate);\nCreating handles in-place is an optimization so I think it\u0027s fine to add an Isolate* parameter to the functions returning handles.",
+      "revId": "1dd96e968876fc8edaaf3a0db4892ec8dd33e85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dc91d04_b164d053",
+        "filename": "src/arm/assembler-arm-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-02T15:41:04Z",
+      "side": 1,
+      "message": "IsEmbeddedObjectMode(mode)",
+      "revId": "1dd96e968876fc8edaaf3a0db4892ec8dd33e85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a421957f_486d1484",
+        "filename": "src/arm/assembler-arm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-02T15:41:04Z",
+      "side": 1,
+      "message": "IsEmbeddedObjectMode(rmode_)",
+      "revId": "1dd96e968876fc8edaaf3a0db4892ec8dd33e85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "573b8458_6425f2ca",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-02T15:41:04Z",
+      "side": 1,
+      "message": "I wonder if this mode check is actually necessary given that we specified a mode_mask to the iterator. Maybe it should be just a DCHECK.",
+      "revId": "1dd96e968876fc8edaaf3a0db4892ec8dd33e85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16f9cfd7_065dab31",
+        "filename": "src/disassembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-02T15:41:04Z",
+      "side": 1,
+      "message": "IsEmbeddedObjectMode(mode)",
+      "revId": "1dd96e968876fc8edaaf3a0db4892ec8dd33e85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df629410_8a1043c1",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-02T15:41:04Z",
+      "side": 1,
+      "message": "IsEmbeddedObjectMode(mode)",
+      "revId": "1dd96e968876fc8edaaf3a0db4892ec8dd33e85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ceedb4d0_2a064625",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5788,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-02T15:41:04Z",
+      "side": 1,
+      "message": "It\u0027d be nicer to define a mode_mask/kRelocMask as in the code above.",
+      "revId": "1dd96e968876fc8edaaf3a0db4892ec8dd33e85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1caa62c2_0aca2468",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-02T15:41:04Z",
+      "side": 1,
+      "message": "IsEmbeddedObjectMode(mode)",
+      "revId": "1dd96e968876fc8edaaf3a0db4892ec8dd33e85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "151e6b26_9bb4e828",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-02T15:41:04Z",
+      "side": 1,
+      "message": "IsEmbeddedObjectMode(mode)",
+      "revId": "1dd96e968876fc8edaaf3a0db4892ec8dd33e85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c1ab0ce_be54559b",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-02T15:41:04Z",
+      "side": 1,
+      "message": "IsEmbeddedObjectMode(mode)",
+      "revId": "1dd96e968876fc8edaaf3a0db4892ec8dd33e85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36830259_f956d68e",
+        "filename": "src/heap/remembered-set.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-02T15:41:04Z",
+      "side": 1,
+      "message": "IsEmbeddedObjectMode(mode)",
+      "revId": "1dd96e968876fc8edaaf3a0db4892ec8dd33e85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d93c57a0_fa3adc2c",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-02T15:41:04Z",
+      "side": 1,
+      "message": "Ditto:\n  DCHECK(IsEmbeddedObjectMode(mode));",
+      "revId": "1dd96e968876fc8edaaf3a0db4892ec8dd33e85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b926b1ef_13e4d397",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-02T15:41:04Z",
+      "side": 1,
+      "message": "IsEmbeddedObjectMode(mode)",
+      "revId": "1dd96e968876fc8edaaf3a0db4892ec8dd33e85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "384706fb_9c745d32",
+        "filename": "src/reloc-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-02T15:41:04Z",
+      "side": 1,
+      "message": "Maybe we should change the meaning of kEmbeddedObjectTag depending on whether the pointer compression is enabled or not. I think it makes sense to count the number of full vs compressed embedded pointers for real code. I suspect we will mostly embed Maps in compressed form.",
+      "range": {
+        "startLine": 234,
+        "startChar": 15,
+        "endLine": 234,
+        "endChar": 33
+      },
+      "revId": "1dd96e968876fc8edaaf3a0db4892ec8dd33e85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b781428_6ac74deb",
+        "filename": "src/reloc-info.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-02T15:41:04Z",
+      "side": 1,
+      "message": "I\u0027d suggest to introduce [FIRST|LAST]_EMBEDDED_OBJECT_RELOC_MODE to be uniform and use IsInRange(mode, FIRST_EMBEDDED_OBJECT_RELOC_MODE, LAST_EMBEDDED_OBJECT_RELOC_MODE).",
+      "revId": "1dd96e968876fc8edaaf3a0db4892ec8dd33e85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "960a10e5_c193c745",
+        "filename": "src/x64/assembler-x64-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-02T15:41:04Z",
+      "side": 1,
+      "message": "IsEmbeddedObjectMode(rmode_)",
+      "revId": "1dd96e968876fc8edaaf3a0db4892ec8dd33e85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "463387c4_43533cee",
+        "filename": "src/x64/assembler-x64-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-02T15:41:04Z",
+      "side": 1,
+      "message": "IsEmbeddedObjectMode(rmode_)",
+      "revId": "1dd96e968876fc8edaaf3a0db4892ec8dd33e85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cae6eda_bd071e90",
+        "filename": "src/x64/assembler-x64-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-02T15:41:04Z",
+      "side": 1,
+      "message": "IsEmbeddedObjectMode(rmode_)",
+      "revId": "1dd96e968876fc8edaaf3a0db4892ec8dd33e85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e64b3c32_bf06ed99",
+        "filename": "src/x64/assembler-x64-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-02T15:41:04Z",
+      "side": 1,
+      "message": "Just WriteUnalignedValue",
+      "range": {
+        "startLine": 371,
+        "startChar": 4,
+        "endLine": 371,
+        "endChar": 24
+      },
+      "revId": "1dd96e968876fc8edaaf3a0db4892ec8dd33e85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
