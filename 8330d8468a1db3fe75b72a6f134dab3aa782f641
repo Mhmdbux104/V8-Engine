@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a62735ee_f6d48778",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1558,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-04-02T19:22:07Z",
+      "side": 1,
+      "message": "TODO DONE; let\u0027s remove it",
+      "range": {
+        "startLine": 1558,
+        "startChar": 7,
+        "endLine": 1558,
+        "endChar": 11
+      },
+      "revId": "8330d8468a1db3fe75b72a6f134dab3aa782f641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
