@@ -16,6 +16,24 @@
       "revId": "93716b9e71bffd5571186a467c26fc818e860696",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c053ec58_12e88c42",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2019-04-02T15:34:16Z",
+      "side": 1,
+      "message": "Hi Jakob,\n\nAt the time I was thinking it might be useful to dump the counters in `mksnapshot` as well as `d8`. This way we can get some info from the snapshot:\n\n\n    $ ./mksnapshot --dump-counters\n    +----------------------------------------------------------------+-------------+\n    | Name                                                           | Value       |\n    +----------------------------------------------------------------+-------------+\n    | ...                                                            |             |\n    | c:V8.TotalCompileSize                                          |        2981 |\n    | c:V8.TotalCompiledCodeSize                                     |     6191736 |\n    | ...                                                            |             |\n    +----------------------------------------------------------------+-------------+\n\n\n\nBut I realize apart from the generated codesize which we can get from the embedded.S file anyway it\u0027s not that useful.\n\nI\u0027m happy with removing this as you\u0027ve done the linked CL, we can even remove the `FLAG_dump_counter{,_nvp}` checks.\n\nThanks!\nPierre",
+      "parentUuid": "9fc5a68b_8f54d34f",
+      "revId": "93716b9e71bffd5571186a467c26fc818e860696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
