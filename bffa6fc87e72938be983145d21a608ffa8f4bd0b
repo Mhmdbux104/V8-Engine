@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d69ed5ac_f19da6f6",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5861,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-04-02T10:44:42Z",
+      "side": 1,
+      "message": "We could do \"if (!(*key_slot).GetHeapObject(\u0026key)) return;\" first and then use the key in both cases below",
+      "range": {
+        "startLine": 5861,
+        "startChar": 41,
+        "endLine": 5861,
+        "endChar": 73
+      },
+      "revId": "bffa6fc87e72938be983145d21a608ffa8f4bd0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3903d69e_bcb8c8af",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5866,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-04-02T10:44:42Z",
+      "side": 1,
+      "message": "key",
+      "range": {
+        "startLine": 5866,
+        "startChar": 63,
+        "endLine": 5866,
+        "endChar": 72
+      },
+      "revId": "bffa6fc87e72938be983145d21a608ffa8f4bd0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
