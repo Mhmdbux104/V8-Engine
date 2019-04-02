@@ -6,8 +6,8 @@
 #define V8_HEAP_READ_ONLY_HEAP_H_
 
 #include "src/base/macros.h"
-#include "src/heap/heap.h"
 #include "src/objects.h"
+#include "src/objects/heap-object.h"
 #include "src/roots.h"
 
 namespace v8 {
@@ -25,7 +25,7 @@ class ReadOnlyHeap final {
 
   // If necessary create read-only heap and initialize its artifacts (if the
   // deserializer is provided).
-  // TODO(goszczycki): Ideally we'd create this without needing a heap.
+  // TODO(v8:7464): Ideally we'd create this without needing a heap.
   static void SetUp(Isolate* isolate, ReadOnlyDeserializer* des);
   // Indicate that all read-only space objects have been created and will not
   // be written to. This is not thread safe, and should really only be used as
@@ -37,6 +37,14 @@ class ReadOnlyHeap final {
 
   // Returns whether the object resides in the read-only space.
   V8_EXPORT_PRIVATE static bool Contains(HeapObject object);
+  // Get read-only roots from an appropriate root list. Shared read-only root
+  // list if the shared read-only heap has been initialized or the isolate
+  // specific roots table.
+  static ReadOnlyRoots GetReadOnlyRoots(HeapObject object);
+
+  // Clear any shared read-only heap artifacts for testing, forcing read-only
+  // heap to be re-created on next set up.
+  static void ClearSharedHeapForTest();
 
   std::vector<Object>* read_only_object_cache() {
     return &read_only_object_cache_;
@@ -45,6 +53,8 @@ class ReadOnlyHeap final {
 
  private:
   static ReadOnlyHeap* Init(Isolate* isolate, ReadOnlyDeserializer* des);
+  // Seal the read-only space, detaching it from the heap if necessary.
+  void Seal();
 
   bool deserializing_ = false;
   ReadOnlySpace* read_only_space_ = nullptr;
