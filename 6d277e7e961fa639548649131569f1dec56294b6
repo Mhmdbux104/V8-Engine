@@ -16,6 +16,24 @@
       "revId": "6d277e7e961fa639548649131569f1dec56294b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b1b294c_2e3fd9a4",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-02T09:00:46Z",
+      "side": 1,
+      "message": "Suggestion as discussed offline.",
+      "parentUuid": "2d5cd5c2_0329a08f",
+      "revId": "6d277e7e961fa639548649131569f1dec56294b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
