@@ -23,7 +23,6 @@ std::shared_ptr<NativeModule> NewModule(Isolate* isolate) {
   size_t size = 16384;
   auto native_module = isolate->wasm_engine()->NewNativeModule(
       isolate, kAllWasmFeatures, size, can_request_more, std::move(module));
-  native_module->SetRuntimeStubs(isolate);
   return native_module;
 }
 

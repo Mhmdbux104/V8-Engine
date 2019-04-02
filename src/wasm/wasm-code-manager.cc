@@ -449,7 +449,9 @@ void NativeModule::SetLazyBuiltin() {
 }
 
 // TODO(mstarzinger): Remove {Isolate} parameter once {V8_EMBEDDED_BUILTINS}
-// was removed and embedded builtins are no longer optional.
+// was removed and embedded builtins are no longer optional. This will also
+// allow us to just call this in the {NativeModule} constructor instead of
+// explicitly in {WasmCodeManager::NewNativeModule}.
 void NativeModule::SetRuntimeStubs(Isolate* isolate) {
   DCHECK_EQ(kNullAddress, runtime_stub_entries_[0]);  // Only called once.
 #ifdef V8_EMBEDDED_BUILTINS
@@ -1127,8 +1129,11 @@ std::shared_ptr<NativeModule> WasmCodeManager::NewNativeModule(
   DCHECK_NOT_NULL(ret);
   TRACE_HEAP("New NativeModule %p: Mem: %" PRIuPTR ",+%zu\n", ret.get(), start,
              size);
-  base::MutexGuard lock(&native_modules_mutex_);
-  lookup_map_.insert(std::make_pair(start, std::make_pair(end, ret.get())));
+  {
+    base::MutexGuard lock(&native_modules_mutex_);
+    lookup_map_.insert(std::make_pair(start, std::make_pair(end, ret.get())));
+  }
+  ret->SetRuntimeStubs(isolate);
   return ret;
 }
 

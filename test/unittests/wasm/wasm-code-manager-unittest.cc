@@ -156,8 +156,11 @@ class WasmCodeManagerTest : public TestWithContext,
                             public ::testing::WithParamInterface<ModuleStyle> {
  public:
   static constexpr uint32_t kNumFunctions = 10;
-  static constexpr uint32_t kJumpTableSize = RoundUp<kCodeAlignment>(
-      JumpTableAssembler::SizeForNumberOfSlots(kNumFunctions));
+  static constexpr uint32_t kJumpTableSize =
+      RoundUp<kCodeAlignment>(
+          JumpTableAssembler::SizeForNumberOfSlots(kNumFunctions)) +
+      RoundUp<kCodeAlignment>(JumpTableAssembler::SizeForNumberOfStubSlots(
+          WasmCode::kRuntimeStubCount));
 
   using NativeModulePtr = std::shared_ptr<NativeModule>;
 
@@ -190,6 +193,8 @@ class WasmCodeManagerTest : public TestWithContext,
     manager()->SetMaxCommittedMemoryForTesting(limit);
   }
 };
+
+#ifdef V8_EMBEDDED_BUILTINS
 
 INSTANTIATE_TEST_SUITE_P(Parameterized, WasmCodeManagerTest,
                          ::testing::Values(Fixed, Growable),
@@ -331,6 +336,8 @@ TEST_P(WasmCodeManagerTest, LookupWorksAfterRewrite) {
   CHECK_EQ(code1, manager()->LookupCode(code1->instruction_start()));
   CHECK_EQ(code1_1, manager()->LookupCode(code1_1->instruction_start()));
 }
+
+#endif  // V8_EMBEDDED_BUILTINS
 
 }  // namespace wasm_heap_unittest
 }  // namespace wasm
