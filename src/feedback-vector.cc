@@ -217,6 +217,9 @@ Handle<ClosureFeedbackCellArray> ClosureFeedbackCellArray::New(
   Handle<ClosureFeedbackCellArray> feedback_cell_array =
       factory->NewClosureFeedbackCellArray(num_feedback_cells);
 
+  feedback_cell_array->set_interrupt_budget(
+      FLAG_budget_for_feedback_vector_allocation *
+      shared->GetBytecodeArray()->length());
   for (int i = 0; i < num_feedback_cells; i++) {
     Handle<FeedbackCell> cell =
         factory->NewNoClosuresCell(factory->undefined_value());
