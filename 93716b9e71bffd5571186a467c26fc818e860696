@@ -52,6 +52,24 @@
       "revId": "93716b9e71bffd5571186a467c26fc818e860696",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34381bce_50115c92",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2019-04-02T15:58:56Z",
+      "side": 1,
+      "message": "Ah I see, maybe we can create the array statically from the counter list but this seems to be just as much code as dynamically adding counters as we encounter them no? However, we can easily just remove support for the --dump-counters* flags easily yeah.",
+      "parentUuid": "32e59929_0330d42d",
+      "revId": "93716b9e71bffd5571186a467c26fc818e860696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
