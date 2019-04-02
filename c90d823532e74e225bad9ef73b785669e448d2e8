@@ -22,6 +22,30 @@
       "revId": "c90d823532e74e225bad9ef73b785669e448d2e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f5c19ac_a3e998be",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-02T07:34:16Z",
+      "side": 1,
+      "message": "Yes, but this would happen very rarely. The wasm trap handler fallback is disabled currently anyway ;)\nSo I guess it\u0027s ok.",
+      "parentUuid": "75e1afb2_ea220183",
+      "range": {
+        "startLine": 100,
+        "startChar": 14,
+        "endLine": 100,
+        "endChar": 31
+      },
+      "revId": "c90d823532e74e225bad9ef73b785669e448d2e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
