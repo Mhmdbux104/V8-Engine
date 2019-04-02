@@ -116,6 +116,30 @@
       "revId": "6cbc43bd9ea8b841119141cbd590bcf7d95ecd3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88b50dc0_4d0c15df",
+        "filename": "test/mjsunit/regress/regress-948307.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-04-02T11:05:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52b6aa56_9b644a85",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 29
+      },
+      "revId": "6cbc43bd9ea8b841119141cbd590bcf7d95ecd3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b9aadc0f_9d467671",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5861,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-04-02T11:05:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d69ed5ac_f19da6f6",
+      "range": {
+        "startLine": 5861,
+        "startChar": 41,
+        "endLine": 5861,
+        "endChar": 73
+      },
+      "revId": "bffa6fc87e72938be983145d21a608ffa8f4bd0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3903d69e_bcb8c8af",
         "filename": "src/heap/heap.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-04-02T10:44:42Z",
       "side": 1,
       "message": "key",
+      "range": {
+        "startLine": 5866,
+        "startChar": 63,
+        "endLine": 5866,
+        "endChar": 72
+      },
+      "revId": "bffa6fc87e72938be983145d21a608ffa8f4bd0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "928a7976_99e82706",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5866,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-04-02T11:05:21Z",
+      "side": 1,
+      "message": "We need a MaybeObject here, and there seems to be no easy way to convert a HeapObject to a MaybeObject.",
+      "parentUuid": "3903d69e_bcb8c8af",
       "range": {
         "startLine": 5866,
         "startChar": 63,
