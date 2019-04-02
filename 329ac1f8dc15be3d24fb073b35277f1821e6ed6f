@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "292f15ff_f1dd97ea",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-04-02T12:35:51Z",
+      "side": 1,
+      "message": "I love this check!",
+      "range": {
+        "startLine": 240,
+        "startChar": 1,
+        "endLine": 243,
+        "endChar": 29
+      },
+      "revId": "329ac1f8dc15be3d24fb073b35277f1821e6ed6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
