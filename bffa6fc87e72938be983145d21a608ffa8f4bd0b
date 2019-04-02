@@ -93,6 +93,30 @@
       "revId": "bffa6fc87e72938be983145d21a608ffa8f4bd0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bd99416_2619e31c",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5866,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-04-02T11:11:50Z",
+      "side": 1,
+      "message": "Ah, right. There is still duplicate dereference that can be shared.\nHow about MaybeObjet maybe_key \u003d *key_slot that is used in both cases?",
+      "parentUuid": "928a7976_99e82706",
+      "range": {
+        "startLine": 5866,
+        "startChar": 63,
+        "endLine": 5866,
+        "endChar": 72
+      },
+      "revId": "bffa6fc87e72938be983145d21a608ffa8f4bd0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
