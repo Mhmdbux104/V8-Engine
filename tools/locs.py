@@ -21,6 +21,8 @@ import tempfile
 import time
 from pathlib import Path
 
+from third_party.depot_tools.download_from_google_storage import FileNotFoundError
+
 ARGPARSE = argparse.ArgumentParser(
     description=("A script that computes LoC for a build dir or from a"
                  "compile_commands.json file"),
