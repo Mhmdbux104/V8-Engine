@@ -8,6 +8,7 @@
 
 #include "src/base/once.h"
 #include "src/heap/heap-inl.h"
+#include "src/heap/heap-write-barrier-inl.h"
 #include "src/heap/spaces.h"
 #include "src/snapshot/read-only-deserializer.h"
 
@@ -22,6 +23,13 @@ ReadOnlyHeap* shared_ro_heap = nullptr;
 // static
 void ReadOnlyHeap::SetUp(Isolate* isolate, ReadOnlyDeserializer* des) {
 #ifdef V8_SHARED_RO_HEAP
+  // Make sure we are only sharing read-only space when deserializing. Otherwise
+  // we would be trying to create heap objects inside an already initialized
+  // read-only space. Use ClearSharedHeapForTest if you need a new read-only
+  // space.
+  DCHECK_IMPLIES(shared_ro_heap != nullptr,
+                 shared_ro_heap->deserializing_ && des != nullptr);
+
   void* isolate_ro_roots = reinterpret_cast<void*>(
       isolate->roots_table().read_only_roots_begin().address());
   base::CallOnce(&setup_ro_heap_once, [isolate, des, isolate_ro_roots]() {
@@ -44,10 +52,7 @@ void ReadOnlyHeap::SetUp(Isolate* isolate, ReadOnlyDeserializer* des) {
 
 void ReadOnlyHeap::OnCreateHeapObjectsComplete() {
   DCHECK(!deserializing_);
-#ifdef V8_SHARED_RO_HEAP
-  read_only_space_->Forget();
-#endif
-  read_only_space_->MarkAsReadOnly();
+  Seal();
 }
 
 // static
@@ -57,24 +62,62 @@ ReadOnlyHeap* ReadOnlyHeap::Init(Isolate* isolate, ReadOnlyDeserializer* des) {
   if (des != nullptr) {
     des->DeserializeInto(isolate);
     ro_heap->deserializing_ = true;
-#ifdef V8_SHARED_RO_HEAP
-    ro_heap->read_only_space_->Forget();
-#endif
-    ro_heap->read_only_space_->MarkAsReadOnly();
+    ro_heap->Seal();
   }
   return ro_heap;
+}
+
+void ReadOnlyHeap::Seal() {
+#ifdef V8_SHARED_RO_HEAP
+  read_only_space_->Seal(deserializing_
+                             ? ReadOnlySpace::SealMode::kDetachFromHeapAndForget
+                             : ReadOnlySpace::SealMode::kDoNotDetachFromHeap);
+#else
+  read_only_space_->Seal(ReadOnlySpace::SealMode::kDoNotDetachFromHeap);
+#endif
 }
 
 void ReadOnlyHeap::OnHeapTearDown() {
 #ifndef V8_SHARED_RO_HEAP
   delete read_only_space_;
   delete this;
+#else
+  if (!deserializing_) {
+    delete read_only_space_;
+    delete this;
+    shared_ro_heap = nullptr;
+  }
+#endif
+}
+
+// static
+void ReadOnlyHeap::ClearSharedHeapForTest() {
+#ifdef V8_SHARED_RO_HEAP
+  DCHECK_NOT_NULL(shared_ro_heap);
+  // TODO(v8:7464): Just leak read-only space for now. The paged-space heap
+  // is null so there is nice way to do this.
+  delete shared_ro_heap;
+  shared_ro_heap = nullptr;
+  setup_ro_heap_once = 0;
 #endif
 }
 
 // static
 bool ReadOnlyHeap::Contains(HeapObject object) {
   return Page::FromAddress(object.ptr())->owner()->identity() == RO_SPACE;
+}
+
+// static
+ReadOnlyRoots ReadOnlyHeap::GetReadOnlyRoots(HeapObject object) {
+#ifdef V8_SHARED_RO_HEAP
+  // This fails if the call is from the initial read-only deserializer, before
+  // we have a shared read-only heap, or we are in mksnapshot and the roots are
+  // still being created.
+  if (shared_ro_heap != nullptr && shared_ro_heap->deserializing_) {
+    return ReadOnlyRoots(shared_ro_heap->read_only_roots_);
+  }
+#endif
+  return ReadOnlyRoots(GetHeapFromWritableObject(object));
 }
 
 }  // namespace internal
