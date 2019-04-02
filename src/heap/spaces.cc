@@ -926,24 +926,26 @@ MemoryChunk* MemoryAllocator::AllocateChunk(size_t reserve_area_size,
 
 void MemoryChunk::SetOldGenerationPageFlags(bool is_marking) {
   if (is_marking) {
-    SetFlag(MemoryChunk::POINTERS_TO_HERE_ARE_INTERESTING);
-    SetFlag(MemoryChunk::POINTERS_FROM_HERE_ARE_INTERESTING);
-    SetFlag(MemoryChunk::INCREMENTAL_MARKING);
+    if (IsFlagSet(EVACUATION_CANDIDATE)) {
+      SetFlag(POINTERS_TO_HERE_ARE_INTERESTING);
+    }
+    SetFlag(POINTERS_FROM_HERE_ARE_INTERESTING);
+    SetFlag(INCREMENTAL_MARKING);
   } else {
-    ClearFlag(MemoryChunk::POINTERS_TO_HERE_ARE_INTERESTING);
-    SetFlag(MemoryChunk::POINTERS_FROM_HERE_ARE_INTERESTING);
-    ClearFlag(MemoryChunk::INCREMENTAL_MARKING);
+    ClearFlag(POINTERS_TO_HERE_ARE_INTERESTING);
+    SetFlag(POINTERS_FROM_HERE_ARE_INTERESTING);
+    ClearFlag(INCREMENTAL_MARKING);
   }
 }
 
 void MemoryChunk::SetYoungGenerationPageFlags(bool is_marking) {
-  SetFlag(MemoryChunk::POINTERS_TO_HERE_ARE_INTERESTING);
+  SetFlag(POINTERS_TO_HERE_ARE_INTERESTING);
   if (is_marking) {
-    SetFlag(MemoryChunk::POINTERS_FROM_HERE_ARE_INTERESTING);
-    SetFlag(MemoryChunk::INCREMENTAL_MARKING);
+    SetFlag(POINTERS_FROM_HERE_ARE_INTERESTING);
+    SetFlag(INCREMENTAL_MARKING);
   } else {
-    ClearFlag(MemoryChunk::POINTERS_FROM_HERE_ARE_INTERESTING);
-    ClearFlag(MemoryChunk::INCREMENTAL_MARKING);
+    ClearFlag(POINTERS_FROM_HERE_ARE_INTERESTING);
+    ClearFlag(INCREMENTAL_MARKING);
   }
 }
 
