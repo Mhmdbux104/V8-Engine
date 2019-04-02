@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3b9f9fd_0330eeb7",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5860,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-04-02T10:20:58Z",
+      "side": 1,
+      "message": "Another possibility is that the table is black and the key is white (not necessarily on an evacuation candidate).\n\nI think we can just drop the comment.",
+      "range": {
+        "startLine": 5859,
+        "startChar": 2,
+        "endLine": 5860,
+        "endChar": 77
+      },
+      "revId": "6cbc43bd9ea8b841119141cbd590bcf7d95ecd3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3149f3e8_694881da",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5866,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-04-02T10:20:58Z",
+      "side": 1,
+      "message": "How about moving this up, getting the key object from it and bailing out if it is not a heap object (or asserting that it is a heap object).\n\nThen the InYoungGeneration check could use that key object.",
+      "range": {
+        "startLine": 5866,
+        "startChar": 2,
+        "endLine": 5866,
+        "endChar": 45
+      },
+      "revId": "6cbc43bd9ea8b841119141cbd590bcf7d95ecd3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52b6aa56_9b644a85",
+        "filename": "test/mjsunit/regress/regress-948307.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-04-02T10:20:58Z",
+      "side": 1,
+      "message": "Specify the --expose-gc flag.",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 29
+      },
+      "revId": "6cbc43bd9ea8b841119141cbd590bcf7d95ecd3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
