@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "65016761_6c254e79",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-02T15:41:46Z",
+      "side": 1,
+      "message": "[ptr-compr]",
+      "revId": "1dd96e968876fc8edaaf3a0db4892ec8dd33e85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "42cf74d0_7d490d0e",
         "filename": "src/arm/assembler-arm-inl.h",
         "patchSetId": 2
