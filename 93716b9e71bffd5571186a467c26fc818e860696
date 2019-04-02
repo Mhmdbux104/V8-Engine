@@ -34,6 +34,24 @@
       "revId": "93716b9e71bffd5571186a467c26fc818e860696",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32e59929_0330d42d",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-02T15:38:43Z",
+      "side": 1,
+      "message": "Ugh it looks like there\u0027s an interaction here between the ptr returned from the counter function and later deserialization / external reference fixups. If we don\u0027t return unique addresses, deserialization will get confused. \n\nIt\u0027s a bit sad that this adds all this code here in mksnapshot.cc that is not really needed :[ My preferred solution would have been to create a static counter array (in the anonymous namespace) and address into that.",
+      "parentUuid": "9fc5a68b_8f54d34f",
+      "revId": "93716b9e71bffd5571186a467c26fc818e860696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
