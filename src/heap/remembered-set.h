@@ -281,6 +281,10 @@ class UpdateTypedSlotHelper {
       case CODE_ENTRY_SLOT: {
         return UpdateCodeEntry(addr, callback);
       }
+      case COMPRESSED_EMBEDDED_OBJECT_SLOT: {
+        RelocInfo rinfo(addr, RelocInfo::COMPRESSED_EMBEDDED_OBJECT, 0, Code());
+        return UpdateEmbeddedPointer(heap, &rinfo, callback);
+      }
       case EMBEDDED_OBJECT_SLOT: {
         RelocInfo rinfo(addr, RelocInfo::EMBEDDED_OBJECT, 0, Code());
         return UpdateEmbeddedPointer(heap, &rinfo, callback);
@@ -332,7 +336,8 @@ class UpdateTypedSlotHelper {
   template <typename Callback>
   static SlotCallbackResult UpdateEmbeddedPointer(Heap* heap, RelocInfo* rinfo,
                                                   Callback callback) {
-    DCHECK(rinfo->rmode() == RelocInfo::EMBEDDED_OBJECT);
+    DCHECK(rinfo->rmode() == RelocInfo::EMBEDDED_OBJECT ||
+           rinfo->rmode() == RelocInfo::COMPRESSED_EMBEDDED_OBJECT);
     HeapObject old_target = rinfo->target_object();
     HeapObject new_target = old_target;
     SlotCallbackResult result = callback(FullMaybeObjectSlot(&new_target));
@@ -349,6 +354,8 @@ inline SlotType SlotTypeForRelocInfoMode(RelocInfo::Mode rmode) {
     return CODE_TARGET_SLOT;
   } else if (RelocInfo::IsEmbeddedObject(rmode)) {
     return EMBEDDED_OBJECT_SLOT;
+  } else if (RelocInfo::IsCompressedEmbeddedObject(rmode)) {
+    return COMPRESSED_EMBEDDED_OBJECT_SLOT;
   }
   UNREACHABLE();
 }
