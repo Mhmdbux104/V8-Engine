@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef9fb42d_2350cd77",
+        "filename": "src/isolate-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-04-02T11:30:11Z",
+      "side": 1,
+      "message": "It would be cool to have the same logic for all POSIX + Fuchsia that does not rely on a hint but give up any overreserved area.\n\nOnly Windows should use the retry then.",
+      "range": {
+        "startLine": 71,
+        "startChar": 12,
+        "endLine": 71,
+        "endChar": 25
+      },
+      "revId": "1d268de9b1e0e0498fbe5c3302b039b4badfda24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
