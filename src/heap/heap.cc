@@ -5856,10 +5856,12 @@ void Heap::EphemeronKeyWriteBarrierFromCode(Address raw_object,
                                             Address key_slot_address,
                                             Isolate* isolate) {
   EphemeronHashTable table = EphemeronHashTable::cast(Object(raw_object));
-  if (!ObjectInYoungGeneration(table)) {
+  MaybeObjectSlot key_slot(key_slot_address);
+  HeapObject key;
+  if (!ObjectInYoungGeneration(table) && !(*key_slot).GetHeapObject(&key) &&
+      ObjectInYoungGeneration(key)) {
     isolate->heap()->RecordEphemeronKeyWrite(table, key_slot_address);
   }
-  MaybeObjectSlot key_slot(key_slot_address);
   isolate->heap()->incremental_marking()->RecordMaybeWeakWrite(table, key_slot,
                                                                *key_slot);
 }
