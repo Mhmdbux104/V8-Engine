@@ -31,6 +31,13 @@ void DefaultWorkerThreadsTaskRunner::Terminate() {
   thread_pool_.clear();
 }
 
+bool DefaultWorkerThreadsTaskRunner::RunsTasksOnThread(int thread_id) const {
+  for (const auto& thread_ptr : thread_pool_) {
+    if (thread_ptr->thread_id() == base::OS::GetCurrentThreadId()) return true;
+  }
+  return false;
+}
+
 void DefaultWorkerThreadsTaskRunner::PostTask(std::unique_ptr<Task> task) {
   base::MutexGuard guard(&lock_);
   if (terminated_) return;
@@ -62,7 +69,8 @@ std::unique_ptr<Task> DefaultWorkerThreadsTaskRunner::GetNext() {
 DefaultWorkerThreadsTaskRunner::WorkerThread::WorkerThread(
     DefaultWorkerThreadsTaskRunner* runner)
     : Thread(Options("V8 DefaultWorkerThreadsTaskRunner WorkerThread")),
-      runner_(runner) {
+      runner_(runner),
+      thread_id_(base::OS::GetCurrentThreadId()) {
   Start();
 }
 
