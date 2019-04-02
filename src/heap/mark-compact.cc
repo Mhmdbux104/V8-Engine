@@ -1702,7 +1702,12 @@ void MarkCompactCollector::ProcessMarkingWorklistInternal() {
   HeapObject object;
   MarkCompactMarkingVisitor visitor(this, marking_state());
   while (!(object = marking_worklist()->Pop()).is_null()) {
-    DCHECK(!object->IsFiller());
+    // Left trimming may result in white, grey, or black filler objects on the
+    // marking deque. Ignore these objects.
+    if (object->IsFiller()) {
+      DCHECK(!marking_state()->IsImpossible(object));
+      continue;
+    }
     DCHECK(object->IsHeapObject());
     DCHECK(heap()->Contains(object));
     DCHECK(!(marking_state()->IsWhite(object)));
