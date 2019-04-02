@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23d3675e_0bbe76e8",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-04-02T19:25:27Z",
+      "side": 1,
+      "message": "Maybe explain how this can happen.",
+      "range": {
+        "startLine": 770,
+        "startChar": 6,
+        "endLine": 770,
+        "endChar": 20
+      },
+      "revId": "a6a22697620f9d4970c17d3f63d191ff11c4b725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57e9acb9_7226d466",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1708,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-04-02T19:25:27Z",
+      "side": 1,
+      "message": "Same same.",
+      "range": {
+        "startLine": 1708,
+        "startChar": 6,
+        "endLine": 1708,
+        "endChar": 20
+      },
+      "revId": "a6a22697620f9d4970c17d3f63d191ff11c4b725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
