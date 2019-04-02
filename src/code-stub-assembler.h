@@ -3206,8 +3206,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                                Label* if_fast, Label* if_slow);
   Node* CheckEnumCache(Node* receiver, Label* if_empty, Label* if_runtime);
 
-  TNode<IntPtrT> GetArgumentsLength(CodeStubArguments* args);
-  TNode<Object> GetArgumentValue(CodeStubArguments* args, TNode<IntPtrT> index);
+  TNode<Object> GetArgumentValue(BaseBuiltinsFromDSLAssembler::Arguments args,
+                                 TNode<IntPtrT> index);
 
   // Support for printf-style debugging
   void Print(const char* s);
@@ -3528,6 +3528,8 @@ class CodeStubArguments {
     return argc_;
   }
 
+  TNode<RawPtrT> GetBase() const { return base_; }
+
   TNode<Object> GetOptionalArgumentValue(TNode<IntPtrT> index) {
     return GetOptionalArgumentValue(index, assembler_->UndefinedConstant());
   }
@@ -3559,13 +3561,24 @@ class CodeStubArguments {
   void PopAndReturn(Node* value);
 
  private:
+  friend class CodeStubAssembler;
+
+  CodeStubArguments(CodeStubAssembler* assembler, TNode<RawPtrT> frame,
+                    TNode<RawPtrT> base, TNode<IntPtrT> argc)
+      : assembler_(assembler),
+        argc_mode_(CodeStubAssembler::INTPTR_PARAMETERS),
+        receiver_mode_(ReceiverMode::kHasReceiver),
+        argc_(argc),
+        base_(base),
+        fp_(frame) {}
+
   Node* GetArguments();
 
   CodeStubAssembler* assembler_;
   CodeStubAssembler::ParameterMode argc_mode_;
   ReceiverMode receiver_mode_;
   Node* argc_;
-  TNode<WordT> arguments_;
+  TNode<RawPtrT> base_;
   Node* fp_;
 };
 
