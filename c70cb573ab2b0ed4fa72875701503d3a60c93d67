@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5d16cc9_328822fd",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1271,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-04-02T18:11:48Z",
+      "side": 1,
+      "message": "This should not be necessary (x64 code generator can handle spill slot operands now).",
+      "range": {
+        "startLine": 1271,
+        "startChar": 50,
+        "endLine": 1271,
+        "endChar": 63
+      },
+      "revId": "c70cb573ab2b0ed4fa72875701503d3a60c93d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "175658ca_a2ac255a",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2456,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-04-02T18:11:48Z",
+      "side": 1,
+      "message": "How about merging this into the previous case (I guess this was copy\u0026pasted from there)?\n\nThe if-cascade could be rewritten to switch case:\n\nswitch (field_representation) {\n  case MachineRepresentation::kTaggededSigned:\n  case MachineRepresentation::kCompressedSigned:\n    value \u003d effect \u003d graph()-\u003eNewNode(\n        simplified()-\u003eCheckSmi(VectorSlotPair()), value, effect, control);\n    field_access.write_barrier_kind \u003d kNoWriteBarrier;\n    break;\n  case MachineRepresentation::kTaggedPointer:\n  case MachineRepresentation::kCompressedPointer:\n    // Ensure that {value} is a HeapObject.\n    value \u003d access_builder.BuildCheckHeapObject(value, \u0026effect, control);\n    ... \n    break;\n  case MachineRepresentation::kTagged:\n  case MachineRepresentation::kCompressed:\n    break;\n  default:\n    UNREACHABLE();\n}\n\nWDYT?",
+      "range": {
+        "startLine": 2419,
+        "startChar": 0,
+        "endLine": 2456,
+        "endChar": 14
+      },
+      "revId": "c70cb573ab2b0ed4fa72875701503d3a60c93d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0722031d_e851b243",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-04-02T18:11:48Z",
+      "side": 1,
+      "message": "Add a TODO here and below, we will want to specialize this code.",
+      "range": {
+        "startLine": 733,
+        "startChar": 4,
+        "endLine": 733,
+        "endChar": 28
+      },
+      "revId": "c70cb573ab2b0ed4fa72875701503d3a60c93d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
