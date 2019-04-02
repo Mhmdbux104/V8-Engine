@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fc5a68b_8f54d34f",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-02T15:09:00Z",
+      "side": 1,
+      "message": "For my understanding, we only set the counter function here to enable codegen for embedded builtins, right?\n\nIf so, could we just set a no-op counter function? Remove counter printing (mksnapshot doesn\u0027t exec any JS code)? And remove counter_map_?\n\nIs it possible to simplify e.g. with https://chromium-review.googlesource.com/c/v8/v8/+/1549159 ?",
+      "revId": "93716b9e71bffd5571186a467c26fc818e860696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
