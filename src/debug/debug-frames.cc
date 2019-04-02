@@ -93,5 +93,31 @@ bool FrameInspector::ParameterIsShadowedByContextLocal(
   return ScopeInfo::ContextSlotIndex(*info, *parameter_name, &mode, &init_flag,
                                      &maybe_assigned_flag) != -1;
 }
+
+RedirectActiveFunctions::RedirectActiveFunctions(SharedFunctionInfo shared,
+                                                 bool use_debug_bytecode)
+    : shared_(shared), use_debug_bytecode_(use_debug_bytecode) {
+  DCHECK(shared->HasBytecodeArray());
+  if (use_debug_bytecode) {
+    DCHECK(shared->HasDebugInfo());
+  }
+}
+
+void RedirectActiveFunctions::VisitThread(Isolate* isolate,
+                                          ThreadLocalTop* top) {
+  for (JavaScriptFrameIterator it(isolate, top); !it.done(); it.Advance()) {
+    JavaScriptFrame* frame = it.frame();
+    JSFunction function = frame->function();
+    if (!frame->is_interpreted()) continue;
+    if (function->shared() != shared_) continue;
+    InterpretedFrame* interpreted_frame =
+        reinterpret_cast<InterpretedFrame*>(frame);
+    BytecodeArray bytecode = use_debug_bytecode_
+                                 ? shared_->GetDebugInfo()->DebugBytecodeArray()
+                                 : shared_->GetBytecodeArray();
+    interpreted_frame->PatchBytecodeArray(bytecode);
+  }
+}
+
 }  // namespace internal
 }  // namespace v8
