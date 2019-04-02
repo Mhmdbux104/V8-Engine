@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d5cd5c2_0329a08f",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-02T08:43:07Z",
+      "side": 1,
+      "message": "As discussed:\n\nif (code-\u003ekind_ \u003d\u003d WasmCode::Kind::kInterpreterEntry) {\n  code_upgrade \u003d true;\n  SetInterpreterRedirection(code-\u003eindex());\n}\n\nand then just:\n\nif (code_upgrade) {\n  ... patch jump table ...\n}\n\nand maybe rename code_upgrade to code_update.",
+      "revId": "6d277e7e961fa639548649131569f1dec56294b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
