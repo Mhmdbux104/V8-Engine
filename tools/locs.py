@@ -20,6 +20,9 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+import multiprocessing
 
 ARGPARSE = argparse.ArgumentParser(
     description=("A script that computes LoC for a build dir or from a"
@@ -115,6 +118,11 @@ ARGPARSE.add_argument(
     default=0,
     const=3,
     help="Output results for each file separately")
+ARGPARSE.add_argument(
+    '--jobs',
+    type=int,
+    default=multiprocessing.cpu_count(),
+    help="Process specified number of files concurrently")
 
 ARGS = vars(ARGPARSE.parse_args())
 
@@ -138,10 +146,8 @@ def GenerateCompileCommandsAndBuild(build_dir, compile_commands_file, out):
     exit(1)
 
   compile_commands_file = "{}/compile_commands.json".format(build_dir)
-
   print("Generating compile commands in {}.".format(
       compile_commands_file), file=out)
-
   ninja = "ninja -C {} -t compdb cxx cc > {}".format(
       build_dir, compile_commands_file)
   if subprocess.call(ninja, shell=True, stdout=out) != 0:
@@ -149,7 +155,17 @@ def GenerateCompileCommandsAndBuild(build_dir, compile_commands_file, out):
         compile_commands_file, build_dir), file=sys.stderr)
     exit(1)
 
-  return compile_commands_file
+  ninja_deps_file = "{}/ninja-deps.txt".format(build_dir)
+  print("Generating ninja dependencies in {}.".format(
+      ninja_deps_file), file=out)
+  ninja = "ninja -C {} -t deps > {}".format(
+      build_dir, ninja_deps_file)
+  if subprocess.call(ninja, shell=True, stdout=out) != 0:
+    print("Error: Cound not generate {} for {}.".format(
+        ninja_deps_file, build_dir), file=sys.stderr)
+    exit(1)
+
+  return compile_commands_file, ninja_deps_file
 
 
 def fmt_bytes(num_bytes):
@@ -248,6 +264,8 @@ class Results:
   def __init__(self):
     self.groups = SetupReportGroups()
     self.units = {}
+    self.source_dependencies = {}
+    self.header_dependents = {}
 
   def track(self, filename):
     is_tracked = False
@@ -273,6 +291,10 @@ class Results:
     for unit in sorted(list(self.units.values()), key=key, reverse=reverse)[:count]:
       print(unit.to_string(), file=out)
 
+  def addHeaderDeps(self, source_dependencies, header_dependents):
+    self.source_dependencies = source_dependencies
+    self.header_dependents = header_dependents
+
 
 class LocsEncoder(json.JSONEncoder):
   def default(self, o):
@@ -283,7 +305,9 @@ class LocsEncoder(json.JSONEncoder):
       return {"name": o.name, "loc": o.loc, "in_bytes": o.in_bytes,
               "expanded": o.expanded, "expanded_bytes": o.expanded_bytes}
     if isinstance(o, Results):
-      return {"groups": o.groups, "units": o.units}
+      return {"groups": o.groups, "units": o.units,
+              "source_dependencies": o.source_dependencies,
+              "header_dependents": o.header_dependents}
     return json.JSONEncoder.default(self, o)
 
 
@@ -311,64 +335,108 @@ class CommandSplitter:
     return (cmd.group('clangcmd'), infilename, infile, outfilename)
 
 
+def parse_ninja_deps(ninja_deps):
+  source_dependencies = {}
+  header_dependents = defaultdict(int)
+  current_target = None
+  for line in ninja_deps:
+    line = line.rstrip()
+    # Ignore empty lines
+    if not line:
+      current_target = None
+      continue
+    if line[0] == ' ':
+      # New dependency
+      if len(line) < 5 or line[0:4] != '    ' or line[5] == ' ':
+        sys.exit('Lines must have no indentation or exactly four ' +
+                 'spaces.')
+      dep = line[4:]
+      if not re.search(r"\.(h|hpp)$", dep):
+        continue
+      header_dependents[dep] += 1
+      continue
+    # New target
+    colon_pos = line.find(':')
+    if colon_pos < 0:
+      sys.exit('Unindented line must have a colon')
+    if current_target is not None:
+      sys.exit('Missing empty line before new target')
+    current_target = line[0:colon_pos]
+    match = re.search(r"#deps (\d+)", line)
+    deps_number = match.group(1)
+    source_dependencies[current_target] = int(deps_number)
+
+  return (source_dependencies, header_dependents)
+
 def Main():
   compile_commands_file = ARGS['compile_commands']
+  ninja_deps_file = ""
   out = sys.stdout
   if ARGS['json']:
     out = sys.stderr
 
   if ARGS['build_dir']:
-    compile_commands_file = GenerateCompileCommandsAndBuild(
+    compile_commands_file, ninja_deps_file = GenerateCompileCommandsAndBuild(
         ARGS['build_dir'], compile_commands_file, out)
 
   try:
     with open(compile_commands_file) as file:
-      data = json.load(file)
+      compile_commands = json.load(file)
   except FileNotFoundError:
     print("Error: Cannot read '{}'. Consult --help to get started.")
     exit(1)
 
   result = Results()
+
+  try:
+    with open(ninja_deps_file) as file:
+      source_dependencies, header_dependents = parse_ninja_deps(file)
+      result.addHeaderDeps(source_dependencies, header_dependents)
+  except FileNotFoundError:
+    print("Error: Cannot read '{}'. Consult --help to get started.")
+    exit(1)
+
   status = StatusLine()
+  cmd_splitter = CommandSplitter()
+
+  def count_lines_of_unit(ikey):
+    i, key = ikey
+    if not result.track(key['file']):
+      return
+    message = "[{}/{}] Counting LoCs of {}".format(i, len(compile_commands), key['file'])
+    status.print(message, file=out)
+    clangcmd, infilename, infile, outfilename = cmd_splitter.process(key)
+    if not infile.is_file():
+      return
+
+    clangcmd = clangcmd + " -E -P " + \
+        str(infile) + " -o /dev/stdout | sed '/^\\s*$/d' | wc -lc"
+    loccmd = ("cat {}  | sed '\\;^\\s*//;d' | sed '\\;^/\\*;d'"
+              " | sed '/^\\*/d' | sed '/^\\s*$/d' | wc -lc")
+    loccmd = loccmd.format(infile)
+    runcmd = " {} ; {}".format(clangcmd, loccmd)
+    if ARGS['echocmd']:
+      print(runcmd)
+    process = subprocess.Popen(
+        runcmd, shell=True, cwd=key['directory'], stdout=subprocess.PIPE)
+    p = {'process': process, 'infile': infilename, 'outfile': outfilename}
+    output, _ = p['process'].communicate()
+    expanded, expanded_bytes, loc, in_bytes = list(map(int, output.split()))
+    result.recordFile(p['infile'], p['outfile'], loc,
+                      in_bytes, expanded, expanded_bytes)
 
   with tempfile.TemporaryDirectory(dir='/tmp/', prefix="locs.") as temp:
-    processes = []
     start = time.time()
-    cmd_splitter = CommandSplitter()
 
-    for i, key in enumerate(data):
-      if not result.track(key['file']):
-        continue
-      message = "[{}/{}] Counting LoCs of {}".format(i, len(data), key['file'])
-      status.print(message, file=out)
-      clangcmd, infilename, infile, outfilename = cmd_splitter.process(key)
-      if infile.is_file():
-        clangcmd = clangcmd + " -E -P " + \
-            str(infile) + " -o /dev/stdout | sed '/^\\s*$/d' | wc -lc"
-        loccmd = ("cat {}  | sed '\\;^\\s*//;d' | sed '\\;^/\\*;d'"
-                  " | sed '/^\\*/d' | sed '/^\\s*$/d' | wc -lc")
-        loccmd = loccmd.format(infile)
-        runcmd = " {} ; {}".format(clangcmd, loccmd)
-        if ARGS['echocmd']:
-          print(runcmd)
-        process = subprocess.Popen(
-            runcmd, shell=True, cwd=key['directory'], stdout=subprocess.PIPE)
-        processes.append({'process': process, 'infile': infilename,
-                          'outfile': outfilename})
+    with ThreadPoolExecutor(max_workers=32) as executor:
+      list(executor.map(count_lines_of_unit, enumerate(compile_commands)))
 
-    for i, p in enumerate(processes):
-      status.print("[{}/{}] Summing up {}".format(
-          i, len(processes), p['infile']), file=out)
-      output, _ = p['process'].communicate()
-      expanded, expanded_bytes, loc, in_bytes = list(map(int, output.split()))
-      result.recordFile(p['infile'], p['outfile'], loc,
-                        in_bytes, expanded, expanded_bytes)
 
     end = time.time()
     if ARGS['json']:
       print(json.dumps(result, ensure_ascii=False, cls=LocsEncoder))
     status.print("Processed {:,} files in {:,.2f} sec.".format(
-        len(processes), end-start), end="\n", file=out)
+        len(compile_commands), end-start), end="\n", file=out)
     result.printGroupResults(file=out)
 
     if ARGS['largest']:
