@@ -179,7 +179,7 @@ class CompilationUnitQueues {
 
     Queue* queue = &queues_[queue_to_add];
     base::MutexGuard guard(&queue->mutex_);
-    if (!baseline_units.is_empty()) {
+    if (!baseline_units.empty()) {
       queue->units_[kBaseline].insert(
           queue->units_[kBaseline].end(),
           std::make_move_iterator(baseline_units.begin()),
@@ -187,7 +187,7 @@ class CompilationUnitQueues {
       num_units_[kBaseline].fetch_add(baseline_units.size(),
                                       std::memory_order_relaxed);
     }
-    if (!top_tier_units.is_empty()) {
+    if (!top_tier_units.empty()) {
       queue->units_[kTopTier].insert(
           queue->units_[kTopTier].end(),
           std::make_move_iterator(top_tier_units.begin()),
