@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "151f0eaf_50020a11",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 2990,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-04-02T20:13:15Z",
+      "side": 1,
+      "message": "perhaps we should rename this to unseal? Or is it not the opposite?",
+      "range": {
+        "startLine": 2990,
+        "startChar": 14,
+        "endLine": 2990,
+        "endChar": 29
+      },
+      "revId": "2c8223feb233e66b846c276687029dee3ad22fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

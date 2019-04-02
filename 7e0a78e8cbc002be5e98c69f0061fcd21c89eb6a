@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a97baa3_6ecfde78",
+        "filename": "src/heap/read-only-heap.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-04-02T20:13:15Z",
+      "side": 1,
+      "message": "I think you need to be a bit more specific about what Sealing means.",
+      "range": {
+        "startLine": 56,
+        "startChar": 5,
+        "endLine": 56,
+        "endChar": 9
+      },
+      "revId": "7e0a78e8cbc002be5e98c69f0061fcd21c89eb6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
