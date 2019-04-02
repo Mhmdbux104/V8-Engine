@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75e1afb2_ea220183",
+        "filename": "src/wasm/wasm-memory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-04-02T05:54:22Z",
+      "side": 1,
+      "message": "fyi: In the worst case we will do four stop-the-world GCs. That is about 100ms-1000ms pause time.",
+      "range": {
+        "startLine": 100,
+        "startChar": 14,
+        "endLine": 100,
+        "endChar": 31
+      },
+      "revId": "c90d823532e74e225bad9ef73b785669e448d2e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
