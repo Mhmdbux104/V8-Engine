@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c462d31_b3e7d091",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1469,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-04-03T07:16:50Z",
+      "side": 1,
+      "message": "These two lowerings (this and LowerChangeTaggedToCompressedSigned) make for informative reading. +1.",
+      "range": {
+        "startLine": 1469,
+        "startChar": 0,
+        "endLine": 1469,
+        "endChar": 80
+      },
+      "revId": "bf7bcd8a4c54d61d5dc0d868a0bcc1768f320be3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
