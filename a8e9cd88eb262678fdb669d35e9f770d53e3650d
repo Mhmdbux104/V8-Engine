@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed9a5bea_662dbd6b",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1419,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-04-03T11:54:17Z",
+      "side": 1,
+      "message": "This resets temporary_unresolved_private_names, but also unresolved_private_names. That sounds wrong; and will nuke too much (references from previous lazy functions)? Missing test?\n\nI actually think this is currently really confusingly implemented. All you really want is to be able to reset the unresolved-list on closest-class-scope to what it was before you started preparsing a function; but to implement that you have 2 lists that you use differently (and resolve differently) based on whether you\u0027re preparsing or not etc.\n\nInstead, you could simply keep track of the tail of the unresolved-list similar to what we do with Scope::Snapshot before you start preparsing. If you abort preparsing, you nuke the tail. If preparsing succeeds, you migrate the tail by copying the variable proxies to the outer zone and replacing the tail with the copied variable proxies. You can do this in ResetAfterPreparsing/AnalyzePartially.",
+      "revId": "a8e9cd88eb262678fdb669d35e9f770d53e3650d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e16ca026_1ce9e2c1",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 1239,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-04-03T11:54:17Z",
+      "side": 1,
+      "message": "Why does this still return a bool?",
+      "revId": "a8e9cd88eb262678fdb669d35e9f770d53e3650d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
