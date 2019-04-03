@@ -36,6 +36,29 @@
     },
     {
       "key": {
+        "uuid": "ab6aa116_087d7241",
+        "filename": "BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 1635,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-04-03T13:14:41Z",
+      "side": 1,
+      "message": "I wonder if we should exclude files here that are not really needed in mksnapshot, like early optimizations.",
+      "range": {
+        "startLine": 1635,
+        "startChar": 0,
+        "endLine": 1635,
+        "endChar": 20
+      },
+      "revId": "2728041bca8d3469cc2e53b2d4fb06167ff85c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f3186352_b9542a26",
         "filename": "BUILD.gn",
         "patchSetId": 8
