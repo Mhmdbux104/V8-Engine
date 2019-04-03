@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54b2de92_ffd2517b",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-04-03T13:06:41Z",
+      "side": 1,
+      "message": "I added this before rebasing on master (from where `serialized() came), so leaving both here just for merging as clean as possible. Let\u0027s discuss whether we need both!",
+      "range": {
+        "startLine": 329,
+        "startChar": 7,
+        "endLine": 329,
+        "endChar": 30
+      },
+      "revId": "5bf5ff305eb24a450db566c0b07e195b45d696c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
