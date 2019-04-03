@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "3139bcaa_da6d8f60",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1419,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-04-03T18:15:19Z",
+      "side": 1,
+      "message": "Sorry, the first snippet should be\n\nclass A {\n  setB() { this.#b \u003d 2; }\n  #a \u003d 2;\n  setA() {this.#a \u003d 1;}\n  fn() {\n    class B {\n      #b \u003d 1;\n      #b \u003d 2;\n    }\n  }\n}",
+      "parentUuid": "06a26d0c_86b286ba",
+      "revId": "a8e9cd88eb262678fdb669d35e9f770d53e3650d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e16ca026_1ce9e2c1",
         "filename": "src/parsing/preparser.h",
         "patchSetId": 25
