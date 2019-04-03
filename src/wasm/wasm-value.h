@@ -6,6 +6,7 @@
 #define V8_WASM_WASM_VALUE_H_
 
 #include "src/boxed-float.h"
+#include "src/handles.h"
 #include "src/v8memory.h"
 #include "src/wasm/wasm-opcodes.h"
 #include "src/zone/zone-containers.h"
@@ -48,6 +49,24 @@ class Simd128 {
   uint8_t val_[16];
 };
 
+// A wasm reference type value. This wrapper encapsulates values which are a
+// subtype of anyref (see {ValueTypes::IsReferenceType} for details). The
+// reference is passed as a {Handle}, coupling the lifetime of this wrapper
+// directly to the surrounding {HandleScope}.
+class WasmRef {
+ public:
+  explicit WasmRef(Handle<Object> ref = Handle<Object>::null()) : ref_(ref) {}
+
+  Handle<Object> ref() const {
+    DCHECK(!ref_.is_null());
+    return ref_;
+  }
+
+ private:
+  ASSERT_TRIVIALLY_COPYABLE(Handle<Object>);
+  Handle<Object> ref_;
+};
+
 // Macro for defining WasmValue methods for different types.
 // Elements:
 // - name (for to_<name>() method)
@@ -62,7 +81,8 @@ class Simd128 {
   V(f32_boxed, kWasmF32, Float32) \
   V(f64, kWasmF64, double)        \
   V(f64_boxed, kWasmF64, Float64) \
-  V(s128, kWasmS128, Simd128)
+  V(s128, kWasmS128, Simd128)     \
+  V(anyref, kWasmAnyRef, WasmRef)
 
 // A wasm value with type information.
 class WasmValue {
