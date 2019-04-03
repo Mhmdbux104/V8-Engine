@@ -16,6 +16,24 @@
       "revId": "e53c95ea3bd1329fa26debf502c7485d1b39cdb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e41d9c0_f552677c",
+        "filename": "tools/locs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1315912
+      },
+      "writtenOn": "2019-04-03T11:32:19Z",
+      "side": 1,
+      "message": "apparently, FileNotFoundError is only available with python3 :\\\n\nOne example of solutions: https://stackoverflow.com/a/21368622\nOr we can use IOError instead of FileNotFoundError in case:\n```\n  except FileNotFoundError:\n    print(\"Error: Cannot read \u0027{}\u0027. Consult --help to get started.\")\n    exit(1)\n```",
+      "parentUuid": "a7885522_a3754764",
+      "revId": "e53c95ea3bd1329fa26debf502c7485d1b39cdb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
