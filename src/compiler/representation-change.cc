@@ -601,6 +601,27 @@ Node* RepresentationChanger::GetCompressedSignedRepresentationFor(
       return TypeError(node, output_rep, output_type,
                        MachineRepresentation::kTaggedSigned);
     }
+  } else if (output_rep == MachineRepresentation::kBit) {
+    // TODO(solanes): specialize here and below
+    node = GetTaggedSignedRepresentationFor(node, output_rep, output_type,
+                                            use_node, use_info);
+    op = machine()->ChangeTaggedSignedToCompressedSigned();
+  } else if (IsWord(output_rep)) {
+    node = GetTaggedSignedRepresentationFor(node, output_rep, output_type,
+                                            use_node, use_info);
+    op = machine()->ChangeTaggedSignedToCompressedSigned();
+  } else if (output_rep == MachineRepresentation::kWord64) {
+    node = GetTaggedSignedRepresentationFor(node, output_rep, output_type,
+                                            use_node, use_info);
+    op = machine()->ChangeTaggedSignedToCompressedSigned();
+  } else if (output_rep == MachineRepresentation::kFloat32) {
+    node = GetTaggedSignedRepresentationFor(node, output_rep, output_type,
+                                            use_node, use_info);
+    op = machine()->ChangeTaggedSignedToCompressedSigned();
+  } else if (output_rep == MachineRepresentation::kFloat64) {
+    node = GetTaggedSignedRepresentationFor(node, output_rep, output_type,
+                                            use_node, use_info);
+    op = machine()->ChangeTaggedSignedToCompressedSigned();
   } else {
     return TypeError(node, output_rep, output_type,
                      MachineRepresentation::kCompressedSigned);
@@ -736,6 +757,19 @@ Node* RepresentationChanger::GetFloat32RepresentationFor(
     return GetFloat32RepresentationFor(intermediate_node,
                                        MachineRepresentation::kTagged,
                                        output_type, truncation);
+  } else if (output_rep == MachineRepresentation::kCompressedSigned) {
+    // TODO(solanes): Is this the right way for the use node?
+    // TODO(solanes): Specialise here
+    Node* intermediate_use_node = nullptr;
+    UseInfo intermediate_use_info(MachineRepresentation::kFloat32,
+                                  Truncation::Any(),
+                                  TypeCheckKind::kSignedSmall);
+    Node* intermediate_node = GetTaggedSignedRepresentationFor(
+        node, output_rep, output_type, intermediate_use_node,
+        intermediate_use_info);
+    return GetFloat32RepresentationFor(intermediate_node,
+                                       MachineRepresentation::kTaggedSigned,
+                                       output_type, truncation);
   } else if (output_rep == MachineRepresentation::kFloat64) {
     op = machine()->TruncateFloat64ToFloat32();
   } else if (output_rep == MachineRepresentation::kWord64) {
@@ -829,6 +863,13 @@ Node* RepresentationChanger::GetFloat64RepresentationFor(
         node, output_rep, output_type, use_info.truncation());
     return GetFloat64RepresentationFor(intermediate_node,
                                        MachineRepresentation::kTagged,
+                                       output_type, use_node, use_info);
+  } else if (output_rep == MachineRepresentation::kCompressedSigned) {
+    // TODO(solanes): Specialise here
+    Node* intermediate_node = GetTaggedSignedRepresentationFor(
+        node, output_rep, output_type, use_node, use_info);
+    return GetFloat64RepresentationFor(intermediate_node,
+                                       MachineRepresentation::kTaggedSigned,
                                        output_type, use_node, use_info);
   } else if (output_rep == MachineRepresentation::kFloat32) {
     op = machine()->ChangeFloat32ToFloat64();
@@ -985,6 +1026,13 @@ Node* RepresentationChanger::GetWord32RepresentationFor(
     return GetWord32RepresentationFor(intermediate_node,
                                       MachineRepresentation::kTagged,
                                       output_type, use_node, use_info);
+  } else if (output_rep == MachineRepresentation::kCompressedSigned) {
+    // TODO(solanes): Specialise here
+    Node* intermediate_node = GetTaggedSignedRepresentationFor(
+        node, output_rep, output_type, use_node, use_info);
+    return GetWord32RepresentationFor(intermediate_node,
+                                      MachineRepresentation::kTaggedSigned,
+                                      output_type, use_node, use_info);
   } else if (output_rep == MachineRepresentation::kWord32) {
     // Only the checked case should get here, the non-checked case is
     // handled in GetRepresentationFor.
@@ -1104,6 +1152,18 @@ Node* RepresentationChanger::GetBitRepresentationFor(
         node, output_rep, output_type, Truncation::Any());
     return GetBitRepresentationFor(intermediate_node,
                                    MachineRepresentation::kTagged, output_type);
+  } else if (output_rep == MachineRepresentation::kCompressedSigned) {
+    // TODO(solanes): Is this the right way for the use node?
+    // TODO(solanes): Specialise here
+    Node* intermediate_use_node = nullptr;
+    UseInfo intermediate_use_info(MachineRepresentation::kBit,
+                                  Truncation::Any(),
+                                  TypeCheckKind::kSignedSmall);
+    Node* intermediate_node = GetTaggedSignedRepresentationFor(
+        node, output_rep, output_type, intermediate_use_node,
+        intermediate_use_info);
+    return GetBitRepresentationFor(
+        intermediate_node, MachineRepresentation::kTaggedSigned, output_type);
   } else if (IsWord(output_rep)) {
     node = jsgraph()->graph()->NewNode(machine()->Word32Equal(), node,
                                        jsgraph()->Int32Constant(0));
@@ -1240,6 +1300,13 @@ Node* RepresentationChanger::GetWord64RepresentationFor(
         node, output_rep, output_type, use_info.truncation());
     return GetWord64RepresentationFor(intermediate_node,
                                       MachineRepresentation::kTagged,
+                                      output_type, use_node, use_info);
+  } else if (output_rep == MachineRepresentation::kCompressedSigned) {
+    // TODO(solanes): Specialise here
+    Node* intermediate_node = GetTaggedSignedRepresentationFor(
+        node, output_rep, output_type, use_node, use_info);
+    return GetWord64RepresentationFor(intermediate_node,
+                                      MachineRepresentation::kTaggedSigned,
                                       output_type, use_node, use_info);
   } else {
     return TypeError(node, output_rep, output_type,
