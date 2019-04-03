@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "06a26d0c_86b286ba",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1419,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-04-03T18:12:55Z",
+      "side": 1,
+      "message": "\u003e This resets temporary_unresolved_private_names, but also unresolved_private_names. That sounds wrong; and will nuke too much (references from previous lazy functions)? Missing test?\n\nI agree it\u0027s nuking too much, only the temporaries need to be nuked. However, I can\u0027t seem to be able to write a test for this. Consider this class:\n\nclass A {\n  #a \u003d 2;\n  setA() {this.#a \u003d 1;}\n  fn() {\n    class B {\n      #b \u003d 1;\n      #b \u003d 2;\n    }\n  }\n}\n\nHere the unresolved #b would only be nuked when fn() aborts preparsing, which means there would be an unidentifiable errors fn() - at that point we do not care about class A anymore and will reparse the errored function to throw errors. It\u0027s only visible if we reset the temporaries unconditionally in ResetAfterPreparsing, which is incorrect when there are temporaries pushed into outer classes:\n\nclass A {\n  fn() {\n    class B {\n      getA() { return this.#b; }\n    }\n  }\n}\n\n\u003e Instead, you could simply keep track of the tail of the unresolved-list similar to what we do with Scope::Snapshot before you start preparsing. If you abort preparsing, you nuke the tail. If preparsing succeeds, you migrate the tail by copying the variable proxies to the outer zone and replacing the tail with the copied variable proxies.\n\nIIUC, this asserts that once a preparsed variable is pushed to the list, all subsequent variables pushed to the list are also preparsed, until the next call to ResetAfterPreparsing? From most cases that I can think of, this seems true, I\u0027ll try that approach instead.",
+      "parentUuid": "ed9a5bea_662dbd6b",
+      "revId": "a8e9cd88eb262678fdb669d35e9f770d53e3650d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e16ca026_1ce9e2c1",
         "filename": "src/parsing/preparser.h",
         "patchSetId": 25
