@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fcf3a2fd_7a302395",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-04-03T10:56:08Z",
+      "side": 1,
+      "message": "Maybe add some more context: E.g.\nPython3 compatibility: use open() instead of file()",
+      "revId": "41d212c5fd1ee9154fe4cd314408299679df3ef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
