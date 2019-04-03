@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01edcb9b_6b72f39c",
+        "filename": "src/inspector/v8-console.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1115999
+      },
+      "writtenOn": "2019-04-03T15:10:21Z",
+      "side": 1,
+      "message": "There definitely is some history behind it, but I think it is Ok now.",
+      "range": {
+        "startLine": 128,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 61
+      },
+      "revId": "16a1319119a3d8fcb52424a8d9d014381715aaf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
