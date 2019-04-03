@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72aa98ba_76f549b3",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-04-03T10:06:47Z",
+      "side": 1,
+      "message": "Nit: Could we be more specific about the types of these two params? E.g. `proxy` could be a JSProxy and `revoke` - a JSFunction.",
+      "range": {
+        "startLine": 180,
+        "startChar": 4,
+        "endLine": 180,
+        "endChar": 33
+      },
+      "revId": "8261ae17856689e5390b56493f9b7855e3c29aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
