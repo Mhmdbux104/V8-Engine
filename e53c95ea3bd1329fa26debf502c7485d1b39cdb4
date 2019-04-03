@@ -34,6 +34,24 @@
       "revId": "e53c95ea3bd1329fa26debf502c7485d1b39cdb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1133c2a_171d0382",
+        "filename": "tools/locs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1315912
+      },
+      "writtenOn": "2019-04-03T11:37:17Z",
+      "side": 1,
+      "message": "or we can use:\n```\nclass FileNotFoundError(IOError):\n  pass\n```\nby analogy with the case in download_from_google_storage.\n\nimporting this class was a bad idea, I agree \u003d/",
+      "parentUuid": "4e41d9c0_f552677c",
+      "revId": "e53c95ea3bd1329fa26debf502c7485d1b39cdb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
