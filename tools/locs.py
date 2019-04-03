@@ -21,6 +21,11 @@ import tempfile
 import time
 from pathlib import Path
 
+try:
+    FileNotFoundError
+except NameError:
+    FileNotFoundError = IOError
+
 ARGPARSE = argparse.ArgumentParser(
     description=("A script that computes LoC for a build dir or from a"
                  "compile_commands.json file"),
