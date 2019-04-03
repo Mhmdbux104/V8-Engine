@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d10dc86a_7194bf33",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1271,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-04-03T10:15:02Z",
+      "side": 1,
+      "message": "Yeah, I was waiting on the parent CL to do a rebase.",
+      "parentUuid": "c5d16cc9_328822fd",
+      "range": {
+        "startLine": 1271,
+        "startChar": 50,
+        "endLine": 1271,
+        "endChar": 63
+      },
+      "revId": "c70cb573ab2b0ed4fa72875701503d3a60c93d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "175658ca_a2ac255a",
         "filename": "src/compiler/js-native-context-specialization.cc",
         "patchSetId": 8
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "49ebdf09_6fcb59ba",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2456,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-04-03T10:15:02Z",
+      "side": 1,
+      "message": "The merging SGTM.\nI think I will be leaving the if + elseif, so as to avoid a switch case inside a switch case",
+      "parentUuid": "175658ca_a2ac255a",
+      "range": {
+        "startLine": 2419,
+        "startChar": 0,
+        "endLine": 2456,
+        "endChar": 14
+      },
+      "revId": "c70cb573ab2b0ed4fa72875701503d3a60c93d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0722031d_e851b243",
         "filename": "src/compiler/representation-change.cc",
         "patchSetId": 8
@@ -68,6 +116,30 @@
       "revId": "c70cb573ab2b0ed4fa72875701503d3a60c93d67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9669fcb9_9128cad2",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-04-03T10:15:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0722031d_e851b243",
+      "range": {
+        "startLine": 733,
+        "startChar": 4,
+        "endLine": 733,
+        "endChar": 28
+      },
+      "revId": "c70cb573ab2b0ed4fa72875701503d3a60c93d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
