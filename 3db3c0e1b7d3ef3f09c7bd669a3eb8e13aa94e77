@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c2987df_b30064a2",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1917,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-04-03T12:15:57Z",
+      "side": 1,
+      "message": "2. There is no hoistable declaration scope between the variable proxy and the variable, ?\n\nI presume that also means we can look outside of an eval if the position of the eval is after the referenced variable?",
+      "revId": "3db3c0e1b7d3ef3f09c7bd669a3eb8e13aa94e77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bebc874e_28b7137a",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1942,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-04-03T12:15:57Z",
+      "side": 1,
+      "message": "This seems to be in violation with how I wrote the rule above: You will walk through GetClosureScopes() where !is_function_expression_scope().\n\nAlso, you shouldn\u0027t target \u003d target-\u003eouter_scope() but use the GetClosureScope you just found, since you\u0027re only checking something for closure scopes.",
+      "revId": "3db3c0e1b7d3ef3f09c7bd669a3eb8e13aa94e77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
