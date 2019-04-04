@@ -22,6 +22,30 @@
       "revId": "e97dfa674630b98cd9a3a7127176fd4dd90a6edd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca216099_056e6969",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-04-04T17:33:25Z",
+      "side": 1,
+      "message": "By the time NewPromiseCapability returns, yes these should be callable. However, there are some intermediate steps in that algorithm where they\u0027re not. I believe this type needs to represent all intermediate states of PromiseCapability, not only the final state.",
+      "parentUuid": "56fdcdf7_205d9591",
+      "range": {
+        "startLine": 591,
+        "startChar": 1,
+        "endLine": 592,
+        "endChar": 17
+      },
+      "revId": "e97dfa674630b98cd9a3a7127176fd4dd90a6edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
