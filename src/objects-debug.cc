@@ -520,7 +520,8 @@ void FixedTypedArray<Traits>::FixedTypedArrayVerify(Isolate* isolate) {
     CHECK_EQ(reinterpret_cast<Address>(external_pointer()),
              FixedTypedArrayBase::kDataOffset - kHeapObjectTag);
   } else {
-    CHECK_EQ(base_pointer(), Smi::kZero);
+    CHECK_EQ(Smi::kZero, base_pointer());
+    CHECK_EQ(0, length());
   }
 }
 
@@ -1695,9 +1696,8 @@ void JSArrayBufferView::JSArrayBufferViewVerify(Isolate* isolate) {
 void JSTypedArray::JSTypedArrayVerify(Isolate* isolate) {
   CHECK(IsJSTypedArray());
   JSArrayBufferViewVerify(isolate);
-  VerifyPointer(isolate, raw_length());
-  CHECK(raw_length()->IsSmi() || raw_length()->IsUndefined(isolate));
   VerifyPointer(isolate, elements());
+  CHECK_EQ(length() * ElementsKindToByteSize(GetElementsKind()), byte_length());
 }
 
 void JSDataView::JSDataViewVerify(Isolate* isolate) {
