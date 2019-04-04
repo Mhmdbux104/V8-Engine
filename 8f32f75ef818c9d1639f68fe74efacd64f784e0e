@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5470551_4f91dda0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-04T13:41:21Z",
+      "side": 1,
+      "message": "Nit: Please reformulate this title according to the style guide, and try to make it shorter.\nMy proposal:\n[wasm-hints] Resolve performance problem",
+      "revId": "8f32f75ef818c9d1639f68fe74efacd64f784e0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61da50c8_b1d3eceb",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1697,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-04T13:41:21Z",
+      "side": 1,
+      "message": "You can just use std::vector\u0027s assign method: http://www.cplusplus.com/reference/vector/vector/assign/",
+      "revId": "8f32f75ef818c9d1639f68fe74efacd64f784e0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "121412f0_dd974d86",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1784,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-04T13:41:21Z",
+      "side": 1,
+      "message": "DCHECK_NE",
+      "revId": "8f32f75ef818c9d1639f68fe74efacd64f784e0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb6354d5_13f01e97",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1817,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-04T13:41:21Z",
+      "side": 1,
+      "message": "Should we just make the condition \"if (code-\u003etier() \u003e prior_tier)\"?",
+      "revId": "8f32f75ef818c9d1639f68fe74efacd64f784e0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
