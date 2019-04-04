@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2b4dce5_9b9f266d",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1370,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-04T11:16:28Z",
+      "side": 1,
+      "message": "Generally, whenever we can access the field directly, we should use \"isolate_\" instead of \"isolate()\" IMO.",
+      "revId": "f1f583f4cfa440f923d3ab051fa45252e2929dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
