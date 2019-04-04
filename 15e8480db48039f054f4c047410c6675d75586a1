@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4320987e_5f55b8be",
+        "filename": "tools/locs.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-04-04T05:28:49Z",
+      "side": 1,
+      "message": "Please add a comment that this is for py2/3 compatibility.",
+      "revId": "15e8480db48039f054f4c047410c6675d75586a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
