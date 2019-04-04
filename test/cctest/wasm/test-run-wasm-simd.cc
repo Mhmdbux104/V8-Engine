@@ -465,8 +465,10 @@ void CheckFloatResult(float x, float y, float expected, float actual,
     if (std::isnan(y) && IsSameNan(y, actual)) return;
     if (IsSameNan(expected, actual)) return;
     if (IsCanonical(actual)) return;
+#if !(V8_TARGET_ARCH_MIPS || V8_TARGET_ARCH_MIPS64)
     // This is expected to assert; it's useful for debugging.
     CHECK_EQ(bit_cast<uint32_t>(expected), bit_cast<uint32_t>(actual));
+#endif
   } else {
     if (exact) {
       CHECK_EQ(expected, actual);
