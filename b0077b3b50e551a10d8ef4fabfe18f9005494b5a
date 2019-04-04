@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "963ff2e9_aaa8ad8f",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-04-04T21:24:11Z",
+      "side": 1,
+      "message": "I find it\u0027s easier to understand here if you use `auto *` so it\u0027s clear that memory_tracker is a pointer.",
+      "revId": "b0077b3b50e551a10d8ef4fabfe18f9005494b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
