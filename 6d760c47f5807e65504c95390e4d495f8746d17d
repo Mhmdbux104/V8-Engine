@@ -1,0 +1,215 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a04070cf_b6714240",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2882,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-04-04T16:54:09Z",
+      "side": 1,
+      "message": "Let\u0027s rewrite these four lines as\n\nreturn serialized() \u0026\u0026 has_feedback_vector()\n    \u0026\u0026 shared().IsSerializedForCompilation(feedback_vector());",
+      "revId": "6d760c47f5807e65504c95390e4d495f8746d17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a62ff64_de92dab0",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-04-04T16:54:09Z",
+      "side": 1,
+      "message": "In that case it would make more sense to make the argument mandatory (i.e. not Optional).",
+      "revId": "6d760c47f5807e65504c95390e4d495f8746d17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb2ecce1_730a97c7",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-04-04T16:54:09Z",
+      "side": 1,
+      "message": "Oh I see. Hmm, that\u0027s not so nice. Could we change IsSerializedForCompilation such that we don\u0027t need to care about the broker mode here? The meaning should be roughly \"Could we compile this function?\".",
+      "revId": "6d760c47f5807e65504c95390e4d495f8746d17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e3ec4d7_e483c9b3",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-04-04T16:54:09Z",
+      "side": 1,
+      "message": "Nit: let\u0027s declare a \"function\" variable above and use it here.",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 33
+      },
+      "revId": "6d760c47f5807e65504c95390e4d495f8746d17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "385bd4e3_2f6f60bd",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-04-04T16:54:09Z",
+      "side": 1,
+      "message": "That shouldn\u0027t be here.",
+      "range": {
+        "startLine": 48,
+        "startChar": 78,
+        "endLine": 49,
+        "endChar": 15
+      },
+      "revId": "6d760c47f5807e65504c95390e4d495f8746d17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "119b87ea_08bb9c58",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-04-04T16:54:09Z",
+      "side": 1,
+      "message": "Let\u0027s use a variable here too.",
+      "range": {
+        "startLine": 67,
+        "startChar": 26,
+        "endLine": 67,
+        "endChar": 56
+      },
+      "revId": "6d760c47f5807e65504c95390e4d495f8746d17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa21f18a_9cd23bae",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-04-04T16:54:09Z",
+      "side": 1,
+      "message": "This can become a DCHECK(!out-\u003efunction[0].has_value());",
+      "revId": "6d760c47f5807e65504c95390e4d495f8746d17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9beeebe5_e181d650",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-04-04T16:54:09Z",
+      "side": 1,
+      "message": "Please use a variable.",
+      "range": {
+        "startLine": 81,
+        "startChar": 23,
+        "endLine": 81,
+        "endChar": 72
+      },
+      "revId": "6d760c47f5807e65504c95390e4d495f8746d17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "951ff3a2_31bee8ff",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-04-04T16:54:09Z",
+      "side": 1,
+      "message": "Please make this the first line.",
+      "revId": "6d760c47f5807e65504c95390e4d495f8746d17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8f7fc91_10d59374",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-04-04T16:54:09Z",
+      "side": 1,
+      "message": "This leaves candidate.can_inline_function[i] uninitialized and thus possibly true. You must set it to false here.\n\nOr even better, let\u0027s not look at bytecode_array[i] at all (basically we only need it hold on to the bytecode array here to prevent flushing). Let\u0027s instead directly set can_inline_function[i] using shared.IsInlineable().",
+      "revId": "6d760c47f5807e65504c95390e4d495f8746d17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e32f378c_33672d8b",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-04-04T16:54:09Z",
+      "side": 1,
+      "message": "No need for the note, we do this all the time.",
+      "revId": "6d760c47f5807e65504c95390e4d495f8746d17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
