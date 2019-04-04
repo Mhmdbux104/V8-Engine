@@ -70,6 +70,24 @@
       "revId": "e53c95ea3bd1329fa26debf502c7485d1b39cdb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "217da768_68a7949a",
+        "filename": "tools/locs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-04-04T05:30:35Z",
+      "side": 1,
+      "message": "I wonder how this script worked so far if python 3 is required for this exception. Or maybe it never worked... anyhow I think your last approach is good",
+      "parentUuid": "78e3ede7_0035353a",
+      "revId": "e53c95ea3bd1329fa26debf502c7485d1b39cdb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
