@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab3e6494_e1b102e8",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-04-04T08:29:24Z",
+      "side": 1,
+      "message": "This effectively disables this check for MIPS. What about masking out the signaling bit?",
+      "revId": "c5470bb874ec38129eea6638b72b86e08350d90f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
