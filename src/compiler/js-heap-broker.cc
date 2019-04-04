@@ -2871,6 +2871,14 @@ bool JSFunctionRef::serialized() const {
 }
 
 bool JSFunctionRef::IsSerializedForCompilation() const {
+  if (broker()->mode() == JSHeapBroker::kDisabled) return true;
+
+  // We get a crash if we try to access the shared() getter without
+  // checking for `serialized` first. Also it's possible to have a
+  // JSFunctionRef without a feedback vector.
+  if (!serialized() || !data()->AsJSFunction()->has_feedback_vector()) {
+    return false;
+  }
   return shared().IsSerializedForCompilation(feedback_vector());
 }
 
