@@ -46,6 +46,30 @@
       "revId": "e97dfa674630b98cd9a3a7127176fd4dd90a6edd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "beccdc1c_d8ac07f0",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-04-04T18:58:00Z",
+      "side": 1,
+      "message": "But an uninitialzied PromiseCapaibility never leaks out of NewPromiseCapability() - why do we need to represent all the intermediate states?",
+      "parentUuid": "ca216099_056e6969",
+      "range": {
+        "startLine": 591,
+        "startChar": 1,
+        "endLine": 592,
+        "endChar": 17
+      },
+      "revId": "e97dfa674630b98cd9a3a7127176fd4dd90a6edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
