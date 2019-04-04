@@ -16,6 +16,24 @@
       "revId": "b0077b3b50e551a10d8ef4fabfe18f9005494b5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23567bf4_3104318c",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-04-04T21:39:11Z",
+      "side": 1,
+      "message": "Fixed here - https://chromium-review.googlesource.com/c/v8/v8/+/1554106/1/src/wasm/wasm-objects.cc",
+      "parentUuid": "963ff2e9_aaa8ad8f",
+      "revId": "b0077b3b50e551a10d8ef4fabfe18f9005494b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
