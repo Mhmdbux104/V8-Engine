@@ -1836,10 +1836,8 @@ Handle<BytecodeArray> Factory::NewBytecodeArray(
 }
 
 Handle<FixedTypedArrayBase> Factory::NewFixedTypedArrayWithExternalPointer(
-    int length, ExternalArrayType array_type, void* external_pointer,
+    ExternalArrayType array_type, void* external_pointer,
     AllocationType allocation) {
-  // TODO(7881): Smi length check
-  DCHECK(0 <= length && length <= Smi::kMaxValue);
   int size = FixedTypedArrayBase::kHeaderSize;
   HeapObject result = AllocateRawWithImmortalMap(
       size, allocation,
@@ -1848,7 +1846,7 @@ Handle<FixedTypedArrayBase> Factory::NewFixedTypedArrayWithExternalPointer(
                                        isolate());
   elements->set_base_pointer(Smi::kZero, SKIP_WRITE_BARRIER);
   elements->set_external_pointer(external_pointer);
-  elements->set_length(length);
+  elements->set_length(0);
   return elements;
 }
 
@@ -3434,8 +3432,8 @@ Handle<JSTypedArray> Factory::NewJSTypedArray(ExternalArrayType type,
   obj->set_length(*length_object);
 
   Handle<FixedTypedArrayBase> elements = NewFixedTypedArrayWithExternalPointer(
-      static_cast<int>(length), type,
-      static_cast<uint8_t*>(buffer->backing_store()) + byte_offset, allocation);
+      type, static_cast<uint8_t*>(buffer->backing_store()) + byte_offset,
+      allocation);
   Handle<Map> map = JSObject::GetElementsTransitionMap(obj, elements_kind);
   JSObject::SetMapAndElements(obj, map, elements);
   return obj;
