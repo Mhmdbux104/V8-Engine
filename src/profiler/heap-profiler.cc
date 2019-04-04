@@ -171,6 +171,15 @@ void HeapProfiler::UpdateObjectSizeEvent(Address addr, int size) {
 }
 
 Handle<HeapObject> HeapProfiler::FindHeapObjectById(SnapshotObjectId id) {
+  // Search through read-only heap.
+  ReadOnlyHeapIterator ro_iterator(heap()->read_only_heap());
+  for (HeapObject obj = ro_iterator.next(); !obj.is_null();
+       obj = ro_iterator.next()) {
+    if (ids_->FindEntry(obj->address()) == id) {
+      return Handle<HeapObject>(obj, isolate());
+    }
+  }
+
   HeapObject object;
   HeapIterator iterator(heap(), HeapIterator::kFilterUnreachable);
   // Make sure that object with the given id is still reachable.
@@ -182,6 +191,7 @@ Handle<HeapObject> HeapProfiler::FindHeapObjectById(SnapshotObjectId id) {
       // Can't break -- kFilterUnreachable requires full heap traversal.
     }
   }
+
   return !object.is_null() ? Handle<HeapObject>(object, isolate())
                            : Handle<HeapObject>();
 }

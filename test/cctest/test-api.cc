@@ -18341,7 +18341,7 @@ TEST(GetHeapSpaceStatistics) {
   size_t total_used_size = 0u;
   size_t total_available_size = 0u;
   size_t total_physical_size = 0u;
-  for (size_t i = 0; i < isolate->NumberOfHeapSpaces(); ++i) {
+  for (size_t i = 1; i < isolate->NumberOfHeapSpaces(); ++i) {
     v8::HeapSpaceStatistics space_statistics;
     isolate->GetHeapSpaceStatistics(&space_statistics, i);
     CHECK_NOT_NULL(space_statistics.space_name());
