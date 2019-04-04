@@ -505,3 +505,8 @@ assertTrue(%HasPackedElements(arr2));
 Object.preventExtensions(arr2);
 Object.freeze(arr2);
 testPackedFrozenArray2(arr2);
+
+// Verify that repeatedly attemping to freeze a typed array fails
+var typedArray = new Uint8Array(10);
+assertThrows(() => { Object.freeze(typedArray); }, TypeError);
+assertThrows(() => { Object.freeze(typedArray); }, TypeError);
