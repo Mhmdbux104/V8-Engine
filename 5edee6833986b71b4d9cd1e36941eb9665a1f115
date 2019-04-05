@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "204d3be9_822a1e8c",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-04-05T12:13:41Z",
+      "side": 1,
+      "message": "Done. Yeah, badly phrased and typo\u0027ed TODO.",
+      "parentUuid": "e8623560_c00dcb1a",
+      "range": {
+        "startLine": 1313,
+        "startChar": 12,
+        "endLine": 1313,
+        "endChar": 15
+      },
+      "revId": "5edee6833986b71b4d9cd1e36941eb9665a1f115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a4038e1_598f1f63",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "5edee6833986b71b4d9cd1e36941eb9665a1f115",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd5d02ae_dd4a6d75",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1332,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-04-05T12:13:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a4038e1_598f1f63",
+      "revId": "5edee6833986b71b4d9cd1e36941eb9665a1f115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "d99f9645_e796b9cc",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1351,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-04-05T12:13:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53b6b45f_7dcc6ad6",
+      "revId": "5edee6833986b71b4d9cd1e36941eb9665a1f115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18592dfd_616d5d0d",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 2
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "f69f1202_ce67824a",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1568,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-04-05T12:13:41Z",
+      "side": 1,
+      "message": "Ack. Left a TODO in this regard.",
+      "parentUuid": "18592dfd_616d5d0d",
+      "revId": "5edee6833986b71b4d9cd1e36941eb9665a1f115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "509fef36_1739c673",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 2
@@ -87,6 +165,24 @@
       "writtenOn": "2019-04-05T11:51:14Z",
       "side": 1,
       "message": "nit: I don\u0027t see the value of this local variable, we could construct into the sp_ array right away (*sp_++ \u003d StackValue{...}).",
+      "revId": "5edee6833986b71b4d9cd1e36941eb9665a1f115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78e799f6_8ca7ce90",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3267,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-04-05T12:13:41Z",
+      "side": 1,
+      "message": "As discussed offline, the {StackHeight} predicate depends on the value of {sp_} and hence I am unsure whether the evaluation order is guaranteed to evaluate the RHS before the LHS here. I left a comment explaining the connection between {StackHeight} and {sp_} here (and in {Pop} above).",
+      "parentUuid": "509fef36_1739c673",
       "revId": "5edee6833986b71b4d9cd1e36941eb9665a1f115",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
