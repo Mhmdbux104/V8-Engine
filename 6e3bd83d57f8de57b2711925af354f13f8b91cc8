@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "11dce2c5_964df2ce",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-04-05T23:12:52Z",
+      "side": 1,
+      "message": "let\u0027s mention time units.",
+      "range": {
+        "startLine": 77,
+        "startChar": 43,
+        "endLine": 77,
+        "endChar": 51
+      },
+      "revId": "6e3bd83d57f8de57b2711925af354f13f8b91cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9a636b5_092f7f31",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-04-05T23:12:52Z",
+      "side": 1,
+      "message": "sampling_interval_us",
+      "range": {
+        "startLine": 83,
+        "startChar": 57,
+        "endLine": 83,
+        "endChar": 74
+      },
+      "revId": "6e3bd83d57f8de57b2711925af354f13f8b91cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9da92bb8_16144872",
         "filename": "include/v8-profiler.h",
         "patchSetId": 10
@@ -34,6 +80,23 @@
       "revId": "6e3bd83d57f8de57b2711925af354f13f8b91cc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cc6234ba_5888028d",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-04-05T23:12:52Z",
+      "side": 1,
+      "message": "prefer early return.",
+      "revId": "6e3bd83d57f8de57b2711925af354f13f8b91cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -175,6 +238,23 @@
       "revId": "6e3bd83d57f8de57b2711925af354f13f8b91cc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abe1e1ad_7871e3cb",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-04-05T23:12:52Z",
+      "side": 1,
+      "message": "No need for a template. The only usage is int64_t below.",
+      "revId": "6e3bd83d57f8de57b2711925af354f13f8b91cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
