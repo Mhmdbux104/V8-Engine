@@ -33,6 +33,8 @@ namespace iterator {
 
   extern macro IteratorBuiltinsAssembler::IteratorCloseOnException(
       implicit context: Context)(IteratorRecord, Object): never;
+  extern macro IteratorBuiltinsAssembler::IteratorCloseOnException(
+      implicit context: Context)(IteratorRecord) labels Exception(Object);
 
   extern macro IteratorBuiltinsAssembler::IterableToList(
       implicit context: Context)(Object, Object): JSArray;
