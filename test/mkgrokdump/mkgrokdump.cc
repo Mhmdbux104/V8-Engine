@@ -105,7 +105,7 @@ static int DumpHeapConstants(const char* argv0) {
     n = #CamelName;                           \
     i = i::RootIndex::k##CamelName;           \
   }
-    i::PagedSpaces spit(heap, i::PagedSpaces::SpacesSpecifier::kAllPagedSpaces);
+    i::PagedSpaces spit(heap);
     i::PrintF("KNOWN_OBJECTS = {\n");
     for (i::PagedSpace* s = spit.next(); s != nullptr; s = spit.next()) {
       i::HeapObjectIterator it(s);
