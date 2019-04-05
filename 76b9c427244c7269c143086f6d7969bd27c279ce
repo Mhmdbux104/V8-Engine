@@ -22,6 +22,30 @@
       "revId": "76b9c427244c7269c143086f6d7969bd27c279ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1e1193e_fee62169",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1572,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-04-05T08:54:44Z",
+      "side": 1,
+      "message": "See this CL for additional context: https://chromium-review.googlesource.com/c/v8/v8/+/1550401",
+      "parentUuid": "09f82de9_afc045ad",
+      "range": {
+        "startLine": 1572,
+        "startChar": 2,
+        "endLine": 1572,
+        "endChar": 29
+      },
+      "revId": "76b9c427244c7269c143086f6d7969bd27c279ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
