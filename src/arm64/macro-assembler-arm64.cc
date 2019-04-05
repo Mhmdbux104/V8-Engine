@@ -580,6 +580,34 @@ void TurboAssembler::Mvn(const Register& rd, const Operand& operand) {
   }
 }
 
+void TurboAssembler::Ctz(const Register& rd, const Register& rn) {
+  // We don't have an instruction to count the number of trailing zeroes.
+  // so we count the trailing zeros, by bit reversing...
+  // and counting the leading zeros.
+  Rbit(rn, rn);
+  Clz(rd, rn);
+}
+
+void TurboAssembler::Popcnt(const Register& rd, const Register& rn) {
+  UseScratchRegisterScope temps(this);
+  VRegister temp = temps.AcquireD();
+  Fmov(temp, rn);
+  Cnt(temp.V8B(), temp.V8B());
+  Uaddlv(temp.HRegFromCode(0), temp.V8B());
+  Fmov(rd.W(), temp.SRegFromCode(0));
+}
+
+void TurboAssembler::Popcnt32(const Register& rd, const Register& rn) {
+  UseScratchRegisterScope temps(this);
+  Register scratch = temps.AcquireW();
+  VRegister temp = temps.AcquireD();
+  Mov(scratch, rn);
+  Fmov(temp, scratch.X());
+  Cnt(temp.V8B(), temp.V8B());
+  Uaddlv(temp.HRegFromCode(0), temp.V8B());
+  Fmov(rd.W(), temp.SRegFromCode(0));
+}
+
 unsigned TurboAssembler::CountClearHalfWords(uint64_t imm, unsigned reg_size) {
   DCHECK_EQ(reg_size % 8, 0);
   int count = 0;
