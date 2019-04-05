@@ -31,8 +31,10 @@ namespace iterator {
   extern macro IteratorBuiltinsAssembler::IteratorValue(
       implicit context: Context)(Object, Map): Object;
 
-  extern macro IteratorBuiltinsAssembler::IteratorCloseOnException(
+  extern macro IteratorBuiltinsAssembler::IteratorCloseOnExceptionAndRethrow(
       implicit context: Context)(IteratorRecord, Object): never;
+  extern macro IteratorBuiltinsAssembler::IteratorCloseOnException(
+      implicit context: Context)(IteratorRecord, Object): Object;
 
   extern macro IteratorBuiltinsAssembler::IterableToList(
       implicit context: Context)(Object, Object): JSArray;

@@ -1,0 +1,81 @@
+// Copyright 2018 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+namespace promise {
+  const kBuiltinName: constexpr string = 'Promise.allSettled';
+
+  extern builtin NewPromiseCapability(Context, JSReceiver, Boolean):
+      PromiseCapability;
+
+  transitioning builtin IfAbruptRejectPromise(implicit context: Context)(
+      value: Object, capability: PromiseCapability): JSReceiver {
+    // 1. If value is an abrupt completion, then
+    // a. Perform ? Call(capability.[[Reject]], undefined, « value.[[Value]] »).
+    const reject: Callable =
+        Cast<Callable>(capability.reject) otherwise unreachable;
+    Call(context, reject, Undefined, value);
+
+    // b. Return capability.[[Promise]].
+    return Cast<JSReceiver>(capability.promise) otherwise unreachable;
+  }
+
+  transitioning macro PerformPromiseAllSettled(implicit context: Context)(
+      iteratorRecord: iterator::IteratorRecord, constructor: Constructor,
+      resultCapability: PromiseCapability): JSReceiver {
+    // TODO(gsathya): Implement this.
+    return NewJSObject();
+  }
+
+  transitioning javascript builtin
+  PromiseAllSettled(implicit context: Context)(receiver: Object, ...arguments):
+      Object {
+    const iterable: Object = arguments[0];
+
+    // 1. Let C be this value.
+    const cObj: Object = receiver;
+
+    try {
+      // 2. If Type(C) is not Object, throw a TypeError exception.
+      const c: JSReceiver = Cast<JSReceiver>(cObj) otherwise NotObject;
+
+      // 3. Let promiseCapability be ? NewPromiseCapability(C).
+      const debugEvent: Boolean = FalseConstant();
+      const promiseCapability: PromiseCapability =
+          NewPromiseCapability(context, c, debugEvent);
+
+      // NewPromiseCapability validates that c is a constructor.
+      const constructor = Cast<Constructor>(c) otherwise unreachable;
+      let iteratorRecord: iterator::IteratorRecord;
+
+      try {
+        // 4. Let iteratorRecord be GetIterator(iterable).
+        iteratorRecord = iterator::GetIterator(iterable);
+      } catch (e) deferred {
+        // 5. IfAbruptRejectPromise(iteratorRecord, promiseCapability).
+        return IfAbruptRejectPromise(e, promiseCapability);
+      }
+
+      try {
+        // 6. Let result be PerformPromiseAllSettled(iteratorRecord, C,
+        //      promiseCapability).
+        // 8. Return Completion(result).
+        return PerformPromiseAllSettled(
+            iteratorRecord, constructor, promiseCapability);
+      } catch (e) deferred {
+        // 7. If result is an abrupt completion, then
+        //   a. If iteratorRecord.[[Done]] is false, set result to
+        //   IteratorClose(iteratorRecord, result).
+        const Object: error =
+            iterator::IteratorCloseOnException(iteratorRecord, e)
+
+        //   b. IfAbruptRejectPromise(result, promiseCapability).
+        return IfAbruptRejectPromise(error, promiseCapability);
+      }
+    }
+
+    label NotObject deferred {
+      ThrowTypeError(kCalledOnNonObject, kBuiltinName);
+    }
+  }
+}
