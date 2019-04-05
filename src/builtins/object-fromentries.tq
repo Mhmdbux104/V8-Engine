@@ -59,7 +59,7 @@ namespace object {
         }
         return result;
       } catch (e) deferred {
-        iterator::IteratorCloseOnException(i, e);
+        iterator::IteratorCloseOnExceptionAndRethrow(i, e);
       }
     }
     label Throw deferred {

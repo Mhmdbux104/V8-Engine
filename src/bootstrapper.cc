@@ -4354,6 +4354,12 @@ void Genesis::InitializeGlobal_harmony_weak_refs() {
   }
 }
 
+void Genesis::InitializeGlobal_harmony_promise_all_settled() {
+  if (!FLAG_harmony_promise_all_settled) return;
+  SimpleInstallFunction(isolate(), isolate()->promise_function(), "allSettled",
+                        Builtins::kPromiseAllSettled, 1, false);
+}
+
 #ifdef V8_INTL_SUPPORT
 
 void Genesis::InitializeGlobal_harmony_intl_date_format_range() {

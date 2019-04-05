@@ -191,7 +191,7 @@ void IteratorBuiltinsAssembler::IteratorCloseOnException(
   }
 }
 
-void IteratorBuiltinsAssembler::IteratorCloseOnException(
+void IteratorBuiltinsAssembler::IteratorCloseOnExceptionAndRethrow(
     Node* context, const IteratorRecord& iterator, TNode<Object> exception) {
   Label rethrow(this, Label::kDeferred);
   TVARIABLE(Object, exception_variable, exception);
@@ -200,6 +200,16 @@ void IteratorBuiltinsAssembler::IteratorCloseOnException(
   BIND(&rethrow);
   CallRuntime(Runtime::kReThrow, context, exception_variable.value());
   Unreachable();
+}
+
+TNode<Object> IteratorBuiltinsAssembler::IteratorCloseOnException(
+    Node* context, const IteratorRecord& iterator, TNode<Object> exception) {
+  Label done(this);
+  TVARIABLE(Object, exception_variable, exception);
+  IteratorCloseOnException(context, iterator, &done, &exception_variable);
+
+  BIND(&done);
+  return exception_variable.value();
 }
 
 TNode<JSArray> IteratorBuiltinsAssembler::IterableToList(

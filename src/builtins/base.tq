@@ -750,6 +750,8 @@ const kProxyNonObject: constexpr MessageTemplate
     generates 'MessageTemplate::kProxyNonObject';
 const kProxyHandlerOrTargetRevoked: constexpr MessageTemplate
     generates 'MessageTemplate::kProxyHandlerOrTargetRevoked';
+const kCalledOnNonObject: constexpr MessageTemplate
+    generates 'MessageTemplate::kCalledOnNonObject';
 
 const kMaxArrayIndex:
     constexpr uint32 generates 'JSArray::kMaxArrayIndex';

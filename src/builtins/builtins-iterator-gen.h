@@ -60,8 +60,16 @@ class IteratorBuiltinsAssembler : public CodeStubAssembler,
   // https://tc39.github.io/ecma262/#sec-iteratorclose
   void IteratorCloseOnException(Node* context, const IteratorRecord& iterator,
                                 Label* if_exception, Variable* exception);
-  void IteratorCloseOnException(Node* context, const IteratorRecord& iterator,
-                                TNode<Object> exception);
+  TNode<Object> IteratorCloseOnException(Node* context,
+                                         const IteratorRecord& iterator,
+                                         TNode<Object> exception);
+  void IteratorCloseOnExceptionAndRethrow(Node* context,
+                                          const IteratorRecord& iterator,
+                                          TNode<Object> exception);
+  void IteratorClose(Node* context, const IteratorRecord& iterator,
+                     TNode<Object> exception);
+  void IteratorClose(Node* context, const IteratorRecord& iterator,
+                     Label* if_exception, Variable* exceptio);
 
   // #sec-iterabletolist
   // Build a JSArray by iterating over {iterable} using {iterator_fn},
