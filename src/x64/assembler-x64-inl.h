@@ -307,18 +307,27 @@ int RelocInfo::target_address_size() {
   if (IsCodedSpecially()) {
     return Assembler::kSpecialTargetSize;
   } else {
-    return kSystemPointerSize;
+    return rmode_ == COMPRESSED_EMBEDDED_OBJECT ? kTaggedSize
+                                                : kSystemPointerSize;
   }
 }
 
 HeapObject RelocInfo::target_object() {
-  DCHECK(IsCodeTarget(rmode_) || rmode_ == EMBEDDED_OBJECT);
+  DCHECK(IsCodeTarget(rmode_) || IsEmbeddedObjectMode(rmode_));
+  if (rmode_ == COMPRESSED_EMBEDDED_OBJECT) {
+    CHECK(!host_.is_null());
+    Object o = static_cast<Object>(DecompressTaggedPointer(
+        host_.ptr(), ReadUnalignedValue<Tagged_t>(pc_)));
+    return HeapObject::cast(o);
+  }
   return HeapObject::cast(Object(ReadUnalignedValue<Address>(pc_)));
 }
 
 Handle<HeapObject> RelocInfo::target_object_handle(Assembler* origin) {
-  DCHECK(IsCodeTarget(rmode_) || rmode_ == EMBEDDED_OBJECT);
-  if (rmode_ == EMBEDDED_OBJECT) {
+  DCHECK(IsCodeTarget(rmode_) || IsEmbeddedObjectMode(rmode_));
+  if (IsEmbeddedObjectMode(rmode_)) {
+    // TODO(mvstanton): how to do this with a compressed object?
+    CHECK(rmode_ != COMPRESSED_EMBEDDED_OBJECT);
     return Handle<HeapObject>::cast(ReadUnalignedValue<Handle<Object>>(pc_));
   } else {
     return origin->code_target_object_handle_at(pc_);
@@ -353,8 +362,17 @@ Address RelocInfo::target_internal_reference_address() {
 void RelocInfo::set_target_object(Heap* heap, HeapObject target,
                                   WriteBarrierMode write_barrier_mode,
                                   ICacheFlushMode icache_flush_mode) {
-  DCHECK(IsCodeTarget(rmode_) || rmode_ == EMBEDDED_OBJECT);
-  WriteUnalignedValue(pc_, target->ptr());
+  DCHECK(IsCodeTarget(rmode_) || IsEmbeddedObjectMode(rmode_));
+  if (rmode_ == COMPRESSED_EMBEDDED_OBJECT) {
+#ifdef V8_COMPRESS_POINTERS
+    Tagged_t tagged = CompressTagged(target->ptr());
+    WriteUnalignedValue(pc_, tagged);
+#else
+    UNREACHABLE();
+#endif  // V8_COMPRESS_POINTERS
+  } else {
+    WriteUnalignedValue(pc_, target->ptr());
+  }
   if (icache_flush_mode != SKIP_ICACHE_FLUSH) {
     FlushInstructionCache(pc_, sizeof(Address));
   }
