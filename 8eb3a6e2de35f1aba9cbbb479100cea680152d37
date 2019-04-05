@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d53ff23_7ec5acaf",
+        "filename": "test/mjsunit/object-freeze.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-05T12:14:54Z",
+      "side": 1,
+      "message": "Could you add a test for a 0-length typed array to see that it can be frozen?\n\nCan you also add an assertFalse(Object.isFrozen()) check after each assertThrows()?",
+      "range": {
+        "startLine": 512,
+        "startChar": 61,
+        "endLine": 512,
+        "endChar": 62
+      },
+      "revId": "8eb3a6e2de35f1aba9cbbb479100cea680152d37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
