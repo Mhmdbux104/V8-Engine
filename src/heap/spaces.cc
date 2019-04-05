@@ -1557,6 +1557,10 @@ void PagedSpace::RefillFreeList() {
         base::MutexGuard guard(mutex());
         DCHECK_EQ(this, p->owner());
         RefineAllocatedBytesAfterSweeping(p);
+        if (p->IsFlagSet(Page::NEVER_ALLOCATE_ON_PAGE)) {
+          p->ForAllFreeListCategories(
+              [](FreeListCategory* category) { category->Reset(); });
+        }
         added += RelinkFreeListCategories(p);
       }
       added += p->wasted_memory();
@@ -1583,8 +1587,9 @@ void PagedSpace::MergeCompactionSpace(CompactionSpace* other) {
     // Relinking requires the category to be unlinked.
     other->RemovePage(p);
     AddPage(p);
-    DCHECK_EQ(p->AvailableInFreeList(),
-              p->AvailableInFreeListFromAllocatedBytes());
+    DCHECK_IMPLIES(
+        !p->IsFlagSet(Page::NEVER_ALLOCATE_ON_PAGE),
+        p->AvailableInFreeList() == p->AvailableInFreeListFromAllocatedBytes());
   }
   DCHECK_EQ(0u, other->Size());
   DCHECK_EQ(0u, other->Capacity());
@@ -1660,6 +1665,10 @@ size_t PagedSpace::AddPage(Page* page) {
   for (size_t i = 0; i < ExternalBackingStoreType::kNumTypes; i++) {
     ExternalBackingStoreType t = static_cast<ExternalBackingStoreType>(i);
     IncrementExternalBackingStoreBytes(t, page->ExternalBackingStoreBytes(t));
+  }
+  if (page->IsFlagSet(Page::NEVER_ALLOCATE_ON_PAGE)) {
+    page->ForAllFreeListCategories(
+        [](FreeListCategory* category) { category->Reset(); });
   }
   return RelinkFreeListCategories(page);
 }
@@ -2896,7 +2905,6 @@ FreeSpace FreeListCategory::SearchForNodeInList(size_t minimum_size,
 
 void FreeListCategory::Free(Address start, size_t size_in_bytes,
                             FreeMode mode) {
-  DCHECK(page()->CanAllocate());
   FreeSpace free_space = FreeSpace::cast(HeapObject::FromAddress(start));
   free_space->set_next(top());
   set_top(free_space);
