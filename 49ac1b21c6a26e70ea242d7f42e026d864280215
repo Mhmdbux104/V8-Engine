@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "7812d7d4_4ee80a6a",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1422,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-04-05T21:01:19Z",
+      "side": 1,
+      "message": "Obsolete",
+      "parentUuid": "f463dee2_320ccae4",
+      "range": {
+        "startLine": 1422,
+        "startChar": 44,
+        "endLine": 1422,
+        "endChar": 58
+      },
+      "revId": "49ac1b21c6a26e70ea242d7f42e026d864280215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0258376f_7bd3babe",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 18

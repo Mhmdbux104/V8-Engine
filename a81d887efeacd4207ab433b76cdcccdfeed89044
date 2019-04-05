@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1af011cc_62a023fd",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-04-05T21:01:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f5aa9be_15ee31cf",
+      "revId": "a81d887efeacd4207ab433b76cdcccdfeed89044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3ceb289_8c4dae77",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 24
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "b87414b9_80dac914",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2443,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-04-05T21:01:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3ceb289_8c4dae77",
+      "revId": "a81d887efeacd4207ab433b76cdcccdfeed89044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "049d2511_a5257034",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 24
@@ -50,6 +86,24 @@
       "revId": "a81d887efeacd4207ab433b76cdcccdfeed89044",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad79d2b2_7750403b",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2482,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-04-05T21:01:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "049d2511_a5257034",
+      "revId": "a81d887efeacd4207ab433b76cdcccdfeed89044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -73,6 +127,30 @@
       "revId": "a81d887efeacd4207ab433b76cdcccdfeed89044",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a73b6300_24210bb7",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2493,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-04-05T21:01:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "006e8121_0a5777ce",
+      "range": {
+        "startLine": 2488,
+        "startChar": 1,
+        "endLine": 2493,
+        "endChar": 0
+      },
+      "revId": "a81d887efeacd4207ab433b76cdcccdfeed89044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
