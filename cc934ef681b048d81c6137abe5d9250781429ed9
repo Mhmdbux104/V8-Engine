@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1aee991c_5c828dd4",
+        "filename": "test/mjsunit/compiler/regress-9087.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-04-05T13:24:49Z",
+      "side": 1,
+      "message": "Is there a better way to make constructor.prototype\u0027s map unstable?",
+      "revId": "cc934ef681b048d81c6137abe5d9250781429ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
