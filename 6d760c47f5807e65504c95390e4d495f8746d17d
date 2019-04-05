@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a805e017_c81d2e3c",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2882,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-04-05T14:13:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a04070cf_b6714240",
+      "revId": "6d760c47f5807e65504c95390e4d495f8746d17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a62ff64_de92dab0",
         "filename": "src/compiler/js-inlining-heuristic.cc",
         "patchSetId": 7
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "2902b3a1_9a425686",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-04-05T14:13:40Z",
+      "side": 1,
+      "message": "Good point, thanks!",
+      "parentUuid": "2a62ff64_de92dab0",
+      "revId": "6d760c47f5807e65504c95390e4d495f8746d17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb2ecce1_730a97c7",
         "filename": "src/compiler/js-inlining-heuristic.cc",
         "patchSetId": 7
@@ -50,6 +86,24 @@
       "revId": "6d760c47f5807e65504c95390e4d495f8746d17d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5a8bba1_2939d296",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-04-05T14:13:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb2ecce1_730a97c7",
+      "revId": "6d760c47f5807e65504c95390e4d495f8746d17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "5742dcc6_71b66475",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-04-05T14:13:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e3ec4d7_e483c9b3",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 33
+      },
+      "revId": "6d760c47f5807e65504c95390e4d495f8746d17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "385bd4e3_2f6f60bd",
         "filename": "src/compiler/js-inlining-heuristic.cc",
         "patchSetId": 7
@@ -96,6 +174,30 @@
       "revId": "6d760c47f5807e65504c95390e4d495f8746d17d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d00b6a0d_7929b040",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-04-05T14:13:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "385bd4e3_2f6f60bd",
+      "range": {
+        "startLine": 48,
+        "startChar": 78,
+        "endLine": 49,
+        "endChar": 15
+      },
+      "revId": "6d760c47f5807e65504c95390e4d495f8746d17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -122,6 +224,30 @@
     },
     {
       "key": {
+        "uuid": "53308873_e0d695b1",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-04-05T14:13:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "119b87ea_08bb9c58",
+      "range": {
+        "startLine": 67,
+        "startChar": 26,
+        "endLine": 67,
+        "endChar": 56
+      },
+      "revId": "6d760c47f5807e65504c95390e4d495f8746d17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa21f18a_9cd23bae",
         "filename": "src/compiler/js-inlining-heuristic.cc",
         "patchSetId": 7
@@ -136,6 +262,24 @@
       "revId": "6d760c47f5807e65504c95390e4d495f8746d17d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4450f37f_e872663c",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-04-05T14:13:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa21f18a_9cd23bae",
+      "revId": "6d760c47f5807e65504c95390e4d495f8746d17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -162,6 +306,30 @@
     },
     {
       "key": {
+        "uuid": "2671908f_e21b97fd",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-04-05T14:13:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9beeebe5_e181d650",
+      "range": {
+        "startLine": 81,
+        "startChar": 23,
+        "endLine": 81,
+        "endChar": 72
+      },
+      "revId": "6d760c47f5807e65504c95390e4d495f8746d17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "951ff3a2_31bee8ff",
         "filename": "src/compiler/js-inlining-heuristic.cc",
         "patchSetId": 7
@@ -176,6 +344,24 @@
       "revId": "6d760c47f5807e65504c95390e4d495f8746d17d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a63397a_bf289838",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-04-05T14:13:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "951ff3a2_31bee8ff",
+      "revId": "6d760c47f5807e65504c95390e4d495f8746d17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -196,6 +382,24 @@
     },
     {
       "key": {
+        "uuid": "3ea0a3b0_ccfa95dd",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-04-05T14:13:40Z",
+      "side": 1,
+      "message": "Tried using the shared.IsInlineable() earlier, but the functions missing their bytecode don\u0027t have the SFI either, as it seems. Added comment in the updated version.",
+      "parentUuid": "e8f7fc91_10d59374",
+      "revId": "6d760c47f5807e65504c95390e4d495f8746d17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e32f378c_33672d8b",
         "filename": "src/compiler/js-inlining-heuristic.cc",
         "patchSetId": 7
@@ -210,6 +414,24 @@
       "revId": "6d760c47f5807e65504c95390e4d495f8746d17d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3c46b71_cd62dadf",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-04-05T14:13:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e32f378c_33672d8b",
+      "revId": "6d760c47f5807e65504c95390e4d495f8746d17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
