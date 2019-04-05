@@ -22,6 +22,30 @@
       "revId": "8eb3a6e2de35f1aba9cbbb479100cea680152d37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3581dd2c_c388ac40",
+        "filename": "test/mjsunit/object-freeze.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2019-04-05T12:20:45Z",
+      "side": 1,
+      "message": "Yup, done!",
+      "parentUuid": "5d53ff23_7ec5acaf",
+      "range": {
+        "startLine": 512,
+        "startChar": 61,
+        "endLine": 512,
+        "endChar": 62
+      },
+      "revId": "8eb3a6e2de35f1aba9cbbb479100cea680152d37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
