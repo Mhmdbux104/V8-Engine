@@ -795,6 +795,15 @@ bool InstanceBuilder::ProcessImportedFunction(
     }
     default: {
       // The imported function is a callable.
+      static const char* host_chars = "host";
+      static const Vector<const char> host_string(host_chars, 4);
+      if (module_name->IsUtf8EqualTo(host_string)) {
+        // auto module_name_str = module_name->ToCString();
+        // auto import_name_str = import_name->ToCString();
+        // printf("module_name=%s,import_name=%s\n", module_name_str.get(),
+        //        import_name_str.get());
+        kind = compiler::WasmImportCallKind::kWasmToHost;
+      }
       NativeModule* native_module = instance->module_object()->native_module();
       WasmCode* wasm_code = native_module->import_wrapper_cache()->GetOrCompile(
           isolate_->wasm_engine(), isolate_->counters(), kind, expected_sig);
@@ -804,8 +813,9 @@ bool InstanceBuilder::ProcessImportedFunction(
         entry.SetWasmToJs(isolate_, js_receiver, wasm_code);
       } else {
         // Wasm math intrinsics are compiled as regular Wasm functions.
-        DCHECK(kind >= compiler::WasmImportCallKind::kFirstMathIntrinsic &&
-               kind <= compiler::WasmImportCallKind::kLastMathIntrinsic);
+        DCHECK(kind == compiler::WasmImportCallKind::kWasmToHost ||
+               (kind >= compiler::WasmImportCallKind::kFirstMathIntrinsic &&
+                kind <= compiler::WasmImportCallKind::kLastMathIntrinsic));
         entry.SetWasmToWasm(*instance, wasm_code->instruction_start());
       }
       break;
