@@ -3467,6 +3467,15 @@ bool Isolate::Init(ReadOnlyDeserializer* read_only_deserializer,
     interpreter_->Initialize();
     heap_.NotifyDeserializationComplete();
   }
+
+#ifndef V8_SHARED_RO_HEAP
+#ifdef VERIFY_HEAP
+  if (FLAG_verify_heap) {
+    heap_.VerifyReadOnlyHeap();
+  }
+#endif
+#endif
+
   delete setup_delegate_;
   setup_delegate_ = nullptr;
 
