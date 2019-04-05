@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8623560_c00dcb1a",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-05T11:51:14Z",
+      "side": 1,
+      "message": "typo, I assume you meant \"to\". And at first I didn\u0027t get what this TODO is about. Maybe replace \"ignore\" by something around \"avoid allocating\".",
+      "range": {
+        "startLine": 1313,
+        "startChar": 12,
+        "endLine": 1313,
+        "endChar": 15
+      },
+      "revId": "5edee6833986b71b4d9cd1e36941eb9665a1f115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a4038e1_598f1f63",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1332,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-05T11:51:14Z",
+      "side": 1,
+      "message": "Hm, style guide recommends against else-after-return. You could have an early return in the beginning:\nif (!IsReferenceValue()) return value_;",
+      "revId": "5edee6833986b71b4d9cd1e36941eb9665a1f115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53b6b45f_7dcc6ad6",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1351,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-05T11:51:14Z",
+      "side": 1,
+      "message": "as discussed offline: please add a short comment that explains why we store a Cell here instead of a FixedArray.",
+      "revId": "5edee6833986b71b4d9cd1e36941eb9665a1f115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18592dfd_616d5d0d",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1568,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-05T11:51:14Z",
+      "side": 1,
+      "message": "It looks like we should refactor the interface of this method such that we do not have to recompute values that we already had at the callsite.",
+      "revId": "5edee6833986b71b4d9cd1e36941eb9665a1f115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "509fef36_1739c673",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3267,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-05T11:51:14Z",
+      "side": 1,
+      "message": "nit: I don\u0027t see the value of this local variable, we could construct into the sp_ array right away (*sp_++ \u003d StackValue{...}).",
+      "revId": "5edee6833986b71b4d9cd1e36941eb9665a1f115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
