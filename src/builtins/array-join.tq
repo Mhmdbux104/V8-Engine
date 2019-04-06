@@ -117,7 +117,7 @@ namespace array_join {
   macro AddStringLength(implicit context: Context)(lenA: intptr, lenB: intptr):
       intptr {
     try {
-      const length: intptr = TryIntPtrAdd(lenA, lenB) otherwise IfOverflow;
+      const length: intptr = lenA &+ lenB otherwise IfOverflow;
       if (length > kStringMaxLength) goto IfOverflow;
       return length;
     }

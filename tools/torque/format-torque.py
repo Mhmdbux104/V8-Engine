@@ -46,9 +46,14 @@ def preprocess(input):
       r'\n otherwise', input)
   input = re.sub(r'(\n\s*\S[^\n]*\s)otherwise',
       r'\1_OtheSaLi', input)
+  input = re.sub(r'&\+', r'_OAdd', input)
+  input = re.sub(r'&\-', r'_OSub', input)
+  input = re.sub(r'&\*', r'_OMul', input)
   return input
 
 def postprocess(output):
+  output = re.sub(r'%\s*InternalGetSizeForIndexedField',
+                  r'%InternalGetSizeForIndexedField', output)
   output = re.sub(r'%\s*RawDownCast', r'%RawDownCast', output)
   output = re.sub(r'%\s*RawConstexprCast', r'%RawConstexprCast', output)
   output = re.sub(r'%\s*FromConstexpr', r'%FromConstexpr', output)
@@ -79,6 +84,9 @@ def postprocess(output):
       r"\n\1otherwise", output)
   output = re.sub(r'_OtheSaLi',
       r"otherwise", output)
+  output = re.sub(r'_OAdd', r'&+', output)
+  output = re.sub(r'_OSub', r'&-', output)
+  output = re.sub(r'_OMul', r'&*', output)
 
   while True:
     old = output
