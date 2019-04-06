@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9d83c968_ebff7c0b",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-04-06T01:01:52Z",
+      "side": 1,
+      "message": "Whoops, this was left behind from a prior iteration. Fixed.",
+      "parentUuid": "f9d7aa03_3a521cca",
+      "range": {
+        "startLine": 76,
+        "startChar": 12,
+        "endLine": 76,
+        "endChar": 29
+      },
+      "revId": "bffc5363672b077820bad81548098193e41c104e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4250706d_f2b9c020",
         "filename": "include/v8-profiler.h",
         "patchSetId": 14
@@ -39,6 +63,24 @@
       "revId": "bffc5363672b077820bad81548098193e41c104e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e684c9a6_7a8775fd",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-04-06T01:01:52Z",
+      "side": 1,
+      "message": "As the logic uses the next lowest non-zero multiple of the profiler\u0027s sampling interval, it will be exactly the profiler\u0027s sampling interval.\n\nI\u0027ll make it clear that it uses the next lowest _non-zero_ multiple in the comment.",
+      "parentUuid": "4250706d_f2b9c020",
+      "revId": "bffc5363672b077820bad81548098193e41c104e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "7c2d337f_c178de29",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-04-06T01:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85d5fdc2_5ab00c5c",
+      "revId": "bffc5363672b077820bad81548098193e41c104e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45888bcc_7923e5e8",
         "filename": "src/profiler/cpu-profiler.cc",
         "patchSetId": 14
@@ -73,6 +133,24 @@
       "revId": "bffc5363672b077820bad81548098193e41c104e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78835abc_248a1cb6",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-04-06T01:01:52Z",
+      "side": 1,
+      "message": "By symmetric I assume you mean `StartSynchronously()` sets `running_`- this is primarily because `running_` defaults to true, and StartSynchronously is a non-virtual method provided on the base Thread class of ProfilerEventsProcessor. I could factor it out, if you\u0027d prefer.",
+      "parentUuid": "45888bcc_7923e5e8",
+      "revId": "bffc5363672b077820bad81548098193e41c104e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "47f1e2a9_69de1418",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-04-06T01:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4279c173_20a14916",
+      "range": {
+        "startLine": 395,
+        "startChar": 6,
+        "endLine": 395,
+        "endChar": 14
+      },
+      "revId": "bffc5363672b077820bad81548098193e41c104e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b17bce67_fb2873f3",
         "filename": "src/profiler/profile-generator.cc",
         "patchSetId": 14
@@ -113,6 +215,24 @@
       "revId": "bffc5363672b077820bad81548098193e41c104e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67de4e13_841a5e27",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-04-06T01:01:52Z",
+      "side": 1,
+      "message": "Overengineering :) Removed.",
+      "parentUuid": "b17bce67_fb2873f3",
+      "revId": "bffc5363672b077820bad81548098193e41c104e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -133,6 +253,24 @@
     },
     {
       "key": {
+        "uuid": "cc1a8c3c_0e7462be",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-04-06T01:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15e3c4d1_03007c9e",
+      "revId": "bffc5363672b077820bad81548098193e41c104e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd5298cb_029e988a",
         "filename": "src/profiler/tick-sample.cc",
         "patchSetId": 14
@@ -150,6 +288,24 @@
     },
     {
       "key": {
+        "uuid": "6eb9b7e5_26702e12",
+        "filename": "src/profiler/tick-sample.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-04-06T01:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd5298cb_029e988a",
+      "revId": "bffc5363672b077820bad81548098193e41c104e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1429e18_26de0276",
         "filename": "src/profiler/tick-sample.h",
         "patchSetId": 14
@@ -164,6 +320,24 @@
       "revId": "bffc5363672b077820bad81548098193e41c104e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae7c9571_bc00abe0",
+        "filename": "src/profiler/tick-sample.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-04-06T01:01:52Z",
+      "side": 1,
+      "message": "Inside of ProfileGenerator::RecordTickSample.",
+      "parentUuid": "d1429e18_26de0276",
+      "revId": "bffc5363672b077820bad81548098193e41c104e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
