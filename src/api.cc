@@ -10136,15 +10136,19 @@ void CpuProfiler::CollectSample() {
   reinterpret_cast<i::CpuProfiler*>(this)->CollectSample();
 }
 
-void CpuProfiler::StartProfiling(Local<String> title, bool record_samples) {
+void CpuProfiler::StartProfiling(Local<String> title, bool record_samples,
+                                 int sampling_interval_us) {
   reinterpret_cast<i::CpuProfiler*>(this)->StartProfiling(
-      *Utils::OpenHandle(*title), record_samples, kLeafNodeLineNumbers);
+      *Utils::OpenHandle(*title), record_samples, kLeafNodeLineNumbers,
+      base::TimeDelta::FromMicroseconds(sampling_interval_us));
 }
 
 void CpuProfiler::StartProfiling(Local<String> title, CpuProfilingMode mode,
-                                 bool record_samples) {
+                                 bool record_samples,
+                                 int sampling_interval_us) {
   reinterpret_cast<i::CpuProfiler*>(this)->StartProfiling(
-      *Utils::OpenHandle(*title), record_samples, mode);
+      *Utils::OpenHandle(*title), record_samples, mode,
+      base::TimeDelta::FromMicroseconds(sampling_interval_us));
 }
 
 CpuProfile* CpuProfiler::StopProfiling(Local<String> title) {

@@ -2833,6 +2833,150 @@ TEST(FastStopProfiling) {
   CHECK_LT(duration, kWaitThreshold.InMillisecondsF());
 }
 
+// Tests that the base sampling rate of a CpuProfilesCollection is dynamically
+// chosen based on the GCD of its child profiles.
+TEST(DynamicResampling) {
+  LocalContext env;
+  i::Isolate* isolate = CcTest::i_isolate();
+  i::HandleScope scope(isolate);
+
+  CpuProfilesCollection* profiles = new CpuProfilesCollection(isolate);
+  ProfileGenerator* generator = new ProfileGenerator(profiles);
+  ProfilerEventsProcessor* processor = new SamplingEventsProcessor(
+      isolate, generator, v8::base::TimeDelta::FromMicroseconds(1));
+  CpuProfiler profiler(isolate, profiles, generator, processor);
+
+  // Verify that the sampling interval with no started profilers is unset.
+  CHECK_EQ(profiles->GetCommonSamplingInterval(), base::TimeDelta());
+
+  // Add a 10us profiler, verify that the base sampling interval is as high as
+  // possible (10us).
+  profiles->StartProfiling("10us", true,
+                           v8::CpuProfilingMode::kLeafNodeLineNumbers,
+                           base::TimeDelta::FromMicroseconds(10));
+  CHECK_EQ(profiles->GetCommonSamplingInterval(),
+           base::TimeDelta::FromMicroseconds(10));
+
+  // Add a 5us profiler, verify that the base sampling interval is as high as
+  // possible given a 10us and 5us profiler (5us).
+  profiles->StartProfiling("5us", true,
+                           v8::CpuProfilingMode::kLeafNodeLineNumbers,
+                           base::TimeDelta::FromMicroseconds(5));
+  CHECK_EQ(profiles->GetCommonSamplingInterval(),
+           base::TimeDelta::FromMicroseconds(5));
+
+  // Add a 3us profiler, verify that the base sampling interval is 1us (due to
+  // coprime intervals).
+  profiles->StartProfiling("3us", true,
+                           v8::CpuProfilingMode::kLeafNodeLineNumbers,
+                           base::TimeDelta::FromMicroseconds(3));
+  CHECK_EQ(profiles->GetCommonSamplingInterval(),
+           base::TimeDelta::FromMicroseconds(1));
+
+  // Remove the 5us profiler, verify that the sample interval stays at 1us.
+  profiles->StopProfiling("5us");
+  CHECK_EQ(profiles->GetCommonSamplingInterval(),
+           base::TimeDelta::FromMicroseconds(1));
+
+  // Remove the 10us profiler, verify that the sample interval becomes 3us.
+  profiles->StopProfiling("10us");
+  CHECK_EQ(profiles->GetCommonSamplingInterval(),
+           base::TimeDelta::FromMicroseconds(3));
+
+  // Remove the 3us profiler, verify that the sample interval becomes unset.
+  profiles->StopProfiling("3us");
+  CHECK_EQ(profiles->GetCommonSamplingInterval(), base::TimeDelta());
+}
+
+// When a profile sets a sampling interval that differs from the profiler's,
+// ensure that it's snapped to a multiple of the profiler's sampling interval.
+TEST(SnappedSampling) {
+  LocalContext env;
+  i::Isolate* isolate = CcTest::i_isolate();
+  i::HandleScope scope(isolate);
+  CpuProfile* profile = nullptr;
+
+  CpuProfiler profiler(isolate);
+
+  // Use a base sampling interval of 3ms.
+  profiler.set_sampling_interval(base::TimeDelta::FromMilliseconds(3));
+
+  // < 3ms intervals should be snapped to 3ms.
+  profiler.StartProfiling("0ms", true,
+                          v8::CpuProfilingMode::kLeafNodeLineNumbers,
+                          base::TimeDelta::FromMilliseconds(0));
+  profile = profiler.StopProfiling("0ms");
+  CHECK_EQ(profile->sampling_interval(), base::TimeDelta::FromMilliseconds(3));
+
+  // 3ms intervals should be 3ms.
+  profiler.StartProfiling("3ms", true,
+                          v8::CpuProfilingMode::kLeafNodeLineNumbers,
+                          base::TimeDelta::FromMilliseconds(3));
+  profile = profiler.StopProfiling("3ms");
+  CHECK_EQ(profile->sampling_interval(), base::TimeDelta::FromMilliseconds(3));
+
+  // 4ms intervals should be snapped to 3ms.
+  profiler.StartProfiling("4ms", true,
+                          v8::CpuProfilingMode::kLeafNodeLineNumbers,
+                          base::TimeDelta::FromMilliseconds(4));
+  profile = profiler.StopProfiling("4ms");
+  CHECK_EQ(profile->sampling_interval(), base::TimeDelta::FromMilliseconds(3));
+
+  // 6ms intervals should be snapped to 6ms (the next multiple of 3ms).
+  profiler.StartProfiling("6ms", true,
+                          v8::CpuProfilingMode::kLeafNodeLineNumbers,
+                          base::TimeDelta::FromMilliseconds(6));
+  profile = profiler.StopProfiling("6ms");
+  CHECK_EQ(profile->sampling_interval(), base::TimeDelta::FromMilliseconds(6));
+
+  // 7ms intervals should be snapped to 6ms (the next multiple of 3ms).
+  profiler.StartProfiling("7ms", true,
+                          v8::CpuProfilingMode::kLeafNodeLineNumbers,
+                          base::TimeDelta::FromMilliseconds(7));
+  profile = profiler.StopProfiling("7ms");
+  CHECK_EQ(profile->sampling_interval(), base::TimeDelta::FromMilliseconds(6));
+}
+
+// Tests that a CpuProfile instance subsamples from a stream of tick samples
+// appropriately.
+TEST(ProfilerSubsampling) {
+  LocalContext env;
+  i::Isolate* isolate = CcTest::i_isolate();
+  i::HandleScope scope(isolate);
+
+  CpuProfilesCollection* profiles = new CpuProfilesCollection(isolate);
+  ProfileGenerator* generator = new ProfileGenerator(profiles);
+  ProfilerEventsProcessor* processor = new SamplingEventsProcessor(
+      isolate, generator, v8::base::TimeDelta::FromMicroseconds(1));
+  CpuProfiler profiler(isolate, profiles, generator, processor);
+
+  // Create a new CpuProfile that wants samples at 8us.
+  CpuProfile profile(&profiler, "", true,
+                     v8::CpuProfilingMode::kLeafNodeLineNumbers,
+                     base::TimeDelta::FromMicroseconds(8));
+  // Verify that the first sample is always included.
+  CHECK(profile.CheckSubsample(10));
+
+  // 4 2us samples should result in one 8us sample.
+  CHECK(!profile.CheckSubsample(2));
+  CHECK(!profile.CheckSubsample(2));
+  CHECK(!profile.CheckSubsample(2));
+  CHECK(profile.CheckSubsample(2));
+
+  // Profiles should expect the source sample interval to change, in which case
+  // they should still take the first sample elapsed after their interval.
+  CHECK(!profile.CheckSubsample(2));
+  CHECK(!profile.CheckSubsample(2));
+  CHECK(!profile.CheckSubsample(2));
+  CHECK(profile.CheckSubsample(4));
+
+  // Aligned samples (at 8us) are always included.
+  CHECK(profile.CheckSubsample(8));
+
+  // Samples with a rate of 0 should always be included.
+  CHECK(profile.CheckSubsample(0));
+}
+
 enum class EntryCountMode { kAll, kOnlyInlined };
 
 // Count the number of unique source positions.
