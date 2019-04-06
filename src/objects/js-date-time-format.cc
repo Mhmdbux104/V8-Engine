@@ -954,12 +954,17 @@ std::unique_ptr<icu::SimpleDateFormat> CreateICUDateFormatFromCache(
 }
 
 std::unique_ptr<icu::DateIntervalFormat> CreateICUDateIntervalFormat(
-    const icu::Locale& icu_locale, const icu::UnicodeString& skeleton) {
+    const icu::Locale& icu_locale, const icu::UnicodeString& skeleton,
+    icu::TimeZone* tz) {
   UErrorCode status = U_ZERO_ERROR;
   std::unique_ptr<icu::DateIntervalFormat> date_interval_format(
       icu::DateIntervalFormat::createInstance(skeleton, icu_locale, status));
-  if (U_FAILURE(status)) return std::unique_ptr<icu::DateIntervalFormat>();
+  if (U_FAILURE(status)) {
+    delete tz;
+    return std::unique_ptr<icu::DateIntervalFormat>();
+  }
   CHECK_NOT_NULL(date_interval_format.get());
+  date_interval_format->adoptTimeZone(tz);
   return date_interval_format;
 }
 
@@ -1218,7 +1223,7 @@ MaybeHandle<JSDateTimeFormat> JSDateTimeFormat::Initialize(
   }
 
   std::unique_ptr<icu::Calendar> calendar(
-      CreateCalendar(isolate, icu_locale, tz.release()));
+      CreateCalendar(isolate, icu_locale, tz->clone()));
 
   // 18.b If the result of IsValidTimeZoneName(timeZone) is false, then
   // i. Throw a RangeError exception.
@@ -1336,7 +1341,7 @@ MaybeHandle<JSDateTimeFormat> JSDateTimeFormat::Initialize(
                                              hc, *generator);
       if (FLAG_harmony_intl_date_format_range) {
         icu_date_interval_format = CreateICUDateIntervalFormat(
-            icu_locale, SkeletonFromDateFormat(*icu_date_format));
+            icu_locale, SkeletonFromDateFormat(*icu_date_format), tz->clone());
       }
     }
   }
@@ -1393,7 +1398,7 @@ MaybeHandle<JSDateTimeFormat> JSDateTimeFormat::Initialize(
     }
     if (FLAG_harmony_intl_date_format_range) {
       icu_date_interval_format =
-          CreateICUDateIntervalFormat(icu_locale, skeleton_ustr);
+          CreateICUDateIntervalFormat(icu_locale, skeleton_ustr, tz->clone());
     }
 
     // g. If dateTimeFormat.[[Hour]] is not undefined, then
@@ -1588,9 +1593,6 @@ Handle<String> JSDateTimeFormat::HourCycleAsString() const {
 MaybeHandle<String> JSDateTimeFormat::FormatRange(
     Isolate* isolate, Handle<JSDateTimeFormat> date_time_format, double x,
     double y) {
-  // TODO(ftang): Merge the following with FormatRangeToParts after
-  // the landing of ICU64 to make it cleaner.
-
   // #sec-partitiondatetimerangepattern
   // 1. Let x be TimeClip(x).
   x = DateCache::TimeClip(x);
@@ -1606,27 +1608,87 @@ MaybeHandle<String> JSDateTimeFormat::FormatRange(
     THROW_NEW_ERROR(isolate, NewRangeError(MessageTemplate::kInvalidTimeValue),
                     String);
   }
-
-  icu::DateIntervalFormat* date_interval_format =
-      date_time_format->icu_date_interval_format()->raw();
-  CHECK_NOT_NULL(date_interval_format);
   icu::DateInterval interval(x, y);
 
-  icu::UnicodeString result;
-  icu::FieldPosition fpos;
-  UErrorCode status = U_ZERO_ERROR;
-  date_interval_format->format(&interval, result, fpos, status);
-  CHECK(U_SUCCESS(status));
+  icu::DateIntervalFormat* format =
+      date_time_format->icu_date_interval_format()->raw();
+  CHECK_NOT_NULL(format);
 
+  UErrorCode status = U_ZERO_ERROR;
+  icu::FormattedDateInterval formatted =
+      format->formatToValue(interval, status);
+  icu::UnicodeString result = formatted.toString(status);
+  if (U_FAILURE(status)) {
+    THROW_NEW_ERROR(isolate, NewTypeError(MessageTemplate::kIcuError), String);
+  }
   return Intl::ToString(isolate, result);
 }
+
+enum Source { kShared, kStartRange, kEndRange };
+
+namespace {
+
+class SourceTracker {
+ public:
+  SourceTracker() { start_[0] = start_[1] = limit_[0] = limit_[1] = 0; }
+  virtual ~SourceTracker() {}
+  void Add(int32_t field, int32_t start, int32_t limit) {
+    CHECK_LE(field, 2);
+    start_[field] = start;
+    limit_[field] = limit;
+  }
+
+  bool FieldContains(int32_t field, int32_t start, int32_t limit) const {
+    return (start_[field] <= start) && (start <= limit_[field]) &&
+           (start_[field] <= limit) && (limit <= limit_[field]);
+  }
+
+  Source GetSource(int32_t start, int32_t limit) const {
+    Source source = Source::kShared;
+    if (FieldContains(0, start, limit)) {
+      source = Source::kStartRange;
+    } else if (FieldContains(1, start, limit)) {
+      source = Source::kEndRange;
+    }
+    return source;
+  }
+
+ private:
+  int32_t start_[2];
+  int32_t limit_[2];
+};
+
+Handle<String> SourceString(Isolate* isolate, Source source) {
+  switch (source) {
+    case Source::kShared:
+      return ReadOnlyRoots(isolate).shared_string_handle();
+    case Source::kStartRange:
+      return ReadOnlyRoots(isolate).startRange_string_handle();
+    case Source::kEndRange:
+      return ReadOnlyRoots(isolate).endRange_string_handle();
+      UNREACHABLE();
+  }
+}
+
+Maybe<bool> AddPart(Isolate* isolate, Handle<JSArray> array,
+                    const icu::UnicodeString& string, int32_t index,
+                    int32_t field, int32_t start, int32_t end,
+                    const SourceTracker& tracker) {
+  Handle<String> substring;
+  ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, substring,
+                                   Intl::ToString(isolate, string, start, end),
+                                   Nothing<bool>());
+  Intl::AddElement(isolate, array, index,
+                   IcuDateFieldIdToDateType(field, isolate), substring,
+                   isolate->factory()->source_string(),
+                   SourceString(isolate, tracker.GetSource(start, end)));
+  return Just(true);
+}
+}  // namespace
 
 MaybeHandle<JSArray> JSDateTimeFormat::FormatRangeToParts(
     Isolate* isolate, Handle<JSDateTimeFormat> date_time_format, double x,
     double y) {
-  // TODO(ftang): Merge the following with FormatRangeToParts after
-  // the landing of ICU64 to make it cleaner.
-
   // #sec-partitiondatetimerangepattern
   // 1. Let x be TimeClip(x).
   x = DateCache::TimeClip(x);
@@ -1642,18 +1704,62 @@ MaybeHandle<JSArray> JSDateTimeFormat::FormatRangeToParts(
     THROW_NEW_ERROR(isolate, NewRangeError(MessageTemplate::kInvalidTimeValue),
                     JSArray);
   }
+  icu::DateInterval interval(x, y);
 
-  icu::DateIntervalFormat* date_interval_format =
+  icu::DateIntervalFormat* format =
       date_time_format->icu_date_interval_format()->raw();
-  CHECK_NOT_NULL(date_interval_format);
+  CHECK_NOT_NULL(format);
+
+  UErrorCode status = U_ZERO_ERROR;
+  icu::FormattedDateInterval formatted =
+      format->formatToValue(interval, status);
+
+  icu::UnicodeString result = formatted.toString(status);
+
   Factory* factory = isolate->factory();
-  Handle<JSArray> result = factory->NewJSArray(0);
+  Handle<JSArray> array = factory->NewJSArray(0);
+  icu::ConstrainedFieldPosition cfpos;
+  int index = 0;
+  int32_t previous_end_pos = 0;
+  SourceTracker tracker;
+  while (formatted.nextPosition(cfpos, status)) {
+    int32_t category = cfpos.getCategory();
+    int32_t field = cfpos.getField();
+    int32_t start = cfpos.getStart();
+    int32_t limit = cfpos.getLimit();
 
-  // TODO(ftang) To be implemented after ICU64 landed that support
-  // DateIntervalFormat::formatToValue() and FormattedDateInterval.
+    if (category == UFIELD_CATEGORY_DATE_INTERVAL_SPAN) {
+      CHECK_LE(field, 2);
+      tracker.Add(field, start, limit);
+    } else {
+      CHECK(category == UFIELD_CATEGORY_DATE);
+      if (start > previous_end_pos) {
+        Maybe<bool> maybe_added = AddPart(isolate, array, result, index, -1,
+                                          previous_end_pos, start, tracker);
+        MAYBE_RETURN(maybe_added, Handle<JSArray>());
+        previous_end_pos = start;
+        index++;
+      }
+      Maybe<bool> maybe_added =
+          AddPart(isolate, array, result, index, field, start, limit, tracker);
+      MAYBE_RETURN(maybe_added, Handle<JSArray>());
+      previous_end_pos = limit;
+      ++index;
+    }
+  }
+  int32_t end = result.length();
+  if (result.length() > end) {
+    Maybe<bool> maybe_added = AddPart(isolate, array, result, index, -1,
+                                      previous_end_pos, end, tracker);
+    MAYBE_RETURN(maybe_added, Handle<JSArray>());
+  }
 
-  JSObject::ValidateElements(*result);
-  return result;
+  if (U_FAILURE(status)) {
+    THROW_NEW_ERROR(isolate, NewTypeError(MessageTemplate::kIcuError), JSArray);
+  }
+
+  JSObject::ValidateElements(*array);
+  return array;
 }
 
 }  // namespace internal
