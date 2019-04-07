@@ -408,9 +408,6 @@ void CpuProfiler::StartProcessorIfNotStarted() {
   // Enumerate stuff we already have in the heap.
   DCHECK(isolate_->heap()->HasBeenSetUp());
   if (codemap_needs_initialization) {
-    if (!FLAG_prof_browser_mode) {
-      logger->LogCodeObjects();
-    }
     logger->LogCompiledFunctions();
     logger->LogAccessorCallbacks();
     LogBuiltins();

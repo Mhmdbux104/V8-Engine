@@ -107,25 +107,6 @@ static void EnqueueTickSampleEvent(ProfilerEventsProcessor* proc,
   proc->AddSample(sample);
 }
 
-namespace {
-
-class TestSetup {
- public:
-  TestSetup()
-      : old_flag_prof_browser_mode_(i::FLAG_prof_browser_mode) {
-    i::FLAG_prof_browser_mode = false;
-  }
-
-  ~TestSetup() {
-    i::FLAG_prof_browser_mode = old_flag_prof_browser_mode_;
-  }
-
- private:
-  bool old_flag_prof_browser_mode_;
-};
-
-}  // namespace
-
 i::AbstractCode CreateCode(LocalContext* env) {
   static int counter = 0;
   i::EmbeddedVector<char, 256> script;
@@ -152,7 +133,6 @@ TEST(CodeEvents) {
   LocalContext env;
   i::Isolate* isolate = CcTest::i_isolate();
   i::Factory* factory = isolate->factory();
-  TestSetup test_setup;
 
   i::HandleScope scope(isolate);
 
@@ -211,7 +191,6 @@ static int CompareProfileNodes(const T* p1, const T* p2) {
 }
 
 TEST(TickEvents) {
-  TestSetup test_setup;
   LocalContext env;
   i::Isolate* isolate = CcTest::i_isolate();
   i::HandleScope scope(isolate);
@@ -252,10 +231,18 @@ TEST(TickEvents) {
   // Check call trees.
   const std::vector<ProfileNode*>* top_down_root_children =
       profile->top_down()->root()->children();
-  CHECK_EQ(1, top_down_root_children->size());
-  CHECK_EQ(0, strcmp("bbb", top_down_root_children->back()->entry()->name()));
-  const std::vector<ProfileNode*>* top_down_bbb_children =
-      top_down_root_children->back()->children();
+  profile->Print();
+  CHECK_EQ(2, top_down_root_children->size());
+  ProfileNode* child0 = top_down_root_children->at(0);
+  ProfileNode* child1 = top_down_root_children->at(1);
+  ProfileNode* bbb_node;
+  if (child0->entry() == CodeEntry::program_entry()) {
+    bbb_node = child1;
+  } else {
+    bbb_node = child0;
+  }
+  CHECK_EQ(0, strcmp("bbb", bbb_node->entry()->name()));
+  const std::vector<ProfileNode*>* top_down_bbb_children = bbb_node->children();
   CHECK_EQ(1, top_down_bbb_children->size());
   CHECK_EQ(0, strcmp("ccc", top_down_bbb_children->back()->entry()->name()));
   const std::vector<ProfileNode*>* top_down_stub_children =
@@ -271,7 +258,6 @@ TEST(TickEvents) {
 // This test must not crash.
 TEST(CrashIfStoppingLastNonExistentProfile) {
   CcTest::InitializeVM();
-  TestSetup test_setup;
   std::unique_ptr<CpuProfiler> profiler(new CpuProfiler(CcTest::i_isolate()));
   profiler->StartProfiling("1");
   profiler->StopProfiling("2");
@@ -282,7 +268,6 @@ TEST(CrashIfStoppingLastNonExistentProfile) {
 // http://code.google.com/p/v8/issues/detail?id=1398
 // Long stacks (exceeding max frames limit) must not be erased.
 TEST(Issue1398) {
-  TestSetup test_setup;
   LocalContext env;
   i::Isolate* isolate = CcTest::i_isolate();
   i::HandleScope scope(isolate);
@@ -327,7 +312,6 @@ TEST(Issue1398) {
 
 TEST(DeleteAllCpuProfiles) {
   CcTest::InitializeVM();
-  TestSetup test_setup;
   std::unique_ptr<CpuProfiler> profiler(new CpuProfiler(CcTest::i_isolate()));
   CHECK_EQ(0, profiler->GetProfilesCount());
   profiler->DeleteAllProfiles();
