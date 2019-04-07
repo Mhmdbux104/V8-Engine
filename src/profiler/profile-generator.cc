@@ -886,18 +886,16 @@ void ProfileGenerator::RecordTickSample(const TickSample& sample) {
     }
   }
 
-  if (FLAG_prof_browser_mode) {
-    bool no_symbolized_entries = true;
-    for (auto e : stack_trace) {
-      if (e.code_entry != nullptr) {
-        no_symbolized_entries = false;
-        break;
-      }
+  bool no_symbolized_entries = true;
+  for (auto e : stack_trace) {
+    if (e.code_entry != nullptr) {
+      no_symbolized_entries = false;
+      break;
     }
-    // If no frames were symbolized, put the VM state entry in.
-    if (no_symbolized_entries) {
-      stack_trace.push_back({EntryForVMState(sample.state), no_line_info});
-    }
+  }
+  // If no frames were symbolized, put the VM state entry in.
+  if (no_symbolized_entries) {
+    stack_trace.push_back({EntryForVMState(sample.state), no_line_info});
   }
 
   profiles_->AddPathToCurrentProfiles(sample.timestamp, stack_trace, src_line,
