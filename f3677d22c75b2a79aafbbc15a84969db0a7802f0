@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38c7fb7d_1d6de0ed",
+        "filename": "test/mjsunit/wasm/ignore-compilation-hints.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-08T14:08:48Z",
+      "side": 1,
+      "message": "In case we want to extend this file in the future, it would be nice to add this right away as first line in the function:\nprint(arguments.callee.name);",
+      "revId": "f3677d22c75b2a79aafbbc15a84969db0a7802f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d70951a_f02f44d5",
+        "filename": "test/mjsunit/wasm/ignore-compilation-hints.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-08T14:08:48Z",
+      "side": 1,
+      "message": "If these functions are unused, please drop them. Except if they serve some purpose I don\u0027t see.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "f3677d22c75b2a79aafbbc15a84969db0a7802f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
