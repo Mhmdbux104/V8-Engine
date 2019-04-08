@@ -408,9 +408,7 @@ void CpuProfiler::StartProcessorIfNotStarted() {
   // Enumerate stuff we already have in the heap.
   DCHECK(isolate_->heap()->HasBeenSetUp());
   if (codemap_needs_initialization) {
-    if (!FLAG_prof_browser_mode) {
-      logger->LogCodeObjects();
-    }
+    // logger->LogCodeObjects();
     logger->LogCompiledFunctions();
     logger->LogAccessorCallbacks();
     LogBuiltins();
@@ -456,6 +454,8 @@ void CpuProfiler::LogBuiltins() {
     rec->instruction_start = builtins->builtin(id)->InstructionStart();
     rec->builtin_id = id;
     processor_->Enqueue(evt_rec);
+    printf("LogBuiltins: %s --> %p\n", Builtins::name(id),
+           (void*)rec->instruction_start);
   }
 }
 

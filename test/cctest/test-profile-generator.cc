@@ -355,27 +355,7 @@ TEST(CodeMapMoveAndDeleteCode) {
   CHECK_EQ(entry3, code_map.FindEntry(ToAddress(0x1750)));
 }
 
-namespace {
-
-class TestSetup {
- public:
-  TestSetup()
-      : old_flag_prof_browser_mode_(i::FLAG_prof_browser_mode) {
-    i::FLAG_prof_browser_mode = false;
-  }
-
-  ~TestSetup() {
-    i::FLAG_prof_browser_mode = old_flag_prof_browser_mode_;
-  }
-
- private:
-  bool old_flag_prof_browser_mode_;
-};
-
-}  // namespace
-
 TEST(RecordTickSample) {
-  TestSetup test_setup;
   i::Isolate* isolate = CcTest::i_isolate();
   CpuProfilesCollection profiles(isolate);
   CpuProfiler profiler(isolate);
@@ -443,7 +423,6 @@ static void CheckNodeIds(const ProfileNode* node, unsigned* expectedId) {
 
 
 TEST(SampleIds) {
-  TestSetup test_setup;
   i::Isolate* isolate = CcTest::i_isolate();
   CpuProfilesCollection profiles(isolate);
   CpuProfiler profiler(isolate);
@@ -497,7 +476,6 @@ TEST(SampleIds) {
 
 
 TEST(NoSamples) {
-  TestSetup test_setup;
   i::Isolate* isolate = CcTest::i_isolate();
   CpuProfilesCollection profiles(isolate);
   CpuProfiler profiler(isolate);
@@ -679,6 +657,7 @@ int GetFunctionLineNumber(CpuProfiler& profiler, LocalContext& env,
           env->Global()->Get(env.local(), v8_str(name)).ToLocalChecked())));
   CodeEntry* func_entry =
       code_map->FindEntry(func->abstract_code()->InstructionStart());
+  printf("Looking for %p\n", (void*)func->abstract_code()->InstructionStart());
   if (!func_entry) FATAL("%s", name);
   return func_entry->line_number();
 }
@@ -687,7 +666,6 @@ TEST(LineNumber) {
   CcTest::InitializeVM();
   LocalContext env;
   i::Isolate* isolate = CcTest::i_isolate();
-  TestSetup test_setup;
 
   i::HandleScope scope(isolate);
 

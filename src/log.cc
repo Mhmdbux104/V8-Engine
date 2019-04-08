@@ -2035,6 +2035,9 @@ void ExistingCodeLogger::LogCodeObject(Object object) {
     case AbstractCode::NUMBER_OF_KINDS:
       UNIMPLEMENTED();
   }
+  printf("Log Code: %s, %s, %p\n",
+         AbstractCode::Kind2String(abstract_code->kind()), description,
+         (void*)abstract_code->InstructionStart());
   CALL_CODE_EVENT_HANDLER(CodeCreateEvent(tag, abstract_code, description))
 }
 
