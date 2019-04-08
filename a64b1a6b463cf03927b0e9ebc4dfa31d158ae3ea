@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a6a2a08_de83fcdf",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-08T14:04:11Z",
+      "side": 1,
+      "message": "In the context of pointer compression, this would have to be revisited I guess. Can we make this more future-proof already? Just a suggestion, not sure how much work that would be.\nIIUC, all uses of kPointerSize need to be replaced by kTaggedSize or kSystemPointerSize eventually.",
+      "revId": "a64b1a6b463cf03927b0e9ebc4dfa31d158ae3ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7ffb287_f7d82a10",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-08T14:04:11Z",
+      "side": 1,
+      "message": "Same here. kSystemPointerSize? Or kTaggedSize?",
+      "revId": "a64b1a6b463cf03927b0e9ebc4dfa31d158ae3ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
