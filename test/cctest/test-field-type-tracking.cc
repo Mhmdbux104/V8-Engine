@@ -661,14 +661,22 @@ static void TestGeneralizeField(int detach_property_at_index,
                              detach_point_map->NumberOfOwnDescriptors()));
   }
 
-  // Create new maps by generalizing representation of propX field.
-  CanonicalHandleScope canonical(isolate);
-  JSHeapBroker broker(isolate, &zone);
-  CompilationDependencies dependencies(&broker, &zone);
-  MapRef map_ref(&broker, map);
-  map_ref.SerializeOwnDescriptors();
-  dependencies.DependOnFieldType(map_ref, property_index);
+  // Create dummy optimized code object to test correct dependencies.
+  byte buffer[1];
+  CodeDesc desc;
+  desc.buffer = buffer;
+  desc.buffer_size = arraysize(buffer);
+  desc.instr_size = arraysize(buffer);
+  Handle<Object> self_reference;
+  Handle<Code> code = isolate->factory()->NewCode(
+      desc, Code::OPTIMIZED_FUNCTION, Handle<Object>(), Builtins::kNoBuiltinId,
+      MaybeHandle<ByteArray>(), MaybeHandle<DeoptimizationData>(), kMovable,
+      true);
+  DependentCode::InstallDependency(isolate, MaybeObjectHandle::Weak(code), map,
+                                   DependentCode::kFieldOwnerGroup);
+  CHECK(!code->marked_for_deoptimization());
 
+  // Create new maps by generalizing representation of propX field.
   Handle<Map> field_owner(map->FindFieldOwner(isolate, property_index),
                           isolate);
   Handle<Map> new_map = Map::ReconfigureProperty(
@@ -685,21 +693,25 @@ static void TestGeneralizeField(int detach_property_at_index,
     CHECK(map->is_deprecated());
     CHECK_NE(*map, *new_map);
     CHECK_EQ(expected_field_type_dependency && !field_owner->is_deprecated(),
-             !dependencies.AreValid());
+             code->marked_for_deoptimization());
 
   } else if (expected_deprecation) {
     CHECK(!map->is_stable());
     CHECK(map->is_deprecated());
     CHECK(field_owner->is_deprecated());
     CHECK_NE(*map, *new_map);
-    CHECK(dependencies.AreValid());
+    CHECK(!code->marked_for_deoptimization());
 
   } else {
     CHECK(!field_owner->is_deprecated());
     CHECK(map->is_stable());  // Map did not change, must be left stable.
     CHECK_EQ(*map, *new_map);
 
-    CHECK_EQ(expected_field_type_dependency, !dependencies.AreValid());
+    if (!from.representation.IsNone()) {
+      // Going from None to anything will never trigger code dependencies.
+      CHECK_EQ(expected_field_type_dependency,
+               code->marked_for_deoptimization());
+    }
   }
 
   {
