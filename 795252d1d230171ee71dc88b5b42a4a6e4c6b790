@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a66a2d6d_940e8bc6",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-04-08T08:39:09Z",
+      "side": 1,
+      "message": "This can be removed now.",
+      "revId": "795252d1d230171ee71dc88b5b42a4a6e4c6b790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2141b579_ac3673ce",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-04-08T08:39:09Z",
+      "side": 1,
+      "message": "Is the second condition still needed?",
+      "revId": "795252d1d230171ee71dc88b5b42a4a6e4c6b790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6127873c_5fbe3fff",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-04-08T08:39:09Z",
+      "side": 1,
+      "message": "Maybe we can just move the whole Candidate creation into CollectFunctions (and pass it the node rather than the callee).",
+      "revId": "795252d1d230171ee71dc88b5b42a4a6e4c6b790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0582b89_f5beafb1",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-04-08T08:39:09Z",
+      "side": 1,
+      "message": "Let\u0027s mention in both branches that the \"bytecode\" is missing.",
+      "range": {
+        "startLine": 124,
+        "startChar": 30,
+        "endLine": 124,
+        "endChar": 34
+      },
+      "revId": "795252d1d230171ee71dc88b5b42a4a6e4c6b790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6c80924_d3aaf1d2",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-04-08T08:39:09Z",
+      "side": 1,
+      "message": "You can change the type of bytecode to BytecodeArrayRef (non-optional), add .value() at the end, and remove the CHECK and .value() below.",
+      "revId": "795252d1d230171ee71dc88b5b42a4a6e4c6b790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
