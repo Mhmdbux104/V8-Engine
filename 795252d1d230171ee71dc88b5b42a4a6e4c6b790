@@ -125,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "d78bd57c_2b607fe9",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-04-08T13:46:00Z",
+      "side": 1,
+      "message": "Thanks, Georg. I agree that the structure is small and is supposed to stay such.",
+      "parentUuid": "d7c14e0a_c87178f0",
+      "revId": "795252d1d230171ee71dc88b5b42a4a6e4c6b790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0582b89_f5beafb1",
         "filename": "src/compiler/js-inlining-heuristic.cc",
         "patchSetId": 9
