@@ -119,7 +119,7 @@ void InitializeCode(Heap* heap, Handle<Code> code, int object_size,
   // that are dereferenced during the copy to point directly to the actual heap
   // objects. These pointers can include references to the code object itself,
   // through the self_reference parameter.
-  code->CopyFromNoFlush(heap, desc);
+  code->CopyFromNoFlush(heap->isolate(), desc);
 
   code->clear_padding();
 
