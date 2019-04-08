@@ -100,12 +100,19 @@ int RelocInfo::target_address_size() {
 }
 
 HeapObject RelocInfo::target_object() {
-  DCHECK(IsCodeTarget(rmode_) || rmode_ == EMBEDDED_OBJECT);
+  DCHECK(IsCodeTarget(rmode_) || IsEmbeddedObjectMode(rmode_));
+  if (rmode_ == COMPRESSED_EMBEDDED_OBJECT) {
+    CHECK(!host_.is_null());
+    Object o(DecompressTaggedPointer(host_.ptr(),
+                                     ReadUnalignedValue<Tagged_t>(pc_)));
+    return HeapObject::cast(o);
+  }
   return HeapObject::cast(
       Object(Assembler::target_address_at(pc_, constant_pool_)));
 }
 
-Handle<HeapObject> RelocInfo::target_object_handle(Assembler* origin) {
+Handle<HeapObject> RelocInfo::target_object_handle(Assembler* origin,
+                                                   Isolate* isolate) {
   if (IsCodeTarget(rmode_) || rmode_ == EMBEDDED_OBJECT) {
     return Handle<HeapObject>(reinterpret_cast<Address*>(
         Assembler::target_address_at(pc_, constant_pool_)));
@@ -117,9 +124,14 @@ Handle<HeapObject> RelocInfo::target_object_handle(Assembler* origin) {
 void RelocInfo::set_target_object(Heap* heap, HeapObject target,
                                   WriteBarrierMode write_barrier_mode,
                                   ICacheFlushMode icache_flush_mode) {
-  DCHECK(IsCodeTarget(rmode_) || rmode_ == EMBEDDED_OBJECT);
-  Assembler::set_target_address_at(pc_, constant_pool_, target->ptr(),
-                                   icache_flush_mode);
+  DCHECK(IsCodeTarget(rmode_) || IsEmbeddedObjectMode(rmode_));
+  if (rmode_ == COMPRESSED_EMBEDDED_OBJECT) {
+    Address a = CompressTagged(target);
+    Assembler::set_target_address_at(pc_, constant_pool_, a, icache_flush_mode);
+  } else {
+    Assembler::set_target_address_at(pc_, constant_pool_, target->ptr(),
+                                     icache_flush_mode);
+  }
   if (write_barrier_mode == UPDATE_WRITE_BARRIER && !host().is_null()) {
     WriteBarrierForCode(host(), this, target);
   }
