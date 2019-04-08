@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f50b7d2_8d489e82",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 2483,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-04-08T15:13:17Z",
+      "side": 1,
+      "message": "Do this after consuming preparse data?",
+      "revId": "43d09cc01ee95fd38fcae3d5c6f7f785a36a9908",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
