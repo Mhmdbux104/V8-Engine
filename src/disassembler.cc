@@ -219,12 +219,14 @@ static void PrintRelocInfo(StringBuilder* out, Isolate* isolate,
   } else if (rmode == RelocInfo::DEOPT_ID) {
     out->AddFormatted("    ;; debug: deopt index %d",
                       static_cast<int>(relocinfo->data()));
-  } else if (rmode == RelocInfo::EMBEDDED_OBJECT) {
+  } else if (RelocInfo::IsEmbeddedObjectMode(rmode)) {
     HeapStringAllocator allocator;
     StringStream accumulator(&allocator);
     relocinfo->target_object()->ShortPrint(&accumulator);
     std::unique_ptr<char[]> obj_name = accumulator.ToCString();
-    out->AddFormatted("    ;; object: %s", obj_name.get());
+    const bool is_compressed = RelocInfo::IsCompressedEmbeddedObject(rmode);
+    out->AddFormatted("    ;; %s object: %s",
+                      is_compressed ? "(compressed)" : "", obj_name.get());
   } else if (rmode == RelocInfo::EXTERNAL_REFERENCE) {
     const char* reference_name =
         ref_encoder ? ref_encoder->NameOfAddress(
