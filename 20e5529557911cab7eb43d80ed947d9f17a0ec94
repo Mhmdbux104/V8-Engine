@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e6ff1bb5_9b102987",
+        "filename": "tools/locs.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-04-08T10:40:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6dfbaac_62b5e81b",
+      "range": {
+        "startLine": 25,
+        "startChar": 7,
+        "endLine": 25,
+        "endChar": 22
+      },
+      "revId": "20e5529557911cab7eb43d80ed947d9f17a0ec94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f44ad229_42d113f0",
         "filename": "tools/locs.py",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "20e5529557911cab7eb43d80ed947d9f17a0ec94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08cc4643_5c31c0a8",
+        "filename": "tools/locs.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-04-08T10:40:25Z",
+      "side": 1,
+      "message": "Yes, thanks!",
+      "parentUuid": "f44ad229_42d113f0",
+      "range": {
+        "startLine": 426,
+        "startChar": 40,
+        "endLine": 426,
+        "endChar": 42
+      },
+      "revId": "20e5529557911cab7eb43d80ed947d9f17a0ec94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
