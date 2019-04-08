@@ -30,8 +30,9 @@ namespace {
 typedef CodeAssemblerLabel Label;
 typedef CodeAssemblerVariable Variable;
 
-class TestTorqueAssembler : public CodeStubAssembler,
-                            public TestBuiltinsFromDSLAssembler {
+class V8_EXPORT_PRIVATE TestTorqueAssembler
+    : public CodeStubAssembler,
+      public TestBuiltinsFromDSLAssembler {
  public:
   explicit TestTorqueAssembler(CodeAssemblerState* state)
       : CodeStubAssembler(state), TestBuiltinsFromDSLAssembler(state) {}
