@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "686004a4_e8f92816",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-04-08T20:47:45Z",
+      "side": 1,
+      "message": "Nit: Typescript and JavaScript decorators seem to be lowercase usually, so I would propose @printable.",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 10
+      },
+      "revId": "1abfdbcf97dc63b34340ac2fec7ab1e174872345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
