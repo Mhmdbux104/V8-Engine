@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "0a13fbaa_7f623f8b",
+        "filename": "BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 1635,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-08T11:57:08Z",
+      "side": 1,
+      "message": "The benefit of having a single list of compiler sources is that it\u0027s immediately clear where to add new (compiler) files. Otherwise people might by accident add files to the wrong list and mksnapshot will get slower again over time..\n\nI\u0027d tend towards a single list but no strong opinion and we can always split it up later.",
+      "parentUuid": "ab6aa116_087d7241",
+      "range": {
+        "startLine": 1635,
+        "startChar": 0,
+        "endLine": 1635,
+        "endChar": 20
+      },
+      "revId": "2728041bca8d3469cc2e53b2d4fb06167ff85c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f3186352_b9542a26",
         "filename": "BUILD.gn",
         "patchSetId": 8
