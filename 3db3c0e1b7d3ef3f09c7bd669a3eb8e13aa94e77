@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "4182eaa5_04ef0c7c",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1942,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-04-08T15:13:55Z",
+      "side": 1,
+      "message": "What about simply something like:\n\nScope* target \u003d scope-\u003eGetClosureScope();\nScope* var_closure \u003d var-\u003escope()-\u003eGetClosureScope();\n\nif (target !\u003d var_closure) {\n  if (var-\u003einitializer_position() !\u003d kNoSourcePosition) { ... };\n\n  Scope* test_scope \u003d target-\u003eouter_scope()-\u003eGetClosureScope();\n  while (test_scope !\u003d var_closure) {\n    target \u003d test_scope;\n    test_scope \u003d test_scope-\u003eouter_scope()-\u003eGetClosureScope();\n  }\n\n  if (!target-\u003eis_function_expression()) {\n    return SetNeedsHoleCheck(var, proxy);\n  }\n}\n\n(didn\u0027t test, may have bugs :))",
+      "parentUuid": "aa31414d_7d7cfa43",
+      "revId": "3db3c0e1b7d3ef3f09c7bd669a3eb8e13aa94e77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e2673d4a_1f49f200",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 3
@@ -119,6 +137,24 @@
       "side": 1,
       "message": "Yes I believe that can be done. If I understand this correctly, then what you\u0027re implying is we can add another check inside the method is_hoisted_declaration (currently known as is_function_expression_scope ) to check for EVAL scopes, since they are not hoisted as well and the Hole Check can be skipped.",
       "parentUuid": "e2673d4a_1f49f200",
+      "revId": "3db3c0e1b7d3ef3f09c7bd669a3eb8e13aa94e77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7488a01_b59298c6",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1945,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-04-08T15:13:55Z",
+      "side": 1,
+      "message": "Indeed.",
+      "parentUuid": "8e5a1f71_9ad2f965",
       "revId": "3db3c0e1b7d3ef3f09c7bd669a3eb8e13aa94e77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
