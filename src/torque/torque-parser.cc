@@ -693,6 +693,13 @@ base::Optional<ParseResult> MakeFunctionTypeExpression(
   return ParseResult{result};
 }
 
+base::Optional<ParseResult> MakeReferenceTypeExpression(
+    ParseResultIterator* child_results) {
+  auto referenced_type = child_results->NextAs<TypeExpression*>();
+  TypeExpression* result = MakeNode<ReferenceTypeExpression>(referenced_type);
+  return ParseResult{result};
+}
+
 base::Optional<ParseResult> MakeUnionTypeExpression(
     ParseResultIterator* child_results) {
   auto a = child_results->NextAs<TypeExpression*>();
@@ -1021,6 +1028,13 @@ base::Optional<ParseResult> MakeElementAccessExpression(
   return ParseResult{result};
 }
 
+base::Optional<ParseResult> MakeDereferenceExpression(
+    ParseResultIterator* child_results) {
+  auto reference = child_results->NextAs<Expression*>();
+  LocationExpression* result = MakeNode<DereferenceExpression>(reference);
+  return ParseResult{result};
+}
+
 base::Optional<ParseResult> MakeStructExpression(
     ParseResultIterator* child_results) {
   auto type = child_results->NextAs<TypeExpression*>();
@@ -1283,7 +1297,8 @@ struct TorqueGrammar : Grammar {
            MakeBasicTypeExpression),
       Rule({Token("builtin"), Token("("), typeList, Token(")"), Token("=>"),
             &simpleType},
-           MakeFunctionTypeExpression)};
+           MakeFunctionTypeExpression),
+      Rule({Token("&"), &simpleType}, MakeReferenceTypeExpression)};
 
   // Result: TypeExpression*
   Symbol type = {Rule({&simpleType}), Rule({&type, Token("|"), &simpleType},
@@ -1408,7 +1423,8 @@ struct TorqueGrammar : Grammar {
       Rule({&identifierExpression}),
       Rule({&primaryExpression, Token("."), &name}, MakeFieldAccessExpression),
       Rule({&primaryExpression, Token("["), expression, Token("]")},
-           MakeElementAccessExpression)};
+           MakeElementAccessExpression),
+      Rule({Token("*"), &primaryExpression}, MakeDereferenceExpression)};
 
   // Result: std::vector<Expression*>
   Symbol argumentList = {Rule(
@@ -1456,7 +1472,8 @@ struct TorqueGrammar : Grammar {
   // Result: Expression*
   Symbol unaryExpression = {
       Rule({&primaryExpression}),
-      Rule({OneOf({"+", "-", "!", "~"}), &unaryExpression}, MakeUnaryOperator),
+      Rule({OneOf({"+", "-", "!", "~", "&"}), &unaryExpression},
+           MakeUnaryOperator),
       Rule({Token("..."), &unaryExpression}, MakeSpreadExpression),
       Rule({&incrementDecrementOperator, &locationExpression},
            MakeIncrementDecrementExpressionPrefix),
@@ -1586,8 +1603,12 @@ struct TorqueGrammar : Grammar {
            MakeIfStatement),
       Rule(
           {
-              Token("typeswitch"), Token("("), expression, Token(")"),
-              Token("{"), NonemptyList<TypeswitchCase>(&typeswitchCase),
+              Token("typeswitch"),
+              Token("("),
+              expression,
+              Token(")"),
+              Token("{"),
+              NonemptyList<TypeswitchCase>(&typeswitchCase),
               Token("}"),
           },
           MakeTypeswitchStatement),

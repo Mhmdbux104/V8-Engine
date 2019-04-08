@@ -64,6 +64,24 @@ std::ostream& operator<<(std::ostream& os, const Generic& g) {
   return os;
 }
 
+namespace {
+base::Optional<const Type*> InferTypeArgument(const std::string& to_infer,
+                                              TypeExpression* parameter,
+                                              const Type* argument) {
+  BasicTypeExpression* basic = BasicTypeExpression::DynamicCast(parameter);
+  if (basic && basic->namespace_qualification.empty() && !basic->is_constexpr &&
+      basic->name == to_infer) {
+    return argument;
+  }
+  auto* ref = ReferenceTypeExpression::DynamicCast(parameter);
+  if (ref && argument->IsReferenceType()) {
+    return InferTypeArgument(to_infer, ref->referenced_type,
+                             ReferenceType::cast(argument)->referenced_type());
+  }
+  return base::nullopt;
+}
+}  // namespace
+
 base::Optional<const Type*> Generic::InferTypeArgument(
     size_t i, const TypeVector& arguments) {
   const std::string type_name = declaration()->generic_parameters[i]->value;
@@ -71,11 +89,9 @@ base::Optional<const Type*> Generic::InferTypeArgument(
       declaration()->callable->signature->parameters.types;
   size_t j = declaration()->callable->signature->parameters.implicit_count;
   for (size_t i = 0; i < arguments.size() && j < parameters.size(); ++i, ++j) {
-    BasicTypeExpression* basic =
-        BasicTypeExpression::DynamicCast(parameters[j]);
-    if (basic && basic->namespace_qualification.empty() &&
-        !basic->is_constexpr && basic->name == type_name) {
-      return arguments[i];
+    if (base::Optional<const Type*> inferred =
+            torque::InferTypeArgument(type_name, parameters[j], arguments[i])) {
+      return *inferred;
     }
   }
   return base::nullopt;

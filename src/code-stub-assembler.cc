@@ -154,7 +154,7 @@ void CodeStubAssembler::FastCheck(TNode<BoolT> condition) {
   Branch(condition, &ok, &not_ok);
   BIND(&not_ok);
   {
-    DebugBreak();
+    Comment("hi");
     Goto(&ok);
   }
   BIND(&ok);

@@ -29,6 +29,7 @@ static const char* const ARGUMENTS_TYPE_STRING = "Arguments";
 static const char* const CONTEXT_TYPE_STRING = "Context";
 static const char* const MAP_TYPE_STRING = "Map";
 static const char* const OBJECT_TYPE_STRING = "Object";
+static const char* const HEAP_OBJECT_TYPE_STRING = "HeapObject";
 static const char* const JSOBJECT_TYPE_STRING = "JSObject";
 static const char* const SMI_TYPE_STRING = "Smi";
 static const char* const TAGGED_TYPE_STRING = "Tagged";
@@ -65,6 +66,7 @@ class TypeBase {
     kTopType,
     kAbstractType,
     kBuiltinPointerType,
+    kReferenceType,
     kUnionType,
     kStructType,
     kClassType
@@ -75,6 +77,7 @@ class TypeBase {
   bool IsBuiltinPointerType() const {
     return kind() == Kind::kBuiltinPointerType;
   }
+  bool IsReferenceType() const { return kind() == Kind::kReferenceType; }
   bool IsUnionType() const { return kind() == Kind::kUnionType; }
   bool IsStructType() const { return kind() == Kind::kStructType; }
   bool IsClassType() const { return kind() == Kind::kClassType; }
@@ -126,16 +129,17 @@ class Type : public TypeBase {
   virtual bool IsConstexpr() const = 0;
   virtual bool IsTransient() const { return false; }
   virtual const Type* NonConstexprVersion() const = 0;
+  base::Optional<const ClassType*> ClassSupertype() const;
   static const Type* CommonSupertype(const Type* a, const Type* b);
   void AddAlias(std::string alias) const { aliases_.insert(std::move(alias)); }
 
  protected:
+  virtual std::string ToExplicitString() const = 0;
   Type(TypeBase::Kind kind, const Type* parent)
       : TypeBase(kind), parent_(parent) {}
   const Type* parent() const { return parent_; }
   void set_parent(const Type* t) { parent_ = t; }
   int Depth() const;
-  virtual std::string ToExplicitString() const = 0;
   virtual std::string GetGeneratedTypeNameImpl() const = 0;
   virtual std::string GetGeneratedTNodeTypeNameImpl() const = 0;
 
@@ -302,6 +306,44 @@ class BuiltinPointerType final : public Type {
   const TypeVector parameter_types_;
   const Type* const return_type_;
   const size_t function_pointer_type_id_;
+};
+
+class ReferenceType final : public Type {
+ public:
+  DECLARE_TYPE_BOILERPLATE(ReferenceType)
+  std::string MangledName() const override {
+    return "RT" + referenced_type_->MangledName();
+  }
+  std::string ToExplicitString() const override {
+    if (referenced_type_->IsUnionType()) {
+      return "&(" + referenced_type_->ToString() + ")";
+    }
+    return "&" + referenced_type_->ToString();
+  }
+  std::string GetGeneratedTypeNameImpl() const override {
+    return "CodeStubAssembler::Reference";
+  }
+  std::string GetGeneratedTNodeTypeNameImpl() const override { UNREACHABLE(); }
+  const Type* NonConstexprVersion() const override { return this; }
+  bool IsConstexpr() const override { return false; }
+
+  const Type* referenced_type() const { return referenced_type_; }
+
+  friend size_t hash_value(const ReferenceType& p) {
+    return base::hash_combine(static_cast<size_t>(Kind::kReferenceType),
+                              p.referenced_type_);
+  }
+  bool operator==(const ReferenceType& other) const {
+    return referenced_type_ == other.referenced_type_;
+  }
+
+ private:
+  friend class TypeOracle;
+  explicit ReferenceType(const Type* referenced_type)
+      : Type(Kind::kReferenceType, nullptr),
+        referenced_type_(referenced_type) {}
+
+  const Type* const referenced_type_;
 };
 
 bool operator<(const Type& a, const Type& b);
