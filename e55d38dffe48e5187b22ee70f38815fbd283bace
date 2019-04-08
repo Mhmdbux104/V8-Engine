@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16dee7ef_27902709",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2556,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-04-08T09:52:30Z",
+      "side": 1,
+      "message": "Could you please add a comment that this checks that the js_object was added into a WeakMap?",
+      "range": {
+        "startLine": 2556,
+        "startChar": 2,
+        "endLine": 2556,
+        "endChar": 65
+      },
+      "revId": "e55d38dffe48e5187b22ee70f38815fbd283bace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea0d4f5b_13a8ae8f",
+        "filename": "test/cctest/test-global-handles.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-04-08T09:52:30Z",
+      "side": 1,
+      "message": "Instead of explicitly creating the hash, let\u0027s add the object into a WeakMap, so that the test breaks in future if we change WeakMap implementation to not use the identity hash.",
+      "range": {
+        "startLine": 321,
+        "startChar": 8,
+        "endLine": 321,
+        "endChar": 34
+      },
+      "revId": "e55d38dffe48e5187b22ee70f38815fbd283bace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
