@@ -35,10 +35,11 @@ class TypeOracle : public ContextualClass<TypeOracle> {
   }
 
   static ClassType* GetClassType(const Type* parent, const std::string& name,
-                                 bool is_extern, bool transient,
-                                 const std::string& generates) {
-    ClassType* result = new ClassType(parent, CurrentNamespace(), name,
-                                      is_extern, transient, generates);
+                                 bool is_extern, bool is_printable,
+                                 bool transient, const std::string& generates) {
+    ClassType* result =
+        new ClassType(parent, CurrentNamespace(), name, is_extern, is_printable,
+                      transient, generates);
     Get().struct_types_.push_back(std::unique_ptr<ClassType>(result));
     return result;
   }

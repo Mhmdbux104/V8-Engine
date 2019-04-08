@@ -922,13 +922,15 @@ struct StructDeclaration : Declaration {
 struct ClassDeclaration : Declaration {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(ClassDeclaration)
   ClassDeclaration(SourcePosition pos, Identifier* name, bool is_extern,
-                   bool transient, base::Optional<std::string> super,
+                   bool is_printable, bool transient,
+                   base::Optional<std::string> super,
                    base::Optional<std::string> generates,
                    std::vector<Declaration*> methods,
                    std::vector<ClassFieldExpression> fields)
       : Declaration(kKind, pos),
         name(name),
         is_extern(is_extern),
+        is_printable(is_printable),
         transient(transient),
         super(std::move(super)),
         generates(std::move(generates)),
@@ -936,6 +938,7 @@ struct ClassDeclaration : Declaration {
         fields(std::move(fields)) {}
   Identifier* name;
   bool is_extern;
+  bool is_printable;
   bool transient;
   base::Optional<std::string> super;
   base::Optional<std::string> generates;

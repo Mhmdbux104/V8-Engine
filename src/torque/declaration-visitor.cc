@@ -302,8 +302,9 @@ void DeclarationVisitor::Visit(ClassDeclaration* decl) {
       generates = generates.substr(6, generates.length() - 7);
     }
 
-    new_class = Declarations::DeclareClass(
-        super_type, decl->name, decl->is_extern, decl->transient, generates);
+    new_class = Declarations::DeclareClass(super_type, decl->name,
+                                           decl->is_extern, decl->is_printable,
+                                           decl->transient, generates);
   } else {
     if (decl->super) {
       ReportError("Only extern classes can inherit.");
@@ -311,9 +312,9 @@ void DeclarationVisitor::Visit(ClassDeclaration* decl) {
     if (decl->generates) {
       ReportError("Only extern classes can specify a generated type.");
     }
-    new_class = Declarations::DeclareClass(TypeOracle::GetTaggedType(),
-                                           decl->name, decl->is_extern,
-                                           decl->transient, "FixedArray");
+    new_class = Declarations::DeclareClass(
+        TypeOracle::GetTaggedType(), decl->name, decl->is_extern,
+        decl->is_printable, decl->transient, "FixedArray");
   }
   GlobalContext::RegisterClass(decl->name->value, new_class);
   class_declarations_.push_back(
