@@ -644,8 +644,11 @@ int RelocInfo::target_address_size() {
   if (IsCodedSpecially()) {
     return Assembler::kSpecialTargetSize;
   } else {
+    // TODO(mvstanton): I don't think the DCHECK will hold for compressed
+    // objects.
     DCHECK(reinterpret_cast<Instruction*>(pc_)->IsLdrLiteralX());
-    return kSystemPointerSize;
+    return IsCompressedEmbeddedObject(rmode_) ? kTaggedSize
+                                              : kSystemPointerSize;
   }
 }
 
@@ -686,13 +689,32 @@ Address RelocInfo::constant_pool_entry_address() {
 }
 
 HeapObject RelocInfo::target_object() {
-  DCHECK(IsCodeTarget(rmode_) || rmode_ == EMBEDDED_OBJECT);
+  DCHECK(IsCodeTarget(rmode_) || IsEmbeddedObjectMode(rmode_));
+  if (IsCompressedEmbeddedObject(rmode_)) {
+    CHECK(!host_.is_null());
+    // TODO(mvstanton): Will target_address_at(pc_) return a 32-bit
+    // value?
+    Tagged_t raw_value = static_cast<Tagged_t>(static_cast<uint32_t>(
+        Assembler::target_address_at(pc_, constant_pool_)));
+    Object o =
+        static_cast<Object>(DecompressTaggedPointer(host_.ptr(), raw_value));
+    return HeapObject::cast(o);
+  }
   return HeapObject::cast(
       Object(Assembler::target_address_at(pc_, constant_pool_)));
 }
 
-Handle<HeapObject> RelocInfo::target_object_handle(Assembler* origin) {
-  if (rmode_ == EMBEDDED_OBJECT) {
+Handle<HeapObject> RelocInfo::target_object_handle(Assembler* origin,
+                                                   Isolate* isolate) {
+  if (IsEmbeddedObjectMode(rmode_)) {
+    if (IsCompressedEmbeddedObject(rmode_)) {
+      Tagged_t raw_value = static_cast<Tagged_t>(static_cast<uint32_t>(
+          Assembler::target_address_at(pc_, constant_pool_)));
+      Object o =
+          static_cast<Object>(DecompressTaggedPointer(host_.ptr(), raw_value));
+      Handle<HeapObject> handle(HeapObject::cast(o), isolate);
+      return handle;
+    }
     return Handle<HeapObject>(reinterpret_cast<Address*>(
         Assembler::target_address_at(pc_, constant_pool_)));
   } else {
@@ -704,9 +726,19 @@ Handle<HeapObject> RelocInfo::target_object_handle(Assembler* origin) {
 void RelocInfo::set_target_object(Heap* heap, HeapObject target,
                                   WriteBarrierMode write_barrier_mode,
                                   ICacheFlushMode icache_flush_mode) {
-  DCHECK(IsCodeTarget(rmode_) || rmode_ == EMBEDDED_OBJECT);
-  Assembler::set_target_address_at(pc_, constant_pool_, target->ptr(),
-                                   icache_flush_mode);
+  DCHECK(IsCodeTarget(rmode_) || IsEmbeddedObjectMode(rmode_));
+  if (IsCompressedEmbeddedObject(rmode_)) {
+#ifdef V8_COMPRESS_POINTERS
+    Tagged_t tagged = CompressTagged(target->ptr());
+    Assembler::set_target_address_at(pc_, constant_pool_, tagged,
+                                     icache_flush_mode);
+#else
+    UNREACHABLE();
+#endif  // V8_COMPRESS_POINTERS
+  } else {
+    Assembler::set_target_address_at(pc_, constant_pool_, target->ptr(),
+                                     icache_flush_mode);
+  }
   if (write_barrier_mode == UPDATE_WRITE_BARRIER && !host().is_null()) {
     WriteBarrierForCode(host(), this, target);
   }
