@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fabb7c31_0df88aea",
+        "filename": "src/counters-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-04-09T17:24:13Z",
+      "side": 1,
+      "message": "1000 should be enough :-)",
+      "revId": "698323518d10e2859d7ad19f352179feaecda7cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
