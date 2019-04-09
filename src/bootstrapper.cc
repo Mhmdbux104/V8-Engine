@@ -20,6 +20,7 @@
 #include "src/function-kind.h"
 #include "src/heap/heap-inl.h"
 #include "src/isolate-inl.h"
+#include "src/log.h"
 #include "src/math-random.h"
 #include "src/microtask-queue.h"
 #include "src/objects/api-callbacks.h"
