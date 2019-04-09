@@ -16,6 +16,24 @@
       "revId": "497e12619ccd568fd70f843c336e3cb0a2e85ca5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39ee03cc_98976792",
+        "filename": "tools/testrunner/local/variants.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-09T13:01:36Z",
+      "side": 1,
+      "message": "Ack, done.",
+      "parentUuid": "060499bd_e9d0ac82",
+      "revId": "497e12619ccd568fd70f843c336e3cb0a2e85ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
