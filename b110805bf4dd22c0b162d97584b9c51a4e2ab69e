@@ -34,6 +34,24 @@
       "revId": "b110805bf4dd22c0b162d97584b9c51a4e2ab69e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b1bf668_b83acd48",
+        "filename": "BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-09T10:56:10Z",
+      "side": 1,
+      "message": "I had to cherry-pick parts of v8.gni Tobi\u0027s initial CL to make it work. Specifically, applying v8_add_configs and v8_remove_configs prior to invoker.configs and invoker.remove_configs.\n\nOtherwise it works basically unchanged % rebasing work.",
+      "parentUuid": "5f70dcc4_2078bafb",
+      "revId": "b110805bf4dd22c0b162d97584b9c51a4e2ab69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
