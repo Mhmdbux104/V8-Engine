@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b9d1e9f_f2ab965f",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-09T11:30:02Z",
+      "side": 1,
+      "message": "Note: This method is used for testing only, and will be removed in a follow-up CL.",
+      "revId": "ed996a89ee3fb11898e2c80b97a039b33d6311ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
