@@ -326,6 +326,15 @@ class OptimizedCompilationJob : public CompilationJob {
   virtual Status FinalizeJobImpl(Isolate* isolate) = 0;
 
  private:
+  // Used only for UMA metrics
+  enum class OptimizationReason {
+    kConcurrent,
+    kNonConcurrent,
+    kOsr
+    // Make sure to update V8.TurboFanOptimizeCounts histogram if you
+    // need to modify the values in this enum.
+  };
+
   OptimizedCompilationInfo* compilation_info_;
   base::TimeDelta time_taken_to_prepare_;
   base::TimeDelta time_taken_to_execute_;
