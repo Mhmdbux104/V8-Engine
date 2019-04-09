@@ -349,6 +349,14 @@ void Bootstrapper::DetachGlobal(Handle<Context> env) {
   isolate_->counters()->errors_thrown_per_context()->AddSample(
       env->GetErrorsThrown());
 
+  isolate_->counters()->turbofan_optimize_concurrent_per_context()->AddSample(
+      env->GetTurboFanOptimizeConcurrentCount());
+  isolate_->counters()
+      ->turbofan_optimize_non_concurrent_per_context()
+      ->AddSample(env->GetTurboFanOptimizeNonConcurrentCount());
+  isolate_->counters()->turbofan_osr_per_context()->AddSample(
+      env->GetTurboFanOSRCount());
+
   ReadOnlyRoots roots(isolate_);
   Handle<JSGlobalProxy> global_proxy(env->global_proxy(), isolate_);
   global_proxy->set_native_context(roots.null_value());
@@ -5522,6 +5530,7 @@ Genesis::Genesis(
   }
 
   native_context()->ResetErrorsThrown();
+  native_context()->ResetTurboFanCounts();
   result_ = native_context();
 }
 

@@ -487,7 +487,56 @@ void Context::IncrementErrorsThrown() {
   set_errors_thrown(Smi::FromInt(previous_value + 1));
 }
 
-int Context::GetErrorsThrown() { return errors_thrown()->value(); }
+int Context::GetErrorsThrown() {
+  DCHECK(IsNativeContext());
+
+  return errors_thrown()->value();
+}
+
+void Context::ResetTurboFanCounts() {
+  DCHECK(IsNativeContext());
+  set_turbofan_optimize_concurrent_count(Smi::FromInt(0));
+  set_turbofan_optimize_non_concurrent_count(Smi::FromInt(0));
+  set_turbofan_osr_count(Smi::FromInt(0));
+}
+
+void Context::IncrementTurboFanOptimizeConcurrentCount() {
+  DCHECK(IsNativeContext());
+
+  set_turbofan_optimize_concurrent_count(
+      Smi::FromInt(turbofan_optimize_concurrent_count()->value() + 1));
+}
+
+int Context::GetTurboFanOptimizeConcurrentCount() {
+  DCHECK(IsNativeContext());
+
+  return turbofan_optimize_concurrent_count()->value();
+}
+
+void Context::IncrementTurboFanOptimizeNonConcurrentCount() {
+  DCHECK(IsNativeContext());
+
+  set_turbofan_optimize_non_concurrent_count(
+      Smi::FromInt(turbofan_optimize_non_concurrent_count()->value() + 1));
+}
+
+int Context::GetTurboFanOptimizeNonConcurrentCount() {
+  DCHECK(IsNativeContext());
+
+  return turbofan_optimize_non_concurrent_count()->value();
+}
+
+void Context::IncrementTurboFanOSRCount() {
+  DCHECK(IsNativeContext());
+
+  set_turbofan_osr_count(Smi::FromInt(turbofan_osr_count()->value() + 1));
+}
+
+int Context::GetTurboFanOSRCount() {
+  DCHECK(IsNativeContext());
+
+  return turbofan_osr_count()->value();
+}
 
 STATIC_ASSERT(Context::MIN_CONTEXT_SLOTS == 4);
 STATIC_ASSERT(NativeContext::kScopeInfoOffset ==

@@ -126,6 +126,11 @@ enum ContextLookupFlags {
   V(ERROR_MESSAGE_FOR_CODE_GEN_FROM_STRINGS_INDEX, Object,                     \
     error_message_for_code_gen_from_strings)                                   \
   V(ERRORS_THROWN_INDEX, Smi, errors_thrown)                                   \
+  V(TURBOFAN_OPTIMIZE_CONCURRENT_COUNT_INDEX, Smi,                             \
+    turbofan_optimize_concurrent_count)                                        \
+  V(TURBOFAN_OPTIMIZE_NON_CONCURRENT_COUNT_INDEX, Smi,                         \
+    turbofan_optimize_non_concurrent_count)                                    \
+  V(TURBOFAN_OSR_COUNT_INDEX, Smi, turbofan_osr_count)                         \
   V(EXTRAS_EXPORTS_OBJECT_INDEX, JSObject, extras_binding_object)              \
   V(EXTRAS_UTILS_OBJECT_INDEX, Object, extras_utils_object)                    \
   V(FAST_ALIASED_ARGUMENTS_MAP_INDEX, Map, fast_aliased_arguments_map)         \
@@ -537,6 +542,15 @@ class Context : public HeapObject {
   void ResetErrorsThrown();
   void IncrementErrorsThrown();
   int GetErrorsThrown();
+
+  void ResetTurboFanCounts();
+
+  void IncrementTurboFanOptimizeConcurrentCount();
+  int GetTurboFanOptimizeConcurrentCount();
+  void IncrementTurboFanOptimizeNonConcurrentCount();
+  int GetTurboFanOptimizeNonConcurrentCount();
+  void IncrementTurboFanOSRCount();
+  int GetTurboFanOSRCount();
 
   // Direct slot access.
   inline void set_scope_info(ScopeInfo scope_info);
