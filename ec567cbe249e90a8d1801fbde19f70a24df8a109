@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "d8d2aba3_94257f59",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1216,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2019-04-09T16:45:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ee7271c_3b90cb27",
+      "revId": "ec567cbe249e90a8d1801fbde19f70a24df8a109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d52507c_ede2b4be",
         "filename": "src/objects/property-cell.h",
         "patchSetId": 2
@@ -59,6 +77,24 @@
     },
     {
       "key": {
+        "uuid": "e7804f1f_b4a68ec2",
+        "filename": "src/objects/property-cell.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2019-04-09T16:45:06Z",
+      "side": 1,
+      "message": "The constant PropertyCell::kDetailsOffset is used in several places (src/ic/keyed-store-generic.cc, src/ic/accessor-assembler.cc, src/code-stub-assembler.cc) so I thought to redefine it here to minimize the code changes. Do you think we should use kPropertyDetailsRawOffset instead everywhere?",
+      "parentUuid": "3d52507c_ede2b4be",
+      "revId": "ec567cbe249e90a8d1801fbde19f70a24df8a109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d2388ad_53ebf0d4",
         "filename": "src/objects/regexp-match-info.h",
         "patchSetId": 2
@@ -73,6 +109,24 @@
       "revId": "ec567cbe249e90a8d1801fbde19f70a24df8a109",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c50d793_6691b58a",
+        "filename": "src/objects/regexp-match-info.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2019-04-09T16:45:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d2388ad_53ebf0d4",
+      "revId": "ec567cbe249e90a8d1801fbde19f70a24df8a109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
