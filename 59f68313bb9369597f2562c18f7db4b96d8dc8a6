@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50bd03dc_95c414e3",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1939,
+      "author": {
+        "id": 1322339
+      },
+      "writtenOn": "2019-04-09T01:37:12Z",
+      "side": 1,
+      "message": "How about this one?",
+      "revId": "59f68313bb9369597f2562c18f7db4b96d8dc8a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
