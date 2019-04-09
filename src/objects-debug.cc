@@ -13,6 +13,7 @@
 #include "src/elements.h"
 #include "src/field-type.h"
 #include "src/heap/heap-write-barrier-inl.h"
+#include "src/heap/read-only-heap.h"
 #include "src/ic/handler-configuration-inl.h"
 #include "src/layout-descriptor.h"
 #include "src/objects-inl.h"
@@ -468,7 +469,7 @@ void HeapObject::HeapObjectVerify(Isolate* isolate) {
 void HeapObject::VerifyHeapPointer(Isolate* isolate, Object p) {
   CHECK(p->IsHeapObject());
   HeapObject ho = HeapObject::cast(p);
-  CHECK(isolate->heap()->Contains(ho));
+  CHECK(ReadOnlyHeap::Contains(ho) || isolate->heap()->Contains(ho));
 }
 
 void Symbol::SymbolVerify(Isolate* isolate) {

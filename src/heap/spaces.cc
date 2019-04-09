@@ -3686,7 +3686,8 @@ void LargeObjectSpace::Verify(Isolate* isolate) {
         Object element = array->get(j);
         if (element->IsHeapObject()) {
           HeapObject element_object = HeapObject::cast(element);
-          CHECK(heap()->Contains(element_object));
+          CHECK(ReadOnlyHeap::Contains(element_object) ||
+                heap()->Contains(element_object));
           CHECK(element_object->map()->IsMap());
         }
       }

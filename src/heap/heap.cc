@@ -3589,13 +3589,6 @@ const char* Heap::GarbageCollectionReasonToString(
 }
 
 bool Heap::Contains(HeapObject value) {
-  // Check RO_SPACE first because IsOutsideAllocatedSpace cannot account for a
-  // shared RO_SPACE.
-  // TODO(goszczycki): Exclude read-only space. Use ReadOnlyHeap::Contains where
-  // appropriate.
-  if (read_only_space_ != nullptr && read_only_space_->Contains(value)) {
-    return true;
-  }
   if (memory_allocator()->IsOutsideAllocatedSpace(value->address())) {
     return false;
   }
@@ -5663,7 +5656,7 @@ void VerifyPointersVisitor::VisitRootPointers(Root root,
 }
 
 void VerifyPointersVisitor::VerifyHeapObjectImpl(HeapObject heap_object) {
-  CHECK(heap_->Contains(heap_object));
+  CHECK(ReadOnlyHeap::Contains(heap_object) || heap_->Contains(heap_object));
   CHECK(heap_object->map()->IsMap());
 }
 
