@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e7a727c_4204fbab",
+        "filename": "src/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-04-09T15:09:10Z",
+      "side": 1,
+      "message": "Instead of doing these counters, how about adding here another case that distinguishes between synchronous and concurrent compilation. The sample counts are are recorded for each histogram anyway so doing it explicitly is not really needed.",
+      "revId": "209901ead393080e973a5de3028e86783465af93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
