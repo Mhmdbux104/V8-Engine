@@ -10,6 +10,7 @@
 #include "src/counters.h"
 #include "src/snapshot/partial-deserializer.h"
 #include "src/snapshot/read-only-deserializer.h"
+#include "src/snapshot/serializer.h"
 #include "src/snapshot/startup-deserializer.h"
 #include "src/version.h"
 
