@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec78ff1d_d5432127",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-09T14:18:43Z",
+      "side": 0,
+      "message": "q: do we now need to set up the default value in FeedbackCell on deserialization?",
+      "revId": "5133bbf68e3696a5c7040c44b698bb6ad5125ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
