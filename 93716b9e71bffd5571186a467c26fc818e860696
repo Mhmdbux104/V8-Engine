@@ -70,6 +70,24 @@
       "revId": "93716b9e71bffd5571186a467c26fc818e860696",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc82938a_d859de3a",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-09T15:07:50Z",
+      "side": 1,
+      "message": "FYI we already have flags to dump information about the snapshot; just pass --serialization-statistics to mksnapshot :)\n\n$ out/debug/mksnapshot --serialization-statistics\nEmbeddedData:\n  Total size:                         6820064\n  Metadata size:                      12160\n  Instruction size:                   6781124\n  Padding:                            26780\n  Embedded builtin count:             1518\n  Instruction size (50th percentile): 915\n  Instruction size (75th percentile): 3388\n[...]",
+      "parentUuid": "34381bce_50115c92",
+      "revId": "93716b9e71bffd5571186a467c26fc818e860696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
