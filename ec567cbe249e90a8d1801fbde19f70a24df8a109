@@ -22,6 +22,57 @@
       "revId": "ec567cbe249e90a8d1801fbde19f70a24df8a109",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ee7271c_3b90cb27",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1216,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-09T14:14:29Z",
+      "side": 1,
+      "message": "Similar comment as by tebbi on another CL, this is identical with the previous line.  No big deal but we don\u0027t need to be redundant.",
+      "revId": "ec567cbe249e90a8d1801fbde19f70a24df8a109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d52507c_ede2b4be",
+        "filename": "src/objects/property-cell.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-09T14:14:29Z",
+      "side": 1,
+      "message": "Could you explain? I\u0027d expect this to be a simple \u0027details: Smi\u0027 declaration in base.tq, why is property_details_raw and the kDetailsOffset alias needed?",
+      "revId": "ec567cbe249e90a8d1801fbde19f70a24df8a109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d2388ad_53ebf0d4",
+        "filename": "src/objects/regexp-match-info.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-09T14:14:29Z",
+      "side": 1,
+      "message": "I think we can remove this.",
+      "revId": "ec567cbe249e90a8d1801fbde19f70a24df8a109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
