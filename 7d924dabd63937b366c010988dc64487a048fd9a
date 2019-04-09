@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45ed212a_cbf9dbbc",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-04-09T02:16:01Z",
+      "side": 1,
+      "message": "I mean, let\u0027s describe the behavior if the interval is not provided.",
+      "revId": "7d924dabd63937b366c010988dc64487a048fd9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fed3efc_fca2d097",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-04-09T02:16:01Z",
+      "side": 1,
+      "message": "can you please write it as:\n/* use_simulator_reg_state */ true",
+      "range": {
+        "startLine": 37,
+        "startChar": 71,
+        "endLine": 37,
+        "endChar": 75
+      },
+      "revId": "7d924dabd63937b366c010988dc64487a048fd9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04abb61d_f6d49ad4",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-04-09T02:16:01Z",
+      "side": 1,
+      "message": "add {}",
+      "revId": "7d924dabd63937b366c010988dc64487a048fd9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8db3988f_b6dee3fd",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-04-09T02:16:01Z",
+      "side": 1,
+      "message": "drop the cast",
+      "range": {
+        "startLine": 394,
+        "startChar": 24,
+        "endLine": 394,
+        "endChar": 36
+      },
+      "revId": "7d924dabd63937b366c010988dc64487a048fd9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee053feb_cc4e5d1b",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-04-09T02:16:01Z",
+      "side": 1,
+      "message": "The major problem with this approach is that when we have two large slightly different intervals (e.g. 1900 and 2000ms), we will generate samples at 100us rate (that\u0027s a lot of overhead) and then discard most of them. I wonder if we can come up with something better?",
+      "revId": "7d924dabd63937b366c010988dc64487a048fd9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e03de1cc_5e58f983",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-04-09T02:16:01Z",
+      "side": 1,
+      "message": "nit:\nreturn b ? GreatestCommonDivisor(b, a % b) : a;",
+      "revId": "7d924dabd63937b366c010988dc64487a048fd9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe5f4931_a3a27720",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-04-09T02:16:01Z",
+      "side": 1,
+      "message": "int64_t",
+      "range": {
+        "startLine": 805,
+        "startChar": 4,
+        "endLine": 805,
+        "endChar": 8
+      },
+      "revId": "7d924dabd63937b366c010988dc64487a048fd9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02d195ec_944f64f1",
+        "filename": "src/profiler/tick-sample.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-04-09T02:16:01Z",
+      "side": 1,
+      "message": "I\u0027m not quite sure we need to store sample interval with each sample. In most cases it is going to be the same all the times.\nCan you consider having CpuProfile to accept every N-th sample instead based on source sampling rate and the profile sampling rate? This approach seems to require less plumbing of interval values through the pipeline. wdyt?",
+      "revId": "7d924dabd63937b366c010988dc64487a048fd9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
