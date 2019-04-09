@@ -20,6 +20,7 @@
 #include "src/ostreams.h"
 #include "src/parsing/parse-info.h"
 #include "src/setup-isolate.h"
+#include "src/snapshot/embedded-data.h"
 #include "src/snapshot/snapshot.h"
 #include "src/unoptimized-compilation-info.h"
 #include "src/visitors.h"

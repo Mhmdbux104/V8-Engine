@@ -5,9 +5,7 @@
 #ifndef V8_SNAPSHOT_SNAPSHOT_H_
 #define V8_SNAPSHOT_SNAPSHOT_H_
 
-#include "src/snapshot/partial-serializer.h"
-#include "src/snapshot/startup-serializer.h"
-
+#include "src/snapshot/serializer-common.h"
 #include "src/utils.h"
 
 namespace v8 {
@@ -16,6 +14,7 @@ namespace internal {
 // Forward declarations.
 class Isolate;
 class PartialSerializer;
+class Serializer;
 class StartupSerializer;
 
 // Wrapper around reservation sizes and the serialization payload.
