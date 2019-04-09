@@ -715,6 +715,7 @@ void FixedArray::FixedArrayVerify(Isolate* isolate) {
 }
 
 void WeakFixedArray::WeakFixedArrayVerify(Isolate* isolate) {
+  VerifySmiField(kLengthOffset);
   for (int i = 0; i < length(); i++) {
     MaybeObject::VerifyMaybeObjectPointer(isolate, Get(i));
   }
@@ -1209,7 +1210,10 @@ void Cell::CellVerify(Isolate* isolate) {
 
 void PropertyCell::PropertyCellVerify(Isolate* isolate) {
   CHECK(IsPropertyCell());
+  CHECK(name()->IsName());
+  VerifySmiField(kPropertyDetailsRawOffset);
   VerifyObjectField(isolate, kValueOffset);
+  CHECK(dependent_code()->IsDependentCode());
 }
 
 void CodeDataContainer::CodeDataContainerVerify(Isolate* isolate) {
@@ -1856,9 +1860,9 @@ void ArrayBoilerplateDescription::ArrayBoilerplateDescriptionVerify(
 
 void AsmWasmData::AsmWasmDataVerify(Isolate* isolate) {
   CHECK(IsAsmWasmData());
-  VerifyObjectField(isolate, kManagedNativeModuleOffset);
-  VerifyObjectField(isolate, kExportWrappersOffset);
-  VerifyObjectField(isolate, kAsmJsOffsetTableOffset);
+  CHECK(managed_native_module()->IsForeign());
+  CHECK(export_wrappers()->IsFixedArray());
+  CHECK(asm_js_offset_table()->IsByteArray());
   CHECK(uses_bitset()->IsHeapNumber());
   VerifyObjectField(isolate, kUsesBitsetOffset);
 }
@@ -1912,8 +1916,40 @@ void WasmModuleObject::WasmModuleObjectVerify(Isolate* isolate) {
   VerifyObjectField(isolate, kExportWrappersOffset);
   CHECK(export_wrappers()->IsFixedArray());
   VerifyObjectField(isolate, kScriptOffset);
+  CHECK(script()->IsScript());
+  VerifyObjectField(isolate, kWeakInstanceListOffset);
   VerifyObjectField(isolate, kAsmJsOffsetTableOffset);
   VerifyObjectField(isolate, kBreakPointInfosOffset);
+}
+
+void WasmTableObject::WasmTableObjectVerify(Isolate* isolate) {
+  CHECK(IsWasmTableObject());
+  CHECK(elements()->IsFixedArray());
+  CHECK(maximum_length()->IsSmi() || maximum_length()->IsHeapNumber() ||
+        maximum_length()->IsUndefined(isolate));
+  CHECK(dispatch_tables()->IsFixedArray());
+  VerifySmiField(kRawTypeOffset);
+}
+
+void WasmMemoryObject::WasmMemoryObjectVerify(Isolate* isolate) {
+  CHECK(IsWasmMemoryObject());
+  CHECK(array_buffer()->IsJSArrayBuffer());
+  VerifySmiField(kMaximumPagesOffset);
+  CHECK(instances()->IsWeakArrayList());
+}
+
+void WasmGlobalObject::WasmGlobalObjectVerify(Isolate* isolate) {
+  CHECK(IsWasmGlobalObject());
+  CHECK(untagged_buffer()->IsJSArrayBuffer());
+  CHECK(tagged_buffer()->IsFixedArray());
+  VerifySmiField(kOffsetOffset);
+  VerifySmiField(kFlagsOffset);
+}
+
+void WasmExceptionObject::WasmExceptionObjectVerify(Isolate* isolate) {
+  CHECK(IsWasmExceptionObject());
+  CHECK(serialized_signature()->IsByteArray());
+  CHECK(exception_tag()->IsHeapObject());
 }
 
 void DataHandler::DataHandlerVerify(Isolate* isolate) {
