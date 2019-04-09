@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "303e8a99_a7ffe948",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3851,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2019-04-09T21:10:11Z",
+      "side": 1,
+      "message": "Can you pls add DCHECK to make sure that displacement is 12bits?",
+      "range": {
+        "startLine": 3851,
+        "startChar": 2,
+        "endLine": 3851,
+        "endChar": 29
+      },
+      "revId": "c1c713ce5373ddf643aaa6150544a1211a70f47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e92c532_0543772a",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3882,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2019-04-09T21:10:11Z",
+      "side": 1,
+      "message": "Can you pls add DCHECK to make sure that displacement is 12bits?",
+      "range": {
+        "startLine": 3882,
+        "startChar": 2,
+        "endLine": 3882,
+        "endChar": 30
+      },
+      "revId": "c1c713ce5373ddf643aaa6150544a1211a70f47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f657451_04022fd2",
+        "filename": "src/s390/simulator-s390.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2019-04-09T21:10:11Z",
+      "side": 1,
+      "message": "remove it?",
+      "range": {
+        "startLine": 503,
+        "startChar": 0,
+        "endLine": 509,
+        "endChar": 34
+      },
+      "revId": "c1c713ce5373ddf643aaa6150544a1211a70f47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
