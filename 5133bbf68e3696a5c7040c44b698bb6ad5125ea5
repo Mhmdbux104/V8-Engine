@@ -16,6 +16,24 @@
       "revId": "5133bbf68e3696a5c7040c44b698bb6ad5125ea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a23e3b65_94a60116",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-04-09T16:48:22Z",
+      "side": 0,
+      "message": "Thanks, I moved the interrupt budget to the feedback cell on the closure. I had a closer look and we do serialize JSFunctions in partial-serialized. I was under the impression that we don\u0027t serialize closures (JSFunctions). I updated it to clear the field before serializing. Code serializer should never serialize JSFunctions. We have a check that ensures this.",
+      "parentUuid": "ec78ff1d_d5432127",
+      "revId": "5133bbf68e3696a5c7040c44b698bb6ad5125ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
