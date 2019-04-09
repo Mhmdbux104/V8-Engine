@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46773ab7_76fcde45",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-04-09T09:37:41Z",
+      "side": 1,
+      "message": "I am confused, isn\u0027t NEVER_READ_ONLY_SPACE a macro for two seprate declarations? Shouldn\u0027t this be more like ...\n\nNEVER_READ_ONLY_SPACE\n// Appreciate the deliberate placement of a newline here.\nV8_EXPORT_PRIVATE static constexpr Object const kNoSharedNameSentinel \u003d [...]",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 41
+      },
+      "revId": "45d0aa2ce7538cdaef8f337b372ef64a015ccf6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
