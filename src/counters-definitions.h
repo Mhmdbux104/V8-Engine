@@ -36,6 +36,8 @@ namespace internal {
      100000, 50)                                                               \
   HR(scavenge_reason, V8.GCScavengeReason, 0, 21, 22)                          \
   HR(young_generation_handling, V8.GCYoungGenerationHandling, 0, 2, 3)         \
+  /* TurboFan */                                                               \
+  HR(turbofan_optimize_counts, V8.TurboFanOptimizeCounts, 0, 1000, 3)          \
   /* Asm/Wasm. */                                                              \
   HR(wasm_functions_per_asm_module, V8.WasmFunctionsPerModule.asm, 1, 1000000, \
      51)                                                                       \

@@ -274,6 +274,22 @@ void OptimizedCompilationJob::RecordCompilationStats(CompilationMode mode,
     PrintF("Compiled: %d functions with %d byte source size in %fms.\n",
            compiled_functions, code_size, compilation_time);
   }
+
+  if (compilation_info()->is_osr()) {
+    isolate->counters()->turbofan_optimize_counts()->AddSample(
+        static_cast<int>(OptimizationReason::kOsr));
+  } else {
+    switch (mode) {
+      case OptimizedCompilationJob::kConcurrent:
+        isolate->counters()->turbofan_optimize_counts()->AddSample(
+            static_cast<int>(OptimizationReason::kConcurrent));
+        break;
+      case OptimizedCompilationJob::kSynchronous:
+        isolate->counters()->turbofan_optimize_counts()->AddSample(
+            static_cast<int>(OptimizationReason::kNonConcurrent));
+        break;
+    }
+  }
   // Don't record samples from machines without high-resolution timers,
   // as that can cause serious reporting issues. See the thread at
   // http://g/chrome-metrics-team/NwwJEyL8odU/discussion for more details.
