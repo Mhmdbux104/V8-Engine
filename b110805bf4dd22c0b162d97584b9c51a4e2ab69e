@@ -16,6 +16,24 @@
       "revId": "b110805bf4dd22c0b162d97584b9c51a4e2ab69e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f70dcc4_2078bafb",
+        "filename": "BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-04-09T08:21:39Z",
+      "side": 1,
+      "message": "The cs link doesn\u0027t work. I meant line 688 above. But never mind if it works.\n\nThis CL seems to collide with https://chromium-review.googlesource.com/c/v8/v8/+/1549158 - does the approach still work on ToT?",
+      "parentUuid": "15f0fcb8_12f85b79",
+      "revId": "b110805bf4dd22c0b162d97584b9c51a4e2ab69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
