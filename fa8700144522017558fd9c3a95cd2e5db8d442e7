@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0e68000e_8b8103d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-04-10T17:56:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22f92a3f_da17f349",
+      "revId": "fa8700144522017558fd9c3a95cd2e5db8d442e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a9c7e71_c5e1faa3",
         "filename": "src/objects/debug-objects.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "fa8700144522017558fd9c3a95cd2e5db8d442e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad08ca6a_80db45c4",
+        "filename": "src/objects/debug-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-04-10T17:56:21Z",
+      "side": 1,
+      "message": "Good idea, thanks!",
+      "parentUuid": "1a9c7e71_c5e1faa3",
+      "revId": "fa8700144522017558fd9c3a95cd2e5db8d442e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
