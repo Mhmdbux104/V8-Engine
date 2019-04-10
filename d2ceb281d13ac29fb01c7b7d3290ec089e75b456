@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d4b5e96_842ffd98",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1560,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2019-04-10T21:30:00Z",
+      "side": 1,
+      "message": "What does setUnicodeKeywordValue() do when  |keyword| instead of bcp47_key is passed to setUnicodeKeywordValue (when bcp47_key is null) ?",
+      "range": {
+        "startLine": 1559,
+        "startChar": 4,
+        "endLine": 1560,
+        "endChar": 69
+      },
+      "revId": "d2ceb281d13ac29fb01c7b7d3290ec089e75b456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
