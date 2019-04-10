@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "5693bb07_5616be94",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1937,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-04-10T13:42:59Z",
+      "side": 1,
+      "message": "You can actually make these scopes DeclarationScope",
+      "revId": "59f68313bb9369597f2562c18f7db4b96d8dc8a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "50bd03dc_95c414e3",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 4
@@ -13,6 +30,41 @@
       "writtenOn": "2019-04-09T01:37:12Z",
       "side": 1,
       "message": "How about this one?",
+      "revId": "59f68313bb9369597f2562c18f7db4b96d8dc8a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7473e70a_23bf3715",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1939,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-04-10T13:42:59Z",
+      "side": 1,
+      "message": "In my example I declared the 2 vars already higher up to avoid the unnecessary duplicate GetClosureScope() calls in line 1930. Otherwise lgtm.",
+      "parentUuid": "50bd03dc_95c414e3",
+      "revId": "59f68313bb9369597f2562c18f7db4b96d8dc8a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30641f4e_6d29e1a2",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1946,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-04-10T13:42:59Z",
+      "side": 1,
+      "message": "If you address my comment at 1937, you can drop AsDeclarationScope()",
       "revId": "59f68313bb9369597f2562c18f7db4b96d8dc8a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
