@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c69a2db5_6a8d44bd",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-04-10T11:52:16Z",
+      "side": 1,
+      "message": "suggestion: Could we compute this value statically as {50.0 / static_cast\u003cdouble\u003e(base::Time::kMillisecondsPerSecond)} instead to increase readability?",
+      "range": {
+        "startLine": 933,
+        "startChar": 64,
+        "endLine": 933,
+        "endChar": 69
+      },
+      "revId": "f3b722c3a3352bced16c4b9884a621d13a745e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
