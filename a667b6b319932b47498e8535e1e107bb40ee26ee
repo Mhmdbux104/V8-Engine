@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0eb31349_d23c78cd",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 1111300
+      },
+      "writtenOn": "2019-04-10T02:51:27Z",
+      "side": 1,
+      "message": "I think, we need \":generate_bytecode_builtins_list\" here.",
+      "revId": "a667b6b319932b47498e8535e1e107bb40ee26ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
