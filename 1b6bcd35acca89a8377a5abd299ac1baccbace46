@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d32d423_1d030f91",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 2995,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-04-10T14:01:02Z",
+      "side": 0,
+      "message": "Good to see this go!",
+      "range": {
+        "startLine": 2985,
+        "startChar": 0,
+        "endLine": 2995,
+        "endChar": 4
+      },
+      "revId": "1b6bcd35acca89a8377a5abd299ac1baccbace46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
