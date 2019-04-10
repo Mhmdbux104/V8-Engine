@@ -22,6 +22,30 @@
       "revId": "6654ecb424f634ca577909cbf3f6e53de1d3e49d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "527ed717_922cf89a",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-04-10T12:56:12Z",
+      "side": 1,
+      "message": "It\u0027s analogous to TRACE being short for TRACE_BROKER. The macros that we export in the header shouldn\u0027t have a generic name such as TRACE or TRACE_MISSING, hence I called them TRACE_BROKER and TRACE_BROKER_MISSING there. But internally (here in the broker implementation) it\u0027s clear that what we trace here is broker-related so I prefer the shorter name.",
+      "parentUuid": "27e8a79b_a65b9642",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 64
+      },
+      "revId": "6654ecb424f634ca577909cbf3f6e53de1d3e49d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
