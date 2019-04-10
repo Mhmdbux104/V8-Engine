@@ -828,7 +828,7 @@ TEST(GeneralizeHeapObjectFieldToTagged) {
   Handle<FieldType> value_type =
       FieldType::Class(Map::Create(isolate, 0), isolate);
 
-  TestGeneralizeField(
+  TestGeneralizeFieldTrivial(
       {PropertyConstness::kMutable, Representation::HeapObject(), value_type},
       {PropertyConstness::kMutable, Representation::Smi(), any_type},
       {PropertyConstness::kMutable, Representation::Tagged(), any_type});
@@ -2878,12 +2878,17 @@ TEST(TransitionDataConstantToDataField) {
 
   Handle<Object> value2 = isolate->factory()->NewHeapNumber(0);
   TransitionToDataFieldOperator transition_op2(
-      PropertyConstness::kMutable, Representation::Double(), any_type, value2);
+      PropertyConstness::kMutable, Representation::Tagged(), any_type, value2);
 
-  FieldGeneralizationChecker checker(kPropCount - 1,
-                                     PropertyConstness::kMutable,
-                                     Representation::Tagged(), any_type);
-  TestTransitionTo(transition_op1, transition_op2, checker);
+  if (FLAG_track_constant_fields) {
+    SameMapChecker checker;
+    TestTransitionTo(transition_op1, transition_op2, checker);
+  } else {
+    FieldGeneralizationChecker checker(kPropCount - 1,
+                                       PropertyConstness::kMutable,
+                                       Representation::Tagged(), any_type);
+    TestTransitionTo(transition_op1, transition_op2, checker);
+  }
 }
 
 
