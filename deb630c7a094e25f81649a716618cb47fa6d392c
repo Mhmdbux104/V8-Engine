@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23fa97a4_e5d3ae7c",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-04-10T15:49:12Z",
+      "side": 1,
+      "message": "The name confused me. I understood it as the function sets up the isolate, but it actually constructs the ReadOnlyHeap and initalizes it from the given isolate.",
+      "range": {
+        "startLine": 55,
+        "startChar": 28,
+        "endLine": 55,
+        "endChar": 40
+      },
+      "revId": "deb630c7a094e25f81649a716618cb47fa6d392c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ed1fcc3_297f0bd4",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-04-10T15:49:12Z",
+      "side": 1,
+      "message": "I think this line doesn\u0027t belong to this function.\n\nIt would be nicer if SetUpFromReadOnlyHeap is called outside the function (like in line 38).\nCan we add the call in line 46 and remove this line? Then this function can be called Create (or something similar).",
+      "revId": "deb630c7a094e25f81649a716618cb47fa6d392c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "592ad239_1ffbf8cf",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 3382,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-04-10T15:49:12Z",
+      "side": 1,
+      "message": "This is a bit misleading as it will log the page as uncommitted/deleted. Can you add a new function to the memory allocator (e.g. Unregister) and call it from there and from the PreFreeMemory?",
+      "range": {
+        "startLine": 3382,
+        "startChar": 24,
+        "endLine": 3382,
+        "endChar": 37
+      },
+      "revId": "deb630c7a094e25f81649a716618cb47fa6d392c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
