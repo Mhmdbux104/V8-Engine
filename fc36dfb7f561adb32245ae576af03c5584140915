@@ -118,6 +118,30 @@
     },
     {
       "key": {
+        "uuid": "e2cbd37d_65f372a6",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-04-10T13:22:05Z",
+      "side": 1,
+      "message": "We plan to support it. We don\u0027t need to do anything besides the things we need to do for ordinary stores.\n\nThe typed-array related code here is irrelevant for it because there are no typed-array literals. However, I\u0027m confused right now why we don\u0027t do it for e.g. kLoad as well.",
+      "parentUuid": "4ceb310f_ddb29f4c",
+      "range": {
+        "startLine": 832,
+        "startChar": 16,
+        "endLine": 832,
+        "endChar": 34
+      },
+      "revId": "fc36dfb7f561adb32245ae576af03c5584140915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "73b143f0_0c21bfba",
         "filename": "src/objects/js-objects.h",
         "patchSetId": 11
