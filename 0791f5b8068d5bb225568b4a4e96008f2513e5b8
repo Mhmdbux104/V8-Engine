@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "0ed4994c_13dae9db",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-04-10T10:32:00Z",
+      "side": 1,
+      "message": "nit: Also, are the new verification functions even called? I don\u0027t see them in this dispatch.",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 12
+      },
+      "revId": "0791f5b8068d5bb225568b4a4e96008f2513e5b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4ad42f40_6d088652",
         "filename": "src/objects-debug.cc",
         "patchSetId": 4
