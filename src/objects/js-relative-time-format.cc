@@ -212,6 +212,7 @@ Handle<String> JSRelativeTimeFormat::NumericAsString() const {
 
 namespace {
 
+#if 0
 Handle<String> UnitAsString(Isolate* isolate, URelativeDateTimeUnit unit_enum) {
   Factory* factory = isolate->factory();
   switch (unit_enum) {
@@ -235,66 +236,7 @@ Handle<String> UnitAsString(Isolate* isolate, URelativeDateTimeUnit unit_enum) {
       UNREACHABLE();
   }
 }
-
-MaybeHandle<JSArray> GenerateRelativeTimeFormatParts(
-    Isolate* isolate, const icu::UnicodeString& formatted,
-    const icu::UnicodeString& integer_part, URelativeDateTimeUnit unit_enum,
-    double number, const icu::NumberFormat& nf) {
-  Factory* factory = isolate->factory();
-  Handle<JSArray> array = factory->NewJSArray(0);
-  int32_t found = formatted.indexOf(integer_part);
-
-  Handle<String> substring;
-  if (found < 0) {
-    // Cannot find the integer_part in the formatted.
-    // Return [{'type': 'literal', 'value': formatted}]
-    ASSIGN_RETURN_ON_EXCEPTION(isolate, substring,
-                               Intl::ToString(isolate, formatted), JSArray);
-    Intl::AddElement(isolate, array,
-                     0,                          // index
-                     factory->literal_string(),  // field_type_string
-                     substring);
-  } else {
-    // Found the formatted integer in the result.
-    int index = 0;
-
-    // array.push({
-    //     'type': 'literal',
-    //     'value': formatted.substring(0, found)})
-    if (found > 0) {
-      ASSIGN_RETURN_ON_EXCEPTION(isolate, substring,
-                                 Intl::ToString(isolate, formatted, 0, found),
-                                 JSArray);
-      Intl::AddElement(isolate, array, index++,
-                       factory->literal_string(),  // field_type_string
-                       substring);
-    }
-
-    Handle<String> unit = UnitAsString(isolate, unit_enum);
-
-    Handle<Object> number_obj = factory->NewNumber(number);
-    Maybe<int> maybe_format_to_parts = JSNumberFormat::FormatToParts(
-        isolate, array, index, nf, number_obj, unit);
-    MAYBE_RETURN(maybe_format_to_parts, Handle<JSArray>());
-    index = maybe_format_to_parts.FromJust();
-
-    // array.push({
-    //     'type': 'literal',
-    //     'value': formatted.substring(
-    //         found + integer_part.length, formatted.length)})
-    if (found + integer_part.length() < formatted.length()) {
-      ASSIGN_RETURN_ON_EXCEPTION(
-          isolate, substring,
-          Intl::ToString(isolate, formatted, found + integer_part.length(),
-                         formatted.length()),
-          JSArray);
-      Intl::AddElement(isolate, array, index,
-                       factory->literal_string(),  // field_type_string
-                       substring);
-    }
-  }
-  return array;
-}
+#endif
 
 bool GetURelativeDateTimeUnit(Handle<String> unit,
                               URelativeDateTimeUnit* unit_enum) {
@@ -329,23 +271,21 @@ bool GetURelativeDateTimeUnit(Handle<String> unit,
   return true;
 }
 
-}  // namespace
-
-MaybeHandle<Object> JSRelativeTimeFormat::Format(
-    Isolate* isolate, Handle<Object> value_obj, Handle<Object> unit_obj,
-    Handle<JSRelativeTimeFormat> format_holder, const char* func_name,
-    bool to_parts) {
-  Factory* factory = isolate->factory();
-
+template <typename T>
+MaybeHandle<T> FormatCommon(
+    Isolate* isolate, Handle<JSRelativeTimeFormat> format,
+    Handle<Object> value_obj, Handle<Object> unit_obj, const char* func_name,
+    MaybeHandle<T> (*formatToResult)(Isolate*,
+                                     const icu::FormattedRelativeDateTime&)) {
   // 3. Let value be ? ToNumber(value).
   Handle<Object> value;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, value,
-                             Object::ToNumber(isolate, value_obj), Object);
+                             Object::ToNumber(isolate, value_obj), T);
   double number = value->Number();
   // 4. Let unit be ? ToString(unit).
   Handle<String> unit;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, unit, Object::ToString(isolate, unit_obj),
-                             Object);
+                             T);
 
   // 4. If isFinite(value) is false, then throw a RangeError exception.
   if (!std::isfinite(number)) {
@@ -353,11 +293,10 @@ MaybeHandle<Object> JSRelativeTimeFormat::Format(
         isolate,
         NewRangeError(MessageTemplate::kNotFiniteNumber,
                       isolate->factory()->NewStringFromAsciiChecked(func_name)),
-        Object);
+        T);
   }
 
-  icu::RelativeDateTimeFormatter* formatter =
-      format_holder->icu_formatter()->raw();
+  icu::RelativeDateTimeFormatter* formatter = format->icu_formatter()->raw();
   CHECK_NOT_NULL(formatter);
 
   URelativeDateTimeUnit unit_enum;
@@ -367,45 +306,83 @@ MaybeHandle<Object> JSRelativeTimeFormat::Format(
         NewRangeError(MessageTemplate::kInvalidUnit,
                       isolate->factory()->NewStringFromAsciiChecked(func_name),
                       unit),
-        Object);
+        T);
   }
 
   UErrorCode status = U_ZERO_ERROR;
-  icu::UnicodeString formatted;
+  icu::FormattedRelativeDateTime formatted =
+      (format->numeric() == JSRelativeTimeFormat::Numeric::ALWAYS)
+          ? formatter->formatNumericToValue(number, unit_enum, status)
+          : formatter->formatToValue(number, unit_enum, status);
 
-  if (format_holder->numeric() == JSRelativeTimeFormat::Numeric::ALWAYS) {
-    formatter->formatNumeric(number, unit_enum, formatted, status);
-  } else {
-    DCHECK_EQ(JSRelativeTimeFormat::Numeric::AUTO, format_holder->numeric());
-    formatter->format(number, unit_enum, formatted, status);
+  if (U_FAILURE(status)) {
+    THROW_NEW_ERROR(isolate, NewTypeError(MessageTemplate::kIcuError), T);
+  }
+  return formatToResult(isolate, formatted);
+}
+
+MaybeHandle<String> FormatToString(
+    Isolate* isolate, const icu::FormattedRelativeDateTime& formatted) {
+  UErrorCode status = U_ZERO_ERROR;
+  icu::UnicodeString result = formatted.toString(status);
+  if (U_FAILURE(status)) {
+    THROW_NEW_ERROR(isolate, NewTypeError(MessageTemplate::kIcuError), String);
+  }
+  return Intl::ToString(isolate, result);
+}
+
+MaybeHandle<JSArray> FormatToJSArray(
+    Isolate* isolate, const icu::FormattedRelativeDateTime& formatted) {
+  UErrorCode status = U_ZERO_ERROR;
+  icu::UnicodeString result = formatted.toString(status);
+
+  Factory* factory = isolate->factory();
+  Handle<JSArray> array = factory->NewJSArray(0);
+  icu::ConstrainedFieldPosition cfpos;
+  int index = 0;
+
+  while (formatted.nextPosition(cfpos, status) && U_SUCCESS(status)) {
+    int32_t category = cfpos.getCategory();
+    int32_t field = cfpos.getField();
+    int32_t start = cfpos.getStart();
+    int32_t limit = cfpos.getLimit();
+    printf("%d c:%x f:%d s:%d l%d\n", index, category, field, start, limit);
+    // CHECK(category == UFIELD_CATEGORY_LIST);
+#if 0
+    Handle<String> substring;
+    ASSIGN_RETURN_ON_EXCEPTION(isolate, substring,
+                               Intl::ToString(isolate, string, start, limit),
+                               JSArray);
+    Intl::AddElement(isolate, array, index, IcuFieldIdToType(field, isolate),
+                     substring);
+#endif
+    ++index;
   }
 
   if (U_FAILURE(status)) {
-    THROW_NEW_ERROR(isolate, NewTypeError(MessageTemplate::kIcuError), Object);
+    THROW_NEW_ERROR(isolate, NewTypeError(MessageTemplate::kIcuError), JSArray);
   }
 
-  if (to_parts) {
-    icu::UnicodeString number_str;
-    icu::FieldPosition pos;
-    double abs_number = std::abs(number);
-    formatter->getNumberFormat().format(abs_number, number_str, pos, status);
-    if (U_FAILURE(status)) {
-      THROW_NEW_ERROR(isolate, NewTypeError(MessageTemplate::kIcuError),
-                      Object);
-    }
+  JSObject::ValidateElements(*array);
+  return array;
+}
 
-    Handle<JSArray> elements;
-    ASSIGN_RETURN_ON_EXCEPTION(isolate, elements,
-                               GenerateRelativeTimeFormatParts(
-                                   isolate, formatted, number_str, unit_enum,
-                                   abs_number, formatter->getNumberFormat()),
-                               Object);
-    return elements;
-  }
+}  // namespace
 
-  return factory->NewStringFromTwoByte(Vector<const uint16_t>(
-      reinterpret_cast<const uint16_t*>(formatted.getBuffer()),
-      formatted.length()));
+MaybeHandle<String> JSRelativeTimeFormat::Format(
+    Isolate* isolate, Handle<Object> value_obj, Handle<Object> unit_obj,
+    Handle<JSRelativeTimeFormat> format) {
+  return FormatCommon<String>(isolate, format, value_obj, unit_obj,
+                              "Intl.RelativeTimeFormat.prototype.format",
+                              FormatToString);
+}
+
+MaybeHandle<JSArray> JSRelativeTimeFormat::FormatToParts(
+    Isolate* isolate, Handle<Object> value_obj, Handle<Object> unit_obj,
+    Handle<JSRelativeTimeFormat> format) {
+  return FormatCommon<JSArray>(
+      isolate, format, value_obj, unit_obj,
+      "Intl.RelativeTimeFormat.prototype.formatToParts", FormatToJSArray);
 }
 
 const std::set<std::string>& JSRelativeTimeFormat::GetAvailableLocales() {
