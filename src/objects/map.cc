@@ -759,7 +759,9 @@ void Map::UpdateFieldType(Isolate* isolate, int descriptor, Handle<Name> name,
     // to something or from Smi or HeapObject to Tagged.
     DCHECK(details.representation().Equals(new_representation) ||
            details.representation().IsNone() ||
-           (details.representation().IsSmi() && new_representation.IsTagged()));
+           ((details.representation().IsSmi() ||
+             details.representation().IsHeapObject()) &&
+            new_representation.IsTagged()));
 
     // Skip if already updated the shared descriptor.
     if ((FLAG_modify_map_inplace && new_constness != details.constness()) ||
