@@ -37,10 +37,13 @@ assertEquals(
     "arabext",
     new Intl.RelativeTimeFormat("fa").resolvedOptions().numberingSystem
 );
+
+/* Comment out "bn" locale since it is not yet supported on Android
 assertEquals(
     "beng",
     new Intl.RelativeTimeFormat("bn").resolvedOptions().numberingSystem
 );
+*/
 
 // For locale use -u-nu- to change to other numberingSystem
 assertEquals(
@@ -70,11 +73,14 @@ assertEquals(
     new Intl.RelativeTimeFormat("fa-u-nu-latn").resolvedOptions()
         .numberingSystem
 );
+
+/* Comment out "bn" locale since it is not yet supported on Android
 assertEquals(
     "latn",
     new Intl.RelativeTimeFormat("bn-u-nu-latn").resolvedOptions()
         .numberingSystem
 );
+*/
 
 // For locale use -u-nu- with invalid value still back to default.
 assertEquals(
@@ -88,8 +94,11 @@ assertEquals(
     new Intl.RelativeTimeFormat("fa-u-nu-abcd").resolvedOptions()
         .numberingSystem
 );
+
+/* Comment out "bn" locale since it is not yet supported on Android
 assertEquals(
     "beng",
     new Intl.RelativeTimeFormat("bn-u-nu-abcd").resolvedOptions()
         .numberingSystem
 );
+*/
