@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ad42f40_6d088652",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1951,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-04-10T10:25:22Z",
+      "side": 1,
+      "message": "The allocating function {WasmExceptionObject::New} performs an additional allocation of a {PodArray} before setting the {serialized_signature} and {exception_tag} field. If this allocation causes a GC, then this verification method will fail. I think we need to reorder allocations in {WasmExceptionObject::New} so that the serialized signature is allocated before the exception object.\n\nI also think there are similar ordering issues for {WasmGlobalObject} and {WasmMemoryObject}. Alternatively we could slightly weaken the verification functions here to only use {VerifyObjectField} for these fields.",
+      "range": {
+        "startLine": 1951,
+        "startChar": 2,
+        "endLine": 1951,
+        "endChar": 45
+      },
+      "revId": "0791f5b8068d5bb225568b4a4e96008f2513e5b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
