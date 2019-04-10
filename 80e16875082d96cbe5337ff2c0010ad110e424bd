@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "183d3712_5c0b81d1",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-04-10T09:39:06Z",
+      "side": 1,
+      "message": "Does this have to be a \"Torque\" reference? This seems like a generalization for an internal pointer, perhaps it doesn\u0027t have to be named Torque-specifically?",
+      "range": {
+        "startLine": 856,
+        "startChar": 9,
+        "endLine": 856,
+        "endChar": 24
+      },
+      "revId": "80e16875082d96cbe5337ff2c0010ad110e424bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

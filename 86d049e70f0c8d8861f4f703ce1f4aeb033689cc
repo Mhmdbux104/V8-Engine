@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9142e561_4c8084d0",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1744,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-04-10T09:39:06Z",
+      "side": 1,
+      "message": "As discussed, you probably should document why this switch was added in a comment/TODO at the appropriate place(s)",
+      "range": {
+        "startLine": 1744,
+        "startChar": 8,
+        "endLine": 1744,
+        "endChar": 22
+      },
+      "revId": "86d049e70f0c8d8861f4f703ce1f4aeb033689cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
