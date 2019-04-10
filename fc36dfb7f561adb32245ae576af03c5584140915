@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "f1196b26_29ecf1e9",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-04-10T13:13:45Z",
+      "side": 1,
+      "message": "No idea. I think it makes little sense to look at benchmarks as long as we are still missing support for very basic bytecodes.",
+      "parentUuid": "b08ab9f6_3c4afc5b",
+      "range": {
+        "startLine": 722,
+        "startChar": 4,
+        "endLine": 722,
+        "endChar": 53
+      },
+      "revId": "fc36dfb7f561adb32245ae576af03c5584140915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4ceb310f_ddb29f4c",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 11
@@ -105,6 +129,30 @@
       "writtenOn": "2019-04-10T12:43:21Z",
       "side": 1,
       "message": "Nit: Shouldn\u0027t this sentence read\n\"In the slow mode the elements is either a NumberDictionary, a\nFixedArray parameter map or a (sloppy) arguments object.\"?",
+      "range": {
+        "startLine": 315,
+        "startChar": 30,
+        "endLine": 315,
+        "endChar": 33
+      },
+      "revId": "fc36dfb7f561adb32245ae576af03c5584140915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa465469_cb5ed41c",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-04-10T13:13:45Z",
+      "side": 1,
+      "message": "Hmm, I think it\u0027s talking about two cases only.",
+      "parentUuid": "73b143f0_0c21bfba",
       "range": {
         "startLine": 315,
         "startChar": 30,
