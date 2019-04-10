@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b9fbacb_8501906c",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 2244,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-04-10T11:18:52Z",
+      "side": 1,
+      "message": "We need to adjust some usages of the HeapIterator, e.g. in heap snapshot generator and heap profiler.\n\nTo ensure that we don\u0027t miss such places, maybe we can add a explicit parameter to HeapIterator constructor that selects read-only space?",
+      "range": {
+        "startLine": 2244,
+        "startChar": 24,
+        "endLine": 2244,
+        "endChar": 36
+      },
+      "revId": "6cf77140d012473a52f2c00541551b6331fb3c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c901aa82_2b97c12f",
+        "filename": "src/profiler/heap-profiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-04-10T11:18:52Z",
+      "side": 1,
+      "message": "This duplication doesn\u0027t look nice. Since the HeapIterator is a high-level interface, I\u0027d prefer adding a parameter to it.",
+      "range": {
+        "startLine": 179,
+        "startChar": 3,
+        "endLine": 181,
+        "endChar": 5
+      },
+      "revId": "6cf77140d012473a52f2c00541551b6331fb3c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
