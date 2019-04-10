@@ -43,11 +43,19 @@ class LogCodesTask : public Task {
   void Run() override {
     if (cancelled()) return;
     DeregisterTask();
+    LogCode();
+  }
+
+  // When calling {LogCode}, ensure that the task is either deregistered
+  // already, or hold the {mutex_} to avoid race conditions.
+  void LogCode() {
+    DCHECK(!cancelled());
     // If by now we should not log code any more, do not log it.
     if (!WasmCode::ShouldBeLogged(isolate_)) return;
     for (WasmCode* code : code_to_log_) {
       code->LogCode(isolate_);
     }
+    code_to_log_.clear();
   }
 
   void Cancel() {
@@ -532,6 +540,7 @@ void WasmEngine::LogCode(WasmCode* code) {
           &mutex_, &info->log_codes_task, isolate);
       info->log_codes_task = new_task.get();
       info->foreground_task_runner->PostTask(std::move(new_task));
+      isolate->stack_guard()->RequestLogWasmCode();
     }
     info->log_codes_task->AddCode(code);
   }
@@ -674,6 +683,13 @@ void WasmEngine::TriggerGC() {
       current_gc_info_->dead_code.insert(code);
     }
   }
+}
+
+void WasmEngine::TriggerCodeLogging(Isolate* isolate) {
+  base::MutexGuard guard(&mutex_);
+  auto info_it = isolates_.find(isolate);
+  DCHECK_NE(isolates_.end(), info_it);
+  info_it->second->log_codes_task->LogCode();
 }
 
 namespace {
