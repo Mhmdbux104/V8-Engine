@@ -1226,6 +1226,7 @@ void AsyncCompileJob::FinishCompile() {
   if (!is_after_deserialization) {
     PrepareRuntimeObjects();
   }
+
   DCHECK(!isolate_->context().is_null());
   // Finish the wasm script now and make it public to the debugger.
   Handle<Script> script(module_object_->script(), isolate_);
@@ -1513,12 +1514,18 @@ class AsyncCompileJob::PrepareAndStartCompile : public CompileStep {
 
     job->CreateNativeModule(module_);
 
-    size_t num_functions =
-        module_->functions.size() - module_->num_imported_functions;
-
-    if (num_functions == 0) {
-      // Degenerate case of an empty module.
-      job->FinishCompile();
+    // Degenerate case of module that needs no compilation.
+    // This can be an empty module or one that is entirely lazily compiled.
+    const WasmModule* module = job->native_module_->module();
+    int num_functions = module->num_declared_functions;
+    int num_lazy_functions = module->num_lazy_compilation_hints;
+    int num_functions_to_be_compiled = num_functions - num_lazy_functions;
+    DCHECK_IMPLIES(!job->native_module_->enabled_features().compilation_hints,
+                   num_functions == num_functions_to_be_compiled);
+    if (num_functions_to_be_compiled == 0) {
+      if (job->DecrementAndCheckFinisherCount()) {
+        job->DoSync<CompileFinished>();
+      }
       return;
     }
 
