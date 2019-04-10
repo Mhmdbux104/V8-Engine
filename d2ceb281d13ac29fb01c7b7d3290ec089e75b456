@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f631b609_cd46ea27",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1547,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2019-04-10T21:33:19Z",
+      "side": 1,
+      "message": "off-topic: can we use constexpr with either std::array or a raw array here? std::find() does not seem to work with std::array/array of \u0027const char*\u0027 or string_view (at least I can\u0027t make it work), but a short helper function would do.",
+      "range": {
+        "startLine": 1547,
+        "startChar": 8,
+        "endLine": 1547,
+        "endChar": 73
+      },
+      "revId": "d2ceb281d13ac29fb01c7b7d3290ec089e75b456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1d4b5e96_842ffd98",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 1
