@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5374a121_bfbb999c",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1744,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-04-10T14:54:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9142e561_4c8084d0",
+      "range": {
+        "startLine": 1744,
+        "startChar": 8,
+        "endLine": 1744,
+        "endChar": 22
+      },
+      "revId": "86d049e70f0c8d8861f4f703ce1f4aeb033689cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16b99db4_32149b11",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1ecf241a_e7e00c80",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1916,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-04-10T14:54:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16b99db4_32149b11",
+      "range": {
+        "startLine": 1916,
+        "startChar": 8,
+        "endLine": 1916,
+        "endChar": 22
+      },
+      "revId": "86d049e70f0c8d8861f4f703ce1f4aeb033689cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9eca7c7d_98e00cb2",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 7
@@ -59,6 +107,30 @@
       "writtenOn": "2019-04-10T11:10:06Z",
       "side": 1,
       "message": "After discussion, and since the ls will provide the source position, it is maybe unnecessary to report the offending expression. It would be nice anyway though.",
+      "range": {
+        "startLine": 2414,
+        "startChar": 4,
+        "endLine": 2414,
+        "endChar": 15
+      },
+      "revId": "86d049e70f0c8d8861f4f703ce1f4aeb033689cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6fcdf409_eed873b7",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2414,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-04-10T14:54:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9eca7c7d_98e00cb2",
       "range": {
         "startLine": 2414,
         "startChar": 4,
@@ -91,6 +163,30 @@
       "revId": "86d049e70f0c8d8861f4f703ce1f4aeb033689cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "097ef60f_41bbc7a1",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1422,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-04-10T14:54:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a275929_9fd995a8",
+      "range": {
+        "startLine": 1422,
+        "startChar": 9,
+        "endLine": 1422,
+        "endChar": 27
+      },
+      "revId": "86d049e70f0c8d8861f4f703ce1f4aeb033689cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
