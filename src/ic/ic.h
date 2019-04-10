@@ -96,6 +96,10 @@ class IC {
                             Handle<Object> handler);
   void ConfigureVectorState(Handle<Name> name, Handle<Map> map,
                             const MaybeObjectHandle& handler);
+  // Configure the vector for MINIMORPHIC.
+  void ConfigureVectorState(Handle<Name> name, MapHandles const& maps,
+                            const MaybeObjectHandle& handler);
+
   // Configure the vector for POLYMORPHIC.
   void ConfigureVectorState(Handle<Name> name, MapHandles const& maps,
                             MaybeObjectHandles* handlers);
@@ -112,6 +116,7 @@ class IC {
   void TraceHandlerCacheHitStats(LookupIterator* lookup);
 
   void UpdateMonomorphicIC(const MaybeObjectHandle& handler, Handle<Name> name);
+  bool UpdateMinimorphicIC(Handle<Name> name, const MaybeObjectHandle& handler);
   bool UpdatePolymorphicIC(Handle<Name> name, const MaybeObjectHandle& handler);
   void UpdateMegamorphicCache(Handle<Map> map, Handle<Name> name,
                               const MaybeObjectHandle& handler);

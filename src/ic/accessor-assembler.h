@@ -179,6 +179,10 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
                              Label* if_handler,
                              TVariable<MaybeObject>* var_handler,
                              Label* if_miss);
+  void HandleMinimorphicCase(Node* vector, Node* slot, Node* receiver_map,
+                             TNode<WeakFixedArray> feedback, Label* if_handler,
+                             TVariable<MaybeObject>* var_handler,
+                             Label* if_miss);
 
   // LoadIC implementation.
   void HandleLoadICHandlerCase(
