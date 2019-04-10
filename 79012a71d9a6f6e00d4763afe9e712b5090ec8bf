@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7fbd4797_09b6324d",
+        "filename": "src/arm64/assembler-arm64-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-10T17:36:18Z",
+      "side": 1,
+      "message": "Yeah, I guess for IsCompressedEmbeddedObject(rmode_) it should be IsLdrLiteral().",
+      "revId": "79012a71d9a6f6e00d4763afe9e712b5090ec8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37aba184_e7cdae06",
+        "filename": "src/arm64/assembler-arm64-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-10T17:36:18Z",
+      "side": 1,
+      "message": "It would be nice if you could construct a test case that actually hits this code path.\n\nI guess Assembler::target_address_at() has to handle the IsLdrLiteral() case when pointer compression is enabled. But we will hit assertion failure there once it\u0027s actually used.",
+      "revId": "79012a71d9a6f6e00d4763afe9e712b5090ec8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecc520e8_03546929",
+        "filename": "src/arm64/assembler-arm64-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-10T17:36:18Z",
+      "side": 1,
+      "message": "I think this predicate should always return false if pointer compression is not enabled. Otherwise DecompressTaggedPointer(host_.ptr(), ...) will not make sense.",
+      "revId": "79012a71d9a6f6e00d4763afe9e712b5090ec8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c817756_ec10b5f8",
+        "filename": "src/arm64/assembler-arm64-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-10T17:36:18Z",
+      "side": 1,
+      "message": "It would be nice if you could construct a test case that actually hits this code path.",
+      "revId": "79012a71d9a6f6e00d4763afe9e712b5090ec8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6a1151a_2b98a99e",
+        "filename": "src/arm64/assembler-arm64-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-10T17:36:18Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "79012a71d9a6f6e00d4763afe9e712b5090ec8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "944e1923_7c85f5be",
+        "filename": "src/arm64/assembler-arm64-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-10T17:36:18Z",
+      "side": 1,
+      "message": "Same here, IsCompressedEmbeddedObject() should always be false when pointer compression is not enabled.",
+      "revId": "79012a71d9a6f6e00d4763afe9e712b5090ec8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd3c3fda_98a50560",
+        "filename": "src/heap/remembered-set.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-10T17:36:18Z",
+      "side": 1,
+      "message": "Ouch! I\u0027m afraid that the rinfo-\u003etarget_object() call inside UpdateEmbeddedPointer() will not be able to decompress the compressed pointer without the host code.\nI\u0027m not yet sure how to fix this but could you please construct a test that hits this case?",
+      "revId": "79012a71d9a6f6e00d4763afe9e712b5090ec8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae386211_ebddcdd2",
+        "filename": "src/reloc-info.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-10T17:36:18Z",
+      "side": 1,
+      "message": "IsCompressedEmbeddedObject(rmode)",
+      "revId": "79012a71d9a6f6e00d4763afe9e712b5090ec8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1a92d18_9d1bb791",
+        "filename": "src/reloc-info.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-10T17:36:18Z",
+      "side": 1,
+      "message": "COMPRESS_POINTERS_BOOL \u0026\u0026",
+      "revId": "79012a71d9a6f6e00d4763afe9e712b5090ec8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d494add5_fc8af787",
+        "filename": "src/x64/assembler-x64-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-10T17:36:18Z",
+      "side": 1,
+      "message": "It would be nice to have a test for this case.",
+      "revId": "79012a71d9a6f6e00d4763afe9e712b5090ec8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c2eec85_c3936c78",
+        "filename": "src/x64/assembler-x64-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-10T17:36:18Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "79012a71d9a6f6e00d4763afe9e712b5090ec8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2617c0ba_41dc9de5",
+        "filename": "src/x64/assembler-x64-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-10T17:36:18Z",
+      "side": 1,
+      "message": "Ditto (arm64).",
+      "revId": "79012a71d9a6f6e00d4763afe9e712b5090ec8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
