@@ -129,13 +129,14 @@ class FixedArray : public FixedArrayBase {
       Handle<Object> value, AllocationType allocation = AllocationType::kYoung);
 
   // Setter that uses write barrier.
-  inline void set(int index, Object value);
+  inline void set(int index, Object value, bool checkMap = true);
   inline bool is_the_hole(Isolate* isolate, int index);
 
   // Setter that doesn't need write barrier.
-  inline void set(int index, Smi value);
+  inline void set(int index, Smi value, bool checkMap = true);
   // Setter with explicit barrier mode.
-  inline void set(int index, Object value, WriteBarrierMode mode);
+  inline void set(int index, Object value, WriteBarrierMode mode,
+                  bool checkMap = true);
 
   // Setters for frequently used oddballs located in old space.
   inline void set_undefined(int index);

@@ -119,16 +119,20 @@ bool FixedArray::is_the_hole(Isolate* isolate, int index) {
   return get(index)->IsTheHole(isolate);
 }
 
-void FixedArray::set(int index, Smi value) {
-  DCHECK_NE(map(), GetReadOnlyRoots().fixed_cow_array_map());
+void FixedArray::set(int index, Smi value, bool checkMap) {
+  if (checkMap) {
+    DCHECK_NE(map(), GetReadOnlyRoots().fixed_cow_array_map());
+  }
   DCHECK_LT(index, this->length());
   DCHECK(Object(value).IsSmi());
   int offset = kHeaderSize + index * kTaggedSize;
   RELAXED_WRITE_FIELD(*this, offset, value);
 }
 
-void FixedArray::set(int index, Object value) {
-  DCHECK_NE(GetReadOnlyRoots().fixed_cow_array_map(), map());
+void FixedArray::set(int index, Object value, bool checkMap) {
+  if (checkMap) {
+    DCHECK_NE(GetReadOnlyRoots().fixed_cow_array_map(), map());
+  }
   DCHECK(IsFixedArray());
   DCHECK_GE(index, 0);
   DCHECK_LT(index, this->length());
@@ -137,8 +141,11 @@ void FixedArray::set(int index, Object value) {
   WRITE_BARRIER(*this, offset, value);
 }
 
-void FixedArray::set(int index, Object value, WriteBarrierMode mode) {
-  DCHECK_NE(map(), GetReadOnlyRoots().fixed_cow_array_map());
+void FixedArray::set(int index, Object value, WriteBarrierMode mode,
+                     bool checkMap) {
+  if (checkMap) {
+    DCHECK_NE(map(), GetReadOnlyRoots().fixed_cow_array_map());
+  }
   DCHECK_GE(index, 0);
   DCHECK_LT(index, this->length());
   int offset = kHeaderSize + index * kTaggedSize;

@@ -2756,6 +2756,21 @@ class FastPackedSealedObjectElementsAccessor
             FastPackedSealedObjectElementsAccessor,
             ElementsKindTraits<PACKED_SEALED_ELEMENTS>>(name) {}
 
+  static inline void SetImpl(Handle<JSObject> holder, uint32_t entry,
+                             Object value) {
+    SetImpl(holder->elements(), entry, value);
+  }
+
+  static inline void SetImpl(FixedArrayBase backing_store, uint32_t entry,
+                             Object value) {
+    FixedArray::cast(backing_store)->set(entry, value, false);
+  }
+
+  static inline void SetImpl(FixedArrayBase backing_store, uint32_t entry,
+                             Object value, WriteBarrierMode mode) {
+    FixedArray::cast(backing_store)->set(entry, value, mode, false);
+  }
+
   static Handle<Object> RemoveElement(Handle<JSArray> receiver,
                                       Where remove_position) {
     UNREACHABLE();
