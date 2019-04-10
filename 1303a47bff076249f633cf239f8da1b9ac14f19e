@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22bfb938_c714ae1f",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-04-10T11:31:43Z",
+      "side": 1,
+      "message": "DCHECK_GE(unpadded_binary_size_, unpadded_binary_size_) ?",
+      "range": {
+        "startLine": 116,
+        "startChar": 31,
+        "endLine": 116,
+        "endChar": 76
+      },
+      "revId": "1303a47bff076249f633cf239f8da1b9ac14f19e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
