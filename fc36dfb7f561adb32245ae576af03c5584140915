@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f35eaad_98a25dd4",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1255,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-04-10T12:43:21Z",
+      "side": 1,
+      "message": "Naming nit: Since this \"getter\" can actually add new data, how about naming it GetOrCreateOwnElement (similar to GetOrCreateData)? Or instead renaming the {serialize} parameter to the more verbose {serialize_if_missing}? If you prefer the latter option, I\u0027d even go as far as introducing an enum similar to:\n  enum class BrokerAccessMode {\n    kReadOnly,\n    kSerializeIfMissing\n  };\n\nWDYT? This comment holds for the other getters in this CL. Please ping me for offline discussion if needed!",
+      "range": {
+        "startLine": 1255,
+        "startChar": 25,
+        "endLine": 1255,
+        "endChar": 38
+      },
+      "revId": "fc36dfb7f561adb32245ae576af03c5584140915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee89a810_b2df59da",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1754,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-04-10T12:43:21Z",
+      "side": 1,
+      "message": "Neat!",
+      "range": {
+        "startLine": 1754,
+        "startChar": 9,
+        "endLine": 1754,
+        "endChar": 33
+      },
+      "revId": "fc36dfb7f561adb32245ae576af03c5584140915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b08ab9f6_3c4afc5b",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-04-10T12:43:21Z",
+      "side": 1,
+      "message": "Nice that you found that! Does it move the needle on some benchmark?",
+      "range": {
+        "startLine": 722,
+        "startChar": 4,
+        "endLine": 722,
+        "endChar": 53
+      },
+      "revId": "fc36dfb7f561adb32245ae576af03c5584140915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ceb310f_ddb29f4c",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-04-10T12:43:21Z",
+      "side": 1,
+      "message": "Just for my own information - do we plan to handle AccessMode::kStoreInLiteral in the future and if yes, what do we need to do in order to support it?",
+      "range": {
+        "startLine": 832,
+        "startChar": 16,
+        "endLine": 832,
+        "endChar": 34
+      },
+      "revId": "fc36dfb7f561adb32245ae576af03c5584140915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73b143f0_0c21bfba",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-04-10T12:43:21Z",
+      "side": 1,
+      "message": "Nit: Shouldn\u0027t this sentence read\n\"In the slow mode the elements is either a NumberDictionary, a\nFixedArray parameter map or a (sloppy) arguments object.\"?",
+      "range": {
+        "startLine": 315,
+        "startChar": 30,
+        "endLine": 315,
+        "endChar": 33
+      },
+      "revId": "fc36dfb7f561adb32245ae576af03c5584140915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
