@@ -60,6 +60,24 @@
     },
     {
       "key": {
+        "uuid": "7deba6b6_8b8f8bde",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1216,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-10T07:49:30Z",
+      "side": 1,
+      "message": "To clarify: abc()-\u003eIsSmi() is redundant with VerifySmiField(kAbc). But in general, VerifyObjectField(kXyz) is *not* redundant with xyz()-\u003eIsSomeType().\n\nSo only this line should be removed, not the other VerifyObjectField calls.",
+      "parentUuid": "d8d2aba3_94257f59",
+      "revId": "ec567cbe249e90a8d1801fbde19f70a24df8a109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3d52507c_ede2b4be",
         "filename": "src/objects/property-cell.h",
         "patchSetId": 2
@@ -92,6 +110,24 @@
       "revId": "ec567cbe249e90a8d1801fbde19f70a24df8a109",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1a4e377_07e9fd4f",
+        "filename": "src/objects/property-cell.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-10T07:49:30Z",
+      "side": 1,
+      "message": "I see now you renamed kDetailsOffset to kPropertyDetailsRawOffset to match the accessor name above.\n\nIMO a good solution would be:\n\n* Torque name: property_details (the \u0027raw\u0027 part isn\u0027t needed, all things stored in these offsets are \u0027raw\u0027)\n* C++ accessor name stays property_details_raw\n* Update uses of kDetailsOffset to kPropertyDetailsOffset",
+      "parentUuid": "e7804f1f_b4a68ec2",
+      "revId": "ec567cbe249e90a8d1801fbde19f70a24df8a109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
