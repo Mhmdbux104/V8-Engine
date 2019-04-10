@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "de0ec860_886fba52",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-04-10T11:38:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c4260b1_e502b66d",
+      "range": {
+        "startLine": 10,
+        "startChar": 16,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "fe6db8f213739cdeefb5f72f448042e87c8ac27e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c08302f8_5bdacf67",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "847010d8_80784146",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-04-10T11:38:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c08302f8_5bdacf67",
+      "revId": "fe6db8f213739cdeefb5f72f448042e87c8ac27e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02927fb5_3048b90c",
         "filename": "src/compiler/compilation-dependencies.cc",
         "patchSetId": 3
@@ -53,6 +95,24 @@
       "writtenOn": "2019-04-10T11:34:45Z",
       "side": 1,
       "message": "Why don\u0027t we add a separate group for this (and for the field constness dependency)?",
+      "revId": "fe6db8f213739cdeefb5f72f448042e87c8ac27e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ef28237_225af304",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-04-10T11:38:30Z",
+      "side": 1,
+      "message": "We can discuss doing that at some point. For type/representation that probably doesn\u0027t make a whole lot of sense, but for constness it could be interesting.",
+      "parentUuid": "02927fb5_3048b90c",
       "revId": "fe6db8f213739cdeefb5f72f448042e87c8ac27e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
