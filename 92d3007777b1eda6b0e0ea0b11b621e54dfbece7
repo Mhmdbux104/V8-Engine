@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f249c279_92d17a15",
+        "filename": "gatekeeper/tree_closers.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-04-10T11:11:59Z",
+      "side": 0,
+      "message": "The bot_update step is in forgiving_optional section in v8_all, whereas here it was in excluded_steps. I am not sure what\u0027s the semantic difference, but please make sure this won\u0027t generate false positives/negatives.",
+      "revId": "92d3007777b1eda6b0e0ea0b11b621e54dfbece7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
