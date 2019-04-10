@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "201adfb0_2d8ad495",
+        "filename": "src/map-updater.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-04-10T12:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55c80a9b_e43c4a63",
+      "range": {
+        "startLine": 231,
+        "startChar": 8,
+        "endLine": 232,
+        "endChar": 73
+      },
+      "revId": "8fc54ecb7f17baf88c44c13c743536ffe2187c07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f52e2824_0d121b64",
         "filename": "test/cctest/test-field-type-tracking.cc",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "005e61df_f64505e0",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2396,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-04-10T12:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f52e2824_0d121b64",
+      "range": {
+        "startLine": 2396,
+        "startChar": 8,
+        "endLine": 2396,
+        "endChar": 13
+      },
+      "revId": "8fc54ecb7f17baf88c44c13c743536ffe2187c07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "152fadc9_08e9713a",
         "filename": "test/mjsunit/compiler/field-representation-tracking.js",
         "patchSetId": 6
@@ -68,6 +116,30 @@
       "revId": "8fc54ecb7f17baf88c44c13c743536ffe2187c07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3be62c57_e273dff8",
+        "filename": "test/mjsunit/compiler/field-representation-tracking.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-04-10T12:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "152fadc9_08e9713a",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 16
+      },
+      "revId": "8fc54ecb7f17baf88c44c13c743536ffe2187c07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
