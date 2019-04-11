@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7f4e445_3ecb6f58",
+        "filename": "src/frames.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-04-11T15:43:26Z",
+      "side": 1,
+      "message": "I think it would be useful to have a local\n\nAddress uncompressed_value \u003d DecompressTagged...;\nv-\u003eVisitRootPoint(...., \u0026uncompressed_value);\n// TODO(...): write back compressed value once we know it\u0027s a compressed slot.\n*spill_slot.location() \u003d uncompressed_value;\n\nOr at least in the future to support small slots, such a pattern will be useful. Up to you.",
+      "revId": "d0ff308c635d61ca159bbb222004f468481a8a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
