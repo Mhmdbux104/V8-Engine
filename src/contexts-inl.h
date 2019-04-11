@@ -88,11 +88,19 @@ void Context::set_previous(Context context) { set(PREVIOUS_INDEX, context); }
 
 Object Context::next_context_link() { return get(Context::NEXT_CONTEXT_LINK); }
 
-bool Context::has_extension() { return !extension()->IsTheHole(); }
+bool Context::has_extension() { return !get(EXTENSION_INDEX).IsSmi(); }
 HeapObject Context::extension() {
   return HeapObject::cast(get(EXTENSION_INDEX));
 }
-void Context::set_extension(HeapObject object) { set(EXTENSION_INDEX, object); }
+void Context::set_extension(Object object) {
+  DCHECK(!object->IsTheHole());
+  set(EXTENSION_INDEX, object);
+}
+
+void Context::detach() {
+  DCHECK(IsNativeContext());
+  set_extension(Smi::zero());
+}
 
 NativeContext Context::native_context() const {
   Object result = get(NATIVE_CONTEXT_INDEX);

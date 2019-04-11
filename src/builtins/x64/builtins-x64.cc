@@ -2190,7 +2190,7 @@ void Builtins::Generate_CallFunction(MacroAssembler* masm,
 
   // ES6 section 9.2.1 [[Call]] ( thisArgument, argumentsList)
   // Check that the function is not a "classConstructor".
-  Label class_constructor;
+  Label class_constructor, detached_context;
   __ LoadTaggedPointerField(
       rdx, FieldOperand(rdi, JSFunction::kSharedFunctionInfoOffset));
   __ testl(FieldOperand(rdx, SharedFunctionInfo::kFlagsOffset),
@@ -2203,10 +2203,23 @@ void Builtins::Generate_CallFunction(MacroAssembler* masm,
   //  -- rdi : the function to call (checked to be a JSFunction)
   // -----------------------------------
 
+  // Check if the context is detached. Do this before switching the context to
+  // we throw the exception in the caller context.
+  __ LoadTaggedPointerField(kScratchRegister,
+                            FieldOperand(rdi, JSFunction::kContextOffset));
+  __ LoadTaggedPointerField(
+      kScratchRegister,
+      ContextOperand(kScratchRegister, Context::NATIVE_CONTEXT_INDEX));
+  __ LoadTaggedPointerField(
+      kScratchRegister,
+      ContextOperand(kScratchRegister, Context::EXTENSION_INDEX));
+  __ JumpIfSmi(kScratchRegister, &detached_context);
+
   // Enter the context of the function; ToObject has to run in the function
   // context, and we also need to take the global proxy from the function
   // context in case of conversion.
   __ LoadTaggedPointerField(rsi, FieldOperand(rdi, JSFunction::kContextOffset));
+
   // We need to convert the receiver for non-native sloppy mode functions.
   Label done_convert;
   __ testl(FieldOperand(rdx, SharedFunctionInfo::kFlagsOffset),
@@ -2291,6 +2304,12 @@ void Builtins::Generate_CallFunction(MacroAssembler* masm,
     FrameScope frame(masm, StackFrame::INTERNAL);
     __ Push(rdi);
     __ CallRuntime(Runtime::kThrowConstructorNonCallableError);
+  }
+
+  __ bind(&detached_context);
+  {
+    FrameScope frame(masm, StackFrame::INTERNAL);
+    __ CallRuntime(Runtime::kThrowDetachedContextError);
   }
 }
 
