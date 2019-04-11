@@ -14,6 +14,7 @@
 #include "src/globals.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/mark-compact.h"
+#include "src/heap/read-only-heap.h"
 #include "src/isolate.h"
 #include "src/memcopy.h"
 #include "src/objects/compilation-cache-inl.h"
@@ -1083,6 +1084,11 @@ void IterateHeap(Heap* heap, ObjectStatsVisitor* visitor) {
     for (obj = obj_it->Next(); !obj.is_null(); obj = obj_it->Next()) {
       visitor->Visit(obj, obj->Size());
     }
+  }
+
+  ReadOnlyHeapIterator ro_heap_it(heap->read_only_heap());
+  for (obj = ro_heap_it.next(); !obj.is_null(); obj = ro_heap_it.next()) {
+    visitor->Visit(obj, obj->Size());
   }
 }
 
