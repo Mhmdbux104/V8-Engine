@@ -137,7 +137,8 @@ void FixedArray::set(int index, Object value) {
   WRITE_BARRIER(*this, offset, value);
 }
 
-void FixedArray::set(int index, Object value, WriteBarrierMode mode) {
+void FixedArray::set(int index, Object value, WriteBarrierMode mode,
+                     bool checkMap) {
   DCHECK_NE(map(), GetReadOnlyRoots().fixed_cow_array_map());
   DCHECK_GE(index, 0);
   DCHECK_LT(index, this->length());
