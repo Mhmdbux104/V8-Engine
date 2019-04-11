@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c288d6a3_2ebba708",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 7222,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-04-11T23:50:48Z",
+      "side": 1,
+      "message": "Should we give this a more abstract name? Maybe we can also exclude other parts of the stack which are not part of v8... or would we better do this directly in Oilpan? WDYT?",
+      "range": {
+        "startLine": 7222,
+        "startChar": 9,
+        "endLine": 7222,
+        "endChar": 21
+      },
+      "revId": "a245f570f8bd4ec51ea71f06adc32c98650c6277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29fc8544_8d2638cb",
+        "filename": "src/heap/embedder-tracing.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-04-11T23:50:48Z",
+      "side": 1,
+      "message": "Let\u0027s add a comment what we are currently filtering.",
+      "revId": "a245f570f8bd4ec51ea71f06adc32c98650c6277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1418efc_8c6dbaf8",
+        "filename": "src/heap/embedder-tracing.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-04-11T23:50:48Z",
+      "side": 1,
+      "message": "how about factoring this out into a separate function?",
+      "revId": "a245f570f8bd4ec51ea71f06adc32c98650c6277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
