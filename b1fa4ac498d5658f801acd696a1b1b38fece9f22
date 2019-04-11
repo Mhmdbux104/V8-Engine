@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2e94de5_6c508324",
+        "filename": "src/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2759,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-04-11T10:29:37Z",
+      "side": 1,
+      "message": "You could instead just have kCheckMap \u003d false static field and in the superclass pass Subclass::kCheckMap rather than copying these methods. CRTP ftw :)",
+      "revId": "b1fa4ac498d5658f801acd696a1b1b38fece9f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0193e82c_80e4d86b",
+        "filename": "src/objects/fixed-array-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-04-11T10:29:37Z",
+      "side": 1,
+      "message": "Euh, we should really not allow any value to be written on a copy-on-write array. It\u0027s copy-on-write ... :P",
+      "revId": "b1fa4ac498d5658f801acd696a1b1b38fece9f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
