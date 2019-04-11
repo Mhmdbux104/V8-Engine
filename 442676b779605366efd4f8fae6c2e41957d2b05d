@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd82001e_d6b05b52",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5659,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-04-11T09:53:32Z",
+      "side": 1,
+      "message": "Perhaps we should add a new method for this? Maybe there\u0027s a better name, but how about:\n\nbool Heap::IsValidHeapObject(HeapObject ho);",
+      "range": {
+        "startLine": 5659,
+        "startChar": 8,
+        "endLine": 5659,
+        "endChar": 75
+      },
+      "revId": "442676b779605366efd4f8fae6c2e41957d2b05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
