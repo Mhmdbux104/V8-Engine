@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90afec64_3b0daa56",
+        "filename": "test/cctest/wasm/test-wasm-shared-engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-04-11T13:56:58Z",
+      "side": 1,
+      "message": "I don\u0027t think blocking/busy-waiting in this test is the best choice. I\u0027d prefer to just change these to be CHECK_LE(n, module.use_count()) here instead.",
+      "range": {
+        "startLine": 255,
+        "startChar": 4,
+        "endLine": 255,
+        "endChar": 19
+      },
+      "revId": "9258dbb840ffb0fd14a11afa0f74dd83eab1f4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
