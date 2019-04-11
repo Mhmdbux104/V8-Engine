@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "ab2d5499_926719e7",
+        "filename": "AUTHORS",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-04-11T13:57:38Z",
+      "side": 1,
+      "message": "nit: Lexical order",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 4
+      },
+      "revId": "757f83eded4e4048944f704e676ab2e34a848533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7a3b0070_25abe112",
         "filename": "gni/v8.gni",
         "patchSetId": 1
@@ -255,6 +278,29 @@
     },
     {
       "key": {
+        "uuid": "6ba1da53_962b4400",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-04-11T13:57:38Z",
+      "side": 1,
+      "message": "Lets only guard the top-level entries.",
+      "range": {
+        "startLine": 105,
+        "startChar": 8,
+        "endLine": 105,
+        "endChar": 16
+      },
+      "revId": "757f83eded4e4048944f704e676ab2e34a848533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "538fff8b_6d93d132",
         "filename": "src/heap/heap.cc",
         "patchSetId": 1
@@ -271,6 +317,29 @@
         "startChar": 27,
         "endLine": 1330,
         "endChar": 46
+      },
+      "revId": "757f83eded4e4048944f704e676ab2e34a848533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bd59314_8cf9620d",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-04-11T13:57:38Z",
+      "side": 1,
+      "message": "Maybe something along the lines of\n#ifdef V8_NO_GC\nUNREACHABLE();\n#endif . //V8_NO_GC",
+      "range": {
+        "startLine": 494,
+        "startChar": 7,
+        "endLine": 494,
+        "endChar": 15
       },
       "revId": "757f83eded4e4048944f704e676ab2e34a848533",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
