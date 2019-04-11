@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a3b0070_25abe112",
+        "filename": "gni/v8.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-04-11T13:20:28Z",
+      "side": 1,
+      "message": "You can specify v8_use_snapshot \u003d false in your local build directory \"gn args path_to_build_directory\" command.\n\nSo there is no need for this change.",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 25
+      },
+      "revId": "757f83eded4e4048944f704e676ab2e34a848533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c471d615_1ef0d2dc",
+        "filename": "gni/v8.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-04-11T13:20:28Z",
+      "side": 1,
+      "message": "Let\u0027s make it false by default. You can change that locally using \"gn args\"",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 17
+      },
+      "revId": "757f83eded4e4048944f704e676ab2e34a848533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be67048a_5191bf1e",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-04-11T13:20:28Z",
+      "side": 1,
+      "message": "It seems that you are guarding more functions with V8_NO_GC than necessary.\n\nNo change should be necessary for this file because this code should be unreachable in V8_NO_GC mode.\n\nIt should be sufficient to guard all places that check kPointersFromHereAreInterestingMask and kPointersToHereAreInterestingMask.",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 16
+      },
+      "revId": "757f83eded4e4048944f704e676ab2e34a848533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b8657cd_7d446799",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4683,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-04-11T13:20:28Z",
+      "side": 1,
+      "message": "I think we can remove this guard because JumpIfPointersFromHereAreInteresting is a no-op.",
+      "range": {
+        "startLine": 4683,
+        "startChar": 0,
+        "endLine": 4683,
+        "endChar": 16
+      },
+      "revId": "757f83eded4e4048944f704e676ab2e34a848533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90268424_d0f6e53a",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4698,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-04-11T13:20:28Z",
+      "side": 1,
+      "message": "I think we can remove this guard because JumpIfPointersFromHereAreInteresting is a no-op.",
+      "range": {
+        "startLine": 4698,
+        "startChar": 0,
+        "endLine": 4698,
+        "endChar": 16
+      },
+      "revId": "757f83eded4e4048944f704e676ab2e34a848533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f8302cb_6ae3e662",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4724,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-04-11T13:20:28Z",
+      "side": 1,
+      "message": "I think we can remove this guard because JumpIfPointersFromHereAreInteresting is a no-op.",
+      "range": {
+        "startLine": 4724,
+        "startChar": 0,
+        "endLine": 4724,
+        "endChar": 16
+      },
+      "revId": "757f83eded4e4048944f704e676ab2e34a848533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbee3477_a8e91368",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4819,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-04-11T13:20:28Z",
+      "side": 1,
+      "message": "I think we can remove this guard because JumpIfPointersFromHereAreInteresting is a no-op.",
+      "range": {
+        "startLine": 4819,
+        "startChar": 0,
+        "endLine": 4819,
+        "endChar": 16
+      },
+      "revId": "757f83eded4e4048944f704e676ab2e34a848533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56c754cf_24dd6eb8",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-04-11T13:20:28Z",
+      "side": 1,
+      "message": "Instead of this guard, we can make sure that the OutOfLineRecordWrite is unreachable.",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 16
+      },
+      "revId": "757f83eded4e4048944f704e676ab2e34a848533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58d0b723_5cccd2b0",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-04-11T13:20:28Z",
+      "side": 1,
+      "message": "The same. This code should be unreachable, so the guard is not needed.",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 250,
+        "endChar": 16
+      },
+      "revId": "757f83eded4e4048944f704e676ab2e34a848533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "258efa13_f10181e3",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-04-11T13:20:28Z",
+      "side": 1,
+      "message": "No need for the guard.",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 286,
+        "endChar": 16
+      },
+      "revId": "757f83eded4e4048944f704e676ab2e34a848533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83a575f2_67d7ed47",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-04-11T13:20:28Z",
+      "side": 1,
+      "message": "Remove",
+      "range": {
+        "startLine": 182,
+        "startChar": 2,
+        "endLine": 185,
+        "endChar": 11
+      },
+      "revId": "757f83eded4e4048944f704e676ab2e34a848533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "538fff8b_6d93d132",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-04-11T13:20:28Z",
+      "side": 1,
+      "message": "\"NO_GC_MODE\" ?",
+      "range": {
+        "startLine": 1330,
+        "startChar": 27,
+        "endLine": 1330,
+        "endChar": 46
+      },
+      "revId": "757f83eded4e4048944f704e676ab2e34a848533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
