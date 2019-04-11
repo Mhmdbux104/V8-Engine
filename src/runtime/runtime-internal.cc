@@ -276,19 +276,20 @@ RUNTIME_FUNCTION(Runtime_BytecodeBudgetInterrupt) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   CONVERT_ARG_HANDLE_CHECKED(JSFunction, function, 0);
+  Object result = ReadOnlyRoots(isolate).undefined_value();
   if (!function->has_feedback_vector()) {
     JSFunction::EnsureFeedbackVector(function);
     // Also initialize the invocation count here. This is only really needed for
     // OSR. When we OSR functions with lazy feedback allocation we want to have
     // a non zero invocation count so we can inline functions.
     function->feedback_vector()->set_invocation_count(1);
-    return ReadOnlyRoots(isolate).undefined_value();
-  }
-  // Handle interrupts.
-  {
+  } else {
+    // Handle interrupts.
     SealHandleScope shs(isolate);
-    return isolate->stack_guard()->HandleInterrupts();
+    result = isolate->stack_guard()->HandleInterrupts();
   }
+  function->raw_feedback_cell()->set_interrupt_budget(FLAG_interrupt_budget);
+  return result;
 }
 
 RUNTIME_FUNCTION(Runtime_Interrupt) {
