@@ -428,13 +428,7 @@ IsCompiledScope::IsCompiledScope(const SharedFunctionInfo shared,
 }
 
 uint16_t SharedFunctionInfo::GetLength() const {
-  DCHECK(is_compiled());
-  DCHECK(HasLength());
   return length();
-}
-
-bool SharedFunctionInfo::HasLength() const {
-  return length() != kInvalidLength;
 }
 
 bool SharedFunctionInfo::has_simple_parameters() {
