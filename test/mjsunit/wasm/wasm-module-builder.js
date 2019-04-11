@@ -898,7 +898,8 @@ class WasmModuleBuilder {
     }
     this.element_segments.push({table: table, base: base, is_global: is_global,
                                     array: array, is_active: true});
-    if (!is_global) {
+    // Table 0 might be an import, in which case tables[0] will be undefined.
+    if (this.tables[0] && !is_global) {
       var length = base + array.length;
       if (!is_import && length > this.tables[0].initial_size) {
         this.tables[0].initial_size = length;
