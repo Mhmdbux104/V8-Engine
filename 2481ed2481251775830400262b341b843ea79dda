@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aacdd501_4280dc64",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-11T08:38:27Z",
+      "side": 1,
+      "message": "You may want to land this CL with disabled flag and enable it in a follow-up CL. Otherwise you may have a revert-reland mess ))",
+      "revId": "2481ed2481251775830400262b341b843ea79dda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a9c7063_cb065123",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2855,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-11T08:38:27Z",
+      "side": 1,
+      "message": "I\u0027m afraid that with the change you made above (Double() to Tagged()) this should become HeapObject. Maybe we can just use transition to Smi for the transition_op2.",
+      "revId": "2481ed2481251775830400262b341b843ea79dda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2870dee6_83fa2f69",
+        "filename": "test/mjsunit/track-fields.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-11T08:38:27Z",
+      "side": 1,
+      "message": "Note that this depends on the default state of the --modify-field-representation-inplace",
+      "revId": "2481ed2481251775830400262b341b843ea79dda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
