@@ -25,10 +25,9 @@
 namespace U_ICU_NAMESPACE {
 class BreakIterator;
 class Collator;
-class DecimalFormat;
 class SimpleDateFormat;
 class UnicodeString;
-}
+}  // namespace U_ICU_NAMESPACE
 
 namespace v8 {
 namespace internal {
@@ -171,9 +170,16 @@ class Intl {
       Handle<Object> options);
 
   // ecma402/#sec-setnfdigitoptions
+  struct NumberFormatDigitOptions {
+    int minimum_integer_digits;
+    int minimum_fraction_digits;
+    int maximum_fraction_digits;
+    int minimum_significant_digits;
+    int maximum_significant_digits;
+  };
   V8_WARN_UNUSED_RESULT static Maybe<bool> SetNumberFormatDigitOptions(
-      Isolate* isolate, icu::DecimalFormat* number_format,
-      Handle<JSReceiver> options, int mnfd_default, int mxfd_default);
+      Isolate* isolate, Handle<JSReceiver> options, int mnfd_default,
+      int mxfd_default, NumberFormatDigitOptions* digit_options);
 
   static icu::Locale CreateICULocale(const std::string& bcp47_locale);
 
