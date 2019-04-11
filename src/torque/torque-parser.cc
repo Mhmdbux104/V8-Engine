@@ -296,6 +296,16 @@ base::Optional<ParseResult> MakeBinaryOperator(
                               std::vector<Statement*>{})};
 }
 
+base::Optional<ParseResult> MakeBinaryOperatorWithOverflow(
+    ParseResultIterator* child_results) {
+  auto left = child_results->NextAs<Expression*>();
+  auto op = child_results->NextAs<std::string>();
+  auto right = child_results->NextAs<Expression*>();
+  auto otherwise = child_results->NextAs<std::vector<Statement*>>();
+  return ParseResult{MakeCall(
+      op, TypeList{}, std::vector<Expression*>{left, right}, otherwise)};
+}
+
 base::Optional<ParseResult> MakeIntrinsicCallExpression(
     ParseResultIterator* child_results) {
   auto callee = child_results->NextAs<std::string>();
@@ -437,13 +447,20 @@ base::Optional<ParseResult> MakeIntrinsicDeclaration(
 
   auto args = child_results->NextAs<ParameterList>();
   auto return_type = child_results->NextAs<TypeExpression*>();
-  IntrinsicDeclaration* macro =
-      MakeNode<IntrinsicDeclaration>(name, args, return_type);
+  auto body = child_results->NextAs<base::Optional<Statement*>>();
+  LabelAndTypesVector labels;
+  CallableNode* callable = nullptr;
+  if (body) {
+    callable = MakeNode<TorqueMacroDeclaration>(
+        false, name, base::Optional<std::string>{}, args, return_type, labels);
+  } else {
+    callable = MakeNode<IntrinsicDeclaration>(name, args, return_type);
+  }
   Declaration* result;
   if (generic_parameters.empty()) {
-    result = MakeNode<StandardDeclaration>(macro, base::nullopt);
+    result = MakeNode<StandardDeclaration>(callable, body);
   } else {
-    result = MakeNode<GenericDeclaration>(macro, generic_parameters);
+    result = MakeNode<GenericDeclaration>(callable, generic_parameters, body);
   }
   return ParseResult{result};
 }
@@ -1377,10 +1394,15 @@ struct TorqueGrammar : Grammar {
   }
 
   // Result: Expression*
-  Symbol* BinaryOperator(Symbol* nextLevel, Symbol* op) {
+  Symbol* BinaryOperator(Symbol* nextLevel, Symbol* op,
+                         base::Optional<Symbol*> overflow_op = {}) {
     Symbol* result = NewSymbol();
     *result = {Rule({nextLevel}),
                Rule({result, op, nextLevel}, MakeBinaryOperator)};
+    if (overflow_op) {
+      result->AddRule(Rule({result, *overflow_op, nextLevel, optionalOtherwise},
+                           MakeBinaryOperatorWithOverflow));
+    }
     return result;
   }
 
@@ -1465,11 +1487,11 @@ struct TorqueGrammar : Grammar {
 
   // Result: Expression*
   Symbol* multiplicativeExpression =
-      BinaryOperator(&unaryExpression, OneOf({"*", "/", "%"}));
+      BinaryOperator(&unaryExpression, OneOf({"*", "/", "%"}), OneOf({"&*"}));
 
   // Result: Expression*
-  Symbol* additiveExpression =
-      BinaryOperator(multiplicativeExpression, OneOf({"+", "-"}));
+  Symbol* additiveExpression = BinaryOperator(
+      multiplicativeExpression, OneOf({"+", "-"}), OneOf({"&+", "&-"}));
 
   // Result: Expression*
   Symbol* shiftExpression =
@@ -1659,7 +1681,7 @@ struct TorqueGrammar : Grammar {
            MakeTypeAliasDeclaration),
       Rule({Token("intrinsic"), &intrinsicName,
             TryOrDefault<GenericParameters>(&genericParameters),
-            &parameterListNoVararg, &optionalReturnType, Token(";")},
+            &parameterListNoVararg, &optionalReturnType, &optionalBody},
            MakeIntrinsicDeclaration),
       Rule({Token("extern"), CheckIf(Token("transitioning")),
             Optional<std::string>(
