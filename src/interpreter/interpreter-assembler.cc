@@ -1278,8 +1278,9 @@ void InterpreterAssembler::UpdateInterruptBudget(Node* weight, bool backward) {
     Branch(condition, &ok, &interrupt_check);
 
     BIND(&interrupt_check);
-    CallRuntime(Runtime::kBytecodeBudgetInterrupt, GetContext(), function);
-    new_budget = Int32Constant(Interpreter::InterruptBudget());
+    Node* new_budget =
+        CallRuntime(Runtime::kBytecodeBudgetInterrupt, GetContext(), function);
+    new_budget = SmiUntag(UncheckedCast<Smi>(new_budget));
     Goto(&ok);
 
     BIND(&ok);
