@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d75eae33_0d21227c",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4885,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-11T10:16:27Z",
+      "side": 1,
+      "message": "It seems to be simple enough to be marked \"inline\".",
+      "revId": "cfdbb5a3c385bed16185fa29c17b2cc873d116c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e79c47a_eb4aa869",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-11T10:16:27Z",
+      "side": 1,
+      "message": "Do we need two functions doing the same?",
+      "revId": "cfdbb5a3c385bed16185fa29c17b2cc873d116c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
