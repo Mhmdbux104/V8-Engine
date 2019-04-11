@@ -5,6 +5,7 @@
 #include "src/heap/embedder-tracing.h"
 
 #include "src/base/logging.h"
+#include "src/frames.h"
 #include "src/objects/embedder-data-slot.h"
 #include "src/objects/js-objects-inl.h"
 
@@ -36,7 +37,21 @@ void LocalEmbedderHeapTracer::TraceEpilogue() {
 void LocalEmbedderHeapTracer::EnterFinalPause() {
   if (!InUse()) return;
 
-  remote_tracer_->EnterFinalPause(embedder_stack_state_);
+  std::map<void*, void*> v8_ranges;
+  void* exit_fp = nullptr;
+  for (StackFrameIterator it(isolate_); !it.done(); it.Advance()) {
+    StackFrame const* const frame = it.frame();
+    if (frame->is_exit() || frame->is_builtin_exit()) {
+      exit_fp = reinterpret_cast<void*>(frame->fp());
+    }
+    if (exit_fp && frame->is_entry()) {
+      v8_ranges.emplace(exit_fp, reinterpret_cast<void*>(frame->fp()));
+      exit_fp = nullptr;
+    }
+  }
+
+  remote_tracer_->EnterFinalPause({std::move(v8_ranges)},
+                                  embedder_stack_state_);
   // Resetting to state unknown as there may be follow up garbage collections
   // triggered from callbacks that have a different stack state.
   embedder_stack_state_ = EmbedderHeapTracer::kUnknown;
