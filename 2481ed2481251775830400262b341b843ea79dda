@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0a354217_64dd4614",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-04-11T08:55:11Z",
+      "side": 1,
+      "message": "I\u0027ll give it a try with the flag on. It\u0027s always easier to look at a full CL later rather than assembling the various bits and pieces. If this has to be reverted all too often, then I\u0027ll decouple the enabling.",
+      "parentUuid": "aacdd501_4280dc64",
+      "revId": "2481ed2481251775830400262b341b843ea79dda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7a9c7063_cb065123",
         "filename": "test/cctest/test-field-type-tracking.cc",
         "patchSetId": 8
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "5758661c_21f67f8c",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2855,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-04-11T08:55:11Z",
+      "side": 1,
+      "message": "As per offline discussion, leaving it Tagged is fine.",
+      "parentUuid": "7a9c7063_cb065123",
+      "revId": "2481ed2481251775830400262b341b843ea79dda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2870dee6_83fa2f69",
         "filename": "test/mjsunit/track-fields.js",
         "patchSetId": 8
@@ -47,6 +83,24 @@
       "writtenOn": "2019-04-11T08:38:27Z",
       "side": 1,
       "message": "Note that this depends on the default state of the --modify-field-representation-inplace",
+      "revId": "2481ed2481251775830400262b341b843ea79dda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16b08041_d0de9aec",
+        "filename": "test/mjsunit/track-fields.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-04-11T08:55:11Z",
+      "side": 1,
+      "message": "Yeah the test explicitly sets the flag in the Flags: section above.",
+      "parentUuid": "2870dee6_83fa2f69",
       "revId": "2481ed2481251775830400262b341b843ea79dda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
