@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac0f2460_c13b4a2b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-04-11T15:07:41Z",
+      "side": 1,
+      "message": "nit: This needs a comment explaining why we need to allow top-tier when tiering is disabled.",
+      "range": {
+        "startLine": 935,
+        "startChar": 0,
+        "endLine": 936,
+        "endChar": 71
+      },
+      "revId": "5e7bc6a91838d0c045f41d34efc6c2461f305024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
