@@ -1325,6 +1325,11 @@ void Heap::EnsureFillerObjectAtTop() {
 bool Heap::CollectGarbage(AllocationSpace space,
                           GarbageCollectionReason gc_reason,
                           const v8::GCCallbackFlags gc_callback_flags) {
+#ifdef V8_NO_GC
+  DCHECK(false);
+  FatalProcessOutOfMemory("CALL_AND_RETRY_LAST");
+  return false;
+#else
   const char* collector_reason = nullptr;
   GarbageCollector collector = SelectGarbageCollector(space, &collector_reason);
   is_current_gc_forced_ = gc_callback_flags & v8::kGCCallbackFlagForced;
@@ -1445,6 +1450,7 @@ bool Heap::CollectGarbage(AllocationSpace space,
   }
 
   return next_gc_likely_to_collect_more;
+#endif
 }
 
 
@@ -5029,9 +5035,11 @@ void Heap::CompactWeakArrayLists(AllocationType allocation) {
   for (auto& prototype_info : prototype_infos) {
     Handle<WeakArrayList> array(
         WeakArrayList::cast(prototype_info->prototype_users()), isolate());
+#ifndef V8_NO_GC
     DCHECK_IMPLIES(allocation == AllocationType::kOld,
                    InOldSpace(*array) ||
                        *array == ReadOnlyRoots(this).empty_weak_array_list());
+#endif
     WeakArrayList new_array = PrototypeUsers::Compact(
         array, this, JSObject::PrototypeRegistryCompactionCallback, allocation);
     prototype_info->set_prototype_users(new_array);
@@ -5039,14 +5047,18 @@ void Heap::CompactWeakArrayLists(AllocationType allocation) {
 
   // Find known WeakArrayLists and compact them.
   Handle<WeakArrayList> scripts(script_list(), isolate());
+#ifndef V8_NO_GC
   DCHECK_IMPLIES(allocation == AllocationType::kOld, InOldSpace(*scripts));
+#endif
   scripts = CompactWeakArrayList(this, scripts, allocation);
   set_script_list(*scripts);
 
   Handle<WeakArrayList> no_script_list(noscript_shared_function_infos(),
                                        isolate());
+#ifndef V8_NO_GC
   DCHECK_IMPLIES(allocation == AllocationType::kOld,
                  InOldSpace(*no_script_list));
+#endif
   no_script_list = CompactWeakArrayList(this, no_script_list, allocation);
   set_noscript_shared_function_infos(*no_script_list);
 }

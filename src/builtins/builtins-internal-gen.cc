@@ -271,7 +271,11 @@ class RecordWriteCodeStubAssembler : public CodeStubAssembler {
   }
 
   Node* ShouldEmitRememberSet(Node* remembered_set) {
+#ifndef V8_NO_GC
+    return nullptr;
+#else
     return WordEqual(remembered_set, SmiConstant(EMIT_REMEMBERED_SET));
+#endif
   }
 
   void CallCFunction1WithCallerSavedRegistersMode(MachineType return_type,
@@ -323,6 +327,7 @@ class RecordWriteCodeStubAssembler : public CodeStubAssembler {
 
   void InsertToStoreBufferAndGoto(Node* isolate, Node* slot, Node* mode,
                                   Label* next) {
+#ifndef V8_NO_GC
     Node* store_buffer_top_addr =
         ExternalConstant(ExternalReference::store_buffer_top(this->isolate()));
     Node* store_buffer_top =
@@ -348,10 +353,12 @@ class RecordWriteCodeStubAssembler : public CodeStubAssembler {
                                                  MachineType::Pointer(),
                                                  function, isolate, mode, next);
     }
+#endif
   }
 };
 
 TF_BUILTIN(RecordWrite, RecordWriteCodeStubAssembler) {
+#ifndef V8_NO_GC
   Label generational_wb(this);
   Label incremental_wb(this);
   Label exit(this);
@@ -451,6 +458,7 @@ TF_BUILTIN(RecordWrite, RecordWriteCodeStubAssembler) {
 
   BIND(&exit);
   IncrementCounter(isolate()->counters()->write_barriers(), 1);
+#endif
   Return(TrueConstant());
 }
 

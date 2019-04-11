@@ -179,6 +179,11 @@ AllocationResult Heap::AllocateRaw(int size_in_bytes, AllocationType type,
   HeapObject object;
   AllocationResult allocation;
 
+  // #ifdef V8_NO_GC
+  //   if(AllocationType::kYoung == type)
+  //   type = AllocationType::kOld;
+  // #endif
+
   if (AllocationType::kYoung == type) {
     if (large_object) {
       if (FLAG_young_generation_large_objects) {

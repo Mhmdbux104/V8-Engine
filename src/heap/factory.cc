@@ -2069,7 +2069,10 @@ Handle<JSObject> Factory::CopyJSObjectWithAllocationSite(
   HeapObject raw_clone = isolate()->heap()->AllocateRawWithRetryOrFail(
       adjusted_object_size, AllocationType::kYoung);
 
+  // DCHECK fails if we allocate all objects into old space.
+#ifndef V8_NO_GC
   DCHECK(Heap::InYoungGeneration(raw_clone));
+#endif
   // Since we know the clone is allocated in new space, we can copy
   // the contents without worrying about updating the write barrier.
   Heap::CopyBlock(raw_clone->address(), source->address(), object_size);

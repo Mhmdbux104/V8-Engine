@@ -239,11 +239,15 @@ class OutOfLineRecordWrite final : public OutOfLineCode {
         value_(value),
         scratch0_(scratch0),
         scratch1_(scratch1),
+#ifndef V8_NO_GC
         mode_(mode),
         stub_mode_(stub_mode),
-        zone_(gen->zone()) {}
+#endif
+        zone_(gen->zone()) {
+  }
 
   void Generate() final {
+#ifndef V8_NO_GC
     if (mode_ > RecordWriteMode::kValueIsPointer) {
       __ JumpIfSmi(value_, exit());
     }
@@ -270,6 +274,7 @@ class OutOfLineRecordWrite final : public OutOfLineCode {
       __ CallRecordWriteStub(object_, scratch1_, remembered_set_action,
                              save_fp_mode);
     }
+#endif
   }
 
  private:
@@ -278,8 +283,10 @@ class OutOfLineRecordWrite final : public OutOfLineCode {
   Register const value_;
   Register const scratch0_;
   Register const scratch1_;
+#ifndef V8_NO_GC
   RecordWriteMode const mode_;
   StubCallMode const stub_mode_;
+#endif
   Zone* zone_;
 };
 

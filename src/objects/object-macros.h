@@ -276,20 +276,29 @@
 #define RELAXED_WRITE_WEAK_FIELD(p, offset, value) \
   MaybeObjectSlot(FIELD_ADDR(p, offset)).Relaxed_Store(value)
 
+#ifndef V8_NO_GC
 #define WRITE_BARRIER(object, offset, value)                        \
   do {                                                              \
     DCHECK_NOT_NULL(GetHeapFromWritableObject(object));             \
     MarkingBarrier(object, (object)->RawField(offset), value);      \
     GenerationalBarrier(object, (object)->RawField(offset), value); \
   } while (false)
+#else
+#define WRITE_BARRIER(object, offset, value)
+#endif
 
+#ifndef V8_NO_GC
 #define WEAK_WRITE_BARRIER(object, offset, value)                            \
   do {                                                                       \
     DCHECK_NOT_NULL(GetHeapFromWritableObject(object));                      \
     MarkingBarrier(object, (object)->RawMaybeWeakField(offset), value);      \
     GenerationalBarrier(object, (object)->RawMaybeWeakField(offset), value); \
   } while (false)
+#else
+#define WEAK_WRITE_BARRIER(object, offset, value)
+#endif
 
+#ifndef V8_NO_GC
 #define EPHEMERON_KEY_WRITE_BARRIER(object, offset, value)                     \
   do {                                                                         \
     DCHECK_NOT_NULL(GetHeapFromWritableObject(object));                        \
@@ -297,7 +306,11 @@
     MarkingBarrier(object, (object)->RawField(offset), value);                 \
     GenerationalEphemeronKeyBarrier(table, (object)->RawField(offset), value); \
   } while (false)
+#else
+#define EPHEMERON_KEY_WRITE_BARRIER(object, offset, value)
+#endif
 
+#ifndef V8_NO_GC
 #define CONDITIONAL_WRITE_BARRIER(object, offset, value, mode)        \
   do {                                                                \
     DCHECK_NOT_NULL(GetHeapFromWritableObject(object));               \
@@ -309,7 +322,11 @@
       GenerationalBarrier(object, (object)->RawField(offset), value); \
     }                                                                 \
   } while (false)
+#else
+#define CONDITIONAL_WRITE_BARRIER(object, offset, value, mode)
+#endif
 
+#ifndef V8_NO_GC
 #define CONDITIONAL_WEAK_WRITE_BARRIER(object, offset, value, mode)            \
   do {                                                                         \
     DCHECK_NOT_NULL(GetHeapFromWritableObject(object));                        \
@@ -321,7 +338,11 @@
       GenerationalBarrier(object, (object)->RawMaybeWeakField(offset), value); \
     }                                                                          \
   } while (false)
+#else
+#define CONDITIONAL_WEAK_WRITE_BARRIER(object, offset, value, mode)
+#endif
 
+#ifndef V8_NO_GC
 #define CONDITIONAL_EPHEMERON_KEY_WRITE_BARRIER(object, offset, value, mode) \
   do {                                                                       \
     DCHECK_NOT_NULL(GetHeapFromWritableObject(object));                      \
@@ -335,6 +356,9 @@
                                       value);                                \
     }                                                                        \
   } while (false)
+#else
+#define CONDITIONAL_EPHEMERON_KEY_WRITE_BARRIER(object, offset, value, mode)
+#endif
 
 #define READ_DOUBLE_FIELD(p, offset) ReadDoubleValue(FIELD_ADDR(p, offset))
 

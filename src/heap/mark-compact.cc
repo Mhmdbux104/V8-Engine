@@ -491,6 +491,9 @@ bool MarkCompactCollector::StartCompaction() {
 }
 
 void MarkCompactCollector::CollectGarbage() {
+#ifdef V8_NO_GC
+  DCHECK(false);
+#else
   // Make sure that Prepare() has been called. The individual steps below will
   // update the state as they proceed.
   DCHECK(state_ == PREPARE_GC);
@@ -508,6 +511,7 @@ void MarkCompactCollector::CollectGarbage() {
   StartSweepSpaces();
   Evacuate();
   Finish();
+#endif
 }
 
 #ifdef VERIFY_HEAP

@@ -4656,6 +4656,7 @@ void CodeStubAssembler::FillFixedDoubleArrayWithZero(
 
 void CodeStubAssembler::JumpIfPointersFromHereAreInteresting(
     TNode<Object> object, Label* interesting) {
+#ifndef V8_NO_GC
   Label finished(this);
   TNode<IntPtrT> object_word = BitcastTaggedToWord(object);
   TNode<IntPtrT> object_page = PageFromAddress(object_word);
@@ -4668,6 +4669,7 @@ void CodeStubAssembler::JumpIfPointersFromHereAreInteresting(
                 IntPtrConstant(0)),
       &finished, interesting);
   BIND(&finished);
+#endif
 }
 
 void CodeStubAssembler::MoveElements(ElementsKind kind,
@@ -4677,7 +4679,10 @@ void CodeStubAssembler::MoveElements(ElementsKind kind,
                                      TNode<IntPtrT> length) {
   Label finished(this);
   Label needs_barrier(this);
+
+#ifndef V8_NO_GC
   const bool needs_barrier_check = !IsDoubleElementsKind(kind);
+#endif
 
   DCHECK(IsFastElementsKind(kind));
   CSA_ASSERT(this, IsFixedArrayWithKind(elements, kind));
@@ -4690,9 +4695,11 @@ void CodeStubAssembler::MoveElements(ElementsKind kind,
 
   // The write barrier can be ignored if {dst_elements} is in new space, or if
   // the elements pointer is FixedDoubleArray.
+#ifndef V8_NO_GC
   if (needs_barrier_check) {
     JumpIfPointersFromHereAreInteresting(elements, &needs_barrier);
   }
+#endif
 
   const TNode<IntPtrT> source_byte_length =
       IntPtrMul(length, IntPtrConstant(ElementsKindToByteSize(kind)));
@@ -4714,6 +4721,7 @@ void CodeStubAssembler::MoveElements(ElementsKind kind,
                 std::make_pair(MachineType::Pointer(), source_data_ptr),
                 std::make_pair(MachineType::UintPtr(), source_byte_length));
 
+#ifndef V8_NO_GC
   if (needs_barrier_check) {
     Goto(&finished);
 
@@ -4755,6 +4763,7 @@ void CodeStubAssembler::MoveElements(ElementsKind kind,
     }
     BIND(&finished);
   }
+#endif
 }
 
 void CodeStubAssembler::CopyElements(ElementsKind kind,
@@ -4807,6 +4816,7 @@ void CodeStubAssembler::CopyElements(ElementsKind kind,
                 std::make_pair(MachineType::Pointer(), source_data_ptr),
                 std::make_pair(MachineType::UintPtr(), source_byte_length));
 
+#ifndef V8_NO_GC
   if (needs_barrier_check) {
     Goto(&finished);
 
@@ -4834,6 +4844,7 @@ void CodeStubAssembler::CopyElements(ElementsKind kind,
     }
     BIND(&finished);
   }
+#endif
 }
 
 void CodeStubAssembler::CopyFixedArrayElements(
