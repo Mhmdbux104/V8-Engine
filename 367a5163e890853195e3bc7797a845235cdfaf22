@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "384426a5_b8735812",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1283,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-04-11T15:21:14Z",
+      "side": 1,
+      "message": "I was wondering if we could just set the interrupt budget in the runtime function and don\u0027t store new_budget into the object field  on this path. Might save us one instruction but I am also fine as is.",
+      "revId": "367a5163e890853195e3bc7797a845235cdfaf22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
