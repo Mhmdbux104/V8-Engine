@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac513e09_6e47a658",
+        "filename": "test/intl/relative-time-format/resolved-options-nu-extended.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2019-04-11T17:46:02Z",
+      "side": 1,
+      "message": "Should be 2019 ! :-) You can fix it later.",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 18
+      },
+      "revId": "cde0d18c71961f177ae8294af67ecff4184b2671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
