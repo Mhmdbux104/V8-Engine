@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "08df6e6c_2c1ca69f",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 2244,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-04-11T15:17:45Z",
+      "side": 1,
+      "message": "Ditto.\n\n\u003e Added CombinedHeapIterator (as discussed off-line)",
+      "parentUuid": "4b9fbacb_8501906c",
+      "range": {
+        "startLine": 2244,
+        "startChar": 24,
+        "endLine": 2244,
+        "endChar": 36
+      },
+      "revId": "6cf77140d012473a52f2c00541551b6331fb3c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c901aa82_2b97c12f",
         "filename": "src/profiler/heap-profiler.cc",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "6cf77140d012473a52f2c00541551b6331fb3c87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b11d2b28_0b116c36",
+        "filename": "src/profiler/heap-profiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-04-11T15:17:45Z",
+      "side": 1,
+      "message": "Added CombinedHeapIterator (as discussed off-line)",
+      "parentUuid": "c901aa82_2b97c12f",
+      "range": {
+        "startLine": 179,
+        "startChar": 3,
+        "endLine": 181,
+        "endChar": 5
+      },
+      "revId": "6cf77140d012473a52f2c00541551b6331fb3c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
