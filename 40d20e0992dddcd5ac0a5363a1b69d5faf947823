@@ -16,6 +16,24 @@
       "revId": "40d20e0992dddcd5ac0a5363a1b69d5faf947823",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48d6398e_505a6288",
+        "filename": "src/compiler/int64-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-04-11T19:24:43Z",
+      "side": 1,
+      "message": "Done, and renamed to LowerMemoryOperand. The regular loads and stores still use two nodes, but it is clearer that we only care about the lower half.",
+      "parentUuid": "ca34cf27_94f33124",
+      "revId": "40d20e0992dddcd5ac0a5363a1b69d5faf947823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
