@@ -358,6 +358,9 @@ void Bootstrapper::DetachGlobal(Handle<Context> env) {
     isolate_->AddDetachedContext(env);
   }
 
+  if (FLAG_throw_invoke_detached) {
+    env->native_context()->detach();
+  }
   env->native_context()->set_microtask_queue(nullptr);
 }
 

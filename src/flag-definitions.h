@@ -800,6 +800,8 @@ DEFINE_BOOL(track_detached_contexts, true,
             "track native contexts that are expected to be garbage collected")
 DEFINE_BOOL(trace_detached_contexts, false,
             "trace native contexts that are expected to be garbage collected")
+DEFINE_BOOL(throw_invoke_detached, false,
+            "throw when invoking a function from a detached context")
 DEFINE_IMPLICATION(trace_detached_contexts, track_detached_contexts)
 #ifdef VERIFY_HEAP
 DEFINE_BOOL(verify_heap, false, "verify heap pointers before and after GC")
