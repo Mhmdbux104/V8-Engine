@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19b8d5c8_fbfc83ca",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 1392,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-04-11T08:09:15Z",
+      "side": 1,
+      "message": "I reduce the 10 minutes in expiration so that the two numbers still add up to the overall fyi-timeout set in buildbucket.cfg",
+      "range": {
+        "startLine": 1392,
+        "startChar": 20,
+        "endLine": 1392,
+        "endChar": 25
+      },
+      "revId": "6efc44e563b5a396b2ba5b638276c41dbc56d37b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
