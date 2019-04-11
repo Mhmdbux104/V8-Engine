@@ -239,6 +239,12 @@ TEST(SharedEngineRunSeparated) {
 TEST(SharedEngineRunImported) {
   SharedEngine engine;
   SharedModule module;
+  auto check_use_count = [&module](int expected) {
+    // There are exactly {expected} uses, plus maybe temporary ones.
+    while (module.use_count() != expected) {
+      CHECK_LE(expected, module.use_count());
+    }
+  };
   {
     SharedEngineIsolate isolate(&engine);
     HandleScope scope(isolate.isolate());
@@ -246,17 +252,17 @@ TEST(SharedEngineRunImported) {
     Handle<WasmInstanceObject> instance = isolate.CompileAndInstantiate(buffer);
     module = isolate.ExportInstance(instance);
     CHECK_EQ(23, isolate.Run(instance));
-    CHECK_EQ(2, module.use_count());
+    check_use_count(2);
   }
-  CHECK_EQ(1, module.use_count());
+  check_use_count(1);
   {
     SharedEngineIsolate isolate(&engine);
     HandleScope scope(isolate.isolate());
     Handle<WasmInstanceObject> instance = isolate.ImportInstance(module);
     CHECK_EQ(23, isolate.Run(instance));
-    CHECK_EQ(2, module.use_count());
+    check_use_count(2);
   }
-  CHECK_EQ(1, module.use_count());
+  check_use_count(1);
 }
 
 TEST(SharedEngineRunThreadedBuildingSync) {
