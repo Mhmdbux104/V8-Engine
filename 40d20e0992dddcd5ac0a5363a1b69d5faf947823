@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca34cf27_94f33124",
+        "filename": "src/compiler/int64-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-04-11T19:06:01Z",
+      "side": 1,
+      "message": "Is it possible to unify the lowering of all base and index operands for loads and stores? The other loads and stores have code like this inline, but there really isn\u0027t anything specific to atomic operations here.",
+      "revId": "40d20e0992dddcd5ac0a5363a1b69d5faf947823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
