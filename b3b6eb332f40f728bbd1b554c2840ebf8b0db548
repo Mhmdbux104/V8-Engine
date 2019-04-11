@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e53adbb_9206a337",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-04-11T06:37:42Z",
+      "side": 1,
+      "message": "The way we discussed this is to distinguish between POLYMORPHIC and MINIMORPHIC by looking at the length. For POLYMORPHIC the length will be even, whereas for MINIMORPHIC the length will be odd.",
+      "revId": "b3b6eb332f40f728bbd1b554c2840ebf8b0db548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
