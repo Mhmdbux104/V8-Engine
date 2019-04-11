@@ -282,13 +282,15 @@ RUNTIME_FUNCTION(Runtime_BytecodeBudgetInterrupt) {
     // OSR. When we OSR functions with lazy feedback allocation we want to have
     // a non zero invocation count so we can inline functions.
     function->feedback_vector()->set_invocation_count(1);
-    return ReadOnlyRoots(isolate).undefined_value();
-  }
-  // Handle interrupts.
-  {
+  } else {
+    // Handle interrupts.
     SealHandleScope shs(isolate);
-    return isolate->stack_guard()->HandleInterrupts();
+    Object result = isolate->stack_guard()->HandleInterrupts();
+    if (isolate->has_pending_exception()) return result;
   }
+  // The function returns the new interrupt budget to the interpreter (unless an
+  // exception is thrown).
+  return Smi::FromInt(FLAG_interrupt_budget);
 }
 
 RUNTIME_FUNCTION(Runtime_Interrupt) {
