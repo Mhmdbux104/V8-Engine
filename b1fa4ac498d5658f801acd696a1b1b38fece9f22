@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9cbbab67_239e0697",
+        "filename": "src/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2759,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-04-11T21:31:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a2e94de5_6c508324",
+      "revId": "b1fa4ac498d5658f801acd696a1b1b38fece9f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0193e82c_80e4d86b",
         "filename": "src/objects/fixed-array-inl.h",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "b1fa4ac498d5658f801acd696a1b1b38fece9f22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cb33c94_a66056af",
+        "filename": "src/objects/fixed-array-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-04-11T21:31:08Z",
+      "side": 1,
+      "message": "You are right, handling COW was missing for sealed/frozen object",
+      "parentUuid": "0193e82c_80e4d86b",
+      "revId": "b1fa4ac498d5658f801acd696a1b1b38fece9f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
