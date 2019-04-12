@@ -24,6 +24,9 @@ class RememberedSet : public AllStatic {
   // remembered set.
   template <AccessMode access_mode = AccessMode::ATOMIC>
   static void Insert(MemoryChunk* chunk, Address slot_addr) {
+#ifdef V8_NO_GC
+    DCHECK(false);
+#else
     DCHECK(chunk->Contains(slot_addr));
     SlotSet* slot_set = chunk->slot_set<type, access_mode>();
     if (slot_set == nullptr) {
@@ -32,11 +35,15 @@ class RememberedSet : public AllStatic {
     uintptr_t offset = slot_addr - chunk->address();
     slot_set[offset / Page::kPageSize].Insert<access_mode>(offset %
                                                            Page::kPageSize);
+#endif
   }
 
   // Given a page and a slot in that page, this function returns true if
   // the remembered set contains the slot.
   static bool Contains(MemoryChunk* chunk, Address slot_addr) {
+#ifdef V8_NO_GC
+    return false;
+#else
     DCHECK(chunk->Contains(slot_addr));
     SlotSet* slot_set = chunk->slot_set<type>();
     if (slot_set == nullptr) {
@@ -45,24 +52,32 @@ class RememberedSet : public AllStatic {
     uintptr_t offset = slot_addr - chunk->address();
     return slot_set[offset / Page::kPageSize].Contains(offset %
                                                        Page::kPageSize);
+#endif
   }
 
   // Given a page and a slot in that page, this function removes the slot from
   // the remembered set.
   // If the slot was never added, then the function does nothing.
   static void Remove(MemoryChunk* chunk, Address slot_addr) {
+#ifdef V8_NO_GC
+    DCHECK(false);
+#else
     DCHECK(chunk->Contains(slot_addr));
     SlotSet* slot_set = chunk->slot_set<type>();
     if (slot_set != nullptr) {
       uintptr_t offset = slot_addr - chunk->address();
       slot_set[offset / Page::kPageSize].Remove(offset % Page::kPageSize);
     }
+#endif
   }
 
   // Given a page and a range of slots in that page, this function removes the
   // slots from the remembered set.
   static void RemoveRange(MemoryChunk* chunk, Address start, Address end,
                           SlotSet::EmptyBucketMode mode) {
+#ifdef V8_NO_GC
+    DCHECK(false);
+#else
     SlotSet* slot_set = chunk->slot_set<type>();
     if (slot_set != nullptr) {
       uintptr_t start_offset = start - chunk->address();
@@ -98,6 +113,7 @@ class RememberedSet : public AllStatic {
         }
       }
     }
+#endif
   }
 
   // Iterates and filters the remembered set with the given callback.
@@ -105,17 +121,24 @@ class RememberedSet : public AllStatic {
   template <typename Callback>
   static void Iterate(Heap* heap, RememberedSetIterationMode mode,
                       Callback callback) {
+#ifdef V8_NO_GC
+    DCHECK(false);
+#else
     IterateMemoryChunks(heap, [mode, callback](MemoryChunk* chunk) {
       if (mode == SYNCHRONIZED) chunk->mutex()->Lock();
       Iterate(chunk, callback);
       if (mode == SYNCHRONIZED) chunk->mutex()->Unlock();
     });
+#endif
   }
 
   // Iterates over all memory chunks that contains non-empty slot sets.
   // The callback should take (MemoryChunk* chunk) and return void.
   template <typename Callback>
   static void IterateMemoryChunks(Heap* heap, Callback callback) {
+#ifdef V8_NO_GC
+    DCHECK(false);
+#else
     OldGenerationMemoryChunkIterator it(heap);
     MemoryChunk* chunk;
     while ((chunk = it.next()) != nullptr) {
@@ -126,6 +149,7 @@ class RememberedSet : public AllStatic {
         callback(chunk);
       }
     }
+#endif
   }
 
   // Iterates and filters the remembered set in the given memory chunk with
@@ -137,6 +161,9 @@ class RememberedSet : public AllStatic {
   template <typename Callback>
   static void Iterate(MemoryChunk* chunk, Callback callback,
                       SlotSet::EmptyBucketMode mode) {
+#ifdef V8_NO_GC
+    DCHECK(false);
+#else
     SlotSet* slots = chunk->slot_set<type>();
     if (slots != nullptr) {
       size_t pages = (chunk->size() + Page::kPageSize - 1) / Page::kPageSize;
@@ -150,9 +177,13 @@ class RememberedSet : public AllStatic {
         chunk->ReleaseSlotSet<OLD_TO_OLD>();
       }
     }
+#endif
   }
 
   static int NumberOfPreFreedEmptyBuckets(MemoryChunk* chunk) {
+#ifdef V8_NO_GC
+    return 0;
+#else
     DCHECK(type == OLD_TO_NEW);
     int result = 0;
     SlotSet* slots = chunk->slot_set<type>();
@@ -163,9 +194,13 @@ class RememberedSet : public AllStatic {
       }
     }
     return result;
+#endif
   }
 
   static void PreFreeEmptyBuckets(MemoryChunk* chunk) {
+#ifdef V8_NO_GC
+    DCHECK(false);
+#else
     DCHECK(type == OLD_TO_NEW);
     SlotSet* slots = chunk->slot_set<type>();
     if (slots != nullptr) {
@@ -174,9 +209,13 @@ class RememberedSet : public AllStatic {
         slots[page].PreFreeEmptyBuckets();
       }
     }
+#endif
   }
 
   static void FreeEmptyBuckets(MemoryChunk* chunk) {
+#ifdef V8_NO_GC
+    DCHECK(false);
+#else
     DCHECK(type == OLD_TO_NEW);
     SlotSet* slots = chunk->slot_set<type>();
     if (slots != nullptr) {
@@ -186,30 +225,42 @@ class RememberedSet : public AllStatic {
         slots[page].FreeToBeFreedBuckets();
       }
     }
+#endif
   }
 
   // Given a page and a typed slot in that page, this function adds the slot
   // to the remembered set.
   static void InsertTyped(MemoryChunk* memory_chunk, SlotType slot_type,
                           uint32_t offset) {
+#ifdef V8_NO_GC
+    DCHECK(false);
+#else
     TypedSlotSet* slot_set = memory_chunk->typed_slot_set<type>();
     if (slot_set == nullptr) {
       slot_set = memory_chunk->AllocateTypedSlotSet<type>();
     }
     slot_set->Insert(slot_type, offset);
+#endif
   }
 
   static void MergeTyped(MemoryChunk* page, std::unique_ptr<TypedSlots> slots) {
+#ifdef V8_NO_GC
+    DCHECK(false);
+#else
     TypedSlotSet* slot_set = page->typed_slot_set<type>();
     if (slot_set == nullptr) {
       slot_set = page->AllocateTypedSlotSet<type>();
     }
     slot_set->Merge(slots.get());
+#endif
   }
 
   // Given a page and a range of typed slots in that page, this function removes
   // the slots from the remembered set.
   static void RemoveRangeTyped(MemoryChunk* page, Address start, Address end) {
+#ifdef V8_NO_GC
+    DCHECK(false);
+#else
     TypedSlotSet* slots = page->typed_slot_set<type>();
     if (slots != nullptr) {
       slots->Iterate(
@@ -219,6 +270,7 @@ class RememberedSet : public AllStatic {
           },
           TypedSlotSet::PREFREE_EMPTY_CHUNKS);
     }
+#endif
   }
 
   // Iterates and filters the remembered set with the given callback.
@@ -227,11 +279,15 @@ class RememberedSet : public AllStatic {
   template <typename Callback>
   static void IterateTyped(Heap* heap, RememberedSetIterationMode mode,
                            Callback callback) {
+#ifdef V8_NO_GC
+    DCHECK(false);
+#else
     IterateMemoryChunks(heap, [mode, callback](MemoryChunk* chunk) {
       if (mode == SYNCHRONIZED) chunk->mutex()->Lock();
       IterateTyped(chunk, callback);
       if (mode == SYNCHRONIZED) chunk->mutex()->Unlock();
     });
+#endif
   }
 
   // Iterates and filters typed old to old pointers in the given memory chunk
@@ -239,6 +295,9 @@ class RememberedSet : public AllStatic {
   // Address addr) and return SlotCallbackResult.
   template <typename Callback>
   static void IterateTyped(MemoryChunk* chunk, Callback callback) {
+#ifdef V8_NO_GC
+    DCHECK(false);
+#else
     TypedSlotSet* slots = chunk->typed_slot_set<type>();
     if (slots != nullptr) {
       int new_count = slots->Iterate(callback, TypedSlotSet::KEEP_EMPTY_CHUNKS);
@@ -246,10 +305,14 @@ class RememberedSet : public AllStatic {
         chunk->ReleaseTypedSlotSet<type>();
       }
     }
+#endif
   }
 
   // Clear all old to old slots from the remembered set.
   static void ClearAll(Heap* heap) {
+#ifdef V8_NO_GC
+    DCHECK(false);
+#else
     STATIC_ASSERT(type == OLD_TO_OLD);
     OldGenerationMemoryChunkIterator it(heap);
     MemoryChunk* chunk;
@@ -258,6 +321,7 @@ class RememberedSet : public AllStatic {
       chunk->ReleaseTypedSlotSet<OLD_TO_OLD>();
       chunk->ReleaseInvalidatedSlots();
     }
+#endif
   }
 
  private:

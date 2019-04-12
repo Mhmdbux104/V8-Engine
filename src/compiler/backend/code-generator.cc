@@ -251,6 +251,7 @@ void CodeGenerator::AssembleCode() {
   }
 
   // Assemble all out-of-line code.
+#ifndef V8_NO_GC
   if (ools_) {
     tasm()->RecordComment("-- Out of line code --");
     for (OutOfLineCode* ool = ools_; ool; ool = ool->next()) {
@@ -259,6 +260,7 @@ void CodeGenerator::AssembleCode() {
       if (ool->exit()->is_bound()) tasm()->jmp(ool->exit());
     }
   }
+#endif
 
   // This nop operation is needed to ensure that the trampoline is not
   // confused with the pc of the call before deoptimization.

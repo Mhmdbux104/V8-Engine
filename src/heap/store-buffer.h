@@ -77,20 +77,28 @@ class StoreBuffer {
   inline void InsertIntoStoreBuffer(Address slot);
 
   void InsertEntry(Address slot) {
+#ifdef V8_NO_GC
+    DCHECK(this->Empty());
+#else
     // Insertions coming from the GC are directly inserted into the remembered
     // set. Insertions coming from the runtime are added to the store buffer to
     // allow concurrent processing.
     insertion_callback(this, slot);
+#endif
   }
 
   // If we only want to delete a single slot, end should be set to null which
   // will be written into the second field. When processing the store buffer
   // the more efficient Remove method will be called in this case.
   void DeleteEntry(Address start, Address end = kNullAddress) {
+#ifdef V8_NO_GC
+    DCHECK(this->Empty());
+#else
     // Deletions coming from the GC are directly deleted from the remembered
     // set. Deletions coming from the runtime are added to the store buffer
     // to allow concurrent processing.
     deletion_callback(this, start, end);
+#endif
   }
 
   void SetMode(StoreBufferMode mode);

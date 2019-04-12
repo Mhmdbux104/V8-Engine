@@ -167,10 +167,12 @@ class IterateAndScavengePromotedObjectsVisitor final : public ObjectVisitor {
 
 namespace {
 
+#ifndef V8_NO_GC
 V8_INLINE bool IsUnscavengedHeapObject(Heap* heap, Object object) {
   return Heap::InFromPage(object) &&
          !HeapObject::cast(object)->map_word().IsForwardingAddress();
 }
+#endif
 
 // Same as IsUnscavengedHeapObject() above but specialized for HeapObjects.
 V8_INLINE bool IsUnscavengedHeapObject(Heap* heap, HeapObject heap_object) {
@@ -178,9 +180,11 @@ V8_INLINE bool IsUnscavengedHeapObject(Heap* heap, HeapObject heap_object) {
          !heap_object->map_word().IsForwardingAddress();
 }
 
+#ifndef V8_NO_GC
 bool IsUnscavengedHeapObjectSlot(Heap* heap, FullObjectSlot p) {
   return IsUnscavengedHeapObject(heap, *p);
 }
+#endif
 
 }  // namespace
 
@@ -203,6 +207,9 @@ ScavengerCollector::ScavengerCollector(Heap* heap)
     : isolate_(heap->isolate()), heap_(heap), parallel_scavenge_semaphore_(0) {}
 
 void ScavengerCollector::CollectGarbage() {
+#ifdef V8_NO_GC
+  DCHECK(false);
+#else
   DCHECK(surviving_new_large_objects_.empty());
   ItemParallelJob job(isolate_->cancelable_task_manager(),
                       &parallel_scavenge_semaphore_);
@@ -335,6 +342,7 @@ void ScavengerCollector::CollectGarbage() {
 
   // Update how much has survived scavenge.
   heap_->IncrementYoungSurvivorsCounter(heap_->SurvivedYoungObjectSize());
+#endif
 }
 
 void ScavengerCollector::HandleSurvivingNewLargeObjects() {

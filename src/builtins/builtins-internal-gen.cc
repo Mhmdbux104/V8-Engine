@@ -352,6 +352,7 @@ class RecordWriteCodeStubAssembler : public CodeStubAssembler {
 };
 
 TF_BUILTIN(RecordWrite, RecordWriteCodeStubAssembler) {
+#ifndef V8_NO_GC
   Label generational_wb(this);
   Label incremental_wb(this);
   Label exit(this);
@@ -451,6 +452,7 @@ TF_BUILTIN(RecordWrite, RecordWriteCodeStubAssembler) {
 
   BIND(&exit);
   IncrementCounter(isolate()->counters()->write_barriers(), 1);
+#endif
   Return(TrueConstant());
 }
 

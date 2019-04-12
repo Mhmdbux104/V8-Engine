@@ -13,6 +13,9 @@ namespace v8 {
 namespace internal {
 
 void StoreBuffer::InsertDeletionIntoStoreBuffer(Address start, Address end) {
+#ifdef V8_NO_GC
+  DCHECK(this->Empty());
+#else
   if (top_ + sizeof(Address) * 2 > limit_[current_]) {
     StoreBufferOverflow(heap_->isolate());
   }
@@ -20,14 +23,19 @@ void StoreBuffer::InsertDeletionIntoStoreBuffer(Address start, Address end) {
   top_++;
   *top_ = end;
   top_++;
+#endif
 }
 
 void StoreBuffer::InsertIntoStoreBuffer(Address slot) {
+#ifdef V8_NO_GC
+  DCHECK(this->Empty());
+#else
   if (top_ + sizeof(Address) > limit_[current_]) {
     StoreBufferOverflow(heap_->isolate());
   }
   *top_ = slot;
   top_++;
+#endif
 }
 
 }  // namespace internal

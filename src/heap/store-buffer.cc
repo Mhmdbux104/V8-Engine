@@ -93,17 +93,28 @@ void StoreBuffer::TearDown() {
 
 void StoreBuffer::DeleteDuringRuntime(StoreBuffer* store_buffer, Address start,
                                       Address end) {
+#ifdef V8_NO_GC
+  DCHECK(store_buffer->Empty());
+#else
   DCHECK(store_buffer->mode() == StoreBuffer::NOT_IN_GC);
   store_buffer->InsertDeletionIntoStoreBuffer(start, end);
+#endif
 }
 
 void StoreBuffer::InsertDuringRuntime(StoreBuffer* store_buffer, Address slot) {
+#ifdef V8_NO_GC
+  DCHECK(store_buffer->Empty());
+#else
   DCHECK(store_buffer->mode() == StoreBuffer::NOT_IN_GC);
   store_buffer->InsertIntoStoreBuffer(slot);
+#endif
 }
 
 void StoreBuffer::DeleteDuringGarbageCollection(StoreBuffer* store_buffer,
                                                 Address start, Address end) {
+#ifdef V8_NO_GC
+  DCHECK(store_buffer->Empty());
+#else
   // In GC the store buffer has to be empty at any time.
   DCHECK(store_buffer->Empty());
   DCHECK(store_buffer->mode() != StoreBuffer::NOT_IN_GC);
@@ -114,12 +125,17 @@ void StoreBuffer::DeleteDuringGarbageCollection(StoreBuffer* store_buffer,
   } else {
     RememberedSet<OLD_TO_NEW>::Remove(page, start);
   }
+#endif
 }
 
 void StoreBuffer::InsertDuringGarbageCollection(StoreBuffer* store_buffer,
                                                 Address slot) {
+#ifdef V8_NO_GC
+  DCHECK(store_buffer->Empty());
+#else
   DCHECK(store_buffer->mode() != StoreBuffer::NOT_IN_GC);
   RememberedSet<OLD_TO_NEW>::Insert(Page::FromAddress(slot), slot);
+#endif
 }
 
 void StoreBuffer::SetMode(StoreBufferMode mode) {
@@ -156,6 +172,9 @@ void StoreBuffer::FlipStoreBuffers() {
 }
 
 void StoreBuffer::MoveEntriesToRememberedSet(int index) {
+#ifdef V8_NO_GC
+  DCHECK(this->Empty());
+#else
   if (!lazy_top_[index]) return;
   DCHECK_GE(index, 0);
   DCHECK_LT(index, kStoreBuffers);
@@ -190,22 +209,31 @@ void StoreBuffer::MoveEntriesToRememberedSet(int index) {
     }
   }
   lazy_top_[index] = nullptr;
+#endif
 }
 
 void StoreBuffer::MoveAllEntriesToRememberedSet() {
+#ifdef V8_NO_GC
+  DCHECK(this->Empty());
+#else
   base::MutexGuard guard(&mutex_);
   int other = (current_ + 1) % kStoreBuffers;
   MoveEntriesToRememberedSet(other);
   lazy_top_[current_] = top_;
   MoveEntriesToRememberedSet(current_);
   top_ = start_[current_];
+#endif
 }
 
 void StoreBuffer::ConcurrentlyProcessStoreBuffer() {
+#ifdef V8_NO_GC
+  DCHECK(this->Empty());
+#else
   base::MutexGuard guard(&mutex_);
   int other = (current_ + 1) % kStoreBuffers;
   MoveEntriesToRememberedSet(other);
   task_running_ = false;
+#endif
 }
 
 }  // namespace internal
