@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1e80b2c_d451c482",
+        "filename": "third_party/wasm-api/example/hello.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-04-12T12:31:11Z",
+      "side": 1,
+      "message": "Could code be shared more, the run functions seem to follow roughly the same pattern?",
+      "revId": "776b570ca1ec4b37a0f004cf0e5e43aa2931ee1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86b32a14_77ff0ee7",
+        "filename": "third_party/wasm-api/example/hello.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-04-12T12:31:11Z",
+      "side": 1,
+      "message": "Should such error cases maybe make the progs exit code non-zero?",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 11
+      },
+      "revId": "776b570ca1ec4b37a0f004cf0e5e43aa2931ee1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "405ae0ea_73984d34",
+        "filename": "tools/run-wasm-api-tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-04-12T12:31:11Z",
+      "side": 1,
+      "message": "Is this working on windows? If not you might need to use path.join in this file instead.",
+      "range": {
+        "startLine": 34,
+        "startChar": 15,
+        "endLine": 34,
+        "endChar": 16
+      },
+      "revId": "776b570ca1ec4b37a0f004cf0e5e43aa2931ee1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8b1c850_f02d02bd",
+        "filename": "tools/run-wasm-api-tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-04-12T12:31:11Z",
+      "side": 1,
+      "message": "This looks like you write to the outdir of the build. It\u0027d be desired to leave it untouched. Having stuff lying around from previous builds might be error prone when this is run on different bots from a pool.\n\nHow about doing all writes to a fresh tmp dir? Or make the client pass an empty tmp dir as param? And make it the client\u0027s responsibility to clean it up. That\u0027d make debugging easier.",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 49
+      },
+      "revId": "776b570ca1ec4b37a0f004cf0e5e43aa2931ee1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b172afc5_21730e4c",
+        "filename": "tools/run-wasm-api-tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-04-12T12:31:11Z",
+      "side": 1,
+      "message": "Maybe argparse? Up to you if you maintain it :)",
+      "range": {
+        "startLine": 113,
+        "startChar": 6,
+        "endLine": 113,
+        "endChar": 19
+      },
+      "revId": "776b570ca1ec4b37a0f004cf0e5e43aa2931ee1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0518dcf_4587177c",
+        "filename": "tools/run-wasm-api-tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-04-12T12:31:11Z",
+      "side": 1,
+      "message": "Maybe use set() to simplify this code? If order should be deterministic, maybe just use ordered(custom_languages) below to have it alphabetic?",
+      "range": {
+        "startLine": 130,
+        "startChar": 45,
+        "endLine": 130,
+        "endChar": 77
+      },
+      "revId": "776b570ca1ec4b37a0f004cf0e5e43aa2931ee1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffbea44e_06e335af",
+        "filename": "tools/run-wasm-api-tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-04-12T12:31:11Z",
+      "side": 1,
+      "message": "Maybe add a warning else-case for typos?",
+      "range": {
+        "startLine": 136,
+        "startChar": 6,
+        "endLine": 136,
+        "endChar": 10
+      },
+      "revId": "776b570ca1ec4b37a0f004cf0e5e43aa2931ee1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64d54b23_29f8d091",
+        "filename": "tools/run-wasm-api-tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-04-12T12:31:11Z",
+      "side": 1,
+      "message": "nit: More pythonic:\nif custom_compilers:",
+      "range": {
+        "startLine": 138,
+        "startChar": 4,
+        "endLine": 138,
+        "endChar": 33
+      },
+      "revId": "776b570ca1ec4b37a0f004cf0e5e43aa2931ee1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
