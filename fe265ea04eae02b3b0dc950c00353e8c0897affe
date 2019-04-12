@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0e0d0e1_59892e39",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1267,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-04-12T10:52:45Z",
+      "side": 1,
+      "message": "Is it save to set the setter? Don\u0027t we have ICs that embed the accessor pair? I thought until now we considered accessorpairs immutable.\n\nAlso, since you eagerly instantiate all of them: what about lazy accessor pairs that appear after InstallDebugBreakTrampoline? (I guess this isn\u0027t necessary for *code* since it can\u0027t have been set in code that didn\u0027t exist yet?)",
+      "revId": "fe265ea04eae02b3b0dc950c00353e8c0897affe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
