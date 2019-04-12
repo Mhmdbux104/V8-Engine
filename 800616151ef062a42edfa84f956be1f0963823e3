@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f20a4a4_9352daf0",
+        "filename": "BUILD.gn",
+        "patchSetId": 16
+      },
+      "lineNbr": 4217,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2019-04-12T02:00:45Z",
+      "side": 1,
+      "message": "If you remove the chromium_code config, you _must_ add the no_chromium_code config, else targets will miss important compile flags all targets should have.",
+      "revId": "800616151ef062a42edfa84f956be1f0963823e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
