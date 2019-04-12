@@ -1751,7 +1751,11 @@ Type Typer::Visitor::JSCallTyper(Type fun, Typer* t) {
 
     // Set functions.
     case Builtins::kSetPrototypeAdd:
+    case Builtins::kSetPrototypeDifference:
     case Builtins::kSetPrototypeEntries:
+    case Builtins::kSetPrototypeIntersection:
+    case Builtins::kSetPrototypeSymmetricDifference:
+    case Builtins::kSetPrototypeUnion:
     case Builtins::kSetPrototypeValues:
       return Type::OtherObject();
     case Builtins::kSetPrototypeClear:
@@ -1759,6 +1763,9 @@ Type Typer::Visitor::JSCallTyper(Type fun, Typer* t) {
       return Type::Undefined();
     case Builtins::kSetPrototypeDelete:
     case Builtins::kSetPrototypeHas:
+    case Builtins::kSetPrototypeIsDisjointFrom:
+    case Builtins::kSetPrototypeIsSubsetOf:
+    case Builtins::kSetPrototypeIsSupersetOf:
       return Type::Boolean();
 
     // WeakMap functions.

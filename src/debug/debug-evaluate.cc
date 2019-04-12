@@ -691,10 +691,17 @@ DebugInfo::SideEffectState BuiltinGetSideEffectState(Builtins::Name id) {
     case Builtins::kBigIntPrototypeValueOf:
     // Set builtins.
     case Builtins::kSetConstructor:
+    case Builtins::kSetPrototypeDifference:
     case Builtins::kSetPrototypeEntries:
     case Builtins::kSetPrototypeForEach:
     case Builtins::kSetPrototypeGetSize:
     case Builtins::kSetPrototypeHas:
+    case Builtins::kSetPrototypeIntersection:
+    case Builtins::kSetPrototypeIsDisjointFrom:
+    case Builtins::kSetPrototypeIsSubsetOf:
+    case Builtins::kSetPrototypeIsSupersetOf:
+    case Builtins::kSetPrototypeSymmetricDifference:
+    case Builtins::kSetPrototypeUnion:
     case Builtins::kSetPrototypeValues:
     // WeakSet builtins.
     case Builtins::kWeakSetConstructor:

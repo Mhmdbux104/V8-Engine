@@ -2120,6 +2120,10 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                        Node* arg2 = nullptr);
   void ThrowTypeError(Node* context, MessageTemplate message,
                       char const* arg0 = nullptr, char const* arg1 = nullptr);
+  void ThrowTypeError(Node* context, MessageTemplate message, char const* arg0,
+                      Node* arg1);
+  void ThrowTypeError(Node* context, MessageTemplate message, Node* arg0,
+                      char const* arg1, Node* arg2);
   void ThrowTypeError(Node* context, MessageTemplate message, Node* arg0,
                       Node* arg1 = nullptr, Node* arg2 = nullptr);
 

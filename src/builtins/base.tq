@@ -407,8 +407,14 @@ const ITERATOR_RESULT_MAP_INDEX: constexpr NativeContextSlot
     generates 'Context::ITERATOR_RESULT_MAP_INDEX';
 const JS_ARRAY_PACKED_SMI_ELEMENTS_MAP_INDEX: constexpr NativeContextSlot
     generates 'Context::JS_ARRAY_PACKED_SMI_ELEMENTS_MAP_INDEX';
+const JS_SET_FUN_INDEX: constexpr NativeContextSlot
+    generates 'Context::JS_SET_FUN_INDEX';
 const PROXY_REVOCABLE_RESULT_MAP_INDEX: constexpr NativeContextSlot
     generates 'Context::PROXY_REVOCABLE_RESULT_MAP_INDEX';
+const SET_ADD_INDEX: constexpr NativeContextSlot
+    generates 'Context::SET_ADD_INDEX';
+const SET_HAS_INDEX: constexpr NativeContextSlot
+    generates 'Context::SET_HAS_INDEX';
 extern operator '[]' macro LoadContextElement(
     NativeContext, NativeContextSlot): Object;
 extern operator '[]=' macro StoreContextElement(
@@ -736,6 +742,8 @@ const kCalledNonCallable: constexpr MessageTemplate
     generates 'MessageTemplate::kCalledNonCallable';
 const kCalledOnNullOrUndefined: constexpr MessageTemplate
     generates 'MessageTemplate::kCalledOnNullOrUndefined';
+const kFirstArgumentRequiresObject: constexpr MessageTemplate
+    generates 'MessageTemplate::kFirstArgumentRequiresObject';
 const kInvalidOffset: constexpr MessageTemplate
     generates 'MessageTemplate::kInvalidOffset';
 const kInvalidTypedArrayLength: constexpr MessageTemplate
@@ -756,6 +764,8 @@ const kTypedArrayTooShort: constexpr MessageTemplate
     generates 'MessageTemplate::kTypedArrayTooShort';
 const kInvalidCountValue: constexpr MessageTemplate
     generates 'MessageTemplate::kInvalidCountValue';
+const kPropertyNotFunction: constexpr MessageTemplate
+    generates 'MessageTemplate::kPropertyNotFunction';
 const kProxyNonObject: constexpr MessageTemplate
     generates 'MessageTemplate::kProxyNonObject';
 const kProxyHandlerOrTargetRevoked: constexpr MessageTemplate
@@ -969,6 +979,10 @@ extern macro ThrowTypeError(implicit context: Context)(
 extern macro ThrowTypeError(implicit context: Context)(
     constexpr MessageTemplate, constexpr string): never;
 extern macro ThrowTypeError(implicit context: Context)(
+    constexpr MessageTemplate, constexpr string, Object): never;
+extern macro ThrowTypeError(implicit context: Context)(
+    constexpr MessageTemplate, Object, constexpr string, Object): never;
+extern macro ThrowTypeError(implicit context: Context)(
     constexpr MessageTemplate, Object): never;
 extern macro ThrowTypeError(implicit context: Context)(
     constexpr MessageTemplate, Object, Object, Object): never;
@@ -981,6 +995,7 @@ extern macro EnsureArrayPushable(Map): ElementsKind
     labels Bailout;
 extern macro EnsureArrayLengthWritable(Map) labels Bailout;
 // TODO: Reduce duplication once varargs are supported in macros.
+extern macro Construct(implicit context: Context)(Constructor): JSReceiver;
 extern macro Construct(implicit context: Context)(
     Constructor, Object): JSReceiver;
 extern macro Construct(implicit context: Context)(
@@ -1912,6 +1927,16 @@ macro GetArrayBufferNoInitFunction(implicit context: Context)(): JSFunction {
       LoadNativeContext(context)[ARRAY_BUFFER_NOINIT_FUN_INDEX]);
 }
 
+macro GetJSSetFunction(implicit context: Context)(): Constructor {
+  return UnsafeCast<Constructor>(LoadNativeContext(context)[JS_SET_FUN_INDEX]);
+}
+macro GetJSSetAddFunction(implicit context: Context)(): JSFunction {
+  return UnsafeCast<JSFunction>(LoadNativeContext(context)[SET_ADD_INDEX]);
+}
+macro GetJSSetHasFunction(implicit context: Context)(): JSFunction {
+  return UnsafeCast<JSFunction>(LoadNativeContext(context)[SET_HAS_INDEX]);
+}
+
 macro GetFastPackedSmiElementsJSArrayMap(implicit context: Context)(): Map {
   return UnsafeCast<Map>(
       LoadNativeContext(context)[JS_ARRAY_PACKED_SMI_ELEMENTS_MAP_INDEX]);
@@ -1920,6 +1945,11 @@ macro GetFastPackedSmiElementsJSArrayMap(implicit context: Context)(): Map {
 macro GetProxyRevocableResultMap(implicit context: Context)(): Map {
   return UnsafeCast<Map>(
       LoadNativeContext(context)[PROXY_REVOCABLE_RESULT_MAP_INDEX]);
+}
+
+macro GetIteratorResultMap(implicit context: Context)(): Map {
+  return Cast<Map>(LoadNativeContext(context)[ITERATOR_RESULT_MAP_INDEX])
+      otherwise unreachable;
 }
 
 extern transitioning macro Call(Context, Callable, Object): Object;
@@ -2204,6 +2234,16 @@ transitioning macro GetLengthProperty(implicit context: Context)(o: Object):
   label ToLength(length: Object) deferred {
     return ToLength_Inline(context, length);
   }
+}
+
+// Implements spec steps of the form:
+// Let fn be ? Get(o, "name").
+// If IsCallable(fn) is false, throw a TypeError exception.
+transitioning macro GetMethod(implicit context: Context)(
+    o: Object, name: constexpr string): Callable {
+  const value = GetProperty(o, name);
+  return Cast<Callable>(value)
+      otherwise ThrowTypeError(kPropertyNotFunction, value, name, o);
 }
 
 extern macro NumberToString(Number): String;
