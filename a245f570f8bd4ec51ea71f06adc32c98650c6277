@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "ce9c9686_5ad48d95",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 7223,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-04-12T08:15:17Z",
+      "side": 1,
+      "message": "Should we give the choice of the data structure to the embedder?\n\nSince the stack iterator scans the stack in linear order, can we provide an ordered list of ranges (e.g. std::vector of pairs)?\n\nThe embedder can then chose how to process it (e.g. merge with other ranges in O(n), do binary search, put into {unordered_}map).",
+      "range": {
+        "startLine": 7223,
+        "startChar": 4,
+        "endLine": 7223,
+        "endChar": 12
+      },
+      "revId": "a245f570f8bd4ec51ea71f06adc32c98650c6277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "29fc8544_8d2638cb",
         "filename": "src/heap/embedder-tracing.cc",
         "patchSetId": 3
