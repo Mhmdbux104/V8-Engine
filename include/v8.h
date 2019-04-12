@@ -18,6 +18,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <map>
 #include <memory>
 #include <utility>
 #include <vector>
@@ -7218,6 +7219,11 @@ class V8_EXPORT EmbedderHeapTracer {
     kEmpty,
   };
 
+  struct V8State {
+    // Sort array of V8 stack ranges.
+    std::vector<std::pair<void*, void*>> stack_ranges;
+  };
+
   /**
    * Interface for iterating through TracedGlobal handles.
    */
@@ -7280,7 +7286,12 @@ class V8_EXPORT EmbedderHeapTracer {
    * Called upon entering the final marking pause. No more incremental marking
    * steps will follow this call.
    */
-  virtual void EnterFinalPause(EmbedderStackState stack_state) = 0;
+  V8_DEPRECATE_SOON(
+      "Use version with V8 and embedder stack parameters.",
+      virtual void EnterFinalPause(EmbedderStackState stack_state)) {}
+
+  virtual void EnterFinalPause(V8State v8_state,
+                               EmbedderStackState embedder_stack_state);
 
   /*
    * Called by the embedder to request immediate finalization of the currently
