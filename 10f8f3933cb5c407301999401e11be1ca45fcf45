@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "950a08df_dca272af",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 914,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-04-12T14:15:16Z",
+      "side": 1,
+      "message": "Just a random thought - seeing this pattern of {bool serialized_member_, pointer member_} variable couples around, I\u0027m wondering if we could instead store Optional\u003cpointer\u003e\u0027s here?",
+      "range": {
+        "startLine": 913,
+        "startChar": 0,
+        "endLine": 914,
+        "endChar": 41
+      },
+      "revId": "10f8f3933cb5c407301999401e11be1ca45fcf45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e763a7d3_59c8f20c",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2990,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-04-12T14:15:16Z",
+      "side": 1,
+      "message": "Nit: It\u0027s not super nice that we duplicate the logic from HeapObject::IsUniqueName, but I can\u0027t think of a good way to avoid it right now. What about putting a comment here (and/or there) - \"Please keep in sync with...\"?",
+      "range": {
+        "startLine": 2990,
+        "startChar": 14,
+        "endLine": 2990,
+        "endChar": 26
+      },
+      "revId": "10f8f3933cb5c407301999401e11be1ca45fcf45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81006ad6_2e83f840",
+        "filename": "src/compiler/node-matchers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-04-12T14:15:16Z",
+      "side": 1,
+      "message": "Nice!",
+      "range": {
+        "startLine": 199,
+        "startChar": 2,
+        "endLine": 199,
+        "endChar": 15
+      },
+      "revId": "10f8f3933cb5c407301999401e11be1ca45fcf45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
