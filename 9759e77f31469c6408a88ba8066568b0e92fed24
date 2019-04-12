@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6825b3c0_d5185427",
+        "filename": "test/cctest/heap/test-iterators.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-04-12T12:17:49Z",
+      "side": 1,
+      "message": "Rename it to CreateWritableObject",
+      "range": {
+        "startLine": 49,
+        "startChar": 7,
+        "endLine": 49,
+        "endChar": 19
+      },
+      "revId": "9759e77f31469c6408a88ba8066568b0e92fed24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
