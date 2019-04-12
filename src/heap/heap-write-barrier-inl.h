@@ -146,118 +146,150 @@ inline void MarkingBarrierInternal(HeapObject object, Address slot,
 }  // namespace heap_internals
 
 inline void WriteBarrierForCode(Code host, RelocInfo* rinfo, Object value) {
+#ifndef V8_NO_GC
   DCHECK(!HasWeakHeapObjectTag(value));
   if (!value->IsHeapObject()) return;
   HeapObject object = HeapObject::cast(value);
   GenerationalBarrierForCode(host, rinfo, object);
   MarkingBarrierForCode(host, rinfo, object);
+#endif
 }
 
 inline void WriteBarrierForCode(Code host) {
+#ifndef V8_NO_GC
   Heap_WriteBarrierForCodeSlow(host);
+#endif
 }
 
 inline void GenerationalBarrier(HeapObject object, ObjectSlot slot,
                                 Object value) {
+#ifndef V8_NO_GC
   DCHECK(!HasWeakHeapObjectTag(*slot));
   DCHECK(!HasWeakHeapObjectTag(value));
   if (!value->IsHeapObject()) return;
   heap_internals::GenerationalBarrierInternal(object, slot.address(),
                                               HeapObject::cast(value));
+#endif
 }
 
 inline void GenerationalEphemeronKeyBarrier(EphemeronHashTable table,
                                             ObjectSlot slot, Object value) {
+#ifndef V8_NO_GC
   DCHECK(!HasWeakHeapObjectTag(*slot));
   DCHECK(!HasWeakHeapObjectTag(value));
   DCHECK(value->IsHeapObject());
   heap_internals::GenerationalEphemeronKeyBarrierInternal(
       table, slot.address(), HeapObject::cast(value));
+#endif
 }
 
 inline void GenerationalBarrier(HeapObject object, MaybeObjectSlot slot,
                                 MaybeObject value) {
+#ifndef V8_NO_GC
   HeapObject value_heap_object;
   if (!value->GetHeapObject(&value_heap_object)) return;
   heap_internals::GenerationalBarrierInternal(object, slot.address(),
                                               value_heap_object);
+#endif
 }
 
 inline void GenerationalBarrierForElements(Heap* heap, FixedArray array,
                                            int offset, int length) {
+#ifndef V8_NO_GC
   heap_internals::MemoryChunk* array_chunk =
       heap_internals::MemoryChunk::FromHeapObject(array);
   if (array_chunk->InYoungGeneration()) return;
 
   Heap_GenerationalBarrierForElementsSlow(heap, array, offset, length);
+#endif
 }
 
 inline void GenerationalBarrierForCode(Code host, RelocInfo* rinfo,
                                        HeapObject object) {
+#ifndef V8_NO_GC
   heap_internals::MemoryChunk* object_chunk =
       heap_internals::MemoryChunk::FromHeapObject(object);
   if (!object_chunk->InYoungGeneration()) return;
   Heap_GenerationalBarrierForCodeSlow(host, rinfo, object);
+#endif
 }
 
 inline void MarkingBarrier(HeapObject object, ObjectSlot slot, Object value) {
+#ifndef V8_NO_GC
   DCHECK_IMPLIES(slot.address() != kNullAddress, !HasWeakHeapObjectTag(*slot));
   DCHECK(!HasWeakHeapObjectTag(value));
   if (!value->IsHeapObject()) return;
   heap_internals::MarkingBarrierInternal(object, slot.address(),
                                          HeapObject::cast(value));
+#endif
 }
 
 inline void MarkingBarrier(HeapObject object, MaybeObjectSlot slot,
                            MaybeObject value) {
+#ifndef V8_NO_GC
   HeapObject value_heap_object;
   if (!value->GetHeapObject(&value_heap_object)) return;
   heap_internals::MarkingBarrierInternal(object, slot.address(),
                                          value_heap_object);
+#endif
 }
 
 inline void MarkingBarrierForElements(Heap* heap, HeapObject object) {
+#ifndef V8_NO_GC
   heap_internals::MemoryChunk* object_chunk =
       heap_internals::MemoryChunk::FromHeapObject(object);
   if (!object_chunk->IsMarking()) return;
 
   Heap_MarkingBarrierForElementsSlow(heap, object);
+#endif
 }
 
 inline void MarkingBarrierForCode(Code host, RelocInfo* rinfo,
                                   HeapObject object) {
+#ifndef V8_NO_GC
   DCHECK(!HasWeakHeapObjectTag(object.ptr()));
   heap_internals::MemoryChunk* object_chunk =
       heap_internals::MemoryChunk::FromHeapObject(object);
   if (!object_chunk->IsMarking()) return;
   Heap_MarkingBarrierForCodeSlow(host, rinfo, object);
+#endif
 }
 
 inline void MarkingBarrierForDescriptorArray(Heap* heap, HeapObject host,
                                              HeapObject descriptor_array,
                                              int number_of_own_descriptors) {
+#ifndef V8_NO_GC
   heap_internals::MemoryChunk* chunk =
       heap_internals::MemoryChunk::FromHeapObject(descriptor_array);
   if (!chunk->IsMarking()) return;
 
   Heap_MarkingBarrierForDescriptorArraySlow(heap, host, descriptor_array,
                                             number_of_own_descriptors);
+#endif
 }
 
 inline WriteBarrierMode GetWriteBarrierModeForObject(
     HeapObject object, const DisallowHeapAllocation* promise) {
+#ifdef V8_NO_GC
+  return SKIP_WRITE_BARRIER;
+#else
   DCHECK(Heap_PageFlagsAreConsistent(object));
   heap_internals::MemoryChunk* chunk =
       heap_internals::MemoryChunk::FromHeapObject(object);
   if (chunk->IsMarking()) return UPDATE_WRITE_BARRIER;
   if (chunk->InYoungGeneration()) return SKIP_WRITE_BARRIER;
   return UPDATE_WRITE_BARRIER;
+#endif
 }
 
 inline bool ObjectInYoungGeneration(const Object object) {
+#ifdef V8_NO_GC
+  return false;
+#else
   if (object.IsSmi()) return false;
   return heap_internals::MemoryChunk::FromHeapObject(HeapObject::cast(object))
       ->InYoungGeneration();
+#endif
 }
 
 inline Heap* GetHeapFromWritableObject(const HeapObject object) {
