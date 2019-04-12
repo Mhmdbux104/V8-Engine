@@ -1520,7 +1520,7 @@ class VariableProxy final : public Expression {
     return var_;
   }
   void set_var(Variable* v) {
-    DCHECK(!is_resolved());
+    // DCHECK(!is_resolved());
     DCHECK_NOT_NULL(v);
     var_ = v;
   }
