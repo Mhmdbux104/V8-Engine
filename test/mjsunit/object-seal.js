@@ -402,6 +402,7 @@ function testPackedSealedArray1(obj) {
   // Verify that the length can't be written by builtins.
   assertThrows(function() { obj.pop(); }, TypeError);
   assertThrows(function() { obj.push(1); }, TypeError);
+  assertThrows(function() { obj.shift(); }, TypeError);
   assertThrows(function() { obj.unshift(1); }, TypeError);
   assertThrows(function() { obj.splice(0); }, TypeError);
   assertDoesNotThrow(function() { obj.splice(0, 0); });
@@ -530,3 +531,9 @@ assertEquals(arr, ['a', 0.5]);
 Object.seal(arr);
 arr = arr.concat([1.5, 'b']);
 assertEquals(arr, ['a', 0.5, 1.5, 'b']);
+
+// Regression test with simple array
+var arr = ['a'];
+Object.seal(arr);
+arr[0] = 'b';
+assertEquals(arr[0], 'b');
