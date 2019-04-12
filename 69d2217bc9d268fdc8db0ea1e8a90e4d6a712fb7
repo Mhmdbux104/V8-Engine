@@ -16,6 +16,24 @@
       "revId": "69d2217bc9d268fdc8db0ea1e8a90e4d6a712fb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f450ddf0_76e25479",
+        "filename": "src/lookup.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-04-12T17:26:09Z",
+      "side": 1,
+      "message": "Yes, you are right!",
+      "parentUuid": "eb3a55a0_aea6060d",
+      "revId": "69d2217bc9d268fdc8db0ea1e8a90e4d6a712fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
