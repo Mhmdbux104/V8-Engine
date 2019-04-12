@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bbc09b35_dcf6cf7c",
+        "filename": "test/mjsunit/testcfg.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-04-12T12:30:50Z",
+      "side": 0,
+      "message": "Why is this one removed? Also this file is only referenced in this testcfg.py. If we indeed do not need it anymore, please also remove the file as part of this CL.",
+      "range": {
+        "startLine": 70,
+        "startChar": 7,
+        "endLine": 70,
+        "endChar": 30
+      },
+      "revId": "5292b45bdb4d735bbde610cd9c19c0e7b75d45db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
