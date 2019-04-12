@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "69af0a34_9de4b462",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 914,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-04-12T15:52:06Z",
+      "side": 1,
+      "message": "In these cases we could just check for non-null instead of having the boolean. In other cases the boolean makes sense because there are several things that get serialized together. I\u0027ll add this to the list of clean-up tasks. In some cases I\u0027m not sure we even want to keep serialization so fine-grained.",
+      "parentUuid": "950a08df_dca272af",
+      "range": {
+        "startLine": 913,
+        "startChar": 0,
+        "endLine": 914,
+        "endChar": 41
+      },
+      "revId": "10f8f3933cb5c407301999401e11be1ca45fcf45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e763a7d3_59c8f20c",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "10f8f3933cb5c407301999401e11be1ca45fcf45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b598cb8_89e7aeb4",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2990,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-04-12T15:52:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e763a7d3_59c8f20c",
+      "range": {
+        "startLine": 2990,
+        "startChar": 14,
+        "endLine": 2990,
+        "endChar": 26
+      },
+      "revId": "10f8f3933cb5c407301999401e11be1ca45fcf45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
