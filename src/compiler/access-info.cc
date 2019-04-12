@@ -326,7 +326,11 @@ bool AccessInfoFactory::ComputeDataFieldAccessInfo(
   MaybeHandle<Map> field_map;
   if (details_representation.IsSmi()) {
     field_type = Type::SignedSmall();
+#ifdef V8_COMPRESS_POINTERS
+    field_representation = MachineRepresentation::kCompressedSigned;
+#else
     field_representation = MachineRepresentation::kTaggedSigned;
+#endif
   } else if (details_representation.IsDouble()) {
     field_type = type_cache_->kFloat64;
     field_representation = MachineRepresentation::kFloat64;
