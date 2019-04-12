@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d515e11a_2f857bc9",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 7222,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-04-12T08:46:10Z",
+      "side": 1,
+      "message": "Named it V8State for now. I think we would exclude non-V8 parts of the stack (if we can) from Blink directly.\n\nI am not super excited about the API, so I will rethink this after a round of local experiments.",
+      "parentUuid": "c288d6a3_2ebba708",
+      "range": {
+        "startLine": 7222,
+        "startChar": 9,
+        "endLine": 7222,
+        "endChar": 21
+      },
+      "revId": "a245f570f8bd4ec51ea71f06adc32c98650c6277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ce9c9686_5ad48d95",
         "filename": "include/v8.h",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "62500f85_e2556a02",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 7223,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-04-12T08:46:10Z",
+      "side": 1,
+      "message": "map-\u003evector\n\nI initially had vector, then thought we may need upper/lower bound. Since we walk the stack from bottom to top though vector should be good enough.",
+      "parentUuid": "ce9c9686_5ad48d95",
+      "range": {
+        "startLine": 7223,
+        "startChar": 4,
+        "endLine": 7223,
+        "endChar": 12
+      },
+      "revId": "a245f570f8bd4ec51ea71f06adc32c98650c6277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "29fc8544_8d2638cb",
         "filename": "src/heap/embedder-tracing.cc",
         "patchSetId": 3
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "7b273641_d5681550",
+        "filename": "src/heap/embedder-tracing.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-04-12T08:46:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29fc8544_8d2638cb",
+      "revId": "a245f570f8bd4ec51ea71f06adc32c98650c6277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1418efc_8c6dbaf8",
         "filename": "src/heap/embedder-tracing.cc",
         "patchSetId": 3
@@ -79,6 +145,24 @@
       "revId": "a245f570f8bd4ec51ea71f06adc32c98650c6277",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3b1e1ff_737eeaa1",
+        "filename": "src/heap/embedder-tracing.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-04-12T08:46:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1418efc_8c6dbaf8",
+      "revId": "a245f570f8bd4ec51ea71f06adc32c98650c6277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
