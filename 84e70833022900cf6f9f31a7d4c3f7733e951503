@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20dd96e0_d12af66a",
+        "filename": "src/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2310,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-04-12T10:57:03Z",
+      "side": 1,
+      "message": "Just a comment: Since this pattern is appearing in a lot of places, can we have a combined check? Perhaps IsSmiOrObjectElementsKindForRead(...) or so. If we simply have ForRead and ForWrite you\u0027d be forced to think about how you\u0027re going to use it only, and will flush out all the places where this happens.",
+      "revId": "84e70833022900cf6f9f31a7d4c3f7733e951503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
