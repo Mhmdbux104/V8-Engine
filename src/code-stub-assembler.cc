@@ -5858,11 +5858,24 @@ void CodeStubAssembler::ThrowRangeError(Node* context, MessageTemplate message,
 
 void CodeStubAssembler::ThrowTypeError(Node* context, MessageTemplate message,
                                        char const* arg0, char const* arg1) {
-  Node* arg0_node = nullptr;
-  if (arg0) arg0_node = StringConstant(arg0);
   Node* arg1_node = nullptr;
   if (arg1) arg1_node = StringConstant(arg1);
-  ThrowTypeError(context, message, arg0_node, arg1_node);
+  ThrowTypeError(context, message, arg0, arg1_node);
+}
+
+void CodeStubAssembler::ThrowTypeError(Node* context, MessageTemplate message,
+                                       char const* arg0, Node* arg1) {
+  Node* arg0_node = nullptr;
+  if (arg0) arg0_node = StringConstant(arg0);
+  ThrowTypeError(context, message, arg0_node, arg1);
+}
+
+void CodeStubAssembler::ThrowTypeError(Node* context, MessageTemplate message,
+                                       Node* arg0, char const* arg1,
+                                       Node* arg2) {
+  Node* arg1_node = nullptr;
+  if (arg1) arg1_node = StringConstant(arg1);
+  ThrowTypeError(context, message, arg0, arg1_node, arg2);
 }
 
 void CodeStubAssembler::ThrowTypeError(Node* context, MessageTemplate message,

@@ -1,0 +1,372 @@
+// Copyright 2018 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+namespace set {
+  // https://tc39.github.io/proposal-set-methods/#AddEntryFromIterable
+  transitioning macro AddEntryFromIterable(implicit context: Context)(
+      target: Object, iterable: Object, adder: Callable): Object {
+    // 1. If IsCallable(adder) is false, throw a TypeError exception.
+    // Omitted: this step must be performed by the caller because they have
+    // better ability to create sensible error messages.
+
+    // 2. Let iteratorRecord be ? GetIterator(iterable).
+    const iteratorRecord = iterator::GetIterator(iterable);
+    const fastIteratorResultMap = GetIteratorResultMap();
+
+    // 3. Repeat,
+    while (true) {
+      // a. Let next be ? IteratorStep(iteratorRecord).
+      // b. If next is false, return target.
+      const next = iterator::IteratorStep(iteratorRecord, fastIteratorResultMap)
+          otherwise return target;
+
+      // c. Let nextValue be ? IteratorValue(next).
+      const nextValue = iterator::IteratorValue(next, fastIteratorResultMap);
+
+      // d. Let status be Call(adder, target, « nextValue »).
+      // e. If status is an abrupt completion, return
+      //    ? IteratorClose(iteratorRecord, status).
+      try {
+        Call(context, adder, target, nextValue);
+      } catch (e) deferred {
+        iterator::IteratorCloseOnException(iteratorRecord, e);
+      }
+    }
+
+    unreachable;
+  }
+
+  transitioning macro SetSpeciesConstructor(implicit context: Context)(
+      set: JSReceiver): Constructor {
+    return Cast<Constructor>(SpeciesConstructor(set, GetJSSetFunction()))
+        otherwise unreachable;
+  }
+
+  macro CheckReceiver(implicit context: Context)(
+      receiver: Object, methodName: constexpr string): JSReceiver {
+    return Cast<JSReceiver>(receiver) otherwise ThrowTypeError(
+        kIncompatibleMethodReceiver, methodName, receiver);
+  }
+
+  // https://tc39.github.io/proposal-set-methods/#Set.prototype.union
+  transitioning javascript builtin
+  SetPrototypeUnion(context: Context, receiver: Object, iterable: Object):
+      Object {
+    // 1. Let set be the this value.
+    // 2. If Type(set) is not Object, throw a TypeError exception.
+    const set = CheckReceiver(receiver, 'Set.prototype.union');
+
+    // 3. Let Ctr be ? SpeciesConstructor(set, %Set%).
+    const ctr = SetSpeciesConstructor(set);
+
+    // 4. Let newSet be ? Construct(Ctr, set).
+    const newSet = Construct(ctr, set);
+
+    // 5. Let adder be ? Get(newSet, "add").
+    // 6. Return ? AddEntryFromIterable(newSet, iterable, adder).
+    const adder = GetMethod(newSet, 'add');
+    return AddEntryFromIterable(newSet, iterable, adder);
+  }
+
+  // https://tc39.github.io/proposal-set-methods/#Set.prototype.intersection
+  transitioning javascript builtin
+  SetPrototypeIntersection(
+      context: Context, receiver: Object, iterable: Object): Object {
+    // 1. Let set be the this value.
+    // 2. If Type(set) is not Object, throw a TypeError exception.
+    const set = CheckReceiver(receiver, 'Set.prototype.intersection');
+
+    // 3. Let Ctr be ? SpeciesConstructor(set, %Set%).
+    const ctr = SetSpeciesConstructor(set);
+
+    // 4. Let newSet be ? Construct(Ctr).
+    const newSet = Construct(ctr);
+
+    // 5. Let hasCheck be ? Get(set, "has").
+    // 6. If IsCallable(hasCheck) is false, throw a TypeError exception.
+    const hasCheck = GetMethod(set, 'has');
+
+    // 7. Let adder be ? Get(newSet, "add").
+    // 8. If IsCallable(adder) is false, throw a TypeError exception.
+    const adder = GetMethod(newSet, 'add');
+
+    // 9. Let iteratorRecord be ? GetIterator(iterable).
+    const iteratorRecord = iterator::GetIterator(iterable);
+    const fastIteratorResultMap = GetIteratorResultMap();
+
+    // 10. Repeat,
+    while (true) {
+      // a. Let next be ? IteratorStep(iteratorRecord).
+      // b. If next is false, return newSet.
+      const next = iterator::IteratorStep(iteratorRecord, fastIteratorResultMap)
+          otherwise return newSet;
+
+      // c. Let nextValue be ? IteratorValue(next).
+      const nextValue = iterator::IteratorValue(next, fastIteratorResultMap);
+
+      // d. Let has be Call(hasCheck, set, « nextValue »).
+      // e. If has is an abrupt completion, return
+      //    ? IteratorClose(iteratorRecord, has). f. If has.[[Value]] is true,
+      //   i.  Let status be Call(adder, newSet, « nextValue »).
+      //   ii. If status is an abrupt completion, return
+      //       ? IteratorClose(iteratorRecord, status).
+      try {
+        if (Call(context, hasCheck, set, nextValue) == True) {
+          Call(context, adder, newSet, nextValue);
+        }
+      } catch (e) deferred {
+        iterator::IteratorCloseOnException(iteratorRecord, e);
+      }
+    }
+
+    unreachable;
+  }
+
+  // https://tc39.github.io/proposal-set-methods/#Set.prototype.difference
+  transitioning javascript builtin
+  SetPrototypeDifference(context: Context, receiver: Object, iterable: Object):
+      Object {
+    // 1. Let set be the this value.
+    // 2. If Type(set) is not Object, throw a TypeError exception.
+    const set = CheckReceiver(receiver, 'Set.prototype.difference');
+
+    // 3. Let Ctr be ? SpeciesConstructor(set, %Set%).
+    const ctr = SetSpeciesConstructor(set);
+
+    // 4. Let newSet be ? Construct(Ctr, set).
+    const newSet = Construct(ctr, set);
+
+    // 5. Let remover be ? Get(newSet, "delete").
+    // 6. If IsCallable(remover) is false, throw a TypeError exception.
+    const remover = GetMethod(newSet, 'delete');
+
+    // 7. Let iteratorRecord be ? GetIterator(iterable).
+    const iteratorRecord = iterator::GetIterator(iterable);
+    const fastIteratorResultMap = GetIteratorResultMap();
+
+    // 8. Repeat,
+    while (true) {
+      // a. Let next be ? IteratorStep(iteratorRecord).
+      // b. If next is false, return newSet.
+      const next = iterator::IteratorStep(iteratorRecord, fastIteratorResultMap)
+          otherwise return newSet;
+
+      // c. Let nextValue be ? IteratorValue(next).
+      const nextValue = iterator::IteratorValue(next, fastIteratorResultMap);
+
+      // d. Let status be Call(remover, newSet, « nextValue »).
+      // e. If status is an abrupt completion, return
+      //    ? IteratorClose(iteratorRecord, status).
+      try {
+        Call(context, remover, newSet, nextValue);
+      } catch (e) deferred {
+        iterator::IteratorCloseOnException(iteratorRecord, e);
+      }
+    }
+
+    unreachable;
+  }
+
+  // https://tc39.github.io/proposal-set-methods/#Set.prototype.symmetricDifference
+  transitioning javascript builtin
+  SetPrototypeSymmetricDifference(
+      context: Context, receiver: Object, iterable: Object): Object {
+    // 1. Let set be the this value.
+    // 2. If Type(set) is not Object, throw a TypeError exception.
+    const set = CheckReceiver(receiver, 'Set.prototype.symmetricDifference');
+
+    // 3. Let Ctr be ? SpeciesConstructor(set, %Set%).
+    const ctr = SetSpeciesConstructor(set);
+
+    // 4. Let newSet be ? Construct(Ctr, set).
+    const newSet = Construct(ctr, set);
+
+    // 5. Let remover be ? Get(newSet, "delete").
+    // 6. If IsCallable(remover) is false, throw a TypeError exception.
+    const remover = GetMethod(newSet, 'delete');
+
+    // 7. Let adder be ? Get(newSet, "add").
+    // 8. If IsCallable(adder) is false, throw a TypeError exception.
+    const adder = GetMethod(newSet, 'add');
+
+    // 9. Let iteratorRecord be ? GetIterator(iterable).
+    const iteratorRecord = iterator::GetIterator(iterable);
+    const fastIteratorResultMap = GetIteratorResultMap();
+
+    // 10. Repeat,
+    while (true) {
+      // a. Let next be ? IteratorStep(iteratorRecord).
+      // b. If next is false, return newSet.
+      const next = iterator::IteratorStep(iteratorRecord, fastIteratorResultMap)
+          otherwise return newSet;
+
+      // c. Let nextValue be ? IteratorValue(next).
+      const nextValue = iterator::IteratorValue(next, fastIteratorResultMap);
+
+      // d. Let removed be Call(remover, newSet, « nextValue »).
+      // e. If removed is an abrupt completion, return
+      //    ? IteratorClose(iteratorRecord, removed).
+      // f. If removed.[[Value]] is false,
+      //   i.  Let status be Call(adder, newSet, « nextValue »).
+      //   ii. If status is an abrupt completion, return
+      //       ? IteratorClose(iteratorRecord, status).
+      try {
+        if (Call(context, remover, newSet, nextValue) == False) {
+          Call(context, adder, newSet, nextValue);
+        }
+      } catch (e) deferred {
+        iterator::IteratorCloseOnException(iteratorRecord, e);
+      }
+    }
+
+    unreachable;
+  }
+
+  // https://tc39.github.io/proposal-set-methods/#Set.prototype.isSubsetOf
+  transitioning javascript builtin
+  SetPrototypeIsSubsetOf(context: Context, receiver: Object, iterable: Object):
+      Boolean {
+    // 1. Let set be the this value.
+    const set = receiver;
+
+    // 2. Let iteratorRecord be ? GetIterator(set).
+    const iteratorRecord = iterator::GetIterator(set);
+    const fastIteratorResultMap = GetIteratorResultMap();
+
+    // 3. If Type(iterable) is not Object, throw a TypeError exception.
+    // 4. Let otherSet be iterable.
+    let otherSet = Cast<JSReceiver>(iterable)
+        otherwise ThrowTypeError(
+        kFirstArgumentRequiresObject, 'Set.prototype.isSubsetOf');
+
+    // 5. Let hasCheck be ? Get(otherSet, "has").
+    let hasCheck = GetProperty(otherSet, 'has');
+
+    // 6. If IsCallable(hasCheck) is false,
+    if (!TaggedIsCallable(hasCheck)) {
+      // a. Let otherSet be ? Construct(%Set%).
+      otherSet = Construct(GetJSSetFunction());
+
+      // b. Perform ? AddEntryFromIterable(otherSet, iterable, %SetProto_add%).
+      AddEntryFromIterable(otherSet, iterable, GetJSSetAddFunction());
+
+      // c. Let hasCheck be %SetProto_has%.
+      hasCheck = GetJSSetHasFunction();
+    }
+
+    const hasfn = Cast<Callable>(hasCheck) otherwise unreachable;
+
+    // 7. Repeat,
+    while (true) {
+      // a. Let next be ? IteratorStep(iteratorRecord).
+      // b. If next is false, return true.
+      const next = iterator::IteratorStep(iteratorRecord, fastIteratorResultMap)
+          otherwise return True;
+
+      // c. Let nextValue be ? IteratorValue(next).
+      const nextValue = iterator::IteratorValue(next, fastIteratorResultMap);
+
+      // d. Let has be Call(hasCheck, otherSet, « nextValue »).
+      // e. If has is an abrupt completion, return
+      //    ? IteratorClose(iteratorRecord, has).
+      // f. If has.[[Value]] is false, return false.
+      try {
+        const has = Call(context, hasfn, otherSet, nextValue);
+        if (has == False) {
+          return False;
+        }
+      } catch (e) deferred {
+        iterator::IteratorCloseOnException(iteratorRecord, e);
+      }
+    }
+
+    unreachable;
+  }
+
+  // https://tc39.github.io/proposal-set-methods/#Set.prototype.isSupersetOf
+  transitioning javascript builtin
+  SetPrototypeIsSupersetOf(
+      context: Context, receiver: Object, iterable: Object): Boolean {
+    // 1. Let set be the this value.
+    // 2. If Type(set) is not Object, throw a TypeError exception.
+    const set = CheckReceiver(receiver, 'Set.prototype.isSupersetOf');
+
+    // 3. Let hasCheck be ? Get(set, "has").
+    // 4. If IsCallable(hasCheck) is false, throw a TypeError exception.
+    const hasCheck = GetMethod(set, 'has');
+
+    // 5. Let iteratorRecord be ? GetIterator(iterable).
+    const iteratorRecord = iterator::GetIterator(iterable);
+    const fastIteratorResultMap = GetIteratorResultMap();
+
+    // 6. Repeat,
+    while (true) {
+      // a. Let next be ? IteratorStep(iteratorRecord).
+      // b. If next is false, return true.
+      const next = iterator::IteratorStep(iteratorRecord, fastIteratorResultMap)
+          otherwise return True;
+
+      // c. Let nextValue be ? IteratorValue(next).
+      const nextValue = iterator::IteratorValue(next, fastIteratorResultMap);
+
+      // d. Let has be Call(hasCheck, set, « nextValue »).
+      // e. If has is an abrupt completion, return
+      //    ? IteratorClose(iteratorRecord, has).
+      // f. If has.[[Value]] is false, return false.
+      try {
+        const has = Call(context, hasCheck, set, nextValue);
+        if (has == False) {
+          return False;
+        }
+      } catch (e) deferred {
+        iterator::IteratorCloseOnException(iteratorRecord, e);
+      }
+    }
+
+    unreachable;
+  }
+
+  // https://tc39.github.io/proposal-set-methods/#Set.prototype.isDisjointFrom
+  transitioning javascript builtin
+  SetPrototypeIsDisjointFrom(
+      context: Context, receiver: Object, iterable: Object): Boolean {
+    // 1. Let set be the this value.
+    // 2. If Type(set) is not Object, throw a TypeError exception.
+    const set = CheckReceiver(receiver, 'Set.prototype.isDisjointFrom');
+
+    // 3. Let hasCheck be ? Get(set, "has").
+    // 4. If IsCallable(hasCheck) is false, throw a TypeError exception.
+    const hasCheck = GetMethod(set, 'has');
+
+    // 5. Let iteratorRecord be ? GetIterator(iterable).
+    const iteratorRecord = iterator::GetIterator(iterable);
+    const fastIteratorResultMap = GetIteratorResultMap();
+
+    // 6. Repeat,
+    while (true) {
+      // a. Let next be ? IteratorStep(iteratorRecord).
+      // b. If next is false, return true.
+      const next = iterator::IteratorStep(iteratorRecord, fastIteratorResultMap)
+          otherwise return True;
+
+      // c. Let nextValue be ? IteratorValue(next).
+      const nextValue = iterator::IteratorValue(next, fastIteratorResultMap);
+
+      // d. Let has be Call(hasCheck, set, « nextValue »).
+      // e. If has is an abrupt completion, return
+      //    ? IteratorClose(iteratorRecord, has).
+      // f. If has.[[Value]] is true, return false.
+      try {
+        const has = Call(context, hasCheck, set, nextValue);
+        if (has == True) {
+          return False;
+        }
+      } catch (e) deferred {
+        iterator::IteratorCloseOnException(iteratorRecord, e);
+      }
+    }
+
+    unreachable;
+  }
+}

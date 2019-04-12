@@ -4181,6 +4181,27 @@ void Genesis::InitializeGlobal_harmony_global() {
                         global_proxy, DONT_ENUM);
 }
 
+void Genesis::InitializeGlobal_harmony_set_methods() {
+  if (!FLAG_harmony_set_methods) return;
+
+  Handle<JSObject> set_prototype(native_context()->initial_set_prototype(),
+                                 isolate());
+  SimpleInstallFunction(isolate_, set_prototype, "union",
+                        Builtins::kSetPrototypeUnion, 1, true);
+  SimpleInstallFunction(isolate_, set_prototype, "intersection",
+                        Builtins::kSetPrototypeIntersection, 1, true);
+  SimpleInstallFunction(isolate_, set_prototype, "difference",
+                        Builtins::kSetPrototypeDifference, 1, true);
+  SimpleInstallFunction(isolate_, set_prototype, "symmetricDifference",
+                        Builtins::kSetPrototypeSymmetricDifference, 1, true);
+  SimpleInstallFunction(isolate_, set_prototype, "isSubsetOf",
+                        Builtins::kSetPrototypeIsSubsetOf, 1, true);
+  SimpleInstallFunction(isolate_, set_prototype, "isSupersetOf",
+                        Builtins::kSetPrototypeIsSupersetOf, 1, true);
+  SimpleInstallFunction(isolate_, set_prototype, "isDisjointFrom",
+                        Builtins::kSetPrototypeIsDisjointFrom, 1, true);
+}
+
 void Genesis::InitializeGlobal_harmony_sharedarraybuffer() {
   if (!FLAG_harmony_sharedarraybuffer) return;
 
