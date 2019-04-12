@@ -217,8 +217,7 @@ DEFINE_IMPLICATION(harmony_private_methods, harmony_private_fields)
   V(harmony_class_fields, "harmony fields in class literals")             \
   V(harmony_private_methods, "harmony private methods in class literals") \
   V(harmony_regexp_sequence, "RegExp Unicode sequence properties")        \
-  V(harmony_weak_refs, "harmony weak references")                         \
-  V(harmony_promise_all_settled, "harmony Promise.allSettled")
+  V(harmony_weak_refs, "harmony weak references")
 
 #ifdef V8_INTL_SUPPORT
 #define HARMONY_INPROGRESS(V)                                              \
@@ -236,7 +235,8 @@ DEFINE_IMPLICATION(harmony_private_methods, harmony_private_fields)
   HARMONY_STAGED_BASE(V)                                                   \
   V(harmony_intl_bigint, "BigInt.prototype.toLocaleString")                \
   V(harmony_intl_datetime_style, "dateStyle timeStyle for DateTimeFormat") \
-  V(harmony_intl_segmenter, "Intl.Segmenter")
+  V(harmony_intl_segmenter, "Intl.Segmenter")                              \
+  V(harmony_promise_all_settled, "harmony Promise.allSettled")
 #else
 #define HARMONY_STAGED(V) HARMONY_STAGED_BASE(V)
 #endif
