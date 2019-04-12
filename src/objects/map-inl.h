@@ -573,9 +573,13 @@ HeapObject Map::prototype() const {
 }
 
 void Map::set_prototype(HeapObject value, WriteBarrierMode mode) {
+#ifdef V8_NO_GC
+  WRITE_FIELD(*this, kPrototypeOffset, value);
+#else
   DCHECK(value->IsNull() || value->IsJSReceiver());
   WRITE_FIELD(*this, kPrototypeOffset, value);
   CONDITIONAL_WRITE_BARRIER(*this, kPrototypeOffset, value, mode);
+#endif
 }
 
 LayoutDescriptor Map::layout_descriptor_gc_safe() const {
