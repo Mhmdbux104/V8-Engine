@@ -1650,6 +1650,33 @@ Page* PagedSpace::RemovePageSafe(int size_in_bytes) {
   return page;
 }
 
+void AddCodePage(Page* page) {
+  Isolate* isolate = page->heap()->isolate();
+  std::vector<void*>* old_code_pages = isolate->GetCodePages();
+  void* new_page_start = (void*)page->area_start();
+
+  // Allocate new map
+  std::vector<void*>* new_code_pages = new std::vector<void*>();
+  // Copy all existing data from the old map to the new map
+  new_code_pages->reserve(old_code_pages->size() + 1);
+  bool inserted = false;
+  for (void* page_start : *old_code_pages) {
+    if (!inserted && new_page_start < page_start) {
+      new_code_pages->push_back(new_page_start);
+      inserted = true;
+    }
+    new_code_pages->push_back(page_start);
+  }
+  if (!inserted) new_code_pages->push_back(new_page_start);
+  // Add the new code page to the new map/remove whatever is being removed (or just don’t add it).
+  // Atomically switch out the pointer
+  isolate->SetCodePages(new_code_pages);
+
+  // Delete the old map
+  delete old_code_pages;
+  // Start writing code objects into the new code page.
+}
+
 size_t PagedSpace::AddPage(Page* page) {
   CHECK(page->SweepingDone());
   page->set_owner(this);
@@ -1660,6 +1687,9 @@ size_t PagedSpace::AddPage(Page* page) {
   for (size_t i = 0; i < ExternalBackingStoreType::kNumTypes; i++) {
     ExternalBackingStoreType t = static_cast<ExternalBackingStoreType>(i);
     IncrementExternalBackingStoreBytes(t, page->ExternalBackingStoreBytes(t));
+  }
+  if (identity() == CODE_SPACE) {
+    AddCodePage(page);
   }
   return RelinkFreeListCategories(page);
 }

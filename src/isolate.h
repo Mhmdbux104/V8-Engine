@@ -635,6 +635,17 @@ class Isolate final : private HiddenFactory {
     return &thread_local_top()->js_entry_sp_;
   }
 
+  std::atomic<std::vector<void*>*> code_pages_;
+  inline std::vector<void*>* GetCodePages() const {
+    // TODO memory order.
+    code_pages_.load();
+  }
+
+  inline void SetCodePages(std::vector<void*>* new_code_pages) {
+    // TODO memory order.
+    code_pages_.store(new_code_pages);
+  }
+
   // Returns the global object of the current context. It could be
   // a builtin object, or a JS global object.
   inline Handle<JSGlobalObject> global_object();
