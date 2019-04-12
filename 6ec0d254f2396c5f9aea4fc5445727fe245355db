@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2bb66c8d_e8890856",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-04-12T08:57:35Z",
+      "side": 1,
+      "message": "Please re-arrange the statements here so that there is a single V8_NO_GC branch.\n\nsize_t index \u003d 0;\nOperand operand \u003d i.MemoryOperand(\u0026index);\nRegister value \u003d i.InputRegister(index);\n__ StoreTaggedField(operand, value);\n\n#ifndef V8_NO_GC\nRecordWriteMode mode \u003d\n...\n#endif",
+      "range": {
+        "startLine": 1009,
+        "startChar": 0,
+        "endLine": 1009,
+        "endChar": 16
+      },
+      "revId": "6ec0d254f2396c5f9aea4fc5445727fe245355db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
