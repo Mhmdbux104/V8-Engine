@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a1bb485_6f69d154",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-04-12T12:06:51Z",
+      "side": 1,
+      "message": "This name sounds like it\u0027s the size of the indexed field, but it\u0027s the size of the complete object. How about %GetSizeWithIndexedField?",
+      "range": {
+        "startLine": 150,
+        "startChar": 11,
+        "endLine": 150,
+        "endChar": 33
+      },
+      "revId": "14469edeb4eb04b4c7cd734423d1dd08976a5801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "443ab689_580f923e",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-04-12T12:06:51Z",
+      "side": 1,
+      "message": "This uses the \u0027[]\u003d\u0027 overloads, so it only works for FixedArray, but I guess that\u0027s ok for now. Perhaps we should add a TODO to change this to slices once available.",
+      "range": {
+        "startLine": 166,
+        "startChar": 6,
+        "endLine": 166,
+        "endChar": 18
+      },
+      "revId": "14469edeb4eb04b4c7cd734423d1dd08976a5801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9747097f_d7dc7afb",
+        "filename": "tools/torque/format-torque.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-04-12T12:06:51Z",
+      "side": 1,
+      "message": "missing word?",
+      "range": {
+        "startLine": 56,
+        "startChar": 64,
+        "endLine": 56,
+        "endChar": 67
+      },
+      "revId": "14469edeb4eb04b4c7cd734423d1dd08976a5801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
