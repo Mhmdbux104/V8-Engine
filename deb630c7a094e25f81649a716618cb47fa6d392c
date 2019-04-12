@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7afb9af6_f192a7bd",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-04-12T14:18:40Z",
+      "side": 1,
+      "message": "Redesigned this as discussed offline.",
+      "parentUuid": "23fa97a4_e5d3ae7c",
+      "range": {
+        "startLine": 55,
+        "startChar": 28,
+        "endLine": 55,
+        "endChar": 40
+      },
+      "revId": "deb630c7a094e25f81649a716618cb47fa6d392c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ed1fcc3_297f0bd4",
         "filename": "src/heap/read-only-heap.cc",
         "patchSetId": 19
@@ -39,6 +63,24 @@
       "revId": "deb630c7a094e25f81649a716618cb47fa6d392c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6fb0cce_61054d40",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-04-12T14:18:40Z",
+      "side": 1,
+      "message": "Ditto.\n\n\u003e Redesigned this as discussed offline.",
+      "parentUuid": "6ed1fcc3_297f0bd4",
+      "revId": "deb630c7a094e25f81649a716618cb47fa6d392c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "deb630c7a094e25f81649a716618cb47fa6d392c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abf14581_365abd57",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 3382,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-04-12T14:18:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "592ad239_1ffbf8cf",
+      "range": {
+        "startLine": 3382,
+        "startChar": 24,
+        "endLine": 3382,
+        "endChar": 37
+      },
+      "revId": "deb630c7a094e25f81649a716618cb47fa6d392c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
