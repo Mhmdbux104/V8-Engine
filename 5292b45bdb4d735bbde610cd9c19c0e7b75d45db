@@ -46,6 +46,30 @@
       "revId": "5292b45bdb4d735bbde610cd9c19c0e7b75d45db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7adc24ce_3b7f7311",
+        "filename": "test/mjsunit/testcfg.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-04-12T12:39:21Z",
+      "side": 0,
+      "message": "Oh, indeed. I confused it with one in test/test262/data/implementation-contributed/v8/mjsunit/mjsunit_suppressions.js, which is DEPSed in from https://github.com/tc39/test262/blob/master/implementation-contributed/v8/mjsunit/mjsunit_suppressions.js. Looks like the implementation is doing similar stuff as mjsunit_numfuzz.js, so it\u0027s okay to leave as is. The test262 framework probably needs to update their \"implementation-contributed\" tests :-).",
+      "parentUuid": "191f446a_19ac9e19",
+      "range": {
+        "startLine": 70,
+        "startChar": 7,
+        "endLine": 70,
+        "endChar": 30
+      },
+      "revId": "5292b45bdb4d735bbde610cd9c19c0e7b75d45db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
