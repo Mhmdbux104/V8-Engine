@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a231cbf5_1d39ea57",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-04-12T18:26:00Z",
+      "side": 1,
+      "message": "This should go up above in #define HARMONY_STAGED_BASE.",
+      "revId": "25c204a44858e1dba12fc02b9fd5762d04b89af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
