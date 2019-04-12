@@ -16,6 +16,24 @@
       "revId": "fe265ea04eae02b3b0dc950c00353e8c0897affe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b30297bd_2af6c04f",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1267,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-04-12T10:55:02Z",
+      "side": 1,
+      "message": "The ICs embed the FunctionTemplateInfo, but this function also clears ICs if any API function is involved (see above).\n\nThe function is called again when another break point is set, so this will always pick up newly allocated functions.",
+      "parentUuid": "e0e0d0e1_59892e39",
+      "revId": "fe265ea04eae02b3b0dc950c00353e8c0897affe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
