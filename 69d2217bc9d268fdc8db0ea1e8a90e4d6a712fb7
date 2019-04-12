@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb3a55a0_aea6060d",
+        "filename": "src/lookup.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-04-12T10:54:47Z",
+      "side": 1,
+      "message": "Only IsSealed I presume? We should never write to frozen elements...",
+      "revId": "69d2217bc9d268fdc8db0ea1e8a90e4d6a712fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
