@@ -7,6 +7,7 @@
 
 #include "src/base/macros.h"
 #include "src/checks.h"
+#include "src/flags.h"
 #include "src/utils.h"
 
 namespace v8 {
@@ -154,11 +155,18 @@ inline bool IsDoubleOrFloatElementsKind(ElementsKind kind) {
 }
 
 inline bool IsFrozenOrSealedElementsKind(ElementsKind kind) {
-  return IsInRange(kind, PACKED_SEALED_ELEMENTS, PACKED_FROZEN_ELEMENTS);
+  return FLAG_enable_sealed_frozen_elements_kind &&
+         IsInRange(kind, PACKED_SEALED_ELEMENTS, PACKED_FROZEN_ELEMENTS);
 }
 
 inline bool IsSealedElementsKind(ElementsKind kind) {
-  return kind == PACKED_SEALED_ELEMENTS;
+  return FLAG_enable_sealed_frozen_elements_kind &&
+         (kind == PACKED_SEALED_ELEMENTS);
+}
+
+inline bool IsFrozenElementsKind(ElementsKind kind) {
+  return FLAG_enable_sealed_frozen_elements_kind &&
+         (kind == PACKED_FROZEN_ELEMENTS);
 }
 
 inline bool IsSmiOrObjectElementsKind(ElementsKind kind) {
