@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60a121fc_55629b31",
+        "filename": "src/objects/map.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-04-13T18:40:33Z",
+      "side": 1,
+      "message": "Please rename these to has_* instead of is_*",
+      "revId": "f95b122e37fa62aeab3972157bf8a500028a9fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
