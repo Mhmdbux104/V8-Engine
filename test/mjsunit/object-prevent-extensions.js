@@ -257,3 +257,15 @@ var arr = ['a'];
 Object.preventExtensions(arr);
 arr[0] = 'b';
 assertEquals(arr[0], 'b');
+
+// Regression test with change length
+var arr = ['a', 'b'];
+Object.preventExtensions(arr);
+assertEquals(arr.length, 2);
+arr.length = 3;
+assertEquals(arr.length, 3);
+arr[2] = 'c';
+assertEquals(arr[2], undefined);
+arr.length = 1;
+assertEquals(arr.length, 1);
+assertEquals(arr[1], undefined);
