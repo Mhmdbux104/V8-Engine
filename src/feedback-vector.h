@@ -138,11 +138,35 @@ inline LanguageMode GetLanguageModeFromSlotKind(FeedbackSlotKind kind) {
                                                      : LanguageMode::kStrict;
 }
 
-std::ostream& operator<<(std::ostream& os, FeedbackSlotKind kind);
+V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
+                                           FeedbackSlotKind kind);
 
 typedef std::vector<MaybeObjectHandle> MaybeObjectHandles;
 
 class FeedbackMetadata;
+
+// ClosureFeedbackCellArray is a FixedArray that contains feedback cells used
+// when creating closures from a function. Along with the feedback
+// cells, the first slot (slot 0) is used to hold a budget to measure the
+// hotness of the function. This is created once the function is compiled and is
+// either held by the feedback vector (if allocated) or by the FeedbackCell of
+// the closure.
+class ClosureFeedbackCellArray : public FixedArray {
+ public:
+  NEVER_READ_ONLY_SPACE
+
+  DECL_CAST(ClosureFeedbackCellArray)
+
+  V8_EXPORT_PRIVATE static Handle<ClosureFeedbackCellArray> New(
+      Isolate* isolate, Handle<SharedFunctionInfo> shared);
+  inline Handle<FeedbackCell> GetFeedbackCell(int index);
+
+  DECL_VERIFIER(ClosureFeedbackCellArray)
+  DECL_PRINTER(ClosureFeedbackCellArray)
+
+ private:
+  OBJECT_CONSTRUCTORS(ClosureFeedbackCellArray, FixedArray);
+};
 
 // A FeedbackVector has a fixed header with:
 //  - shared function info (which includes feedback metadata)
@@ -156,9 +180,6 @@ class FeedbackVector : public HeapObject {
   NEVER_READ_ONLY_SPACE
 
   DECL_CAST(FeedbackVector)
-
-  inline void ComputeCounts(int* with_type_info, int* generic,
-                            int* vector_ic_count);
 
   inline bool is_empty() const;
 
@@ -174,7 +195,7 @@ class FeedbackVector : public HeapObject {
 
   // [feedback_cell_array]: The FixedArray to hold the feedback cells for any
   // closures created by this function.
-  DECL_ACCESSORS(closure_feedback_cell_array, FixedArray)
+  DECL_ACCESSORS(closure_feedback_cell_array, ClosureFeedbackCellArray)
 
   // [length]: The length of the feedback vector (not including the header, i.e.
   // the number of feedback slots).
@@ -231,16 +252,13 @@ class FeedbackVector : public HeapObject {
   inline MaybeObjectSlot slots_start();
 
   // Returns slot kind for given slot.
-  FeedbackSlotKind GetKind(FeedbackSlot slot) const;
+  V8_EXPORT_PRIVATE FeedbackSlotKind GetKind(FeedbackSlot slot) const;
 
   FeedbackSlot GetTypeProfileSlot() const;
 
   V8_EXPORT_PRIVATE static Handle<FeedbackVector> New(
       Isolate* isolate, Handle<SharedFunctionInfo> shared,
-      Handle<FixedArray> closure_feedback_cell_array);
-
-  V8_EXPORT_PRIVATE static Handle<FixedArray> NewClosureFeedbackCellArray(
-      Isolate* isolate, Handle<SharedFunctionInfo> shared);
+      Handle<ClosureFeedbackCellArray> closure_feedback_cell_array);
 
 #define DEFINE_SLOT_KIND_PREDICATE(Name) \
   bool Name(FeedbackSlot slot) const { return Name##Kind(GetKind(slot)); }
@@ -267,7 +285,7 @@ class FeedbackVector : public HeapObject {
     return GetLanguageModeFromSlotKind(GetKind(slot));
   }
 
-  static void AssertNoLegacyTypes(MaybeObject object);
+  V8_EXPORT_PRIVATE static void AssertNoLegacyTypes(MaybeObject object);
 
   DECL_PRINTER(FeedbackVector)
   DECL_VERIFIER(FeedbackVector)
@@ -499,7 +517,7 @@ class FeedbackMetadata : public HeapObject {
   inline bool is_empty() const;
 
   // Returns slot kind for given slot.
-  FeedbackSlotKind GetKind(FeedbackSlot slot) const;
+  V8_EXPORT_PRIVATE FeedbackSlotKind GetKind(FeedbackSlot slot) const;
 
   // If {spec} is null, then it is considered empty.
   V8_EXPORT_PRIVATE static Handle<FeedbackMetadata> New(
@@ -600,7 +618,7 @@ class FeedbackMetadataIterator {
 };
 
 // A FeedbackNexus is the combination of a FeedbackVector and a slot.
-class FeedbackNexus final {
+class V8_EXPORT_PRIVATE FeedbackNexus final {
  public:
   FeedbackNexus(Handle<FeedbackVector> vector, FeedbackSlot slot)
       : vector_handle_(vector), slot_(slot) {

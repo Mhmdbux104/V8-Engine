@@ -6,12 +6,12 @@
 
 #include "src/asmjs/asm-js.h"
 #include "src/conversions-inl.h"
-#include "src/heap/heap-inl.h"  // For CodeSpaceMemoryModificationScope.
+#include "src/counters.h"
 #include "src/property-descriptor.h"
+#include "src/tracing/trace-event.h"
 #include "src/utils.h"
-#include "src/wasm/js-to-wasm-wrapper-cache-inl.h"
 #include "src/wasm/module-compiler.h"
-#include "src/wasm/wasm-import-wrapper-cache-inl.h"
+#include "src/wasm/wasm-import-wrapper-cache.h"
 #include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-objects-inl.h"
 
@@ -82,7 +82,6 @@ class InstanceBuilder {
   Handle<FixedArray> tagged_globals_;
   std::vector<Handle<WasmExceptionObject>> exception_wrappers_;
   Handle<WasmExportedFunction> start_function_;
-  JSToWasmWrapperCache js_to_wasm_cache_;
   std::vector<SanitizedImport> sanitized_imports_;
 
   UseTrapHandler use_trap_handler() const {
@@ -241,8 +240,6 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
   SanitizeImports();
   if (thrower_->error()) return {};
 
-  // TODO(6792): No longer needed once WebAssembly code is off heap.
-  CodeSpaceMemoryModificationScope modification_scope(isolate_->heap());
   // From here on, we expect the build pipeline to run without exiting to JS.
   DisallowJavascriptExecution no_js(isolate_);
   // Record build time into correct bucket, then build instance.
@@ -393,7 +390,8 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
   for (int i = module_->num_imported_tables; i < table_count; i++) {
     const WasmTable& table = module_->tables[i];
     Handle<WasmTableObject> table_obj = WasmTableObject::New(
-        isolate_, table.type, table.initial_size, table.maximum_size, nullptr);
+        isolate_, table.type, table.initial_size, table.has_maximum_size,
+        table.maximum_size, nullptr);
     tables->set(i, *table_obj);
   }
   instance->set_tables(*tables);
@@ -510,8 +508,9 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
   if (module_->start_function_index >= 0) {
     int start_index = module_->start_function_index;
     auto& function = module_->functions[start_index];
-    Handle<Code> wrapper_code = js_to_wasm_cache_.GetOrCompileJSToWasmWrapper(
-        isolate_, function.sig, function.imported);
+    Handle<Code> wrapper_code = compiler::CompileJSToWasmWrapper(
+                                    isolate_, function.sig, function.imported)
+                                    .ToHandleChecked();
     // TODO(clemensh): Don't generate an exported function for the start
     // function. Use CWasmEntry instead.
     start_function_ = WasmExportedFunction::New(
@@ -551,7 +550,6 @@ MaybeHandle<Object> InstanceBuilder::LookupImport(uint32_t index,
   // We pre-validated in the js-api layer that the ffi object is present, and
   // a JSObject, if the module has imports.
   DCHECK(!ffi_.is_null());
-
   // Look up the module first.
   MaybeHandle<Object> result = Object::GetPropertyOrElement(
       isolate_, ffi_.ToHandleChecked(), module_name);
@@ -841,6 +839,11 @@ bool InstanceBuilder::ProcessImportedTable(Handle<WasmInstanceObject> instance,
   }
 
   if (table.has_maximum_size) {
+    if (table_object->maximum_length()->IsUndefined(isolate_)) {
+      thrower_->LinkError("table import %d has no maximum length, expected %d",
+                          import_index, table.maximum_size);
+      return false;
+    }
     int64_t imported_maximum_size = table_object->maximum_length()->Number();
     if (imported_maximum_size < 0) {
       thrower_->LinkError("table import %d has no maximum length, expected %d",
@@ -966,7 +969,7 @@ bool InstanceBuilder::ProcessImportedWasmGlobalObject(
     DCHECK_LT(global.index, module_->num_imported_mutable_globals);
     Handle<Object> buffer;
     Address address_or_offset;
-    if (global.type == kWasmAnyRef) {
+    if (ValueTypes::IsReferenceType(global.type)) {
       static_assert(sizeof(global_object->offset()) <= sizeof(Address),
                     "The offset into the globals buffer does not fit into "
                     "the imported_mutable_globals array");
@@ -1044,7 +1047,18 @@ bool InstanceBuilder::ProcessImportedGlobal(Handle<WasmInstanceObject> instance,
     return false;
   }
 
-  if (global.type == ValueType::kWasmAnyRef) {
+  if (ValueTypes::IsReferenceType(global.type)) {
+    // There shouldn't be any null-ref globals.
+    DCHECK_NE(ValueType::kWasmNullRef, global.type);
+    if (global.type == ValueType::kWasmAnyFunc) {
+      if (!value->IsNull(isolate_) &&
+          !WasmExportedFunction::IsWasmExportedFunction(*value)) {
+        ReportLinkError(
+            "imported anyfunc global must be null or an exported function",
+            import_index, module_name, import_name);
+        return false;
+      }
+    }
     WriteGlobalAnyRef(global, value);
     return true;
   }
@@ -1177,8 +1191,8 @@ void InstanceBuilder::InitGlobals() {
         WriteLittleEndianValue<double>(GetRawGlobalPtr<double>(global),
                                        global.init.val.f64_const);
         break;
-      case WasmInitExpr::kAnyRefConst:
-        DCHECK(enabled_.anyref);
+      case WasmInitExpr::kRefNullConst:
+        DCHECK(enabled_.anyref || enabled_.eh);
         if (global.imported) break;  // We already initialized imported globals.
 
         tagged_globals_->set(global.offset,
@@ -1186,25 +1200,21 @@ void InstanceBuilder::InitGlobals() {
                              SKIP_WRITE_BARRIER);
         break;
       case WasmInitExpr::kGlobalIndex: {
-        if (global.type == ValueType::kWasmAnyRef) {
-          DCHECK(enabled_.anyref);
-          int other_offset =
-              module_->globals[global.init.val.global_index].offset;
-
-          tagged_globals_->set(global.offset,
-                               tagged_globals_->get(other_offset),
-                               SKIP_WRITE_BARRIER);
-        }
         // Initialize with another global.
         uint32_t new_offset = global.offset;
         uint32_t old_offset =
             module_->globals[global.init.val.global_index].offset;
         TRACE("init [globals+%u] = [globals+%d]\n", global.offset, old_offset);
-        size_t size = (global.type == kWasmI64 || global.type == kWasmF64)
-                          ? sizeof(double)
-                          : sizeof(int32_t);
-        memcpy(raw_buffer_ptr(untagged_globals_, new_offset),
-               raw_buffer_ptr(untagged_globals_, old_offset), size);
+        if (ValueTypes::IsReferenceType(global.type)) {
+          DCHECK(enabled_.anyref || enabled_.eh);
+          tagged_globals_->set(new_offset, tagged_globals_->get(old_offset));
+        } else {
+          size_t size = (global.type == kWasmI64 || global.type == kWasmF64)
+                            ? sizeof(double)
+                            : sizeof(int32_t);
+          memcpy(raw_buffer_ptr(untagged_globals_, new_offset),
+                 raw_buffer_ptr(untagged_globals_, old_offset), size);
+        }
         break;
       }
       case WasmInitExpr::kNone:
@@ -1369,7 +1379,7 @@ void InstanceBuilder::ProcessExports(Handle<WasmInstanceObject> instance) {
         if (global.mutability && global.imported) {
           Handle<FixedArray> buffers_array(
               instance->imported_mutable_globals_buffers(), isolate_);
-          if (global.type == kWasmAnyRef) {
+          if (ValueTypes::IsReferenceType(global.type)) {
             tagged_buffer = buffers_array->GetValueChecked<FixedArray>(
                 isolate_, global.index);
             // For anyref globals we store the relative offset in the
@@ -1392,7 +1402,7 @@ void InstanceBuilder::ProcessExports(Handle<WasmInstanceObject> instance) {
             offset = static_cast<uint32_t>(global_addr - backing_store);
           }
         } else {
-          if (global.type == kWasmAnyRef) {
+          if (ValueTypes::IsReferenceType(global.type)) {
             tagged_buffer = handle(instance->tagged_globals_buffer(), isolate_);
           } else {
             untagged_buffer =
@@ -1462,36 +1472,8 @@ void InstanceBuilder::InitializeTables(Handle<WasmInstanceObject> instance) {
   }
 }
 
-namespace {
-Handle<WasmExportedFunction> CreateWasmExportedFunctionForAsm(
-    Isolate* isolate, Handle<WasmInstanceObject> instance,
-    const WasmModule* module, uint32_t func_index,
-    JSToWasmWrapperCache* js_to_wasm_cache) {
-  const WasmFunction* function = &module->functions[func_index];
-  DCHECK_EQ(module->origin, kAsmJsOrigin);
-
-  Handle<Code> wrapper_code = js_to_wasm_cache->GetOrCompileJSToWasmWrapper(
-      isolate, function->sig, function->imported);
-  auto module_object =
-      Handle<WasmModuleObject>(instance->module_object(), isolate);
-  WireBytesRef func_name_ref = module->LookupFunctionName(
-      ModuleWireBytes(module_object->native_module()->wire_bytes()),
-      func_index);
-  auto func_name = WasmModuleObject::ExtractUtf8StringFromModuleBytes(
-                       isolate, module_object, func_name_ref)
-                       .ToHandleChecked();
-  auto wasm_exported_function = WasmExportedFunction::New(
-      isolate, instance, func_name, func_index,
-      static_cast<int>(function->sig->parameter_count()), wrapper_code);
-  WasmInstanceObject::SetWasmExportedFunction(isolate, instance, func_index,
-                                              wasm_exported_function);
-  return wasm_exported_function;
-}
-}  // namespace
-
 bool LoadElemSegmentImpl(Isolate* isolate, Handle<WasmInstanceObject> instance,
                          Handle<WasmTableObject> table_object,
-                         JSToWasmWrapperCache* js_to_wasm_cache,
                          const WasmElemSegment& elem_segment, uint32_t dst,
                          uint32_t src, size_t count) {
   // TODO(wasm): Move this functionality into wasm-objects, since it is used
@@ -1527,17 +1509,9 @@ bool LoadElemSegmentImpl(Isolate* isolate, Handle<WasmInstanceObject> instance,
                                                     func_index);
     if (wasm_exported_function.is_null()) {
       // No JSFunction entry yet exists for this function. Create a {Tuple2}
-      // holding the information to lazily allocate one (or eagerly allocate
-      // one for asm.js code).
-      if (module->origin == kAsmJsOrigin) {
-        Handle<WasmExportedFunction> function =
-            CreateWasmExportedFunctionForAsm(isolate, instance, module,
-                                             func_index, js_to_wasm_cache);
-        table_object->elements()->set(entry_index, *function);
-      } else {
-        WasmTableObject::SetFunctionTablePlaceholder(
-            isolate, table_object, entry_index, instance, func_index);
-      }
+      // holding the information to lazily allocate one.
+      WasmTableObject::SetFunctionTablePlaceholder(
+          isolate, table_object, entry_index, instance, func_index);
     } else {
       table_object->elements()->set(entry_index,
                                     *wasm_exported_function.ToHandleChecked());
@@ -1564,17 +1538,20 @@ void InstanceBuilder::LoadTableSegments(Handle<WasmInstanceObject> instance) {
         handle(WasmTableObject::cast(
                    instance->tables()->get(elem_segment.table_index)),
                isolate_),
-        &js_to_wasm_cache_, elem_segment, dst, src, count);
+        elem_segment, dst, src, count);
     CHECK(success);
   }
 
   int table_count = static_cast<int>(module_->tables.size());
   for (int index = 0; index < table_count; ++index) {
-    auto table_object =
-        handle(WasmTableObject::cast(instance->tables()->get(index)), isolate_);
+    if (module_->tables[index].type == kWasmAnyFunc) {
+      auto table_object = handle(
+          WasmTableObject::cast(instance->tables()->get(index)), isolate_);
 
-    // Add the new dispatch table at the end to avoid redundant lookups.
-    WasmTableObject::AddDispatchTable(isolate_, table_object, instance, index);
+      // Add the new dispatch table at the end to avoid redundant lookups.
+      WasmTableObject::AddDispatchTable(isolate_, table_object, instance,
+                                        index);
+    }
   }
 }
 
@@ -1592,14 +1569,12 @@ void InstanceBuilder::InitializeExceptions(
 bool LoadElemSegment(Isolate* isolate, Handle<WasmInstanceObject> instance,
                      uint32_t table_index, uint32_t segment_index, uint32_t dst,
                      uint32_t src, uint32_t count) {
-  JSToWasmWrapperCache js_to_wasm_cache;
-
   auto& elem_segment = instance->module()->elem_segments[segment_index];
   return LoadElemSegmentImpl(
       isolate, instance,
       handle(WasmTableObject::cast(instance->tables()->get(table_index)),
              isolate),
-      &js_to_wasm_cache, elem_segment, dst, src, count);
+      elem_segment, dst, src, count);
 }
 
 }  // namespace wasm

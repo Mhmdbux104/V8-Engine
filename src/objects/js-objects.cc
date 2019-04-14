@@ -2059,7 +2059,8 @@ MaybeHandle<JSObject> JSObject::ObjectCreate(Isolate* isolate,
 
 void JSObject::EnsureWritableFastElements(Handle<JSObject> object) {
   DCHECK(object->HasSmiOrObjectElements() ||
-         object->HasFastStringWrapperElements());
+         object->HasFastStringWrapperElements() ||
+         object->HasFrozenOrSealedElements());
   FixedArray raw_elems = FixedArray::cast(object->elements());
   Isolate* isolate = object->GetIsolate();
   if (raw_elems->map() != ReadOnlyRoots(isolate).fixed_cow_array_map()) return;
@@ -2553,6 +2554,8 @@ bool JSObject::IsUnmodifiedApiObject(FullObjectSlot o) {
   if (!maybe_constructor->IsJSFunction()) return false;
   JSFunction constructor = JSFunction::cast(maybe_constructor);
   if (js_object->elements()->length() != 0) return false;
+  // Check that the object is not a key in a WeakMap (over-approximation).
+  if (!js_object->GetIdentityHash()->IsUndefined()) return false;
 
   return constructor->initial_map() == heap_object->map();
 }
@@ -2811,12 +2814,10 @@ void MigrateFastToFast(Handle<JSObject> object, Handle<Map> new_map) {
           index, MutableHeapNumber::cast(value)->value_as_bits());
       if (i < old_number_of_fields && !old_map->IsUnboxedDoubleField(index)) {
         // Transition from tagged to untagged slot.
-        heap->ClearRecordedSlot(*object,
-                                HeapObject::RawField(*object, index.offset()));
+        heap->ClearRecordedSlot(*object, object->RawField(index.offset()));
       } else {
 #ifdef DEBUG
-        heap->VerifyClearedSlot(*object,
-                                HeapObject::RawField(*object, index.offset()));
+        heap->VerifyClearedSlot(*object, object->RawField(index.offset()));
 #endif
       }
     } else {
@@ -3000,7 +3001,7 @@ void JSObject::MigrateToMap(Handle<JSObject> object, Handle<Map> new_map,
 }
 
 void JSObject::ForceSetPrototype(Handle<JSObject> object,
-                                 Handle<Object> proto) {
+                                 Handle<HeapObject> proto) {
   // object.__proto__ = proto;
   Handle<Map> old_map = Handle<Map>(object->map(), object->GetIsolate());
   Handle<Map> new_map =
@@ -3668,8 +3669,12 @@ bool TestElementsIntegrityLevel(JSObject object, PropertyAttributes level) {
         level);
   }
   if (IsFixedTypedArrayElementsKind(kind)) {
+    if (level == FROZEN && JSArrayBufferView::cast(object)->byte_length() > 0)
+      return false;  // TypedArrays with elements can't be frozen.
     return TestPropertiesIntegrityLevel(object, level);
   }
+  if (kind == PACKED_FROZEN_ELEMENTS) return true;
+  if (kind == PACKED_SEALED_ELEMENTS && level != FROZEN) return true;
 
   ElementsAccessor* accessor = ElementsAccessor::ForKind(kind);
   // Only DICTIONARY_ELEMENTS and SLOW_SLOPPY_ARGUMENTS_ELEMENTS have
@@ -3811,6 +3816,10 @@ Maybe<bool> JSObject::PreventExtensionsWithTransition(
   }
 
   if (attrs == NONE && !object->map()->is_extensible()) return Just(true);
+  ElementsKind old_elements_kind = object->map()->elements_kind();
+  if (attrs != FROZEN && old_elements_kind == PACKED_SEALED_ELEMENTS)
+    return Just(true);
+  if (old_elements_kind == PACKED_FROZEN_ELEMENTS) return Just(true);
 
   if (object->IsJSGlobalProxy()) {
     PrototypeIterator iter(isolate, object);
@@ -3868,7 +3877,8 @@ Maybe<bool> JSObject::PreventExtensionsWithTransition(
     Handle<Map> transition_map(transition, isolate);
     DCHECK(transition_map->has_dictionary_elements() ||
            transition_map->has_fixed_typed_array_elements() ||
-           transition_map->elements_kind() == SLOW_STRING_WRAPPER_ELEMENTS);
+           transition_map->elements_kind() == SLOW_STRING_WRAPPER_ELEMENTS ||
+           transition_map->is_frozen_or_sealed_elements());
     DCHECK(!transition_map->is_extensible());
     JSObject::MigrateToMap(object, transition_map);
   } else if (transitions.CanHaveMoreTransitions()) {
@@ -3908,6 +3918,10 @@ Maybe<bool> JSObject::PreventExtensionsWithTransition(
         ApplyAttributesToDictionary(isolate, roots, dictionary, attrs);
       }
     }
+  }
+
+  if (object->map()->is_frozen_or_sealed_elements()) {
+    return Just(true);
   }
 
   // Both seal and preventExtensions always go through without modifications to
@@ -3961,6 +3975,8 @@ bool JSObject::HasEnumerableElements() {
   switch (object->GetElementsKind()) {
     case PACKED_SMI_ELEMENTS:
     case PACKED_ELEMENTS:
+    case PACKED_FROZEN_ELEMENTS:
+    case PACKED_SEALED_ELEMENTS:
     case PACKED_DOUBLE_ELEMENTS: {
       int length = object->IsJSArray()
                        ? Smi::ToInt(JSArray::cast(object)->length())
@@ -4469,7 +4485,8 @@ Maybe<bool> JSObject::SetPrototype(Handle<JSObject> object,
 
   isolate->UpdateNoElementsProtectorOnSetPrototype(real_receiver);
 
-  Handle<Map> new_map = Map::TransitionToPrototype(isolate, map, value);
+  Handle<Map> new_map =
+      Map::TransitionToPrototype(isolate, map, Handle<HeapObject>::cast(value));
   DCHECK(new_map->prototype() == *value);
   JSObject::MigrateToMap(real_receiver, new_map);
 
@@ -4714,6 +4731,8 @@ int JSObject::GetFastElementsUsage() {
     case PACKED_SMI_ELEMENTS:
     case PACKED_DOUBLE_ELEMENTS:
     case PACKED_ELEMENTS:
+    case PACKED_FROZEN_ELEMENTS:
+    case PACKED_SEALED_ELEMENTS:
       return IsJSArray() ? Smi::ToInt(JSArray::cast(*this)->length())
                          : store->length();
     case FAST_SLOPPY_ARGUMENTS_ELEMENTS:
@@ -4842,10 +4861,9 @@ Maybe<int> JSBoundFunction::GetLength(Isolate* isolate,
   // accessor.
   Handle<JSFunction> target(JSFunction::cast(function->bound_target_function()),
                             isolate);
-  Maybe<int> target_length = JSFunction::GetLength(isolate, target);
-  if (target_length.IsNothing()) return target_length;
+  int target_length = target->length();
 
-  int length = Max(0, target_length.FromJust() - nof_bound_arguments);
+  int length = Max(0, target_length - nof_bound_arguments);
   return Just(length);
 }
 
@@ -4862,26 +4880,6 @@ Handle<Object> JSFunction::GetName(Isolate* isolate,
     return isolate->factory()->anonymous_string();
   }
   return handle(function->shared()->Name(), isolate);
-}
-
-// static
-Maybe<int> JSFunction::GetLength(Isolate* isolate,
-                                 Handle<JSFunction> function) {
-  int length = 0;
-  IsCompiledScope is_compiled_scope(function->shared()->is_compiled_scope());
-  if (is_compiled_scope.is_compiled()) {
-    length = function->shared()->GetLength();
-  } else {
-    // If the function isn't compiled yet, the length is not computed
-    // correctly yet. Compile it now and return the right length.
-    if (Compiler::Compile(function, Compiler::KEEP_EXCEPTION,
-                          &is_compiled_scope)) {
-      length = function->shared()->GetLength();
-    }
-    if (isolate->has_pending_exception()) return Nothing<int>();
-  }
-  DCHECK_GE(length, 0);
-  return Just(length);
 }
 
 // static
@@ -4940,7 +4938,7 @@ void JSFunction::EnsureClosureFeedbackCellArray(Handle<JSFunction> function) {
   Handle<SharedFunctionInfo> shared(function->shared(), isolate);
   DCHECK(function->shared()->HasBytecodeArray());
   Handle<HeapObject> feedback_cell_array =
-      FeedbackVector::NewClosureFeedbackCellArray(isolate, shared);
+      ClosureFeedbackCellArray::New(isolate, shared);
   // Many closure cell is used as a way to specify that there is no
   // feedback cell for this function and a new feedback cell has to be
   // allocated for this funciton. For ex: for eval functions, we have to create
@@ -4968,7 +4966,7 @@ void JSFunction::EnsureFeedbackVector(Handle<JSFunction> function) {
   DCHECK(function->shared()->HasBytecodeArray());
 
   EnsureClosureFeedbackCellArray(function);
-  Handle<FixedArray> closure_feedback_cell_array =
+  Handle<ClosureFeedbackCellArray> closure_feedback_cell_array =
       handle(function->closure_feedback_cell_array(), isolate);
   Handle<HeapObject> feedback_vector =
       FeedbackVector::New(isolate, shared, closure_feedback_cell_array);
@@ -4982,7 +4980,7 @@ void JSFunction::EnsureFeedbackVector(Handle<JSFunction> function) {
 
 // static
 void JSFunction::InitializeFeedbackCell(Handle<JSFunction> function) {
-  if (FLAG_lite_mode) {
+  if (FLAG_lazy_feedback_allocation) {
     EnsureClosureFeedbackCellArray(function);
   } else {
     EnsureFeedbackVector(function);
@@ -5086,7 +5084,7 @@ void JSFunction::SetPrototype(Handle<JSFunction> function,
 }
 
 void JSFunction::SetInitialMap(Handle<JSFunction> function, Handle<Map> map,
-                               Handle<Object> prototype) {
+                               Handle<HeapObject> prototype) {
   if (map->prototype() != *prototype)
     Map::SetPrototype(function->GetIsolate(), map, prototype);
   function->set_prototype_or_initial_map(*map);
@@ -5127,7 +5125,7 @@ void JSFunction::EnsureHasInitialMap(Handle<JSFunction> function) {
                                                inobject_properties);
 
   // Fetch or allocate prototype.
-  Handle<Object> prototype;
+  Handle<HeapObject> prototype;
   if (function->has_instance_prototype()) {
     prototype = handle(function->instance_prototype(), isolate);
   } else {
@@ -5283,7 +5281,7 @@ bool FastInitializeDerivedMap(Isolate* isolate, Handle<JSFunction> new_target,
       Map::CopyInitialMap(isolate, constructor_initial_map, instance_size,
                           in_object_properties, unused_property_fields);
   map->set_new_target_is_base(false);
-  Handle<Object> prototype(new_target->instance_prototype(), isolate);
+  Handle<HeapObject> prototype(new_target->instance_prototype(), isolate);
   JSFunction::SetInitialMap(new_target, map, prototype);
   DCHECK(new_target->instance_prototype()->IsJSReceiver());
   map->SetConstructor(*constructor);
@@ -5362,7 +5360,7 @@ MaybeHandle<Map> JSFunction::GetDerivedMap(Isolate* isolate,
   map->set_new_target_is_base(false);
   CHECK(prototype->IsJSReceiver());
   if (map->prototype() != *prototype)
-    Map::SetPrototype(isolate, map, prototype);
+    Map::SetPrototype(isolate, map, Handle<HeapObject>::cast(prototype));
   map->SetConstructor(*constructor);
   return map;
 }

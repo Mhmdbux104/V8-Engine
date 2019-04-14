@@ -2466,7 +2466,6 @@ WASM_EXEC_TEST(ReturnCall_IndirectFactorial) {
 
   r.builder().AddIndirectFunctionTable(indirect_function_table,
                                        arraysize(indirect_function_table));
-  r.builder().PopulateIndirectFunctionTable();
 
   BUILD(r,
         WASM_RETURN_CALL_FUNCTION(f_ind_fn.function_index(), WASM_GET_LOCAL(0),
@@ -2906,7 +2905,6 @@ WASM_EXEC_TEST(SimpleCallIndirect) {
       static_cast<uint16_t>(t2.function_index())};
   r.builder().AddIndirectFunctionTable(indirect_function_table,
                                        arraysize(indirect_function_table));
-  r.builder().PopulateIndirectFunctionTable();
 
   // Build the caller function.
   BUILD(r, WASM_CALL_INDIRECT2(1, WASM_GET_LOCAL(0), WASM_I32V_2(66),
@@ -2940,7 +2938,6 @@ WASM_EXEC_TEST(MultipleCallIndirect) {
       static_cast<uint16_t>(t2.function_index())};
   r.builder().AddIndirectFunctionTable(indirect_function_table,
                                        arraysize(indirect_function_table));
-  r.builder().PopulateIndirectFunctionTable();
 
   // Build the caller function.
   BUILD(r, WASM_I32_ADD(
@@ -3012,7 +3009,6 @@ WASM_EXEC_TEST(CallIndirect_canonical) {
 
   r.builder().AddIndirectFunctionTable(indirect_function_table,
                                        arraysize(indirect_function_table));
-  r.builder().PopulateIndirectFunctionTable();
 
   // Build the caller function.
   BUILD(r, WASM_CALL_INDIRECT2(1, WASM_GET_LOCAL(0), WASM_I32V_2(77),
@@ -3695,7 +3691,7 @@ WASM_EXEC_TEST(I64RemUOnDifferentRegisters) {
 }
 
 TEST(Liftoff_tier_up) {
-  WasmRunner<int32_t, int32_t, int32_t> r(ExecutionTier::kBaseline);
+  WasmRunner<int32_t, int32_t, int32_t> r(ExecutionTier::kLiftoff);
 
   WasmFunctionCompiler& add = r.NewFunction<int32_t, int32_t, int32_t>("add");
   BUILD(add, WASM_I32_ADD(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1)));
@@ -3711,7 +3707,7 @@ TEST(Liftoff_tier_up) {
       r.builder().instance_object()->module_object()->native_module();
 
   // This test only works if we managed to compile with Liftoff.
-  if (native_module->code(add.function_index())->is_liftoff()) {
+  if (native_module->GetCode(add.function_index())->is_liftoff()) {
     // First run should execute {add}.
     CHECK_EQ(18, r.Call(11, 7));
 
@@ -3719,15 +3715,16 @@ TEST(Liftoff_tier_up) {
     // the index of {add}.
     CodeDesc desc;
     memset(&desc, 0, sizeof(CodeDesc));
-    WasmCode* sub_code = native_module->code(sub.function_index());
+    WasmCode* sub_code = native_module->GetCode(sub.function_index());
     size_t sub_size = sub_code->instructions().size();
     std::unique_ptr<byte[]> buffer(new byte[sub_code->instructions().size()]);
     memcpy(buffer.get(), sub_code->instructions().start(), sub_size);
     desc.buffer = buffer.get();
     desc.instr_size = static_cast<int>(sub_size);
-    native_module->AddCode(add.function_index(), desc, 0, 0, {},
-                           OwnedVector<byte>(), WasmCode::kFunction,
-                           WasmCode::kOther);
+    std::unique_ptr<WasmCode> new_code = native_module->AddCode(
+        add.function_index(), desc, 0, 0, {}, OwnedVector<byte>(),
+        WasmCode::kFunction, ExecutionTier::kTurbofan);
+    native_module->PublishCode(std::move(new_code));
 
     // Second run should now execute {sub}.
     CHECK_EQ(4, r.Call(11, 7));

@@ -19,28 +19,28 @@ namespace test_run_wasm_simd {
 
 namespace {
 
-typedef float (*FloatUnOp)(float);
-typedef float (*FloatBinOp)(float, float);
-typedef int (*FloatCompareOp)(float, float);
-typedef int32_t (*Int32UnOp)(int32_t);
-typedef int32_t (*Int32BinOp)(int32_t, int32_t);
-typedef int (*Int32CompareOp)(int32_t, int32_t);
-typedef int32_t (*Int32ShiftOp)(int32_t, int);
-typedef int16_t (*Int16UnOp)(int16_t);
-typedef int16_t (*Int16BinOp)(int16_t, int16_t);
-typedef int (*Int16CompareOp)(int16_t, int16_t);
-typedef int16_t (*Int16ShiftOp)(int16_t, int);
-typedef int8_t (*Int8UnOp)(int8_t);
-typedef int8_t (*Int8BinOp)(int8_t, int8_t);
-typedef int (*Int8CompareOp)(int8_t, int8_t);
-typedef int8_t (*Int8ShiftOp)(int8_t, int);
+using FloatUnOp = float (*)(float);
+using FloatBinOp = float (*)(float, float);
+using FloatCompareOp = int (*)(float, float);
+using Int32UnOp = int32_t (*)(int32_t);
+using Int32BinOp = int32_t (*)(int32_t, int32_t);
+using Int32CompareOp = int (*)(int32_t, int32_t);
+using Int32ShiftOp = int32_t (*)(int32_t, int);
+using Int16UnOp = int16_t (*)(int16_t);
+using Int16BinOp = int16_t (*)(int16_t, int16_t);
+using Int16CompareOp = int (*)(int16_t, int16_t);
+using Int16ShiftOp = int16_t (*)(int16_t, int);
+using Int8UnOp = int8_t (*)(int8_t);
+using Int8BinOp = int8_t (*)(int8_t, int8_t);
+using Int8CompareOp = int (*)(int8_t, int8_t);
+using Int8ShiftOp = int8_t (*)(int8_t, int);
 
 #define WASM_SIMD_TEST(name)                                          \
   void RunWasm_##name##_Impl(LowerSimd lower_simd,                    \
                              ExecutionTier execution_tier);           \
   TEST(RunWasm_##name##_turbofan) {                                   \
     EXPERIMENTAL_FLAG_SCOPE(simd);                                    \
-    RunWasm_##name##_Impl(kNoLowerSimd, ExecutionTier::kOptimized);   \
+    RunWasm_##name##_Impl(kNoLowerSimd, ExecutionTier::kTurbofan);    \
   }                                                                   \
   TEST(RunWasm_##name##_interpreter) {                                \
     EXPERIMENTAL_FLAG_SCOPE(simd);                                    \
@@ -48,7 +48,7 @@ typedef int8_t (*Int8ShiftOp)(int8_t, int);
   }                                                                   \
   TEST(RunWasm_##name##_simd_lowered) {                               \
     EXPERIMENTAL_FLAG_SCOPE(simd);                                    \
-    RunWasm_##name##_Impl(kLowerSimd, ExecutionTier::kOptimized);     \
+    RunWasm_##name##_Impl(kLowerSimd, ExecutionTier::kTurbofan);      \
   }                                                                   \
   void RunWasm_##name##_Impl(LowerSimd lower_simd, ExecutionTier execution_tier)
 
@@ -320,30 +320,34 @@ T Sqrt(T a) {
   index, val, WASM_SIMD_OP(kExprS128StoreMem), ZERO_ALIGNMENT, ZERO_OFFSET
 
 // Runs tests of compiled code, using the interpreter as a reference.
-#define WASM_SIMD_COMPILED_TEST(name)                               \
-  void RunWasm_##name##_Impl(LowerSimd lower_simd,                  \
-                             ExecutionTier execution_tier);         \
-  TEST(RunWasm_##name##_turbofan) {                                 \
-    EXPERIMENTAL_FLAG_SCOPE(simd);                                  \
-    RunWasm_##name##_Impl(kNoLowerSimd, ExecutionTier::kOptimized); \
-  }                                                                 \
-  TEST(RunWasm_##name##_simd_lowered) {                             \
-    EXPERIMENTAL_FLAG_SCOPE(simd);                                  \
-    RunWasm_##name##_Impl(kLowerSimd, ExecutionTier::kOptimized);   \
-  }                                                                 \
+#define WASM_SIMD_COMPILED_TEST(name)                              \
+  void RunWasm_##name##_Impl(LowerSimd lower_simd,                 \
+                             ExecutionTier execution_tier);        \
+  TEST(RunWasm_##name##_turbofan) {                                \
+    EXPERIMENTAL_FLAG_SCOPE(simd);                                 \
+    RunWasm_##name##_Impl(kNoLowerSimd, ExecutionTier::kTurbofan); \
+  }                                                                \
+  TEST(RunWasm_##name##_simd_lowered) {                            \
+    EXPERIMENTAL_FLAG_SCOPE(simd);                                 \
+    RunWasm_##name##_Impl(kLowerSimd, ExecutionTier::kTurbofan);   \
+  }                                                                \
   void RunWasm_##name##_Impl(LowerSimd lower_simd, ExecutionTier execution_tier)
 
 // The macro below disables tests lowering for certain nodes where the simd
 // lowering doesn't work correctly. Early return here if the CPU does not
 // support SIMD as the graph will be implicitly lowered in that case.
-#define WASM_SIMD_TEST_TURBOFAN(name)                               \
-  void RunWasm_##name##_Impl(LowerSimd lower_simd,                  \
-                             ExecutionTier execution_tier);         \
-  TEST(RunWasm_##name##_turbofan) {                                 \
-    if (!CpuFeatures::SupportsWasmSimd128()) return;                \
-    EXPERIMENTAL_FLAG_SCOPE(simd);                                  \
-    RunWasm_##name##_Impl(kNoLowerSimd, ExecutionTier::kOptimized); \
-  }                                                                 \
+#define WASM_SIMD_TEST_NO_LOWERING(name)                              \
+  void RunWasm_##name##_Impl(LowerSimd lower_simd,                    \
+                             ExecutionTier execution_tier);           \
+  TEST(RunWasm_##name##_turbofan) {                                   \
+    if (!CpuFeatures::SupportsWasmSimd128()) return;                  \
+    EXPERIMENTAL_FLAG_SCOPE(simd);                                    \
+    RunWasm_##name##_Impl(kNoLowerSimd, ExecutionTier::kTurbofan);    \
+  }                                                                   \
+  TEST(RunWasm_##name##_interpreter) {                                \
+    EXPERIMENTAL_FLAG_SCOPE(simd);                                    \
+    RunWasm_##name##_Impl(kNoLowerSimd, ExecutionTier::kInterpreter); \
+  }                                                                   \
   void RunWasm_##name##_Impl(LowerSimd lower_simd, ExecutionTier execution_tier)
 
 // Returns true if the platform can represent the result.
@@ -438,9 +442,70 @@ WASM_SIMD_COMPILED_TEST(F32x4ConvertI32x4) {
   }
 }
 
+bool IsSameNan(float expected, float actual) {
+  // Sign is non-deterministic.
+  uint32_t expected_bits = bit_cast<uint32_t>(expected) & ~0x80000000;
+  uint32_t actual_bits = bit_cast<uint32_t>(actual) & ~0x80000000;
+  // Some implementations convert signaling NaNs to quiet NaNs.
+  return (expected_bits == actual_bits) ||
+         ((expected_bits | 0x00400000) == actual_bits);
+}
+
+bool IsCanonical(float actual) {
+  uint32_t actual_bits = bit_cast<uint32_t>(actual);
+  // Canonical NaN has quiet bit and no payload.
+  return (actual_bits & 0xFFC00000) == actual_bits;
+}
+
+void CheckFloatResult(float x, float y, float expected, float actual,
+                      bool exact = true) {
+  if (std::isnan(expected)) {
+    CHECK(std::isnan(actual));
+    if (std::isnan(x) && IsSameNan(x, actual)) return;
+    if (std::isnan(y) && IsSameNan(y, actual)) return;
+    if (IsSameNan(expected, actual)) return;
+    if (IsCanonical(actual)) return;
+    // This is expected to assert; it's useful for debugging.
+    CHECK_EQ(bit_cast<uint32_t>(expected), bit_cast<uint32_t>(actual));
+  } else {
+    if (exact) {
+      CHECK_EQ(expected, actual);
+      // The sign of 0's must match.
+      CHECK_EQ(std::signbit(expected), std::signbit(actual));
+      return;
+    }
+    // Otherwise, perform an approximate equality test. First check for
+    // equality to handle +/-Infinity where approximate equality doesn't work.
+    if (expected == actual) return;
+
+    // 1% error allows all platforms to pass easily.
+    constexpr float kApproximationError = 0.01f;
+    float abs_error = std::abs(expected) * kApproximationError,
+          min = expected - abs_error, max = expected + abs_error;
+    CHECK_LE(min, actual);
+    CHECK_GE(max, actual);
+  }
+}
+
+// Test some values not included in the float inputs from value_helper. These
+// tests are useful for opcodes that are synthesized during code gen, like Min
+// and Max on ia32 and x64.
+static constexpr uint32_t nan_test_array[] = {
+    // Bit patterns of quiet NaNs and signaling NaNs, with or without
+    // additional payload.
+    0x7FC00000, 0xFFC00000, 0x7FFFFFFF, 0x7F800000, 0xFF800000, 0x7F876543,
+    0xFF876543,
+    // Both Infinities.
+    0x7F800000, 0xFF800000,
+    // Some "normal" numbers, 1 and -1.
+    0x3F800000, 0xBF800000};
+
+#define FOR_FLOAT32_NAN_INPUTS(i) \
+  for (size_t i = 0; i < arraysize(nan_test_array); ++i)
+
 void RunF32x4UnOpTest(ExecutionTier execution_tier, LowerSimd lower_simd,
                       WasmOpcode opcode, FloatUnOp expected_op,
-                      bool approximate = false) {
+                      bool exact = true) {
   WasmRunner<int32_t, float> r(execution_tier, lower_simd);
   // Global to hold output.
   float* g = r.builder().AddGlobal<float>(kWasmS128);
@@ -454,25 +519,26 @@ void RunF32x4UnOpTest(ExecutionTier execution_tier, LowerSimd lower_simd,
   FOR_FLOAT32_INPUTS(x) {
     if (!PlatformCanRepresent(x)) continue;
     // Extreme values have larger errors so skip them for approximation tests.
-    if (approximate && IsExtreme(x)) continue;
+    if (!exact && IsExtreme(x)) continue;
     float expected = expected_op(x);
     if (!PlatformCanRepresent(expected)) continue;
     r.Call(x);
     for (int i = 0; i < 4; i++) {
       float actual = ReadLittleEndianValue<float>(&g[i]);
-      if (std::isnan(expected)) {
-        CHECK(std::isnan(actual));
-      } else {
-        // First check for equality, to handle +/-Inf, since min and max would
-        // be NaNs in those cases.
-        if (expected == actual) continue;
-        // 1% error allows all platforms to pass easily.
-        constexpr float kApproximationError = 0.01f;
-        float abs_error = std::abs(expected) * kApproximationError,
-              min = expected - abs_error, max = expected + abs_error;
-        CHECK_LE(min, actual);
-        CHECK_GE(max, actual);
-      }
+      CheckFloatResult(x, x, expected, actual, exact);
+    }
+  }
+
+  FOR_FLOAT32_NAN_INPUTS(x) {
+    if (!PlatformCanRepresent(x)) continue;
+    // Extreme values have larger errors so skip them for approximation tests.
+    if (!exact && IsExtreme(x)) continue;
+    float expected = expected_op(x);
+    if (!PlatformCanRepresent(expected)) continue;
+    r.Call(x);
+    for (int i = 0; i < 4; i++) {
+      float actual = ReadLittleEndianValue<float>(&g[i]);
+      CheckFloatResult(x, x, expected, actual, exact);
     }
   }
 }
@@ -486,12 +552,12 @@ WASM_SIMD_TEST(F32x4Neg) {
 
 WASM_SIMD_TEST(F32x4RecipApprox) {
   RunF32x4UnOpTest(execution_tier, lower_simd, kExprF32x4RecipApprox,
-                   base::Recip, true /* approximate */);
+                   base::Recip, false /* !exact */);
 }
 
 WASM_SIMD_TEST(F32x4RecipSqrtApprox) {
   RunF32x4UnOpTest(execution_tier, lower_simd, kExprF32x4RecipSqrtApprox,
-                   base::RecipSqrt, true /* approximate */);
+                   base::RecipSqrt, false /* !exact */);
 }
 
 void RunF32x4BinOpTest(ExecutionTier execution_tier, LowerSimd lower_simd,
@@ -518,15 +584,29 @@ void RunF32x4BinOpTest(ExecutionTier execution_tier, LowerSimd lower_simd,
       r.Call(x, y);
       for (int i = 0; i < 4; i++) {
         float actual = ReadLittleEndianValue<float>(&g[i]);
-        if (std::isnan(expected)) {
-          CHECK(std::isnan(actual));
-        } else {
-          CHECK_EQ(expected, actual);
-        }
+        CheckFloatResult(x, y, expected, actual, true /* exact */);
+      }
+    }
+  }
+
+  FOR_FLOAT32_NAN_INPUTS(i) {
+    float x = bit_cast<float>(nan_test_array[i]);
+    if (!PlatformCanRepresent(x)) continue;
+    FOR_FLOAT32_NAN_INPUTS(j) {
+      float y = bit_cast<float>(nan_test_array[j]);
+      if (!PlatformCanRepresent(y)) continue;
+      float expected = expected_op(x, y);
+      if (!PlatformCanRepresent(expected)) continue;
+      r.Call(x, y);
+      for (int i = 0; i < 4; i++) {
+        float actual = ReadLittleEndianValue<float>(&g[i]);
+        CheckFloatResult(x, y, expected, actual, true /* exact */);
       }
     }
   }
 }
+
+#undef FOR_FLOAT32_NAN_INPUTS
 
 WASM_SIMD_TEST(F32x4Add) {
   RunF32x4BinOpTest(execution_tier, lower_simd, kExprF32x4Add, Add);
@@ -1480,7 +1560,7 @@ WASM_SIMD_TEST(I8x16ShrU) {
 // rest false, and comparing for non-equality with zero to convert to a boolean
 // vector.
 #define WASM_SIMD_SELECT_TEST(format)                                        \
-  WASM_SIMD_TEST_TURBOFAN(S##format##Select) {                               \
+  WASM_SIMD_TEST(S##format##Select) {                                        \
     WasmRunner<int32_t, int32_t, int32_t> r(execution_tier, lower_simd);     \
     byte val1 = 0;                                                           \
     byte val2 = 1;                                                           \
@@ -1519,7 +1599,7 @@ WASM_SIMD_SELECT_TEST(8x16)
 // Test Select by making a mask where the 0th and 3rd lanes are non-zero and the
 // rest 0. The mask is not the result of a comparison op.
 #define WASM_SIMD_NON_CANONICAL_SELECT_TEST(format)                           \
-  WASM_SIMD_TEST_TURBOFAN(S##format##NonCanonicalSelect) {                    \
+  WASM_SIMD_TEST_NO_LOWERING(S##format##NonCanonicalSelect) {                 \
     WasmRunner<int32_t, int32_t, int32_t, int32_t> r(execution_tier,          \
                                                      lower_simd);             \
     byte val1 = 0;                                                            \
@@ -2213,7 +2293,7 @@ WASM_SIMD_COMPILED_TEST(SimdLoadStoreLoad) {
 // and for SIMD lowering.
 // TODO(gdeepti): Enable these tests for ARM/ARM64
 #define WASM_SIMD_ANYTRUE_TEST(format, lanes, max)                            \
-  WASM_SIMD_TEST_TURBOFAN(S##format##AnyTrue) {                               \
+  WASM_SIMD_TEST_NO_LOWERING(S##format##AnyTrue) {                            \
     WasmRunner<int32_t, int32_t> r(execution_tier, lower_simd);               \
     byte simd = r.AllocateLocal(kWasmS128);                                   \
     BUILD(                                                                    \
@@ -2229,7 +2309,7 @@ WASM_SIMD_ANYTRUE_TEST(16x8, 8, 0xffff)
 WASM_SIMD_ANYTRUE_TEST(8x16, 16, 0xff)
 
 #define WASM_SIMD_ALLTRUE_TEST(format, lanes, max)                            \
-  WASM_SIMD_TEST_TURBOFAN(S##format##AllTrue) {                               \
+  WASM_SIMD_TEST_NO_LOWERING(S##format##AllTrue) {                            \
     WasmRunner<int32_t, int32_t> r(execution_tier, lower_simd);               \
     byte simd = r.AllocateLocal(kWasmS128);                                   \
     BUILD(                                                                    \
@@ -2237,7 +2317,6 @@ WASM_SIMD_ANYTRUE_TEST(8x16, 16, 0xff)
         WASM_SET_LOCAL(simd, WASM_SIMD_I##format##_SPLAT(WASM_GET_LOCAL(0))), \
         WASM_SIMD_UNOP(kExprS1x##lanes##AllTrue, WASM_GET_LOCAL(simd)));      \
     DCHECK_EQ(1, r.Call(max));                                                \
-    DCHECK_EQ(0, r.Call(21));                                                 \
     DCHECK_EQ(0, r.Call(0));                                                  \
   }
 WASM_SIMD_ALLTRUE_TEST(32x4, 4, 0xffffffff)
@@ -2245,7 +2324,7 @@ WASM_SIMD_ALLTRUE_TEST(16x8, 8, 0xffff)
 WASM_SIMD_ALLTRUE_TEST(8x16, 16, 0xff)
 #endif  // V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_IA32
 
-WASM_SIMD_TEST_TURBOFAN(BitSelect) {
+WASM_SIMD_TEST(BitSelect) {
   WasmRunner<int32_t, int32_t> r(execution_tier, lower_simd);
   byte simd = r.AllocateLocal(kWasmS128);
   BUILD(r,
@@ -2256,6 +2335,84 @@ WASM_SIMD_TEST_TURBOFAN(BitSelect) {
                              WASM_SIMD_I32x4_SPLAT(WASM_GET_LOCAL(0)))),
         WASM_SIMD_I32x4_EXTRACT_LANE(0, WASM_GET_LOCAL(simd)));
   DCHECK_EQ(0x01020304, r.Call(0xFFFFFFFF));
+}
+
+void RunI8x16MixedRelationalOpTest(ExecutionTier execution_tier,
+                                   LowerSimd lower_simd, WasmOpcode opcode,
+                                   Int8BinOp expected_op) {
+  WasmRunner<int32_t, int32_t, int32_t> r(execution_tier, lower_simd);
+  byte value1 = 0, value2 = 1;
+  byte temp1 = r.AllocateLocal(kWasmS128);
+  byte temp2 = r.AllocateLocal(kWasmS128);
+  byte temp3 = r.AllocateLocal(kWasmS128);
+  BUILD(r, WASM_SET_LOCAL(temp1, WASM_SIMD_I8x16_SPLAT(WASM_GET_LOCAL(value1))),
+        WASM_SET_LOCAL(temp2, WASM_SIMD_I16x8_SPLAT(WASM_GET_LOCAL(value2))),
+        WASM_SET_LOCAL(temp3, WASM_SIMD_BINOP(opcode, WASM_GET_LOCAL(temp1),
+                                              WASM_GET_LOCAL(temp2))),
+        WASM_SIMD_I8x16_EXTRACT_LANE(0, WASM_GET_LOCAL(temp3)));
+
+  DCHECK_EQ(expected_op(0xff, static_cast<uint8_t>(0x7fff)),
+            r.Call(0xff, 0x7fff));
+  DCHECK_EQ(expected_op(0xfe, static_cast<uint8_t>(0x7fff)),
+            r.Call(0xfe, 0x7fff));
+  DCHECK_EQ(expected_op(0xff, static_cast<uint8_t>(0x7ffe)),
+            r.Call(0xff, 0x7ffe));
+}
+
+WASM_SIMD_TEST_NO_LOWERING(I8x16LeUMixed) {
+  RunI8x16MixedRelationalOpTest(execution_tier, lower_simd, kExprI8x16LeU,
+                                UnsignedLessEqual);
+}
+WASM_SIMD_TEST_NO_LOWERING(I8x16LtUMixed) {
+  RunI8x16MixedRelationalOpTest(execution_tier, lower_simd, kExprI8x16LtU,
+                                UnsignedLess);
+}
+WASM_SIMD_TEST_NO_LOWERING(I8x16GeUMixed) {
+  RunI8x16MixedRelationalOpTest(execution_tier, lower_simd, kExprI8x16GeU,
+                                UnsignedGreaterEqual);
+}
+WASM_SIMD_TEST_NO_LOWERING(I8x16GtUMixed) {
+  RunI8x16MixedRelationalOpTest(execution_tier, lower_simd, kExprI8x16GtU,
+                                UnsignedGreater);
+}
+
+void RunI16x8MixedRelationalOpTest(ExecutionTier execution_tier,
+                                   LowerSimd lower_simd, WasmOpcode opcode,
+                                   Int16BinOp expected_op) {
+  WasmRunner<int32_t, int32_t, int32_t> r(execution_tier, lower_simd);
+  byte value1 = 0, value2 = 1;
+  byte temp1 = r.AllocateLocal(kWasmS128);
+  byte temp2 = r.AllocateLocal(kWasmS128);
+  byte temp3 = r.AllocateLocal(kWasmS128);
+  BUILD(r, WASM_SET_LOCAL(temp1, WASM_SIMD_I16x8_SPLAT(WASM_GET_LOCAL(value1))),
+        WASM_SET_LOCAL(temp2, WASM_SIMD_I32x4_SPLAT(WASM_GET_LOCAL(value2))),
+        WASM_SET_LOCAL(temp3, WASM_SIMD_BINOP(opcode, WASM_GET_LOCAL(temp1),
+                                              WASM_GET_LOCAL(temp2))),
+        WASM_SIMD_I16x8_EXTRACT_LANE(0, WASM_GET_LOCAL(temp3)));
+
+  DCHECK_EQ(expected_op(0xffff, static_cast<uint16_t>(0x7fffffff)),
+            r.Call(0xffff, 0x7fffffff));
+  DCHECK_EQ(expected_op(0xfeff, static_cast<uint16_t>(0x7fffffff)),
+            r.Call(0xfeff, 0x7fffffff));
+  DCHECK_EQ(expected_op(0xffff, static_cast<uint16_t>(0x7ffffeff)),
+            r.Call(0xffff, 0x7ffffeff));
+}
+
+WASM_SIMD_TEST_NO_LOWERING(I16x8LeUMixed) {
+  RunI16x8MixedRelationalOpTest(execution_tier, lower_simd, kExprI16x8LeU,
+                                UnsignedLessEqual);
+}
+WASM_SIMD_TEST_NO_LOWERING(I16x8LtUMixed) {
+  RunI16x8MixedRelationalOpTest(execution_tier, lower_simd, kExprI16x8LtU,
+                                UnsignedLess);
+}
+WASM_SIMD_TEST_NO_LOWERING(I16x8GeUMixed) {
+  RunI16x8MixedRelationalOpTest(execution_tier, lower_simd, kExprI16x8GeU,
+                                UnsignedGreaterEqual);
+}
+WASM_SIMD_TEST_NO_LOWERING(I16x8GtUMixed) {
+  RunI16x8MixedRelationalOpTest(execution_tier, lower_simd, kExprI16x8GtU,
+                                UnsignedGreater);
 }
 
 #undef WASM_SIMD_TEST
@@ -2287,7 +2444,7 @@ WASM_SIMD_TEST_TURBOFAN(BitSelect) {
 #undef WASM_SIMD_NON_CANONICAL_SELECT_TEST
 #undef WASM_SIMD_COMPILED_TEST
 #undef WASM_SIMD_BOOL_REDUCTION_TEST
-#undef WASM_SIMD_TEST_TURBOFAN
+#undef WASM_SIMD_TEST_NO_LOWERING
 #undef WASM_SIMD_ANYTRUE_TEST
 #undef WASM_SIMD_ALLTRUE_TEST
 

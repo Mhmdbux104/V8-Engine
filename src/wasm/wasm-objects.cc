@@ -780,7 +780,8 @@ bool WasmModuleObject::GetPositionInfo(uint32_t position,
 
 Handle<WasmTableObject> WasmTableObject::New(Isolate* isolate,
                                              wasm::ValueType type,
-                                             uint32_t initial, uint32_t maximum,
+                                             uint32_t initial, bool has_maximum,
+                                             uint32_t maximum,
                                              Handle<FixedArray>* elements) {
   Handle<JSFunction> table_ctor(
       isolate->native_context()->wasm_table_constructor(), isolate);
@@ -795,7 +796,12 @@ Handle<WasmTableObject> WasmTableObject::New(Isolate* isolate,
 
   table_obj->set_raw_type(static_cast<int>(type));
   table_obj->set_elements(*backing_store);
-  Handle<Object> max = isolate->factory()->NewNumberFromUint(maximum);
+  Handle<Object> max;
+  if (has_maximum) {
+    max = isolate->factory()->NewNumberFromUint(maximum);
+  } else {
+    max = isolate->factory()->undefined_value();
+  }
   table_obj->set_maximum_length(*max);
 
   table_obj->set_dispatch_tables(ReadOnlyRoots(isolate).empty_fixed_array());
@@ -879,15 +885,15 @@ void WasmTableObject::Set(Isolate* isolate, Handle<WasmTableObject> table,
 
   Handle<FixedArray> elements(table->elements(), isolate);
   // The FixedArray is addressed with int's.
-  int table_index = static_cast<int>(index);
+  int entry_index = static_cast<int>(index);
   if (table->type() == wasm::kWasmAnyRef) {
-    elements->set(table_index, *element);
+    elements->set(entry_index, *element);
     return;
   }
 
   if (element->IsNull(isolate)) {
-    ClearDispatchTables(isolate, table, table_index);  // Degenerate case.
-    elements->set(table_index, ReadOnlyRoots(isolate).null_value());
+    ClearDispatchTables(isolate, table, entry_index);  // Degenerate case.
+    elements->set(entry_index, ReadOnlyRoots(isolate).null_value());
     return;
   }
 
@@ -899,10 +905,10 @@ void WasmTableObject::Set(Isolate* isolate, Handle<WasmTableObject> table,
   auto* wasm_function = &target_instance->module()->functions[func_index];
   DCHECK_NOT_NULL(wasm_function);
   DCHECK_NOT_NULL(wasm_function->sig);
-  UpdateDispatchTables(isolate, table, table_index, wasm_function->sig,
+  UpdateDispatchTables(isolate, table, entry_index, wasm_function->sig,
                        handle(exported_function->instance(), isolate),
                        func_index);
-  elements->set(table_index, *element);
+  elements->set(entry_index, *element);
 }
 
 Handle<Object> WasmTableObject::Get(Isolate* isolate,
@@ -967,7 +973,7 @@ Handle<Object> WasmTableObject::Get(Isolate* isolate,
 }
 
 void WasmTableObject::UpdateDispatchTables(
-    Isolate* isolate, Handle<WasmTableObject> table, int table_index,
+    Isolate* isolate, Handle<WasmTableObject> table, int entry_index,
     wasm::FunctionSig* sig, Handle<WasmInstanceObject> target_instance,
     int target_func_index) {
   // We simply need to update the IFTs for each instance that imports
@@ -977,6 +983,13 @@ void WasmTableObject::UpdateDispatchTables(
 
   for (int i = 0; i < dispatch_tables->length();
        i += kDispatchTableNumElements) {
+    int table_index =
+        Smi::cast(dispatch_tables->get(i + kDispatchTableIndexOffset))->value();
+    if (table_index > 0) {
+      // Only table 0 has a dispatch table in the instance at the moment.
+      // TODO(ahaas): Introduce dispatch tables for the other tables as well.
+      continue;
+    }
     Handle<WasmInstanceObject> instance(
         WasmInstanceObject::cast(
             dispatch_tables->get(i + kDispatchTableInstanceOffset)),
@@ -984,7 +997,7 @@ void WasmTableObject::UpdateDispatchTables(
     // Note that {SignatureMap::Find} may return {-1} if the signature is
     // not found; it will simply never match any check.
     auto sig_id = instance->module()->signature_map.Find(*sig);
-    IndirectFunctionTableEntry(instance, table_index)
+    IndirectFunctionTableEntry(instance, entry_index)
         .Set(sig_id, target_instance, target_func_index);
   }
 }
@@ -1242,7 +1255,9 @@ int32_t WasmMemoryObject::Grow(Isolate* isolate,
                                uint32_t pages) {
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.wasm"), "GrowMemory");
   Handle<JSArrayBuffer> old_buffer(memory_object->array_buffer(), isolate);
-  if (!old_buffer->is_growable()) return -1;
+  if (old_buffer->is_shared() && !FLAG_wasm_grow_shared_memory) return -1;
+  auto* memory_tracker = isolate->wasm_engine()->memory_tracker();
+  if (!memory_tracker->IsWasmMemoryGrowable(old_buffer)) return -1;
 
   // Checks for maximum memory size, compute new size.
   uint32_t maximum_pages = wasm::max_mem_pages();
@@ -1271,16 +1286,13 @@ int32_t WasmMemoryObject::Grow(Isolate* isolate,
     if (!AdjustBufferPermissions(isolate, old_buffer, new_size)) {
       return -1;
     }
-    wasm::WasmMemoryTracker* const memory_tracker =
-        isolate->wasm_engine()->memory_tracker();
     void* backing_store = old_buffer->backing_store();
     if (memory_tracker->IsWasmSharedMemory(backing_store)) {
       // This memory is shared between different isolates.
       DCHECK(old_buffer->is_shared());
       // Update pending grow state, and trigger a grow interrupt on all the
       // isolates that share this buffer.
-      isolate->wasm_engine()->memory_tracker()->SetPendingUpdateOnGrow(
-          old_buffer, new_size);
+      memory_tracker->SetPendingUpdateOnGrow(old_buffer, new_size);
       // Handle interrupts for this isolate so that the instances with this
       // isolate are updated.
       isolate->stack_guard()->HandleInterrupts();
@@ -1290,8 +1302,9 @@ int32_t WasmMemoryObject::Grow(Isolate* isolate,
     }
     // SharedArrayBuffer, but not shared across isolates. Setup a new buffer
     // with updated permissions and update the instances.
-    new_buffer = wasm::SetupArrayBuffer(isolate, backing_store, new_size,
-                                        old_buffer->is_external());
+    new_buffer =
+        wasm::SetupArrayBuffer(isolate, backing_store, new_size,
+                               old_buffer->is_external(), SharedFlag::kShared);
     memory_object->update_instances(isolate, new_buffer);
   } else {
     if (!MemoryGrowBuffer(isolate, old_buffer, new_size)
@@ -1314,7 +1327,7 @@ MaybeHandle<WasmGlobalObject> WasmGlobalObject::New(
   auto global_obj = Handle<WasmGlobalObject>::cast(
       isolate->factory()->NewJSObject(global_ctor));
 
-  if (type == wasm::kWasmAnyRef) {
+  if (wasm::ValueTypes::IsReferenceType(type)) {
     DCHECK(maybe_untagged_buffer.is_null());
     Handle<FixedArray> tagged_buffer;
     if (!maybe_tagged_buffer.ToHandle(&tagged_buffer)) {
@@ -1459,6 +1472,10 @@ Address ImportedFunctionEntry::target() {
   return instance_->imported_function_targets()[index_];
 }
 
+// static
+constexpr uint16_t WasmInstanceObject::kTaggedFieldOffsets[];
+
+// static
 bool WasmInstanceObject::EnsureIndirectFunctionTableWithMinimumSize(
     Handle<WasmInstanceObject> instance, uint32_t minimum_size) {
   uint32_t old_size = instance->indirect_function_table_size();
@@ -1590,9 +1607,11 @@ void WasmInstanceObject::InitDataSegmentArrays(
     instance->dropped_data_segments()[i] = segment.active ? 1 : 0;
 
     // Initialize the pointer and size of passive segments.
+    auto source_bytes = wire_bytes.SubVector(segment.source.offset(),
+                                             segment.source.end_offset());
     instance->data_segment_starts()[i] =
-        reinterpret_cast<Address>(&wire_bytes[segment.source.offset()]);
-    instance->data_segment_sizes()[i] = segment.source.length();
+        reinterpret_cast<Address>(source_bytes.start());
+    instance->data_segment_sizes()[i] = source_bytes.length();
   }
 }
 

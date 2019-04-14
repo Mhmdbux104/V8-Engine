@@ -165,6 +165,10 @@ domain Debugger
   # Enables debugger for the given page. Clients should not assume that the debugging has been
   # enabled until the result for this command is received.
   command enable
+    parameters
+      # The maximum size in bytes of collected scripts (not referenced by other heap objects)
+      # the debugger can hold. Puts no limit if paramter is omitted.
+      experimental optional number maxScriptsCacheSize
     returns
       # Unique identifier of the debugger.
       experimental Runtime.UniqueDebuggerId debuggerId
@@ -1412,7 +1416,9 @@ domain Runtime
       ExecutionContextId executionContextId
       # Call timestamp.
       Timestamp timestamp
-      # Stack trace captured when the call was made.
+      # Stack trace captured when the call was made. The async stack chain is automatically reported for
+      # the following call types: `assert`, `error`, `trace`, `warning`. For other types the async call
+      # chain can be retrieved using `Debugger.getStackTrace` and `stackTrace.parentId` field.
       optional StackTrace stackTrace
       # Console context descriptor for calls on non-default console context (not console.*):
       # 'anonymous#unique-logger-id' for call on unnamed context, 'name#unique-logger-id' for call

@@ -23,11 +23,14 @@ namespace internal {
 
 OBJECT_CONSTRUCTORS_IMPL(FeedbackVector, HeapObject)
 OBJECT_CONSTRUCTORS_IMPL(FeedbackMetadata, HeapObject)
+OBJECT_CONSTRUCTORS_IMPL(ClosureFeedbackCellArray, FixedArray)
 
 NEVER_READ_ONLY_SPACE_IMPL(FeedbackVector)
+NEVER_READ_ONLY_SPACE_IMPL(ClosureFeedbackCellArray)
 
 CAST_ACCESSOR(FeedbackVector)
 CAST_ACCESSOR(FeedbackMetadata)
+CAST_ACCESSOR(ClosureFeedbackCellArray)
 
 INT32_ACCESSORS(FeedbackMetadata, slot_count, kSlotCountOffset)
 
@@ -93,10 +96,14 @@ int FeedbackMetadata::GetSlotSize(FeedbackSlotKind kind) {
   return 1;
 }
 
+Handle<FeedbackCell> ClosureFeedbackCellArray::GetFeedbackCell(int index) {
+  return handle(FeedbackCell::cast(get(index)), GetIsolate());
+}
+
 ACCESSORS(FeedbackVector, shared_function_info, SharedFunctionInfo,
           kSharedFunctionInfoOffset)
 WEAK_ACCESSORS(FeedbackVector, optimized_code_weak_or_smi, kOptimizedCodeOffset)
-ACCESSORS(FeedbackVector, closure_feedback_cell_array, FixedArray,
+ACCESSORS(FeedbackVector, closure_feedback_cell_array, ClosureFeedbackCellArray,
           kClosureFeedbackCellArrayOffset)
 INT32_ACCESSORS(FeedbackVector, length, kLengthOffset)
 INT32_ACCESSORS(FeedbackVector, invocation_count, kInvocationCountOffset)
@@ -161,8 +168,9 @@ MaybeObject FeedbackVector::get(int index) const {
 
 Handle<FeedbackCell> FeedbackVector::GetClosureFeedbackCell(int index) const {
   DCHECK_GE(index, 0);
-  FixedArray cell_array = closure_feedback_cell_array();
-  return handle(FeedbackCell::cast(cell_array.get(index)), GetIsolate());
+  ClosureFeedbackCellArray cell_array =
+      ClosureFeedbackCellArray::cast(closure_feedback_cell_array());
+  return cell_array->GetFeedbackCell(index);
 }
 
 void FeedbackVector::Set(FeedbackSlot slot, MaybeObject value,
@@ -204,6 +212,12 @@ BinaryOperationHint BinaryOperationHintFromFeedback(int type_feedback) {
       return BinaryOperationHint::kNumber;
     case BinaryOperationFeedback::kNumberOrOddball:
       return BinaryOperationHint::kNumberOrOddball;
+    case BinaryOperationFeedback::kConsOneByteString:
+      return BinaryOperationHint::kConsOneByteString;
+    case BinaryOperationFeedback::kConsTwoByteString:
+      return BinaryOperationHint::kConsTwoByteString;
+    case BinaryOperationFeedback::kConsString:
+      return BinaryOperationHint::kConsString;
     case BinaryOperationFeedback::kString:
       return BinaryOperationHint::kString;
     case BinaryOperationFeedback::kBigInt:
@@ -256,110 +270,6 @@ ForInHint ForInHintFromFeedback(int type_feedback) {
       return ForInHint::kAny;
   }
   UNREACHABLE();
-}
-
-void FeedbackVector::ComputeCounts(int* with_type_info, int* generic,
-                                   int* vector_ic_count) {
-  MaybeObject megamorphic_sentinel = MaybeObject::FromObject(
-      *FeedbackVector::MegamorphicSentinel(GetIsolate()));
-  int with = 0;
-  int gen = 0;
-  int total = 0;
-  FeedbackMetadataIterator iter(metadata());
-  while (iter.HasNext()) {
-    FeedbackSlot slot = iter.Next();
-    FeedbackSlotKind kind = iter.kind();
-
-    MaybeObject const obj = Get(slot);
-    AssertNoLegacyTypes(obj);
-    switch (kind) {
-      case FeedbackSlotKind::kCall:
-      case FeedbackSlotKind::kLoadProperty:
-      case FeedbackSlotKind::kLoadGlobalInsideTypeof:
-      case FeedbackSlotKind::kLoadGlobalNotInsideTypeof:
-      case FeedbackSlotKind::kLoadKeyed:
-      case FeedbackSlotKind::kHasKeyed:
-      case FeedbackSlotKind::kStoreNamedSloppy:
-      case FeedbackSlotKind::kStoreNamedStrict:
-      case FeedbackSlotKind::kStoreOwnNamed:
-      case FeedbackSlotKind::kStoreGlobalSloppy:
-      case FeedbackSlotKind::kStoreGlobalStrict:
-      case FeedbackSlotKind::kStoreKeyedSloppy:
-      case FeedbackSlotKind::kStoreKeyedStrict:
-      case FeedbackSlotKind::kStoreInArrayLiteral:
-      case FeedbackSlotKind::kStoreDataPropertyInLiteral:
-      case FeedbackSlotKind::kTypeProfile: {
-        HeapObject heap_object;
-        if (obj->IsWeakOrCleared() ||
-            (obj->GetHeapObjectIfStrong(&heap_object) &&
-             (heap_object->IsWeakFixedArray() || heap_object->IsString()))) {
-          with++;
-        } else if (obj == megamorphic_sentinel) {
-          gen++;
-          with++;
-        }
-        total++;
-        break;
-      }
-      case FeedbackSlotKind::kBinaryOp: {
-        int const feedback = obj.ToSmi().value();
-        BinaryOperationHint hint = BinaryOperationHintFromFeedback(feedback);
-        if (hint == BinaryOperationHint::kAny) {
-          gen++;
-        }
-        if (hint != BinaryOperationHint::kNone) {
-          with++;
-        }
-        total++;
-        break;
-      }
-      case FeedbackSlotKind::kCompareOp: {
-        int const feedback = obj.ToSmi().value();
-        CompareOperationHint hint = CompareOperationHintFromFeedback(feedback);
-        if (hint == CompareOperationHint::kAny) {
-          gen++;
-        }
-        if (hint != CompareOperationHint::kNone) {
-          with++;
-        }
-        total++;
-        break;
-      }
-      case FeedbackSlotKind::kForIn: {
-        int const feedback = obj.ToSmi().value();
-        ForInHint hint = ForInHintFromFeedback(feedback);
-        if (hint == ForInHint::kAny) {
-          gen++;
-        }
-        if (hint != ForInHint::kNone) {
-          with++;
-        }
-        total++;
-        break;
-      }
-      case FeedbackSlotKind::kInstanceOf: {
-        if (obj->IsWeakOrCleared()) {
-          with++;
-        } else if (obj == megamorphic_sentinel) {
-          gen++;
-          with++;
-        }
-        total++;
-        break;
-      }
-      case FeedbackSlotKind::kLiteral:
-      case FeedbackSlotKind::kCloneObject:
-        break;
-      case FeedbackSlotKind::kInvalid:
-      case FeedbackSlotKind::kKindsNumber:
-        UNREACHABLE();
-        break;
-    }
-  }
-
-  *with_type_info = with;
-  *generic = gen;
-  *vector_ic_count = total;
 }
 
 Handle<Symbol> FeedbackVector::UninitializedSentinel(Isolate* isolate) {

@@ -531,14 +531,9 @@ TEST(WeakGlobalHandlesScavenge) {
 
   // Scavenge treats weak pointers as normal roots.
   CcTest::CollectGarbage(NEW_SPACE);
-
   CHECK((*h1)->IsString());
   CHECK((*h2)->IsHeapNumber());
-
   CHECK(!WeakPointerCleared);
-  CHECK(!global_handles->IsNearDeath(h2.location()));
-  CHECK(!global_handles->IsNearDeath(h1.location()));
-
   GlobalHandles::Destroy(h1.location());
   GlobalHandles::Destroy(h2.location());
 }
@@ -576,11 +571,8 @@ TEST(WeakGlobalUnmodifiedApiHandlesScavenge) {
       &TestWeakGlobalHandleCallback, v8::WeakCallbackType::kParameter);
 
   CcTest::CollectGarbage(NEW_SPACE);
-
   CHECK((*h1)->IsHeapNumber());
   CHECK(WeakPointerCleared);
-  CHECK(!global_handles->IsNearDeath(h1.location()));
-
   GlobalHandles::Destroy(h1.location());
 }
 
@@ -617,10 +609,7 @@ TEST(WeakGlobalApiHandleModifiedMapScavenge) {
       &TestWeakGlobalHandleCallback, v8::WeakCallbackType::kParameter);
 
   CcTest::CollectGarbage(NEW_SPACE);
-
   CHECK(!WeakPointerCleared);
-  CHECK(!global_handles->IsNearDeath(h1.location()));
-
   GlobalHandles::Destroy(h1.location());
 }
 
@@ -661,10 +650,7 @@ TEST(WeakGlobalApiHandleWithElementsScavenge) {
       &TestWeakGlobalHandleCallback, v8::WeakCallbackType::kParameter);
 
   CcTest::CollectGarbage(NEW_SPACE);
-
   CHECK(!WeakPointerCleared);
-  CHECK(!global_handles->IsNearDeath(h1.location()));
-
   GlobalHandles::Destroy(h1.location());
 }
 
@@ -699,17 +685,11 @@ TEST(WeakGlobalHandlesMark) {
   GlobalHandles::MakeWeak(
       h2.location(), reinterpret_cast<void*>(&handle_and_id),
       &TestWeakGlobalHandleCallback, v8::WeakCallbackType::kParameter);
-  CHECK(!GlobalHandles::IsNearDeath(h1.location()));
-  CHECK(!GlobalHandles::IsNearDeath(h2.location()));
 
   // Incremental marking potentially marked handles before they turned weak.
   CcTest::CollectAllGarbage();
-
   CHECK((*h1)->IsString());
-
   CHECK(WeakPointerCleared);
-  CHECK(!GlobalHandles::IsNearDeath(h1.location()));
-
   GlobalHandles::Destroy(h1.location());
 }
 
@@ -3244,6 +3224,7 @@ TEST(IncrementalMarkingPreservesMonomorphicCallIC) {
   if (!FLAG_use_ic) return;
   if (!FLAG_incremental_marking) return;
   if (FLAG_always_opt) return;
+  FLAG_allow_natives_syntax = true;
   CcTest::InitializeVM();
   v8::HandleScope scope(CcTest::isolate());
   v8::Local<v8::Value> fun1, fun2;
@@ -3261,7 +3242,9 @@ TEST(IncrementalMarkingPreservesMonomorphicCallIC) {
   // Prepare function f that contains type feedback for the two closures.
   CHECK(CcTest::global()->Set(ctx, v8_str("fun1"), fun1).FromJust());
   CHECK(CcTest::global()->Set(ctx, v8_str("fun2"), fun2).FromJust());
-  CompileRun("function f(a, b) { a(); b(); } f(fun1, fun2);");
+  CompileRun(
+      "function f(a, b) { a(); b(); } %EnsureFeedbackVectorForFunction(f); "
+      "f(fun1, fun2);");
 
   Handle<JSFunction> f = Handle<JSFunction>::cast(
       v8::Utils::OpenHandle(*v8::Local<v8::Function>::Cast(
@@ -3296,9 +3279,9 @@ static void CheckVectorIC(Handle<JSFunction> f, int slot_index,
 }
 
 TEST(IncrementalMarkingPreservesMonomorphicConstructor) {
-  if (FLAG_lite_mode) return;
   if (!FLAG_incremental_marking) return;
   if (FLAG_always_opt) return;
+  FLAG_allow_natives_syntax = true;
   CcTest::InitializeVM();
   v8::HandleScope scope(CcTest::isolate());
   v8::Local<v8::Context> ctx = CcTest::isolate()->GetCurrentContext();
@@ -3306,7 +3289,9 @@ TEST(IncrementalMarkingPreservesMonomorphicConstructor) {
   // originating from the same native context.
   CompileRun(
       "function fun() { this.x = 1; };"
-      "function f(o) { return new o(); } f(fun); f(fun);");
+      "function f(o) { return new o(); }"
+      "%EnsureFeedbackVectorForFunction(f);"
+      "f(fun); f(fun);");
   Handle<JSFunction> f = Handle<JSFunction>::cast(
       v8::Utils::OpenHandle(*v8::Local<v8::Function>::Cast(
           CcTest::global()->Get(ctx, v8_str("f")).ToLocalChecked())));
@@ -3324,13 +3309,16 @@ TEST(IncrementalMarkingPreservesMonomorphicIC) {
   if (!FLAG_use_ic) return;
   if (!FLAG_incremental_marking) return;
   if (FLAG_always_opt) return;
+  FLAG_allow_natives_syntax = true;
   CcTest::InitializeVM();
   v8::HandleScope scope(CcTest::isolate());
   v8::Local<v8::Context> ctx = CcTest::isolate()->GetCurrentContext();
   // Prepare function f that contains a monomorphic IC for object
   // originating from the same native context.
-  CompileRun("function fun() { this.x = 1; }; var obj = new fun();"
-             "function f(o) { return o.x; } f(obj); f(obj);");
+  CompileRun(
+      "function fun() { this.x = 1; }; var obj = new fun();"
+      "%EnsureFeedbackVectorForFunction(f);"
+      "function f(o) { return o.x; } f(obj); f(obj);");
   Handle<JSFunction> f = Handle<JSFunction>::cast(
       v8::Utils::OpenHandle(*v8::Local<v8::Function>::Cast(
           CcTest::global()->Get(ctx, v8_str("f")).ToLocalChecked())));
@@ -3347,6 +3335,7 @@ TEST(IncrementalMarkingPreservesPolymorphicIC) {
   if (!FLAG_use_ic) return;
   if (!FLAG_incremental_marking) return;
   if (FLAG_always_opt) return;
+  FLAG_allow_natives_syntax = true;
   CcTest::InitializeVM();
   v8::HandleScope scope(CcTest::isolate());
   v8::Local<v8::Value> obj1, obj2;
@@ -3368,7 +3357,10 @@ TEST(IncrementalMarkingPreservesPolymorphicIC) {
   // originating from two different native contexts.
   CHECK(CcTest::global()->Set(ctx, v8_str("obj1"), obj1).FromJust());
   CHECK(CcTest::global()->Set(ctx, v8_str("obj2"), obj2).FromJust());
-  CompileRun("function f(o) { return o.x; } f(obj1); f(obj1); f(obj2);");
+  CompileRun(
+      "function f(o) { return o.x; }; "
+      "%EnsureFeedbackVectorForFunction(f);"
+      "f(obj1); f(obj1); f(obj2);");
   Handle<JSFunction> f = Handle<JSFunction>::cast(
       v8::Utils::OpenHandle(*v8::Local<v8::Function>::Cast(
           CcTest::global()->Get(ctx, v8_str("f")).ToLocalChecked())));
@@ -3386,6 +3378,7 @@ TEST(ContextDisposeDoesntClearPolymorphicIC) {
   if (!FLAG_use_ic) return;
   if (!FLAG_incremental_marking) return;
   if (FLAG_always_opt) return;
+  FLAG_allow_natives_syntax = true;
   CcTest::InitializeVM();
   v8::HandleScope scope(CcTest::isolate());
   v8::Local<v8::Value> obj1, obj2;
@@ -3407,7 +3400,10 @@ TEST(ContextDisposeDoesntClearPolymorphicIC) {
   // originating from two different native contexts.
   CHECK(CcTest::global()->Set(ctx, v8_str("obj1"), obj1).FromJust());
   CHECK(CcTest::global()->Set(ctx, v8_str("obj2"), obj2).FromJust());
-  CompileRun("function f(o) { return o.x; } f(obj1); f(obj1); f(obj2);");
+  CompileRun(
+      "function f(o) { return o.x; }; "
+      "%EnsureFeedbackVectorForFunction(f);"
+      "f(obj1); f(obj1); f(obj2);");
   Handle<JSFunction> f = Handle<JSFunction>::cast(
       v8::Utils::OpenHandle(*v8::Local<v8::Function>::Cast(
           CcTest::global()->Get(ctx, v8_str("f")).ToLocalChecked())));
@@ -3557,12 +3553,8 @@ void DetailedErrorStackTraceTest(const char* src,
   Isolate* isolate = CcTest::i_isolate();
   Handle<Name> key = isolate->factory()->stack_trace_symbol();
 
-  Handle<FrameArray> stack_trace(
-      FrameArray::cast(
-          Handle<JSArray>::cast(
-              Object::GetProperty(isolate, exception, key).ToHandleChecked())
-              ->elements()),
-      isolate);
+  Handle<FrameArray> stack_trace(Handle<FrameArray>::cast(
+      Object::GetProperty(isolate, exception, key).ToHandleChecked()));
 
   test(stack_trace);
 }
@@ -4501,6 +4493,7 @@ TEST(WeakFunctionInConstructor) {
 void CheckWeakness(const char* source) {
   FLAG_stress_compaction = false;
   FLAG_stress_incremental_marking = false;
+  FLAG_allow_natives_syntax = true;
   CcTest::InitializeVM();
   v8::Isolate* isolate = CcTest::isolate();
   LocalContext env;
@@ -4523,17 +4516,19 @@ void CheckWeakness(const char* source) {
 // Each of the following "weak IC" tests creates an IC that embeds a map with
 // the prototype pointing to _proto_ and checks that the _proto_ dies on GC.
 TEST(WeakMapInMonomorphicLoadIC) {
-  CheckWeakness("function loadIC(obj) {"
-                "  return obj.name;"
-                "}"
-                " (function() {"
-                "   var proto = {'name' : 'weak'};"
-                "   var obj = Object.create(proto);"
-                "   loadIC(obj);"
-                "   loadIC(obj);"
-                "   loadIC(obj);"
-                "   return proto;"
-                " })();");
+  CheckWeakness(
+      "function loadIC(obj) {"
+      "  return obj.name;"
+      "}"
+      "%EnsureFeedbackVectorForFunction(loadIC);"
+      " (function() {"
+      "   var proto = {'name' : 'weak'};"
+      "   var obj = Object.create(proto);"
+      "   loadIC(obj);"
+      "   loadIC(obj);"
+      "   loadIC(obj);"
+      "   return proto;"
+      " })();");
 }
 
 
@@ -4542,6 +4537,7 @@ TEST(WeakMapInPolymorphicLoadIC) {
       "function loadIC(obj) {"
       "  return obj.name;"
       "}"
+      "%EnsureFeedbackVectorForFunction(loadIC);"
       " (function() {"
       "   var proto = {'name' : 'weak'};"
       "   var obj = Object.create(proto);"
@@ -4557,17 +4553,19 @@ TEST(WeakMapInPolymorphicLoadIC) {
 
 
 TEST(WeakMapInMonomorphicKeyedLoadIC) {
-  CheckWeakness("function keyedLoadIC(obj, field) {"
-                "  return obj[field];"
-                "}"
-                " (function() {"
-                "   var proto = {'name' : 'weak'};"
-                "   var obj = Object.create(proto);"
-                "   keyedLoadIC(obj, 'name');"
-                "   keyedLoadIC(obj, 'name');"
-                "   keyedLoadIC(obj, 'name');"
-                "   return proto;"
-                " })();");
+  CheckWeakness(
+      "function keyedLoadIC(obj, field) {"
+      "  return obj[field];"
+      "}"
+      "%EnsureFeedbackVectorForFunction(keyedLoadIC);"
+      " (function() {"
+      "   var proto = {'name' : 'weak'};"
+      "   var obj = Object.create(proto);"
+      "   keyedLoadIC(obj, 'name');"
+      "   keyedLoadIC(obj, 'name');"
+      "   keyedLoadIC(obj, 'name');"
+      "   return proto;"
+      " })();");
 }
 
 
@@ -4576,6 +4574,7 @@ TEST(WeakMapInPolymorphicKeyedLoadIC) {
       "function keyedLoadIC(obj, field) {"
       "  return obj[field];"
       "}"
+      "%EnsureFeedbackVectorForFunction(keyedLoadIC);"
       " (function() {"
       "   var proto = {'name' : 'weak'};"
       "   var obj = Object.create(proto);"
@@ -4591,17 +4590,19 @@ TEST(WeakMapInPolymorphicKeyedLoadIC) {
 
 
 TEST(WeakMapInMonomorphicStoreIC) {
-  CheckWeakness("function storeIC(obj, value) {"
-                "  obj.name = value;"
-                "}"
-                " (function() {"
-                "   var proto = {'name' : 'weak'};"
-                "   var obj = Object.create(proto);"
-                "   storeIC(obj, 'x');"
-                "   storeIC(obj, 'x');"
-                "   storeIC(obj, 'x');"
-                "   return proto;"
-                " })();");
+  CheckWeakness(
+      "function storeIC(obj, value) {"
+      "  obj.name = value;"
+      "}"
+      "%EnsureFeedbackVectorForFunction(storeIC);"
+      " (function() {"
+      "   var proto = {'name' : 'weak'};"
+      "   var obj = Object.create(proto);"
+      "   storeIC(obj, 'x');"
+      "   storeIC(obj, 'x');"
+      "   storeIC(obj, 'x');"
+      "   return proto;"
+      " })();");
 }
 
 
@@ -4610,6 +4611,7 @@ TEST(WeakMapInPolymorphicStoreIC) {
       "function storeIC(obj, value) {"
       "  obj.name = value;"
       "}"
+      "%EnsureFeedbackVectorForFunction(storeIC);"
       " (function() {"
       "   var proto = {'name' : 'weak'};"
       "   var obj = Object.create(proto);"
@@ -4625,17 +4627,19 @@ TEST(WeakMapInPolymorphicStoreIC) {
 
 
 TEST(WeakMapInMonomorphicKeyedStoreIC) {
-  CheckWeakness("function keyedStoreIC(obj, field, value) {"
-                "  obj[field] = value;"
-                "}"
-                " (function() {"
-                "   var proto = {'name' : 'weak'};"
-                "   var obj = Object.create(proto);"
-                "   keyedStoreIC(obj, 'x');"
-                "   keyedStoreIC(obj, 'x');"
-                "   keyedStoreIC(obj, 'x');"
-                "   return proto;"
-                " })();");
+  CheckWeakness(
+      "function keyedStoreIC(obj, field, value) {"
+      "  obj[field] = value;"
+      "}"
+      "%EnsureFeedbackVectorForFunction(keyedStoreIC);"
+      " (function() {"
+      "   var proto = {'name' : 'weak'};"
+      "   var obj = Object.create(proto);"
+      "   keyedStoreIC(obj, 'x');"
+      "   keyedStoreIC(obj, 'x');"
+      "   keyedStoreIC(obj, 'x');"
+      "   return proto;"
+      " })();");
 }
 
 
@@ -4644,6 +4648,7 @@ TEST(WeakMapInPolymorphicKeyedStoreIC) {
       "function keyedStoreIC(obj, field, value) {"
       "  obj[field] = value;"
       "}"
+      "%EnsureFeedbackVectorForFunction(keyedStoreIC);"
       " (function() {"
       "   var proto = {'name' : 'weak'};"
       "   var obj = Object.create(proto);"
@@ -4659,17 +4664,20 @@ TEST(WeakMapInPolymorphicKeyedStoreIC) {
 
 
 TEST(WeakMapInMonomorphicCompareNilIC) {
-  CheckWeakness("function compareNilIC(obj) {"
-                "  return obj == null;"
-                "}"
-                " (function() {"
-                "   var proto = {'name' : 'weak'};"
-                "   var obj = Object.create(proto);"
-                "   compareNilIC(obj);"
-                "   compareNilIC(obj);"
-                "   compareNilIC(obj);"
-                "   return proto;"
-                " })();");
+  FLAG_allow_natives_syntax = true;
+  CheckWeakness(
+      "function compareNilIC(obj) {"
+      "  return obj == null;"
+      "}"
+      "%EnsureFeedbackVectorForFunction(compareNilIC);"
+      " (function() {"
+      "   var proto = {'name' : 'weak'};"
+      "   var obj = Object.create(proto);"
+      "   compareNilIC(obj);"
+      "   compareNilIC(obj);"
+      "   compareNilIC(obj);"
+      "   return proto;"
+      " })();");
 }
 
 
@@ -4696,10 +4704,12 @@ TEST(MonomorphicStaysMonomorphicAfterGC) {
   CcTest::InitializeVM();
   Isolate* isolate = CcTest::i_isolate();
   v8::HandleScope scope(CcTest::isolate());
+  FLAG_allow_natives_syntax = true;
   CompileRun(
       "function loadIC(obj) {"
       "  return obj.name;"
       "}"
+      "%EnsureFeedbackVectorForFunction(loadIC);"
       "function testIC() {"
       "  var proto = {'name' : 'weak'};"
       "  var obj = Object.create(proto);"
@@ -4730,10 +4740,12 @@ TEST(PolymorphicStaysPolymorphicAfterGC) {
   CcTest::InitializeVM();
   Isolate* isolate = CcTest::i_isolate();
   v8::HandleScope scope(CcTest::isolate());
+  FLAG_allow_natives_syntax = true;
   CompileRun(
       "function loadIC(obj) {"
       "  return obj.name;"
       "}"
+      "%EnsureFeedbackVectorForFunction(loadIC);"
       "function testIC() {"
       "  var proto = {'name' : 'weak'};"
       "  var obj = Object.create(proto);"
@@ -5134,8 +5146,8 @@ TEST(PreprocessStackTrace) {
       Object::GetElement(isolate, stack_trace, 3).ToHandleChecked();
   CHECK(pos->IsSmi());
 
-  Handle<JSArray> stack_trace_array = Handle<JSArray>::cast(stack_trace);
-  int array_length = Smi::ToInt(stack_trace_array->length());
+  Handle<FrameArray> frame_array = Handle<FrameArray>::cast(stack_trace);
+  int array_length = frame_array->FrameCount();
   for (int i = 0; i < array_length; i++) {
     Handle<Object> element =
         Object::GetElement(isolate, stack_trace, i).ToHandleChecked();
@@ -5583,8 +5595,8 @@ TEST(Regress598319) {
     marking->V8Step(kSmallStepSizeInMs,
                     i::IncrementalMarking::NO_GC_VIA_STACK_GUARD,
                     StepOrigin::kV8);
-    if (page->IsFlagSet(Page::HAS_PROGRESS_BAR) && page->progress_bar() > 0) {
-      CHECK_NE(page->progress_bar(), arr.get()->Size());
+    if (page->IsFlagSet(Page::HAS_PROGRESS_BAR) && page->ProgressBar() > 0) {
+      CHECK_NE(page->ProgressBar(), arr.get()->Size());
       {
         // Shift by 1, effectively moving one white object across the progress
         // bar, meaning that we will miss marking it.

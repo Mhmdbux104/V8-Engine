@@ -18,7 +18,6 @@
 #include "src/objects/dictionary.h"
 #include "src/objects/js-array.h"
 #include "src/objects/js-regexp.h"
-#include "src/objects/ordered-hash-table.h"
 #include "src/objects/string.h"
 
 namespace v8 {
@@ -156,10 +155,16 @@ class V8_EXPORT_PRIVATE Factory {
   Handle<FixedArray> NewUninitializedFixedArray(
       int length, AllocationType allocation = AllocationType::kYoung);
 
+  // Allocates a closure feedback cell array whose feedback cells are
+  // initialized with undefined values.
+  Handle<ClosureFeedbackCellArray> NewClosureFeedbackCellArray(
+      int num_slots, AllocationType allocation = AllocationType::kYoung);
+
   // Allocates a feedback vector whose slots are initialized with undefined
   // values.
   Handle<FeedbackVector> NewFeedbackVector(
       Handle<SharedFunctionInfo> shared,
+      Handle<ClosureFeedbackCellArray> closure_feedback_cell_array,
       AllocationType allocation = AllocationType::kYoung);
 
   // Allocates a clean embedder data array with given capacity.
@@ -194,13 +199,13 @@ class V8_EXPORT_PRIVATE Factory {
   Handle<OrderedNameDictionary> NewOrderedNameDictionary();
 
   Handle<SmallOrderedHashSet> NewSmallOrderedHashSet(
-      int capacity = SmallOrderedHashSet::kMinCapacity,
+      int capacity = kSmallOrderedHashSetMinCapacity,
       AllocationType allocation = AllocationType::kYoung);
   Handle<SmallOrderedHashMap> NewSmallOrderedHashMap(
-      int capacity = SmallOrderedHashMap::kMinCapacity,
+      int capacity = kSmallOrderedHashMapMinCapacity,
       AllocationType allocation = AllocationType::kYoung);
   Handle<SmallOrderedNameDictionary> NewSmallOrderedNameDictionary(
-      int capacity = SmallOrderedHashMap::kMinCapacity,
+      int capacity = kSmallOrderedHashMapMinCapacity,
       AllocationType allocation = AllocationType::kYoung);
 
   // Create a new PrototypeInfo struct.
@@ -484,7 +489,7 @@ class V8_EXPORT_PRIVATE Factory {
                                          Handle<FixedArray> constant_pool);
 
   Handle<FixedTypedArrayBase> NewFixedTypedArrayWithExternalPointer(
-      int length, ExternalArrayType array_type, void* external_pointer,
+      ExternalArrayType array_type, void* external_pointer,
       AllocationType allocation = AllocationType::kYoung);
 
   Handle<FixedTypedArrayBase> NewFixedTypedArray(
@@ -639,7 +644,7 @@ class V8_EXPORT_PRIVATE Factory {
   // fast elements, or a NumberDictionary, in which case the resulting
   // object will have dictionary elements.
   Handle<JSObject> NewSlowJSObjectWithPropertiesAndElements(
-      Handle<Object> prototype, Handle<NameDictionary> properties,
+      Handle<HeapObject> prototype, Handle<NameDictionary> properties,
       Handle<FixedArrayBase> elements,
       AllocationType allocation = AllocationType::kYoung);
 
@@ -1052,13 +1057,14 @@ class NewFunctionArgs final {
   static NewFunctionArgs ForWasm(
       Handle<String> name,
       Handle<WasmExportedFunctionData> exported_function_data, Handle<Map> map);
-  static NewFunctionArgs ForBuiltin(Handle<String> name, Handle<Map> map,
-                                    int builtin_id);
+  V8_EXPORT_PRIVATE static NewFunctionArgs ForBuiltin(Handle<String> name,
+                                                      Handle<Map> map,
+                                                      int builtin_id);
   static NewFunctionArgs ForFunctionWithoutCode(Handle<String> name,
                                                 Handle<Map> map,
                                                 LanguageMode language_mode);
   static NewFunctionArgs ForBuiltinWithPrototype(
-      Handle<String> name, Handle<Object> prototype, InstanceType type,
+      Handle<String> name, Handle<HeapObject> prototype, InstanceType type,
       int instance_size, int inobject_properties, int builtin_id,
       MutableMode prototype_mutability);
   static NewFunctionArgs ForBuiltinWithoutPrototype(Handle<String> name,
@@ -1087,7 +1093,7 @@ class NewFunctionArgs final {
   int inobject_properties_ = kUninitialized;
 
   bool should_set_prototype_ = false;
-  MaybeHandle<Object> maybe_prototype_;
+  MaybeHandle<HeapObject> maybe_prototype_;
 
   bool should_set_language_mode_ = false;
   LanguageMode language_mode_;

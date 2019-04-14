@@ -29,7 +29,7 @@ struct TickSample;
 
 // Provides a mapping from the offsets within generated code or a bytecode array
 // to the source line and inlining id.
-class SourcePositionTable : public Malloced {
+class V8_EXPORT_PRIVATE SourcePositionTable : public Malloced {
  public:
   SourcePositionTable() = default;
 
@@ -144,16 +144,17 @@ class CodeEntry {
   }
 
   static const char* const kWasmResourceNamePrefix;
-  static const char* const kEmptyResourceName;
+  V8_EXPORT_PRIVATE static const char* const kEmptyResourceName;
   static const char* const kEmptyBailoutReason;
   static const char* const kNoDeoptReason;
 
-  static const char* const kProgramEntryName;
-  static const char* const kIdleEntryName;
+  V8_EXPORT_PRIVATE static const char* const kProgramEntryName;
+  V8_EXPORT_PRIVATE static const char* const kIdleEntryName;
   static const char* const kGarbageCollectorEntryName;
   // Used to represent frames for which we have no reliable way to
   // detect function.
-  static const char* const kUnresolvedFunctionName;
+  V8_EXPORT_PRIVATE static const char* const kUnresolvedFunctionName;
+  V8_EXPORT_PRIVATE static const char* const kRootEntryName;
 
   V8_INLINE static CodeEntry* program_entry() {
     return kProgramEntry.Pointer();
@@ -163,6 +164,7 @@ class CodeEntry {
   V8_INLINE static CodeEntry* unresolved_entry() {
     return kUnresolvedEntry.Pointer();
   }
+  V8_INLINE static CodeEntry* root_entry() { return kRootEntry.Pointer(); }
 
   void print() const;
 
@@ -179,27 +181,32 @@ class CodeEntry {
 
   RareData* EnsureRareData();
 
-  struct ProgramEntryCreateTrait {
+  struct V8_EXPORT_PRIVATE ProgramEntryCreateTrait {
     static CodeEntry* Create();
   };
-  struct IdleEntryCreateTrait {
+  struct V8_EXPORT_PRIVATE IdleEntryCreateTrait {
     static CodeEntry* Create();
   };
-  struct GCEntryCreateTrait {
+  struct V8_EXPORT_PRIVATE GCEntryCreateTrait {
     static CodeEntry* Create();
   };
-  struct UnresolvedEntryCreateTrait {
+  struct V8_EXPORT_PRIVATE UnresolvedEntryCreateTrait {
+    static CodeEntry* Create();
+  };
+  struct V8_EXPORT_PRIVATE RootEntryCreateTrait {
     static CodeEntry* Create();
   };
 
-  static base::LazyDynamicInstance<CodeEntry, ProgramEntryCreateTrait>::type
-      kProgramEntry;
-  static base::LazyDynamicInstance<CodeEntry, IdleEntryCreateTrait>::type
-      kIdleEntry;
-  static base::LazyDynamicInstance<CodeEntry, GCEntryCreateTrait>::type
-      kGCEntry;
-  static base::LazyDynamicInstance<CodeEntry, UnresolvedEntryCreateTrait>::type
-      kUnresolvedEntry;
+  V8_EXPORT_PRIVATE static base::LazyDynamicInstance<
+      CodeEntry, ProgramEntryCreateTrait>::type kProgramEntry;
+  V8_EXPORT_PRIVATE static base::LazyDynamicInstance<
+      CodeEntry, IdleEntryCreateTrait>::type kIdleEntry;
+  V8_EXPORT_PRIVATE static base::LazyDynamicInstance<
+      CodeEntry, GCEntryCreateTrait>::type kGCEntry;
+  V8_EXPORT_PRIVATE static base::LazyDynamicInstance<
+      CodeEntry, UnresolvedEntryCreateTrait>::type kUnresolvedEntry;
+  V8_EXPORT_PRIVATE static base::LazyDynamicInstance<
+      CodeEntry, RootEntryCreateTrait>::type kRootEntry;
 
   using TagField = BitField<CodeEventListener::LogEventsAndTags, 0, 8>;
   using BuiltinIdField = BitField<Builtins::Name, 8, 22>;
@@ -231,7 +238,7 @@ typedef std::vector<CodeEntryAndLineNumber> ProfileStackTrace;
 
 class ProfileTree;
 
-class ProfileNode {
+class V8_EXPORT_PRIVATE ProfileNode {
  public:
   inline ProfileNode(ProfileTree* tree, CodeEntry* entry, ProfileNode* parent,
                      int line_number = 0);
@@ -253,6 +260,7 @@ class ProfileNode {
   int line_number() const {
     return line_number_ != 0 ? line_number_ : entry_->line_number();
   }
+  CpuProfileNode::SourceType source_type() const;
 
   unsigned int GetHitLineCount() const {
     return static_cast<unsigned int>(line_ticks_.size());
@@ -298,7 +306,7 @@ class ProfileNode {
   DISALLOW_COPY_AND_ASSIGN(ProfileNode);
 };
 
-class ProfileTree {
+class V8_EXPORT_PRIVATE ProfileTree {
  public:
   explicit ProfileTree(Isolate* isolate);
   ~ProfileTree();
@@ -336,7 +344,6 @@ class ProfileTree {
 
   std::vector<const ProfileNode*> pending_nodes_;
 
-  CodeEntry root_entry_;
   unsigned next_node_id_;
   ProfileNode* root_;
   Isolate* isolate_;
@@ -379,7 +386,7 @@ class CpuProfile {
 
   void UpdateTicksScale();
 
-  void Print();
+  V8_EXPORT_PRIVATE void Print();
 
  private:
   void StreamPendingTraceEvents();
@@ -400,7 +407,7 @@ class CpuProfile {
   DISALLOW_COPY_AND_ASSIGN(CpuProfile);
 };
 
-class CodeMap {
+class V8_EXPORT_PRIVATE CodeMap {
  public:
   CodeMap();
   ~CodeMap();
@@ -436,7 +443,7 @@ class CodeMap {
   DISALLOW_COPY_AND_ASSIGN(CodeMap);
 };
 
-class CpuProfilesCollection {
+class V8_EXPORT_PRIVATE CpuProfilesCollection {
  public:
   explicit CpuProfilesCollection(Isolate* isolate);
 
@@ -473,7 +480,7 @@ class CpuProfilesCollection {
   DISALLOW_COPY_AND_ASSIGN(CpuProfilesCollection);
 };
 
-class ProfileGenerator {
+class V8_EXPORT_PRIVATE ProfileGenerator {
  public:
   explicit ProfileGenerator(CpuProfilesCollection* profiles);
 

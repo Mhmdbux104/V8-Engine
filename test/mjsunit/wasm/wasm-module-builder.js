@@ -153,9 +153,13 @@ let kSig_a_a = makeSig([kWasmAnyFunc], [kWasmAnyFunc]);
 let kSig_i_r = makeSig([kWasmAnyRef], [kWasmI32]);
 let kSig_v_r = makeSig([kWasmAnyRef], []);
 let kSig_v_a = makeSig([kWasmAnyFunc], []);
+let kSig_v_e = makeSig([kWasmExceptRef], []);
 let kSig_v_rr = makeSig([kWasmAnyRef, kWasmAnyRef], []);
+let kSig_v_aa = makeSig([kWasmAnyFunc, kWasmAnyFunc], []);
 let kSig_r_v = makeSig([], [kWasmAnyRef]);
 let kSig_a_v = makeSig([], [kWasmAnyFunc]);
+let kSig_a_i = makeSig([kWasmI32], [kWasmAnyFunc]);
+let kSig_e_v = makeSig([], [kWasmExceptRef]);
 
 function makeSig(params, results) {
   return {params: params, results: results};
@@ -458,6 +462,15 @@ let kExprI64AtomicCompareExchange32U = 0x4e;
 // Simd opcodes.
 let kExprF32x4Min = 0x9e;
 
+// Compilation hint constants.
+let kCompilationHintStrategyDefault = 0x00;
+let kCompilationHintStrategyLazy = 0x01;
+let kCompilationHintStrategyEager = 0x02;
+let kCompilationHintTierDefault = 0x00;
+let kCompilationHintTierInterpreter = 0x01;
+let kCompilationHintTierBaseline = 0x02;
+let kCompilationHintTierOptimized = 0x03;
+
 let kTrapUnreachable          = 0;
 let kTrapMemOutOfBounds       = 1;
 let kTrapDivByZero            = 2;
@@ -627,6 +640,11 @@ class WasmFunctionBuilder {
     return this;
   }
 
+  giveCompilationHint(strategy, baselineTier, topTier) {
+    this.module.giveCompilationHint(strategy, baselineTier, topTier, this.index);
+    return this;
+  }
+
   addBody(body) {
     for (let b of body) {
       if (typeof b !== 'number' || (b & (~0xFF)) !== 0 )
@@ -708,6 +726,7 @@ class WasmModuleBuilder {
     this.tables = [];
     this.exceptions = [];
     this.functions = [];
+    this.compilation_hints = [];
     this.element_segments = [];
     this.data_segments = [];
     this.explicit = [];
@@ -742,14 +761,18 @@ class WasmModuleBuilder {
     return result.trunc_buffer()
   }
 
-  addCustomSection(name, bytes) {
+  createCustomSection(name, bytes) {
     name = this.stringToBytes(name);
     var section = new Binary();
     section.emit_u8(0);
     section.emit_u32v(name.length + bytes.length);
     section.emit_bytes(name);
     section.emit_bytes(bytes);
-    this.explicit.push(section.trunc_buffer());
+    return section.trunc_buffer();
+  }
+
+  addCustomSection(name, bytes) {
+    this.explicit.push(this.createCustomSection(name, bytes));
   }
 
   addType(type) {
@@ -845,6 +868,12 @@ class WasmModuleBuilder {
 
   addExportOfKind(name, kind, index) {
     this.exports.push({name: name, kind: kind, index: index});
+    return this;
+  }
+
+  giveCompilationHint(strategy, baselineTier, topTier, index) {
+    this.compilation_hints[index] = {strategy: strategy, baselineTier:
+      baselineTier, topTier: topTier};
     return this;
   }
 
@@ -1050,6 +1079,8 @@ class WasmModuleBuilder {
               section.emit_bytes(f64_bytes_view);
               break;
             case kWasmAnyRef:
+            case kWasmAnyFunc:
+            case kWasmExceptRef:
               section.emit_u8(kExprRefNull);
               break;
             }
@@ -1113,10 +1144,12 @@ class WasmModuleBuilder {
         for (let init of inits) {
           if (init.is_active) {
             // Active segment.
-            // TODO(ahaas): Adjust the encoding of != 0 table indices once
-            // the anyref proposal and the bulk-memory-operations proposal
-            // agree on it.
-            section.emit_u32v(init.table);  // table index / flags
+            if (init.table == 0) {
+              section.emit_u32v(kActiveNoIndex);
+            } else {
+              section.emit_u32v(kActiveWithIndex);
+              section.emit_u32v(init.table);
+            }
             if (init.is_global) {
               section.emit_u8(kExprGetGlobal);
             } else {
@@ -1153,6 +1186,40 @@ class WasmModuleBuilder {
       binary.emit_section(kDataCountSectionCode, section => {
         section.emit_u32v(wasm.data_segments.length);
       });
+    }
+
+    // If there are compilation hints add a custom section 'compilationHints'
+    // after the function section and before the code section.
+    if (wasm.compilation_hints.length > 0) {
+      if (debug) print("emitting compilation hints @ " + binary.length);
+      // Build custom section payload.
+      let payloadBinary = new Binary();
+      let implicit_compilation_hints_count = wasm.functions.length;
+      payloadBinary.emit_u32v(implicit_compilation_hints_count);
+
+      // Defaults to the compiler's choice if no better hint was given (0x00).
+      let defaultHintByte = kCompilationHintStrategyDefault |
+          (kCompilationHintTierDefault << 2) |
+          (kCompilationHintTierDefault << 4);
+
+      // Emit hint byte for every function defined in this module.
+      for (let i = 0; i < implicit_compilation_hints_count; i++) {
+        let index = wasm.num_imported_funcs + i;
+        var hintByte;
+        if(index in wasm.compilation_hints) {
+          let hint = wasm.compilation_hints[index];
+          hintByte = hint.strategy | (hint.baselineTier << 2) |
+              (hint.topTier << 4);
+        } else{
+          hintByte = defaultHintByte;
+        }
+        payloadBinary.emit_u8(hintByte);
+      }
+
+      // Finalize as custom section.
+      let name = "compilationHints";
+      let bytes = this.createCustomSection(name, payloadBinary.trunc_buffer());
+      binary.emit_bytes(bytes);
     }
 
     // Add function bodies.

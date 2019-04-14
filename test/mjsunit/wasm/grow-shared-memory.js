@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 // TODO(v8:8832): Enable --stress-opt on these tests
+// Flags: --wasm-grow-shared-memory
 // Flags: --experimental-wasm-threads --no-stress-opt
 
 load("test/mjsunit/wasm/wasm-module-builder.js");
@@ -336,4 +337,12 @@ let workerHelpers = assertTrue.toString() + assertIsWasmSharedMemory.toString();
   assertEquals(obj.memory.buffer.byteLength, 25 * kPageSize);
   assertTraps(kTrapMemOutOfBounds,
       () => instance.exports.atomic_load(25 * kPageSize - 3));
+})();
+
+(function TestMemoryBufferTypeAfterGrow() {
+  const memory = new WebAssembly.Memory({
+    "initial": 1, "maximum": 2, "shared": true });
+  assertInstanceof(memory.buffer, SharedArrayBuffer);
+  assertEquals(memory.grow(1), 1);
+  assertInstanceof(memory.buffer, SharedArrayBuffer);
 })();
