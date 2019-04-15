@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2260eb2_2e9e8809",
+        "filename": "src/arm/assembler-arm-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-04-15T13:12:30Z",
+      "side": 1,
+      "message": "Should this be updated for the compressed case?",
+      "range": {
+        "startLine": 103,
+        "startChar": 43,
+        "endLine": 103,
+        "endChar": 58
+      },
+      "revId": "a3f0800f52e421d28e9ca0c6925cb982bb6aff8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b9afe49_564d0f77",
+        "filename": "src/arm/assembler-arm-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-04-15T13:12:30Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 113,
+        "startChar": 40,
+        "endLine": 113,
+        "endChar": 55
+      },
+      "revId": "a3f0800f52e421d28e9ca0c6925cb982bb6aff8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bd43652_cbaf6635",
+        "filename": "src/arm/assembler-arm.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-04-15T13:12:30Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this also include COMPRESSED_EMBEDDED_OBJECT?\nIn general I was expecting that all existing places that refer to EMBEDDED_OBJECT have to be updated to handle the compressed case too.\nIf that is not the case, how do we decide when to update and when not?",
+      "range": {
+        "startLine": 159,
+        "startChar": 29,
+        "endLine": 159,
+        "endChar": 55
+      },
+      "revId": "a3f0800f52e421d28e9ca0c6925cb982bb6aff8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
