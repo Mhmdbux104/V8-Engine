@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f4a72cf_74ce24b0",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-04-15T15:16:39Z",
+      "side": 1,
+      "message": "This does not look correct. It is perhaps best to spell out the conversions:\n    if (output_type.Is(Type::NumberOrOddball())) {\n      op \u003d machine()-\u003eChangeCompressedSignedToTaggedSigned();\n      node \u003d jsgraph()-\u003egraph()-\u003eNewNode(op, node);\n      op \u003d machine()-\u003eChangeTaggedToFloat64();\n      node \u003d jsgraph()-\u003egraph()-\u003eNewNode(op, node);\n      op \u003d machine()-\u003eTruncateFloat64ToFloat32();\n    }",
+      "range": {
+        "startLine": 761,
+        "startChar": 0,
+        "endLine": 772,
+        "endChar": 64
+      },
+      "revId": "1f96c8781e3b27fcdc2576a9d88a3b2a09974f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a3a4fdb_fc9efe20",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-04-15T15:16:39Z",
+      "side": 1,
+      "message": "Again, perhaps it is better to just convert manually here:\n\n      op \u003d machine()-\u003eChangeCompressedSignedToTaggedSigned();\n      Node* intermediate_node \u003d jsgraph()-\u003egraph()-\u003eNewNode(op, node);\n\nAnd the same for all the cases below.",
+      "range": {
+        "startLine": 869,
+        "startChar": 4,
+        "endLine": 870,
+        "endChar": 59
+      },
+      "revId": "1f96c8781e3b27fcdc2576a9d88a3b2a09974f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
