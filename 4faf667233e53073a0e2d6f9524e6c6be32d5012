@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d2eb480e_c297034e",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1123977
+      },
+      "writtenOn": "2019-04-15T12:40:03Z",
+      "side": 1,
+      "message": "As this particular file is copied, let\u0027s keep it in this file.\n\nPlease also note it in https://cs.chromium.org/chromium/src/v8/LICENSE",
+      "parentUuid": "e09f60a9_f6a6ae0a",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 33
+      },
+      "revId": "4faf667233e53073a0e2d6f9524e6c6be32d5012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "01fc9c82_0b6c25d3",
         "filename": "src/wasm/c-api.cc",
         "patchSetId": 13
