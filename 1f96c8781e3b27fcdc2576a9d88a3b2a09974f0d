@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "618d134e_97bab474",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-04-15T15:58:32Z",
+      "side": 1,
+      "message": "What does not look correct? The use_node and use_info?",
+      "parentUuid": "0f4a72cf_74ce24b0",
+      "range": {
+        "startLine": 761,
+        "startChar": 0,
+        "endLine": 772,
+        "endChar": 64
+      },
+      "revId": "1f96c8781e3b27fcdc2576a9d88a3b2a09974f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9a3a4fdb_fc9efe20",
         "filename": "src/compiler/representation-change.cc",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2019-04-15T15:16:39Z",
       "side": 1,
       "message": "Again, perhaps it is better to just convert manually here:\n\n      op \u003d machine()-\u003eChangeCompressedSignedToTaggedSigned();\n      Node* intermediate_node \u003d jsgraph()-\u003egraph()-\u003eNewNode(op, node);\n\nAnd the same for all the cases below.",
+      "range": {
+        "startLine": 869,
+        "startChar": 4,
+        "endLine": 870,
+        "endChar": 59
+      },
+      "revId": "1f96c8781e3b27fcdc2576a9d88a3b2a09974f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddcddabb_940098e8",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-04-15T15:58:32Z",
+      "side": 1,
+      "message": "Why is this different from the CompressedAny cases? (Where we do it like this).\nSee https://chromium-review.googlesource.com/c/v8/v8/+/1543731/15/src/compiler/representation-change.cc#826 for the CompressedAny case",
+      "parentUuid": "9a3a4fdb_fc9efe20",
       "range": {
         "startLine": 869,
         "startChar": 4,
