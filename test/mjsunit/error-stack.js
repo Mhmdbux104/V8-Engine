@@ -1,0 +1,44 @@
+// Copyright 2019 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+//
+// Flags: --allow-natives-syntax
+
+(function TestErrorObjectsRetainMap() {
+  const error1 = new Error("foo");
+  const error2 = new Error("bar");
+
+  assertTrue(%HaveSameMap(error1, error2));
+
+  // Trigger serialization of the stack-trace.
+  error1.stack;
+  assertTrue(%HaveSameMap(error1, error2));
+
+  error2.stack;
+  assertTrue(%HaveSameMap(error1, error2));
+})();
+
+(function TestPrepareStackTraceCallback() {
+  Error.prepareStackTrace = (error, frame) => {
+    return "custom stack trace No. 42";
+  };
+
+  const error = new Error("foo");
+
+  // Check it twice, so both code paths in the accessor are exercised.
+  assertEquals(error.stack, "custom stack trace No. 42");
+  assertEquals(error.stack, "custom stack trace No. 42");
+})();
+
+(function TestPrepareStackTraceCallbackMessesWithProperty() {
+  Error.prepareStackTrace = (error, frames) => {
+    error.stack = "Yes, this is possible!";
+    return 42;
+  };
+
+  const error = new Error("foo");
+
+  // Check it twice, so both code paths in the accessor are exercised.
+  assertEquals(error.stack, "Yes, this is possible!");
+  assertEquals(error.stack, "Yes, this is possible!");
+})();

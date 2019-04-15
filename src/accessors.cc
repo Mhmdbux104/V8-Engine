@@ -822,7 +822,9 @@ void Accessors::ErrorStackGetter(
   Handle<JSObject> holder =
       Handle<JSObject>::cast(Utils::OpenHandle(*info.Holder()));
 
-  // Retrieve the structured stack trace.
+  // Retrieve the stack trace. It can either be structured data in the form of
+  // a FrameArray, an already formatted stack trace (string) or whatever the
+  // "prepareStackTrace" callback produced.
 
   Handle<Object> stack_trace;
   Handle<Symbol> stack_trace_symbol = isolate->factory()->stack_trace_symbol();
@@ -835,8 +837,14 @@ void Accessors::ErrorStackGetter(
     return;
   }
 
-  // Format it, clear the internal structured trace and reconfigure as a data
-  // property.
+  // Only format the stack-trace the first time around. The check for a
+  // FixedArray is sufficient as the user callback can not create plain
+  // FixedArrays and the result is a String otherwise.
+
+  if (!stack_trace->IsFixedArray()) {
+    info.GetReturnValue().Set(Utils::ToLocal(stack_trace));
+    return;
+  }
 
   Handle<Object> formatted_stack_trace;
   if (!ErrorUtils::FormatStackTrace(isolate, holder, stack_trace)
@@ -845,21 +853,17 @@ void Accessors::ErrorStackGetter(
     return;
   }
 
-  MaybeHandle<Object> result = ClearInternalStackTrace(isolate, holder);
-  if (result.is_null()) {
-    isolate->OptionalRescheduleException(false);
-    return;
-  }
-
   // If stack is still an accessor (this could have changed in the meantime
-  // since FormatStackTrace can execute arbitrary JS), replace it with a data
-  // property.
+  // since FormatStackTrace can execute arbitrary JS), replace the
+  // structured stack trace with the formatted version.
   Handle<Object> receiver =
       Utils::OpenHandle(*v8::Local<v8::Value>(info.This()));
   Handle<Name> name = Utils::OpenHandle(*key);
   if (IsAccessor(receiver, name, holder)) {
-    result = Accessors::ReplaceAccessorWithDataProperty(receiver, holder, name,
-                                                        formatted_stack_trace);
+    MaybeHandle<Object> result = Object::SetProperty(
+        isolate, holder, isolate->factory()->stack_trace_symbol(),
+        formatted_stack_trace, StoreOrigin::kMaybeKeyed,
+        Just(ShouldThrow::kThrowOnError));
     if (result.is_null()) {
       isolate->OptionalRescheduleException(false);
       return;
