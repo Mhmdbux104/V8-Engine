@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "698e367f_457baec1",
+        "filename": "third_party/wasm-api/example/hello.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-04-15T09:08:26Z",
+      "side": 1,
+      "message": "As discussed offline: third_party/wasm-api/example/ is copied from upstream; if we want to change it we should change it there and then roll the changes into V8.",
+      "parentUuid": "d1e80b2c_d451c482",
+      "revId": "776b570ca1ec4b37a0f004cf0e5e43aa2931ee1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86b32a14_77ff0ee7",
         "filename": "third_party/wasm-api/example/hello.cc",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "776b570ca1ec4b37a0f004cf0e5e43aa2931ee1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d149b6f_347d4d60",
+        "filename": "third_party/wasm-api/example/hello.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-04-15T09:08:26Z",
+      "side": 1,
+      "message": "Probably yes, but that too should be changed upstream.",
+      "parentUuid": "86b32a14_77ff0ee7",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 11
+      },
+      "revId": "776b570ca1ec4b37a0f004cf0e5e43aa2931ee1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "5da2bf8d_bcec8ff5",
+        "filename": "tools/run-wasm-api-tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-04-15T09:08:26Z",
+      "side": 1,
+      "message": "Done. (This script probably doesn\u0027t work on Windows for other reasons; that\u0027s okay for now.)",
+      "parentUuid": "405ae0ea_73984d34",
+      "range": {
+        "startLine": 34,
+        "startChar": 15,
+        "endLine": 34,
+        "endChar": 16
+      },
+      "revId": "776b570ca1ec4b37a0f004cf0e5e43aa2931ee1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8b1c850_f02d02bd",
         "filename": "tools/run-wasm-api-tests.py",
         "patchSetId": 1
@@ -85,6 +151,30 @@
       "revId": "776b570ca1ec4b37a0f004cf0e5e43aa2931ee1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1675ffac_5387d9cc",
+        "filename": "tools/run-wasm-api-tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-04-15T09:08:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8b1c850_f02d02bd",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 49
+      },
+      "revId": "776b570ca1ec4b37a0f004cf0e5e43aa2931ee1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "94f219a7_e8375c83",
+        "filename": "tools/run-wasm-api-tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-04-15T09:08:26Z",
+      "side": 1,
+      "message": "I\u0027ll move to argparse if/when we need more flags :-)",
+      "parentUuid": "b172afc5_21730e4c",
+      "range": {
+        "startLine": 113,
+        "startChar": 6,
+        "endLine": 113,
+        "endChar": 19
+      },
+      "revId": "776b570ca1ec4b37a0f004cf0e5e43aa2931ee1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0518dcf_4587177c",
         "filename": "tools/run-wasm-api-tests.py",
         "patchSetId": 1
@@ -131,6 +245,30 @@
       "revId": "776b570ca1ec4b37a0f004cf0e5e43aa2931ee1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33b8af75_6f6251b0",
+        "filename": "tools/run-wasm-api-tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-04-15T09:08:26Z",
+      "side": 1,
+      "message": "I used sets at first, but Python complained that dicts are not hashable. Order doesn\u0027t matter, but we also have at most two entries, so linear scan through a list is fast enough. If you don\u0027t mind, I\u0027ll just keep what I have here, for simplicity.",
+      "parentUuid": "c0518dcf_4587177c",
+      "range": {
+        "startLine": 130,
+        "startChar": 45,
+        "endLine": 130,
+        "endChar": 77
+      },
+      "revId": "776b570ca1ec4b37a0f004cf0e5e43aa2931ee1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "49a3813b_87a877d3",
+        "filename": "tools/run-wasm-api-tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-04-15T09:08:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffbea44e_06e335af",
+      "range": {
+        "startLine": 136,
+        "startChar": 6,
+        "endLine": 136,
+        "endChar": 10
+      },
+      "revId": "776b570ca1ec4b37a0f004cf0e5e43aa2931ee1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64d54b23_29f8d091",
         "filename": "tools/run-wasm-api-tests.py",
         "patchSetId": 1
@@ -177,6 +339,30 @@
       "revId": "776b570ca1ec4b37a0f004cf0e5e43aa2931ee1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62f4d1d7_2eb65c96",
+        "filename": "tools/run-wasm-api-tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-04-15T09:08:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64d54b23_29f8d091",
+      "range": {
+        "startLine": 138,
+        "startChar": 4,
+        "endLine": 138,
+        "endChar": 33
+      },
+      "revId": "776b570ca1ec4b37a0f004cf0e5e43aa2931ee1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
