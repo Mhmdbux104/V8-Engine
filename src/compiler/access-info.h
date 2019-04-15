@@ -95,6 +95,7 @@ class PropertyAccessInfo final {
   bool Merge(PropertyAccessInfo const* that, AccessMode access_mode,
              Zone* zone) V8_WARN_UNUSED_RESULT;
 
+  bool IsInvalid() const { return kind() == kInvalid; }
   bool IsNotFound() const { return kind() == kNotFound; }
   bool IsDataConstant() const { return kind() == kDataConstant; }
   bool IsDataField() const { return kind() == kDataField; }
@@ -155,15 +156,21 @@ class AccessInfoFactory final {
       FeedbackNexus nexus, MapHandles const& maps, AccessMode access_mode,
       ZoneVector<ElementAccessInfo>* access_infos) const;
 
-  bool ComputePropertyAccessInfo(Handle<Map> map, Handle<Name> name,
+  void ComputePropertyAccessInfo(Handle<Map> map, Handle<Name> name,
                                  AccessMode access_mode,
                                  PropertyAccessInfo* access_info) const;
   bool ComputePropertyAccessInfo(MapHandles const& maps, Handle<Name> name,
                                  AccessMode access_mode,
                                  PropertyAccessInfo* access_info) const;
-  bool ComputePropertyAccessInfos(
+  void ComputePropertyAccessInfos(
       MapHandles const& maps, Handle<Name> name, AccessMode access_mode,
       ZoneVector<PropertyAccessInfo>* access_infos) const;
+
+  // Merge as many of the given {infos} as possible. Return false iff
+  // any of them was invalid.
+  bool FinalizePropertyAccessInfos(
+      ZoneVector<PropertyAccessInfo> infos, AccessMode access_mode,
+      ZoneVector<PropertyAccessInfo>* result) const;
 
  private:
   bool ConsolidateElementLoad(ElementAccessFeedback const& processed,
@@ -177,7 +184,7 @@ class AccessInfoFactory final {
                                   MaybeHandle<JSObject> holder, int number,
                                   AccessMode access_mode,
                                   PropertyAccessInfo* access_info) const;
-  bool ComputeAccessorDescriptorAccessInfo(
+  void ComputeAccessorDescriptorAccessInfo(
       Handle<Map> receiver_map, Handle<Name> name, Handle<Map> map,
       MaybeHandle<JSObject> holder, int number, AccessMode access_mode,
       PropertyAccessInfo* access_info) const;
