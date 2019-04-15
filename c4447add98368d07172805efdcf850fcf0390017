@@ -22,6 +22,30 @@
       "revId": "c4447add98368d07172805efdcf850fcf0390017",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "023b5eca_350be072",
+        "filename": "src/compiler/raw-machine-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-04-15T15:39:15Z",
+      "side": 1,
+      "message": "Thanks! I tried using the switch case but I was unsure how to handle the code that was below.",
+      "parentUuid": "c224c52c_ab027630",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 5
+      },
+      "revId": "c4447add98368d07172805efdcf850fcf0390017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
