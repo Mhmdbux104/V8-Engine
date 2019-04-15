@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd2439d4_7d308072",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1962,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-04-15T09:57:30Z",
+      "side": 1,
+      "message": "I think these two fields can also still be {undefined} if the {WasmGlobaObject::New} allocator triggers a GC when allocating one of the two buffers. Better switch these two lines to just {VerifyObjectField} as well.",
+      "range": {
+        "startLine": 1961,
+        "startChar": 0,
+        "endLine": 1962,
+        "endChar": 31
+      },
+      "revId": "87029ef4bd60eca1bd21298e261a96d6d2ee6f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
