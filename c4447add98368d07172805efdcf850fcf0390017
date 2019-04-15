@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c224c52c_ab027630",
+        "filename": "src/compiler/raw-machine-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-04-15T15:27:14Z",
+      "side": 1,
+      "message": "Nit: I would slightly prefer\n\nOperator* change_op \u003d nullptr;\n#ifdef V8_COMPRESS_POINTERS\nswitch (rep.representation()) {\n  case MachineRepresentation::kTaggedPointer:\n      rep \u003d MachineType::CompressedPointer();\n      change_op \u003d machine()-\u003eChangeCompressedPointerToTaggedPointer();\n      break;\n  case MachineRepresentation::kTaggedSigned:\n      rep \u003d MachineType::CompressedSigned();\n      change_op \u003d machine()-\u003eChangeCompressedSignedToTaggedSigned();\n      break;\n  case MachineRepresentation::kTagged:\n      rep \u003d MachineType::AnyCompressed();\n      change_op \u003d machine()-\u003eChangeCompressedToTagged();\n      break;\n  default: \n      break;\n}\n#endif\n\nand then you can say below\n\nNode* load \u003d AddNode(op, base, index);\nif (change_op) {\n  load \u003d AddNode(change_op, load);\n}\nreturn load;\n\nUp to you.",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 5
+      },
+      "revId": "c4447add98368d07172805efdcf850fcf0390017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
