@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d751344_6e9db975",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-15T16:10:36Z",
+      "side": 1,
+      "message": "You can add multiple Cq-Include-Trybots: lines",
+      "revId": "5b4563d27f18a64b898e02ac35227f300ae6575d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fad003d2_c8df5baa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-15T16:10:36Z",
+      "side": 1,
+      "message": "?",
+      "revId": "5b4563d27f18a64b898e02ac35227f300ae6575d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
