@@ -561,10 +561,13 @@ bool AccessInfoFactory::ComputePropertyAccessInfo(
     MapHandles const& maps, Handle<Name> name, AccessMode access_mode,
     PropertyAccessInfo* access_info) const {
   ZoneVector<PropertyAccessInfo> access_infos(zone());
-  if (ComputePropertyAccessInfos(maps, name, access_mode, &access_infos) &&
-      access_infos.size() == 1) {
-    *access_info = access_infos.front();
-    return true;
+  if (ComputePropertyAccessInfos(maps, name, access_mode, &access_infos)) {
+    ZoneVector<PropertyAccessInfo> merged_access_infos(zone());
+    MergePropertyAccessInfos(access_infos, access_mode, &merged_access_infos);
+    if (merged_access_infos.size() == 1) {
+      *access_info = merged_access_infos.front();
+      return true;
+    }
   }
   return false;
 }
@@ -579,10 +582,16 @@ bool AccessInfoFactory::ComputePropertyAccessInfos(
     if (!ComputePropertyAccessInfo(map, name, access_mode, &access_info)) {
       return false;
     }
+    CHECK_EQ(map.address(), access_info.receiver_maps()[0].address());
     infos.push_back(access_info);
   }
+  return true;
+}
 
-  // Merge as many as possible and push into {access_infos}.
+void AccessInfoFactory::MergePropertyAccessInfos(
+    ZoneVector<PropertyAccessInfo> infos, AccessMode access_mode,
+    ZoneVector<PropertyAccessInfo>* result) const {
+  DCHECK(result->empty());
   for (auto it = infos.begin(), end = infos.end(); it != end; ++it) {
     bool merged = false;
     for (auto ot = it + 1; ot != end; ++ot) {
@@ -591,9 +600,8 @@ bool AccessInfoFactory::ComputePropertyAccessInfos(
         break;
       }
     }
-    if (!merged) access_infos->push_back(*it);
+    if (!merged) result->push_back(*it);
   }
-  return true;
 }
 
 namespace {

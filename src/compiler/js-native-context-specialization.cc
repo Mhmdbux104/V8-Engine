@@ -1094,11 +1094,15 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
   // Compute property access infos for the receiver maps.
   AccessInfoFactory access_info_factory(broker(), dependencies(),
                                         graph()->zone());
-  ZoneVector<PropertyAccessInfo> access_infos(zone());
+  ZoneVector<PropertyAccessInfo> unmerged_access_infos(zone());
   if (!access_info_factory.ComputePropertyAccessInfos(
-          receiver_maps, name.object(), access_mode, &access_infos)) {
+          receiver_maps, name.object(), access_mode, &unmerged_access_infos)) {
     return NoChange();
   }
+
+  ZoneVector<PropertyAccessInfo> access_infos(zone());
+  access_info_factory.MergePropertyAccessInfos(unmerged_access_infos,
+                                               access_mode, &access_infos);
 
   // Nothing to do if we have no non-deprecated maps.
   if (access_infos.empty()) {
