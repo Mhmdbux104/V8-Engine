@@ -247,7 +247,9 @@ void RelocIterator::next() {
         AdvanceReadLongPCJump();
       } else {
         AdvanceReadPC();
-        if (RelocInfo::IsDeoptReason(rmode)) {
+        if (rmode == RelocInfo::COMPRESSED_EMBEDDED_OBJECT) {
+          if (SetMode(rmode)) return;
+        } else if (RelocInfo::IsDeoptReason(rmode)) {
           Advance();
           if (SetMode(rmode)) {
             ReadShortData();
@@ -378,11 +380,13 @@ bool RelocInfo::HasTargetAddressAddress() const {
 #if defined(V8_TARGET_ARCH_IA32) || defined(V8_TARGET_ARCH_X64)
   static constexpr int kTargetAddressAddressModeMask =
       ModeMask(CODE_TARGET) | ModeMask(EMBEDDED_OBJECT) |
-      ModeMask(EXTERNAL_REFERENCE) | ModeMask(OFF_HEAP_TARGET) |
-      ModeMask(RUNTIME_ENTRY) | ModeMask(WASM_CALL) | ModeMask(WASM_STUB_CALL);
+      ModeMask(COMPRESSED_EMBEDDED_OBJECT) | ModeMask(EXTERNAL_REFERENCE) |
+      ModeMask(OFF_HEAP_TARGET) | ModeMask(RUNTIME_ENTRY) |
+      ModeMask(WASM_CALL) | ModeMask(WASM_STUB_CALL);
 #else
   static constexpr int kTargetAddressAddressModeMask =
       ModeMask(CODE_TARGET) | ModeMask(RELATIVE_CODE_TARGET) |
+      RelocInfo::ModeMask(RelocInfo::EMBEDDED_OBJECT) |
       ModeMask(EMBEDDED_OBJECT) | ModeMask(EXTERNAL_REFERENCE) |
       ModeMask(OFF_HEAP_TARGET) | ModeMask(RUNTIME_ENTRY) | ModeMask(WASM_CALL);
 #endif
@@ -404,6 +408,8 @@ const char* RelocInfo::RelocModeName(RelocInfo::Mode rmode) {
   switch (rmode) {
     case NONE:
       return "no reloc";
+    case COMPRESSED_EMBEDDED_OBJECT:
+      return "compressed embedded object";
     case EMBEDDED_OBJECT:
       return "embedded object";
     case CODE_TARGET:
@@ -452,6 +458,8 @@ void RelocInfo::Print(Isolate* isolate, std::ostream& os) {  // NOLINT
        << DeoptimizeReasonToString(static_cast<DeoptimizeReason>(data_)) << ")";
   } else if (rmode_ == EMBEDDED_OBJECT) {
     os << "  (" << Brief(target_object()) << ")";
+  } else if (rmode_ == COMPRESSED_EMBEDDED_OBJECT) {
+    os << "  (" << Brief(target_object()) << " compressed)";
   } else if (rmode_ == EXTERNAL_REFERENCE) {
     if (isolate) {
       ExternalReferenceEncoder ref_encoder(isolate);
@@ -488,6 +496,7 @@ void RelocInfo::Print(Isolate* isolate, std::ostream& os) {  // NOLINT
 #ifdef VERIFY_HEAP
 void RelocInfo::Verify(Isolate* isolate) {
   switch (rmode_) {
+    case COMPRESSED_EMBEDDED_OBJECT:
     case EMBEDDED_OBJECT:
       Object::VerifyPointer(isolate, target_object());
       break;
