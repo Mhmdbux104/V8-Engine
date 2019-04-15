@@ -1448,7 +1448,14 @@ void TurboAssembler::Move(Register result, Handle<HeapObject> object,
       return;
     }
   }
-  movq(result, Immediate64(object.address(), rmode));
+  if (rmode == RelocInfo::COMPRESSED_EMBEDDED_OBJECT) {
+    // Make sure compressed pointers are available.
+    DCHECK(kTaggedSize < kSystemPointerSize);
+    int compressed_embedded_object_index = AddCompressedEmbeddedObject(object);
+    movl(result, Immediate(compressed_embedded_object_index, rmode));
+  } else {
+    movq(result, Immediate64(object.address(), rmode));
+  }
 }
 
 void TurboAssembler::Move(Operand dst, Handle<HeapObject> object,

@@ -449,6 +449,7 @@ void Deserializer::VisitExternalReference(Code host, RelocInfo* rinfo) {
     Assembler::deserialization_set_special_target_at(location_of_branch_data,
                                                      host, address);
   } else {
+    DCHECK(!RelocInfo::IsCompressedEmbeddedObject(rinfo->rmode()));
     WriteUnalignedValue(rinfo->target_address_address(), address);
   }
 }
@@ -485,6 +486,7 @@ void Deserializer::VisitOffHeapTarget(Code host, RelocInfo* rinfo) {
     Assembler::deserialization_set_special_target_at(location_of_branch_data,
                                                      host, address);
   } else {
+    DCHECK(!RelocInfo::IsCompressedEmbeddedObject(rinfo->rmode()));
     WriteUnalignedValue(rinfo->target_address_address(), address);
   }
 }
