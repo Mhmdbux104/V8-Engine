@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe1885a0_ad7b65e2",
+        "filename": "test/cctest/interpreter/test-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5135,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-04-15T13:36:58Z",
+      "side": 1,
+      "message": "nit - \"collected. Reenable this test when that is fixed.\"",
+      "revId": "d0a82b1a35201939734a14b348f3854f5928b9f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
