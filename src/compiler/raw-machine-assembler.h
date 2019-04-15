@@ -132,12 +132,36 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
   }
   Node* Load(MachineType rep, Node* base, Node* index,
              LoadSensitivity needs_poisoning = LoadSensitivity::kSafe) {
+#ifdef V8_COMPRESS_POINTERS
+    bool isTaggedPointer = rep == MachineType::TaggedPointer();
+    bool isTaggedSigned = rep == MachineType::TaggedSigned();
+    bool isRepTagged = rep == MachineType::AnyTagged();
+    if (isTaggedPointer) {
+      rep = MachineType::CompressedPointer();
+    } else if (isTaggedSigned) {
+      rep = MachineType::CompressedSigned();
+    } else if (isRepTagged) {
+      rep = MachineType::AnyCompressed();
+    }
+#endif
     const Operator* op = machine()->Load(rep);
     CHECK_NE(PoisoningMitigationLevel::kPoisonAll, poisoning_level_);
     if (needs_poisoning == LoadSensitivity::kCritical &&
         poisoning_level_ == PoisoningMitigationLevel::kPoisonCriticalOnly) {
       op = machine()->PoisonedLoad(rep);
     }
+#ifdef V8_COMPRESS_POINTERS
+    if (isTaggedPointer) {
+      Node* load = AddNode(op, base, index);
+      return AddNode(machine()->ChangeCompressedPointerToTaggedPointer(), load);
+    } else if (isTaggedSigned) {
+      Node* load = AddNode(op, base, index);
+      return AddNode(machine()->ChangeCompressedSignedToTaggedSigned(), load);
+    } else if (isRepTagged) {
+      Node* load = AddNode(op, base, index);
+      return AddNode(machine()->ChangeCompressedToTagged(), load);
+    }
+#endif
     return AddNode(op, base, index);
   }
   Node* Store(MachineRepresentation rep, Node* base, Node* value,
