@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "610a950e_700c1775",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-04-15T13:35:46Z",
+      "side": 1,
+      "message": "+1 for removing. The problem is that \"it works\" by accident. In case the C++ class has any fields outside the FixedArray, this is fields that do not alias a slot, everything falls apart.",
+      "parentUuid": "ca620e1f_61be328e",
+      "range": {
+        "startLine": 928,
+        "startChar": 0,
+        "endLine": 930,
+        "endChar": 18
+      },
+      "revId": "6dfa5431adae25a93ca2fe07cd000ed7e33dc297",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "69932f89_2d40127a",
         "filename": "src/builtins/regexp-replace.tq",
         "patchSetId": 2
