@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b1132991_5a0268a2",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-04-15T23:26:47Z",
+      "side": 1,
+      "message": "nit: Passing Isolate* as the first arg is the general convention",
+      "revId": "7378ffea9bbd863f6db6177afee987e4e6362d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

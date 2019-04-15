@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0ada39f_745b9d96",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-04-15T23:26:47Z",
+      "side": 1,
+      "message": "ICU question: If this can only be ULISTFMT_LITERAL_FIELD or ULISTFMT_ELEMENT_FIELD, why isn\u0027t this typed stricter to be UListFormatterField? int32_t seems like a pretty poor API unless I\u0027m missing something.",
+      "revId": "24e1d86d81befdbb6de1807fca9bcbe6c9db4db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
