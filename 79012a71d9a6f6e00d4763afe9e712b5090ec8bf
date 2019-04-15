@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3767f80e_4fba1e50",
+        "filename": "src/arm64/assembler-arm64-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-04-15T10:00:45Z",
+      "side": 1,
+      "message": "Awesome, thanks. But indeed, as we found, it\u0027s better to just encode full EMBEDDED_OBJECTS here since there is no space savings. I believe I can back out many changes in this file..",
+      "parentUuid": "7fbd4797_09b6324d",
+      "revId": "79012a71d9a6f6e00d4763afe9e712b5090ec8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37aba184_e7cdae06",
         "filename": "src/arm64/assembler-arm64-inl.h",
         "patchSetId": 9
@@ -33,6 +51,24 @@
       "revId": "79012a71d9a6f6e00d4763afe9e712b5090ec8bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc6f342d_999ee599",
+        "filename": "src/arm64/assembler-arm64-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-04-15T10:00:45Z",
+      "side": 1,
+      "message": "We won\u0027t need this machinery on arm64, since they can only store 64-bit pointers.",
+      "parentUuid": "37aba184_e7cdae06",
+      "revId": "79012a71d9a6f6e00d4763afe9e712b5090ec8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "069167cc_a726b652",
+        "filename": "src/arm64/assembler-arm64-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-04-15T10:00:45Z",
+      "side": 1,
+      "message": "Removing...",
+      "parentUuid": "ecc520e8_03546929",
+      "revId": "79012a71d9a6f6e00d4763afe9e712b5090ec8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c817756_ec10b5f8",
         "filename": "src/arm64/assembler-arm64-inl.h",
         "patchSetId": 9
@@ -67,6 +121,24 @@
       "revId": "79012a71d9a6f6e00d4763afe9e712b5090ec8bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cffbecfe_9efb0b44",
+        "filename": "src/arm64/assembler-arm64-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-04-15T10:00:45Z",
+      "side": 1,
+      "message": "Definitely the right thing, but I\u0027ll back this out.",
+      "parentUuid": "5c817756_ec10b5f8",
+      "revId": "79012a71d9a6f6e00d4763afe9e712b5090ec8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "d81f1400_097c4cf2",
+        "filename": "src/arm64/assembler-arm64-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-04-15T10:00:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6a1151a_2b98a99e",
+      "revId": "79012a71d9a6f6e00d4763afe9e712b5090ec8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "944e1923_7c85f5be",
         "filename": "src/arm64/assembler-arm64-inl.h",
         "patchSetId": 9
@@ -101,6 +191,24 @@
       "revId": "79012a71d9a6f6e00d4763afe9e712b5090ec8bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5944850_ce7a7493",
+        "filename": "src/arm64/assembler-arm64-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-04-15T10:00:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "944e1923_7c85f5be",
+      "revId": "79012a71d9a6f6e00d4763afe9e712b5090ec8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
