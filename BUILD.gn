@@ -3544,6 +3544,9 @@ if (v8_monolithic) {
 }
 
 v8_static_library("wee8") {
+  assert(!v8_enable_i18n_support)
+  assert(!v8_use_external_startup_data)
+
   deps = [
     ":v8_base",
     ":v8_libbase",

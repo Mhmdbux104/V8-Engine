@@ -1065,13 +1065,11 @@ auto seal(const typename implement<C>::type* x) -> const C* {
   return reinterpret_cast<const C*>(x);
 }
 
-#ifdef DEBUG
 template <class T>
 void vec<T>::make_data() {}
 
 template <class T>
 void vec<T>::free_data() {}
-#endif
 
 ///////////////////////////////////////////////////////////////////////////////
 // Runtime Environment
@@ -1317,7 +1315,7 @@ auto Store::make(Engine*) -> own<Store*> {
     }
 
     // Create host data weak map.
-    v8::Local<v8::Value>* empty_args = nullptr;
+    v8::Local<v8::Value> empty_args[] = {};
     auto maybe_weakmap =
         store->v8_function(V8_F_WEAKMAP)->NewInstance(context, 0, empty_args);
     if (maybe_weakmap.IsEmpty()) return own<Store*>();
@@ -2176,7 +2174,7 @@ auto Func::copy() const -> own<Func*> { return impl(this)->copy(); }
 struct FuncData {
   Store* store;
   own<FuncType*> type;
-  enum Kind { kCallback, kCallbackWithEnv} kind;
+  enum Kind { CALLBACK, CALLBACK_WITH_ENV } kind;
   union {
     Func::callback callback;
     Func::callback_with_env callback_with_env;
@@ -2267,14 +2265,14 @@ auto func_type(v8::Local<v8::Object> v8_func) -> own<FuncType*> {
 
 auto Func::make(Store* store, const FuncType* type, Func::callback callback)
     -> own<Func*> {
-  auto data = new FuncData(store, type, FuncData::kCallback);
+  auto data = new FuncData(store, type, FuncData::CALLBACK);
   data->callback = callback;
   return make_func(store, data);
 }
 
 auto Func::make(Store* store, const FuncType* type, callback_with_env callback,
                 void* env, void (*finalizer)(void*)) -> own<Func*> {
-  auto data = new FuncData(store, type, FuncData::kCallbackWithEnv);
+  auto data = new FuncData(store, type, FuncData::CALLBACK_WITH_ENV);
   data->callback_with_env = callback;
   data->env = env;
   data->finalizer = finalizer;
@@ -2366,7 +2364,7 @@ void FuncData::v8_callback(const v8::FunctionCallbackInfo<v8::Value>& info) {
   }
 
   own<Trap*> trap;
-  if (self->kind == kCallbackWithEnv) {
+  if (self->kind == CALLBACK_WITH_ENV) {
     trap = self->callback_with_env(self->env, args.get(), results.get());
   } else {
     trap = self->callback(args.get(), results.get());
