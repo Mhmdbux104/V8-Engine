@@ -659,6 +659,10 @@ Object StackGuard::HandleInterrupts() {
     isolate_->InvokeApiInterruptCallbacks();
   }
 
+  if (CheckAndClearInterrupt(DUMMY)) {
+    // nop
+  }
+
   isolate_->counters()->stack_interrupts()->Increment();
   isolate_->counters()->runtime_profiler_ticks()->Increment();
   isolate_->runtime_profiler()->MarkCandidatesForOptimization();
