@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e09f60a9_f6a6ae0a",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-04-15T11:24:45Z",
+      "side": 1,
+      "message": "Is it enough to have this license notice here in this file or should we also mention it in the top-level LICENSE file? I don\u0027t have a strong opinion about this but also lack the expertise to make this call.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 33
+      },
+      "revId": "4faf667233e53073a0e2d6f9524e6c6be32d5012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01fc9c82_0b6c25d3",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-04-15T11:24:45Z",
+      "side": 1,
+      "message": "suggestion: Would it make sense to use the \"i::\" shorthand for this throughout the file?",
+      "range": {
+        "startLine": 133,
+        "startChar": 11,
+        "endLine": 133,
+        "endChar": 23
+      },
+      "revId": "4faf667233e53073a0e2d6f9524e6c6be32d5012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e840b048_c1486be9",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-04-15T11:24:45Z",
+      "side": 1,
+      "message": "suggestion: Could be replaced with UNREACHABLE here and throughout the file.",
+      "range": {
+        "startLine": 256,
+        "startChar": 6,
+        "endLine": 256,
+        "endChar": 19
+      },
+      "revId": "4faf667233e53073a0e2d6f9524e6c6be32d5012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52faf94f_1254c9aa",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-04-15T11:24:45Z",
+      "side": 1,
+      "message": "Nice catch!",
+      "range": {
+        "startLine": 373,
+        "startChar": 13,
+        "endLine": 373,
+        "endChar": 15
+      },
+      "revId": "4faf667233e53073a0e2d6f9524e6c6be32d5012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
