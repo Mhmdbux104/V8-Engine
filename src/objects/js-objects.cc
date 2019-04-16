@@ -490,6 +490,11 @@ Handle<NativeContext> JSReceiver::GetCreationContext() {
     return Handle<NativeContext>::null();
   } else if (receiver->IsJSGeneratorObject()) {
     function = JSGeneratorObject::cast(receiver)->function();
+  } else if (receiver->IsJSGlobalProxy()) {
+    JSGlobalProxy proxy = JSGlobalProxy::cast(receiver);
+    if (proxy->native_context()->IsNull()) return Handle<NativeContext>::null();
+    return Handle<NativeContext>(NativeContext::cast(proxy->native_context()),
+                                 receiver->GetIsolate());
   } else {
     // Functions have null as a constructor,
     // but any JSFunction knows its context immediately.
