@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "808583b1_0a62e953",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 4320,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2019-04-16T14:59:22Z",
+      "side": 1,
+      "message": "nit: usually no_chromium_code goes first. flags are added in the order of the configs they\u0027re in, and if no_chromium_code were to do -Wall and protobuf_config happened to suppress a warning that\u0027s in -Wall, the current order (-Wno-foo -Wall) would have -Wall override -Wno-foo. With -Wall -Wno-foo, the latter flag would win as intended. Also elsewhere.",
+      "revId": "906b521e5e3407f7f891ea15d6218e66cdf50432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
