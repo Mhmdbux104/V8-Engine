@@ -917,16 +917,12 @@ void CompileNativeModule(Isolate* isolate, ErrorThrower* thrower,
 
   if (FLAG_wasm_lazy_compilation ||
       (FLAG_asm_wasm_lazy_compilation && wasm_module->origin == kAsmJsOrigin)) {
-    if (wasm_module->origin == kWasmOrigin) {
-      // Validate wasm modules for lazy compilation. Don't validate asm.js
-      // modules, they are valid by construction (otherwise a CHECK will fail
-      // during lazy compilation).
-      // TODO(clemensh): According to the spec, we can actually skip validation
-      // at module creation time, and return a function that always traps at
-      // (lazy) compilation time.
+    if (wasm_module->origin == kWasmOrigin && !FLAG_wasm_lazy_validation) {
+      // Validate wasm modules for lazy compilation if requested. Never validate
+      // asm.js modules as these are valid by construction (otherwise a CHECK
+      // will fail during lazy compilation).
       ValidateSequentially(wasm_module, native_module, isolate->counters(),
                            isolate->allocator(), thrower);
-      // On error: Return and leave the module in an unexecutable state.
       if (thrower->error()) return;
     }
     native_module->set_lazy_compilation(true);
@@ -934,7 +930,8 @@ void CompileNativeModule(Isolate* isolate, ErrorThrower* thrower,
     return;
   }
 
-  if (native_module->enabled_features().compilation_hints) {
+  if (native_module->enabled_features().compilation_hints &&
+      !FLAG_wasm_lazy_validation) {
     ValidateLazyFunctionsSequentially(wasm_module, native_module,
                                       isolate->counters(), isolate->allocator(),
                                       thrower);
@@ -1446,9 +1443,10 @@ class AsyncCompileJob::DecodeModule : public AsyncCompileJob::CompileStep {
           job->wire_bytes_.end(), false, kWasmOrigin, counters_,
           job->isolate()->wasm_engine()->allocator());
 
-      // Validate lazy functions here.
+      // Validate lazy functions here if requested.
       auto enabled_features = job->enabled_features_;
-      if (enabled_features.compilation_hints && result.ok()) {
+      if (enabled_features.compilation_hints && !FLAG_wasm_lazy_validation &&
+          result.ok()) {
         const WasmModule* module = result.value().get();
         auto allocator = job->isolate()->wasm_engine()->allocator();
         int start = module->num_imported_functions;
@@ -1736,17 +1734,19 @@ bool AsyncStreamingProcessor::ProcessFunctionBody(Vector<const uint8_t> bytes,
       num_functions_ + decoder_.module()->num_imported_functions;
 
   if (IsLazyCompilation(module, native_module, enabled_features, func_index)) {
-    Counters* counters = Impl(native_module->compilation_state())->counters();
-    AccountingAllocator* allocator = native_module->engine()->allocator();
+    if (!FLAG_wasm_lazy_validation) {
+      Counters* counters = Impl(native_module->compilation_state())->counters();
+      AccountingAllocator* allocator = native_module->engine()->allocator();
 
-    // The native moudle does not own the wire bytes until {SetWireBytes} is
-    // called in {OnFinishedStream}. Validation must use {bytes} parameter.
-    DecodeResult result = ValidateSingleFunction(
-        module, func_index, bytes, counters, allocator, enabled_features);
+      // The native moudle does not own the wire bytes until {SetWireBytes} is
+      // called in {OnFinishedStream}. Validation must use {bytes} parameter.
+      DecodeResult result = ValidateSingleFunction(
+          module, func_index, bytes, counters, allocator, enabled_features);
 
-    if (result.failed()) {
-      FinishAsyncCompileJobWithError(result.error());
-      return false;
+      if (result.failed()) {
+        FinishAsyncCompileJobWithError(result.error());
+        return false;
+      }
     }
 
     native_module->UseLazyStub(func_index);
