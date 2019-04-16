@@ -548,6 +548,7 @@ void WasmEngine::LogCode(WasmCode* code) {
           &mutex_, &info->log_codes_task, isolate, this);
       info->log_codes_task = new_task.get();
       info->foreground_task_runner->PostTask(std::move(new_task));
+      isolate->stack_guard()->RequestLogWasmCode();
     }
     info->code_to_log.push_back(code);
     code->IncRef();
@@ -706,6 +707,14 @@ void WasmEngine::TriggerGC() {
       current_gc_info_->dead_code.insert(code);
     }
   }
+}
+
+void WasmEngine::TriggerCodeLogging(Isolate* isolate) {
+  base::MutexGuard guard(&mutex_);
+  auto info_it = isolates_.find(isolate);
+  DCHECK_NE(isolates_.end(), info_it);
+  LogCodesTask* log_codes_task = info_it->second->log_codes_task;
+  if (log_codes_task) log_codes_task->LogCode();
 }
 
 namespace {

@@ -195,6 +195,9 @@ class V8_EXPORT_PRIVATE WasmEngine {
   // case.
   V8_WARN_UNUSED_RESULT bool AddPotentiallyDeadCode(WasmCode*);
 
+  // Called when hitting the StackCheck for LOG_WASM_CODE.
+  void TriggerCodeLogging(Isolate*);
+
   // Call on process start and exit.
   static void InitializeOncePerProcess();
   static void GlobalTearDown();
