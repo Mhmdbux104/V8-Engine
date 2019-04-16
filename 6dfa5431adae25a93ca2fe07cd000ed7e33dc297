@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "84197ca3_9ee37304",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-04-16T04:08:35Z",
+      "side": 1,
+      "message": "Ah good to know, that is a bit confusing. Offset fields from RegExpMatchInfo and torque fields have been removed.",
+      "parentUuid": "610a950e_700c1775",
+      "range": {
+        "startLine": 928,
+        "startChar": 0,
+        "endLine": 930,
+        "endChar": 18
+      },
+      "revId": "6dfa5431adae25a93ca2fe07cd000ed7e33dc297",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69932f89_2d40127a",
         "filename": "src/builtins/regexp-replace.tq",
         "patchSetId": 2
@@ -111,6 +135,24 @@
       "revId": "6dfa5431adae25a93ca2fe07cd000ed7e33dc297",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b003bf3_b54dbbdc",
+        "filename": "src/builtins/regexp-replace.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-04-16T04:08:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69932f89_2d40127a",
+      "revId": "6dfa5431adae25a93ca2fe07cd000ed7e33dc297",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -131,6 +173,24 @@
     },
     {
       "key": {
+        "uuid": "27ae22c0_416ae50d",
+        "filename": "src/builtins/regexp-replace.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-04-16T04:08:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3de141a_58e59253",
+      "revId": "6dfa5431adae25a93ca2fe07cd000ed7e33dc297",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84bb7a84_30591dd9",
         "filename": "src/code-stub-assembler.h",
         "patchSetId": 2
@@ -145,6 +205,24 @@
       "revId": "6dfa5431adae25a93ca2fe07cd000ed7e33dc297",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99e750cb_b01c23d9",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3309,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-04-16T04:08:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84bb7a84_30591dd9",
+      "revId": "6dfa5431adae25a93ca2fe07cd000ed7e33dc297",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
