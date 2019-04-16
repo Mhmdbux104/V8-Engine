@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "3d6cbc4a_d023c66e",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-04-16T11:27:56Z",
+      "side": 1,
+      "message": "Updated the cases to avoid the chain that you mentioned below. This also eliminates the intermediate_use_info.",
+      "parentUuid": "488f962d_6284a91d",
+      "range": {
+        "startLine": 761,
+        "startChar": 0,
+        "endLine": 772,
+        "endChar": 64
+      },
+      "revId": "1f96c8781e3b27fcdc2576a9d88a3b2a09974f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a3a4fdb_fc9efe20",
         "filename": "src/compiler/representation-change.cc",
         "patchSetId": 6
@@ -141,6 +165,30 @@
       "revId": "1f96c8781e3b27fcdc2576a9d88a3b2a09974f0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfe22965_b6fc7361",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-04-16T11:27:56Z",
+      "side": 1,
+      "message": "I see. I will skip the chain of GetXXXRepresentationFor on this CL\u0027s cases",
+      "parentUuid": "19d5db9c_51e735fd",
+      "range": {
+        "startLine": 869,
+        "startChar": 4,
+        "endLine": 870,
+        "endChar": 59
+      },
+      "revId": "1f96c8781e3b27fcdc2576a9d88a3b2a09974f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
