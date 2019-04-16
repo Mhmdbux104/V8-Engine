@@ -16,6 +16,24 @@
       "revId": "18738388421631ad8a2b6159047c74dae1446771",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "417aea10_ba313e21",
+        "filename": "src/elements-kind.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-04-16T10:38:54Z",
+      "side": 1,
+      "message": "We could make it\nDCHECK_IMPLIES(IsInRange(...), FLAG_enable_sealed_frozen..)",
+      "parentUuid": "cceccb2c_6eff4ed2",
+      "revId": "18738388421631ad8a2b6159047c74dae1446771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
