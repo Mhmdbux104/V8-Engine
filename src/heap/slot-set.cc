@@ -21,6 +21,7 @@ TypedSlots::~TypedSlots() {
 
 void TypedSlots::Insert(SlotType type, uint32_t offset) {
   TypedSlot slot = {TypeField::encode(type) | OffsetField::encode(offset)};
+  CHECK_EQ(type, TypeField::decode(slot.type_and_offset));
   Chunk* chunk = EnsureChunk();
   DCHECK_LT(chunk->count, chunk->capacity);
   chunk->buffer[chunk->count] = slot;
