@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b66d294d_2e19160a",
+        "filename": "src/assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-16T14:38:03Z",
+      "side": 1,
+      "message": "The last two checks can be replaced with just one:\n  DCHECK_LT(static_cast\u003csize_t\u003e(index), compressed_embedded_objects_.size());",
+      "revId": "cd6c17acfc42782618bec4a1a0e98b1896aff22b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cb0d3d8_404d58b8",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-16T14:38:03Z",
+      "side": 1,
+      "message": "This change doesn\u0027t seem necessary after all.",
+      "revId": "cd6c17acfc42782618bec4a1a0e98b1896aff22b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
