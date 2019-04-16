@@ -1657,6 +1657,41 @@ Page* PagedSpace::RemovePageSafe(int size_in_bytes) {
   return page;
 }
 
+void AddCodePage(Page* page) {
+  Isolate* isolate = page->heap()->isolate();
+  std::vector<void*>* old_code_pages = isolate->GetCodePages();
+  void* new_page_start = (void*)page->area_start();
+
+  // Create a fresh new vector
+  std::vector<void*>* new_code_pages = new std::vector<void*>();
+  if (!old_code_pages) {
+    new_code_pages->push_back(new_page_start);
+    isolate->SetCodePages(new_code_pages);
+    return;
+  }
+
+  // Copy all existing data from the old vector to the new vector and insert the
+  // new page.
+  new_code_pages->reserve(old_code_pages->size() + 1);
+  bool inserted = false;
+  for (void* page_start : *old_code_pages) {
+    if (!inserted && new_page_start < page_start) {
+      new_code_pages->push_back(new_page_start);
+      inserted = true;
+    }
+    new_code_pages->push_back(page_start);
+  }
+  if (!inserted) new_code_pages->push_back(new_page_start);
+
+  // Add the new code page to the new vector/remove whatever is being removed
+  // (or just don’t add it). Atomically switch out the pointer
+  isolate->SetCodePages(new_code_pages);
+
+  // Delete the old vector
+  delete old_code_pages;
+  // Start writing code objects into the new code page.
+}
+
 size_t PagedSpace::AddPage(Page* page) {
   CHECK(page->SweepingDone());
   page->set_owner(this);
@@ -1667,6 +1702,9 @@ size_t PagedSpace::AddPage(Page* page) {
   for (size_t i = 0; i < ExternalBackingStoreType::kNumTypes; i++) {
     ExternalBackingStoreType t = static_cast<ExternalBackingStoreType>(i);
     IncrementExternalBackingStoreBytes(t, page->ExternalBackingStoreBytes(t));
+  }
+  if (identity() == CODE_SPACE) {
+    AddCodePage(page);
   }
   return RelinkFreeListCategories(page);
 }
@@ -3845,7 +3883,10 @@ CodeLargeObjectSpace::CodeLargeObjectSpace(Heap* heap)
       chunk_map_(kInitialChunkMapCapacity) {}
 
 AllocationResult CodeLargeObjectSpace::AllocateRaw(int object_size) {
-  return LargeObjectSpace::AllocateRaw(object_size, EXECUTABLE);
+  AllocationResult result = LargeObjectSpace::AllocateRaw(object_size, EXECUTABLE);
+  if (!result.IsRetry()) {
+    std::vector<void*>* old_code_pages = heap()->isolate()->GetCodePages();
+  }
 }
 
 void CodeLargeObjectSpace::AddPage(LargePage* page, size_t object_size) {

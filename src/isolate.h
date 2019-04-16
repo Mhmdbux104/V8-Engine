@@ -639,6 +639,16 @@ class Isolate final : private HiddenFactory {
     return &thread_local_top()->js_entry_sp_;
   }
 
+  inline std::vector<void*>* GetCodePages() const {
+    // TODO memory order.
+    return code_pages_.load();
+  }
+
+  inline void SetCodePages(std::vector<void*>* new_code_pages) {
+    // TODO memory order.
+    code_pages_.store(new_code_pages);
+  }
+
   // Returns the global object of the current context. It could be
   // a builtin object, or a JS global object.
   inline Handle<JSGlobalObject> global_object();
@@ -1826,6 +1836,8 @@ class Isolate final : private HiddenFactory {
   // know if this is the case, so I'm preserving it for now.
   base::Mutex thread_data_table_mutex_;
   ThreadDataTable thread_data_table_;
+
+  std::atomic<std::vector<void*>*> code_pages_{nullptr};
 
   // Delete new/delete operators to ensure that Isolate::New() and
   // Isolate::Delete() are used for Isolate creation and deletion.
