@@ -22,6 +22,30 @@
       "revId": "a5e8f23bdd9bfcfc307b4b93853f22e22fe47f5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59f41bb2_1026b92f",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-04-16T21:20:26Z",
+      "side": 1,
+      "message": "Ah, totally missed that. I refactored it to move the `!is_import` up and added a comment.",
+      "parentUuid": "be8d6b16_af1424fa",
+      "range": {
+        "startLine": 901,
+        "startChar": 0,
+        "endLine": 902,
+        "endChar": 25
+      },
+      "revId": "a5e8f23bdd9bfcfc307b4b93853f22e22fe47f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
