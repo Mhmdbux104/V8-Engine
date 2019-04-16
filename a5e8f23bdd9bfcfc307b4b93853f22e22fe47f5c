@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be8d6b16_af1424fa",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-04-16T12:38:03Z",
+      "side": 1,
+      "message": "It looks like this is what the {is_import} parameter is used for. Would it be possible to pass \"true\" for this parameter at the three new call-sites you added? Maybe a brief comment here to clear this up is still useful.",
+      "range": {
+        "startLine": 901,
+        "startChar": 0,
+        "endLine": 902,
+        "endChar": 25
+      },
+      "revId": "a5e8f23bdd9bfcfc307b4b93853f22e22fe47f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
