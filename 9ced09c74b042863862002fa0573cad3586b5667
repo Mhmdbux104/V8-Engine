@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "426c852a_7cb10581",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-16T16:27:09Z",
+      "side": 1,
+      "message": "typo: \"lazily\"",
+      "range": {
+        "startLine": 692,
+        "startChar": 32,
+        "endLine": 692,
+        "endChar": 39
+      },
+      "revId": "9ced09c74b042863862002fa0573cad3586b5667",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59a0f2cd_f25422c4",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-16T16:27:09Z",
+      "side": 1,
+      "message": "these explanations don\u0027t end in a period. And they are mostly not capitalized, even though we seem to be a bit sloppy there.",
+      "revId": "9ced09c74b042863862002fa0573cad3586b5667",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b1136c5_1301efd8",
+        "filename": "test/mjsunit/wasm/compilation-hints-async-lazy-validation.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-16T16:27:09Z",
+      "side": 1,
+      "message": "Hm, these are a lot of new files. Can\u0027t we merge the sync and async files, and even reuse most of the code? Each function could just test both sync and async compilation. We already do this e.g. in \"errors.js\".",
+      "revId": "9ced09c74b042863862002fa0573cad3586b5667",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
