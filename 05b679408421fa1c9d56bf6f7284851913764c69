@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9a62543_cee61717",
+        "filename": "test/unittests/interpreter/interpreter-assembler-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-04-16T14:03:55Z",
+      "side": 1,
+      "message": "Excellent test, explains like documentation :)",
+      "range": {
+        "startLine": 595,
+        "startChar": 46,
+        "endLine": 595,
+        "endChar": 72
+      },
+      "revId": "05b679408421fa1c9d56bf6f7284851913764c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
