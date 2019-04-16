@@ -2339,8 +2339,21 @@ JSNativeContextSpecialization::BuildPropertyStore(
           Node* current_value = effect = graph()->NewNode(
               simplified()->LoadField(field_access), storage, effect, control);
 
-          Node* check = graph()->NewNode(simplified()->ReferenceEqual(),
-                                         current_value, value);
+          Node* check;
+          if (field_representation == MachineRepresentation::kTaggedSigned ||
+              field_representation ==
+                  MachineRepresentation::kCompressedSigned) {
+            // For Smis, the number comparison coincides with
+            // SameValueNumbersOnly.
+            value = effect =
+                graph()->NewNode(simplified()->CheckSmi(VectorSlotPair()),
+                                 value, effect, control);
+            check = graph()->NewNode(simplified()->NumberEqual(), current_value,
+                                     value);
+          } else {
+            check = graph()->NewNode(simplified()->SameValueNumbersOnly(),
+                                     current_value, value);
+          }
           effect = graph()->NewNode(
               simplified()->CheckIf(DeoptimizeReason::kWrongValue), check,
               effect, control);
