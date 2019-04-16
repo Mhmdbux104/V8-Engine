@@ -16,6 +16,24 @@
       "revId": "24e1d86d81befdbb6de1807fca9bcbe6c9db4db1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a2a40d8_e0f82683",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2019-04-16T00:25:42Z",
+      "side": 1,
+      "message": "the field is ULISTFMT_LITERAL_FIELD or ULISTFMT_ELEMENT_FIELD WHEN category is UFIELD_CATEGORY_LIST. In this particular code, the cfpos is constrained to\nUFIELD_CATEGORY_LIST so the field is always ULISTFMT_LITERAL_FIELD or ULISTFMT_ELEMENT_FIELD\nin the following code.\nAlso ConstrainedFieldPosition is used for several different formatter, for example\nFormattedDateInterval, FormattedRelativeDateTime, FormattedValue, FormattedList, FormattedNumber, FormattedNumberRange and each of that could be used for several\ncategory and therefore the field could be several different \"range\" depend on the\ncategory the caller set to and the category return from getCategory.",
+      "parentUuid": "f0ada39f_745b9d96",
+      "revId": "24e1d86d81befdbb6de1807fca9bcbe6c9db4db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
