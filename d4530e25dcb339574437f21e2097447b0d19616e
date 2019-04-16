@@ -1,0 +1,310 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c7c24de_28d9db3c",
+        "filename": "src/arm/assembler-arm-inl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-16T11:22:53Z",
+      "side": 1,
+      "message": "I think this case is already covered by previous dcheck",
+      "revId": "d4530e25dcb339574437f21e2097447b0d19616e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d1f1c1f_468bd840",
+        "filename": "src/arm/assembler-arm-inl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-16T11:22:53Z",
+      "side": 1,
+      "message": "dcheck below already covers this case.",
+      "revId": "d4530e25dcb339574437f21e2097447b0d19616e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a43d8957_4669edee",
+        "filename": "src/arm/assembler-arm-inl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-16T11:22:53Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "d4530e25dcb339574437f21e2097447b0d19616e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00018d68_9acebd98",
+        "filename": "src/arm/assembler-arm.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-16T11:22:53Z",
+      "side": 1,
+      "message": "I think this case is already covered by previous dcheck",
+      "revId": "d4530e25dcb339574437f21e2097447b0d19616e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4ce960a_8cb26170",
+        "filename": "src/arm64/assembler-arm64-inl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-16T11:22:53Z",
+      "side": 1,
+      "message": "Just\n  CHECK(!instr-\u003eIsLdrLiteralX());",
+      "revId": "d4530e25dcb339574437f21e2097447b0d19616e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8da1cce_bc4f25b0",
+        "filename": "src/heap/slot-set.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-16T11:22:53Z",
+      "side": 1,
+      "message": "CHECK_EQ",
+      "revId": "d4530e25dcb339574437f21e2097447b0d19616e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e053683_fb936e14",
+        "filename": "src/ia32/assembler-ia32-inl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-16T11:22:53Z",
+      "side": 1,
+      "message": "ditto here and below",
+      "revId": "d4530e25dcb339574437f21e2097447b0d19616e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c71b9fbe_9ed07997",
+        "filename": "src/ia32/assembler-ia32.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-16T11:22:53Z",
+      "side": 1,
+      "message": "This case is already covered by previous DCHECK",
+      "revId": "d4530e25dcb339574437f21e2097447b0d19616e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52b1c75a_f37a0c27",
+        "filename": "src/ia32/assembler-ia32.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-16T11:22:53Z",
+      "side": 1,
+      "message": "this case is already covered by DCHECKs in is_heap_object_request()",
+      "revId": "d4530e25dcb339574437f21e2097447b0d19616e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "170e10fd_fa5c4c9d",
+        "filename": "src/reloc-info.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-16T11:22:53Z",
+      "side": 1,
+      "message": "It looks like this case is already covered by the code below (see else if(SetMode(static_cast\u003cRelocInfo::Mode\u003e(rmode))).",
+      "revId": "d4530e25dcb339574437f21e2097447b0d19616e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27b62a46_d299c454",
+        "filename": "src/reloc-info.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-16T11:22:53Z",
+      "side": 1,
+      "message": "We may also add \n  DCHECK_IMPLIES(!COMPRESS_POINTERS_BOOL, mode !\u003d COMPRESSED_EMBEDDED_OBJECT);\nin order to ensure we don\u0027t accidentally use compressed reloc info when it\u0027s not supported.",
+      "revId": "d4530e25dcb339574437f21e2097447b0d19616e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daf405b3_94271932",
+        "filename": "src/reloc-info.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-16T11:22:53Z",
+      "side": 1,
+      "message": "Let\u0027s name it IsFullEmbeddedObject() to be uniform with the XxxSlot naming (Full vs. Compressed).",
+      "revId": "d4530e25dcb339574437f21e2097447b0d19616e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a647417_46913632",
+        "filename": "src/reloc-info.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-16T11:22:53Z",
+      "side": 1,
+      "message": "COMPRESS_POINTERS_BOOL \u0026\u0026\n\nWith the DCHECK in RelocInfo constructor we will introduce minimum overhead for the plaftorms/build modes wheh pointer compresion is off.",
+      "revId": "d4530e25dcb339574437f21e2097447b0d19616e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1ddf63d_39ef91da",
+        "filename": "src/x64/assembler-x64-inl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-16T11:22:53Z",
+      "side": 1,
+      "message": "Just IsCompressedEmbeddedObject(rmode_)",
+      "revId": "d4530e25dcb339574437f21e2097447b0d19616e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1b4d61d_523e330e",
+        "filename": "src/x64/assembler-x64-inl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-16T11:22:53Z",
+      "side": 1,
+      "message": "And this will not be necessary.",
+      "revId": "d4530e25dcb339574437f21e2097447b0d19616e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6d3cbee_62bc2d3c",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1451,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-16T11:22:53Z",
+      "side": 1,
+      "message": "IsCompressedEmbeddedObject(rmode)",
+      "revId": "d4530e25dcb339574437f21e2097447b0d19616e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12e1a884_68f49733",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1453,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-16T11:22:53Z",
+      "side": 1,
+      "message": "this will not be necessary",
+      "revId": "d4530e25dcb339574437f21e2097447b0d19616e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef9976fd_21e4f8c9",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1457,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-16T11:22:53Z",
+      "side": 1,
+      "message": "and\n  DCHECK(IsFullEmbeddedObject(rmode));\nhere instead.",
+      "revId": "d4530e25dcb339574437f21e2097447b0d19616e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

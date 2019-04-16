@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "eb15d544_bd2a3b05",
+        "filename": "src/arm/assembler-arm-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-16T11:22:53Z",
+      "side": 1,
+      "message": "Ditto.",
+      "parentUuid": "f2260eb2_2e9e8809",
+      "range": {
+        "startLine": 103,
+        "startChar": 43,
+        "endLine": 103,
+        "endChar": 58
+      },
+      "revId": "a3f0800f52e421d28e9ca0c6925cb982bb6aff8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b9afe49_564d0f77",
         "filename": "src/arm/assembler-arm-inl.h",
         "patchSetId": 13
@@ -96,6 +120,53 @@
     },
     {
       "key": {
+        "uuid": "0ec74ff3_8ab7dabd",
+        "filename": "src/arm/assembler-arm-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-16T11:22:53Z",
+      "side": 1,
+      "message": "Ditto.",
+      "parentUuid": "1b9afe49_564d0f77",
+      "range": {
+        "startLine": 113,
+        "startChar": 40,
+        "endLine": 113,
+        "endChar": 55
+      },
+      "revId": "a3f0800f52e421d28e9ca0c6925cb982bb6aff8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5781345_6cb844e4",
+        "filename": "src/arm/assembler-arm-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-16T11:22:53Z",
+      "side": 1,
+      "message": "IsFullEmbeddedObject() to be uniform with XxxSlot names.",
+      "range": {
+        "startLine": 174,
+        "startChar": 11,
+        "endLine": 174,
+        "endChar": 23
+      },
+      "revId": "a3f0800f52e421d28e9ca0c6925cb982bb6aff8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3bd43652_cbaf6635",
         "filename": "src/arm/assembler-arm.h",
         "patchSetId": 13
@@ -140,6 +211,47 @@
       "revId": "a3f0800f52e421d28e9ca0c6925cb982bb6aff8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "649cf4cd_57eb8642",
+        "filename": "src/arm/assembler-arm.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-16T11:22:53Z",
+      "side": 1,
+      "message": "It\u0027s a 32-bit arm, we don\u0027t expect compressed objects here.",
+      "parentUuid": "3bd43652_cbaf6635",
+      "range": {
+        "startLine": 159,
+        "startChar": 29,
+        "endLine": 159,
+        "endChar": 55
+      },
+      "revId": "a3f0800f52e421d28e9ca0c6925cb982bb6aff8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cdbac10_6caa12ef",
+        "filename": "src/arm64/assembler-arm64-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-16T11:22:53Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "a3f0800f52e421d28e9ca0c6925cb982bb6aff8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
