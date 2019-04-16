@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "488f962d_6284a91d",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-04-16T09:37:25Z",
+      "side": 1,
+      "message": "The {intermediate_use_info} is weird because it says you want to convert to kFloat32, but that is not really the case. It only works because GetTaggedSignedRepresentationFor does not look at that field. TypeCheckKind::kSignedSmall is also weird because no typecheck is necessary. I think it would be just better to spell out the changes, especially in this simple case.",
+      "parentUuid": "618d134e_97bab474",
+      "range": {
+        "startLine": 761,
+        "startChar": 0,
+        "endLine": 772,
+        "endChar": 64
+      },
+      "revId": "1f96c8781e3b27fcdc2576a9d88a3b2a09974f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9a3a4fdb_fc9efe20",
         "filename": "src/compiler/representation-change.cc",
         "patchSetId": 6
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "Why is this different from the CompressedAny cases? (Where we do it like this).\nSee https://chromium-review.googlesource.com/c/v8/v8/+/1543731/15/src/compiler/representation-change.cc#826 for the CompressedAny case",
       "parentUuid": "9a3a4fdb_fc9efe20",
+      "range": {
+        "startLine": 869,
+        "startChar": 4,
+        "endLine": 870,
+        "endChar": 59
+      },
+      "revId": "1f96c8781e3b27fcdc2576a9d88a3b2a09974f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19d5db9c_51e735fd",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-04-16T09:37:25Z",
+      "side": 1,
+      "message": "Ah, I see that we are doing the same thing above. I guess it works (the GetXYZRepresentationFor functions were never designed to be chained).",
+      "parentUuid": "ddcddabb_940098e8",
       "range": {
         "startLine": 869,
         "startChar": 4,
