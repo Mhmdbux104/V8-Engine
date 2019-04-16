@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4a065dec_935250f1",
+        "filename": "src/arm/assembler-arm-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-04-16T08:17:40Z",
+      "side": 1,
+      "message": "Added an assert here as well that compressed embedded object rmodes are *not* seen on this platform.",
+      "parentUuid": "f2260eb2_2e9e8809",
+      "range": {
+        "startLine": 103,
+        "startChar": 43,
+        "endLine": 103,
+        "endChar": 58
+      },
+      "revId": "a3f0800f52e421d28e9ca0c6925cb982bb6aff8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b9afe49_564d0f77",
         "filename": "src/arm/assembler-arm-inl.h",
         "patchSetId": 13
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "9ec7f35f_46e8a2da",
+        "filename": "src/arm/assembler-arm-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-04-16T08:17:40Z",
+      "side": 1,
+      "message": "Here too.",
+      "parentUuid": "1b9afe49_564d0f77",
+      "range": {
+        "startLine": 113,
+        "startChar": 40,
+        "endLine": 113,
+        "endChar": 55
+      },
+      "revId": "a3f0800f52e421d28e9ca0c6925cb982bb6aff8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3bd43652_cbaf6635",
         "filename": "src/arm/assembler-arm.h",
         "patchSetId": 13
@@ -68,6 +116,30 @@
       "revId": "a3f0800f52e421d28e9ca0c6925cb982bb6aff8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe0f91d1_f7386ed1",
+        "filename": "src/arm/assembler-arm.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-04-16T08:17:40Z",
+      "side": 1,
+      "message": "Good point. I was less careful on platforms where compressed pointers can\u0027t even be found/used, like arm. As we discussed, I\u0027ll let queries for EMBEDDED_OBJECT stand in those non-ptr-comp platforms, but insert a DCHECK to verify that they don\u0027t see COMPRESSED_EMBEDDED_OBJECT.",
+      "parentUuid": "3bd43652_cbaf6635",
+      "range": {
+        "startLine": 159,
+        "startChar": 29,
+        "endLine": 159,
+        "endChar": 55
+      },
+      "revId": "a3f0800f52e421d28e9ca0c6925cb982bb6aff8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
