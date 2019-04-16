@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af1b90d5_b7c5a5c4",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-04-16T14:30:27Z",
+      "side": 0,
+      "message": "nit: Lets preserve this comment, I think Clemens added it to explain why we have this early return here before calling {UseLazyStubs} below.",
+      "range": {
+        "startLine": 929,
+        "startChar": 6,
+        "endLine": 929,
+        "endChar": 72
+      },
+      "revId": "935aee7e8fe821d56440ab0210e46813e87ea95c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
