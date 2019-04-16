@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "1e194704_421d9aff",
+        "filename": "src/arm/assembler-arm.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-04-16T13:30:41Z",
+      "side": 1,
+      "message": "So indeed, I\u0027ll remove these things. In adding them for 1 round of the CL I think I\u0027ve addressed Ulan\u0027s concern that a query for EMBEDDED_OBJECT should at least consider whether or not the COMPRESSED_EMBEDDED_OBJECT case should be handled. Now that they\u0027ve been visited, I\u0027ll regard these additional DCHECKs as unnecessary and remove them.",
+      "parentUuid": "00018d68_9acebd98",
+      "revId": "d4530e25dcb339574437f21e2097447b0d19616e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4ce960a_8cb26170",
         "filename": "src/arm64/assembler-arm64-inl.h",
         "patchSetId": 14
@@ -87,6 +105,24 @@
     },
     {
       "key": {
+        "uuid": "53ab7288_a107b402",
+        "filename": "src/arm64/assembler-arm64-inl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-04-16T13:30:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4ce960a_8cb26170",
+      "revId": "d4530e25dcb339574437f21e2097447b0d19616e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8da1cce_bc4f25b0",
         "filename": "src/heap/slot-set.cc",
         "patchSetId": 14
@@ -101,6 +137,24 @@
       "revId": "d4530e25dcb339574437f21e2097447b0d19616e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3032aef7_a786b274",
+        "filename": "src/heap/slot-set.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-04-16T13:30:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8da1cce_bc4f25b0",
+      "revId": "d4530e25dcb339574437f21e2097447b0d19616e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -172,6 +226,24 @@
     },
     {
       "key": {
+        "uuid": "2af99639_3589f348",
+        "filename": "src/reloc-info.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-04-16T13:30:41Z",
+      "side": 1,
+      "message": "Ah, yes, done.",
+      "parentUuid": "170e10fd_fa5c4c9d",
+      "revId": "d4530e25dcb339574437f21e2097447b0d19616e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27b62a46_d299c454",
         "filename": "src/reloc-info.h",
         "patchSetId": 14
@@ -186,6 +258,24 @@
       "revId": "d4530e25dcb339574437f21e2097447b0d19616e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0768eda_dbd1a056",
+        "filename": "src/reloc-info.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-04-16T13:30:41Z",
+      "side": 1,
+      "message": "Excellent idea! Done.",
+      "parentUuid": "27b62a46_d299c454",
+      "revId": "d4530e25dcb339574437f21e2097447b0d19616e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -206,6 +296,24 @@
     },
     {
       "key": {
+        "uuid": "e6f86c02_c3db54c1",
+        "filename": "src/reloc-info.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-04-16T13:30:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "daf405b3_94271932",
+      "revId": "d4530e25dcb339574437f21e2097447b0d19616e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a647417_46913632",
         "filename": "src/reloc-info.h",
         "patchSetId": 14
@@ -220,6 +328,24 @@
       "revId": "d4530e25dcb339574437f21e2097447b0d19616e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f64b62f0_bc55e16f",
+        "filename": "src/reloc-info.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-04-16T13:30:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a647417_46913632",
+      "revId": "d4530e25dcb339574437f21e2097447b0d19616e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -240,6 +366,24 @@
     },
     {
       "key": {
+        "uuid": "110e4f56_bda3d1e4",
+        "filename": "src/x64/assembler-x64-inl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-04-16T13:30:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1ddf63d_39ef91da",
+      "revId": "d4530e25dcb339574437f21e2097447b0d19616e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1b4d61d_523e330e",
         "filename": "src/x64/assembler-x64-inl.h",
         "patchSetId": 14
@@ -254,6 +398,24 @@
       "revId": "d4530e25dcb339574437f21e2097447b0d19616e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45645637_f6a4522f",
+        "filename": "src/x64/assembler-x64-inl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-04-16T13:30:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1b4d61d_523e330e",
+      "revId": "d4530e25dcb339574437f21e2097447b0d19616e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -274,6 +436,24 @@
     },
     {
       "key": {
+        "uuid": "5ae70c34_80e3ea28",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1451,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-04-16T13:30:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6d3cbee_62bc2d3c",
+      "revId": "d4530e25dcb339574437f21e2097447b0d19616e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12e1a884_68f49733",
         "filename": "src/x64/macro-assembler-x64.cc",
         "patchSetId": 14
@@ -291,6 +471,24 @@
     },
     {
       "key": {
+        "uuid": "ea4799fe_9b03341e",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1453,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-04-16T13:30:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12e1a884_68f49733",
+      "revId": "d4530e25dcb339574437f21e2097447b0d19616e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef9976fd_21e4f8c9",
         "filename": "src/x64/macro-assembler-x64.cc",
         "patchSetId": 14
@@ -305,6 +503,24 @@
       "revId": "d4530e25dcb339574437f21e2097447b0d19616e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "721736e6_583cd7a5",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1457,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-04-16T13:30:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef9976fd_21e4f8c9",
+      "revId": "d4530e25dcb339574437f21e2097447b0d19616e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
