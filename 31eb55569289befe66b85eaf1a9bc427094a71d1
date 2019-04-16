@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "306f7897_12d38dcb",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-04-16T12:44:41Z",
+      "side": 1,
+      "message": "Hmmm, does this open the source map url as a local file? That could be problematic on the web. I\u0027m not too sure how source maps work from Blink, but it would seem like an embedder call here is necessary.",
+      "revId": "31eb55569289befe66b85eaf1a9bc427094a71d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60103338_7af80170",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-04-16T12:44:41Z",
+      "side": 1,
+      "message": "I think we should find a more general place to put base64 decoding, e.g. in src/base?",
+      "revId": "31eb55569289befe66b85eaf1a9bc427094a71d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9234944b_889db7a9",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-04-16T12:44:41Z",
+      "side": 1,
+      "message": "I think this should live in its own header.",
+      "revId": "31eb55569289befe66b85eaf1a9bc427094a71d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ec44578_61568c12",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-04-16T12:44:41Z",
+      "side": 1,
+      "message": "No need for std:: prefix for the size_t type.",
+      "revId": "31eb55569289befe66b85eaf1a9bc427094a71d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
