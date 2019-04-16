@@ -258,6 +258,20 @@ int AssemblerBase::AddCodeTarget(Handle<Code> target) {
   }
 }
 
+int AssemblerBase::AddCompressedEmbeddedObject(Handle<HeapObject> object) {
+  int current = static_cast<int>(compressed_embedded_objects_.size());
+  compressed_embedded_objects_.push_back(object);
+  return current;
+}
+
+Handle<HeapObject> AssemblerBase::GetCompressedEmbeddedObject(
+    intptr_t index) const {
+  DCHECK(!options().v8_agnostic_code);
+  DCHECK_LE(0, index);
+  DCHECK_LT(index, compressed_embedded_objects_.size());
+  return compressed_embedded_objects_[index];
+}
+
 Handle<Code> AssemblerBase::GetCodeTarget(intptr_t code_target_index) const {
   DCHECK(!options().v8_agnostic_code);
   DCHECK_LE(0, code_target_index);

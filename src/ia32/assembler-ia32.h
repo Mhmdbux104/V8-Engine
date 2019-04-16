@@ -128,6 +128,9 @@ class Immediate {
     DCHECK_IMPLIES(is_heap_object_request_,
                    rmode_ == RelocInfo::EMBEDDED_OBJECT ||
                        rmode_ == RelocInfo::CODE_TARGET);
+    // ia32 doesn't support compressed object pointers.
+    DCHECK_IMPLIES(is_heap_object_request_,
+                   rmode_ != RelocInfo::COMPRESSED_EMBEDDED_OBJECT);
     return is_heap_object_request_;
   }
 
@@ -142,6 +145,7 @@ class Immediate {
   }
 
   bool is_embedded_object() const {
+    DCHECK(rmode() != RelocInfo::COMPRESSED_EMBEDDED_OBJECT);
     return !is_heap_object_request() && rmode() == RelocInfo::EMBEDDED_OBJECT;
   }
 
