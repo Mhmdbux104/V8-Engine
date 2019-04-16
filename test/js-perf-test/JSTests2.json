@@ -54,6 +54,8 @@
     {
       "name": "Array",
       "path": ["Array"],
+      "timeout": 180,
+      "timeout_arm64": 360,
       "main": "run.js",
       "resources": [
         "filter.js", "map.js", "every.js", "join.js", "some.js", "reduce.js",
