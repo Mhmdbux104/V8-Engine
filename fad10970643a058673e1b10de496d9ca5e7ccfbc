@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07b8f754_15d5fe76",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-04-16T08:53:11Z",
+      "side": 1,
+      "message": "I do not really like that we lost the distinction between successful and unsuccessful returns. Can you think of a way to get that back? (I was thinking of introducing void AssertInvalid() and void AssertValid() methods, and then use return AssertInvalid()/ return AssertValid() where approptiate, WDYT?)",
+      "range": {
+        "startLine": 438,
+        "startChar": 2,
+        "endLine": 438,
+        "endChar": 44
+      },
+      "revId": "fad10970643a058673e1b10de496d9ca5e7ccfbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
