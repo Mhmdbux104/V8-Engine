@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "892a4f69_aae8eb84",
+        "filename": "src/compiler/operation-typer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-04-17T08:27:51Z",
+      "side": 1,
+      "message": "Let\u0027s add a comment here that this happens to be correct but may no longer if SamveValue changes.",
+      "revId": "8eb42d1f1b2939d2ba0db3e668f158e85dbe6080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
