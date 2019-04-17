@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40a22880_4c362dfc",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-04-17T07:55:03Z",
+      "side": 1,
+      "message": "The contract of this method isn\u0027t clear to me. The early bailout might be None, or an output class with None stdout.\n\nIn this case here it\u0027s the output of the results processor, but with duration and exit code information of the original test run.\n\nAre all these different notions also used on call side?",
+      "range": {
+        "startLine": 277,
+        "startChar": 9,
+        "endLine": 277,
+        "endChar": 19
+      },
+      "revId": "50b02732b2d6b20a2d3186d677b471d4b0020ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
