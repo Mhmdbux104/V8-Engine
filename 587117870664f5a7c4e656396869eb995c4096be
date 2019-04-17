@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "d635fff1_1ee74b96",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1240175
+      },
+      "writtenOn": "2019-04-17T16:49:03Z",
+      "side": 1,
+      "message": "I forgot to use this inside the for loop below.",
+      "parentUuid": "511a210e_03a7aa20",
+      "revId": "587117870664f5a7c4e656396869eb995c4096be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b0606c84_cb5c2c60",
         "filename": "src/snapshot/code-serializer.cc",
         "patchSetId": 1
@@ -70,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "f27403c5_51c05eae",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1240175
+      },
+      "writtenOn": "2019-04-17T16:49:03Z",
+      "side": 1,
+      "message": "Yep, will do it in a follow up.",
+      "parentUuid": "9577c148_b21df7f0",
+      "revId": "587117870664f5a7c4e656396869eb995c4096be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ba4dea38_eae6c505",
         "filename": "src/snapshot/code-serializer.cc",
         "patchSetId": 1
@@ -81,6 +117,24 @@
       "writtenOn": "2019-04-17T07:27:23Z",
       "side": 1,
       "message": "IIUC FLAG_interpreted_frames_native_stack only makes sense if there\u0027s a profiler listening to code events. Should we move the above logic into this block?",
+      "revId": "587117870664f5a7c4e656396869eb995c4096be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c33f673_62e6d6b6",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1240175
+      },
+      "writtenOn": "2019-04-17T16:49:03Z",
+      "side": 1,
+      "message": "I don\u0027t want to imply code loggers when FLAG_interpreted_frames_native_stack is on. For example, at Netflix we use --interpreted-frames-native-stack alongside the CodeEventHandler API (through https://github.com/mmarchini/node-linux-perf). By default we keep the handler disabled and we only enable it if we\u0027re going to start profiling with Linux perf. While the CodeEventHandler is disabled, V8 won\u0027t produce any code event log. If we imply code loggers from FLAG_interpreted_frames_native_stack we\u0027ll keep logging code events during the applications\u0027 lifetime, which can lead to GBs of log (similar to https://bugs.chromium.org/p/v8/issues/detail?id\u003d3453, but for isolate*.log files).\n\nWe could imply FLAG_interpreted_frames_native_stack for some code loggers (such as --perf-basic-prof) though :) but that\u0027s for another CL.",
+      "parentUuid": "ba4dea38_eae6c505",
       "revId": "587117870664f5a7c4e656396869eb995c4096be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
