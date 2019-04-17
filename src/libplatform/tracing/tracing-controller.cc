@@ -21,7 +21,7 @@
 #include "perfetto/tracing/core/trace_packet.h"
 #include "perfetto/tracing/core/trace_writer.h"
 #include "perfetto/tracing/core/tracing_service.h"
-#include "src/libplatform/tracing/perfetto-consumer.h"
+#include "src/libplatform/tracing/perfetto-json-consumer.h"
 #include "src/libplatform/tracing/perfetto-producer.h"
 #include "src/libplatform/tracing/perfetto-shared-memory.h"
 #include "src/libplatform/tracing/perfetto-tasks.h"
@@ -281,7 +281,7 @@ void TracingController::StartTracing(TraceConfig* trace_config) {
     ctx->SetUp(::perfetto::TracingService::CreateInstance(
                    std::move(shmem_factory), ctx->task_runner()),
                base::make_unique<PerfettoProducer>(),
-               base::make_unique<PerfettoConsumer>());
+               base::make_unique<PerfettoJSONConsumer>(ctx->trace_file()));
 
     ctx->producer()->set_service_endpoint(ctx->service()->ConnectProducer(
         ctx->producer(), 0, "v8.perfetto-producer", 0, true));
@@ -298,16 +298,11 @@ void TracingController::StartTracing(TraceConfig* trace_config) {
   ctx->task_runner()->PostTask([ctx] {
     ::perfetto::TraceConfig trace_config;
 
-    // Enable long tracing mode with continuous draining into file.
-    trace_config.set_write_into_file(true);
-    trace_config.set_file_write_period_ms(10);
-
     trace_config.add_buffers()->set_size_kb(4096);
     auto* ds_config = trace_config.add_data_sources()->mutable_config();
     ds_config->set_name("v8.trace_events");
 
-    // TODO(petermarshall): Set all the params from |trace_config| and don't
-    // write to a file by default.
+    // TODO(petermarshall): Set all the params from |trace_config|.
     ::perfetto::base::ScopedFile fd(
         open("v8_trace.proto", O_RDWR | O_CREAT | O_TRUNC, 0644));
     ctx->consumer()->service_endpoint()->EnableTracing(trace_config,
