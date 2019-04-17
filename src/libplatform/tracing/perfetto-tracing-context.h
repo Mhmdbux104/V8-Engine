@@ -6,6 +6,7 @@
 #define V8_LIBPLATFORM_TRACING_PERFETTO_TRACING_CONTEXT_H_
 
 #include <atomic>
+#include <fstream>
 #include <memory>
 #include <vector>
 
@@ -22,7 +23,7 @@ namespace tracing {
 
 // Breaks the cyclic dependency between PerfettoProducer and
 // PerfettoTracingContext
-class PerfettoConsumer;
+class PerfettoJSONConsumer;
 class PerfettoProducer;
 class PerfettoTaskRunner;
 
@@ -33,7 +34,7 @@ class PerfettoTracingContext {
 
   void SetUp(std::unique_ptr<::perfetto::TracingService> service,
              std::unique_ptr<PerfettoProducer> producer,
-             std::unique_ptr<PerfettoConsumer> consumer);
+             std::unique_ptr<PerfettoJSONConsumer> consumer);
 
   // Blocks and finishes all existing AddTraceEvent tasks. Stops the tracing
   // thread.
@@ -45,9 +46,11 @@ class PerfettoTracingContext {
   // PerfettoTracingContext creates and owns the TraceWriter.
   ::perfetto::TraceWriter* GetOrCreateTLSWriter();
 
+  std::ofstream& trace_file();
+
   PerfettoTaskRunner* task_runner();
   PerfettoProducer* producer() const { return producer_.get(); }
-  PerfettoConsumer* consumer() const { return consumer_.get(); }
+  PerfettoJSONConsumer* consumer() const { return consumer_.get(); }
   ::perfetto::TracingService* service() const { return service_.get(); }
 
   bool recording() const;
@@ -58,11 +61,14 @@ class PerfettoTracingContext {
 
   std::unique_ptr<::perfetto::TracingService> service_;
   std::unique_ptr<PerfettoProducer> producer_;
-  std::unique_ptr<PerfettoConsumer> consumer_;
+  std::unique_ptr<PerfettoJSONConsumer> consumer_;
   std::unique_ptr<PerfettoTaskRunner> task_runner_;
   base::Thread::LocalStorageKey tls_writer_;
   std::vector<std::unique_ptr<::perfetto::TraceWriter>> writers_to_finalize_;
   std::atomic_bool recording_{false};
+
+  // TODO(petermarshall): pass this in instead.
+  std::ofstream trace_file_;
 
   DISALLOW_COPY_AND_ASSIGN(PerfettoTracingContext);
 };
