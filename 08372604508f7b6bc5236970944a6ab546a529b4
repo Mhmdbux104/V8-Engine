@@ -22,6 +22,53 @@
       "revId": "08372604508f7b6bc5236970944a6ab546a529b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69f29382_7523e83e",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-17T11:12:32Z",
+      "side": 1,
+      "message": "That would break existing callers though which rely on debug names",
+      "parentUuid": "7b9eb111_53caba4b",
+      "range": {
+        "startLine": 321,
+        "startChar": 51,
+        "endLine": 321,
+        "endChar": 63
+      },
+      "revId": "08372604508f7b6bc5236970944a6ab546a529b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8034bf04_bdb2c778",
+        "filename": "src/profiler/profiler-listener.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-17T11:12:32Z",
+      "side": 1,
+      "message": "Can you add a no_gc scope here given that it takes a non-handle heapobject as input?",
+      "range": {
+        "startLine": 284,
+        "startChar": 2,
+        "endLine": 284,
+        "endChar": 3
+      },
+      "revId": "08372604508f7b6bc5236970944a6ab546a529b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
