@@ -22,6 +22,30 @@
       "revId": "50b02732b2d6b20a2d3186d677b471d4b0020ae2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "beac6718_7209c6f4",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-04-17T14:27:28Z",
+      "side": 1,
+      "message": "My limited understanding of the \u0027result processor\u0027 concept was that we want to extract the metric values after piping the stdout through the result_processor script. In this sense, yes, we only override the stdout in the Output object with result processor\u0027s stdout and keep all other attributes from the original test process. The calling side will then push the new Output object to the processing pipeline, which is not aware of any result processors and will process it as usual.",
+      "parentUuid": "40a22880_4c362dfc",
+      "range": {
+        "startLine": 277,
+        "startChar": 9,
+        "endLine": 277,
+        "endChar": 19
+      },
+      "revId": "50b02732b2d6b20a2d3186d677b471d4b0020ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
