@@ -125,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "736047d5_2d03483e",
+        "filename": "src/reloc-info.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-17T08:36:38Z",
+      "side": 1,
+      "message": "Regarding Full vs Uncompressed: I meant Full[Maybe|Heap]ObjectSlot vs Compressed[Maybe|Heap]ObjectSlot.\nI\u0027m also fine with the initial Is[Compressed]EmbeddedObject() and IsEmbeddedObjectMode() naming.",
+      "parentUuid": "566d5915_276ec2ba",
+      "revId": "11cc6a0c1801e7c84baedc6bf3f19b376d7ac58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "13aa8700_11a91e6c",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 17
