@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7afe30ae_7d42e07b",
+        "filename": "src/assembler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-17T07:05:00Z",
+      "side": 1,
+      "message": "Should this DCHECK also be in AddCompressedEmbeddedObject?",
+      "revId": "11cc6a0c1801e7c84baedc6bf3f19b376d7ac58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f41949bf_178b948f",
+        "filename": "src/heap/object-stats.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-17T07:05:00Z",
+      "side": 1,
+      "message": "I\u0027d stay consistent with the other similar spot - either DCHECK(IsEmbeddedObjectMode), or just remove the check entirely. We only iterate over embedded object modes due to the given mode_mask.",
+      "revId": "11cc6a0c1801e7c84baedc6bf3f19b376d7ac58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4df9465_e2cce282",
+        "filename": "src/reloc-info.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-17T07:05:00Z",
+      "side": 1,
+      "message": ":[ I saw the previous comments suggesting this name, but I\u0027m kinda sad to lose the direct connection of method name and enum value \u0027IsEmbeddedObject\u0027 \u003c-\u003e \u0027EMBEDDED_OBJECT\u0027. All other \u0027IsX\u0027 predicates follow the enum name.\n\nI\u0027d prefer either updating the enum to FULL_EMBEDDED_OBJECT or keeping the old IsEmbeddedObject predicate name. Slight pref for the latter. Fine in a follow-up too.\n\nUpdate now that I looked at the remaining CL: I didn\u0027t find a place where the slot is called a \u0027Full\u0027 embedded object slot. Did this change? Can we also revert the IsFullEmbeddedObject name to IsEmbeddedObject?",
+      "revId": "11cc6a0c1801e7c84baedc6bf3f19b376d7ac58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13aa8700_11a91e6c",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-17T07:05:00Z",
+      "side": 1,
+      "message": "Did you mean to put the DCHECK here? This is what is called for EMBEDDED_OBJECT / COMPRESSED_EMBEDDED_OBJECT kinds.",
+      "revId": "11cc6a0c1801e7c84baedc6bf3f19b376d7ac58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d538f576_153bf6b8",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-17T07:05:00Z",
+      "side": 1,
+      "message": "This is called only for EXTERNAL_REFERENCE kind. So unless we mess up reloc info visitation this DCHECK will never fail. Same below for off-heap targets.",
+      "revId": "11cc6a0c1801e7c84baedc6bf3f19b376d7ac58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
