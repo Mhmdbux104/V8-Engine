@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5da493bf_fa44c7b4",
+        "filename": "src/assembler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-04-17T07:49:31Z",
+      "side": 1,
+      "message": "Yes, good idea...done.",
+      "parentUuid": "7afe30ae_7d42e07b",
+      "revId": "11cc6a0c1801e7c84baedc6bf3f19b376d7ac58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f41949bf_178b948f",
         "filename": "src/heap/object-stats.cc",
         "patchSetId": 17
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "f6c02491_a67f2847",
+        "filename": "src/heap/object-stats.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-04-17T07:49:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f41949bf_178b948f",
+      "revId": "11cc6a0c1801e7c84baedc6bf3f19b376d7ac58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4df9465_e2cce282",
         "filename": "src/reloc-info.h",
         "patchSetId": 17
@@ -47,6 +83,24 @@
       "writtenOn": "2019-04-17T07:05:00Z",
       "side": 1,
       "message": ":[ I saw the previous comments suggesting this name, but I\u0027m kinda sad to lose the direct connection of method name and enum value \u0027IsEmbeddedObject\u0027 \u003c-\u003e \u0027EMBEDDED_OBJECT\u0027. All other \u0027IsX\u0027 predicates follow the enum name.\n\nI\u0027d prefer either updating the enum to FULL_EMBEDDED_OBJECT or keeping the old IsEmbeddedObject predicate name. Slight pref for the latter. Fine in a follow-up too.\n\nUpdate now that I looked at the remaining CL: I didn\u0027t find a place where the slot is called a \u0027Full\u0027 embedded object slot. Did this change? Can we also revert the IsFullEmbeddedObject name to IsEmbeddedObject?",
+      "revId": "11cc6a0c1801e7c84baedc6bf3f19b376d7ac58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85d265c2_f8959452",
+        "filename": "src/reloc-info.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-04-17T07:49:31Z",
+      "side": 1,
+      "message": "Hmm, yes, the naming that we ended up with came out of the following process:\n\n* Add CompressedEmbeddedObject\n* Expand predicate IsEmbeddedObjectMode() to include compressed objects as well (as a variant type of embedded object).\n* Then we noticed and dealt with a bug (Igor, Ulan and myself) where there was confusion between predicates IsEmbeddedObject() and IsEmbeddedObjectMode() which had subtly different meanings.\n--\u003e hence, we wanted to express the two different types of embedded objects in the names so that this confusion wouldn\u0027t/couldn\u0027t occur again.\n\nLet me bring all the principles together to find the right balance. I\u0027m leaning towards the maximal expression of FULL and COMPRESSED, even into the GC subsystem SLOT name, because at this stage of development I\u0027d like it to be abundantly clear if you are looking at a full or compressed slot.",
+      "parentUuid": "b4df9465_e2cce282",
       "revId": "11cc6a0c1801e7c84baedc6bf3f19b376d7ac58d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "5bbb4f42_ffbc550c",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-04-17T07:49:31Z",
+      "side": 1,
+      "message": "Actually I think this location should be fine with either compressed or full object pointers. RelocInfo::set_target_object() takes care of the details of writing either 64 or 32 bits if necessary, so I\u0027d leave it be.\n\nThanks for trying to unpack my reasoning, though! What I was worried about was some situation where we blithely write a full pointer value into an address meant to hold only 32 bits. However I see that I was overly paranoid in sprinkling this DCHECK in the file. I\u0027ve removed both instances -- they simply don\u0027t apply!",
+      "parentUuid": "13aa8700_11a91e6c",
+      "revId": "11cc6a0c1801e7c84baedc6bf3f19b376d7ac58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d538f576_153bf6b8",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 17
@@ -84,6 +156,41 @@
       "revId": "11cc6a0c1801e7c84baedc6bf3f19b376d7ac58d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bb654e0_edaa0307",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-04-17T07:49:31Z",
+      "side": 1,
+      "message": "Thanks, removed.",
+      "parentUuid": "d538f576_153bf6b8",
+      "revId": "11cc6a0c1801e7c84baedc6bf3f19b376d7ac58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cefe264c_75ca8d38",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-04-17T07:49:31Z",
+      "side": 1,
+      "message": "Removed this one too, OffHeap targets wouldn\u0027t use EMBEDDED_OBJECT, nor would they use COMPRESSED_EMBEDDED_OBJECT.",
+      "revId": "11cc6a0c1801e7c84baedc6bf3f19b376d7ac58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
