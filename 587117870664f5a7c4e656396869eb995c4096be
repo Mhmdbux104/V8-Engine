@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15999b81_3e51d364",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-17T07:27:23Z",
+      "side": 1,
+      "message": "Please also gate this behind FLAG_interpreted_frames_native_stack (it\u0027ll be easier to find related spots later), and add a comment describing what\u0027s going on here and why.",
+      "revId": "587117870664f5a7c4e656396869eb995c4096be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "511a210e_03a7aa20",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-17T07:27:23Z",
+      "side": 1,
+      "message": "Nit: keep this next to its use site below.",
+      "revId": "587117870664f5a7c4e656396869eb995c4096be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0606c84_cb5c2c60",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-17T07:27:23Z",
+      "side": 1,
+      "message": "Also here, please add a short description. Even better, extract to a helper function with a descriptive name.",
+      "revId": "587117870664f5a7c4e656396869eb995c4096be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9577c148_b21df7f0",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-17T07:27:23Z",
+      "side": 1,
+      "message": "This is basically the same as in compiler.cc, right? Could we extract all of this, to a common helper method? Fine in a follow-up.",
+      "revId": "587117870664f5a7c4e656396869eb995c4096be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba4dea38_eae6c505",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-17T07:27:23Z",
+      "side": 1,
+      "message": "IIUC FLAG_interpreted_frames_native_stack only makes sense if there\u0027s a profiler listening to code events. Should we move the above logic into this block?",
+      "revId": "587117870664f5a7c4e656396869eb995c4096be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
