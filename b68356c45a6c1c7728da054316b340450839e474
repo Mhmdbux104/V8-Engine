@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8528084f_db5243e0",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-17T15:51:07Z",
+      "side": 1,
+      "message": "Done. Lazily compiled modules meant to refer to the case where an entire module is compiled lazily independent of compilation hints, i.e. the flag {--wasm-lazy-compilation} was set.",
+      "parentUuid": "960eca19_1447caae",
+      "revId": "b68356c45a6c1c7728da054316b340450839e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "229e9654_a7b2831a",
         "filename": "src/runtime/runtime-wasm.cc",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "b68356c45a6c1c7728da054316b340450839e474",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fa9b6e2_b272ac7c",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-17T15:51:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "229e9654_a7b2831a",
+      "revId": "b68356c45a6c1c7728da054316b340450839e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "82291750_4f284425",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-17T15:51:07Z",
+      "side": 1,
+      "message": "Actually, I just extracted this as a function and did not see the duplicate invocation. Thanks for spotting this.",
+      "parentUuid": "1ba274f4_d85a7ff8",
+      "revId": "b68356c45a6c1c7728da054316b340450839e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70f0dded_b16d1b0e",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 4
@@ -67,6 +121,24 @@
       "revId": "b68356c45a6c1c7728da054316b340450839e474",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d59fcf8c_799fa063",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-17T15:51:07Z",
+      "side": 1,
+      "message": "Thanks for spotting this.",
+      "parentUuid": "70f0dded_b16d1b0e",
+      "revId": "b68356c45a6c1c7728da054316b340450839e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "81c6e550_b80babbd",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-17T15:51:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46571333_ad65e62a",
+      "revId": "b68356c45a6c1c7728da054316b340450839e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ca7737f_85dfa3a7",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 4
@@ -101,6 +191,24 @@
       "revId": "b68356c45a6c1c7728da054316b340450839e474",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d8877c7_eaad31e1",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-17T15:51:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ca7737f_85dfa3a7",
+      "revId": "b68356c45a6c1c7728da054316b340450839e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "1ebfbb61_5eb4bec5",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-17T15:51:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e9fa22e_ef110ecf",
+      "revId": "b68356c45a6c1c7728da054316b340450839e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b89e19b3_88c620eb",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 4
@@ -135,6 +261,24 @@
       "revId": "b68356c45a6c1c7728da054316b340450839e474",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d288ed6_d500a693",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1475,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-17T15:51:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b89e19b3_88c620eb",
+      "revId": "b68356c45a6c1c7728da054316b340450839e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -161,6 +305,30 @@
     },
     {
       "key": {
+        "uuid": "13d4cb21_f4d21f9c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1750,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-17T15:51:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76ab2f97_f889d20a",
+      "range": {
+        "startLine": 1750,
+        "startChar": 20,
+        "endLine": 1750,
+        "endChar": 26
+      },
+      "revId": "b68356c45a6c1c7728da054316b340450839e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e9d6419_85ef12db",
         "filename": "src/wasm/module-compiler.h",
         "patchSetId": 4
@@ -175,6 +343,24 @@
       "revId": "b68356c45a6c1c7728da054316b340450839e474",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "542db131_2b571da2",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-17T15:51:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e9d6419_85ef12db",
+      "revId": "b68356c45a6c1c7728da054316b340450839e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -195,6 +381,24 @@
     },
     {
       "key": {
+        "uuid": "f302206f_f3889543",
+        "filename": "test/mjsunit/wasm/compilation-hints-lazy-validation.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-17T15:51:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4690c5f_0115250a",
+      "revId": "b68356c45a6c1c7728da054316b340450839e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c4389e5_f39bebec",
         "filename": "test/mjsunit/wasm/compilation-hints-streaming-lazy-validation.js",
         "patchSetId": 4
@@ -209,6 +413,24 @@
       "revId": "b68356c45a6c1c7728da054316b340450839e474",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "665cb764_2b6a1058",
+        "filename": "test/mjsunit/wasm/compilation-hints-streaming-lazy-validation.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-17T15:51:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c4389e5_f39bebec",
+      "revId": "b68356c45a6c1c7728da054316b340450839e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
