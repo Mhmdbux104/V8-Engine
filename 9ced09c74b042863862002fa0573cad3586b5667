@@ -42,6 +42,48 @@
     },
     {
       "key": {
+        "uuid": "f8e7ba9e_42742969",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-17T12:09:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "426c852a_7cb10581",
+      "range": {
+        "startLine": 692,
+        "startChar": 32,
+        "endLine": 692,
+        "endChar": 39
+      },
+      "revId": "9ced09c74b042863862002fa0573cad3586b5667",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e75f43c_ca65fd88",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-17T12:09:50Z",
+      "side": 1,
+      "message": "Unified this for Wasm-related flags.",
+      "parentUuid": "59a0f2cd_f25422c4",
+      "revId": "9ced09c74b042863862002fa0573cad3586b5667",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b1136c5_1301efd8",
         "filename": "test/mjsunit/wasm/compilation-hints-async-lazy-validation.js",
         "patchSetId": 3
@@ -56,6 +98,24 @@
       "revId": "9ced09c74b042863862002fa0573cad3586b5667",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6613521f_6bfbfabf",
+        "filename": "test/mjsunit/wasm/compilation-hints-async-lazy-validation.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-17T12:09:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b1136c5_1301efd8",
+      "revId": "9ced09c74b042863862002fa0573cad3586b5667",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
