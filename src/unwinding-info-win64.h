@@ -28,13 +28,6 @@ static const int kRbpPrefixLength =
     kPushRbpInstructionLength + kMovRbpRspInstructionLength;
 
 /**
- * Returns true if V8 is configured to emit unwinding data for embedded in the
- * pdata/xdata sections of the executable. Currently, this happens when V8 is
- * built with "v8_win64_unwinding_info = true".
- */
-bool CanEmitUnwindInfoForBuiltins();
-
-/**
  * Returns true if V8 if we can register unwinding data for the whole code range
  * of an isolate or WASM module. The first page of the code range is reserved
  * and writable, to be used to store unwind data, as documented in:

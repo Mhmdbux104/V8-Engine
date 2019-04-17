@@ -321,9 +321,7 @@ class EmbeddedFileWriter : public EmbeddedFileWriterInterface {
     }
 
 #if defined(V8_OS_WIN_X64)
-    if (win64_unwindinfo::CanEmitUnwindInfoForBuiltins()) {
-      WriteUnwindInfo(w, blob);
-    }
+    WriteUnwindInfo(w, blob);
 #endif
 
     w->FileEpilogue();
