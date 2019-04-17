@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "566d5915_276ec2ba",
+        "filename": "src/reloc-info.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-17T08:12:21Z",
+      "side": 1,
+      "message": "Sgtm. Note that the situation is similar to IsCodeTarget / IsCodeTargetMode above, where the former also addresses a single mode and the latter addresses a mode category.",
+      "parentUuid": "85d265c2_f8959452",
+      "revId": "11cc6a0c1801e7c84baedc6bf3f19b376d7ac58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "13aa8700_11a91e6c",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 17
