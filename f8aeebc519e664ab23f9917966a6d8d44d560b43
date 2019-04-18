@@ -185,6 +185,30 @@
       "revId": "f8aeebc519e664ab23f9917966a6d8d44d560b43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4473437_c59c6ce6",
+        "filename": "src/x64/assembler-x64-inl.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-04-18T10:35:46Z",
+      "side": 1,
+      "message": "Ack. Yeah, I stumbled across that too. Ideally we would have a DCHECK in {IsCompressedEmbeddedObject} that it will always be false. What I mean is ...\n\n  static constexpr bool IsCompressedEmbeddedObject(Mode mode) {\n    DCHECK_IMPLIES(!COMPRESS_POINTERS_BOOL, mode !\u003d COMPRESSED_EMBEDDED_OBJECT);\n    return mode \u003d\u003d COMPRESSED_EMBEDDED_OBJECT;\n  }\n\nBut then I realized that this will no longer be a \"constexpr\" and left dropped that comment again. There are just many places that fail gracefully and don\u0027t DCHECK that {COMPRESSED_EMBEDDED_OBJECT} does not appear when compressed pointers are disabled. The only I could find is in the {RelocInfo} constructor. That being said, I am fine with ignoring this suggestion, was just a suggestion.",
+      "parentUuid": "604adc53_728df75d",
+      "range": {
+        "startLine": 388,
+        "startChar": 0,
+        "endLine": 388,
+        "endChar": 31
+      },
+      "revId": "f8aeebc519e664ab23f9917966a6d8d44d560b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
