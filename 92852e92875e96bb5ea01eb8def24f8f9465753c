@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4790d8db_59a8ebc8",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-04-18T14:20:26Z",
+      "side": 1,
+      "message": "I don\u0027t think this is ok? This will be used to read of-thread from external streams. There\u0027s no guarantee that no heap allocation will occur on the main thread.",
+      "revId": "92852e92875e96bb5ea01eb8def24f8f9465753c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
