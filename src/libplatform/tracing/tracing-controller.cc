@@ -135,6 +135,43 @@ void AddArgsToTraceProto(
     }
   }
 }
+
+void ConvertTempTraceRecordToTraceEvent(
+    TempTraceRecord* trace_record,
+    ::perfetto::protos::pbzero::ChromeTraceEvent* trace_event) {
+  trace_event->set_name(trace_record->name);
+  trace_event->set_timestamp(trace_record->timestamp);
+  trace_event->set_phase(trace_record->phase);
+  trace_event->set_thread_id(trace_record->thread_id);
+  trace_event->set_duration(trace_record->duration);
+  trace_event->set_thread_duration(trace_record->thread_duration);
+  if (trace_record->scope) trace_event->set_scope(trace_record->scope);
+  trace_event->set_id(trace_record->id);
+  trace_event->set_flags(trace_record->flags);
+  if (trace_record->category_enabled_flag) {
+    const char* category_group_name = TracingController::GetCategoryGroupName(
+        trace_record->category_enabled_flag);
+    DCHECK_NOT_NULL(category_group_name);
+    trace_event->set_category_group_name(category_group_name);
+  }
+  trace_event->set_process_id(trace_record->process_id);
+  trace_event->set_thread_timestamp(trace_record->thread_timestamp);
+  trace_event->set_bind_id(trace_record->bind_id);
+
+  std::unique_ptr<v8::ConvertableToTraceFormat> convertables[kTraceMaxNumArgs];
+  for (int i = 0; i < trace_record->num_args; i++) {
+    if (trace_record->arg_types[i] == TRACE_VALUE_TYPE_CONVERTABLE) {
+      convertables[i] = std::unique_ptr<v8::ConvertableToTraceFormat>(
+          trace_record->arg_convertables[i]);
+    }
+  }
+
+  // TODO(petermarshall): Who owns the arg_convertables at this point?
+  AddArgsToTraceProto(trace_event, trace_record->num_args,
+                      trace_record->arg_names, trace_record->arg_types,
+                      trace_record->arg_values, convertables);
+}
+
 #endif  // V8_USE_PERFETTO
 
 }  // namespace
@@ -161,47 +198,85 @@ uint64_t TracingController::AddTraceEventWithTimestamp(
     std::unique_ptr<v8::ConvertableToTraceFormat>* arg_convertables,
     unsigned int flags, int64_t timestamp) {
   int64_t cpu_now_us = CurrentCpuTimestampMicroseconds();
+  uint64_t handle = 0;
 
 #ifdef V8_USE_PERFETTO
   PerfettoTracingContext* ctx = PerfettoTracingContext::GetInstance();
   if (ctx->recording()) {
-    auto* writer = ctx->GetOrCreateTLSWriter();
-    // TODO(petermarshall): We shouldn't start one packet for each event.
-    // We should try to bundle them together in one bundle.
-    auto packet = writer->NewTracePacket();
-    auto* trace_event_bundle = packet->set_chrome_events();
-    auto* trace_event = trace_event_bundle->add_trace_events();
+    if (phase != TRACE_EVENT_PHASE_COMPLETE) {
+      auto* writer = ctx->GetOrCreateTLSWriter();
+      // TODO(petermarshall): We shouldn't start one packet for each event.
+      // We should try to bundle them together in one bundle.
+      auto packet = writer->NewTracePacket();
+      auto* trace_event_bundle = packet->set_chrome_events();
+      auto* trace_event = trace_event_bundle->add_trace_events();
 
-    trace_event->set_name(name);
-    trace_event->set_timestamp(timestamp);
-    // TODO(petermarshall): Deal with instant (X) vs B/E events. Need to return
-    // a handle that can be used to edit the event in
-    // UpdateTraceEventDuration().
-    trace_event->set_phase(phase);
-    trace_event->set_thread_id(base::OS::GetCurrentThreadId());
-    trace_event->set_duration(0);
-    trace_event->set_thread_duration(0);
-    if (scope) trace_event->set_scope(scope);
-    trace_event->set_id(id);
-    trace_event->set_flags(flags);
-    if (category_enabled_flag) {
-      const char* category_group_name =
-          GetCategoryGroupName(category_enabled_flag);
-      DCHECK_NOT_NULL(category_group_name);
-      trace_event->set_category_group_name(category_group_name);
+      trace_event->set_name(name);
+      trace_event->set_timestamp(timestamp);
+      // TODO(petermarshall): Deal with instant (X) vs B/E events. Need to
+      // return a handle that can be used to edit the event in
+      // UpdateTraceEventDuration().
+      trace_event->set_phase(phase);
+      trace_event->set_thread_id(base::OS::GetCurrentThreadId());
+      trace_event->set_duration(0);
+      trace_event->set_thread_duration(0);
+      if (scope) trace_event->set_scope(scope);
+      trace_event->set_id(id);
+      trace_event->set_flags(flags);
+      if (category_enabled_flag) {
+        const char* category_group_name =
+            GetCategoryGroupName(category_enabled_flag);
+        DCHECK_NOT_NULL(category_group_name);
+        trace_event->set_category_group_name(category_group_name);
+      }
+      trace_event->set_process_id(base::OS::GetCurrentProcessId());
+      trace_event->set_thread_timestamp(cpu_now_us);
+      trace_event->set_bind_id(bind_id);
+
+      AddArgsToTraceProto(trace_event, num_args, arg_names, arg_types,
+                          arg_values, arg_convertables);
+
+      packet->Finalize();
+    } else {
+      // It is a Complete event. We need to create a TempTraceRecord. For a
+      // handle we just use the index into the unfinished event stack.
+
+      // 'Complete'/'X' events expect a handle to be returned that can be used
+      // with UpdateTraceEventDuration() to set their duration when they finish.
+      // This isn't directly compatible with Perfetto so we need to maintain a
+      // thread-local stack of unfinished Complete events.
+      TempTraceRecord* temp_trace_object =
+          ctx->NewUnfinishedCompleteEvent(&handle);
+      printf("create a temp record: %s, handle: %zu\n", name, handle);
+      CHECK_NOT_NULL(temp_trace_object);
+
+      temp_trace_object->name = name;
+      temp_trace_object->timestamp = timestamp;
+      temp_trace_object->phase = phase;
+      temp_trace_object->thread_id = base::OS::GetCurrentThreadId();
+      temp_trace_object->duration = 0;
+      temp_trace_object->thread_duration = 0;
+      temp_trace_object->scope = scope;
+      temp_trace_object->id = id;
+      temp_trace_object->flags = flags;
+      temp_trace_object->category_enabled_flag = category_enabled_flag;
+      temp_trace_object->process_id = base::OS::GetCurrentProcessId();
+      temp_trace_object->thread_timestamp = cpu_now_us;
+      temp_trace_object->bind_id = bind_id;
+      temp_trace_object->num_args = num_args;
+      for (int i = 0; i < num_args; i++) {
+        temp_trace_object->arg_names[i] = arg_names[i];
+        temp_trace_object->arg_types[i] = arg_types[i];
+        temp_trace_object->arg_values[i] = arg_values[i];
+        if (arg_types[i] == TRACE_VALUE_TYPE_CONVERTABLE) {
+          temp_trace_object->arg_convertables[i] =
+              arg_convertables[i].release();
+        }
+      }
     }
-    trace_event->set_process_id(base::OS::GetCurrentProcessId());
-    trace_event->set_thread_timestamp(cpu_now_us);
-    trace_event->set_bind_id(bind_id);
-
-    AddArgsToTraceProto(trace_event, num_args, arg_names, arg_types, arg_values,
-                        arg_convertables);
-
-    packet->Finalize();
   }
-#endif  // V8_USE_PERFETTO
+#else
 
-  uint64_t handle = 0;
   if (recording_.load(std::memory_order_acquire)) {
     TraceObject* trace_object = trace_buffer_->AddTraceEvent(&handle);
     if (trace_object) {
@@ -214,6 +289,7 @@ uint64_t TracingController::AddTraceEventWithTimestamp(
       }
     }
   }
+#endif  // V8_USE_PERFETTO
   return handle;
 }
 
@@ -221,34 +297,32 @@ void TracingController::UpdateTraceEventDuration(
     const uint8_t* category_enabled_flag, const char* name, uint64_t handle) {
   int64_t now_us = CurrentTimestampMicroseconds();
   int64_t cpu_now_us = CurrentCpuTimestampMicroseconds();
+  printf("UpdateTraceEventDuration!!\n");
 
 #ifdef V8_USE_PERFETTO
   // TODO(petermarshall): Should we still record the end of unfinished events
   // when tracing has stopped?
   PerfettoTracingContext* ctx = PerfettoTracingContext::GetInstance();
-  if (ctx->recording()) {
-    // TODO(petermarshall): We shouldn't start one packet for each event. We
-    // should try to bundle them together in one bundle.
-    auto* writer = ctx->GetOrCreateTLSWriter();
 
-    auto packet = writer->NewTracePacket();
-    auto* trace_event_bundle = packet->set_chrome_events();
-    auto* trace_event = trace_event_bundle->add_trace_events();
-
-    // TODO(petermarshall): Properly deal with begin/end events by using a
-    // thread-local stack of pending events like
-    // chrome_bundle_thread_local_event_sink.cc does.
-    trace_event->set_phase('E');
-    if (category_enabled_flag) {
-      const char* category_group_name =
-          GetCategoryGroupName(category_enabled_flag);
-      DCHECK_NOT_NULL(category_group_name);
-      trace_event->set_category_group_name(category_group_name);
-    }
-    trace_event->set_name(name);
-    trace_event->set_timestamp(now_us);
-    trace_event->set_thread_timestamp(cpu_now_us);
+  if (!ctx->recording()) {
+    printf("UpdateTraceEventDuration (recording stopped!) handle: %zu for %s\n",
+           handle, name);
+    return;
   }
+
+  // TODO(petermarshall): We shouldn't start one packet for each event. We
+  // should try to bundle them together in one bundle.
+  auto* writer = ctx->GetOrCreateTLSWriter();
+
+  auto packet = writer->NewTracePacket();
+  auto* trace_event_bundle = packet->set_chrome_events();
+  auto* trace_event = trace_event_bundle->add_trace_events();
+
+  TempTraceRecord* temp_trace_record = ctx->GetAndRemoveEventByHandle(handle);
+  temp_trace_record->UpdateDuration(now_us, cpu_now_us);
+  ConvertTempTraceRecordToTraceEvent(temp_trace_record, trace_event);
+  printf("UpdateTraceEventDuration handle: %zu for %s\n", handle, name);
+  packet->Finalize();
 #endif  // V8_USE_PERFETTO
 
   TraceObject* trace_object = trace_buffer_->GetEventByHandle(handle);

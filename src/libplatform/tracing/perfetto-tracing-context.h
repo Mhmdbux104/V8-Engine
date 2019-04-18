@@ -10,6 +10,7 @@
 #include <memory>
 #include <vector>
 
+#include "include/libplatform/v8-tracing.h"  // For kTraceMaxNumArgs
 #include "src/base/platform/platform.h"
 
 namespace perfetto {
@@ -26,6 +27,33 @@ namespace tracing {
 class PerfettoJSONConsumer;
 class PerfettoProducer;
 class PerfettoTaskRunner;
+
+struct TempTraceRecord {
+  const char* name;
+  int64_t timestamp;
+  char phase;
+  int thread_id;
+  uint64_t duration;
+  uint64_t thread_duration;
+  const char* scope;
+  uint64_t id;
+  unsigned int flags;
+  const uint8_t* category_enabled_flag;
+  int process_id;
+  int64_t thread_timestamp;
+  uint64_t bind_id;
+  int num_args;
+  const char* arg_names[kTraceMaxNumArgs];
+  uint8_t arg_types[kTraceMaxNumArgs];
+  uint64_t arg_values[kTraceMaxNumArgs];
+  // Takes ownerships of these convertables.
+  v8::ConvertableToTraceFormat* arg_convertables[kTraceMaxNumArgs];
+
+  void UpdateDuration(int64_t now_timestamp, int64_t now_thread_timestamp) {
+    duration = now_timestamp - timestamp;
+    thread_duration = now_thread_timestamp - thread_timestamp;
+  }
+};
 
 // A global object that stores the state needed to perform tracing.
 class PerfettoTracingContext {
@@ -56,6 +84,17 @@ class PerfettoTracingContext {
   bool recording() const;
   void set_recording(bool recording);
 
+  // Adds a TempTraceRecord to the unfinished event stack. Sets |index_out| to
+  // the index of the TempTraceRecord on the event stack. If the stack is full,
+  // returns nullptr and does not set index_out.
+  TempTraceRecord* NewUnfinishedCompleteEvent(uint64_t* index_out);
+
+  // Retrieves a TempTraceRecord from the unfinished event stack. The handle
+  // must reference the top object in the stack. Removes the object from the
+  // stack; calling NewUnfinishedCompleteEvent() will invalidate the result of
+  // this function.
+  TempTraceRecord* GetAndRemoveEventByHandle(uint64_t handle);
+
  private:
   PerfettoTracingContext();
 
@@ -69,6 +108,15 @@ class PerfettoTracingContext {
 
   // TODO(petermarshall): pass this in instead.
   std::ofstream trace_file_;
+
+  static constexpr size_t kCompleteStackSize = 30;
+
+  // Thread-local stack of unfinished 'Complete' events.
+  thread_local static TempTraceRecord
+      unfinished_complete_events_[kCompleteStackSize];
+  // Index of the next free slot in unfinished_complete_events_. There are no
+  // free slots if unfinished_stack_index_ == kCompleteStackSize.
+  thread_local static size_t unfinished_stack_index_;
 
   DISALLOW_COPY_AND_ASSIGN(PerfettoTracingContext);
 };
