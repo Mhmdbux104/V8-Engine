@@ -13,6 +13,10 @@ namespace v8 {
 namespace platform {
 namespace tracing {
 
+thread_local size_t PerfettoTracingContext::unfinished_stack_index_ = 0;
+thread_local TempTraceRecord
+    PerfettoTracingContext::unfinished_complete_events_[kCompleteStackSize];
+
 // static
 PerfettoTracingContext* PerfettoTracingContext::GetInstance() {
   static PerfettoTracingContext* instance = new PerfettoTracingContext();
@@ -104,6 +108,19 @@ void PerfettoTracingContext::set_recording(bool recording) {
 
 bool PerfettoTracingContext::recording() const {
   return recording_.load(std::memory_order_acquire);
+}
+
+TempTraceRecord* PerfettoTracingContext::NewUnfinishedCompleteEvent(
+    uint64_t* index_out) {
+  if (unfinished_stack_index_ == kCompleteStackSize) return nullptr;
+  *index_out = unfinished_stack_index_;
+  return &unfinished_complete_events_[unfinished_stack_index_++];
+}
+
+TempTraceRecord* PerfettoTracingContext::GetAndRemoveEventByHandle(
+    uint64_t handle) {
+  CHECK_EQ(handle, unfinished_stack_index_ - 1);
+  return &unfinished_complete_events_[--unfinished_stack_index_];
 }
 
 PerfettoTracingContext::PerfettoTracingContext()
