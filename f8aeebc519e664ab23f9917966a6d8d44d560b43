@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ea2dcff_3d329273",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-04-18T09:41:55Z",
+      "side": 1,
+      "message": "nit: I assume this was added to the mask but not covered below on purpose, so that we also check that there are no compressed embedded objects in placeholders. Correct? Would it make sense to leave a one-line comment here with that reasoning?",
+      "range": {
+        "startLine": 245,
+        "startChar": 6,
+        "endLine": 245,
+        "endChar": 66
+      },
+      "revId": "f8aeebc519e664ab23f9917966a6d8d44d560b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cb0c4e5_6988e4eb",
+        "filename": "src/disassembler.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-04-18T09:41:55Z",
+      "side": 1,
+      "message": "nit: Using \";; %sobject\" and moving the second whitespace to the into \"(compressed) \" would avoid the double-whitespace.",
+      "range": {
+        "startLine": 229,
+        "startChar": 30,
+        "endLine": 229,
+        "endChar": 33
+      },
+      "revId": "f8aeebc519e664ab23f9917966a6d8d44d560b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "152cbc87_d617c47f",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 5873,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-04-18T09:41:55Z",
+      "side": 1,
+      "message": "nit: Typo.",
+      "range": {
+        "startLine": 5873,
+        "startChar": 36,
+        "endLine": 5873,
+        "endChar": 38
+      },
+      "revId": "f8aeebc519e664ab23f9917966a6d8d44d560b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5315ad07_c09cb0c5",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-04-18T09:41:55Z",
+      "side": 1,
+      "message": "nit: The current implementation of {WipeOut} cannot handled compressed pointers but it has been added to the above mask. Is this intentional?",
+      "range": {
+        "startLine": 874,
+        "startChar": 11,
+        "endLine": 874,
+        "endChar": 18
+      },
+      "revId": "f8aeebc519e664ab23f9917966a6d8d44d560b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "561ff1fc_96eb2dab",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-04-18T09:41:55Z",
+      "side": 1,
+      "message": "nit: Lets split this out into a separate line. That way it is easier to see which part of the condition fails when the DCHECK hits and also the code is easier to read, since the two conditions seem independent ...\n\nDCHECK(!RelocInfo::IsCompressedEmbeddedObject(rinfo-\u003ermode()));\nDCHECK(rinfo-\u003eHasTargetAddressAddress());",
+      "range": {
+        "startLine": 138,
+        "startChar": 42,
+        "endLine": 139,
+        "endChar": 63
+      },
+      "revId": "f8aeebc519e664ab23f9917966a6d8d44d560b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3c171ee_9d40b60b",
+        "filename": "src/x64/assembler-x64-inl.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-04-18T09:41:55Z",
+      "side": 1,
+      "message": "suggestion: Would it be possible to have the following guarding block here ...\n\n#else  // V8_COMPRESS_POINTERS\n    UNREACHABLE();\n#endif  // V8_COMPRESS_POINTERS",
+      "range": {
+        "startLine": 388,
+        "startChar": 0,
+        "endLine": 388,
+        "endChar": 31
+      },
+      "revId": "f8aeebc519e664ab23f9917966a6d8d44d560b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
