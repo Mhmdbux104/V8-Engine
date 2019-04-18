@@ -811,6 +811,10 @@ const kProxyHandlerOrTargetRevoked: constexpr MessageTemplate
     generates 'MessageTemplate::kProxyHandlerOrTargetRevoked';
 const kConstructorNotFunction: constexpr MessageTemplate
     generates 'MessageTemplate::kConstructorNotFunction';
+const kProxyRevoked: constexpr MessageTemplate
+    generates 'MessageTemplate::kProxyRevoked';
+const kPropertyNotFunction: constexpr MessageTemplate
+    generates 'MessageTemplate::kPropertyNotFunction';
 
 const kMaxArrayIndex:
     constexpr uint32 generates 'JSArray::kMaxArrayIndex';
@@ -859,6 +863,11 @@ const kInvalidDataViewAccessorOffset: constexpr MessageTemplate
     generates 'MessageTemplate::kInvalidDataViewAccessorOffset';
 const kStrictReadOnlyProperty: constexpr MessageTemplate
     generates 'MessageTemplate::kStrictReadOnlyProperty';
+
+const kProxyGet: constexpr int31
+    generates 'JSProxy::AccessKind::kGet';
+const kProxySet: constexpr int31
+    generates 'JSProxy::AccessKind::kSet';
 
 type Hole extends Oddball;
 type Null extends Oddball;
@@ -2281,6 +2290,8 @@ extern macro TaggedIsCallable(Object): bool;
 extern macro IsDetachedBuffer(JSArrayBuffer): bool;
 extern macro IsHeapNumber(HeapObject): bool;
 extern macro IsFixedArray(HeapObject): bool;
+extern macro IsName(HeapObject): bool;
+extern macro IsPrivateSymbol(HeapObject): bool;
 extern macro IsNumber(Object): bool;
 extern macro IsNumberNormalized(Number): bool;
 extern macro IsJSArrayMap(Map): bool;
@@ -2347,6 +2358,14 @@ transitioning macro GetLengthProperty(implicit context: Context)(o: Object):
   label ToLength(length: Object) deferred {
     return ToLength_Inline(context, length);
   }
+}
+
+transitioning macro GetMethod(implicit context: Context)(
+    o: Object, name: constexpr string): Callable labels IfNullOrUndefined {
+  const value = GetProperty(o, name);
+  if (value == Undefined || value == Null) goto IfNullOrUndefined;
+  return Cast<Callable>(value)
+      otherwise ThrowTypeError(kPropertyNotFunction, value, name, o);
 }
 
 extern macro NumberToString(Number): String;
