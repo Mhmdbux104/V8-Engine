@@ -16,6 +16,24 @@
       "revId": "c0fb91997c2e72d2185893900917e1263e6448be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "178fd866_274e00b5",
+        "filename": "test/mjsunit/wasm/compilation-hints-streaming-lazy-validation.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-18T11:18:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49f5305a_e58dac95",
+      "revId": "c0fb91997c2e72d2185893900917e1263e6448be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
