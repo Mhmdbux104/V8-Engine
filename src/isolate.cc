@@ -461,6 +461,11 @@ void Isolate::UnregisterTryCatchHandler(v8::TryCatch* that) {
   thread_local_top()->try_catch_handler_ = that->next_;
 }
 
+void* Isolate::ResolveHostCall(Handle<String> module, Handle<String> function) {
+  if (!host_call_resolver_) return nullptr;
+  return host_call_resolver_(v8::Utils::ToLocal(module),
+                             v8::Utils::ToLocal(function));
+}
 
 Handle<String> Isolate::StackTraceString() {
   if (stack_trace_nesting_level_ == 0) {

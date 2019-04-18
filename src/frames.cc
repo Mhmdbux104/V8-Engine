@@ -522,6 +522,7 @@ StackFrame::Type StackFrame::ComputeType(const StackFrameIteratorBase* iterator,
           case Code::OPTIMIZED_FUNCTION:
             return OPTIMIZED;
           case Code::WASM_FUNCTION:
+          case Code::WASM_TO_HOST_FUNCTION:
             return WASM_COMPILED;
           case Code::WASM_TO_JS_FUNCTION:
             return WASM_TO_JS;
