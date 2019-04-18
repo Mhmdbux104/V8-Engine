@@ -402,7 +402,6 @@ void CpuProfiler::StartProcessorIfNotStarted() {
   if (!generator_) {
     generator_.reset(new ProfileGenerator(profiles_.get()));
     codemap_needs_initialization = true;
-    CreateEntriesForRuntimeCallStats();
   }
   processor_.reset(new SamplingEventsProcessor(
       isolate_, generator_.get(), sampling_interval_, use_precise_sampling_));
@@ -416,14 +415,21 @@ void CpuProfiler::StartProcessorIfNotStarted() {
   isolate_->set_is_profiling(true);
   // Enumerate stuff we already have in the heap.
   DCHECK(isolate_->heap()->HasBeenSetUp());
+
+  // Perform one-time initialization of fixed VM entries.
   if (codemap_needs_initialization) {
-    if (!FLAG_prof_browser_mode) {
-      logger->LogCodeObjects();
-    }
-    logger->LogCompiledFunctions();
-    logger->LogAccessorCallbacks();
+    CreateEntriesForRuntimeCallStats();
     LogBuiltins();
   }
+
+  // Even if we retained a CodeMap, log any entry types that may have changed.
+  // (https://crbug.com/v8/9151)
+  if (!FLAG_prof_browser_mode) {
+    logger->LogCodeObjects();
+  }
+  logger->LogCompiledFunctions();
+  logger->LogAccessorCallbacks();
+
   // Enable stack sampling.
   processor_->AddCurrentStack();
   processor_->StartSynchronously();
