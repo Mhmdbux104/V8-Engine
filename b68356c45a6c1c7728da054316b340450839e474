@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "b64c08c2_3a8cf1aa",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-18T11:01:57Z",
+      "side": 1,
+      "message": "Now you deleted truncation. Please re-add the TruncatedUserString (better under a different name), and initialize it by {name}.",
+      "parentUuid": "82291750_4f284425",
+      "revId": "b68356c45a6c1c7728da054316b340450839e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "70f0dded_b16d1b0e",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 4

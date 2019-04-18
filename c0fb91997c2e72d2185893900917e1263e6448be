@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49f5305a_e58dac95",
+        "filename": "test/mjsunit/wasm/compilation-hints-streaming-lazy-validation.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-18T11:01:57Z",
+      "side": 1,
+      "message": "This gets nicer by introducing some javascript magic. You can rewrite this as:\n.then(({module, instance}) \u003d\u003e assertCompileErrorOnInvocation(instance))\nThis makes it obvious what instantiateStreaming actually returns.",
+      "revId": "c0fb91997c2e72d2185893900917e1263e6448be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
