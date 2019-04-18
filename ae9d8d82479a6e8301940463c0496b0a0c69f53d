@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "a570d8f1_add47ce9",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1593,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-04-18T14:08:43Z",
+      "side": 1,
+      "message": "I think I would prefer moving this code to the assembler, i.e., adding the DecompressedTagged*(Register, Register) overloads to TurboAssembler.",
+      "parentUuid": "09055204_c3deec5e",
+      "revId": "ae9d8d82479a6e8301940463c0496b0a0c69f53d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "380deb07_e0788d25",
         "filename": "src/compiler/backend/x64/code-generator-x64.cc",
         "patchSetId": 1
