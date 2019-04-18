@@ -1590,18 +1590,25 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kArm64DecompressAny: {
-      // TODO(solanes): Do branchful compute?
-      // Branchlessly compute |masked_root|:
-      STATIC_ASSERT((kSmiTagSize == 1) && (kSmiTag == 0));
-      UseScratchRegisterScope temps(tasm());
-      Register masked_root = temps.AcquireX();
-      // Sign extend tag bit to entire register.
-      __ Sbfx(masked_root, i.InputRegister(0), 0, kSmiTagSize);
-      __ And(masked_root, masked_root, kRootRegister);
-      // Now this add operation will either leave the value unchanged if it is a
-      // smi or add the isolate root if it is a heap object.
-      __ Add(i.OutputRegister(), masked_root,
-             Operand(i.InputRegister(0), SXTW));
+      if (kUseBranchlessPtrDecompression) {
+        // Branchlessly compute |masked_root|:
+        STATIC_ASSERT((kSmiTagSize == 1) && (kSmiTag == 0));
+        UseScratchRegisterScope temps(tasm());
+        Register masked_root = temps.AcquireX();
+        // Sign extend tag bit to entire register.
+        __ Sbfx(masked_root, i.InputRegister(0), 0, kSmiTagSize);
+        __ And(masked_root, masked_root, kRootRegister);
+        // Now this add operation will either leave the value unchanged if it is
+        // a smi or add the isolate root if it is a heap object.
+        __ Add(i.OutputRegister(), masked_root,
+               Operand(i.InputRegister(0), SXTW));
+      } else {
+        Label done;
+        __ Sxtw(i.OutputRegister(), i.InputRegister(0));
+        __ JumpIfSmi(i.OutputRegister(), &done);
+        __ Add(i.OutputRegister(), kRootRegister, i.OutputRegister());
+        __ Bind(&done);
+      }
       break;
     }
     // TODO(solanes): Combine into one Compress? They seem to be identical.
