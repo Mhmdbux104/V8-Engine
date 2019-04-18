@@ -35,6 +35,9 @@ class ProxiesCodeStubAssembler : public CodeStubAssembler {
   // TODO(v8:9120): Remove this once torque support exists
   Node* GetProxyConstructorJSNewTarget();
 
+  Node* CheckGetTrapResult(Node* context, Node* target, Node* proxy, Node* name,
+                           Node* trap_result);
+
  protected:
   enum ProxyRevokeFunctionContextSlot {
     kProxySlot = Context::MIN_CONTEXT_SLOTS,
@@ -48,8 +51,9 @@ class ProxiesCodeStubAssembler : public CodeStubAssembler {
                           Label* check_passed, Label* if_bailout);
 
   void CheckGetSetTrapResult(Node* context, Node* target, Node* proxy,
-                             Node* name, Node* trap_result, Label* if_not_found,
-                             JSProxy::AccessKind access_kind);
+                             Node* name, Node* trap_result,
+                             JSProxy::AccessKind access_kind,
+                             Label* if_not_found);
 
  private:
   Node* CreateProxyRevokeFunctionContext(Node* proxy, Node* native_context);
