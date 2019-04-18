@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "076603f4_83177a7f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2019-04-18T00:18:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e67b63aa_2cc7aca9",
+      "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "044accda_9f77e03a",
         "filename": "src/debug/debug-interface.h",
         "patchSetId": 5
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "4671cd3f_bd60802f",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2019-04-18T00:18:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "044accda_9f77e03a",
+      "range": {
+        "startLine": 136,
+        "startChar": 20,
+        "endLine": 136,
+        "endChar": 25
+      },
+      "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "408ab432_09eca8ba",
         "filename": "src/inspector/js_protocol.json",
         "patchSetId": 5
@@ -56,6 +98,24 @@
       "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "930f4426_8efdca0b",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2019-04-18T00:18:35Z",
+      "side": 1,
+      "message": "Later we can add more instrumentation breakpoints here, e.g. breakpoints on instruction which triggers deopt or breakpoint on function call with arguments mismatch.",
+      "parentUuid": "408ab432_09eca8ba",
+      "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "68162d42_c5eec8e7",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2019-04-18T00:18:35Z",
+      "side": 1,
+      "message": "When this breakpoint is enabled, it significantly affects performance, especially some frameworks that create functions using new Function or eval, in DevTools frontend we need only scriptWithSourceMapParsed and there are much less script with source map in the wild.\n\nIn general it looks like we already have conditional breakpoints where we pass condition to debugger and do not check condition on frontend (but we definitely can). I prefer to use this strategy here as well - provide method to set breakpoint with as much precision as possible to avoid redundant and expensive pause events.",
+      "parentUuid": "10a7f7ac_e6dcc2e1",
+      "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98dbcd9c_507b37cb",
         "filename": "src/inspector/js_protocol.json",
         "patchSetId": 5
@@ -90,6 +168,24 @@
       "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4054e420_88031251",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2019-04-18T00:18:35Z",
+      "side": 1,
+      "message": "I do not have any preferences, so sorted.",
+      "parentUuid": "98dbcd9c_507b37cb",
+      "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -146,6 +242,24 @@
     },
     {
       "key": {
+        "uuid": "583fca61_0b0045a7",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2019-04-18T00:18:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98d0d9c8_9e439046",
+      "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ce99b59_4cac0e7a",
         "filename": "src/inspector/v8-debugger-agent-impl.cc",
         "patchSetId": 5
@@ -160,6 +274,24 @@
       "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e26462a_1f733fcb",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2019-04-18T00:18:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ce99b59_4cac0e7a",
+      "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -198,6 +330,24 @@
     },
     {
       "key": {
+        "uuid": "f540e9ad_66de06f8",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2019-04-18T00:18:35Z",
+      "side": 1,
+      "message": "Most of the scripts are executed almost immediately, so there is no big profit from setting this breakpoint before everything. I expect this method to be called before everything, in case of Node - before Runtime.runIfWaitingForDebugger.\nenableBreakForScriptInstrumentation sounds good to me but I\u0027d like to leave as opportunity to extend this method with other instrumentations.",
+      "parentUuid": "73ef58a1_26d7d1f3",
+      "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd4e48a5_2b5cf202",
         "filename": "src/inspector/v8-debugger-agent-impl.cc",
         "patchSetId": 5
@@ -212,6 +362,24 @@
       "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a2d6cc1_873f31e6",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1544,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2019-04-18T00:18:35Z",
+      "side": 1,
+      "message": "I extracted added part to separate function.",
+      "parentUuid": "bd4e48a5_2b5cf202",
+      "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -232,6 +400,24 @@
     },
     {
       "key": {
+        "uuid": "ce353be8_b456a24c",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1545,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2019-04-18T00:18:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5f78b7c_c9f74fb7",
+      "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2ab2a54_d1080781",
         "filename": "src/inspector/v8-debugger-agent-impl.cc",
         "patchSetId": 5
@@ -249,6 +435,24 @@
     },
     {
       "key": {
+        "uuid": "c5370ea0_17f5b792",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1561,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2019-04-18T00:18:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2ab2a54_d1080781",
+      "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78131bfa_103c99f2",
         "filename": "src/inspector/v8-debugger-agent-impl.cc",
         "patchSetId": 5
@@ -263,6 +467,24 @@
       "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "362e8fba_03021a21",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1568,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2019-04-18T00:18:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78131bfa_103c99f2",
+      "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -337,6 +559,24 @@
     },
     {
       "key": {
+        "uuid": "17b88bba_90828a98",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1622,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2019-04-18T00:18:35Z",
+      "side": 1,
+      "message": "I renamed breakpoints to BeforeScriptExecution and BeforeScriptWithSourceMapExecution",
+      "parentUuid": "67a543e4_3ded48cf",
+      "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30aa0410_ac021a02",
         "filename": "src/inspector/v8-debugger-agent-impl.h",
         "patchSetId": 5
@@ -386,6 +626,24 @@
       "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c4974d9_99761b99",
+        "filename": "test/inspector/debugger/set-instrumentation-breakpoint-expected.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2019-04-18T00:18:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d1461bd_581b324d",
+      "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
