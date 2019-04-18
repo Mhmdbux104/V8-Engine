@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60a1a7fc_389956e5",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-04-18T18:57:36Z",
+      "side": 1,
+      "message": "Does this build the entire string? Isn\u0027t this expensive?",
+      "revId": "5c690ef63510e012169e9a89b0030e6a4a105f3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
