@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a12569dc_88424a78",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2019-04-18T18:10:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7071535d_47846eed",
+      "revId": "9201a612d9e44caf4b2be27afd605ecd186fea97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "325a9300_fcf706c0",
         "filename": "BUILD.gn",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2019-04-18T11:38:46Z",
       "side": 1,
       "message": "Leftover?",
+      "revId": "9201a612d9e44caf4b2be27afd605ecd186fea97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41277bec_f32da567",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 2980,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2019-04-18T18:10:17Z",
+      "side": 1,
+      "message": "`git cl format` gets angry without this. Should I revert it anyway?",
+      "parentUuid": "325a9300_fcf706c0",
       "revId": "9201a612d9e44caf4b2be27afd605ecd186fea97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
