@@ -69,6 +69,24 @@
       "revId": "9201a612d9e44caf4b2be27afd605ecd186fea97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59d81e5c_c06a810e",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 2980,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-18T19:18:27Z",
+      "side": 1,
+      "message": "Ah, interesting. It\u0027s fine if git-cl format insists :)",
+      "parentUuid": "41277bec_f32da567",
+      "revId": "9201a612d9e44caf4b2be27afd605ecd186fea97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
