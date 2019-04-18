@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "0fd86b0d_335f93f6",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-18T10:06:47Z",
+      "side": 1,
+      "message": "Nice catch! Thanks! We need to fix WipeOut() too.",
+      "parentUuid": "5315ad07_c09cb0c5",
+      "range": {
+        "startLine": 874,
+        "startChar": 11,
+        "endLine": 874,
+        "endChar": 18
+      },
+      "revId": "f8aeebc519e664ab23f9917966a6d8d44d560b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "561ff1fc_96eb2dab",
         "filename": "src/wasm/wasm-serialization.cc",
         "patchSetId": 23
@@ -128,6 +152,30 @@
       "writtenOn": "2019-04-18T09:41:55Z",
       "side": 1,
       "message": "suggestion: Would it be possible to have the following guarding block here ...\n\n#else  // V8_COMPRESS_POINTERS\n    UNREACHABLE();\n#endif  // V8_COMPRESS_POINTERS",
+      "range": {
+        "startLine": 388,
+        "startChar": 0,
+        "endLine": 388,
+        "endChar": 31
+      },
+      "revId": "f8aeebc519e664ab23f9917966a6d8d44d560b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "604adc53_728df75d",
+        "filename": "src/x64/assembler-x64-inl.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-18T10:06:47Z",
+      "side": 1,
+      "message": "Ha! It was here but I suggested to remove it since IsCompressedEmbeddedObject() returns false when pointer compression is disabled and the whole then block will be optimized away. We also have similar DCHECK in RelocInfo constructor - no compressed reloc infos must appear when pointer compression is off.",
+      "parentUuid": "d3c171ee_9d40b60b",
       "range": {
         "startLine": 388,
         "startChar": 0,
