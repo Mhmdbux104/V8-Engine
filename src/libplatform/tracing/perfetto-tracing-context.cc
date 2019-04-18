@@ -5,7 +5,7 @@
 #include "src/libplatform/tracing/perfetto-tracing-context.h"
 
 #include "perfetto/tracing/core/trace_writer.h"
-#include "src/libplatform/tracing/perfetto-consumer.h"
+#include "src/libplatform/tracing/perfetto-json-consumer.h"
 #include "src/libplatform/tracing/perfetto-producer.h"
 #include "src/libplatform/tracing/perfetto-tasks.h"
 
@@ -22,7 +22,7 @@ PerfettoTracingContext* PerfettoTracingContext::GetInstance() {
 void PerfettoTracingContext::SetUp(
     std::unique_ptr<::perfetto::TracingService> service,
     std::unique_ptr<PerfettoProducer> producer,
-    std::unique_ptr<PerfettoConsumer> consumer) {
+    std::unique_ptr<PerfettoJSONConsumer> consumer) {
   service_ = std::move(service);
   producer_ = std::move(producer);
   consumer_ = std::move(consumer);
@@ -36,7 +36,7 @@ void PerfettoTracingContext::TearDown() {
   task_runner_->FinishImmediateTasks();
   set_recording(false);
 
-  PerfettoConsumer* consumer = consumer_.release();
+  PerfettoJSONConsumer* consumer = consumer_.release();
   PerfettoProducer* producer = producer_.release();
   ::perfetto::TracingService* service = service_.release();
 
@@ -45,7 +45,10 @@ void PerfettoTracingContext::TearDown() {
     // final Flush() on each writer as well.
     writers_to_finalize_.clear();
 
-    consumer->~PerfettoConsumer();
+    // Trigger the consumer to finish.
+    consumer->service_endpoint()->ReadBuffers();
+
+    consumer->~PerfettoJSONConsumer();
     producer->~PerfettoProducer();
     service->~TracingService();
   });
@@ -53,6 +56,8 @@ void PerfettoTracingContext::TearDown() {
   // Finish the above task, and any callbacks that were triggered.
   task_runner_->FinishImmediateTasksAndTerminate();
   task_runner_.reset();
+
+  trace_file_.close();
 }
 
 PerfettoTracingContext::~PerfettoTracingContext() {
@@ -76,6 +81,11 @@ PerfettoTracingContext::~PerfettoTracingContext() {
   // aren't allowed due to unspecified ordering. What does chrometto do here?
   base::Thread::SetThreadLocal(tls_writer_, writer);
   return writer;
+}
+
+std::ofstream& PerfettoTracingContext::trace_file() {
+  if (!trace_file_.is_open()) trace_file_.open("v8_perfetto_trace.json");
+  return trace_file_;
 }
 
 PerfettoTaskRunner* PerfettoTracingContext::task_runner() {
