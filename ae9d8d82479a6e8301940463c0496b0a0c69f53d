@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "09055204_c3deec5e",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1593,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-04-18T13:57:11Z",
+      "side": 1,
+      "message": "In Arm64 it is always a register. Therefore the DecompressAnyTagged(Register, Register) in turbo assembler seems doable for Arm64.\n\nOn x64 however it is not. That\u0027s why we are are using ASSEMBLE_MOVX in there (https://chromium-review.googlesource.com/c/v8/v8/+/1571623/1/src/compiler/backend/x64/code-generator-x64.cc#1975)\n\nOn x64 a DecompressAnyTagged(Register) would be a possible solution. Calling it after moving from source to destination, and doing the decompressing on destination itself. It may look out of place though.\n\nAnother alternative for x64 would be to have an if case doing the same work as the ASSEMBLE_MOVX macro does, and then calling DecompressAnyTagged(Register, Register) or DecompressAnyTagged(Register, MemoryOperand) depending on the case.\n\nWhichever solution we choose (moving it or leaving it here), I\u0027d rather do the same thing in x64 and arm64 for consistency\u0027s sake.\n\nJaro, WDYT?",
+      "parentUuid": "e4f0e66a_cc308e73",
+      "revId": "ae9d8d82479a6e8301940463c0496b0a0c69f53d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "380deb07_e0788d25",
         "filename": "src/compiler/backend/x64/code-generator-x64.cc",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "ae9d8d82479a6e8301940463c0496b0a0c69f53d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6d95172_d062ed4f",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1976,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-04-18T13:57:11Z",
+      "side": 1,
+      "message": "See other comment.",
+      "parentUuid": "380deb07_e0788d25",
+      "revId": "ae9d8d82479a6e8301940463c0496b0a0c69f53d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
