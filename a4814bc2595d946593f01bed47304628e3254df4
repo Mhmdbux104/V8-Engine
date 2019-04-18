@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0b74d13_0141c83d",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-18T09:22:46Z",
+      "side": 1,
+      "message": "s/Interpreted/Interpreter/",
+      "revId": "a4814bc2595d946593f01bed47304628e3254df4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a0c59ac_1101c2ef",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1619,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-18T09:22:46Z",
+      "side": 1,
+      "message": "Suggestion: verify_builtins_count and add a comment in CodeSerializerOnePlusOneWithInterpretedFramesNativeStack that we pass \u0027false\u0027 because of the InterpreterEntryTrampoline copies.",
+      "revId": "a4814bc2595d946593f01bed47304628e3254df4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
