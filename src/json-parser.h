@@ -35,9 +35,11 @@ class JsonParseInternalizer {
 };
 
 // A simple json parser.
-template <bool seq_one_byte>
+template <typename char_type>
 class JsonParser {
  public:
+  using SeqString = typename CharTraits<char_type>::String;
+
   V8_WARN_UNUSED_RESULT static MaybeHandle<Object> Parse(
       Isolate* isolate, Handle<String> source, Handle<Object> reviver) {
     Handle<Object> result;
@@ -52,6 +54,8 @@ class JsonParser {
   static const int kEndOfString = -1;
 
  private:
+  Handle<String> Internalize(int start, int length);
+
   JsonParser(Isolate* isolate, Handle<String> source);
 
   // Parse a string containing a single JSON value.
@@ -137,14 +141,15 @@ class JsonParser {
   static const int kPretenureTreshold = 100 * 1024;
 
  private:
+  static const bool kIsOneByte = sizeof(char_type) == 1;
+
   Zone* zone() { return &zone_; }
 
   void CommitStateToJsonObject(Handle<JSObject> json_object, Handle<Map> map,
                                Vector<const Handle<Object>> properties);
 
-  Handle<String> source_;
   int source_length_;
-  Handle<SeqOneByteString> seq_source_;
+  Handle<SeqString> source_;
 
   AllocationType allocation_;
   Isolate* isolate_;
@@ -157,9 +162,15 @@ class JsonParser {
   ZoneVector<Handle<Object>> properties_;
 };
 
+template <>
+Handle<String> JsonParser<uint8_t>::Internalize(int start, int length);
+
+template <>
+Handle<String> JsonParser<uint16_t>::Internalize(int start, int length);
+
 // Explicit instantiation declarations.
-extern template class JsonParser<true>;
-extern template class JsonParser<false>;
+extern template class JsonParser<uint8_t>;
+extern template class JsonParser<uint16_t>;
 
 }  // namespace internal
 }  // namespace v8
