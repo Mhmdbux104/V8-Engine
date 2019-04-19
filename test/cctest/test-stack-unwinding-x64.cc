@@ -47,8 +47,6 @@ class UnwindingWinX64Callbacks {
 
 // Verifies that stack unwinding data has been correctly registered on Win/x64.
 UNINITIALIZED_TEST(StackUnwindingWinX64) {
-#ifdef V8_WIN64_UNWINDING_INFO
-
   static const char* unwinding_win_x64_test_source =
       "function start(count) {\n"
       "  for (var i = 0; i < count; i++) {\n"
@@ -63,7 +61,6 @@ UNINITIALIZED_TEST(StackUnwindingWinX64) {
   }
 
   i::FLAG_allow_natives_syntax = true;
-  i::FLAG_win64_unwinding_info = true;
 
   v8::Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
@@ -102,6 +99,4 @@ UNINITIALIZED_TEST(StackUnwindingWinX64) {
   }
   isolate->Exit();
   isolate->Dispose();
-
-#endif  // V8_WIN64_UNWINDING_INFO
 }

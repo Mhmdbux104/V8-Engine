@@ -153,7 +153,6 @@ void EmbeddedFileWriter::WriteUnwindInfo(PlatformDependentEmbeddedFileWriter* w,
                                          const i::EmbeddedData* blob) const {
   // Emit an UNWIND_INFO (XDATA) struct, which contains the unwinding
   // information that is used for all builtin functions.
-  DCHECK(win64_unwindinfo::CanEmitUnwindInfoForBuiltins());
   w->Comment("xdata for all the code in the embedded blob.");
   w->DeclareExternalFunction(CRASH_HANDLER_FUNCTION_NAME_STRING);
 

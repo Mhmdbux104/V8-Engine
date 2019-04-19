@@ -88,9 +88,6 @@ declare_args() {
   # Enable embedded builtins.
   v8_enable_embedded_builtins = true
 
-  # Enable the registration of unwinding info for Windows/x64.
-  v8_win64_unwinding_info = false
-
   # Enable code comments for builtins in the snapshot (impacts performance).
   v8_enable_snapshot_code_comments = false
 
@@ -437,9 +434,6 @@ config("features") {
   }
   if (v8_use_perfetto) {
     defines += [ "V8_USE_PERFETTO" ]
-  }
-  if (v8_win64_unwinding_info) {
-    defines += [ "V8_WIN64_UNWINDING_INFO" ]
   }
 }
 
@@ -1166,10 +1160,6 @@ template("run_mksnapshot") {
     ]
 
     args += invoker.args
-
-    if (v8_win64_unwinding_info) {
-      args += [ "--win64-unwinding-info" ]
-    }
 
     if (v8_enable_embedded_builtins) {
       outputs += [ "$target_gen_dir/embedded${suffix}.S" ]
@@ -2977,6 +2967,7 @@ v8_source_set("v8_base_without_compiler") {
       "src/x64/register-x64.h",
       "src/x64/sse-instr.h",
     ]
+
     # iOS Xcode simulator builds run on an x64 target. iOS and macOS are both
     # based on Darwin and thus POSIX-compliant to a similar degree.
     if (is_linux || is_mac || is_ios) {
