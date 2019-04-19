@@ -966,6 +966,10 @@ torque_files = [
   "third_party/v8/builtins/array-sort.tq",
 ]
 
+if (v8_enable_i18n_support) {
+  torque_files += [ "src/builtins/intl-objects.tq" ]
+}
+
 torque_namespaces = [
   "arguments",
   "array",
