@@ -11,22 +11,134 @@ namespace regexp_replace {
   extern builtin
   SubString(implicit context: Context)(String, Smi, Smi): String;
 
-  extern transitioning macro
-  RegExpBuiltinsAssembler::ReplaceGlobalCallableFastPath(
-      implicit context: Context)(JSRegExp, String, Callable): String;
-  extern macro
-  RegExpBuiltinsAssembler::AdvanceStringIndexFast(String, Number, bool): Smi;
-
+  extern runtime RegExpExecMultiple(implicit context: Context)(
+      JSRegExp, String, RegExpMatchInfo, JSArray): Null | JSArray;
   extern transitioning runtime
   RegExpReplaceRT(Context, JSReceiver, String, Object): String;
+  extern transitioning runtime
+  StringBuilderConcat(implicit context: Context)(JSArray, Smi, String): String;
   extern transitioning runtime
   StringReplaceNonGlobalRegExpWithFunction(implicit context: Context)(
       String, JSRegExp, Callable): String;
 
   extern macro
+  RegExpBuiltinsAssembler::AdvanceStringIndexFast(String, Number, bool): Smi;
+  extern macro
   RegExpBuiltinsAssembler::RegExpPrototypeExecBodyWithoutResultFast(
       implicit context: Context)(JSReceiver, String):
       RegExpMatchInfo labels IfDidNotMatch;
+
+  transitioning macro RegExpReplaceFastGlobalCallable(implicit context:
+                                                          Context)(
+      regexp: FastJSRegExp, string: String, replaceFn: Callable): String {
+    // Set last index to 0.
+    regexp.lastIndex = 0;
+
+    const kInitialCapacity: Smi = 16;
+    const result: Null | JSArray = RegExpExecMultiple(
+        regexp, string, GetRegExpLastMatchInfo(),
+        AllocateJSArray(
+            PACKED_ELEMENTS, GetFastPackedElementsJSArrayMap(),
+            kInitialCapacity, 0));
+
+    // Reset last index to 0.
+    regexp.lastIndex = 0;
+
+    typeswitch (result) {
+      // If no matches, return the subject string.
+      case (Null): {
+        return string;
+      }
+      case (matches: JSArray): {
+        const matchesLength: Smi =
+            Cast<Smi>(matches.length) otherwise unreachable;
+        const matchesLengthInt: intptr = Convert<intptr>(matchesLength);
+        const matchesElements: FixedArray =
+            UnsafeCast<FixedArray>(matches.elements);
+
+        // Reload last match info since it might have changed.
+        const nofCaptures: Smi = GetRegExpLastMatchInfo().numberOfCaptures;
+
+        // If there are no explicit captures.
+        if (nofCaptures == 2) {
+          // If the number of captures is two then there are no explicit
+          // captures in the regexp, just the implicit capture that captures
+          // the whole match. In this case we can simplify quite a bit and end
+          // up with something faster. The builder will consist of some
+          // integers that indicate slices of the input string and some
+          // replacements that were returned from the replace function.
+          let matchStart: Smi = 0;
+          for (let i: intptr = 0; i < matchesLengthInt; i++) {
+            typeswitch (matchesElements.objects[i]) {
+              // Element represents a slice.
+              case (elSmi: Smi): {
+                // The slice's match start and end is either encoded as one or
+                // two smis. A positive smi indicates a single smi encoding (see
+                // ReplacementStringBuilder::AddSubjectSlice()).
+                if (elSmi > 0) {
+                  // For single smi encoding, see
+                  // StringBuilderSubstringLength::encode() and
+                  // StringBuilderSubstringPosition::encode().
+                  const elInt: intptr = Convert<intptr>(elSmi);
+                  const newMatchStart: intptr = (elInt >> 11) + (elInt & 0x7FF);
+                  matchStart = Convert<Smi>(newMatchStart);
+                } else {
+                  // For two smi encoding, the length is negative followed by
+                  // the match start.
+                  const nextEl: Smi = Cast<Smi>(matchesElements.objects[++i])
+                      otherwise unreachable;
+                  matchStart = nextEl - elSmi;
+                }
+              }
+              // Element represents a replacement returned by the replace
+              // function.
+              case (elString: String): {
+                const replacementObj: Object = Call(
+                    context, replaceFn, Undefined, elString, matchStart,
+                    string);
+                const replacement: String =
+                    ToString_Inline(context, replacementObj);
+                matchesElements.objects[i] = replacement;
+                matchStart += elString.length_smi;
+              }
+              case (Object): deferred {
+                unreachable;
+              }
+            }
+          }
+        } else {
+          // If there are explicit captures.
+          for (let i: intptr = 0; i < matchesLengthInt; i++) {
+            typeswitch (matchesElements.objects[i]) {
+              case (elSmi: Smi): {
+                // Smi elements represent the match start and end. When there
+                // are no explicit captures, this match start is already encoded
+                // in the JSArray elements (to be passed to replacer function).
+                // As such, it is safe to ignore.
+              }
+              case (elArray: JSArray): {
+                // Use the apply argument as backing for global RegExp
+                // properties.
+                const replacementObj: Object = Call(
+                    context, GetReflectApply(), Undefined, replaceFn, Undefined,
+                    elArray);
+
+                // Overwrite the i'th element in the results with the string
+                // we got back from the callback function.
+                const replacement: String =
+                    ToString_Inline(context, replacementObj);
+                matchesElements.objects[i] = replacement;
+              }
+              case (Object): deferred {
+                unreachable;
+              }
+            }
+          }
+        }
+        return StringBuilderConcat(matches, matchesLength, string);
+      }
+    }
+  }
 
   transitioning macro RegExpReplaceFastString(implicit context: Context)(
       regexp: FastJSRegExp, string: String, replaceString: String): String {
@@ -80,7 +192,7 @@ namespace regexp_replace {
     typeswitch (replaceValue) {
       case (replaceFn: Callable): {
         return regexp.global ?
-            ReplaceGlobalCallableFastPath(regexp, string, replaceFn) :
+            RegExpReplaceFastGlobalCallable(regexp, string, replaceFn) :
             StringReplaceNonGlobalRegExpWithFunction(string, regexp, replaceFn);
       }
       case (Object): {
@@ -116,7 +228,7 @@ namespace regexp_replace {
     // if (IsCallable(replace)) {
     //   if (IsGlobal(receiver)) {
     //     // Called 'fast-path' but contains several runtime calls.
-    //     ReplaceGlobalCallableFastPath()
+    //     RegExpReplaceFastGlobalCallable()
     //   } else {
     //     CallRuntime(StringReplaceNonGlobalRegExpWithFunction)
     //   }
@@ -124,7 +236,7 @@ namespace regexp_replace {
     //   if (replace.contains("$")) {
     //     CallRuntime(RegExpReplace)
     //   } else {
-    //     ReplaceSimpleStringFastPath()
+    //     RegExpReplaceFastString()
     //   }
     // }
 
