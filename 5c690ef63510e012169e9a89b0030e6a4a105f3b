@@ -16,6 +16,24 @@
       "revId": "5c690ef63510e012169e9a89b0030e6a4a105f3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bfbf93b_2690d5c3",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2019-04-22T05:58:06Z",
+      "side": 1,
+      "message": "good point. Let me build a benchmark test to measure the impact first.",
+      "parentUuid": "60a1a7fc_389956e5",
+      "revId": "5c690ef63510e012169e9a89b0030e6a4a105f3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
