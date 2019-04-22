@@ -16,6 +16,24 @@
       "revId": "e3938a463cabeae7fa67ad3b3fe75e8c555cbb57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a30819a9_c49c7a59",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1240175
+      },
+      "writtenOn": "2019-04-22T19:12:06Z",
+      "side": 1,
+      "message": "Ah yes, that makes sense. Thank you for pointing this out! I\u0027ll update the CL.",
+      "parentUuid": "a2e50b37_11afcb23",
+      "revId": "e3938a463cabeae7fa67ad3b3fe75e8c555cbb57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
