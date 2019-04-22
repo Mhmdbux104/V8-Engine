@@ -2057,6 +2057,18 @@ Handle<Map> Map::CopyForPreventExtensions(Isolate* isolate, Handle<Map> map,
             new_kind = PACKED_FROZEN_ELEMENTS;
           }
           break;
+        case HOLEY_ELEMENTS:
+          if (attrs_to_add == SEALED) {
+            new_kind = HOLEY_SEALED_ELEMENTS;
+          } else if (attrs_to_add == FROZEN) {
+            new_kind = HOLEY_FROZEN_ELEMENTS;
+          }
+          break;
+        case HOLEY_SEALED_ELEMENTS:
+          if (attrs_to_add == FROZEN) {
+            new_kind = HOLEY_FROZEN_ELEMENTS;
+          }
+          break;
         default:
           break;
       }
