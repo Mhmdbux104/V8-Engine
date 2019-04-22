@@ -214,7 +214,6 @@ void Generate_StackOverflowCheck(MacroAssembler* masm, Register num_args,
 
 #if defined(V8_OS_WIN)
   // Simulate _chkstk to extend stack guard page on Windows ARM64.
-  const int kPageSize = 4096;
   Label chkstk, chkstk_done;
   Register probe = temps.AcquireX();
 
@@ -223,7 +222,7 @@ void Generate_StackOverflowCheck(MacroAssembler* masm, Register num_args,
 
   // Loop start of stack probe.
   __ Bind(&chkstk);
-  __ Sub(probe, probe, kPageSize);
+  __ Sub(probe, probe, TurboAssemblerBase::kStackPageSize);
   __ Cmp(probe, scratch);
   __ B(lo, &chkstk_done);
   __ Ldrb(xzr, MemOperand(probe));
