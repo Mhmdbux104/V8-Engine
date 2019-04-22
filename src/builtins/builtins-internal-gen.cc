@@ -599,6 +599,45 @@ TF_BUILTIN(DeleteProperty, DeletePropertyBaseAssembler) {
   }
 }
 
+TF_BUILTIN(CopyDataProperties, CodeStubAssembler) {
+  TNode<JSObject> target = CAST(Parameter(Descriptor::kTarget));
+  TNode<Object> source = CAST(Parameter(Descriptor::kSource));
+  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+
+  // If {source} is null or undefined just return undefined immediately.
+  Label done(this);
+  GotoIf(IsNullOrUndefined(source), &done);
+
+  TNode<JSReceiver> from = ToObject_Inline(context, source);
+  Label slow(this, Label::kDeferred);
+  {
+    // If the target is deprecated, the object will be updated on first
+    // store. If the source for that store equals the target, this will
+    // invalidate the cached representation of the source. Handle this case
+    // in runtime.
+    GotoIf(IsDeprecatedMap(LoadMap(target)), &slow);
+
+    TNode<Map> from_map = LoadMap(from);
+    GotoIfNot(IsJSObjectMap(from_map), &slow);
+    GotoIfNot(IsEmptyFixedArray(LoadElements(CAST(from))), &slow);
+
+    ForEachEnumerableOwnProperty(
+        context, from_map, CAST(from), kEnumerationOrder,
+        [=](TNode<Name> key, TNode<Object> value) {
+          CallBuiltin(Builtins::kSetPropertyInLiteral, context, target, key,
+                      value);
+        },
+        &slow);
+    Goto(&done);
+  }
+
+  BIND(&slow);
+  TailCallRuntime(Runtime::kCopyDataProperties, context, target, from);
+
+  BIND(&done);
+  Return(UndefinedConstant());
+}
+
 TF_BUILTIN(ForInEnumerate, CodeStubAssembler) {
   Node* receiver = Parameter(Descriptor::kReceiver);
   Node* context = Parameter(Descriptor::kContext);

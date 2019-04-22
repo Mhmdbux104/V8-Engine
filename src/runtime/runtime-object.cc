@@ -947,12 +947,7 @@ RUNTIME_FUNCTION(Runtime_CopyDataProperties) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   CONVERT_ARG_HANDLE_CHECKED(JSObject, target, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Object, source, 1);
-
-  // 2. If source is undefined or null, let keys be an empty List.
-  if (source->IsUndefined(isolate) || source->IsNull(isolate)) {
-    return ReadOnlyRoots(isolate).undefined_value();
-  }
+  CONVERT_ARG_HANDLE_CHECKED(JSReceiver, source, 1);
 
   MAYBE_RETURN(JSReceiver::SetOrCopyDataProperties(isolate, target, source,
                                                    nullptr, false),
