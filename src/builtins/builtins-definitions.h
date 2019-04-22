@@ -264,6 +264,7 @@ namespace internal {
   /* Object property helpers */                                                \
   TFS(HasProperty, kObject, kKey)                                              \
   TFS(DeleteProperty, kObject, kKey, kLanguageMode)                            \
+  TFS(CopyDataProperties, kTarget, kSource)                                    \
                                                                                \
   /* Abort */                                                                  \
   TFC(Abort, Abort)                                                            \
