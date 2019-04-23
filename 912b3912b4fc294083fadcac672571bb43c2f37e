@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5249e3d_7fabcf79",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-23T12:33:00Z",
+      "side": 0,
+      "message": "What if we make this a 2-step process? First, flip the default value to true (this is easy to revert if needed). In a release cycle or two we can remove the flag.",
+      "revId": "912b3912b4fc294083fadcac672571bb43c2f37e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
