@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3cf349a9_c0e4b078",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-04-23T14:40:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43d8311a_fe53af69",
+      "revId": "9de7ceac14a6ba34f3217a9119b978c1ddc3dae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a564836_e9f13ea0",
         "filename": "src/builtins/regexp-replace.tq",
         "patchSetId": 8
@@ -33,6 +51,24 @@
       "revId": "9de7ceac14a6ba34f3217a9119b978c1ddc3dae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f39717a8_48bd5cf0",
+        "filename": "src/builtins/regexp-replace.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-04-23T14:40:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a564836_e9f13ea0",
+      "revId": "9de7ceac14a6ba34f3217a9119b978c1ddc3dae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "31c7d620_23ee752c",
+        "filename": "src/builtins/regexp-replace.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-04-23T14:40:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "852d0090_e8860807",
+      "revId": "9de7ceac14a6ba34f3217a9119b978c1ddc3dae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b41f851_4feea555",
         "filename": "src/builtins/regexp-replace.tq",
         "patchSetId": 8
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "4460587d_619eeb20",
+        "filename": "src/builtins/regexp-replace.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-04-23T14:40:18Z",
+      "side": 1,
+      "message": "Done, removed.",
+      "parentUuid": "1b41f851_4feea555",
+      "revId": "9de7ceac14a6ba34f3217a9119b978c1ddc3dae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8df99ed_5b5e4381",
         "filename": "src/builtins/regexp-replace.tq",
         "patchSetId": 8
@@ -84,6 +156,24 @@
       "revId": "9de7ceac14a6ba34f3217a9119b978c1ddc3dae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b7651a4_d2d84182",
+        "filename": "src/builtins/regexp-replace.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-04-23T14:40:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8df99ed_5b5e4381",
+      "revId": "9de7ceac14a6ba34f3217a9119b978c1ddc3dae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -122,6 +212,24 @@
     },
     {
       "key": {
+        "uuid": "516cc9d0_58677c1a",
+        "filename": "src/builtins/regexp-replace.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-04-23T14:40:18Z",
+      "side": 1,
+      "message": "Done. Extracted into 2 macros: RegExpReplaceCallableNoExplicitCaptures and RegExpReplaceCallableWithExplicitCaptures.  Any suggestions about better naming are welcome! :)",
+      "parentUuid": "cfed407a_0bbd05b9",
+      "revId": "9de7ceac14a6ba34f3217a9119b978c1ddc3dae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c1f50e6_45bf5405",
         "filename": "src/builtins/regexp-replace.tq",
         "patchSetId": 8
@@ -136,6 +244,24 @@
       "revId": "9de7ceac14a6ba34f3217a9119b978c1ddc3dae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a5e3027_e25e794f",
+        "filename": "src/builtins/regexp-replace.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-04-23T14:40:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c1f50e6_45bf5405",
+      "revId": "9de7ceac14a6ba34f3217a9119b978c1ddc3dae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -176,6 +302,30 @@
       "revId": "9de7ceac14a6ba34f3217a9119b978c1ddc3dae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34daba9a_5a74608b",
+        "filename": "src/builtins/regexp-replace.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-04-23T14:40:18Z",
+      "side": 1,
+      "message": "Removed comment. While extracting this branch, this was simplified to:\n\n    const elArray \u003d Cast\u003cJSArray\u003e(matchesElements.objects[i]) otherwise continue;",
+      "parentUuid": "31e6a061_1913a5e7",
+      "range": {
+        "startLine": 115,
+        "startChar": 23,
+        "endLine": 115,
+        "endChar": 25
+      },
+      "revId": "9de7ceac14a6ba34f3217a9119b978c1ddc3dae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -226,6 +376,30 @@
     },
     {
       "key": {
+        "uuid": "a90d4bd6_3bf79618",
+        "filename": "src/builtins/regexp-replace.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-04-23T14:40:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afd777b8_a4e4624f",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 30
+      },
+      "revId": "9de7ceac14a6ba34f3217a9119b978c1ddc3dae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15171bb3_237a9762",
         "filename": "src/builtins/regexp-replace.tq",
         "patchSetId": 8
@@ -240,6 +414,24 @@
       "revId": "9de7ceac14a6ba34f3217a9119b978c1ddc3dae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0bcdfea_68c52972",
+        "filename": "src/builtins/regexp-replace.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-04-23T14:40:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15171bb3_237a9762",
+      "revId": "9de7ceac14a6ba34f3217a9119b978c1ddc3dae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
