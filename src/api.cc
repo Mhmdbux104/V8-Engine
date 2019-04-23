@@ -708,7 +708,8 @@ void ConvertSerializedObjectsToFixedArray(i::Isolate* isolate) {
 }  // anonymous namespace
 
 StartupData SnapshotCreator::CreateBlob(
-    SnapshotCreator::FunctionCodeHandling function_code_handling) {
+    SnapshotCreator::FunctionCodeHandling function_code_handling,
+    bool* can_be_rehashed_out) {
   SnapshotCreatorData* data = SnapshotCreatorData::cast(data_);
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(data->isolate_);
   DCHECK(!data->created_);
@@ -876,6 +877,9 @@ StartupData SnapshotCreator::CreateBlob(
   StartupData result =
       i::Snapshot::CreateSnapshotBlob(&startup_snapshot, &read_only_snapshot,
                                       context_snapshots, can_be_rehashed);
+  if (can_be_rehashed_out != nullptr) {
+    *can_be_rehashed_out = can_be_rehashed;
+  }
 
   // Delete heap-allocated context snapshot instances.
   for (const auto context_snapshot : context_snapshots) {

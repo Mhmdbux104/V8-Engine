@@ -3719,8 +3719,10 @@ UNINITIALIZED_TEST(ReinitializeHashSeedNotRehashable) {
       ExpectInt32("m.get('b')", 2);
       creator.SetDefaultContext(context);
     }
-    blob =
-        creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
+    bool can_be_rehashed;
+    blob = creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear,
+                              &can_be_rehashed);
+    CHECK(!can_be_rehashed);
   }
 
   i::FLAG_hash_seed = 1337;
@@ -3784,8 +3786,10 @@ UNINITIALIZED_TEST(ReinitializeHashSeedRehashable) {
       ExpectInt32("o.c", 3);
       creator.SetDefaultContext(context);
     }
-    blob =
-        creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear);
+    bool can_be_rehashed;
+    blob = creator.CreateBlob(v8::SnapshotCreator::FunctionCodeHandling::kClear,
+                              &can_be_rehashed);
+    CHECK(can_be_rehashed);
   }
 
   i::FLAG_hash_seed = 1337;
