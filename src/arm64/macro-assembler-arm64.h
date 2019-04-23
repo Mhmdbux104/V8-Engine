@@ -947,6 +947,12 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
 
   inline void Clz(const Register& rd, const Register& rn);
 
+  void Ctz(const Register& rd, const Register& rn);
+
+  void Popcnt(const Register& rd, const Register& rn);
+
+  void Popcnt32(const Register& rd, const Register& rn);
+
   // Poke 'src' onto the stack. The offset is in bytes. The stack pointer must
   // be 16 byte aligned.
   void Poke(const CPURegister& src, const Operand& offset);

@@ -20,6 +20,10 @@ namespace compiler {
   V(Arm64Bic32)                             \
   V(Arm64Clz)                               \
   V(Arm64Clz32)                             \
+  V(Arm64Ctz)                               \
+  V(Arm64Ctz32)                             \
+  V(Arm64Popcnt)                            \
+  V(Arm64Popcnt32)                          \
   V(Arm64Cmp)                               \
   V(Arm64Cmp32)                             \
   V(Arm64Cmn)                               \

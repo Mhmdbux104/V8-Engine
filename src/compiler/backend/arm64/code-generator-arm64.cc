@@ -1284,6 +1284,18 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     case kArm64Clz32:
       __ Clz(i.OutputRegister32(), i.InputRegister32(0));
       break;
+    case kArm64Ctz:
+      __ Ctz(i.OutputRegister64(), i.InputRegister64(0));
+      break;
+    case kArm64Ctz32:
+      __ Ctz(i.OutputRegister32(), i.InputRegister32(0));
+      break;
+    case kArm64Popcnt:
+      __ Popcnt(i.OutputRegister64(), i.InputRegister64(0));
+      break;
+    case kArm64Popcnt32:
+      __ Popcnt(i.OutputRegister32(), i.InputRegister32(0));
+      break;
     case kArm64Rbit:
       __ Rbit(i.OutputRegister64(), i.InputRegister64(0));
       break;
