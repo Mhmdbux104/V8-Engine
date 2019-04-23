@@ -543,6 +543,10 @@ class V8_EXPORT_PRIVATE WasmCodeManager final {
   }
 #endif
 
+#if defined(V8_OS_WIN_X64)
+  bool CanRegisterUnwindInfoForNonABICompliantCodeRange() const;
+#endif
+
   NativeModule* LookupNativeModule(Address pc) const;
   WasmCode* LookupCode(Address pc) const;
   size_t committed_code_space() const {
