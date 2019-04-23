@@ -1,0 +1,378 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9914bc85_3670d8bc",
+        "filename": "src/libplatform/tracing/perfetto-consumer.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-23T14:20:27Z",
+      "side": 1,
+      "message": "Very brief comments with context may be useful. As someone not familiar with Perfetto I have no idea what this class is supposed to do at first sight. Is it possible to describe the prupose of a Perfetto Producer/Consumer/... in one or two sentences?",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af90ef12_5ea5d4c0",
+        "filename": "src/libplatform/tracing/perfetto-consumer.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-23T14:20:27Z",
+      "side": 1,
+      "message": "q: Does it make sense to make these classes final?",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "924b303a_b420bb24",
+        "filename": "src/libplatform/tracing/perfetto-consumer.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-23T14:20:27Z",
+      "side": 1,
+      "message": "nit: a recent patch series replaced V8 typedefs with using directives, I suggest doing the same in new code here :)",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64934145_bb4dc192",
+        "filename": "src/libplatform/tracing/perfetto-consumer.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-23T14:20:27Z",
+      "side": 1,
+      "message": "Can we make it UNREACHABLE()? Same for others that are not expected to be called.",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ed1f63b_c4d2155a",
+        "filename": "src/libplatform/tracing/perfetto-producer.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-23T14:20:27Z",
+      "side": 1,
+      "message": "Is this called frequently? Otherwise I\u0027d just go for simplicity / sequential consistency.",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b991b684_175fa353",
+        "filename": "src/libplatform/tracing/perfetto-producer.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-23T14:20:27Z",
+      "side": 1,
+      "message": "1. BufferID is uint16_t, wdyt about making this std::atomic\u003cBufferID\u003e?\n\n2. So methods on this class can be called from multiple threads? They can overwrite target_buffer_ set by another thread?",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0e600e1_e467b772",
+        "filename": "src/libplatform/tracing/perfetto-shared-memory.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-23T14:20:27Z",
+      "side": 1,
+      "message": "From the manpage: \n\n       The  obsolete function valloc() allocates size bytes and returns a pointer to the allocated memory.  The memory address will be a\n       multiple of the page size.  It is equivalent to memalign(sysconf(_SC_PAGESIZE),size).\n\nShould we use memalign instead? Or perhaps i::AllignedAlloc which is based on memalign.",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "445b03c1_f4289b70",
+        "filename": "src/libplatform/tracing/perfetto-tasks.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-23T14:20:27Z",
+      "side": 1,
+      "message": "The comment on ToInternalValue says\n\n Please don\u0027t\n  // use this and do arithmetic on it, as it is more error prone than using the\n  // provided operators.\n\nFrom a quick glance the proper use isn\u0027t really clear, but I see \n\n (base::TimeTicks::HighResolutionNow() - base::TimeTicks()).InSecondsF()\n\nused elsewhere.",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9756803_43b166c5",
+        "filename": "src/libplatform/tracing/perfetto-tasks.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-23T14:20:27Z",
+      "side": 1,
+      "message": "Suggestion: static_cast\u003cdouble\u003e(base::Time::kMillisecondsPerSecond)",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f671502_624fb41a",
+        "filename": "src/libplatform/tracing/perfetto-tasks.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-23T14:20:27Z",
+      "side": 1,
+      "message": "Would passing f by const ref avoid one copy (not sure myself).",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e625c6ec_f591883f",
+        "filename": "src/libplatform/tracing/perfetto-tracing-context.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-23T14:20:27Z",
+      "side": 1,
+      "message": "How does the lifecycle work? Does a single PTC instance go through multiple SetUp/TearDown cycles? When is the memory for consumer/producer/service actually freed (calling the dtor explicitly doesn\u0027t free memory)? Couldn\u0027t we free them after FinishImmediateTasksAndTerminate below?",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d38e90e3_1796674a",
+        "filename": "src/libplatform/tracing/perfetto-tracing-context.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-23T14:20:27Z",
+      "side": 1,
+      "message": "Huh, so SetUp is called after TearDown? Also nit: initialize.",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9154a7e9_dbeec358",
+        "filename": "src/libplatform/tracing/perfetto-tracing-context.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-23T14:20:27Z",
+      "side": 1,
+      "message": "Same here (is this frequently called?)",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6efde3ef_d2770455",
+        "filename": "src/libplatform/tracing/perfetto-tracing-context.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-23T14:20:27Z",
+      "side": 1,
+      "message": "Oh TLS is ThreadLocalStorage? Perhaps expand the name, it wasn\u0027t clear to me from context.",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc990ec3_f1928d5f",
+        "filename": "src/libplatform/tracing/perfetto-tracing-context.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-23T14:20:27Z",
+      "side": 1,
+      "message": "Looks like a plain getter from the naming but actually lazy-initializes. Perhaps add a comment or change to camel-case?",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bda7054e_dabc4fa5",
+        "filename": "src/libplatform/tracing/tracing-controller.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-23T14:20:27Z",
+      "side": 1,
+      "message": "I read through the changes in this file but didn\u0027t look in-depth, I\u0027m not familiar with logic in here at all. Do you want me to take another closer look?",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0716dd6b_bb4be84a",
+        "filename": "src/libplatform/tracing/tracing-controller.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-23T14:20:27Z",
+      "side": 1,
+      "message": "Could we spell out the type here, it\u0027s not clear from context.",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dba61ab_a7ff7cb9",
+        "filename": "src/libplatform/tracing/tracing-controller.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-23T14:20:27Z",
+      "side": 1,
+      "message": "nit: just switch(arg_types[i])",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed9e47db_8aaf5511",
+        "filename": "src/libplatform/tracing/tracing-controller.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-23T14:20:27Z",
+      "side": 1,
+      "message": "Same here, please spell out the type when it isn\u0027t clear.",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8184d659_3926a7c9",
+        "filename": "src/libplatform/tracing/tracing-controller.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-23T14:20:27Z",
+      "side": 1,
+      "message": "Same what? ^^",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30f13f97_180bbf5a",
+        "filename": "src/libplatform/tracing/tracing-controller.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-23T14:20:27Z",
+      "side": 1,
+      "message": "The consumer runs on another thread thus we need to create a task to call set_service_endpoint?",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b75b8d64_35aa2849",
+        "filename": "src/libplatform/tracing/tracing-controller.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-23T14:20:27Z",
+      "side": 1,
+      "message": "Seems preferable to busy-waiting :)",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
