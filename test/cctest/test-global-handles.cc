@@ -360,60 +360,6 @@ TEST(WeakHandleToUnmodifiedJSApiObjectSurvivesMarkCompactWhenInHandle) {
       []() { InvokeMarkSweep(); }, SurvivalMode::kSurvives);
 }
 
-TEST(WeakHandleToActiveUnmodifiedJSApiObjectSurvivesScavenge) {
-  CcTest::InitializeVM();
-  WeakHandleTest(
-      CcTest::isolate(), &ConstructJSApiObject,
-      [](FlagAndPersistent* fp) {
-#if __clang__
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wdeprecated"
-#endif
-        fp->handle.MarkActive();
-#if __clang__
-#pragma clang diagnostic pop
-#endif
-      },
-      []() { InvokeScavenge(); }, SurvivalMode::kSurvives);
-}
-
-TEST(WeakHandleToActiveUnmodifiedJSApiObjectDiesOnMarkCompact) {
-  CcTest::InitializeVM();
-  WeakHandleTest(
-      CcTest::isolate(), &ConstructJSApiObject,
-      [](FlagAndPersistent* fp) {
-#if __clang__
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wdeprecated"
-#endif
-        fp->handle.MarkActive();
-#if __clang__
-#pragma clang diagnostic pop
-#endif
-      },
-      []() { InvokeMarkSweep(); }, SurvivalMode::kDies);
-}
-
-TEST(WeakHandleToActiveUnmodifiedJSApiObjectSurvivesMarkCompactWhenInHandle) {
-  CcTest::InitializeVM();
-  WeakHandleTest(
-      CcTest::isolate(), &ConstructJSApiObject,
-      [](FlagAndPersistent* fp) {
-#if __clang__
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wdeprecated"
-#endif
-        fp->handle.MarkActive();
-#if __clang__
-#pragma clang diagnostic pop
-#endif
-        v8::Local<v8::Object> handle =
-            v8::Local<v8::Object>::New(CcTest::isolate(), fp->handle);
-        USE(handle);
-      },
-      []() { InvokeMarkSweep(); }, SurvivalMode::kSurvives);
-}
-
 TEST(FinalizerOnUnmodifiedJSApiObjectDoesNotCrash) {
   // See crbug.com/v8/8586.
   CcTest::InitializeVM();
@@ -423,7 +369,6 @@ TEST(FinalizerOnUnmodifiedJSApiObjectDoesNotCrash) {
   v8::Context::Scope context_scope(context);
 
   FlagAndPersistent fp;
-  // Could use a regular object and MarkIndependent too.
   ConstructJSApiObject(isolate, context, &fp);
   fp.handle.SetWeak(&fp, &ResetHandleAndSetFlag,
                     v8::WeakCallbackType::kFinalizer);
