@@ -16,6 +16,24 @@
       "revId": "f7a535ee2864b2b977f69c6545d683aa2571499e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee463589_7e165bae",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2671,
+      "author": {
+        "id": 1325086
+      },
+      "writtenOn": "2019-04-23T18:03:56Z",
+      "side": 1,
+      "message": "Good catch, thank you. When I tested in machops tests Neg was always to the left so I assumed this should be sufficient. However, it looks like this is not necessarily the case when tested from a javascript source. I\u0027ll push an update to fix this.",
+      "parentUuid": "64959d10_127c8324",
+      "revId": "f7a535ee2864b2b977f69c6545d683aa2571499e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
