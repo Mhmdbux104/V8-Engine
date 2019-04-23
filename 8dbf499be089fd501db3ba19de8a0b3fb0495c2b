@@ -70,6 +70,29 @@
     },
     {
       "key": {
+        "uuid": "d0ad4393_a8175b90",
+        "filename": "src/libplatform/tracing/perfetto-producer.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2019-04-23T17:14:02Z",
+      "side": 1,
+      "message": "This should be set in StartDataSource() instead I believe.\n\nAs a design alternative, how about having PerfettoTracingContext query PerfettoProducer whether we\u0027re tracing or not (i.e., whether target_buffer_ !\u003d 0) to avoid having to replicate the state?",
+      "range": {
+        "startLine": 21,
+        "startChar": 41,
+        "endLine": 21,
+        "endChar": 54
+      },
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8ed1f63b_c4d2155a",
         "filename": "src/libplatform/tracing/perfetto-producer.cc",
         "patchSetId": 42
@@ -81,6 +104,29 @@
       "writtenOn": "2019-04-23T14:20:27Z",
       "side": 1,
       "message": "Is this called frequently? Otherwise I\u0027d just go for simplicity / sequential consistency.",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "931df395_e0f8bede",
+        "filename": "src/libplatform/tracing/perfetto-producer.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2019-04-23T17:14:02Z",
+      "side": 1,
+      "message": "We should reset target_buffer_ here and make sure the tracing context knows we\u0027ve stopped tracing.",
+      "range": {
+        "startLine": 43,
+        "startChar": 66,
+        "endLine": 43,
+        "endChar": 67
+      },
       "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -155,6 +201,52 @@
     },
     {
       "key": {
+        "uuid": "c2ef5e12_f4a5fc06",
+        "filename": "src/libplatform/tracing/perfetto-tasks.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2019-04-23T17:14:02Z",
+      "side": 1,
+      "message": "This is a dangerous assumption -- Perfetto could start calling this from arbitrary threads at any time even if it doesn\u0027t currently.",
+      "range": {
+        "startLine": 34,
+        "startChar": 34,
+        "endLine": 34,
+        "endChar": 50
+      },
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94bd1637_57b14eab",
+        "filename": "src/libplatform/tracing/perfetto-tasks.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2019-04-23T17:14:02Z",
+      "side": 1,
+      "message": "DCHECK(!RunsTasksOnCurrentThread()) to avoid a deadlock (after that one is properly implemented :)",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 6
+      },
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9f671502_624fb41a",
         "filename": "src/libplatform/tracing/perfetto-tasks.h",
         "patchSetId": 42
@@ -172,6 +264,29 @@
     },
     {
       "key": {
+        "uuid": "a235b87c_2a5302e6",
+        "filename": "src/libplatform/tracing/perfetto-tracing-context.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2019-04-23T17:14:02Z",
+      "side": 1,
+      "message": "I think I need to think about this a bit more, but it maybe preferable to stop tracing in the service, wait for it to acknowledge and then tear things down more gracefully. One difficulty will be letting other threads trace safely while all of this is going on.",
+      "range": {
+        "startLine": 32,
+        "startChar": 3,
+        "endLine": 32,
+        "endChar": 4
+      },
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e625c6ec_f591883f",
         "filename": "src/libplatform/tracing/perfetto-tracing-context.cc",
         "patchSetId": 42
@@ -183,6 +298,70 @@
       "writtenOn": "2019-04-23T14:20:27Z",
       "side": 1,
       "message": "How does the lifecycle work? Does a single PTC instance go through multiple SetUp/TearDown cycles? When is the memory for consumer/producer/service actually freed (calling the dtor explicitly doesn\u0027t free memory)? Couldn\u0027t we free them after FinishImmediateTasksAndTerminate below?",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24d08965_a4dc3cef",
+        "filename": "src/libplatform/tracing/perfetto-tracing-context.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2019-04-23T17:14:02Z",
+      "side": 1,
+      "message": "Also, I think you\u0027d need to call .reset() instead of the destructor, because the unique pointer will otherwise call the destructor again when it goes out of scope.",
+      "parentUuid": "e625c6ec_f591883f",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4524f78_6f02fd02",
+        "filename": "src/libplatform/tracing/perfetto-tracing-context.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2019-04-23T17:14:02Z",
+      "side": 1,
+      "message": "I think you need a lock around this since any thread can start tracing at any time.",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 22
+      },
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06856411_d5bae94f",
+        "filename": "src/libplatform/tracing/perfetto-tracing-context.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2019-04-23T17:14:02Z",
+      "side": 1,
+      "message": "IIRC we rely on per-thread destructors but let me confirm...",
+      "range": {
+        "startLine": 75,
+        "startChar": 39,
+        "endLine": 75,
+        "endChar": 65
+      },
       "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -217,6 +396,29 @@
       "writtenOn": "2019-04-23T14:20:27Z",
       "side": 1,
       "message": "Same here (is this frequently called?)",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d430e021_f2d6d792",
+        "filename": "src/libplatform/tracing/perfetto-tracing-context.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2019-04-23T17:14:02Z",
+      "side": 1,
+      "message": "Looks like this is only there on the implementation side and not in the header definitions? (Or did I miss it?)",
+      "range": {
+        "startLine": 23,
+        "startChar": 14,
+        "endLine": 23,
+        "endChar": 31
+      },
       "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -319,6 +521,29 @@
       "writtenOn": "2019-04-23T14:20:27Z",
       "side": 1,
       "message": "Same here, please spell out the type when it isn\u0027t clear.",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d27d7c5_a57ce4eb",
+        "filename": "src/libplatform/tracing/tracing-controller.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2019-04-23T17:14:02Z",
+      "side": 1,
+      "message": "FWIW, we\u0027re moving from ChromeEvents to the more generic TrackEvents[1]. We might want to consider doing the same here, although at the moment the TrackEvent importer is still WIP for Q2 so we can definitely start with ChromeEvent.\n\n[1] https://cs.chromium.org/chromium/src/third_party/perfetto/protos/perfetto/trace/track_event/track_event.proto",
+      "range": {
+        "startLine": 172,
+        "startChar": 39,
+        "endLine": 172,
+        "endChar": 56
+      },
       "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
