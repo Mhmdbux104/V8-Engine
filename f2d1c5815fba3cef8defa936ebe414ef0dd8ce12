@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad6676cc_59c56f68",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1928,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-04-23T10:35:35Z",
+      "side": 1,
+      "message": "Can\u0027t decide between this and just \"DCHECK_EQ(is_asm_js_module, js_function-\u003eIsConstructor())\" here.",
+      "range": {
+        "startLine": 1927,
+        "startChar": 0,
+        "endLine": 1928,
+        "endChar": 65
+      },
+      "revId": "f2d1c5815fba3cef8defa936ebe414ef0dd8ce12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
