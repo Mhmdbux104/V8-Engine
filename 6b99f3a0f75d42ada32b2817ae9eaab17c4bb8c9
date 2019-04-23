@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "36cb7461_375d44ac",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1325086
+      },
+      "writtenOn": "2019-04-23T15:51:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e83835c_43526f48",
+      "revId": "6b99f3a0f75d42ada32b2817ae9eaab17c4bb8c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "891b2b77_215f5772",
         "filename": "src/arm64/macro-assembler-arm64.cc",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2019-04-09T10:19:06Z",
       "side": 1,
       "message": "The maximum number of set bits in a D register is 64, so won\u0027t overflow a byte. Why extend this to a half word using Uaddlv?",
+      "revId": "6b99f3a0f75d42ada32b2817ae9eaab17c4bb8c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc98e63d_6b2d505b",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1325086
+      },
+      "writtenOn": "2019-04-23T15:51:27Z",
+      "side": 1,
+      "message": "Not sure I understood this correctly, Clang generates same code as this patch: https://gcc.godbolt.org/z/oOEieL",
+      "parentUuid": "891b2b77_215f5772",
       "revId": "6b99f3a0f75d42ada32b2817ae9eaab17c4bb8c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "6b99f3a0f75d42ada32b2817ae9eaab17c4bb8c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5dbafb3_a8d37dc3",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1325086
+      },
+      "writtenOn": "2019-04-23T15:51:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73d22b0f_00447283",
+      "revId": "6b99f3a0f75d42ada32b2817ae9eaab17c4bb8c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
