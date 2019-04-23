@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a349caea_a9aa6a12",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-23T13:18:19Z",
+      "side": 1,
+      "message": "Can we define these proxy-get-property.tq or proxy.tq? Same for other constants only needed by proxy code.",
+      "revId": "559eb54dd7c8b1391d603e2bb53267b6952ef487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9eb7eaf_a6d9c078",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-23T13:18:19Z",
+      "side": 1,
+      "message": "Why do we need this wrapper? In Torque we could call the original function somewhat like\n\n CheckGetSetTrapResult(target, proxy, name, kProxyGet) otherwise NotFound;",
+      "revId": "559eb54dd7c8b1391d603e2bb53267b6952ef487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a86ac5b_47f90868",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-23T13:18:19Z",
+      "side": 1,
+      "message": "This is weird; I had to read up on CheckGetSetTrapResult to understand how control flow works:\n\n 1. it can throw,\n 2. jump to the `check_passed` label, which is confusingly named `if_not_found` in the header,\n 3. finally it can call Return(trap_result), returning from the current builtin.\n\nPoint 3 is surprising, macros shouldn\u0027t Return(). I\u0027d suggest slightly refactoring, move the `check_in_runtime` label to the end of the macro. It could either be \n\n \n  [... CheckGetSetTrapResult ...]\n  BIND(\u0026check_in_runtime);\n  CallRuntime(Runtime::kCheckProxyGetSetTrapResult, context, name, target,\n                  trap_result, SmiConstant(access_kind));\n  return trap_result;\n\n  [... callers ...]\n  return CheckGetSetTrapResult(...);\n\nor \n\n  [... CheckGetSetTrapResult ...]\n  BIND(\u0026check_in_runtime);\n  CallRuntime(Runtime::kCheckProxyGetSetTrapResult, context, name, target,\n                  trap_result, SmiConstant(access_kind));\n\n  [... callers ...]\n  CheckGetSetTrapResult(...);\n  return trap_result;",
+      "revId": "559eb54dd7c8b1391d603e2bb53267b6952ef487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2cbafe3_fab84450",
+        "filename": "src/builtins/proxy-get-property.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-23T13:18:19Z",
+      "side": 1,
+      "message": "(implicit context: Context) please.",
+      "revId": "559eb54dd7c8b1391d603e2bb53267b6952ef487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05abe93f_0cfdb025",
+        "filename": "src/builtins/proxy-get-property.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-23T13:18:19Z",
+      "side": 1,
+      "message": "Let\u0027s declare it as \u0027name: Name\u0027 then.",
+      "revId": "559eb54dd7c8b1391d603e2bb53267b6952ef487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "938ebc6b_023ffd35",
+        "filename": "src/builtins/proxy-get-property.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-23T13:18:19Z",
+      "side": 1,
+      "message": "Do we have a guarantee somewhere that this is a JSReceiver? Would it hurt to leave this it as just Object?",
+      "revId": "559eb54dd7c8b1391d603e2bb53267b6952ef487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b41d9913_4a8a9110",
+        "filename": "src/builtins/proxy-get-property.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-23T13:18:19Z",
+      "side": 1,
+      "message": "The otherwise with interleaved comments is really hard to read, please move interleaved comments up or introduce a dedicated label.",
+      "revId": "559eb54dd7c8b1391d603e2bb53267b6952ef487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
