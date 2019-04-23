@@ -1274,9 +1274,10 @@ class V8_EXPORT_PRIVATE StackTraceFrameIterator {
 
 class SafeStackFrameIterator: public StackFrameIteratorBase {
  public:
-  SafeStackFrameIterator(Isolate* isolate,
-                         Address fp, Address sp,
-                         Address js_entry_sp);
+  // |lr_address| must outlive the SafeStackFrameIterator. On platforms without
+  // a link register it should point to nullptr.
+  SafeStackFrameIterator(Isolate* isolate, Address pc, Address fp, Address sp,
+                         Address js_entry_sp, Address* lr_address);
 
   inline StackFrame* frame() const;
   void Advance();
@@ -1293,6 +1294,8 @@ class SafeStackFrameIterator: public StackFrameIteratorBase {
   bool IsValidCaller(StackFrame* frame);
   bool IsValidExitFrame(Address fp) const;
   bool IsValidTop(ThreadLocalTop* top) const;
+  bool IsNoFrameBytecodeHandlerPc(Isolate* isolate, Address pc,
+                                  Address fp) const;
 
   const Address low_bound_;
   const Address high_bound_;

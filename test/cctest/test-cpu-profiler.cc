@@ -1721,7 +1721,7 @@ static const char* inlining_test_source2 = R"(
     level1();
     function action(n) {
       var s = 0;
-      for (var i = 0; i < n; ++i) s += i*i*i;
+      for (var i = 0; i < n; ++i)  s += i*i*i;
       return s;
     }
     function level4() {
