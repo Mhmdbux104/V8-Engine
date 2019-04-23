@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43d8311a_fe53af69",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-04-23T07:23:07Z",
+      "side": 1,
+      "message": "nit: I\u0027d prefer this to be a getter on the RegExpMatchInfo class. No strong opinion though.",
+      "revId": "9de7ceac14a6ba34f3217a9119b978c1ddc3dae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a564836_e9f13ea0",
+        "filename": "src/builtins/regexp-replace.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-04-23T07:23:07Z",
+      "side": 1,
+      "message": "nit: Remove this comment, it does not add any value :)",
+      "revId": "9de7ceac14a6ba34f3217a9119b978c1ddc3dae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b41f851_4feea555",
+        "filename": "src/builtins/regexp-replace.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-04-23T07:23:07Z",
+      "side": 1,
+      "message": "nit: Either remove the comment or change it to explain why we reset lastIndex to 0 here.",
+      "revId": "9de7ceac14a6ba34f3217a9119b978c1ddc3dae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0df8a41c_2f937f9a",
+        "filename": "src/builtins/regexp-replace.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-04-23T07:23:07Z",
+      "side": 1,
+      "message": "Can we extract these two cases (explicit captures present or not) into helper macros?",
+      "revId": "9de7ceac14a6ba34f3217a9119b978c1ddc3dae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31e6a061_1913a5e7",
+        "filename": "src/builtins/regexp-replace.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-04-23T07:23:07Z",
+      "side": 1,
+      "message": "Superfluous \"no\"?",
+      "range": {
+        "startLine": 115,
+        "startChar": 23,
+        "endLine": 115,
+        "endChar": 25
+      },
+      "revId": "9de7ceac14a6ba34f3217a9119b978c1ddc3dae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad07cd17_2eb82358",
+        "filename": "src/builtins/regexp-replace.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-04-23T07:23:07Z",
+      "side": 1,
+      "message": "I found this comment rather confusing. Maybe its just my lack in RegExp background but maybe we can clarify this a bit?\n\nSide-Note: Jakobs Todo is removed in the Torque version. Intentional?",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 30
+      },
+      "revId": "9de7ceac14a6ba34f3217a9119b978c1ddc3dae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
