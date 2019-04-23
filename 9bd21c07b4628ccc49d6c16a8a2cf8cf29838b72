@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37840038_e21b855d",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-04-23T09:37:00Z",
+      "side": 1,
+      "message": "Please prefer using abspath as this ensures that it is still correct should the script change cwd at some point.",
+      "range": {
+        "startLine": 19,
+        "startChar": 18,
+        "endLine": 19,
+        "endChar": 26
+      },
+      "revId": "9bd21c07b4628ccc49d6c16a8a2cf8cf29838b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0c61fa4_d5a35718",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-04-23T09:37:00Z",
+      "side": 1,
+      "message": "IIUC this name is user-configurable. Ideally, we\u0027d auto-detect it or at least provide a flag to specify non-standard name.\n\nP.S. Given that this is a hack, maybe it\u0027s okay to leave this as is. Just make sure it does not break for users using non-standard output dir name by checking that the dir exists before running grepping \u0027ps aux\u0027.",
+      "range": {
+        "startLine": 20,
+        "startChar": 63,
+        "endLine": 20,
+        "endChar": 66
+      },
+      "revId": "9bd21c07b4628ccc49d6c16a8a2cf8cf29838b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db7397db_cc7dd208",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-04-23T09:37:00Z",
+      "side": 1,
+      "message": "in?",
+      "range": {
+        "startLine": 131,
+        "startChar": 39,
+        "endLine": 131,
+        "endChar": 44
+      },
+      "revId": "9bd21c07b4628ccc49d6c16a8a2cf8cf29838b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb6b6dbc_b81de243",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-04-23T09:37:00Z",
+      "side": 1,
+      "message": "You may as well drop this completely.",
+      "range": {
+        "startLine": 141,
+        "startChar": 12,
+        "endLine": 141,
+        "endChar": 22
+      },
+      "revId": "9bd21c07b4628ccc49d6c16a8a2cf8cf29838b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
