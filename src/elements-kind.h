@@ -47,6 +47,10 @@ enum ElementsKind : uint8_t {
   PACKED_SEALED_ELEMENTS,
   PACKED_FROZEN_ELEMENTS,
 
+  // The sealed, frozen kind for holey elements.
+  HOLEY_SEALED_ELEMENTS,
+  HOLEY_FROZEN_ELEMENTS,
+
   // The "slow" kind.
   DICTIONARY_ELEMENTS,
 
@@ -75,7 +79,7 @@ enum ElementsKind : uint8_t {
   FIRST_FIXED_TYPED_ARRAY_ELEMENTS_KIND = UINT8_ELEMENTS,
   LAST_FIXED_TYPED_ARRAY_ELEMENTS_KIND = BIGINT64_ELEMENTS,
   TERMINAL_FAST_ELEMENTS_KIND = HOLEY_ELEMENTS,
-  LAST_FROZEN_ELEMENTS_KIND = PACKED_FROZEN_ELEMENTS,
+  LAST_FROZEN_ELEMENTS_KIND = HOLEY_FROZEN_ELEMENTS,
 
 // Alias for kSystemPointerSize-sized elements
 #ifdef V8_COMPRESS_POINTERS
@@ -154,23 +158,24 @@ inline bool IsDoubleOrFloatElementsKind(ElementsKind kind) {
   return IsDoubleElementsKind(kind) || IsFixedFloatElementsKind(kind);
 }
 
-inline bool IsPackedFrozenOrSealedElementsKind(ElementsKind kind) {
-  DCHECK_IMPLIES(
-      IsInRange(kind, PACKED_SEALED_ELEMENTS, PACKED_FROZEN_ELEMENTS),
-      FLAG_enable_sealed_frozen_elements_kind);
-  return IsInRange(kind, PACKED_SEALED_ELEMENTS, PACKED_FROZEN_ELEMENTS);
+inline bool IsFrozenOrSealedElementsKind(ElementsKind kind) {
+  DCHECK_IMPLIES(IsInRange(kind, PACKED_SEALED_ELEMENTS, HOLEY_FROZEN_ELEMENTS),
+                 FLAG_enable_sealed_frozen_elements_kind);
+  return IsInRange(kind, PACKED_SEALED_ELEMENTS, HOLEY_FROZEN_ELEMENTS);
 }
 
 inline bool IsSealedElementsKind(ElementsKind kind) {
-  DCHECK_IMPLIES(kind == PACKED_SEALED_ELEMENTS,
-                 FLAG_enable_sealed_frozen_elements_kind);
-  return kind == PACKED_SEALED_ELEMENTS;
+  DCHECK_IMPLIES(
+      kind == PACKED_SEALED_ELEMENTS || kind == HOLEY_SEALED_ELEMENTS,
+      FLAG_enable_sealed_frozen_elements_kind);
+  return kind == PACKED_SEALED_ELEMENTS || kind == HOLEY_SEALED_ELEMENTS;
 }
 
 inline bool IsFrozenElementsKind(ElementsKind kind) {
-  DCHECK_IMPLIES(kind == PACKED_FROZEN_ELEMENTS,
-                 FLAG_enable_sealed_frozen_elements_kind);
-  return kind == PACKED_FROZEN_ELEMENTS;
+  DCHECK_IMPLIES(
+      kind == PACKED_FROZEN_ELEMENTS || kind == HOLEY_FROZEN_ELEMENTS,
+      FLAG_enable_sealed_frozen_elements_kind);
+  return kind == PACKED_FROZEN_ELEMENTS || kind == HOLEY_FROZEN_ELEMENTS;
 }
 
 inline bool IsSmiOrObjectElementsKind(ElementsKind kind) {
@@ -190,9 +195,17 @@ inline bool IsObjectElementsKind(ElementsKind kind) {
   return IsInRange(kind, PACKED_ELEMENTS, HOLEY_ELEMENTS);
 }
 
+inline bool IsPackedFrozenOrSealedElementsKind(ElementsKind kind) {
+  return IsInRange(kind, PACKED_SEALED_ELEMENTS, PACKED_FROZEN_ELEMENTS);
+}
+
+inline bool IsHoleyFrozenOrSealedElementsKind(ElementsKind kind) {
+  return IsInRange(kind, HOLEY_SEALED_ELEMENTS, HOLEY_FROZEN_ELEMENTS);
+}
+
 inline bool IsHoleyElementsKind(ElementsKind kind) {
   return kind == HOLEY_SMI_ELEMENTS || kind == HOLEY_DOUBLE_ELEMENTS ||
-         kind == HOLEY_ELEMENTS;
+         kind == HOLEY_ELEMENTS || IsHoleyFrozenOrSealedElementsKind(kind);
 }
 
 inline bool IsHoleyOrDictionaryElementsKind(ElementsKind kind) {
