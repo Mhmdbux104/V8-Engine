@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64959d10_127c8324",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2671,
+      "author": {
+        "id": 1182309
+      },
+      "writtenOn": "2019-04-23T16:05:21Z",
+      "side": 1,
+      "message": "Why only for Mul(Neg(x), y) and not Mul(x, Neg(y))?",
+      "revId": "f7a535ee2864b2b977f69c6545d683aa2571499e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
