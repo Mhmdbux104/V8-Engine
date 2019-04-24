@@ -16,6 +16,24 @@
       "revId": "4d13881b4381d3e4678ee53ebefb61ffb777c821",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ee83f37_92baa63a",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4039,
+      "author": {
+        "id": 1325086
+      },
+      "writtenOn": "2019-04-24T18:20:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d68eda86_92e89757",
+      "revId": "4d13881b4381d3e4678ee53ebefb61ffb777c821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
