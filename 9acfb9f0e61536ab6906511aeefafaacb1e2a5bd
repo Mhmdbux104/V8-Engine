@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "cdb86e40_f51fab4b",
+        "filename": "src/frames.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-04-24T08:54:42Z",
+      "side": 1,
+      "message": "If I understand correctly we are inspecting potentially uninitialized memory and the condition in line 236 may hold by accident, which would result in false negative.\n\nIf that\u0027s correct, could you please add a comment for IsNoFrameBytecodeHandlerPc that it is not precise or rename it to reflect that?",
+      "range": {
+        "startLine": 232,
+        "startChar": 2,
+        "endLine": 232,
+        "endChar": 28
+      },
+      "revId": "9acfb9f0e61536ab6906511aeefafaacb1e2a5bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d260aeb5_a991cfa7",
         "filename": "src/libsampler/sampler.cc",
         "patchSetId": 2
