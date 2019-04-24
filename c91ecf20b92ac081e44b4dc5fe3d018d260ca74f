@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71672665_fbc2a00b",
+        "filename": "AUTHORS",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-04-24T09:44:00Z",
+      "side": 0,
+      "message": "This doesn\u0027t look OK to me. These entries are pattern-matched against and now someone@notsamsung.com would match as well. I\u0027m not sure why the IBM line was accepted. Could you for now please add a second Samsung entry? We\u0027ll do the same for IBM.",
+      "revId": "c91ecf20b92ac081e44b4dc5fe3d018d260ca74f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

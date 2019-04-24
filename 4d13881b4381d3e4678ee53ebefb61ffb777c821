@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d68eda86_92e89757",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4039,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-04-24T09:44:00Z",
+      "side": 1,
+      "message": "Please add the symmetric cases too.",
+      "revId": "4d13881b4381d3e4678ee53ebefb61ffb777c821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
