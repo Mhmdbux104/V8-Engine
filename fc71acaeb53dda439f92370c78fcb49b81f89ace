@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf576cfc_2d7bc8ca",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-04-24T14:43:16Z",
+      "side": 1,
+      "message": "Please make this JSTypedArray and remove the cast below.",
+      "range": {
+        "startLine": 104,
+        "startChar": 29,
+        "endLine": 104,
+        "endChar": 35
+      },
+      "revId": "fc71acaeb53dda439f92370c78fcb49b81f89ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b711fab9_391d4600",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-04-24T14:43:16Z",
+      "side": 1,
+      "message": "{bytes} can outside of int-range, so this looks dangerous. Please add a CHECK here that bytes is in int-range and a TODO that this approach needs to be rethought once we support larger typed arrays (which Benedikt is working on).",
+      "revId": "fc71acaeb53dda439f92370c78fcb49b81f89ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
