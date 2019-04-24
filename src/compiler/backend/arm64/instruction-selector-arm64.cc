@@ -621,10 +621,6 @@ void InstructionSelector::VisitLoad(Node* node) {
       immediate_mode = kLoadStoreImm32;
       break;
 #ifdef V8_COMPRESS_POINTERS
-    case MachineRepresentation::kTaggedSigned:
-      opcode = kArm64LdrDecompressTaggedSigned;
-      immediate_mode = kLoadStoreImm32;
-      break;
     case MachineRepresentation::kTaggedPointer:
       opcode = kArm64LdrDecompressTaggedPointer;
       immediate_mode = kLoadStoreImm32;
@@ -645,10 +641,10 @@ void InstructionSelector::VisitLoad(Node* node) {
     case MachineRepresentation::kCompressed:
       UNREACHABLE();
       return;
-    case MachineRepresentation::kTaggedSigned:   // Fall through.
     case MachineRepresentation::kTaggedPointer:  // Fall through.
     case MachineRepresentation::kTagged:         // Fall through.
 #endif
+    case MachineRepresentation::kTaggedSigned:  // Fall through.
     case MachineRepresentation::kWord64:
       opcode = kArm64Ldr;
       immediate_mode = kLoadStoreImm64;

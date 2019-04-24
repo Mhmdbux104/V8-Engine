@@ -240,16 +240,14 @@ ArchOpcode GetLoadOpcode(LoadRepresentation load_rep) {
     case MachineRepresentation::kWord32:
       opcode = kX64Movl;
       break;
+// TODO(solanes): remove the tagged ones from the ifdef
 #ifdef V8_COMPRESS_POINTERS
     case MachineRepresentation::kTaggedSigned:
-      opcode = kX64MovqDecompressTaggedSigned;
-      break;
+      UNREACHABLE();
     case MachineRepresentation::kTaggedPointer:
-      opcode = kX64MovqDecompressTaggedPointer;
-      break;
+      UNREACHABLE();
     case MachineRepresentation::kTagged:
-      opcode = kX64MovqDecompressAnyTagged;
-      break;
+      UNREACHABLE();
     case MachineRepresentation::kCompressedSigned:   // Fall through.
     case MachineRepresentation::kCompressedPointer:  // Fall through.
     case MachineRepresentation::kCompressed:
@@ -298,11 +296,14 @@ ArchOpcode GetStoreOpcode(StoreRepresentation store_rep) {
     case MachineRepresentation::kWord32:
       return kX64Movl;
       break;
+// TODO(solanes): Remove the Tagged from the ifdef?
 #ifdef V8_COMPRESS_POINTERS
     case MachineRepresentation::kTaggedSigned:   // Fall through.
+      UNREACHABLE();
     case MachineRepresentation::kTaggedPointer:  // Fall through.
+      UNREACHABLE();
     case MachineRepresentation::kTagged:
-      return kX64MovqCompressTagged;
+      UNREACHABLE();
     case MachineRepresentation::kCompressedSigned:   // Fall through.
     case MachineRepresentation::kCompressedPointer:  // Fall through.
     case MachineRepresentation::kCompressed:
