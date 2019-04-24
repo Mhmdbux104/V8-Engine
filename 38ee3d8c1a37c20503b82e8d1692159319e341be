@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e451c0c_35dc347a",
+        "filename": "src/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 9417,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-04-24T17:33:21Z",
+      "side": 1,
+      "message": "I wonder if it\u0027s not reachable?",
+      "revId": "38ee3d8c1a37c20503b82e8d1692159319e341be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c9ba211_51f861f3",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-04-24T17:33:21Z",
+      "side": 1,
+      "message": "nit: SetBreakpoint",
+      "range": {
+        "startLine": 592,
+        "startChar": 12,
+        "endLine": 592,
+        "endChar": 25
+      },
+      "revId": "38ee3d8c1a37c20503b82e8d1692159319e341be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e1d0dab_bb750afb",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-04-24T17:33:21Z",
+      "side": 1,
+      "message": "are",
+      "range": {
+        "startLine": 139,
+        "startChar": 38,
+        "endLine": 139,
+        "endChar": 40
+      },
+      "revId": "38ee3d8c1a37c20503b82e8d1692159319e341be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce9dee82_c2cd450c",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-04-24T17:33:21Z",
+      "side": 1,
+      "message": "nit: setScriptInstrumentationBreakpointIfNeeded",
+      "revId": "38ee3d8c1a37c20503b82e8d1692159319e341be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4f87c0f_0ebb0157",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-04-24T17:33:21Z",
+      "side": 1,
+      "message": "nit: early return?",
+      "revId": "38ee3d8c1a37c20503b82e8d1692159319e341be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6eb4f492_825c0d44",
+        "filename": "test/inspector/debugger/set-instrumentation-breakpoint.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-04-24T17:33:21Z",
+      "side": 1,
+      "message": "2019",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "38ee3d8c1a37c20503b82e8d1692159319e341be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
