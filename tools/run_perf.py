@@ -120,6 +120,8 @@ import sys
 import time
 import traceback
 
+import numpy
+
 from testrunner.local import android
 from testrunner.local import command
 from testrunner.local import utils
@@ -164,6 +166,8 @@ class Results(object):
     self.timeouts = []
     self.near_timeouts = []  # > 90% of the max runtime
     self.runnable_durations = []
+    self.trace_index = {
+        '/'.join(trace['graphs']): trace for trace in self.traces}
 
   def ToDict(self):
     return {
@@ -178,12 +182,38 @@ class Results(object):
     with open(file_name, 'w') as f:
       f.write(json.dumps(self.ToDict()))
 
+  def HasEnoughRuns(self, graph_config, confidence_level):
+    """Checks if the mean of the results for a given trace config is within
+    0.1% of the true value with specified confidence level.
+
+    This assumes Gaussian distribution of the noise and based on
+    https://en.wikipedia.org/wiki/68%E2%80%9395%E2%80%9399.7_rule.
+
+    Args:
+      graph_config: An instance of GraphConfig.
+      confidence_level: ...
+
+    Returns:
+      True if specified confidence level have been achieved.
+    """
+    if not isinstance(graph_config, TraceConfig):
+      return all(HasEnoughRuns(child) for child in graph_config.ChildIterator())
+
+    graph_name = '/'.join(graph_config.graphs)
+    assert graph_name in self.trace_index
+    results = self.trace_index[graph_name]
+    stddev = numpy.stddev(results)
+    mean = numpy.mean(results)
+    mean_stddev = stddev / numpy.sqrt(len(results))
+    return confidence_level * mean_stddev < mean / 1000.0
+
   def __add__(self, other):
     self.traces += other.traces
     self.errors += other.errors
     self.timeouts += other.timeouts
     self.near_timeouts += other.near_timeouts
     self.runnable_durations += other.runnable_durations
+    self.trace_index.update(other.trace_index)
     return self
 
   def __str__(self):  # pragma: no cover
@@ -251,6 +281,8 @@ class NullMeasurement(object):
 def Unzip(iterable):
   left = []
   right = []
+  # TODO(sergiyb): Make this iter through results as they arrive instead of
+  # waiting until all results are available.
   for l, r in iterable:
     left.append(l)
     right.append(r)
@@ -332,6 +364,9 @@ class Node(object):
 
   def AppendChild(self, child):
     self._children.append(child)
+
+  def ChildIterator(self):
+    return iter(self._children)
 
 
 class DefaultSentinel(Node):
@@ -927,6 +962,12 @@ def Main(argv):
                       '--filter=JSTests/TypedArrays/ will run only TypedArray '
                       'benchmarks from the JSTests suite.',
                       default='')
+  parser.add_argument('--confidence-level', type=int,
+                      help='Repeatedly runs each benchmark until specified '
+                      'confidence level is reached. The value is interpreted '
+                      'as the number of standard deviations from the mean that '
+                      'all values must lie within. Ignores the run_count '
+                      'parameter in the suite config.')
   parser.add_argument('--dump-logcats-to',
                       help='Writes logcat output from each test into specified '
                       'directory. Only supported for android targets.')
@@ -1033,9 +1074,21 @@ def Main(argv):
         durations = []
         durations_secondary = []
 
+        # TODO(sergiyb): Figure out how to pass intermediate results during
+        # runnable execution into here.
+        def RunGenerator(runnable, results):
+          if args.confidence_level:
+            counter = 0
+            while not results.HasEnoughRuns(runnable, args.confidence_level):
+              yield counter
+              counter += 1
+          else:
+            for i in range(0, max(1, runnable.run_count)):
+              yield i
+
         def Runner():
           """Output generator that reruns several times."""
-          for i in range(0, max(1, runnable.run_count)):
+          for i in RunGenerator(runnable):
             attempts_left = runnable.retry_count + 1
             while attempts_left:
               output, output_secondary = platform.Run(runnable, i)
