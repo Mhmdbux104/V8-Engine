@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "b50108f4_594cbbe7",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-24T07:45:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4ecc9a5c_c02fe39e",
+      "revId": "559eb54dd7c8b1391d603e2bb53267b6952ef487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a86ac5b_47f90868",
         "filename": "src/builtins/builtins-proxy-gen.cc",
         "patchSetId": 3
@@ -104,6 +122,24 @@
       "revId": "559eb54dd7c8b1391d603e2bb53267b6952ef487",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c25f086_6fd3c701",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-24T07:45:25Z",
+      "side": 1,
+      "message": "Nice, this looks a lot cleaner. In hindsight I think I\u0027d actually prefer the 1st variant where CheckGetSetTrapResult returns void and we explicitly\n\n Return(trapResult);\n\nor\n\n Goto(\u0026success);\n\nafter the call. That makes it clearer what is being returned. But no strong opinion, we can also land the current form if you like.",
+      "parentUuid": "c69e6749_42ae2989",
+      "revId": "559eb54dd7c8b1391d603e2bb53267b6952ef487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -241,6 +277,24 @@
       "side": 1,
       "message": "I moved the comments up",
       "parentUuid": "b41d9913_4a8a9110",
+      "revId": "559eb54dd7c8b1391d603e2bb53267b6952ef487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e24e99b4_b08a74dc",
+        "filename": "src/builtins/proxy-get-property.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-24T07:45:25Z",
+      "side": 1,
+      "message": "It\u0027s really confusing that the formatter does not indent the \u0027otherwise\u0027 block. This way it looks like \u0027return GetProperty...\u0027 is a new statement at first glance. Does the formatter do this even if we put \u0027otherwise\u0027 on the new line?",
+      "parentUuid": "b5b3fec7_f5ebe4ab",
       "revId": "559eb54dd7c8b1391d603e2bb53267b6952ef487",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
