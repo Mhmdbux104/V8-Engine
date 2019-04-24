@@ -91,6 +91,7 @@ class Representation {
     kDouble,
     kHeapObject,
     kTagged,
+    kCompressed,
     kNumRepresentations
   };
 
@@ -98,6 +99,7 @@ class Representation {
 
   static Representation None() { return Representation(kNone); }
   static Representation Tagged() { return Representation(kTagged); }
+  static Representation Compressed() { return Representation(kCompressed); }
   static Representation Smi() { return Representation(kSmi); }
   static Representation Double() { return Representation(kDouble); }
   static Representation HeapObject() { return Representation(kHeapObject); }
@@ -147,6 +149,7 @@ class Representation {
   Kind kind() const { return static_cast<Kind>(kind_); }
   bool IsNone() const { return kind_ == kNone; }
   bool IsTagged() const { return kind_ == kTagged; }
+  bool IsCompressed() const { return kind_ == kCompressed; }
   bool IsSmi() const { return kind_ == kSmi; }
   bool IsSmiOrTagged() const { return IsSmi() || IsTagged(); }
   bool IsDouble() const { return kind_ == kDouble; }
@@ -158,6 +161,8 @@ class Representation {
         return "v";
       case kTagged:
         return "t";
+      case kCompressed:
+        return "c";
       case kSmi:
         return "s";
       case kDouble:

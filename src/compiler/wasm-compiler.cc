@@ -116,7 +116,7 @@ MachineType assert_size(int expected_size, MachineType type) {
 #define STORE_FIXED_ARRAY_SLOT_SMI(array_node, index, value)           \
   SetEffect(graph()->NewNode(                                          \
       mcgraph()->machine()->Store(StoreRepresentation(                 \
-          MachineRepresentation::kTaggedSigned, kNoWriteBarrier)),     \
+          MachineType::RepCompressedTaggedSigned(), kNoWriteBarrier)), \
       array_node,                                                      \
       mcgraph()->Int32Constant(                                        \
           wasm::ObjectAccess::ElementOffsetInTaggedFixedArray(index)), \
@@ -126,7 +126,7 @@ MachineType assert_size(int expected_size, MachineType type) {
 #define STORE_FIXED_ARRAY_SLOT_ANY(array_node, index, value)           \
   SetEffect(graph()->NewNode(                                          \
       mcgraph()->machine()->Store(StoreRepresentation(                 \
-          MachineRepresentation::kTagged, kFullWriteBarrier)),         \
+          MachineType::RepCompressedTagged(), kFullWriteBarrier)),     \
       array_node,                                                      \
       mcgraph()->Int32Constant(                                        \
           wasm::ObjectAccess::ElementOffsetInTaggedFixedArray(index)), \
@@ -3337,7 +3337,7 @@ Node* WasmGraphBuilder::SetGlobal(uint32_t index, Node* val) {
 
       return SetEffect(graph()->NewNode(
           mcgraph()->machine()->Store(StoreRepresentation(
-              MachineRepresentation::kTagged, kFullWriteBarrier)),
+              MachineType::RepCompressedTagged(), kFullWriteBarrier)),
           base, offset, val, Effect(), Control()));
     }
     Node* globals_buffer =
@@ -3449,8 +3449,8 @@ Node* WasmGraphBuilder::SetTable(uint32_t table_index, Node* index, Node* val,
     Node* offset = nullptr;
     GetTableBaseAndOffset(table_index, index, position, &base, &offset);
 
-    const Operator* op = mcgraph()->machine()->Store(
-        StoreRepresentation(MachineRepresentation::kTagged, kFullWriteBarrier));
+    const Operator* op = mcgraph()->machine()->Store(StoreRepresentation(
+        MachineType::RepCompressedTagged(), kFullWriteBarrier));
 
     Node* store = graph()->NewNode(op, base, offset, val, Effect(), Control());
     return SetEffect(store);

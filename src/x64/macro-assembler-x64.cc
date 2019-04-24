@@ -247,6 +247,7 @@ void TurboAssembler::PushTaggedPointerField(Operand field_operand,
 #endif
 }
 
+// TODO(solanes): remove this decompression as well?
 void TurboAssembler::PushTaggedAnyField(Operand field_operand,
                                         Register scratch1, Register scratch2) {
 #ifdef V8_COMPRESS_POINTERS

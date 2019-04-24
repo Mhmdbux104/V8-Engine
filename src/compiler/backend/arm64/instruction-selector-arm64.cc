@@ -645,9 +645,9 @@ void InstructionSelector::VisitLoad(Node* node) {
     case MachineRepresentation::kCompressed:
       UNREACHABLE();
       return;
-    case MachineRepresentation::kTaggedSigned:   // Fall through.
     case MachineRepresentation::kTaggedPointer:  // Fall through.
     case MachineRepresentation::kTagged:         // Fall through.
+    case MachineRepresentation::kTaggedSigned:   // Fall through.
 #endif
     case MachineRepresentation::kWord64:
       opcode = kArm64Ldr;
