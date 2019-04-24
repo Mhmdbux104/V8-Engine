@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b57e6737_d8f1a397",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-04-24T21:32:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45ed212a_cbf9dbbc",
+      "revId": "7d924dabd63937b366c010988dc64487a048fd9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1fed3efc_fca2d097",
         "filename": "src/profiler/cpu-profiler.cc",
         "patchSetId": 15
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "92e48857_b0a41180",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-04-24T21:32:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fed3efc_fca2d097",
+      "range": {
+        "startLine": 37,
+        "startChar": 71,
+        "endLine": 37,
+        "endChar": 75
+      },
+      "revId": "7d924dabd63937b366c010988dc64487a048fd9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04abb61d_f6d49ad4",
         "filename": "src/profiler/cpu-profiler.cc",
         "patchSetId": 15
@@ -56,6 +98,24 @@
       "revId": "7d924dabd63937b366c010988dc64487a048fd9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bee0a5cc_cd106b08",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-04-24T21:32:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04abb61d_f6d49ad4",
+      "revId": "7d924dabd63937b366c010988dc64487a048fd9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "8e5babd6_777d32d0",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-04-24T21:32:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8db3988f_b6dee3fd",
+      "range": {
+        "startLine": 394,
+        "startChar": 24,
+        "endLine": 394,
+        "endChar": 36
+      },
+      "revId": "7d924dabd63937b366c010988dc64487a048fd9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee053feb_cc4e5d1b",
         "filename": "src/profiler/profile-generator.cc",
         "patchSetId": 15
@@ -99,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "a042b876_39144cbb",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-04-24T21:32:10Z",
+      "side": 1,
+      "message": "So this mainly depends on what the base sample rate is specified with SetSamplingInterval. The caller would have to explicitly specify a base sample rate of 100ms or less for that example to work -- in practice, the caller would specify a reasonable base sample interval of say 1000ms, and the input sample rates would be rounded to a multiple of that.\n\nFor context, other solutions are less appealing because I believe we want to avoid associating data (e.g. which profiler to associate a sample with) with individual SIGPROF signals, as Mac OS does not support sending data along with signals. As a consequence of the latter, we\u0027d have to use an aside queue to associate data with samples, which can go out of sync if samples are delayed or not delivered entirely. Having a uniform sample rate avoids this issue, as each sample is indiscriminately associated with a shared sampling interval.\n\nIf we switched to thread pausing instead of SIGPROF on Mac OS, we could conceivably use a sample scheduling approach, since it\u0027d be tractable to associate intervals with samples. I\u0027d be interested in looking into this in the future.",
+      "parentUuid": "ee053feb_cc4e5d1b",
+      "revId": "7d924dabd63937b366c010988dc64487a048fd9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e03de1cc_5e58f983",
         "filename": "src/profiler/profile-generator.cc",
         "patchSetId": 15
@@ -113,6 +215,24 @@
       "revId": "7d924dabd63937b366c010988dc64487a048fd9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4711af2b_3b9ff0b8",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-04-24T21:32:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e03de1cc_5e58f983",
+      "revId": "7d924dabd63937b366c010988dc64487a048fd9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -139,6 +259,30 @@
     },
     {
       "key": {
+        "uuid": "7bde614a_9ecc8622",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-04-24T21:32:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe5f4931_a3a27720",
+      "range": {
+        "startLine": 805,
+        "startChar": 4,
+        "endLine": 805,
+        "endChar": 8
+      },
+      "revId": "7d924dabd63937b366c010988dc64487a048fd9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02d195ec_944f64f1",
         "filename": "src/profiler/tick-sample.h",
         "patchSetId": 15
@@ -153,6 +297,24 @@
       "revId": "7d924dabd63937b366c010988dc64487a048fd9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bc20c00_5353bfa4",
+        "filename": "src/profiler/tick-sample.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-04-24T21:32:10Z",
+      "side": 1,
+      "message": "We still do need to store information for samples that don\u0027t have an associated sampling interval (such as those created via CollectSample).",
+      "parentUuid": "02d195ec_944f64f1",
+      "revId": "7d924dabd63937b366c010988dc64487a048fd9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
