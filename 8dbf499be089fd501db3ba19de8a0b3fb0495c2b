@@ -368,6 +368,30 @@
     },
     {
       "key": {
+        "uuid": "b00a0d47_f4c8f139",
+        "filename": "src/libplatform/tracing/perfetto-tracing-context.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2019-04-24T08:54:37Z",
+      "side": 1,
+      "message": "Yep, in Chrome the per-thread trace writers do get cleaned up:\n\nhttps://cs.chromium.org/chromium/src/services/tracing/public/cpp/perfetto/trace_event_data_source.cc?rcl\u003db7c25bc7c3d8d12c4da812d323fd3f54330e91fe\u0026l\u003d178\n\nThis is important so that they release the trace buffer chunks they are holding on to.",
+      "parentUuid": "06856411_d5bae94f",
+      "range": {
+        "startLine": 75,
+        "startChar": 39,
+        "endLine": 75,
+        "endChar": 65
+      },
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d38e90e3_1796674a",
         "filename": "src/libplatform/tracing/perfetto-tracing-context.cc",
         "patchSetId": 42
