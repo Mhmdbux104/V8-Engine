@@ -143,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "cf38c65c_6053638a",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-04-24T17:30:16Z",
+      "side": 1,
+      "message": "Thanks Jakob! I\u0027m OK with this for now.",
+      "parentUuid": "7c25f086_6fd3c701",
+      "revId": "559eb54dd7c8b1391d603e2bb53267b6952ef487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f2cbafe3_fab84450",
         "filename": "src/builtins/proxy-get-property.tq",
         "patchSetId": 3
@@ -295,6 +313,24 @@
       "side": 1,
       "message": "It\u0027s really confusing that the formatter does not indent the \u0027otherwise\u0027 block. This way it looks like \u0027return GetProperty...\u0027 is a new statement at first glance. Does the formatter do this even if we put \u0027otherwise\u0027 on the new line?",
       "parentUuid": "b5b3fec7_f5ebe4ab",
+      "revId": "559eb54dd7c8b1391d603e2bb53267b6952ef487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64c61664_ad4abf88",
+        "filename": "src/builtins/proxy-get-property.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-04-24T17:30:16Z",
+      "side": 1,
+      "message": "Look better now :) I put the whole statement in the same line and let the formatter do it job.",
+      "parentUuid": "e24e99b4_b08a74dc",
       "revId": "559eb54dd7c8b1391d603e2bb53267b6952ef487",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

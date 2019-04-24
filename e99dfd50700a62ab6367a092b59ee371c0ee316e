@@ -22,6 +22,30 @@
       "revId": "e99dfd50700a62ab6367a092b59ee371c0ee316e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7ca0add_90dc71ca",
+        "filename": "src/builtins/proxy-get-property.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-04-24T17:30:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a771894b_ff8c5963",
+      "range": {
+        "startLine": 15,
+        "startChar": 36,
+        "endLine": 15,
+        "endChar": 42
+      },
+      "revId": "e99dfd50700a62ab6367a092b59ee371c0ee316e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
