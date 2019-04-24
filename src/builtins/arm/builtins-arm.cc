@@ -2069,26 +2069,32 @@ void Generate_PushBoundArguments(MacroAssembler* masm) {
     //  -- r4 : the number of [[BoundArguments]]
     // -----------------------------------
 
+    Register scratch = r6;
+
     // Reserve stack space for the [[BoundArguments]].
     {
       Label done;
-      __ sub(sp, sp, Operand(r4, LSL, kPointerSizeLog2));
+      __ mov(scratch, Operand(r4, LSL, kPointerSizeLog2));
+      __ sub(sp, sp, scratch);
       // Check the stack for overflow. We are not trying to catch interruptions
       // (i.e. debug break and preemption) here, so check the "real stack
       // limit".
       __ CompareRoot(sp, RootIndex::kRealStackLimit);
       __ b(hs, &done);
       // Restore the stack pointer.
-      __ add(sp, sp, Operand(r4, LSL, kPointerSizeLog2));
+      __ add(sp, sp, scratch);
       {
         FrameScope scope(masm, StackFrame::MANUAL);
         __ EnterFrame(StackFrame::INTERNAL);
         __ CallRuntime(Runtime::kThrowStackOverflow);
       }
       __ bind(&done);
+#if V8_OS_WIN
+      // Reset sp and walk through the range touching every page.
+      __ add(sp, sp, scratch);
+      __ AllocateStackFrame(scratch);
+#endif
     }
-
-    Register scratch = r6;
 
     // Relocate arguments down the stack.
     {
@@ -2966,7 +2972,7 @@ void Builtins::Generate_CallApiCallback(MacroAssembler* masm) {
   //   sp[5 * kPointerSize]: undefined (kNewTarget)
 
   // Reserve space on the stack.
-  __ sub(sp, sp, Operand(FCA::kArgsLength * kPointerSize));
+  __ AllocateStackFrame(FCA::kArgsLength * kPointerSize);
 
   // kHolder.
   __ str(holder, MemOperand(sp, 0 * kPointerSize));
