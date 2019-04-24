@@ -59,6 +59,7 @@ FEATURE_FLAGS = {
   'export-star-as-namespace-from-module': '--harmony-namespace-exports',
   'hashbang': '--harmony-hashbang',
   'BigInt': '--harmony-intl-bigint',
+  'Promise.allSettled': '--harmony-promise-all-settled',
 }
 
 SKIPPED_FEATURES = set(['class-methods-private',
