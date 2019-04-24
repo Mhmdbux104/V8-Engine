@@ -120,6 +120,8 @@ import sys
 import time
 import traceback
 
+import numpy
+
 from testrunner.local import android
 from testrunner.local import command
 from testrunner.local import utils
@@ -164,6 +166,8 @@ class Results(object):
     self.timeouts = []
     self.near_timeouts = []  # > 90% of the max runtime
     self.runnable_durations = []
+    self.trace_index = {
+        '/'.join(trace['graphs']): trace for trace in self.traces}
 
   def ToDict(self):
     return {
@@ -178,12 +182,38 @@ class Results(object):
     with open(file_name, 'w') as f:
       f.write(json.dumps(self.ToDict()))
 
+  def HasEnoughRuns(self, graph_config, confidence_level):
+    """Checks if the mean of the results for a given trace config is within
+    0.1% of the true value with specified confidence level.
+
+    This assumes Gaussian distribution of the noise and based on
+    https://en.wikipedia.org/wiki/68%E2%80%9395%E2%80%9399.7_rule.
+
+    Args:
+      graph_config: An instance of GraphConfig.
+      confidence_level: ...
+
+    Returns:
+      True if specified confidence level have been achieved.
+    """
+    if not isinstance(graph_config, TraceConfig):
+      return all(HasEnoughRuns(child) for child in graph_config.ChildIterator())
+
+    graph_name = '/'.join(graph_config.graphs)
+    assert graph_name in self.trace_index
+    results = self.trace_index[graph_name]
+    stddev = numpy.stddev(results)
+    mean = numpy.mean(results)
+    mean_stddev = stddev / numpy.sqrt(len(results))
+    return confidence_level * mean_stddev < mean / 1000.0
+
   def __add__(self, other):
     self.traces += other.traces
     self.errors += other.errors
     self.timeouts += other.timeouts
     self.near_timeouts += other.near_timeouts
     self.runnable_durations += other.runnable_durations
+    self.trace_index.update(other.trace_index)
     return self
 
   def __str__(self):  # pragma: no cover
@@ -251,6 +281,8 @@ class NullMeasurement(object):
 def Unzip(iterable):
   left = []
   right = []
+  # TODO(sergiyb): Make this iter through results as they arrive instead of
+  # waiting until all results are available.
   for l, r in iterable:
     left.append(l)
     right.append(r)
@@ -332,6 +364,9 @@ class Node(object):
 
   def AppendChild(self, child):
     self._children.append(child)
+
+  def ChildIterator(self):
+    return iter(self._children)
 
 
 class DefaultSentinel(Node):
@@ -446,15 +481,6 @@ class RunnableConfig(GraphConfig):
   def main(self):
     return self._suite.get('main', '')
 
-  def PostProcess(self, outputs_iter):
-    if self.results_processor:
-      def it():
-        for i, output in enumerate(outputs_iter()):
-          yield RunResultsProcessor(self.results_processor, output, i + 1)
-      return it
-    else:
-      return outputs_iter
-
   def ChangeCWD(self, suite_path):
     """Changes the cwd to to path defined in the current graph.
 
@@ -486,9 +512,51 @@ class RunnableConfig(GraphConfig):
         args=self.GetCommandFlags(extra_flags=extra_flags),
         timeout=self.timeout or 60)
 
-  def Run(self, runner, trybot):
-    """Iterates over several runs and handles the output for all traces."""
-    output, output_secondary = Unzip(runner())
+  def ConsumeOutput(self, output, count):
+    """Consumes output from the test run and generates results."""
+    if self.results_processor:
+      output = RunResultsProcessor(self.results_processor, output, count)
+
+    # Extract regular measurements.
+    measurements = [
+      trace.CreateMeasurement(perform_measurement) for trace in trace_configs]
+    for measurement in measurements:
+      measurement.ConsumeOutput(output)
+    results = reduce(lambda r, m: r + m.GetResults(), measurements, Results())
+
+    # Extract timing information.
+    results.runnable_durations.append({
+      'graphs': self.graphs,
+      'durations': [output.duration],
+      'timeout': self.timeout,
+    })
+
+
+    # Compute total metric.
+    if not results.traces or not calc_total:
+      return results
+
+
+
+  # Assume all traces have the same structure.
+  if len(set(map(lambda t: len(t['results']), res.traces))) != 1:
+    res.errors.append('Not all traces have the same number of results.')
+    return res
+
+  # Calculate the geometric means for all traces. Above we made sure that
+  # there is at least one trace and that the number of results is the same
+  # for each trace.
+  n_results = len(res.traces[0]['results'])
+  total_results = [GeometricMean(t['results'][i] for t in res.traces)
+                   for i in range(0, n_results)]
+  res.traces.append({
+    'graphs': graph_names + ['Total'],
+    'units': res.traces[0]['units'],
+    'results': total_results,
+    'stddev': '',
+  })
+  return res
+
     return (
         AccumulateResults(
             self.graphs,
@@ -579,7 +647,6 @@ def FlattenRunnables(node, node_cb):
 class Platform(object):
   def __init__(self, args):
     self.shell_dir = args.shell_dir
-    self.shell_dir_secondary = args.shell_dir_secondary
     self.extra_flags = args.extra_flags.split()
     self.args = args
 
@@ -623,7 +690,7 @@ class Platform(object):
       logging.warning('>>> Test crashed with exit code %d.', output.exit_code)
     return output
 
-  def Run(self, runnable, count):
+  def Run(self, runnable, count, secondary):
     """Execute the benchmark's main file.
 
     If args.shell_dir_secondary is specified, the benchmark is run twice, e.g.
@@ -631,11 +698,13 @@ class Platform(object):
     Args:
       runnable: A Runnable benchmark instance.
       count: The number of this (repeated) run.
-    Returns: A tuple with the two benchmark outputs. The latter will be None if
-             args.shell_dir_secondary was not specified.
+      secondary: True if secondary run should be executed.
+    Returns:
+      A tuple with the two benchmark outputs. The latter will be NULL_OUTPUT if
+      secondary is False.
     """
     output = self._LoggedRun(runnable, count, secondary=False)
-    if self.shell_dir_secondary:
+    if secondary:
       return output, self._LoggedRun(runnable, count, secondary=True)
     else:
       return output, NULL_OUTPUT
@@ -927,6 +996,12 @@ def Main(argv):
                       '--filter=JSTests/TypedArrays/ will run only TypedArray '
                       'benchmarks from the JSTests suite.',
                       default='')
+  parser.add_argument('--confidence-level', type=int,
+                      help='Repeatedly runs each benchmark until specified '
+                      'confidence level is reached. The value is interpreted '
+                      'as the number of standard deviations from the mean that '
+                      'all values must lie within. Ignores the run_count '
+                      'parameter in the suite config.')
   parser.add_argument('--dump-logcats-to',
                       help='Writes logcat output from each test into specified '
                       'directory. Only supported for android targets.')
@@ -1033,29 +1108,33 @@ def Main(argv):
         durations = []
         durations_secondary = []
 
-        def Runner():
-          """Output generator that reruns several times."""
-          for i in range(0, max(1, runnable.run_count)):
-            attempts_left = runnable.retry_count + 1
-            while attempts_left:
-              output, output_secondary = platform.Run(runnable, i)
-              if output.IsSuccess() and output_secondary.IsSuccess():
-                durations.append(output.duration)
-                if output_secondary is not NULL_OUTPUT:
-                  durations_secondary.append(output_secondary.duration)
-                yield output, output_secondary
-                break
-              attempts_left -= 1
-              if not attempts_left:  # ignore failures until last attempt
-                have_failed_tests[0] = True
-              else:
-                logging.info('>>> Retrying suite: %s', runnable_name)
+        def RunGenerator(runnable):
+          if args.confidence_level:
+            counter = 0
+            while not results.HasEnoughRuns(runnable, args.confidence_level):
+              yield counter
+              counter += 1
+          else:
+            for i in range(0, max(1, runnable.run_count)):
+              yield i
 
-        # Let runnable iterate over all runs and handle output.
-        result, result_secondary = runnable.Run(
-          Runner, trybot=args.shell_dir_secondary)
-        results += result
-        results_secondary += result_secondary
+        for i in RunGenerator(runnable, results):
+          attempts_left = runnable.retry_count + 1
+          while attempts_left:
+            output, output_secondary = platform.Run(
+                runnable, i, secondary=args.shell_dir_secondary)
+            if output.IsSuccess() and output_secondary.IsSuccess():
+              results += runnable.ConsumeOutput(output, i)
+              if output_secondary is not NULL_OUTPUT:
+                results_secondary += runnable.ConsumeOutput(output_secondary)
+              break
+
+            attempts_left -= 1
+            if not attempts_left:  # ignore failures until last attempt
+              have_failed_tests[0] = True
+            else:
+              logging.info('>>> Retrying suite: %s', runnable_name)
+
         if runnable.has_timeouts:
           results.timeouts.append(runnable_name)
         if runnable.has_near_timeouts:

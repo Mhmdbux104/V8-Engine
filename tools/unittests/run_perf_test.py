@@ -7,9 +7,7 @@
 from __future__ import print_function
 
 from collections import namedtuple
-import coverage
 import json
-import mock
 import os
 import platform
 import shutil
@@ -17,6 +15,9 @@ import subprocess
 import sys
 import tempfile
 import unittest
+
+import coverage
+import mock
 
 # Requires python-coverage and python-mock. Native python coverage
 # version >= 3.7.1 should be installed to get the best speed.
