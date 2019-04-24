@@ -474,15 +474,18 @@ using v8::tracing::TracedValue;
 std::atomic<uint32_t> CpuProfile::last_id_;
 
 CpuProfile::CpuProfile(CpuProfiler* profiler, const char* title,
-                       bool record_samples, ProfilingMode mode)
+                       bool record_samples, ProfilingMode mode,
+                       base::TimeDelta sampling_interval)
     : title_(title),
       record_samples_(record_samples),
       mode_(mode),
+      sampling_interval_(sampling_interval),
       start_time_(base::TimeTicks::HighResolutionNow()),
       top_down_(profiler->isolate()),
       profiler_(profiler),
       streaming_next_sample_(0),
-      id_(++last_id_) {
+      id_(++last_id_),
+      next_sample_delta_(base::TimeDelta()) {
   auto value = TracedValue::Create();
   value->SetDouble("startTime",
                    (start_time_ - base::TimeTicks()).InMicroseconds());
@@ -490,11 +493,30 @@ CpuProfile::CpuProfile(CpuProfiler* profiler, const char* title,
                               "Profile", id_, "data", std::move(value));
 }
 
+bool CpuProfile::CheckSubsample(int64_t source_sampling_interval_us) {
+  DCHECK_GE(source_sampling_interval_us, 0);
+
+  // If the sampling source's sampling interval is 0, record as many samples
+  // are possible irrespective of the profile's sampling interval. Manually
+  // taken samples (via CollectSample) fall into this case as well.
+  if (source_sampling_interval_us == 0) return true;
+
+  next_sample_delta_ -=
+      base::TimeDelta::FromMicroseconds(source_sampling_interval_us);
+  if (next_sample_delta_ <= base::TimeDelta()) {
+    next_sample_delta_ = sampling_interval_;
+    return true;
+  }
+  return false;
+}
+
 void CpuProfile::AddPath(base::TimeTicks timestamp,
                          const ProfileStackTrace& path, int src_line,
-                         bool update_stats) {
+                         bool update_stats, int64_t sampling_interval_us) {
   ProfileNode* top_frame_node =
       top_down_.AddPathFromEnd(path, src_line, update_stats, mode_);
+
+  if (!CheckSubsample(sampling_interval_us)) return;
 
   if (record_samples_ && !timestamp.IsNull()) {
     samples_.push_back({top_frame_node, timestamp, src_line});
@@ -698,7 +720,8 @@ CpuProfilesCollection::CpuProfilesCollection(Isolate* isolate)
 
 bool CpuProfilesCollection::StartProfiling(const char* title,
                                            bool record_samples,
-                                           ProfilingMode mode) {
+                                           ProfilingMode mode,
+                                           base::TimeDelta sampling_interval) {
   current_profiles_semaphore_.Wait();
   if (static_cast<int>(current_profiles_.size()) >= kMaxSimultaneousProfiles) {
     current_profiles_semaphore_.Signal();
@@ -712,12 +735,11 @@ bool CpuProfilesCollection::StartProfiling(const char* title,
       return true;
     }
   }
-  current_profiles_.emplace_back(
-      new CpuProfile(profiler_, title, record_samples, mode));
+  current_profiles_.emplace_back(new CpuProfile(
+      profiler_, title, record_samples, mode, sampling_interval));
   current_profiles_semaphore_.Signal();
   return true;
 }
-
 
 CpuProfile* CpuProfilesCollection::StopProfiling(const char* title) {
   const int title_len = StrLength(title);
@@ -763,15 +785,34 @@ void CpuProfilesCollection::RemoveProfile(CpuProfile* profile) {
   finished_profiles_.erase(pos);
 }
 
+namespace {
+
+int64_t GreatestCommonDivisor(int64_t a, int64_t b) {
+  return b ? GreatestCommonDivisor(b, a % b) : a;
+}
+
+}  // namespace
+
+base::TimeDelta CpuProfilesCollection::GetCommonSamplingInterval() const {
+  int64_t interval_us = 0;
+  for (const auto& profiler : current_profiles_) {
+    int64_t profiler_interval_us =
+        profiler->sampling_interval().InMicroseconds();
+    interval_us = GreatestCommonDivisor(interval_us, profiler_interval_us);
+  }
+  return base::TimeDelta::FromMicroseconds(interval_us);
+}
+
 void CpuProfilesCollection::AddPathToCurrentProfiles(
     base::TimeTicks timestamp, const ProfileStackTrace& path, int src_line,
-    bool update_stats) {
+    bool update_stats, int64_t sampling_interval_us) {
   // As starting / stopping profiles is rare relatively to this
   // method, we don't bother minimizing the duration of lock holding,
   // e.g. copying contents of the list to a local vector.
   current_profiles_semaphore_.Wait();
   for (const std::unique_ptr<CpuProfile>& profile : current_profiles_) {
-    profile->AddPath(timestamp, path, src_line, update_stats);
+    profile->AddPath(timestamp, path, src_line, update_stats,
+                     sampling_interval_us);
   }
   current_profiles_semaphore_.Signal();
 }
@@ -905,7 +946,8 @@ void ProfileGenerator::RecordTickSample(const TickSample& sample) {
   }
 
   profiles_->AddPathToCurrentProfiles(sample.timestamp, stack_trace, src_line,
-                                      sample.update_stats);
+                                      sample.update_stats,
+                                      sample.sampling_interval_us);
 }
 
 CodeEntry* ProfileGenerator::EntryForVMState(StateTag tag) {
