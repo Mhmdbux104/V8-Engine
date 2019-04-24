@@ -249,8 +249,8 @@ class TestCase(object):
     if self._get_timeout_param() == TIMEOUT_LONG:
       timeout *= 10
 
-    # TODO(majeski): make it slow outcome dependent.
-    timeout *= 2
+    if self.is_slow:
+      timeout *= 4
     return timeout
 
   def get_shell(self):
