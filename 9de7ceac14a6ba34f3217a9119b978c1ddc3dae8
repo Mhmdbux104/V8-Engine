@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "f82b7269_4968dad3",
+        "filename": "src/builtins/regexp-replace.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-24T07:01:17Z",
+      "side": 1,
+      "message": "I meant kInitialCapacity for the capacity and kInitialLength for the length, which we currently pass a literal 0 :)",
+      "parentUuid": "31c7d620_23ee752c",
+      "revId": "9de7ceac14a6ba34f3217a9119b978c1ddc3dae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1b41f851_4feea555",
         "filename": "src/builtins/regexp-replace.tq",
         "patchSetId": 8
