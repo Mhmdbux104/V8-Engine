@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a771894b_ff8c5963",
+        "filename": "src/builtins/proxy-get-property.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-04-24T11:51:32Z",
+      "side": 1,
+      "message": "Nit: The {name} param can be narrowed down to HeapObject.",
+      "range": {
+        "startLine": 15,
+        "startChar": 36,
+        "endLine": 15,
+        "endChar": 42
+      },
+      "revId": "e99dfd50700a62ab6367a092b59ee371c0ee316e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
