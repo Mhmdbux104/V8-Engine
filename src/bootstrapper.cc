@@ -4196,8 +4196,6 @@ void Genesis::InitializeGlobal_harmony_sharedarraybuffer() {
 }
 
 void Genesis::InitializeGlobal_harmony_string_matchall() {
-  if (!FLAG_harmony_string_matchall) return;
-
   {  // String.prototype.matchAll
     Handle<JSFunction> string_fun(native_context()->string_function(),
                                   isolate());
