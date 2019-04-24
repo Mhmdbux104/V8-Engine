@@ -7728,6 +7728,7 @@ Handle<NumberDictionary> NumberDictionary::Set(
 }
 
 void NumberDictionary::CopyValuesTo(FixedArray elements) {
+  DCHECK_NE(0, NumberOfElements());
   ReadOnlyRoots roots = GetReadOnlyRoots();
   int pos = 0;
   int capacity = this->Capacity();

@@ -214,9 +214,12 @@ Object RemoveArrayHoles(Isolate* isolate, Handle<JSReceiver> receiver,
     AllocationType allocation = ObjectInYoungGeneration(*object)
                                     ? AllocationType::kYoung
                                     : AllocationType::kOld;
+    int nof_elements = dict->NumberOfElements();
     Handle<FixedArray> fast_elements =
-        isolate->factory()->NewFixedArray(dict->NumberOfElements(), allocation);
-    dict->CopyValuesTo(*fast_elements);
+        isolate->factory()->NewFixedArray(nof_elements, allocation);
+    if (nof_elements) {
+      dict->CopyValuesTo(*fast_elements);
+    }
 
     JSObject::SetMapAndElements(object, new_map, fast_elements);
     JSObject::ValidateElements(*object);
