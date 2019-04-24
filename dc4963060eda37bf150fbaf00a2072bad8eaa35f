@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "670e862b_db50587f",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 2484,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-04-24T14:09:22Z",
+      "side": 1,
+      "message": "I verified the generated code to make sure Smi checks are not repeated. But for the micro-benchmark in question, indeed, this is not measured.\n\nThis magic is implemented in the generic Cast macro, which has an overload for HeapObject that doesn\u0027t Smi-check. Plus the fact that typeswitch computes a better type for later cases by subtracting types checked earlier. And since Object is (HeapObject|Smi), the Torque type system knows that Object - Number is HeapObject.",
+      "parentUuid": "309946b5_91eaa468",
+      "revId": "dc4963060eda37bf150fbaf00a2072bad8eaa35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4635957e_1d532738",
         "filename": "src/builtins/base.tq",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2019-04-24T13:56:57Z",
       "side": 1,
       "message": "This is unreachable, right? We could just put `unreachable;` here.",
+      "revId": "dc4963060eda37bf150fbaf00a2072bad8eaa35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d03f3634_af66c147",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 2505,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-04-24T14:09:22Z",
+      "side": 1,
+      "message": "Right! Turbofan actually optimizes this one away anyway, but Torque doesn\u0027t know it\u0027s unreachable.",
+      "parentUuid": "4635957e_1d532738",
       "revId": "dc4963060eda37bf150fbaf00a2072bad8eaa35f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
