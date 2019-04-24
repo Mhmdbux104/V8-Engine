@@ -851,7 +851,7 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
         var_accessor_holder.Bind(receiver);
         Goto(&accessor);
       } else {
-        Goto(&overwrite);
+        Goto(slow);
       }
 
       BIND(&overwrite);

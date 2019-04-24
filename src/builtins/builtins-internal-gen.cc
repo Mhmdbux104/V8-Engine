@@ -599,6 +599,46 @@ TF_BUILTIN(DeleteProperty, DeletePropertyBaseAssembler) {
   }
 }
 
+// ES #sec-copydataproperties
+TF_BUILTIN(CopyDataProperties, CodeStubAssembler) {
+  TNode<JSObject> target = CAST(Parameter(Descriptor::kTarget));
+  TNode<Object> source = CAST(Parameter(Descriptor::kSource));
+  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+
+  CSA_ASSERT(this, WordNotEqual(target, source));
+
+  Label if_noelements(this), if_notjsobject(this, Label::kDeferred),
+      if_runtime(this, Label::kDeferred);
+
+  GotoIfNot(TaggedIsNotSmi(source), &if_runtime);
+  TNode<Map> source_map = LoadMap(CAST(source));
+  GotoIfNot(IsJSObjectMap(source_map), &if_notjsobject);
+
+  TNode<FixedArrayBase> source_elements = LoadElements(CAST(source));
+  GotoIf(IsEmptyFixedArray(source_elements), &if_noelements);
+  Branch(IsEmptySlowElementDictionary(source_elements), &if_noelements,
+         &if_runtime);
+
+  BIND(&if_noelements);
+  {
+    ForEachEnumerableOwnProperty(
+        context, source_map, CAST(source), kEnumerationOrder,
+        [=](TNode<Name> key, TNode<Object> value) {
+          CallBuiltin(Builtins::kSetPropertyInLiteral, context, target, key,
+                      value);
+        },
+        &if_runtime);
+    Return(UndefinedConstant());
+  }
+
+  BIND(&if_notjsobject);
+  GotoIfNot(IsNullOrUndefined(source), &if_runtime);
+  Return(UndefinedConstant());
+
+  BIND(&if_runtime);
+  TailCallRuntime(Runtime::kCopyDataProperties, context, target, source);
+}
+
 TF_BUILTIN(ForInEnumerate, CodeStubAssembler) {
   Node* receiver = Parameter(Descriptor::kReceiver);
   Node* context = Parameter(Descriptor::kContext);
