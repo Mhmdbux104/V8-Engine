@@ -46,6 +46,30 @@
       "revId": "2d74bf5085af3379134d44e52e83e3b5ed01f06c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a880420a_6a452ef8",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-04-24T09:01:18Z",
+      "side": 1,
+      "message": "+1, I am not familiar with WasmCodeManager. Deferring this to Michael.",
+      "parentUuid": "f96b54a3_a8ebf212",
+      "range": {
+        "startLine": 1095,
+        "startChar": 78,
+        "endLine": 1096,
+        "endChar": 57
+      },
+      "revId": "2d74bf5085af3379134d44e52e83e3b5ed01f06c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
