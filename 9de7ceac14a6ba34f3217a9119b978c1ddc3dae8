@@ -125,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "9721be46_4a4aea04",
+        "filename": "src/builtins/regexp-replace.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-04-24T12:06:28Z",
+      "side": 1,
+      "message": "Done, ooof.",
+      "parentUuid": "f82b7269_4968dad3",
+      "revId": "9de7ceac14a6ba34f3217a9119b978c1ddc3dae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b41f851_4feea555",
         "filename": "src/builtins/regexp-replace.tq",
         "patchSetId": 8
