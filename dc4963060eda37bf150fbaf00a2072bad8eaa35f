@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e77de658_46811f69",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 2484,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-24T13:56:57Z",
+      "side": 1,
+      "message": "So if we check for Number first, the following cases don\u0027t repeat the smi check? Neat.. Where is this implemented?",
+      "revId": "dc4963060eda37bf150fbaf00a2072bad8eaa35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4635957e_1d532738",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 2505,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-24T13:56:57Z",
+      "side": 1,
+      "message": "This is unreachable, right? We could just put `unreachable;` here.",
+      "revId": "dc4963060eda37bf150fbaf00a2072bad8eaa35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
