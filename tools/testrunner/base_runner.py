@@ -696,7 +696,7 @@ class BaseTestRunner(object):
     # TODO(machenbach): Remove temporary hard-coded timeout when infra side is
     # removed.
     if options.buildbot:
-      options.timeout = 200
+      options.timeout = 120
     timeout = options.timeout * self._timeout_scalefactor(options)
     return TestConfig(
         command_prefix=options.command_prefix,
