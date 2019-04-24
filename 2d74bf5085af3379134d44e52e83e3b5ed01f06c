@@ -94,6 +94,30 @@
       "revId": "2d74bf5085af3379134d44e52e83e3b5ed01f06c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6897f69b_1cb182d3",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2019-04-24T22:11:04Z",
+      "side": 1,
+      "message": "Yes, I was looking for an elegant way to disable unwind info for tests that artificially set max_committed_code_space_ to as small value calling SetMaxCommittedMemoryForTesting(). \nYour idea of explicitly using a flag is much cleaner.",
+      "parentUuid": "4a5bd416_2812beda",
+      "range": {
+        "startLine": 1095,
+        "startChar": 78,
+        "endLine": 1096,
+        "endChar": 57
+      },
+      "revId": "2d74bf5085af3379134d44e52e83e3b5ed01f06c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
