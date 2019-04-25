@@ -46,6 +46,30 @@
       "revId": "cb2d4b301eaa1cb23f8e197b1debd98692e0351d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9198ec33_deb9425f",
+        "filename": "test/mjsunit/compiler/array-slice-clone.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-04-25T06:42:51Z",
+      "side": 1,
+      "message": "My bad, I only checked the diff for the reland. The only idea I have left is to move the \"%PrepareFunctionForOptimization(slice)\" call (line 467) further up next to the other one.",
+      "parentUuid": "fd40083a_9e4488db",
+      "range": {
+        "startLine": 471,
+        "startChar": 0,
+        "endLine": 472,
+        "endChar": 28
+      },
+      "revId": "cb2d4b301eaa1cb23f8e197b1debd98692e0351d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
