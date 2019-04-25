@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46339583_18492899",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-04-25T07:47:46Z",
+      "side": 1,
+      "message": "Nit: CHECK_LE(bytes, INT_MAX) will produce a nicer error message when it fails.",
+      "revId": "b664d59dee7a566b97056707ed7d9a338d209398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
