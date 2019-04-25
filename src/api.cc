@@ -3028,6 +3028,10 @@ bool StackFrame::IsWasm() const {
   return i::StackTraceFrame::IsWasm(Utils::OpenHandle(this));
 }
 
+bool StackFrame::IsBuiltin() const {
+  return i::StackTraceFrame::IsBuiltin(Utils::OpenHandle(this));
+}
+
 // --- J S O N ---
 
 MaybeLocal<Value> JSON::Parse(Local<Context> context,

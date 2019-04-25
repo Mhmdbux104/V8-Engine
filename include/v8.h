@@ -1901,6 +1901,11 @@ class V8_EXPORT StackFrame {
    * Returns whether or not the associated functions is defined in wasm.
    */
   bool IsWasm() const;
+
+  /**
+   * Returns whether or not the associated function is a V8 Builtin.
+   */
+  bool IsBuiltin() const;
 };
 
 

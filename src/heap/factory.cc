@@ -3944,8 +3944,11 @@ Handle<StackFrameInfo> Factory::NewStackFrameInfo(
   if (!is_wasm) {
     Handle<Object> function = it.Frame()->GetFunction();
     if (function->IsJSFunction()) {
-      function_name =
-          JSFunction::GetDebugName(Handle<JSFunction>::cast(function));
+      Handle<JSFunction> fun = Handle<JSFunction>::cast(function);
+      function_name = JSFunction::GetDebugName(fun);
+
+      const bool is_builtin = fun->shared()->HasBuiltinId();
+      info->set_is_builtin(is_builtin);
     }
   }
   info->set_function_name(*function_name);
