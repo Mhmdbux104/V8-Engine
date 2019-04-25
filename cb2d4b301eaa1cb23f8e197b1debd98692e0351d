@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "507f0558_b89e08ba",
+        "filename": "test/mjsunit/compiler/array-slice-clone.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-04-25T05:27:37Z",
+      "side": 1,
+      "message": "The reason these sometimes fail is Bytecode flushing, resulting in no feedback for Turbofan and an immediate deopt.\n\nThe solution for this is currently to add \"%PrepareFunctionForOptimization\" calls, as these prevent the bytecode from being flushed. (See https://chromium-review.googlesource.com/c/v8/v8/+/1564202 for another example).",
+      "range": {
+        "startLine": 471,
+        "startChar": 0,
+        "endLine": 472,
+        "endChar": 28
+      },
+      "revId": "cb2d4b301eaa1cb23f8e197b1debd98692e0351d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
