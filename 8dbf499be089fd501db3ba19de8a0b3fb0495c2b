@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d526c13c_03fc573f",
+        "filename": "src/libplatform/tracing/perfetto-consumer.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-25T13:58:55Z",
+      "side": 1,
+      "message": "I added a few sentences, does that help?",
+      "parentUuid": "9914bc85_3670d8bc",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "af90ef12_5ea5d4c0",
         "filename": "src/libplatform/tracing/perfetto-consumer.h",
         "patchSetId": 42
@@ -33,6 +51,24 @@
       "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03c4de15_2c236b10",
+        "filename": "src/libplatform/tracing/perfetto-consumer.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-25T13:58:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af90ef12_5ea5d4c0",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "13185fd7_ef5486b5",
+        "filename": "src/libplatform/tracing/perfetto-consumer.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-25T13:58:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "924b303a_b420bb24",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64934145_bb4dc192",
         "filename": "src/libplatform/tracing/perfetto-consumer.h",
         "patchSetId": 42
@@ -67,6 +121,24 @@
       "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a5db6f6_0dd3298c",
+        "filename": "src/libplatform/tracing/perfetto-consumer.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-25T13:58:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64934145_bb4dc192",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "a8736734_b793ddea",
+        "filename": "src/libplatform/tracing/perfetto-producer.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-25T13:58:55Z",
+      "side": 1,
+      "message": "It\u0027s slightly complicated because producer_ is not always set on PerfettoTracingContext so we would first have to check producer is set, which means we need to sync on access to producer... it gets messy :(. Moved the set_recording into StartDataSource(), that fixed some other problems, thanks!",
+      "parentUuid": "d0ad4393_a8175b90",
+      "range": {
+        "startLine": 21,
+        "startChar": 41,
+        "endLine": 21,
+        "endChar": 54
+      },
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ed1f63b_c4d2155a",
         "filename": "src/libplatform/tracing/perfetto-producer.cc",
         "patchSetId": 42
@@ -107,6 +203,24 @@
       "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d8d060e_129bd2d2",
+        "filename": "src/libplatform/tracing/perfetto-producer.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-25T13:58:55Z",
+      "side": 1,
+      "message": "Not needed anymore",
+      "parentUuid": "8ed1f63b_c4d2155a",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -133,6 +247,30 @@
     },
     {
       "key": {
+        "uuid": "28884eca_7827be26",
+        "filename": "src/libplatform/tracing/perfetto-producer.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-25T13:58:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "931df395_e0f8bede",
+      "range": {
+        "startLine": 43,
+        "startChar": 66,
+        "endLine": 43,
+        "endChar": 67
+      },
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b991b684_175fa353",
         "filename": "src/libplatform/tracing/perfetto-producer.h",
         "patchSetId": 42
@@ -147,6 +285,24 @@
       "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eca0e291_9c89c509",
+        "filename": "src/libplatform/tracing/perfetto-producer.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-25T13:58:55Z",
+      "side": 1,
+      "message": "1. This gets stored as a uint32_t in DataSourceConfig though which is where we get it from.. in the proto definition its a uint32: `optional uint32 target_buffer \u003d 2;`. Maybe Perfetto should use uint32_t internally instead?\n2. No, target_buffer_ is only ever set once by the service per tracing session. It doesn\u0027t need to be atomic actually because it should be guarded by `set_recording(true)`. Now that I\u0027ve fixed that, this can be a normal uint",
+      "parentUuid": "b991b684_175fa353",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -167,6 +323,24 @@
     },
     {
       "key": {
+        "uuid": "4bcf328c_9aa43b8d",
+        "filename": "src/libplatform/tracing/perfetto-shared-memory.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-25T13:58:55Z",
+      "side": 1,
+      "message": "We can\u0027t use internal from here or anything that relies on platform :(. I\u0027ll use memalign for now but actually this needs to work cross-platform somehow. I\u0027ve opened a bug and put a TODO as well: https://bugs.chromium.org/p/chromium/issues/detail?id\u003d956543",
+      "parentUuid": "c0e600e1_e467b772",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "445b03c1_f4289b70",
         "filename": "src/libplatform/tracing/perfetto-tasks.cc",
         "patchSetId": 42
@@ -181,6 +355,24 @@
       "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d7bdfa1_c28f2dd8",
+        "filename": "src/libplatform/tracing/perfetto-tasks.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-25T13:58:55Z",
+      "side": 1,
+      "message": "That looks right, thanks",
+      "parentUuid": "445b03c1_f4289b70",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -201,6 +393,24 @@
     },
     {
       "key": {
+        "uuid": "bc74902e_3cb91215",
+        "filename": "src/libplatform/tracing/perfetto-tasks.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-25T13:58:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9756803_43b166c5",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2ef5e12_f4a5fc06",
         "filename": "src/libplatform/tracing/perfetto-tasks.cc",
         "patchSetId": 42
@@ -212,6 +422,30 @@
       "writtenOn": "2019-04-23T17:14:02Z",
       "side": 1,
       "message": "This is a dangerous assumption -- Perfetto could start calling this from arbitrary threads at any time even if it doesn\u0027t currently.",
+      "range": {
+        "startLine": 34,
+        "startChar": 34,
+        "endLine": 34,
+        "endChar": 50
+      },
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31275027_0416f72f",
+        "filename": "src/libplatform/tracing/perfetto-tasks.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-25T13:58:55Z",
+      "side": 1,
+      "message": "Fair... I can try to add this in a follow-up but it will involve changing DefaultWorkerThreadsTaskRunner",
+      "parentUuid": "c2ef5e12_f4a5fc06",
       "range": {
         "startLine": 34,
         "startChar": 34,
@@ -247,6 +481,30 @@
     },
     {
       "key": {
+        "uuid": "48776f22_71353b33",
+        "filename": "src/libplatform/tracing/perfetto-tasks.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-25T13:58:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94bd1637_57b14eab",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 6
+      },
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f671502_624fb41a",
         "filename": "src/libplatform/tracing/perfetto-tasks.h",
         "patchSetId": 42
@@ -264,6 +522,24 @@
     },
     {
       "key": {
+        "uuid": "96184989_0899c5aa",
+        "filename": "src/libplatform/tracing/perfetto-tasks.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-25T13:58:55Z",
+      "side": 1,
+      "message": "I think the std::move combined with PostTask(*lambda literal*) will result in no copy",
+      "parentUuid": "9f671502_624fb41a",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a235b87c_2a5302e6",
         "filename": "src/libplatform/tracing/perfetto-tracing-context.cc",
         "patchSetId": 42
@@ -275,6 +551,30 @@
       "writtenOn": "2019-04-23T17:14:02Z",
       "side": 1,
       "message": "I think I need to think about this a bit more, but it maybe preferable to stop tracing in the service, wait for it to acknowledge and then tear things down more gracefully. One difficulty will be letting other threads trace safely while all of this is going on.",
+      "range": {
+        "startLine": 32,
+        "startChar": 3,
+        "endLine": 32,
+        "endChar": 4
+      },
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2800c93_44e431a6",
+        "filename": "src/libplatform/tracing/perfetto-tracing-context.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-25T13:58:55Z",
+      "side": 1,
+      "message": "Yeh, most issues I ran into come from other threads trying to log trace events during startup/shutdown. At the moment tsan is happy with this ordering",
+      "parentUuid": "a235b87c_2a5302e6",
       "range": {
         "startLine": 32,
         "startChar": 3,
@@ -322,6 +622,24 @@
     },
     {
       "key": {
+        "uuid": "9bc38de0_e6f9ff9b",
+        "filename": "src/libplatform/tracing/perfetto-tracing-context.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-25T13:58:55Z",
+      "side": 1,
+      "message": "Yeah I can\u0027t remember why I did it this whacky way, it works fine if I just call .reset(). Probably to work around some other weirdness that has since been fixed. Jakob, I documented the lifecycle a bit in the header.",
+      "parentUuid": "24d08965_a4dc3cef",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4524f78_6f02fd02",
         "filename": "src/libplatform/tracing/perfetto-tracing-context.cc",
         "patchSetId": 42
@@ -342,6 +660,30 @@
       "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc8e0ae1_bec35c18",
+        "filename": "src/libplatform/tracing/perfetto-tracing-context.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-25T13:58:55Z",
+      "side": 1,
+      "message": "Thanks nice catch, I added a few lines to the AddTraceEventMultiThreaded test that causes this to crash under TSAN. Added a mutex.",
+      "parentUuid": "d4524f78_6f02fd02",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 22
+      },
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -392,6 +734,30 @@
     },
     {
       "key": {
+        "uuid": "25731773_3c77de35",
+        "filename": "src/libplatform/tracing/perfetto-tracing-context.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-25T13:58:55Z",
+      "side": 1,
+      "message": "I think we can actually just use this writers_to_finalize_ vector. We guarantee that every writer is destroyed on TearDown(). With TLS destructors we could be slightly more effective by destroying them earlier, but I think the common case in V8 is that we create a threads once and re-use them.",
+      "parentUuid": "b00a0d47_f4c8f139",
+      "range": {
+        "startLine": 75,
+        "startChar": 39,
+        "endLine": 75,
+        "endChar": 65
+      },
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d38e90e3_1796674a",
         "filename": "src/libplatform/tracing/perfetto-tracing-context.cc",
         "patchSetId": 42
@@ -409,6 +775,24 @@
     },
     {
       "key": {
+        "uuid": "67f4509e_5e42d2a5",
+        "filename": "src/libplatform/tracing/perfetto-tracing-context.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-25T13:58:55Z",
+      "side": 1,
+      "message": "Yep. I\u0027ve added some comments at the top of the header to try to explain the life cycle",
+      "parentUuid": "d38e90e3_1796674a",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9154a7e9_dbeec358",
         "filename": "src/libplatform/tracing/perfetto-tracing-context.cc",
         "patchSetId": 42
@@ -423,6 +807,24 @@
       "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "677656d8_67fa42cd",
+        "filename": "src/libplatform/tracing/perfetto-tracing-context.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-25T13:58:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9154a7e9_dbeec358",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -449,6 +851,30 @@
     },
     {
       "key": {
+        "uuid": "c817f265_1cde0b64",
+        "filename": "src/libplatform/tracing/perfetto-tracing-context.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-25T13:58:55Z",
+      "side": 1,
+      "message": "true, removed comment",
+      "parentUuid": "d430e021_f2d6d792",
+      "range": {
+        "startLine": 23,
+        "startChar": 14,
+        "endLine": 23,
+        "endChar": 31
+      },
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6efde3ef_d2770455",
         "filename": "src/libplatform/tracing/perfetto-tracing-context.h",
         "patchSetId": 42
@@ -463,6 +889,24 @@
       "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2590a08_0e6e9be2",
+        "filename": "src/libplatform/tracing/perfetto-tracing-context.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-25T13:58:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6efde3ef_d2770455",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -483,6 +927,24 @@
     },
     {
       "key": {
+        "uuid": "d1062cfb_e5b64034",
+        "filename": "src/libplatform/tracing/perfetto-tracing-context.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-25T13:58:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc990ec3_f1928d5f",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bda7054e_dabc4fa5",
         "filename": "src/libplatform/tracing/tracing-controller.cc",
         "patchSetId": 42
@@ -497,6 +959,24 @@
       "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6377c5a5_e1659ee7",
+        "filename": "src/libplatform/tracing/tracing-controller.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-25T13:58:55Z",
+      "side": 1,
+      "message": "I\u0027m not so fussed about this file, eventually the tests will fail if there is observable behaviour difference here, so current review should suffice but any more comments welcome",
+      "parentUuid": "bda7054e_dabc4fa5",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -517,6 +997,24 @@
     },
     {
       "key": {
+        "uuid": "f653b42c_68e0eac6",
+        "filename": "src/libplatform/tracing/tracing-controller.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-25T13:58:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0716dd6b_bb4be84a",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4dba61ab_a7ff7cb9",
         "filename": "src/libplatform/tracing/tracing-controller.cc",
         "patchSetId": 42
@@ -534,6 +1032,24 @@
     },
     {
       "key": {
+        "uuid": "50024526_a90a4559",
+        "filename": "src/libplatform/tracing/tracing-controller.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-25T13:58:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dba61ab_a7ff7cb9",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed9e47db_8aaf5511",
         "filename": "src/libplatform/tracing/tracing-controller.cc",
         "patchSetId": 42
@@ -548,6 +1064,24 @@
       "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f36c430c_5401f86d",
+        "filename": "src/libplatform/tracing/tracing-controller.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-25T13:58:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed9e47db_8aaf5511",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -574,6 +1108,30 @@
     },
     {
       "key": {
+        "uuid": "19679a9b_a0b334cf",
+        "filename": "src/libplatform/tracing/tracing-controller.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-25T13:58:55Z",
+      "side": 1,
+      "message": "Yep, I think we\u0027ll move to that eventually.",
+      "parentUuid": "4d27d7c5_a57ce4eb",
+      "range": {
+        "startLine": 172,
+        "startChar": 39,
+        "endLine": 172,
+        "endChar": 56
+      },
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8184d659_3926a7c9",
         "filename": "src/libplatform/tracing/tracing-controller.cc",
         "patchSetId": 42
@@ -588,6 +1146,24 @@
       "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c443176_58a7a479",
+        "filename": "src/libplatform/tracing/tracing-controller.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-25T13:58:55Z",
+      "side": 1,
+      "message": "Who knows ¯\\_(ツ)_/¯",
+      "parentUuid": "8184d659_3926a7c9",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -608,6 +1184,24 @@
     },
     {
       "key": {
+        "uuid": "d1e7be9b_abf35b36",
+        "filename": "src/libplatform/tracing/tracing-controller.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-25T13:58:55Z",
+      "side": 1,
+      "message": "It\u0027s the service that expects calls on the task runner thread not the consumer. I added a comment at the top of this function to explain why we are posting tasks.",
+      "parentUuid": "30f13f97_180bbf5a",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b75b8d64_35aa2849",
         "filename": "src/libplatform/tracing/tracing-controller.cc",
         "patchSetId": 42
@@ -622,6 +1216,24 @@
       "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb237a1f_9b12ea76",
+        "filename": "src/libplatform/tracing/tracing-controller.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-25T13:58:55Z",
+      "side": 1,
+      "message": "I added a sempahore that we can wait on, and commented this all a bit more in the PTC header",
+      "parentUuid": "b75b8d64_35aa2849",
+      "revId": "8dbf499be089fd501db3ba19de8a0b3fb0495c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
