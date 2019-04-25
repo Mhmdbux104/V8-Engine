@@ -2526,6 +2526,13 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     case kS390_LoadDouble:
       ASSEMBLE_LOAD_FLOAT(LoadDouble);
       break;
+    case kS390_LoadSimd128: {
+      AddressingMode mode = kMode_None;
+      MemOperand operand = i.MemoryOperand(&mode);
+      __ vl(i.OutputSimd128Register(), operand, Condition(0));
+      EmitWordLoadPoisoningIfNeeded(this, instr, i);
+      break;
+    }
     case kS390_StoreWord8:
       ASSEMBLE_STORE_INTEGER(StoreByte);
       break;
@@ -2555,6 +2562,13 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     case kS390_StoreDouble:
       ASSEMBLE_STORE_DOUBLE();
       break;
+    case kS390_StoreSimd128: {
+      size_t index = 0;
+      AddressingMode mode = kMode_None;
+      MemOperand operand = i.MemoryOperand(&mode, &index);
+      __ vst(i.InputSimd128Register(index), operand, Condition(0));
+      break;
+    }
     case kS390_Lay:
       __ lay(i.OutputRegister(), i.MemoryOperand());
       break;
@@ -2801,6 +2815,874 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     case kS390_Word64AtomicCompareExchangeUint64:
       ASSEMBLE_ATOMIC64_COMP_EXCHANGE_WORD64();
       break;
+
+    // start of SIMD instructions
+    // vector extract element
+    case kS390_F32x4ExtractLane: {
+      __ vrep(i.OutputDoubleRegister(), i.InputSimd128Register(0),
+              Operand(i.InputInt8(1)), Condition(2));
+      break;
+    }
+    case kS390_I32x4ExtractLane: {
+      __ vlgv(i.OutputRegister(), i.InputSimd128Register(0),
+              MemOperand(r0, i.InputInt8(1)), Condition(2));
+      break;
+    }
+    case kS390_I16x8ExtractLane: {
+      __ vlgv(i.OutputRegister(), i.InputSimd128Register(0),
+              MemOperand(r0, i.InputInt8(1)), Condition(1));
+      break;
+    }
+    case kS390_I8x16ExtractLane: {
+      __ vlgv(i.OutputRegister(), i.InputSimd128Register(0),
+              MemOperand(r0, i.InputInt8(1)), Condition(0));
+      break;
+    }
+    // vector replace element
+    case kS390_F32x4ReplaceLane: {
+      __ lgdr(kScratchReg, i.InputDoubleRegister(2));
+      __ srlg(kScratchReg, kScratchReg, Operand(32));
+      __ vlvg(i.OutputSimd128Register(), kScratchReg,
+              MemOperand(r0, i.InputInt8(1)), Condition(2));
+      break;
+    }
+    case kS390_I32x4ReplaceLane: {
+      if (instr->InputAt(2)->IsRegister()) {
+        __ vlvg(i.OutputSimd128Register(), i.InputRegister(2),
+                MemOperand(r0, i.InputInt8(1)), Condition(2));
+      } else {
+        __ vlef(i.OutputSimd128Register(), i.InputStackSlot(2),
+                Condition(i.InputInt8(1)));
+      }
+      break;
+    }
+    case kS390_I16x8ReplaceLane: {
+      if (instr->InputAt(2)->IsRegister()) {
+        __ vlvg(i.OutputSimd128Register(), i.InputRegister(2),
+                MemOperand(r0, i.InputInt8(1)), Condition(1));
+      } else {
+        __ vleh(i.OutputSimd128Register(), i.InputStackSlot(2),
+                Condition(i.InputInt8(1)));
+      }
+      break;
+    }
+    case kS390_I8x16ReplaceLane: {
+      if (instr->InputAt(2)->IsRegister()) {
+        __ vlvg(i.OutputSimd128Register(), i.InputRegister(2),
+                MemOperand(r0, i.InputInt8(1)), Condition(0));
+      } else {
+        __ vleb(i.OutputSimd128Register(), i.InputStackSlot(2),
+                Condition(i.InputInt8(1)));
+      }
+      break;
+    }
+    // vector replicate element
+    case kS390_F32x4Splat: {
+#ifdef V8_TARGET_BIG_ENDIAN
+      __ vrep(i.OutputSimd128Register(), i.InputDoubleRegister(0),
+              Operand(0), Condition(2));
+#else
+      __ vrep(i.OutputSimd128Register(), i.InputDoubleRegister(0),
+              Operand(1), Condition(2));
+#endif
+      break;
+    }
+    case kS390_I32x4Splat: {
+      Simd128Register dst = i.OutputSimd128Register();
+      __ vlvg(dst, i.InputRegister(0), MemOperand(r0, 0), Condition(2));
+      __ vrep(dst, dst, Operand(0), Condition(2));
+      break;
+    }
+    case kS390_I16x8Splat: {
+      Simd128Register dst = i.OutputSimd128Register();
+      __ vlvg(dst, i.InputRegister(0), MemOperand(r0, 0), Condition(1));
+      __ vrep(dst, dst, Operand(0), Condition(1));
+      break;
+    }
+    case kS390_I8x16Splat: {
+      Simd128Register dst = i.OutputSimd128Register();
+      __ vlvg(dst, i.InputRegister(0), MemOperand(r0, 0), Condition(0));
+      __ vrep(dst, dst, Operand(0), Condition(0));
+      break;
+    }
+    // vector binops
+    case kS390_F32x4Add: {
+      __ vfa(i.OutputSimd128Register(), i.InputSimd128Register(0),
+             i.InputSimd128Register(1), Condition(0), Condition(0),
+             Condition(2));
+      break;
+    }
+    case kS390_I32x4Add: {
+      __ va(i.OutputSimd128Register(), i.InputSimd128Register(0),
+            i.InputSimd128Register(1), Condition(0), Condition(0),
+            Condition(2));
+      break;
+    }
+    case kS390_I16x8Add: {
+      __ va(i.OutputSimd128Register(), i.InputSimd128Register(0),
+            i.InputSimd128Register(1), Condition(0), Condition(0),
+            Condition(1));
+      break;
+    }
+    case kS390_I8x16Add: {
+      __ va(i.OutputSimd128Register(), i.InputSimd128Register(0),
+            i.InputSimd128Register(1), Condition(0), Condition(0),
+            Condition(0));
+      break;
+    }
+    case kS390_F32x4AddHoriz: {
+      Simd128Register src = i.OutputSimd128Register();
+      Simd128Register dst = i.OutputSimd128Register();
+      int count = 0;
+      for (int index = 0; index < 4; index++, count+=2) {
+        if (index == 2) {
+          src = i.InputSimd128Register(1);
+          count = 0;
+        }
+        __ lay(sp, MemOperand(sp, -8));
+        __ vstef(src, MemOperand(sp), Condition(count));
+        __ vstef(src, MemOperand(sp, 4), Condition(count+1));
+        __ LoadFloat32(kScratchDoubleReg, MemOperand(sp));
+        __ aeb(kScratchDoubleReg, MemOperand(sp, 4));
+        __ ste(kScratchDoubleReg, MemOperand(sp));
+        __ vlef(dst, MemOperand(sp), Condition(index));
+        __ lay(sp, MemOperand(sp, 8));
+      }
+      break;
+    }
+    case kS390_I32x4AddHoriz: {
+      Simd128Register src = i.InputSimd128Register(1);
+      Simd128Register dst = i.OutputSimd128Register();
+      __ vs(kScratchDoubleReg, kScratchDoubleReg, kScratchDoubleReg,
+            Condition(0), Condition(0), Condition(2));
+      __ vsumg(dst, dst, kScratchDoubleReg, Condition(0), Condition(0),
+               Condition(2));
+      __ vsumg(kScratchDoubleReg, src, kScratchDoubleReg, Condition(0),
+               Condition(0), Condition(2));
+      __ vpk(dst, dst, kScratchDoubleReg, Condition(0), Condition(0),
+             Condition(3));
+      break;
+    }
+    case kS390_I16x8AddHoriz: {
+      Simd128Register src = i.InputSimd128Register(1);
+      Simd128Register dst = i.OutputSimd128Register();
+      __ vs(kScratchDoubleReg, kScratchDoubleReg, kScratchDoubleReg,
+            Condition(0), Condition(0), Condition(1));
+      __ vsum(dst, dst, kScratchDoubleReg, Condition(0), Condition(0),
+              Condition(1));
+      __ vsum(kScratchDoubleReg, src, kScratchDoubleReg, Condition(0),
+              Condition(0), Condition(1));
+      __ vpk(dst, dst, kScratchDoubleReg, Condition(0), Condition(0),
+             Condition(2));
+      break;
+    }
+    case kS390_F32x4Sub: {
+      __ vfs(i.OutputSimd128Register(), i.InputSimd128Register(0),
+             i.InputSimd128Register(1), Condition(0), Condition(0),
+             Condition(2));
+      break;
+    }
+    case kS390_I32x4Sub: {
+      __ vs(i.OutputSimd128Register(), i.InputSimd128Register(0),
+            i.InputSimd128Register(1), Condition(0), Condition(0),
+            Condition(2));
+      break;
+    }
+    case kS390_I16x8Sub: {
+      __ vs(i.OutputSimd128Register(), i.InputSimd128Register(0),
+            i.InputSimd128Register(1), Condition(0), Condition(0),
+            Condition(1));
+      break;
+    }
+    case kS390_I8x16Sub: {
+      __ vs(i.OutputSimd128Register(), i.InputSimd128Register(0),
+            i.InputSimd128Register(1), Condition(0), Condition(0),
+            Condition(0));
+      break;
+    }
+    case kS390_F32x4Mul: {
+      __ vfm(i.OutputSimd128Register(), i.InputSimd128Register(0),
+             i.InputSimd128Register(1), Condition(0), Condition(0),
+             Condition(2));
+      break;
+    }
+    case kS390_I32x4Mul: {
+      __ vml(i.OutputSimd128Register(), i.InputSimd128Register(0),
+             i.InputSimd128Register(1), Condition(0), Condition(0),
+             Condition(2));
+      break;
+    }
+    case kS390_I16x8Mul: {
+      __ vml(i.OutputSimd128Register(), i.InputSimd128Register(0),
+             i.InputSimd128Register(1), Condition(0), Condition(0),
+             Condition(1));
+      break;
+    }
+    case kS390_I8x16Mul: {
+      __ vml(i.OutputSimd128Register(), i.InputSimd128Register(0),
+             i.InputSimd128Register(1), Condition(0), Condition(0),
+             Condition(0));
+      break;
+    }
+    // vector comparisons
+    case kS390_I32x4MinS: {
+      __ vmn(i.OutputSimd128Register(), i.InputSimd128Register(0),
+             i.InputSimd128Register(1), Condition(0), Condition(0),
+             Condition(2));
+      break;
+    }
+    case kS390_I32x4MinU: {
+      __ vmnl(i.OutputSimd128Register(), i.InputSimd128Register(0),
+              i.InputSimd128Register(1), Condition(0), Condition(0),
+              Condition(2));
+      break;
+    }
+    case kS390_I16x8MinS: {
+      __ vmn(i.OutputSimd128Register(), i.InputSimd128Register(0),
+             i.InputSimd128Register(1), Condition(0), Condition(0),
+             Condition(1));
+      break;
+    }
+    case kS390_I16x8MinU: {
+      __ vmnl(i.OutputSimd128Register(), i.InputSimd128Register(0),
+             i.InputSimd128Register(1), Condition(0), Condition(0),
+             Condition(1));
+      break;
+    }
+    case kS390_I8x16MinS: {
+      __ vmn(i.OutputSimd128Register(), i.InputSimd128Register(0),
+             i.InputSimd128Register(1), Condition(0), Condition(0),
+             Condition(0));
+      break;
+    }
+    case kS390_I8x16MinU: {
+      __ vmnl(i.OutputSimd128Register(), i.InputSimd128Register(0),
+              i.InputSimd128Register(1), Condition(0), Condition(0),
+              Condition(0));
+      break;
+    }
+    case kS390_I32x4MaxS: {
+      __ vmx(i.OutputSimd128Register(), i.InputSimd128Register(0),
+             i.InputSimd128Register(1), Condition(0), Condition(0),
+             Condition(2));
+      break;
+    }
+    case kS390_I32x4MaxU: {
+      __ vmxl(i.OutputSimd128Register(), i.InputSimd128Register(0),
+              i.InputSimd128Register(1), Condition(0), Condition(0),
+              Condition(2));
+      break;
+    }
+    case kS390_I16x8MaxS: {
+      __ vmx(i.OutputSimd128Register(), i.InputSimd128Register(0),
+             i.InputSimd128Register(1), Condition(0), Condition(0),
+             Condition(1));
+      break;
+    }
+    case kS390_I16x8MaxU: {
+      __ vmxl(i.OutputSimd128Register(), i.InputSimd128Register(0),
+              i.InputSimd128Register(1), Condition(0), Condition(0),
+              Condition(1));
+      break;
+    }
+    case kS390_I8x16MaxS: {
+      __ vmx(i.OutputSimd128Register(), i.InputSimd128Register(0),
+             i.InputSimd128Register(1), Condition(0), Condition(0),
+             Condition(0));
+      break;
+    }
+    case kS390_I8x16MaxU: {
+      __ vmxl(i.OutputSimd128Register(), i.InputSimd128Register(0),
+              i.InputSimd128Register(1), Condition(0), Condition(0),
+              Condition(0));
+      break;
+    }
+    case kS390_F32x4Eq: {
+      __ vfce(i.OutputSimd128Register(), i.InputSimd128Register(0),
+              i.InputSimd128Register(1), Condition(0), Condition(0),
+              Condition(2));
+      break;
+    }
+    case kS390_I32x4Eq: {
+      __ vceq(i.OutputSimd128Register(), i.InputSimd128Register(0),
+              i.InputSimd128Register(1), Condition(0), Condition(2));
+      break;
+    }
+    case kS390_I16x8Eq: {
+      __ vceq(i.OutputSimd128Register(), i.InputSimd128Register(0),
+              i.InputSimd128Register(1), Condition(0), Condition(1));
+      break;
+    }
+    case kS390_I8x16Eq: {
+      __ vceq(i.OutputSimd128Register(), i.InputSimd128Register(0),
+              i.InputSimd128Register(1), Condition(0), Condition(0));
+      break;
+    }
+    case kS390_F32x4Ne: {
+      __ vfce(i.InputSimd128Register(0), i.InputSimd128Register(0),
+              i.InputSimd128Register(1), Condition(0), Condition(0),
+              Condition(2));
+      __ vceq(kScratchDoubleReg, kScratchDoubleReg, kScratchDoubleReg,
+              Condition(0), Condition(2));
+      __ vx(i.OutputSimd128Register(), i.InputSimd128Register(0),
+            kScratchDoubleReg, Condition(0), Condition(0), Condition(2));
+      break;
+    }
+    case kS390_I32x4Ne: {
+      __ vceq(i.InputSimd128Register(0), i.InputSimd128Register(0),
+              i.InputSimd128Register(1), Condition(0), Condition(2));
+      __ vceq(kScratchDoubleReg, kScratchDoubleReg, kScratchDoubleReg,
+              Condition(0), Condition(2));
+      __ vx(i.OutputSimd128Register(), i.InputSimd128Register(0),
+            kScratchDoubleReg, Condition(0), Condition(0), Condition(2));
+      break;
+    }
+    case kS390_I16x8Ne: {
+      __ vceq(i.InputSimd128Register(0), i.InputSimd128Register(0),
+              i.InputSimd128Register(1), Condition(0), Condition(1));
+      __ vceq(kScratchDoubleReg, kScratchDoubleReg, kScratchDoubleReg,
+              Condition(0), Condition(1));
+      __ vx(i.OutputSimd128Register(), i.InputSimd128Register(0),
+            kScratchDoubleReg, Condition(0), Condition(0), Condition(1));
+      break;
+    }
+    case kS390_I8x16Ne: {
+      __ vceq(i.InputSimd128Register(0), i.InputSimd128Register(0),
+              i.InputSimd128Register(1), Condition(0), Condition(0));
+      __ vceq(kScratchDoubleReg, kScratchDoubleReg, kScratchDoubleReg,
+              Condition(0), Condition(0));
+      __ vx(i.OutputSimd128Register(), i.InputSimd128Register(0),
+            kScratchDoubleReg, Condition(0), Condition(0), Condition(0));
+      break;
+    }
+    case kS390_F32x4Lt: {
+      __ vfch(i.OutputSimd128Register(), i.InputSimd128Register(1),
+              i.InputSimd128Register(0), Condition(0), Condition(0),
+              Condition(2));
+      break;
+    }
+    case kS390_F32x4Le: {
+      __ vfche(i.OutputSimd128Register(), i.InputSimd128Register(1),
+               i.InputSimd128Register(0), Condition(0), Condition(0),
+               Condition(2));
+      break;
+    }
+    case kS390_I32x4GtS: {
+      __ vch(i.OutputSimd128Register(), i.InputSimd128Register(0),
+             i.InputSimd128Register(1), Condition(0),
+             Condition(2));
+      break;
+    }
+    case kS390_I32x4GeS: {
+      __ vceq(kScratchDoubleReg, i.InputSimd128Register(0),
+              i.InputSimd128Register(1), Condition(0), Condition(2));
+      __ vch(i.OutputSimd128Register(), i.InputSimd128Register(0),
+             i.InputSimd128Register(1), Condition(0), Condition(2));
+      __ vo(i.OutputSimd128Register(), i.OutputSimd128Register(),
+            kScratchDoubleReg, Condition(0), Condition(0), Condition(2));
+      break;
+    }
+    case kS390_I32x4GtU: {
+      __ vchl(i.OutputSimd128Register(), i.InputSimd128Register(0),
+              i.InputSimd128Register(1), Condition(0), Condition(2));
+      break;
+    }
+    case kS390_I32x4GeU: {
+      __ vceq(kScratchDoubleReg, i.InputSimd128Register(0),
+              i.InputSimd128Register(1), Condition(0), Condition(2));
+      __ vchl(i.OutputSimd128Register(), i.InputSimd128Register(0),
+              i.InputSimd128Register(1), Condition(0), Condition(2));
+      __ vo(i.OutputSimd128Register(), i.OutputSimd128Register(),
+            kScratchDoubleReg, Condition(0), Condition(0), Condition(2));
+      break;
+    }
+    case kS390_I16x8GtS: {
+      __ vch(i.OutputSimd128Register(), i.InputSimd128Register(0),
+             i.InputSimd128Register(1), Condition(0), Condition(1));
+      break;
+    }
+    case kS390_I16x8GeS: {
+      __ vceq(kScratchDoubleReg, i.InputSimd128Register(0),
+              i.InputSimd128Register(1), Condition(0), Condition(1));
+      __ vch(i.OutputSimd128Register(), i.InputSimd128Register(0),
+             i.InputSimd128Register(1), Condition(0), Condition(1));
+      __ vo(i.OutputSimd128Register(), i.OutputSimd128Register(),
+            kScratchDoubleReg, Condition(0), Condition(0), Condition(1));
+      break;
+    }
+    case kS390_I16x8GtU: {
+      __ vchl(i.OutputSimd128Register(), i.InputSimd128Register(0),
+              i.InputSimd128Register(1), Condition(0), Condition(1));
+      break;
+    }
+    case kS390_I16x8GeU: {
+      __ vceq(kScratchDoubleReg, i.InputSimd128Register(0),
+              i.InputSimd128Register(1), Condition(0), Condition(1));
+      __ vchl(i.OutputSimd128Register(), i.InputSimd128Register(0),
+              i.InputSimd128Register(1), Condition(0), Condition(1));
+      __ vo(i.OutputSimd128Register(), i.OutputSimd128Register(),
+            kScratchDoubleReg, Condition(0), Condition(0), Condition(1));
+      break;
+    }
+    case kS390_I8x16GtS: {
+      __ vch(i.OutputSimd128Register(), i.InputSimd128Register(0),
+             i.InputSimd128Register(1), Condition(0), Condition(0));
+      break;
+    }
+    case kS390_I8x16GeS: {
+      __ vceq(kScratchDoubleReg, i.InputSimd128Register(0),
+              i.InputSimd128Register(1), Condition(0), Condition(0));
+      __ vch(i.OutputSimd128Register(), i.InputSimd128Register(0),
+             i.InputSimd128Register(1), Condition(0), Condition(0));
+      __ vo(i.OutputSimd128Register(), i.OutputSimd128Register(),
+            kScratchDoubleReg, Condition(0), Condition(0), Condition(0));
+      break;
+    }
+    case kS390_I8x16GtU: {
+      __ vchl(i.OutputSimd128Register(), i.InputSimd128Register(0),
+              i.InputSimd128Register(1), Condition(0), Condition(0));
+      break;
+    }
+    case kS390_I8x16GeU: {
+      __ vceq(kScratchDoubleReg, i.InputSimd128Register(0),
+              i.InputSimd128Register(1), Condition(0), Condition(0));
+      __ vchl(i.OutputSimd128Register(), i.InputSimd128Register(0),
+              i.InputSimd128Register(1), Condition(0), Condition(0));
+      __ vo(i.OutputSimd128Register(), i.OutputSimd128Register(),
+            kScratchDoubleReg, Condition(0), Condition(0), Condition(0));
+      break;
+    }
+    // vector sign ops
+    case kS390_F32x4Abs: {
+      __ vfpso(i.OutputSimd128Register(), i.InputSimd128Register(0),
+               Condition(2), Condition(0), Condition(2));
+      break;
+    }
+    case kS390_F32x4Neg: {
+      __ vfpso(i.OutputSimd128Register(), i.InputSimd128Register(0),
+               Condition(0), Condition(0), Condition(2));
+      break;
+    }
+    case kS390_I32x4Neg: {
+      __ vlc(i.OutputSimd128Register(), i.InputSimd128Register(0),
+             Condition(0), Condition(0), Condition(2));
+      break;
+    }
+    case kS390_I16x8Neg: {
+      __ vlc(i.OutputSimd128Register(), i.InputSimd128Register(0),
+             Condition(0), Condition(0), Condition(1));
+      break;
+    }
+    case kS390_I8x16Neg: {
+      __ vlc(i.OutputSimd128Register(), i.InputSimd128Register(0),
+             Condition(0), Condition(0), Condition(0));
+      break;
+    }
+    case kS390_F32x4RecipApprox: {
+      __ lgfi(kScratchReg, Operand(1));
+      __ ConvertIntToFloat(kScratchDoubleReg, kScratchReg);
+      __ vrep(kScratchDoubleReg, kScratchDoubleReg, Operand(1), Condition(2));
+      __ vfd(i.OutputSimd128Register(), kScratchDoubleReg,
+             i.InputSimd128Register(0), Condition(0), Condition(0),
+             Condition(2));
+      break;
+    }
+    case kS390_F32x4RecipSqrtApprox: {
+      __ vfsq(i.InputSimd128Register(0), i.InputSimd128Register(0),
+              Condition(0), Condition(0), Condition(2));
+      __ lgfi(kScratchReg, Operand(1));
+      __ ConvertIntToFloat(kScratchDoubleReg, kScratchReg);
+      __ vrep(kScratchDoubleReg, kScratchDoubleReg, Operand(1), Condition(2));
+      __ vfd(i.OutputSimd128Register(), kScratchDoubleReg,
+             i.InputSimd128Register(0), Condition(0), Condition(0),
+             Condition(2));
+      break;
+    }
+    // vector conversions
+#define CONVERT_INT32_TO_FLOAT(convert) {                             \
+  Simd128Register src = i.InputSimd128Register(0);                    \
+  Simd128Register dst = i.OutputSimd128Register();                    \
+  Register tempReg = i.ToRegister(instr->TempAt(0));                  \
+  DoubleRegister tempFPReg = i.ToDoubleRegister(instr->TempAt(1));    \
+  for (int index = 0; index < 4; index++) {                           \
+    __ vlgv(tempReg, src, MemOperand(r0, index), Condition(2));       \
+    __ convert(tempFPReg, tempReg);                                   \
+    __ lay(sp, MemOperand(sp, -4));                                   \
+    __ ste(tempFPReg, MemOperand(sp));                                \
+    __ vlef(dst, MemOperand(sp), Condition(index));                   \
+    __ lay(sp, MemOperand(sp, 4));                                    \
+  }                                                                   \
+}
+    case kS390_F32x4SConvertI32x4: {
+      CONVERT_INT32_TO_FLOAT(ConvertIntToFloat);
+      break;
+    }
+    case kS390_F32x4UConvertI32x4: {
+      CONVERT_INT32_TO_FLOAT(ConvertUnsignedIntToFloat);
+      break;
+    }
+    case kS390_I32x4SConvertF32x4: {
+      Simd128Register src = i.InputSimd128Register(0);
+      Simd128Register dst = i.OutputSimd128Register();
+      Register tempReg1 = i.ToRegister(instr->TempAt(0));
+      Register tempReg2 = i.ToRegister(instr->TempAt(1));
+      DoubleRegister tempFPReg1 = i.ToDoubleRegister(instr->TempAt(2));
+      DoubleRegister tempFPReg2 = i.ToDoubleRegister(instr->TempAt(3));
+      // NaN to 0
+      __ vlr(kScratchDoubleReg, src, Condition(0), Condition(0), Condition(0));
+      __ vfce(kScratchDoubleReg, kScratchDoubleReg, kScratchDoubleReg,
+              Condition(0), Condition(0), Condition(2));
+      __ vn(dst, src, kScratchDoubleReg, Condition(0), Condition(0),
+            Condition(0));
+      // truncate
+      __ vfi(dst, dst, Condition(5), Condition(0), Condition(2));
+      __ lghi(tempReg2, Operand(1));
+      __ ShiftLeftP(tempReg2, tempReg2, Operand(31));
+      __ ConvertIntToFloat(tempFPReg2, tempReg2);
+      __ lhi(tempReg1, Operand(UINT16_MAX));
+      __ Xor(tempReg1, tempReg2);
+      __ ConvertIntToFloat(tempFPReg1, tempReg1);
+      // convert from BFP to int format, check overflow
+      __ vrepi(kScratchDoubleReg, Operand(0), Condition(3));
+      for (int i = 0; i < 4; i++) {
+        Label done, low, high;
+        __ lay(sp, MemOperand(sp, -4));
+        __ vstef(dst, MemOperand(sp), Condition(i));
+        __ LoadFloat32(kScratchDoubleReg, MemOperand(sp));
+        __ lay(sp, MemOperand(sp, 4));
+        __ cebr(kScratchDoubleReg, tempFPReg1);
+        __ b(Condition(8), &high);
+        __ b(Condition(2), &high);
+        __ cebr(kScratchDoubleReg, tempFPReg2);
+        __ b(Condition(8), &low);
+        __ b(Condition(1), &low);
+        __ lghi(kScratchReg, Operand(0));
+        __ ConvertFloat32ToInt32(kScratchReg, kScratchDoubleReg, kRoundToZero);
+        __ b(&done);
+        __ bind(&high);
+        __ lgr(kScratchReg, tempFPReg1);
+        __ b(&done);
+        __ bind(&low);
+        __ lgr(kScratchReg, tempFPReg2);
+        __ bind(&done);
+        __ vlvg(dst, kScratchReg, MemOperand(r0, i), Condition(2));
+      }
+      break;
+    }
+    case kS390_I32x4UConvertF32x4: {
+      Simd128Register src = i.InputSimd128Register(0);
+      Simd128Register dst = i.OutputSimd128Register();
+      DoubleRegister tempFPReg = i.ToDoubleRegister(instr->TempAt(1));
+      // NaN to 0, neg to 0
+      __ vx(kScratchDoubleReg, kScratchDoubleReg, kScratchDoubleReg,
+            Condition(0), Condition(0), Condition(0));
+      __ vfmax(dst, src, kScratchDoubleReg, Condition(1), Condition(0),
+               Condition(2));
+      // truncate
+      __ vfi(dst, dst, Condition(5), Condition(0), Condition(2));
+      __ lghi(kScratchReg, Operand(0));
+      __ lhi(kScratchReg, Operand(UINT16_MAX));
+      __ ConvertUnsignedIntToFloat(kScratchDoubleReg, kScratchReg);
+      // convert from BFP to int format, check overflow
+      __ vrepi(tempFPReg, Operand(0), Condition(3));
+      for (int i = 0; i < 4; i++) {
+        Label done;
+        __ lay(sp, MemOperand(sp, -4));
+        __ vstef(dst, MemOperand(sp), Condition(i));
+        __ LoadFloat32(tempFPReg, MemOperand(sp));
+        __ lay(sp, MemOperand(sp, 4));
+        __ cebr(kScratchDoubleReg, tempFPReg);
+        __ b(Condition(4), &done);
+        __ b(Condition(8), &done);
+        __ lghi(kScratchReg, Operand(0));
+        __ ConvertFloat32ToUnsignedInt32(kScratchReg, tempFPReg, kRoundToZero);
+        __ bind(&done);
+        __ vlvg(dst, kScratchReg, MemOperand(r0, i), Condition(2));
+      }
+      break;
+    }
+#define VECTOR_UNPACK(op, mode) {                              \
+  __ op(i.OutputSimd128Register(), i.InputSimd128Register(0),  \
+            Condition(0), Condition(0), Condition(mode));      \
+}
+    case kS390_I32x4SConvertI16x8Low: {
+      VECTOR_UNPACK(vupl, 1);
+      break;
+    }
+    case kS390_I32x4SConvertI16x8High: {
+      VECTOR_UNPACK(vuph, 1);
+      break;
+    }
+    case kS390_I32x4UConvertI16x8Low: {
+      VECTOR_UNPACK(vupll, 1);
+      break;
+    }
+    case kS390_I32x4UConvertI16x8High: {
+      VECTOR_UNPACK(vuplh, 1);
+      break;
+    }
+    case kS390_I16x8SConvertI8x16Low: {
+      VECTOR_UNPACK(vupl, 0);
+      break;
+    }
+    case kS390_I16x8SConvertI8x16High: {
+      VECTOR_UNPACK(vuph, 0);
+      break;
+    }
+    case kS390_I16x8UConvertI8x16Low: {
+      VECTOR_UNPACK(vupll, 0);
+      break;
+    }
+    case kS390_I16x8UConvertI8x16High: {
+      VECTOR_UNPACK(vuplh, 0);
+      break;
+    }
+    case kS390_I16x8SConvertI32x4:
+      __ vpks(i.OutputSimd128Register(), i.InputSimd128Register(0),
+              i.InputSimd128Register(1), Condition(0), Condition(2));
+      break;
+    case kS390_I16x8UConvertI32x4:
+      __ vceq(kScratchDoubleReg, kScratchDoubleReg, kScratchDoubleReg,
+              Condition(0), Condition(2));
+      __ vesrl(kScratchDoubleReg, kScratchDoubleReg, MemOperand(r0, 1),
+               Condition(2));
+      __ vmnl(i.OutputSimd128Register(), i.InputSimd128Register(0),
+              kScratchDoubleReg, Condition(0), Condition(0), Condition(2));
+      __ vmnl(kScratchDoubleReg, kScratchDoubleReg, i.InputSimd128Register(1),
+              Condition(0), Condition(0), Condition(2));
+      __ vpkls(i.OutputSimd128Register(), i.OutputSimd128Register(),
+               kScratchDoubleReg, Condition(0), Condition(2));
+      break;
+    case kS390_I8x16SConvertI16x8:
+      __ vpks(i.OutputSimd128Register(), i.InputSimd128Register(0),
+              i.InputSimd128Register(1), Condition(0), Condition(1));
+      break;
+    case kS390_I8x16UConvertI16x8:
+      __ vceq(kScratchDoubleReg, kScratchDoubleReg, kScratchDoubleReg,
+              Condition(0), Condition(1));
+      __ vesrl(kScratchDoubleReg, kScratchDoubleReg, MemOperand(r0, 1),
+               Condition(1));
+      __ vmnl(i.OutputSimd128Register(), i.InputSimd128Register(0),
+              kScratchDoubleReg, Condition(0), Condition(0), Condition(1));
+      __ vmnl(kScratchDoubleReg, kScratchDoubleReg, i.InputSimd128Register(1),
+              Condition(0), Condition(0), Condition(1));
+      __ vpkls(i.OutputSimd128Register(), i.OutputSimd128Register(),
+               kScratchDoubleReg, Condition(0), Condition(1));
+      break;
+    // vector binop saturation
+#define BINOP_SATURATE_S(op, load, size, limit, condition) {      \
+  Register temp = i.TempRegister(0);                              \
+  for (int index = 0; index < size; index++) {                    \
+    Label over, under, done;                                      \
+    __ vlgv(kScratchReg, i.InputSimd128Register(1),               \
+            MemOperand(r0, index), Condition(condition));         \
+    __ load(kScratchReg, kScratchReg);                            \
+    __ vlgv(temp, i.InputSimd128Register(0),                      \
+            MemOperand(r0, index), Condition(condition));         \
+    __ load(temp, temp);                                          \
+    __ op(temp, kScratchReg);                                     \
+    __ chi(temp, Operand(limit));                                 \
+    __ b(Condition(2), &over);                                    \
+    __ chi(temp, Operand(-(limit+1)));                            \
+    __ b(Condition(4), &under);                                   \
+    __ b(&done);                                                  \
+    __ bind(&over);                                               \
+    __ llilf(temp, Operand(limit));                               \
+    __ b(&done);                                                  \
+    __ bind(&under);                                              \
+    __ llilf(temp, Operand(-(limit+1)));                          \
+    __ bind(&done);                                               \
+    __ vlvg(i.OutputSimd128Register(), temp,                      \
+    MemOperand(r0, index), Condition(condition));                 \
+  }                                                               \
+}
+    case kS390_I16x8AddSaturateS: {
+      BINOP_SATURATE_S(ar, lghr, 8, INT16_MAX, 1);
+      break;
+    }
+    case kS390_I16x8SubSaturateS: {
+      BINOP_SATURATE_S(sr, lghr, 8, INT16_MAX, 1);
+      break;
+    }
+    case kS390_I8x16AddSaturateS: {
+      BINOP_SATURATE_S(ar, lgbr, 16, INT8_MAX, 0);
+      break;
+    }
+    case kS390_I8x16SubSaturateS: {
+      BINOP_SATURATE_S(sr, lgbr, 16, INT8_MAX, 0);
+      break;
+    }
+#define ADD_SATURATE_U(extract, size, limit, condition) {         \
+  Register temp = i.TempRegister(0);                              \
+  for (int index = 0; index < size; index++) {                    \
+    Label over, done;                                             \
+    __ vlgv(temp, i.InputSimd128Register(1),                      \
+            MemOperand(r0, index), Condition(condition));         \
+    __ vlgv(kScratchReg, i.InputSimd128Register(0),               \
+            MemOperand(r0, index), Condition(condition));         \
+    __ extract(temp, temp);                                       \
+    __ extract(kScratchReg, kScratchReg);                         \
+    __ alr(temp, kScratchReg);                                    \
+    __ clfi(temp, Operand(limit));                                \
+    __ b(Condition(2), &over);                                    \
+    __ b(&done);                                                  \
+    __ bind(&over);                                               \
+    __ llilf(temp, Operand(limit));                               \
+    __ bind(&done);                                               \
+    __ vlvg(i.OutputSimd128Register(), temp,                      \
+            MemOperand(r0, index), Condition(condition));         \
+  }                                                               \
+}
+    case kS390_I16x8AddSaturateU: {
+      ADD_SATURATE_U(llghr, 8, UINT16_MAX, 1);
+      break;
+    }
+    case kS390_I8x16AddSaturateU: {
+      ADD_SATURATE_U(llgcr, 16, UINT8_MAX, 0);
+      break;
+    }
+#define SUB_SATURATE_U(extract, size, condition) {                \
+  Register temp = i.TempRegister(0);                              \
+  for (int index = 0; index < size; index++) {                    \
+    Label under, done;                                            \
+    __ vlgv(kScratchReg, i.InputSimd128Register(1),               \
+            MemOperand(r0, index), Condition(condition));         \
+    __ vlgv(temp, i.InputSimd128Register(0),                      \
+            MemOperand(r0, index), Condition(condition));         \
+    __ extract(temp, temp);                                       \
+    __ extract(kScratchReg, kScratchReg);                         \
+    __ slr(temp, kScratchReg);                                    \
+    __ Cmp32(temp, r0);                                           \
+    __ b(Condition(4), &under);                                   \
+    __ b(&done);                                                  \
+    __ bind(&under);                                              \
+    __ lgr(temp, r0);                                             \
+    __ bind(&done);                                               \
+    __ vlvg(i.OutputSimd128Register(), temp,                      \
+            MemOperand(r0, index), Condition(condition));         \
+  }                                                               \
+}
+    case kS390_I16x8SubSaturateU: {
+      SUB_SATURATE_U(llghr, 8, 1);
+      break;
+    }
+    case kS390_I8x16SubSaturateU: {
+      SUB_SATURATE_U(llgcr, 16, 0);
+      break;
+    }
+#define VECTOR_SHIFT(op, mode) {                                \
+  __ op(i.OutputSimd128Register(), i.OutputSimd128Register(),   \
+        MemOperand(r0, i.InputInt8(1)), Condition(mode));       \
+}
+    // vector shifts
+    case kS390_I32x4Shl: {
+      VECTOR_SHIFT(vesl, 2);
+      break;
+    }
+    case kS390_I32x4ShrS: {
+      VECTOR_SHIFT(vesra, 2);
+      break;
+    }
+    case kS390_I32x4ShrU: {
+      VECTOR_SHIFT(vesrl, 2);
+      break;
+    }
+    case kS390_I16x8Shl: {
+      VECTOR_SHIFT(vesl, 1);
+      break;
+    }
+    case kS390_I16x8ShrS: {
+      VECTOR_SHIFT(vesra, 1);
+      break;
+    }
+    case kS390_I16x8ShrU: {
+      VECTOR_SHIFT(vesrl, 1);
+      break;
+    }
+    case kS390_I8x16Shl: {
+      VECTOR_SHIFT(vesl, 0);
+      break;
+    }
+    case kS390_I8x16ShrS: {
+      VECTOR_SHIFT(vesra, 0);
+      break;
+    }
+    case kS390_I8x16ShrU: {
+      VECTOR_SHIFT(vesrl, 0);
+      break;
+    }
+    // vector bitwise ops
+    case kS390_S128And: {
+      Simd128Register dst = i.OutputSimd128Register();
+      Simd128Register src = i.InputSimd128Register(1);
+      __ vn(dst, i.InputSimd128Register(0), src, Condition(0),
+            Condition(0), Condition(0));
+      break;
+    }
+    case kS390_S128Or: {
+      Simd128Register dst = i.OutputSimd128Register();
+      Simd128Register src = i.InputSimd128Register(1);
+      __ vo(dst, i.InputSimd128Register(0), src, Condition(0),
+            Condition(0), Condition(0));
+      break;
+    }
+    case kS390_S128Xor: {
+      Simd128Register dst = i.OutputSimd128Register();
+      Simd128Register src = i.InputSimd128Register(1);
+      __ vx(dst, i.InputSimd128Register(0), src, Condition(0),
+            Condition(0), Condition(0));
+      break;
+    }
+    case kS390_S128Zero: {
+      Simd128Register dst = i.OutputSimd128Register();
+      Simd128Register src = i.InputSimd128Register(1);
+      __ vx(dst, dst, src, Condition(0), Condition(0), Condition(0));
+      break;
+    }
+    case kS390_S128Not: {
+      Simd128Register src = i.InputSimd128Register(0);
+      Simd128Register dst = i.OutputSimd128Register();
+      __ vceq(kScratchDoubleReg, kScratchDoubleReg, kScratchDoubleReg,
+              Condition(0), Condition(2));
+      __ vx(dst, kScratchDoubleReg, src, Condition(0), Condition(0),
+            Condition(0));
+      break;
+    }
+    case kS390_S128Select: {
+      Simd128Register dst = i.OutputSimd128Register();
+      Simd128Register mask = i.InputSimd128Register(0);
+      Simd128Register src1 = i.InputSimd128Register(1);
+      Simd128Register src2 = i.InputSimd128Register(2);
+      __ vsel(dst, src1, src2, mask, Condition(0), Condition(0));
+      break;
+    }
+    // vector boolean unops
+    case kS390_S1x4AnyTrue:
+    case kS390_S1x8AnyTrue:
+    case kS390_S1x16AnyTrue: {
+      Simd128Register src = i.InputSimd128Register(0);
+      Register dst = i.OutputRegister();
+      Register temp = i.TempRegister(0);
+      __ lgfi(dst, Operand(-1));
+      __ xgr(temp, temp);
+      __ vtm(src, src, Condition(0), Condition(0), Condition(0));
+      __ locgr(Condition(8), dst, temp);
+      break;
+    }
+    case kS390_S1x4AllTrue:
+    case kS390_S1x8AllTrue:
+    case kS390_S1x16AllTrue: {
+      Simd128Register src = i.InputSimd128Register(0);
+      Register dst = i.OutputRegister();
+      Register temp = i.TempRegister(0);
+      __ lgfi(temp, Operand(-1));
+      __ xgr(dst, dst);
+      __ vceq(kScratchDoubleReg, kScratchDoubleReg, kScratchDoubleReg,
+              Condition(0), Condition(2));
+      __ vtm(src, kScratchDoubleReg, Condition(0), Condition(0), Condition(0));
+      __ locgr(Condition(1), dst, temp);
+      break;
+    }
     default:
       UNREACHABLE();
       break;
