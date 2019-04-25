@@ -34,6 +34,24 @@
       "revId": "2147c77ba1017c90038ed3e5002d31bbb06e94fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab8a5c5e_b7e46080",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1908,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-25T14:11:59Z",
+      "side": 1,
+      "message": "Builtin has specific meaning in V8 too. If we want to keep our options open for adding further frame kinds to this category in the future I\u0027d vote for IsInternal. Up to you though.",
+      "parentUuid": "b70cea10_d4982172",
+      "revId": "2147c77ba1017c90038ed3e5002d31bbb06e94fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
