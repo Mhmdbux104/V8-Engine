@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d94188cc_6a41e553",
+        "filename": "src/utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-04-25T12:44:05Z",
+      "side": 1,
+      "message": "Please add a STATIC_ASSERT(size \u003c 8 * sizeof(U)) above, otherwise this is undefined behavior. Luckily size \u003d\u003d 8*sizeof(U) is not useful anyway.",
+      "range": {
+        "startLine": 319,
+        "startChar": 34,
+        "endLine": 319,
+        "endChar": 48
+      },
+      "revId": "775c8724bcd1e31892d96243b455563a97f2e765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
