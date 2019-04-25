@@ -173,6 +173,7 @@ class GraphBuilderTester : public HandleAndZoneScope,
     return NewNode(simplified()->ChangeBitToTagged(), a);
   }
 
+  // TODO(solanes): update the tester as well?
   Node* LoadField(const FieldAccess& access, Node* object) {
     return NewNode(simplified()->LoadField(access), object);
   }

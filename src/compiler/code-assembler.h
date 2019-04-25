@@ -157,6 +157,8 @@ struct BoolT : Word32T {};
 template <class T1, class T2>
 struct PairT {};
 
+// TODO(solanes): Why adding the compressed part fails to build?
+// TODO(solanes): Also, changing the tagged ones here breaks the build
 inline constexpr MachineType CommonMachineType(MachineType type1,
                                                MachineType type2) {
   return (type1 == type2) ? type1
