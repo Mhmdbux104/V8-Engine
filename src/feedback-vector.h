@@ -681,6 +681,9 @@ class V8_EXPORT_PRIVATE FeedbackNexus final {
   void ConfigureMonomorphic(Handle<Name> name, Handle<Map> receiver_map,
                             const MaybeObjectHandle& handler);
 
+  void ConfigureMinimorphic(MapHandles const& maps,
+                            const MaybeObjectHandle& handler);
+
   void ConfigurePolymorphic(Handle<Name> name, MapHandles const& maps,
                             MaybeObjectHandles* handlers);
 

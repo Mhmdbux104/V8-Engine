@@ -3349,7 +3349,7 @@ TEST(IncrementalMarkingPreservesPolymorphicIC) {
 
   {
     LocalContext env;
-    CompileRun("function fun() { this.x = 2; }; var obj = new fun();");
+    CompileRun("function fun() { this.y = 2; this.x = 2; }; var obj = new fun();");
     obj2 = env->Global()->Get(env.local(), v8_str("obj")).ToLocalChecked();
   }
 
@@ -3374,7 +3374,7 @@ TEST(IncrementalMarkingPreservesPolymorphicIC) {
   CheckVectorIC(f, 0, POLYMORPHIC);
 }
 
-TEST(ContextDisposeDoesntClearPolymorphicIC) {
+TEST(IncrementalMarkingPreservesMinimorphicIC) {
   if (!FLAG_use_ic) return;
   if (!FLAG_incremental_marking) return;
   if (FLAG_always_opt) return;
@@ -3408,6 +3408,49 @@ TEST(ContextDisposeDoesntClearPolymorphicIC) {
       v8::Utils::OpenHandle(*v8::Local<v8::Function>::Cast(
           CcTest::global()->Get(ctx, v8_str("f")).ToLocalChecked())));
 
+  CheckVectorIC(f, 0, MINIMORPHIC);
+
+  // Fire context dispose notification.
+  heap::SimulateIncrementalMarking(CcTest::heap());
+  CcTest::CollectAllGarbage();
+
+  CheckVectorIC(f, 0, MINIMORPHIC);
+}
+
+TEST(ContextDisposeDoesntClearPolymorphicIC) {
+  if (!FLAG_use_ic) return;
+  if (!FLAG_incremental_marking) return;
+  if (FLAG_always_opt) return;
+  FLAG_allow_natives_syntax = true;
+  CcTest::InitializeVM();
+  v8::HandleScope scope(CcTest::isolate());
+  v8::Local<v8::Value> obj1, obj2;
+  v8::Local<v8::Context> ctx = CcTest::isolate()->GetCurrentContext();
+
+  {
+    LocalContext env;
+    CompileRun("function fun() { this.x = 1; }; var obj = new fun();");
+    obj1 = env->Global()->Get(env.local(), v8_str("obj")).ToLocalChecked();
+  }
+
+  {
+    LocalContext env;
+    CompileRun("function fun() { this.y = 2; this.x = 2; }; var obj = new fun();");
+    obj2 = env->Global()->Get(env.local(), v8_str("obj")).ToLocalChecked();
+  }
+
+  // Prepare function f that contains a polymorphic IC for objects
+  // originating from two different native contexts.
+  CHECK(CcTest::global()->Set(ctx, v8_str("obj1"), obj1).FromJust());
+  CHECK(CcTest::global()->Set(ctx, v8_str("obj2"), obj2).FromJust());
+  CompileRun(
+      "function f(o) { return o.x; }; "
+      "%EnsureFeedbackVectorForFunction(f);"
+      "f(obj1); f(obj1); f(obj2);");
+  Handle<JSFunction> f = Handle<JSFunction>::cast(
+      v8::Utils::OpenHandle(*v8::Local<v8::Function>::Cast(
+          CcTest::global()->Get(ctx, v8_str("f")).ToLocalChecked())));
+
   CheckVectorIC(f, 0, POLYMORPHIC);
 
   // Fire context dispose notification.
@@ -3418,6 +3461,49 @@ TEST(ContextDisposeDoesntClearPolymorphicIC) {
   CheckVectorIC(f, 0, POLYMORPHIC);
 }
 
+TEST(ContextDisposeDoesntClearMinimorphicIC) {
+  if (!FLAG_use_ic) return;
+  if (!FLAG_incremental_marking) return;
+  if (FLAG_always_opt) return;
+  FLAG_allow_natives_syntax = true;
+  CcTest::InitializeVM();
+  v8::HandleScope scope(CcTest::isolate());
+  v8::Local<v8::Value> obj1, obj2;
+  v8::Local<v8::Context> ctx = CcTest::isolate()->GetCurrentContext();
+
+  {
+    LocalContext env;
+    CompileRun("function fun() { this.x = 1; }; var obj = new fun();");
+    obj1 = env->Global()->Get(env.local(), v8_str("obj")).ToLocalChecked();
+  }
+
+  {
+    LocalContext env;
+    CompileRun("function fun() { this.x = 2; }; var obj = new fun();");
+    obj2 = env->Global()->Get(env.local(), v8_str("obj")).ToLocalChecked();
+  }
+
+  // Prepare function f that contains a polymorphic IC for objects
+  // originating from two different native contexts.
+  CHECK(CcTest::global()->Set(ctx, v8_str("obj1"), obj1).FromJust());
+  CHECK(CcTest::global()->Set(ctx, v8_str("obj2"), obj2).FromJust());
+  CompileRun(
+      "function f(o) { return o.x; }; "
+      "%EnsureFeedbackVectorForFunction(f);"
+      "f(obj1); f(obj1); f(obj2);");
+  Handle<JSFunction> f = Handle<JSFunction>::cast(
+      v8::Utils::OpenHandle(*v8::Local<v8::Function>::Cast(
+          CcTest::global()->Get(ctx, v8_str("f")).ToLocalChecked())));
+
+  CheckVectorIC(f, 0, MINIMORPHIC);
+
+  // Fire context dispose notification.
+  CcTest::isolate()->ContextDisposedNotification();
+  heap::SimulateIncrementalMarking(CcTest::heap());
+  CcTest::CollectAllGarbage();
+
+  CheckVectorIC(f, 0, MINIMORPHIC);
+}
 
 class SourceResource : public v8::String::ExternalOneByteStringResource {
  public:
@@ -4732,8 +4818,47 @@ TEST(MonomorphicStaysMonomorphicAfterGC) {
   CheckIC(loadIC, 0, MONOMORPHIC);
 }
 
-
 TEST(PolymorphicStaysPolymorphicAfterGC) {
+  if (!FLAG_use_ic) return;
+  if (FLAG_always_opt) return;
+  ManualGCScope manual_gc_scope;
+  CcTest::InitializeVM();
+  Isolate* isolate = CcTest::i_isolate();
+  v8::HandleScope scope(CcTest::isolate());
+  FLAG_allow_natives_syntax = true;
+  CompileRun(
+      "function loadIC(obj) {"
+      "  return obj.name;"
+      "}"
+      "%EnsureFeedbackVectorForFunction(loadIC);"
+      "function testIC() {"
+      "  var proto = {'name' : 'weak'};"
+      "  var obj = Object.create(proto);"
+      "  loadIC(obj);"
+      "  loadIC(obj);"
+      "  loadIC(obj);"
+      "  var proto2 = {'name' : 'weak'};"
+      "  var poly = Object.create(proto2);"
+      "  poly.x = true;"
+      "  loadIC(poly);"
+      "  return proto;"
+      "};");
+  Handle<JSFunction> loadIC = GetFunctionByName(isolate, "loadIC");
+  {
+    v8::HandleScope scope(CcTest::isolate());
+    CompileRun("(testIC())");
+  }
+  CcTest::CollectAllGarbage();
+  CheckIC(loadIC, 0, POLYMORPHIC);
+  {
+    v8::HandleScope scope(CcTest::isolate());
+    CompileRun("(testIC())");
+  }
+  CheckIC(loadIC, 0, POLYMORPHIC);
+}
+
+
+TEST(MinimorphicStaysPolymorphicAfterGC) {
   if (!FLAG_use_ic) return;
   if (FLAG_always_opt) return;
   ManualGCScope manual_gc_scope;
@@ -4763,12 +4888,12 @@ TEST(PolymorphicStaysPolymorphicAfterGC) {
     CompileRun("(testIC())");
   }
   CcTest::CollectAllGarbage();
-  CheckIC(loadIC, 0, POLYMORPHIC);
+  CheckIC(loadIC, 0, MINIMORPHIC);
   {
     v8::HandleScope scope(CcTest::isolate());
     CompileRun("(testIC())");
   }
-  CheckIC(loadIC, 0, POLYMORPHIC);
+  CheckIC(loadIC, 0, MINIMORPHIC);
 }
 
 #ifdef DEBUG

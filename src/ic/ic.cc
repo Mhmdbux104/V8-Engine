@@ -54,6 +54,8 @@ char IC::TransitionMarkFromState(IC::State state) {
       return '1';
     case RECOMPUTE_HANDLER:
       return '^';
+    case MINIMORPHIC:
+      return '2';
     case POLYMORPHIC:
       return 'P';
     case MEGAMORPHIC:
@@ -420,6 +422,16 @@ void IC::ConfigureVectorState(Handle<Name> name, Handle<Map> map,
 }
 
 void IC::ConfigureVectorState(Handle<Name> name, MapHandles const& maps,
+                              const MaybeObjectHandle& handler) {
+  DCHECK(!IsGlobalIC());
+  DCHECK(!is_keyed());
+  nexus()->ConfigureMinimorphic(maps, handler);
+
+  vector_set_ = true;
+  OnFeedbackChanged(isolate(), nexus(), GetHostFunction(), "Minimorphic");
+}
+
+void IC::ConfigureVectorState(Handle<Name> name, MapHandles const& maps,
                               MaybeObjectHandles* handlers) {
   DCHECK(!IsGlobalIC());
   // Non-keyed ICs don't track the name explicitly.
@@ -562,6 +574,102 @@ static bool AddOneReceiverMapIfMissing(MapHandles* receiver_maps,
   return true;
 }
 
+bool IC::UpdateMinimorphicIC(Handle<Name> name,
+                             const MaybeObjectHandle& handler) {
+  DCHECK(IsHandler(*handler));
+  if (is_keyed()) return false;
+
+  Handle<Map> map = receiver_map();
+  MapHandles maps;
+  MaybeObjectHandles handlers;
+
+  TargetMaps(&maps);
+  int number_of_maps = static_cast<int>(maps.size());
+  int deprecated_maps = 0;
+  int handler_to_overwrite = -1;
+
+  if (!nexus()->FindHandlers(&handlers, number_of_maps)) return false;
+
+  // Check if handlers are all same.
+  HeapObject heap_object;
+  if (handler->GetHeapObjectIfStrong(&heap_object) &&
+      heap_object->IsDataHandler()) {
+    HeapObject cached_heap_object;
+    for (int i = 0; i < number_of_maps; i++) {
+      if (!handlers[i]->GetHeapObjectIfStrong(&cached_heap_object) ||
+          !cached_heap_object->IsDataHandler())
+        return false;
+
+      DataHandler curDataHandler = DataHandler::cast(heap_object);
+      DataHandler cachedDataHandler = DataHandler::cast(cached_heap_object);
+
+      if (curDataHandler.smi_handler() != cachedDataHandler.smi_handler() ||
+          curDataHandler.validity_cell() != cachedDataHandler.validity_cell())
+        return false;
+
+      if (curDataHandler.data_field_count() !=
+          cachedDataHandler.data_field_count())
+        return false;
+
+      int data_count = curDataHandler.data_field_count();
+      if (data_count >= 1)
+        if (curDataHandler.data1() != cachedDataHandler.data1()) return false;
+      if (data_count >= 2)
+        if (curDataHandler.data2() != cachedDataHandler.data2()) return false;
+      if (data_count >= 3)
+        if (curDataHandler.data3() != cachedDataHandler.data3()) return false;
+    }
+  } else {
+    for (int i = 0; i < number_of_maps; i++)
+      if (!handler.is_identical_to(handlers[i])) return false;
+  }
+
+  for (int i = 0; i < number_of_maps; i++) {
+    Handle<Map> current_map = maps.at(i);
+    if (current_map->is_deprecated()) {
+      // Filter out deprecated maps to ensure their instances get migrated.
+      ++deprecated_maps;
+    } else if (map.is_identical_to(current_map)) {
+      if (state() != RECOMPUTE_HANDLER) {
+        return false;
+      }
+      // If the receiver type is already in the minimorphic IC, this indicates
+      // there was a prototoype chain failure. In that case, just overwrite the
+      // map.
+      handler_to_overwrite = i;
+    } else if (handler_to_overwrite == -1 &&
+               IsTransitionOfMonomorphicTarget(*current_map, *map)) {
+      handler_to_overwrite = i;
+    }
+  }
+
+  int number_of_valid_maps =
+      number_of_maps - deprecated_maps - (handler_to_overwrite != -1);
+
+  if (number_of_valid_maps >= FLAG_max_polymorphic_map_count * 2 - 1)
+    return false;
+
+  if (number_of_maps == 0 && state() != MONOMORPHIC && state() != MINIMORPHIC)
+    return false;
+
+  number_of_valid_maps++;
+  if (number_of_valid_maps == 1) {
+    ConfigureVectorState(name, receiver_map(), handler);
+  } else {
+    if (is_keyed() && nexus()->GetName() != *name) return false;
+
+    if (handler_to_overwrite >= 0) {
+      if (!map.is_identical_to(maps.at(handler_to_overwrite))) {
+        maps[handler_to_overwrite] = map;
+      }
+    } else {
+      maps.push_back(map);
+    }
+    ConfigureVectorState(name, maps, handlers[0]);
+  }
+  return true;
+}
+
 bool IC::UpdatePolymorphicIC(Handle<Name> name,
                              const MaybeObjectHandle& handler) {
   DCHECK(IsHandler(*handler));
@@ -607,7 +715,9 @@ bool IC::UpdatePolymorphicIC(Handle<Name> name,
       number_of_maps - deprecated_maps - (handler_to_overwrite != -1);
 
   if (number_of_valid_maps >= FLAG_max_polymorphic_map_count) return false;
-  if (number_of_maps == 0 && state() != MONOMORPHIC && state() != POLYMORPHIC) {
+
+  if (number_of_maps == 0 && state() != MONOMORPHIC && state() != MINIMORPHIC &&
+      state() != POLYMORPHIC) {
     return false;
   }
 
@@ -687,8 +797,13 @@ void IC::PatchCache(Handle<Name> name, const MaybeObjectHandle& handler) {
         break;
       }
       V8_FALLTHROUGH;
+    case MINIMORPHIC:
+      if (UpdateMinimorphicIC(name, handler)) break;
+      V8_FALLTHROUGH;
     case POLYMORPHIC:
-      if (UpdatePolymorphicIC(name, handler)) break;
+      if (UpdatePolymorphicIC(name, handler)) {
+        break;
+      }
       if (!is_keyed() || state() == RECOMPUTE_HANDLER) {
         CopyICToMegamorphicCache(name);
       }

@@ -814,6 +814,8 @@ enum InlineCacheState {
   MONOMORPHIC,
   // Check failed due to prototype (or map deprecation).
   RECOMPUTE_HANDLER,
+  // Multiple receiver types with all same handler have been seen.
+  MINIMORPHIC,
   // Multiple receiver types have been seen.
   POLYMORPHIC,
   // Many receiver types have been seen.
@@ -833,6 +835,8 @@ inline const char* InlineCacheState2String(InlineCacheState state) {
       return "PREMONOMORPHIC";
     case MONOMORPHIC:
       return "MONOMORPHIC";
+    case MINIMORPHIC:
+      return "MINIMORPHIC";
     case RECOMPUTE_HANDLER:
       return "RECOMPUTE_HANDLER";
     case POLYMORPHIC:

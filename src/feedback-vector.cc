@@ -634,7 +634,14 @@ InlineCacheState FeedbackNexus::ic_state() const {
         if (heap_object->IsWeakFixedArray()) {
           // Determine state purely by our structure, don't check if the maps
           // are cleared.
-          return POLYMORPHIC;
+          WeakFixedArray array = WeakFixedArray::cast(heap_object);
+          // MINIMORPHIC if array's length is odd.
+          if (array.length() & 0x1) {
+            DCHECK(IC::IsHandler(GetFeedbackExtra()));
+            return MINIMORPHIC;
+          } else {
+            return POLYMORPHIC;
+          }
         }
         if (heap_object->IsName()) {
           DCHECK(IsKeyedLoadICKind(kind()) || IsKeyedStoreICKind(kind()) ||
@@ -917,6 +924,27 @@ void FeedbackNexus::ConfigureMonomorphic(Handle<Name> name,
   }
 }
 
+void FeedbackNexus::ConfigureMinimorphic(MapHandles const& maps,
+                                         const MaybeObjectHandle& handler) {
+  int receiver_count = static_cast<int>(maps.size());
+  DCHECK_GT(receiver_count, 1);
+  DCHECK(IC::IsHandler(GetFeedbackExtra()));
+  DCHECK(handler.is_identical_to(handle(GetFeedbackExtra(), GetIsolate())));
+  int array_size =
+      (receiver_count & 0x1) == 1 ? receiver_count : receiver_count + 1;
+
+  Handle<WeakFixedArray> array;
+  array = EnsureArrayOfSize(array_size);
+  for (int current = 0; current < receiver_count; ++current) {
+    Handle<Map> map = maps[current];
+    array->Set(current, HeapObjectReference::Weak(*map));
+  }
+  if (array_size != receiver_count) {
+    array->Set(receiver_count, HeapObjectReference::Weak(
+                                   ReadOnlyRoots(GetIsolate()).null_value()));
+  }
+}
+
 void FeedbackNexus::ConfigurePolymorphic(Handle<Name> name,
                                          MapHandles const& maps,
                                          MaybeObjectHandles* handlers) {
@@ -962,11 +990,25 @@ int FeedbackNexus::ExtractMaps(MapHandles* maps) const {
     } else {
       array = WeakFixedArray::cast(heap_object);
     }
-    const int increment = 2;
+
+    int increment = 2;
     HeapObject heap_object;
+
+    DCHECK_GT(array->length(), 1);
+    if (array->length() & 0x1) {
+      // Minimorphic
+      DCHECK(IC::IsHandler(GetFeedbackExtra()));
+      DCHECK(!is_named_feedback);
+      increment = 1;
+    }
+
     for (int i = 0; i < array->length(); i += increment) {
       DCHECK(array->Get(i)->IsWeakOrCleared());
       if (array->Get(i)->GetHeapObjectIfWeak(&heap_object)) {
+        // Skip padding for minimorphic.
+        if (increment == 1 && i == array->length() - 1 &&
+            ReadOnlyRoots(GetIsolate()).null_value() == heap_object)
+          break;
         Map map = Map::cast(heap_object);
         maps->push_back(handle(map, isolate));
         found++;
@@ -1010,16 +1052,38 @@ MaybeObjectHandle FeedbackNexus::FindHandlerForMap(Handle<Map> map) const {
     } else {
       array = WeakFixedArray::cast(heap_object);
     }
-    const int increment = 2;
+
+    int increment = 2;
     HeapObject heap_object;
+    MaybeObject extra = GetFeedbackExtra();
+    bool HandlerInExta = false;
+
+    DCHECK_GT(array->length(), 1);
+    if (array->length() & 0x1) {
+      // Minimorphic
+      DCHECK(IC::IsHandler(extra));
+      DCHECK(!is_named_feedback);
+      if (extra->IsCleared()) return MaybeObjectHandle();
+      HandlerInExta = true;
+      increment = 1;
+    }
+
     for (int i = 0; i < array->length(); i += increment) {
       DCHECK(array->Get(i)->IsWeakOrCleared());
       if (array->Get(i)->GetHeapObjectIfWeak(&heap_object)) {
+        // Skip checking padding for minimorphic.
+        if (increment == 1 && i == array->length() - 1 &&
+            ReadOnlyRoots(GetIsolate()).null_value() == heap_object)
+          break;
         Map array_map = Map::cast(heap_object);
-        if (array_map == *map && !array->Get(i + increment - 1)->IsCleared()) {
-          MaybeObject handler = array->Get(i + increment - 1);
-          DCHECK(IC::IsHandler(handler));
-          return handle(handler, isolate);
+        if (array_map == *map) {
+          if (HandlerInExta) return handle(extra, isolate);
+
+          if (!array->Get(i + increment - 1)->IsCleared()) {
+            MaybeObject handler = array->Get(i + increment - 1);
+            DCHECK(IC::IsHandler(handler));
+            return handle(handler, isolate);
+          }
         }
       }
     }
@@ -1057,17 +1121,37 @@ bool FeedbackNexus::FindHandlers(MaybeObjectHandles* code_list,
     } else {
       array = WeakFixedArray::cast(heap_object);
     }
-    const int increment = 2;
-    HeapObject heap_object;
-    for (int i = 0; i < array->length(); i += increment) {
-      // Be sure to skip handlers whose maps have been cleared.
-      DCHECK(array->Get(i)->IsWeakOrCleared());
-      if (array->Get(i)->GetHeapObjectIfWeak(&heap_object) &&
-          !array->Get(i + increment - 1)->IsCleared()) {
-        MaybeObject handler = array->Get(i + increment - 1);
-        DCHECK(IC::IsHandler(handler));
-        code_list->push_back(handle(handler, isolate));
-        count++;
+
+    DCHECK_GT(array->length(), 1);
+    if (array->length() & 0x1) {
+      MaybeObject extra = GetFeedbackExtra();
+      DCHECK(IC::IsHandler(extra));
+      DCHECK(!is_named_feedback);
+      if (!extra->IsCleared()) {
+        for (int i = 0; i < array->length(); ++i) {
+          DCHECK(array->Get(i)->IsWeakOrCleared());
+          if (array->Get(i)->GetHeapObjectIfWeak(&heap_object)) {
+            if (i == array->length() - 1 &&
+                ReadOnlyRoots(GetIsolate()).null_value() == heap_object)
+              break;
+            code_list->push_back(handle(extra, isolate));
+            count++;
+          }
+        }
+      }
+    } else {
+      const int increment = 2;
+      HeapObject heap_object;
+      for (int i = 0; i < array->length(); i += increment) {
+        // Be sure to skip handlers whose maps have been cleared.
+        DCHECK(array->Get(i)->IsWeakOrCleared());
+        if (array->Get(i)->GetHeapObjectIfWeak(&heap_object) &&
+            !array->Get(i + increment - 1)->IsCleared()) {
+          MaybeObject handler = array->Get(i + increment - 1);
+          DCHECK(IC::IsHandler(handler));
+          code_list->push_back(handle(handler, isolate));
+          count++;
+        }
       }
     }
   } else if (feedback->GetHeapObjectIfWeak(&heap_object)) {
