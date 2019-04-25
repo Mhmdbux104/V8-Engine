@@ -204,6 +204,7 @@ class ResultTracker(object):
       existing_entry = self.traces[trace.name]
       assert trace.graphs == existing_entry['graphs']
       assert trace.units == existing_entry['units']
+      print(trace.name, results, stddev, existing_entry)
       assert not (stddev and existing_entry['stddev'])
       existing_entry['stddev'] = stddev
       existing_entry['results'].extend(results)
@@ -211,19 +212,19 @@ class ResultTracker(object):
   def AddErrors(self, errors):
     self.errors.extend(errors)
 
-  def AddRunnableDurations(self, runnable, durations):
-    """Adds a list of durations of the different runs of the runnable."""
+  def AddRunnableDuration(self, runnable, duration):
+    """Records a duration of a specific run of the runnable."""
     if runnable.name not in self.runnables:
       self.runnables[runnable.name] = {
         'graphs': runnable.graphs,
-        'durations': durations,
+        'durations': [duration],
         'timeout': runnable.timeout,
       }
     else:
       existing_entry = self.runnables[runnable.name]
       assert runnable.timeout == existing_entry['timeout']
       assert runnable.graphs == existing_entry['graphs']
-      existing_entry['durations'].extend(durations)
+      existing_entry['durations'].append(duration)
 
   def ToDict(self):
     return {
@@ -326,51 +327,6 @@ def RunResultsProcessor(results_processor, output, count):
   new_output.stdout, _ = p.communicate(input=output.stdout)
   logging.info('>>> Processed stdout (#%d):\n%s', count, output.stdout)
   return new_output
-
-
-def AccumulateResults(
-    graph, output_iter, perform_measurement, calc_total, result_tracker):
-  """Iterates over the output of multiple benchmark reruns and accumulates
-  results for a configured list of traces.
-
-  Args:
-    graph: Parent GraphConfig for which results are to be accumulated.
-    output_iter: Iterator over the output of each test run.
-    perform_measurement: Whether to actually run tests and perform measurements.
-                         This is needed so that we reuse this script for both CI
-                         and trybot, but want to ignore second run on CI without
-                         having to spread this logic throughout the script.
-    calc_total: Boolean flag to specify the calculation of a summary trace.
-    result_tracker: ResultTracker object to be updated.
-  """
-  measurements = [trace.CreateMeasurement(perform_measurement)
-                  for trace in graph.children]
-  for output in output_iter():
-    for measurement in measurements:
-      measurement.ConsumeOutput(output)
-
-  for measurement in measurements:
-    measurement.UpdateResults(result_tracker)
-
-  raw_results = [m.GetResults() for m in measurements]
-  if not raw_results or not calc_total:
-    return
-
-  # Assume all traces have the same structure.
-  if len(set(map(len, raw_results))) != 1:
-    result_tracker.AddErrors(
-        ['Not all traces have the same number of results.'])
-    return
-
-  # Calculate the geometric means for all traces. Above we made sure that
-  # there is at least one trace and that the number of results is the same
-  # for each trace.
-  n_results = len(raw_results[0])
-  total_results = [GeometricMean(r[i] for r in raw_results)
-                   for i in range(0, n_results)]
-  total_trace = TraceConfig(
-      {'name': 'Total', 'units': graph.children[0].units}, graph, graph.arch)
-  result_tracker.AddTraceResults(total_trace, total_results, '')
 
 
 class Node(object):
@@ -479,10 +435,7 @@ class TraceConfig(GraphConfig):
     assert self.results_regexp
     assert self.owners
 
-  def CreateMeasurement(self, perform_measurement):
-    if not perform_measurement:
-      return NullMeasurement()
-
+  def CreateMeasurement(self):
     return Measurement(self, self.results_regexp, self.stddev_regexp)
 
 
@@ -497,15 +450,6 @@ class RunnableConfig(GraphConfig):
   @property
   def main(self):
     return self._suite.get('main', '')
-
-  def PostProcess(self, outputs_iter):
-    if self.results_processor:
-      def it():
-        for i, output in enumerate(outputs_iter()):
-          yield RunResultsProcessor(self.results_processor, output, i + 1)
-      return it
-    else:
-      return outputs_iter
 
   def ChangeCWD(self, suite_path):
     """Changes the cwd to to path defined in the current graph.
@@ -538,23 +482,41 @@ class RunnableConfig(GraphConfig):
         args=self.GetCommandFlags(extra_flags=extra_flags),
         timeout=self.timeout or 60)
 
-  def Run(self, runner, secondary, result_tracker, results_secondary):
-    """Iterates over several runs and handles the output for all traces."""
-    output, output_secondary = Unzip(runner())
-    AccumulateResults(
-        self,
-        output_iter=self.PostProcess(output),
-        perform_measurement=True,
-        calc_total=self.total,
-        result_tracker=result_tracker,
-     )
-    AccumulateResults(
-        self,
-        output_iter=self.PostProcess(output_secondary),
-        perform_measurement=secondary,  # only run second time on trybots
-        calc_total=self.total,
-        result_tracker=results_secondary,
-    )
+  def ProcessOutput(self, output, result_tracker, count):
+    """Processes test run output and updates result tracker.
+
+    Args:
+      output: Output object from the test run.
+      result_tracker: ResultTracker object to be updated.
+      count: Index of the test run (used for better logging).
+    """
+    if self.results_processor:
+      output = RunResultsProcessor(self.results_processor, output, count)
+
+    measurements = [trace.CreateMeasurement() for trace in self.children]
+    for measurement in measurements:
+      measurement.ConsumeOutput(output)
+      measurement.UpdateResults(result_tracker)
+
+    raw_results = [m.GetResults() for m in measurements]
+    if not raw_results or not self.total:
+      return
+
+    # Assume all traces have the same structure.
+    if len(set(map(len, raw_results))) != 1:
+      result_tracker.AddErrors(
+          ['Not all traces have the same number of results.'])
+      return
+
+    # Calculate the geometric means for all traces. Above we made sure that
+    # there is at least one trace and that the number of results is the same
+    # for each trace.
+    n_results = len(raw_results[0])
+    total_results = [GeometricMean(r[i] for r in raw_results)
+                     for i in range(0, n_results)]
+    total_trace = TraceConfig(
+        {'name': 'Total', 'units': self.children[0].units}, self, self.arch)
+    result_tracker.AddTraceResults(total_trace, total_results, '')
 
 
 class RunnableTraceConfig(TraceConfig, RunnableConfig):
@@ -562,16 +524,10 @@ class RunnableTraceConfig(TraceConfig, RunnableConfig):
   def __init__(self, suite, parent, arch):
     super(RunnableTraceConfig, self).__init__(suite, parent, arch)
 
-  def Run(self, runner, secondary, result_tracker, results_secondary):
-    """Iterates over several runs and handles the output."""
-    measurement = self.CreateMeasurement(perform_measurement=True)
-    measurement_secondary = self.CreateMeasurement(
-        perform_measurement=secondary)
-    for output, output_secondary in runner():
-      measurement.ConsumeOutput(output)
-      measurement_secondary.ConsumeOutput(output_secondary)
+  def ProcessOutput(self, output, result_tracker, count):
+    measurement = self.CreateMeasurement()
+    measurement.ConsumeOutput(output)
     measurement.UpdateResults(result_tracker)
-    measurement_secondary.UpdateResults(results_secondary)
 
 
 def MakeGraphConfig(suite, arch, parent):
@@ -672,19 +628,20 @@ class Platform(object):
       logging.warning('>>> Test crashed with exit code %d.', output.exit_code)
     return output
 
-  def Run(self, runnable, count):
+  def Run(self, runnable, count, secondary):
     """Execute the benchmark's main file.
 
-    If args.shell_dir_secondary is specified, the benchmark is run twice, e.g.
-    with and without patch.
     Args:
       runnable: A Runnable benchmark instance.
       count: The number of this (repeated) run.
-    Returns: A tuple with the two benchmark outputs. The latter will be None if
-             args.shell_dir_secondary was not specified.
+      secondary: True if secondary run should be executed.
+
+    Returns:
+      A tuple with the two benchmark outputs. The latter will be NULL_OUTPUT if
+      secondary is False.
     """
     output = self._LoggedRun(runnable, count, secondary=False)
-    if self.shell_dir_secondary:
+    if secondary:
       return output, self._LoggedRun(runnable, count, secondary=True)
     else:
       return output, NULL_OUTPUT
@@ -1083,35 +1040,31 @@ def Main(argv):
         durations = []
         durations_secondary = []
 
-        def Runner():
-          """Output generator that reruns several times."""
-          for i in range(0, max(1, runnable.run_count)):
-            attempts_left = runnable.retry_count + 1
-            while attempts_left:
-              output, output_secondary = platform.Run(runnable, i)
-              if output.IsSuccess() and output_secondary.IsSuccess():
-                durations.append(output.duration)
-                if output_secondary is not NULL_OUTPUT:
-                  durations_secondary.append(output_secondary.duration)
-                yield output, output_secondary
-                break
-              attempts_left -= 1
-              if not attempts_left:  # ignore failures until last attempt
-                have_failed_tests[0] = True
-              else:
-                logging.info('>>> Retrying suite: %s', runnable_name)
+        for i in range(0, max(1, runnable.run_count)):
+          attempts_left = runnable.retry_count + 1
+          while attempts_left:
+            output, output_secondary = platform.Run(
+                runnable, i, secondary=args.shell_dir_secondary)
+            if output.IsSuccess() and output_secondary.IsSuccess():
+              runnable.ProcessOutput(output, result_tracker, i)
+              result_tracker.AddRunnableDuration(runnable, output.duration)
+              if output_secondary is not NULL_OUTPUT:
+                runnable.ProcessOutput(
+                    output_secondary, result_tracker_secondary, i)
+                result_tracker_secondary.AddRunnableDuration(
+                    runnable, output_secondary.duration)
+              break
 
-        # Let runnable iterate over all runs and handle output.
-        runnable.Run(Runner, args.shell_dir_secondary, result_tracker,
-                     result_tracker_secondary)
+            attempts_left -= 1
+            if not attempts_left:  # ignore failures until last attempt
+              have_failed_tests[0] = True
+            else:
+              logging.info('>>> Retrying suite: %s', runnable_name)
+
         if runnable.has_timeouts:
           result_tracker.timeouts.append(runnable_name)
         if runnable.has_near_timeouts:
           result_tracker.near_timeouts.append(runnable_name)
-        result_tracker.AddRunnableDurations(runnable, durations)
-        if durations_secondary:
-          result_tracker_secondary.AddRunnableDurations(
-              runnable, durations_secondary)
 
       platform.PostExecution()
 
