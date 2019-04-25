@@ -537,7 +537,7 @@ Node* LowerCompareMapsWithoutLoad(Node* checked_map,
       replacement = comparison;
     } else {
       replacement = jsgraph->graph()->NewNode(
-          jsgraph->common()->Select(MachineRepresentation::kTaggedPointer),
+          jsgraph->common()->Select(MachineType::RepCompressedTaggedPointer()),
           comparison, true_node, replacement);
       NodeProperties::SetType(replacement, Type::Boolean());
     }

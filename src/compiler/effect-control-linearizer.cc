@@ -1092,7 +1092,7 @@ Node* EffectControlLinearizer::LowerChangeFloat64ToTagged(Node* node) {
   CheckForMinusZeroMode mode = CheckMinusZeroModeOf(node->op());
   Node* value = node->InputAt(0);
 
-  auto done = __ MakeLabel(MachineRepresentation::kTagged);
+  auto done = __ MakeLabel(MachineType::RepCompressedTagged());
   auto if_heapnumber = __ MakeDeferredLabel();
   auto if_int32 = __ MakeLabel();
 
@@ -1155,7 +1155,7 @@ Node* EffectControlLinearizer::LowerChangeBitToTagged(Node* node) {
   Node* value = node->InputAt(0);
 
   auto if_true = __ MakeLabel();
-  auto done = __ MakeLabel(MachineRepresentation::kTagged);
+  auto done = __ MakeLabel(MachineType::RepCompressedTagged());
 
   __ GotoIf(value, &if_true);
   __ Goto(&done, __ FalseConstant());
@@ -1181,7 +1181,7 @@ Node* EffectControlLinearizer::LowerChangeInt32ToTagged(Node* node) {
   DCHECK(SmiValuesAre31Bits());
 
   auto if_overflow = __ MakeDeferredLabel();
-  auto done = __ MakeLabel(MachineRepresentation::kTagged);
+  auto done = __ MakeLabel(MachineType::RepCompressedTagged());
 
   Node* add = __ Int32AddWithOverflow(value, value);
   Node* ovf = __ Projection(1, add);
@@ -1202,7 +1202,7 @@ Node* EffectControlLinearizer::LowerChangeInt64ToTagged(Node* node) {
   Node* value = node->InputAt(0);
 
   auto if_not_in_smi_range = __ MakeDeferredLabel();
-  auto done = __ MakeLabel(MachineRepresentation::kTagged);
+  auto done = __ MakeLabel(MachineType::RepCompressedTagged());
 
   Node* value32 = __ TruncateInt64ToInt32(value);
   __ GotoIfNot(__ Word64Equal(__ ChangeInt32ToInt64(value32), value),
@@ -1231,7 +1231,7 @@ Node* EffectControlLinearizer::LowerChangeUint32ToTagged(Node* node) {
   Node* value = node->InputAt(0);
 
   auto if_not_in_smi_range = __ MakeDeferredLabel();
-  auto done = __ MakeLabel(MachineRepresentation::kTagged);
+  auto done = __ MakeLabel(MachineType::RepCompressedTagged());
 
   Node* check = __ Uint32LessThanOrEqual(value, SmiMaxValueConstant());
   __ GotoIfNot(check, &if_not_in_smi_range);
@@ -1250,7 +1250,7 @@ Node* EffectControlLinearizer::LowerChangeUint64ToTagged(Node* node) {
   Node* value = node->InputAt(0);
 
   auto if_not_in_smi_range = __ MakeDeferredLabel();
-  auto done = __ MakeLabel(MachineRepresentation::kTagged);
+  auto done = __ MakeLabel(MachineType::RepCompressedTagged());
 
   Node* check =
       __ Uint64LessThanOrEqual(value, __ Int64Constant(Smi::kMaxValue));
@@ -3119,7 +3119,7 @@ Node* EffectControlLinearizer::LowerArgumentsLength(Node* node) {
     // We have to distinguish the case, when there is an arguments adaptor frame
     // (i.e., arguments_frame != LoadFramePointer()).
     auto if_adaptor_frame = __ MakeLabel();
-    auto done = __ MakeLabel(MachineRepresentation::kTaggedSigned);
+    auto done = __ MakeLabel(MachineType::RepCompressedTaggedSigned());
 
     Node* frame = __ LoadFramePointer();
     __ GotoIf(__ WordEqual(arguments_frame, frame), &done, __ SmiConstant(0));
@@ -3127,7 +3127,7 @@ Node* EffectControlLinearizer::LowerArgumentsLength(Node* node) {
 
     __ Bind(&if_adaptor_frame);
     Node* arguments_length = __ Load(
-        MachineType::TaggedSigned(), arguments_frame,
+        MachineType::TypeCompressedTaggedSigned(), arguments_frame,
         __ IntPtrConstant(ArgumentsAdaptorFrameConstants::kLengthOffset));
 
     Node* rest_length =
@@ -3143,7 +3143,7 @@ Node* EffectControlLinearizer::LowerArgumentsLength(Node* node) {
     // We have to distinguish the case when there is an arguments adaptor frame
     // (i.e., arguments_frame != LoadFramePointer()).
     auto if_adaptor_frame = __ MakeLabel();
-    auto done = __ MakeLabel(MachineRepresentation::kTaggedSigned);
+    auto done = __ MakeLabel(MachineType::RepCompressedTaggedSigned());
 
     Node* frame = __ LoadFramePointer();
     __ GotoIf(__ WordEqual(arguments_frame, frame), &done,
@@ -3152,7 +3152,7 @@ Node* EffectControlLinearizer::LowerArgumentsLength(Node* node) {
 
     __ Bind(&if_adaptor_frame);
     Node* arguments_length = __ Load(
-        MachineType::TaggedSigned(), arguments_frame,
+        MachineType::TypeCompressedTaggedSigned(), arguments_frame,
         __ IntPtrConstant(ArgumentsAdaptorFrameConstants::kLengthOffset));
     __ Goto(&done, arguments_length);
 
@@ -3169,7 +3169,7 @@ Node* EffectControlLinearizer::LowerArgumentsFrame(Node* node) {
       __ Load(MachineType::Pointer(), frame,
               __ IntPtrConstant(StandardFrameConstants::kCallerFPOffset));
   Node* parent_frame_type = __ Load(
-      MachineType::AnyTagged(), parent_frame,
+      MachineType::TypeCompressedTagged(), parent_frame,
       __ IntPtrConstant(CommonFrameConstants::kContextOrFrameTypeOffset));
   __ GotoIf(__ WordEqual(parent_frame_type,
                          __ IntPtrConstant(StackFrame::TypeToMarker(
@@ -3185,7 +3185,7 @@ Node* EffectControlLinearizer::LowerNewDoubleElements(Node* node) {
   AllocationType const allocation = AllocationTypeOf(node->op());
   Node* length = node->InputAt(0);
 
-  auto done = __ MakeLabel(MachineRepresentation::kTaggedPointer);
+  auto done = __ MakeLabel(MachineType::RepCompressedTaggedPointer());
   Node* zero_length = __ WordEqual(length, __ IntPtrConstant(0));
   __ GotoIf(zero_length, &done,
             jsgraph()->HeapConstant(factory()->empty_fixed_array()));
@@ -3233,7 +3233,7 @@ Node* EffectControlLinearizer::LowerNewSmiOrObjectElements(Node* node) {
   AllocationType const allocation = AllocationTypeOf(node->op());
   Node* length = node->InputAt(0);
 
-  auto done = __ MakeLabel(MachineRepresentation::kTaggedPointer);
+  auto done = __ MakeLabel(MachineType::RepCompressedTaggedPointer());
   Node* zero_length = __ WordEqual(length, __ IntPtrConstant(0));
   __ GotoIf(zero_length, &done,
             jsgraph()->HeapConstant(factory()->empty_fixed_array()));
@@ -3260,9 +3260,9 @@ Node* EffectControlLinearizer::LowerNewSmiOrObjectElements(Node* node) {
     __ GotoIfNot(check, &done, result);
 
     // Storing "the_hole" doesn't need a write barrier.
-    ElementAccess const access = {kTaggedBase, FixedArray::kHeaderSize,
-                                  Type::Any(), MachineType::AnyTagged(),
-                                  kNoWriteBarrier};
+    ElementAccess const access = {
+        kTaggedBase, FixedArray::kHeaderSize, Type::Any(),
+        MachineType::TypeCompressedTagged(), kNoWriteBarrier};
     __ StoreElement(access, result, index, the_hole);
 
     // Advance the {index}.
@@ -3309,7 +3309,7 @@ Node* EffectControlLinearizer::LowerNewConsString(Node* node) {
   // new ConsString instead.
   auto if_onebyte = __ MakeLabel();
   auto if_twobyte = __ MakeLabel();
-  auto done = __ MakeLabel(MachineRepresentation::kTaggedPointer);
+  auto done = __ MakeLabel(MachineType::RepCompressedTaggedPointer());
   STATIC_ASSERT(kOneByteStringTag != 0);
   STATIC_ASSERT(kTwoByteStringTag == 0);
   Node* instance_type = __ Word32And(first_instance_type, second_instance_type);
@@ -3421,9 +3421,9 @@ Node* EffectControlLinearizer::LowerStringCharCodeAt(Node* node) {
 
   // We need a loop here to properly deal with indirect strings
   // (SlicedString, ConsString and ThinString).
-  auto loop = __ MakeLoopLabel(MachineRepresentation::kTagged,
+  auto loop = __ MakeLoopLabel(MachineType::RepCompressedTagged(),
                                MachineType::PointerRepresentation());
-  auto loop_next = __ MakeLabel(MachineRepresentation::kTagged,
+  auto loop_next = __ MakeLabel(MachineType::RepCompressedTagged(),
                                 MachineType::PointerRepresentation());
   auto loop_done = __ MakeLabel(MachineRepresentation::kWord32);
   __ Goto(&loop, receiver, position);
@@ -3596,7 +3596,7 @@ Node* EffectControlLinearizer::LowerStringFromSingleCharCode(Node* node) {
 
   auto if_not_one_byte = __ MakeDeferredLabel();
   auto cache_miss = __ MakeDeferredLabel();
-  auto done = __ MakeLabel(MachineRepresentation::kTagged);
+  auto done = __ MakeLabel(MachineType::RepCompressedTagged());
 
   // Check if the {code} is a one byte character
   Node* check1 = __ Uint32LessThanOrEqual(
@@ -3717,7 +3717,7 @@ Node* EffectControlLinearizer::LowerStringFromSingleCodePoint(Node* node) {
   auto if_not_single_code = __ MakeDeferredLabel();
   auto if_not_one_byte = __ MakeDeferredLabel();
   auto cache_miss = __ MakeDeferredLabel();
-  auto done = __ MakeLabel(MachineRepresentation::kTagged);
+  auto done = __ MakeLabel(MachineType::RepCompressedTagged());
 
   // Check if the {code} is a single code unit
   Node* check0 = __ Uint32LessThanOrEqual(code, __ Uint32Constant(0xFFFF));
@@ -3953,7 +3953,7 @@ Node* EffectControlLinearizer::LowerConvertTaggedHoleToUndefined(Node* node) {
   Node* value = node->InputAt(0);
 
   auto if_is_hole = __ MakeDeferredLabel();
-  auto done = __ MakeLabel(MachineRepresentation::kTagged);
+  auto done = __ MakeLabel(MachineType::RepCompressedTagged());
 
   Node* check = __ WordEqual(value, __ TheHoleConstant());
   __ GotoIf(check, &if_is_hole);
@@ -4010,9 +4010,9 @@ void EffectControlLinearizer::LowerCheckEqualsInternalizedString(
 
       // Try to find the {val} in the string table.
       MachineSignature::Builder builder(graph()->zone(), 1, 2);
-      builder.AddReturn(MachineType::AnyTagged());
+      builder.AddReturn(MachineType::TypeCompressedTagged());
       builder.AddParam(MachineType::Pointer());
-      builder.AddParam(MachineType::AnyTagged());
+      builder.AddParam(MachineType::TypeCompressedTagged());
       Node* try_internalize_string_function = __ ExternalConstant(
           ExternalReference::try_internalize_string_function());
       Node* const isolate_ptr =
@@ -4218,7 +4218,7 @@ Node* EffectControlLinearizer::LowerEnsureWritableFastElements(Node* node) {
   Node* elements = node->InputAt(1);
 
   auto if_not_fixed_array = __ MakeDeferredLabel();
-  auto done = __ MakeLabel(MachineRepresentation::kTagged);
+  auto done = __ MakeLabel(MachineType::RepCompressedTagged());
 
   // Load the current map of {elements}.
   Node* elements_map = __ LoadField(AccessBuilder::ForMap(), elements);
@@ -4254,7 +4254,7 @@ Node* EffectControlLinearizer::LowerMaybeGrowFastElements(Node* node,
   Node* index = node->InputAt(2);
   Node* elements_length = node->InputAt(3);
 
-  auto done = __ MakeLabel(MachineRepresentation::kTagged);
+  auto done = __ MakeLabel(MachineType::RepCompressedTagged());
   auto if_grow = __ MakeDeferredLabel();
   auto if_not_grow = __ MakeLabel();
 
@@ -4355,7 +4355,7 @@ Node* EffectControlLinearizer::LowerLoadFieldByIndex(Node* node) {
   }
 
   auto if_double = __ MakeDeferredLabel();
-  auto done = __ MakeLabel(MachineRepresentation::kTagged);
+  auto done = __ MakeLabel(MachineType::RepCompressedTagged());
 
   // Check if field is a mutable double field.
   __ GotoIfNot(__ WordEqual(__ WordAnd(index, one), zero), &if_double);
@@ -4372,7 +4372,8 @@ Node* EffectControlLinearizer::LowerLoadFieldByIndex(Node* node) {
       Node* offset =
           __ IntAdd(__ WordShl(index, __ IntPtrConstant(kTaggedSizeLog2 - 1)),
                     __ IntPtrConstant(JSObject::kHeaderSize - kHeapObjectTag));
-      Node* result = __ Load(MachineType::AnyTagged(), object, offset);
+      Node* result =
+          __ Load(MachineType::TypeCompressedTagged(), object, offset);
       __ Goto(&done, result);
     }
 
@@ -4387,7 +4388,8 @@ Node* EffectControlLinearizer::LowerLoadFieldByIndex(Node* node) {
                                __ IntPtrConstant(kTaggedSizeLog2 - 1)),
                     __ IntPtrConstant((FixedArray::kHeaderSize - kTaggedSize) -
                                       kHeapObjectTag));
-      Node* result = __ Load(MachineType::AnyTagged(), properties, offset);
+      Node* result =
+          __ Load(MachineType::TypeCompressedTagged(), properties, offset);
       __ Goto(&done, result);
     }
   }
@@ -4413,7 +4415,8 @@ Node* EffectControlLinearizer::LowerLoadFieldByIndex(Node* node) {
         Node* result = __ Load(MachineType::Float64(), object, offset);
         __ Goto(&done_double, result);
       } else {
-        Node* result = __ Load(MachineType::AnyTagged(), object, offset);
+        Node* result =
+            __ Load(MachineType::TypeCompressedTagged(), object, offset);
         result = __ LoadField(AccessBuilder::ForHeapNumberValue(), result);
         __ Goto(&done_double, result);
       }
@@ -4428,7 +4431,8 @@ Node* EffectControlLinearizer::LowerLoadFieldByIndex(Node* node) {
                                __ IntPtrConstant(kTaggedSizeLog2)),
                     __ IntPtrConstant((FixedArray::kHeaderSize - kTaggedSize) -
                                       kHeapObjectTag));
-      Node* result = __ Load(MachineType::AnyTagged(), properties, offset);
+      Node* result =
+          __ Load(MachineType::TypeCompressedTagged(), properties, offset);
       result = __ LoadField(AccessBuilder::ForHeapNumberValue(), result);
       __ Goto(&done_double, result);
     }
@@ -4986,7 +4990,7 @@ void EffectControlLinearizer::LowerStoreSignedSmallElement(Node* node) {
     // the ElementAccess information.
     ElementAccess access = AccessBuilder::ForFixedArrayElement();
     access.type = Type::SignedSmall();
-    access.machine_type = MachineType::TaggedSigned();
+    access.machine_type = MachineType::TypeCompressedTaggedSigned();
     access.write_barrier_kind = kNoWriteBarrier;
     Node* smi_value = ChangeInt32ToSmi(value);
     __ StoreElement(access, elements, index, smi_value);
@@ -5027,7 +5031,7 @@ Node* EffectControlLinearizer::LowerConvertReceiver(Node* node) {
     }
     case ConvertReceiverMode::kNotNullOrUndefined: {
       auto convert_to_object = __ MakeDeferredLabel();
-      auto done_convert = __ MakeLabel(MachineRepresentation::kTagged);
+      auto done_convert = __ MakeLabel(MachineType::RepCompressedTagged());
 
       // Check if {value} is already a JSReceiver.
       __ GotoIf(ObjectIsSmi(value), &convert_to_object);
@@ -5060,7 +5064,7 @@ Node* EffectControlLinearizer::LowerConvertReceiver(Node* node) {
     case ConvertReceiverMode::kAny: {
       auto convert_to_object = __ MakeDeferredLabel();
       auto convert_global_proxy = __ MakeDeferredLabel();
-      auto done_convert = __ MakeLabel(MachineRepresentation::kTagged);
+      auto done_convert = __ MakeLabel(MachineType::RepCompressedTagged());
 
       // Check if {value} is already a JSReceiver, or null/undefined.
       __ GotoIf(ObjectIsSmi(value), &convert_to_object);
@@ -5476,7 +5480,7 @@ Node* EffectControlLinearizer::LowerFindOrderedHashMapEntryForInt32Key(
       AccessBuilder::ForOrderedHashMapOrSetNumberOfBuckets(), table));
   hash = __ WordAnd(hash, __ IntSub(number_of_buckets, __ IntPtrConstant(1)));
   Node* first_entry = ChangeSmiToIntPtr(__ Load(
-      MachineType::TaggedSigned(), table,
+      MachineType::TypeCompressedTaggedSigned(), table,
       __ IntAdd(__ WordShl(hash, __ IntPtrConstant(kTaggedSizeLog2)),
                 __ IntPtrConstant(OrderedHashMap::HashTableStartOffset() -
                                   kHeapObjectTag))));
@@ -5495,7 +5499,7 @@ Node* EffectControlLinearizer::LowerFindOrderedHashMapEntryForInt32Key(
         number_of_buckets);
 
     Node* candidate_key = __ Load(
-        MachineType::AnyTagged(), table,
+        MachineType::TypeCompressedTagged(), table,
         __ IntAdd(__ WordShl(entry, __ IntPtrConstant(kTaggedSizeLog2)),
                   __ IntPtrConstant(OrderedHashMap::HashTableStartOffset() -
                                     kHeapObjectTag)));
@@ -5523,7 +5527,7 @@ Node* EffectControlLinearizer::LowerFindOrderedHashMapEntryForInt32Key(
     __ Bind(&if_notmatch);
     {
       Node* next_entry = ChangeSmiToIntPtr(__ Load(
-          MachineType::TaggedSigned(), table,
+          MachineType::TypeCompressedTaggedSigned(), table,
           __ IntAdd(
               __ WordShl(entry, __ IntPtrConstant(kTaggedSizeLog2)),
               __ IntPtrConstant(OrderedHashMap::HashTableStartOffset() +

@@ -379,7 +379,7 @@ Node* StateValuesAccess::iterator::node() { return Top()->Get(nullptr); }
 MachineType StateValuesAccess::iterator::type() {
   Node* parent = Top()->parent();
   if (parent->opcode() == IrOpcode::kStateValues) {
-    return MachineType::AnyTagged();
+    return MachineType::TypeCompressedTagged();
   } else {
     DCHECK_EQ(IrOpcode::kTypedStateValues, parent->opcode());
 

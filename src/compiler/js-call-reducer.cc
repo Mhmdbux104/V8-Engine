@@ -1777,7 +1777,7 @@ Reduction JSCallReducer::ReduceArrayFilter(
   Node* vloop = k = WireInLoopStart(k, &control, &effect);
   Node *loop = control, *eloop = effect;
   Node* v_to_loop = to = graph()->NewNode(
-      common()->Phi(MachineRepresentation::kTaggedSigned, 2), to, to, loop);
+      common()->Phi(MachineType::RepCompressedTaggedSigned(), 2), to, to, loop);
 
   Node* continue_test =
       graph()->NewNode(simplified()->NumberLessThan(), k, original_length);
@@ -1903,9 +1903,9 @@ Reduction JSCallReducer::ReduceArrayFilter(
     control = graph()->NewNode(common()->Merge(2), control, after_call_control);
     effect = graph()->NewNode(common()->EffectPhi(2), effect, after_call_effect,
                               control);
-    to =
-        graph()->NewNode(common()->Phi(MachineRepresentation::kTaggedSigned, 2),
-                         hole_true_vto, to, control);
+    to = graph()->NewNode(
+        common()->Phi(MachineType::RepCompressedTaggedSigned(), 2),
+        hole_true_vto, to, control);
   }
 
   WireInLoopEnd(loop, eloop, vloop, next_k, control, effect);
@@ -2184,8 +2184,9 @@ Node* JSCallReducer::DoFilterPostCallbackWork(ElementsKind kind, Node** control,
 
   *control = graph()->NewNode(common()->Merge(2), if_true, if_false);
   *effect = graph()->NewNode(common()->EffectPhi(2), etrue, efalse, *control);
-  to = graph()->NewNode(common()->Phi(MachineRepresentation::kTaggedSigned, 2),
-                        vtrue, vfalse, *control);
+  to = graph()->NewNode(
+      common()->Phi(MachineType::RepCompressedTaggedSigned(), 2), vtrue, vfalse,
+      *control);
   return to;
 }
 
@@ -4913,7 +4914,7 @@ Reduction JSCallReducer::ReduceArrayIteratorPrototypeNext(Node* node) {
   FieldAccess index_access = AccessBuilder::ForJSArrayIteratorNextIndex();
   if (IsFixedTypedArrayElementsKind(elements_kind)) {
     index_access.type = TypeCache::Get()->kJSTypedArrayLengthType;
-    index_access.machine_type = MachineType::TaggedSigned();
+    index_access.machine_type = MachineType::TypeCompressedTaggedSigned();
     index_access.write_barrier_kind = kNoWriteBarrier;
   } else {
     index_access.type = TypeCache::Get()->kJSArrayLengthType;

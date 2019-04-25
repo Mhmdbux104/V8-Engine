@@ -368,7 +368,7 @@ void MemoryOptimizer::VisitAllocateRaw(Node* node,
     }
   } else {
     auto call_runtime = __ MakeDeferredLabel();
-    auto done = __ MakeLabel(MachineRepresentation::kTaggedPointer);
+    auto done = __ MakeLabel(MachineType::RepCompressedTaggedPointer());
 
     // Load allocation top and limit.
     Node* top =
@@ -461,13 +461,28 @@ void MemoryOptimizer::VisitLoadElement(Node* node,
   ElementAccess const& access = ElementAccessOf(node->op());
   Node* index = node->InputAt(1);
   node->ReplaceInput(1, ComputeIndex(access, index));
+
+  MachineType type = access.machine_type;
+
+  if (COMPRESS_POINTERS_BOOL) {
+    switch (type.representation()) {
+      case MachineRepresentation::kTaggedPointer:
+        UNREACHABLE();
+      case MachineRepresentation::kTaggedSigned:
+        UNREACHABLE();
+      case MachineRepresentation::kTagged:
+        UNREACHABLE();
+      default:
+        break;
+    }
+  }
+
   if (NeedsPoisoning(access.load_sensitivity) &&
-      access.machine_type.representation() !=
-          MachineRepresentation::kTaggedPointer) {
-    NodeProperties::ChangeOp(node,
-                             machine()->PoisonedLoad(access.machine_type));
+      type.representation() != MachineRepresentation::kTaggedPointer &&
+      type.representation() != MachineRepresentation::kCompressedPointer) {
+    NodeProperties::ChangeOp(node, machine()->PoisonedLoad(type));
   } else {
-    NodeProperties::ChangeOp(node, machine()->Load(access.machine_type));
+    NodeProperties::ChangeOp(node, machine()->Load(type));
   }
   EnqueueUses(node, state);
 }
@@ -477,13 +492,28 @@ void MemoryOptimizer::VisitLoadField(Node* node, AllocationState const* state) {
   FieldAccess const& access = FieldAccessOf(node->op());
   Node* offset = jsgraph()->IntPtrConstant(access.offset - access.tag());
   node->InsertInput(graph()->zone(), 1, offset);
+
+  MachineType type = access.machine_type;
+
+  if (COMPRESS_POINTERS_BOOL) {
+    switch (type.representation()) {
+      case MachineRepresentation::kTaggedPointer:
+        UNREACHABLE();
+      case MachineRepresentation::kTaggedSigned:
+        UNREACHABLE();
+      case MachineRepresentation::kTagged:
+        UNREACHABLE();
+      default:
+        break;
+    }
+  }
+
   if (NeedsPoisoning(access.load_sensitivity) &&
-      access.machine_type.representation() !=
-          MachineRepresentation::kTaggedPointer) {
-    NodeProperties::ChangeOp(node,
-                             machine()->PoisonedLoad(access.machine_type));
+      type.representation() != MachineRepresentation::kTaggedPointer &&
+      type.representation() != MachineRepresentation::kCompressedPointer) {
+    NodeProperties::ChangeOp(node, machine()->PoisonedLoad(type));
   } else {
-    NodeProperties::ChangeOp(node, machine()->Load(access.machine_type));
+    NodeProperties::ChangeOp(node, machine()->Load(type));
   }
   EnqueueUses(node, state);
 }
@@ -492,14 +522,29 @@ void MemoryOptimizer::VisitStoreElement(Node* node,
                                         AllocationState const* state) {
   DCHECK_EQ(IrOpcode::kStoreElement, node->opcode());
   ElementAccess const& access = ElementAccessOf(node->op());
+  MachineType type = access.machine_type;
+
+  if (COMPRESS_POINTERS_BOOL) {
+    switch (type.representation()) {
+      case MachineRepresentation::kTaggedPointer:
+        UNREACHABLE();
+      case MachineRepresentation::kTaggedSigned:
+        UNREACHABLE();
+      case MachineRepresentation::kTagged:
+        UNREACHABLE();
+      default:
+        break;
+    }
+  }
+
   Node* object = node->InputAt(0);
   Node* index = node->InputAt(1);
   WriteBarrierKind write_barrier_kind =
       ComputeWriteBarrierKind(object, state, access.write_barrier_kind);
   node->ReplaceInput(1, ComputeIndex(access, index));
   NodeProperties::ChangeOp(
-      node, machine()->Store(StoreRepresentation(
-                access.machine_type.representation(), write_barrier_kind)));
+      node, machine()->Store(StoreRepresentation(type.representation(),
+                                                 write_barrier_kind)));
   EnqueueUses(node, state);
 }
 
@@ -507,14 +552,29 @@ void MemoryOptimizer::VisitStoreField(Node* node,
                                       AllocationState const* state) {
   DCHECK_EQ(IrOpcode::kStoreField, node->opcode());
   FieldAccess const& access = FieldAccessOf(node->op());
+  MachineType type = access.machine_type;
+
+  if (COMPRESS_POINTERS_BOOL) {
+    switch (type.representation()) {
+      case MachineRepresentation::kTaggedPointer:
+        UNREACHABLE();
+      case MachineRepresentation::kTaggedSigned:
+        UNREACHABLE();
+      case MachineRepresentation::kTagged:
+        UNREACHABLE();
+      default:
+        break;
+    }
+  }
+
   Node* object = node->InputAt(0);
   WriteBarrierKind write_barrier_kind =
       ComputeWriteBarrierKind(object, state, access.write_barrier_kind);
   Node* offset = jsgraph()->IntPtrConstant(access.offset - access.tag());
   node->InsertInput(graph()->zone(), 1, offset);
   NodeProperties::ChangeOp(
-      node, machine()->Store(StoreRepresentation(
-                access.machine_type.representation(), write_barrier_kind)));
+      node, machine()->Store(StoreRepresentation(type.representation(),
+                                                 write_barrier_kind)));
   EnqueueUses(node, state);
 }
 

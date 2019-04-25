@@ -277,7 +277,7 @@ class V8_EXPORT_PRIVATE ValueTypes {
       case kWasmAnyRef:
       case kWasmAnyFunc:
       case kWasmExceptRef:
-        return MachineType::TaggedPointer();
+        return MachineType::TypeCompressedTaggedPointer();
       case kWasmS128:
         return MachineType::Simd128();
       case kWasmStmt:
@@ -300,7 +300,7 @@ class V8_EXPORT_PRIVATE ValueTypes {
       case kWasmAnyRef:
       case kWasmAnyFunc:
       case kWasmExceptRef:
-        return MachineRepresentation::kTaggedPointer;
+        return MachineType::RepCompressedTaggedPointer();
       case kWasmS128:
         return MachineRepresentation::kSimd128;
       case kWasmStmt:
@@ -322,7 +322,7 @@ class V8_EXPORT_PRIVATE ValueTypes {
         return kWasmF32;
       case MachineRepresentation::kFloat64:
         return kWasmF64;
-      case MachineRepresentation::kTaggedPointer:
+      case MachineType::RepCompressedTaggedPointer():
         return kWasmAnyRef;
       case MachineRepresentation::kSimd128:
         return kWasmS128;
