@@ -487,6 +487,8 @@ TEST(AddTraceEventMultiThreaded) {
 
   TraceWritingThread thread(tracing_controller);
   thread.StartSynchronously();
+  TRACE_EVENT0("v8", "v8.Test2");
+  TRACE_EVENT0("v8", "v8.Test2");
 
   base::OS::Sleep(base::TimeDelta::FromMilliseconds(100));
   tracing_controller->StopTracing();
