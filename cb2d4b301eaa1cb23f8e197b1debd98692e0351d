@@ -70,6 +70,30 @@
       "revId": "cb2d4b301eaa1cb23f8e197b1debd98692e0351d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b54a674_d3e82d46",
+        "filename": "test/mjsunit/compiler/array-slice-clone.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-04-25T18:39:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9198ec33_deb9425f",
+      "range": {
+        "startLine": 471,
+        "startChar": 0,
+        "endLine": 472,
+        "endChar": 28
+      },
+      "revId": "cb2d4b301eaa1cb23f8e197b1debd98692e0351d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
