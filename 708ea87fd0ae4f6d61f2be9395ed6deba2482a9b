@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c0462fa_6f1ca3d4",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-04-25T11:37:01Z",
+      "side": 1,
+      "message": "Copied from existing linux32 builder.",
+      "range": {
+        "startLine": 333,
+        "startChar": 2,
+        "endLine": 348,
+        "endChar": 4
+      },
+      "revId": "708ea87fd0ae4f6d61f2be9395ed6deba2482a9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
