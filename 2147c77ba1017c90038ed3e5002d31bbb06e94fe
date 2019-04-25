@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccf37d00_de5c2bfb",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1908,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-25T10:54:20Z",
+      "side": 1,
+      "message": "Do we want to expose this implementation detail, or go with a more generic name like IsInternal? Internal frames could be anything that does not come from user source code. Wdyt?",
+      "revId": "2147c77ba1017c90038ed3e5002d31bbb06e94fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
