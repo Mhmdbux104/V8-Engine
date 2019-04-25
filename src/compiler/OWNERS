@@ -19,6 +19,6 @@ per-file wasm-*=gdeepti@chromium.org
 
 per-file int64-lowering.*=ahaas@chromium.org
 
-per-file simd-scalar-lowering.*=aseemgarg@chromium.org
+per-file simd-scalar-lowering.*=adamk@chromium.org
 
 # COMPONENT: Blink>JavaScript>Compiler
