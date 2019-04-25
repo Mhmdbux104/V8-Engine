@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "564df44f_3a8dd24c",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-04-25T17:35:50Z",
+      "side": 1,
+      "message": "Previously, we\u0027ve used units from the first child. This change assumes that in all our benchmarks units are actually inherited from the parent and thus we pass self.units here.",
+      "revId": "feedefb96345bcc351e2048c20975b42162b09e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

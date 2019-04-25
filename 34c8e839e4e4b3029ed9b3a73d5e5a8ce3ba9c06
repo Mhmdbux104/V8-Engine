@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e821322_6f0cbc11",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-04-25T17:35:50Z",
+      "side": 0,
+      "message": "Old version allowed to override stddev even in spite of an error, therefore I\u0027ve decided to allow it here to keep same behavior. Error is still produced below in the TraceConfig.ConsumeOutput.",
+      "revId": "34c8e839e4e4b3029ed9b3a73d5e5a8ce3ba9c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8baca69_6b1ecf10",
+        "filename": "tools/unittests/run_perf_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-04-25T17:35:50Z",
+      "side": 0,
+      "message": "We no longer generate empty results.",
+      "revId": "34c8e839e4e4b3029ed9b3a73d5e5a8ce3ba9c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
