@@ -52,6 +52,24 @@
       "revId": "2147c77ba1017c90038ed3e5002d31bbb06e94fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb5dde5a_ecd61248",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1908,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-04-25T14:29:29Z",
+      "side": 1,
+      "message": "Depending on the use-case I somewhat agree with \"builtins\" being an implementation detail. Internally we use {SharedFunctionInfo::IsUserJavaScript} to determine visibility in the stack-trace I think. Has this been considered as a more general alternative?",
+      "parentUuid": "ab8a5c5e_b7e46080",
+      "revId": "2147c77ba1017c90038ed3e5002d31bbb06e94fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
