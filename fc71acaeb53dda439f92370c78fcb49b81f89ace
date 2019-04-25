@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4d69d7eb_921f63d1",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-04-25T07:43:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf576cfc_2d7bc8ca",
+      "range": {
+        "startLine": 104,
+        "startChar": 29,
+        "endLine": 104,
+        "endChar": 35
+      },
+      "revId": "fc71acaeb53dda439f92370c78fcb49b81f89ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b711fab9_391d4600",
         "filename": "src/runtime/runtime-typedarray.cc",
         "patchSetId": 5
@@ -39,6 +63,24 @@
       "revId": "fc71acaeb53dda439f92370c78fcb49b81f89ace",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92295ed5_85604e48",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-04-25T07:43:59Z",
+      "side": 1,
+      "message": "Done, I will have a follow-up chat with Ben or Benedikt what the best solution will be for larger typed arrays.",
+      "parentUuid": "b711fab9_391d4600",
+      "revId": "fc71acaeb53dda439f92370c78fcb49b81f89ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
