@@ -70,6 +70,24 @@
       "revId": "2147c77ba1017c90038ed3e5002d31bbb06e94fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c0b2d96_865c8fd2",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1908,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-04-25T16:36:38Z",
+      "side": 1,
+      "message": "I like Michis idea of flipping the flag and call it \"IsUserJavaScript\", or straight-up forward the flag from the SFI. That would have the advantage of being correct for wasm frames be default.",
+      "parentUuid": "bb5dde5a_ecd61248",
+      "revId": "2147c77ba1017c90038ed3e5002d31bbb06e94fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
