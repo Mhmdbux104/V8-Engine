@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ad169ae_5e09f9b9",
+        "filename": "src/elements.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2954,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-04-26T21:37:00Z",
+      "side": 1,
+      "message": "Can you make this and FastPackedSealedObjectElementsAccessor::SetLengthImpl both call a helper function so we don\u0027t duplicate all of this logic?",
+      "revId": "9876f69fd90129a2fe69ae1f309d0a8420ca1532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
