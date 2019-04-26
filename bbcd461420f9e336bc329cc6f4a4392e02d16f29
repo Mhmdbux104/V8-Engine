@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d0e93c1_04536840",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1322339
+      },
+      "writtenOn": "2019-04-26T01:27:24Z",
+      "side": 1,
+      "message": "Does this look better?\n\nI\u0027m not completely sure where to exactly place this check.\n\nOr it will fit better down below inside?\n\naction(\"run_torque\") {\n...\nsources \u003d torque_files\nif (!v8_enable_i18n_support) {\n  sources -\u003d [ \"src/objects/intl-objects.tq\" ]\n}\n\n...",
+      "revId": "bbcd461420f9e336bc329cc6f4a4392e02d16f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b2ae717_82b5d261",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 1033,
+      "author": {
+        "id": 1322339
+      },
+      "writtenOn": "2019-04-26T01:27:24Z",
+      "side": 1,
+      "message": "Here?\n\nif (!v8_enable_i18n_support) {\n  sources -\u003d [ \"src/objects/intl-objects.tq\" ]\n}",
+      "revId": "bbcd461420f9e336bc329cc6f4a4392e02d16f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
