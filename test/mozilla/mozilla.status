@@ -202,6 +202,11 @@
   # Slow with arm64 simulator in debug.
   'ecma_3/Statements/regress-302439': [PASS, ['mode == debug', SLOW]],
 
+  # More slow tests.
+  'js1_5/GC/regress-278725': [PASS, SLOW],
+  'ecma/Date/15.9.5.9': [PASS, SLOW],
+  'ecma/Expressions/11.7.2': [PASS, SLOW],
+
   ##################### FLAKY TESTS #####################
 
   # These tests time out in debug mode but pass in product mode
