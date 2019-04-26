@@ -922,6 +922,25 @@
 }],  # variant == stress
 
 ##############################################################################
+['(arch == arm or arch == arm64) and simulator_run', {
+  # Slow tests.
+  'es6/array-concat': [PASS, SLOW],
+  'bit-not': [PASS, SLOW],
+  'math-floor-of-div': [PASS, SLOW],
+  'compiler/osr-big': [PASS, SLOW],
+  'regress/regress-crbug-319860': [PASS, SLOW],
+  'unicode-test': [PASS, SLOW],
+  'regress/regress-454725': [PASS, SLOW],
+  'wasm/asm-wasm-u32': [PASS, SLOW],
+  'unicodelctest-no-optimization': [PASS, SLOW],
+  'regress/regress-crbug-319860': [PASS, SLOW],
+  'unicodelctest': [PASS, SLOW],
+  'array-store-and-grow': [PASS, SLOW],
+  'large-object-literal-slow-elements': [PASS, SLOW],
+  'compiler/osr-follow': [PASS, SLOW],
+}],  # (arch == arm or arch == arm64) and simulator_run
+
+##############################################################################
 ['variant == stress and (arch == arm or arch == arm64) and simulator_run', {
   # Slow tests: https://crbug.com/v8/7783
   'generated-transition-stub': [SKIP],

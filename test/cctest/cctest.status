@@ -151,12 +151,15 @@
   'test-api/LoadICFastApi_DirectCall_GCMoveStubWithProfiler': [SKIP],
 }],  # 'arch == arm64'
 
-['arch == arm64 and simulator_run', {
-
-  # Pass but take too long with the simulator.
+##############################################################################
+['(arch == arm or arch == arm64) and simulator_run', {
+  # Slow tests.
   'test-api/ExternalArrays': [PASS, SLOW],
+  'test-cpu-profiler/MultipleIsolates': [PASS, SLOW],
+
+  # Too slow.
   'test-api/Threading*': [SKIP],
-}],  # 'arch == arm64 and simulator_run'
+}],  # (arch == arm or arch == arm64) and simulator_run
 
 ##############################################################################
 ['variant == nooptimization and (arch == arm or arch == arm64) and simulator_run', {
@@ -245,12 +248,6 @@
   'test-serialize/StartupSerializerTwiceRunScript': [SKIP],
   'test-serialize/StartupSerializerTwice': [SKIP],
 }],  # 'system == windows and arch == x64 and mode == debug'
-
-##############################################################################
-['arch == arm and simulator_run', {
-  # Pass but take too long with the simulator.
-  'test-api/Threading*': [SKIP],
-}],  # 'arch == arm and simulator_run'
 
 ##############################################################################
 ['arch == arm', {
