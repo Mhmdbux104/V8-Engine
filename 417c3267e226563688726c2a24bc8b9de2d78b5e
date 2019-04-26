@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8705f6aa_ae03bc00",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-04-26T12:27:08Z",
+      "side": 1,
+      "message": "Please add the nexus builder on demand to the CL, e.g. add here a line:\n\nCQ_INCLUDE_TRYBOTS\u003dluci.v8.try:v8_android_arm64_n5x_rel_ng",
+      "revId": "417c3267e226563688726c2a24bc8b9de2d78b5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
