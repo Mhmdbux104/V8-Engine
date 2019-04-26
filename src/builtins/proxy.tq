@@ -20,12 +20,33 @@ namespace proxy {
     return false;
   }
 
+  extern transitioning macro ProxiesCodeStubAssembler::CheckGetSetTrapResult(
+      implicit context:
+          Context)(Object, JSProxy, Name, Object, constexpr int31): Object;
+
+  extern transitioning runtime ThrowTypeErrorIfStrict(
+      implicit context: Context)(constexpr MessageTemplate, Object, Object):
+      void;
+  transitioning macro ThrowTypeErrorIfStrictRT(implicit context: Context)(
+      message: constexpr MessageTemplate): void {
+    ThrowTypeErrorIfStrict(message, Null, Null);
+  }
+  transitioning macro ThrowTypeErrorIfStrictRT(implicit context: Context)(
+      message: constexpr MessageTemplate, arg1: constexpr string,
+      arg2: Object): void {
+    ThrowTypeErrorIfStrict(message, arg1, arg2);
+  }
+
   const kProxyNonObject: constexpr MessageTemplate
   generates 'MessageTemplate::kProxyNonObject';
   const kProxyHandlerOrTargetRevoked: constexpr MessageTemplate
   generates 'MessageTemplate::kProxyHandlerOrTargetRevoked';
   const kProxyRevoked: constexpr MessageTemplate
   generates 'MessageTemplate::kProxyRevoked';
+  const kProxyTrapReturnedFalsishFor: constexpr MessageTemplate
+  generates 'MessageTemplate::kProxyTrapReturnedFalsishFor';
+  const kProxyPrivate: constexpr MessageTemplate
+  generates 'MessageTemplate::kProxyPrivate';
 
   const kProxyGet: constexpr int31
   generates 'JSProxy::AccessKind::kGet';
