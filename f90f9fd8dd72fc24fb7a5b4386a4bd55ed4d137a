@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c238706a_0e5c6b29",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-26T08:58:13Z",
+      "side": 1,
+      "message": "Please add as in the above code:\n// masked_root \u003d HAS_SMI_TAG(destination) ? 0 : kRootRegister;",
+      "revId": "f90f9fd8dd72fc24fb7a5b4386a4bd55ed4d137a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
