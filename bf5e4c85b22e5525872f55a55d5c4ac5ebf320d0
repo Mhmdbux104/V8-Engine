@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc889d67_49df601f",
+        "filename": "test/message/fail/class-fields-private-outside-class.out",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-04-26T16:27:05Z",
+      "side": 1,
+      "message": "This message is definitely an improvement over the status quo, but IMHO the “Undefined” in “Undefined private field #x” is still confusing. The problem is not that it’s undefined, it’s that it’s a private field that is being accessed outside of the class body. How about something like:\n\nSyntaxError: Cannot access private field #x outside of enclosing class\n\nWDYT?",
+      "range": {
+        "startLine": 4,
+        "startChar": 13,
+        "endLine": 4,
+        "endChar": 39
+      },
+      "revId": "bf5e4c85b22e5525872f55a55d5c4ac5ebf320d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
