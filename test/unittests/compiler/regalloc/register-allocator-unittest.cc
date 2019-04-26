@@ -625,8 +625,7 @@ TEST_F(RegisterAllocatorTest, SingleDeferredBlockSpill) {
 
   const int var_def_index = 1;
   const int call_index = 3;
-  const bool spill_in_deferred =
-      FLAG_turbo_preprocess_ranges || FLAG_turbo_control_flow_aware_allocation;
+  const bool spill_in_deferred = true;
   int expect_no_moves = spill_in_deferred ? var_def_index : call_index;
   int expect_spill_move = spill_in_deferred ? call_index : var_def_index;
 
@@ -640,7 +639,7 @@ TEST_F(RegisterAllocatorTest, SingleDeferredBlockSpill) {
 }
 
 TEST_F(RegisterAllocatorTest, MultipleDeferredBlockSpills) {
-  if (!FLAG_turbo_preprocess_ranges) return;
+  if (FLAG_turbo_control_flow_aware_allocation) return;
 
   StartBlock();  // B0
   auto var1 = EmitOI(Reg(0));
