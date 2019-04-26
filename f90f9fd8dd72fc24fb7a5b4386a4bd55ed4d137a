@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c5be5775_67640796",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-04-26T10:07:15Z",
+      "side": 1,
+      "message": "Done.\nIn the Arm64 one there is more difference between the two DecompressAnyTagged and not worth it to extract into a separate function. It may be useful to revisit when we decide to do either branchful or branchless decompression.",
+      "parentUuid": "7be492ea_68f949fb",
+      "range": {
+        "startLine": 325,
+        "startChar": 0,
+        "endLine": 343,
+        "endChar": 21
+      },
+      "revId": "f90f9fd8dd72fc24fb7a5b4386a4bd55ed4d137a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c238706a_0e5c6b29",
         "filename": "src/x64/macro-assembler-x64.cc",
         "patchSetId": 3
@@ -39,6 +63,24 @@
       "revId": "f90f9fd8dd72fc24fb7a5b4386a4bd55ed4d137a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e115f88d_ecbc3a42",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-04-26T10:07:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c238706a_0e5c6b29",
+      "revId": "f90f9fd8dd72fc24fb7a5b4386a4bd55ed4d137a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
