@@ -35,24 +35,34 @@ Object ConstructBuffer(Isolate* isolate, Handle<JSFunction> target,
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
       isolate, result,
       JSObject::New(target, new_target, Handle<AllocationSite>::null()));
+  auto array_buffer = Handle<JSArrayBuffer>::cast(result);
+  SharedFlag shared = (*target != target->native_context()->array_buffer_fun())
+                          ? SharedFlag::kShared
+                          : SharedFlag::kNotShared;
+
   size_t byte_length;
   if (!TryNumberToSize(*length, &byte_length) ||
       byte_length > JSArrayBuffer::kMaxByteLength) {
-    JSArrayBuffer::SetupAsEmpty(Handle<JSArrayBuffer>::cast(result), isolate);
+    // ToNumber failed.
+    array_buffer->SetupEmpty(shared);
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewRangeError(MessageTemplate::kInvalidArrayBufferLength));
   }
-  SharedFlag shared_flag =
-      (*target == target->native_context()->array_buffer_fun())
-          ? SharedFlag::kNotShared
-          : SharedFlag::kShared;
-  if (!JSArrayBuffer::SetupAllocatingData(Handle<JSArrayBuffer>::cast(result),
-                                          isolate, byte_length, initialize,
-                                          shared_flag)) {
-    THROW_NEW_ERROR_RETURN_FAILURE(
-        isolate, NewRangeError(MessageTemplate::kArrayBufferAllocationFailed));
+
+  auto initialized_flag = initialize ? InitializedFlag::kZeroInitialized
+                                     : InitializedFlag::kUninitialized;
+
+  auto backing_store =
+      BackingStore::Allocate(isolate, byte_length, shared, initialized_flag);
+  if (backing_store) {
+    array_buffer->SetupUnique(std::move(backing_store));
+    return *array_buffer;
   }
-  return *result;
+
+  // Allocation of backing store failed.
+  array_buffer->SetupEmpty(shared);
+  THROW_NEW_ERROR_RETURN_FAILURE(
+      isolate, NewRangeError(MessageTemplate::kArrayBufferAllocationFailed));
 }
 
 }  // namespace

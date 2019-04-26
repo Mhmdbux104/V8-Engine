@@ -1,0 +1,139 @@
+// Copyright 2019 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#ifndef V8_OBJECTS_BACKING_STORE_H_
+#define V8_OBJECTS_BACKING_STORE_H_
+
+#include "src/handles.h"
+
+namespace v8 {
+namespace internal {
+
+class Isolate;
+class WasmMemoryObject;
+
+// Whether the backing store is shared or not.
+enum class SharedFlag : uint8_t { kNotShared, kShared };
+
+// Whether the backing store memory is initialied to zero or not.
+enum class InitializedFlag : uint8_t { kUninitialized, kZeroInitialized };
+
+// Whether the backing store has guard regions or not.
+enum class GuardRegionFlag : uint8_t { kNoGuardRegions, kGuardRegions };
+
+// Internal information for shared wasm memories. E.g. contains
+// a list of all memory objects (across all isolates) that share this
+// backing store.
+struct SharedWasmMemoryData;
+
+// The {BackingStore} data structure stores all the low-level details about the
+// backing store of an array buffer or Wasm memory, including its base address
+// and length, whether it is shared, provided by the embedder, has guard
+// regions, etc. Instances of this classes always *own* the underlying memory
+// storage when not "externalized" by the embedder. Thus, the destructor of this
+// classes releases all memory resources and removes guard regions if necessary.
+class BackingStore {
+ public:
+  ~BackingStore();
+
+  // Accessors.
+  void* buffer_start() const { return buffer_start_; }
+  size_t byte_length() const { return byte_length_; }
+  bool is_shared() const { return is_shared_; }
+  bool is_wasm_memory() const { return is_wasm_memory_; }
+  bool has_guard_regions() const { return has_guard_regions_; }
+
+  // Allocate an array buffer backing store using the default method,
+  // which currently is the embedder-provided array buffer allocator.
+  static std::unique_ptr<BackingStore> Allocate(Isolate* isolate,
+                                                size_t byte_length,
+                                                SharedFlag shared,
+                                                InitializedFlag initialized);
+
+  // Allocate the backing store for a Wasm memory.
+  static std::unique_ptr<BackingStore> AllocateWasmMemory(
+      Isolate* isolate, size_t initial_pages, size_t maximum_pages,
+      SharedFlag shared, GuardRegionFlag guard_regions);
+
+  // Allocate a new, larger, backing store for a Wasm memory and copy the
+  // contents of this backing store into it.
+  static std::unique_ptr<BackingStore> CopyWasmMemory(
+      Isolate* isolate, std::shared_ptr<BackingStore> old,
+      size_t new_byte_length);
+
+  // Reallocate the backing store for a Wasm memory. Either readjust the
+  // size of the given backing store or allocate a new one and copy.
+  static std::unique_ptr<BackingStore> ReallocateWasmMemory(
+
+      std::unique_ptr<BackingStore> existing, size_t new_byte_length);
+
+  // Create a backing store that wraps existing embedder-allocated memory.
+  // When this backing store is destructed, it will be released through
+  // the array buffer allocator API, if {!is_externalized}.
+  static std::unique_ptr<BackingStore> WrapEmbedderAllocation(
+      Isolate* isolate, void* allocation_base, size_t allocation_length,
+      SharedFlag shared, bool is_externalized);
+
+  // Attempt to grow this backing store in place.
+  bool GrowWasmMemoryInPlace(Isolate* isolate, size_t new_byte_length);
+
+  // If this is a Wasm memory backing store, attach the given memory
+  // object to this backing store. The memory object will be updated if this
+  // backing store is grown.
+  void AttachSharedWasmMemoryObject(Handle<WasmMemoryObject> memory);
+
+  // Remove all memory objects in the given isolate that refer to this
+  // backing store.
+  void RemoveSharedWasmMemoryObjects(Isolate* isolate);
+
+ private:
+  BackingStore(void* buffer_start, size_t byte_length, SharedFlag shared,
+               bool is_wasm_memory, bool is_externalized,
+               bool has_guard_regions)
+      : buffer_start_(buffer_start),
+        byte_length_(byte_length),
+        is_shared_(shared == SharedFlag::kShared),
+        is_wasm_memory_(is_wasm_memory),
+        is_externalized_(is_externalized),
+        has_guard_regions_(has_guard_regions) {
+    type_specific_data_.v8_api_array_buffer_allocator = nullptr;
+  }
+
+  void* buffer_start_ = nullptr;
+  size_t byte_length_ = 0;
+  bool is_shared_ = false;
+  bool is_wasm_memory_ = false;
+  bool is_externalized_ = false;
+  bool has_guard_regions_ = false;
+
+  union {
+    // If this backing store was allocated through the embedder API,
+    // this is a direct pointer to the API object for freeing the backing
+    // store.
+    // Note: we use {void*} here because we cannot forward-declare an inner
+    // class from the API.
+    void* v8_api_array_buffer_allocator;
+
+    // For shared Wasm memories, this is a list of all the attached memory
+    // objects, which is needed to grow shared backing stores.
+    SharedWasmMemoryData* shared_wasm_memory_data;
+  } type_specific_data_;
+
+  // Accessors for type-specific data.
+  void* get_v8_api_array_buffer_allocator();
+  SharedWasmMemoryData* get_shared_wasm_memory_data();
+
+  // Adjust the guard region(s) on this Wasm memory and update the internal
+  // byte length.
+  bool AdjustGuardRegions(Isolate* isolate, size_t new_byte_length);
+
+  void Clear();  // internally clears fields after deallocation.
+
+  DISALLOW_COPY_AND_ASSIGN(BackingStore);
+};
+
+}  // namespace internal
+}  // namespace v8
+
+#endif  // V8_OBJECTS_BACKING_STORE_H_
