@@ -34,15 +34,21 @@
 			]
 		},
 		{
-			"begin": "\\b(?=extern\\b)",
+			"begin": "\\b(?=(macro|runtime|builtin)\\b)",
 			"end": ";",
 			"patterns": [
 				{
-					"begin": "\\)\\(|(?=(\\b[a-zA-Z0-9_]+)\\((?!\\s*implicit))",
+					"begin": "\\)\\(|(?=(\\b[a-z:A-Z0-9_]+)\\((?!\\s*implicit))",
 					"end": "\\)",
 					"patterns": [
 						{
 							"include": "#common"
+						},
+						{
+							"match": "([A-Za-z][0-9A-Za-z_]*):\\s*([A-Za-z][0-9A-Za-z_]*)",
+							"captures":{
+								"2": {"name": "support.type.torque"}
+							}
 						},
 						{
 							"name": "support.type.torque",
@@ -85,7 +91,7 @@
 		"common": {
 			"patterns": [
 				{
-					"match": "\\b(extends)\\s+([A-Za-z0-9]+)",
+					"match": "\\b(extends)\\s+([A-Za-z0-9]+)\\s+\\}?",
 					"captures": {
 						"1": {
 							"name": "keyword.other.torque"
