@@ -53,6 +53,23 @@
     },
     {
       "key": {
+        "uuid": "0a9601b9_a94f22f5",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-26T10:59:40Z",
+      "side": 1,
+      "message": "Handle\u003cObject\u003e constant \u003d",
+      "revId": "6e0f1f0e9482b7a2b282235ef02dc6f5262e87ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fd501bb7_1830c4e9",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 1
@@ -81,6 +98,23 @@
       "writtenOn": "2019-04-26T10:41:11Z",
       "side": 1,
       "message": "Please move this to the declaration above.",
+      "revId": "6e0f1f0e9482b7a2b282235ef02dc6f5262e87ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c074296_caf7afa7",
+        "filename": "src/map-updater.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-26T10:59:40Z",
+      "side": 1,
+      "message": "Descriptor d \u003d",
       "revId": "6e0f1f0e9482b7a2b282235ef02dc6f5262e87ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
