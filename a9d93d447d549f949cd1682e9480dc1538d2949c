@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a5e88f06_b0686266",
+        "filename": "src/libplatform/tracing/perfetto-producer.cc",
+        "patchSetId": 46
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-26T13:06:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "398b7cd0_6782a79b",
+      "range": {
+        "startLine": 35,
+        "startChar": 11,
+        "endLine": 35,
+        "endChar": 17
+      },
+      "revId": "a9d93d447d549f949cd1682e9480dc1538d2949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b41be217_fcc55a38",
         "filename": "src/libplatform/tracing/perfetto-shared-memory.cc",
         "patchSetId": 46
@@ -45,6 +69,30 @@
       "revId": "a9d93d447d549f949cd1682e9480dc1538d2949c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "247b280e_fbdb799d",
+        "filename": "src/libplatform/tracing/perfetto-shared-memory.cc",
+        "patchSetId": 46
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-26T13:06:20Z",
+      "side": 1,
+      "message": "Ok I\u0027ve implemented it that that for now",
+      "parentUuid": "b41be217_fcc55a38",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 6
+      },
+      "revId": "a9d93d447d549f949cd1682e9480dc1538d2949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "8a728d9b_abce8db5",
+        "filename": "src/libplatform/tracing/perfetto-tasks.cc",
+        "patchSetId": 46
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-26T13:06:20Z",
+      "side": 1,
+      "message": "Ah yes... SharedMemoryArbiterImpl::GetNewChunk() gets called from TraceWriterImpl::GetNewBuffer() which is called from TraceWriterImpl::NewTracePacket() which is called from each V8 thread that writes trace events. I\u0027ll definitely need to implement this - I\u0027ll make it the next CL rather than add it to this already large review",
+      "parentUuid": "5a8a119a_f5b30b78",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 14
+      },
+      "revId": "a9d93d447d549f949cd1682e9480dc1538d2949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "131a95ef_d191163f",
         "filename": "src/libplatform/tracing/perfetto-tasks.h",
         "patchSetId": 46
@@ -109,6 +181,24 @@
       "revId": "a9d93d447d549f949cd1682e9480dc1538d2949c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45dd3707_d9df50cc",
+        "filename": "src/libplatform/tracing/perfetto-tasks.h",
+        "patchSetId": 46
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-26T13:06:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "131a95ef_d191163f",
+      "revId": "a9d93d447d549f949cd1682e9480dc1538d2949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -135,6 +225,30 @@
     },
     {
       "key": {
+        "uuid": "ca1fffd4_286c37ae",
+        "filename": "src/libplatform/tracing/perfetto-tasks.h",
+        "patchSetId": 46
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-26T13:06:20Z",
+      "side": 1,
+      "message": "Changed it to `PerfettoTaskRunner implementation`. Just trying to split up the methods that come from the base class and the ones that we\u0027ve added",
+      "parentUuid": "06a096fa_0625ccb4",
+      "range": {
+        "startLine": 40,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 13
+      },
+      "revId": "a9d93d447d549f949cd1682e9480dc1538d2949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8115d03_c399647b",
         "filename": "src/libplatform/tracing/perfetto-tracing-context.cc",
         "patchSetId": 46
@@ -149,6 +263,24 @@
       "revId": "a9d93d447d549f949cd1682e9480dc1538d2949c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d95604a_a899515c",
+        "filename": "src/libplatform/tracing/perfetto-tracing-context.cc",
+        "patchSetId": 46
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-26T13:06:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8115d03_c399647b",
+      "revId": "a9d93d447d549f949cd1682e9480dc1538d2949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -175,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "b22d48ca_e4aeeaeb",
+        "filename": "src/libplatform/tracing/perfetto-tracing-context.h",
+        "patchSetId": 46
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-26T13:06:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51cf8be0_8886e8bd",
+      "range": {
+        "startLine": 29,
+        "startChar": 47,
+        "endLine": 29,
+        "endChar": 56
+      },
+      "revId": "a9d93d447d549f949cd1682e9480dc1538d2949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b6b5587_35cdb63b",
         "filename": "src/libplatform/tracing/perfetto-tracing-context.h",
         "patchSetId": 46
@@ -186,6 +342,30 @@
       "writtenOn": "2019-04-26T11:03:51Z",
       "side": 1,
       "message": "Might want to mention that all threads which may have written trace events must have been terminated before calling this.",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 15
+      },
+      "revId": "a9d93d447d549f949cd1682e9480dc1538d2949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02605051_74f8b14c",
+        "filename": "src/libplatform/tracing/perfetto-tracing-context.h",
+        "patchSetId": 46
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-26T13:06:20Z",
+      "side": 1,
+      "message": "Why do they have to be terminated? That\u0027s not the case ATM e.g. the main thread writes trace events and then calls TearDown(), GC threads etc. will keep running after TearDown() but won\u0027t log any more events (due to the perfetto_recording_ check in TracingController::AddTraceEvent*())",
+      "parentUuid": "4b6b5587_35cdb63b",
       "range": {
         "startLine": 44,
         "startChar": 7,
@@ -221,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "9be34586_c5457417",
+        "filename": "src/libplatform/tracing/perfetto-tracing-context.h",
+        "patchSetId": 46
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-26T13:06:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e37797be_d09a47fc",
+      "range": {
+        "startLine": 53,
+        "startChar": 22,
+        "endLine": 53,
+        "endChar": 32
+      },
+      "revId": "a9d93d447d549f949cd1682e9480dc1538d2949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6dcdcef8_559dddf1",
         "filename": "src/libplatform/tracing/perfetto-tracing-context.h",
         "patchSetId": 46
@@ -241,6 +445,30 @@
       "revId": "a9d93d447d549f949cd1682e9480dc1538d2949c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15cb103a_661f273b",
+        "filename": "src/libplatform/tracing/perfetto-tracing-context.h",
+        "patchSetId": 46
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-26T13:06:20Z",
+      "side": 1,
+      "message": "Removed all this except StartRecording() which is renamed to OnProducerReady() and added PerfettoProducer as a friend and added a comment",
+      "parentUuid": "6dcdcef8_559dddf1",
+      "range": {
+        "startLine": 61,
+        "startChar": 7,
+        "endLine": 61,
+        "endChar": 16
+      },
+      "revId": "a9d93d447d549f949cd1682e9480dc1538d2949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -267,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "0fdfbe50_be855392",
+        "filename": "src/libplatform/tracing/tracing-controller.cc",
+        "patchSetId": 46
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-26T13:06:20Z",
+      "side": 1,
+      "message": "Changed this so that TracingController stores the recording state.",
+      "parentUuid": "16be2169_0ff0ae08",
+      "range": {
+        "startLine": 166,
+        "startChar": 11,
+        "endLine": 166,
+        "endChar": 20
+      },
+      "revId": "a9d93d447d549f949cd1682e9480dc1538d2949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc6b8791_24e519a5",
         "filename": "src/libplatform/tracing/tracing-controller.cc",
         "patchSetId": 46
@@ -290,6 +542,30 @@
     },
     {
       "key": {
+        "uuid": "a2182f7f_38467ef4",
+        "filename": "src/libplatform/tracing/tracing-controller.cc",
+        "patchSetId": 46
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-26T13:06:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fc6b8791_24e519a5",
+      "range": {
+        "startLine": 225,
+        "startChar": 60,
+        "endLine": 225,
+        "endChar": 77
+      },
+      "revId": "a9d93d447d549f949cd1682e9480dc1538d2949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "600d448e_7e17694b",
         "filename": "src/libplatform/tracing/tracing-controller.cc",
         "patchSetId": 46
@@ -301,6 +577,30 @@
       "writtenOn": "2019-04-26T11:03:51Z",
       "side": 1,
       "message": "My inclination would be to move this whole PostTask dance inside PerfettoTracingContext behind a simpler (blocking) API:\n\n  void StartTracingToFile(int fd, const ::perfetto::TraceConfig\u0026 trace_config);\n\nThis way the internals of the tracing service don\u0027t leak to other parts of the code base.",
+      "range": {
+        "startLine": 280,
+        "startChar": 7,
+        "endLine": 280,
+        "endChar": 17
+      },
+      "revId": "a9d93d447d549f949cd1682e9480dc1538d2949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69782e73_2ccfd916",
+        "filename": "src/libplatform/tracing/tracing-controller.cc",
+        "patchSetId": 46
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-26T13:06:20Z",
+      "side": 1,
+      "message": "OK I like that. I\u0027ve refactored the class based on that idea and changed it from a global single instance to a regular object that is created/destroyed on start/stop profiling by the TracingController. I\u0027ve moved the whole recording() thing out - the TracingController can just store it\u0027s own state for this by setting an atomic after the call to StartTracingToFile() returns and setting it back to false before calling PerfettoTracingController::StopTracing().\n\nThe PerfettoProducer now receives the PerfettoTracingController in its constructor so that it can call OnProducerReady() to signal to the controller that it can unblock in StartTracingToFile().\n\nWDYT?\n\nOne step further would be to make StartTracingToFile() the constructor, essentially. Then move all the behaviour from StopTracing() into the destructor. Makes the class slightly easier to use, and the current use in TracingController always constructs and then calls StartTracingToFile() at the same time, then calls StopTracing and destroys it at the same time",
+      "parentUuid": "600d448e_7e17694b",
       "range": {
         "startLine": 280,
         "startChar": 7,
