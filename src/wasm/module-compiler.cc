@@ -541,6 +541,10 @@ const WasmCompilationHint* GetCompilationHint(const WasmModule* module,
 CompileStrategy GetCompileStrategy(const WasmModule* module,
                                    const WasmFeatures& enabled_features,
                                    uint32_t func_index) {
+  if (FLAG_wasm_lazy_compilation) return CompileStrategy::kLazy;
+  if (FLAG_asm_wasm_lazy_compilation && module->origin == kAsmJsOrigin) {
+    return CompileStrategy::kLazy;
+  }
   if (!enabled_features.compilation_hints) return CompileStrategy::kDefault;
   auto* hint = GetCompilationHint(module, func_index);
   if (hint == nullptr) return CompileStrategy::kDefault;
@@ -552,14 +556,6 @@ CompileStrategy GetCompileStrategy(const WasmModule* module,
     case WasmCompilationHintStrategy::kDefault:
       return CompileStrategy::kDefault;
   }
-}
-
-CompileStrategy GetCompileStrategy(const WasmModule* module,
-                                   const NativeModule* native_module,
-                                   const WasmFeatures& enabled_features,
-                                   uint32_t func_index) {
-  if (native_module->lazy_compilation()) return CompileStrategy::kLazy;
-  return GetCompileStrategy(module, enabled_features, func_index);
 }
 
 struct ExecutionTierPair {
@@ -709,8 +705,8 @@ void ValidateSequentially(
   for (uint32_t func_index = start; func_index < end; func_index++) {
     // Skip non-lazy functions if requested.
     if (only_lazy_functions) {
-      CompileStrategy strategy = GetCompileStrategy(
-          module, native_module, enabled_features, func_index);
+      CompileStrategy strategy =
+          GetCompileStrategy(module, enabled_features, func_index);
       if (strategy != CompileStrategy::kLazy) continue;
     }
 
@@ -933,7 +929,7 @@ void InitializeCompilationUnits(NativeModule* native_module) {
   uint32_t end = start + module->num_declared_functions;
   for (uint32_t func_index = start; func_index < end; func_index++) {
     CompileStrategy strategy = GetCompileStrategy(
-        module, native_module, native_module->enabled_features(), func_index);
+        module, native_module->enabled_features(), func_index);
     if (strategy == CompileStrategy::kLazy) {
       native_module->UseLazyStub(func_index);
     } else {
@@ -964,14 +960,12 @@ void CompileNativeModule(Isolate* isolate, ErrorThrower* thrower,
       // On error: Return and leave the module in an unexecutable state.
       if (thrower->error()) return;
     }
-    native_module->set_lazy_compilation(true);
     compilation_state->InitializeCompilationProgress();
     native_module->UseLazyStubs();
     return;
   }
 
-  if (native_module->enabled_features().compilation_hints &&
-      !FLAG_wasm_lazy_validation) {
+  if (!FLAG_wasm_lazy_validation) {
     ValidateSequentially(wasm_module, native_module, isolate->counters(),
                          isolate->allocator(), thrower, kOnlyLazyFunctions);
     // On error: Return and leave the module in an unexecutable state.
@@ -1468,15 +1462,14 @@ class AsyncCompileJob::DecodeModule : public AsyncCompileJob::CompileStep {
       TRACE_COMPILE("(1) Decoding module...\n");
       TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.wasm"),
                    "AsyncCompileJob::DecodeModule");
-      result = DecodeWasmModule(
-          job->enabled_features_, job->wire_bytes_.start(),
-          job->wire_bytes_.end(), false, kWasmOrigin, counters_,
-          job->isolate()->wasm_engine()->allocator());
+      auto enabled_features = job->enabled_features_;
+      result = DecodeWasmModule(enabled_features, job->wire_bytes_.start(),
+                                job->wire_bytes_.end(), false, kWasmOrigin,
+                                counters_,
+                                job->isolate()->wasm_engine()->allocator());
 
       // Validate lazy functions here if requested.
-      auto enabled_features = job->enabled_features_;
-      if (enabled_features.compilation_hints && !FLAG_wasm_lazy_validation &&
-          result.ok()) {
+      if (!FLAG_wasm_lazy_validation && result.ok()) {
         const WasmModule* module = result.value().get();
         auto allocator = job->isolate()->wasm_engine()->allocator();
         int start = module->num_imported_functions;
@@ -1485,7 +1478,6 @@ class AsyncCompileJob::DecodeModule : public AsyncCompileJob::CompileStep {
         for (int func_index = start; func_index < end; func_index++) {
           const WasmFunction* func = &module->functions[func_index];
           Vector<const uint8_t> code = job->wire_bytes_.GetFunctionBytes(func);
-
           CompileStrategy strategy =
               GetCompileStrategy(module, enabled_features, func_index);
           if (strategy == CompileStrategy::kLazy) {
@@ -1756,9 +1748,7 @@ bool AsyncStreamingProcessor::ProcessFunctionBody(Vector<const uint8_t> bytes,
 
   CompileStrategy strategy =
       GetCompileStrategy(module, enabled_features, func_index);
-  bool validate_lazily_compiled_function =
-      !FLAG_wasm_lazy_validation && strategy == CompileStrategy::kLazy;
-  if (validate_lazily_compiled_function) {
+  if (!FLAG_wasm_lazy_validation && strategy == CompileStrategy::kLazy) {
     Counters* counters = Impl(native_module->compilation_state())->counters();
     AccountingAllocator* allocator = native_module->engine()->allocator();
 
@@ -1912,8 +1902,9 @@ void CompilationStateImpl::InitializeCompilationProgress() {
   for (int func_index = start; func_index < end; func_index++) {
     ExecutionTierPair requested_tiers = GetRequestedExecutionTiers(
         module, compile_mode(), enabled_features, func_index);
-    CompileStrategy strategy = GetCompileStrategy(module, native_module_,
-                                                  enabled_features, func_index);
+
+    CompileStrategy strategy =
+        GetCompileStrategy(module, enabled_features, func_index);
 
     bool required_for_baseline = strategy == CompileStrategy::kEager;
     bool required_for_top_tier = strategy == CompileStrategy::kEager;
