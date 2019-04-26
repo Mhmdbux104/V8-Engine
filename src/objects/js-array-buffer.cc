@@ -31,172 +31,109 @@ bool CanonicalNumericIndexString(Isolate* isolate, Handle<Object> s,
   *index = result;
   return true;
 }
-
-inline int ConvertToMb(size_t size) {
-  return static_cast<int>(size / static_cast<size_t>(MB));
-}
-
 }  // anonymous namespace
 
-void JSArrayBuffer::Detach() {
-  CHECK(is_detachable());
-  CHECK(!was_detached());
-  CHECK(is_external());
+void JSArrayBuffer::SetupEmpty(SharedFlag shared) {
+  clear_padding();
+  set_bit_field(0);
+  set_is_shared(shared == SharedFlag::kShared);
+  set_is_detachable(shared != SharedFlag::kShared);
+  set_backing_store(nullptr);
+  set_byte_length(0);
+}
+
+std::shared_ptr<BackingStore> JSArrayBuffer::Detach(
+    bool force_for_wasm_memory) {
+  if (force_for_wasm_memory) {
+    CHECK(!is_shared());
+    CHECK(!is_asmjs_memory());
+    set_is_detachable(true);
+#if DEBUG
+    // Forcing detach is only allowed for wasm memory backing stores.
+    auto backing_store = GetBackingStore();
+    CHECK_IMPLIES(backing_store, backing_store->is_wasm_memory());
+#endif
+  }
+  if (!is_detachable() || was_detached()) return nullptr;
   set_backing_store(nullptr);
   set_byte_length(0);
   set_was_detached(true);
   set_is_detachable(false);
-  // Invalidate the detaching protector.
   Isolate* const isolate = GetIsolate();
   if (isolate->IsArrayBufferDetachingIntact()) {
     isolate->InvalidateArrayBufferDetachingProtector();
   }
+  return isolate->heap()->UnregisterBackingStore(*this);
 }
 
-void JSArrayBuffer::FreeBackingStoreFromMainThread() {
-  if (allocation_base() == nullptr) {
-    return;
-  }
-  FreeBackingStore(GetIsolate(), {allocation_base(), allocation_length(),
-                                  backing_store(), is_wasm_memory()});
-  // Zero out the backing store and allocation base to avoid dangling
-  // pointers.
-  set_backing_store(nullptr);
+void JSArrayBuffer::SetupUnique(std::unique_ptr<BackingStore> backing_store) {
+  SetupEmpty(backing_store->is_shared() ? SharedFlag::kShared
+                                        : SharedFlag::kNotShared);
+
+  if (backing_store->is_wasm_memory()) set_is_detachable(false);
+
+  set_backing_store(backing_store->buffer_start());
+  set_byte_length(backing_store->byte_length());
+
+  GetIsolate()->heap()->RegisterBackingStore(*this, std::move(backing_store));
 }
 
-// static
-void JSArrayBuffer::FreeBackingStore(Isolate* isolate, Allocation allocation) {
-  if (allocation.is_wasm_memory) {
-    wasm::WasmMemoryTracker* memory_tracker =
-        isolate->wasm_engine()->memory_tracker();
-    memory_tracker->FreeMemoryIfIsWasmMemory(isolate, allocation.backing_store);
-  } else {
-    isolate->array_buffer_allocator()->Free(allocation.allocation_base,
-                                            allocation.length);
-  }
+void JSArrayBuffer::SetupShared(std::shared_ptr<BackingStore> backing_store) {
+  SetupEmpty(backing_store->is_shared() ? SharedFlag::kShared
+                                        : SharedFlag::kNotShared);
+
+  if (backing_store->is_wasm_memory()) set_is_detachable(false);
+
+  set_backing_store(backing_store->buffer_start());
+  set_byte_length(backing_store->byte_length());
+
+  GetIsolate()->heap()->RegisterSharedBackingStore(*this, backing_store);
 }
 
-void JSArrayBuffer::Setup(Handle<JSArrayBuffer> array_buffer, Isolate* isolate,
-                          bool is_external, void* data, size_t byte_length,
-                          SharedFlag shared_flag, bool is_wasm_memory) {
-  DCHECK_EQ(array_buffer->GetEmbedderFieldCount(),
-            v8::ArrayBuffer::kEmbedderFieldCount);
-  DCHECK_LE(byte_length, JSArrayBuffer::kMaxByteLength);
-  for (int i = 0; i < v8::ArrayBuffer::kEmbedderFieldCount; i++) {
-    array_buffer->SetEmbedderField(i, Smi::kZero);
-  }
-  array_buffer->set_byte_length(byte_length);
-  array_buffer->set_bit_field(0);
-  array_buffer->clear_padding();
-  array_buffer->set_is_external(is_external);
-  array_buffer->set_is_detachable(shared_flag == SharedFlag::kNotShared);
-  array_buffer->set_is_shared(shared_flag == SharedFlag::kShared);
-  array_buffer->set_is_wasm_memory(is_wasm_memory);
-  // Initialize backing store at last to avoid handling of |JSArrayBuffers| that
-  // are currently being constructed in the |ArrayBufferTracker|. The
-  // registration method below handles the case of registering a buffer that has
-  // already been promoted.
-  array_buffer->set_backing_store(data);
-
-  if (data && !is_external) {
-    isolate->heap()->RegisterNewArrayBuffer(*array_buffer);
-  }
-}
-
-void JSArrayBuffer::SetupAsEmpty(Handle<JSArrayBuffer> array_buffer,
-                                 Isolate* isolate) {
-  Setup(array_buffer, isolate, false, nullptr, 0, SharedFlag::kNotShared);
-}
-
-bool JSArrayBuffer::SetupAllocatingData(Handle<JSArrayBuffer> array_buffer,
-                                        Isolate* isolate,
-                                        size_t allocated_length,
-                                        bool initialize,
-                                        SharedFlag shared_flag) {
-  void* data;
-  CHECK_NOT_NULL(isolate->array_buffer_allocator());
-  if (allocated_length != 0) {
-    if (allocated_length >= MB)
-      isolate->counters()->array_buffer_big_allocations()->AddSample(
-          ConvertToMb(allocated_length));
-    if (shared_flag == SharedFlag::kShared)
-      isolate->counters()->shared_array_allocations()->AddSample(
-          ConvertToMb(allocated_length));
-    if (initialize) {
-      data = isolate->array_buffer_allocator()->Allocate(allocated_length);
-    } else {
-      data = isolate->array_buffer_allocator()->AllocateUninitialized(
-          allocated_length);
-    }
-    if (data == nullptr) {
-      isolate->counters()->array_buffer_new_size_failures()->AddSample(
-          ConvertToMb(allocated_length));
-      SetupAsEmpty(array_buffer, isolate);
-      return false;
-    }
-  } else {
-    data = nullptr;
-  }
-
-  const bool is_external = false;
-  JSArrayBuffer::Setup(array_buffer, isolate, is_external, data,
-                       allocated_length, shared_flag);
-  return true;
-}
-
-Handle<JSArrayBuffer> JSTypedArray::MaterializeArrayBuffer(
-    Handle<JSTypedArray> typed_array) {
-  DCHECK(typed_array->is_on_heap());
-
-  Isolate* isolate = typed_array->GetIsolate();
-
-  DCHECK(IsFixedTypedArrayElementsKind(typed_array->GetElementsKind()));
-
-  Handle<FixedTypedArrayBase> fixed_typed_array(
-      FixedTypedArrayBase::cast(typed_array->elements()), isolate);
-
-  Handle<JSArrayBuffer> buffer(JSArrayBuffer::cast(typed_array->buffer()),
-                               isolate);
-  // This code does not know how to materialize from wasm buffers.
-  DCHECK(!buffer->is_wasm_memory());
-
-  void* backing_store =
-      isolate->array_buffer_allocator()->AllocateUninitialized(
-          fixed_typed_array->DataSize());
-  if (backing_store == nullptr) {
-    isolate->heap()->FatalProcessOutOfMemory(
-        "JSTypedArray::MaterializeArrayBuffer");
-  }
-  buffer->set_is_external(false);
-  DCHECK_EQ(buffer->byte_length(),
-            static_cast<uintptr_t>(fixed_typed_array->DataSize()));
-  // Initialize backing store at last to avoid handling of |JSArrayBuffers| that
-  // are currently being constructed in the |ArrayBufferTracker|. The
-  // registration method below handles the case of registering a buffer that has
-  // already been promoted.
-  buffer->set_backing_store(backing_store);
-  // RegisterNewArrayBuffer expects a valid length for adjusting counters.
-  isolate->heap()->RegisterNewArrayBuffer(*buffer);
-  memcpy(buffer->backing_store(), fixed_typed_array->DataPtr(),
-         fixed_typed_array->DataSize());
-  Handle<FixedTypedArrayBase> new_elements =
-      isolate->factory()->NewFixedTypedArrayWithExternalPointer(
-          typed_array->type(), static_cast<uint8_t*>(buffer->backing_store()));
-
-  typed_array->set_elements(*new_elements);
-  DCHECK(!typed_array->is_on_heap());
-
-  return buffer;
+std::shared_ptr<BackingStore> JSArrayBuffer::GetBackingStore() {
+  return GetIsolate()->heap()->LookupBackingStore(*this);
 }
 
 Handle<JSArrayBuffer> JSTypedArray::GetBuffer() {
+  Isolate* isolate = GetIsolate();
+
   if (!is_on_heap()) {
-    Handle<JSArrayBuffer> array_buffer(JSArrayBuffer::cast(buffer()),
-                                       GetIsolate());
-    return array_buffer;
+    // Off heap, meaning there is already an array buffer. Return it.
+    return Handle<JSArrayBuffer>(JSArrayBuffer::cast(buffer()), isolate);
   }
+
+  // On heap, meaning no array buffer yet. Allocate and copy elements.
   Handle<JSTypedArray> self(*this, GetIsolate());
-  return MaterializeArrayBuffer(self);
+  DCHECK(IsFixedTypedArrayElementsKind(self->GetElementsKind()));
+
+  Handle<FixedTypedArrayBase> fixed_typed_array(
+      FixedTypedArrayBase::cast(self->elements()), isolate);
+
+  size_t byte_length = fixed_typed_array->DataSize();
+  MaybeHandle<JSArrayBuffer> result =
+      isolate->factory()->NewJSArrayBufferAndBackingStore(
+          byte_length, InitializedFlag::kUninitialized);
+
+  Handle<JSArrayBuffer> array_buffer;
+  if (!result.ToHandle(&array_buffer)) {
+    isolate->heap()->FatalProcessOutOfMemory("JSTypedArray::GetBuffer");
+  }
+
+  // Copy the elements into the backing store of the array buffer.
+  memcpy(array_buffer->backing_store(), fixed_typed_array->DataPtr(),
+         byte_length);
+
+  // Set the array buffer.
+  self->set_buffer(*array_buffer);
+
+  // Set the elements.
+  Handle<FixedTypedArrayBase> new_elements =
+      isolate->factory()->NewFixedTypedArrayWithExternalPointer(
+          self->type(), static_cast<uint8_t*>(array_buffer->backing_store()));
+
+  self->set_elements(*new_elements);
+  DCHECK(!self->is_on_heap());
+  return array_buffer;
 }
 
 // ES#sec-integer-indexed-exotic-objects-defineownproperty-p-desc

@@ -1,0 +1,367 @@
+// Copyright 2019 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "src/objects/backing-store.h"
+#include "src/counters.h"
+#include "src/isolate.h"
+#include "src/wasm/wasm-engine.h"
+#include "src/wasm/wasm-memory.h"
+
+namespace v8 {
+namespace internal {
+
+namespace {
+#if V8_TARGET_ARCH_MIPS64
+// MIPS64 has a user space of 2^40 bytes on most processors,
+// address space limits needs to be smaller.
+constexpr size_t kAddressSpaceLimit = 0x4000000000L;  // 256 GiB
+#elif V8_TARGET_ARCH_64_BIT
+constexpr size_t kAddressSpaceLimit = 0x10100000000L;  // 1 TiB + 4 GiB
+#else
+constexpr size_t kAddressSpaceLimit = 0xC0000000;  // 3 GiB
+#endif
+
+constexpr uint64_t GB = 1024 * 1024 * 1024;
+constexpr uint64_t kNegativeGuardSize = 2 * GB;
+constexpr uint64_t kMaximumGuardableSize = 4 * GB;
+constexpr uint64_t kFullGuardSize = 10 * GB;
+
+std::atomic<size_t> reserved_address_space_{0};
+
+// Allocation results are reported to UMA
+//
+// See wasm_memory_allocation_result in counters.h
+enum class AllocationStatus {
+  kSuccess,  // Succeeded on the first try
+
+  kSuccessAfterRetry,  // Succeeded after garbage collection
+
+  kAddressSpaceLimitReachedFailure,  // Failed because Wasm is at its address
+                                     // space limit
+
+  kOtherFailure  // Failed for an unknown reason
+};
+
+base::AddressRegion GetGuardedRegion(void* buffer_start, size_t byte_length) {
+  // Guard regions always look like this:
+  // |xxx(2GiB)xxx|.......(4GiB)..xxxxx|xxxxxx(4GiB)xxxxxx|
+  //              ^ buffer_start
+  //                              ^ byte_length
+  // ^ negative guard region           ^ positive guard region
+
+  Address start = reinterpret_cast<Address>(buffer_start);
+  DCHECK_EQ(8, sizeof(size_t));  // only use on 64-bit
+  DCHECK_EQ(0, start % AllocatePageSize());
+  return base::AddressRegion(start - (2 * GB),
+                             static_cast<size_t>(kFullGuardSize));
+}
+
+void RecordStatus(Isolate* isolate, AllocationStatus status) {
+  isolate->counters()->wasm_memory_allocation_result()->AddSample(
+      static_cast<int>(status));
+}
+
+inline void DebugCheckZero(void* start, size_t byte_length) {
+#if DEBUG
+  // Double check memory is zero-initialized.
+  const byte* bytes = reinterpret_cast<const byte*>(start);
+  for (size_t i = 0; i < byte_length; i++) {
+    DCHECK_EQ(0, bytes[i]);
+  }
+#endif
+}
+}  // namespace
+
+// TODO(titzer): move these into the page allocator?
+bool ReserveAddressSpace(size_t num_bytes) {
+  size_t reservation_limit = kAddressSpaceLimit;
+  while (true) {
+    size_t old_count = reserved_address_space_.load();
+    if (old_count > reservation_limit) return false;
+    if (reservation_limit - old_count < num_bytes) return false;
+    if (reserved_address_space_.compare_exchange_weak(old_count,
+                                                      old_count + num_bytes)) {
+      return true;
+    }
+  }
+}
+
+void ReleaseReservation(size_t num_bytes) {
+  size_t const old_reserved = reserved_address_space_.fetch_sub(num_bytes);
+  USE(old_reserved);
+  DCHECK_LE(num_bytes, old_reserved);
+}
+
+struct SharedWasmMemoryData {};
+
+void BackingStore::Clear() {
+  buffer_start_ = nullptr;
+  byte_length_ = 0;
+  has_guard_regions_ = false;
+  type_specific_data_.v8_api_array_buffer_allocator = nullptr;
+}
+
+BackingStore::~BackingStore() {
+  if (buffer_start_ == nullptr) {
+    // Zero-length, or already deallocated.
+    return;
+  }
+  if (is_wasm_memory_) {
+    // Wasm memories are always allocated through the page allocator.
+    if (is_shared_) {
+      // Deallocate any shared information.
+      delete get_shared_wasm_memory_data();
+      type_specific_data_.shared_wasm_memory_data = nullptr;
+    }
+
+    // Free using the platform page allocator.
+    auto region =
+        has_guard_regions_
+            ? GetGuardedRegion(buffer_start_, byte_length_)
+            : base::AddressRegion(reinterpret_cast<Address>(buffer_start_),
+                                  byte_length_);
+    auto result =
+        FreePages(GetPlatformPageAllocator(),
+                  reinterpret_cast<void*>(region.begin()), region.size());
+    CHECK(result);
+    ReleaseReservation(has_guard_regions_ ? kFullGuardSize : byte_length_);
+    Clear();
+    return;
+  }
+  if (!is_externalized_) {
+    // JSArrayBuffer backing store. Deallocate through the embedder's allocator.
+    auto allocator = reinterpret_cast<v8::ArrayBuffer::Allocator*>(
+        get_v8_api_array_buffer_allocator());
+    allocator->Free(buffer_start_, byte_length_);
+  }
+  Clear();
+}
+
+// Allocate a backing store using the array buffer allocator from the embedder.
+std::unique_ptr<BackingStore> BackingStore::Allocate(
+    Isolate* isolate, size_t byte_length, SharedFlag shared,
+    InitializedFlag initialized) {
+  void* buffer_start = nullptr;
+  auto allocator = isolate->array_buffer_allocator();
+  CHECK_NOT_NULL(allocator);
+  if (byte_length != 0) {
+    auto counters = isolate->counters();
+    int mb_length = static_cast<int>(byte_length / MB);
+    if (mb_length > 0) {
+      counters->array_buffer_big_allocations()->AddSample(mb_length);
+    }
+    if (shared == SharedFlag::kShared) {
+      counters->shared_array_allocations()->AddSample(mb_length);
+    }
+    if (initialized == InitializedFlag::kZeroInitialized) {
+      buffer_start = allocator->Allocate(byte_length);
+      DebugCheckZero(buffer_start, byte_length);
+    } else {
+      buffer_start = allocator->AllocateUninitialized(byte_length);
+    }
+    if (buffer_start == nullptr) {
+      // Allocation failed.
+      counters->array_buffer_new_size_failures()->AddSample(mb_length);
+      return {};
+    }
+  }
+
+  auto result = new BackingStore(buffer_start,  // --
+                                 byte_length,   // --
+                                 shared,        // --
+                                 false,         // is_wasm_memory
+                                 false,         // is_externalized
+                                 false);        // has_guard_regions
+
+  result->type_specific_data_.v8_api_array_buffer_allocator = allocator;
+  return std::unique_ptr<BackingStore>(result);
+}
+
+// Allocate a backing store for a Wasm memory. Always use the page allocator
+// and add guard regions if specified.
+std::unique_ptr<BackingStore> BackingStore::AllocateWasmMemory(
+    Isolate* isolate, size_t initial_pages, size_t maximum_pages,
+    SharedFlag shared, GuardRegionFlag guard_regions) {
+  // Wasm pages really should be a multiple of the allocation page size.
+  DCHECK_EQ(0, wasm::kWasmPageSize % AllocatePageSize());
+
+  // Can only use guard regions on 64-bit systems.
+  bool guards = guard_regions == GuardRegionFlag::kGuardRegions;
+  CHECK_IMPLIES(guards, 8 == sizeof(size_t));
+
+  // For accounting purposes, whether a GC was necessary.
+  bool did_retry = false;
+
+  // A helper to try running a function up to 3 times, executing a GC
+  // if the first and second attempts failed.
+  auto gc_retry = [&](const std::function<bool()>& fn) {
+    for (int i = 0; i < 2; i++) {
+      if (fn()) return true;
+      // {fn} failed. If {kAllocationRetries} is reached, fail.
+      did_retry = true;
+      // TODO(titzer): try freeing pending backing stores in the array buffer
+      // tracker before attemping a full GC.
+
+      // Otherwise, collect garbage and retry.
+      isolate->heap()->MemoryPressureNotification(
+          MemoryPressureLevel::kCritical, true);
+    }
+    return false;
+  };
+
+  size_t reservation_size = guards ? static_cast<size_t>(kFullGuardSize)
+                                   : maximum_pages * wasm::kWasmPageSize;
+
+  //--------------------------------------------------------------------------
+  // 1. Enforce maximum address space reservation per engine.
+  //--------------------------------------------------------------------------
+  auto reserve_memory_space = [&] {
+    return ReserveAddressSpace(reservation_size);
+  };
+
+  if (!gc_retry(reserve_memory_space)) {
+    // When running under the correctness fuzzer (i.e.
+    // --abort-on-stack-or-string-length-overflow is preset), we crash
+    // instead so it is not incorrectly reported as a correctness
+    // violation. See https://crbug.com/828293#c4
+    if (FLAG_abort_on_stack_or_string_length_overflow) {
+      FATAL("could not allocate wasm memory");
+    }
+    RecordStatus(isolate, AllocationStatus::kAddressSpaceLimitReachedFailure);
+    return {};
+  }
+
+  //--------------------------------------------------------------------------
+  // 2. Allocate pages (inaccessible by default).
+  //--------------------------------------------------------------------------
+  void* allocation_base = nullptr;
+  auto allocate_pages = [&] {
+    allocation_base =
+        AllocatePages(GetPlatformPageAllocator(), nullptr, reservation_size,
+                      wasm::kWasmPageSize, PageAllocator::kNoAccess);
+    return allocation_base != nullptr;
+  };
+  if (!gc_retry(allocate_pages)) {
+    // Page allocator could not reserve enough pages.
+    ReleaseReservation(reservation_size);
+    RecordStatus(isolate, AllocationStatus::kOtherFailure);
+    return {};
+  }
+
+  // Get a pointer to the start of the buffer, skipping negative guard region
+  // if necessary.
+  byte* buffer_start = reinterpret_cast<byte*>(allocation_base) +
+                       (guards ? kNegativeGuardSize : 0);
+
+  //--------------------------------------------------------------------------
+  // 3. Commit the initial pages (allow read/write).
+  //--------------------------------------------------------------------------
+  size_t byte_length = initial_pages * wasm::kWasmPageSize;
+  auto commit_memory = [&] {
+    return byte_length == 0 ||
+           SetPermissions(GetPlatformPageAllocator(), buffer_start, byte_length,
+                          PageAllocator::kReadWrite);
+  };
+  if (!gc_retry(commit_memory)) {
+    // SetPermissions put us over the process memory limit.
+    V8::FatalProcessOutOfMemory(nullptr, "BackingStore::AllocateWasmMemory()");
+  }
+
+  DebugCheckZero(buffer_start, byte_length);  // touch the bytes.
+
+  RecordStatus(isolate, did_retry ? AllocationStatus::kSuccessAfterRetry
+                                  : AllocationStatus::kSuccess);
+
+  auto result = new BackingStore(buffer_start,  // --
+                                 byte_length,   // --
+                                 shared,        // --
+                                 true,          // is_wasm_memory
+                                 false,         // is_externalized
+                                 guards);       // has_guard_regions
+
+  return std::unique_ptr<BackingStore>(result);
+}
+
+std::unique_ptr<BackingStore> BackingStore::CopyWasmMemory(
+    Isolate* isolate, std::shared_ptr<BackingStore> old,
+    size_t new_byte_length) {
+  DCHECK_GE(new_byte_length, old->byte_length());
+  // Note that we could allocate uninitialized to save initialization cost here,
+  // but since Wasm memories are allocated by the page allocator, the zeroing
+  // cost is already built-in.
+  // TODO(titzer): should we use a suitable maximum here?
+  auto new_backing_store = BackingStore::AllocateWasmMemory(
+      isolate, new_byte_length / wasm::kWasmPageSize,
+      new_byte_length / wasm::kWasmPageSize,
+      old->is_shared() ? SharedFlag::kShared : SharedFlag::kNotShared,
+      old->has_guard_regions() ? GuardRegionFlag::kGuardRegions
+                               : GuardRegionFlag::kNoGuardRegions);
+
+  if (!new_backing_store ||
+      new_backing_store->has_guard_regions() != old->has_guard_regions()) {
+    return {};
+  }
+  size_t old_size = old->byte_length();
+  memcpy(new_backing_store->buffer_start(), old->buffer_start(), old_size);
+
+  return new_backing_store;
+}
+
+// Reallocate the backing store for a wasm memory. Either readjust the
+// size of the given backing store or allocate a new one and copy.
+bool BackingStore::GrowWasmMemoryInPlace(Isolate* isolate,
+                                         size_t new_byte_length) {
+  DCHECK(is_wasm_memory_);
+  if (has_guard_regions_) {
+    return AdjustGuardRegions(isolate, new_byte_length);
+  }
+  // TODO(titzer): try reallocation if additional capacity is available.
+  return false;
+}
+
+std::unique_ptr<BackingStore> BackingStore::WrapEmbedderAllocation(
+    Isolate* isolate, void* allocation_base, size_t allocation_length,
+    SharedFlag shared, bool is_externalized) {
+  auto result = new BackingStore(allocation_base, allocation_length, shared,
+                                 false, is_externalized, false);
+  return std::unique_ptr<BackingStore>(result);
+}
+
+bool BackingStore::AdjustGuardRegions(Isolate* isolate,
+                                      size_t new_byte_length) {
+  DCHECK(is_wasm_memory_);
+  DCHECK(has_guard_regions_);
+  DCHECK_EQ(0, new_byte_length % wasm::kWasmPageSize);
+  if (new_byte_length > kMaximumGuardableSize) return false;
+  if (byte_length_ < new_byte_length) {
+    DCHECK_NOT_NULL(buffer_start_);
+    // If adjusting permissions fails, propagate error back to return
+    // failure to grow.
+    if (!i::SetPermissions(GetPlatformPageAllocator(), buffer_start_,
+                           new_byte_length, PageAllocator::kReadWrite)) {
+      return false;
+    }
+    reinterpret_cast<v8::Isolate*>(isolate)
+        ->AdjustAmountOfExternalAllocatedMemory(new_byte_length - byte_length_);
+    byte_length_ = new_byte_length;
+  }
+  return true;
+}
+
+void* BackingStore::get_v8_api_array_buffer_allocator() {
+  CHECK(!is_wasm_memory_);
+  auto result = type_specific_data_.v8_api_array_buffer_allocator;
+  CHECK(result);
+  return result;
+}
+
+SharedWasmMemoryData* BackingStore::get_shared_wasm_memory_data() {
+  CHECK(is_wasm_memory_ && is_shared_);
+  auto result = type_specific_data_.shared_wasm_memory_data;
+  CHECK(result);
+  return result;
+}
+
+}  // namespace internal
+}  // namespace v8

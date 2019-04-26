@@ -387,7 +387,8 @@ MaybeHandle<Object> AsmJs::InstantiateAsmWasm(Isolate* isolate,
       ReportInstantiationFailure(script, position, "Requires heap buffer");
       return MaybeHandle<Object>();
     }
-    wasm_engine->memory_tracker()->MarkWasmMemoryNotGrowable(memory);
+    memory->set_is_asmjs_memory(true);
+    memory->set_is_detachable(false);
     size_t size = memory->byte_length();
     // Check the asm.js heap size against the valid limits.
     if (!IsValidAsmjsMemorySize(size)) {
