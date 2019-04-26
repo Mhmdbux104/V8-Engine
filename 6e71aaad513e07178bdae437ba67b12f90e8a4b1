@@ -16,6 +16,24 @@
       "revId": "6e71aaad513e07178bdae437ba67b12f90e8a4b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acd9154e_22c52c2e",
+        "filename": "src/builtins/proxy-set-property.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-04-26T20:32:07Z",
+      "side": 1,
+      "message": "Based on my understanding, we don\u0027t use this returned value so I change it to match spec :)",
+      "parentUuid": "20560347_fc466675",
+      "revId": "6e71aaad513e07178bdae437ba67b12f90e8a4b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
