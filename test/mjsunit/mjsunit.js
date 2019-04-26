@@ -496,7 +496,7 @@ var prettyPrinted;
   }
 
   function checkException(e, type_opt, cause_opt) {
-    if (type_opt !== undefined) {
+    if (type_opt !== undefined && type_opt !== null) {
       assertEquals('function', typeof type_opt);
       assertInstanceof(e, type_opt);
     }
@@ -508,7 +508,10 @@ var prettyPrinted;
   }
 
   assertThrows = function assertThrows(code, type_opt, cause_opt) {
-    if (type_opt !== undefined && typeof type_opt !== 'function') {
+    if (arguments.length > 1 && type_opt === undefined) {
+      failWithMessage('invalid use of assertThrows, unknown type_opt given');
+    }
+    if (type_opt !== undefined && type_opt !== null && typeof type_opt !== 'function') {
       failWithMessage(
           'invalid use of assertThrows, maybe you want assertThrowsEquals');
     }
@@ -519,7 +522,7 @@ var prettyPrinted;
       return;
     }
     let msg = 'Did not throw exception';
-    if (type_opt !== undefined && type_opt.name !== undefined)
+    if (type_opt !== undefined && type_opt !== null && type_opt.name !== undefined)
       msg += ', expected ' + type_opt.name;
     failWithMessage(msg);
   };
@@ -535,12 +538,15 @@ var prettyPrinted;
   };
 
   assertThrowsAsync = function assertThrowsAsync(promise, type_opt, cause_opt) {
-    if (type_opt !== undefined && typeof type_opt !== 'function') {
+    if (arguments.length > 1 && type_opt === undefined) {
+      failWithMessage('invalid use of assertThrows, unknown type_opt given');
+    }
+    if (type_opt !== undefined && type_opt !== null && typeof type_opt !== 'function') {
       failWithMessage(
           'invalid use of assertThrows, maybe you want assertThrowsEquals');
     }
     let msg = 'Promise did not throw exception';
-    if (type_opt !== undefined && type_opt.name !== undefined)
+    if (type_opt !== undefined && type_opt !== null && type_opt.name !== undefined)
       msg += ', expected ' + type_opt.name;
     return assertPromiseResult(
         promise,

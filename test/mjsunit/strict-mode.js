@@ -27,8 +27,8 @@
 
 function CheckStrictMode(code, exception) {
   assertDoesNotThrow(code);
-  assertThrows("'use strict';\n" + code, exception);
-  assertThrows('"use strict";\n' + code, exception);
+  assertThrows("'use strict';\n" + code, exception === undefined ? null : exception);
+  assertThrows('"use strict";\n' + code, exception === undefined ? null : exception);
   assertDoesNotThrow("\
     function outer() {\
       function inner() {\n"
@@ -41,7 +41,7 @@ function CheckStrictMode(code, exception) {
       function inner() {\n"
         + code +
       "\n}\
-    }", exception);
+    }", exception === undefined ? null : exception);
 }
 
 function CheckFunctionConstructorStrictMode() {
