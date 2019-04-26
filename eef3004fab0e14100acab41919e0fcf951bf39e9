@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e99c81f_805c97f9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-26T13:16:06Z",
+      "side": 1,
+      "message": "typo (Compilation), also please add \"[wasm]\" prefix.",
+      "range": {
+        "startLine": 7,
+        "startChar": 14,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "eef3004fab0e14100acab41919e0fcf951bf39e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87158a93_fff3a7a5",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-26T13:16:06Z",
+      "side": 1,
+      "message": "Wasn\u0027t there a problem that we get races if we read this flag here? Added tsan bots, let\u0027s see. If they are green, then it\u0027s fine.",
+      "revId": "eef3004fab0e14100acab41919e0fcf951bf39e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d48fb9c_570d3bde",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-26T13:16:06Z",
+      "side": 1,
+      "message": "Let\u0027s see if this causes any regressions. If so, we might need to guard this again by a (probably more complex) guard.",
+      "revId": "eef3004fab0e14100acab41919e0fcf951bf39e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf20bae7_edb772f7",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1472,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-26T13:16:06Z",
+      "side": 1,
+      "message": "Same here. We could have a helper function to determine whether there can be any lazy functions.",
+      "revId": "eef3004fab0e14100acab41919e0fcf951bf39e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
