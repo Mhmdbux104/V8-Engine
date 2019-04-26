@@ -37,6 +37,11 @@
     if (FLAG_trace_wasm_native_heap) PrintF(__VA_ARGS__); \
   } while (false)
 
+#define TRACE_CODE_GC(...)                                         \
+  do {                                                             \
+    if (FLAG_trace_wasm_code_gc) PrintF("[wasm-gc] " __VA_ARGS__); \
+  } while (false)
+
 namespace v8 {
 namespace internal {
 namespace wasm {
@@ -1412,7 +1417,12 @@ void NativeModule::FreeCode(Vector<WasmCode* const> codes) {
                           code->instructions().size());
     code_size += code->instructions().size();
   }
-  freed_code_size_.fetch_add(code_size);
+  size_t new_freed = freed_code_size_.fetch_add(code_size) + code_size;
+  TRACE_CODE_GC(
+      "Freed %zu code objects (%zu bytes) of native module %p. Total freed: "
+      "%zu / %zu generated.\n",
+      codes.size(), code_size, this, new_freed, generated_code_size_.load());
+  USE(new_freed);
 }
 
 void WasmCodeManager::FreeNativeModule(NativeModule* native_module) {
@@ -1515,4 +1525,6 @@ void WasmCodeRefScope::AddRef(WasmCode* code) {
 }  // namespace wasm
 }  // namespace internal
 }  // namespace v8
+
 #undef TRACE_HEAP
+#undef TRACE_CODE_GC
