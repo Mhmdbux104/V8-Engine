@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e4d381e_d9a135c8",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7466,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-04-26T10:20:27Z",
+      "side": 1,
+      "message": "I assume \"bs\" means backing store :)",
+      "range": {
+        "startLine": 7466,
+        "startChar": 7,
+        "endLine": 7466,
+        "endChar": 21
+      },
+      "revId": "7126a9033df709904ea6c398fc5210610e4bd86f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dca17cb0_a20767e2",
+        "filename": "src/builtins/builtins-arraybuffer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-04-26T10:20:27Z",
+      "side": 1,
+      "message": "nit: Make initialize an InitializedFlag for this function.",
+      "range": {
+        "startLine": 52,
+        "startChar": 26,
+        "endLine": 52,
+        "endChar": 36
+      },
+      "revId": "7126a9033df709904ea6c398fc5210610e4bd86f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c578c6e_b69b870f",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3495,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-04-26T10:20:27Z",
+      "side": 1,
+      "message": "This should be redundant as NewJSArrayBuffer already sets it up as empty.",
+      "range": {
+        "startLine": 3495,
+        "startChar": 10,
+        "endLine": 3495,
+        "endChar": 20
+      },
+      "revId": "7126a9033df709904ea6c398fc5210610e4bd86f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c3b5990_0b81876d",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2553,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-04-26T10:20:27Z",
+      "side": 1,
+      "message": "Maybe add a DCHECK for shared-ness of buffer.",
+      "range": {
+        "startLine": 2553,
+        "startChar": 11,
+        "endLine": 2553,
+        "endChar": 37
+      },
+      "revId": "7126a9033df709904ea6c398fc5210610e4bd86f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "365b680a_3ff01b9f",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-04-26T10:20:27Z",
+      "side": 1,
+      "message": "You could split this up slightly further into JS and wasm memory logic by creating JSBackingStore::Allocate and WasmBackingMemory::XXX.\n\nThen BackingStore could just hold the shared state while all the wasm growing could go into the wasm directories. Similarly, the JS stuff could stay around somewhere here.\n\nwdyt?",
+      "range": {
+        "startLine": 276,
+        "startChar": 20,
+        "endLine": 276,
+        "endChar": 32
+      },
+      "revId": "7126a9033df709904ea6c398fc5210610e4bd86f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0cffe6e_70c74dd0",
+        "filename": "src/objects/backing-store.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-04-26T10:20:27Z",
+      "side": 1,
+      "message": "nit: Statics to the top.",
+      "range": {
+        "startLine": 49,
+        "startChar": 39,
+        "endLine": 49,
+        "endChar": 47
+      },
+      "revId": "7126a9033df709904ea6c398fc5210610e4bd86f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0483d4af_0b41be80",
+        "filename": "src/objects/backing-store.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-04-26T10:20:27Z",
+      "side": 1,
+      "message": "make it 1 bit? not sure if compiler packs nicely with our configs otherwise.",
+      "range": {
+        "startLine": 105,
+        "startChar": 7,
+        "endLine": 105,
+        "endChar": 17
+      },
+      "revId": "7126a9033df709904ea6c398fc5210610e4bd86f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
