@@ -22,6 +22,30 @@
       "revId": "bf5e4c85b22e5525872f55a55d5c4ac5ebf320d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "074e0db5_f57ec1c8",
+        "filename": "test/message/fail/class-fields-private-outside-class.out",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-04-26T16:50:33Z",
+      "side": 1,
+      "message": "\u003e  SyntaxError: Cannot access private field #x outside of enclosing class \n\nWhen I read this it\u0027s not immediately clear to me what is supposed to be done for the error to go away. Maybe:\n\nSyntaxError: No enclosing class declares private field #x\n\n?",
+      "parentUuid": "dc889d67_49df601f",
+      "range": {
+        "startLine": 4,
+        "startChar": 13,
+        "endLine": 4,
+        "endChar": 39
+      },
+      "revId": "bf5e4c85b22e5525872f55a55d5c4ac5ebf320d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
