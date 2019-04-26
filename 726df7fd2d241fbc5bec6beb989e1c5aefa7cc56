@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87fa295a_d4f64601",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-04-26T12:21:13Z",
+      "side": 1,
+      "message": "add [heap] tag\nadd \"to Factory\"?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 27
+      },
+      "revId": "726df7fd2d241fbc5bec6beb989e1c5aefa7cc56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46bc895e_09a3e50f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-04-26T12:21:13Z",
+      "side": 1,
+      "message": "Flesh this out. Immediate problem you\u0027re solving is large number of default parameters make it hard to use/add new ones.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 57
+      },
+      "revId": "726df7fd2d241fbc5bec6beb989e1c5aefa7cc56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c2e6375_beda7835",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-04-26T12:21:13Z",
+      "side": 1,
+      "message": "nit: \"This class\" is implicit. Just start with \"Allows\"\n\nAlso remove simple, since you intend this to be the only way to create them",
+      "range": {
+        "startLine": 103,
+        "startChar": 3,
+        "endLine": 103,
+        "endChar": 13
+      },
+      "revId": "726df7fd2d241fbc5bec6beb989e1c5aefa7cc56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11831e19_889aa1d2",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-04-26T12:21:13Z",
+      "side": 1,
+      "message": "using?",
+      "range": {
+        "startLine": 118,
+        "startChar": 5,
+        "endLine": 118,
+        "endChar": 15
+      },
+      "revId": "726df7fd2d241fbc5bec6beb989e1c5aefa7cc56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
