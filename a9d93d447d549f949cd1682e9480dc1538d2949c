@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b41be217_fcc55a38",
+        "filename": "src/libplatform/tracing/perfetto-shared-memory.cc",
+        "patchSetId": 46
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002871
+      },
+      "writtenOn": "2019-04-26T09:51:06Z",
+      "side": 1,
+      "message": "for now I\u0027d use perfetto::base::PagedMemory",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 6
+      },
+      "revId": "a9d93d447d549f949cd1682e9480dc1538d2949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e38b6501_fa3bba66",
+        "filename": "src/libplatform/tracing/perfetto-tasks.cc",
+        "patchSetId": 46
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002871
+      },
+      "writtenOn": "2019-04-26T09:51:06Z",
+      "side": 1,
+      "message": "Hmm if you have \u003e1 thread I\u0027d expect this to be called from other thread in some edge cases, specifically SharedMemoryArbiterImpl::GetNewChunk()",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 14
+      },
+      "revId": "a9d93d447d549f949cd1682e9480dc1538d2949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "131a95ef_d191163f",
+        "filename": "src/libplatform/tracing/perfetto-tasks.h",
+        "patchSetId": 46
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002871
+      },
+      "writtenOn": "2019-04-26T09:51:06Z",
+      "side": 1,
+      "message": "I\u0027d add a NOTREACHED / CHECK(false) to Add/RemoveFileDescriptor watch.\nWe should never call them outside of android-only code (i.e. src/traced, NOT the one that v8 uses) but if we ever do accidentally would be great to know it",
+      "revId": "a9d93d447d549f949cd1682e9480dc1538d2949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
