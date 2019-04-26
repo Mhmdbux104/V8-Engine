@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4d5828d_b9ab9c4e",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1937,
+      "author": {
+        "id": 1322339
+      },
+      "writtenOn": "2019-04-26T23:42:12Z",
+      "side": 1,
+      "message": "For now I have disabled Skipping TDZ Checks when lazy_source_position is enabled. \nIs there a way I can enable my change in modes which use this flag. For instance, lite mode.",
+      "range": {
+        "startLine": 1937,
+        "startChar": 8,
+        "endLine": 1937,
+        "endChar": 41
+      },
+      "revId": "284b5dce79cc0df67cfa2a58f2daea6ce8715884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
