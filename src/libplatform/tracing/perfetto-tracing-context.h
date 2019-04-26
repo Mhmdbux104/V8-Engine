@@ -6,6 +6,7 @@
 #define V8_LIBPLATFORM_TRACING_PERFETTO_TRACING_CONTEXT_H_
 
 #include <atomic>
+#include <fstream>
 #include <memory>
 #include <vector>
 
@@ -21,7 +22,7 @@ namespace v8 {
 namespace platform {
 namespace tracing {
 
-class PerfettoConsumer;
+class PerfettoJSONConsumer;
 class PerfettoProducer;
 class PerfettoTaskRunner;
 
@@ -37,7 +38,7 @@ class PerfettoTracingContext {
   // Called when starting tracing with the given service.
   void SetUp(std::unique_ptr<::perfetto::TracingService> service,
              std::unique_ptr<PerfettoProducer> producer,
-             std::unique_ptr<PerfettoConsumer> consumer);
+             std::unique_ptr<PerfettoJSONConsumer> consumer);
 
   // Blocks and finishes all existing AddTraceEvent tasks. Stops the tracing
   // thread. Called when stopping tracing.
@@ -49,10 +50,14 @@ class PerfettoTracingContext {
   // PerfettoTracingContext creates and owns the TraceWriter.
   ::perfetto::TraceWriter* GetOrCreateThreadLocalWriter();
 
+  // Get the current file used for the output of tracing by the JSON Consumer.
+  // Can be called before SetUp().
+  std::ofstream& TraceFile();
+
   // Get the current task runner. Can be called before SetUp().
   PerfettoTaskRunner* TaskRunner();
   PerfettoProducer* producer() const { return producer_.get(); }
-  PerfettoConsumer* consumer() const { return consumer_.get(); }
+  PerfettoJSONConsumer* consumer() const { return consumer_.get(); }
   ::perfetto::TracingService* service() const { return service_.get(); }
 
   // Whether the tracing service is fully initialized. Once this is true,
@@ -76,13 +81,16 @@ class PerfettoTracingContext {
 
   std::unique_ptr<::perfetto::TracingService> service_;
   std::unique_ptr<PerfettoProducer> producer_;
-  std::unique_ptr<PerfettoConsumer> consumer_;
+  std::unique_ptr<PerfettoJSONConsumer> consumer_;
   std::unique_ptr<PerfettoTaskRunner> task_runner_;
   base::Thread::LocalStorageKey writer_key_;
   base::Mutex writers_mutex_;
   std::vector<std::unique_ptr<::perfetto::TraceWriter>> writers_to_finalize_;
   std::atomic_bool recording_{false};
   base::Semaphore recording_started_semaphore_;
+
+  // TODO(petermarshall): pass this in instead.
+  std::ofstream trace_file_;
 
   DISALLOW_COPY_AND_ASSIGN(PerfettoTracingContext);
 };
