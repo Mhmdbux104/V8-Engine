@@ -864,69 +864,6 @@ class V8_EXPORT_PRIVATE Factory {
   // Creates a new CodeDataContainer for a Code object.
   Handle<CodeDataContainer> NewCodeDataContainer(int flags);
 
-  // Constructs a CodeBuilder given the NewCode and TryNewCode parameters,
-  // taking care not to pass null handles to methods expecting non-null handles.
-  CodeBuilder NewCodeBuilder(const CodeDesc& desc, Code::Kind kind,
-                             Handle<Object> self_ref, int32_t builtin_index,
-                             MaybeHandle<ByteArray> maybe_source_position_table,
-                             MaybeHandle<DeoptimizationData> maybe_deopt_data,
-                             Movability movability, bool is_turbofanned,
-                             int stack_slots) {
-    CodeBuilder builder(isolate(), desc, kind);
-    builder.set_builtin_index(builtin_index);
-    builder.set_stack_slots(stack_slots);
-
-    if (!self_ref.is_null()) builder.set_self_reference(self_ref);
-    if (!maybe_source_position_table.is_null()) {
-      builder.set_source_position_table(
-          maybe_source_position_table.ToHandleChecked());
-    }
-    if (!maybe_deopt_data.is_null()) {
-      builder.set_deoptimization_data(maybe_deopt_data.ToHandleChecked());
-    }
-    if (movability == kImmovable) builder.set_immovable();
-    if (is_turbofanned) builder.set_is_turbofanned();
-    return builder;
-  }
-
-  // Allocates a new code object (fully initialized). All header fields of the
-  // returned object are immutable and the code object is write protected.
-  // The reference to the Code object is stored in self_reference.
-  // This allows generated code to reference its own Code object
-  // by containing this handle.
-  Handle<Code> NewCode(const CodeDesc& desc, Code::Kind kind,
-                       Handle<Object> self_reference,
-                       int32_t builtin_index = Builtins::kNoBuiltinId,
-                       MaybeHandle<ByteArray> maybe_source_position_table =
-                           MaybeHandle<ByteArray>(),
-                       MaybeHandle<DeoptimizationData> maybe_deopt_data =
-                           MaybeHandle<DeoptimizationData>(),
-                       Movability movability = kMovable,
-                       bool is_turbofanned = false, int stack_slots = 0) {
-    return NewCodeBuilder(desc, kind, self_reference, builtin_index,
-                          maybe_source_position_table, maybe_deopt_data,
-                          movability, is_turbofanned, stack_slots)
-        .Build();
-  }
-
-  // Like NewCode, this function allocates a new code object (fully
-  // initialized). It may return an empty handle if the allocation does not
-  // succeed.
-  V8_WARN_UNUSED_RESULT MaybeHandle<Code> TryNewCode(
-      const CodeDesc& desc, Code::Kind kind, Handle<Object> self_reference,
-      int32_t builtin_index = Builtins::kNoBuiltinId,
-      MaybeHandle<ByteArray> maybe_source_position_table =
-          MaybeHandle<ByteArray>(),
-      MaybeHandle<DeoptimizationData> maybe_deopt_data =
-          MaybeHandle<DeoptimizationData>(),
-      Movability movability = kMovable, bool is_turbofanned = false,
-      int stack_slots = 0) {
-    return NewCodeBuilder(desc, kind, self_reference, builtin_index,
-                          maybe_source_position_table, maybe_deopt_data,
-                          movability, is_turbofanned, stack_slots)
-        .TryBuild();
-  }
-
   // Allocates a new code object and initializes it as the trampoline to the
   // given off-heap entry point.
   Handle<Code> NewOffHeapTrampolineFor(Handle<Code> code,
