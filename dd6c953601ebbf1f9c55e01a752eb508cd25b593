@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4980da9c_6c65cbf8",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-04-26T12:33:46Z",
+      "side": 0,
+      "message": "Is this removed by mistake?",
+      "range": {
+        "startLine": 1092,
+        "startChar": 35,
+        "endLine": 1092,
+        "endChar": 53
+      },
+      "revId": "dd6c953601ebbf1f9c55e01a752eb508cd25b593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

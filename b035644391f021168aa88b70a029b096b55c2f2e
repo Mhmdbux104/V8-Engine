@@ -16,6 +16,23 @@
       "revId": "b035644391f021168aa88b70a029b096b55c2f2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd2148ef_fc956719",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-04-26T12:33:46Z",
+      "side": 1,
+      "message": "Did we so far and do we still support having total traces on non-runnable parents? E.g.:\nhttp://shortn/_0gRRPHrkwh\n\nHere we\u0027d have 3 runnabletraces, but the parent want\u0027s a total. I don\u0027t see how we\u0027d calculate this in the new version. Though I wonder if it\u0027s supported atm at all.\n\nEdit: Looking at current graphs, I think we don\u0027t support it. So the total: true in the config above is just misleading.",
+      "revId": "b035644391f021168aa88b70a029b096b55c2f2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
