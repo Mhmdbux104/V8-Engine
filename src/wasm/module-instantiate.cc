@@ -117,6 +117,9 @@ class InstanceBuilder {
   MaybeHandle<Object> LookupImportAsm(uint32_t index,
                                       Handle<String> import_name);
 
+  // Check if data segments are in bounds.
+  bool ValidateDataSegments(Handle<WasmInstanceObject> instance);
+
   // Load data segments into the memory.
   void LoadDataSegments(Handle<WasmInstanceObject> instance);
 
@@ -187,6 +190,8 @@ class InstanceBuilder {
   void ProcessExports(Handle<WasmInstanceObject> instance);
 
   void InitializeTables(Handle<WasmInstanceObject> instance);
+
+  bool ValidateTableSegments(Handle<WasmInstanceObject> instance);
 
   void LoadTableSegments(Handle<WasmInstanceObject> instance);
 
@@ -454,6 +459,13 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
   if (thrower_->error()) return {};
 
   //--------------------------------------------------------------------------
+  // Validate table segments and data segments.
+  //--------------------------------------------------------------------------
+  if (!ValidateTableSegments(instance)) return {};
+  if (!ValidateDataSegments(instance)) return {};
+  if (thrower_->error()) return {};
+
+  //--------------------------------------------------------------------------
   // Initialize the indirect function tables.
   //--------------------------------------------------------------------------
   if (table_count > 0) {
@@ -583,6 +595,20 @@ MaybeHandle<Object> InstanceBuilder::LookupImportAsm(
   }
 
   return result;
+}
+
+bool InstanceBuilder::ValidateDataSegments(
+    Handle<WasmInstanceObject> instance) {
+  for (const WasmDataSegment& segment : module_->data_segments) {
+    if (!segment.active) continue;
+    uint32_t dest_offset = EvalUint32InitExpr(instance, segment.dest_addr);
+    uint32_t size = segment.source.length();
+    if (size > 0 && dest_offset + size > instance->memory_size()) {
+      thrower_->LinkError("data segment is out of bounds");
+      return false;
+    }
+  }
+  return true;
 }
 
 // Load data segments into the memory.
@@ -1514,6 +1540,26 @@ bool LoadElemSegmentImpl(Isolate* isolate, Handle<WasmInstanceObject> instance,
                                           function->sig, instance, func_index);
   }
   return ok;
+}
+
+bool InstanceBuilder::ValidateTableSegments(
+    Handle<WasmInstanceObject> instance) {
+  for (auto& elem_segment : module_->elem_segments) {
+    // Passive segments are not copied during instantiation.
+    if (!elem_segment.active) continue;
+
+    size_t dst = EvalUint32InitExpr(instance, elem_segment.offset);
+    size_t count = elem_segment.entries.size();
+    auto table = handle(WasmTableObject::cast(
+                            instance->tables()->get(elem_segment.table_index)),
+                        isolate_);
+    if (count > 0 &&
+        dst + count > static_cast<size_t>(table->elements()->length())) {
+      thrower_->LinkError("table initializer is out of bounds");
+      return false;
+    }
+  }
+  return true;
 }
 
 void InstanceBuilder::LoadTableSegments(Handle<WasmInstanceObject> instance) {
