@@ -1,0 +1,4 @@
+*%(basename)s:8: SyntaxError: Undefined private field #x: must be declared in an enclosing class
+new Foo().#x;
+         ^
+SyntaxError: Undefined private field #x: must be declared in an enclosing class
