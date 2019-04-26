@@ -1,0 +1,429 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76bc0a05_7fef8f36",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2764,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-04-26T13:09:22Z",
+      "side": 1,
+      "message": "Nope. This is called by raw assembly code (e.g., code in builtins-x64.cc) which doesn\u0027t go through Turbofan but directly generates assembly code and still needs to do decompression",
+      "range": {
+        "startLine": 2764,
+        "startChar": 18,
+        "endLine": 2764,
+        "endChar": 52
+      },
+      "revId": "907d0341e2c6b60d97b4dceb29591f133275f637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f329ea9c_00c817ef",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-04-26T13:09:22Z",
+      "side": 1,
+      "message": "This shouldn\u0027t need changing as it\u0027s part of the CSA API (which you already convert on entry to TF through the raw-machine-assembler Load/Store APIs).",
+      "revId": "907d0341e2c6b60d97b4dceb29591f133275f637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66f7eefd_d31ce454",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-04-26T13:09:22Z",
+      "side": 1,
+      "message": "I don\u0027t think we want these changes, since they aren\u0027t loads/stores (for all MakeLabel calls).",
+      "revId": "907d0341e2c6b60d97b4dceb29591f133275f637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4022eb18_a4a79e01",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3130,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-04-26T13:09:22Z",
+      "side": 1,
+      "message": "This should be loading from the stack, so should stay full-tagged I think.",
+      "range": {
+        "startLine": 3130,
+        "startChar": 21,
+        "endLine": 3130,
+        "endChar": 49
+      },
+      "revId": "907d0341e2c6b60d97b4dceb29591f133275f637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f26b6a7c_2bd7d351",
+        "filename": "src/compiler/escape-analysis.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-04-26T13:09:22Z",
+      "side": 1,
+      "message": "I think we should keep this as TaggedPointer since it\u0027s not a load/store but a select operation.",
+      "range": {
+        "startLine": 540,
+        "startChar": 36,
+        "endLine": 540,
+        "endChar": 75
+      },
+      "revId": "907d0341e2c6b60d97b4dceb29591f133275f637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cd8c7e1_21bb28d8",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1780,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-04-26T13:09:22Z",
+      "side": 1,
+      "message": "Similarly here with the Phis (and below)",
+      "range": {
+        "startLine": 1780,
+        "startChar": 20,
+        "endLine": 1780,
+        "endChar": 59
+      },
+      "revId": "907d0341e2c6b60d97b4dceb29591f133275f637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a9df27b_0dedfe8c",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-04-26T13:09:22Z",
+      "side": 1,
+      "message": "I think this should stay Tagged (it\u0027s a call to a runtime function, it\u0027s not generating nodes for the TF graph)",
+      "range": {
+        "startLine": 451,
+        "startChar": 42,
+        "endLine": 453,
+        "endChar": 48
+      },
+      "revId": "907d0341e2c6b60d97b4dceb29591f133275f637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd22a9aa_a1707425",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2624,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-04-26T13:09:22Z",
+      "side": 1,
+      "message": "Access builder should address this (and below)",
+      "range": {
+        "startLine": 2624,
+        "startChar": 6,
+        "endLine": 2624,
+        "endChar": 29
+      },
+      "revId": "907d0341e2c6b60d97b4dceb29591f133275f637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6ea54d8_293e5690",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2720,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-04-26T13:09:22Z",
+      "side": 1,
+      "message": "Nope, again LoadTypedElement goes via AccessBuilder (and in this case since it\u0027s loading form a JS TypedArray it never sees Tagged values.",
+      "range": {
+        "startLine": 2720,
+        "startChar": 12,
+        "endLine": 2720,
+        "endChar": 35
+      },
+      "revId": "907d0341e2c6b60d97b4dceb29591f133275f637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7614fa29_59f69734",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3242,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-04-26T13:09:22Z",
+      "side": 1,
+      "message": "Nope, it\u0027s a select, not a load.",
+      "range": {
+        "startLine": 3242,
+        "startChar": 4,
+        "endLine": 3242,
+        "endChar": 31
+      },
+      "revId": "907d0341e2c6b60d97b4dceb29591f133275f637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1b47146_28a27dc1",
+        "filename": "src/compiler/memory-optimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-04-26T13:09:22Z",
+      "side": 1,
+      "message": "Don\u0027t change the labels",
+      "range": {
+        "startLine": 372,
+        "startChar": 29,
+        "endLine": 372,
+        "endChar": 70
+      },
+      "revId": "907d0341e2c6b60d97b4dceb29591f133275f637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70e9f5aa_2372f795",
+        "filename": "src/compiler/raw-machine-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-04-26T13:09:22Z",
+      "side": 1,
+      "message": "I don\u0027t think we should ever perform unaligned tagged pointer loads (and I think this is only for platforms like Mips that fault when you try to do an unaligned load)",
+      "range": {
+        "startLine": 238,
+        "startChar": 4,
+        "endLine": 253,
+        "endChar": 8
+      },
+      "revId": "907d0341e2c6b60d97b4dceb29591f133275f637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e82b3d06_8acb14c1",
+        "filename": "src/compiler/representation-change.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-04-26T13:09:22Z",
+      "side": 1,
+      "message": "I\u0027m not sure if this should be changed, I think we still want AnyTagged here so that TF treats the register holding the base address of a load/store operation as tagged (and then does the decompression on the value loaded or value being stored)",
+      "range": {
+        "startLine": 305,
+        "startChar": 14,
+        "endLine": 305,
+        "endChar": 32
+      },
+      "revId": "907d0341e2c6b60d97b4dceb29591f133275f637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03f009eb_45701091",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1872,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-04-26T13:09:22Z",
+      "side": 1,
+      "message": "This probably needs to be more specific, i.e., lhs and rhs have to both be tagged or both be compressed, not one and the other. Maybe just back this out for now since it\u0027s not a load/store operation",
+      "range": {
+        "startLine": 1871,
+        "startChar": 18,
+        "endLine": 1872,
+        "endChar": 56
+      },
+      "revId": "907d0341e2c6b60d97b4dceb29591f133275f637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "109df2e0_d1949030",
+        "filename": "src/compiler/state-values-utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-04-26T13:09:22Z",
+      "side": 1,
+      "message": "I\u0027m not sure how we should treat StateValues (they are used to maintain deopt information) - maybe just leave them as-is for the moment.",
+      "range": {
+        "startLine": 382,
+        "startChar": 25,
+        "endLine": 382,
+        "endChar": 39
+      },
+      "revId": "907d0341e2c6b60d97b4dceb29591f133275f637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7278360_035c78e8",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6350,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-04-26T13:09:22Z",
+      "side": 1,
+      "message": "I don\u0027t think you want to change the type of parameters (they will be passed as full-tagged in registers, not compressed)",
+      "range": {
+        "startLine": 6350,
+        "startChar": 33,
+        "endLine": 6350,
+        "endChar": 74
+      },
+      "revId": "907d0341e2c6b60d97b4dceb29591f133275f637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2552d7d6_5e4ccbdd",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6379,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-04-26T13:09:22Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 6379,
+        "startChar": 22,
+        "endLine": 6379,
+        "endChar": 35
+      },
+      "revId": "907d0341e2c6b60d97b4dceb29591f133275f637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13287a60_890c6b25",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-04-26T13:09:22Z",
+      "side": 1,
+      "message": "nope, same reason as arm64",
+      "range": {
+        "startLine": 250,
+        "startChar": 30,
+        "endLine": 250,
+        "endChar": 43
+      },
+      "revId": "907d0341e2c6b60d97b4dceb29591f133275f637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55148772_e56272a3",
+        "filename": "test/unittests/wasm/wasm-compiler-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-04-26T13:09:22Z",
+      "side": 1,
+      "message": "Again this is a parameter type, so should be kTagged still",
+      "range": {
+        "startLine": 44,
+        "startChar": 39,
+        "endLine": 44,
+        "endChar": 48
+      },
+      "revId": "907d0341e2c6b60d97b4dceb29591f133275f637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
