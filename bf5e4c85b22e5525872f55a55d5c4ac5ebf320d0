@@ -70,6 +70,30 @@
       "revId": "bf5e4c85b22e5525872f55a55d5c4ac5ebf320d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09a9f546_04de3d36",
+        "filename": "test/message/fail/class-fields-private-outside-class.out",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-04-26T16:58:13Z",
+      "side": 1,
+      "message": "Good call. I like that.",
+      "parentUuid": "45ace123_5308e161",
+      "range": {
+        "startLine": 4,
+        "startChar": 13,
+        "endLine": 4,
+        "endChar": 39
+      },
+      "revId": "bf5e4c85b22e5525872f55a55d5c4ac5ebf320d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
