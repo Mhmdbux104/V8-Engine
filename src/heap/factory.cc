@@ -3267,15 +3267,43 @@ Handle<Module> Factory::NewModule(Handle<SharedFunctionInfo> code) {
   return module;
 }
 
-Handle<JSArrayBuffer> Factory::NewJSArrayBuffer(SharedFlag shared,
-                                                AllocationType allocation) {
-  Handle<JSFunction> array_buffer_fun(
-      shared == SharedFlag::kShared
-          ? isolate()->native_context()->shared_array_buffer_fun()
-          : isolate()->native_context()->array_buffer_fun(),
+Handle<JSArrayBuffer> Factory::NewJSArrayBuffer(AllocationType allocation) {
+  Handle<Map> map(
+      isolate()->native_context()->array_buffer_fun()->initial_map(),
       isolate());
-  Handle<Map> map(array_buffer_fun->initial_map(), isolate());
-  return Handle<JSArrayBuffer>::cast(NewJSObjectFromMap(map, allocation));
+  auto result =
+      Handle<JSArrayBuffer>::cast(NewJSObjectFromMap(map, allocation));
+  result->SetupEmpty(SharedFlag::kNotShared);
+  return result;
+}
+
+MaybeHandle<JSArrayBuffer> Factory::NewJSArrayBufferAndBackingStore(
+    size_t byte_length, InitializedFlag initialized,
+    AllocationType allocation) {
+  // Don't bother allocating a zero-length backing store.
+  if (byte_length == 0) return NewJSArrayBuffer(allocation);
+
+  std::unique_ptr<BackingStore> backing_store = BackingStore::Allocate(
+      isolate(), byte_length, SharedFlag::kNotShared, initialized);
+  if (!backing_store) return MaybeHandle<JSArrayBuffer>();
+  Handle<Map> map(
+      isolate()->native_context()->array_buffer_fun()->initial_map(),
+      isolate());
+  auto array_buffer =
+      Handle<JSArrayBuffer>::cast(NewJSObjectFromMap(map, allocation));
+  array_buffer->SetupUnique(std::move(backing_store));
+  return array_buffer;
+}
+
+Handle<JSArrayBuffer> Factory::NewJSSharedArrayBuffer(
+    AllocationType allocation) {
+  Handle<Map> map(
+      isolate()->native_context()->shared_array_buffer_fun()->initial_map(),
+      isolate());
+  auto result =
+      Handle<JSArrayBuffer>::cast(NewJSObjectFromMap(map, allocation));
+  result->SetupEmpty(SharedFlag::kShared);
+  return result;
 }
 
 Handle<JSIteratorResult> Factory::NewJSIteratorResult(Handle<Object> value,
@@ -3463,10 +3491,8 @@ Handle<JSTypedArray> Factory::NewJSTypedArray(ElementsKind elements_kind,
   obj->set_byte_length(byte_length);
   obj->set_length(number_of_elements);
 
-  Handle<JSArrayBuffer> buffer =
-      NewJSArrayBuffer(SharedFlag::kNotShared, allocation);
-  JSArrayBuffer::Setup(buffer, isolate(), true, nullptr, byte_length,
-                       SharedFlag::kNotShared);
+  Handle<JSArrayBuffer> buffer = NewJSArrayBuffer(allocation);
+  buffer->SetupEmpty(SharedFlag::kNotShared);
   obj->set_buffer(*buffer);
   Handle<FixedTypedArrayBase> elements = NewFixedTypedArray(
       number_of_elements, byte_length, array_type, true, allocation);

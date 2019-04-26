@@ -9,13 +9,18 @@
 #include <unordered_map>
 #include <unordered_set>
 
+#include "src/base/address-region.h"
 #include "src/base/platform/mutex.h"
 #include "src/flags.h"
 #include "src/handles.h"
-#include "src/objects/js-array-buffer.h"
+#include "src/objects/backing-store.h"
 
 namespace v8 {
 namespace internal {
+
+class JSArrayBuffer;
+class WasmMemoryObject;
+
 namespace wasm {
 
 // The {WasmMemoryTracker} tracks reservations and allocations for wasm memory
@@ -27,15 +32,6 @@ class WasmMemoryTracker {
  public:
   WasmMemoryTracker() = default;
   V8_EXPORT_PRIVATE ~WasmMemoryTracker();
-
-  // ReserveAddressSpace attempts to increase the reserved address space counter
-  // by {num_bytes}. Returns true if successful (meaning it is okay to go ahead
-  // and reserve {num_bytes} bytes), false otherwise.
-  bool ReserveAddressSpace(size_t num_bytes);
-
-  void RegisterAllocation(Isolate* isolate, void* allocation_base,
-                          size_t allocation_length, void* buffer_start,
-                          size_t buffer_length);
 
   struct SharedMemoryObjectState {
     Handle<WasmMemoryObject> memory_object;
@@ -53,9 +49,6 @@ class WasmMemoryTracker {
     void* buffer_start = nullptr;
     size_t buffer_length = 0;
     bool is_shared = false;
-    // Wasm memories are growable by default, this will be false only when
-    // shared with an asmjs module.
-    bool is_growable = true;
 
     // Track Wasm Memory instances across isolates, this is populated on
     // PostMessage using persistent handles for memory objects.
@@ -83,39 +76,6 @@ class WasmMemoryTracker {
     friend WasmMemoryTracker;
   };
 
-  // Allow tests to allocate a backing store the same way as we do it for
-  // WebAssembly memory. This is used in unit tests for trap handler to
-  // generate the same signals/exceptions for invalid memory accesses as
-  // we would get with WebAssembly memory.
-  V8_EXPORT_PRIVATE void* TryAllocateBackingStoreForTesting(
-      Heap* heap, size_t size, void** allocation_base,
-      size_t* allocation_length);
-
-  // Free memory allocated with TryAllocateBackingStoreForTesting.
-  V8_EXPORT_PRIVATE void FreeBackingStoreForTesting(base::AddressRegion memory,
-                                                    void* buffer_start);
-
-  // Decreases the amount of reserved address space.
-  void ReleaseReservation(size_t num_bytes);
-
-  V8_EXPORT_PRIVATE bool IsWasmMemory(const void* buffer_start);
-
-  bool IsWasmSharedMemory(const void* buffer_start);
-
-  // Returns a pointer to a Wasm buffer's allocation data, or nullptr if the
-  // buffer is not tracked.
-  V8_EXPORT_PRIVATE const AllocationData* FindAllocationData(
-      const void* buffer_start);
-
-  // Checks if a buffer points to a Wasm memory and if so does any necessary
-  // work to reclaim the buffer. If this function returns false, the caller must
-  // free the buffer manually.
-  bool FreeMemoryIfIsWasmMemory(Isolate* isolate, const void* buffer_start);
-
-  void MarkWasmMemoryNotGrowable(Handle<JSArrayBuffer> buffer);
-
-  bool IsWasmMemoryGrowable(Handle<JSArrayBuffer> buffer);
-
   // When WebAssembly.Memory is transferred over PostMessage, register the
   // allocation as shared and track the memory objects that will need
   // updating if memory is resized.
@@ -136,26 +96,7 @@ class WasmMemoryTracker {
   // avoid this, cleanup any global handles on isolate destruction if any exist.
   void DeleteSharedMemoryObjectsOnIsolate(Isolate* isolate);
 
-  // Allocation results are reported to UMA
-  //
-  // See wasm_memory_allocation_result in counters.h
-  enum class AllocationStatus {
-    kSuccess,  // Succeeded on the first try
-
-    kSuccessAfterRetry,  // Succeeded after garbage collection
-
-    kAddressSpaceLimitReachedFailure,  // Failed because Wasm is at its address
-                                       // space limit
-
-    kOtherFailure  // Failed for an unknown reason
-  };
-
  private:
-  // Helper methods to free memory only if not shared by other isolates, memory
-  // objects.
-  void FreeMemoryIfNotShared_Locked(Isolate* isolate,
-                                    const void* backing_store);
-  bool CanFreeSharedMemory_Locked(const void* backing_store);
   void RemoveSharedBufferState_Locked(Isolate* isolate,
                                       const void* backing_store);
 
@@ -210,19 +151,6 @@ class WasmMemoryTracker {
   void RemoveIsolateFromBackingStore_Locked(Isolate* isolate,
                                             const void* backing_store);
 
-  // Removes an allocation from the tracker.
-  AllocationData ReleaseAllocation_Locked(Isolate* isolate,
-                                          const void* buffer_start);
-
-  // Clients use a two-part process. First they "reserve" the address space,
-  // which signifies an intent to actually allocate it. This determines whether
-  // doing the allocation would put us over our limit. Once there is a
-  // reservation, clients can do the allocation and register the result.
-  //
-  // We should always have:
-  // allocated_address_space_ <= reserved_address_space_ <= kAddressSpaceLimit
-  std::atomic<size_t> reserved_address_space_{0};
-
   // Used to protect access to the allocated address space counter and
   // allocation map. This is needed because Wasm memories can be freed on
   // another thread by the ArrayBufferTracker.
@@ -262,27 +190,6 @@ class WasmMemoryTracker {
 
   DISALLOW_COPY_AND_ASSIGN(WasmMemoryTracker);
 };
-
-// Attempts to allocate an array buffer with guard regions suitable for trap
-// handling. If address space is not available, it will return a buffer with
-// mini-guards that will require bounds checks.
-V8_EXPORT_PRIVATE MaybeHandle<JSArrayBuffer> NewArrayBuffer(Isolate*,
-                                                            size_t size);
-
-// Attempts to allocate a SharedArrayBuffer with guard regions suitable for
-// trap handling. If address space is not available, it will try to reserve
-// up to the maximum for that memory. If all else fails, it will return a
-// buffer with mini-guards of initial size.
-V8_EXPORT_PRIVATE MaybeHandle<JSArrayBuffer> NewSharedArrayBuffer(
-    Isolate*, size_t initial_size, size_t max_size);
-
-Handle<JSArrayBuffer> SetupArrayBuffer(
-    Isolate*, void* backing_store, size_t size, bool is_external,
-    SharedFlag shared = SharedFlag::kNotShared);
-
-V8_EXPORT_PRIVATE void DetachMemoryBuffer(Isolate* isolate,
-                                          Handle<JSArrayBuffer> buffer,
-                                          bool free_memory);
 
 }  // namespace wasm
 }  // namespace internal

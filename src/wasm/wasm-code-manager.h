@@ -31,6 +31,11 @@ class Code;
 class CodeDesc;
 class Isolate;
 
+// TODO: move these to an appropriate place for the whole process.
+// currently in backing-store.cc.
+bool ReserveAddressSpace(size_t num_bytes);
+void ReleaseReservation(size_t num_bytes);
+
 namespace wasm {
 
 class NativeModule;
