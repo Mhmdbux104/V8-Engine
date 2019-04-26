@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c66831eb_000a2dde",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-26T14:36:37Z",
+      "side": 1,
+      "message": "Maybe also \n  if (decoder.utf16_length() \u003d\u003d 1) {\n    return LookupSingleCharacterStringFromCode(utf8_data.start()[0]);\n  }\nto be consistent with the Factory::NewStringFromTwoByte() below.",
+      "revId": "8b62b699bbcb0cf9805d70ba2ce2f93a0f5eb918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ad12705_7f0934d8",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-26T14:36:37Z",
+      "side": 1,
+      "message": "Idea for further cleanup: given the changes you did this can be only Handle\u003cString\u003e t",
+      "range": {
+        "startLine": 860,
+        "startChar": 55,
+        "endLine": 860,
+        "endChar": 58
+      },
+      "revId": "8b62b699bbcb0cf9805d70ba2ce2f93a0f5eb918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17447151_79dd809d",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-26T14:36:37Z",
+      "side": 1,
+      "message": "and both this and",
+      "revId": "8b62b699bbcb0cf9805d70ba2ce2f93a0f5eb918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02bc8ebd_4965d249",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-26T14:36:37Z",
+      "side": 1,
+      "message": "this can be inlined here.",
+      "revId": "8b62b699bbcb0cf9805d70ba2ce2f93a0f5eb918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4482e624_83d8c2c7",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-26T14:36:37Z",
+      "side": 1,
+      "message": "And this one too.",
+      "revId": "8b62b699bbcb0cf9805d70ba2ce2f93a0f5eb918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e380f94_e22d4d04",
+        "filename": "src/unicode-decoder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-26T14:36:37Z",
+      "side": 1,
+      "message": "Nice! ))",
+      "range": {
+        "startLine": 18,
+        "startChar": 31,
+        "endLine": 18,
+        "endChar": 38
+      },
+      "revId": "8b62b699bbcb0cf9805d70ba2ce2f93a0f5eb918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65e1275c_eac8c9a6",
+        "filename": "src/unicode.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-26T14:36:37Z",
+      "side": 1,
+      "message": "Probably it would be nicer to put the implementation into the class itself.",
+      "revId": "8b62b699bbcb0cf9805d70ba2ce2f93a0f5eb918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edc8bbc6_76d45b37",
+        "filename": "test/unittests/unicode-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-04-26T14:36:37Z",
+      "side": 1,
+      "message": "Better\n  \u0026utf16[0]",
+      "range": {
+        "startLine": 34,
+        "startChar": 17,
+        "endLine": 34,
+        "endChar": 34
+      },
+      "revId": "8b62b699bbcb0cf9805d70ba2ce2f93a0f5eb918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
