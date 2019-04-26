@@ -629,6 +629,8 @@ class ScopedTracer {
                        data_.category_group_enabled))) {
       TRACE_EVENT_API_UPDATE_TRACE_EVENT_DURATION(
           data_.category_group_enabled, data_.name, data_.event_handle);
+    } else {
+      printf("Scoped data destructor but it was empty\n");
     }
   }
 
