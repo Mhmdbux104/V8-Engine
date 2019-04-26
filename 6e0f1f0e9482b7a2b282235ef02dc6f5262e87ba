@@ -1,0 +1,152 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6f8eac7_0f2acc69",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-04-26T10:41:11Z",
+      "side": 1,
+      "message": "Please mention that the feature is now always enabled.",
+      "revId": "6e0f1f0e9482b7a2b282235ef02dc6f5262e87ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d3ddf53_75331d4b",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-04-26T10:41:11Z",
+      "side": 1,
+      "message": "What do you think about having two separate \"constructors\", i.e. remove the constness argument and add DataConstant(...). I got confused yesterday because I had assumed that these functions correspond one-to-one to the different kinds, given they use the same names.",
+      "revId": "6e0f1f0e9482b7a2b282235ef02dc6f5262e87ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a1d0472_e837120b",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-04-26T10:41:11Z",
+      "side": 1,
+      "message": "Please make that part of the declaration above.",
+      "revId": "6e0f1f0e9482b7a2b282235ef02dc6f5262e87ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd501bb7_1830c4e9",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1821,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-04-26T10:41:11Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "6e0f1f0e9482b7a2b282235ef02dc6f5262e87ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0260a6e9_bdf29941",
+        "filename": "src/map-updater.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-04-26T10:41:11Z",
+      "side": 1,
+      "message": "Please move this to the declaration above.",
+      "revId": "6e0f1f0e9482b7a2b282235ef02dc6f5262e87ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0da02cdb_805e6915",
+        "filename": "src/runtime/runtime-classes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-04-26T10:41:11Z",
+      "side": 1,
+      "message": "This part can be removed.",
+      "range": {
+        "startLine": 302,
+        "startChar": 5,
+        "endLine": 302,
+        "endChar": 41
+      },
+      "revId": "6e0f1f0e9482b7a2b282235ef02dc6f5262e87ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a12ace2c_1278c75d",
+        "filename": "src/runtime/runtime-classes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-04-26T10:41:11Z",
+      "side": 1,
+      "message": "Please make this the declaration and remove the one in 300.",
+      "revId": "6e0f1f0e9482b7a2b282235ef02dc6f5262e87ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3fcb095_48e251ce",
+        "filename": "src/runtime/runtime-classes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-04-26T10:41:11Z",
+      "side": 1,
+      "message": "the",
+      "range": {
+        "startLine": 468,
+        "startChar": 44,
+        "endLine": 468,
+        "endChar": 47
+      },
+      "revId": "6e0f1f0e9482b7a2b282235ef02dc6f5262e87ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
