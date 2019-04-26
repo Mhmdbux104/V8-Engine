@@ -1193,6 +1193,34 @@ void WebAssemblyMemory(const v8::FunctionCallbackInfo<v8::Value>& args) {
   args.GetReturnValue().Set(Utils::ToLocal(memory_obj));
 }
 
+bool GetValueType(v8::MaybeLocal<v8::Value> maybe, Isolate* isolate,
+                  v8::Local<v8::Context> context, i::wasm::ValueType* type) {
+  v8::Local<v8::Value> value;
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  if (!maybe.ToLocal(&value)) return false;
+  *type = i::wasm::kWasmStmt;
+  v8::Local<v8::String> string;
+  if (!value->ToString(context).ToLocal(&string)) return true;
+
+  auto enabled_features = i::wasm::WasmFeaturesFromIsolate(i_isolate);
+  if (string->StringEquals(v8_str(isolate, "i32"))) {
+    *type = i::wasm::kWasmI32;
+  } else if (string->StringEquals(v8_str(isolate, "f32"))) {
+    *type = i::wasm::kWasmF32;
+  } else if (string->StringEquals(v8_str(isolate, "i64"))) {
+    *type = i::wasm::kWasmI64;
+  } else if (string->StringEquals(v8_str(isolate, "f64"))) {
+    *type = i::wasm::kWasmF64;
+  } else if (enabled_features.anyref &&
+             string->StringEquals(v8_str(isolate, "anyref"))) {
+    *type = i::wasm::kWasmAnyRef;
+  } else if (enabled_features.anyref &&
+             string->StringEquals(v8_str(isolate, "anyfunc"))) {
+    *type = i::wasm::kWasmAnyFunc;
+  }
+  return true;
+}
+
 void WebAssemblyGlobal(const v8::FunctionCallbackInfo<v8::Value>& args) {
   v8::Isolate* isolate = args.GetIsolate();
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
@@ -1227,27 +1255,9 @@ void WebAssemblyGlobal(const v8::FunctionCallbackInfo<v8::Value>& args) {
   {
     v8::MaybeLocal<v8::Value> maybe =
         descriptor->Get(context, v8_str(isolate, "value"));
-    v8::Local<v8::Value> value;
-    if (!maybe.ToLocal(&value)) return;
-    v8::Local<v8::String> string;
-    if (!value->ToString(context).ToLocal(&string)) return;
 
-    auto enabled_features = i::wasm::WasmFeaturesFromIsolate(i_isolate);
-    if (string->StringEquals(v8_str(isolate, "i32"))) {
-      type = i::wasm::kWasmI32;
-    } else if (string->StringEquals(v8_str(isolate, "f32"))) {
-      type = i::wasm::kWasmF32;
-    } else if (string->StringEquals(v8_str(isolate, "i64"))) {
-      type = i::wasm::kWasmI64;
-    } else if (string->StringEquals(v8_str(isolate, "f64"))) {
-      type = i::wasm::kWasmF64;
-    } else if (enabled_features.anyref &&
-               string->StringEquals(v8_str(isolate, "anyref"))) {
-      type = i::wasm::kWasmAnyRef;
-    } else if (enabled_features.anyref &&
-               string->StringEquals(v8_str(isolate, "anyfunc"))) {
-      type = i::wasm::kWasmAnyFunc;
-    } else {
+    if (!GetValueType(maybe, isolate, context, &type)) return;
+    if (type == i::wasm::kWasmStmt) {
       thrower.TypeError(
           "Descriptor property 'value' must be 'i32', 'i64', 'f32', or "
           "'f64'");
@@ -1358,6 +1368,177 @@ void WebAssemblyException(const v8::FunctionCallbackInfo<v8::Value>& args) {
   HandleScope scope(isolate);
   ScheduledErrorThrower thrower(i_isolate, "WebAssembly.Exception()");
   thrower.TypeError("WebAssembly.Exception cannot be called");
+}
+
+bool CreateWasmJSFunction(v8::Isolate* isolate, Local<Context> context,
+                          ErrorThrower* thrower, v8::Local<v8::Array> params,
+                          v8::Local<v8::Array> results,
+                          v8::Local<v8::Function> func,
+                          v8::Local<v8::Function>* js_function) {
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  i::Handle<i::JSFunction> func_handle =
+      i::Handle<i::JSFunction>::cast(v8::Utils::OpenHandle(*func));
+  i::Zone zone(i_isolate->allocator(), ZONE_NAME);
+  i::wasm::FunctionSig::Builder builder(&zone, params->Length(),
+                                        results->Length());
+  i::wasm::ValueType type;
+  for (uint32_t i = 0; i < results->Length(); ++i) {
+    auto maybe = results->Get(context, i);
+    if (!GetValueType(maybe, isolate, context, &type)) return false;
+    if (type == i::wasm::kWasmStmt) {
+      thrower->TypeError("'results' must be 'i32', 'i64', 'f32', or 'f64'");
+      return false;
+    }
+    builder.AddParam(type);
+  }
+  for (uint32_t i = 0; i < params->Length(); ++i) {
+    auto maybe = params->Get(context, i);
+    if (!GetValueType(maybe, isolate, context, &type)) return false;
+    if (type == i::wasm::kWasmStmt) {
+      thrower->TypeError("'parameters' must be 'i32', 'i64', 'f32', or 'f64'");
+      return false;
+    }
+    builder.AddReturn(type);
+  }
+  i::Handle<i::WasmJSFunction> f =
+      i::WasmJSFunction::New(i_isolate, builder.Build(), func_handle);
+  *js_function = Utils::ToLocal(i::Handle<i::JSFunction>::cast(f));
+
+  //  uint32_t size = 39 + params->Length() + results->Length();
+  //  std::unique_ptr<uint8_t[]> buffer(new uint8_t[size]);
+  //  uint8_t* ptr = buffer.get();
+  //
+  //  // Emit Header
+  //  encode_header(ptr);
+  //
+  //  // Emit Signature Section
+  //  *ptr++ = i::wasm::kTypeSectionCode;
+  //  encode_size32(ptr, 12 + params->Length() + results->Length());
+  //  *ptr++ = 1;
+  //  *ptr++ = i::wasm::kWasmFunctionTypeCode;
+  //  encode_size32(ptr, params->Length());
+  //  i::wasm::ValueType type;
+  //  for (uint32_t i = 0; i < params->Length(); ++i) {
+  //    auto maybe = params->Get(context, i);
+  //    if (!GetValueType(maybe, isolate, context, &type)) return false;
+  //    if (type == i::wasm::kWasmStmt) {
+  //      thrower->TypeError("'parameters' must be 'i32', 'i64', 'f32', or
+  //      'f64'"); return false;
+  //    }
+  //    *ptr++ = i::wasm::ValueTypes::ValueTypeCodeFor(type);
+  //  }
+  //  encode_size32(ptr, results->Length());
+  //  for (uint32_t i = 0; i < results->Length(); ++i) {
+  //    auto maybe = results->Get(context, i);
+  //    if (!GetValueType(maybe, isolate, context, &type)) return false;
+  //    if (type == i::wasm::kWasmStmt) {
+  //      thrower->TypeError("'results' must be 'i32', 'i64', 'f32', or 'f64'");
+  //      return false;
+  //    }
+  //    *ptr++ = i::wasm::ValueTypes::ValueTypeCodeFor(type);
+  //  }
+  //
+  //  // Emit Import Section
+  //  *ptr++ = i::wasm::kImportSectionCode;  // section code
+  //  *ptr++ = 5;                            // section byte length
+  //  *ptr++ = 1;                            // number of imports
+  //  *ptr++ = 0;                            // module length
+  //  *ptr++ = 0;                            // name length
+  //  *ptr++ = i::wasm::kExternalFunction;   // import type
+  //  *ptr++ = 0;                            // signature index
+  //
+  //  // Emit Export Section
+  //  *ptr++ = i::wasm::kExportSectionCode;  // section code
+  //  *ptr++ = 4;                            // section byte length
+  //  *ptr++ = 1;                            // number of exports
+  //  *ptr++ = 0;                            // name length
+  //  *ptr++ = i::wasm::kExternalFunction;   // export type
+  //  *ptr++ = 0;                            // function index
+  //
+  //  i::wasm::ModuleWireBytes bytes(buffer.get(), buffer.get() + size);
+  //  auto enabled_features = i::wasm::WasmFeaturesFromFlags();
+  //  auto module_obj = i_isolate->wasm_engine()->SyncCompile(
+  //      i_isolate, enabled_features, thrower, bytes);
+  //  if (module_obj.is_null()) return false;
+  //
+  //  v8::Local<v8::Object> ffi = v8::Object::New(isolate);
+  //  if (!BuildImportObject(isolate, func, ffi)) {
+  //    return false;
+  //  }
+  //  i::MaybeHandle<i::JSReceiver> import_object =
+  //      i::Handle<i::JSReceiver>::cast(v8::Utils::OpenHandle(*ffi));
+  //
+  //  i::Handle<i::WasmInstanceObject> instance;
+  //  if (!i_isolate->wasm_engine()
+  //           ->SyncInstantiate(i_isolate, thrower,
+  //           module_obj.ToHandleChecked(),
+  //                             import_object,
+  //                             i::MaybeHandle<i::JSArrayBuffer>())
+  //           .ToHandle(&instance)) {
+  //    return false;
+  //  }
+  //  v8::Local<v8::Value> exports = Utils::ToLocal(
+  //      i::Handle<i::Object>(instance->exports_object(), i_isolate));
+  //  v8::Local<v8::Value> export_val;
+  //  if (!exports->IsObject() ||
+  //      !exports.As<v8::Object>()
+  //           ->Get(context, v8_str(isolate, ""))
+  //           .ToLocal(&export_val) ||
+  //      !export_val->IsFunction()) {
+  //    return false;
+  //  }
+  //  *exported_function = export_val.As<v8::Function>();
+  return true;
+}
+
+void WebAssemblyFunction(const v8::FunctionCallbackInfo<v8::Value>& args) {
+  v8::Isolate* isolate = args.GetIsolate();
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  HandleScope scope(isolate);
+  ScheduledErrorThrower thrower(i_isolate, "WebAssembly.Function()");
+  if (!args.IsConstructCall()) {
+    thrower.TypeError("WebAssembly.Function must be invoked with 'new'");
+    return;
+  }
+  Local<Context> context = isolate->GetCurrentContext();
+
+  if (!args[0]->IsObject()) {
+    thrower.TypeError("Argument 0 must be a function type");
+    return;
+  }
+  Local<v8::Object> type = Local<Object>::Cast(args[0]);
+  v8::MaybeLocal<v8::Value> maybe =
+      type->Get(context, v8_str(isolate, "parameters"));
+  v8::Local<v8::Value> value;
+  v8::Local<v8::Array> params;
+  if (maybe.ToLocal(&value) && value->IsArray()) {
+    params = value.As<v8::Array>();
+  } else {
+    thrower.TypeError("Argument 0 must be a function type");
+    return;
+  }
+  maybe = type->Get(context, v8_str(isolate, "results"));
+  v8::Local<v8::Array> results;
+  if (maybe.ToLocal(&value) && value->IsArray()) {
+    results = value.As<v8::Array>();
+  } else {
+    thrower.TypeError("Argument 0 must be a function type");
+    return;
+  }
+
+  if (!args[1]->IsFunction()) {
+    thrower.TypeError("Argument 1 must be a function");
+    return;
+  }
+  v8::Local<v8::Function> func = args[1].As<v8::Function>();
+
+  // TODO(aseemgarg): Change to WasmJSFunction once it's exposed.
+  v8::Local<v8::Function> func_object;
+  if (!CreateWasmJSFunction(isolate, context, &thrower, params, results, func,
+                            &func_object)) {
+    return;
+  }
+  args.GetReturnValue().Set(func_object);
 }
 
 constexpr const char* kName_WasmGlobalObject = "WebAssembly.Global";
@@ -2113,6 +2294,29 @@ void WasmJs::Install(Isolate* isolate, bool exposed_on_global_object) {
   JSObject::AddProperty(isolate, webassembly,
                         isolate->factory()->RuntimeError_string(),
                         runtime_error, DONT_ENUM);
+
+  // Setup Function
+  if (enabled_features.type_reflection) {
+    Handle<JSFunction> function_constructor = InstallConstructorFunc(
+        isolate, webassembly, "Function", WebAssemblyFunction);
+    context->set_wasm_function_constructor(*function_constructor);
+    SetDummyInstanceTemplate(isolate, function_constructor);
+    JSFunction::EnsureHasInitialMap(function_constructor);
+    //    Handle<JSObject> function_proto(
+    //        JSObject::cast(function_constructor->instance_prototype()),
+    //        isolate);
+    //    i::Handle<i::Map> function_map =
+    //        isolate->factory()->NewMap(i::WASM_FUNCTION_TYPE,
+    //        WasmExportedFunction::kSizeWithPrototype);
+    //    JSFunction::SetInitialMap(function_constructor, function_map,
+    //    function_proto); InstallFunc(isolate, function_constructor, "type",
+    //    WebAssemblyFunctionGetType,
+    //                1);
+    //    JSObject::AddProperty(isolate, function_proto,
+    //    factory->to_string_tag_symbol(),
+    //                          v8_str(isolate, "WebAssembly.Function"),
+    //                          ro_attributes);
+  }
 }
 
 #undef ASSIGN

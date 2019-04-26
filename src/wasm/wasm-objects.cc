@@ -1934,6 +1934,36 @@ wasm::FunctionSig* WasmExportedFunction::sig() {
   return instance()->module()->functions[function_index()].sig;
 }
 
+bool WasmJSFunction::IsWasmJSFunction(Object object) {
+  if (!object->IsJSFunction()) return false;
+  //  JSFunction js_function = JSFunction::cast(object);
+  //  if (Code::JS_TO_WASM_FUNCTION != js_function->code()->kind()) return
+  //  false; DCHECK(js_function->shared()->HasWasmExportedFunctionData());
+  return true;
+}
+
+Handle<WasmJSFunction> WasmJSFunction::New(Isolate* isolate,
+                                           wasm::FunctionSig* sig,
+                                           Handle<JSFunction> func) {
+  Handle<WasmJSFunctionData> function_data =
+      Handle<WasmJSFunctionData>::cast(isolate->factory()->NewStruct(
+          WASM_JS_FUNCTION_DATA_TYPE, AllocationType::kOld));
+  Handle<Code> wrapper =
+      compiler::CompileJSToJSWrapper(isolate, sig).ToHandleChecked();
+  function_data->set_js_to_js_code(*wrapper);
+  Handle<String> name;
+  EmbeddedVector<uint8_t, 0> buffer;
+  name = isolate->factory()->NewStringFromOneByte(buffer).ToHandleChecked();
+  NewFunctionArgs args = NewFunctionArgs::ForWasmJS(
+      name, function_data, isolate->sloppy_function_without_prototype_map());
+  Handle<JSFunction> js_function = isolate->factory()->NewFunction(args);
+  DCHECK(!js_function->IsConstructor());
+  js_function->shared()->set_length(static_cast<int>(sig->parameter_count()));
+  js_function->shared()->set_internal_formal_parameter_count(
+      static_cast<int>(sig->parameter_count()));
+  return Handle<WasmJSFunction>::cast(js_function);
+}
+
 Handle<WasmExceptionTag> WasmExceptionTag::New(Isolate* isolate, int index) {
   Handle<WasmExceptionTag> result =
       Handle<WasmExceptionTag>::cast(isolate->factory()->NewStruct(

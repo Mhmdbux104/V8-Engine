@@ -675,6 +675,46 @@ class WasmExportedFunctionData : public Struct {
   OBJECT_CONSTRUCTORS(WasmExportedFunctionData, Struct);
 };
 
+// A Wasm function wrapper around JavaScript function.
+class WasmJSFunction : public JSFunction {
+ public:
+  V8_EXPORT_PRIVATE static bool IsWasmJSFunction(Object object);
+
+  static Handle<WasmJSFunction> New(Isolate* isolate, wasm::FunctionSig* sig,
+                                    Handle<JSFunction> func);
+
+  //  wasm::FunctionSig* sig();
+
+  DECL_CAST(WasmJSFunction)
+  OBJECT_CONSTRUCTORS(WasmJSFunction, JSFunction);
+};
+
+// Information for a WasmJSFunction which is referenced as the function
+// data of the SharedFunctionInfo underlying the function. For details please
+// see the {SharedFunctionInfo::HasWasmJSFunctionData} predicate.
+class WasmJSFunctionData : public Struct {
+ public:
+  DECL_ACCESSORS(js_to_js_code, Code)
+
+  DECL_CAST(WasmJSFunctionData)
+
+  // Dispatched behavior.
+  DECL_PRINTER(WasmJSFunctionData)
+  DECL_VERIFIER(WasmJSFunctionData)
+
+// Layout description.
+#define WASM_JS_FUNCTION_DATA_FIELDS(V) \
+  V(kJSToJSCodeOffset, kTaggedSize)     \
+  V(kJSFunctionOffest, kTaggedSize)     \
+  V(kSize, 0)
+
+  DEFINE_FIELD_OFFSET_CONSTANTS(HeapObject::kHeaderSize,
+                                WASM_JS_FUNCTION_DATA_FIELDS)
+#undef WASM_JS_FUNCTION_DATA_FIELDS
+
+  OBJECT_CONSTRUCTORS(WasmJSFunctionData, Struct);
+};
+
 class WasmDebugInfo : public Struct {
  public:
   NEVER_READ_ONLY_SPACE

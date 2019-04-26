@@ -1869,6 +1869,12 @@ void WasmExportedFunctionData::WasmExportedFunctionDataPrint(
   os << "\n";
 }
 
+void WasmJSFunctionData::WasmJSFunctionDataPrint(std::ostream& os) {  // NOLINT
+  PrintHeader(os, "WasmJSFunctionData");
+  os << "\n - js_to_js_code: " << Brief(js_to_js_code());
+  os << "\n";
+}
+
 void WasmModuleObject::WasmModuleObjectPrint(std::ostream& os) {  // NOLINT
   PrintHeader(os, "WasmModuleObject");
   os << "\n - module: " << module();

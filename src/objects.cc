@@ -5037,6 +5037,10 @@ Code SharedFunctionInfo::GetCode() const {
     // Having a WasmExportedFunctionData means the code is in there.
     DCHECK(HasWasmExportedFunctionData());
     return wasm_exported_function_data()->wrapper_code();
+  } else if (data->IsWasmJSFunctionData()) {
+    // Having a WasmExportedFunctionData means the code is in there.
+    DCHECK(HasWasmJSFunctionData());
+    return wasm_js_function_data()->js_to_js_code();
   } else if (data->IsInterpreterData()) {
     Code code = InterpreterTrampoline();
     DCHECK(code->IsCode());
@@ -5050,6 +5054,11 @@ WasmExportedFunctionData SharedFunctionInfo::wasm_exported_function_data()
     const {
   DCHECK(HasWasmExportedFunctionData());
   return WasmExportedFunctionData::cast(function_data());
+}
+
+WasmJSFunctionData SharedFunctionInfo::wasm_js_function_data() const {
+  DCHECK(HasWasmJSFunctionData());
+  return WasmJSFunctionData::cast(function_data());
 }
 
 SharedFunctionInfo::ScriptIterator::ScriptIterator(Isolate* isolate,
