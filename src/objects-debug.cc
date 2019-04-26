@@ -1110,9 +1110,9 @@ void SharedFunctionInfo::SharedFunctionInfoVerify(Isolate* isolate) {
     CHECK_NE(value, ReadOnlyRoots(isolate).empty_scope_info());
   }
 
-  CHECK(HasWasmExportedFunctionData() || IsApiFunction() ||
-        HasBytecodeArray() || HasAsmWasmData() || HasBuiltinId() ||
-        HasUncompiledDataWithPreparseData() ||
+  CHECK(HasWasmExportedFunctionData() || HasWasmJSFunctionData() ||
+        IsApiFunction() || HasBytecodeArray() || HasAsmWasmData() ||
+        HasBuiltinId() || HasUncompiledDataWithPreparseData() ||
         HasUncompiledDataWithoutPreparseData());
 
   CHECK(script_or_debug_info()->IsUndefined(isolate) ||
@@ -1940,6 +1940,13 @@ void WasmExportedFunctionData::WasmExportedFunctionDataVerify(
   CHECK(instance()->IsWasmInstanceObject());
   VerifySmiField(kJumpTableOffsetOffset);
   VerifySmiField(kFunctionIndexOffset);
+}
+
+void WasmJSFunctionData::WasmJSFunctionDataVerify(Isolate* isolate) {
+  CHECK(IsWasmJSFunctionData());
+  VerifyObjectField(isolate, kJSToJSCodeOffset);
+  //  CHECK(wrapper_code()->kind() == Code::JS_TO_WASM_FUNCTION ||
+  //        wrapper_code()->kind() == Code::C_WASM_ENTRY);
 }
 
 void WasmModuleObject::WasmModuleObjectVerify(Isolate* isolate) {

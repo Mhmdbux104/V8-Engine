@@ -2473,13 +2473,20 @@ Handle<JSFunction> Factory::NewFunctionForTest(Handle<String> name) {
 
 Handle<JSFunction> Factory::NewFunction(const NewFunctionArgs& args) {
   DCHECK(!args.name_.is_null());
+  DCHECK(args.maybe_exported_function_data_.is_null() ||
+         args.maybe_js_function_data_.is_null());
 
   // Create the SharedFunctionInfo.
   Handle<NativeContext> context(isolate()->native_context());
   Handle<Map> map = args.GetMap(isolate());
-  Handle<SharedFunctionInfo> info =
-      NewSharedFunctionInfo(args.name_, args.maybe_exported_function_data_,
-                            args.maybe_builtin_id_, kNormalFunction);
+  Handle<SharedFunctionInfo> info;
+  if (!args.maybe_js_function_data_.is_null()) {
+    info = NewSharedFunctionInfo(args.name_, args.maybe_js_function_data_,
+                                 args.maybe_builtin_id_, kNormalFunction);
+  } else {
+    info = NewSharedFunctionInfo(args.name_, args.maybe_exported_function_data_,
+                                 args.maybe_builtin_id_, kNormalFunction);
+  }
 
   // Proper language mode in shared function info will be set later.
   DCHECK(is_sloppy(info->language_mode()));
@@ -4379,6 +4386,19 @@ NewFunctionArgs NewFunctionArgs::ForWasm(
   args.name_ = name;
   args.maybe_map_ = map;
   args.maybe_exported_function_data_ = exported_function_data;
+  args.language_mode_ = LanguageMode::kSloppy;
+  args.prototype_mutability_ = MUTABLE;
+
+  return args;
+}
+
+NewFunctionArgs NewFunctionArgs::ForWasmJS(
+    Handle<String> name, Handle<WasmJSFunctionData> js_function_data,
+    Handle<Map> map) {
+  NewFunctionArgs args;
+  args.name_ = name;
+  args.maybe_map_ = map;
+  args.maybe_js_function_data_ = js_function_data;
   args.language_mode_ = LanguageMode::kSloppy;
   args.prototype_mutability_ = MUTABLE;
 

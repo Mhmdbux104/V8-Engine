@@ -143,6 +143,9 @@ V8_EXPORT_PRIVATE MaybeHandle<Code> CompileJSToWasmWrapper(Isolate*,
                                                            wasm::FunctionSig*,
                                                            bool is_import);
 
+V8_EXPORT_PRIVATE MaybeHandle<Code> CompileJSToJSWrapper(Isolate*,
+                                                         wasm::FunctionSig*);
+
 // Compiles a stub that redirects a call to a wasm function to the wasm
 // interpreter. It's ABI compatible with the compiled wasm function.
 V8_EXPORT_PRIVATE wasm::WasmCompilationResult CompileWasmInterpreterEntry(

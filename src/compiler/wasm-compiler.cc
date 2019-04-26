@@ -5254,6 +5254,14 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     return jump_table_offset;
   }
 
+  Node* BuildLoadInstanceFromJSFunctionData(Node* function_data) {
+    return SetEffect(graph()->NewNode(
+        jsgraph()->machine()->Load(MachineType::AnyTagged()), function_data,
+        jsgraph()->Int32Constant(WasmExportedFunctionData::kInstanceOffset -
+                                 kHeapObjectTag),
+        Effect(), Control()));
+  }
+
   void BuildJSToWasmWrapper(bool is_import) {
     const int wasm_count = static_cast<int>(sig_->parameter_count());
 
@@ -5330,6 +5338,99 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     Node* jsval = sig_->return_count() == 0 ? jsgraph()->UndefinedConstant()
                                             : ToJS(rets[0], sig_->GetReturn());
     Return(jsval);
+  }
+
+  void BuildJSToJSWrapper() {
+    const int wasm_count = static_cast<int>(sig_->parameter_count());
+
+    // Build the start and the JS parameter nodes.
+    SetEffect(SetControl(Start(wasm_count + 5)));
+
+    // Create the js_closure and js_context parameters.
+    Node* js_closure =
+        graph()->NewNode(jsgraph()->common()->Parameter(
+                             Linkage::kJSCallClosureParamIndex, "%closure"),
+                         graph()->start());
+    Node* js_context = graph()->NewNode(
+        mcgraph()->common()->Parameter(
+            Linkage::GetJSCallContextParamIndex(wasm_count + 1), "%context"),
+        graph()->start());
+
+    // Create the instance_node node to pass as parameter. It is loaded from
+    // an actual reference to an instance or a placeholder reference,
+    // called {WasmExportedFunction} via the {WasmExportedFunctionData}
+    // structure.
+    Node* function_data = BuildLoadFunctionDataFromExportedFunction(js_closure);
+    instance_node_.set(
+        BuildLoadInstanceFromExportedFunctionData(function_data));
+    //
+    //    if (!wasm::IsJSCompatibleSignature(sig_, enabled_features_.bigint)) {
+    //      // Throw a TypeError. Use the js_context of the calling javascript
+    //      // function (passed as a parameter), such that the generated code is
+    //      // js_context independent.
+    //      BuildCallToRuntimeWithContext(Runtime::kWasmThrowTypeError,
+    //      js_context,
+    //                                    nullptr, 0, effect_, Control());
+    //      Return(jsgraph()->SmiConstant(0));
+    //      return;
+    //    }
+    //
+    //    const int args_count = wasm_count + 1;  // +1 for wasm_code.
+    //    Node** args = Buffer(args_count);
+    //    Node** rets;
+    //
+    //    // Convert JS parameters to wasm numbers.
+    //    for (int i = 0; i < wasm_count; ++i) {
+    //      Node* param = Param(i + 1);
+    //      Node* wasm_param = FromJS(param, js_context, sig_->GetParam(i));
+    //      args[i + 1] = wasm_param;
+    //    }
+    //
+    //    // Set the ThreadInWasm flag before we do the actual call.
+    //    BuildModifyThreadInWasmFlag(true);
+    //
+    //    //_______________________________________
+    //    Node** args = Buffer(wasm_count + 9);
+    //    int pos = 0;
+    //    args[pos++] = mcgraph()->RelocatableIntPtrConstant(
+    //        wasm::WasmCode::kWasmCallJavaScript, RelocInfo::WASM_STUB_CALL);
+    //    args[pos++] = callable_node;
+    //    args[pos++] = mcgraph()->Int32Constant(wasm_count);  // argument count
+    //    args[pos++] = undefined_node;                        // receiver
+    //
+    //    auto call_descriptor = Linkage::GetStubCallDescriptor(
+    //        graph()->zone(), CallTrampolineDescriptor{}, wasm_count + 1,
+    //        CallDescriptor::kNoFlags, Operator::kNoProperties,
+    //        StubCallMode::kCallWasmRuntimeStub);
+    //
+    //    // Convert wasm numbers to JS values.
+    //    pos = AddArgumentNodes(args, pos, wasm_count, sig_);
+    //
+    //    // The native_context is sufficient here, because all kind of
+    //    callables
+    //    // which depend on the context provide their own context. The context
+    //    // here is only needed if the target is a constructor to throw a
+    //    // TypeError, if the target is a native function, or if the target is
+    //    a
+    //    // callable JSObject, which can only be constructed by the runtime.
+    //    args[pos++] = native_context;
+    //    args[pos++] = Effect();
+    //    args[pos++] = Control();
+    //
+    //    call = graph()->NewNode(mcgraph()->common()->Call(call_descriptor),
+    //    pos,
+    //                            args);
+    //
+    //    //___________________________________
+    //
+    //    // Clear the ThreadInWasm flag.
+    //    BuildModifyThreadInWasmFlag(false);
+    //
+    //    Node* jsval = sig_->return_count() == 0 ?
+    //    jsgraph()->UndefinedConstant()
+    //                                            : ToJS(rets[0],
+    //                                            sig_->GetReturn());
+    //    Return(jsval);
   }
 
   bool BuildWasmImportCallWrapper(WasmImportCallKind kind) {
@@ -5723,6 +5824,66 @@ MaybeHandle<Code> CompileJSToWasmWrapper(Isolate* isolate,
   //----------------------------------------------------------------------------
   static constexpr size_t kMaxNameLen = 128;
   char debug_name[kMaxNameLen] = "js_to_wasm:";
+  AppendSignature(debug_name, kMaxNameLen, sig);
+
+  // Schedule and compile to machine code.
+  int params = static_cast<int>(sig->parameter_count());
+  CallDescriptor* incoming = Linkage::GetJSCallDescriptor(
+      &zone, false, params + 1, CallDescriptor::kNoFlags);
+
+  MaybeHandle<Code> maybe_code = Pipeline::GenerateCodeForWasmHeapStub(
+      isolate, incoming, &graph, Code::JS_TO_WASM_FUNCTION, debug_name,
+      WasmAssemblerOptions());
+  Handle<Code> code;
+  if (!maybe_code.ToHandle(&code)) {
+    return maybe_code;
+  }
+#ifdef ENABLE_DISASSEMBLER
+  if (FLAG_print_opt_code) {
+    CodeTracer::Scope tracing_scope(isolate->GetCodeTracer());
+    OFStream os(tracing_scope.file());
+    code->Disassemble(debug_name, os);
+  }
+#endif
+
+  if (must_record_function_compilation(isolate)) {
+    RecordFunctionCompilation(CodeEventListener::STUB_TAG, isolate, code, "%s",
+                              debug_name);
+  }
+
+  return code;
+}
+
+MaybeHandle<Code> CompileJSToJSWrapper(Isolate* isolate,
+                                       wasm::FunctionSig* sig) {
+  TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.wasm"), "CompileJSToJSWrapper");
+  //----------------------------------------------------------------------------
+  // Create the Graph.
+  //----------------------------------------------------------------------------
+  Zone zone(isolate->allocator(), ZONE_NAME);
+  Graph graph(&zone);
+  CommonOperatorBuilder common(&zone);
+  MachineOperatorBuilder machine(
+      &zone, MachineType::PointerRepresentation(),
+      InstructionSelector::SupportedMachineOperatorFlags(),
+      InstructionSelector::AlignmentRequirements());
+  JSGraph jsgraph(isolate, &graph, &common, nullptr, nullptr, &machine);
+
+  Node* control = nullptr;
+  Node* effect = nullptr;
+
+  WasmWrapperGraphBuilder builder(&zone, &jsgraph, sig, nullptr,
+                                  StubCallMode::kCallCodeObject,
+                                  wasm::WasmFeaturesFromIsolate(isolate));
+  builder.set_control_ptr(&control);
+  builder.set_effect_ptr(&effect);
+  builder.BuildJSToJSWrapper();
+
+  //----------------------------------------------------------------------------
+  // Run the compilation pipeline.
+  //----------------------------------------------------------------------------
+  static constexpr size_t kMaxNameLen = 128;
+  char debug_name[kMaxNameLen] = "js_to_js:";
   AppendSignature(debug_name, kMaxNameLen, sig);
 
   // Schedule and compile to machine code.
