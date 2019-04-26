@@ -46,6 +46,30 @@
       "revId": "bf5e4c85b22e5525872f55a55d5c4ac5ebf320d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45ace123_5308e161",
+        "filename": "test/message/fail/class-fields-private-outside-class.out",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-04-26T16:53:02Z",
+      "side": 1,
+      "message": "Or maybe part of the previous message:\n\nSyntaxError: private field #x must be declared in an enclosing class\n\nis already sufficient, as the misleading part is just \"undefined.\"",
+      "parentUuid": "074e0db5_f57ec1c8",
+      "range": {
+        "startLine": 4,
+        "startChar": 13,
+        "endLine": 4,
+        "endChar": 39
+      },
+      "revId": "bf5e4c85b22e5525872f55a55d5c4ac5ebf320d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
