@@ -1,0 +1,175 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d86cf4b3_fc81739f",
+        "filename": "src/ia32/assembler-ia32.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-26T13:59:03Z",
+      "side": 1,
+      "message": "Thanks for fixing the typos, here is one more :)",
+      "range": {
+        "startLine": 754,
+        "startChar": 67,
+        "endLine": 754,
+        "endChar": 75
+      },
+      "revId": "1831e2a17d7f5c7e086cecec5f89f29232592f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ad249d0_b954ed1a",
+        "filename": "src/turbo-assembler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-26T13:59:03Z",
+      "side": 1,
+      "message": "While you are here, please make this constexpr.",
+      "revId": "1831e2a17d7f5c7e086cecec5f89f29232592f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "650786af_04e4eb1f",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-26T13:59:03Z",
+      "side": 1,
+      "message": "I am not sure if it\u0027s worth using this method here. The name does not fit (as commented below), but also, we know that we can just emit a simple sub instruction. This applies to many more changes in this CL.\nMichi, what\u0027s your opinion on this?",
+      "revId": "1831e2a17d7f5c7e086cecec5f89f29232592f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55dcf4ad_b627228d",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-26T13:59:03Z",
+      "side": 1,
+      "message": "Please add a DCHECK after this method that the pc_offset is exactly kSubSpSize.",
+      "revId": "1831e2a17d7f5c7e086cecec5f89f29232592f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4169f24d_947eca49",
+        "filename": "src/x64/assembler-x64.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-26T13:59:03Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 766,
+        "startChar": 67,
+        "endLine": 766,
+        "endChar": 75
+      },
+      "revId": "1831e2a17d7f5c7e086cecec5f89f29232592f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f315c9d8_03ee31fe",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2468,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-26T13:59:03Z",
+      "side": 1,
+      "message": "just wondering: isn\u0027t movb shorter and sufficient?",
+      "revId": "1831e2a17d7f5c7e086cecec5f89f29232592f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e701262_7c0d26d0",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2481,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-26T13:59:03Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "1831e2a17d7f5c7e086cecec5f89f29232592f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00461460_fa7b71df",
+        "filename": "src/x64/macro-assembler-x64.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-26T13:59:03Z",
+      "side": 1,
+      "message": "Please reformulate this so that it\u0027s clear that it overwrites the *given* register, not the kScratchRegister.",
+      "range": {
+        "startLine": 421,
+        "startChar": 0,
+        "endLine": 422,
+        "endChar": 56
+      },
+      "revId": "1831e2a17d7f5c7e086cecec5f89f29232592f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a304d2b2_75106df2",
+        "filename": "src/x64/macro-assembler-x64.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-26T13:59:03Z",
+      "side": 1,
+      "message": "This function is not always used to allocate a stack frame. Sometimes, we just allocate some stack space (e.g. in Liftoff). Maybe rename it to \"AllocateStackSpace\"?",
+      "revId": "1831e2a17d7f5c7e086cecec5f89f29232592f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
