@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2cdd37ca_5cc1e925",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1321,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-04-26T19:31:42Z",
+      "side": 1,
+      "message": "I tried that first, for consistency with other platforms, but the only way I could figure out to store zero involved allocating an extra temp register, which then crashed some tests because we ran out of registers. Maybe we could write the stack pointer itself, so it\u0027s not directly attacker-controlled? The stack already has lots of pointers to stack addresses, so I don\u0027t think we\u0027re at any great risk of divulging additional interesting info by writing sp into [sp].",
+      "parentUuid": "505edb9d_38ebddfd",
+      "revId": "1831e2a17d7f5c7e086cecec5f89f29232592f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "300dfa43_e072de64",
         "filename": "src/arm64/macro-assembler-arm64-inl.h",
         "patchSetId": 10
@@ -47,6 +65,24 @@
       "writtenOn": "2019-04-26T16:56:32Z",
       "side": 1,
       "message": "Should this (and other CPUs) be conditional on \u0027scratch\u0027 being greater than page size? Seems like for the vast majoriy of cases it could skip resetting \u0027sp\u0027 and doing the AllocateStackFrame work and just fall through here. (As it did before the change)",
+      "revId": "1831e2a17d7f5c7e086cecec5f89f29232592f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78fa2cb8_46960c26",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2094,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-04-26T19:31:42Z",
+      "side": 1,
+      "message": "Sure, I can add that. I don\u0027t expect the extra add, sub, and unconditional jump to take very long though. On a related topic, is there a mechanism in MacroAssembler to declare blocks of out-of-line code to be included at the end of whatever function we\u0027re assembling? I\u0027m familiar with CodeAssemblerLabel::kDeferred, but I\u0027m not aware of any corresponding functionality available from here.",
+      "parentUuid": "2b5c9d52_04a8ff58",
       "revId": "1831e2a17d7f5c7e086cecec5f89f29232592f63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
