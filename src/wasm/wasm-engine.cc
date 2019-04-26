@@ -155,10 +155,15 @@ struct WasmEngine::NativeModuleInfo {
   // Set of isolates using this NativeModule.
   std::unordered_set<Isolate*> isolates;
 
-  // Set of potentially dead code. The ref-count of these code objects was
-  // incremented for each Isolate that might still execute the code, and is
-  // decremented on {RemoveIsolate} or on a GC.
+  // Set of potentially dead code. This set holds one ref for each code object,
+  // until code is detected to be really dead. At that point, the ref count is
+  // decremented and code is move to the {dead_code} set. If the code is finally
+  // deleted, it is also removed from {dead_code}.
   std::unordered_set<WasmCode*> potentially_dead_code;
+
+  // Code that is not being executed in any isolate any more, but the ref count
+  // did not drop to zero yet.
+  std::unordered_set<WasmCode*> dead_code;
 };
 
 WasmEngine::WasmEngine()
@@ -711,8 +716,8 @@ void WasmEngine::ReportLiveCodeForGC(Isolate* isolate,
     if (!current_gc_info_->outstanding_isolates.empty()) return;
 
     // All remaining code in {current_gc_info->dead_code} is really dead.
-    // Remove it from the set of potentially dead code, and decrement its ref
-    // count.
+    // Move it from the set of potentially dead code to the set of dead code,
+    // and decrement its ref count.
     TRACE_CODE_GC("Decrementing ref count on %zu code objects.\n",
                   current_gc_info_->dead_code.size());
     dead_code = OwnedVector<WasmCode*>::Of(current_gc_info_->dead_code);
@@ -721,6 +726,8 @@ void WasmEngine::ReportLiveCodeForGC(Isolate* isolate,
       auto* native_module_info = native_modules_[code->native_module()].get();
       DCHECK_EQ(1, native_module_info->potentially_dead_code.count(code));
       native_module_info->potentially_dead_code.erase(code);
+      DCHECK_EQ(0, native_module_info->dead_code.count(code));
+      native_module_info->dead_code.insert(code);
     }
     current_gc_info_.reset();
   }
@@ -731,6 +738,7 @@ bool WasmEngine::AddPotentiallyDeadCode(WasmCode* code) {
   base::MutexGuard guard(&mutex_);
   auto it = native_modules_.find(code->native_module());
   DCHECK_NE(native_modules_.end(), it);
+  if (it->second->dead_code.count(code)) return false;  // Code is already dead.
   auto added = it->second->potentially_dead_code.insert(code);
   if (!added.second) return false;  // An entry already existed.
   new_potentially_dead_code_size_ += code->instructions().size();
@@ -750,6 +758,21 @@ bool WasmEngine::AddPotentiallyDeadCode(WasmCode* code) {
     }
   }
   return true;
+}
+
+void WasmEngine::FreeDeadCode(NativeModule* native_module,
+                              Vector<WasmCode* const> codes) {
+  {
+    base::MutexGuard guard(&mutex_);
+    DCHECK_EQ(1, native_modules_.count(native_module));
+    auto* info = native_modules_[native_module].get();
+    for (WasmCode* code : codes) {
+      DCHECK_EQ(1, info->dead_code.count(code));
+      info->dead_code.erase(code);
+    }
+  }
+
+  native_module->FreeCode(codes);
 }
 
 void WasmEngine::TriggerGC() {
