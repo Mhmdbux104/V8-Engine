@@ -72,7 +72,8 @@ class X64OperandGenerator final : public OperandGenerator {
         // When pointer compression is enabled 64-bit memory operands can't be
         // used for tagged values.
         return rep == MachineRepresentation::kWord64 ||
-               (!COMPRESS_POINTERS_BOOL && IsAnyTagged(rep));
+               (!COMPRESS_POINTERS_BOOL &&
+                (IsAnyTagged(rep) || IsAnyCompressed(rep)));
       case kX64And32:
       case kX64Or32:
       case kX64Xor32:
@@ -83,7 +84,8 @@ class X64OperandGenerator final : public OperandGenerator {
         // When pointer compression is enabled 32-bit memory operands can be
         // used for tagged values.
         return rep == MachineRepresentation::kWord32 ||
-               (COMPRESS_POINTERS_BOOL && IsAnyTagged(rep));
+               (COMPRESS_POINTERS_BOOL &&
+                (IsAnyTagged(rep) || IsAnyCompressed(rep)));
       case kX64Cmp16:
       case kX64Test16:
         return rep == MachineRepresentation::kWord16;
@@ -240,16 +242,14 @@ ArchOpcode GetLoadOpcode(LoadRepresentation load_rep) {
     case MachineRepresentation::kWord32:
       opcode = kX64Movl;
       break;
+// TODO(solanes): remove the tagged ones from the ifdef
 #ifdef V8_COMPRESS_POINTERS
     case MachineRepresentation::kTaggedSigned:
-      opcode = kX64MovqDecompressTaggedSigned;
-      break;
+      UNREACHABLE();
     case MachineRepresentation::kTaggedPointer:
-      opcode = kX64MovqDecompressTaggedPointer;
-      break;
+      UNREACHABLE();
     case MachineRepresentation::kTagged:
-      opcode = kX64MovqDecompressAnyTagged;
-      break;
+      UNREACHABLE();
     case MachineRepresentation::kCompressedSigned:   // Fall through.
     case MachineRepresentation::kCompressedPointer:  // Fall through.
     case MachineRepresentation::kCompressed:
@@ -298,11 +298,14 @@ ArchOpcode GetStoreOpcode(StoreRepresentation store_rep) {
     case MachineRepresentation::kWord32:
       return kX64Movl;
       break;
+// TODO(solanes): Remove the Tagged from the ifdef?
 #ifdef V8_COMPRESS_POINTERS
     case MachineRepresentation::kTaggedSigned:   // Fall through.
+      UNREACHABLE();
     case MachineRepresentation::kTaggedPointer:  // Fall through.
+      UNREACHABLE();
     case MachineRepresentation::kTagged:
-      return kX64MovqCompressTagged;
+      UNREACHABLE();
     case MachineRepresentation::kCompressedSigned:   // Fall through.
     case MachineRepresentation::kCompressedPointer:  // Fall through.
     case MachineRepresentation::kCompressed:

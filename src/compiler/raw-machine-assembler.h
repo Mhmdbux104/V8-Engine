@@ -235,6 +235,22 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
     return UnalignedLoad(type, base, IntPtrConstant(0));
   }
   Node* UnalignedLoad(MachineType type, Node* base, Node* index) {
+    // TODO(solanes): Is this if case necessary? I don't think so. Otherwise, it
+    // wouldn't build. if (COMPRESS_POINTERS_BOOL) {
+    //   switch (type.representation()) {
+    //     case MachineRepresentation::kTaggedPointer:
+    //       type = MachineType::CompressedPointer();
+    //       break;
+    //     case MachineRepresentation::kTaggedSigned:
+    //       type = MachineType::CompressedSigned();
+    //       break;
+    //     case MachineRepresentation::kTagged:
+    //       type = MachineType::AnyCompressed();
+    //       break;
+    //     default:
+    //       break;
+    //   }
+    // }
     if (machine()->UnalignedLoadSupported(type.representation())) {
       return AddNode(machine()->Load(type), base, index);
     } else {

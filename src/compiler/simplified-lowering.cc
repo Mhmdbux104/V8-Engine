@@ -737,9 +737,9 @@ class RepresentationSelector {
            GetUpperBound(node->InputAt(1)).Is(type);
   }
 
-  bool IsNodeRepresentationTagged(Node* node) {
+  bool IsNodeRepresentationTaggedOrCompressed(Node* node) {
     MachineRepresentation representation = GetInfo(node)->representation();
-    return IsAnyTagged(representation);
+    return IsAnyCompressedTagged(representation);
   }
 
   bool OneInputCannotBe(Node* node, Type type) {
@@ -1868,8 +1868,8 @@ class RepresentationSelector {
               DCHECK(lower());
               Node* lhs = node->InputAt(0);
               Node* rhs = node->InputAt(1);
-              if (IsNodeRepresentationTagged(lhs) &&
-                  IsNodeRepresentationTagged(rhs)) {
+              if (IsNodeRepresentationTaggedOrCompressed(lhs) &&
+                  IsNodeRepresentationTaggedOrCompressed(rhs)) {
                 VisitBinop(node,
                            UseInfo::CheckedSignedSmallAsTaggedSigned(
                                VectorSlotPair(), kIdentifyZeros),
@@ -2790,8 +2790,21 @@ class RepresentationSelector {
       case IrOpcode::kLoadField: {
         if (truncation.IsUnused()) return VisitUnused(node);
         FieldAccess access = FieldAccessOf(node->op());
-        MachineRepresentation const representation =
+        MachineRepresentation representation =
             access.machine_type.representation();
+
+        if (COMPRESS_POINTERS_BOOL) {
+          switch (representation) {
+            case MachineRepresentation::kTaggedPointer:
+              UNREACHABLE();
+            case MachineRepresentation::kTaggedSigned:
+              UNREACHABLE();
+            case MachineRepresentation::kTagged:
+              UNREACHABLE();
+            default:
+              break;
+          }
+        }
         VisitUnop(node, UseInfoForBasePointer(access), representation);
         return;
       }
@@ -2802,10 +2815,24 @@ class RepresentationSelector {
         MachineRepresentation field_representation =
             access.machine_type.representation();
 
+        if (COMPRESS_POINTERS_BOOL) {
+          switch (field_representation) {
+            case MachineRepresentation::kTaggedPointer:
+              UNREACHABLE();
+            case MachineRepresentation::kTaggedSigned:
+              UNREACHABLE();
+            case MachineRepresentation::kTagged:
+              UNREACHABLE();
+            default:
+              break;
+          }
+        }
+
         // Convert to Smi if possible, such that we can avoid a write barrier.
-        if (field_representation == MachineRepresentation::kTagged &&
+        if ((field_representation == MachineRepresentation::kTagged ||
+             field_representation == MachineRepresentation::kCompressed) &&
             TypeOf(value_node).Is(Type::SignedSmall())) {
-          field_representation = MachineRepresentation::kTaggedSigned;
+          field_representation = MachineType::RepCompressedTaggedSigned();
         }
         WriteBarrierKind write_barrier_kind = WriteBarrierKindFor(
             access.base_is_tagged, field_representation, access.offset,
@@ -2828,8 +2855,23 @@ class RepresentationSelector {
       case IrOpcode::kLoadElement: {
         if (truncation.IsUnused()) return VisitUnused(node);
         ElementAccess access = ElementAccessOf(node->op());
+        MachineRepresentation representation =
+            access.machine_type.representation();
+
+        if (COMPRESS_POINTERS_BOOL) {
+          switch (representation) {
+            case MachineRepresentation::kTaggedPointer:
+              UNREACHABLE();
+            case MachineRepresentation::kTaggedSigned:
+              UNREACHABLE();
+            case MachineRepresentation::kTagged:
+              UNREACHABLE();
+            default:
+              break;
+          }
+        }
         VisitBinop(node, UseInfoForBasePointer(access), UseInfo::Word(),
-                   access.machine_type.representation());
+                   representation);
         return;
       }
       case IrOpcode::kLoadStackArgument: {
@@ -2844,10 +2886,24 @@ class RepresentationSelector {
         MachineRepresentation element_representation =
             access.machine_type.representation();
 
+        if (COMPRESS_POINTERS_BOOL) {
+          switch (element_representation) {
+            case MachineRepresentation::kTaggedPointer:
+              UNREACHABLE();
+            case MachineRepresentation::kTaggedSigned:
+              UNREACHABLE();
+            case MachineRepresentation::kTagged:
+              UNREACHABLE();
+            default:
+              break;
+          }
+        }
+
         // Convert to Smi if possible, such that we can avoid a write barrier.
-        if (element_representation == MachineRepresentation::kTagged &&
+        if ((element_representation == MachineRepresentation::kTagged ||
+             element_representation == MachineRepresentation::kCompressed) &&
             TypeOf(value_node).Is(Type::SignedSmall())) {
-          element_representation = MachineRepresentation::kTaggedSigned;
+          element_representation = MachineType::RepCompressedTaggedSigned();
         }
         WriteBarrierKind write_barrier_kind = WriteBarrierKindFor(
             access.base_is_tagged, element_representation, access.type,

@@ -2761,6 +2761,7 @@ void MacroAssembler::JumpIfIsInRange(const Register& value,
   }
 }
 
+// TODO(solanes): remove this decompression as well?
 void TurboAssembler::LoadTaggedPointerField(const Register& destination,
                                             const MemOperand& field_operand) {
 #ifdef V8_COMPRESS_POINTERS
@@ -2770,6 +2771,7 @@ void TurboAssembler::LoadTaggedPointerField(const Register& destination,
 #endif
 }
 
+// TODO(solanes): remove this decompression as well?
 void TurboAssembler::LoadAnyTaggedField(const Register& destination,
                                         const MemOperand& field_operand) {
 #ifdef V8_COMPRESS_POINTERS

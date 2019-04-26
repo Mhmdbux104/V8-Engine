@@ -303,12 +303,12 @@ class V8_EXPORT_PRIVATE RepresentationChanger final {
   const Operator* Float64OperatorFor(IrOpcode::Value opcode);
 
   MachineType TypeForBasePointer(const FieldAccess& access) {
-    return access.tag() != 0 ? MachineType::AnyTagged()
+    return access.tag() != 0 ? MachineType::TypeCompressedTagged()
                              : MachineType::Pointer();
   }
 
   MachineType TypeForBasePointer(const ElementAccess& access) {
-    return access.tag() != 0 ? MachineType::AnyTagged()
+    return access.tag() != 0 ? MachineType::TypeCompressedTagged()
                              : MachineType::Pointer();
   }
 

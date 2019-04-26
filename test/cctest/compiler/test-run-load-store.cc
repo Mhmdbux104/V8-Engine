@@ -221,7 +221,7 @@ void CheckEq<Smi>(Smi in_value, Smi out_value) {
 template <typename CType>
 void InitBuffer(CType* buffer, size_t length, MachineType rep) {
   const size_t kBufferSize = sizeof(CType) * length;
-  if (!rep.IsTagged()) {
+  if (!rep.IsCompressedTagged()) {
     byte* raw = reinterpret_cast<byte*>(buffer);
     for (size_t i = 0; i < kBufferSize; i++) {
       raw[i] = static_cast<byte>((i + kBufferSize) ^ 0xAA);
@@ -233,13 +233,13 @@ void InitBuffer(CType* buffer, size_t length, MachineType rep) {
   // pointer decompression that may be happenning during load.
   Isolate* isolate = CcTest::InitIsolateOnce();
   Smi* smi_view = reinterpret_cast<Smi*>(&buffer[0]);
-  if (rep.IsTaggedSigned()) {
+  if (rep.IsCompressedTaggedSigned()) {
     for (size_t i = 0; i < length; i++) {
       smi_view[i] = Smi::FromInt(static_cast<int>(i + kBufferSize) ^ 0xABCDEF0);
     }
   } else {
     memcpy(&buffer[0], &isolate->roots_table(), kBufferSize);
-    if (!rep.IsTaggedPointer()) {
+    if (!rep.IsCompressedTaggedPointer()) {
       // Also add some Smis if we are checking AnyTagged case.
       for (size_t i = 0; i < length / 2; i++) {
         smi_view[i] =
@@ -262,7 +262,7 @@ void RunLoadImmIndex(MachineType rep, TestAlignment t) {
       BufferedRawMachineAssemblerTester<CType> m;
       void* base_pointer = &buffer[0] - offset;
 #ifdef V8_COMPRESS_POINTERS
-      if (rep.IsTagged()) {
+      if (rep.IsCompressedTagged()) {
         // When pointer compression is enabled then we need to access only
         // the lower 32-bit of the tagged value while the buffer contains
         // full 64-bit values.
