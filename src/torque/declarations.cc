@@ -66,10 +66,6 @@ const TypeAlias* Declarations::LookupTypeAlias(const QualifiedName& name) {
   return declaration;
 }
 
-const Type* Declarations::LookupType(const QualifiedName& name) {
-  return LookupTypeAlias(name)->type();
-}
-
 const Type* Declarations::LookupType(const Identifier* name) {
   const TypeAlias* alias = LookupTypeAlias(QualifiedName(name->value));
   if (GlobalContext::collect_language_server_data()) {
@@ -77,10 +73,6 @@ const Type* Declarations::LookupType(const Identifier* name) {
                                       alias->GetDeclarationPosition());
   }
   return alias->type();
-}
-
-const Type* Declarations::LookupType(std::string name) {
-  return LookupType(QualifiedName(std::move(name)));
 }
 
 const Type* Declarations::LookupGlobalType(const std::string& name) {
