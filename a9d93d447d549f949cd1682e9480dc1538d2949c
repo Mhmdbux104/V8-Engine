@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "398b7cd0_6782a79b",
+        "filename": "src/libplatform/tracing/perfetto-producer.cc",
+        "patchSetId": 46
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2019-04-26T11:03:51Z",
+      "side": 1,
+      "message": "nit: Seems like you could just use |target_buffer_| instead of making a temporary copy.",
+      "range": {
+        "startLine": 35,
+        "startChar": 11,
+        "endLine": 35,
+        "endChar": 17
+      },
+      "revId": "a9d93d447d549f949cd1682e9480dc1538d2949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b41be217_fcc55a38",
         "filename": "src/libplatform/tracing/perfetto-shared-memory.cc",
         "patchSetId": 46
@@ -48,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "5a8a119a_f5b30b78",
+        "filename": "src/libplatform/tracing/perfetto-tasks.cc",
+        "patchSetId": 46
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2019-04-26T11:03:51Z",
+      "side": 1,
+      "message": "Right, for now you might be able to use perfetto::base::ThreadChecker to implement this.",
+      "parentUuid": "e38b6501_fa3bba66",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 14
+      },
+      "revId": "a9d93d447d549f949cd1682e9480dc1538d2949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "131a95ef_d191163f",
         "filename": "src/libplatform/tracing/perfetto-tasks.h",
         "patchSetId": 46
@@ -59,6 +106,207 @@
       "writtenOn": "2019-04-26T09:51:06Z",
       "side": 1,
       "message": "I\u0027d add a NOTREACHED / CHECK(false) to Add/RemoveFileDescriptor watch.\nWe should never call them outside of android-only code (i.e. src/traced, NOT the one that v8 uses) but if we ever do accidentally would be great to know it",
+      "revId": "a9d93d447d549f949cd1682e9480dc1538d2949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06a096fa_0625ccb4",
+        "filename": "src/libplatform/tracing/perfetto-tasks.h",
+        "patchSetId": 46
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2019-04-26T11:03:51Z",
+      "side": 1,
+      "message": "nit: This comment doesn\u0027t seem very clear?",
+      "range": {
+        "startLine": 40,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 13
+      },
+      "revId": "a9d93d447d549f949cd1682e9480dc1538d2949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8115d03_c399647b",
+        "filename": "src/libplatform/tracing/perfetto-tracing-context.cc",
+        "patchSetId": 46
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2019-04-26T11:03:51Z",
+      "side": 1,
+      "message": "nit: {} for multi-line if",
+      "revId": "a9d93d447d549f949cd1682e9480dc1538d2949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51cf8be0_8886e8bd",
+        "filename": "src/libplatform/tracing/perfetto-tracing-context.h",
+        "patchSetId": 46
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2019-04-26T11:03:51Z",
+      "side": 1,
+      "message": "nit: \"is called\" makes it a little unclear whether the user is meant to call these or whether they end up getting called somehow automatically. I think the user of this class is meant to call them explicitly, so should we change the wording to reflect that?",
+      "range": {
+        "startLine": 29,
+        "startChar": 47,
+        "endLine": 29,
+        "endChar": 56
+      },
+      "revId": "a9d93d447d549f949cd1682e9480dc1538d2949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b6b5587_35cdb63b",
+        "filename": "src/libplatform/tracing/perfetto-tracing-context.h",
+        "patchSetId": 46
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2019-04-26T11:03:51Z",
+      "side": 1,
+      "message": "Might want to mention that all threads which may have written trace events must have been terminated before calling this.",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 15
+      },
+      "revId": "a9d93d447d549f949cd1682e9480dc1538d2949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e37797be_d09a47fc",
+        "filename": "src/libplatform/tracing/perfetto-tracing-context.h",
+        "patchSetId": 46
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2019-04-26T11:03:51Z",
+      "side": 1,
+      "message": "nit: GetTaskRunner",
+      "range": {
+        "startLine": 53,
+        "startChar": 22,
+        "endLine": 53,
+        "endChar": 32
+      },
+      "revId": "a9d93d447d549f949cd1682e9480dc1538d2949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dcdcef8_559dddf1",
+        "filename": "src/libplatform/tracing/perfetto-tracing-context.h",
+        "patchSetId": 46
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2019-04-26T11:03:51Z",
+      "side": 1,
+      "message": "These three methods seem to be internal plumbing that the user of PerfettoTracingContext doesn\u0027t need to know about (and it\u0027s not clear how they relate to SetUp/TearDown). How about making these private and PerfettoProducer a friend of this class?",
+      "range": {
+        "startLine": 61,
+        "startChar": 7,
+        "endLine": 61,
+        "endChar": 16
+      },
+      "revId": "a9d93d447d549f949cd1682e9480dc1538d2949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16be2169_0ff0ae08",
+        "filename": "src/libplatform/tracing/tracing-controller.cc",
+        "patchSetId": 46
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2019-04-26T11:03:51Z",
+      "side": 1,
+      "message": "This works, but a possible simplification would be to have GetOrCreateThreadLocalTraceWriter() return null when !recording.",
+      "range": {
+        "startLine": 166,
+        "startChar": 11,
+        "endLine": 166,
+        "endChar": 20
+      },
+      "revId": "a9d93d447d549f949cd1682e9480dc1538d2949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc6b8791_24e519a5",
+        "filename": "src/libplatform/tracing/tracing-controller.cc",
+        "patchSetId": 46
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2019-04-26T11:03:51Z",
+      "side": 1,
+      "message": "Ideally we\u0027d do this in the Flush() if necessary, because it\u0027s too late to write events when tracing has already finished. In any case, the importer will implicitly close unfinished events so it\u0027s not strictly necessary.",
+      "range": {
+        "startLine": 225,
+        "startChar": 60,
+        "endLine": 225,
+        "endChar": 77
+      },
+      "revId": "a9d93d447d549f949cd1682e9480dc1538d2949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "600d448e_7e17694b",
+        "filename": "src/libplatform/tracing/tracing-controller.cc",
+        "patchSetId": 46
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2019-04-26T11:03:51Z",
+      "side": 1,
+      "message": "My inclination would be to move this whole PostTask dance inside PerfettoTracingContext behind a simpler (blocking) API:\n\n  void StartTracingToFile(int fd, const ::perfetto::TraceConfig\u0026 trace_config);\n\nThis way the internals of the tracing service don\u0027t leak to other parts of the code base.",
+      "range": {
+        "startLine": 280,
+        "startChar": 7,
+        "endLine": 280,
+        "endChar": 17
+      },
       "revId": "a9d93d447d549f949cd1682e9480dc1538d2949c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
