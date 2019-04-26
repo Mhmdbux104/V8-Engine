@@ -33,6 +33,24 @@
       "revId": "b035644391f021168aa88b70a029b096b55c2f2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71ab195d_f48c68cb",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-04-26T13:06:12Z",
+      "side": 1,
+      "message": "It wasn\u0027t supported before and not supported now. As discussed offline, I won\u0027t be implementing it as part of this CL. Can you please file a bug for this, so it\u0027s not forgotten?",
+      "parentUuid": "bd2148ef_fc956719",
+      "revId": "b035644391f021168aa88b70a029b096b55c2f2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
