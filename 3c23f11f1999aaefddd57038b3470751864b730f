@@ -22,6 +22,30 @@
       "revId": "3c23f11f1999aaefddd57038b3470751864b730f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b57b67c3_314d7ffa",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2019-04-29T15:50:06Z",
+      "side": 1,
+      "message": "I agree it\u0027s easier to read this way, thanks!",
+      "parentUuid": "211406ff_0a44c011",
+      "range": {
+        "startLine": 774,
+        "startChar": 2,
+        "endLine": 775,
+        "endChar": 34
+      },
+      "revId": "3c23f11f1999aaefddd57038b3470751864b730f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
