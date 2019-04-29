@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "211406ff_0a44c011",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-04-29T13:18:49Z",
+      "side": 1,
+      "message": "Can you rewrite this to refer to only dst_slot and dst_object with a comment that we want to swap them? Usage of object and offset that mutate behind the scene makes it tricky to understand.",
+      "range": {
+        "startLine": 774,
+        "startChar": 2,
+        "endLine": 775,
+        "endChar": 34
+      },
+      "revId": "3c23f11f1999aaefddd57038b3470751864b730f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
