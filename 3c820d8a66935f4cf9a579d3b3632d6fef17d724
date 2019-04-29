@@ -22,6 +22,30 @@
       "revId": "3c820d8a66935f4cf9a579d3b3632d6fef17d724",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "130aa10c_cd0c0367",
+        "filename": "src/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1974,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-29T14:58:59Z",
+      "side": 1,
+      "message": "Ack, done.",
+      "parentUuid": "029196da_262a26c9",
+      "range": {
+        "startLine": 1974,
+        "startChar": 33,
+        "endLine": 1974,
+        "endChar": 34
+      },
+      "revId": "3c820d8a66935f4cf9a579d3b3632d6fef17d724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
