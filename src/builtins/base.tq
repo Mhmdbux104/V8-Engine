@@ -321,6 +321,10 @@ extern class JSMessageObject extends JSObject {
   arguments: Object;
   script: Script;
   stack_frames: Object;
+
+  shared_info: SharedFunctionInfo | Zero;
+  bytecode_offset: Smi;
+
   // Raw data fields.
   // TODO(ishell): store as int32 instead of Smi.
   start_position: Smi;

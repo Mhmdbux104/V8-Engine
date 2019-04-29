@@ -5773,6 +5773,23 @@ void JSDate::SetCachedFields(int64_t local_time_ms, DateCache* date_cache) {
   set_sec(Smi::FromInt(sec), SKIP_WRITE_BARRIER);
 }
 
+// static
+void JSMessageObject::EnsureSourcePositionsAvailable(
+    Isolate* isolate, Handle<JSMessageObject> message) {
+  if (message->start_position() == -1) {
+    if (message->shared_info()->IsHeapObject()) {
+      Handle<SharedFunctionInfo> shared_info(
+          SharedFunctionInfo::cast(message->shared_info()), isolate);
+      SharedFunctionInfo::EnsureSourcePositionsAvailable(isolate, shared_info);
+      DCHECK(shared_info->HasBytecodeArray());
+      int position = shared_info->abstract_code()->SourcePosition(
+          message->bytecode_offset()->value());
+      message->set_start_position(position);
+      message->set_end_position(position + 1);
+    }
+  }
+}
+
 int JSMessageObject::GetLineNumber() const {
   if (start_position() == -1) return Message::kNoLineNumberInfo;
 
