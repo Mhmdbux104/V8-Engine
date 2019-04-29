@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a86d9661_ed3e16aa",
+        "filename": "src/objects/object-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-04-29T16:50:16Z",
+      "side": 1,
+      "message": "nit: why not \"const ObjectImpl\u0026\"?",
+      "range": {
+        "startLine": 32,
+        "startChar": 28,
+        "endLine": 32,
+        "endChar": 38
+      },
+      "revId": "ec56eabb74530fe40f6cb26166c201667440d350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
