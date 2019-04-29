@@ -286,8 +286,9 @@ Maybe<std::vector<icu::UnicodeString>> ToUnicodeStringArray(
                        factory->NewNumber(i), factory->String_string()),
           Nothing<std::vector<icu::UnicodeString>>());
     }
-    result.push_back(
-        Intl::ToICUUnicodeString(isolate, Handle<String>::cast(item)));
+    Handle<String> item_str =
+        String::Flatten(isolate, Handle<String>::cast(item));
+    result.push_back(Intl::ToICUUnicodeString(isolate, item_str));
   }
   DCHECK(!array->HasDictionaryElements());
   return Just(result);
