@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "3f95cd92_06d81f70",
+        "filename": "src/builtins/math.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-04-29T18:06:02Z",
+      "side": 1,
+      "message": "It\u0027s almost impossible to do that in Torque. It would look like this (using something analogous to C++ functors):\n\nmacro MathUnaryOperation\u003cF: type\u003e(implicit context: Context)(x: Object) {\n  const value: float64 \u003d Convert\u003cfloat64\u003e(ToNumber_Inline(context, x));\n  return Convert\u003cNumber\u003e(F{}.Run(value));\n}\n\n// ES6 #sec-math.acosh\nextern macro Float64Acosh(float64): float64;\n\nstruct Float64AcoshFunctor {\n  Run(x: float64): float64 { return Float64Acosh(x); }\n}\n\ntransitioning javascript builtin\nMathAcosh(context: Context, receiver: Object, x: Object): Number {\n  return MathUnaryOperation\u003cFloat64AcoshFunctor\u003e(x);\n}\n\nThis will make the code longer rather than shorter, so in this case, I doubt it\u0027s worth it.",
+      "parentUuid": "f7fa8ef1_d6c48da3",
+      "revId": "917ab6af2e0f4ae94728410eeb577a6ab98b6f13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c80abebf_7ed71f5e",
         "filename": "src/builtins/math.tq",
         "patchSetId": 1
