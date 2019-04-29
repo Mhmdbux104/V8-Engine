@@ -61,7 +61,7 @@ class AstRawString final : public ZoneObject {
   bool is_one_byte() const { return is_one_byte_; }
   int byte_length() const { return literal_bytes_.length(); }
   const unsigned char* raw_data() const {
-    return literal_bytes_.start();
+    return literal_bytes_.begin();
   }
 
   // For storing AstRawStrings in a hash map.
