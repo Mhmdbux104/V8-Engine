@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "fb4c46f3_3fd077a2",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1321,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-04-29T23:25:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52414d67_a2bb8b17",
+      "revId": "1831e2a17d7f5c7e086cecec5f89f29232592f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0b05f6d_f9a19281",
         "filename": "src/arm/macro-assembler-arm.h",
         "patchSetId": 10
@@ -157,6 +175,24 @@
       "revId": "1831e2a17d7f5c7e086cecec5f89f29232592f63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51338dfd_b4670d08",
+        "filename": "src/arm64/macro-assembler-arm64-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1197,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-04-29T23:25:41Z",
+      "side": 1,
+      "message": "Resolved in other thread, thanks!",
+      "parentUuid": "300dfa43_e072de64",
+      "revId": "1831e2a17d7f5c7e086cecec5f89f29232592f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -230,6 +266,24 @@
     },
     {
       "key": {
+        "uuid": "3012f607_232280cd",
+        "filename": "src/arm64/macro-assembler-arm64-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-04-29T23:25:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95ee34ff_88d55bcb",
+      "revId": "1831e2a17d7f5c7e086cecec5f89f29232592f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b5c9d52_04a8ff58",
         "filename": "src/builtins/arm/builtins-arm.cc",
         "patchSetId": 10
@@ -297,6 +351,42 @@
       "revId": "1831e2a17d7f5c7e086cecec5f89f29232592f63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d965754_6c5180c2",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2094,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-04-29T23:25:41Z",
+      "side": 1,
+      "message": "I implemented this for arm and something similar for x64 (avoiding the step of resetting the stack pointer). I had trouble finding any sensible way to do it on ia32 because there are so few registers, so there I used Bill\u0027s suggestion of an extra comparison. Does that seem okay to you?",
+      "parentUuid": "a852a974_56059a36",
+      "revId": "1831e2a17d7f5c7e086cecec5f89f29232592f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b205049_4f7f3af0",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2094,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-04-29T23:25:41Z",
+      "side": 1,
+      "message": "As mentioned in the other comment thread, I did this on ia32 but tried to change x64 and arm to not need it.",
+      "parentUuid": "78fa2cb8_46960c26",
+      "revId": "1831e2a17d7f5c7e086cecec5f89f29232592f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
