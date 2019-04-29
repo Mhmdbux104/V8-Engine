@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "f7fa8ef1_d6c48da3",
+        "filename": "src/builtins/math.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1341696
+      },
+      "writtenOn": "2019-04-29T17:13:45Z",
+      "side": 1,
+      "message": "I\u0027ve looked at this for a few hours, and the main thing blocking me from wrapping them into a helper similar is the inability to pass externally defined macros to callables. The CSA implementation used a function pointer.",
+      "parentUuid": "f679eb92_f6c6e513",
+      "revId": "917ab6af2e0f4ae94728410eeb577a6ab98b6f13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c80abebf_7ed71f5e",
         "filename": "src/builtins/math.tq",
         "patchSetId": 1
