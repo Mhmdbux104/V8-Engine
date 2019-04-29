@@ -120,6 +120,8 @@ import sys
 import time
 import traceback
 
+import numpy
+
 from testrunner.local import android
 from testrunner.local import command
 from testrunner.local import utils
@@ -142,6 +144,7 @@ RESULT_STDDEV_RE = re.compile(r'^\{([^\}]+)\}$')
 RESULT_LIST_RE = re.compile(r'^\[([^\]]+)\]$')
 TOOLS_BASE = os.path.abspath(os.path.dirname(__file__))
 INFRA_FAILURE_RETCODE = 87
+MIN_RUNS_FOR_CONFIDENCE = 5
 
 
 def GeometricMean(values):
@@ -241,17 +244,33 @@ class ResultTracker(object):
     with open(file_name, 'w') as f:
       f.write(json.dumps(self.ToDict()))
 
+  def HasEnoughRuns(self, graph_config, confidence_level):
+    """Checks if the mean of the results for a given trace config is within
+    0.1% of the true value with specified confidence level.
+
+    This assumes Gaussian distribution of the noise and based on
+    https://en.wikipedia.org/wiki/68%E2%80%9395%E2%80%9399.7_rule.
+
+    Args:
+      graph_config: An instance of GraphConfig.
+      confidence_level: ...
+
+    Returns:
+      True if specified confidence level have been achieved.
+    """
+    if not isinstance(graph_config, TraceConfig):
+      return all(HasEnoughRuns(child) for child in graph_config.children)
+
+    graph_name = '/'.join(graph_config.graphs)
+    assert graph_name in self.traces
+    results = self.traces[graph_name]
+    stddev = numpy.stddev(results)
+    mean = numpy.mean(results)
+    mean_stddev = stddev / numpy.sqrt(len(results))
+    return confidence_level * mean_stddev < mean / 1000.0
+
   def __str__(self):  # pragma: no cover
     return json.dumps(self.ToDict(), indent=2, separators=(',', ': '))
-
-
-def Unzip(iterable):
-  left = []
-  right = []
-  for l, r in iterable:
-    left.append(l)
-    right.append(r)
-  return lambda: iter(left), lambda: iter(right)
 
 
 def RunResultsProcessor(results_processor, output, count):
@@ -910,6 +929,12 @@ def Main(argv):
                       '--filter=JSTests/TypedArrays/ will run only TypedArray '
                       'benchmarks from the JSTests suite.',
                       default='')
+  parser.add_argument('--confidence-level', type=int,
+                      help='Repeatedly runs each benchmark until specified '
+                      'confidence level is reached. The value is interpreted '
+                      'as the number of standard deviations from the mean that '
+                      'all values must lie within. Ignores the run_count '
+                      'parameter in the suite config.')
   parser.add_argument('--dump-logcats-to',
                       help='Writes logcat output from each test into specified '
                       'directory. Only supported for android targets.')
@@ -1019,7 +1044,19 @@ def Main(argv):
         durations = []
         durations_secondary = []
 
-        for i in range(0, max(1, args.run_count or runnable.run_count)):
+        def RunGenerator(runnable):
+          configured_count = args.run_count or runnable.run_count
+          if args.confidence_level:
+            counter = 0
+            while (counter < max(configured_count, MIN_RUNS_FOR_CONFIDENCE) or
+                   not results.HasEnoughRuns(runnable, args.confidence_level)):
+              yield counter
+              counter += 1
+          else:
+            for i in range(0, max(1, configured_count)):
+              yield i
+
+        for i in RunGenerator(runnable, results):
           attempts_left = runnable.retry_count + 1
           while attempts_left:
             output, output_secondary = platform.Run(
