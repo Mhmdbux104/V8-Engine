@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3aa2bd1_4f07652e",
+        "filename": "src/torque/declarations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-04-29T12:45:25Z",
+      "side": 1,
+      "message": "This one lost it\u0027s implementation?",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 59
+      },
+      "revId": "1a8c1f2430e1bb32a1120dc2faf72131582b0ec2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
