@@ -51,7 +51,7 @@ void TraceMemoryOperation(ExecutionTier tier, const MemoryTracingInfo* info,
   }
   printf("%-11s func:%6d+0x%-6x%s %08x val: %s\n", eng, func_index, position,
          info->is_store ? " store to" : "load from", info->address,
-         value.start());
+         value.begin());
 }
 
 }  // namespace wasm
