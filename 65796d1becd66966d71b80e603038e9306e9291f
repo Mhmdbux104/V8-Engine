@@ -72,6 +72,23 @@
     },
     {
       "key": {
+        "uuid": "0513dccd_db07a429",
+        "filename": "test/mjsunit/es6/block-let-declaration-sloppy.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-04-29T12:44:30Z",
+      "side": 1,
+      "message": "These are all SyntaxErrors too AFAICT.",
+      "revId": "65796d1becd66966d71b80e603038e9306e9291f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4e4839fd_6fda02c5",
         "filename": "test/mjsunit/mjsunit.js",
         "patchSetId": 2
