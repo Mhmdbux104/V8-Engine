@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "642c1f28_626fcdb2",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-29T12:06:35Z",
+      "side": 1,
+      "message": "Storing this in the AsyncCompileJob is also fine for me.",
+      "parentUuid": "2665e67c_8d8117e0",
+      "revId": "eef3004fab0e14100acab41919e0fcf951bf39e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6d48fb9c_570d3bde",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 3

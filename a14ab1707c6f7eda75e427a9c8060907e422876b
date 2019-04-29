@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b1e3f10_46b0e4da",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-29T12:06:35Z",
+      "side": 1,
+      "message": "Please avoid these default argument, otherwise it\u0027s too easy again to accidentally access the flags from background threads.",
+      "revId": "a14ab1707c6f7eda75e427a9c8060907e422876b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7700bd97_5cd4fcd0",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-29T12:06:35Z",
+      "side": 1,
+      "message": "It would be nice to have a SLOW_DCHECK to verify that this guard is correct. Otherwise it\u0027s easy to forget to update it with future addition of new features.\nI think it would be easy to check this here, i.e.\n\nif (...) return true;\n#ifdef ENABLE_SLOW_DCHECKS\nfor (int start \u003d ..., end \u003d...; ...) {\n  SLOW_DCHECK(GetCompileStrategy(...) !\u003d kLazy);\n}\n#endif\nreturn false;",
+      "revId": "a14ab1707c6f7eda75e427a9c8060907e422876b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ae3aadb_a71f3977",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-29T12:06:35Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be enough to store whether lazy compilation was requested for the whole module? That one boolean flag could then be passed everywhere else instead of the two flag values. Is there any path where we cannot compute this single boolean value early enough?",
+      "revId": "a14ab1707c6f7eda75e427a9c8060907e422876b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
