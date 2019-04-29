@@ -25,6 +25,53 @@
     },
     {
       "key": {
+        "uuid": "5dbd99c5_ad840499",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-04-29T11:01:52Z",
+      "side": 1,
+      "message": "Whoa, thanks, the code change below is actually a bug.\nI should have left the DCHECK alone, indicating that either full or compressed embedded objects are okay. Since RelocInfo::target_object() and RelocInfo::set_target_object() always traffic in full pointers in their interface, there is no reason to prevent a reloc mode for compressed pointers.\n\nSo I\u0027m fixing line 264 below...",
+      "parentUuid": "3ea2dcff_3d329273",
+      "range": {
+        "startLine": 245,
+        "startChar": 6,
+        "endLine": 245,
+        "endChar": 66
+      },
+      "revId": "f8aeebc519e664ab23f9917966a6d8d44d560b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c42c42fe_a58b7101",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-04-29T11:01:52Z",
+      "side": 1,
+      "message": "Changed to\nDCHECK(RelocInfo::IsEmbeddedObjectMode(rinfo-\u003ermode()));",
+      "range": {
+        "startLine": 264,
+        "startChar": 26,
+        "endLine": 264,
+        "endChar": 46
+      },
+      "revId": "f8aeebc519e664ab23f9917966a6d8d44d560b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5cb0c4e5_6988e4eb",
         "filename": "src/disassembler.cc",
         "patchSetId": 23
@@ -48,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "ae563d9b_bc2aa2c9",
+        "filename": "src/disassembler.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-04-29T11:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cb0c4e5_6988e4eb",
+      "range": {
+        "startLine": 229,
+        "startChar": 30,
+        "endLine": 229,
+        "endChar": 33
+      },
+      "revId": "f8aeebc519e664ab23f9917966a6d8d44d560b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "152cbc87_d617c47f",
         "filename": "src/heap/heap.cc",
         "patchSetId": 23
@@ -68,6 +139,30 @@
       "revId": "f8aeebc519e664ab23f9917966a6d8d44d560b43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a4f0fbb_10bac6a4",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 5873,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-04-29T11:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "152cbc87_d617c47f",
+      "range": {
+        "startLine": 5873,
+        "startChar": 36,
+        "endLine": 5873,
+        "endChar": 38
+      },
+      "revId": "f8aeebc519e664ab23f9917966a6d8d44d560b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -118,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "3d5668c5_40f25e28",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-04-29T11:01:52Z",
+      "side": 1,
+      "message": "Right on. I do have support in WipeOut() for compressed pointers in the one architecture that actually uses them (x64), but in the other platforms there is a DCHECK that we have a FullEmbeddedObject. I think that\u0027ll be enough.",
+      "parentUuid": "0fd86b0d_335f93f6",
+      "range": {
+        "startLine": 874,
+        "startChar": 11,
+        "endLine": 874,
+        "endChar": 18
+      },
+      "revId": "f8aeebc519e664ab23f9917966a6d8d44d560b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "561ff1fc_96eb2dab",
         "filename": "src/wasm/wasm-serialization.cc",
         "patchSetId": 23
@@ -138,6 +257,30 @@
       "revId": "f8aeebc519e664ab23f9917966a6d8d44d560b43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6d40372_8c589fbb",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-04-29T11:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "561ff1fc_96eb2dab",
+      "range": {
+        "startLine": 138,
+        "startChar": 42,
+        "endLine": 139,
+        "endChar": 63
+      },
+      "revId": "f8aeebc519e664ab23f9917966a6d8d44d560b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -200,6 +343,30 @@
       "side": 1,
       "message": "Ack. Yeah, I stumbled across that too. Ideally we would have a DCHECK in {IsCompressedEmbeddedObject} that it will always be false. What I mean is ...\n\n  static constexpr bool IsCompressedEmbeddedObject(Mode mode) {\n    DCHECK_IMPLIES(!COMPRESS_POINTERS_BOOL, mode !\u003d COMPRESSED_EMBEDDED_OBJECT);\n    return mode \u003d\u003d COMPRESSED_EMBEDDED_OBJECT;\n  }\n\nBut then I realized that this will no longer be a \"constexpr\" and left dropped that comment again. There are just many places that fail gracefully and don\u0027t DCHECK that {COMPRESSED_EMBEDDED_OBJECT} does not appear when compressed pointers are disabled. The only I could find is in the {RelocInfo} constructor. That being said, I am fine with ignoring this suggestion, was just a suggestion.",
       "parentUuid": "604adc53_728df75d",
+      "range": {
+        "startLine": 388,
+        "startChar": 0,
+        "endLine": 388,
+        "endChar": 31
+      },
+      "revId": "f8aeebc519e664ab23f9917966a6d8d44d560b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bb8f0c3_6c71dc8e",
+        "filename": "src/x64/assembler-x64-inl.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-04-29T11:01:52Z",
+      "side": 1,
+      "message": "Okay I\u0027ll leave it be, but I\u0027m glad for the discussion. For now, the RelocInfo constructor should guard us in checked builds from producing compressed reloc infos when the platform doesn\u0027t allow it.",
+      "parentUuid": "b4473437_c59c6ce6",
       "range": {
         "startLine": 388,
         "startChar": 0,
