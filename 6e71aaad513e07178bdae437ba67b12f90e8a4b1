@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "a7445e9a_6211af16",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 1139,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-29T12:06:24Z",
+      "side": 1,
+      "message": "Are these RT overloads needed or could we drop the suffix? Not sure if resolution works when the name is equal but type (builtin/runtime/macro) and signature differ.",
+      "revId": "6e71aaad513e07178bdae437ba67b12f90e8a4b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a7ac001_44306fa6",
+        "filename": "src/builtins/proxy-set-property.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-29T12:06:24Z",
+      "side": 1,
+      "message": "The original checks `if (!IsJSReceiver(handler))`, which makes more sense to me given the cast to JSReceiver below. Wdyt about perhaps keeping that check, possibly with an `assert(handler \u003d\u003d Null)` if it is not a JSReceiver?",
+      "revId": "6e71aaad513e07178bdae437ba67b12f90e8a4b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d95550a_9e8f219b",
+        "filename": "src/builtins/proxy-set-property.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-29T12:06:24Z",
+      "side": 1,
+      "message": "Better: `if (!BranchIfToBooleanIsTrue(trapResult))`. (ToBoolean is implemented as  BranchIfToBooleanIsTrue wrapper).",
+      "revId": "6e71aaad513e07178bdae437ba67b12f90e8a4b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "20560347_fc466675",
         "filename": "src/builtins/proxy-set-property.tq",
         "patchSetId": 4
@@ -34,6 +85,24 @@
       "revId": "6e71aaad513e07178bdae437ba67b12f90e8a4b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0038fd27_42b64546",
+        "filename": "src/builtins/proxy-set-property.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-29T12:06:24Z",
+      "side": 1,
+      "message": "Are you sure? At [0] we tail-call the builtin (and thus return its return value). I didn\u0027t check if the return value from that is used, but we should at least stay consistent between lines 1562 and 1575 in that file. Right now, I think one would return False, the other would return p-\u003evalue.\n\n[0] https://cs.chromium.org/chromium/src/v8/src/ic/accessor-assembler.cc?l\u003d1575\u0026rcl\u003d0a278d064c61f6f482db698cd2c8096850991247",
+      "parentUuid": "acd9154e_22c52c2e",
+      "revId": "6e71aaad513e07178bdae437ba67b12f90e8a4b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
