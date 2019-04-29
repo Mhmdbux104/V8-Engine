@@ -964,21 +964,6 @@ void CompileNativeModule(Isolate* isolate, ErrorThrower* thrower,
                          NativeModule* native_module) {
   ModuleWireBytes wire_bytes(native_module->wire_bytes());
   auto* compilation_state = Impl(native_module->compilation_state());
-  if (FLAG_wasm_lazy_compilation ||
-      (FLAG_asm_wasm_lazy_compilation && wasm_module->origin == kAsmJsOrigin)) {
-    if (wasm_module->origin == kWasmOrigin && !FLAG_wasm_lazy_validation) {
-      // Validate wasm modules for lazy compilation if requested. Never validate
-      // asm.js modules as these are valid by construction (otherwise a CHECK
-      // will fail during lazy compilation).
-      ValidateSequentially(wasm_module, native_module, isolate->counters(),
-                           isolate->allocator(), thrower);
-      // On error: Return and leave the module in an unexecutable state.
-      if (thrower->error()) return;
-    }
-    compilation_state->InitializeCompilationProgress();
-    native_module->UseLazyStubs();
-    return;
-  }
 
   if (!FLAG_wasm_lazy_validation &&
       MayCompriseLazyFunctions(wasm_module,
