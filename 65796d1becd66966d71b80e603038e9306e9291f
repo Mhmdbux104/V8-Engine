@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d097d02a_b16f94c9",
+        "filename": "test/mjsunit/es6/block-let-declaration-sloppy.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-29T17:08:08Z",
+      "side": 1,
+      "message": "Thanks! Specified error type {SyntaxError}.",
+      "parentUuid": "0513dccd_db07a429",
+      "revId": "65796d1becd66966d71b80e603038e9306e9291f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e4839fd_6fda02c5",
         "filename": "test/mjsunit/mjsunit.js",
         "patchSetId": 2
@@ -100,6 +118,24 @@
       "writtenOn": "2019-04-29T12:43:24Z",
       "side": 1,
       "message": "If the goal is to enforce passing a type_opt, then stick with the current approach.\n\nBut if not, we could just use default params and default to the most generic error type:\n\n    function assertThrows(code, type_opt \u003d Error, cause_opt) {\n\nThat way, the if branch below becomes dead code, and any code that doesn’t pass the second parameter (i.e. the other files touched by this CL) just defaults to `Error` (which always works, since native exceptions are always Error subclasses).",
+      "revId": "65796d1becd66966d71b80e603038e9306e9291f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37c4e46e_b644711e",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-29T17:08:08Z",
+      "side": 1,
+      "message": "The goal was actually to ignore the error type only if it was not passed as an argument. When passing an error type with a typo, e.g. {WebAssembly.CompileErrrrror}, this silently passes the previous implementation. It would be nice if {assertThrows} would not accept an undefined {type_opt} unless {type_opt} was not passed as an argument.",
+      "parentUuid": "4e4839fd_6fda02c5",
       "revId": "65796d1becd66966d71b80e603038e9306e9291f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -123,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "9e2a6ba8_6ddafa76",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-29T17:08:08Z",
+      "side": 1,
+      "message": "See above.",
+      "parentUuid": "2bc1e061_429f3074",
+      "revId": "65796d1becd66966d71b80e603038e9306e9291f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a3eb6fe7_6c49264d",
         "filename": "test/mjsunit/regress/regress-852765.js",
         "patchSetId": 2
@@ -140,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "c80d8095_0edceca7",
+        "filename": "test/mjsunit/regress/regress-852765.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-29T17:08:08Z",
+      "side": 1,
+      "message": "Thanks! Stated error types {SyntaxError} and {ReferenceError}.",
+      "parentUuid": "a3eb6fe7_6c49264d",
+      "revId": "65796d1becd66966d71b80e603038e9306e9291f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b557ade3_4caccbc4",
         "filename": "test/mjsunit/strict-mode.js",
         "patchSetId": 2
@@ -154,6 +226,24 @@
       "revId": "65796d1becd66966d71b80e603038e9306e9291f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90b215e8_5fc4fbc7",
+        "filename": "test/mjsunit/strict-mode.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-29T17:08:08Z",
+      "side": 1,
+      "message": "Thanks! Specified error type {SyntaxError}.",
+      "parentUuid": "b557ade3_4caccbc4",
+      "revId": "65796d1becd66966d71b80e603038e9306e9291f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
