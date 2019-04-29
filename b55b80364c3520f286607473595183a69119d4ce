@@ -16,6 +16,24 @@
       "revId": "b55b80364c3520f286607473595183a69119d4ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f10ade95_5879c471",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-04-29T14:19:31Z",
+      "side": 0,
+      "message": "As discussed offline: I don\u0027t have a strong enough opinion here. But I do see Jakob\u0027s point and would _slightly_ prefer the {Factory::CodeBuilder} variant I think. This might even allow us to remove the explicit {friend class CodeBuilder} from {Heap} as far as I can tell.\n\nThe important thing from my side is that this CodeBuilder is part of the \"heap\" component/directory and part of the interface allowed by the DEPS file (both of which is satisfied by it being in the factory.h file).\n\nLeaving a TODO in that regard is of course totally OK.",
+      "parentUuid": "537ef87d_e11c4d35",
+      "revId": "b55b80364c3520f286607473595183a69119d4ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
