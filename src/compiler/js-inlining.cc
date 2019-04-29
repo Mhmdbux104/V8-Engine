@@ -488,14 +488,19 @@ Reduction JSInliner::ReduceJSCall(Node* node) {
   {
     // Run the BytecodeGraphBuilder to create the subgraph.
     Graph::SubgraphScope scope(graph());
-    JSTypeHintLowering::Flags flags = JSTypeHintLowering::kNoFlags;
+    JSTypeHintLowering::Flags type_hint_lowering_flags;
     if (info_->is_bailout_on_uninitialized()) {
-      flags |= JSTypeHintLowering::kBailoutOnUninitialized;
+      type_hint_lowering_flags |= JSTypeHintLowering::kBailoutOnUninitialized;
     }
-    BuildGraphFromBytecode(
-        zone(), bytecode_array, shared_info, feedback_vector, BailoutId::None(),
-        jsgraph(), call.frequency(), source_positions_, native_context(),
-        inlining_id, flags, true, info_->is_analyze_environment_liveness());
+    BytecodeGraphBuilderFlags flags(
+        BytecodeGraphBuilderFlag::kSkipFirstStackCheck);
+    if (info_->is_analyze_environment_liveness()) {
+      flags |= BytecodeGraphBuilderFlag::kAnalyzeEnvironmentLiveness;
+    }
+    BuildGraphFromBytecode(zone(), bytecode_array, shared_info, feedback_vector,
+                           BailoutId::None(), jsgraph(), call.frequency(),
+                           source_positions_, native_context(), inlining_id,
+                           type_hint_lowering_flags, flags);
 
     // Extract the inlinee start/end nodes.
     start = graph()->start();
