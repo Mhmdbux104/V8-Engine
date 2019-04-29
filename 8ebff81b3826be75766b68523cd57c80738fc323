@@ -22,6 +22,29 @@
       "revId": "8ebff81b3826be75766b68523cd57c80738fc323",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "856ac212_565586a2",
+        "filename": "tools/js2c.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2019-04-29T12:33:09Z",
+      "side": 1,
+      "message": "This relies on \u0027value\u0027 being ascii: len(value) is # of unicode code points, and value.encode() is a utf-8 encoding, and I believe the receiver reads this as byte length + byte sequence. That only works if value is actually ascii.\n\nI\u0027d feel safer if this had an assert value.isascii()-equivalent (isascii() appears to only be in Python \u003e\u003d3.7). (Maybe one could assert len(value) \u003d\u003d len(value.encode()), or something.) I think the assert earlier in this CL technically covers it, but seeing the exact connection between this blob_file.write and the assert above is a tad non-obvious.\n\n(Btw... not Paul\u0027s fault at all. Part of the python 2 -\u003e 3 string conversion is figuring out where previous implementors were sloppy with respect to byte-string vs. unicode-string, and this is one such occasion.)",
+      "range": {
+        "startLine": 307,
+        "startChar": 18,
+        "endLine": 307,
+        "endChar": 32
+      },
+      "revId": "8ebff81b3826be75766b68523cd57c80738fc323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
