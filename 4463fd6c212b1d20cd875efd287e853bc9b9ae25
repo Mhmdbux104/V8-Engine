@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "b9ad34b3_2839d934",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-04-29T08:41:40Z",
+      "side": 1,
+      "message": "This comment is stale and needs updating.",
+      "range": {
+        "startLine": 1119,
+        "startChar": 11,
+        "endLine": 1119,
+        "endChar": 35
+      },
+      "revId": "4463fd6c212b1d20cd875efd287e853bc9b9ae25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa9bdce5_aac83aef",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-04-29T08:41:40Z",
+      "side": 1,
+      "message": "This should be a method on the graph_builder_ it seems, something like GenerateSourcePositionsUpTo(offset). We could then remove the comment, too.",
+      "range": {
+        "startLine": 1121,
+        "startChar": 0,
+        "endLine": 1124,
+        "endChar": 5
+      },
+      "revId": "4463fd6c212b1d20cd875efd287e853bc9b9ae25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a642e0b6_9250920b",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-04-29T08:41:40Z",
+      "side": 1,
+      "message": "Use the method again here.",
+      "range": {
+        "startLine": 1133,
+        "startChar": 5,
+        "endLine": 1137,
+        "endChar": 7
+      },
+      "revId": "4463fd6c212b1d20cd875efd287e853bc9b9ae25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d2467e25_60050e69",
         "filename": "src/compiler/bytecode-graph-builder.h",
         "patchSetId": 5
@@ -18,6 +87,29 @@
         "startChar": 9,
         "endLine": 32,
         "endChar": 31
+      },
+      "revId": "4463fd6c212b1d20cd875efd287e853bc9b9ae25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7425361_895f4d95",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-04-29T08:41:40Z",
+      "side": 1,
+      "message": "bool skip_first_stack_check \u003d false;\n.... skip_first_stack_check .... for readability.\n\nAnother possibility would be to introduce flags (with kSkipFirstStackCheck and kAnalyzeEnvironmentLiveness).",
+      "range": {
+        "startLine": 1068,
+        "startChar": 4,
+        "endLine": 1068,
+        "endChar": 5
       },
       "revId": "4463fd6c212b1d20cd875efd287e853bc9b9ae25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
