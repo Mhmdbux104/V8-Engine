@@ -49,7 +49,7 @@ TEST_F(WasmCallDescriptorTest, TestAnyRefIsGrouped) {
           max_tagged_stack_location =
               std::max(max_tagged_stack_location, location.AsCallerFrameSlot());
         }
-      } else {  // !isTagged()
+      } else {  // !IsTagged()
         if (location.IsCallerFrameSlot()) {
           has_untagged_stack_param = true;
           min_untagged_stack_location = std::min(min_untagged_stack_location,
