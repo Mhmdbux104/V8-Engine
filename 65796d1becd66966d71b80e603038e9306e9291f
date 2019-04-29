@@ -69,6 +69,74 @@
       "revId": "65796d1becd66966d71b80e603038e9306e9291f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4e4839fd_6fda02c5",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-04-29T12:43:24Z",
+      "side": 1,
+      "message": "If the goal is to enforce passing a type_opt, then stick with the current approach.\n\nBut if not, we could just use default params and default to the most generic error type:\n\n    function assertThrows(code, type_opt \u003d Error, cause_opt) {\n\nThat way, the if branch below becomes dead code, and any code that doesn’t pass the second parameter (i.e. the other files touched by this CL) just defaults to `Error` (which always works, since native exceptions are always Error subclasses).",
+      "revId": "65796d1becd66966d71b80e603038e9306e9291f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bc1e061_429f3074",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-04-29T12:43:24Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "65796d1becd66966d71b80e603038e9306e9291f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3eb6fe7_6c49264d",
+        "filename": "test/mjsunit/regress/regress-852765.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-04-29T12:43:24Z",
+      "side": 1,
+      "message": "More precisely, these are all SyntaxErrors.",
+      "revId": "65796d1becd66966d71b80e603038e9306e9291f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b557ade3_4caccbc4",
+        "filename": "test/mjsunit/strict-mode.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-04-29T12:43:24Z",
+      "side": 1,
+      "message": "More precisely, these are all SyntaxErrors.",
+      "revId": "65796d1becd66966d71b80e603038e9306e9291f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
