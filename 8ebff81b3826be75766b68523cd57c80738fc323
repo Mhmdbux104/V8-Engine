@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b1fa75c5_8643b53a",
+        "filename": "AUTHORS",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1319240
+      },
+      "writtenOn": "2019-04-29T17:33:56Z",
+      "side": 1,
+      "message": "CLA is signed. I\u0027m also in Chromium\u0027s AUTHORS.",
+      "parentUuid": "c459036a_db225295",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 28
+      },
+      "revId": "8ebff81b3826be75766b68523cd57c80738fc323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "856ac212_565586a2",
         "filename": "tools/js2c.py",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "8ebff81b3826be75766b68523cd57c80738fc323",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e461e682_7ed123fc",
+        "filename": "tools/js2c.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1319240
+      },
+      "writtenOn": "2019-04-29T17:33:56Z",
+      "side": 1,
+      "message": "Good catch. It seems like changing the len(value) to len(value.encode()) will properly determine the length for unicode strings once encoded.\nIs there a good reason to explicitly prevent Unicode support with an assert? While with the current changes Unicode won\u0027t work in Python 2 (encode() uses ascii by default), I don\u0027t see a reason to prevent it once we move to Python 3.",
+      "parentUuid": "856ac212_565586a2",
+      "range": {
+        "startLine": 307,
+        "startChar": 18,
+        "endLine": 307,
+        "endChar": 32
+      },
+      "revId": "8ebff81b3826be75766b68523cd57c80738fc323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
