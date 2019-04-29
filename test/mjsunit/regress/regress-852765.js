@@ -3,15 +3,15 @@
 // found in the LICENSE file.
 
 // The actual regression test
-assertThrows("(import(foo)) =>", undefined, "Invalid destructuring assignment target");
+assertThrows("(import(foo)) =>", Error, "Invalid destructuring assignment target");
 
 // Other related tests
-assertThrows("import(foo) =>", undefined, "Malformed arrow function parameter list");
-assertThrows("(a, import(foo)) =>", undefined, "Invalid destructuring assignment target");
-assertThrows("(1, import(foo)) =>", undefined, "Invalid destructuring assignment target");
-assertThrows("(super(foo)) =>", undefined, "'super' keyword unexpected here");
-assertThrows("(bar(foo)) =>", undefined, "Invalid destructuring assignment target");
+assertThrows("import(foo) =>", Error, "Malformed arrow function parameter list");
+assertThrows("(a, import(foo)) =>", Error, "Invalid destructuring assignment target");
+assertThrows("(1, import(foo)) =>", Error, "Invalid destructuring assignment target");
+assertThrows("(super(foo)) =>", Error, "'super' keyword unexpected here");
+assertThrows("(bar(foo)) =>", Error, "Invalid destructuring assignment target");
 
 // No syntax errors
-assertThrows("[import(foo).then] = [1];", undefined, "foo is not defined");
-assertThrows("[[import(foo).then]] = [[1]];", undefined, "foo is not defined");
+assertThrows("[import(foo).then] = [1];", Error, "foo is not defined");
+assertThrows("[[import(foo).then]] = [[1]];", Error, "foo is not defined");

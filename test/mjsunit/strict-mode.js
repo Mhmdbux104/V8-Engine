@@ -147,11 +147,11 @@ function foo(eval) {\
 })();
 
 // Octal literal
-CheckStrictMode("var x = 012");
-CheckStrictMode("012");
-CheckStrictMode("'Hello octal\\032'");
-CheckStrictMode("function octal() { return 012; }");
-CheckStrictMode("function octal() { return '\\032'; }");
+CheckStrictMode("var x = 012", Error);
+CheckStrictMode("012", Error);
+CheckStrictMode("'Hello octal\\032'", Error);
+CheckStrictMode("function octal() { return 012; }", Error);
+CheckStrictMode("function octal() { return '\\032'; }", Error);
 
 (function ValidEscape() {
   "use strict";
