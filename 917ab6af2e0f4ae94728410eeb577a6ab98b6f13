@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f679eb92_f6c6e513",
+        "filename": "src/builtins/math.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1341696
+      },
+      "writtenOn": "2019-04-29T12:30:53Z",
+      "side": 1,
+      "message": "I\u0027ll see if I can address this and update my patch.",
+      "parentUuid": "7dfbcda0_61af12a4",
+      "revId": "917ab6af2e0f4ae94728410eeb577a6ab98b6f13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c80abebf_7ed71f5e",
         "filename": "src/builtins/math.tq",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2019-04-29T09:08:21Z",
       "side": 1,
       "message": "Just a note: Type annotations on const are technically optional, and stylistically I consider it OK to drop them since the Convert\u003cfloat64\u003e already denotes the type. But it\u0027s up to you, I\u0027m happy with it either way.",
+      "range": {
+        "startLine": 56,
+        "startChar": 16,
+        "endLine": 56,
+        "endChar": 25
+      },
+      "revId": "917ab6af2e0f4ae94728410eeb577a6ab98b6f13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e28f7b2_9b2f16d2",
+        "filename": "src/builtins/math.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1341696
+      },
+      "writtenOn": "2019-04-29T12:30:53Z",
+      "side": 1,
+      "message": "I\u0027ll definitely drop them in cases where I have a Convert\u003cT\u003e. The code does look a lot nicer that way.",
+      "parentUuid": "c80abebf_7ed71f5e",
       "range": {
         "startLine": 56,
         "startChar": 16,
