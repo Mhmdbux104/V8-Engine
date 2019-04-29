@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c459036a_db225295",
+        "filename": "AUTHORS",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-04-29T12:04:04Z",
+      "side": 1,
+      "message": "Thank you for updating the AUTHORS file. If it\u0027s your first contribution, you\u0027d also need to sign CLA here: https://cla.developers.google.com/.",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 28
+      },
+      "revId": "8ebff81b3826be75766b68523cd57c80738fc323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
