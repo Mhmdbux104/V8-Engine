@@ -3403,7 +3403,8 @@ class ThreadImpl {
     HandleScope handle_scope(isolate_);  // Avoid leaking handles.
     Handle<FixedArray> old_ref_stack(reference_stack(), isolate_);
     Handle<FixedArray> new_ref_stack =
-        isolate_->factory()->CopyFixedArrayAndGrow(old_ref_stack, grow_by);
+        isolate_->factory()->CopyFixedArrayAndGrow(
+            old_ref_stack, grow_by, isolate_->factory()->undefined_value());
     reference_stack_cell_->set_value(*new_ref_stack);
   }
 

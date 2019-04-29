@@ -2086,6 +2086,7 @@ Handle<T> Factory::CopyArrayWithMap(Handle<T> src, Handle<Map> map) {
 
 template <typename T>
 Handle<T> Factory::CopyArrayAndGrow(Handle<T> src, int grow_by,
+                                    Handle<Object> init_value,
                                     AllocationType allocation) {
   DCHECK_LT(0, grow_by);
   DCHECK_LE(grow_by, kMaxInt - src->length());
@@ -2101,7 +2102,7 @@ Handle<T> Factory::CopyArrayAndGrow(Handle<T> src, int grow_by,
   DisallowHeapAllocation no_gc;
   WriteBarrierMode mode = obj->GetWriteBarrierMode(no_gc);
   for (int i = 0; i < old_len; i++) result->set(i, src->get(i), mode);
-  MemsetTagged(result->data_start() + old_len, *undefined_value(), grow_by);
+  MemsetTagged(result->data_start() + old_len, *init_value, grow_by);
   return result;
 }
 
@@ -2112,8 +2113,9 @@ Handle<FixedArray> Factory::CopyFixedArrayWithMap(Handle<FixedArray> array,
 
 Handle<FixedArray> Factory::CopyFixedArrayAndGrow(Handle<FixedArray> array,
                                                   int grow_by,
+                                                  Handle<Object> init_value,
                                                   AllocationType allocation) {
-  return CopyArrayAndGrow(array, grow_by, allocation);
+  return CopyArrayAndGrow(array, grow_by, init_value, allocation);
 }
 
 Handle<WeakFixedArray> Factory::CopyWeakFixedArrayAndGrow(
@@ -2162,7 +2164,7 @@ Handle<WeakArrayList> Factory::CopyWeakArrayListAndGrow(
 
 Handle<PropertyArray> Factory::CopyPropertyArrayAndGrow(
     Handle<PropertyArray> array, int grow_by, AllocationType allocation) {
-  return CopyArrayAndGrow(array, grow_by, allocation);
+  return CopyArrayAndGrow(array, grow_by, undefined_value(), allocation);
 }
 
 Handle<FixedArray> Factory::CopyFixedArrayUpTo(Handle<FixedArray> array,

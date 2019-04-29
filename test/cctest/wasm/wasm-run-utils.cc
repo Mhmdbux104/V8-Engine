@@ -192,7 +192,8 @@ void TestingModuleBuilder::AddIndirectFunctionTable(
 
   Handle<FixedArray> old_tables(instance_object_->tables(), isolate_);
   Handle<FixedArray> new_tables = isolate_->factory()->CopyFixedArrayAndGrow(
-      old_tables, old_tables->length() + 1);
+      old_tables, old_tables->length() + 1,
+      isolate_->factory()->undefined_value());
   new_tables->set(old_tables->length(), *table_obj);
   instance_object_->set_tables(*new_tables);
 }
@@ -219,9 +220,8 @@ uint32_t TestingModuleBuilder::AddException(FunctionSig* sig) {
   test_module_->exceptions.push_back(WasmException{sig});
   Handle<WasmExceptionTag> tag = WasmExceptionTag::New(isolate_, index);
   Handle<FixedArray> table(instance_object_->exceptions_table(), isolate_);
-  table = isolate_->factory()->CopyFixedArrayAndGrow(table, 1);
+  table = isolate_->factory()->CopyFixedArrayAndGrow(table, 1, tag);
   instance_object_->set_exceptions_table(*table);
-  table->set(index, *tag);
   return index;
 }
 

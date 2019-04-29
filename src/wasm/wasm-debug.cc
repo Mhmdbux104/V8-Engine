@@ -613,7 +613,8 @@ Handle<JSFunction> WasmDebugInfo::GetCWasmEntry(
     index = static_cast<int32_t>(map->FindOrInsert(*sig));
     if (index == entries->length()) {
       entries = isolate->factory()->CopyFixedArrayAndGrow(
-          entries, entries->length(), AllocationType::kOld);
+          entries, entries->length(), isolate->factory()->undefined_value(),
+          AllocationType::kOld);
       debug_info->set_c_wasm_entries(*entries);
     }
     DCHECK(entries->get(index)->IsUndefined(isolate));
