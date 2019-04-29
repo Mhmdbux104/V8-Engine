@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "74f20a60_9315322d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-29T16:12:14Z",
+      "side": 1,
+      "message": "Done. I applied this also to the other functions.",
+      "parentUuid": "5b1e3f10_46b0e4da",
+      "revId": "a14ab1707c6f7eda75e427a9c8060907e422876b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7700bd97_5cd4fcd0",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "7d6a6d43_d72077cd",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-29T16:12:14Z",
+      "side": 1,
+      "message": "Thank you. I like this :)",
+      "parentUuid": "7700bd97_5cd4fcd0",
+      "revId": "a14ab1707c6f7eda75e427a9c8060907e422876b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ae3aadb_a71f3977",
         "filename": "src/wasm/module-compiler.h",
         "patchSetId": 5
@@ -50,6 +86,24 @@
       "revId": "a14ab1707c6f7eda75e427a9c8060907e422876b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b024516_240da7f9",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-29T16:12:14Z",
+      "side": 1,
+      "message": "Knowing that {AsyncCompileJob} never processes asm.js, the flag {--wasm-lazy-compilation} is equivalent to whether or not the entire module should be compiled lazily. Thank you!",
+      "parentUuid": "9ae3aadb_a71f3977",
+      "revId": "a14ab1707c6f7eda75e427a9c8060907e422876b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
