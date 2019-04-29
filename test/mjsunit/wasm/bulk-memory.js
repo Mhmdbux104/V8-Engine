@@ -166,7 +166,7 @@ function getMemoryFill(mem) {
   assertTraps(kTrapElemSegmentDropped, () => instance.exports.drop());
 })();
 
-(function TestLazyDataSegmentBoundsCheck() {
+(function TestEagerDataSegmentBoundsCheck() {
   const memory = new WebAssembly.Memory({initial: 1});
   const view = new Uint8Array(memory.buffer);
   const builder = new WasmModuleBuilder();
@@ -176,15 +176,15 @@ function getMemoryFill(mem) {
 
   assertEquals(0, view[kPageSize - 1]);
 
-  // Instantiation fails, but still modifies memory.
+  // Instantiation fails, and does not modify memory.
   assertThrows(() => builder.instantiate({m: {memory}}), WebAssembly.LinkError);
 
-  assertEquals(42, view[kPageSize - 1]);
-  // The second segment is not initialized.
+  // Nothing got initialized.
+  assertEquals(0, view[kPageSize - 1]);
   assertEquals(0, view[0]);
 })();
 
-(function TestLazyElementSegmentBoundsCheck() {
+(function TestEagerElementSegmentBoundsCheck() {
   const table = new WebAssembly.Table({initial: 3, element: 'anyfunc'});
   const builder = new WasmModuleBuilder();
   builder.addImportedTable('m', 'table', 1);
@@ -202,16 +202,16 @@ function getMemoryFill(mem) {
   assertEquals(null, table.get(1));
   assertEquals(null, table.get(2));
 
-  // Instantiation fails, but still modifies the table.
+  // Instantiation fails, and does not modify the table.
   assertThrows(() => builder.instantiate({m: {table}}), WebAssembly.LinkError);
 
-  // The second segment is not initialized.
+  // Nothing got initialized.
   assertEquals(null, table.get(0));
   assertEquals(null, table.get(1));
-  assertEquals(42, table.get(2)());
+  assertEquals(null, table.get(2));
 })();
 
-(function TestLazyDataAndElementSegments() {
+(function TestEagerDataAndElementSegments() {
   const table = new WebAssembly.Table({initial: 1, element: 'anyfunc'});
   const memory = new WebAssembly.Memory({initial: 1});
   const view = new Uint8Array(memory.buffer);
@@ -228,11 +228,10 @@ function getMemoryFill(mem) {
       tableIndex, 0, isGlobal, [f.index, f.index], isImport);
   builder.addDataSegment(0, [42]);
 
-  // Instantiation fails, but still modifies the table. The memory is not
-  // modified, since data segments are initialized after element segments.
+  // Instantiation fails, and modifies neither memory or the table.
   assertThrows(
       () => builder.instantiate({m: {memory, table}}), WebAssembly.LinkError);
 
-  assertEquals(42, table.get(0)());
+  assertEquals(null, table.get(0));
   assertEquals(0, view[0]);
 })();
