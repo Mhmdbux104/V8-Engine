@@ -2067,9 +2067,13 @@ bool Isolate::ComputeLocation(MessageLocation* target) {
   std::vector<FrameSummary> frames;
   wasm::WasmCodeRefScope code_ref_scope;
   frame->Summarize(&frames);
+  int pos = -1;
+  int end_pos = -1;
   FrameSummary& summary = frames.back();
-  summary.EnsureSourcePositionsAvailable();
-  int pos = summary.SourcePosition();
+  if (summary.AreSourcePositionsAvailable()) {
+    pos = summary.SourcePosition();
+    end_pos = pos + 1;
+  }
   Handle<SharedFunctionInfo> shared;
   Handle<Object> script = summary.script();
   if (!script->IsScript() ||
@@ -2080,7 +2084,8 @@ bool Isolate::ComputeLocation(MessageLocation* target) {
   if (summary.IsJavaScript()) {
     shared = handle(summary.AsJavaScript().function()->shared(), this);
   }
-  *target = MessageLocation(Handle<Script>::cast(script), pos, pos + 1, shared);
+  *target = MessageLocation(Handle<Script>::cast(script), pos, end_pos, shared,
+                            summary.code_offset());
   return true;
 }
 
@@ -2155,13 +2160,20 @@ bool Isolate::ComputeLocationFromStackTrace(MessageLocation* target,
     if (script->IsScript() &&
         !(Script::cast(script)->source()->IsUndefined(this))) {
       Handle<SharedFunctionInfo> shared = handle(fun->shared(), this);
-      SharedFunctionInfo::EnsureSourcePositionsAvailable(this, shared);
+
       AbstractCode abstract_code = elements->Code(i);
       const int code_offset = elements->Offset(i)->value();
-      const int pos = abstract_code->SourcePosition(code_offset);
+      int pos = -1;
+      int end_pos = -1;
+      if (shared->HasBytecodeArray() &&
+          shared->GetBytecodeArray()->HasSourcePositionTable()) {
+        pos = abstract_code->SourcePosition(code_offset);
+        end_pos = pos + 1;
+      }
 
       Handle<Script> casted_script(Script::cast(script), this);
-      *target = MessageLocation(casted_script, pos, pos + 1);
+      *target =
+          MessageLocation(casted_script, pos, end_pos, shared, code_offset);
       return true;
     }
   }

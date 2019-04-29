@@ -363,7 +363,8 @@ bool ComputeLocation(Isolate* isolate, MessageLocation* target) {
     if (script->IsScript() &&
         !(Handle<Script>::cast(script)->source()->IsUndefined(isolate))) {
       Handle<Script> casted_script = Handle<Script>::cast(script);
-      *target = MessageLocation(casted_script, pos, pos + 1, shared);
+      *target = MessageLocation(casted_script, pos, pos + 1, shared,
+                                summary.code_offset());
       return true;
     }
   }
@@ -542,8 +543,9 @@ RUNTIME_FUNCTION(Runtime_ThrowPatternAssignmentNonCoercible) {
             maybe_property_name =
                 key->AsLiteral()->AsRawPropertyName()->string();
             // Change the message location to point at the property name.
-            location = MessageLocation(location.script(), pos, pos + 1,
-                                       location.shared());
+            location =
+                MessageLocation(location.script(), pos, pos + 1,
+                                location.shared(), location.bytecode_offset());
             break;
           }
         }
