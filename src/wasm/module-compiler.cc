@@ -316,7 +316,9 @@ class CompilationStateImpl {
   // Initialize compilation progress. Set compilation tiers to expect for
   // baseline and top tier compilation. Must be set before {AddCompilationUnits}
   // is invoked which triggers background compilation.
-  void InitializeCompilationProgress();
+  void InitializeCompilationProgress(
+      const bool wasm_lazy_compilation = FLAG_wasm_lazy_compilation,
+      const bool asm_wasm_lazy_compilation = FLAG_asm_wasm_lazy_compilation);
 
   // Add the callback function to be called on compilation events. Needs to be
   // set before {AddCompilationUnits} is run to ensure that it receives all
@@ -538,9 +540,15 @@ const WasmCompilationHint* GetCompilationHint(const WasmModule* module,
   return nullptr;
 }
 
-CompileStrategy GetCompileStrategy(const WasmModule* module,
-                                   const WasmFeatures& enabled_features,
-                                   uint32_t func_index) {
+CompileStrategy GetCompileStrategy(
+    const WasmModule* module, const WasmFeatures& enabled_features,
+    uint32_t func_index,
+    const bool wasm_lazy_compilation = FLAG_wasm_lazy_compilation,
+    const bool asm_wasm_lazy_compilation = FLAG_asm_wasm_lazy_compilation) {
+  if (wasm_lazy_compilation) return CompileStrategy::kLazy;
+  if (asm_wasm_lazy_compilation && module->origin == kAsmJsOrigin) {
+    return CompileStrategy::kLazy;
+  }
   if (!enabled_features.compilation_hints) return CompileStrategy::kDefault;
   auto* hint = GetCompilationHint(module, func_index);
   if (hint == nullptr) return CompileStrategy::kDefault;
@@ -552,14 +560,6 @@ CompileStrategy GetCompileStrategy(const WasmModule* module,
     case WasmCompilationHintStrategy::kDefault:
       return CompileStrategy::kDefault;
   }
-}
-
-CompileStrategy GetCompileStrategy(const WasmModule* module,
-                                   const NativeModule* native_module,
-                                   const WasmFeatures& enabled_features,
-                                   uint32_t func_index) {
-  if (native_module->lazy_compilation()) return CompileStrategy::kLazy;
-  return GetCompileStrategy(module, enabled_features, func_index);
 }
 
 struct ExecutionTierPair {
@@ -701,6 +701,8 @@ enum OnlyLazyFunctions : bool {
 void ValidateSequentially(
     const WasmModule* module, NativeModule* native_module, Counters* counters,
     AccountingAllocator* allocator, ErrorThrower* thrower,
+    const bool wasm_lazy_compilation = FLAG_wasm_lazy_compilation,
+    const bool asm_wasm_lazy_compilation = FLAG_asm_wasm_lazy_compilation,
     OnlyLazyFunctions only_lazy_functions = kAllFunctions) {
   DCHECK(!thrower->error());
   uint32_t start = module->num_imported_functions;
@@ -709,8 +711,9 @@ void ValidateSequentially(
   for (uint32_t func_index = start; func_index < end; func_index++) {
     // Skip non-lazy functions if requested.
     if (only_lazy_functions) {
-      CompileStrategy strategy = GetCompileStrategy(
-          module, native_module, enabled_features, func_index);
+      CompileStrategy strategy =
+          GetCompileStrategy(module, enabled_features, func_index,
+                             wasm_lazy_compilation, asm_wasm_lazy_compilation);
       if (strategy != CompileStrategy::kLazy) continue;
     }
 
@@ -933,7 +936,7 @@ void InitializeCompilationUnits(NativeModule* native_module) {
   uint32_t end = start + module->num_declared_functions;
   for (uint32_t func_index = start; func_index < end; func_index++) {
     CompileStrategy strategy = GetCompileStrategy(
-        module, native_module, native_module->enabled_features(), func_index);
+        module, native_module->enabled_features(), func_index);
     if (strategy == CompileStrategy::kLazy) {
       native_module->UseLazyStub(func_index);
     } else {
@@ -946,6 +949,14 @@ void InitializeCompilationUnits(NativeModule* native_module) {
 
 bool NeedsDeterministicCompile() {
   return FLAG_trace_wasm_decoder || FLAG_wasm_num_compilation_tasks <= 1;
+}
+
+bool MayCompriseLazyFunctions(
+    const WasmModule* module, const WasmFeatures& enabled_features,
+    bool wasm_lazy_compilation = FLAG_wasm_lazy_compilation,
+    bool asm_wasm_lazy_compilation = FLAG_asm_wasm_lazy_compilation) {
+  return enabled_features.compilation_hints || wasm_lazy_compilation ||
+         (asm_wasm_lazy_compilation && module->origin == kAsmJsOrigin);
 }
 
 void CompileNativeModule(Isolate* isolate, ErrorThrower* thrower,
@@ -964,14 +975,14 @@ void CompileNativeModule(Isolate* isolate, ErrorThrower* thrower,
       // On error: Return and leave the module in an unexecutable state.
       if (thrower->error()) return;
     }
-    native_module->set_lazy_compilation(true);
     compilation_state->InitializeCompilationProgress();
     native_module->UseLazyStubs();
     return;
   }
 
-  if (native_module->enabled_features().compilation_hints &&
-      !FLAG_wasm_lazy_validation) {
+  if (!FLAG_wasm_lazy_validation &&
+      MayCompriseLazyFunctions(wasm_module,
+                               native_module->enabled_features())) {
     ValidateSequentially(wasm_module, native_module, isolate->counters(),
                          isolate->allocator(), thrower, kOnlyLazyFunctions);
     // On error: Return and leave the module in an unexecutable state.
@@ -1102,6 +1113,8 @@ AsyncCompileJob::AsyncCompileJob(
     std::shared_ptr<CompilationResultResolver> resolver)
     : isolate_(isolate),
       enabled_features_(enabled),
+      wasm_lazy_compilation_(FLAG_wasm_lazy_compilation),
+      asm_wasm_lazy_compilation_(FLAG_asm_wasm_lazy_compilation),
       bytes_copy_(std::move(bytes_copy)),
       wire_bytes_(bytes_copy_.get(), bytes_copy_.get() + length),
       resolver_(std::move(resolver)) {
@@ -1277,7 +1290,8 @@ void AsyncCompileJob::DecodeFailed(const WasmError& error) {
 void AsyncCompileJob::AsyncCompileFailed() {
   ErrorThrower thrower(isolate_, "WebAssembly.compile()");
   ValidateSequentially(native_module_->module(), native_module_.get(),
-                       isolate_->counters(), isolate_->allocator(), &thrower);
+                       isolate_->counters(), isolate_->allocator(), &thrower,
+                       wasm_lazy_compilation_, asm_wasm_lazy_compilation_);
   DCHECK(thrower.error());
   // {job} keeps the {this} pointer alive.
   std::shared_ptr<AsyncCompileJob> job =
@@ -1468,33 +1482,37 @@ class AsyncCompileJob::DecodeModule : public AsyncCompileJob::CompileStep {
       TRACE_COMPILE("(1) Decoding module...\n");
       TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.wasm"),
                    "AsyncCompileJob::DecodeModule");
-      result = DecodeWasmModule(
-          job->enabled_features_, job->wire_bytes_.start(),
-          job->wire_bytes_.end(), false, kWasmOrigin, counters_,
-          job->isolate()->wasm_engine()->allocator());
+      auto enabled_features = job->enabled_features_;
+      result = DecodeWasmModule(enabled_features, job->wire_bytes_.start(),
+                                job->wire_bytes_.end(), false, kWasmOrigin,
+                                counters_,
+                                job->isolate()->wasm_engine()->allocator());
 
       // Validate lazy functions here if requested.
-      auto enabled_features = job->enabled_features_;
-      if (enabled_features.compilation_hints && !FLAG_wasm_lazy_validation &&
-          result.ok()) {
+      if (!FLAG_wasm_lazy_validation && result.ok()) {
         const WasmModule* module = result.value().get();
-        auto allocator = job->isolate()->wasm_engine()->allocator();
-        int start = module->num_imported_functions;
-        int end = start + module->num_declared_functions;
+        if (MayCompriseLazyFunctions(module, enabled_features,
+                                     job->wasm_lazy_compilation_,
+                                     job->asm_wasm_lazy_compilation_)) {
+          auto allocator = job->isolate()->wasm_engine()->allocator();
+          int start = module->num_imported_functions;
+          int end = start + module->num_declared_functions;
 
-        for (int func_index = start; func_index < end; func_index++) {
-          const WasmFunction* func = &module->functions[func_index];
-          Vector<const uint8_t> code = job->wire_bytes_.GetFunctionBytes(func);
-
-          CompileStrategy strategy =
-              GetCompileStrategy(module, enabled_features, func_index);
-          if (strategy == CompileStrategy::kLazy) {
-            DecodeResult function_result =
-                ValidateSingleFunction(module, func_index, code, counters_,
-                                       allocator, enabled_features);
-            if (function_result.failed()) {
-              result = ModuleResult(function_result.error());
-              break;
+          for (int func_index = start; func_index < end; func_index++) {
+            const WasmFunction* func = &module->functions[func_index];
+            Vector<const uint8_t> code =
+                job->wire_bytes_.GetFunctionBytes(func);
+            CompileStrategy strategy = GetCompileStrategy(
+                module, enabled_features, func_index,
+                job->wasm_lazy_compilation_, job->asm_wasm_lazy_compilation_);
+            if (strategy == CompileStrategy::kLazy) {
+              DecodeResult function_result =
+                  ValidateSingleFunction(module, func_index, code, counters_,
+                                         allocator, enabled_features);
+              if (function_result.failed()) {
+                result = ModuleResult(function_result.error());
+                break;
+              }
             }
           }
         }
@@ -1730,7 +1748,8 @@ bool AsyncStreamingProcessor::ProcessCodeSectionHeader(
       decoder_.shared_module(), false);
   auto* compilation_state = Impl(job_->native_module_->compilation_state());
   compilation_state->SetWireBytesStorage(std::move(wire_bytes_storage));
-  compilation_state->InitializeCompilationProgress();
+  compilation_state->InitializeCompilationProgress(
+      job_->wasm_lazy_compilation_, job_->asm_wasm_lazy_compilation_);
 
   // Set outstanding_finishers_ to 2, because both the AsyncCompileJob and the
   // AsyncStreamingProcessor have to finish.
@@ -1750,15 +1769,14 @@ bool AsyncStreamingProcessor::ProcessFunctionBody(Vector<const uint8_t> bytes,
 
   NativeModule* native_module = job_->native_module_.get();
   const WasmModule* module = native_module->module();
-  auto enabled_features = native_module->enabled_features();
+  auto enabled_features = job_->enabled_features_;
   uint32_t func_index =
       num_functions_ + decoder_.module()->num_imported_functions;
 
-  CompileStrategy strategy =
-      GetCompileStrategy(module, enabled_features, func_index);
-  bool validate_lazily_compiled_function =
-      !FLAG_wasm_lazy_validation && strategy == CompileStrategy::kLazy;
-  if (validate_lazily_compiled_function) {
+  CompileStrategy strategy = GetCompileStrategy(
+      module, enabled_features, func_index, job_->wasm_lazy_compilation_,
+      job_->asm_wasm_lazy_compilation_);
+  if (!FLAG_wasm_lazy_validation && strategy == CompileStrategy::kLazy) {
     Counters* counters = Impl(native_module->compilation_state())->counters();
     AccountingAllocator* allocator = native_module->engine()->allocator();
 
@@ -1897,7 +1915,8 @@ void CompilationStateImpl::AbortCompilation() {
   callbacks_.clear();
 }
 
-void CompilationStateImpl::InitializeCompilationProgress() {
+void CompilationStateImpl::InitializeCompilationProgress(
+    const bool wasm_lazy_compilation, const bool asm_wasm_lazy_compilation) {
   DCHECK(!failed());
   auto enabled_features = native_module_->enabled_features();
   auto* module = native_module_->module();
@@ -1912,8 +1931,9 @@ void CompilationStateImpl::InitializeCompilationProgress() {
   for (int func_index = start; func_index < end; func_index++) {
     ExecutionTierPair requested_tiers = GetRequestedExecutionTiers(
         module, compile_mode(), enabled_features, func_index);
-    CompileStrategy strategy = GetCompileStrategy(module, native_module_,
-                                                  enabled_features, func_index);
+    CompileStrategy strategy =
+        GetCompileStrategy(module, enabled_features, func_index,
+                           wasm_lazy_compilation, asm_wasm_lazy_compilation);
 
     bool required_for_baseline = strategy == CompileStrategy::kEager;
     bool required_for_top_tier = strategy == CompileStrategy::kEager;
@@ -1936,23 +1956,21 @@ void CompilationStateImpl::InitializeCompilationProgress() {
     compilation_progress_.push_back(function_progress);
   }
   DCHECK_IMPLIES(
-      !enabled_features.compilation_hints && !FLAG_wasm_lazy_compilation &&
-          !(FLAG_asm_wasm_lazy_compilation && module->origin == kAsmJsOrigin),
+      !enabled_features.compilation_hints && !wasm_lazy_compilation &&
+          !(asm_wasm_lazy_compilation && module->origin == kAsmJsOrigin),
       outstanding_baseline_functions_ ==
           static_cast<int>(module->num_declared_functions));
   DCHECK_IMPLIES(
-      !enabled_features.compilation_hints && !FLAG_wasm_lazy_compilation &&
-          !(FLAG_asm_wasm_lazy_compilation && module->origin == kAsmJsOrigin),
+      !enabled_features.compilation_hints && !wasm_lazy_compilation &&
+          !(asm_wasm_lazy_compilation && module->origin == kAsmJsOrigin),
       outstanding_top_tier_functions_ ==
           static_cast<int>(module->num_declared_functions));
-  DCHECK_IMPLIES(
-      FLAG_wasm_lazy_compilation ||
-          (FLAG_asm_wasm_lazy_compilation && module->origin == kAsmJsOrigin),
-      outstanding_baseline_functions_ == 0);
-  DCHECK_IMPLIES(
-      FLAG_wasm_lazy_compilation ||
-          (FLAG_asm_wasm_lazy_compilation && module->origin == kAsmJsOrigin),
-      outstanding_top_tier_functions_ == 0);
+  DCHECK_IMPLIES(wasm_lazy_compilation || (asm_wasm_lazy_compilation &&
+                                           module->origin == kAsmJsOrigin),
+                 outstanding_baseline_functions_ == 0);
+  DCHECK_IMPLIES(wasm_lazy_compilation || (asm_wasm_lazy_compilation &&
+                                           module->origin == kAsmJsOrigin),
+                 outstanding_top_tier_functions_ == 0);
   DCHECK_LE(outstanding_baseline_functions_, outstanding_top_tier_functions_);
 
   // Trigger callbacks if module needs no baseline or top tier compilation. This
