@@ -1356,6 +1356,9 @@ class JSMessageObject : public JSObject {
   // [stack_frames]: an array of stack frames for this error object.
   DECL_ACCESSORS(stack_frames, Object)
 
+  DECL_ACCESSORS(shared_info, Object)
+  DECL_ACCESSORS(bytecode_offset, Smi)
+
   // [start_position]: the start position in the script for the error message.
   inline int start_position() const;
   inline void set_start_position(int value);
@@ -1363,6 +1366,9 @@ class JSMessageObject : public JSObject {
   // [end_position]: the end position in the script for the error message.
   inline int end_position() const;
   inline void set_end_position(int value);
+
+  static void EnsureSourcePositionsAvailable(Isolate* isolate,
+                                             Handle<JSMessageObject> message);
 
   // Returns the line number for the error message (1-based), or
   // Message::kNoLineNumberInfo if the line cannot be determined.
