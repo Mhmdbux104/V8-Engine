@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1bda4901_eefcb5c6",
+        "filename": "src/arm/assembler-arm.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-04-29T19:26:54Z",
+      "side": 1,
+      "message": "No, this is to fix a compilation failure that arose from attempting to call Operand in macro-assembler-arm.h. I considered splitting out a macro-assembler-arm-inl.h, but that seemed like a lot of extra churn for relatively little benefit.",
+      "parentUuid": "f3f219b4_bc54ab24",
+      "revId": "1831e2a17d7f5c7e086cecec5f89f29232592f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "505edb9d_38ebddfd",
         "filename": "src/arm/macro-assembler-arm.cc",
         "patchSetId": 10
@@ -72,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "52414d67_a2bb8b17",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1321,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-04-29T19:26:54Z",
+      "side": 1,
+      "message": "Good point, loading works fine too. Is there any possibility that some processors would notice the loaded register never gets used and skip the load?",
+      "parentUuid": "34302fc1_b32ee9e1",
+      "revId": "1831e2a17d7f5c7e086cecec5f89f29232592f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a0b05f6d_f9a19281",
         "filename": "src/arm/macro-assembler-arm.h",
         "patchSetId": 10
@@ -83,6 +119,24 @@
       "writtenOn": "2019-04-29T15:18:14Z",
       "side": 1,
       "message": "This part of the comment seems to only apply when V8_OS_WIN, you could perhaps move it inside the #ifdef.",
+      "revId": "1831e2a17d7f5c7e086cecec5f89f29232592f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cd6e709_ca41b223",
+        "filename": "src/arm/macro-assembler-arm.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-04-29T19:26:54Z",
+      "side": 1,
+      "message": "I think that it\u0027s still an important part of the contract for this function, even if it only happens on Windows. Anyone calling this function from cross-platform code needs to know that it may write into the space and clobber the input register.",
+      "parentUuid": "a0b05f6d_f9a19281",
       "revId": "1831e2a17d7f5c7e086cecec5f89f29232592f63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -123,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "e6b1fd08_6a1f8872",
+        "filename": "src/arm64/macro-assembler-arm64-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-04-29T19:26:54Z",
+      "side": 1,
+      "message": "That\u0027s a great point. I don\u0027t know of any concrete places where it would fail, but there\u0027s no obvious reason to expect it not to. I was following the pattern started by ia32, but it\u0027s making some pretty big assumptions. This would be fine when allocating in a normal function prolog after some push instructions, but we could imagine plenty of situations where it might not be appropriate. This page ( https://docs.microsoft.com/en-us/previous-versions/visualstudio/visual-studio-6.0/aa227153(v\u003dvs.60) ) describes an alternative for cases where you can make a weaker assumption: that _some_ memory in each stack allocation is touched before making a subsequent stack allocation. Basically in that case the first touch is at (sp - kStackSize / 2) to account for the difference between sp and the lowest used stack address. Do you think that\u0027s a reasonable assumption we can make?",
+      "parentUuid": "57572a86_c8f4f8fa",
+      "revId": "1831e2a17d7f5c7e086cecec5f89f29232592f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2559ac2d_012f60de",
         "filename": "src/arm64/macro-assembler-arm64-inl.h",
         "patchSetId": 10
@@ -134,6 +206,24 @@
       "writtenOn": "2019-04-29T15:18:14Z",
       "side": 1,
       "message": "You can simply write:\nSub(sp, sp, kStackPageSize);\n\nSimilarly, you don\u0027t need Operand(..) in the Sub and Cmp below either.",
+      "revId": "1831e2a17d7f5c7e086cecec5f89f29232592f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95ee34ff_88d55bcb",
+        "filename": "src/arm64/macro-assembler-arm64-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-04-29T19:26:54Z",
+      "side": 1,
+      "message": "Will do, thanks",
+      "parentUuid": "2559ac2d_012f60de",
       "revId": "1831e2a17d7f5c7e086cecec5f89f29232592f63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -186,6 +276,24 @@
       "writtenOn": "2019-04-29T15:18:14Z",
       "side": 1,
       "message": "Could we first perform the stack overflow check without allocating stack and only call AllocateStackFrame once if the check passes? That would avoid resetting the sp - Generate_PushBoundArguments for arm64 seems to do that.\n\nSince AllocateStackFrame already checks its input against the page size, you wouldn\u0027t then benefit from another check of scratch against the page size.",
+      "revId": "1831e2a17d7f5c7e086cecec5f89f29232592f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a852a974_56059a36",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2094,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-04-29T19:26:54Z",
+      "side": 1,
+      "message": "Sounds reasonable, I\u0027ll try out this option. Thanks!",
+      "parentUuid": "e148a4a7_4320a0df",
       "revId": "1831e2a17d7f5c7e086cecec5f89f29232592f63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
