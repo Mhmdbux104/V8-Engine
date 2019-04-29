@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "537ef87d_e11c4d35",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-29T12:25:41Z",
+      "side": 0,
+      "message": "Q: did you consider making CodeBuilder a nested class inside Factory so we don\u0027t lose the Factory connection completely? Callsites could be \n\n Factory::CodeBuilder(...).Build();\n\ninstead of\n\n CodeBuilder(...).Build();\n\nJust asking because it feels a bit off to have object allocations come from a class that is totally disconnected from the Factory class.",
+      "revId": "b55b80364c3520f286607473595183a69119d4ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
