@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b01dfdd2_2e2596f2",
+        "filename": "src/libplatform/tracing/perfetto-consumer.h",
+        "patchSetId": 48
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2019-04-29T16:57:48Z",
+      "side": 1,
+      "message": "typo: converting",
+      "range": {
+        "startLine": 26,
+        "startChar": 40,
+        "endLine": 26,
+        "endChar": 49
+      },
+      "revId": "b905f3da8d2f3d10763c11f414643223d086efbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8af72803_042f2826",
+        "filename": "src/libplatform/tracing/perfetto-shared-memory.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2019-04-29T16:57:48Z",
+      "side": 1,
+      "message": "Are all these comments still relevant now that we\u0027re using PagedMemory?",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 4
+      },
+      "revId": "b905f3da8d2f3d10763c11f414643223d086efbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f25ce79_7ad6b5f0",
+        "filename": "src/libplatform/tracing/perfetto-tasks.h",
+        "patchSetId": 48
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2019-04-29T16:57:48Z",
+      "side": 1,
+      "message": "nit: This looks equivalent to calling FinishImmediateTasks() followed by Terminate(). I\u0027d suggest simplifying this by just exposing Terminate(), or by calling Terminate() in ~PerfettoTaskRunner. WDYT?",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 39
+      },
+      "revId": "b905f3da8d2f3d10763c11f414643223d086efbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4492a1a2_70371205",
+        "filename": "src/libplatform/tracing/perfetto-tracing-controller.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2019-04-29T16:57:48Z",
+      "side": 1,
+      "message": "DCHECK(!task_runner_) to guard against starting tracing twice without stopping in the middle.",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 14
+      },
+      "revId": "b905f3da8d2f3d10763c11f414643223d086efbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a3a1595_239e2905",
+        "filename": "src/libplatform/tracing/perfetto-tracing-controller.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2019-04-29T16:57:48Z",
+      "side": 1,
+      "message": "Is there a reason all these three tasks couldn\u0027t be folded into one?",
+      "range": {
+        "startLine": 41,
+        "startChar": 16,
+        "endLine": 41,
+        "endChar": 24
+      },
+      "revId": "b905f3da8d2f3d10763c11f414643223d086efbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a162688_69efcb63",
+        "filename": "src/libplatform/tracing/tracing-controller.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2019-04-29T16:57:48Z",
+      "side": 1,
+      "message": "You might want to make this a little bigger like 1000ms to avoid overhead from the tracing service. It\u0027s clamped to a 100ms minimum anyway.",
+      "range": {
+        "startLine": 277,
+        "startChar": 49,
+        "endLine": 277,
+        "endChar": 51
+      },
+      "revId": "b905f3da8d2f3d10763c11f414643223d086efbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

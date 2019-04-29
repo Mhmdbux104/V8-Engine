@@ -378,6 +378,30 @@
     },
     {
       "key": {
+        "uuid": "ff24c993_1fea45e7",
+        "filename": "src/libplatform/tracing/perfetto-tracing-context.h",
+        "patchSetId": 46
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2019-04-29T16:57:48Z",
+      "side": 1,
+      "message": "When we get here, another thread might have already checked perfetto_recording_ \u003d\u003d true and started writing to the TraceWriter object, which we will promptly proceed and delete out from under them :)\n\nA simple way to fix this is to add a lock around all TraceWriter usages, but that is likely to be too much overhead for real production use. Chrome\u0027s solution here is to have each thread own their own TraceWriter and have their lifetimes match that of the thread.\n\n(N.B. The trace writer doesn\u0027t need to be deleted or flushed for the data to end up in the trace. Perfetto has a way of flushing the thread-local trace buffers without the respective thread\u0027s cooperation.)",
+      "parentUuid": "02605051_74f8b14c",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 15
+      },
+      "revId": "a9d93d447d549f949cd1682e9480dc1538d2949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e37797be_d09a47fc",
         "filename": "src/libplatform/tracing/perfetto-tracing-context.h",
         "patchSetId": 46
@@ -610,6 +634,30 @@
       "revId": "a9d93d447d549f949cd1682e9480dc1538d2949c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c801603_6e77a331",
+        "filename": "src/libplatform/tracing/tracing-controller.cc",
+        "patchSetId": 46
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2019-04-29T16:57:48Z",
+      "side": 1,
+      "message": "Thanks, I like the way it looks! Moving these things to the constructor/destructor sounds fine to me too, but I think the current shape works too. Up to you!",
+      "parentUuid": "69782e73_2ccfd916",
+      "range": {
+        "startLine": 280,
+        "startChar": 7,
+        "endLine": 280,
+        "endChar": 17
+      },
+      "revId": "a9d93d447d549f949cd1682e9480dc1538d2949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
