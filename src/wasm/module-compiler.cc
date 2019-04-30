@@ -1120,8 +1120,10 @@ std::shared_ptr<NativeModule> CompileToNativeModule(
 AsyncCompileJob::AsyncCompileJob(
     Isolate* isolate, const WasmFeatures& enabled,
     std::unique_ptr<byte[]> bytes_copy, size_t length, Handle<Context> context,
+    const char* context_name,
     std::shared_ptr<CompilationResultResolver> resolver)
     : isolate_(isolate),
+      context_name_(context_name),
       enabled_features_(enabled),
       bytes_copy_(std::move(bytes_copy)),
       wire_bytes_(bytes_copy_.get(), bytes_copy_.get() + length),
@@ -1287,7 +1289,7 @@ void AsyncCompileJob::FinishCompile() {
 }
 
 void AsyncCompileJob::DecodeFailed(const WasmError& error) {
-  ErrorThrower thrower(isolate_, "WebAssembly.compile()");
+  ErrorThrower thrower(isolate_, context_name_);
   thrower.CompileFailed(error);
   // {job} keeps the {this} pointer alive.
   std::shared_ptr<AsyncCompileJob> job =
@@ -1296,7 +1298,7 @@ void AsyncCompileJob::DecodeFailed(const WasmError& error) {
 }
 
 void AsyncCompileJob::AsyncCompileFailed() {
-  ErrorThrower thrower(isolate_, "WebAssembly.compile()");
+  ErrorThrower thrower(isolate_, context_name_);
   ValidateSequentially(native_module_->module(), native_module_.get(),
                        isolate_->counters(), isolate_->allocator(), &thrower);
   DCHECK(thrower.error());
