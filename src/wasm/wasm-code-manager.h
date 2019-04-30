@@ -31,13 +31,17 @@ class Code;
 class CodeDesc;
 class Isolate;
 
+// TODO: move these to an appropriate place for the whole process.
+// currently in backing-store.cc.
+bool ReserveAddressSpace(size_t num_bytes);
+void ReleaseReservation(size_t num_bytes);
+
 namespace wasm {
 
 class NativeModule;
 class WasmCodeManager;
 struct WasmCompilationResult;
 class WasmEngine;
-class WasmMemoryTracker;
 class WasmImportWrapperCache;
 struct WasmModule;
 
@@ -542,8 +546,7 @@ class V8_EXPORT_PRIVATE NativeModule final {
 
 class V8_EXPORT_PRIVATE WasmCodeManager final {
  public:
-  explicit WasmCodeManager(WasmMemoryTracker* memory_tracker,
-                           size_t max_committed);
+  explicit WasmCodeManager(size_t max_committed);
 
 #ifdef DEBUG
   ~WasmCodeManager() {
@@ -592,8 +595,6 @@ class V8_EXPORT_PRIVATE WasmCodeManager final {
   void FreeNativeModule(NativeModule*);
 
   void AssignRanges(Address start, Address end, NativeModule*);
-
-  WasmMemoryTracker* const memory_tracker_;
 
   size_t max_committed_code_space_;
 
