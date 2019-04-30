@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "201cc42c_45a95f93",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-30T16:22:12Z",
+      "side": 1,
+      "message": "A bit more elegantly, we could write this as \"imm \u003e\u003e 31\".",
+      "revId": "866ff1a3019b133cd848d388297b35a4526eafd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbe2dca2_09003cda",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-30T16:22:12Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "866ff1a3019b133cd848d388297b35a4526eafd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fff87bf9_38dac05a",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-30T16:22:12Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "866ff1a3019b133cd848d388297b35a4526eafd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
