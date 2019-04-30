@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58c0a35a_4364a2dd",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-30T11:36:19Z",
+      "side": 1,
+      "message": "ErrorThrower should only be stored on the stack, that\u0027s how it was designed. Please do not store it here. I guess what you really need is the \"context\" stored in the ErrorThrower, so just store that here instead.",
+      "revId": "5bc806143576c2d537e10078729b6aa721cc312d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
