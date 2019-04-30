@@ -22,6 +22,30 @@
       "revId": "284b5dce79cc0df67cfa2a58f2daea6ce8715884",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "452deead_939fc90c",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1937,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-04-30T15:32:50Z",
+      "side": 1,
+      "message": "We\u0027re planning to enable lazy source positions everywhere soon which I guess will render this change completely ineffective as it stands.\n\nWe also really need to always generate the same bytecode regardless of whether we\u0027re compiling the first time or recompiling later due to generating source positions or because of bytecode aging, so I think we\u0027ll have to add the relevant info to ScopeInfo.",
+      "parentUuid": "c4d5828d_b9ab9c4e",
+      "range": {
+        "startLine": 1937,
+        "startChar": 8,
+        "endLine": 1937,
+        "endChar": 41
+      },
+      "revId": "284b5dce79cc0df67cfa2a58f2daea6ce8715884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
