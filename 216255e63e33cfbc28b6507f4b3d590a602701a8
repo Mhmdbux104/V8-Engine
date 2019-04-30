@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5baa3df7_c5083da8",
+        "filename": "src/asmjs/asm-js.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-04-30T09:26:51Z",
+      "side": 1,
+      "message": "This probably deserves a comment.\n\nI realized that the \"is_detachable()\" bit and the \"is_asmjs_memory()\" bits are independent, while they were conflated before. The second implies the first, because once a buffer is used as an asmjs memory, it cannot be postMessaged() anymore (which would detach it).",
+      "parentUuid": "9f34dced_9358bd54",
+      "revId": "216255e63e33cfbc28b6507f4b3d590a602701a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "87790549_05577ab7",
         "filename": "src/objects/js-array-buffer.cc",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2019-04-30T05:11:16Z",
       "side": 1,
       "message": "This does not require an is_wasm_memory() check, IIRC all shared buffers wasm or not are not detachable.",
+      "revId": "216255e63e33cfbc28b6507f4b3d590a602701a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6ac0c74_512b9adc",
+        "filename": "src/objects/js-array-buffer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-04-30T09:26:51Z",
+      "side": 1,
+      "message": "Ah, sorry this is confusing. The \"Shared\" referred to in the name \"SetupShared\" means the pointer is shared (i.e. std::shared_ptr and not a std::unique_ptr). I had these as separate APIs just because it is a little more efficient and explicit to deal with unique pointers.\n\nI can merge these APIs into a single one that always takes shared_ptr. Wdyt?",
+      "parentUuid": "87790549_05577ab7",
       "revId": "216255e63e33cfbc28b6507f4b3d590a602701a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -56,6 +92,30 @@
       "revId": "216255e63e33cfbc28b6507f4b3d590a602701a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c42770b1_86a42587",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-04-30T09:26:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b694c92_98f9e1b7",
+      "range": {
+        "startLine": 1210,
+        "startChar": 26,
+        "endLine": 1210,
+        "endChar": 41
+      },
+      "revId": "216255e63e33cfbc28b6507f4b3d590a602701a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

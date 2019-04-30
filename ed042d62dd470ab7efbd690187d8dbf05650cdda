@@ -16,6 +16,24 @@
       "revId": "ed042d62dd470ab7efbd690187d8dbf05650cdda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fe224db_8e47cdf7",
+        "filename": "src/value-serializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1872,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-04-30T09:26:51Z",
+      "side": 0,
+      "message": "Right, I haven\u0027t quite finished moving over the broadcast mechanism. The plan is that memory objects get registered when they are allocated, so only the sender needs to register the backing store and the receiver will find the backing store when creating the shared array buffer (i.e. in the embedder, which calls into api.cc) and register the memory object when the memory object is created (i.e. in the line above).",
+      "parentUuid": "4a900cde_27a2685d",
+      "revId": "ed042d62dd470ab7efbd690187d8dbf05650cdda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

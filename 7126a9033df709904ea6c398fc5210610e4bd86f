@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "483881b4_c8e84940",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7466,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-04-30T09:26:51Z",
+      "side": 1,
+      "message": "Hehe, yep, a little inside joke. In the last patchset, this local is no longer needed.",
+      "parentUuid": "7e4d381e_d9a135c8",
+      "range": {
+        "startLine": 7466,
+        "startChar": 7,
+        "endLine": 7466,
+        "endChar": 21
+      },
+      "revId": "7126a9033df709904ea6c398fc5210610e4bd86f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dca17cb0_a20767e2",
         "filename": "src/builtins/builtins-arraybuffer.cc",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2019-04-26T10:20:27Z",
       "side": 1,
       "message": "nit: Make initialize an InitializedFlag for this function.",
+      "range": {
+        "startLine": 52,
+        "startChar": 26,
+        "endLine": 52,
+        "endChar": 36
+      },
+      "revId": "7126a9033df709904ea6c398fc5210610e4bd86f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5322f130_a67a28e9",
+        "filename": "src/builtins/builtins-arraybuffer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-04-30T09:26:51Z",
+      "side": 1,
+      "message": "Good idea. Done.",
+      "parentUuid": "dca17cb0_a20767e2",
       "range": {
         "startLine": 52,
         "startChar": 26,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "108ab3ad_bd85bde9",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3495,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-04-30T09:26:51Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "8c578c6e_b69b870f",
+      "range": {
+        "startLine": 3495,
+        "startChar": 10,
+        "endLine": 3495,
+        "endChar": 20
+      },
+      "revId": "7126a9033df709904ea6c398fc5210610e4bd86f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3c3b5990_0b81876d",
         "filename": "src/heap/heap.cc",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2019-04-26T10:20:27Z",
       "side": 1,
       "message": "Maybe add a DCHECK for shared-ness of buffer.",
+      "range": {
+        "startLine": 2553,
+        "startChar": 11,
+        "endLine": 2553,
+        "endChar": 37
+      },
+      "revId": "7126a9033df709904ea6c398fc5210610e4bd86f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "039576e7_23f6c2b5",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2553,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-04-30T09:26:51Z",
+      "side": 1,
+      "message": "Ah, indeed, there are two meanings of shared here. Shared in the \"is this a shared array buffer/wasm memory backing store\" and shared as in \"is this a shared_ptr or unique_ptr\"? It\u0027s the latter here. TBH this is still a vestige of the first draft where I was able to use unique_ptr for most use cases. However, that falls apart when backing stores can be aliased by the embedder. So essentially, we use unique_ptr almost exclusively in V8 in construction paths, but cannot do it everywhere because of embedder aliasing.",
+      "parentUuid": "3c3b5990_0b81876d",
       "range": {
         "startLine": 2553,
         "startChar": 11,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "b88da745_4e73541f",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-04-30T09:26:51Z",
+      "side": 1,
+      "message": "Have to think about this one more, because a motivation of this rearchitecting was to put all the backing store logic for memories and array buffers into one spot, since it was splintered across the wasm boundary but with weird special cases through the JS code. To separate this again it might require a class hierarchy of BackingStore, ArrayBufferBackingStore, and WasmMemoryBackingStore. Will consider.",
+      "parentUuid": "365b680a_3ff01b9f",
+      "range": {
+        "startLine": 276,
+        "startChar": 20,
+        "endLine": 276,
+        "endChar": 32
+      },
+      "revId": "7126a9033df709904ea6c398fc5210610e4bd86f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f0cffe6e_70c74dd0",
         "filename": "src/objects/backing-store.h",
         "patchSetId": 3
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "9355322a_91da3884",
+        "filename": "src/objects/backing-store.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-04-30T09:26:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0cffe6e_70c74dd0",
+      "range": {
+        "startLine": 49,
+        "startChar": 39,
+        "endLine": 49,
+        "endChar": 47
+      },
+      "revId": "7126a9033df709904ea6c398fc5210610e4bd86f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0483d4af_0b41be80",
         "filename": "src/objects/backing-store.h",
         "patchSetId": 3
@@ -151,6 +295,30 @@
       "writtenOn": "2019-04-26T10:20:27Z",
       "side": 1,
       "message": "make it 1 bit? not sure if compiler packs nicely with our configs otherwise.",
+      "range": {
+        "startLine": 105,
+        "startChar": 7,
+        "endLine": 105,
+        "endChar": 17
+      },
+      "revId": "7126a9033df709904ea6c398fc5210610e4bd86f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "322c0a7a_2e6b37f8",
+        "filename": "src/objects/backing-store.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-04-30T09:26:51Z",
+      "side": 1,
+      "message": "V8 has taught me to be wary of trying to use naked bitfields because of some Windows toolchain issues, but I am going to go ahead and try the 1-bit bool here and see if I get away with it :-)",
+      "parentUuid": "0483d4af_0b41be80",
       "range": {
         "startLine": 105,
         "startChar": 7,
