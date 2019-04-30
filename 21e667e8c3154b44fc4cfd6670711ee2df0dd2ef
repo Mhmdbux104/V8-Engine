@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f37b979c_d5f7c7e2",
+        "filename": "src/message-template.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-04-30T00:09:22Z",
+      "side": 1,
+      "message": "\u0027%\u0027",
+      "range": {
+        "startLine": 401,
+        "startChar": 19,
+        "endLine": 401,
+        "endChar": 20
+      },
+      "revId": "21e667e8c3154b44fc4cfd6670711ee2df0dd2ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8cbc880_36279621",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1579,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-04-30T00:09:22Z",
+      "side": 1,
+      "message": "This comment can go away right?",
+      "revId": "21e667e8c3154b44fc4cfd6670711ee2df0dd2ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a354ca1_c2b3b3ed",
+        "filename": "test/message/fail/class-fields-private-outside-class.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-04-30T00:09:22Z",
+      "side": 1,
+      "message": "Can you add a test case for a lazy parsed class that doesn\u0027t have the private field?\n\nfunction x() {\n  class Foo {\n    constructor () {\n      class Bar { \n        x \u003d this.#foo;\n      }\n    }\n  }\n}",
+      "revId": "21e667e8c3154b44fc4cfd6670711ee2df0dd2ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
