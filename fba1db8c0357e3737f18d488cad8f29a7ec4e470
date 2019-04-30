@@ -46,6 +46,30 @@
       "revId": "fba1db8c0357e3737f18d488cad8f29a7ec4e470",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "106ddf04_9fcfafd6",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-30T13:24:13Z",
+      "side": 0,
+      "message": "Fixed, PTALA.",
+      "parentUuid": "449a8c19_4325f778",
+      "range": {
+        "startLine": 177,
+        "startChar": 2,
+        "endLine": 177,
+        "endChar": 32
+      },
+      "revId": "fba1db8c0357e3737f18d488cad8f29a7ec4e470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
