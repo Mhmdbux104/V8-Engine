@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d199cdda_0f79e1f2",
+        "filename": "src/arm/macro-assembler-arm.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-30T09:45:40Z",
+      "side": 1,
+      "message": "This should say \"Allocate stack space ...\" now (also in the other platforms).",
+      "revId": "9ffab0c5da8e399e0f07640f64da192749a8df40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fed68bb_d11be01f",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2328,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-30T09:45:40Z",
+      "side": 1,
+      "message": "Thanks for improving the code here!\nOne more thing: This \"leaq\" could just be a \"shlq(rbx, kSystemPointerSizeLog2)\".",
+      "revId": "9ffab0c5da8e399e0f07640f64da192749a8df40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
