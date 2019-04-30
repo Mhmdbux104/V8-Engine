@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6746fd49_a422521c",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-30T07:18:56Z",
+      "side": 1,
+      "message": "This is the reland change? LGTM.",
+      "revId": "a40061910dc7a32c0b5fbd8f914f2881bb472580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
