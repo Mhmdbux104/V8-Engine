@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83632e99_c4407e0f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-30T08:47:39Z",
+      "side": 1,
+      "message": "nit: in contrast to the local variables below, const does not add any value here IMO. It\u0027s also not common on the code base.",
+      "revId": "b410057e40c5d2a5119fbbd2b832cbc778eaf7d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89e9fdf6_b1eb96e7",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-30T08:47:39Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "b410057e40c5d2a5119fbbd2b832cbc778eaf7d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33b1621a_6edda0c3",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-30T08:47:39Z",
+      "side": 1,
+      "message": "nit: no need for curly braces.",
+      "revId": "b410057e40c5d2a5119fbbd2b832cbc778eaf7d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
