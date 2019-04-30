@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ee8b0f4_91208b51",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-04-30T13:21:39Z",
+      "side": 1,
+      "message": "This changes the output format from strings to floats, but from what I can see the recipe should be handling this fine as it maps them back to float anyway:\n\n  values \u003d map(float, trace[\u0027results\u0027])\n\nOriginally, stringification was introduced here: https://codereview.chromium.org/811483008/",
+      "revId": "06400f61a27c2002469e624780e5862aff7643cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
