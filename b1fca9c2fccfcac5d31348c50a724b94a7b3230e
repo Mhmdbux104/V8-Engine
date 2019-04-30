@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e87573b2_de193181",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-30T14:26:55Z",
+      "side": 1,
+      "message": "This is the first return that\u0027s not \"return false\" (before, we only returned on error). WDYT about rewriting this to keep that style?\nif (table.type \u003d\u003d kWasmAnyFunc \u0026\u0026 !InitializeImportedIndirectFunctionTable(...)) {\n  return false;\n}",
+      "revId": "b1fca9c2fccfcac5d31348c50a724b94a7b3230e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8d6c88c_f090322b",
+        "filename": "test/mjsunit/wasm/anyref-table.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-30T14:26:55Z",
+      "side": 1,
+      "message": "For robustness of the test, could you add the expected error message (or a regexp for that) as third argument to assertThrows?",
+      "revId": "b1fca9c2fccfcac5d31348c50a724b94a7b3230e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a718d88_ec644370",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-30T14:26:55Z",
+      "side": 1,
+      "message": "I think you can just write \"let type \u003d imp.type || kWasmAnyFunctionTypeForm;\". And you can think about moving this default to the \"addImportedTable\" method. I think it fits a bit better there.",
+      "revId": "b1fca9c2fccfcac5d31348c50a724b94a7b3230e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
