@@ -22,6 +22,30 @@
       "revId": "5ff19a9f27fd775d2e1d160cbaa2ead19117813d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8abf8c76_9ec332ff",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-30T13:29:38Z",
+      "side": 0,
+      "message": "Yes, we can. Thanks for pointing this out.",
+      "parentUuid": "3134af47_1968050a",
+      "range": {
+        "startLine": 1008,
+        "startChar": 19,
+        "endLine": 1008,
+        "endChar": 31
+      },
+      "revId": "5ff19a9f27fd775d2e1d160cbaa2ead19117813d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
