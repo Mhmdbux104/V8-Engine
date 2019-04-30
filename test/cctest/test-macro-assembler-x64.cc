@@ -449,8 +449,9 @@ TEST(EmbeddedObj) {
 
   CodeDesc desc;
   masm->GetCode(isolate, &desc);
-  Handle<Code> code =
-      isolate->factory()->NewCode(desc, Code::STUB, Handle<Code>());
+  Handle<Code> code = Factory::CodeBuilder(isolate, desc, Code::STUB)
+                          .set_self_reference(masm->CodeObject())
+                          .Build();
 #ifdef OBJECT_PRINT
   StdoutStream os;
   code->Print(os);
