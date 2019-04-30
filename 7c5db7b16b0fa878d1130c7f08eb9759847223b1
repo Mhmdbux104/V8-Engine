@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b6d10f95_5e1d4452",
+        "filename": "src/builtins/array-map.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-04-30T06:47:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fb7d129_4a8f9aa8",
+      "range": {
+        "startLine": 220,
+        "startChar": 17,
+        "endLine": 220,
+        "endChar": 26
+      },
+      "revId": "7c5db7b16b0fa878d1130c7f08eb9759847223b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88594201_b5be9584",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "7c5db7b16b0fa878d1130c7f08eb9759847223b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03f60a0c_ee953be8",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-04-30T06:47:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88594201_b5be9584",
+      "range": {
+        "startLine": 272,
+        "startChar": 25,
+        "endLine": 272,
+        "endChar": 26
+      },
+      "revId": "7c5db7b16b0fa878d1130c7f08eb9759847223b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "6205adb3_edcf4323",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-04-30T06:47:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b393472e_4d6b985c",
+      "range": {
+        "startLine": 1272,
+        "startChar": 6,
+        "endLine": 1277,
+        "endChar": 64
+      },
+      "revId": "7c5db7b16b0fa878d1130c7f08eb9759847223b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e0de3ab_1514dd70",
         "filename": "src/torque/implementation-visitor.h",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "7c5db7b16b0fa878d1130c7f08eb9759847223b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17cc704d_0c02208e",
+        "filename": "src/torque/implementation-visitor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-04-30T06:47:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e0de3ab_1514dd70",
+      "range": {
+        "startLine": 259,
+        "startChar": 2,
+        "endLine": 260,
+        "endChar": 70
+      },
+      "revId": "7c5db7b16b0fa878d1130c7f08eb9759847223b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "a10a8eae_080419cf",
+        "filename": "src/torque/types.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-04-30T06:47:33Z",
+      "side": 1,
+      "message": "As discussed offline, this is indeed needed.",
+      "parentUuid": "f3ab5d32_1d9b7f2f",
+      "range": {
+        "startLine": 443,
+        "startChar": 31,
+        "endLine": 443,
+        "endChar": 65
+      },
+      "revId": "7c5db7b16b0fa878d1130c7f08eb9759847223b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ce512a7_f324d85d",
         "filename": "test/torque/test-torque.tq",
         "patchSetId": 3
@@ -137,6 +257,30 @@
       "revId": "7c5db7b16b0fa878d1130c7f08eb9759847223b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6225eb37_82c01c19",
+        "filename": "test/torque/test-torque.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-04-30T06:47:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ce512a7_f324d85d",
+      "range": {
+        "startLine": 771,
+        "startChar": 0,
+        "endLine": 773,
+        "endChar": 44
+      },
+      "revId": "7c5db7b16b0fa878d1130c7f08eb9759847223b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
