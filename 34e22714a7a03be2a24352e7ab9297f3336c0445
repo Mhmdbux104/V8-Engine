@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f39a3b3_7e57296b",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 10592,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-04-30T15:10:43Z",
+      "side": 1,
+      "message": "PACKED and HOLEY variants of elements kinds used to be adjacent. If you restore this we could use a range check?",
+      "revId": "34e22714a7a03be2a24352e7ab9297f3336c0445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
