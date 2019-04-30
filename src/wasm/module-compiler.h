@@ -14,6 +14,7 @@
 #include "src/wasm/compilation-environment.h"
 #include "src/wasm/wasm-features.h"
 #include "src/wasm/wasm-module.h"
+#include "src/wasm/wasm-result.h"
 
 namespace v8 {
 namespace internal {
@@ -31,7 +32,6 @@ namespace wasm {
 
 struct CompilationEnv;
 class CompilationResultResolver;
-class ErrorThrower;
 class ModuleCompiler;
 class NativeModule;
 class WasmCode;
@@ -66,7 +66,7 @@ class AsyncCompileJob {
  public:
   AsyncCompileJob(Isolate* isolate, const WasmFeatures& enabled_features,
                   std::unique_ptr<byte[]> bytes_copy, size_t length,
-                  Handle<Context> context,
+                  Handle<Context> context, ErrorThrower thrower,
                   std::shared_ptr<CompilationResultResolver> resolver);
   ~AsyncCompileJob();
 
@@ -148,6 +148,7 @@ class AsyncCompileJob {
   void NextStep(Args&&... args);
 
   Isolate* const isolate_;
+  ErrorThrower thrower_;
   const WasmFeatures enabled_features_;
   // Copy of the module wire bytes, moved into the {native_module_} on its
   // creation.

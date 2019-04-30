@@ -1120,8 +1120,9 @@ std::shared_ptr<NativeModule> CompileToNativeModule(
 AsyncCompileJob::AsyncCompileJob(
     Isolate* isolate, const WasmFeatures& enabled,
     std::unique_ptr<byte[]> bytes_copy, size_t length, Handle<Context> context,
-    std::shared_ptr<CompilationResultResolver> resolver)
+    ErrorThrower thrower, std::shared_ptr<CompilationResultResolver> resolver)
     : isolate_(isolate),
+      thrower_(std::move(thrower)),
       enabled_features_(enabled),
       bytes_copy_(std::move(bytes_copy)),
       wire_bytes_(bytes_copy_.get(), bytes_copy_.get() + length),
@@ -1287,23 +1288,21 @@ void AsyncCompileJob::FinishCompile() {
 }
 
 void AsyncCompileJob::DecodeFailed(const WasmError& error) {
-  ErrorThrower thrower(isolate_, "WebAssembly.compile()");
-  thrower.CompileFailed(error);
+  thrower_.CompileFailed(error);
   // {job} keeps the {this} pointer alive.
   std::shared_ptr<AsyncCompileJob> job =
       isolate_->wasm_engine()->RemoveCompileJob(this);
-  resolver_->OnCompilationFailed(thrower.Reify());
+  resolver_->OnCompilationFailed(thrower_.Reify());
 }
 
 void AsyncCompileJob::AsyncCompileFailed() {
-  ErrorThrower thrower(isolate_, "WebAssembly.compile()");
   ValidateSequentially(native_module_->module(), native_module_.get(),
-                       isolate_->counters(), isolate_->allocator(), &thrower);
-  DCHECK(thrower.error());
+                       isolate_->counters(), isolate_->allocator(), &thrower_);
+  DCHECK(thrower_.error());
   // {job} keeps the {this} pointer alive.
   std::shared_ptr<AsyncCompileJob> job =
       isolate_->wasm_engine()->RemoveCompileJob(this);
-  resolver_->OnCompilationFailed(thrower.Reify());
+  resolver_->OnCompilationFailed(thrower_.Reify());
 }
 
 void AsyncCompileJob::AsyncCompileSucceeded(Handle<WasmModuleObject> result) {
