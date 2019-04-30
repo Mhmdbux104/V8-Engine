@@ -16,6 +16,7 @@
 #include 'src/objects/js-regexp-string-iterator.h'
 #include 'src/objects/module.h'
 #include 'src/objects/stack-frame-info.h'
+#include 'src/objects/template-objects.h'
 #include 'src/builtins/builtins-regexp-gen.h'
 
 type void;
@@ -245,6 +246,8 @@ extern class JSSloppyArgumentsObject extends JSArgumentsObjectWithLength {
   callee: Object;
 }
 
+extern class JSStrictArgumentsObject extends JSArgumentsObjectWithLength {}
+
 extern class JSArrayIterator extends JSObject {
   iterated_object: JSReceiver;
   next_index: Number;
@@ -303,7 +306,42 @@ transient type FastJSArrayWithNoCustomIteration extends FastJSArray;
 
 type NoSharedNameSentinel extends Smi;
 
-type JSModuleNamespace extends JSObject;
+type ModuleInfo extends FixedArray;
+extern class Module extends Struct {
+  Code: SharedFunctionInfo | SharedFunctionInfo | JSFunction |
+      JSGeneratorObject | ModuleInfo;
+  exports: Object;
+  regular_exports: FixedArray;
+  regular_imports: FixedArray;
+  hash: Smi;
+  status: Smi;
+  module_namespace: HeapObject;
+  requested_modules: FixedArray;
+  dfs_index: Smi;
+  dfs_ancestor_index: Smi;
+  exception: Object;
+  script: Script;
+  import_meta: Hole | JSObject;
+}
+
+extern class JSModuleNamespace extends JSObject {
+  module: Module;
+  in_object_fields: Object;
+}
+
+extern class TemplateList extends FixedArray {}
+
+extern class TemplateObjectDescription extends Tuple2 {
+  raw_strings: FixedArray;
+  cooked_strings: FixedArray;
+}
+
+extern class CallHandlerInfo extends Tuple3 {
+  callback: Object;
+  js_callback: Object;
+  data: Object;
+}
+
 type WeakArrayList extends HeapObject;
 
 extern class JSWeakCollection extends JSObject { table: Object; }
