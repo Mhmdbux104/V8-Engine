@@ -274,5 +274,27 @@ TEST(DefaultWorkerThreadsTaskRunnerUnittest, NoIdleTasks) {
   runner.Terminate();
 }
 
+TEST(DefaultWorkerThreadsTaskRunnerUnittest, RunsTasksOnThread) {
+  DefaultWorkerThreadsTaskRunner runner(1, RealTime);
+
+  base::Semaphore semaphore(0);
+  int test_thread_id = base::OS::GetCurrentThreadId();
+
+  EXPECT_FALSE(runner.RunsTasksOnThread(test_thread_id));
+
+  std::unique_ptr<TestTask> task1 = base::make_unique<TestTask>([&] {
+    int task_thread_id = base::OS::GetCurrentThreadId();
+    EXPECT_TRUE(runner.RunsTasksOnThread(task_thread_id));
+    semaphore.Signal();
+  });
+  runner.PostTask(std::move(task1));
+
+  semaphore.Wait();
+  EXPECT_FALSE(runner.RunsTasksOnThread(test_thread_id));
+
+  runner.Terminate();
+  EXPECT_FALSE(runner.RunsTasksOnThread(test_thread_id));
+}
+
 }  // namespace platform
 }  // namespace v8
