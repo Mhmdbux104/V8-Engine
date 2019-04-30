@@ -23,6 +23,14 @@ double DefaultWorkerThreadsTaskRunner::MonotonicallyIncreasingTime() {
   return time_function_();
 }
 
+bool DefaultWorkerThreadsTaskRunner::RunsTasksOnThread(int thread_id) const {
+  base::MutexGuard guard(&lock_);
+  for (auto const& thread : thread_pool_) {
+    if (thread->thread_id() == thread_id) return true;
+  }
+  return false;
+}
+
 void DefaultWorkerThreadsTaskRunner::Terminate() {
   base::MutexGuard guard(&lock_);
   terminated_ = true;
@@ -69,6 +77,7 @@ DefaultWorkerThreadsTaskRunner::WorkerThread::WorkerThread(
 DefaultWorkerThreadsTaskRunner::WorkerThread::~WorkerThread() { Join(); }
 
 void DefaultWorkerThreadsTaskRunner::WorkerThread::Run() {
+  thread_id_.store(base::OS::GetCurrentThreadId(), std::memory_order_release);
   while (std::unique_ptr<Task> task = runner_->GetNext()) {
     task->Run();
   }

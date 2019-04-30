@@ -30,6 +30,8 @@ class V8_PLATFORM_EXPORT DefaultWorkerThreadsTaskRunner
 
   double MonotonicallyIncreasingTime();
 
+  bool RunsTasksOnThread(int thread_id) const;
+
   // v8::TaskRunner implementation.
   void PostTask(std::unique_ptr<Task> task) override;
 
@@ -49,8 +51,11 @@ class V8_PLATFORM_EXPORT DefaultWorkerThreadsTaskRunner
     // This thread attempts to get tasks in a loop from |runner_| and run them.
     void Run() override;
 
+    int thread_id() const { return thread_id_.load(std::memory_order_acquire); }
+
    private:
     DefaultWorkerThreadsTaskRunner* runner_;
+    std::atomic_int thread_id_{0};
 
     DISALLOW_COPY_AND_ASSIGN(WorkerThread);
   };
@@ -60,7 +65,8 @@ class V8_PLATFORM_EXPORT DefaultWorkerThreadsTaskRunner
   std::unique_ptr<Task> GetNext();
 
   bool terminated_ = false;
-  base::Mutex lock_;
+  // Mutable so that RunsTasksOnThread() can be logically const.
+  mutable base::Mutex lock_;
   DelayedTaskQueue queue_;
   std::vector<std::unique_ptr<WorkerThread>> thread_pool_;
   TimeFunction time_function_;
