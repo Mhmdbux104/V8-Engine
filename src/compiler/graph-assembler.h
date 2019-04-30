@@ -284,6 +284,8 @@ class GraphAssembler {
   Node* ExtractCurrentEffect();
 
  private:
+  Node* InsertDecompressionIfNeeded(MachineRepresentation rep, Node* value);
+  Node* InsertCompressionIfNeeded(MachineRepresentation rep, Node* value);
   template <typename... Vars>
   void MergeState(GraphAssemblerLabel<sizeof...(Vars)>* label, Vars... vars);
 
