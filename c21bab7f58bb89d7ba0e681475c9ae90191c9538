@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc8657aa_69054fb9",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-04-30T10:28:40Z",
+      "side": 1,
+      "message": "It feels like \"| Undefined\" would be more natural here.",
+      "range": {
+        "startLine": 324,
+        "startChar": 34,
+        "endLine": 324,
+        "endChar": 40
+      },
+      "revId": "c21bab7f58bb89d7ba0e681475c9ae90191c9538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a9cd9cc_53ebbc6b",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3574,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-04-30T10:28:40Z",
+      "side": 1,
+      "message": "Not keen on this \"o\" variable. How about below just doing:\nmessage_obj-\u003eset_shared_info(shared_info.is_null() ? UndefinedConstant() : *shared_info",
+      "range": {
+        "startLine": 3571,
+        "startChar": 1,
+        "endLine": 3574,
+        "endChar": 3
+      },
+      "revId": "c21bab7f58bb89d7ba0e681475c9ae90191c9538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88a12f6b_c3a267db",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3575,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-04-30T10:28:40Z",
+      "side": 1,
+      "message": "No need for this TODO, we rely on it fitting into a Smi in a number of places (including the bytecode offset on the stack frame when we are executing).",
+      "range": {
+        "startLine": 3575,
+        "startChar": 2,
+        "endLine": 3575,
+        "endChar": 71
+      },
+      "revId": "c21bab7f58bb89d7ba0e681475c9ae90191c9538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f309d7e4_d75444ac",
+        "filename": "src/messages.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-04-30T10:28:40Z",
+      "side": 1,
+      "message": "Why not just:\nshared_info \u003d location-\u003eshared();\n\nGiven shared_info should be null if location-\u003eshared() is?",
+      "revId": "c21bab7f58bb89d7ba0e681475c9ae90191c9538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c43dd22_b2902481",
+        "filename": "src/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5621,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-04-30T10:28:40Z",
+      "side": 1,
+      "message": "Inline this into JSFrameSummary and avoid the HasBytecodeArray test (this should always be true).",
+      "range": {
+        "startLine": 5621,
+        "startChar": 11,
+        "endLine": 5621,
+        "endChar": 30
+      },
+      "revId": "c21bab7f58bb89d7ba0e681475c9ae90191c9538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d98890ea_21dcca40",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5780,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-04-30T10:28:40Z",
+      "side": 1,
+      "message": "This would need to change to !shared_info-\u003eIsUndefined() if you make the change suggested above.\n\nAlso, is there any cases where start position would be -1 and we don\u0027t have a shared_info? If not could you add a DCHECK? Otherwise could you collapse the two if\u0027s into a single check?",
+      "range": {
+        "startLine": 5780,
+        "startChar": 8,
+        "endLine": 5780,
+        "endChar": 46
+      },
+      "revId": "c21bab7f58bb89d7ba0e681475c9ae90191c9538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13cb96c3_3226bfa0",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5787,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-04-30T10:28:40Z",
+      "side": 1,
+      "message": "Can you DCHECK position !\u003d -1",
+      "revId": "c21bab7f58bb89d7ba0e681475c9ae90191c9538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
