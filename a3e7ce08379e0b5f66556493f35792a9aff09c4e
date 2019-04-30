@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1039074d_cc641a1d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-04-30T11:33:57Z",
+      "side": 1,
+      "message": "You did?",
+      "range": {
+        "startLine": 18,
+        "startChar": 54,
+        "endLine": 19,
+        "endChar": 49
+      },
+      "revId": "a3e7ce08379e0b5f66556493f35792a9aff09c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
