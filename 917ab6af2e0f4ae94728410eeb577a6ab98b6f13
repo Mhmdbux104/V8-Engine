@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "8dd28022_8e43cad6",
+        "filename": "src/builtins/math.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-04-30T07:15:28Z",
+      "side": 1,
+      "message": "Ah yes, good point. It\u0027d be easy with Torque function pointers but then the call targets would need to be builtins and you\u0027d get some (minor) call overhead). Thanks for checking, the current solution is also okay for me.",
+      "parentUuid": "3f95cd92_06d81f70",
+      "revId": "917ab6af2e0f4ae94728410eeb577a6ab98b6f13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c80abebf_7ed71f5e",
         "filename": "src/builtins/math.tq",
         "patchSetId": 1
