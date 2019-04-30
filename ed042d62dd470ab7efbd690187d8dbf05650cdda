@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a900cde_27a2685d",
+        "filename": "src/value-serializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1872,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-04-30T05:11:16Z",
+      "side": 0,
+      "message": "The reason these are in both the Read as well as the Write methods are to keep track of which isolates need to be broadcasted to. I suppose if the code is changed to know which isolate the shared memory is originally from, the only tracking during deserialization is necessary. I know the tracking/broadcast hasn\u0027t moved over to this CL, but mentioning here anyway as I saw this was removed.",
+      "revId": "ed042d62dd470ab7efbd690187d8dbf05650cdda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

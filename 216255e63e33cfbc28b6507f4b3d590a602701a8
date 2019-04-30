@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f34dced_9358bd54",
+        "filename": "src/asmjs/asm-js.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-04-30T05:11:16Z",
+      "side": 1,
+      "message": "Why is this required to not be detachable?",
+      "revId": "216255e63e33cfbc28b6507f4b3d590a602701a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87790549_05577ab7",
+        "filename": "src/objects/js-array-buffer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-04-30T05:11:16Z",
+      "side": 1,
+      "message": "This does not require an is_wasm_memory() check, IIRC all shared buffers wasm or not are not detachable.",
+      "revId": "216255e63e33cfbc28b6507f4b3d590a602701a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b694c92_98f9e1b7",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-04-30T05:11:16Z",
+      "side": 1,
+      "message": "The is_asmjs_memory check here can be removed because of early return at the beginning of the function. This may be easier to walk through with return statements instead of keeping track of the success variable, eliminating a couple of the else blocks, though I don\u0027t feel very strongly about that.",
+      "range": {
+        "startLine": 1210,
+        "startChar": 26,
+        "endLine": 1210,
+        "endChar": 41
+      },
+      "revId": "216255e63e33cfbc28b6507f4b3d590a602701a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
