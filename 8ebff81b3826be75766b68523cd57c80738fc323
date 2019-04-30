@@ -93,6 +93,30 @@
       "revId": "8ebff81b3826be75766b68523cd57c80738fc323",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d4c32ce_32f33e23",
+        "filename": "tools/js2c.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2019-04-30T09:16:16Z",
+      "side": 1,
+      "message": "s/Paul/Raul/. Am very, very sorry. :-/\n\n-------------\n\nIt\u0027s been a while since I worked on this and I\u0027m not even sure this is being used anymore. It seems the former *.js builtins (that used this) are all *.tq builtins now. There seems to be node.js-specific reference to js2c, though. One more reason to have someone from V8 proper look at this CL.\n\n-------------\n\nI suspect you misunderstand the problem: The issue isn\u0027t really what Python v2-vs-v3 supports. This thing generates a \u0027blob\u0027 that V8 will read into memory and (as a performance optimization) will then point directly into various parts of the blob memory and use them at runtime. Hence, whatever this produces better matches whatever the C++ consumer code expects.\n\nI\u0027m not at all sure that the consuming code is set up to deal with utf-8. I\u0027m uncomfortable with the idea of extending this to support utf-8 without ensuring that the consumer of the data would be capable of reading it. (If Unicode literals are needed in the input, they can still be used, \\uXXXX style.)\n\nIMHO, the acceptable options are:\n- Keep limiting this to ascii. In that case, assert ascii-ness.\n- Extend this to non-ascii. In that case, also verify (\u0026 possibly extend) the receiving code to handle non-ascii in the same fashion. Also add a test case.\n\nNon-options are:\n- Assume the data is ascii, but have weird, silent errors in the generated output or the consumer if it\u0027s not.\n- Extend this code to support full unicode, despite not being sure what the receiver would do with it.\n\nAnyways, I\u0027ll gladly let Yang have the last word on this.",
+      "parentUuid": "e461e682_7ed123fc",
+      "range": {
+        "startLine": 307,
+        "startChar": 18,
+        "endLine": 307,
+        "endChar": 32
+      },
+      "revId": "8ebff81b3826be75766b68523cd57c80738fc323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
