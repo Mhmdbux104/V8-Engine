@@ -161,7 +161,7 @@ class JsonParser final {
   // Parse a single JSON value from input (grammar production JSONValue).
   // A JSON value is either a (double-quoted) string literal, a number literal,
   // one of "true", "false", or "null", or an object or array literal.
-  Handle<Object> ParseJsonValue();
+  Handle<Object> ParseJsonValue(Handle<Map> feedback = Handle<Map>());
 
   // Parse a JSON object literal (grammar production JSONObject).
   // An object literal is a squiggly-braced and comma separated sequence
@@ -169,7 +169,7 @@ class JsonParser final {
   // literal, the value is a JSON value, and the two are separated by a colon.
   // A JSON array doesn't allow numbers and identifiers as keys, like a
   // JavaScript array.
-  Handle<Object> ParseJsonObject();
+  Handle<Object> ParseJsonObject(Handle<Map> feedback);
 
   // Helper for ParseJsonObject. Parses the form "123": obj, which is recorded
   // as an element, not a property.
