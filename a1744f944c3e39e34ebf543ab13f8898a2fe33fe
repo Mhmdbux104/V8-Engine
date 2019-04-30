@@ -95,6 +95,29 @@
     },
     {
       "key": {
+        "uuid": "2ec8a26b_e5f37da2",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-04-30T10:37:42Z",
+      "side": 1,
+      "message": "So far we only use BaseRecordWrite in the write barrier and don\u0027t expose it outside.",
+      "range": {
+        "startLine": 135,
+        "startChar": 10,
+        "endLine": 135,
+        "endChar": 25
+      },
+      "revId": "a1744f944c3e39e34ebf543ab13f8898a2fe33fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d2906b12_8e37a4dd",
         "filename": "src/heap/incremental-marking.cc",
         "patchSetId": 1
