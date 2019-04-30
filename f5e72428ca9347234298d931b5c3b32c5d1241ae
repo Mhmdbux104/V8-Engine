@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0632362a_7a150202",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-30T14:30:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6c8667a_6b95a5a7",
+      "range": {
+        "startLine": 7,
+        "startChar": 14,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "f5e72428ca9347234298d931b5c3b32c5d1241ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "171a6bab_a48e920f",
         "filename": "src/wasm/wasm-code-manager.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "f5e72428ca9347234298d931b5c3b32c5d1241ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bb46125_e911c4f7",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-30T14:30:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "171a6bab_a48e920f",
+      "range": {
+        "startLine": 308,
+        "startChar": 53,
+        "endLine": 308,
+        "endChar": 62
+      },
+      "revId": "f5e72428ca9347234298d931b5c3b32c5d1241ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
