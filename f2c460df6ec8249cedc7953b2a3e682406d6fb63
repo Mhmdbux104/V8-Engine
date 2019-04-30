@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd9c0ccb_12f00a2b",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-04-30T14:19:57Z",
+      "side": 0,
+      "message": "Cleanups",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 333,
+        "endChar": 6
+      },
+      "revId": "f2c460df6ec8249cedc7953b2a3e682406d6fb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
