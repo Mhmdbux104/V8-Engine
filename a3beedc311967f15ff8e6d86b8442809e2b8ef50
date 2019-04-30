@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "aafdde87_62dad8a9",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-30T14:05:33Z",
+      "side": 1,
+      "message": "Done. Also applied this suggestion to local variables.",
+      "parentUuid": "20c76815_ed9e3ac1",
+      "revId": "a3beedc311967f15ff8e6d86b8442809e2b8ef50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c80171a7_39838085",
         "filename": "src/wasm/wasm-engine.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "a3beedc311967f15ff8e6d86b8442809e2b8ef50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfb7da1e_9e9d53a0",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-04-30T14:05:33Z",
+      "side": 1,
+      "message": "Done. Also applied this suggestion to similar changes.",
+      "parentUuid": "c80171a7_39838085",
+      "revId": "a3beedc311967f15ff8e6d86b8442809e2b8ef50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
