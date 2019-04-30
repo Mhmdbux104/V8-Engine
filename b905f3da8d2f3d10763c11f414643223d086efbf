@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4b163eb6_25c9de2c",
+        "filename": "src/libplatform/tracing/perfetto-consumer.h",
+        "patchSetId": 48
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-30T11:15:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b01dfdd2_2e2596f2",
+      "range": {
+        "startLine": 26,
+        "startChar": 40,
+        "endLine": 26,
+        "endChar": 49
+      },
+      "revId": "b905f3da8d2f3d10763c11f414643223d086efbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8af72803_042f2826",
         "filename": "src/libplatform/tracing/perfetto-shared-memory.cc",
         "patchSetId": 48
@@ -45,6 +69,30 @@
       "revId": "b905f3da8d2f3d10763c11f414643223d086efbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45ac516c_c11f7ebc",
+        "filename": "src/libplatform/tracing/perfetto-shared-memory.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-30T11:15:55Z",
+      "side": 1,
+      "message": "I\u0027m still not sure about the hard 4 KiB page size - I think some platforms can have different page sizes so I\u0027ll leave this until we\u0027ve resolved the issue. Removed the other comment. We do still assume that |size| is page aligned though",
+      "parentUuid": "8af72803_042f2826",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 4
+      },
+      "revId": "b905f3da8d2f3d10763c11f414643223d086efbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9aefd14a_c5005a75",
+        "filename": "src/libplatform/tracing/perfetto-tasks.h",
+        "patchSetId": 48
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-30T11:15:55Z",
+      "side": 1,
+      "message": "Sounds good, went for the termiante in destructor, simplifies the state of PerfettoTaskRunner",
+      "parentUuid": "4f25ce79_7ad6b5f0",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 39
+      },
+      "revId": "b905f3da8d2f3d10763c11f414643223d086efbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4492a1a2_70371205",
         "filename": "src/libplatform/tracing/perfetto-tracing-controller.cc",
         "patchSetId": 48
@@ -91,6 +163,30 @@
       "revId": "b905f3da8d2f3d10763c11f414643223d086efbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ce682dd_35e77d1c",
+        "filename": "src/libplatform/tracing/perfetto-tracing-controller.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-30T11:15:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4492a1a2_70371205",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 14
+      },
+      "revId": "b905f3da8d2f3d10763c11f414643223d086efbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "0b9b5e78_08fec9de",
+        "filename": "src/libplatform/tracing/perfetto-tracing-controller.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-30T11:15:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a3a1595_239e2905",
+      "range": {
+        "startLine": 41,
+        "startChar": 16,
+        "endLine": 41,
+        "endChar": 24
+      },
+      "revId": "b905f3da8d2f3d10763c11f414643223d086efbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a162688_69efcb63",
         "filename": "src/libplatform/tracing/tracing-controller.cc",
         "patchSetId": 48
@@ -137,6 +257,30 @@
       "revId": "b905f3da8d2f3d10763c11f414643223d086efbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3daa6dfb_41d09e00",
+        "filename": "src/libplatform/tracing/tracing-controller.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-30T11:15:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a162688_69efcb63",
+      "range": {
+        "startLine": 277,
+        "startChar": 49,
+        "endLine": 277,
+        "endChar": 51
+      },
+      "revId": "b905f3da8d2f3d10763c11f414643223d086efbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

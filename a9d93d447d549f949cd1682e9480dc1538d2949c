@@ -402,6 +402,30 @@
     },
     {
       "key": {
+        "uuid": "eb74f682_076561e1",
+        "filename": "src/libplatform/tracing/perfetto-tracing-context.h",
+        "patchSetId": 46
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-30T11:15:55Z",
+      "side": 1,
+      "message": "Maybe it\u0027s possible to put a destroy hook into V8\u0027s Task implementation because I think all threads should go through that. Then at the end of the main Run loop we have a spot to run destructors.\n\npthread_key_create() with a destructor seems to work (compile at least) in V8 but we\u0027d need something for Windows.\n\nThe chrome implementation borders on blood-magic: https://cs.chromium.org/chromium/src/base/threading/thread_local_storage_win.cc?l\u003d89\u0026rcl\u003dc90fd5ec29c653d0edfc6e6f9d97685729e72e84 from this article: https://www.codeproject.com/Articles/8113/Thread-Local-Storage-The-C-Way\nI\u0027m really hesitant to follow this approach in V8. Ideally we could just pull in the chrome implementation of TLS destructors but we have our own TLS so the two implementations might be confusing.\n\nWe could also do something like an atomic count of threads currently using their TLS writer and TearDown() can busy-wait on it to be 0. Once it\u0027s 0 and perfetto_recording_ is false, the TLS writers can\u0027t be used anymore and are safe to delete. Basically the same ideas as a mutex. Need to look at the overhead of that.\n\nI changed the AddTraceEventMultiThreaded test so that it fails on TSAN because of this race.\n\nI added a TODO, let\u0027s address as a follow-up",
+      "parentUuid": "ff24c993_1fea45e7",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 15
+      },
+      "revId": "a9d93d447d549f949cd1682e9480dc1538d2949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e37797be_d09a47fc",
         "filename": "src/libplatform/tracing/perfetto-tracing-context.h",
         "patchSetId": 46
@@ -649,6 +673,30 @@
       "side": 1,
       "message": "Thanks, I like the way it looks! Moving these things to the constructor/destructor sounds fine to me too, but I think the current shape works too. Up to you!",
       "parentUuid": "69782e73_2ccfd916",
+      "range": {
+        "startLine": 280,
+        "startChar": 7,
+        "endLine": 280,
+        "endChar": 17
+      },
+      "revId": "a9d93d447d549f949cd1682e9480dc1538d2949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13eae845_4037271d",
+        "filename": "src/libplatform/tracing/tracing-controller.cc",
+        "patchSetId": 46
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-04-30T11:15:55Z",
+      "side": 1,
+      "message": "I\u0027ll leave as-is for now. Might change a bit in follow-ups still.",
+      "parentUuid": "3c801603_6e77a331",
       "range": {
         "startLine": 280,
         "startChar": 7,
