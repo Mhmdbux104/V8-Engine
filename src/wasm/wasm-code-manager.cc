@@ -1005,16 +1005,37 @@ void NativeModule::SetWireBytes(OwnedVector<const uint8_t> wire_bytes) {
   }
 }
 
+namespace {
+void PropagateSortedOwnedCodePortion(
+    std::vector<std::unique_ptr<WasmCode>>* owned_code,
+    size_t* owned_code_sorted_portion) {
+  DCHECK_LE(*owned_code_sorted_portion, owned_code->size());
+  if (owned_code->empty()) return;
+  if (*owned_code_sorted_portion == 0) ++*owned_code_sorted_portion;
+  while (*owned_code_sorted_portion < owned_code->size() &&
+         (*owned_code)[*owned_code_sorted_portion - 1]->instruction_start() <=
+             (*owned_code)[*owned_code_sorted_portion]->instruction_start()) {
+    ++*owned_code_sorted_portion;
+  }
+}
+
+void SortOwnedCodeVector(std::vector<std::unique_ptr<WasmCode>>* owned_code,
+                         size_t* owned_code_sorted_portion) {
+  DCHECK_LT(*owned_code_sorted_portion, owned_code->size());
+  std::sort(owned_code->begin(), owned_code->end(),
+            [](const std::unique_ptr<WasmCode>& code1,
+               const std::unique_ptr<WasmCode>& code2) {
+              return code1->instruction_start() < code2->instruction_start();
+            });
+  *owned_code_sorted_portion = owned_code->size();
+}
+}  // namespace
+
 WasmCode* NativeModule::Lookup(Address pc) const {
   base::MutexGuard lock(&allocation_mutex_);
   if (owned_code_.empty()) return nullptr;
   // First update the sorted portion counter.
-  if (owned_code_sorted_portion_ == 0) ++owned_code_sorted_portion_;
-  while (owned_code_sorted_portion_ < owned_code_.size() &&
-         owned_code_[owned_code_sorted_portion_ - 1]->instruction_start() <=
-             owned_code_[owned_code_sorted_portion_]->instruction_start()) {
-    ++owned_code_sorted_portion_;
-  }
+  PropagateSortedOwnedCodePortion(&owned_code_, &owned_code_sorted_portion_);
   // Execute at most two rounds: First check whether the {pc} is within the
   // sorted portion of {owned_code_}. If it's not, then sort the whole vector
   // and retry.
@@ -1036,12 +1057,7 @@ WasmCode* NativeModule::Lookup(Address pc) const {
       }
     }
     if (owned_code_sorted_portion_ == owned_code_.size()) return nullptr;
-    std::sort(owned_code_.begin(), owned_code_.end(),
-              [](const std::unique_ptr<WasmCode>& code1,
-                 const std::unique_ptr<WasmCode>& code2) {
-                return code1->instruction_start() < code2->instruction_start();
-              });
-    owned_code_sorted_portion_ = owned_code_.size();
+    SortOwnedCodeVector(&owned_code_, &owned_code_sorted_portion_);
   }
 }
 
@@ -1407,17 +1423,53 @@ bool NativeModule::IsRedirectedToInterpreter(uint32_t func_index) {
 }
 
 void NativeModule::FreeCode(Vector<WasmCode* const> codes) {
-  // For now, we neither free the {WasmCode} objects, nor do we free any code.
-  // We just zap the code to ensure it's not executed any more.
-  // TODO(clemensh): Actually free the {WasmCode} objects and the code pages.
+  // For now, we only free the {WasmCode} objects and zap the code they referred
+  // to. We do not actually free the code pages yet.
+  // TODO(clemensh): Actually free the underlying code pages.
+  // TODO(clemensh): Unregister trap handler indexes.
+
+  // Sort code by instruction start.
+  OwnedVector<WasmCode*> sorted_codes = OwnedVector<WasmCode*>::Of(codes);
+  std::sort(sorted_codes.begin(), sorted_codes.end(),
+            [](WasmCode* a, WasmCode* b) {
+              return a->instruction_start() < b->instruction_start();
+            });
+
+  // Zap code area.
   size_t code_size = 0;
-  for (WasmCode* code : codes) {
+  for (WasmCode* code : sorted_codes) {
     ZapCode(code->instruction_start(), code->instructions().size());
     FlushInstructionCache(code->instruction_start(),
                           code->instructions().size());
     code_size += code->instructions().size();
   }
   freed_code_size_.fetch_add(code_size);
+
+  // Free the {WasmCode} objects. Handle the fast path first, where all objects
+  // to be removed are within [0, owned_code_sorted_portion_).
+  base::MutexGuard guard(&allocation_mutex_);
+  PropagateSortedOwnedCodePortion(&owned_code_, &owned_code_sorted_portion_);
+  size_t removed = 0;
+  size_t to_be_removed = sorted_codes.size();
+  for (bool is_sorted : {false, true}) {
+    for (auto it = owned_code_.begin(), end = owned_code_.end(); it != end;
+         ++it) {
+      if (removed < to_be_removed &&
+          sorted_codes[removed]->instruction_start() ==
+              (*it)->instruction_start()) {
+        ++removed;
+      } else if (removed > 0) {
+        *(it - removed) = std::move(*it);
+      }
+    }
+    // Remove the (now empty) elements that were moved to the front.
+    owned_code_.erase(owned_code_.end() - removed, owned_code_.end());
+    // After sorting, we can always take this exit.
+    DCHECK_IMPLIES(is_sorted, removed == to_be_removed);
+    if (removed == to_be_removed) break;
+    // Otherwise, sort and repeat.
+    SortOwnedCodeVector(&owned_code_, &owned_code_sorted_portion_);
+  }
 }
 
 void WasmCodeManager::FreeNativeModule(NativeModule* native_module) {
