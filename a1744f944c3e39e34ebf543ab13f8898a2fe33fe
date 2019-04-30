@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "71c57735_45329be4",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-04-30T14:31:07Z",
+      "side": 1,
+      "message": "The field is initialized to 0 for all memory chunks:\nhttps://cs.chromium.org/chromium/src/v8/src/heap/spaces.cc?rcl\u003d3afdcff21e1bec350e0be069f1bf77cae2f11f09\u0026l\u003d639\n\nI can change it to start with kStartOffset for fixed arrays, but prefer to do it in a separate CL.",
+      "parentUuid": "4766af34_2e8a8795",
+      "range": {
+        "startLine": 333,
+        "startChar": 25,
+        "endLine": 333,
+        "endChar": 36
+      },
+      "revId": "a1744f944c3e39e34ebf543ab13f8898a2fe33fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99024d1b_766dd8f7",
         "filename": "src/heap/incremental-marking.cc",
         "patchSetId": 1
@@ -118,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "b82606e0_acd7af35",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-04-30T14:31:07Z",
+      "side": 1,
+      "message": "This function (RecordWrites) is a write barrier similar to RecordWriteSlow",
+      "parentUuid": "2ec8a26b_e5f37da2",
+      "range": {
+        "startLine": 135,
+        "startChar": 10,
+        "endLine": 135,
+        "endChar": 25
+      },
+      "revId": "a1744f944c3e39e34ebf543ab13f8898a2fe33fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2906b12_8e37a4dd",
         "filename": "src/heap/incremental-marking.cc",
         "patchSetId": 1
@@ -138,6 +186,30 @@
       "revId": "a1744f944c3e39e34ebf543ab13f8898a2fe33fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "776b6d54_0d76faef",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-04-30T14:31:07Z",
+      "side": 1,
+      "message": "RevisitObject should not be called if concurrent marker can see and process the object.",
+      "parentUuid": "d2906b12_8e37a4dd",
+      "range": {
+        "startLine": 757,
+        "startChar": 29,
+        "endLine": 757,
+        "endChar": 40
+      },
+      "revId": "a1744f944c3e39e34ebf543ab13f8898a2fe33fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
