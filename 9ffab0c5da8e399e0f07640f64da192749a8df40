@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4ebdc33f_e6dc1379",
+        "filename": "src/arm/macro-assembler-arm.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-04-30T16:16:39Z",
+      "side": 1,
+      "message": "Yep, missed that during the rename. Thanks!",
+      "parentUuid": "d199cdda_0f79e1f2",
+      "revId": "9ffab0c5da8e399e0f07640f64da192749a8df40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "315a6ee4_403fb4ac",
         "filename": "src/builtins/arm/builtins-arm.cc",
         "patchSetId": 13
@@ -33,6 +51,24 @@
       "revId": "9ffab0c5da8e399e0f07640f64da192749a8df40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0915d3a7_0a98285d",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2093,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-04-30T16:16:39Z",
+      "side": 1,
+      "message": "Great catch, thanks!",
+      "parentUuid": "315a6ee4_403fb4ac",
+      "revId": "9ffab0c5da8e399e0f07640f64da192749a8df40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "47348841_72a5b2af",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2475,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-04-30T16:16:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdf5c541_0f44da89",
+      "revId": "9ffab0c5da8e399e0f07640f64da192749a8df40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4fed68bb_d11be01f",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 13
@@ -67,6 +121,24 @@
       "revId": "9ffab0c5da8e399e0f07640f64da192749a8df40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f18e7db7_59ade13c",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2328,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-04-30T16:16:39Z",
+      "side": 1,
+      "message": "Good point.",
+      "parentUuid": "4fed68bb_d11be01f",
+      "revId": "9ffab0c5da8e399e0f07640f64da192749a8df40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

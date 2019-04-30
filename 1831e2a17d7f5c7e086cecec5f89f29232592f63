@@ -162,6 +162,24 @@
     },
     {
       "key": {
+        "uuid": "769ba4ba_aec01f3a",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1321,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-04-30T16:16:39Z",
+      "side": 1,
+      "message": "Oh, good point. That makes sense, thanks!",
+      "parentUuid": "0ecc021f_c6c3cbbe",
+      "revId": "1831e2a17d7f5c7e086cecec5f89f29232592f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0b05f6d_f9a19281",
         "filename": "src/arm/macro-assembler-arm.h",
         "patchSetId": 10
@@ -318,6 +336,24 @@
       "revId": "1831e2a17d7f5c7e086cecec5f89f29232592f63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37145dea_9be05759",
+        "filename": "src/arm64/macro-assembler-arm64-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-04-30T16:16:39Z",
+      "side": 1,
+      "message": "Okay, thanks everyone for the feedback. Lots of good discussion here. I\u0027m happy to with leave it as-is and address any issues later if we see them. One more thing to mention: all of the documentation I\u0027ve found says the compiler should assume only a single page of guard space, but every crash dump I can remember had three pages of guard space, so Windows might be over-allocating a little to save us from these edge cases.",
+      "parentUuid": "7c03387b_477d462e",
+      "revId": "1831e2a17d7f5c7e086cecec5f89f29232592f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -510,6 +546,24 @@
       "side": 1,
       "message": "Regarding functionality to generate OOL code: no, this does not exist in MacroAssembler. This would have to be done by the user of MacroAssembler.\nAll our assembler classes (Assembler/MacroAssembler/TurboAssembler) should be as close to \"just an assembler\" as possible. In particular, there is no IR involved, so it would be hard to define the OOL code as this level. We could register callbacks (closures like std::function) to be called after first-pass code generation, before retrieving the generated code, but I am not convinced that we should implement this at the assembler level.",
       "parentUuid": "3b205049_4f7f3af0",
+      "revId": "1831e2a17d7f5c7e086cecec5f89f29232592f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5fff2ed2_eb69e7d2",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2094,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-04-30T16:16:39Z",
+      "side": 1,
+      "message": "Okay, thanks for the explanation! That makes sense.",
+      "parentUuid": "e8c65c3a_a35216fa",
       "revId": "1831e2a17d7f5c7e086cecec5f89f29232592f63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
