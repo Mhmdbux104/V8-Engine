@@ -19,6 +19,40 @@
     },
     {
       "key": {
+        "uuid": "315a6ee4_403fb4ac",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2093,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2019-04-30T14:16:16Z",
+      "side": 1,
+      "message": "Sorry, I missed this - this should now be a signed comparison here (\"gt\") instead, see https://bugs.chromium.org/p/chromium/issues/detail?id\u003d876210.",
+      "revId": "9ffab0c5da8e399e0f07640f64da192749a8df40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdf5c541_0f44da89",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2475,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2019-04-30T14:16:16Z",
+      "side": 1,
+      "message": "This should actually be a \"gt\" here too, looks like https://chromium-review.googlesource.com/1206870 inadvertently changed it (unlike other architectures, we were not checking the SP against the limit directly here).",
+      "revId": "9ffab0c5da8e399e0f07640f64da192749a8df40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4fed68bb_d11be01f",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 13
