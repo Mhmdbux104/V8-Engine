@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "4766af34_2e8a8795",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-04-30T09:57:51Z",
+      "side": 1,
+      "message": "Do we still need to start from 0? Why don\u0027t we initialize it with FixedArray::BodyDescriptor::kStartOffset?",
+      "range": {
+        "startLine": 333,
+        "startChar": 25,
+        "endLine": 333,
+        "endChar": 36
+      },
+      "revId": "a1744f944c3e39e34ebf543ab13f8898a2fe33fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "99024d1b_766dd8f7",
         "filename": "src/heap/incremental-marking.cc",
         "patchSetId": 1
