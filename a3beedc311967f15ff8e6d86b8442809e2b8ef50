@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20c76815_ed9e3ac1",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-30T13:28:05Z",
+      "side": 1,
+      "message": "This can be const (currently it points to a const char, but the field itself is not const).\nThis would be \"const char* const context_name_\". And I would propose to rename this to something more specific here, like \"api_method_name_\" (also all other occurrences below).",
+      "revId": "a3beedc311967f15ff8e6d86b8442809e2b8ef50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c80171a7_39838085",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-04-30T13:28:05Z",
+      "side": 1,
+      "message": "Can we call this \"kAPIMethodName\", such that at all uses below it\u0027s clear that this is a constant?\n(Similarly below)",
+      "revId": "a3beedc311967f15ff8e6d86b8442809e2b8ef50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
