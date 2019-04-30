@@ -1097,17 +1097,18 @@ enum class StateValueKind : uint8_t {
 class StateValueDescriptor {
  public:
   StateValueDescriptor()
-      : kind_(StateValueKind::kPlain), type_(MachineType::AnyTagged()) {}
+      : kind_(StateValueKind::kPlain),
+        type_(MachineType::TypeCompressedTagged()) {}
 
   static StateValueDescriptor ArgumentsElements(ArgumentsStateType type) {
     StateValueDescriptor descr(StateValueKind::kArgumentsElements,
-                               MachineType::AnyTagged());
+                               MachineType::TypeCompressedTagged());
     descr.args_type_ = type;
     return descr;
   }
   static StateValueDescriptor ArgumentsLength(ArgumentsStateType type) {
     StateValueDescriptor descr(StateValueKind::kArgumentsLength,
-                               MachineType::AnyTagged());
+                               MachineType::TypeCompressedTagged());
     descr.args_type_ = type;
     return descr;
   }
@@ -1116,17 +1117,17 @@ class StateValueDescriptor {
   }
   static StateValueDescriptor OptimizedOut() {
     return StateValueDescriptor(StateValueKind::kOptimizedOut,
-                                MachineType::AnyTagged());
+                                MachineType::TypeCompressedTagged());
   }
   static StateValueDescriptor Recursive(size_t id) {
     StateValueDescriptor descr(StateValueKind::kNested,
-                               MachineType::AnyTagged());
+                               MachineType::TypeCompressedTagged());
     descr.id_ = id;
     return descr;
   }
   static StateValueDescriptor Duplicate(size_t id) {
     StateValueDescriptor descr(StateValueKind::kDuplicate,
-                               MachineType::AnyTagged());
+                               MachineType::TypeCompressedTagged());
     descr.id_ = id;
     return descr;
   }
