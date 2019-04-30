@@ -2075,265 +2075,537 @@ INSTANTIATE_TEST_SUITE_P(InstructionSelectorTest,
                          ::testing::ValuesIn(kMulDPInstructions));
 
 TEST_F(InstructionSelectorTest, Int32MulWithImmediate) {
-  // x * (2^k + 1) -> x + (x << k)
-  TRACED_FORRANGE(int32_t, k, 1, 30) {
-    StreamBuilder m(this, MachineType::Int32(), MachineType::Int32());
-    m.Return(m.Int32Mul(m.Parameter(0), m.Int32Constant((1 << k) + 1)));
-    Stream s = m.Build();
-    ASSERT_EQ(1U, s.size());
-    EXPECT_EQ(kArm64Add32, s[0]->arch_opcode());
-    EXPECT_EQ(kMode_Operand2_R_LSL_I, s[0]->addressing_mode());
-    ASSERT_EQ(3U, s[0]->InputCount());
-    EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[0]->InputAt(1)));
-    EXPECT_EQ(k, s.ToInt32(s[0]->InputAt(2)));
-    EXPECT_EQ(1U, s[0]->OutputCount());
+  // x * (2^j + 2^k) -> (x << j) + (x << k)
+  TRACED_FORRANGE(int32_t, j, 0, 30) {
+    TRACED_FORRANGE(int32_t, k, j + 1, 30) {
+      StreamBuilder m(this, MachineType::Int32(), MachineType::Int32());
+      m.Return(
+          m.Int32Mul(m.Parameter(0), m.Int32Constant((1 << j) + (1 << k))));
+      Stream s = m.Build();
+      if (j == 0) {
+        ASSERT_EQ(1U, s.size());
+        EXPECT_EQ(kArm64Add32, s[0]->arch_opcode());
+        EXPECT_EQ(kMode_Operand2_R_LSL_I, s[0]->addressing_mode());
+        ASSERT_EQ(3U, s[0]->InputCount());
+        EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[0]->InputAt(1)));
+        EXPECT_EQ(k, s.ToInt32(s[0]->InputAt(2)));
+        EXPECT_EQ(1U, s[0]->OutputCount());
+      } else {
+        ASSERT_EQ(2U, s.size());
+        EXPECT_EQ(kArm64Lsl32, s[0]->arch_opcode());
+        ASSERT_EQ(2U, s[0]->InputCount());
+        EXPECT_EQ(j, s.ToInt32(s[0]->InputAt(1)));
+        EXPECT_EQ(1U, s[0]->OutputCount());
+        EXPECT_EQ(kArm64Add32, s[1]->arch_opcode());
+        EXPECT_EQ(kMode_Operand2_R_LSL_I, s[1]->addressing_mode());
+        ASSERT_EQ(3U, s[1]->InputCount());
+        EXPECT_EQ(k, s.ToInt32(s[1]->InputAt(2)));
+        EXPECT_EQ(1U, s[1]->OutputCount());
+        EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[1]->InputAt(1)));
+      }
+    }
   }
-  // (2^k + 1) * x -> x + (x << k)
-  TRACED_FORRANGE(int32_t, k, 1, 30) {
-    StreamBuilder m(this, MachineType::Int32(), MachineType::Int32());
-    m.Return(m.Int32Mul(m.Int32Constant((1 << k) + 1), m.Parameter(0)));
-    Stream s = m.Build();
-    ASSERT_EQ(1U, s.size());
-    EXPECT_EQ(kArm64Add32, s[0]->arch_opcode());
-    EXPECT_EQ(kMode_Operand2_R_LSL_I, s[0]->addressing_mode());
-    ASSERT_EQ(3U, s[0]->InputCount());
-    EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[0]->InputAt(1)));
-    EXPECT_EQ(k, s.ToInt32(s[0]->InputAt(2)));
-    EXPECT_EQ(1U, s[0]->OutputCount());
+  // (2^j + 2^k) * x -> (x << j) + (x << k)
+  TRACED_FORRANGE(int32_t, j, 0, 30) {
+    TRACED_FORRANGE(int32_t, k, j + 1, 30) {
+      StreamBuilder m(this, MachineType::Int32(), MachineType::Int32());
+      m.Return(
+          m.Int32Mul(m.Int32Constant((1 << j) + (1 << k)), m.Parameter(0)));
+      Stream s = m.Build();
+      if (j == 0) {
+        ASSERT_EQ(1U, s.size());
+        EXPECT_EQ(kArm64Add32, s[0]->arch_opcode());
+        EXPECT_EQ(kMode_Operand2_R_LSL_I, s[0]->addressing_mode());
+        ASSERT_EQ(3U, s[0]->InputCount());
+        EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[0]->InputAt(1)));
+        EXPECT_EQ(k, s.ToInt32(s[0]->InputAt(2)));
+        EXPECT_EQ(1U, s[0]->OutputCount());
+      } else {
+        ASSERT_EQ(2U, s.size());
+        EXPECT_EQ(kArm64Lsl32, s[0]->arch_opcode());
+        ASSERT_EQ(2U, s[0]->InputCount());
+        EXPECT_EQ(j, s.ToInt32(s[0]->InputAt(1)));
+        EXPECT_EQ(1U, s[0]->OutputCount());
+        EXPECT_EQ(kArm64Add32, s[1]->arch_opcode());
+        EXPECT_EQ(kMode_Operand2_R_LSL_I, s[1]->addressing_mode());
+        ASSERT_EQ(3U, s[1]->InputCount());
+        EXPECT_EQ(k, s.ToInt32(s[1]->InputAt(2)));
+        EXPECT_EQ(1U, s[1]->OutputCount());
+        EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[1]->InputAt(1)));
+      }
+    }
   }
-  // x * (2^k + 1) + c -> x + (x << k) + c
-  TRACED_FORRANGE(int32_t, k, 1, 30) {
-    StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
-                    MachineType::Int32());
-    m.Return(
-        m.Int32Add(m.Int32Mul(m.Parameter(0), m.Int32Constant((1 << k) + 1)),
-                   m.Parameter(1)));
-    Stream s = m.Build();
-    ASSERT_EQ(2U, s.size());
-    EXPECT_EQ(kArm64Add32, s[0]->arch_opcode());
-    EXPECT_EQ(kArm64Add32, s[1]->arch_opcode());
-    EXPECT_EQ(kMode_Operand2_R_LSL_I, s[0]->addressing_mode());
-    ASSERT_EQ(3U, s[0]->InputCount());
-    EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[0]->InputAt(1)));
-    EXPECT_EQ(k, s.ToInt32(s[0]->InputAt(2)));
-    EXPECT_EQ(1U, s[0]->OutputCount());
+  // x * (2^j + 2^k) + c -> (x << j) + (x << k) + c
+  TRACED_FORRANGE(int32_t, j, 0, 30) {
+    TRACED_FORRANGE(int32_t, k, j + 1, 30) {
+      StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
+                      MachineType::Int32());
+      m.Return(m.Int32Add(
+          m.Int32Mul(m.Parameter(0), m.Int32Constant((1 << j) + (1 << k))),
+          m.Parameter(1)));
+      Stream s = m.Build();
+      if (j == 0) {
+        ASSERT_EQ(2U, s.size());
+        EXPECT_EQ(kArm64Add32, s[0]->arch_opcode());
+        EXPECT_EQ(kArm64Add32, s[1]->arch_opcode());
+        EXPECT_EQ(kMode_Operand2_R_LSL_I, s[0]->addressing_mode());
+        ASSERT_EQ(3U, s[0]->InputCount());
+        EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[0]->InputAt(1)));
+        EXPECT_EQ(k, s.ToInt32(s[0]->InputAt(2)));
+        EXPECT_EQ(1U, s[0]->OutputCount());
+      } else {
+        ASSERT_EQ(3U, s.size());
+        EXPECT_EQ(kArm64Lsl32, s[0]->arch_opcode());
+        ASSERT_EQ(2U, s[0]->InputCount());
+        EXPECT_EQ(j, s.ToInt32(s[0]->InputAt(1)));
+        EXPECT_EQ(1U, s[0]->OutputCount());
+        EXPECT_EQ(kArm64Add32, s[1]->arch_opcode());
+        EXPECT_EQ(kMode_Operand2_R_LSL_I, s[1]->addressing_mode());
+        ASSERT_EQ(3U, s[1]->InputCount());
+        EXPECT_EQ(k, s.ToInt32(s[1]->InputAt(2)));
+        EXPECT_EQ(1U, s[1]->OutputCount());
+        EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[1]->InputAt(1)));
+        EXPECT_EQ(kArm64Add32, s[2]->arch_opcode());
+      }
+    }
   }
-  // (2^k + 1) * x + c -> x + (x << k) + c
-  TRACED_FORRANGE(int32_t, k, 1, 30) {
-    StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
-                    MachineType::Int32());
-    m.Return(
-        m.Int32Add(m.Int32Mul(m.Int32Constant((1 << k) + 1), m.Parameter(0)),
-                   m.Parameter(1)));
-    Stream s = m.Build();
-    ASSERT_EQ(2U, s.size());
-    EXPECT_EQ(kArm64Add32, s[0]->arch_opcode());
-    EXPECT_EQ(kArm64Add32, s[1]->arch_opcode());
-    EXPECT_EQ(kMode_Operand2_R_LSL_I, s[0]->addressing_mode());
-    ASSERT_EQ(3U, s[0]->InputCount());
-    EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[0]->InputAt(1)));
-    EXPECT_EQ(k, s.ToInt32(s[0]->InputAt(2)));
-    EXPECT_EQ(1U, s[0]->OutputCount());
+  // (2^j + 2^k) * x + c -> (x << j) + (x << k) + c
+  TRACED_FORRANGE(int32_t, j, 0, 30) {
+    TRACED_FORRANGE(int32_t, k, j + 1, 30) {
+      StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
+                      MachineType::Int32());
+      m.Return(m.Int32Add(
+          m.Int32Mul(m.Int32Constant((1 << j) + (1 << k)), m.Parameter(0)),
+          m.Parameter(1)));
+      Stream s = m.Build();
+      if (j == 0) {
+        ASSERT_EQ(2U, s.size());
+        EXPECT_EQ(kArm64Add32, s[0]->arch_opcode());
+        EXPECT_EQ(kArm64Add32, s[1]->arch_opcode());
+        EXPECT_EQ(kMode_Operand2_R_LSL_I, s[0]->addressing_mode());
+        ASSERT_EQ(3U, s[0]->InputCount());
+        EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[0]->InputAt(1)));
+        EXPECT_EQ(k, s.ToInt32(s[0]->InputAt(2)));
+        EXPECT_EQ(1U, s[0]->OutputCount());
+      } else {
+        ASSERT_EQ(3U, s.size());
+        EXPECT_EQ(kArm64Lsl32, s[0]->arch_opcode());
+        ASSERT_EQ(2U, s[0]->InputCount());
+        EXPECT_EQ(j, s.ToInt32(s[0]->InputAt(1)));
+        EXPECT_EQ(1U, s[0]->OutputCount());
+        EXPECT_EQ(kArm64Add32, s[1]->arch_opcode());
+        EXPECT_EQ(kMode_Operand2_R_LSL_I, s[1]->addressing_mode());
+        ASSERT_EQ(3U, s[1]->InputCount());
+        EXPECT_EQ(k, s.ToInt32(s[1]->InputAt(2)));
+        EXPECT_EQ(1U, s[1]->OutputCount());
+        EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[1]->InputAt(1)));
+        EXPECT_EQ(kArm64Add32, s[2]->arch_opcode());
+      }
+    }
   }
-  // c + x * (2^k + 1) -> c + x + (x << k)
-  TRACED_FORRANGE(int32_t, k, 1, 30) {
-    StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
-                    MachineType::Int32());
-    m.Return(
-        m.Int32Add(m.Parameter(0),
-                   m.Int32Mul(m.Parameter(1), m.Int32Constant((1 << k) + 1))));
-    Stream s = m.Build();
-    ASSERT_EQ(2U, s.size());
-    EXPECT_EQ(kArm64Add32, s[0]->arch_opcode());
-    EXPECT_EQ(kArm64Add32, s[1]->arch_opcode());
-    EXPECT_EQ(kMode_Operand2_R_LSL_I, s[0]->addressing_mode());
-    ASSERT_EQ(3U, s[0]->InputCount());
-    EXPECT_EQ(s.ToVreg(s[0]->InputAt(1)), s.ToVreg(s[0]->InputAt(1)));
-    EXPECT_EQ(k, s.ToInt32(s[0]->InputAt(2)));
-    EXPECT_EQ(1U, s[0]->OutputCount());
+  // c + x * (2^j + 2^k) -> c + (x << j) + (x << k)
+  TRACED_FORRANGE(int32_t, j, 0, 30) {
+    TRACED_FORRANGE(int32_t, k, j + 1, 30) {
+      StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
+                      MachineType::Int32());
+      m.Return(m.Int32Add(
+          m.Parameter(0),
+          m.Int32Mul(m.Parameter(1), m.Int32Constant((1 << j) + (1 << k)))));
+      Stream s = m.Build();
+      if (j == 0) {
+        ASSERT_EQ(2U, s.size());
+        EXPECT_EQ(kArm64Add32, s[0]->arch_opcode());
+        EXPECT_EQ(kArm64Add32, s[1]->arch_opcode());
+        EXPECT_EQ(kMode_Operand2_R_LSL_I, s[0]->addressing_mode());
+        ASSERT_EQ(3U, s[0]->InputCount());
+        EXPECT_EQ(s.ToVreg(s[0]->InputAt(1)), s.ToVreg(s[0]->InputAt(1)));
+        EXPECT_EQ(k, s.ToInt32(s[0]->InputAt(2)));
+        EXPECT_EQ(1U, s[0]->OutputCount());
+      } else {
+        ASSERT_EQ(3U, s.size());
+        EXPECT_EQ(kArm64Lsl32, s[0]->arch_opcode());
+        ASSERT_EQ(2U, s[0]->InputCount());
+        EXPECT_EQ(j, s.ToInt32(s[0]->InputAt(1)));
+        EXPECT_EQ(1U, s[0]->OutputCount());
+        EXPECT_EQ(kArm64Add32, s[1]->arch_opcode());
+        EXPECT_EQ(kMode_Operand2_R_LSL_I, s[1]->addressing_mode());
+        ASSERT_EQ(3U, s[1]->InputCount());
+        EXPECT_EQ(k, s.ToInt32(s[1]->InputAt(2)));
+        EXPECT_EQ(1U, s[1]->OutputCount());
+        EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[1]->InputAt(1)));
+        EXPECT_EQ(kArm64Add32, s[2]->arch_opcode());
+      }
+    }
   }
-  // c + (2^k + 1) * x -> c + x + (x << k)
-  TRACED_FORRANGE(int32_t, k, 1, 30) {
-    StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
-                    MachineType::Int32());
-    m.Return(
-        m.Int32Add(m.Parameter(0),
-                   m.Int32Mul(m.Int32Constant((1 << k) + 1), m.Parameter(1))));
-    Stream s = m.Build();
-    ASSERT_EQ(2U, s.size());
-    EXPECT_EQ(kArm64Add32, s[0]->arch_opcode());
-    EXPECT_EQ(kArm64Add32, s[1]->arch_opcode());
-    EXPECT_EQ(kMode_Operand2_R_LSL_I, s[0]->addressing_mode());
-    ASSERT_EQ(3U, s[0]->InputCount());
-    EXPECT_EQ(s.ToVreg(s[0]->InputAt(1)), s.ToVreg(s[0]->InputAt(1)));
-    EXPECT_EQ(k, s.ToInt32(s[0]->InputAt(2)));
-    EXPECT_EQ(1U, s[0]->OutputCount());
+  // c + (2^j + 2^k) * x -> c + (x << j) + (x << k)
+  TRACED_FORRANGE(int32_t, j, 0, 30) {
+    TRACED_FORRANGE(int32_t, k, j + 1, 30) {
+      StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
+                      MachineType::Int32());
+      m.Return(m.Int32Add(
+          m.Parameter(0),
+          m.Int32Mul(m.Int32Constant((1 << j) + (1 << k)), m.Parameter(1))));
+      Stream s = m.Build();
+      if (j == 0) {
+        ASSERT_EQ(2U, s.size());
+        EXPECT_EQ(kArm64Add32, s[0]->arch_opcode());
+        EXPECT_EQ(kArm64Add32, s[1]->arch_opcode());
+        EXPECT_EQ(kMode_Operand2_R_LSL_I, s[0]->addressing_mode());
+        ASSERT_EQ(3U, s[0]->InputCount());
+        EXPECT_EQ(s.ToVreg(s[0]->InputAt(1)), s.ToVreg(s[0]->InputAt(1)));
+        EXPECT_EQ(k, s.ToInt32(s[0]->InputAt(2)));
+        EXPECT_EQ(1U, s[0]->OutputCount());
+      } else {
+        ASSERT_EQ(3U, s.size());
+        EXPECT_EQ(kArm64Lsl32, s[0]->arch_opcode());
+        ASSERT_EQ(2U, s[0]->InputCount());
+        EXPECT_EQ(j, s.ToInt32(s[0]->InputAt(1)));
+        EXPECT_EQ(1U, s[0]->OutputCount());
+        EXPECT_EQ(kArm64Add32, s[1]->arch_opcode());
+        EXPECT_EQ(kMode_Operand2_R_LSL_I, s[1]->addressing_mode());
+        ASSERT_EQ(3U, s[1]->InputCount());
+        EXPECT_EQ(k, s.ToInt32(s[1]->InputAt(2)));
+        EXPECT_EQ(1U, s[1]->OutputCount());
+        EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[1]->InputAt(1)));
+        EXPECT_EQ(kArm64Add32, s[2]->arch_opcode());
+      }
+    }
   }
-  // c - x * (2^k + 1) -> c - x + (x << k)
-  TRACED_FORRANGE(int32_t, k, 1, 30) {
-    StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
-                    MachineType::Int32());
-    m.Return(
-        m.Int32Sub(m.Parameter(0),
-                   m.Int32Mul(m.Parameter(1), m.Int32Constant((1 << k) + 1))));
-    Stream s = m.Build();
-    ASSERT_EQ(2U, s.size());
-    EXPECT_EQ(kArm64Add32, s[0]->arch_opcode());
-    EXPECT_EQ(kArm64Sub32, s[1]->arch_opcode());
-    EXPECT_EQ(kMode_Operand2_R_LSL_I, s[0]->addressing_mode());
-    ASSERT_EQ(3U, s[0]->InputCount());
-    EXPECT_EQ(s.ToVreg(s[0]->InputAt(1)), s.ToVreg(s[0]->InputAt(1)));
-    EXPECT_EQ(k, s.ToInt32(s[0]->InputAt(2)));
-    EXPECT_EQ(1U, s[0]->OutputCount());
+  // c - x * (2^j + 2^k) -> c - (x << j) + (x << k)
+  TRACED_FORRANGE(int32_t, j, 0, 30) {
+    TRACED_FORRANGE(int32_t, k, j + 1, 30) {
+      StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
+                      MachineType::Int32());
+      m.Return(m.Int32Sub(
+          m.Parameter(0),
+          m.Int32Mul(m.Parameter(1), m.Int32Constant((1 << j) + (1 << k)))));
+      Stream s = m.Build();
+      if (j == 0) {
+        ASSERT_EQ(2U, s.size());
+        EXPECT_EQ(kArm64Add32, s[0]->arch_opcode());
+        EXPECT_EQ(kArm64Sub32, s[1]->arch_opcode());
+        EXPECT_EQ(kMode_Operand2_R_LSL_I, s[0]->addressing_mode());
+        ASSERT_EQ(3U, s[0]->InputCount());
+        EXPECT_EQ(s.ToVreg(s[0]->InputAt(1)), s.ToVreg(s[0]->InputAt(1)));
+        EXPECT_EQ(k, s.ToInt32(s[0]->InputAt(2)));
+        EXPECT_EQ(1U, s[0]->OutputCount());
+      } else {
+        ASSERT_EQ(3U, s.size());
+        EXPECT_EQ(kArm64Lsl32, s[0]->arch_opcode());
+        ASSERT_EQ(2U, s[0]->InputCount());
+        EXPECT_EQ(j, s.ToInt32(s[0]->InputAt(1)));
+        EXPECT_EQ(1U, s[0]->OutputCount());
+        EXPECT_EQ(kArm64Add32, s[1]->arch_opcode());
+        EXPECT_EQ(kMode_Operand2_R_LSL_I, s[1]->addressing_mode());
+        ASSERT_EQ(3U, s[1]->InputCount());
+        EXPECT_EQ(k, s.ToInt32(s[1]->InputAt(2)));
+        EXPECT_EQ(1U, s[1]->OutputCount());
+        EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[1]->InputAt(1)));
+        EXPECT_EQ(kArm64Sub32, s[2]->arch_opcode());
+      }
+    }
   }
-  // c - (2^k + 1) * x -> c - x + (x << k)
-  TRACED_FORRANGE(int32_t, k, 1, 30) {
-    StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
-                    MachineType::Int32());
-    m.Return(
-        m.Int32Sub(m.Parameter(0),
-                   m.Int32Mul(m.Int32Constant((1 << k) + 1), m.Parameter(1))));
-    Stream s = m.Build();
-    ASSERT_EQ(2U, s.size());
-    EXPECT_EQ(kArm64Add32, s[0]->arch_opcode());
-    EXPECT_EQ(kArm64Sub32, s[1]->arch_opcode());
-    EXPECT_EQ(kMode_Operand2_R_LSL_I, s[0]->addressing_mode());
-    ASSERT_EQ(3U, s[0]->InputCount());
-    EXPECT_EQ(s.ToVreg(s[0]->InputAt(1)), s.ToVreg(s[0]->InputAt(1)));
-    EXPECT_EQ(k, s.ToInt32(s[0]->InputAt(2)));
-    EXPECT_EQ(1U, s[0]->OutputCount());
+  // c - (2^j + 2^k) * x -> c - (x << j) + (x << k)
+  TRACED_FORRANGE(int32_t, j, 0, 30) {
+    TRACED_FORRANGE(int32_t, k, j + 1, 30) {
+      StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
+                      MachineType::Int32());
+      m.Return(m.Int32Sub(
+          m.Parameter(0),
+          m.Int32Mul(m.Int32Constant((1 << j) + (1 << k)), m.Parameter(1))));
+      Stream s = m.Build();
+      if (j == 0) {
+        ASSERT_EQ(2U, s.size());
+        EXPECT_EQ(kArm64Add32, s[0]->arch_opcode());
+        EXPECT_EQ(kArm64Sub32, s[1]->arch_opcode());
+        EXPECT_EQ(kMode_Operand2_R_LSL_I, s[0]->addressing_mode());
+        ASSERT_EQ(3U, s[0]->InputCount());
+        EXPECT_EQ(s.ToVreg(s[0]->InputAt(1)), s.ToVreg(s[0]->InputAt(1)));
+        EXPECT_EQ(k, s.ToInt32(s[0]->InputAt(2)));
+        EXPECT_EQ(1U, s[0]->OutputCount());
+      } else {
+        ASSERT_EQ(3U, s.size());
+        EXPECT_EQ(kArm64Lsl32, s[0]->arch_opcode());
+        ASSERT_EQ(2U, s[0]->InputCount());
+        EXPECT_EQ(j, s.ToInt32(s[0]->InputAt(1)));
+        EXPECT_EQ(1U, s[0]->OutputCount());
+        EXPECT_EQ(kArm64Add32, s[1]->arch_opcode());
+        EXPECT_EQ(kMode_Operand2_R_LSL_I, s[1]->addressing_mode());
+        ASSERT_EQ(3U, s[1]->InputCount());
+        EXPECT_EQ(k, s.ToInt32(s[1]->InputAt(2)));
+        EXPECT_EQ(1U, s[1]->OutputCount());
+        EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[1]->InputAt(1)));
+        EXPECT_EQ(kArm64Sub32, s[2]->arch_opcode());
+      }
+    }
   }
 }
 
 
 TEST_F(InstructionSelectorTest, Int64MulWithImmediate) {
-  // x * (2^k + 1) -> x + (x << k)
-  TRACED_FORRANGE(int64_t, k, 1, 62) {
-    StreamBuilder m(this, MachineType::Int64(), MachineType::Int64());
-    m.Return(m.Int64Mul(m.Parameter(0), m.Int64Constant((1L << k) + 1)));
-    Stream s = m.Build();
-    ASSERT_EQ(1U, s.size());
-    EXPECT_EQ(kArm64Add, s[0]->arch_opcode());
-    EXPECT_EQ(kMode_Operand2_R_LSL_I, s[0]->addressing_mode());
-    ASSERT_EQ(3U, s[0]->InputCount());
-    EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[0]->InputAt(1)));
-    EXPECT_EQ(k, s.ToInt64(s[0]->InputAt(2)));
-    EXPECT_EQ(1U, s[0]->OutputCount());
+  // x * (2^j + 2^k) -> (x << j) + (x << k)
+  TRACED_FORRANGE(int64_t, j, 0, 62) {
+    TRACED_FORRANGE(int64_t, k, j + 1, 62) {
+      StreamBuilder m(this, MachineType::Int64(), MachineType::Int64());
+      m.Return(
+          m.Int64Mul(m.Parameter(0), m.Int64Constant((1L << j) + (1L << k))));
+      Stream s = m.Build();
+      if (j == 0) {
+        ASSERT_EQ(1U, s.size());
+        EXPECT_EQ(kArm64Add, s[0]->arch_opcode());
+        EXPECT_EQ(kMode_Operand2_R_LSL_I, s[0]->addressing_mode());
+        ASSERT_EQ(3U, s[0]->InputCount());
+        EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[0]->InputAt(1)));
+        EXPECT_EQ(k, s.ToInt64(s[0]->InputAt(2)));
+        EXPECT_EQ(1U, s[0]->OutputCount());
+      } else {
+        ASSERT_EQ(2U, s.size());
+        EXPECT_EQ(kArm64Lsl, s[0]->arch_opcode());
+        ASSERT_EQ(2U, s[0]->InputCount());
+        EXPECT_EQ(j, s.ToInt64(s[0]->InputAt(1)));
+        EXPECT_EQ(1U, s[0]->OutputCount());
+        EXPECT_EQ(kArm64Add, s[1]->arch_opcode());
+        EXPECT_EQ(kMode_Operand2_R_LSL_I, s[1]->addressing_mode());
+        ASSERT_EQ(3U, s[1]->InputCount());
+        EXPECT_EQ(k, s.ToInt64(s[1]->InputAt(2)));
+        EXPECT_EQ(1U, s[1]->OutputCount());
+        EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[1]->InputAt(1)));
+      }
+    }
   }
-  // (2^k + 1) * x -> x + (x << k)
-  TRACED_FORRANGE(int64_t, k, 1, 62) {
-    StreamBuilder m(this, MachineType::Int64(), MachineType::Int64());
-    m.Return(m.Int64Mul(m.Int64Constant((1L << k) + 1), m.Parameter(0)));
-    Stream s = m.Build();
-    ASSERT_EQ(1U, s.size());
-    EXPECT_EQ(kArm64Add, s[0]->arch_opcode());
-    EXPECT_EQ(kMode_Operand2_R_LSL_I, s[0]->addressing_mode());
-    ASSERT_EQ(3U, s[0]->InputCount());
-    EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[0]->InputAt(1)));
-    EXPECT_EQ(k, s.ToInt64(s[0]->InputAt(2)));
-    EXPECT_EQ(1U, s[0]->OutputCount());
+  // (2^j + 2^k) * x -> (x << j) + (x << k)
+  TRACED_FORRANGE(int64_t, j, 0, 62) {
+    TRACED_FORRANGE(int64_t, k, j + 1, 62) {
+      StreamBuilder m(this, MachineType::Int64(), MachineType::Int64());
+      m.Return(
+          m.Int64Mul(m.Int64Constant((1L << j) + (1L << k)), m.Parameter(0)));
+      Stream s = m.Build();
+      if (j == 0) {
+        ASSERT_EQ(1U, s.size());
+        EXPECT_EQ(kArm64Add, s[0]->arch_opcode());
+        EXPECT_EQ(kMode_Operand2_R_LSL_I, s[0]->addressing_mode());
+        ASSERT_EQ(3U, s[0]->InputCount());
+        EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[0]->InputAt(1)));
+        EXPECT_EQ(k, s.ToInt64(s[0]->InputAt(2)));
+        EXPECT_EQ(1U, s[0]->OutputCount());
+      } else {
+        ASSERT_EQ(2U, s.size());
+        EXPECT_EQ(kArm64Lsl, s[0]->arch_opcode());
+        ASSERT_EQ(2U, s[0]->InputCount());
+        EXPECT_EQ(j, s.ToInt64(s[0]->InputAt(1)));
+        EXPECT_EQ(1U, s[0]->OutputCount());
+        EXPECT_EQ(kArm64Add, s[1]->arch_opcode());
+        EXPECT_EQ(kMode_Operand2_R_LSL_I, s[1]->addressing_mode());
+        ASSERT_EQ(3U, s[1]->InputCount());
+        EXPECT_EQ(k, s.ToInt64(s[1]->InputAt(2)));
+        EXPECT_EQ(1U, s[1]->OutputCount());
+        EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[1]->InputAt(1)));
+      }
+    }
   }
-  // x * (2^k + 1) + c -> x + (x << k) + c
-  TRACED_FORRANGE(int64_t, k, 1, 62) {
-    StreamBuilder m(this, MachineType::Int64(), MachineType::Int64(),
-                    MachineType::Int64());
-    m.Return(
-        m.Int64Add(m.Int64Mul(m.Parameter(0), m.Int64Constant((1L << k) + 1)),
-                   m.Parameter(1)));
-    Stream s = m.Build();
-    ASSERT_EQ(2U, s.size());
-    EXPECT_EQ(kArm64Add, s[0]->arch_opcode());
-    EXPECT_EQ(kArm64Add, s[1]->arch_opcode());
-    EXPECT_EQ(kMode_Operand2_R_LSL_I, s[0]->addressing_mode());
-    ASSERT_EQ(3U, s[0]->InputCount());
-    EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[0]->InputAt(1)));
-    EXPECT_EQ(k, s.ToInt64(s[0]->InputAt(2)));
-    EXPECT_EQ(1U, s[0]->OutputCount());
+  // x * (2^j + 2^k) + c -> (x << j) + (x << k) + c
+  TRACED_FORRANGE(int64_t, j, 0, 62) {
+    TRACED_FORRANGE(int64_t, k, j + 1, 62) {
+      StreamBuilder m(this, MachineType::Int64(), MachineType::Int64(),
+                      MachineType::Int64());
+      m.Return(m.Int64Add(
+          m.Int64Mul(m.Parameter(0), m.Int64Constant((1L << j) + (1L << k))),
+          m.Parameter(1)));
+      Stream s = m.Build();
+      if (j == 0) {
+        ASSERT_EQ(2U, s.size());
+        EXPECT_EQ(kArm64Add, s[0]->arch_opcode());
+        EXPECT_EQ(kArm64Add, s[1]->arch_opcode());
+        EXPECT_EQ(kMode_Operand2_R_LSL_I, s[0]->addressing_mode());
+        ASSERT_EQ(3U, s[0]->InputCount());
+        EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[0]->InputAt(1)));
+        EXPECT_EQ(k, s.ToInt64(s[0]->InputAt(2)));
+        EXPECT_EQ(1U, s[0]->OutputCount());
+      } else {
+        ASSERT_EQ(3U, s.size());
+        EXPECT_EQ(kArm64Lsl, s[0]->arch_opcode());
+        ASSERT_EQ(2U, s[0]->InputCount());
+        EXPECT_EQ(j, s.ToInt64(s[0]->InputAt(1)));
+        EXPECT_EQ(1U, s[0]->OutputCount());
+        EXPECT_EQ(kArm64Add, s[1]->arch_opcode());
+        EXPECT_EQ(kMode_Operand2_R_LSL_I, s[1]->addressing_mode());
+        ASSERT_EQ(3U, s[1]->InputCount());
+        EXPECT_EQ(k, s.ToInt64(s[1]->InputAt(2)));
+        EXPECT_EQ(1U, s[1]->OutputCount());
+        EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[1]->InputAt(1)));
+        EXPECT_EQ(kArm64Add, s[2]->arch_opcode());
+      }
+    }
   }
-  // (2^k + 1) * x + c -> x + (x << k) + c
-  TRACED_FORRANGE(int64_t, k, 1, 62) {
-    StreamBuilder m(this, MachineType::Int64(), MachineType::Int64(),
-                    MachineType::Int64());
-    m.Return(
-        m.Int64Add(m.Int64Mul(m.Int64Constant((1L << k) + 1), m.Parameter(0)),
-                   m.Parameter(1)));
-    Stream s = m.Build();
-    ASSERT_EQ(2U, s.size());
-    EXPECT_EQ(kArm64Add, s[0]->arch_opcode());
-    EXPECT_EQ(kArm64Add, s[1]->arch_opcode());
-    EXPECT_EQ(kMode_Operand2_R_LSL_I, s[0]->addressing_mode());
-    ASSERT_EQ(3U, s[0]->InputCount());
-    EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[0]->InputAt(1)));
-    EXPECT_EQ(k, s.ToInt64(s[0]->InputAt(2)));
-    EXPECT_EQ(1U, s[0]->OutputCount());
+  // (2^j + 2^k) * x + c -> (x << j) + (x << k) + c
+  TRACED_FORRANGE(int64_t, j, 0, 62) {
+    TRACED_FORRANGE(int64_t, k, j + 1, 62) {
+      StreamBuilder m(this, MachineType::Int64(), MachineType::Int64(),
+                      MachineType::Int64());
+      m.Return(m.Int64Add(
+          m.Int64Mul(m.Int64Constant((1L << j) + (1L << k)), m.Parameter(0)),
+          m.Parameter(1)));
+      Stream s = m.Build();
+      if (j == 0) {
+        ASSERT_EQ(2U, s.size());
+        EXPECT_EQ(kArm64Add, s[0]->arch_opcode());
+        EXPECT_EQ(kArm64Add, s[1]->arch_opcode());
+        EXPECT_EQ(kMode_Operand2_R_LSL_I, s[0]->addressing_mode());
+        ASSERT_EQ(3U, s[0]->InputCount());
+        EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[0]->InputAt(1)));
+        EXPECT_EQ(k, s.ToInt64(s[0]->InputAt(2)));
+        EXPECT_EQ(1U, s[0]->OutputCount());
+      } else {
+        ASSERT_EQ(3U, s.size());
+        EXPECT_EQ(kArm64Lsl, s[0]->arch_opcode());
+        ASSERT_EQ(2U, s[0]->InputCount());
+        EXPECT_EQ(j, s.ToInt64(s[0]->InputAt(1)));
+        EXPECT_EQ(1U, s[0]->OutputCount());
+        EXPECT_EQ(kArm64Add, s[1]->arch_opcode());
+        EXPECT_EQ(kMode_Operand2_R_LSL_I, s[1]->addressing_mode());
+        ASSERT_EQ(3U, s[1]->InputCount());
+        EXPECT_EQ(k, s.ToInt64(s[1]->InputAt(2)));
+        EXPECT_EQ(1U, s[1]->OutputCount());
+        EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[1]->InputAt(1)));
+        EXPECT_EQ(kArm64Add, s[2]->arch_opcode());
+      }
+    }
   }
-  // c + x * (2^k + 1) -> c + x + (x << k)
-  TRACED_FORRANGE(int64_t, k, 1, 62) {
-    StreamBuilder m(this, MachineType::Int64(), MachineType::Int64(),
-                    MachineType::Int64());
-    m.Return(
-        m.Int64Add(m.Parameter(0),
-                   m.Int64Mul(m.Parameter(1), m.Int64Constant((1L << k) + 1))));
-    Stream s = m.Build();
-    ASSERT_EQ(2U, s.size());
-    EXPECT_EQ(kArm64Add, s[0]->arch_opcode());
-    EXPECT_EQ(kArm64Add, s[1]->arch_opcode());
-    EXPECT_EQ(kMode_Operand2_R_LSL_I, s[0]->addressing_mode());
-    ASSERT_EQ(3U, s[0]->InputCount());
-    EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[0]->InputAt(1)));
-    EXPECT_EQ(k, s.ToInt64(s[0]->InputAt(2)));
-    EXPECT_EQ(1U, s[0]->OutputCount());
+  // c + x * (2^j + 2^k) -> c + (x << j) + (x << k)
+  TRACED_FORRANGE(int64_t, j, 0, 62) {
+    TRACED_FORRANGE(int64_t, k, j + 1, 62) {
+      StreamBuilder m(this, MachineType::Int64(), MachineType::Int64(),
+                      MachineType::Int64());
+      m.Return(m.Int64Add(
+          m.Parameter(0),
+          m.Int64Mul(m.Parameter(1), m.Int64Constant((1L << j) + (1L << k)))));
+      Stream s = m.Build();
+      if (j == 0) {
+        ASSERT_EQ(2U, s.size());
+        EXPECT_EQ(kArm64Add, s[0]->arch_opcode());
+        EXPECT_EQ(kArm64Add, s[1]->arch_opcode());
+        EXPECT_EQ(kMode_Operand2_R_LSL_I, s[0]->addressing_mode());
+        ASSERT_EQ(3U, s[0]->InputCount());
+        EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[0]->InputAt(1)));
+        EXPECT_EQ(k, s.ToInt64(s[0]->InputAt(2)));
+        EXPECT_EQ(1U, s[0]->OutputCount());
+      } else {
+        ASSERT_EQ(3U, s.size());
+        EXPECT_EQ(kArm64Lsl, s[0]->arch_opcode());
+        ASSERT_EQ(2U, s[0]->InputCount());
+        EXPECT_EQ(j, s.ToInt64(s[0]->InputAt(1)));
+        EXPECT_EQ(1U, s[0]->OutputCount());
+        EXPECT_EQ(kArm64Add, s[1]->arch_opcode());
+        EXPECT_EQ(kMode_Operand2_R_LSL_I, s[1]->addressing_mode());
+        ASSERT_EQ(3U, s[1]->InputCount());
+        EXPECT_EQ(k, s.ToInt64(s[1]->InputAt(2)));
+        EXPECT_EQ(1U, s[1]->OutputCount());
+        EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[1]->InputAt(1)));
+        EXPECT_EQ(kArm64Add, s[2]->arch_opcode());
+      }
+    }
   }
-  // c + (2^k + 1) * x -> c + x + (x << k)
-  TRACED_FORRANGE(int64_t, k, 1, 62) {
-    StreamBuilder m(this, MachineType::Int64(), MachineType::Int64(),
-                    MachineType::Int64());
-    m.Return(
-        m.Int64Add(m.Parameter(0),
-                   m.Int64Mul(m.Int64Constant((1L << k) + 1), m.Parameter(1))));
-    Stream s = m.Build();
-    ASSERT_EQ(2U, s.size());
-    EXPECT_EQ(kArm64Add, s[0]->arch_opcode());
-    EXPECT_EQ(kArm64Add, s[1]->arch_opcode());
-    EXPECT_EQ(kMode_Operand2_R_LSL_I, s[0]->addressing_mode());
-    ASSERT_EQ(3U, s[0]->InputCount());
-    EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[0]->InputAt(1)));
-    EXPECT_EQ(k, s.ToInt64(s[0]->InputAt(2)));
-    EXPECT_EQ(1U, s[0]->OutputCount());
+  // c + (2^j + 2^k) * x -> c + (x << j) + (x << k)
+  TRACED_FORRANGE(int64_t, j, 0, 62) {
+    TRACED_FORRANGE(int64_t, k, j + 1, 62) {
+      StreamBuilder m(this, MachineType::Int64(), MachineType::Int64(),
+                      MachineType::Int64());
+      m.Return(m.Int64Add(
+          m.Parameter(0),
+          m.Int64Mul(m.Int64Constant((1L << j) + (1L << k)), m.Parameter(1))));
+      Stream s = m.Build();
+      if (j == 0) {
+        ASSERT_EQ(2U, s.size());
+        EXPECT_EQ(kArm64Add, s[0]->arch_opcode());
+        EXPECT_EQ(kArm64Add, s[1]->arch_opcode());
+        EXPECT_EQ(kMode_Operand2_R_LSL_I, s[0]->addressing_mode());
+        ASSERT_EQ(3U, s[0]->InputCount());
+        EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[0]->InputAt(1)));
+        EXPECT_EQ(k, s.ToInt64(s[0]->InputAt(2)));
+        EXPECT_EQ(1U, s[0]->OutputCount());
+      } else {
+        ASSERT_EQ(3U, s.size());
+        EXPECT_EQ(kArm64Lsl, s[0]->arch_opcode());
+        ASSERT_EQ(2U, s[0]->InputCount());
+        EXPECT_EQ(j, s.ToInt64(s[0]->InputAt(1)));
+        EXPECT_EQ(1U, s[0]->OutputCount());
+        EXPECT_EQ(kArm64Add, s[1]->arch_opcode());
+        EXPECT_EQ(kMode_Operand2_R_LSL_I, s[1]->addressing_mode());
+        ASSERT_EQ(3U, s[1]->InputCount());
+        EXPECT_EQ(k, s.ToInt64(s[1]->InputAt(2)));
+        EXPECT_EQ(1U, s[1]->OutputCount());
+        EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[1]->InputAt(1)));
+        EXPECT_EQ(kArm64Add, s[2]->arch_opcode());
+      }
+    }
   }
-  // c - x * (2^k + 1) -> c - x + (x << k)
-  TRACED_FORRANGE(int64_t, k, 1, 62) {
-    StreamBuilder m(this, MachineType::Int64(), MachineType::Int64(),
-                    MachineType::Int64());
-    m.Return(
-        m.Int64Sub(m.Parameter(0),
-                   m.Int64Mul(m.Parameter(1), m.Int64Constant((1L << k) + 1))));
-    Stream s = m.Build();
-    ASSERT_EQ(2U, s.size());
-    EXPECT_EQ(kArm64Add, s[0]->arch_opcode());
-    EXPECT_EQ(kArm64Sub, s[1]->arch_opcode());
-    EXPECT_EQ(kMode_Operand2_R_LSL_I, s[0]->addressing_mode());
-    ASSERT_EQ(3U, s[0]->InputCount());
-    EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[0]->InputAt(1)));
-    EXPECT_EQ(k, s.ToInt64(s[0]->InputAt(2)));
-    EXPECT_EQ(1U, s[0]->OutputCount());
+  // c - x * (2^j + 2^k) -> c - (x << j) + (x << k)
+  TRACED_FORRANGE(int64_t, j, 0, 62) {
+    TRACED_FORRANGE(int64_t, k, j + 1, 62) {
+      StreamBuilder m(this, MachineType::Int64(), MachineType::Int64(),
+                      MachineType::Int64());
+      m.Return(m.Int64Sub(
+          m.Parameter(0),
+          m.Int64Mul(m.Parameter(1), m.Int64Constant((1L << j) + (1L << k)))));
+      Stream s = m.Build();
+      if (j == 0) {
+        ASSERT_EQ(2U, s.size());
+        EXPECT_EQ(kArm64Add, s[0]->arch_opcode());
+        EXPECT_EQ(kArm64Sub, s[1]->arch_opcode());
+        EXPECT_EQ(kMode_Operand2_R_LSL_I, s[0]->addressing_mode());
+        ASSERT_EQ(3U, s[0]->InputCount());
+        EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[0]->InputAt(1)));
+        EXPECT_EQ(k, s.ToInt64(s[0]->InputAt(2)));
+        EXPECT_EQ(1U, s[0]->OutputCount());
+      } else {
+        ASSERT_EQ(3U, s.size());
+        EXPECT_EQ(kArm64Lsl, s[0]->arch_opcode());
+        ASSERT_EQ(2U, s[0]->InputCount());
+        EXPECT_EQ(j, s.ToInt64(s[0]->InputAt(1)));
+        EXPECT_EQ(1U, s[0]->OutputCount());
+        EXPECT_EQ(kArm64Add, s[1]->arch_opcode());
+        EXPECT_EQ(kMode_Operand2_R_LSL_I, s[1]->addressing_mode());
+        ASSERT_EQ(3U, s[1]->InputCount());
+        EXPECT_EQ(k, s.ToInt64(s[1]->InputAt(2)));
+        EXPECT_EQ(1U, s[1]->OutputCount());
+        EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[1]->InputAt(1)));
+        EXPECT_EQ(kArm64Sub, s[2]->arch_opcode());
+      }
+    }
   }
-  // c - (2^k + 1) * x -> c - x + (x << k)
-  TRACED_FORRANGE(int64_t, k, 1, 62) {
-    StreamBuilder m(this, MachineType::Int64(), MachineType::Int64(),
-                    MachineType::Int64());
-    m.Return(
-        m.Int64Sub(m.Parameter(0),
-                   m.Int64Mul(m.Int64Constant((1L << k) + 1), m.Parameter(1))));
-    Stream s = m.Build();
-    ASSERT_EQ(2U, s.size());
-    EXPECT_EQ(kArm64Add, s[0]->arch_opcode());
-    EXPECT_EQ(kArm64Sub, s[1]->arch_opcode());
-    EXPECT_EQ(kMode_Operand2_R_LSL_I, s[0]->addressing_mode());
-    ASSERT_EQ(3U, s[0]->InputCount());
-    EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[0]->InputAt(1)));
-    EXPECT_EQ(k, s.ToInt64(s[0]->InputAt(2)));
-    EXPECT_EQ(1U, s[0]->OutputCount());
+  // c - (2^j + 2^k) * x -> c - (x << j) + (x << k)
+  TRACED_FORRANGE(int64_t, j, 0, 62) {
+    TRACED_FORRANGE(int64_t, k, j + 1, 62) {
+      StreamBuilder m(this, MachineType::Int64(), MachineType::Int64(),
+                      MachineType::Int64());
+      m.Return(m.Int64Sub(
+          m.Parameter(0),
+          m.Int64Mul(m.Int64Constant((1L << j) + (1L << k)), m.Parameter(1))));
+      Stream s = m.Build();
+      if (j == 0) {
+        ASSERT_EQ(2U, s.size());
+        EXPECT_EQ(kArm64Add, s[0]->arch_opcode());
+        EXPECT_EQ(kArm64Sub, s[1]->arch_opcode());
+        EXPECT_EQ(kMode_Operand2_R_LSL_I, s[0]->addressing_mode());
+        ASSERT_EQ(3U, s[0]->InputCount());
+        EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[0]->InputAt(1)));
+        EXPECT_EQ(k, s.ToInt64(s[0]->InputAt(2)));
+        EXPECT_EQ(1U, s[0]->OutputCount());
+      } else {
+        ASSERT_EQ(3U, s.size());
+        EXPECT_EQ(kArm64Lsl, s[0]->arch_opcode());
+        ASSERT_EQ(2U, s[0]->InputCount());
+        EXPECT_EQ(j, s.ToInt64(s[0]->InputAt(1)));
+        EXPECT_EQ(1U, s[0]->OutputCount());
+        EXPECT_EQ(kArm64Add, s[1]->arch_opcode());
+        EXPECT_EQ(kMode_Operand2_R_LSL_I, s[1]->addressing_mode());
+        ASSERT_EQ(3U, s[1]->InputCount());
+        EXPECT_EQ(k, s.ToInt64(s[1]->InputAt(2)));
+        EXPECT_EQ(1U, s[1]->OutputCount());
+        EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[1]->InputAt(1)));
+        EXPECT_EQ(kArm64Sub, s[2]->arch_opcode());
+      }
+    }
   }
 }
 

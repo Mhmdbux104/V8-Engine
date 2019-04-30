@@ -509,19 +509,33 @@ void VisitAddSub(InstructionSelector* selector, Node* node, ArchOpcode opcode,
   }
 }
 
-// For multiplications by immediate of the form x * (2^k + 1), where k > 0,
-// return the value of k, otherwise return zero. This is used to reduce the
-// multiplication to addition with left shift: x + (x << k).
+// Returns true if the multiplication found in |m| is in the form:
+//   x * (2^j + 2^k) where j >= 0 and k > 0
+// When both are set, also sets the output parameters |shift_j| and |shift_k|.
+//
+// This is used to reduce the multiplication to addition of two values with
+// shifts: (x << j) + (x << k), which can be achieved with:
+//   lsl Rd, Rm, #j
+//   add Rd, Rd, Rm, lsl #k
+//
+// If j == 0, (so the form is really x * (1 + 2^k)), we should just emit:
+//   add Rd, Rm, Rm, lsl #k
 template <typename Matcher>
-int32_t LeftShiftForReducedMultiply(Matcher* m) {
+bool TryMatchLeftShiftsForReducedMultiply(Matcher* m,
+                                          unsigned* shift_j = nullptr,
+                                          unsigned* shift_k = nullptr) {
   DCHECK(m->IsInt32Mul() || m->IsInt64Mul());
-  if (m->right().HasValue() && m->right().Value() >= 3) {
-    uint64_t value_minus_one = m->right().Value() - 1;
-    if (base::bits::IsPowerOfTwo(value_minus_one)) {
-      return WhichPowerOf2(value_minus_one);
+  if (m->right().HasValue() && m->right().Value() > 0) {
+    uint64_t value = static_cast<uint64_t>(m->right().Value());
+    if (base::bits::CountPopulation(value) == 2) {
+      if (shift_j && shift_j) {
+        *shift_j = base::bits::CountTrailingZeros64(value);
+        *shift_k = 63 - base::bits::CountLeadingZeros64(value);
+      }
+      return true;
     }
   }
-  return 0;
+  return false;
 }
 
 }  // namespace
@@ -1299,7 +1313,7 @@ void InstructionSelector::VisitInt32Add(Node* node) {
   if (m.left().IsInt32Mul() && CanCover(node, m.left().node())) {
     Int32BinopMatcher mleft(m.left().node());
     // Check multiply can't be later reduced to addition with shift.
-    if (LeftShiftForReducedMultiply(&mleft) == 0) {
+    if (!TryMatchLeftShiftsForReducedMultiply(&mleft)) {
       Emit(kArm64Madd32, g.DefineAsRegister(node),
            g.UseRegister(mleft.left().node()),
            g.UseRegister(mleft.right().node()),
@@ -1311,7 +1325,7 @@ void InstructionSelector::VisitInt32Add(Node* node) {
   if (m.right().IsInt32Mul() && CanCover(node, m.right().node())) {
     Int32BinopMatcher mright(m.right().node());
     // Check multiply can't be later reduced to addition with shift.
-    if (LeftShiftForReducedMultiply(&mright) == 0) {
+    if (!TryMatchLeftShiftsForReducedMultiply(&mright)) {
       Emit(kArm64Madd32, g.DefineAsRegister(node),
            g.UseRegister(mright.left().node()),
            g.UseRegister(mright.right().node()),
@@ -1329,7 +1343,7 @@ void InstructionSelector::VisitInt64Add(Node* node) {
   if (m.left().IsInt64Mul() && CanCover(node, m.left().node())) {
     Int64BinopMatcher mleft(m.left().node());
     // Check multiply can't be later reduced to addition with shift.
-    if (LeftShiftForReducedMultiply(&mleft) == 0) {
+    if (!TryMatchLeftShiftsForReducedMultiply(&mleft)) {
       Emit(kArm64Madd, g.DefineAsRegister(node),
            g.UseRegister(mleft.left().node()),
            g.UseRegister(mleft.right().node()),
@@ -1341,7 +1355,7 @@ void InstructionSelector::VisitInt64Add(Node* node) {
   if (m.right().IsInt64Mul() && CanCover(node, m.right().node())) {
     Int64BinopMatcher mright(m.right().node());
     // Check multiply can't be later reduced to addition with shift.
-    if (LeftShiftForReducedMultiply(&mright) == 0) {
+    if (!TryMatchLeftShiftsForReducedMultiply(&mright)) {
       Emit(kArm64Madd, g.DefineAsRegister(node),
            g.UseRegister(mright.left().node()),
            g.UseRegister(mright.right().node()),
@@ -1360,7 +1374,7 @@ void InstructionSelector::VisitInt32Sub(Node* node) {
   if (m.right().IsInt32Mul() && CanCover(node, m.right().node())) {
     Int32BinopMatcher mright(m.right().node());
     // Check multiply can't be later reduced to addition with shift.
-    if (LeftShiftForReducedMultiply(&mright) == 0) {
+    if (!TryMatchLeftShiftsForReducedMultiply(&mright)) {
       Emit(kArm64Msub32, g.DefineAsRegister(node),
            g.UseRegister(mright.left().node()),
            g.UseRegister(mright.right().node()),
@@ -1380,7 +1394,7 @@ void InstructionSelector::VisitInt64Sub(Node* node) {
   if (m.right().IsInt64Mul() && CanCover(node, m.right().node())) {
     Int64BinopMatcher mright(m.right().node());
     // Check multiply can't be later reduced to addition with shift.
-    if (LeftShiftForReducedMultiply(&mright) == 0) {
+    if (!TryMatchLeftShiftsForReducedMultiply(&mright)) {
       Emit(kArm64Msub, g.DefineAsRegister(node),
            g.UseRegister(mright.left().node()),
            g.UseRegister(mright.right().node()),
@@ -1414,13 +1428,27 @@ void InstructionSelector::VisitInt32Mul(Node* node) {
   Arm64OperandGenerator g(this);
   Int32BinopMatcher m(node);
 
-  // First, try to reduce the multiplication to addition with left shift.
-  // x * (2^k + 1) -> x + (x << k)
-  int32_t shift = LeftShiftForReducedMultiply(&m);
-  if (shift > 0) {
-    Emit(kArm64Add32 | AddressingModeField::encode(kMode_Operand2_R_LSL_I),
-         g.DefineAsRegister(node), g.UseRegister(m.left().node()),
-         g.UseRegister(m.left().node()), g.TempImmediate(shift));
+  // First, try to reduce the multiplication to addition and left shifts.
+  // x * (2^j + 2^k) -> (x << j) + (x << k)
+  // or (when j == 0)
+  // x * (1 + 2^k) -> x + (x << k)
+  unsigned shift_j;
+  unsigned shift_k;
+  if (TryMatchLeftShiftsForReducedMultiply(&m, &shift_j, &shift_k)) {
+    DCHECK_GT(shift_k, 0);
+    if (shift_j > 0) {
+      InstructionOperand const temp = g.TempRegister();
+      InstructionOperand multiplicand = g.UseRegister(m.left().node());
+
+      Emit(kArm64Lsl32, temp, multiplicand, g.TempImmediate(shift_j));
+      Emit(kArm64Add32 | AddressingModeField::encode(kMode_Operand2_R_LSL_I),
+           g.DefineAsRegister(node), temp, multiplicand,
+           g.TempImmediate(shift_k));
+    } else {
+      Emit(kArm64Add32 | AddressingModeField::encode(kMode_Operand2_R_LSL_I),
+           g.DefineAsRegister(node), g.UseRegister(m.left().node()),
+           g.UseRegister(m.left().node()), g.TempImmediate(shift_k));
+    }
     return;
   }
 
@@ -1455,13 +1483,27 @@ void InstructionSelector::VisitInt64Mul(Node* node) {
   Arm64OperandGenerator g(this);
   Int64BinopMatcher m(node);
 
-  // First, try to reduce the multiplication to addition with left shift.
-  // x * (2^k + 1) -> x + (x << k)
-  int32_t shift = LeftShiftForReducedMultiply(&m);
-  if (shift > 0) {
-    Emit(kArm64Add | AddressingModeField::encode(kMode_Operand2_R_LSL_I),
-         g.DefineAsRegister(node), g.UseRegister(m.left().node()),
-         g.UseRegister(m.left().node()), g.TempImmediate(shift));
+  // First, try to reduce the multiplication to addition and left shifts.
+  // x * (2^j + 2^k) -> (x << j) + (x << k)
+  // or (when j == 0)
+  // x * (1 + 2^k) -> x + (x << k)
+  unsigned shift_j;
+  unsigned shift_k;
+  if (TryMatchLeftShiftsForReducedMultiply(&m, &shift_j, &shift_k)) {
+    DCHECK_GT(shift_k, 0);
+    if (shift_j > 0) {
+      InstructionOperand const temp = g.TempRegister();
+      InstructionOperand multiplicand = g.UseRegister(m.left().node());
+
+      Emit(kArm64Lsl, temp, multiplicand, g.TempImmediate(shift_j));
+      Emit(kArm64Add | AddressingModeField::encode(kMode_Operand2_R_LSL_I),
+           g.DefineAsRegister(node), temp, multiplicand,
+           g.TempImmediate(shift_k));
+    } else {
+      Emit(kArm64Add | AddressingModeField::encode(kMode_Operand2_R_LSL_I),
+           g.DefineAsRegister(node), g.UseRegister(m.left().node()),
+           g.UseRegister(m.left().node()), g.TempImmediate(shift_k));
+    }
     return;
   }
 
