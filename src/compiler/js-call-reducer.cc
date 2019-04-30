@@ -2914,6 +2914,10 @@ Reduction JSCallReducer::ReduceCallApiFunction(
     Node* node, const SharedFunctionInfoRef& shared) {
   DCHECK_EQ(IrOpcode::kJSCall, node->opcode());
   CallParameters const& p = CallParametersOf(node->op());
+  if (p.speculation_mode() == SpeculationMode::kDisallowSpeculation) {
+    return NoChange();
+  }
+
   int const argc = static_cast<int>(p.arity()) - 2;
   Node* global_proxy =
       jsgraph()->Constant(native_context().global_proxy_object());
