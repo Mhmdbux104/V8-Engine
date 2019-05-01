@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f4ea640_ca2540b7",
+        "filename": "src/inspector/v8-inspector-protocol-encoding.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2019-05-01T23:24:54Z",
+      "side": 1,
+      "message": "Missing \u0027\\0\u0027. Or DCHECK?",
+      "revId": "618f38e6be6e8e6f118851b2adcba5014de4922c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed4fd3cf_43c9b248",
+        "filename": "src/inspector/v8-inspector-session-impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2019-05-01T23:24:54Z",
+      "side": 1,
+      "message": "USE(status) from src/base/macros.h",
+      "revId": "618f38e6be6e8e6f118851b2adcba5014de4922c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f7a77af_857e9726",
+        "filename": "third_party/inspector_protocol/BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2019-05-01T23:24:54Z",
+      "side": 1,
+      "message": "Double-check the copyright, it\u0027s different from Chromium.",
+      "revId": "618f38e6be6e8e6f118851b2adcba5014de4922c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
