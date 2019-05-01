@@ -22,6 +22,30 @@
       "revId": "d0681d048fa27a8c89bafff6cc16770847424381",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "889c0e44_bd4b4256",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3035,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-05-01T23:24:56Z",
+      "side": 1,
+      "message": "If it is misalignment, I wonder how difficult it would be to make sure S128 types are always aligned in stack frames.",
+      "parentUuid": "6d2a3c10_f9188f3c",
+      "range": {
+        "startLine": 3035,
+        "startChar": 0,
+        "endLine": 3035,
+        "endChar": 30
+      },
+      "revId": "d0681d048fa27a8c89bafff6cc16770847424381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
