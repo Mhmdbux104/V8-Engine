@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d2a3c10_f9188f3c",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3035,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-05-01T23:17:04Z",
+      "side": 1,
+      "message": "Could this be a misaligned memory access? pshufd\u0027s source can be a memory operand. If that\u0027s the case, this is a good long-term solution.",
+      "range": {
+        "startLine": 3035,
+        "startChar": 0,
+        "endLine": 3035,
+        "endChar": 30
+      },
+      "revId": "d0681d048fa27a8c89bafff6cc16770847424381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
