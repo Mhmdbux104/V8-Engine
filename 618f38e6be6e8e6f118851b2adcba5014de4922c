@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "b3352897_e98160e0",
+        "filename": "src/inspector/v8-inspector-protocol-encoding.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-05-01T23:56:28Z",
+      "side": 1,
+      "message": "There are const char* version. Can you use it?",
+      "revId": "618f38e6be6e8e6f118851b2adcba5014de4922c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c4145e8_e2bd0a71",
+        "filename": "src/inspector/v8-inspector-protocol-encoding.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-05-01T23:56:28Z",
+      "side": 1,
+      "message": "On error StringToDouble returns JunkStringValue(). Do you want to return false in this case?",
+      "revId": "618f38e6be6e8e6f118851b2adcba5014de4922c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3f4ea640_ca2540b7",
         "filename": "src/inspector/v8-inspector-protocol-encoding.cc",
         "patchSetId": 10
@@ -72,6 +106,23 @@
     },
     {
       "key": {
+        "uuid": "be52d50e_a57b0f17",
+        "filename": "src/inspector/v8-inspector-session-impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-05-01T23:56:28Z",
+      "side": 1,
+      "message": "base::make_unique",
+      "revId": "618f38e6be6e8e6f118851b2adcba5014de4922c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2f7a77af_857e9726",
         "filename": "third_party/inspector_protocol/BUILD.gn",
         "patchSetId": 10
@@ -104,6 +155,23 @@
       "revId": "618f38e6be6e8e6f118851b2adcba5014de4922c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33f6eed0_bc42f08e",
+        "filename": "third_party/inspector_protocol/encoding/encoding.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-05-01T23:56:28Z",
+      "side": 1,
+      "message": "I assume these files are copy from encoding_*.template\nAre you going to remove the template?\nI wonder why Gerrit didn\u0027t detect copy. :-(",
+      "revId": "618f38e6be6e8e6f118851b2adcba5014de4922c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
