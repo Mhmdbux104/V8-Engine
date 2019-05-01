@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e3cc1a17_c9f2d2de",
+        "filename": "src/message-template.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-05-01T05:53:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f37b979c_d5f7c7e2",
+      "range": {
+        "startLine": 401,
+        "startChar": 19,
+        "endLine": 401,
+        "endChar": 20
+      },
+      "revId": "21e667e8c3154b44fc4cfd6670711ee2df0dd2ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8cbc880_36279621",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 3
@@ -36,6 +60,24 @@
       "writtenOn": "2019-04-30T00:09:22Z",
       "side": 1,
       "message": "This comment can go away right?",
+      "revId": "21e667e8c3154b44fc4cfd6670711ee2df0dd2ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e70548a_6b375895",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1579,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-05-01T05:53:19Z",
+      "side": 1,
+      "message": "I think this can be removed. Is this still a hack though? We need this because otherwise there\u0027s no class scope to push the unresolved private names.",
+      "parentUuid": "f8cbc880_36279621",
       "revId": "21e667e8c3154b44fc4cfd6670711ee2df0dd2ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -56,6 +98,24 @@
       "revId": "21e667e8c3154b44fc4cfd6670711ee2df0dd2ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b687feb1_2cd03f6b",
+        "filename": "test/message/fail/class-fields-private-outside-class.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-05-01T05:53:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a354ca1_c2b3b3ed",
+      "revId": "21e667e8c3154b44fc4cfd6670711ee2df0dd2ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
