@@ -89,10 +89,9 @@ struct CreateSemaphoreTrait {
 };
 
 template <int N>
-struct LazySemaphore {
-  using typename LazyDynamicInstance<Semaphore, CreateSemaphoreTrait<N>,
-                                     ThreadSafeInitOnceTrait>::type;
-};
+using LazySemaphore =
+    typename LazyDynamicInstance<Semaphore, CreateSemaphoreTrait<N>,
+                                 ThreadSafeInitOnceTrait>::type;
 
 #define LAZY_SEMAPHORE_INITIALIZER LAZY_DYNAMIC_INSTANCE_INITIALIZER
 
