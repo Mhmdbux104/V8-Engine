@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "182ab488_387405ee",
+        "filename": "src/libplatform/default-worker-threads-task-runner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2019-05-01T13:45:30Z",
+      "side": 1,
+      "message": "Another option would be to store the (single) thread id on DefaultWorkerThreadsTaskRunner instead of the thread, in which case we wouldn\u0027t need the lock here -- just an atomic read.",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 18
+      },
+      "revId": "75be830d637c47c7c4eb913e01fbbc7f00542372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f13e8d88_9acf18bb",
+        "filename": "src/libplatform/default-worker-threads-task-runner.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2019-05-01T13:45:30Z",
+      "side": 1,
+      "message": "We could eliminate the false negatives if we make the semantic RunsTasksOnCurrentThread() instead of requiring a thread id to be passed in. Then this will correctly return false even if the thread is is still being initialized and true when run on the thread itself, because by definition the thread has initialized by that point in time.",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 20
+      },
+      "revId": "75be830d637c47c7c4eb913e01fbbc7f00542372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
