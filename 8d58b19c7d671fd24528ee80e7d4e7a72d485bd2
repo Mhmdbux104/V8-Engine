@@ -22,6 +22,30 @@
       "revId": "8d58b19c7d671fd24528ee80e7d4e7a72d485bd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52e18cc5_1b4b652c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-05-01T16:33:11Z",
+      "side": 1,
+      "message": "Resolving thread that is no longer relevant.",
+      "parentUuid": "e082bc02_711587a1",
+      "range": {
+        "startLine": 10,
+        "startChar": 21,
+        "endLine": 11,
+        "endChar": 61
+      },
+      "revId": "8d58b19c7d671fd24528ee80e7d4e7a72d485bd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
