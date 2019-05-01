@@ -1196,8 +1196,7 @@ MaybeHandle<JSDateTimeFormat> JSDateTimeFormat::Initialize(
         THROW_NEW_ERROR(
             isolate,
             NewRangeError(
-                MessageTemplate::kInvalid,
-                factory->NewStringFromStaticChars("calendar"),
+                MessageTemplate::kInvalid, factory->calendar_string(),
                 factory->NewStringFromAsciiChecked(calendar_str.get())),
             JSDateTimeFormat);
       }
@@ -1214,8 +1213,7 @@ MaybeHandle<JSDateTimeFormat> JSDateTimeFormat::Initialize(
         THROW_NEW_ERROR(
             isolate,
             NewRangeError(
-                MessageTemplate::kInvalid,
-                factory->NewStringFromStaticChars("numberingSystem"),
+                MessageTemplate::kInvalid, factory->numberingSystem_string(),
                 factory->NewStringFromAsciiChecked(numbering_system_str.get())),
             JSDateTimeFormat);
       }

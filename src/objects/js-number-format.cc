@@ -266,8 +266,7 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::Initialize(
         THROW_NEW_ERROR(
             isolate,
             NewRangeError(
-                MessageTemplate::kInvalid,
-                factory->NewStringFromStaticChars("numberingSystem"),
+                MessageTemplate::kInvalid, factory->numberingSystem_string(),
                 factory->NewStringFromAsciiChecked(numbering_system_str.get())),
             JSNumberFormat);
       }
