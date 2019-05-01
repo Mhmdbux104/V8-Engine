@@ -65,10 +65,11 @@ Builtin* DeclarationVisitor::CreateBuiltin(BuiltinDeclaration* decl,
   }
 
   if (javascript) {
-    if (signature.types().size() < 2 ||
+    if (signature.types().size() >= 2 &&
         !(signature.types()[1] ==
           Declarations::LookupGlobalType(OBJECT_TYPE_STRING))) {
       std::stringstream stream;
+      stream << "something new";
       stream << "second parameter to javascript builtin " << decl->name
              << " is " << *signature.types()[1] << " but should be Object";
       ReportError(stream.str());
