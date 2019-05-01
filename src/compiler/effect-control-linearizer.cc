@@ -3127,8 +3127,12 @@ Node* EffectControlLinearizer::LowerArgumentsLength(Node* node) {
 
     __ Bind(&if_adaptor_frame);
     Node* arguments_length = __ Load(
-        MachineType::TaggedSigned(), arguments_frame,
+        MachineType::TypeCompressedTaggedSigned(), arguments_frame,
         __ IntPtrConstant(ArgumentsAdaptorFrameConstants::kLengthOffset));
+    if (COMPRESS_POINTERS_BOOL) {
+      arguments_length =
+          __ ChangeCompressedSignedToTaggedSigned(arguments_length);
+    }
 
     Node* rest_length =
         __ IntSub(arguments_length, __ SmiConstant(formal_parameter_count));
@@ -3152,8 +3156,12 @@ Node* EffectControlLinearizer::LowerArgumentsLength(Node* node) {
 
     __ Bind(&if_adaptor_frame);
     Node* arguments_length = __ Load(
-        MachineType::TaggedSigned(), arguments_frame,
+        MachineType::TypeCompressedTaggedSigned(), arguments_frame,
         __ IntPtrConstant(ArgumentsAdaptorFrameConstants::kLengthOffset));
+    if (COMPRESS_POINTERS_BOOL) {
+      arguments_length =
+          __ ChangeCompressedSignedToTaggedSigned(arguments_length);
+    }
     __ Goto(&done, arguments_length);
 
     __ Bind(&done);
@@ -3169,8 +3177,12 @@ Node* EffectControlLinearizer::LowerArgumentsFrame(Node* node) {
       __ Load(MachineType::Pointer(), frame,
               __ IntPtrConstant(StandardFrameConstants::kCallerFPOffset));
   Node* parent_frame_type = __ Load(
-      MachineType::AnyTagged(), parent_frame,
+      MachineType::TypeCompressedTagged(), parent_frame,
       __ IntPtrConstant(CommonFrameConstants::kContextOrFrameTypeOffset));
+  if (COMPRESS_POINTERS_BOOL) {
+    parent_frame_type = __ ChangeCompressedToTagged(parent_frame_type);
+  }
+
   __ GotoIf(__ WordEqual(parent_frame_type,
                          __ IntPtrConstant(StackFrame::TypeToMarker(
                              StackFrame::ARGUMENTS_ADAPTOR))),
@@ -3260,9 +3272,12 @@ Node* EffectControlLinearizer::LowerNewSmiOrObjectElements(Node* node) {
     __ GotoIfNot(check, &done, result);
 
     // Storing "the_hole" doesn't need a write barrier.
-    ElementAccess const access = {kTaggedBase, FixedArray::kHeaderSize,
-                                  Type::Any(), MachineType::AnyTagged(),
-                                  kNoWriteBarrier};
+    ElementAccess const access = {
+        kTaggedBase, FixedArray::kHeaderSize, Type::Any(),
+        MachineType::TypeCompressedTagged(), kNoWriteBarrier};
+    if (COMPRESS_POINTERS_BOOL) {
+      the_hole = __ ChangeTaggedToCompressed(the_hole);
+    }
     __ StoreElement(access, result, index, the_hole);
 
     // Advance the {index}.
@@ -4372,7 +4387,11 @@ Node* EffectControlLinearizer::LowerLoadFieldByIndex(Node* node) {
       Node* offset =
           __ IntAdd(__ WordShl(index, __ IntPtrConstant(kTaggedSizeLog2 - 1)),
                     __ IntPtrConstant(JSObject::kHeaderSize - kHeapObjectTag));
-      Node* result = __ Load(MachineType::AnyTagged(), object, offset);
+      Node* result =
+          __ Load(MachineType::TypeCompressedTagged(), object, offset);
+      if (COMPRESS_POINTERS_BOOL) {
+        result = __ ChangeCompressedToTagged(result);
+      }
       __ Goto(&done, result);
     }
 
@@ -4387,7 +4406,11 @@ Node* EffectControlLinearizer::LowerLoadFieldByIndex(Node* node) {
                                __ IntPtrConstant(kTaggedSizeLog2 - 1)),
                     __ IntPtrConstant((FixedArray::kHeaderSize - kTaggedSize) -
                                       kHeapObjectTag));
-      Node* result = __ Load(MachineType::AnyTagged(), properties, offset);
+      Node* result =
+          __ Load(MachineType::TypeCompressedTagged(), properties, offset);
+      if (COMPRESS_POINTERS_BOOL) {
+        result = __ ChangeCompressedToTagged(result);
+      }
       __ Goto(&done, result);
     }
   }
@@ -4413,7 +4436,11 @@ Node* EffectControlLinearizer::LowerLoadFieldByIndex(Node* node) {
         Node* result = __ Load(MachineType::Float64(), object, offset);
         __ Goto(&done_double, result);
       } else {
-        Node* result = __ Load(MachineType::AnyTagged(), object, offset);
+        Node* result =
+            __ Load(MachineType::TypeCompressedTagged(), object, offset);
+        if (COMPRESS_POINTERS_BOOL) {
+          result = __ ChangeCompressedToTagged(result);
+        }
         result = __ LoadField(AccessBuilder::ForHeapNumberValue(), result);
         __ Goto(&done_double, result);
       }
@@ -4428,7 +4455,11 @@ Node* EffectControlLinearizer::LowerLoadFieldByIndex(Node* node) {
                                __ IntPtrConstant(kTaggedSizeLog2)),
                     __ IntPtrConstant((FixedArray::kHeaderSize - kTaggedSize) -
                                       kHeapObjectTag));
-      Node* result = __ Load(MachineType::AnyTagged(), properties, offset);
+      Node* result =
+          __ Load(MachineType::TypeCompressedTagged(), properties, offset);
+      if (COMPRESS_POINTERS_BOOL) {
+        result = __ ChangeCompressedToTagged(result);
+      }
       result = __ LoadField(AccessBuilder::ForHeapNumberValue(), result);
       __ Goto(&done_double, result);
     }
@@ -4986,9 +5017,12 @@ void EffectControlLinearizer::LowerStoreSignedSmallElement(Node* node) {
     // the ElementAccess information.
     ElementAccess access = AccessBuilder::ForFixedArrayElement();
     access.type = Type::SignedSmall();
-    access.machine_type = MachineType::TaggedSigned();
+    access.machine_type = MachineType::TypeCompressedTaggedSigned();
     access.write_barrier_kind = kNoWriteBarrier;
     Node* smi_value = ChangeInt32ToSmi(value);
+    if (COMPRESS_POINTERS_BOOL) {
+      smi_value = __ ChangeTaggedSignedToCompressedSigned(smi_value);
+    }
     __ StoreElement(access, elements, index, smi_value);
     __ Goto(&done);
   }
@@ -5475,11 +5509,15 @@ Node* EffectControlLinearizer::LowerFindOrderedHashMapEntryForInt32Key(
   Node* number_of_buckets = ChangeSmiToIntPtr(__ LoadField(
       AccessBuilder::ForOrderedHashMapOrSetNumberOfBuckets(), table));
   hash = __ WordAnd(hash, __ IntSub(number_of_buckets, __ IntPtrConstant(1)));
-  Node* first_entry = ChangeSmiToIntPtr(__ Load(
-      MachineType::TaggedSigned(), table,
+  Node* value = __ Load(
+      MachineType::TypeCompressedTaggedSigned(), table,
       __ IntAdd(__ WordShl(hash, __ IntPtrConstant(kTaggedSizeLog2)),
                 __ IntPtrConstant(OrderedHashMap::HashTableStartOffset() -
-                                  kHeapObjectTag))));
+                                  kHeapObjectTag)));
+  if (COMPRESS_POINTERS_BOOL) {
+    value = __ ChangeCompressedSignedToTaggedSigned(value);
+  }
+  Node* first_entry = ChangeSmiToIntPtr(value);
 
   auto loop = __ MakeLoopLabel(MachineType::PointerRepresentation());
   auto done = __ MakeLabel(MachineType::PointerRepresentation());
@@ -5495,10 +5533,13 @@ Node* EffectControlLinearizer::LowerFindOrderedHashMapEntryForInt32Key(
         number_of_buckets);
 
     Node* candidate_key = __ Load(
-        MachineType::AnyTagged(), table,
+        MachineType::TypeCompressedTagged(), table,
         __ IntAdd(__ WordShl(entry, __ IntPtrConstant(kTaggedSizeLog2)),
                   __ IntPtrConstant(OrderedHashMap::HashTableStartOffset() -
                                     kHeapObjectTag)));
+    if (COMPRESS_POINTERS_BOOL) {
+      candidate_key = __ ChangeCompressedToTagged(candidate_key);
+    }
 
     auto if_match = __ MakeLabel();
     auto if_notmatch = __ MakeLabel();
@@ -5522,13 +5563,17 @@ Node* EffectControlLinearizer::LowerFindOrderedHashMapEntryForInt32Key(
 
     __ Bind(&if_notmatch);
     {
-      Node* next_entry = ChangeSmiToIntPtr(__ Load(
-          MachineType::TaggedSigned(), table,
+      Node* value = __ Load(
+          MachineType::TypeCompressedTaggedSigned(), table,
           __ IntAdd(
               __ WordShl(entry, __ IntPtrConstant(kTaggedSizeLog2)),
               __ IntPtrConstant(OrderedHashMap::HashTableStartOffset() +
                                 OrderedHashMap::kChainOffset * kTaggedSize -
-                                kHeapObjectTag))));
+                                kHeapObjectTag)));
+      if (COMPRESS_POINTERS_BOOL) {
+        value = __ ChangeCompressedSignedToTaggedSigned(value);
+      }
+      Node* next_entry = ChangeSmiToIntPtr(value);
       __ Goto(&loop, next_entry);
     }
   }
