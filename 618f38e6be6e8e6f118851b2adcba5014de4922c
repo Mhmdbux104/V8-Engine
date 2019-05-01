@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cb603f13_7b9cb4d7",
+        "filename": "src/inspector/v8-inspector-protocol-encoding.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1280850
+      },
+      "writtenOn": "2019-05-01T23:39:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f4ea640_ca2540b7",
+      "revId": "618f38e6be6e8e6f118851b2adcba5014de4922c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed4fd3cf_43c9b248",
         "filename": "src/inspector/v8-inspector-session-impl.cc",
         "patchSetId": 10
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "15c5319a_4221210f",
+        "filename": "src/inspector/v8-inspector-session-impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1280850
+      },
+      "writtenOn": "2019-05-01T23:39:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed4fd3cf_43c9b248",
+      "revId": "618f38e6be6e8e6f118851b2adcba5014de4922c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f7a77af_857e9726",
         "filename": "third_party/inspector_protocol/BUILD.gn",
         "patchSetId": 10
@@ -50,6 +86,24 @@
       "revId": "618f38e6be6e8e6f118851b2adcba5014de4922c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2eb5d6eb_d1155417",
+        "filename": "third_party/inspector_protocol/BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1280850
+      },
+      "writtenOn": "2019-05-01T23:39:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f7a77af_857e9726",
+      "revId": "618f38e6be6e8e6f118851b2adcba5014de4922c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
