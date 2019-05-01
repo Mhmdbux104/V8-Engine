@@ -46,6 +46,30 @@
       "revId": "284b5dce79cc0df67cfa2a58f2daea6ce8715884",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2a89c54_c9ad1805",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1937,
+      "author": {
+        "id": 1322339
+      },
+      "writtenOn": "2019-05-01T23:23:16Z",
+      "side": 1,
+      "message": "Adding information to the ScopeInfo is the only way this change will work in lite mode.\n\nDo you think adding fields to scopeInfo just to make this change work will be beneficial? Since that will cost memory",
+      "parentUuid": "452deead_939fc90c",
+      "range": {
+        "startLine": 1937,
+        "startChar": 8,
+        "endLine": 1937,
+        "endChar": 41
+      },
+      "revId": "284b5dce79cc0df67cfa2a58f2daea6ce8715884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
