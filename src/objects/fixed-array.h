@@ -590,6 +590,10 @@ class FixedTypedArrayBase : public FixedArrayBase {
   // Dispatched behavior.
   DECL_CAST(FixedTypedArrayBase)
 
+  // [length]: Should not be accessed. Use the TypedArray length field instead.
+  inline int im_sure_i_want_length() const;
+  inline void im_sure_i_want_to_set_length(int value);
+
   DEFINE_FIELD_OFFSET_CONSTANTS(FixedArrayBase::kHeaderSize,
                                 TORQUE_GENERATED_FIXED_TYPED_ARRAY_BASE_FIELDS)
   static const int kHeaderSize = kSize;
