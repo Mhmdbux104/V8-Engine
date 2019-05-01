@@ -12,6 +12,8 @@
 #include <sys/time.h>
 #include <atomic>
 
+#include "src/base/platform/semaphore.h"
+
 #if !V8_OS_QNX && !V8_OS_AIX
 #include <sys/syscall.h>  // NOLINT
 #endif
@@ -323,6 +325,13 @@ class SignalHandler {
     return signal_handler_installed_;
   }
 
+  // Waits for a pending signal handler to finish executing.
+  static void SignalAndWait(pthread_t tid) {
+    base::MutexGuard lock_guard(mutex_.Pointer());
+    pthread_kill(tid, SIGPROF);
+    signal_semaphore_.Pointer()->Wait();
+  }
+
  private:
   static void Install() {
     struct sigaction sa;
@@ -352,9 +361,12 @@ class SignalHandler {
   static int client_count_;
   static bool signal_handler_installed_;
   static struct sigaction old_signal_handler_;
+  static base::LazySemaphore<0> signal_semaphore_;
 };
 
 base::LazyMutex SignalHandler::mutex_ = LAZY_MUTEX_INITIALIZER;
+base::LazySemaphore<0> SignalHandler::signal_semaphore_ =
+    LAZY_SEMAPHORE_INITIALIZER;
 int SignalHandler::client_count_ = 0;
 struct sigaction SignalHandler::old_signal_handler_;
 bool SignalHandler::signal_handler_installed_ = false;
@@ -367,6 +379,7 @@ void SignalHandler::HandleProfilerSignal(int signal, siginfo_t* info,
   v8::RegisterState state;
   FillRegisterState(context, &state);
   SamplerManager::instance()->DoSample(state);
+  signal_semaphore_.Pointer()->Signal();
 }
 
 void SignalHandler::FillRegisterState(void* context, RegisterState* state) {
@@ -552,7 +565,7 @@ void Sampler::DoSample() {
   if (!SignalHandler::Installed()) return;
   DCHECK(IsActive());
   SetShouldRecordSample();
-  pthread_kill(platform_data()->vm_tid(), SIGPROF);
+  SignalHandler::SignalAndWait(platform_data()->vm_tid());
 }
 
 #elif V8_OS_WIN || V8_OS_CYGWIN
