@@ -557,7 +557,10 @@ template <class T>
 void DoPrintElements(std::ostream& os, Object object) {  // NOLINT
   const bool print_the_hole = std::is_same<T, FixedDoubleArray>::value;
   T array = T::cast(object);
-  if (array->length() == 0) return;
+  if (!IsInRange(array->map()->instance_type(), FIRST_FIXED_TYPED_ARRAY_TYPE,
+                 LAST_FIXED_TYPED_ARRAY_TYPE) &&
+      array->length() == 0)
+    return;
   int previous_index = 0;
   double previous_value = GetScalarElement(array, 0);
   double value = 0.0;
@@ -666,10 +669,6 @@ void JSObject::PrintElements(std::ostream& os) {  // NOLINT
   // Don't call GetElementsKind, its validation code can cause the printer to
   // fail when debugging.
   os << " - elements: " << Brief(elements()) << " {";
-  if (elements()->length() == 0) {
-    os << " }\n";
-    return;
-  }
   switch (map()->elements_kind()) {
     case HOLEY_SMI_ELEMENTS:
     case PACKED_SMI_ELEMENTS:
@@ -748,8 +747,12 @@ static void JSObjectPrintBody(std::ostream& os,
   os << " {";
   if (obj->PrintProperties(os)) os << "\n ";
   os << "}\n";
-  if (print_elements && obj->elements()->length() > 0) {
-    obj->PrintElements(os);
+  if (print_elements) {
+    int length = obj->HasFixedTypedArrayElements()
+                     ? FixedTypedArrayBase::cast(obj->elements())
+                           ->im_sure_i_want_length()
+                     : obj->elements()->length();
+    if (length > 0) obj->PrintElements(os);
   }
   int embedder_fields = obj->GetEmbedderFieldCount();
   if (embedder_fields > 0) {
