@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ea7b6f69_3edc67b6",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6384,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-05-02T10:18:41Z",
+      "side": 1,
+      "message": "No, you are right. Reverted that change.\nAlso reverted a few lines below the CompressedPointer one in line 6400 (locations.AddParam)",
+      "parentUuid": "54f33e44_877df35d",
+      "range": {
+        "startLine": 6384,
+        "startChar": 8,
+        "endLine": 6384,
+        "endChar": 29
+      },
+      "revId": "8b568f07eaa6e5fe50cbc350a77e1af9e367da68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba988e16_cae21d46",
         "filename": "src/compiler/wasm-compiler.h",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2019-05-02T09:58:45Z",
       "side": 1,
       "message": "nit: Operator builders should not deal with nodes, they are only concerned about operators and their opcodes. Moving this to the operator builder would break abstractions. I think the closest that would fit is the {NodeProperties} class.",
+      "range": {
+        "startLine": 225,
+        "startChar": 42,
+        "endLine": 225,
+        "endChar": 66
+      },
+      "revId": "8b568f07eaa6e5fe50cbc350a77e1af9e367da68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e657c601_e2fe852e",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-05-02T10:18:41Z",
+      "side": 1,
+      "message": "Yeah, I wasn\u0027t exactly sure where to insert it. It would be nice to implement it *somewhere* that it can be reused to avoid copy pasting.",
+      "parentUuid": "ba988e16_cae21d46",
       "range": {
         "startLine": 225,
         "startChar": 42,
