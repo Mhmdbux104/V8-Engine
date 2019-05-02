@@ -1596,22 +1596,63 @@ MaybeHandle<JSFunction> Compiler::GetFunctionFromEval(
   return result;
 }
 
-
-bool Compiler::CodeGenerationFromStringsAllowed(Isolate* isolate,
-                                                Handle<Context> context,
-                                                Handle<String> source) {
-  DCHECK(context->allow_code_gen_from_strings()->IsFalse(isolate));
+// Check whether embedder allows code generation in this context.
+// (via v8::Isolate::SetAllowCodeGenerationFromStringsCallback)
+bool CodeGenerationFromStringsAllowed(Isolate* isolate, Handle<Context> context,
+                                      Handle<String> source) {
+  DCHECK(!context->allow_code_gen_from_strings()->IsFalse(isolate));
   // Check with callback if set.
   AllowCodeGenerationFromStringsCallback callback =
       isolate->allow_code_gen_callback();
   if (callback == nullptr) {
     // No callback set and code generation disallowed.
     return false;
-  } else {
-    // Callback set. Let it decide if code generation is allowed.
-    VMState<EXTERNAL> state(isolate);
-    return callback(v8::Utils::ToLocal(context), v8::Utils::ToLocal(source));
   }
+
+  // Callback set. Let it decide if code generation is allowed.
+  VMState<EXTERNAL> state(isolate);
+  return callback(v8::Utils::ToLocal(context), v8::Utils::ToLocal(source));
+}
+
+// Check whether embedder allows code generation in this context.
+// (via v8::Isolate::SetModifyCodeGenerationFromStringsCallback)
+bool ModifyCodeGenerationFromStrings(Isolate* isolate, Handle<Context> context,
+                                     Handle<String>& source) {
+  // Check with callback if set.
+  ModifyCodeGenerationFromStringsCallback modify_callback =
+      isolate->modify_code_gen_callback();
+  if (!modify_callback) return false;
+
+  // Callback set. Let it modify the source.
+  VMState<EXTERNAL> state(isolate);
+  MaybeLocal<v8::String> modified_source =
+      modify_callback(v8::Utils::ToLocal(context), v8::Utils::ToLocal(source));
+  // If the embedder blocks the execution, it should tell the user why.
+  //  DCHECK_EQ(modified_source.IsEmpty(), isolate->has_pending_exception());
+  if (modified_source.IsEmpty()) return false;
+
+  // Use the new source (which might be the same as the old source) and return.
+  source = Utils::OpenHandle(*modified_source.ToLocalChecked(), false);
+  return true;
+}
+
+bool Compiler::CodeGenerationFromStringsPreChecks(Isolate* isolate,
+                                                  Handle<Context> context,
+                                                  Handle<String>& source) {
+  bool allow =
+      // Check if flags unconditionally allow code gen from strings.
+      !context->allow_code_gen_from_strings()->IsFalse(isolate) &&
+      (
+          // Check if native context allows code generation from strings.
+          CodeGenerationFromStringsAllowed(isolate, context, source) ||
+          // Check if native context wants to block or modify the string.
+          ModifyCodeGenerationFromStrings(isolate, context, source));
+
+  // TODO(vogelheim): Figure out correct error handling. For now, clear any
+  //     exceptions that ModifyCodeGenerationFromStrings might have set and
+  //     let the caller handle the errors.
+  if (isolate->has_pending_exception()) isolate->clear_pending_exception();
+  return allow;
 }
 
 MaybeHandle<JSFunction> Compiler::GetFunctionFromString(
@@ -1620,10 +1661,9 @@ MaybeHandle<JSFunction> Compiler::GetFunctionFromString(
   Isolate* const isolate = context->GetIsolate();
   Handle<Context> native_context(context->native_context(), isolate);
 
-  // Check if native context allows code generation from
-  // strings. Throw an exception if it doesn't.
-  if (native_context->allow_code_gen_from_strings()->IsFalse(isolate) &&
-      !CodeGenerationFromStringsAllowed(isolate, native_context, source)) {
+  // Run pre-checks for code generation from strings. Might throw an exception
+  // or modify the source.
+  if (!CodeGenerationFromStringsPreChecks(isolate, native_context, source)) {
     Handle<Object> error_message =
         native_context->ErrorMessageForCodeGenerationFromStrings();
     THROW_NEW_ERROR(isolate, NewEvalError(MessageTemplate::kCodeGenFromStrings,

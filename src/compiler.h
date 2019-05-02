@@ -132,11 +132,15 @@ class V8_EXPORT_PRIVATE Compiler : public AllStatic {
       v8::ScriptCompiler::CompileOptions compile_options,
       v8::ScriptCompiler::NoCacheReason no_cache_reason);
 
-  // Returns true if the embedder permits compiling the given source string in
-  // the given context.
-  static bool CodeGenerationFromStringsAllowed(Isolate* isolate,
-                                               Handle<Context> context,
-                                               Handle<String> source);
+  // Perform several embedder-requested checks before compiling a given source
+  // string in the given context. The embedder may deny compilation altogether,
+  // or may modify the source string (e.g. to add escaping),
+  //
+  // Returns true iff compilation may proceed.
+  // If false, a suitable exception  will have been.
+  static bool CodeGenerationFromStringsPreChecks(Isolate* isolate,
+                                                 Handle<Context> context,
+                                                 Handle<String>& source);
 
   // Create a (bound) function for a String source within a context for eval.
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSFunction> GetFunctionFromString(

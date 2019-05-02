@@ -301,11 +301,9 @@ static Object CompileGlobalEval(Isolate* isolate, Handle<String> source,
   Handle<Context> context(isolate->context(), isolate);
   Handle<Context> native_context(context->native_context(), isolate);
 
-  // Check if native context allows code generation from
-  // strings. Throw an exception if it doesn't.
-  if (native_context->allow_code_gen_from_strings()->IsFalse(isolate) &&
-      !Compiler::CodeGenerationFromStringsAllowed(isolate, native_context,
-                                                  source)) {
+  // Run pre-checks for code generation from strings. Might modify the source.
+  if (!Compiler::CodeGenerationFromStringsPreChecks(isolate, native_context,
+                                                    source)) {
     Handle<Object> error_message =
         native_context->ErrorMessageForCodeGenerationFromStrings();
     Handle<Object> error;
