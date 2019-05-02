@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "207c5fe7_0b4c5391",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-05-02T12:07:29Z",
+      "side": 1,
+      "message": "nit: I think the comment no longer applies by now. Lets rephrase/trim it somewhat.",
+      "range": {
+        "startLine": 1002,
+        "startChar": 0,
+        "endLine": 1004,
+        "endChar": 15
+      },
+      "revId": "93e5b7f8a9a528509a1ecb05eb4726ff151ef532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a33580f5_78565d02",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-05-02T12:07:29Z",
+      "side": 1,
+      "message": "nit: Why is this header needed? Are there sets used anywhere in this file?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 14
+      },
+      "revId": "93e5b7f8a9a528509a1ecb05eb4726ff151ef532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
