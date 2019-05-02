@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a8835eb_4a5e7c6c",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-02T14:49:51Z",
+      "side": 1,
+      "message": "Our sanitizers are unhappy about this kind of thing.\nAlternative: use a contextual variable (src/torque/contextual.h) and activate it inside of ParseTorque.\n\nSomething like this:\n\nclass BuildFlags : public ContextualClass\u003cBuildFlags\u003e {\n public:\n  BuildFlags() {\n    build_flags_[\"V8_SFI_HAS_UNIQUE_ID\"] \u003d ...\n    ...\n  }\n  static bool GetFlag(const std::string\u0026 name, const char* production) {\n    ... Get().build_flags_.find(name) ...\n  }\n private:\n  std::unordered_map\u003cstd::string, bool\u003e build_flags_;\n};\nDEFINE_CONTEXTUAL_VARIABLE(BuildFlags)\n\n...\n\nvoid ParseTorque(const std::string\u0026 input) {\n  BuildFlags::Scope build_flags_scope;\n  TorqueGrammar().Parse(input); \n}",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 62
+      },
+      "revId": "1c1c3b8217a635ffff6456fb1c4e873e57159bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
