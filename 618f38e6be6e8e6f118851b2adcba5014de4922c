@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6b3dd304_cffb0bd0",
+        "filename": "src/inspector/v8-inspector-protocol-encoding.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1280850
+      },
+      "writtenOn": "2019-05-02T00:24:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3352897_e98160e0",
+      "revId": "618f38e6be6e8e6f118851b2adcba5014de4922c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c4145e8_e2bd0a71",
         "filename": "src/inspector/v8-inspector-protocol-encoding.cc",
         "patchSetId": 10
@@ -33,6 +51,24 @@
       "revId": "618f38e6be6e8e6f118851b2adcba5014de4922c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b98ee524_4c0defbb",
+        "filename": "src/inspector/v8-inspector-protocol-encoding.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1280850
+      },
+      "writtenOn": "2019-05-02T00:24:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c4145e8_e2bd0a71",
+      "revId": "618f38e6be6e8e6f118851b2adcba5014de4922c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -123,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "8dd35a2b_18846f34",
+        "filename": "src/inspector/v8-inspector-session-impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1280850
+      },
+      "writtenOn": "2019-05-02T00:24:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be52d50e_a57b0f17",
+      "revId": "618f38e6be6e8e6f118851b2adcba5014de4922c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f7a77af_857e9726",
         "filename": "third_party/inspector_protocol/BUILD.gn",
         "patchSetId": 10
@@ -169,6 +223,24 @@
       "writtenOn": "2019-05-01T23:56:28Z",
       "side": 1,
       "message": "I assume these files are copy from encoding_*.template\nAre you going to remove the template?\nI wonder why Gerrit didn\u0027t detect copy. :-(",
+      "revId": "618f38e6be6e8e6f118851b2adcba5014de4922c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb111c14_4c758043",
+        "filename": "third_party/inspector_protocol/encoding/encoding.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1280850
+      },
+      "writtenOn": "2019-05-02T00:24:10Z",
+      "side": 1,
+      "message": "Yes I want to remove the template, eventually.\n\nAs for copy detection, this file is the same as what\u0027s upstream here:\nhttps://chromium.googlesource.com/deps/inspector_protocol/+/refs/heads/master/encoding/encoding.h\n\nExcept for doing inspector_protocol_encoding -\u003e v8_inspector_protocol_encoding in Emacs (which covers both header guards and namespace decls). Ditto for .cc file.",
+      "parentUuid": "33f6eed0_bc42f08e",
       "revId": "618f38e6be6e8e6f118851b2adcba5014de4922c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
