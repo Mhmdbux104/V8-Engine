@@ -364,7 +364,7 @@ void JsonParser<Char>::SkipWhitespace() {
 
 // Parse any JSON value.
 template <typename Char>
-Handle<Object> JsonParser<Char>::ParseJsonValue() {
+Handle<Object> JsonParser<Char>::ParseJsonValue(Handle<Map> feedback) {
   StackLimitCheck stack_check(isolate_);
 
   if (V8_UNLIKELY(stack_check.InterruptRequested())) {
@@ -394,7 +394,7 @@ Handle<Object> JsonParser<Char>::ParseJsonValue() {
       }
       return ParseJsonNumber(-1, cursor_ - 1);
     case JsonToken::LBRACE:
-      return ParseJsonObject();
+      return ParseJsonObject(feedback);
     case JsonToken::LBRACK:
       return ParseJsonArray();
     case JsonToken::TRUE_LITERAL:
@@ -449,9 +449,20 @@ bool JsonParser<Char>::ParseElement(Handle<JSObject> json_object) {
   return true;
 }
 
+namespace {
+Handle<Map> ParentOfDescriptorOwner(Isolate* isolate, Handle<Map> maybe_root,
+                                    Handle<Map> source, int descriptor) {
+  if (descriptor == 0) {
+    DCHECK_EQ(0, maybe_root->NumberOfOwnDescriptors());
+    return maybe_root;
+  }
+  return handle(source->FindFieldOwner(isolate, descriptor - 1), isolate);
+}
+}  // namespace
+
 // Parse a JSON object. Position must be right at '{'.
 template <typename Char>
-Handle<Object> JsonParser<Char>::ParseJsonObject() {
+Handle<Object> JsonParser<Char>::ParseJsonObject(Handle<Map> feedback) {
   HandleScope scope(isolate());
   Handle<JSObject> json_object =
       factory()->NewJSObject(object_constructor(), allocation_);
@@ -461,6 +472,8 @@ Handle<Object> JsonParser<Char>::ParseJsonObject() {
   Consume(JsonToken::LBRACE);
 
   bool transitioning = true;
+  int feedback_descriptors =
+      feedback.is_null() ? 0 : feedback->NumberOfOwnDescriptors();
 
   if (!Check(JsonToken::RBRACE)) {
     do {
@@ -478,7 +491,11 @@ Handle<Object> JsonParser<Char>::ParseJsonObject() {
       // First check whether there is a single expected transition. If so, try
       // to parse it first.
       Handle<String> expected;
-      {
+      if (descriptor < feedback_descriptors) {
+        expected = handle(
+            String::cast(feedback->instance_descriptors().GetKey(descriptor)),
+            isolate_);
+      } else {
         DisallowHeapAllocation no_gc;
         TransitionsAccessor transitions(isolate(), *map, &no_gc);
         expected = transitions.ExpectedTransitionKey();
@@ -486,19 +503,38 @@ Handle<Object> JsonParser<Char>::ParseJsonObject() {
       Handle<String> key = ParseJsonString(true, expected);
       // If the expected transition hits, follow it.
       if (key.is_identical_to(expected)) {
-        DisallowHeapAllocation no_gc;
-        target = TransitionsAccessor(isolate(), *map, &no_gc)
-                     .ExpectedTransitionTarget();
+        if (descriptor < feedback_descriptors) {
+          target = feedback;
+        } else {
+          DisallowHeapAllocation no_gc;
+          target = TransitionsAccessor(isolate(), *map, &no_gc)
+                       .ExpectedTransitionTarget();
+        }
       } else {
+        if (descriptor < feedback_descriptors) {
+          map = ParentOfDescriptorOwner(isolate_, map, feedback, descriptor);
+          feedback_descriptors = 0;
+        }
         // If a transition was found, follow it and continue.
         transitioning = TransitionsAccessor(isolate(), map)
                             .FindTransitionToField(key)
                             .ToHandle(&target);
       }
 
+      Handle<Map> expected_type;
+      if (transitioning) {
+        DisallowHeapAllocation no_gc;
+        Map expected_map;
+        if (target->instance_descriptors()
+                .GetValue(descriptor)
+                .GetHeapObjectIfWeak(&expected_map)) {
+          expected_type = handle(expected_map, isolate_);
+        }
+      }
+
       ExpectNext(JsonToken::COLON);
 
-      Handle<Object> value = ParseJsonValue();
+      Handle<Object> value = ParseJsonValue(expected_type);
 
       if (transitioning) {
         PropertyDetails details =
@@ -524,6 +560,7 @@ Handle<Object> JsonParser<Char>::ParseJsonObject() {
           descriptor++;
           continue;
         } else {
+          map = ParentOfDescriptorOwner(isolate_, map, target, descriptor);
           transitioning = false;
         }
       }
@@ -539,6 +576,11 @@ Handle<Object> JsonParser<Char>::ParseJsonObject() {
 
     // If we transitioned until the very end, transition the map now.
     if (transitioning) {
+      if (descriptor <= feedback_descriptors) {
+        // Even though we're still transitioning and saw keys, it's possible
+        // that they were all indexed properties.
+        map = ParentOfDescriptorOwner(isolate_, map, map, descriptor);
+      }
       CommitStateToJsonObject(json_object, map, properties.GetVector());
     } else {
       while (Check(JsonToken::COMMA)) {
@@ -624,13 +666,18 @@ Handle<Object> JsonParser<Char>::ParseJsonArray() {
   Consume(JsonToken::LBRACK);
 
   ElementKindLattice lattice;
+  Handle<Map> feedback;
 
   if (!Check(JsonToken::RBRACK)) {
-    do {
-      Handle<Object> element = ParseJsonValue();
+    while (true) {
+      Handle<Object> element = ParseJsonValue(feedback);
       elements.push_back(element);
       lattice.Update(element);
-    } while (Check(JsonToken::COMMA));
+      if (!Check(JsonToken::COMMA)) break;
+      if (element->IsJSObject()) {
+        feedback = handle(JSObject::cast(*element).map(), isolate_);
+      }
+    }
     Expect(JsonToken::RBRACK);
   }
 
