@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c97066e_9f3a4bad",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3696,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-05-02T10:40:35Z",
+      "side": 1,
+      "message": "Likewise the type passed into {GetSafeStoreOperator} is also derived from the signature, hence describes arguments. I am somewhat worried that these changes are basically done blind because the current {IsAnyCompressedTagged} still accepts both, compressed and uncompressed representations. Hence test cases don\u0027t catch regressions like this until the TODO in {IsAnyCompressedTagged} is addressed. Would it be possible to make {IsAnyCompressedTagged} strict from the get-go?",
+      "range": {
+        "startLine": 3696,
+        "startChar": 32,
+        "endLine": 3696,
+        "endChar": 53
+      },
+      "revId": "2a230e0ce854c104329d98002e776b3a80d72770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
