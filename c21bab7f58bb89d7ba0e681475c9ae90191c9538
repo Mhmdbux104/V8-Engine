@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d3a481f9_2c99d526",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-05-02T17:03:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc8657aa_69054fb9",
+      "range": {
+        "startLine": 324,
+        "startChar": 34,
+        "endLine": 324,
+        "endChar": 40
+      },
+      "revId": "c21bab7f58bb89d7ba0e681475c9ae90191c9538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a9cd9cc_53ebbc6b",
         "filename": "src/heap/factory.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "c21bab7f58bb89d7ba0e681475c9ae90191c9538",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "370956bc_b1253c8f",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3574,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-05-02T17:03:20Z",
+      "side": 1,
+      "message": "Oops. This was just a hack to get around a compile error I had. Meant to fix it up before I sent it out.\n\nThe ternary expression doesn\u0027t work due to the operands having different types and type coercion not being awesome. I\u0027ve switched to a simple if without a default value.",
+      "parentUuid": "6a9cd9cc_53ebbc6b",
+      "range": {
+        "startLine": 3571,
+        "startChar": 1,
+        "endLine": 3574,
+        "endChar": 3
+      },
+      "revId": "c21bab7f58bb89d7ba0e681475c9ae90191c9538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1910ac28_8a057fff",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3575,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-05-02T17:03:20Z",
+      "side": 1,
+      "message": "Done (The check message was for me to verify)",
+      "parentUuid": "88a12f6b_c3a267db",
+      "range": {
+        "startLine": 3575,
+        "startChar": 2,
+        "endLine": 3575,
+        "endChar": 71
+      },
+      "revId": "c21bab7f58bb89d7ba0e681475c9ae90191c9538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f309d7e4_d75444ac",
         "filename": "src/messages.cc",
         "patchSetId": 4
@@ -85,6 +157,24 @@
       "revId": "c21bab7f58bb89d7ba0e681475c9ae90191c9538",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4ecb08e_72236dad",
+        "filename": "src/messages.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-05-02T17:03:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f309d7e4_d75444ac",
+      "revId": "c21bab7f58bb89d7ba0e681475c9ae90191c9538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "bdbde23c_c063e4e8",
+        "filename": "src/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5621,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-05-02T17:03:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c43dd22_b2902481",
+      "range": {
+        "startLine": 5621,
+        "startChar": 11,
+        "endLine": 5621,
+        "endChar": 30
+      },
+      "revId": "c21bab7f58bb89d7ba0e681475c9ae90191c9538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d98890ea_21dcca40",
         "filename": "src/objects/js-objects.cc",
         "patchSetId": 4
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "5e181eec_4018e02c",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5780,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-05-02T17:03:20Z",
+      "side": 1,
+      "message": "Yes it does happen.",
+      "parentUuid": "d98890ea_21dcca40",
+      "range": {
+        "startLine": 5780,
+        "startChar": 8,
+        "endLine": 5780,
+        "endChar": 46
+      },
+      "revId": "c21bab7f58bb89d7ba0e681475c9ae90191c9538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13cb96c3_3226bfa0",
         "filename": "src/objects/js-objects.cc",
         "patchSetId": 4
@@ -148,6 +286,24 @@
       "revId": "c21bab7f58bb89d7ba0e681475c9ae90191c9538",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6af01f23_12e458bf",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5787,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-05-02T17:03:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13cb96c3_3226bfa0",
+      "revId": "c21bab7f58bb89d7ba0e681475c9ae90191c9538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
