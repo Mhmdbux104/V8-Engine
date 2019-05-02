@@ -46,6 +46,30 @@
       "revId": "d0681d048fa27a8c89bafff6cc16770847424381",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f00f2ab4_1abfd6a6",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3035,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-05-02T00:00:46Z",
+      "side": 1,
+      "message": "This does look like misalignment of the source operand, thanks for catching! The instruction is  pshufd xmm4,[rbp-0x60],0x0, and rbp is 0x7fffffffc8f8, so the operand it is trying to access is at 0x7FFFFFFFC898. From a first look it does look like pshufd will generate a #GP fault if memory operand is not aligned on a 16-byte boundary. I\u0027m not sure hpw difficult it would be, but I think there is probably a precedent for doing this - code in https://cs.chromium.org/chromium/src/v8/src/compiler/frame.h looks like a promising start to see hwo this can be done, I\u0027ll test to see if I can use it for 16 byte alignment.",
+      "parentUuid": "889c0e44_bd4b4256",
+      "range": {
+        "startLine": 3035,
+        "startChar": 0,
+        "endLine": 3035,
+        "endChar": 30
+      },
+      "revId": "d0681d048fa27a8c89bafff6cc16770847424381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
