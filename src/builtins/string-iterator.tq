@@ -1,0 +1,15 @@
+// Copyright 2019 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+namespace string_iterator {
+
+  // ES6 #sec-string.prototype-@@iterator
+  transitioning javascript builtin StringPrototypeIterator(
+      implicit context: Context)(receiver: Object): JSStringIterator {
+    const name: String =
+        ToThisString(receiver, 'String.prototype[Symbol.iterator]');
+    const index: Smi = 0;
+    return NewJSStringIterator(name, index);
+  }
+}
