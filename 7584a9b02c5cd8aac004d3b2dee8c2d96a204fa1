@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84253c13_fdaf7ef0",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1362,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-05-02T17:23:30Z",
+      "side": 0,
+      "message": "Please add a DCHECK that EnsureSourcePositions has been called or the positions were already set for the getters that need it (start_pos, end_pos, GetLineNumber, GetColumnNumber and GetSourceLine). Maybe you could reset the SFI to undefined once it\u0027s been used to get source positions (or failed trying to do so) and check it\u0027s undefined here?",
+      "revId": "7584a9b02c5cd8aac004d3b2dee8c2d96a204fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
