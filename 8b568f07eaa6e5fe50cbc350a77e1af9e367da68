@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54f33e44_877df35d",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6384,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-05-02T09:58:45Z",
+      "side": 1,
+      "message": "This looks suspicious, {ValueTypes::MachineRepresentationFor} never returns a compressed representation. AFAIK we pass stack arguments uncompressed, correct? Shouldn\u0027t this remain {IsAnyTagged} here? Am I missing something here?",
+      "range": {
+        "startLine": 6384,
+        "startChar": 8,
+        "endLine": 6384,
+        "endChar": 29
+      },
+      "revId": "8b568f07eaa6e5fe50cbc350a77e1af9e367da68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba988e16_cae21d46",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-05-02T09:58:45Z",
+      "side": 1,
+      "message": "nit: Operator builders should not deal with nodes, they are only concerned about operators and their opcodes. Moving this to the operator builder would break abstractions. I think the closest that would fit is the {NodeProperties} class.",
+      "range": {
+        "startLine": 225,
+        "startChar": 42,
+        "endLine": 225,
+        "endChar": 66
+      },
+      "revId": "8b568f07eaa6e5fe50cbc350a77e1af9e367da68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
