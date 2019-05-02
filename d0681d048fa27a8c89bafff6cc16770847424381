@@ -118,6 +118,30 @@
       "revId": "d0681d048fa27a8c89bafff6cc16770847424381",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16d14a7b_440565de",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3035,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-05-02T22:04:35Z",
+      "side": 1,
+      "message": "I should have been more precise - what is required is known alignment of the stack frame, and then the ability to control the offset of slots relative to the frame base. If the stack is only 8-byte aligned, then in general it wouldn\u0027t be possible to statically assign slots with 16-byte alignment.\n\nAs stack slots are assigned, we may become misaligned for SIMD values. It used to be that we always gave floating point values 8 byte slots, so floats wasted 4 bytes. It may be different now.\n\nLet\u0027s assume the stack is 16-byte aligned. There are a few ways to align slots. First, assign slots based on size, assigning largest first. This is similar to struct packing. Second, assign as we encounter them. We may have to skip bytes in the frame to realign for larger types. It might be possible to remember alignment \"holes\" in the frame and use them for smaller types that are assigned later. However, it\u0027s tricky working with frames. I\u0027ve tried and failed before to make improvements here.",
+      "parentUuid": "60c30fa6_a06c174e",
+      "range": {
+        "startLine": 3035,
+        "startChar": 0,
+        "endLine": 3035,
+        "endChar": 30
+      },
+      "revId": "d0681d048fa27a8c89bafff6cc16770847424381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
