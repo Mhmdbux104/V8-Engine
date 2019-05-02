@@ -70,6 +70,30 @@
       "revId": "d0681d048fa27a8c89bafff6cc16770847424381",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e6c0ef0_0d9e5d73",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3035,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-05-02T17:21:28Z",
+      "side": 1,
+      "message": "This would depend on the stack frame always being 16 byte aligned. It may be true:\nhttps://cs.chromium.org/chromium/src/v8/src/base/platform/platform-posix.cc?rcl\u003dff36896da9edad2a41ba4c9f7b6bccf9b7d2ce39\u0026l\u003d157",
+      "parentUuid": "f00f2ab4_1abfd6a6",
+      "range": {
+        "startLine": 3035,
+        "startChar": 0,
+        "endLine": 3035,
+        "endChar": 30
+      },
+      "revId": "d0681d048fa27a8c89bafff6cc16770847424381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
