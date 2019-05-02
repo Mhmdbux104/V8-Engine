@@ -83,8 +83,6 @@ class ThreadManager {
 
   ThreadId CurrentId();
 
-  void TerminateExecution(ThreadId thread_id);
-
   // Iterate over in-use states.
   ThreadState* FirstThreadStateInUse();
   ThreadState* GetFreeThreadState();
