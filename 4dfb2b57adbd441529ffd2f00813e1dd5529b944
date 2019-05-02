@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cdc9c177_29f19546",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-05-02T10:43:18Z",
+      "side": 1,
+      "message": "As discussed offline, it would be more consistent to hold a naked pointer here, just like we do for the typer or code generator.\n\nIt is still ok to create and pass a unique ptr out of GenerateCodeForTesting.\n\n(Eventually, we should use unique pointers for all the fields, but I am not a big fan of half done transitions.)",
+      "range": {
+        "startLine": 489,
+        "startChar": 2,
+        "endLine": 489,
+        "endChar": 39
+      },
+      "revId": "4dfb2b57adbd441529ffd2f00813e1dd5529b944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
