@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "e6b65a50_0675338d",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5483,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-05-02T11:06:46Z",
+      "side": 1,
+      "message": "nit - you could revert adding this extra variable",
+      "range": {
+        "startLine": 5483,
+        "startChar": 8,
+        "endLine": 5483,
+        "endChar": 13
+      },
+      "revId": "aca2f0d314822964fdbfc7dbe2b4a064104fb7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d883ee78_8eabb8e4",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5531,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-05-02T11:06:46Z",
+      "side": 1,
+      "message": "nit - you could revert adding this extra variable",
+      "range": {
+        "startLine": 5531,
+        "startChar": 12,
+        "endLine": 5531,
+        "endChar": 20
+      },
+      "revId": "aca2f0d314822964fdbfc7dbe2b4a064104fb7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0e9e035f_fde17d7e",
         "filename": "src/compiler/graph-assembler.h",
         "patchSetId": 3
