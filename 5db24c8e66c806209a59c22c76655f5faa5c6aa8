@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fdfd3a0_6502758b",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-02T19:00:11Z",
+      "side": 1,
+      "message": "This part must be discussed.",
+      "revId": "5db24c8e66c806209a59c22c76655f5faa5c6aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
