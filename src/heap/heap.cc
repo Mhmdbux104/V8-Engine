@@ -216,7 +216,7 @@ size_t Heap::ComputeMaxOldGenerationSize(uint64_t physical_memory) {
   size_t computed_size = static_cast<size_t>(physical_memory / i::MB /
                                              old_space_physical_memory_factor *
                                              kPointerMultiplier);
-  return Max(Min(computed_size, HeapController::kMaxSize),
+  return Max(Min(computed_size, HeapController::GetMaxSize()),
              HeapController::kMinSize);
 }
 
