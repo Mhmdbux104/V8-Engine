@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93627057_bf2403e2",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-05-02T13:23:13Z",
+      "side": 1,
+      "message": "I think we need to manually box this value because of our short-comings in iterating arguments to runtime functions. Similar to what we do e.g. in {Runtime_WasmFunctionTableSet} as well. I am thinking along the lines of ...\n\n  CONVERT_ARG_CHECKED(Object, value_raw, 1);\n  // TODO(mstarzinger): Manually box because parameters are not visited yet.\n  Handle\u003cObject\u003e value(value_raw, isolate);",
+      "range": {
+        "startLine": 614,
+        "startChar": 2,
+        "endLine": 614,
+        "endChar": 45
+      },
+      "revId": "328679aeee6829474860ae4301283f155777a032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bef5916_de29ad8b",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-05-02T13:23:13Z",
+      "side": 1,
+      "message": "nit: Lets be consistent about early-continue (like in ClearDispatchTables below) versus nested condition here. I don\u0027t mind which style as long as we stay consistent.",
+      "range": {
+        "startLine": 866,
+        "startChar": 0,
+        "endLine": 868,
+        "endChar": 27
+      },
+      "revId": "328679aeee6829474860ae4301283f155777a032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7f3c94d_f6c2c037",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-05-02T13:23:13Z",
+      "side": 1,
+      "message": "nit: Why redo this computation? Isn\u0027t that still the same as in line 851 above?",
+      "range": {
+        "startLine": 873,
+        "startChar": 6,
+        "endLine": 873,
+        "endChar": 37
+      },
+      "revId": "328679aeee6829474860ae4301283f155777a032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d199de9_e6ee5a20",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-05-02T13:23:13Z",
+      "side": 1,
+      "message": "nit: Couldn\u0027t we use the existing {AddTable} from line 255 above instead of this new method?",
+      "range": {
+        "startLine": 275,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 3
+      },
+      "revId": "328679aeee6829474860ae4301283f155777a032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28bb0db6_651490cf",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3206,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-05-02T13:23:13Z",
+      "side": 1,
+      "message": "suggestion: Should we use {sigs.i_v} here? Otherwise chances are the validation failure is hidden by a type mismatch.",
+      "range": {
+        "startLine": 3206,
+        "startChar": 23,
+        "endLine": 3206,
+        "endChar": 26
+      },
+      "revId": "328679aeee6829474860ae4301283f155777a032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
