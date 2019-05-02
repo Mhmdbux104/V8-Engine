@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "597ad272_8c9b2a02",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3129,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-05-02T10:03:53Z",
+      "side": 1,
+      "message": "Would it make sense to do these changes in the machine_assembler (the same as you did for LoadField) based on whether the access representation is compressed?",
+      "range": {
+        "startLine": 3129,
+        "startChar": 32,
+        "endLine": 3129,
+        "endChar": 36
+      },
+      "revId": "e42735d8579e622da5c928c3888f0a33f0b42f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
