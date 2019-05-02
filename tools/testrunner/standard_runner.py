@@ -34,7 +34,7 @@ VARIANTS = ['default']
 MORE_VARIANTS = [
   'jitless',
   'stress',
-  'stress_background_compile',
+  'stress_wasm_gc_and_bg_compile',
   'stress_incremental_marking',
 ]
 

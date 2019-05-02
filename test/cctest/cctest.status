@@ -418,9 +418,9 @@
 
 ##############################################################################
 # The test relies on deterministic compilation.
-['variant == stress_background_compile', {
+['variant == stress_wasm_gc_and_bg_compile', {
   'test-compiler/DecideToPretenureDuringCompilation': [SKIP],
-}],  # variant == stress_background_compile
+}],  # variant == stress_wasm_gc_and_bg_compile
 
 ##############################################################################
 ['variant == no_wasm_traps', {
