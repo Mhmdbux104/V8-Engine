@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f52ba7e4_82663b76",
+        "filename": "src/v8threads.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-05-02T10:57:47Z",
+      "side": 0,
+      "message": "suggestion: It looks like this was the last place that set the {terminate_on_restore_} field to true I think. Could we also remove this field now?",
+      "range": {
+        "startLine": 356,
+        "startChar": 13,
+        "endLine": 356,
+        "endChar": 37
+      },
+      "revId": "7584a9b02c5cd8aac004d3b2dee8c2d96a204fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
