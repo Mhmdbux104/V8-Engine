@@ -53,13 +53,14 @@ TEST_F(HeapControllerTest, MaxHeapGrowingFactor) {
   CheckEqualRounded(
       1.3, heap_controller.MaxGrowingFactor(HeapController::kMinSize * MB));
   CheckEqualRounded(1.600, heap_controller.MaxGrowingFactor(
-                               HeapController::kMaxSize / 2 * MB));
+                               HeapController::GetMaxSize() / 2 * MB));
   CheckEqualRounded(
-      1.999, heap_controller.MaxGrowingFactor(
-                 (HeapController::kMaxSize - Heap::kPointerMultiplier) * MB));
-  CheckEqualRounded(4.0,
-                    heap_controller.MaxGrowingFactor(
-                        static_cast<size_t>(HeapController::kMaxSize) * MB));
+      1.999,
+      heap_controller.MaxGrowingFactor(
+          (HeapController::GetMaxSize() - Heap::kPointerMultiplier) * MB));
+  CheckEqualRounded(
+      4.0, heap_controller.MaxGrowingFactor(
+               static_cast<size_t>(HeapController::GetMaxSize()) * MB));
 }
 
 TEST_F(HeapControllerTest, OldGenerationAllocationLimit) {
@@ -110,8 +111,8 @@ TEST_F(HeapControllerTest, MaxOldGenerationSize) {
       {512, HeapController::kMinSize},
       {1 * GB, 256 * Heap::kPointerMultiplier},
       {2 * static_cast<uint64_t>(GB), 512 * Heap::kPointerMultiplier},
-      {4 * static_cast<uint64_t>(GB), HeapController::kMaxSize},
-      {8 * static_cast<uint64_t>(GB), HeapController::kMaxSize}};
+      {4 * static_cast<uint64_t>(GB), HeapController::GetMaxSize()},
+      {8 * static_cast<uint64_t>(GB), HeapController::GetMaxSize()}};
 
   for (auto configuration : configurations) {
     ASSERT_EQ(configuration[1],
