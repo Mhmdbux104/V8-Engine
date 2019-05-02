@@ -3936,19 +3936,7 @@ Handle<StackFrameInfo> Factory::NewStackFrameInfo(
   info->set_script_id(it.Frame()->GetScriptId());
   info->set_script_name(*it.Frame()->GetFileName());
   info->set_script_name_or_source_url(*it.Frame()->GetScriptNameOrSourceUrl());
-
-  // TODO(szuend): Adjust this, once it is decided what name to use in both
-  //               "simple" and "detailed" stack traces. This code is for
-  //               backwards compatibility to fullfill test expectations.
-  auto function_name = it.Frame()->GetFunctionName();
-  if (!is_wasm) {
-    Handle<Object> function = it.Frame()->GetFunction();
-    if (function->IsJSFunction()) {
-      function_name =
-          JSFunction::GetDebugName(Handle<JSFunction>::cast(function));
-    }
-  }
-  info->set_function_name(*function_name);
+  info->set_function_name(*it.Frame()->GetFunctionName());
   info->set_is_eval(it.Frame()->IsEval());
   info->set_is_constructor(it.Frame()->IsConstructor());
 
