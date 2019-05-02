@@ -89,7 +89,9 @@ class V8_EXPORT_PRIVATE CompilationDependencies : public ZoneObject {
   void DependOnElementsKind(const AllocationSiteRef& site);
 
   // For each given map, depend on the stability of (the maps of) all prototypes
-  // up to (and including) the {last_prototype}.
+  // up to (and including) the {last_prototype}. If {start} is
+  // {kStartAtReceiver}, a stability dependency is taken also for each receiver
+  // map itself (even if that is a primitive map).
   template <class MapContainer>
   void DependOnStablePrototypeChains(
       MapContainer const& receiver_maps, WhereToStart start,
