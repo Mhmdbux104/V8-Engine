@@ -94,6 +94,30 @@
       "revId": "d0681d048fa27a8c89bafff6cc16770847424381",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60c30fa6_a06c174e",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3035,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-05-02T21:13:33Z",
+      "side": 1,
+      "message": "If it was already aligned, my understanding is that then the operand address should also be 16-byte aligned. Is that incorrect?",
+      "parentUuid": "4e6c0ef0_0d9e5d73",
+      "range": {
+        "startLine": 3035,
+        "startChar": 0,
+        "endLine": 3035,
+        "endChar": 30
+      },
+      "revId": "d0681d048fa27a8c89bafff6cc16770847424381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
