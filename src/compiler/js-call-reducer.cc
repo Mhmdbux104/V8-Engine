@@ -729,7 +729,7 @@ Reduction JSCallReducer::ReduceObjectPrototypeIsPrototypeOf(Node* node) {
   // the ToObject step of Object.prototype.isPrototypeOf is a no-op).
   MapInference inference(broker(), receiver, effect);
   if (!inference.HaveMaps() || !inference.AllOfInstanceTypesAreJSReceiver()) {
-    return inference.NoChange();
+    return NoChange();
   }
 
   // We don't check whether {value} is a proper JSReceiver here explicitly,
@@ -4702,7 +4702,7 @@ Reduction JSCallReducer::ReduceArrayIterator(Node* node, IterationKind kind) {
   // Check if we know that {receiver} is a valid JSReceiver.
   MapInference inference(broker(), receiver, effect);
   if (!inference.HaveMaps() || !inference.AllOfInstanceTypesAreJSReceiver()) {
-    return inference.NoChange();
+    return NoChange();
   }
 
   // Morph the {node} into a JSCreateArrayIterator with the given {kind}.
@@ -5163,7 +5163,7 @@ Reduction JSCallReducer::ReduceStringIteratorPrototypeNext(Node* node) {
   MapInference inference(broker(), receiver, effect);
   if (!inference.HaveMaps() ||
       !inference.AllOfInstanceTypesAre(JS_STRING_ITERATOR_TYPE)) {
-    return inference.NoChange();
+    return NoChange();
   }
 
   Node* string = effect = graph()->NewNode(
@@ -5801,7 +5801,7 @@ Reduction JSCallReducer::ReducePromiseResolveTrampoline(Node* node) {
   // Only reduce when the receiver is guaranteed to be a JSReceiver.
   MapInference inference(broker(), receiver, effect);
   if (!inference.HaveMaps() || !inference.AllOfInstanceTypesAreJSReceiver()) {
-    return inference.NoChange();
+    return NoChange();
   }
 
   // Morph the {node} into a JSPromiseResolve operation.
@@ -5990,7 +5990,7 @@ Reduction JSCallReducer::ReduceMapPrototypeGet(Node* node) {
 
   MapInference inference(broker(), receiver, effect);
   if (!inference.HaveMaps() || !inference.AllOfInstanceTypesAre(JS_MAP_TYPE)) {
-    return inference.NoChange();
+    return NoChange();
   }
 
   Node* table = effect = graph()->NewNode(
@@ -6036,7 +6036,7 @@ Reduction JSCallReducer::ReduceMapPrototypeHas(Node* node) {
 
   MapInference inference(broker(), receiver, effect);
   if (!inference.HaveMaps() || !inference.AllOfInstanceTypesAre(JS_MAP_TYPE)) {
-    return inference.NoChange();
+    return NoChange();
   }
 
   Node* table = effect = graph()->NewNode(
@@ -6079,7 +6079,7 @@ Reduction JSCallReducer::ReduceCollectionIteration(
   InstanceType type = InstanceTypeForCollectionKind(collection_kind);
   MapInference inference(broker(), receiver, effect);
   if (!inference.HaveMaps() || !inference.AllOfInstanceTypesAre(type)) {
-    return inference.NoChange();
+    return NoChange();
   }
 
   Node* js_create_iterator = effect = graph()->NewNode(
@@ -6099,7 +6099,7 @@ Reduction JSCallReducer::ReduceCollectionPrototypeSize(
   InstanceType type = InstanceTypeForCollectionKind(collection_kind);
   MapInference inference(broker(), receiver, effect);
   if (!inference.HaveMaps() || !inference.AllOfInstanceTypesAre(type)) {
-    return inference.NoChange();
+    return NoChange();
   }
 
   Node* table = effect = graph()->NewNode(
@@ -6423,7 +6423,7 @@ Reduction JSCallReducer::ReduceArrayBufferViewAccessor(
   MapInference inference(broker(), receiver, effect);
   if (!inference.HaveMaps() ||
       !inference.AllOfInstanceTypesAre(instance_type)) {
-    return inference.NoChange();
+    return NoChange();
   }
 
   // Load the {receiver}s field.
@@ -6506,7 +6506,7 @@ Reduction JSCallReducer::ReduceDataViewAccess(Node* node, DataViewAccess access,
   MapInference inference(broker(), receiver, effect);
   if (!inference.HaveMaps() ||
       !inference.AllOfInstanceTypesAre(JS_DATA_VIEW_TYPE)) {
-    return inference.NoChange();
+    return NoChange();
   }
 
   Node* byte_offset;
@@ -6677,7 +6677,7 @@ Reduction JSCallReducer::ReduceDatePrototypeGetTime(Node* node) {
 
   MapInference inference(broker(), receiver, effect);
   if (!inference.HaveMaps() || !inference.AllOfInstanceTypesAre(JS_DATE_TYPE)) {
-    return inference.NoChange();
+    return NoChange();
   }
 
   Node* value = effect =
