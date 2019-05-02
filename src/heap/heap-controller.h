@@ -57,7 +57,7 @@ class V8_EXPORT_PRIVATE HeapController : public MemoryController {
  public:
   // Sizes are in MB.
   static constexpr size_t kMinSize = 128 * Heap::kPointerMultiplier;
-  static constexpr size_t kMaxSize = 1024 * Heap::kPointerMultiplier;
+  static size_t GetMaxSize();
 
   explicit HeapController(Heap* heap)
       : MemoryController(heap, 1.1, 4.0, 1.3, 0.97) {}
