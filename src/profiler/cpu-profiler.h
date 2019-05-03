@@ -194,7 +194,6 @@ class V8_EXPORT_PRIVATE ProfilerEventsProcessor : public base::Thread,
   std::atomic<unsigned> last_code_event_id_;
   unsigned last_processed_code_event_id_;
   Isolate* isolate_;
-  ProfilingScope profiling_scope_;
 };
 
 class V8_EXPORT_PRIVATE SamplingEventsProcessor
@@ -236,6 +235,17 @@ class V8_EXPORT_PRIVATE SamplingEventsProcessor
                                      // low sampling intervals on Windows.
 };
 
+// Processes CodeMap relocations when sampling is inactive.
+class IdleCodeEventObserver : public CodeEventObserver {
+ public:
+  explicit IdleCodeEventObserver(CodeMap* code_map) : code_map_(code_map) {}
+
+  void CodeEventHandler(const CodeEventsContainer& evt_rec) override;
+
+ private:
+  CodeMap* const code_map_;
+};
+
 class V8_EXPORT_PRIVATE CpuProfiler {
  public:
   explicit CpuProfiler(Isolate* isolate, CpuProfilingNamingMode = kDebugNaming);
@@ -270,10 +280,6 @@ class V8_EXPORT_PRIVATE CpuProfiler {
   ProfilerEventsProcessor* processor() const { return processor_.get(); }
   Isolate* isolate() const { return isolate_; }
 
-  ProfilerListener* profiler_listener_for_test() {
-    return profiler_listener_.get();
-  }
-
  private:
   void StartProcessorIfNotStarted();
   void StopProcessorIfLastProfile(const char* title);
@@ -281,6 +287,8 @@ class V8_EXPORT_PRIVATE CpuProfiler {
   void ResetProfiles();
   void LogBuiltins();
   void CreateEntriesForRuntimeCallStats();
+  // Loads the initial contents of the heap into the CodeMap.
+  void PopulateCodeMap();
 
   Isolate* const isolate_;
   const NamingMode naming_mode_;
@@ -290,6 +298,9 @@ class V8_EXPORT_PRIVATE CpuProfiler {
   std::unique_ptr<ProfileGenerator> generator_;
   std::unique_ptr<ProfilerEventsProcessor> processor_;
   std::unique_ptr<ProfilerListener> profiler_listener_;
+  std::unique_ptr<IdleCodeEventObserver> idle_observer_;
+  ProfilingScope profiling_scope_;
+  CodeMap code_map_;
   bool is_profiling_;
 
   DISALLOW_COPY_AND_ASSIGN(CpuProfiler);

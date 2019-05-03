@@ -51,8 +51,7 @@ ProfilerEventsProcessor::ProfilerEventsProcessor(Isolate* isolate,
       running_(1),
       last_code_event_id_(0),
       last_processed_code_event_id_(0),
-      isolate_(isolate),
-      profiling_scope_(isolate) {}
+      isolate_(isolate) {}
 
 SamplingEventsProcessor::SamplingEventsProcessor(Isolate* isolate,
                                                  ProfileGenerator* generator,
@@ -249,6 +248,23 @@ void* SamplingEventsProcessor::operator new(size_t size) {
 
 void SamplingEventsProcessor::operator delete(void* ptr) { AlignedFree(ptr); }
 
+void IdleCodeEventObserver::CodeEventHandler(
+    const CodeEventsContainer& evt_rec) {
+  CodeEventsContainer record = evt_rec;
+  switch (evt_rec.generic.type) {
+#define PROFILER_TYPE_CASE(type, clss)       \
+  case CodeEventRecord::type:                \
+    record.clss##_.UpdateCodeMap(code_map_); \
+    break;
+
+    CODE_EVENTS_TYPE_LIST(PROFILER_TYPE_CASE)
+
+#undef PROFILER_TYPE_CASE
+    default:
+      break;
+  }
+}
+
 int CpuProfiler::GetProfilesCount() {
   // The count of profiles doesn't depend on a security token.
   return static_cast<int>(profiles_->profiles()->size());
@@ -326,14 +342,27 @@ CpuProfiler::CpuProfiler(Isolate* isolate, CpuProfilingNamingMode naming_mode,
       profiles_(test_profiles),
       generator_(test_generator),
       processor_(test_processor),
+      idle_observer_(new IdleCodeEventObserver(&code_map_)),
+      profiling_scope_(isolate),
       is_profiling_(false) {
   profiles_->set_cpu_profiler(this);
   GetProfilersManager()->AddProfiler(isolate, this);
+
+  Logger* logger = isolate_->logger();
+  profiler_listener_.reset(
+      new ProfilerListener(isolate_, idle_observer_.get(), naming_mode_));
+  logger->AddCodeEventListener(profiler_listener_.get());
+
+  isolate_->wasm_engine()->EnableCodeLogging(isolate_);
+
+  PopulateCodeMap();
 }
 
 CpuProfiler::~CpuProfiler() {
   DCHECK(!is_profiling_);
   GetProfilersManager()->RemoveProfiler(isolate_, this);
+
+  isolate_->logger()->RemoveCodeEventListener(profiler_listener_.get());
 }
 
 void CpuProfiler::set_sampling_interval(base::TimeDelta value) {
@@ -347,21 +376,20 @@ void CpuProfiler::set_use_precise_sampling(bool value) {
 }
 
 void CpuProfiler::ResetProfiles() {
+  profiler_listener_->set_observer(idle_observer_.get());
   profiles_.reset(new CpuProfilesCollection(isolate_));
   profiles_->set_cpu_profiler(this);
-  profiler_listener_.reset();
   generator_.reset();
 }
 
 void CpuProfiler::CreateEntriesForRuntimeCallStats() {
   RuntimeCallStats* rcs = isolate_->counters()->runtime_call_stats();
-  CodeMap* code_map = generator_->code_map();
   for (int i = 0; i < RuntimeCallStats::kNumberOfCounters; ++i) {
     RuntimeCallCounter* counter = rcs->GetCounter(i);
     DCHECK(counter->name());
     auto entry = new CodeEntry(CodeEventListener::FUNCTION_TAG, counter->name(),
                                "native V8Runtime");
-    code_map->AddCode(reinterpret_cast<Address>(counter), entry, 1);
+    code_map_.AddCode(reinterpret_cast<Address>(counter), entry, 1);
   }
 }
 
@@ -395,35 +423,15 @@ void CpuProfiler::StartProcessorIfNotStarted() {
     processor_->AddCurrentStack();
     return;
   }
-  isolate_->wasm_engine()->EnableCodeLogging(isolate_);
-  Logger* logger = isolate_->logger();
 
-  bool codemap_needs_initialization = false;
-  if (!generator_) {
-    generator_.reset(new ProfileGenerator(profiles_.get()));
-    codemap_needs_initialization = true;
-    CreateEntriesForRuntimeCallStats();
-  }
+  if (!generator_)
+    generator_.reset(new ProfileGenerator(profiles_.get(), &code_map_));
+
   processor_.reset(new SamplingEventsProcessor(
       isolate_, generator_.get(), sampling_interval_, use_precise_sampling_));
-  if (profiler_listener_) {
-    profiler_listener_->set_observer(processor_.get());
-  } else {
-    profiler_listener_.reset(
-        new ProfilerListener(isolate_, processor_.get(), naming_mode_));
-  }
-  logger->AddCodeEventListener(profiler_listener_.get());
+  profiler_listener_->set_observer(processor_.get());
   is_profiling_ = true;
-  // Enumerate stuff we already have in the heap.
-  DCHECK(isolate_->heap()->HasBeenSetUp());
-  if (codemap_needs_initialization) {
-    if (!FLAG_prof_browser_mode) {
-      logger->LogCodeObjects();
-    }
-    logger->LogCompiledFunctions();
-    logger->LogAccessorCallbacks();
-    LogBuiltins();
-  }
+
   // Enable stack sampling.
   processor_->AddCurrentStack();
   processor_->StartSynchronously();
@@ -445,15 +453,15 @@ void CpuProfiler::StopProcessorIfLastProfile(const char* title) {
 }
 
 void CpuProfiler::StopProcessor() {
-  Logger* logger = isolate_->logger();
   is_profiling_ = false;
-  logger->RemoveCodeEventListener(profiler_listener_.get());
   processor_->StopSynchronously();
   processor_.reset();
+  profiler_listener_->set_observer(idle_observer_.get());
 }
 
 
 void CpuProfiler::LogBuiltins() {
+  DCHECK(!is_profiling_);
   Builtins* builtins = isolate_->builtins();
   DCHECK(builtins->is_initialized());
   for (int i = 0; i < Builtins::builtin_count; i++) {
@@ -462,8 +470,21 @@ void CpuProfiler::LogBuiltins() {
     Builtins::Name id = static_cast<Builtins::Name>(i);
     rec->instruction_start = builtins->builtin(id)->InstructionStart();
     rec->builtin_id = id;
-    processor_->Enqueue(evt_rec);
+    idle_observer_->CodeEventHandler(evt_rec);
   }
+}
+
+void CpuProfiler::PopulateCodeMap() {
+  DCHECK(isolate_->heap()->HasBeenSetUp());
+
+  Logger* logger = isolate_->logger();
+  CreateEntriesForRuntimeCallStats();
+  if (!FLAG_prof_browser_mode) {
+    logger->LogCodeObjects();
+  }
+  logger->LogCompiledFunctions();
+  logger->LogAccessorCallbacks();
+  LogBuiltins();
 }
 
 }  // namespace internal
