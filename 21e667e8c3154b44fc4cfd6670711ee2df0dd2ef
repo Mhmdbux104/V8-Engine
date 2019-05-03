@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "a5ac43b2_23aca417",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1579,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-05-03T09:18:29Z",
+      "side": 1,
+      "message": "Is it OK that I land this with the TODO removed?",
+      "parentUuid": "5e70548a_6b375895",
+      "revId": "21e667e8c3154b44fc4cfd6670711ee2df0dd2ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8a354ca1_c2b3b3ed",
         "filename": "test/message/fail/class-fields-private-outside-class.js",
         "patchSetId": 3
