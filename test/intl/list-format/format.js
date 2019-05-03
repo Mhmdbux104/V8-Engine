@@ -41,6 +41,9 @@ function testFormatter(listFormat) {
   assertThrows(() => listFormat.format([null, 'world']), TypeError);
   assertThrows(() => listFormat.format(['hello', null]), TypeError);
   assertThrows(() => listFormat.format([null]), TypeError);
+
+  let arr = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m"];
+  assertListFormat(listFormat, arr + "n");
 }
 testFormatter(new Intl.ListFormat());
 testFormatter(new Intl.ListFormat(["en"]));
