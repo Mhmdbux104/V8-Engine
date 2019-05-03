@@ -1832,7 +1832,7 @@ Handle<FixedTypedArrayBase> Factory::NewFixedTypedArrayWithExternalPointer(
                                        isolate());
   elements->set_base_pointer(Smi::kZero, SKIP_WRITE_BARRIER);
   elements->set_external_pointer(external_pointer);
-  elements->set_length(0);
+  elements->set_number_of_elements_onheap_only(0);
   return elements;
 }
 
@@ -1855,7 +1855,7 @@ Handle<FixedTypedArrayBase> Factory::NewFixedTypedArray(
   elements->set_base_pointer(*elements, SKIP_WRITE_BARRIER);
   elements->set_external_pointer(
       FixedTypedArrayBase::ExternalPointerPtrForOnHeapArray());
-  elements->set_length(static_cast<int>(length));
+  elements->set_number_of_elements_onheap_only(static_cast<int>(length));
   if (initialize) memset(elements->DataPtr(), 0, elements->DataSize());
   return elements;
 }

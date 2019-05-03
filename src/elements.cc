@@ -589,6 +589,9 @@ class ElementsAccessorBase : public InternalElementsAccessor {
       if (length_obj->IsSmi()) {
         length = Smi::ToInt(length_obj);
       }
+    } else if (holder->IsJSTypedArray()) {
+      // TODO(bmeurer, v8:4153): Change this to size_t later.
+      length = static_cast<int>(JSTypedArray::cast(holder)->length());
     } else {
       length = fixed_array_base->length();
     }
