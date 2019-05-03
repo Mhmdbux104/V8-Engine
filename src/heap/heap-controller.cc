@@ -4,6 +4,7 @@
 
 #include "src/heap/heap-controller.h"
 
+#include "src/base/sys-info.h"
 #include "src/heap/spaces.h"
 #include "src/isolate-inl.h"
 
@@ -124,6 +125,21 @@ size_t MemoryController::MinimumAllocationLimitGrowingStep(
                       : kRegularAllocationLimitGrowingStep);
 }
 
+// static
+size_t HeapController::GetMaxSize() {
+  constexpr size_t kMaxSizeMB = 1024 * Heap::kPointerMultiplier;
+  constexpr bool x64_bit = Heap::kPointerMultiplier >= 2;
+  const bool PhysicalMemoryGT16GB =
+      base::SysInfo::AmountOfPhysicalMemory() / GB > 16;
+
+  // Finch experiment: Increase the heap size from 2GB to 4GB for 64-bit
+  // systems with 16GB+ physical memory.
+  if (FLAG_increase_max_old_space_size && x64_bit && PhysicalMemoryGT16GB)
+    return 4096;  // 4GB
+  else
+    return kMaxSizeMB;
+}
+
 double HeapController::MaxGrowingFactor(size_t curr_max_size) {
   const double min_small_factor = 1.3;
   const double max_small_factor = 2.0;
@@ -134,17 +150,17 @@ double HeapController::MaxGrowingFactor(size_t curr_max_size) {
 
   // If we are on a device with lots of memory, we allow a high heap
   // growing factor.
-  if (max_size_in_mb >= kMaxSize) {
+  if (max_size_in_mb >= GetMaxSize()) {
     return high_factor;
   }
 
   DCHECK_GE(max_size_in_mb, kMinSize);
-  DCHECK_LT(max_size_in_mb, kMaxSize);
+  DCHECK_LT(max_size_in_mb, GetMaxSize());
 
   // On smaller devices we linearly scale the factor: (X-A)/(B-A)*(D-C)+C
   double factor = (max_size_in_mb - kMinSize) *
                       (max_small_factor - min_small_factor) /
-                      (kMaxSize - kMinSize) +
+                      (GetMaxSize() - kMinSize) +
                   min_small_factor;
   return factor;
 }

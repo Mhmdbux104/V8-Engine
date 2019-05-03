@@ -33,6 +33,7 @@ void CheckEqualRounded(double expected, double actual) {
 }
 
 TEST_F(HeapControllerTest, HeapGrowingFactor) {
+  FLAG_increase_max_old_space_size = true;
   HeapController heap_controller(i_isolate()->heap());
   double min_factor = heap_controller.min_growing_factor_;
   double max_factor = heap_controller.max_growing_factor_;
@@ -49,17 +50,37 @@ TEST_F(HeapControllerTest, HeapGrowingFactor) {
 }
 
 TEST_F(HeapControllerTest, MaxHeapGrowingFactor) {
+  bool flag = FLAG_increase_max_old_space_size;
+  FLAG_increase_max_old_space_size = false;
   HeapController heap_controller(i_isolate()->heap());
   CheckEqualRounded(
       1.3, heap_controller.MaxGrowingFactor(HeapController::kMinSize * MB));
   CheckEqualRounded(1.600, heap_controller.MaxGrowingFactor(
-                               HeapController::kMaxSize / 2 * MB));
+                               HeapController::GetMaxSize() / 2 * MB));
   CheckEqualRounded(
-      1.999, heap_controller.MaxGrowingFactor(
-                 (HeapController::kMaxSize - Heap::kPointerMultiplier) * MB));
-  CheckEqualRounded(4.0,
-                    heap_controller.MaxGrowingFactor(
-                        static_cast<size_t>(HeapController::kMaxSize) * MB));
+      1.999,
+      heap_controller.MaxGrowingFactor(
+          (HeapController::GetMaxSize() - Heap::kPointerMultiplier) * MB));
+  CheckEqualRounded(
+      4.0, heap_controller.MaxGrowingFactor(
+               static_cast<size_t>(HeapController::GetMaxSize()) * MB));
+
+  // With the flag increase_max_old_space_size enabled
+  {
+    FLAG_increase_max_old_space_size = true;
+    CheckEqualRounded(
+        1.3, heap_controller.MaxGrowingFactor(HeapController::kMinSize * MB));
+    CheckEqualRounded(1.627, heap_controller.MaxGrowingFactor(
+                                 HeapController::GetMaxSize() / 2 * MB));
+    CheckEqualRounded(
+        2.0,
+        heap_controller.MaxGrowingFactor(
+            (HeapController::GetMaxSize() - Heap::kPointerMultiplier) * MB));
+    CheckEqualRounded(
+        4.0, heap_controller.MaxGrowingFactor(
+                 static_cast<size_t>(HeapController::GetMaxSize()) * MB));
+  }
+  FLAG_increase_max_old_space_size = flag;
 }
 
 TEST_F(HeapControllerTest, OldGenerationAllocationLimit) {
@@ -104,20 +125,27 @@ TEST_F(HeapControllerTest, OldGenerationAllocationLimit) {
 }
 
 TEST_F(HeapControllerTest, MaxOldGenerationSize) {
+  bool flag = FLAG_increase_max_old_space_size;
   HeapController heap_controller(i_isolate()->heap());
-  uint64_t configurations[][2] = {
-      {0, HeapController::kMinSize},
-      {512, HeapController::kMinSize},
-      {1 * GB, 256 * Heap::kPointerMultiplier},
-      {2 * static_cast<uint64_t>(GB), 512 * Heap::kPointerMultiplier},
-      {4 * static_cast<uint64_t>(GB), HeapController::kMaxSize},
-      {8 * static_cast<uint64_t>(GB), HeapController::kMaxSize}};
+  for (int i = 0; i < 2; ++i) {
+    FLAG_increase_max_old_space_size = i;
+    uint64_t configurations[][2] = {
+        {0, HeapController::kMinSize},
+        {512, HeapController::kMinSize},
+        {1 * GB, 256 * Heap::kPointerMultiplier},
+        {2 * static_cast<uint64_t>(GB), 512 * Heap::kPointerMultiplier},
+        {4 * static_cast<uint64_t>(GB), 1024 * Heap::kPointerMultiplier},
+        {8 * static_cast<uint64_t>(GB), HeapController::GetMaxSize()},
+        {16 * static_cast<uint64_t>(GB), HeapController::GetMaxSize()},
+        {32 * static_cast<uint64_t>(GB), HeapController::GetMaxSize()}};
 
-  for (auto configuration : configurations) {
-    ASSERT_EQ(configuration[1],
-              static_cast<uint64_t>(
-                  Heap::ComputeMaxOldGenerationSize(configuration[0])));
+    for (auto configuration : configurations) {
+      ASSERT_EQ(configuration[1],
+                static_cast<uint64_t>(
+                    Heap::ComputeMaxOldGenerationSize(configuration[0])));
+    }
   }
+  FLAG_increase_max_old_space_size = flag;
 }
 
 }  // namespace internal
