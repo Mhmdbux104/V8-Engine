@@ -23,12 +23,24 @@ double DefaultWorkerThreadsTaskRunner::MonotonicallyIncreasingTime() {
   return time_function_();
 }
 
+bool DefaultWorkerThreadsTaskRunner::RunsTasksOnCurrentThread() const {
+#ifdef DEBUG
+  DCHECK_LE(number_of_worker_threads_.load(), 1);
+#endif
+  return single_worker_thread_id_.load(std::memory_order_relaxed) ==
+         base::OS::GetCurrentThreadId();
+}
+
 void DefaultWorkerThreadsTaskRunner::Terminate() {
   base::MutexGuard guard(&lock_);
   terminated_ = true;
   queue_.Terminate();
   // Clearing the thread pool lets all worker threads join.
   thread_pool_.clear();
+  single_worker_thread_id_.store(0, std::memory_order_relaxed);
+#ifdef DEBUG
+  number_of_worker_threads_.store(0);
+#endif
 }
 
 void DefaultWorkerThreadsTaskRunner::PostTask(std::unique_ptr<Task> task) {
@@ -69,6 +81,11 @@ DefaultWorkerThreadsTaskRunner::WorkerThread::WorkerThread(
 DefaultWorkerThreadsTaskRunner::WorkerThread::~WorkerThread() { Join(); }
 
 void DefaultWorkerThreadsTaskRunner::WorkerThread::Run() {
+#ifdef DEBUG
+  runner_->number_of_worker_threads_++;
+#endif
+  runner_->single_worker_thread_id_.store(base::OS::GetCurrentThreadId(),
+                                          std::memory_order_relaxed);
   while (std::unique_ptr<Task> task = runner_->GetNext()) {
     task->Run();
   }
