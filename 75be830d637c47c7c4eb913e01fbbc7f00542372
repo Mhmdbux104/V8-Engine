@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3f4d8951_312c4543",
+        "filename": "src/libplatform/default-worker-threads-task-runner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-05-03T08:47:51Z",
+      "side": 1,
+      "message": "SGTM, added a debug variable so we can still DCHECK that there is a single worker because we need the mutex to access thread_pool_ currently. Didn\u0027t want to put the mutex access in debug-mode only because it could cause different locking behaviour",
+      "parentUuid": "182ab488_387405ee",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 18
+      },
+      "revId": "75be830d637c47c7c4eb913e01fbbc7f00542372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f13e8d88_9acf18bb",
         "filename": "src/libplatform/default-worker-threads-task-runner.h",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "75be830d637c47c7c4eb913e01fbbc7f00542372",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fa99a61_69ebfcfc",
+        "filename": "src/libplatform/default-worker-threads-task-runner.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-05-03T08:47:51Z",
+      "side": 1,
+      "message": "Oh yeh that is way easier, thanks",
+      "parentUuid": "f13e8d88_9acf18bb",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 20
+      },
+      "revId": "75be830d637c47c7c4eb913e01fbbc7f00542372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
