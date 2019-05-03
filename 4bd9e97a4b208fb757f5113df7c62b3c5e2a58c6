@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "825d69a6_6e642a7f",
+        "filename": "src/machine-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-05-03T10:02:46Z",
+      "side": 1,
+      "message": "This is the line that could create conflict in the future. Feel free to discuss on this comment and/or in the bug itself (https://bugs.chromium.org/p/v8/issues/detail?id\u003d9206).",
+      "range": {
+        "startLine": 434,
+        "startChar": 6,
+        "endLine": 434,
+        "endChar": 36
+      },
+      "revId": "4bd9e97a4b208fb757f5113df7c62b3c5e2a58c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
