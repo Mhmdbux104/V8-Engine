@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "38c835e8_65dcfca5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-03T13:17:49Z",
+      "side": 1,
+      "message": "Yes, I keep mentioning this, as I care about nice titles (for checking change logs, reading through mails etc):\nPlease capitalize this correctly.",
+      "revId": "d50a9a635fe18314c4f9fd53d23f224930127896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "799d9c4e_391498d2",
         "filename": "test/mjsunit/wasm/interpreter-quit.js",
         "patchSetId": 1
@@ -18,6 +35,29 @@
         "startChar": 13,
         "endLine": 1,
         "endChar": 17
+      },
+      "revId": "d50a9a635fe18314c4f9fd53d23f224930127896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6daaba87_57edc046",
+        "filename": "test/mjsunit/wasm/interpreter-quit.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-03T13:17:49Z",
+      "side": 1,
+      "message": "nit: the quotation marks are inconsistent.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 47
       },
       "revId": "d50a9a635fe18314c4f9fd53d23f224930127896",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
