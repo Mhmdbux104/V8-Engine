@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "efc9ee66_33719db8",
+        "filename": "src/libplatform/default-worker-threads-task-runner.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2019-05-03T10:27:00Z",
+      "side": 1,
+      "message": "If we stored thread_pool_size in the constructor (before starting any threads) or made sure |thread_pool_| had the right size before starting any threads, we could just read thread_pool_.size() without atomics on any thread. Otherwise calling RunsTasksOnCurrentThread from a non-worker thread is racy (the thread might not have started yet).",
+      "range": {
+        "startLine": 73,
+        "startChar": 18,
+        "endLine": 73,
+        "endChar": 43
+      },
+      "revId": "367430a91f07fde8f7f4a7d988b9d4d3267c9a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
