@@ -70,6 +70,30 @@
       "revId": "367430a91f07fde8f7f4a7d988b9d4d3267c9a85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbc05a94_03a75ba0",
+        "filename": "src/libplatform/default-worker-threads-task-runner.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2019-05-03T12:23:16Z",
+      "side": 1,
+      "message": "Good point. You could either have the size in a separate field or destroy each element before clearing the vector.",
+      "parentUuid": "1f62062b_8b33e274",
+      "range": {
+        "startLine": 73,
+        "startChar": 18,
+        "endLine": 73,
+        "endChar": 43
+      },
+      "revId": "367430a91f07fde8f7f4a7d988b9d4d3267c9a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
