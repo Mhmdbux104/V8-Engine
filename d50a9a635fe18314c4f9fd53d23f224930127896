@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "1643a901_21c014eb",
+        "filename": "test/mjsunit/wasm/interpreter-quit.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-05-03T14:26:28Z",
+      "side": 1,
+      "message": "Will consider this when adding the test again.",
+      "parentUuid": "799d9c4e_391498d2",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "d50a9a635fe18314c4f9fd53d23f224930127896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6daaba87_57edc046",
         "filename": "test/mjsunit/wasm/interpreter-quit.js",
         "patchSetId": 1
@@ -62,6 +86,30 @@
       "revId": "d50a9a635fe18314c4f9fd53d23f224930127896",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b31686ab_b848709b",
+        "filename": "test/mjsunit/wasm/interpreter-quit.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-05-03T14:26:28Z",
+      "side": 1,
+      "message": "Will consider this when adding the test again.",
+      "parentUuid": "6daaba87_57edc046",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 47
+      },
+      "revId": "d50a9a635fe18314c4f9fd53d23f224930127896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
