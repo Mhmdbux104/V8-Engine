@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "41db022e_41031119",
+        "filename": "test/BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-05-03T09:29:30Z",
+      "side": 1,
+      "message": "Strange, that\u0027s not bundled yet? How did the android runner work? In the vpython file are needed dependencies.\n\nShould we not make sure the .vpython file is always bundled, not only in perf?",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 18
+      },
+      "revId": "06400f61a27c2002469e624780e5862aff7643cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e7f4b46_35e3a294",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-05-03T09:29:30Z",
+      "side": 1,
+      "message": "Is this supposed to be a TODO?",
+      "range": {
+        "startLine": 257,
+        "startChar": 24,
+        "endLine": 257,
+        "endChar": 27
+      },
+      "revId": "06400f61a27c2002469e624780e5862aff7643cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e723d099_1130ffe7",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-05-03T09:29:30Z",
+      "side": 1,
+      "message": "nit: Ran",
+      "range": {
+        "startLine": 271,
+        "startChar": 23,
+        "endLine": 271,
+        "endChar": 26
+      },
+      "revId": "06400f61a27c2002469e624780e5862aff7643cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad9f46e0_ea3be2ea",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-05-03T09:29:30Z",
+      "side": 1,
+      "message": "Thinking to myself: The lower the number, the easier to make this true. Means high number \u003d\u003d high confidence -\u003e requires low stderr to make this true. What would you tell people to put here?",
+      "range": {
+        "startLine": 284,
+        "startChar": 11,
+        "endLine": 284,
+        "endChar": 27
+      },
+      "revId": "06400f61a27c2002469e624780e5862aff7643cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8ee8b0f4_91208b51",
         "filename": "tools/run_perf.py",
         "patchSetId": 13
@@ -16,6 +108,46 @@
       "revId": "06400f61a27c2002469e624780e5862aff7643cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8b10109_634fb2f6",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-05-03T09:29:30Z",
+      "side": 1,
+      "message": "Please also give examples of a typical number range we\u0027d pass here.",
+      "revId": "06400f61a27c2002469e624780e5862aff7643cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bbea51e_099ce2a7",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-05-03T09:29:30Z",
+      "side": 1,
+      "message": "Please put a max_total_duration bound on this. We\u0027d run into some swarming timeout anyways. Lets gracefully stop before that happens.\n\nCould be a param with a default value.",
+      "range": {
+        "startLine": 1064,
+        "startChar": 12,
+        "endLine": 1064,
+        "endChar": 51
+      },
+      "revId": "06400f61a27c2002469e624780e5862aff7643cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
