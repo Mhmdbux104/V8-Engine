@@ -22,6 +22,30 @@
       "revId": "2a230e0ce854c104329d98002e776b3a80d72770",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b8a88b3_a6a7daec",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3696,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-05-03T09:51:29Z",
+      "side": 1,
+      "message": "Done. IsAnyCompressedTagged will be strict two CLs down the line. It is already been sent for review: https://chromium-review.googlesource.com/c/v8/v8/+/1593085",
+      "parentUuid": "3c97066e_9f3a4bad",
+      "range": {
+        "startLine": 3696,
+        "startChar": 32,
+        "endLine": 3696,
+        "endChar": 53
+      },
+      "revId": "2a230e0ce854c104329d98002e776b3a80d72770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
