@@ -534,7 +534,18 @@ extern class JSGlobalObject extends JSObject {
 
 extern class JSIteratorResult extends JSObject {
   value: Object;
-  done: Boolean;
+  done: Object;
+}
+
+macro NewJSIteratorResult(implicit context: Context)(
+    value: Object, done: Object): JSIteratorResult {
+  return new JSIteratorResult{
+    map: GetIteratorResultMap(),
+    properties_or_hash: kEmptyFixedArray,
+    elements: kEmptyFixedArray,
+    value,
+    done
+  };
 }
 
 extern class JSAsyncFromSyncIterator extends JSObject {
@@ -1180,6 +1191,8 @@ extern macro ThrowTypeError(implicit context: Context)(
 extern macro ThrowTypeError(implicit context: Context)(
     constexpr MessageTemplate, Object): never;
 extern macro ThrowTypeError(implicit context: Context)(
+    constexpr MessageTemplate, Object, Object): never;
+extern macro ThrowTypeError(implicit context: Context)(
     constexpr MessageTemplate, Object, Object, Object): never;
 extern macro ArraySpeciesCreate(Context, Object, Number): JSReceiver;
 extern macro ArrayCreate(implicit context: Context)(Number): JSArray;
@@ -1450,6 +1463,8 @@ extern macro HeapObjectToJSDataView(HeapObject): JSDataView
     labels CastError;
 extern macro HeapObjectToJSProxy(HeapObject): JSProxy
     labels CastError;
+extern macro HeapObjectToJSStringIterator(HeapObject): JSStringIterator
+    labels CastError;
 extern macro HeapObjectToJSArrayBuffer(HeapObject): JSArrayBuffer
     labels CastError;
 extern macro TaggedToHeapObject(Object): HeapObject
@@ -1540,6 +1555,11 @@ Cast<JSDataView>(o: HeapObject): JSDataView
 Cast<JSProxy>(o: HeapObject): JSProxy
     labels CastError {
   return HeapObjectToJSProxy(o) otherwise CastError;
+}
+
+Cast<JSStringIterator>(o: HeapObject): JSStringIterator
+    labels CastError {
+  return HeapObjectToJSStringIterator(o) otherwise CastError;
 }
 
 Cast<JSTypedArray>(o: HeapObject): JSTypedArray
@@ -2182,6 +2202,9 @@ macro GetFastPackedSmiElementsJSArrayMap(implicit context: Context)(): Map {
 macro GetProxyRevocableResultMap(implicit context: Context)(): Map {
   return UnsafeCast<Map>(
       LoadNativeContext(context)[PROXY_REVOCABLE_RESULT_MAP_INDEX]);
+}
+macro GetIteratorResultMap(implicit context: Context)(): Map {
+  return UnsafeCast<Map>(LoadNativeContext(context)[ITERATOR_RESULT_MAP_INDEX]);
 }
 macro GetInitialStringIteratorMap(implicit context: Context)(): Map {
   return UnsafeCast<Map>(
