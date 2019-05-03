@@ -16,6 +16,24 @@
       "revId": "f0e64102a2018dcaf78aa7e8b4eafc26591fdca9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2833afe_6b5be80e",
+        "filename": "test/mjsunit/regress-958725.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-05-03T09:40:46Z",
+      "side": 1,
+      "message": "Unfortunately, the bug depends on reduction order, so even small changes break the repro (the big loop is necessary, it even stops reproing if the loop is changed to for loop).",
+      "parentUuid": "db6c007f_cb5a6e24",
+      "revId": "f0e64102a2018dcaf78aa7e8b4eafc26591fdca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
