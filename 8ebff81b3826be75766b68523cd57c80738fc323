@@ -117,6 +117,30 @@
       "revId": "8ebff81b3826be75766b68523cd57c80738fc323",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcbcbd9d_c26fa3ba",
+        "filename": "tools/js2c.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1319240
+      },
+      "writtenOn": "2019-05-03T06:44:03Z",
+      "side": 1,
+      "message": "No problem about the name mishap. Happens every so often. :)",
+      "parentUuid": "4d4c32ce_32f33e23",
+      "range": {
+        "startLine": 307,
+        "startChar": 18,
+        "endLine": 307,
+        "endChar": 32
+      },
+      "revId": "8ebff81b3826be75766b68523cd57c80738fc323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
