@@ -25,18 +25,11 @@ class ThreadId {
   // Converts ThreadId to an integer representation.
   constexpr int ToInteger() const { return id_; }
 
-  // Returns ThreadId for current thread if it exists or invalid id.
-  static ThreadId TryGetCurrent();
-
   // Returns ThreadId for current thread.
   static ThreadId Current() { return ThreadId(GetCurrentThreadId()); }
 
   // Returns invalid ThreadId (guaranteed not to be equal to any thread).
   static constexpr ThreadId Invalid() { return ThreadId(kInvalidId); }
-
-  // Converts ThreadId to an integer representation
-  // (required for public API: V8::V8::TerminateExecution).
-  static constexpr ThreadId FromInteger(int id) { return ThreadId(id); }
 
  private:
   static constexpr int kInvalidId = -1;

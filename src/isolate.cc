@@ -327,21 +327,17 @@ Isolate::PerIsolateThreadData*
   return per_thread;
 }
 
-
 void Isolate::DiscardPerThreadDataForThisThread() {
-  ThreadId thread_id = ThreadId::TryGetCurrent();
-  if (thread_id.IsValid()) {
-    DCHECK_NE(thread_manager_->mutex_owner_.load(std::memory_order_relaxed),
-              thread_id);
-    base::MutexGuard lock_guard(&thread_data_table_mutex_);
-    PerIsolateThreadData* per_thread = thread_data_table_.Lookup(thread_id);
-    if (per_thread) {
-      DCHECK(!per_thread->thread_state_);
-      thread_data_table_.Remove(per_thread);
-    }
+  ThreadId thread_id = ThreadId::Current();
+  DCHECK_NE(thread_manager_->mutex_owner_.load(std::memory_order_relaxed),
+            thread_id);
+  base::MutexGuard lock_guard(&thread_data_table_mutex_);
+  PerIsolateThreadData* per_thread = thread_data_table_.Lookup(thread_id);
+  if (per_thread) {
+    DCHECK(!per_thread->thread_state_);
+    thread_data_table_.Remove(per_thread);
   }
 }
-
 
 Isolate::PerIsolateThreadData* Isolate::FindPerThreadDataForThisThread() {
   ThreadId thread_id = ThreadId::Current();
