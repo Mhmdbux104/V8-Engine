@@ -9,12 +9,16 @@
 #include 'src/heap/factory-inl.h'
 #include 'src/objects.h'
 #include 'src/objects/arguments.h'
+#include 'src/objects/arguments-inl.h'
 #include 'src/objects/bigint.h'
 #include 'src/objects/free-space.h'
+#include 'src/objects/js-array-inl.h'
 #include 'src/objects/js-generator.h'
+#include 'src/objects/js-generator-inl.h'
 #include 'src/objects/js-promise.h'
 #include 'src/objects/js-regexp-string-iterator.h'
 #include 'src/objects/module.h'
+#include 'src/objects/promise-inl.h'
 #include 'src/objects/stack-frame-info.h'
 #include 'src/builtins/builtins-regexp-gen.h'
 
@@ -78,7 +82,10 @@ type Number = Smi | HeapNumber;
 type BigInt extends HeapObject generates 'TNode<BigInt>';
 type Numeric = Number | BigInt;
 
-extern class Name extends HeapObject { hash_field: int32; }
+@noVerifier
+extern class Name extends HeapObject {
+  hash_field: int32;
+}
 
 extern class Symbol extends Name {
   flags: int32;
@@ -93,6 +100,7 @@ extern class ConsString extends String {
   second: String;
 }
 
+@noVerifier
 extern class ExternalString extends String {
   resource: RawPtr;
   resource_data: RawPtr;
@@ -104,7 +112,9 @@ extern class ExternalTwoByteString extends ExternalString {}
 extern class InternalizedString extends String {}
 
 // TODO(v8:8983): Add declaration for variable-sized region.
-extern class SeqString extends String {}
+@noVerifier
+extern class SeqString extends String {
+}
 extern class SeqOneByteString extends SeqString {}
 extern class SeqTwoByteString extends SeqString {}
 
@@ -118,7 +128,9 @@ extern class ThinString extends String { actual: String; }
 // The HeapNumber value NaN
 type NaN extends HeapNumber;
 
-extern class Struct extends HeapObject {}
+@noVerifier
+extern class Struct extends HeapObject {
+}
 
 @generatePrint
 extern class Tuple2 extends Struct {
@@ -139,7 +151,10 @@ type RootIndex generates 'TNode<Int32T>' constexpr 'RootIndex';
 
 type Map extends HeapObject generates 'TNode<Map>';
 
-extern class FixedArrayBase extends HeapObject { length: Smi; }
+@noVerifier
+extern class FixedArrayBase extends HeapObject {
+  length: Smi;
+}
 
 extern class FixedArray extends FixedArrayBase { objects[length]: Object; }
 
@@ -180,6 +195,7 @@ intrinsic %GetAllocationBaseSize<Class: type>(map: Map): intptr;
 intrinsic %Allocate<Class: type>(size: intptr): Class;
 intrinsic %AllocateInternalClass<Class: type>(slotCount: constexpr intptr): Class;
 
+@noVerifier
 extern class JSReceiver extends HeapObject {
   properties_or_hash: FixedArrayBase | Smi;
 }
@@ -207,9 +223,9 @@ macro NewJSObject(implicit context: Context)(): JSObject {
 extern class JSFunction extends JSObject {
   shared_function_info: SharedFunctionInfo;
   context: Context;
-  feedback_cell: Smi;
+  feedback_cell: FeedbackCell;
   weak code: Code;
-  weak prototype_or_initial_map: JSReceiver | Map;
+  @noVerifier weak prototype_or_initial_map: JSReceiver | Map;
 }
 
 extern class JSProxy extends JSReceiver {
@@ -217,6 +233,7 @@ extern class JSProxy extends JSReceiver {
   handler: Object;
 }
 
+@noVerifier
 extern class JSProxyRevocableResult extends JSObject {
   proxy: Object;
   revoke: Object;
@@ -238,6 +255,7 @@ extern class JSGlobalProxy extends JSObject { native_context: Object; }
 extern class JSValue extends JSObject { value: Object; }
 
 extern class JSArgumentsObject extends JSObject {}
+@noVerifier
 extern class JSArgumentsObjectWithLength extends JSArgumentsObject {
   length: Object;
 }
@@ -306,10 +324,14 @@ type NoSharedNameSentinel extends Smi;
 type JSModuleNamespace extends JSObject;
 type WeakArrayList extends HeapObject;
 
-extern class JSWeakCollection extends JSObject { table: Object; }
+@noVerifier
+extern class JSWeakCollection extends JSObject {
+  table: Object;
+}
 extern class JSWeakSet extends JSWeakCollection {}
 extern class JSWeakMap extends JSWeakCollection {}
 
+@noVerifier
 extern class JSCollectionIterator extends JSObject {
   table: Object;
   index: Object;
@@ -383,6 +405,7 @@ extern class SharedFunctionInfo extends HeapObject {
   flags: int32;
 }
 
+@noVerifier
 extern class SharedFunctionInfoWithID extends SharedFunctionInfo {
   unique_id: int32;
 }
@@ -504,6 +527,7 @@ extern class JSTypedArray extends JSArrayBufferView {
   length: Smi;
 }
 
+@noVerifier
 extern class JSAccessorPropertyDescriptor extends JSObject {
   get: Object;
   set: Object;
@@ -511,7 +535,10 @@ extern class JSAccessorPropertyDescriptor extends JSObject {
   configurable: Object;
 }
 
-extern class JSCollection extends JSObject { table: Object; }
+@noVerifier
+extern class JSCollection extends JSObject {
+  table: Object;
+}
 extern class JSSet extends JSCollection {}
 extern class JSMap extends JSCollection {}
 
@@ -532,6 +559,7 @@ extern class JSGlobalObject extends JSObject {
   global_proxy: JSGlobalProxy;
 }
 
+@noVerifier
 extern class JSIteratorResult extends JSObject {
   value: Object;
   done: Boolean;
@@ -547,6 +575,7 @@ extern class JSStringIterator extends JSObject {
   next_index: Smi;
 }
 
+@noVerifier
 extern class JSDataPropertyDescriptor extends JSObject {
   value: Object;
   writable: Object;
@@ -1091,7 +1120,7 @@ extern class FeedbackCell extends Struct {
 
 type AllocationSite extends Struct;
 extern class AllocationMemento extends Struct {
-  allocation_site: AllocationSite;
+  @noVerifier allocation_site: AllocationSite;
 }
 
 extern class WasmModuleObject extends JSObject {
@@ -1128,9 +1157,13 @@ extern class WasmExceptionObject extends JSObject {
   exception_tag: HeapObject;
 }
 
-extern class WasmExceptionPackage extends JSReceiver {}
+@noVerifier
+extern class WasmExceptionPackage extends JSReceiver {
+}
 
-extern class WasmExportedFunction extends JSFunction {}
+@noVerifier
+extern class WasmExportedFunction extends JSFunction {
+}
 
 extern class AsmWasmData extends Struct {
   managed_native_module: Foreign;  // Managed<wasm::NativeModule>

@@ -302,7 +302,7 @@ void DeclarationVisitor::Visit(ClassDeclaration* decl) {
 
     new_class = Declarations::DeclareClass(
         super_type, decl->name, decl->is_extern, decl->generate_print,
-        decl->transient, generates);
+        decl->generate_verify, decl->transient, generates);
   } else {
     if (decl->super) {
       ReportError("Only extern classes can inherit.");
@@ -312,7 +312,8 @@ void DeclarationVisitor::Visit(ClassDeclaration* decl) {
     }
     new_class = Declarations::DeclareClass(
         TypeOracle::GetTaggedType(), decl->name, decl->is_extern,
-        decl->generate_print, decl->transient, "FixedArray");
+        decl->generate_print, decl->generate_verify, decl->transient,
+        "FixedArray");
   }
   GlobalContext::RegisterClass(decl->name->value, new_class);
   class_declarations_.push_back(
@@ -472,7 +473,8 @@ void DeclarationVisitor::FinalizeStructFieldsAndMethods(
                                 {field.name_and_type.name->value, field_type},
                                 offset,
                                 false,
-                                field.const_qualified});
+                                field.const_qualified,
+                                false});
     offset += LoweredSlotCount(field_type);
   }
   CurrentSourcePosition::Scope position_activator(struct_declaration->pos);
@@ -513,7 +515,8 @@ void DeclarationVisitor::FinalizeClassFieldsAndMethods(
            {field_expression.name_and_type.name->value, field_type},
            class_offset,
            field_expression.weak,
-           field_expression.const_qualified});
+           field_expression.const_qualified,
+           field_expression.generate_verify});
     } else {
       if (seen_indexed_field) {
         ReportError("cannot declare non-indexable field \"",
@@ -528,7 +531,8 @@ void DeclarationVisitor::FinalizeClassFieldsAndMethods(
            {field_expression.name_and_type.name->value, field_type},
            class_offset,
            field_expression.weak,
-           field_expression.const_qualified});
+           field_expression.const_qualified,
+           field_expression.generate_verify});
       size_t field_size;
       std::string size_string;
       std::string machine_type;

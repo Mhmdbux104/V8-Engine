@@ -200,10 +200,12 @@ StructType* Declarations::DeclareStruct(const Identifier* name) {
 
 ClassType* Declarations::DeclareClass(const Type* super_type,
                                       const Identifier* name, bool is_extern,
-                                      bool generate_print, bool transient,
+                                      bool generate_print, bool generate_verify,
+                                      bool transient,
                                       const std::string& generates) {
   ClassType* new_type = TypeOracle::GetClassType(
-      super_type, name->value, is_extern, generate_print, transient, generates);
+      super_type, name->value, is_extern, generate_print, generate_verify,
+      transient, generates);
   DeclareType(name, new_type, false);
   return new_type;
 }

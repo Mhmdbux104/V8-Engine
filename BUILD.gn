@@ -1042,6 +1042,8 @@ action("run_torque") {
   outputs = [
     "$target_gen_dir/torque-generated/builtin-definitions-from-dsl.h",
     "$target_gen_dir/torque-generated/class-definitions-from-dsl.h",
+    "$target_gen_dir/torque-generated/class-verifiers-from-dsl.cc",
+    "$target_gen_dir/torque-generated/class-verifiers-from-dsl.h",
     "$target_gen_dir/torque-generated/objects-printer-from-dsl.cc",
   ]
   foreach(namespace, torque_namespaces) {
@@ -1959,6 +1961,8 @@ v8_source_set("v8_base_without_compiler") {
 
     ### gcmole(all) ###
     "$target_gen_dir/builtins-generated/bytecodes-builtins-list.h",
+    "$target_gen_dir/torque-generated/class-verifiers-from-dsl.cc",
+    "$target_gen_dir/torque-generated/class-verifiers-from-dsl.h",
     "include/v8-inspector-protocol.h",
     "include/v8-inspector.h",
     "include/v8-internal.h",

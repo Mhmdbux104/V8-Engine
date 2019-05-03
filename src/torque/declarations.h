@@ -86,7 +86,8 @@ class Declarations {
 
   static ClassType* DeclareClass(const Type* super, const Identifier* name,
                                  bool is_extern, bool generate_print,
-                                 bool transient, const std::string& generates);
+                                 bool generate_verify, bool transient,
+                                 const std::string& generates);
 
   static Macro* CreateMacro(std::string external_name,
                             std::string readable_name,
