@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73ffc41a_74a08818",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5796,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-05-03T14:48:36Z",
+      "side": 1,
+      "message": "Could you make a helper \"DidEnsureSourcePositionsAvailable\" or similar just to document what this check is actually for.",
+      "range": {
+        "startLine": 5796,
+        "startChar": 2,
+        "endLine": 5796,
+        "endChar": 39
+      },
+      "revId": "367156e418c4e310c4a68ba7276a182d9caed15e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20ca2c1e_c86c6ccd",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1354,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-05-03T14:48:36Z",
+      "side": 1,
+      "message": "Could you add the DCHECKS to start/end_position too please",
+      "revId": "367156e418c4e310c4a68ba7276a182d9caed15e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
