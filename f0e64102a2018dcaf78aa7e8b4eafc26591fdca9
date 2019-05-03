@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db6c007f_cb5a6e24",
+        "filename": "test/mjsunit/regress-958725.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-03T08:44:00Z",
+      "side": 1,
+      "message": "Could you clean this up a little? E.g. is the big loop necessary?",
+      "revId": "f0e64102a2018dcaf78aa7e8b4eafc26591fdca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
