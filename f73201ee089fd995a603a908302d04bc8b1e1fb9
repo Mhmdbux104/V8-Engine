@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f46b91c_daa653be",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2455,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-03T14:12:20Z",
+      "side": 1,
+      "message": "I think you could put this in \"LabelsFromIdentifiers\".",
+      "range": {
+        "startLine": 2445,
+        "startChar": 6,
+        "endLine": 2455,
+        "endChar": 7
+      },
+      "revId": "f73201ee089fd995a603a908302d04bc8b1e1fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93532842_ea558fb3",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-03T14:12:20Z",
+      "side": 1,
+      "message": "Can you make sure this one doesn\u0027t have a source-position? Otherwise, we might get confused later, no?",
+      "range": {
+        "startLine": 229,
+        "startChar": 20,
+        "endLine": 229,
+        "endChar": 53
+      },
+      "revId": "f73201ee089fd995a603a908302d04bc8b1e1fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddf9aa32_b1a220ed",
+        "filename": "test/unittests/torque/ls-server-data-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-03T14:12:20Z",
+      "side": 1,
+      "message": "could you try \"otherwise goto Bailout\" to make sure the internal label doesn\u0027t confuse things with an additional link?",
+      "revId": "f73201ee089fd995a603a908302d04bc8b1e1fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
