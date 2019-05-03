@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3171af5_51d49981",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-05-03T06:48:51Z",
+      "side": 1,
+      "message": "Rather than having two copies of RunExtraCode, I would rather duplicate CreateSnapshotDataBlob, but in the one used in the runtime function, not call into RunExtraCode since that\u0027s not necessary.",
+      "range": {
+        "startLine": 357,
+        "startChar": 5,
+        "endLine": 357,
+        "endChar": 17
+      },
+      "revId": "ec7e26678a6c4d76aae6afa5d06753cd4cfbd891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
