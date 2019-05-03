@@ -64,6 +64,7 @@
 #include "src/regexp/jsregexp.h"
 #include "src/transitions-inl.h"
 #include "src/wasm/wasm-objects-inl.h"
+#include "torque-generated/class-verifiers-from-dsl.h"
 
 namespace v8 {
 namespace internal {
@@ -91,6 +92,11 @@ namespace internal {
 //
 
 #ifdef VERIFY_HEAP
+
+#define USE_TORQUE_VERIFIER(Class)                        \
+  void Class::Class##Verify(Isolate* isolate) {           \
+    ClassVerifiersFromDSL::Class##Verify(*this, isolate); \
+  }
 
 void Object::ObjectVerify(Isolate* isolate) {
   RuntimeCallTimerScope timer(isolate, RuntimeCallCounterId::kObjectVerify);
@@ -480,14 +486,14 @@ void HeapObject::VerifyHeapPointer(Isolate* isolate, Object p) {
 }
 
 void Symbol::SymbolVerify(Isolate* isolate) {
-  CHECK(IsSymbol());
+  ClassVerifiersFromDSL::SymbolVerify(*this, isolate);
   CHECK(HasHashCode());
   CHECK_GT(Hash(), 0);
   CHECK(name()->IsUndefined(isolate) || name()->IsString());
   CHECK_IMPLIES(IsPrivateName(), IsPrivate());
 }
 
-void ByteArray::ByteArrayVerify(Isolate* isolate) { CHECK(IsByteArray()); }
+USE_TORQUE_VERIFIER(ByteArray)
 
 void BytecodeArray::BytecodeArrayVerify(Isolate* isolate) {
   // TODO(oth): Walk bytecodes and immediate values to validate sanity.
@@ -707,9 +713,7 @@ void Map::DictionaryMapVerify(Isolate* isolate) {
   CHECK_EQ(Map::GetVisitorId(*this), visitor_id());
 }
 
-void AliasedArgumentsEntry::AliasedArgumentsEntryVerify(Isolate* isolate) {
-  VerifySmiField(kAliasedContextSlotOffset);
-}
+USE_TORQUE_VERIFIER(AliasedArgumentsEntry)
 
 void EmbedderDataArray::EmbedderDataArrayVerify(Isolate* isolate) {
   EmbedderDataSlot start(*this, 0);
@@ -1070,11 +1074,7 @@ void JSBoundFunction::JSBoundFunctionVerify(Isolate* isolate) {
 }
 
 void JSFunction::JSFunctionVerify(Isolate* isolate) {
-  CHECK(IsJSFunction());
-  JSObjectVerify(isolate);
-  VerifyHeapPointer(isolate, raw_feedback_cell());
-  CHECK(raw_feedback_cell()->IsFeedbackCell());
-  CHECK(code()->IsCode());
+  ClassVerifiersFromDSL::JSFunctionVerify(*this, isolate);
   CHECK(map()->is_callable());
   Handle<JSFunction> function(*this, isolate);
   LookupIterator it(isolate, function, isolate->factory()->prototype_string(),
@@ -1722,13 +1722,9 @@ void JSDataView::JSDataViewVerify(Isolate* isolate) {
 void Foreign::ForeignVerify(Isolate* isolate) { CHECK(IsForeign()); }
 
 void AsyncGeneratorRequest::AsyncGeneratorRequestVerify(Isolate* isolate) {
-  CHECK(IsAsyncGeneratorRequest());
-  VerifySmiField(kResumeModeOffset);
+  ClassVerifiersFromDSL::AsyncGeneratorRequestVerify(*this, isolate);
   CHECK_GE(resume_mode(), JSGeneratorObject::kNext);
   CHECK_LE(resume_mode(), JSGeneratorObject::kThrow);
-  CHECK(promise()->IsJSPromise());
-  VerifyPointer(isolate, value());
-  VerifyPointer(isolate, next());
   next()->ObjectVerify(isolate);
 }
 
@@ -1885,24 +1881,9 @@ void ObjectBoilerplateDescription::ObjectBoilerplateDescriptionVerify(
   this->FixedArrayVerify(isolate);
 }
 
-void ArrayBoilerplateDescription::ArrayBoilerplateDescriptionVerify(
-    Isolate* isolate) {
-  CHECK(IsArrayBoilerplateDescription());
-  CHECK(constant_elements()->IsFixedArrayBase());
-  VerifyObjectField(isolate, kConstantElementsOffset);
-}
+USE_TORQUE_VERIFIER(ArrayBoilerplateDescription)
 
-void AsmWasmData::AsmWasmDataVerify(Isolate* isolate) {
-  CHECK(IsAsmWasmData());
-  CHECK(managed_native_module()->IsForeign());
-  VerifyObjectField(isolate, kManagedNativeModuleOffset);
-  CHECK(export_wrappers()->IsFixedArray());
-  VerifyObjectField(isolate, kExportWrappersOffset);
-  CHECK(asm_js_offset_table()->IsByteArray());
-  VerifyObjectField(isolate, kAsmJsOffsetTableOffset);
-  CHECK(uses_bitset()->IsHeapNumber());
-  VerifyObjectField(isolate, kUsesBitsetOffset);
-}
+USE_TORQUE_VERIFIER(AsmWasmData)
 
 void WasmDebugInfo::WasmDebugInfoVerify(Isolate* isolate) {
   CHECK(IsWasmDebugInfo());
@@ -2022,28 +2003,15 @@ void StoreHandler::StoreHandlerVerify(Isolate* isolate) {
 }
 
 void AccessorInfo::AccessorInfoVerify(Isolate* isolate) {
-  CHECK(IsAccessorInfo());
-  VerifyPointer(isolate, name());
-  VerifyPointer(isolate, expected_receiver_type());
+  ClassVerifiersFromDSL::AccessorInfoVerify(*this, isolate);
   VerifyForeignPointer(isolate, *this, getter());
   VerifyForeignPointer(isolate, *this, setter());
   VerifyForeignPointer(isolate, *this, js_getter());
-  VerifyPointer(isolate, data());
 }
 
-void AccessorPair::AccessorPairVerify(Isolate* isolate) {
-  CHECK(IsAccessorPair());
-  VerifyPointer(isolate, getter());
-  VerifyPointer(isolate, setter());
-}
+USE_TORQUE_VERIFIER(AccessorPair)
 
-void AccessCheckInfo::AccessCheckInfoVerify(Isolate* isolate) {
-  CHECK(IsAccessCheckInfo());
-  VerifyPointer(isolate, callback());
-  VerifyPointer(isolate, named_interceptor());
-  VerifyPointer(isolate, indexed_interceptor());
-  VerifyPointer(isolate, data());
-}
+USE_TORQUE_VERIFIER(AccessCheckInfo)
 
 void CallHandlerInfo::CallHandlerInfoVerify(Isolate* isolate) {
   CHECK(IsCallHandlerInfo());
@@ -2111,7 +2079,7 @@ void AllocationSite::AllocationSiteVerify(Isolate* isolate) {
 }
 
 void AllocationMemento::AllocationMementoVerify(Isolate* isolate) {
-  CHECK(IsAllocationMemento());
+  ClassVerifiersFromDSL::AllocationMementoVerify(*this, isolate);
   VerifyHeapPointer(isolate, allocation_site());
   CHECK(!IsValid() || GetAllocationSite()->IsAllocationSite());
 }
@@ -2483,6 +2451,8 @@ bool TransitionsAccessor::IsConsistentWithBackPointers() {
   }
   return true;
 }
+
+#undef USE_TORQUE_VERIFIER
 
 #endif  // DEBUG
 

@@ -569,6 +569,7 @@ base::Optional<ParseResult> MakeMethodDeclaration(
 base::Optional<ParseResult> MakeClassDeclaration(
     ParseResultIterator* child_results) {
   auto generate_print = child_results->NextAs<bool>();
+  auto no_verifier = child_results->NextAs<bool>();
   auto is_extern = child_results->NextAs<bool>();
   auto transient = child_results->NextAs<bool>();
   auto name = child_results->NextAs<Identifier*>();
@@ -580,8 +581,8 @@ base::Optional<ParseResult> MakeClassDeclaration(
   auto methods = child_results->NextAs<std::vector<Declaration*>>();
   auto fields = child_results->NextAs<std::vector<ClassFieldExpression>>();
   Declaration* result = MakeNode<ClassDeclaration>(
-      name, is_extern, generate_print, transient, std::move(extends),
-      std::move(generates), std::move(methods), fields);
+      name, is_extern, generate_print, !no_verifier, transient,
+      std::move(extends), std::move(generates), std::move(methods), fields);
   return ParseResult{result};
 }
 
@@ -1150,13 +1151,14 @@ base::Optional<ParseResult> MakeNameAndExpressionFromExpression(
 }
 
 base::Optional<ParseResult> MakeClassField(ParseResultIterator* child_results) {
+  auto no_verifier = child_results->NextAs<bool>();
   auto weak = child_results->NextAs<bool>();
   auto const_qualified = child_results->NextAs<bool>();
   auto name = child_results->NextAs<Identifier*>();
   auto index = child_results->NextAs<base::Optional<std::string>>();
   auto type = child_results->NextAs<TypeExpression*>();
-  return ParseResult{
-      ClassFieldExpression{{name, type}, index, weak, const_qualified}};
+  return ParseResult{ClassFieldExpression{
+      {name, type}, index, weak, const_qualified, !no_verifier}};
 }
 
 base::Optional<ParseResult> MakeStructField(
@@ -1360,8 +1362,9 @@ struct TorqueGrammar : Grammar {
       Optional<std::string>(Sequence({Token("["), &identifier, Token("]")}));
 
   Symbol classField = {
-      Rule({CheckIf(Token("weak")), CheckIf(Token("const")), &name,
-            optionalArraySpecifier, Token(":"), &type, Token(";")},
+      Rule({CheckIf(Token("@noVerifier")), CheckIf(Token("weak")),
+            CheckIf(Token("const")), &name, optionalArraySpecifier, Token(":"),
+            &type, Token(";")},
            MakeClassField)};
 
   Symbol structField = {
@@ -1648,8 +1651,9 @@ struct TorqueGrammar : Grammar {
       Rule({Token("const"), &name, Token(":"), &type, Token("generates"),
             &externalString, Token(";")},
            MakeExternConstDeclaration),
-      Rule({CheckIf(Token("@generatePrint")), CheckIf(Token("extern")),
-            CheckIf(Token("transient")), Token("class"), &name,
+      Rule({CheckIf(Token("@generatePrint")), CheckIf(Token("@noVerifier")),
+            CheckIf(Token("extern")), CheckIf(Token("transient")),
+            Token("class"), &name,
             Optional<TypeExpression*>(Sequence({Token("extends"), &type})),
             Optional<std::string>(
                 Sequence({Token("generates"), &externalString})),

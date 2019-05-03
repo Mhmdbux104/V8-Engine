@@ -770,6 +770,7 @@ namespace test {
     assert(a.b.GetX() == 2);
   }
 
+  @noVerifier
   extern class TestClassWithAllTypes extends JSObject {
     a: int8;
     b: uint8;

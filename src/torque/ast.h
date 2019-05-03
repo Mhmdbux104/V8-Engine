@@ -709,6 +709,7 @@ struct ClassFieldExpression {
   base::Optional<std::string> index;
   bool weak;
   bool const_qualified;
+  bool generate_verify;
 };
 
 struct LabelAndTypes {
@@ -914,7 +915,7 @@ struct StructDeclaration : Declaration {
 struct ClassDeclaration : Declaration {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(ClassDeclaration)
   ClassDeclaration(SourcePosition pos, Identifier* name, bool is_extern,
-                   bool generate_print, bool transient,
+                   bool generate_print, bool generate_verify, bool transient,
                    base::Optional<TypeExpression*> super,
                    base::Optional<std::string> generates,
                    std::vector<Declaration*> methods,
@@ -923,6 +924,7 @@ struct ClassDeclaration : Declaration {
         name(name),
         is_extern(is_extern),
         generate_print(generate_print),
+        generate_verify(generate_verify),
         transient(transient),
         super(super),
         generates(std::move(generates)),
@@ -931,6 +933,7 @@ struct ClassDeclaration : Declaration {
   Identifier* name;
   bool is_extern;
   bool generate_print;
+  bool generate_verify;
   bool transient;
   base::Optional<TypeExpression*> super;
   base::Optional<std::string> generates;
