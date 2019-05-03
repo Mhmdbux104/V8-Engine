@@ -1998,10 +1998,10 @@ void HeapObject::HeapObjectShortPrint(std::ostream& os) {  // NOLINT
     case FREE_SPACE_TYPE:
       os << "<FreeSpace[" << FreeSpace::cast(*this)->size() << "]>";
       break;
-#define TYPED_ARRAY_SHORT_PRINT(Type, type, TYPE, ctype)                       \
-  case FIXED_##TYPE##_ARRAY_TYPE:                                              \
-    os << "<Fixed" #Type "Array[" << Fixed##Type##Array::cast(*this)->length() \
-       << "]>";                                                                \
+#define TYPED_ARRAY_SHORT_PRINT(Type, type, TYPE, ctype)                    \
+  case FIXED_##TYPE##_ARRAY_TYPE:                                           \
+    os << "<Fixed" #Type "Array["                                           \
+       << Fixed##Type##Array::cast(*this)->im_sure_i_want_length() << "]>"; \
     break;
 
       TYPED_ARRAYS(TYPED_ARRAY_SHORT_PRINT)

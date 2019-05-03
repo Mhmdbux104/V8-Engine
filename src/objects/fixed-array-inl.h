@@ -63,8 +63,30 @@ CAST_ACCESSOR(TemplateList)
 CAST_ACCESSOR(WeakFixedArray)
 CAST_ACCESSOR(WeakArrayList)
 
-SMI_ACCESSORS(FixedArrayBase, length, kLengthOffset)
+// SMI_ACCESSORS(FixedArrayBase, length, kLengthOffset)
 SYNCHRONIZED_SMI_ACCESSORS(FixedArrayBase, length, kLengthOffset)
+
+int FixedArrayBase::length() const {
+  CHECK(!IsInRange(map()->instance_type(), FIRST_FIXED_TYPED_ARRAY_TYPE,
+                   LAST_FIXED_TYPED_ARRAY_TYPE));
+  Object value = READ_FIELD(*this, kLengthOffset);
+  return Smi::ToInt(value);
+}
+void FixedArrayBase::set_length(int value) {
+  CHECK(!IsInRange(map()->instance_type(), FIRST_FIXED_TYPED_ARRAY_TYPE,
+                   LAST_FIXED_TYPED_ARRAY_TYPE));
+  WRITE_FIELD(*this, kLengthOffset, Smi::FromInt(value));
+}
+
+void FixedTypedArrayBase::im_sure_i_want_to_set_length(int value) {
+  WRITE_FIELD(*this, kLengthOffset, Smi::FromInt(value));
+}
+
+int FixedTypedArrayBase::im_sure_i_want_length() const {
+  Object value = READ_FIELD(*this, kLengthOffset);
+  return Smi::ToInt(value);
+}
+
 SMI_ACCESSORS(WeakFixedArray, length, kLengthOffset)
 SYNCHRONIZED_SMI_ACCESSORS(WeakFixedArray, length, kLengthOffset)
 
@@ -592,7 +614,7 @@ int FixedTypedArrayBase::ElementSize(InstanceType type) {
 
 int FixedTypedArrayBase::DataSize(InstanceType type) const {
   if (base_pointer() == Smi::kZero) return 0;
-  return length() * ElementSize(type);
+  return im_sure_i_want_length() * ElementSize(type);
 }
 
 int FixedTypedArrayBase::DataSize() const {
