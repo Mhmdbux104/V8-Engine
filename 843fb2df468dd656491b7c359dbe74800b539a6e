@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc35f4ec_19fbbe44",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-03T04:55:09Z",
+      "side": 1,
+      "message": "Lets move this also to string-iterator.tq. base.tq splitting probably happens as part of the next cleanup friday, so lets lower the workload for that :)",
+      "range": {
+        "startLine": 550,
+        "startChar": 0,
+        "endLine": 559,
+        "endChar": 1
+      },
+      "revId": "843fb2df468dd656491b7c359dbe74800b539a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
