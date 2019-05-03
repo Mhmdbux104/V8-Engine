@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1a716c93_5ee16934",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5796,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-05-03T16:14:44Z",
+      "side": 1,
+      "message": "Added DidEnsureSourcePositionsAvailable",
+      "parentUuid": "73ffc41a_74a08818",
+      "range": {
+        "startLine": 5796,
+        "startChar": 2,
+        "endLine": 5796,
+        "endChar": 39
+      },
+      "revId": "367156e418c4e310c4a68ba7276a182d9caed15e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20ca2c1e_c86c6ccd",
         "filename": "src/objects/js-objects.h",
         "patchSetId": 7
@@ -39,6 +63,24 @@
       "revId": "367156e418c4e310c4a68ba7276a182d9caed15e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a5cbe5e_7268c36f",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1354,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-05-03T16:14:44Z",
+      "side": 1,
+      "message": "I\u0027ve add GetStartPosition and GetEndPosition which have these DCHECKs with the predeclared accessors moving to private (along with the shared_info and bytecode_offset getter).\n\nI\u0027ve made Factory a friend so it can still call the setters.",
+      "parentUuid": "20ca2c1e_c86c6ccd",
+      "revId": "367156e418c4e310c4a68ba7276a182d9caed15e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
