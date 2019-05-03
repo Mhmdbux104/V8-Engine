@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff11cbf6_0907687a",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-03T14:02:15Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 72,
+        "startChar": 5,
+        "endLine": 72,
+        "endChar": 32
+      },
+      "revId": "ebb9a184d1ff52be0a66cac5b566a0ad3b30a12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11271872_1073b44a",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2724,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-03T14:02:15Z",
+      "side": 1,
+      "message": "How about std::max(size-2, 0)",
+      "range": {
+        "startLine": 2724,
+        "startChar": 39,
+        "endLine": 2724,
+        "endChar": 65
+      },
+      "revId": "ebb9a184d1ff52be0a66cac5b566a0ad3b30a12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
