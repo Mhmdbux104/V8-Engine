@@ -22,6 +22,30 @@
       "revId": "367430a91f07fde8f7f4a7d988b9d4d3267c9a85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e268c50_a056b812",
+        "filename": "src/libplatform/default-worker-threads-task-runner.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-05-03T10:45:32Z",
+      "side": 1,
+      "message": "+1 to storing the thread pool size.",
+      "parentUuid": "efc9ee66_33719db8",
+      "range": {
+        "startLine": 73,
+        "startChar": 18,
+        "endLine": 73,
+        "endChar": 43
+      },
+      "revId": "367430a91f07fde8f7f4a7d988b9d4d3267c9a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
