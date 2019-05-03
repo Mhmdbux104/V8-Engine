@@ -408,11 +408,11 @@ void ImplementationVisitor::VisitMacroCommon(Macro* macro) {
     std::vector<std::string> label_parameter_variables;
     for (size_t i = 0; i < label_info.types.size(); ++i) {
       LowerLabelParameter(label_info.types[i],
-                          ExternalLabelParameterName(label_info.name, i),
+                          ExternalLabelParameterName(label_info.name->value, i),
                           &label_parameter_variables);
     }
-    assembler().Emit(GotoExternalInstruction{ExternalLabelName(label_info.name),
-                                             label_parameter_variables});
+    assembler().Emit(GotoExternalInstruction{
+        ExternalLabelName(label_info.name->value), label_parameter_variables});
   }
 
   if (return_type != TypeOracle::GetNeverType()) {
@@ -1621,7 +1621,8 @@ void ImplementationVisitor::GenerateFunctionDeclaration(
     if (!first) {
       o << ", ";
     }
-    o << "compiler::CodeAssemblerLabel* " << ExternalLabelName(label_info.name);
+    o << "compiler::CodeAssemblerLabel* "
+      << ExternalLabelName(label_info.name->value);
     size_t i = 0;
     for (const Type* type : label_info.types) {
       std::string generated_type_name;
@@ -1634,7 +1635,7 @@ void ImplementationVisitor::GenerateFunctionDeclaration(
       }
       o << ", ";
       o << generated_type_name << " "
-        << ExternalLabelParameterName(label_info.name, i);
+        << ExternalLabelParameterName(label_info.name->value, i);
       ++i;
     }
   }
@@ -2441,6 +2442,17 @@ VisitResult ImplementationVisitor::Visit(CallExpression* expr,
                                           arguments, specialization_types);
       LanguageServerData::AddDefinition(expr->callee->name->pos,
                                         callable->pos());
+      // Link up labels in the "otherwise" part of the call expression with
+      // either the label in the signature of the calling macro or the label
+      // block of a surrounding "try".
+      // If these don't match, GenerateCall will throw the error.
+      if (arguments.labels.size() == expr->labels.size()) {
+        for (size_t i = 0; i < arguments.labels.size(); ++i) {
+          LanguageServerData::AddDefinition(
+              expr->labels[i]->pos,
+              arguments.labels[i]->declaration_position());
+        }
+      }
     }
     return scope.Yield(
         GenerateCall(name, arguments, specialization_types, is_tailcall));
@@ -2553,11 +2565,11 @@ StackRange ImplementationVisitor::GenerateLabelGoto(
 }
 
 std::vector<Binding<LocalLabel>*> ImplementationVisitor::LabelsFromIdentifiers(
-    const std::vector<std::string>& names) {
+    const std::vector<Identifier*>& names) {
   std::vector<Binding<LocalLabel>*> result;
   result.reserve(names.size());
   for (const auto& name : names) {
-    result.push_back(LookupLabel(name));
+    result.push_back(LookupLabel(name->value));
   }
   return result;
 }
