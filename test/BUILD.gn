@@ -50,6 +50,7 @@ group("v8_perf") {
   ]
 
   data = [
+    "../.vpython",
     "../tools/run_perf.py",
 
     # TODO(machenbach): These files are referenced by the perf runner.
