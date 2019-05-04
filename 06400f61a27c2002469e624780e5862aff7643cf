@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c30d8e74_edde4a79",
+        "filename": "test/BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-05-04T19:16:21Z",
+      "side": 1,
+      "message": "Android runner depends on some libraries, but AFAIK all of them are checked-in via third_party directory, thus we include them directly rather than via VPython. This is probably because the test runner was written before VPython existed.\n\nI am also not sure if there is a better place for this than here. There seems to be no common target included by all test runners that we have and I don\u0027t think it makes sense to include this file into non-Python targets such as \"d8\".",
+      "parentUuid": "41db022e_41031119",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 18
+      },
+      "revId": "06400f61a27c2002469e624780e5862aff7643cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e7f4b46_35e3a294",
         "filename": "tools/run_perf.py",
         "patchSetId": 13
@@ -45,6 +69,30 @@
       "revId": "06400f61a27c2002469e624780e5862aff7643cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45086afe_ca86e630",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-05-04T19:16:21Z",
+      "side": 1,
+      "message": "Oops. Forgot to write this line.",
+      "parentUuid": "3e7f4b46_35e3a294",
+      "range": {
+        "startLine": 257,
+        "startChar": 24,
+        "endLine": 257,
+        "endChar": 27
+      },
+      "revId": "06400f61a27c2002469e624780e5862aff7643cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f2f07f5c_8b24732e",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-05-04T19:16:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e723d099_1130ffe7",
+      "range": {
+        "startLine": 271,
+        "startChar": 23,
+        "endLine": 271,
+        "endChar": 26
+      },
+      "revId": "06400f61a27c2002469e624780e5862aff7643cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad9f46e0_ea3be2ea",
         "filename": "tools/run_perf.py",
         "patchSetId": 13
@@ -91,6 +163,30 @@
       "revId": "06400f61a27c2002469e624780e5862aff7643cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d78c86f9_8ac7ead3",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-05-04T19:16:21Z",
+      "side": 1,
+      "message": "I think we\u0027d recommend people to try values 1, 2 and 3, which corresponds to 68%, 95% and 99.7% probability that the result is within 0.1% of the actual value. Small benchmarks will probably take forever and may not be able to run with 3, but faster benchmarks should be able to take advantage of it and provide better results.\n\nOriginally, I wanted to make this a probability value to make this more explicit, but haven\u0027t had time to research on how to translate it back to the multiples of standard deviation (see wikipedia article linked in the doc above). I\u0027ve also considered just limiting this to a fixed set of values by passing\n\n  choices\u003d[68, 95, 99.7]\n\nto the corresponding command line arg, but decided to keep it flexible and allow adjusting beyond the empirical rule values.",
+      "parentUuid": "ad9f46e0_ea3be2ea",
+      "range": {
+        "startLine": 284,
+        "startChar": 11,
+        "endLine": 284,
+        "endChar": 27
+      },
+      "revId": "06400f61a27c2002469e624780e5862aff7643cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -128,6 +224,24 @@
     },
     {
       "key": {
+        "uuid": "f8de93a8_5aa0a0e6",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-05-04T19:16:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8b10109_634fb2f6",
+      "revId": "06400f61a27c2002469e624780e5862aff7643cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1bbea51e_099ce2a7",
         "filename": "tools/run_perf.py",
         "patchSetId": 13
@@ -148,6 +262,30 @@
       "revId": "06400f61a27c2002469e624780e5862aff7643cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07916e4b_7175d492",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-05-04T19:16:21Z",
+      "side": 1,
+      "message": "We have a max number of retries, but I agree that some slow benchmarks may still exceed the swarming timeout. Added max_total_duration.",
+      "parentUuid": "1bbea51e_099ce2a7",
+      "range": {
+        "startLine": 1064,
+        "startChar": 12,
+        "endLine": 1064,
+        "endChar": 51
+      },
+      "revId": "06400f61a27c2002469e624780e5862aff7643cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
