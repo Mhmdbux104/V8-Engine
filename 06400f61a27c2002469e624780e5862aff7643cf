@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "28df853b_c55699b6",
+        "filename": "test/BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-05-04T20:10:53Z",
+      "side": 1,
+      "message": "Created a target v8_python_base to be included by all test targets. There is also v8_for_testing, but this is C++ target and thus does not seem to be a good fit for .vpython file. I\u0027ve made v8_perf and v8_testrunner targets dependend on it, but not sure if any other targets should be made to depend on it too. PTAL",
+      "parentUuid": "c30d8e74_edde4a79",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 18
+      },
+      "revId": "06400f61a27c2002469e624780e5862aff7643cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e7f4b46_35e3a294",
         "filename": "tools/run_perf.py",
         "patchSetId": 13
