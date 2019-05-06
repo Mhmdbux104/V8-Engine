@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7deebb9d_5badb027",
+        "filename": "src/builtins/string-iterator.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-06T06:32:35Z",
+      "side": 1,
+      "message": "These should probably go into string.tq or base.tq.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 67
+      },
+      "revId": "66a789a03d6702228cdc0fa27d08a0bb79522232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3d13936_e442c3d5",
+        "filename": "src/builtins/string-iterator.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-06T06:32:35Z",
+      "side": 1,
+      "message": "Nit: Comments end in \u0027.\u0027",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 29
+      },
+      "revId": "66a789a03d6702228cdc0fa27d08a0bb79522232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38725adc_78e9d68b",
+        "filename": "src/builtins/string-iterator.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-06T06:32:35Z",
+      "side": 1,
+      "message": "I\u0027d prefer to keep the constant for the encoding, to make it super explicit that the same one needs to be used for both calls. wdyt?",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 65
+      },
+      "revId": "66a789a03d6702228cdc0fa27d08a0bb79522232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
