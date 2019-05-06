@@ -22,6 +22,30 @@
       "revId": "67636cf964f24875287e69fa603925b432be3c33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de35f573_9868c7f7",
+        "filename": "src/base/platform/platform-macos.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-05-06T12:38:50Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "786f9272_2622cc61",
+      "range": {
+        "startLine": 89,
+        "startChar": 52,
+        "endLine": 89,
+        "endChar": 53
+      },
+      "revId": "67636cf964f24875287e69fa603925b432be3c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
