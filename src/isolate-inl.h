@@ -35,24 +35,24 @@ NativeContext Isolate::raw_native_context() {
 
 Object Isolate::pending_exception() {
   DCHECK(has_pending_exception());
-  DCHECK(!thread_local_top()->pending_exception_->IsException(this));
+  DCHECK(!thread_local_top()->pending_exception_.IsException(this));
   return thread_local_top()->pending_exception_;
 }
 
 void Isolate::set_pending_exception(Object exception_obj) {
-  DCHECK(!exception_obj->IsException(this));
+  DCHECK(!exception_obj.IsException(this));
   thread_local_top()->pending_exception_ = exception_obj;
 }
 
 void Isolate::clear_pending_exception() {
-  DCHECK(!thread_local_top()->pending_exception_->IsException(this));
+  DCHECK(!thread_local_top()->pending_exception_.IsException(this));
   thread_local_top()->pending_exception_ = ReadOnlyRoots(this).the_hole_value();
 }
 
 
 bool Isolate::has_pending_exception() {
-  DCHECK(!thread_local_top()->pending_exception_->IsException(this));
-  return !thread_local_top()->pending_exception_->IsTheHole(this);
+  DCHECK(!thread_local_top()->pending_exception_.IsException(this));
+  return !thread_local_top()->pending_exception_.IsTheHole(this);
 }
 
 
@@ -63,19 +63,19 @@ void Isolate::clear_pending_message() {
 
 Object Isolate::scheduled_exception() {
   DCHECK(has_scheduled_exception());
-  DCHECK(!thread_local_top()->scheduled_exception_->IsException(this));
+  DCHECK(!thread_local_top()->scheduled_exception_.IsException(this));
   return thread_local_top()->scheduled_exception_;
 }
 
 bool Isolate::has_scheduled_exception() {
-  DCHECK(!thread_local_top()->scheduled_exception_->IsException(this));
+  DCHECK(!thread_local_top()->scheduled_exception_.IsException(this));
   return thread_local_top()->scheduled_exception_ !=
          ReadOnlyRoots(this).the_hole_value();
 }
 
 
 void Isolate::clear_scheduled_exception() {
-  DCHECK(!thread_local_top()->scheduled_exception_->IsException(this));
+  DCHECK(!thread_local_top()->scheduled_exception_.IsException(this));
   thread_local_top()->scheduled_exception_ =
       ReadOnlyRoots(this).the_hole_value();
 }
@@ -138,28 +138,28 @@ bool Isolate::IsArraySpeciesLookupChainIntact() {
 
   PropertyCell species_cell =
       PropertyCell::cast(root(RootIndex::kArraySpeciesProtector));
-  return species_cell->value()->IsSmi() &&
+  return species_cell->value().IsSmi() &&
          Smi::ToInt(species_cell->value()) == kProtectorValid;
 }
 
 bool Isolate::IsTypedArraySpeciesLookupChainIntact() {
   PropertyCell species_cell =
       PropertyCell::cast(root(RootIndex::kTypedArraySpeciesProtector));
-  return species_cell->value()->IsSmi() &&
+  return species_cell->value().IsSmi() &&
          Smi::ToInt(species_cell->value()) == kProtectorValid;
 }
 
 bool Isolate::IsRegExpSpeciesLookupChainIntact() {
   PropertyCell species_cell =
       PropertyCell::cast(root(RootIndex::kRegExpSpeciesProtector));
-  return species_cell->value()->IsSmi() &&
+  return species_cell->value().IsSmi() &&
          Smi::ToInt(species_cell->value()) == kProtectorValid;
 }
 
 bool Isolate::IsPromiseSpeciesLookupChainIntact() {
   PropertyCell species_cell =
       PropertyCell::cast(root(RootIndex::kPromiseSpeciesProtector));
-  return species_cell->value()->IsSmi() &&
+  return species_cell->value().IsSmi() &&
          Smi::ToInt(species_cell->value()) == kProtectorValid;
 }
 

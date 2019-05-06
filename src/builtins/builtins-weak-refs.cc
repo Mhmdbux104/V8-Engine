@@ -38,9 +38,9 @@ BUILTIN(FinalizationGroupConstructor) {
   finalization_group->set_flags(
       JSFinalizationGroup::ScheduledForCleanupField::encode(false));
 
-  DCHECK(finalization_group->active_cells()->IsUndefined(isolate));
-  DCHECK(finalization_group->cleared_cells()->IsUndefined(isolate));
-  DCHECK(finalization_group->key_map()->IsUndefined(isolate));
+  DCHECK(finalization_group->active_cells().IsUndefined(isolate));
+  DCHECK(finalization_group->cleared_cells().IsUndefined(isolate));
+  DCHECK(finalization_group->key_map().IsUndefined(isolate));
   return *finalization_group;
 }
 

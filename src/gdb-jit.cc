@@ -987,7 +987,7 @@ class CodeDescription {
   }
 
   bool has_script() {
-    return !shared_info_.is_null() && shared_info_->script()->IsScript();
+    return !shared_info_.is_null() && shared_info_->script().IsScript();
   }
 
   Script script() { return Script::cast(shared_info_->script()); }
@@ -1838,7 +1838,7 @@ extern "C" {
 #ifdef OBJECT_PRINT
   void __gdb_print_v8_object(Object object) {
     StdoutStream os;
-    object->Print(os);
+    object.Print(os);
     os << std::flush;
   }
 #endif

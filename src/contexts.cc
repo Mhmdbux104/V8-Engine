@@ -349,7 +349,7 @@ Handle<Object> Context::Lookup(Handle<Context> context, Handle<String> name,
     } else if (context->IsDebugEvaluateContext()) {
       // Check materialized locals.
       Object ext = context->get(EXTENSION_INDEX);
-      if (ext->IsJSReceiver()) {
+      if (ext.IsJSReceiver()) {
         Handle<JSReceiver> extension(JSReceiver::cast(ext), isolate);
         LookupIterator it(extension, name, extension);
         Maybe<bool> found = JSReceiver::HasProperty(&it);
@@ -360,7 +360,7 @@ Handle<Object> Context::Lookup(Handle<Context> context, Handle<String> name,
       }
       // Check the original context, but do not follow its context chain.
       Object obj = context->get(WRAPPED_CONTEXT_INDEX);
-      if (obj->IsContext()) {
+      if (obj.IsContext()) {
         Handle<Context> context(Context::cast(obj), isolate);
         Handle<Object> result =
             Context::Lookup(context, name, DONT_FOLLOW_CHAINS, index,
@@ -370,7 +370,7 @@ Handle<Object> Context::Lookup(Handle<Context> context, Handle<String> name,
       // Check whitelist. Names that do not pass whitelist shall only resolve
       // to with, script or native contexts up the context chain.
       obj = context->get(WHITE_LIST_INDEX);
-      if (obj->IsStringSet()) {
+      if (obj.IsStringSet()) {
         failed_whitelist =
             failed_whitelist || !StringSet::cast(obj)->Has(isolate, name);
       }
@@ -398,7 +398,7 @@ Handle<Object> Context::Lookup(Handle<Context> context, Handle<String> name,
 void Context::AddOptimizedCode(Code code) {
   DCHECK(IsNativeContext());
   DCHECK(code->kind() == Code::OPTIMIZED_FUNCTION);
-  DCHECK(code->next_code_link()->IsUndefined());
+  DCHECK(code->next_code_link().IsUndefined());
   code->set_next_code_link(get(OPTIMIZED_CODE_LIST));
   set(OPTIMIZED_CODE_LIST, code, UPDATE_WEAK_WRITE_BARRIER);
 }
@@ -459,7 +459,7 @@ bool Context::IsBootstrappingOrNativeContext(Isolate* isolate, Object object) {
   // During bootstrapping we allow all objects to pass as global
   // objects. This is necessary to fix circular dependencies.
   return isolate->heap()->gc_state() != Heap::NOT_IN_GC ||
-         isolate->bootstrapper()->IsActive() || object->IsNativeContext();
+         isolate->bootstrapper()->IsActive() || object.IsNativeContext();
 }
 
 bool Context::IsBootstrappingOrValidParentContext(Object object,
@@ -467,7 +467,7 @@ bool Context::IsBootstrappingOrValidParentContext(Object object,
   // During bootstrapping we allow all objects to pass as
   // contexts. This is necessary to fix circular dependencies.
   if (child->GetIsolate()->bootstrapper()->IsActive()) return true;
-  if (!object->IsContext()) return false;
+  if (!object.IsContext()) return false;
   Context context = Context::cast(object);
   return context->IsNativeContext() || context->IsScriptContext() ||
          context->IsModuleContext() || !child->IsModuleContext();

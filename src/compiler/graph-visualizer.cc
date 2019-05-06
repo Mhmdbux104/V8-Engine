@@ -102,7 +102,7 @@ void JsonPrintFunctionSource(std::ostream& os, int source_id,
   if (!script.is_null() && !script->IsUndefined(isolate) && !shared.is_null()) {
     Object source_name = script->name();
     os << ", \"sourceName\": \"";
-    if (source_name->IsString()) {
+    if (source_name.IsString()) {
       std::ostringstream escaped_name;
       escaped_name << String::cast(source_name)->ToCString().get();
       os << JSONEscaped(escaped_name);
@@ -216,9 +216,9 @@ std::unique_ptr<char[]> GetVisualizerLogFileName(OptimizedCompilationInfo* info,
   EmbeddedVector<char, 256> source_file(0);
   bool source_available = false;
   if (FLAG_trace_file_names && info->has_shared_info() &&
-      info->shared_info()->script()->IsScript()) {
+      info->shared_info()->script().IsScript()) {
     Object source_name = Script::cast(info->shared_info()->script())->name();
-    if (source_name->IsString()) {
+    if (source_name.IsString()) {
       String str = String::cast(source_name);
       if (str->length() > 0) {
         SNPrintF(source_file, "%s", str->ToCString().get());

@@ -43,10 +43,10 @@ PrototypeIterator::PrototypeIterator(Isolate* isolate, Map receiver_map,
     : isolate_(isolate),
       object_(receiver_map->GetPrototypeChainRootMap(isolate_)->prototype()),
       where_to_end_(where_to_end),
-      is_at_end_(object_->IsNull(isolate_)),
+      is_at_end_(object_.IsNull(isolate_)),
       seen_proxies_(0) {
   if (!is_at_end_ && where_to_end_ == END_AT_NON_HIDDEN) {
-    DCHECK(object_->IsJSReceiver());
+    DCHECK(object_.IsJSReceiver());
     Map map = JSReceiver::cast(object_)->map();
     is_at_end_ = !map->has_hidden_prototype();
   }
@@ -79,7 +79,7 @@ bool PrototypeIterator::HasAccess() const {
 }
 
 void PrototypeIterator::Advance() {
-  if (handle_.is_null() && object_->IsJSProxy()) {
+  if (handle_.is_null() && object_.IsJSProxy()) {
     is_at_end_ = true;
     object_ = ReadOnlyRoots(isolate_).null_value();
     return;
@@ -107,7 +107,7 @@ void PrototypeIterator::AdvanceIgnoringProxies() {
 }
 
 V8_WARN_UNUSED_RESULT bool PrototypeIterator::AdvanceFollowingProxies() {
-  DCHECK(!(handle_.is_null() && object_->IsJSProxy()));
+  DCHECK(!(handle_.is_null() && object_.IsJSProxy()));
   if (!HasAccess()) {
     // Abort the lookup if we do not have access to the current object.
     handle_ = isolate_->factory()->null_value();

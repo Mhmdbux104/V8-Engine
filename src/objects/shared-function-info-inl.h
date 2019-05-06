@@ -139,7 +139,7 @@ RELAXED_INT32_ACCESSORS(SharedFunctionInfo, flags, kFlagsOffset)
 
 bool SharedFunctionInfo::HasSharedName() const {
   Object value = name_or_scope_info();
-  if (value->IsScopeInfo()) {
+  if (value.IsScopeInfo()) {
     return ScopeInfo::cast(value)->HasSharedFunctionName();
   }
   return value != kNoSharedNameSentinel;
@@ -148,7 +148,7 @@ bool SharedFunctionInfo::HasSharedName() const {
 String SharedFunctionInfo::Name() const {
   if (!HasSharedName()) return GetReadOnlyRoots().empty_string();
   Object value = name_or_scope_info();
-  if (value->IsScopeInfo()) {
+  if (value.IsScopeInfo()) {
     if (ScopeInfo::cast(value)->HasFunctionName()) {
       return String::cast(ScopeInfo::cast(value)->FunctionName());
     }
@@ -159,10 +159,10 @@ String SharedFunctionInfo::Name() const {
 
 void SharedFunctionInfo::SetName(String name) {
   Object maybe_scope_info = name_or_scope_info();
-  if (maybe_scope_info->IsScopeInfo()) {
+  if (maybe_scope_info.IsScopeInfo()) {
     ScopeInfo::cast(maybe_scope_info)->SetFunctionName(name);
   } else {
-    DCHECK(maybe_scope_info->IsString() ||
+    DCHECK(maybe_scope_info.IsString() ||
            maybe_scope_info == kNoSharedNameSentinel);
     set_name_or_scope_info(name);
   }
@@ -335,7 +335,7 @@ bool SharedFunctionInfo::IsInterpreted() const { return HasBytecodeArray(); }
 
 ScopeInfo SharedFunctionInfo::scope_info() const {
   Object maybe_scope_info = name_or_scope_info();
-  if (maybe_scope_info->IsScopeInfo()) {
+  if (maybe_scope_info.IsScopeInfo()) {
     return ScopeInfo::cast(maybe_scope_info);
   }
   return ScopeInfo::Empty(GetIsolate());
@@ -345,10 +345,10 @@ void SharedFunctionInfo::set_scope_info(ScopeInfo scope_info,
                                         WriteBarrierMode mode) {
   // Move the existing name onto the ScopeInfo.
   Object name = name_or_scope_info();
-  if (name->IsScopeInfo()) {
+  if (name.IsScopeInfo()) {
     name = ScopeInfo::cast(name)->FunctionName();
   }
-  DCHECK(name->IsString() || name == kNoSharedNameSentinel);
+  DCHECK(name.IsString() || name == kNoSharedNameSentinel);
   // Only set the function name for function scopes.
   scope_info->SetFunctionName(name);
   if (HasInferredName() && inferred_name()->length() != 0) {
@@ -412,7 +412,7 @@ void SharedFunctionInfo::set_feedback_metadata(FeedbackMetadata value,
 bool SharedFunctionInfo::is_compiled() const {
   Object data = function_data();
   return data != Smi::FromEnum(Builtins::kCompileLazy) &&
-         !data->IsUncompiledData();
+         !data.IsUncompiledData();
 }
 
 IsCompiledScope SharedFunctionInfo::is_compiled_scope() const {
@@ -433,7 +433,7 @@ bool SharedFunctionInfo::has_simple_parameters() {
 }
 
 bool SharedFunctionInfo::IsApiFunction() const {
-  return function_data()->IsFunctionTemplateInfo();
+  return function_data().IsFunctionTemplateInfo();
 }
 
 FunctionTemplateInfo SharedFunctionInfo::get_api_func_data() {
@@ -442,18 +442,18 @@ FunctionTemplateInfo SharedFunctionInfo::get_api_func_data() {
 }
 
 bool SharedFunctionInfo::HasBytecodeArray() const {
-  return function_data()->IsBytecodeArray() ||
-         function_data()->IsInterpreterData();
+  return function_data().IsBytecodeArray() ||
+         function_data().IsInterpreterData();
 }
 
 BytecodeArray SharedFunctionInfo::GetBytecodeArray() const {
   DCHECK(HasBytecodeArray());
   if (HasDebugInfo() && GetDebugInfo()->HasInstrumentedBytecodeArray()) {
     return GetDebugInfo()->OriginalBytecodeArray();
-  } else if (function_data()->IsBytecodeArray()) {
+  } else if (function_data().IsBytecodeArray()) {
     return BytecodeArray::cast(function_data());
   } else {
-    DCHECK(function_data()->IsInterpreterData());
+    DCHECK(function_data().IsInterpreterData());
     return InterpreterData::cast(function_data())->bytecode_array();
   }
 }
@@ -461,20 +461,20 @@ BytecodeArray SharedFunctionInfo::GetBytecodeArray() const {
 BytecodeArray SharedFunctionInfo::GetDebugBytecodeArray() const {
   DCHECK(HasBytecodeArray());
   DCHECK(HasDebugInfo() && GetDebugInfo()->HasInstrumentedBytecodeArray());
-  if (function_data()->IsBytecodeArray()) {
+  if (function_data().IsBytecodeArray()) {
     return BytecodeArray::cast(function_data());
   } else {
-    DCHECK(function_data()->IsInterpreterData());
+    DCHECK(function_data().IsInterpreterData());
     return InterpreterData::cast(function_data())->bytecode_array();
   }
 }
 
 void SharedFunctionInfo::SetDebugBytecodeArray(BytecodeArray bytecode) {
   DCHECK(HasBytecodeArray());
-  if (function_data()->IsBytecodeArray()) {
+  if (function_data().IsBytecodeArray()) {
     set_function_data(bytecode);
   } else {
-    DCHECK(function_data()->IsInterpreterData());
+    DCHECK(function_data().IsInterpreterData());
     interpreter_data()->set_bytecode_array(bytecode);
   }
 }
@@ -497,7 +497,7 @@ bool SharedFunctionInfo::ShouldFlushBytecode(BytecodeFlushMode mode) {
   // check if it is old. Note, this is done this way since this function can be
   // called by the concurrent marker.
   Object data = function_data();
-  if (!data->IsBytecodeArray()) return false;
+  if (!data.IsBytecodeArray()) return false;
 
   if (mode == BytecodeFlushMode::kStressFlushBytecode) return true;
 
@@ -512,7 +512,7 @@ Code SharedFunctionInfo::InterpreterTrampoline() const {
 }
 
 bool SharedFunctionInfo::HasInterpreterData() const {
-  return function_data()->IsInterpreterData();
+  return function_data().IsInterpreterData();
 }
 
 InterpreterData SharedFunctionInfo::interpreter_data() const {
@@ -527,7 +527,7 @@ void SharedFunctionInfo::set_interpreter_data(
 }
 
 bool SharedFunctionInfo::HasAsmWasmData() const {
-  return function_data()->IsAsmWasmData();
+  return function_data().IsAsmWasmData();
 }
 
 AsmWasmData SharedFunctionInfo::asm_wasm_data() const {
@@ -542,7 +542,7 @@ void SharedFunctionInfo::set_asm_wasm_data(AsmWasmData data) {
 }
 
 bool SharedFunctionInfo::HasBuiltinId() const {
-  return function_data()->IsSmi();
+  return function_data().IsSmi();
 }
 
 int SharedFunctionInfo::builtin_id() const {
@@ -558,7 +558,7 @@ void SharedFunctionInfo::set_builtin_id(int builtin_id) {
 }
 
 bool SharedFunctionInfo::HasUncompiledData() const {
-  return function_data()->IsUncompiledData();
+  return function_data().IsUncompiledData();
 }
 
 UncompiledData SharedFunctionInfo::uncompiled_data() const {
@@ -573,7 +573,7 @@ void SharedFunctionInfo::set_uncompiled_data(UncompiledData uncompiled_data) {
 }
 
 bool SharedFunctionInfo::HasUncompiledDataWithPreparseData() const {
-  return function_data()->IsUncompiledDataWithPreparseData();
+  return function_data().IsUncompiledDataWithPreparseData();
 }
 
 UncompiledDataWithPreparseData
@@ -591,7 +591,7 @@ void SharedFunctionInfo::set_uncompiled_data_with_preparse_data(
 }
 
 bool SharedFunctionInfo::HasUncompiledDataWithoutPreparseData() const {
-  return function_data()->IsUncompiledDataWithoutPreparseData();
+  return function_data().IsUncompiledDataWithoutPreparseData();
 }
 
 void SharedFunctionInfo::ClearPreparseData() {
@@ -662,12 +662,12 @@ bool UncompiledData::has_function_literal_id() {
 }
 
 bool SharedFunctionInfo::HasWasmExportedFunctionData() const {
-  return function_data()->IsWasmExportedFunctionData();
+  return function_data().IsWasmExportedFunctionData();
 }
 
 Object SharedFunctionInfo::script() const {
   Object maybe_script = script_or_debug_info();
-  if (maybe_script->IsDebugInfo()) {
+  if (maybe_script.IsDebugInfo()) {
     return DebugInfo::cast(maybe_script)->script();
   }
   return maybe_script;
@@ -675,7 +675,7 @@ Object SharedFunctionInfo::script() const {
 
 void SharedFunctionInfo::set_script(Object script) {
   Object maybe_debug_info = script_or_debug_info();
-  if (maybe_debug_info->IsDebugInfo()) {
+  if (maybe_debug_info.IsDebugInfo()) {
     DebugInfo::cast(maybe_debug_info)->set_script(script);
   } else {
     set_script_or_debug_info(script);
@@ -683,7 +683,7 @@ void SharedFunctionInfo::set_script(Object script) {
 }
 
 bool SharedFunctionInfo::HasDebugInfo() const {
-  return script_or_debug_info()->IsDebugInfo();
+  return script_or_debug_info().IsDebugInfo();
 }
 
 DebugInfo SharedFunctionInfo::GetDebugInfo() const {
@@ -699,7 +699,7 @@ void SharedFunctionInfo::SetDebugInfo(DebugInfo debug_info) {
 
 bool SharedFunctionInfo::HasInferredName() {
   Object scope_info = name_or_scope_info();
-  if (scope_info->IsScopeInfo()) {
+  if (scope_info.IsScopeInfo()) {
     return ScopeInfo::cast(scope_info)->HasInferredFunctionName();
   }
   return HasUncompiledData();
@@ -707,11 +707,11 @@ bool SharedFunctionInfo::HasInferredName() {
 
 String SharedFunctionInfo::inferred_name() {
   Object maybe_scope_info = name_or_scope_info();
-  if (maybe_scope_info->IsScopeInfo()) {
+  if (maybe_scope_info.IsScopeInfo()) {
     ScopeInfo scope_info = ScopeInfo::cast(maybe_scope_info);
     if (scope_info->HasInferredFunctionName()) {
       Object name = scope_info->InferredFunctionName();
-      if (name->IsString()) return String::cast(name);
+      if (name.IsString()) return String::cast(name);
     }
   } else if (HasUncompiledData()) {
     return uncompiled_data()->inferred_name();
@@ -721,7 +721,7 @@ String SharedFunctionInfo::inferred_name() {
 
 bool SharedFunctionInfo::IsUserJavaScript() {
   Object script_obj = script();
-  if (script_obj->IsUndefined()) return false;
+  if (script_obj.IsUndefined()) return false;
   Script script = Script::cast(script_obj);
   return script->IsUserJavaScript();
 }

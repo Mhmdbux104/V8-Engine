@@ -210,7 +210,7 @@ TEST(UncaughtThrow) {
   Isolate* isolate = fun->GetIsolate();
   Handle<JSObject> global(isolate->context()->global_object(), isolate);
   CHECK(Execution::Call(isolate, fun, global, 0, nullptr).is_null());
-  CHECK_EQ(42.0, isolate->pending_exception()->Number());
+  CHECK_EQ(42.0, isolate->pending_exception().Number());
 }
 
 
@@ -943,7 +943,7 @@ TEST(DeepEagerCompilationPeakMemory) {
 // TODO(mslekova): Remove the duplication with test-heap.cc
 static int AllocationSitesCount(Heap* heap) {
   int count = 0;
-  for (Object site = heap->allocation_sites_list(); site->IsAllocationSite();) {
+  for (Object site = heap->allocation_sites_list(); site.IsAllocationSite();) {
     AllocationSite cur = AllocationSite::cast(site);
     CHECK(cur->HasWeakNext());
     site = cur->weak_next();

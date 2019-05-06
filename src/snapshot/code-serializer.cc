@@ -50,7 +50,7 @@ ScriptCompiler::CachedData* CodeSerializer::Serialize(
   Handle<Script> script(Script::cast(info->script()), isolate);
   if (FLAG_trace_serializer) {
     PrintF("[Serializing from");
-    script->name()->ShortPrint();
+    script->name().ShortPrint();
     PrintF("]\n");
   }
   // TODO(7110): Enable serialization of Asm modules once the AsmWasmData is
@@ -233,7 +233,7 @@ void CreateInterpreterDataForDeserializedCode(Isolate* isolate,
   Script script = Script::cast(sfi->script());
   Handle<Script> script_handle(script, isolate);
   String name = ReadOnlyRoots(isolate).empty_string();
-  if (script->name()->IsString()) name = String::cast(script->name());
+  if (script->name().IsString()) name = String::cast(script->name());
   Handle<String> name_handle(name, isolate);
 
   SharedFunctionInfo::ScriptIterator iter(isolate, script);
@@ -318,7 +318,7 @@ MaybeHandle<SharedFunctionInfo> CodeSerializer::Deserialize(
     String name = ReadOnlyRoots(isolate).empty_string();
     Script script = Script::cast(result->script());
     Handle<Script> script_handle(script, isolate);
-    if (script->name()->IsString()) name = String::cast(script->name());
+    if (script->name().IsString()) name = String::cast(script->name());
     Handle<String> name_handle(name, isolate);
     if (FLAG_log_function_events) {
       LOG(isolate, FunctionEvent("deserialize", script->id(),

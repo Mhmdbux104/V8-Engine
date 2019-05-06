@@ -108,7 +108,7 @@ void Serializer::VisitRootPointers(Root root, const char* description,
 }
 
 void Serializer::SerializeRootObject(Object object) {
-  if (object->IsSmi()) {
+  if (object.IsSmi()) {
     PutSmi(Smi::cast(object));
   } else {
     SerializeObject(HeapObject::cast(object));

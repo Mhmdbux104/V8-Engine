@@ -186,7 +186,7 @@ Object OrderedHashTableIterator<Derived, TableType>::CurrentKey() {
   TableType table = TableType::cast(this->table());
   int index = Smi::ToInt(this->index());
   Object key = table->KeyAt(index);
-  DCHECK(!key->IsTheHole());
+  DCHECK(!key.IsTheHole());
   return key;
 }
 

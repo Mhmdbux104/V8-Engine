@@ -19,7 +19,7 @@ void CodeStatistics::RecordCodeAndMetadataStatistics(HeapObject object,
     Script script = Script::cast(object);
     // Log the size of external source code.
     Object source = script->source();
-    if (source->IsExternalString()) {
+    if (source.IsExternalString()) {
       ExternalString external_source_string = ExternalString::cast(source);
       int size = isolate->external_script_source_size();
       size += external_source_string->ExternalPayloadSize();

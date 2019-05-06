@@ -73,7 +73,7 @@ static double GetDoubleFieldValue(JSObject obj, FieldIndex field_index) {
     return obj->RawFastDoublePropertyAt(field_index);
   } else {
     Object value = obj->RawFastPropertyAt(field_index);
-    CHECK(value->IsMutableHeapNumber());
+    CHECK(value.IsMutableHeapNumber());
     return MutableHeapNumber::cast(value)->value();
   }
 }
@@ -802,7 +802,7 @@ static Handle<LayoutDescriptor> TestLayoutDescriptorAppendIfFastOrUseFull(
     for (int i = 0; i < descriptors_length; i++) {
       maps[descriptors_length - 1 - i] = handle(map, isolate);
       Object maybe_map = map->GetBackPointer();
-      CHECK(maybe_map->IsMap());
+      CHECK(maybe_map.IsMap());
       map = Map::cast(maybe_map);
       CHECK(!map->is_stable());
     }

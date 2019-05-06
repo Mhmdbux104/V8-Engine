@@ -275,27 +275,27 @@ bool HeapObject::IsAbstractCode() const {
 }
 
 bool HeapObject::IsStringWrapper() const {
-  return IsJSValue() && JSValue::cast(*this)->value()->IsString();
+  return IsJSValue() && JSValue::cast(*this)->value().IsString();
 }
 
 bool HeapObject::IsBooleanWrapper() const {
-  return IsJSValue() && JSValue::cast(*this)->value()->IsBoolean();
+  return IsJSValue() && JSValue::cast(*this)->value().IsBoolean();
 }
 
 bool HeapObject::IsScriptWrapper() const {
-  return IsJSValue() && JSValue::cast(*this)->value()->IsScript();
+  return IsJSValue() && JSValue::cast(*this)->value().IsScript();
 }
 
 bool HeapObject::IsNumberWrapper() const {
-  return IsJSValue() && JSValue::cast(*this)->value()->IsNumber();
+  return IsJSValue() && JSValue::cast(*this)->value().IsNumber();
 }
 
 bool HeapObject::IsBigIntWrapper() const {
-  return IsJSValue() && JSValue::cast(*this)->value()->IsBigInt();
+  return IsJSValue() && JSValue::cast(*this)->value().IsBigInt();
 }
 
 bool HeapObject::IsSymbolWrapper() const {
-  return IsJSValue() && JSValue::cast(*this)->value()->IsSymbol();
+  return IsJSValue() && JSValue::cast(*this)->value().IsSymbol();
 }
 
 bool HeapObject::IsJSArrayBufferView() const {
@@ -624,7 +624,7 @@ void HeapObject::VerifyMaybeObjectField(Isolate* isolate, int offset) {
 }
 
 void HeapObject::VerifySmiField(int offset) {
-  CHECK(READ_FIELD(*this, offset)->IsSmi());
+  CHECK(READ_FIELD(*this, offset).IsSmi());
   STATIC_ASSERT(!COMPRESS_POINTERS_BOOL || kTaggedSize == kInt32Size);
 }
 
@@ -928,11 +928,11 @@ MaybeHandle<Object> Object::GetPropertyOrElement(Handle<Object> receiver,
 // static
 Object Object::GetSimpleHash(Object object) {
   DisallowHeapAllocation no_gc;
-  if (object->IsSmi()) {
+  if (object.IsSmi()) {
     uint32_t hash = ComputeUnseededHash(Smi::ToInt(object));
     return Smi::FromInt(hash & Smi::kMaxValue);
   }
-  if (object->IsHeapNumber()) {
+  if (object.IsHeapNumber()) {
     double num = HeapNumber::cast(object)->value();
     if (std::isnan(num)) return Smi::FromInt(Smi::kMaxValue);
     // Use ComputeUnseededHash for all values in Signed32 range, including -0,
@@ -946,30 +946,30 @@ Object Object::GetSimpleHash(Object object) {
     }
     return Smi::FromInt(hash & Smi::kMaxValue);
   }
-  if (object->IsName()) {
+  if (object.IsName()) {
     uint32_t hash = Name::cast(object)->Hash();
     return Smi::FromInt(hash);
   }
-  if (object->IsOddball()) {
+  if (object.IsOddball()) {
     uint32_t hash = Oddball::cast(object)->to_string()->Hash();
     return Smi::FromInt(hash);
   }
-  if (object->IsBigInt()) {
+  if (object.IsBigInt()) {
     uint32_t hash = BigInt::cast(object)->Hash();
     return Smi::FromInt(hash & Smi::kMaxValue);
   }
-  if (object->IsSharedFunctionInfo()) {
+  if (object.IsSharedFunctionInfo()) {
     uint32_t hash = SharedFunctionInfo::cast(object)->Hash();
     return Smi::FromInt(hash & Smi::kMaxValue);
   }
-  DCHECK(object->IsJSReceiver());
+  DCHECK(object.IsJSReceiver());
   return object;
 }
 
 Object Object::GetHash() {
   DisallowHeapAllocation no_gc;
   Object hash = GetSimpleHash(*this);
-  if (hash->IsSmi()) return hash;
+  if (hash.IsSmi()) return hash;
 
   DCHECK(IsJSReceiver());
   JSReceiver receiver = JSReceiver::cast(*this);
@@ -1046,7 +1046,7 @@ FOR_EACH_SCOPE_INFO_NUMERIC_FIELD(FIELD_ACCESSORS)
 
 FreshlyAllocatedBigInt FreshlyAllocatedBigInt::cast(Object object) {
   SLOW_DCHECK(object->IsBigInt());
-  return FreshlyAllocatedBigInt(object->ptr());
+  return FreshlyAllocatedBigInt(object.ptr());
 }
 
 }  // namespace internal

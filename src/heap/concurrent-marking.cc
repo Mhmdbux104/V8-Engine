@@ -199,7 +199,7 @@ class ConcurrentMarkingVisitor final
       ObjectSlot slot = snapshot.slot(i);
       Object object = snapshot.value(i);
       DCHECK(!HasWeakHeapObjectTag(object));
-      if (!object->IsHeapObject()) continue;
+      if (!object.IsHeapObject()) continue;
       HeapObject heap_object = HeapObject::cast(object);
       MarkObject(heap_object);
       MarkCompactCollector::RecordSlot(host, slot, heap_object);
@@ -493,7 +493,7 @@ class ConcurrentMarkingVisitor final
       } else {
         Object value_obj = table->ValueAt(i);
 
-        if (value_obj->IsHeapObject()) {
+        if (value_obj.IsHeapObject()) {
           HeapObject value = HeapObject::cast(value_obj);
           MarkCompactCollector::RecordSlot(table, value_slot, value);
 
@@ -629,7 +629,7 @@ class ConcurrentMarkingVisitor final
     if (!ShouldVisit(object)) return 0;
     // The cached length must be the actual length as the array is not black.
     // Left trimming marks the array black before over-writing the length.
-    DCHECK(length->IsSmi());
+    DCHECK(length.IsSmi());
     int size = T::SizeFor(Smi::ToInt(length));
     VisitMapPointer(object, object->map_slot());
     T::BodyDescriptor::IterateBody(map, object, size, this);

@@ -145,7 +145,7 @@ SamplingHeapProfiler::AllocationNode* SamplingHeapProfiler::AddStack() {
     // closure on the stack. Skip over any such frames (they'll be
     // in the top frames of the stack). The allocations made in this
     // sensitive moment belong to the formerly optimized frame anyway.
-    if (frame->unchecked_function()->IsJSFunction()) {
+    if (frame->unchecked_function().IsJSFunction()) {
       SharedFunctionInfo shared = frame->function()->shared();
       stack.push_back(shared);
       frames_captured++;
@@ -192,7 +192,7 @@ SamplingHeapProfiler::AllocationNode* SamplingHeapProfiler::AddStack() {
     SharedFunctionInfo shared = *it;
     const char* name = this->names()->GetName(shared->DebugName());
     int script_id = v8::UnboundScript::kNoScriptId;
-    if (shared->script()->IsScript()) {
+    if (shared->script().IsScript()) {
       Script script = Script::cast(shared->script());
       script_id = script->id();
     }
@@ -226,7 +226,7 @@ v8::AllocationProfile::Node* SamplingHeapProfiler::TranslateAllocationNode(
         const_cast<std::map<int, Handle<Script>>&>(scripts);
     Handle<Script> script = non_const_scripts[node->script_id_];
     if (!script.is_null()) {
-      if (script->name()->IsName()) {
+      if (script->name().IsName()) {
         Name name = Name::cast(script->name());
         script_name = ToApiHandle<v8::String>(
             isolate_->factory()->InternalizeUtf8String(names_->GetName(name)));

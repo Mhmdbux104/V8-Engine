@@ -881,10 +881,10 @@ void CaptureAsyncStackTrace(Isolate* isolate, Handle<JSPromise> promise,
     if (promise->status() != Promise::kPending) return;
 
     // Check that we have exactly one PromiseReaction on the {promise}.
-    if (!promise->reactions()->IsPromiseReaction()) return;
+    if (!promise->reactions().IsPromiseReaction()) return;
     Handle<PromiseReaction> reaction(
         PromiseReaction::cast(promise->reactions()), isolate);
-    if (!reaction->next()->IsSmi()) return;
+    if (!reaction->next().IsSmi()) return;
 
     // Check if the {reaction} has one of the known async function or
     // async generator continuations as its fulfill handler.
@@ -1191,7 +1191,7 @@ Address Isolate::GetAbstractPC(int* line, int* column) {
   int position = frame->position();
 
   Object maybe_script = frame->function()->shared()->script();
-  if (maybe_script->IsScript()) {
+  if (maybe_script.IsScript()) {
     Handle<Script> script(Script::cast(maybe_script), this);
     Script::PositionInfo info;
     Script::GetPositionInfo(script, position, &info, Script::WITH_OFFSET);
@@ -1333,7 +1333,7 @@ bool Isolate::MayAccess(Handle<Context> accessing_context,
     if (receiver->IsJSGlobalProxy()) {
       Object receiver_context =
           JSGlobalProxy::cast(*receiver)->native_context();
-      if (!receiver_context->IsContext()) return false;
+      if (!receiver_context.IsContext()) return false;
 
       // Get the native context of current top context.
       // avoid using Isolate::native_context() because it uses Handle.
@@ -1455,13 +1455,13 @@ void ReportBootstrappingException(Handle<Object> exception,
   // to the console for easier debugging.
   int line_number =
       location->script()->GetLineNumber(location->start_pos()) + 1;
-  if (exception->IsString() && location->script()->name()->IsString()) {
+  if (exception->IsString() && location->script()->name().IsString()) {
     base::OS::PrintError(
         "Extension or internal compilation error: %s in %s at line %d.\n",
         String::cast(*exception)->ToCString().get(),
         String::cast(location->script()->name())->ToCString().get(),
         line_number);
-  } else if (location->script()->name()->IsString()) {
+  } else if (location->script()->name().IsString()) {
     base::OS::PrintError(
         "Extension or internal compilation error in %s at line %d.\n",
         String::cast(location->script()->name())->ToCString().get(),
@@ -1475,7 +1475,7 @@ void ReportBootstrappingException(Handle<Object> exception,
 #ifdef OBJECT_PRINT
   // Since comments and empty lines have been stripped from the source of
   // builtins, print the actual source here so that line numbers match.
-  if (location->script()->source()->IsString()) {
+  if (location->script()->source().IsString()) {
     Handle<String> src(String::cast(location->script()->source()),
                        location->script()->GetIsolate());
     PrintF("Failing script:");
@@ -1534,7 +1534,7 @@ Object Isolate::Throw(Object raw_exception, MessageLocation* location) {
         printf(", line %d\n", script->GetLineNumber(location->start_pos()) + 1);
       }
     }
-    raw_exception->Print();
+    raw_exception.Print();
     printf("Stack Trace:\n");
     PrintStack(stdout);
     printf("=========================================================\n");
@@ -1989,7 +1989,7 @@ void Isolate::RestorePendingMessageFromTryCatch(v8::TryCatch* handler) {
   DCHECK(handler->rethrow_);
   DCHECK(handler->capture_message_);
   Object message(reinterpret_cast<Address>(handler->message_obj_));
-  DCHECK(message->IsJSMessageObject() || message->IsTheHole(this));
+  DCHECK(message.IsJSMessageObject() || message.IsTheHole(this));
   thread_local_top()->pending_message_obj_ = message;
 }
 
@@ -2073,7 +2073,7 @@ bool Isolate::ComputeLocation(MessageLocation* target) {
   Handle<SharedFunctionInfo> shared;
   Handle<Object> script = summary.script();
   if (!script->IsScript() ||
-      (Script::cast(*script)->source()->IsUndefined(this))) {
+      (Script::cast(*script)->source().IsUndefined(this))) {
     return false;
   }
 
@@ -2152,8 +2152,8 @@ bool Isolate::ComputeLocationFromStackTrace(MessageLocation* target,
     if (!fun->shared()->IsSubjectToDebugging()) continue;
 
     Object script = fun->shared()->script();
-    if (script->IsScript() &&
-        !(Script::cast(script)->source()->IsUndefined(this))) {
+    if (script.IsScript() &&
+        !(Script::cast(script)->source().IsUndefined(this))) {
       Handle<SharedFunctionInfo> shared = handle(fun->shared(), this);
       SharedFunctionInfo::EnsureSourcePositionsAvailable(this, shared);
       AbstractCode abstract_code = elements->Code(i);
@@ -2273,7 +2273,7 @@ void Isolate::ReportPendingMessagesImpl(bool report_externally) {
   }
 
   // Actually report the pending message to all message handlers.
-  if (!message_obj->IsTheHole(this) && should_report_exception) {
+  if (!message_obj.IsTheHole(this) && should_report_exception) {
     HandleScope scope(this);
     Handle<JSMessageObject> message(JSMessageObject::cast(message_obj), this);
     Handle<Script> script(message->script(), this);
@@ -2344,13 +2344,13 @@ void Isolate::ReportPendingMessagesFromJavaScript() {
 
     thread_local_top()->external_caught_exception_ = true;
     v8::TryCatch* handler = try_catch_handler();
-    DCHECK(thread_local_top()->pending_message_obj_->IsJSMessageObject() ||
-           thread_local_top()->pending_message_obj_->IsTheHole(this));
+    DCHECK(thread_local_top()->pending_message_obj_.IsJSMessageObject() ||
+           thread_local_top()->pending_message_obj_.IsTheHole(this));
     handler->can_continue_ = true;
     handler->has_terminated_ = false;
     handler->exception_ = reinterpret_cast<void*>(pending_exception().ptr());
     // Propagate to the external try-catch only if we got an actual message.
-    if (thread_local_top()->pending_message_obj_->IsTheHole(this)) return true;
+    if (thread_local_top()->pending_message_obj_.IsTheHole(this)) return true;
 
     handler->message_obj_ =
         reinterpret_cast<void*>(thread_local_top()->pending_message_obj_.ptr());
@@ -3149,13 +3149,13 @@ bool Isolate::PropagatePendingExceptionToExternalTryCatch() {
     SetTerminationOnExternalTryCatch();
   } else {
     v8::TryCatch* handler = try_catch_handler();
-    DCHECK(thread_local_top()->pending_message_obj_->IsJSMessageObject() ||
-           thread_local_top()->pending_message_obj_->IsTheHole(this));
+    DCHECK(thread_local_top()->pending_message_obj_.IsJSMessageObject() ||
+           thread_local_top()->pending_message_obj_.IsTheHole(this));
     handler->can_continue_ = true;
     handler->has_terminated_ = false;
     handler->exception_ = reinterpret_cast<void*>(pending_exception().ptr());
     // Propagate to the external try-catch only if we got an actual message.
-    if (thread_local_top()->pending_message_obj_->IsTheHole(this)) return true;
+    if (thread_local_top()->pending_message_obj_.IsTheHole(this)) return true;
 
     handler->message_obj_ =
         reinterpret_cast<void*>(thread_local_top()->pending_message_obj_.ptr());
@@ -3688,14 +3688,14 @@ bool Isolate::NeedsSourcePositionsForProfiling() const {
 }
 
 void Isolate::SetFeedbackVectorsForProfilingTools(Object value) {
-  DCHECK(value->IsUndefined(this) || value->IsArrayList());
+  DCHECK(value.IsUndefined(this) || value.IsArrayList());
   heap()->set_feedback_vectors_for_profiling_tools(value);
 }
 
 void Isolate::MaybeInitializeVectorListFromHeap() {
-  if (!heap()->feedback_vectors_for_profiling_tools()->IsUndefined(this)) {
+  if (!heap()->feedback_vectors_for_profiling_tools().IsUndefined(this)) {
     // Already initialized, return early.
-    DCHECK(heap()->feedback_vectors_for_profiling_tools()->IsArrayList());
+    DCHECK(heap()->feedback_vectors_for_profiling_tools().IsArrayList());
     return;
   }
 
@@ -3734,7 +3734,7 @@ void Isolate::set_date_cache(DateCache* date_cache) {
 
 bool Isolate::IsArrayOrObjectOrStringPrototype(Object object) {
   Object context = heap()->native_contexts_list();
-  while (!context->IsUndefined(this)) {
+  while (!context.IsUndefined(this)) {
     Context current_context = Context::cast(context);
     if (current_context->initial_object_prototype() == object ||
         current_context->initial_array_prototype() == object ||
@@ -3749,7 +3749,7 @@ bool Isolate::IsArrayOrObjectOrStringPrototype(Object object) {
 bool Isolate::IsInAnyContext(Object object, uint32_t index) {
   DisallowHeapAllocation no_gc;
   Object context = heap()->native_contexts_list();
-  while (!context->IsUndefined(this)) {
+  while (!context.IsUndefined(this)) {
     Context current_context = Context::cast(context);
     if (current_context->get(index) == object) {
       return true;
@@ -3762,7 +3762,7 @@ bool Isolate::IsInAnyContext(Object object, uint32_t index) {
 bool Isolate::IsNoElementsProtectorIntact(Context context) {
   PropertyCell no_elements_cell = heap()->no_elements_protector();
   bool cell_reports_intact =
-      no_elements_cell->value()->IsSmi() &&
+      no_elements_cell->value().IsSmi() &&
       Smi::ToInt(no_elements_cell->value()) == kProtectorValid;
 
 #ifdef DEBUG
@@ -3922,7 +3922,7 @@ void Isolate::UpdateNoElementsProtectorOnSetElement(Handle<JSObject> object) {
 }
 
 void Isolate::InvalidateIsConcatSpreadableProtector() {
-  DCHECK(factory()->is_concat_spreadable_protector()->value()->IsSmi());
+  DCHECK(factory()->is_concat_spreadable_protector()->value().IsSmi());
   DCHECK(IsIsConcatSpreadableLookupChainIntact());
   factory()->is_concat_spreadable_protector()->set_value(
       Smi::FromInt(kProtectorInvalid));
@@ -3930,7 +3930,7 @@ void Isolate::InvalidateIsConcatSpreadableProtector() {
 }
 
 void Isolate::InvalidateArrayConstructorProtector() {
-  DCHECK(factory()->array_constructor_protector()->value()->IsSmi());
+  DCHECK(factory()->array_constructor_protector()->value().IsSmi());
   DCHECK(IsArrayConstructorIntact());
   factory()->array_constructor_protector()->set_value(
       Smi::FromInt(kProtectorInvalid));
@@ -3938,7 +3938,7 @@ void Isolate::InvalidateArrayConstructorProtector() {
 }
 
 void Isolate::InvalidateArraySpeciesProtector() {
-  DCHECK(factory()->array_species_protector()->value()->IsSmi());
+  DCHECK(factory()->array_species_protector()->value().IsSmi());
   DCHECK(IsArraySpeciesLookupChainIntact());
   PropertyCell::SetValueWithInvalidation(
       this, factory()->array_species_protector(),
@@ -3947,7 +3947,7 @@ void Isolate::InvalidateArraySpeciesProtector() {
 }
 
 void Isolate::InvalidateTypedArraySpeciesProtector() {
-  DCHECK(factory()->typed_array_species_protector()->value()->IsSmi());
+  DCHECK(factory()->typed_array_species_protector()->value().IsSmi());
   DCHECK(IsTypedArraySpeciesLookupChainIntact());
   PropertyCell::SetValueWithInvalidation(
       this, factory()->typed_array_species_protector(),
@@ -3956,7 +3956,7 @@ void Isolate::InvalidateTypedArraySpeciesProtector() {
 }
 
 void Isolate::InvalidateRegExpSpeciesProtector() {
-  DCHECK(factory()->regexp_species_protector()->value()->IsSmi());
+  DCHECK(factory()->regexp_species_protector()->value().IsSmi());
   DCHECK(IsRegExpSpeciesLookupChainIntact());
   PropertyCell::SetValueWithInvalidation(
       this, factory()->regexp_species_protector(),
@@ -3965,7 +3965,7 @@ void Isolate::InvalidateRegExpSpeciesProtector() {
 }
 
 void Isolate::InvalidatePromiseSpeciesProtector() {
-  DCHECK(factory()->promise_species_protector()->value()->IsSmi());
+  DCHECK(factory()->promise_species_protector()->value().IsSmi());
   DCHECK(IsPromiseSpeciesLookupChainIntact());
   PropertyCell::SetValueWithInvalidation(
       this, factory()->promise_species_protector(),
@@ -3974,7 +3974,7 @@ void Isolate::InvalidatePromiseSpeciesProtector() {
 }
 
 void Isolate::InvalidateStringLengthOverflowProtector() {
-  DCHECK(factory()->string_length_protector()->value()->IsSmi());
+  DCHECK(factory()->string_length_protector()->value().IsSmi());
   DCHECK(IsStringLengthOverflowIntact());
   factory()->string_length_protector()->set_value(
       Smi::FromInt(kProtectorInvalid));
@@ -3982,7 +3982,7 @@ void Isolate::InvalidateStringLengthOverflowProtector() {
 }
 
 void Isolate::InvalidateArrayIteratorProtector() {
-  DCHECK(factory()->array_iterator_protector()->value()->IsSmi());
+  DCHECK(factory()->array_iterator_protector()->value().IsSmi());
   DCHECK(IsArrayIteratorLookupChainIntact());
   PropertyCell::SetValueWithInvalidation(
       this, factory()->array_iterator_protector(),
@@ -3991,7 +3991,7 @@ void Isolate::InvalidateArrayIteratorProtector() {
 }
 
 void Isolate::InvalidateMapIteratorProtector() {
-  DCHECK(factory()->map_iterator_protector()->value()->IsSmi());
+  DCHECK(factory()->map_iterator_protector()->value().IsSmi());
   DCHECK(IsMapIteratorLookupChainIntact());
   PropertyCell::SetValueWithInvalidation(
       this, factory()->map_iterator_protector(),
@@ -4000,7 +4000,7 @@ void Isolate::InvalidateMapIteratorProtector() {
 }
 
 void Isolate::InvalidateSetIteratorProtector() {
-  DCHECK(factory()->set_iterator_protector()->value()->IsSmi());
+  DCHECK(factory()->set_iterator_protector()->value().IsSmi());
   DCHECK(IsSetIteratorLookupChainIntact());
   PropertyCell::SetValueWithInvalidation(
       this, factory()->set_iterator_protector(),
@@ -4009,7 +4009,7 @@ void Isolate::InvalidateSetIteratorProtector() {
 }
 
 void Isolate::InvalidateStringIteratorProtector() {
-  DCHECK(factory()->string_iterator_protector()->value()->IsSmi());
+  DCHECK(factory()->string_iterator_protector()->value().IsSmi());
   DCHECK(IsStringIteratorLookupChainIntact());
   PropertyCell::SetValueWithInvalidation(
       this, factory()->string_iterator_protector(),
@@ -4018,7 +4018,7 @@ void Isolate::InvalidateStringIteratorProtector() {
 }
 
 void Isolate::InvalidateArrayBufferDetachingProtector() {
-  DCHECK(factory()->array_buffer_detaching_protector()->value()->IsSmi());
+  DCHECK(factory()->array_buffer_detaching_protector()->value().IsSmi());
   DCHECK(IsArrayBufferDetachingIntact());
   PropertyCell::SetValueWithInvalidation(
       this, factory()->array_buffer_detaching_protector(),
@@ -4027,7 +4027,7 @@ void Isolate::InvalidateArrayBufferDetachingProtector() {
 }
 
 void Isolate::InvalidatePromiseHookProtector() {
-  DCHECK(factory()->promise_hook_protector()->value()->IsSmi());
+  DCHECK(factory()->promise_hook_protector()->value().IsSmi());
   DCHECK(IsPromiseHookProtectorIntact());
   PropertyCell::SetValueWithInvalidation(
       this, factory()->promise_hook_protector(),
@@ -4036,7 +4036,7 @@ void Isolate::InvalidatePromiseHookProtector() {
 }
 
 void Isolate::InvalidatePromiseResolveProtector() {
-  DCHECK(factory()->promise_resolve_protector()->value()->IsSmi());
+  DCHECK(factory()->promise_resolve_protector()->value().IsSmi());
   DCHECK(IsPromiseResolveLookupChainIntact());
   factory()->promise_resolve_protector()->set_value(
       Smi::FromInt(kProtectorInvalid));
@@ -4044,7 +4044,7 @@ void Isolate::InvalidatePromiseResolveProtector() {
 }
 
 void Isolate::InvalidatePromiseThenProtector() {
-  DCHECK(factory()->promise_then_protector()->value()->IsSmi());
+  DCHECK(factory()->promise_then_protector()->value().IsSmi());
   DCHECK(IsPromiseThenLookupChainIntact());
   PropertyCell::SetValueWithInvalidation(
       this, factory()->promise_then_protector(),

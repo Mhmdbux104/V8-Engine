@@ -77,7 +77,7 @@ Object AbstractCode::stack_frame_cache() {
   } else {
     maybe_table = GetBytecodeArray()->source_position_table();
   }
-  if (maybe_table->IsSourcePositionTableWithFrameCache()) {
+  if (maybe_table.IsSourcePositionTableWithFrameCache()) {
     return SourcePositionTableWithFrameCache::cast(maybe_table)
         ->stack_frame_cache();
   }
@@ -236,16 +236,16 @@ void Code::clear_padding() {
 ByteArray Code::SourcePositionTableIfCollected() const {
   ReadOnlyRoots roots = GetReadOnlyRoots();
   Object maybe_table = source_position_table();
-  if (maybe_table->IsUndefined(roots) || maybe_table->IsException(roots))
+  if (maybe_table.IsUndefined(roots) || maybe_table.IsException(roots))
     return roots.empty_byte_array();
   return SourcePositionTable();
 }
 
 ByteArray Code::SourcePositionTable() const {
   Object maybe_table = source_position_table();
-  DCHECK(!maybe_table->IsUndefined() && !maybe_table->IsException());
-  if (maybe_table->IsByteArray()) return ByteArray::cast(maybe_table);
-  DCHECK(maybe_table->IsSourcePositionTableWithFrameCache());
+  DCHECK(!maybe_table.IsUndefined() && !maybe_table.IsException());
+  if (maybe_table.IsByteArray()) return ByteArray::cast(maybe_table);
+  DCHECK(maybe_table.IsSourcePositionTableWithFrameCache());
   return SourcePositionTableWithFrameCache::cast(maybe_table)
       ->source_position_table();
 }
@@ -715,11 +715,11 @@ Address BytecodeArray::GetFirstBytecodeAddress() {
 
 bool BytecodeArray::HasSourcePositionTable() const {
   Object maybe_table = source_position_table();
-  return !(maybe_table->IsUndefined() || DidSourcePositionGenerationFail());
+  return !(maybe_table.IsUndefined() || DidSourcePositionGenerationFail());
 }
 
 bool BytecodeArray::DidSourcePositionGenerationFail() const {
-  return source_position_table()->IsException();
+  return source_position_table().IsException();
 }
 
 void BytecodeArray::SetSourcePositionsFailedToCollect() {
@@ -728,12 +728,12 @@ void BytecodeArray::SetSourcePositionsFailedToCollect() {
 
 ByteArray BytecodeArray::SourcePositionTable() const {
   Object maybe_table = source_position_table();
-  if (maybe_table->IsByteArray()) return ByteArray::cast(maybe_table);
+  if (maybe_table.IsByteArray()) return ByteArray::cast(maybe_table);
   ReadOnlyRoots roots = GetReadOnlyRoots();
-  if (maybe_table->IsException(roots)) return roots.empty_byte_array();
+  if (maybe_table.IsException(roots)) return roots.empty_byte_array();
 
-  DCHECK(!maybe_table->IsUndefined(roots));
-  DCHECK(maybe_table->IsSourcePositionTableWithFrameCache());
+  DCHECK(!maybe_table.IsUndefined(roots));
+  DCHECK(maybe_table.IsSourcePositionTableWithFrameCache());
   return SourcePositionTableWithFrameCache::cast(maybe_table)
       ->source_position_table();
 }
@@ -746,8 +746,8 @@ ByteArray BytecodeArray::SourcePositionTableIfCollected() const {
 
 void BytecodeArray::ClearFrameCacheFromSourcePositionTable() {
   Object maybe_table = source_position_table();
-  if (maybe_table->IsUndefined() || maybe_table->IsByteArray()) return;
-  DCHECK(maybe_table->IsSourcePositionTableWithFrameCache());
+  if (maybe_table.IsUndefined() || maybe_table.IsByteArray()) return;
+  DCHECK(maybe_table.IsSourcePositionTableWithFrameCache());
   set_source_position_table(SourcePositionTableWithFrameCache::cast(maybe_table)
                                 ->source_position_table());
 }

@@ -879,12 +879,12 @@ bool InstanceBuilder::ProcessImportedTable(Handle<WasmInstanceObject> instance,
   }
 
   if (table.has_maximum_size) {
-    if (table_object->maximum_length()->IsUndefined(isolate_)) {
+    if (table_object->maximum_length().IsUndefined(isolate_)) {
       thrower_->LinkError("table import %d has no maximum length, expected %d",
                           import_index, table.maximum_size);
       return false;
     }
-    int64_t imported_maximum_size = table_object->maximum_length()->Number();
+    int64_t imported_maximum_size = table_object->maximum_length().Number();
     if (imported_maximum_size < 0) {
       thrower_->LinkError("table import %d has no maximum length, expected %d",
                           import_index, table.maximum_size);
@@ -1164,7 +1164,7 @@ int InstanceBuilder::ProcessImports(Handle<WasmInstanceObject> instance) {
           return -1;
         }
         Object exception_tag = imported_exception->exception_tag();
-        DCHECK(instance->exceptions_table()->get(import.index)->IsUndefined());
+        DCHECK(instance->exceptions_table()->get(import.index).IsUndefined());
         instance->exceptions_table()->set(import.index, exception_tag);
         exception_wrappers_[import.index] = imported_exception;
         break;
@@ -1584,7 +1584,7 @@ void InstanceBuilder::InitializeExceptions(
     Handle<WasmInstanceObject> instance) {
   Handle<FixedArray> exceptions_table(instance->exceptions_table(), isolate_);
   for (int index = 0; index < exceptions_table->length(); ++index) {
-    if (!exceptions_table->get(index)->IsUndefined(isolate_)) continue;
+    if (!exceptions_table->get(index).IsUndefined(isolate_)) continue;
     Handle<WasmExceptionTag> exception_tag =
         WasmExceptionTag::New(isolate_, index);
     exceptions_table->set(index, *exception_tag);

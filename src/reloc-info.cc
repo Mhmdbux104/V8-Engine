@@ -505,7 +505,7 @@ void RelocInfo::Verify(Isolate* isolate) {
       // Check that we can find the right code object.
       Code code = Code::GetCodeFromTargetAddress(addr);
       Object found = isolate->FindCodeObject(addr);
-      CHECK(found->IsCode());
+      CHECK(found.IsCode());
       CHECK(code->address() == HeapObject::cast(found)->address());
       break;
     }

@@ -1970,7 +1970,7 @@ void JSHeapBroker::CollectArrayAndObjectPrototypes() {
   CHECK(array_and_object_prototypes_.empty());
 
   Object maybe_context = isolate()->heap()->native_contexts_list();
-  while (!maybe_context->IsUndefined(isolate())) {
+  while (!maybe_context.IsUndefined(isolate())) {
     Context context = Context::cast(maybe_context);
     Object array_prot = context->get(Context::INITIAL_ARRAY_PROTOTYPE_INDEX);
     Object object_prot = context->get(Context::INITIAL_OBJECT_PROTOTYPE_INDEX);

@@ -498,7 +498,7 @@ MaybeHandle<BigInt> BigInt::Multiply(Isolate* isolate, Handle<BigInt> x,
       work_estimate = 0;
       StackLimitCheck interrupt_check(isolate);
       if (interrupt_check.InterruptRequested() &&
-          isolate->stack_guard()->HandleInterrupts()->IsException(isolate)) {
+          isolate->stack_guard()->HandleInterrupts().IsException(isolate)) {
         return MaybeHandle<BigInt>();
       }
     }
@@ -1601,7 +1601,7 @@ bool MutableBigInt::AbsoluteDivLarge(Isolate* isolate,
       work_estimate = 0;
       StackLimitCheck interrupt_check(isolate);
       if (interrupt_check.InterruptRequested() &&
-          isolate->stack_guard()->HandleInterrupts()->IsException(isolate)) {
+          isolate->stack_guard()->HandleInterrupts().IsException(isolate)) {
         return false;
       }
     }
@@ -2146,7 +2146,7 @@ MaybeHandle<String> MutableBigInt::ToStringGeneric(Isolate* isolate,
         if (interrupt_check.InterruptRequested()) {
           {
             AllowHeapAllocation might_throw;
-            if (isolate->stack_guard()->HandleInterrupts()->IsException(
+            if (isolate->stack_guard()->HandleInterrupts().IsException(
                     isolate)) {
               return MaybeHandle<String>();
             }
@@ -2156,7 +2156,7 @@ MaybeHandle<String> MutableBigInt::ToStringGeneric(Isolate* isolate,
           chars = result->GetChars(no_gc);
         }
         if (interrupt_check.InterruptRequested() &&
-            isolate->stack_guard()->HandleInterrupts()->IsException(isolate)) {
+            isolate->stack_guard()->HandleInterrupts().IsException(isolate)) {
           return MaybeHandle<String>();
         }
       }

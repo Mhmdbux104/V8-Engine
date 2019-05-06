@@ -159,7 +159,7 @@ void Log::MessageBuilder::AppendSymbolName(Symbol symbol) {
   DCHECK(!symbol.is_null());
   OFStream& os = log_->os_;
   os << "symbol(";
-  if (!symbol->name()->IsUndefined()) {
+  if (!symbol->name().IsUndefined()) {
     os << "\"";
     AppendSymbolNameDetails(String::cast(symbol->name()), false);
     os << "\" ";

@@ -3241,7 +3241,7 @@ void Simulator::Debug() {
             Object obj(value);
             os << arg1 << ": \n";
 #ifdef DEBUG
-            obj->Print(os);
+            obj.Print(os);
             os << "\n";
 #else
             os << Brief(obj) << "\n";
@@ -3298,7 +3298,7 @@ void Simulator::Debug() {
             if (obj.IsSmi()) {
               PrintF("smi %" PRId32, Smi::ToInt(obj));
             } else {
-              obj->ShortPrint();
+              obj.ShortPrint();
             }
             PrintF(")");
           }

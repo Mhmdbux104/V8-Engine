@@ -56,7 +56,7 @@ BUILTIN(SymbolKeyFor) {
   Object result;
   if (symbol->is_public()) {
     result = symbol->name();
-    DCHECK(result->IsString());
+    DCHECK(result.IsString());
   } else {
     result = ReadOnlyRoots(isolate).undefined_value();
   }

@@ -262,7 +262,7 @@ void SetupIsolateDelegate::ReplacePlaceholders(Isolate* isolate) {
       } else {
         DCHECK(RelocInfo::IsEmbeddedObjectMode(rinfo->rmode()));
         Object object = rinfo->target_object();
-        if (!object->IsCode()) continue;
+        if (!object.IsCode()) continue;
         Code target = Code::cast(object);
         if (!target->is_builtin()) continue;
         Code new_target = builtins->builtin(target->builtin_index());

@@ -105,9 +105,9 @@ void AllocationSite::SetDoNotInlineCall() {
 
 bool AllocationSite::PointsToLiteral() const {
   Object raw_value = transition_info_or_boilerplate();
-  DCHECK_EQ(!raw_value->IsSmi(),
-            raw_value->IsJSArray() || raw_value->IsJSObject());
-  return !raw_value->IsSmi();
+  DCHECK_EQ(!raw_value.IsSmi(),
+            raw_value.IsJSArray() || raw_value.IsJSObject());
+  return !raw_value.IsSmi();
 }
 
 // Heuristic: We only need to create allocation site info if the boilerplate
@@ -181,7 +181,7 @@ inline void AllocationSite::IncrementMementoCreateCount() {
 }
 
 bool AllocationMemento::IsValid() const {
-  return allocation_site()->IsAllocationSite() &&
+  return allocation_site().IsAllocationSite() &&
          !AllocationSite::cast(allocation_site())->IsZombie();
 }
 
@@ -191,7 +191,7 @@ AllocationSite AllocationMemento::GetAllocationSite() const {
 }
 
 Address AllocationMemento::GetAllocationSiteUnchecked() const {
-  return allocation_site()->ptr();
+  return allocation_site().ptr();
 }
 
 template <AllocationSiteUpdateMode update_or_check>
@@ -211,7 +211,7 @@ bool AllocationSite::DigestTransitionFeedback(Handle<AllocationSite> site,
       // If the array is huge, it's not likely to be defined in a local
       // function, so we shouldn't make new instances of it very often.
       uint32_t length = 0;
-      CHECK(boilerplate->length()->ToArrayLength(&length));
+      CHECK(boilerplate->length().ToArrayLength(&length));
       if (length <= kMaximumArrayBytesToPretransition) {
         if (update_or_check == AllocationSiteUpdateMode::kCheckOnly) {
           return true;

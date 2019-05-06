@@ -607,7 +607,7 @@ Maybe<bool> ValueSerializer::WriteJSObjectSlow(Handle<JSObject> object) {
 
 Maybe<bool> ValueSerializer::WriteJSArray(Handle<JSArray> array) {
   uint32_t length = 0;
-  bool valid_length = array->length()->ToArrayLength(&length);
+  bool valid_length = array->length().ToArrayLength(&length);
   DCHECK(valid_length);
   USE(valid_length);
 
@@ -718,26 +718,26 @@ Maybe<bool> ValueSerializer::WriteJSArray(Handle<JSArray> array) {
 
 void ValueSerializer::WriteJSDate(JSDate date) {
   WriteTag(SerializationTag::kDate);
-  WriteDouble(date->value()->Number());
+  WriteDouble(date->value().Number());
 }
 
 Maybe<bool> ValueSerializer::WriteJSValue(Handle<JSValue> value) {
   Object inner_value = value->value();
-  if (inner_value->IsTrue(isolate_)) {
+  if (inner_value.IsTrue(isolate_)) {
     WriteTag(SerializationTag::kTrueObject);
-  } else if (inner_value->IsFalse(isolate_)) {
+  } else if (inner_value.IsFalse(isolate_)) {
     WriteTag(SerializationTag::kFalseObject);
-  } else if (inner_value->IsNumber()) {
+  } else if (inner_value.IsNumber()) {
     WriteTag(SerializationTag::kNumberObject);
-    WriteDouble(inner_value->Number());
-  } else if (inner_value->IsBigInt()) {
+    WriteDouble(inner_value.Number());
+  } else if (inner_value.IsBigInt()) {
     WriteTag(SerializationTag::kBigIntObject);
     WriteBigIntContents(BigInt::cast(inner_value));
-  } else if (inner_value->IsString()) {
+  } else if (inner_value.IsString()) {
     WriteTag(SerializationTag::kStringObject);
     WriteString(handle(String::cast(inner_value), isolate_));
   } else {
-    DCHECK(inner_value->IsSymbol());
+    DCHECK(inner_value.IsSymbol());
     ThrowDataCloneError(MessageTemplate::kDataCloneError, value);
     return Nothing<bool>();
   }
@@ -2050,7 +2050,7 @@ Maybe<uint32_t> ValueDeserializer::ReadJSObjectProperties(
 
 bool ValueDeserializer::HasObjectWithID(uint32_t id) {
   return id < static_cast<unsigned>(id_map_->length()) &&
-         !id_map_->get(id)->IsTheHole(isolate_);
+         !id_map_->get(id).IsTheHole(isolate_);
 }
 
 MaybeHandle<JSReceiver> ValueDeserializer::GetObjectWithID(uint32_t id) {
@@ -2058,8 +2058,8 @@ MaybeHandle<JSReceiver> ValueDeserializer::GetObjectWithID(uint32_t id) {
     return MaybeHandle<JSReceiver>();
   }
   Object value = id_map_->get(id);
-  if (value->IsTheHole(isolate_)) return MaybeHandle<JSReceiver>();
-  DCHECK(value->IsJSReceiver());
+  if (value.IsTheHole(isolate_)) return MaybeHandle<JSReceiver>();
+  DCHECK(value.IsJSReceiver());
   return Handle<JSReceiver>(JSReceiver::cast(value), isolate_);
 }
 
