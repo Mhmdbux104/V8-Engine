@@ -1875,6 +1875,8 @@ v8_compiler_sources = [
   "src/compiler/simplified-operator.h",
   "src/compiler/state-values-utils.cc",
   "src/compiler/state-values-utils.h",
+  "src/compiler/static-assert-reducer.cc",
+  "src/compiler/static-assert-reducer.h",
   "src/compiler/store-store-elimination.cc",
   "src/compiler/store-store-elimination.h",
   "src/compiler/type-cache.cc",

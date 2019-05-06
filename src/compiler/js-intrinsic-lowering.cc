@@ -28,6 +28,7 @@ Reduction JSIntrinsicLowering::Reduce(Node* node) {
   if (node->opcode() != IrOpcode::kJSCallRuntime) return NoChange();
   const Runtime::Function* const f =
       Runtime::FunctionForId(CallRuntimeParametersOf(node->op()).id());
+  if (f->function_id == Runtime::kStaticAssert) return ReduceStaticAssert(node);
   if (f->intrinsic_type != Runtime::IntrinsicType::INLINE) return NoChange();
   switch (f->function_id) {
     case Runtime::kInlineCopyDataProperties:
@@ -266,6 +267,17 @@ Reduction JSIntrinsicLowering::ReduceIsJSReceiver(Node* node) {
 
 Reduction JSIntrinsicLowering::ReduceIsSmi(Node* node) {
   return Change(node, simplified()->ObjectIsSmi());
+}
+
+Reduction JSIntrinsicLowering::ReduceStaticAssert(Node* node) {
+  Node* effect = NodeProperties::GetEffectInput(node);
+
+  RelaxControls(node);
+  NodeProperties::RemoveNonValueInputs(node);
+  node->AppendInput(graph()->zone(), effect);
+
+  NodeProperties::ChangeOp(node, common()->StaticAssert());
+  return Changed(node);
 }
 
 Reduction JSIntrinsicLowering::Change(Node* node, const Operator* op) {

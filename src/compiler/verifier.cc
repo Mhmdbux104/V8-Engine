@@ -247,6 +247,11 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
         }
       }
       break;
+    case IrOpcode::kStaticAssert:
+      // FIXME(gsps): No need? Otherwise we need to set the type during lowering
+      // CheckTypeIs(node, Type::Any());
+      CheckValueInputIs(node, 0, Type::Boolean());
+      break;
     case IrOpcode::kBranch: {
       // Branch uses are IfTrue and IfFalse.
       int count_true = 0, count_false = 0;
