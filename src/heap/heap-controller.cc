@@ -4,6 +4,7 @@
 
 #include "src/heap/heap-controller.h"
 
+#include "src/base/sys-info.h"
 #include "src/heap/spaces.h"
 #include "src/isolate-inl.h"
 
