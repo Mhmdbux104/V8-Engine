@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f71986e2_f576af3e",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1540,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-06T13:43:24Z",
+      "side": 1,
+      "message": "As discussed, let\u0027s move it to InstructionSelector.",
+      "range": {
+        "startLine": 1539,
+        "startChar": 3,
+        "endLine": 1540,
+        "endChar": 62
+      },
+      "revId": "bcc43791b02bbe7977f83f6827571ca111a14243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5146611f_7c67da5f",
+        "filename": "src/compiler/static-assert-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-06T13:43:24Z",
+      "side": 1,
+      "message": "I guess we should share the code with common-operator-reducer.cc. Perhaps we could move it to node-matchers.h",
+      "range": {
+        "startLine": 18,
+        "startChar": 9,
+        "endLine": 18,
+        "endChar": 24
+      },
+      "revId": "bcc43791b02bbe7977f83f6827571ca111a14243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
