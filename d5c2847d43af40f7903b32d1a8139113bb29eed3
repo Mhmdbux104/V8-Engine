@@ -22,6 +22,30 @@
       "revId": "d5c2847d43af40f7903b32d1a8139113bb29eed3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2b50a4a_fa361fc0",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-05-06T13:23:16Z",
+      "side": 1,
+      "message": "There\u0027s no easy way to re-print an arbitrary TypeExpression. I\u0027ll leave as is.",
+      "parentUuid": "08c79168_47789c45",
+      "range": {
+        "startLine": 582,
+        "startChar": 16,
+        "endLine": 582,
+        "endChar": 55
+      },
+      "revId": "d5c2847d43af40f7903b32d1a8139113bb29eed3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
