@@ -1273,6 +1273,12 @@ namespace {
 Handle<String> DoFormatMessage(Isolate* isolate, MessageTemplate index,
                                Handle<Object> arg0, Handle<Object> arg1,
                                Handle<Object> arg2) {
+  if (FLAG_correctness_fuzzer_suppressions) {
+    // Ignore error messages in correctness fuzzing, because the spec leaves
+    // room for undefined behavior.
+    return isolate->factory()->empty_string();
+  }
+
   Handle<String> arg0_str = Object::NoSideEffectsToString(isolate, arg0);
   Handle<String> arg1_str = Object::NoSideEffectsToString(isolate, arg1);
   Handle<String> arg2_str = Object::NoSideEffectsToString(isolate, arg2);
