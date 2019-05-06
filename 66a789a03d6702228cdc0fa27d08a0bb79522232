@@ -112,6 +112,24 @@
     },
     {
       "key": {
+        "uuid": "e275a573_3007f1b6",
+        "filename": "src/builtins/string-iterator.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-05-06T16:04:18Z",
+      "side": 1,
+      "message": "Not sure if a builtin size reduction of 128 bytes is worth mentioning, but this can be achieved if we reduce this to 1 constructor call...\n\n    let value: Object \u003d Undefined;\n    let done: Boolean \u003d True;\n\n    // move to next codepoint\n    if (position \u003c length) {\n      const ch \u003d LoadSurrogatePairAt(string, length, position, UTF16);\n      const string: String \u003d StringFromSingleCodePoint(ch, UTF16);\n      const inc: intptr \u003d string.length_intptr;\n      iterator.next_index \u003d SmiTag(position + inc);\n      value \u003d string;\n      done \u003d False;\n    }\n\n    return NewJSIteratorResult(value, done);",
+      "parentUuid": "073832b4_77bf3790",
+      "revId": "66a789a03d6702228cdc0fa27d08a0bb79522232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "38725adc_78e9d68b",
         "filename": "src/builtins/string-iterator.tq",
         "patchSetId": 3
