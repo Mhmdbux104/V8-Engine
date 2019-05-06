@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08c79168_47789c45",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-06T12:22:54Z",
+      "side": 1,
+      "message": "We could improve this error message by saying something like: \"type \u003cx\u003e can not be used as a parent type. Only simple types ...\" or similar. wdyt?",
+      "range": {
+        "startLine": 582,
+        "startChar": 16,
+        "endLine": 582,
+        "endChar": 55
+      },
+      "revId": "d5c2847d43af40f7903b32d1a8139113bb29eed3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
