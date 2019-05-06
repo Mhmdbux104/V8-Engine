@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ed4e27d_1473c3f3",
+        "filename": "src/heap/heap-controller.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1273562
+      },
+      "writtenOn": "2019-05-06T07:34:15Z",
+      "side": 0,
+      "message": "Do we care if KMaxSize is 2GB or 4GB in HeapController::MaxGrowingFactor? If we don\u0027t. then I don\u0027t need to change it to GetMaxSize(). Thank you for the advice.",
+      "revId": "964edc251fce2dfa81b3ba695009195e3f336d3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

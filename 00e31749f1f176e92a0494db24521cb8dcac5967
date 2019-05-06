@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3556b524_c5dfd7bc",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1273562
+      },
+      "writtenOn": "2019-05-06T07:34:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a6e9040_31e2d861",
+      "range": {
+        "startLine": 745,
+        "startChar": 12,
+        "endLine": 745,
+        "endChar": 39
+      },
+      "revId": "00e31749f1f176e92a0494db24521cb8dcac5967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48bc890d_ec0e4af8",
         "filename": "src/heap/heap-controller.cc",
         "patchSetId": 10
@@ -36,6 +60,30 @@
       "writtenOn": "2019-05-03T07:49:46Z",
       "side": 1,
       "message": "We configure the maximum old generation size in ResourceConstraints::ConfigureDefaults and set them in SetResourceConstraints in api.cc. There we know how much physical memory is available.",
+      "range": {
+        "startLine": 129,
+        "startChar": 23,
+        "endLine": 129,
+        "endChar": 33
+      },
+      "revId": "00e31749f1f176e92a0494db24521cb8dcac5967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b448bbd0_0930326e",
+        "filename": "src/heap/heap-controller.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1273562
+      },
+      "writtenOn": "2019-05-06T07:34:15Z",
+      "side": 1,
+      "message": "Can I just do this? static size_t GetMaxSize(uint64_t physical_memory); So the memory size is from ResourceConstraints::ConfigureDefaults. And this memory size is saved for heap_controller() to calculate kMaxSize_. This kMaxSize_ will be used in heap_controller()-\u003eMaxGrowingFactor.",
+      "parentUuid": "48bc890d_ec0e4af8",
       "range": {
         "startLine": 129,
         "startChar": 23,
