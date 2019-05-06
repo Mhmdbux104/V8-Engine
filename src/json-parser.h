@@ -252,7 +252,7 @@ class JsonParser final {
   Isolate* isolate_;
   Zone zone_;
   const uint64_t hash_seed_;
-  AllocationType allocation_;
+  JsonToken next_;
   Handle<JSFunction> object_constructor_;
   const Handle<String> original_source_;
   Handle<String> source_;
@@ -262,11 +262,10 @@ class JsonParser final {
   // end_ should never be locally cached across a possible allocation. The scope
   // in which we cache chars has to be guarded by a DisallowHeapAllocation
   // scope.
-  const Char* chars_;
   const Char* cursor_;
   const Char* end_;
+  const Char* chars_;
 
-  JsonToken next_;
   LiteralBuffer literal_buffer_;
   // Indicates whether the bytes underneath source_ can relocate during GC.
   bool chars_may_relocate_;
