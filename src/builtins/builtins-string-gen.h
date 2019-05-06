@@ -33,6 +33,10 @@ class StringBuiltinsAssembler : public CodeStubAssembler {
                                     SloppyTNode<IntPtrT> index,
                                     UnicodeEncoding encoding);
 
+  TNode<Smi> ToSmiBetweenZeroAnd(SloppyTNode<Context> context,
+                                 SloppyTNode<Object> value,
+                                 SloppyTNode<Smi> limit);
+
  protected:
   TNode<JSArray> StringToList(TNode<Context> context, TNode<String> string);
 
@@ -63,10 +67,6 @@ class StringBuiltinsAssembler : public CodeStubAssembler {
   void GenerateStringEqual(Node* context, Node* left, Node* right);
   void GenerateStringRelationalComparison(Node* context, Node* left,
                                           Node* right, Operation op);
-
-  TNode<Smi> ToSmiBetweenZeroAnd(SloppyTNode<Context> context,
-                                 SloppyTNode<Object> value,
-                                 SloppyTNode<Smi> limit);
 
   typedef std::function<TNode<Object>(
       TNode<String> receiver, TNode<IntPtrT> length, TNode<IntPtrT> index)>
