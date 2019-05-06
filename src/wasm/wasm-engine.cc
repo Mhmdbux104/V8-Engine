@@ -790,7 +790,6 @@ void WasmEngine::TriggerGC() {
   current_gc_info_.reset(new CurrentGCInfo());
   // Add all potentially dead code to this GC, and trigger a GC task in each
   // isolate.
-  // TODO(clemensh): Also trigger a stack check interrupt.
   for (auto& entry : native_modules_) {
     NativeModuleInfo* info = entry.second.get();
     if (info->potentially_dead_code.empty()) continue;
@@ -803,6 +802,7 @@ void WasmEngine::TriggerGC() {
         isolates_[isolate]->foreground_task_runner->PostTask(
             std::move(new_task));
       }
+      isolate->stack_guard()->RequestWasmCodeGC();
     }
     for (WasmCode* code : info->potentially_dead_code) {
       current_gc_info_->dead_code.insert(code);

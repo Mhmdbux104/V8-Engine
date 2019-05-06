@@ -111,6 +111,7 @@ class PerIsolateCompilerCache;
 }
 
 namespace wasm {
+class WasmCode;
 class WasmEngine;
 }
 
@@ -732,6 +733,10 @@ class Isolate final : private HiddenFactory {
       Handle<JSReceiver> error_object, FrameSkipMode mode,
       Handle<Object> caller);
   Handle<FixedArray> GetDetailedStackTrace(Handle<JSObject> error_object);
+
+  // Call the callback for each WasmCode object which is on the current
+  // execution stack.
+  void GetLiveWasmCodeFromStack(std::function<void(wasm::WasmCode*)>);
 
   Address GetAbstractPC(int* line, int* column);
 

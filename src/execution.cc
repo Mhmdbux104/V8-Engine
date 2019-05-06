@@ -665,6 +665,16 @@ Object StackGuard::HandleInterrupts() {
     isolate_->wasm_engine()->LogOutstandingCodesForIsolate(isolate_);
   }
 
+  if (CheckAndClearInterrupt(WASM_CODE_GC)) {
+    TRACE_EVENT0("v8.wasm", "WasmCodeGC");
+    std::unordered_set<wasm::WasmCode*> live_wasm_code;
+    isolate_->GetLiveWasmCodeFromStack([&live_wasm_code](wasm::WasmCode* code) {
+      live_wasm_code.insert(code);
+    });
+    isolate_->wasm_engine()->ReportLiveCodeForGC(
+        isolate_, OwnedVector<wasm::WasmCode*>::Of(live_wasm_code).as_vector());
+  }
+
   isolate_->counters()->stack_interrupts()->Increment();
   isolate_->counters()->runtime_profiler_ticks()->Increment();
   isolate_->runtime_profiler()->MarkCandidatesForOptimization();

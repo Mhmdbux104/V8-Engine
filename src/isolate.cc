@@ -1176,6 +1176,16 @@ Handle<FixedArray> Isolate::GetDetailedStackTrace(
   return Handle<FixedArray>();
 }
 
+void Isolate::GetLiveWasmCodeFromStack(
+    std::function<void(wasm::WasmCode*)> callback) {
+  for (StackFrameIterator it(this); !it.done(); it.Advance()) {
+    StackFrame* const frame = it.frame();
+    if (frame->type() != StackFrame::WASM_COMPILED) continue;
+    WasmCompiledFrame* wasm_frame = WasmCompiledFrame::cast(frame);
+    callback(wasm_frame->wasm_code());
+  }
+}
+
 Address Isolate::GetAbstractPC(int* line, int* column) {
   JavaScriptFrameIterator it(this);
 
