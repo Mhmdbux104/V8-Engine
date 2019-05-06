@@ -16,6 +16,24 @@
       "revId": "221ad46bd382bac6cbad72f6206e3c8fa29c1862",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "537ae285_176eb234",
+        "filename": "src/builtins/proxy-set-property.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-05-06T18:12:51Z",
+      "side": 1,
+      "message": "I don\u0027t know how to do that. Seems like Torque parser needs one \"try\" block for one \"otherwise\" label.\n\nIn this case, I tried to remove inner try and it said \n../../src/builtins/proxy-set-property.tq:71:33: Torque error: cannot find \"target\"",
+      "parentUuid": "c602a94c_3655dd25",
+      "revId": "221ad46bd382bac6cbad72f6206e3c8fa29c1862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
