@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dcddc2cf_af350188",
+        "filename": "src/wasm/wasm-opcodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-05-06T17:04:59Z",
+      "side": 1,
+      "message": "nit: \"anyref\"",
+      "range": {
+        "startLine": 426,
+        "startChar": 57,
+        "endLine": 426,
+        "endChar": 62
+      },
+      "revId": "8274cf9acb434166a2cd3a00d7c00d67d2bb8b5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
