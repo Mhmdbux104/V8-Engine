@@ -4789,7 +4789,7 @@ class V8_EXPORT ArrayBuffer : public Object {
    * deleter, which will call ArrayBuffer::Allocator::Free if the buffer
    * was allocated with ArraryBuffer::Allocator::Allocate.
    */
-  Contents Externalize();
+  Contents Externalize() { return GetContents(true); }
 
   /**
    * Get a pointer to the ArrayBuffer's underlying memory block without
@@ -4799,7 +4799,7 @@ class V8_EXPORT ArrayBuffer : public Object {
    * The embedder should make sure to hold a strong reference to the
    * ArrayBuffer while accessing this pointer.
    */
-  Contents GetContents();
+  Contents GetContents() { return GetContents(false); }
 
   V8_INLINE static ArrayBuffer* Cast(Value* obj);
 
@@ -4809,6 +4809,7 @@ class V8_EXPORT ArrayBuffer : public Object {
  private:
   ArrayBuffer();
   static void CheckCast(Value* obj);
+  Contents GetContents(bool externalize);
 };
 
 
@@ -5203,7 +5204,7 @@ class V8_EXPORT SharedArrayBuffer : public Object {
    * v8::Isolate::CreateParams::array_buffer_allocator.
    *
    */
-  Contents Externalize();
+  Contents Externalize() { return GetContents(true); }
 
   /**
    * Get a pointer to the ArrayBuffer's underlying memory block without
@@ -5217,7 +5218,7 @@ class V8_EXPORT SharedArrayBuffer : public Object {
    * by the allocator specified in
    * v8::Isolate::CreateParams::array_buffer_allocator.
    */
-  Contents GetContents();
+  Contents GetContents() { return GetContents(false); }
 
   V8_INLINE static SharedArrayBuffer* Cast(Value* obj);
 
@@ -5226,6 +5227,7 @@ class V8_EXPORT SharedArrayBuffer : public Object {
  private:
   SharedArrayBuffer();
   static void CheckCast(Value* obj);
+  Contents GetContents(bool externalize);
 };
 
 
