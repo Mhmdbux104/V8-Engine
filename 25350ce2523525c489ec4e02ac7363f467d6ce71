@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9cd69467_813fd9d4",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1356,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-06T12:32:36Z",
+      "side": 1,
+      "message": "Let\u0027s use CAST here.\nTNode\u003cBigInt\u003e bigint \u003d CAST(value);",
+      "revId": "25350ce2523525c489ec4e02ac7363f467d6ce71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
