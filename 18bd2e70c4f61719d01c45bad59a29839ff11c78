@@ -22,6 +22,47 @@
       "revId": "18bd2e70c4f61719d01c45bad59a29839ff11c78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "678834e8_76aa1685",
+        "filename": "src/messages.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-06T12:42:09Z",
+      "side": 1,
+      "message": "Suggestion: Instead of the empty string, something like \"Message suppressed for fuzzers (--correctness-fuzzer-suppressions)\". See Factory::InternalizeUtf8String() to create the string. Just to avoid confusion why the error message is suddenly empty. (If we do this, also update the comment in flag-definitions.h)",
+      "parentUuid": "785f60c4_1fbcb7a4",
+      "range": {
+        "startLine": 1276,
+        "startChar": 2,
+        "endLine": 1280,
+        "endChar": 3
+      },
+      "revId": "18bd2e70c4f61719d01c45bad59a29839ff11c78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "203f5bb9_6cfd8ea1",
+        "filename": "src/messages.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1307,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-06T12:42:09Z",
+      "side": 1,
+      "message": "Suggestion: Move changes here next to this similar flag branch.",
+      "revId": "18bd2e70c4f61719d01c45bad59a29839ff11c78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
