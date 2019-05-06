@@ -1,0 +1,45 @@
+// Copyright 2019 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include 'src/builtins/builtins-string-gen.h'
+
+namespace string_substring {
+
+  extern macro StringBuiltinsAssembler::ToSmiBetweenZeroAnd(
+      implicit context: Context)(Object, Smi): Smi;
+  extern macro SubString(String, intptr, intptr): String;
+
+  // ES6 #sec-string.prototype.substring
+  transitioning javascript builtin StringPrototypeSubstring(
+      implicit context: Context)(receiver: Object, ...arguments): String {
+    const start = arguments[0];
+    const end = arguments[1];
+
+    // Check that {receiver} is coercible to Object and convert it to a String.
+    const string: String = ToThisString(receiver, 'String.prototype.substring');
+    const length = string.length_smi;
+
+    // Conversion and bounds-checks for {start}.
+    let varStart = ToSmiBetweenZeroAnd(start, length);
+
+    // Conversion and bounds-checks for {end}.
+    let varEnd = length;
+    try {
+      if (end == Undefined) {
+        goto Return;
+      }
+      varEnd = ToSmiBetweenZeroAnd(end, length);
+      if (varEnd < varStart) {
+        const tmp: Smi = varEnd;
+        varEnd = varStart;
+        varStart = tmp;
+      }
+      goto Return;
+    }
+    label Return {
+      return SubString(string, SmiUntag(varStart), SmiUntag(varEnd));
+    }
+  }
+
+}
