@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "0767b25d_2b8eb9e5",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 2206,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-06T07:00:17Z",
+      "side": 1,
+      "message": "Drive-by comment: There is a use-site in \"object-fromentries.tq\" that uses a manual load of this map. We could clean that up as part of this CL and replace the manual load with this helper.",
+      "range": {
+        "startLine": 2206,
+        "startChar": 6,
+        "endLine": 2206,
+        "endChar": 26
+      },
+      "revId": "66a789a03d6702228cdc0fa27d08a0bb79522232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7deebb9d_5badb027",
         "filename": "src/builtins/string-iterator.tq",
         "patchSetId": 3
