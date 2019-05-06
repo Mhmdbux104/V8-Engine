@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "428efa39_1ff25360",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 1139,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-06T14:09:36Z",
+      "side": 1,
+      "message": "Seems fine, just checking.",
+      "parentUuid": "376d99a3_947b0e2d",
+      "revId": "6e71aaad513e07178bdae437ba67b12f90e8a4b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a7ac001_44306fa6",
         "filename": "src/builtins/proxy-set-property.tq",
         "patchSetId": 4
@@ -72,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "90cac0d0_6469481e",
+        "filename": "src/builtins/proxy-set-property.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-06T14:09:36Z",
+      "side": 1,
+      "message": "I agree it\u0027s a better spec match but I don\u0027t know whether there was some reason for us to diverge from the spec. A IsJSReceiver check (instead of \u003d\u003d null) makes me wonder whether there are other special values that can be stored in proxy.handler by V8. \n\nSo unless we are certain that is not the case I prefer being conservative :) Maybe Maya knows more?",
+      "parentUuid": "381d8c1a_62981c4c",
+      "revId": "6e71aaad513e07178bdae437ba67b12f90e8a4b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d95550a_9e8f219b",
         "filename": "src/builtins/proxy-set-property.tq",
         "patchSetId": 4
@@ -104,6 +140,24 @@
       "revId": "6e71aaad513e07178bdae437ba67b12f90e8a4b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d4ab0f5_3f3a0f0b",
+        "filename": "src/builtins/proxy-set-property.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-06T14:09:36Z",
+      "side": 1,
+      "message": "Ah yeah that\u0027s unfortunate. There\u0027s Torque support for \n\n if (BranchIfToBooleanIsTrue(...))\n\nbut not for \n\n if (!BranchIfToBooleanIsTrue(...))\n\nMy point was that this generates better code than using ToBoolean. Instead of returning a bool from the macro, comparing the bool against TrueConstant, and branching on the result, we skip all that and just branch.\n\nBoth match the spec, but ToBoolean has more overhead. (Agreed though that the name is nicer.)",
+      "parentUuid": "4c3ae929_8c6b1641",
+      "revId": "6e71aaad513e07178bdae437ba67b12f90e8a4b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -175,6 +229,24 @@
       "revId": "6e71aaad513e07178bdae437ba67b12f90e8a4b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "520dc8b4_34816c58",
+        "filename": "src/builtins/proxy-set-property.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-06T14:09:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6cad5667_e62da8c6",
+      "revId": "6e71aaad513e07178bdae437ba67b12f90e8a4b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

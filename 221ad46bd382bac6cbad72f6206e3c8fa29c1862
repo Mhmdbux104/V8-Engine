@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c602a94c_3655dd25",
+        "filename": "src/builtins/proxy-set-property.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-06T14:09:36Z",
+      "side": 1,
+      "message": "Could we fold this inner try into the outer try block?",
+      "revId": "221ad46bd382bac6cbad72f6206e3c8fa29c1862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
