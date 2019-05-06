@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c177d8af_137b1059",
+        "filename": "test/js-perf-test/BigInt/to-boolean.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-06T12:16:51Z",
+      "side": 1,
+      "message": "That seems a little high. Normally the test function (TestToBoolean) will itself get called repeatedly, not sure if that happens here at all if you do so many iterations inside.",
+      "range": {
+        "startLine": 7,
+        "startChar": 19,
+        "endLine": 7,
+        "endChar": 27
+      },
+      "revId": "33f3087d1345a50d4a02b0fb4b1934c2a08bc724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44470541_ac2d2471",
+        "filename": "test/js-perf-test/BigInt/to-boolean.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-06T12:16:51Z",
+      "side": 1,
+      "message": "Let\u0027s rename \"bigint\" to \"bigint1\" for symmetry. Also declare them const, or even better don\u0027t use variables at all so that it\u0027s immediately clear we\u0027re not measuring variable accesses.",
+      "revId": "33f3087d1345a50d4a02b0fb4b1934c2a08bc724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77129648_336f78e8",
+        "filename": "test/js-perf-test/BigInt/to-boolean.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-06T12:16:51Z",
+      "side": 1,
+      "message": "Please follow our coding/formatting style:\n- indentation with 2 spaces\n- space after \"for\"\n- proper capitalisation and punctuation in comments\n\nAlso no need for parentheses around \"Boolean(...)\".",
+      "revId": "33f3087d1345a50d4a02b0fb4b1934c2a08bc724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
