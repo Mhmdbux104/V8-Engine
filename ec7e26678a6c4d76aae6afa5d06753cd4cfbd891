@@ -22,6 +22,30 @@
       "revId": "ec7e26678a6c4d76aae6afa5d06753cd4cfbd891",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dad1980b_5cd3c67e",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-06T14:18:02Z",
+      "side": 1,
+      "message": "The intention is to deduplicate all occurrences of this function family and have the helpers here in snapshot-common. This would include CreateSnapshotDataBlob, WarmupSnapshotDataBlob, and all helpers they use (including RunExtraCode). With this CL we actually have 4 copies:\n\n$ git grep -l \u0027bool RunExtraCode\u0027\nsrc/snapshot/mksnapshot.cc\nsrc/snapshot/snapshot-common.cc\ntest/cctest/test-serialize.cc\ntest/inspector/inspector-test.cc\n\n:) Wdyt? I was planning to do that in a follow-up.",
+      "parentUuid": "c3171af5_51d49981",
+      "range": {
+        "startLine": 357,
+        "startChar": 5,
+        "endLine": 357,
+        "endChar": 17
+      },
+      "revId": "ec7e26678a6c4d76aae6afa5d06753cd4cfbd891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
