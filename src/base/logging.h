@@ -16,14 +16,17 @@
 
 [[noreturn]] PRINTF_FORMAT(3, 4) V8_BASE_EXPORT V8_NOINLINE
     void V8_Fatal(const char* file, int line, const char* format, ...);
+[[noreturn]] V8_BASE_EXPORT V8_NOINLINE void V8_FatalNoContext();
 
 V8_BASE_EXPORT V8_NOINLINE void V8_Dcheck(const char* file, int line,
                                           const char* message);
 
 #ifdef DEBUG
 #define FATAL(...) V8_Fatal(__FILE__, __LINE__, __VA_ARGS__)
-#else
+#elif !defined(OFFICIAL_BUILD)
 #define FATAL(...) V8_Fatal("", 0, __VA_ARGS__)
+#else
+#define FATAL(...) V8_FatalNoContext()
 #endif
 #define UNIMPLEMENTED() FATAL("unimplemented code")
 #define UNREACHABLE() FATAL("unreachable code")
