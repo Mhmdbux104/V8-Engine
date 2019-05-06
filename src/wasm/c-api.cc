@@ -1162,14 +1162,14 @@ auto v8_to_val(i::Isolate* isolate, i::Handle<i::Object> value,
       do {
         if (value->IsSmi()) return Val(i::Smi::ToInt(*value));
         if (value->IsHeapNumber()) {
-          return Val(i::DoubleToInt32(i::HeapNumber::cast(*value)->value()));
+          return Val(i::DoubleToInt32(i::HeapNumber::cast(*value).value()));
         }
         value = i::Object::ToInt32(isolate, value).ToHandleChecked();
         // This will loop back at most once.
       } while (true);
       UNREACHABLE();
     case I64:
-      if (value->IsBigInt()) return Val(i::BigInt::cast(*value)->AsInt64());
+      if (value->IsBigInt()) return Val(i::BigInt::cast(*value).AsInt64());
       return Val(
           i::BigInt::FromObject(isolate, value).ToHandleChecked()->AsInt64());
     case F32:
@@ -1178,7 +1178,7 @@ auto v8_to_val(i::Isolate* isolate, i::Handle<i::Object> value,
           return Val(static_cast<float32_t>(i::Smi::ToInt(*value)));
         }
         if (value->IsHeapNumber()) {
-          return Val(i::DoubleToFloat32(i::HeapNumber::cast(*value)->value()));
+          return Val(i::DoubleToFloat32(i::HeapNumber::cast(*value).value()));
         }
         value = i::Object::ToNumber(isolate, value).ToHandleChecked();
         // This will loop back at most once.
@@ -1190,7 +1190,7 @@ auto v8_to_val(i::Isolate* isolate, i::Handle<i::Object> value,
           return Val(static_cast<float64_t>(i::Smi::ToInt(*value)));
         }
         if (value->IsHeapNumber()) {
-          return Val(i::HeapNumber::cast(*value)->value());
+          return Val(i::HeapNumber::cast(*value).value());
         }
         value = i::Object::ToNumber(isolate, value).ToHandleChecked();
         // This will loop back at most once.
@@ -1673,7 +1673,7 @@ auto Func::make(Store* store, const FuncType* type, callback_with_env callback,
 auto Func::type() const -> own<FuncType*> {
   i::Handle<i::WasmExportedFunction> function = impl(this)->v8_object();
   i::wasm::FunctionSig* sig =
-      function->instance()->module()->functions[function->function_index()].sig;
+      function->instance().module()->functions[function->function_index()].sig;
   uint32_t param_arity = static_cast<uint32_t>(sig->parameter_count());
   uint32_t result_arity = static_cast<uint32_t>(sig->return_count());
   auto params = vec<ValType*>::make_uninitialized(param_arity);
@@ -1693,14 +1693,14 @@ auto Func::type() const -> own<FuncType*> {
 auto Func::param_arity() const -> size_t {
   i::Handle<i::WasmExportedFunction> function = impl(this)->v8_object();
   i::wasm::FunctionSig* sig =
-      function->instance()->module()->functions[function->function_index()].sig;
+      function->instance().module()->functions[function->function_index()].sig;
   return sig->parameter_count();
 }
 
 auto Func::result_arity() const -> size_t {
   i::Handle<i::WasmExportedFunction> function = impl(this)->v8_object();
   i::wasm::FunctionSig* sig =
-      function->instance()->module()->functions[function->function_index()].sig;
+      function->instance().module()->functions[function->function_index()].sig;
   return sig->return_count();
 }
 
@@ -1946,7 +1946,7 @@ auto Table::make(Store* store_abs, const TableType* type, const Ref* ref)
       // This doesn't call WasmTableObject::Set because the table has
       // just been created, so it can't be imported by any instances
       // yet that might require updating.
-      DCHECK_EQ(table_obj->dispatch_tables()->length(), 0);
+      DCHECK_EQ(table_obj->dispatch_tables().length(), 0);
       backing_store->set(i, *init);
     }
   }
@@ -1957,7 +1957,7 @@ auto Table::type() const -> own<TableType*> {
   i::Handle<i::WasmTableObject> table = impl(this)->v8_object();
   uint32_t min = table->current_length();
   uint32_t max;
-  if (!table->maximum_length()->ToUint32(&max)) max = 0xFFFFFFFFu;
+  if (!table->maximum_length().ToUint32(&max)) max = 0xFFFFFFFFu;
   // TODO(wasm+): support new element types.
   return TableType::make(ValType::make(FUNCREF), Limits(min, max));
 }
@@ -2042,7 +2042,7 @@ auto Memory::make(Store* store_abs, const MemoryType* type) -> own<Memory*> {
 
 auto Memory::type() const -> own<MemoryType*> {
   i::Handle<i::WasmMemoryObject> memory = impl(this)->v8_object();
-  uint32_t min = static_cast<uint32_t>(memory->array_buffer()->byte_length() /
+  uint32_t min = static_cast<uint32_t>(memory->array_buffer().byte_length() /
                                        i::wasm::kWasmPageSize);
   uint32_t max =
       memory->has_maximum_pages() ? memory->maximum_pages() : 0xFFFFFFFFu;
@@ -2051,16 +2051,16 @@ auto Memory::type() const -> own<MemoryType*> {
 
 auto Memory::data() const -> byte_t* {
   return reinterpret_cast<byte_t*>(
-      impl(this)->v8_object()->array_buffer()->backing_store());
+      impl(this)->v8_object()->array_buffer().backing_store());
 }
 
 auto Memory::data_size() const -> size_t {
-  return impl(this)->v8_object()->array_buffer()->byte_length();
+  return impl(this)->v8_object()->array_buffer().byte_length();
 }
 
 auto Memory::size() const -> pages_t {
   return static_cast<pages_t>(
-      impl(this)->v8_object()->array_buffer()->byte_length() /
+      impl(this)->v8_object()->array_buffer().byte_length() /
       i::wasm::kWasmPageSize);
 }
 

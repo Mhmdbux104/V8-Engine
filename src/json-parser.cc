@@ -157,12 +157,12 @@ JsonParser<Char>::JsonParser(Isolate* isolate, Handle<String> source)
 
   if (StringShape(*source_).IsExternal()) {
     chars_ =
-        static_cast<const Char*>(SeqExternalString::cast(*source_)->GetChars());
+        static_cast<const Char*>(SeqExternalString::cast(*source_).GetChars());
   } else {
     DisallowHeapAllocation no_gc;
     isolate->heap()->AddGCEpilogueCallback(UpdatePointersCallback,
                                            v8::kGCTypeAll, this);
-    chars_ = SeqString::cast(*source_)->GetChars(no_gc);
+    chars_ = SeqString::cast(*source_).GetChars(no_gc);
   }
   allocation_ = (source->length() >= kPretenureTreshold)
                     ? AllocationType::kOld
@@ -331,7 +331,7 @@ Handle<Object> JsonParser<Char>::ParseJsonValue() {
   }
 
   if (stack_check.InterruptRequested() &&
-      isolate_->stack_guard()->HandleInterrupts()->IsException(isolate_)) {
+      isolate_->stack_guard()->HandleInterrupts().IsException(isolate_)) {
     return Handle<Object>::null();
   }
 
@@ -474,14 +474,14 @@ Handle<Object> JsonParser<Char>::ParseJsonObject() {
 
       if (transitioning) {
         PropertyDetails details =
-            target->instance_descriptors()->GetDetails(descriptor);
+            target->instance_descriptors().GetDetails(descriptor);
         Representation expected_representation = details.representation();
 
         if (value->FitsRepresentation(expected_representation)) {
           if (expected_representation.IsHeapObject() &&
               !target->instance_descriptors()
-                   ->GetFieldType(descriptor)
-                   ->NowContains(value)) {
+                   .GetFieldType(descriptor)
+                   .NowContains(value)) {
             Handle<FieldType> value_type(
                 value->OptimalType(isolate(), expected_representation));
             Map::GeneralizeField(isolate(), target, descriptor,
@@ -489,8 +489,8 @@ Handle<Object> JsonParser<Char>::ParseJsonObject() {
                                  value_type);
           }
           DCHECK(target->instance_descriptors()
-                     ->GetFieldType(descriptor)
-                     ->NowContains(value));
+                     .GetFieldType(descriptor)
+                     .NowContains(value));
           properties.push_back(value);
           map = target;
           descriptor++;
@@ -561,14 +561,14 @@ void JsonParser<Char>::CommitStateToJsonObject(
     Handle<JSObject> json_object, Handle<Map> map,
     Vector<const Handle<Object>> properties) {
   JSObject::AllocateStorageForMap(json_object, map);
-  DCHECK(!json_object->map()->is_dictionary_map());
+  DCHECK(!json_object->map().is_dictionary_map());
 
   DisallowHeapAllocation no_gc;
-  DescriptorArray descriptors = json_object->map()->instance_descriptors();
+  DescriptorArray descriptors = json_object->map().instance_descriptors();
   for (int i = 0; i < properties.length(); i++) {
     Handle<Object> value = properties[i];
     // Initializing store.
-    json_object->WriteToField(i, descriptors->GetDetails(i), *value);
+    json_object->WriteToField(i, descriptors.GetDetails(i), *value);
   }
 }
 
@@ -931,21 +931,21 @@ Handle<String> JsonParser<Char>::ScanJsonString() {
       hash = static_cast<uint32_t>(length);
     }
     StringTable string_table = isolate()->heap()->string_table();
-    uint32_t capacity = string_table->Capacity();
+    uint32_t capacity = string_table.Capacity();
     uint32_t entry = StringTable::FirstProbe(hash, capacity);
     uint32_t count = 1;
     Handle<String> result;
     while (true) {
-      Object element = string_table->KeyAt(entry);
-      if (element->IsUndefined(isolate())) {
+      Object element = string_table.KeyAt(entry);
+      if (element.IsUndefined(isolate())) {
         // Lookup failure.
         result = Internalize(position_, length);
         break;
       }
-      if (!element->IsTheHole(isolate())) {
+      if (!element.IsTheHole(isolate())) {
         DisallowHeapAllocation no_gc;
         Vector<const Char> string_vector(chars_ + position_, length);
-        if (String::cast(element)->IsOneByteEqualTo(
+        if (String::cast(element).IsOneByteEqualTo(
                 Vector<const uint8_t>::cast(string_vector))) {
           result = Handle<String>(String::cast(element), isolate());
           DCHECK_EQ(result->Hash(),
@@ -982,7 +982,7 @@ Handle<String> JsonParser<Char>::ScanJsonString() {
   Handle<String> result =
       factory()->NewRawOneByteString(length, allocation_).ToHandleChecked();
   DisallowHeapAllocation no_gc;
-  uint8_t* dest = SeqOneByteString::cast(*result)->GetChars(no_gc);
+  uint8_t* dest = SeqOneByteString::cast(*result).GetChars(no_gc);
   String::WriteToFlat(*source_, dest, beg_pos, position_);
 
   DCHECK_EQ('"', c0_);

@@ -81,7 +81,7 @@ Handle<JSObject> JSNumberFormat::ResolvedOptions(
   Handle<JSObject> options = factory->NewJSObject(isolate->object_function());
 
   icu::NumberFormat* number_format =
-      number_format_holder->icu_number_format()->raw();
+      number_format_holder->icu_number_format().raw();
   CHECK_NOT_NULL(number_format);
 
   Handle<String> locale =
@@ -189,7 +189,7 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::UnwrapNumberFormat(
   // old code copy from NumberFormat::Unwrap that has no spec comment and
   // compiled but fail unit tests.
   Handle<Context> native_context =
-      Handle<Context>(isolate->context()->native_context(), isolate);
+      Handle<Context>(isolate->context().native_context(), isolate);
   Handle<JSFunction> constructor = Handle<JSFunction>(
       JSFunction::cast(native_context->intl_number_format_function()), isolate);
   Handle<Object> object;
@@ -743,7 +743,7 @@ MaybeHandle<JSArray> JSNumberFormat::FormatToParts(
     Handle<Object> numeric_obj) {
   CHECK(numeric_obj->IsNumeric());
   Factory* factory = isolate->factory();
-  icu::NumberFormat* fmt = number_format->icu_number_format()->raw();
+  icu::NumberFormat* fmt = number_format->icu_number_format().raw();
   CHECK_NOT_NULL(fmt);
 
   Handle<JSArray> result = factory->NewJSArray(0);

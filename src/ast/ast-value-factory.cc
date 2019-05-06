@@ -61,8 +61,8 @@ class AstRawStringInternalizationKey : public StringTableKey {
 
   bool IsMatch(Object other) override {
     if (string_->is_one_byte())
-      return String::cast(other)->IsOneByteEqualTo(string_->literal_bytes_);
-    return String::cast(other)->IsTwoByteEqualTo(
+      return String::cast(other).IsOneByteEqualTo(string_->literal_bytes_);
+    return String::cast(other).IsTwoByteEqualTo(
         Vector<const uint16_t>::cast(string_->literal_bytes_));
   }
 

@@ -134,7 +134,7 @@ IteratingStringHasher::IteratingStringHasher(int len, uint64_t seed)
     : StringHasher(len, seed) {}
 
 uint32_t IteratingStringHasher::Hash(String string, uint64_t seed) {
-  IteratingStringHasher hasher(string->length(), seed);
+  IteratingStringHasher hasher(string.length(), seed);
   // Nothing to do.
   if (hasher.has_trivial_hash()) return hasher.GetHashField();
   ConsString cons_string = String::VisitFlat(&hasher, string);
