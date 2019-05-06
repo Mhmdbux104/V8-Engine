@@ -71,6 +71,47 @@
     },
     {
       "key": {
+        "uuid": "fa3a3a28_760fc901",
+        "filename": "src/builtins/string-iterator.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-06T10:51:23Z",
+      "side": 1,
+      "message": "And start with a capital letter ;)",
+      "parentUuid": "c3d13936_e442c3d5",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 29
+      },
+      "revId": "66a789a03d6702228cdc0fa27d08a0bb79522232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "073832b4_77bf3790",
+        "filename": "src/builtins/string-iterator.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-06T10:51:23Z",
+      "side": 1,
+      "message": "Nit: please flip this logic to\n\n if (position \u003e\u003d length) {\n  return NewJSIteratorResult(Undefined, True);\n }\n\n // Move to the next codepoint.\n [...]\n\nThis reduces nesting and moves main relevant logic out of a conditional block.",
+      "revId": "66a789a03d6702228cdc0fa27d08a0bb79522232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "38725adc_78e9d68b",
         "filename": "src/builtins/string-iterator.tq",
         "patchSetId": 3
@@ -88,6 +129,23 @@
         "endLine": 49,
         "endChar": 65
       },
+      "revId": "66a789a03d6702228cdc0fa27d08a0bb79522232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ea2c5ad_436ebe18",
+        "filename": "src/builtins/string-iterator.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-06T10:51:23Z",
+      "side": 1,
+      "message": "Suggestion: let\u0027s just inline this in the next line.",
       "revId": "66a789a03d6702228cdc0fa27d08a0bb79522232",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
