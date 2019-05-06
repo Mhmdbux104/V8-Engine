@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82847849_08c62c4e",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-06T14:09:16Z",
+      "side": 1,
+      "message": "This can be const.",
+      "revId": "3334513045dffc241bf6e7a3897cc9d479effa48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f45f14a3_35e2e15c",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-06T14:09:16Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 1281,
+        "startChar": 67,
+        "endLine": 1281,
+        "endChar": 68
+      },
+      "revId": "3334513045dffc241bf6e7a3897cc9d479effa48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae09723a_4fcf3ed4",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1296,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-06T14:09:16Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 1296,
+        "startChar": 24,
+        "endLine": 1296,
+        "endChar": 66
+      },
+      "revId": "3334513045dffc241bf6e7a3897cc9d479effa48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
