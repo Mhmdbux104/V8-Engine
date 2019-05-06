@@ -68,6 +68,7 @@
 #include "src/compiler/simplified-lowering.h"
 #include "src/compiler/simplified-operator-reducer.h"
 #include "src/compiler/simplified-operator.h"
+#include "src/compiler/static-assert-reducer.h"
 #include "src/compiler/store-store-elimination.h"
 #include "src/compiler/type-narrowing-reducer.h"
 #include "src/compiler/typed-optimization.h"
@@ -1535,12 +1536,15 @@ struct LateOptimizationPhase {
                                          data->machine(), temp_zone);
     SelectLowering select_lowering(data->jsgraph()->graph(),
                                    data->jsgraph()->common());
+    StaticAssertReducer static_assert_reducer(&graph_reducer, data->jsgraph(),
+                                              data->broker());
     AddReducer(data, &graph_reducer, &branch_condition_elimination);
     AddReducer(data, &graph_reducer, &dead_code_elimination);
     AddReducer(data, &graph_reducer, &machine_reducer);
     AddReducer(data, &graph_reducer, &common_reducer);
     AddReducer(data, &graph_reducer, &select_lowering);
     AddReducer(data, &graph_reducer, &value_numbering);
+    AddReducer(data, &graph_reducer, &static_assert_reducer);
     graph_reducer.ReduceGraph();
   }
 };
