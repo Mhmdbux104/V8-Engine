@@ -129,13 +129,13 @@ void JSArrayBufferView::set_byte_length(size_t value) {
 ACCESSORS(JSArrayBufferView, buffer, Object, kBufferOffset)
 
 bool JSArrayBufferView::WasDetached() const {
-  return JSArrayBuffer::cast(buffer())->was_detached();
+  return JSArrayBuffer::cast(buffer()).was_detached();
 }
 
 Object JSTypedArray::length() const { return READ_FIELD(*this, kLengthOffset); }
 
 size_t JSTypedArray::length_value() const {
-  double val = length()->Number();
+  double val = length().Number();
   DCHECK_LE(val, kMaxSafeInteger);   // 2^53-1
   DCHECK_GE(val, -kMaxSafeInteger);  // -2^53+1
   DCHECK_LE(val, std::numeric_limits<size_t>::max());
@@ -153,7 +153,7 @@ bool JSTypedArray::is_on_heap() const {
   // Checking that buffer()->backing_store() is not nullptr is not sufficient;
   // it will be nullptr when byte_length is 0 as well.
   FixedTypedArrayBase fta = FixedTypedArrayBase::cast(elements());
-  return fta->base_pointer()->ptr() == fta.ptr();
+  return fta.base_pointer().ptr() == fta.ptr();
 }
 
 // static

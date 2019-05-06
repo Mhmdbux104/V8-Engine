@@ -280,10 +280,6 @@ class Object {
   // Returns the tagged "(heap) object pointer" representation of this object.
   constexpr Address ptr() const { return ptr_; }
 
-  // These operator->() overloads are required for handlified code.
-  Object* operator->() { return this; }
-  const Object* operator->() const { return this; }
-
   // Type testing.
   bool IsObject() const { return true; }
 

@@ -50,11 +50,11 @@ static void DumpMaps(i::PagedSpace* space) {
   i::HeapObjectIterator it(space);
   i::ReadOnlyRoots roots(space->heap());
   for (i::HeapObject o = it.Next(); !o.is_null(); o = it.Next()) {
-    if (!o->IsMap()) continue;
+    if (!o.IsMap()) continue;
     i::Map m = i::Map::cast(o);
     const char* n = nullptr;
     intptr_t p = static_cast<intptr_t>(m.ptr()) & (i::Page::kPageSize - 1);
-    int t = m->instance_type();
+    int t = m.instance_type();
     READ_ONLY_ROOT_LIST(RO_ROOT_LIST_CASE)
     MUTABLE_ROOT_LIST(MUTABLE_ROOT_LIST_CASE)
     if (n == nullptr) continue;
@@ -131,7 +131,7 @@ static int DumpHeapConstants(const char* argv0) {
     for (i::HeapObject object = ro_iterator.next(); !object.is_null();
          object = ro_iterator.next()) {
       // Skip read-only heap maps, they will be reported elsewhere.
-      if (object->IsMap()) continue;
+      if (object.IsMap()) continue;
       DumpKnownObject(heap, i::Heap::GetSpaceName(i::RO_SPACE), object);
     }
 

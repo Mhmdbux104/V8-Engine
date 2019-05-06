@@ -321,7 +321,7 @@ bool JSInliner::DetermineCallTarget(
     // TODO(turbofan): We might consider to eagerly create the feedback vector
     // in such a case (in {DetermineCallContext} below) eventually.
     Handle<FeedbackCell> cell = p.feedback_cell();
-    if (!cell->value()->IsFeedbackVector()) return false;
+    if (!cell->value().IsFeedbackVector()) return false;
 
     shared_info_out = p.shared_info();
     return true;
@@ -357,7 +357,7 @@ void JSInliner::DetermineCallContext(
     // Load the feedback vector of the target by looking up its vector cell at
     // the instantiation site (we only decide to inline if it's populated).
     Handle<FeedbackCell> cell = p.feedback_cell();
-    DCHECK(cell->value()->IsFeedbackVector());
+    DCHECK(cell->value().IsFeedbackVector());
 
     // The inlinee uses the locally provided context at instantiation.
     context_out = NodeProperties::GetContextInput(match.node());
@@ -394,8 +394,8 @@ Reduction JSInliner::ReduceJSCall(Node* node) {
   if (node->opcode() == IrOpcode::kJSConstruct &&
       !IsConstructable(shared_info->kind())) {
     TRACE("Not inlining %s into %s because constructor is not constructable.\n",
-          shared_info->DebugName()->ToCString().get(),
-          info_->shared_info()->DebugName()->ToCString().get());
+          shared_info->DebugName().ToCString().get(),
+          info_->shared_info()->DebugName().ToCString().get());
     return NoChange();
   }
 
@@ -404,8 +404,8 @@ Reduction JSInliner::ReduceJSCall(Node* node) {
   if (node->opcode() == IrOpcode::kJSCall &&
       IsClassConstructor(shared_info->kind())) {
     TRACE("Not inlining %s into %s because callee is a class constructor.\n",
-          shared_info->DebugName()->ToCString().get(),
-          info_->shared_info()->DebugName()->ToCString().get());
+          shared_info->DebugName().ToCString().get(),
+          info_->shared_info()->DebugName().ToCString().get());
     return NoChange();
   }
 
@@ -420,8 +420,8 @@ Reduction JSInliner::ReduceJSCall(Node* node) {
       TRACE(
           "Not inlining %s into %s because call has exceeded the maximum depth "
           "for function inlining\n",
-          shared_info->DebugName()->ToCString().get(),
-          info_->shared_info()->DebugName()->ToCString().get());
+          shared_info->DebugName().ToCString().get(),
+          info_->shared_info()->DebugName().ToCString().get());
       return NoChange();
     }
   }
@@ -435,8 +435,8 @@ Reduction JSInliner::ReduceJSCall(Node* node) {
         "Try block surrounds #%d:%s and --no-inline-into-try active, so not "
         "inlining %s into %s.\n",
         exception_target->id(), exception_target->op()->mnemonic(),
-        shared_info->DebugName()->ToCString().get(),
-        info_->shared_info()->DebugName()->ToCString().get());
+        shared_info->DebugName().ToCString().get(),
+        info_->shared_info()->DebugName().ToCString().get());
     return NoChange();
   }
 
@@ -451,8 +451,8 @@ Reduction JSInliner::ReduceJSCall(Node* node) {
     SharedFunctionInfo::EnsureSourcePositionsAvailable(isolate(), shared_info);
   }
 
-  TRACE("Inlining %s into %s%s\n", shared_info->DebugName()->ToCString().get(),
-        info_->shared_info()->DebugName()->ToCString().get(),
+  TRACE("Inlining %s into %s%s\n", shared_info->DebugName().ToCString().get(),
+        info_->shared_info()->DebugName().ToCString().get(),
         (exception_target != nullptr) ? " (inside try-block)" : "");
 
   // Determine the targets feedback vector and its context.
@@ -618,7 +618,7 @@ Reduction JSInliner::ReduceJSCall(Node* node) {
     if (NodeProperties::CanBePrimitive(broker(), call.receiver(), effect)) {
       CallParameters const& p = CallParametersOf(node->op());
       Node* global_proxy = jsgraph()->HeapConstant(
-          handle(info_->native_context()->global_proxy(), isolate()));
+          handle(info_->native_context().global_proxy(), isolate()));
       Node* receiver = effect =
           graph()->NewNode(simplified()->ConvertReceiver(p.convert_mode()),
                            call.receiver(), global_proxy, effect, start);

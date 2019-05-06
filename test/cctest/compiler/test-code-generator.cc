@@ -249,7 +249,7 @@ void PrintStateValue(std::ostream& os, Isolate* isolate, Handle<Object> value,
   switch (operand.representation()) {
     case MachineRepresentation::kTagged:
       if (value->IsSmi()) {
-        os << Smi::cast(*value)->value();
+        os << Smi::cast(*value).value();
       } else {
         os << value->Number();
       }
@@ -262,7 +262,7 @@ void PrintStateValue(std::ostream& os, Isolate* isolate, Handle<Object> value,
       FixedArray vector = FixedArray::cast(*value);
       os << "[";
       for (int lane = 0; lane < 4; lane++) {
-        os << Smi::cast(*vector->GetValueChecked<Smi>(isolate, lane))->value();
+        os << Smi::cast(*vector.GetValueChecked<Smi>(isolate, lane)).value();
         if (lane < 3) {
           os << ", ";
         }
@@ -813,11 +813,11 @@ class TestEnvironment : public HandleAndZoneScope {
       case MachineRepresentation::kSimd128:
         for (int lane = 0; lane < 4; lane++) {
           Handle<Smi> actual_lane =
-              FixedArray::cast(*actual)->GetValueChecked<Smi>(main_isolate(),
-                                                              lane);
+              FixedArray::cast(*actual).GetValueChecked<Smi>(main_isolate(),
+                                                             lane);
           Handle<Smi> expected_lane =
-              FixedArray::cast(*expected)->GetValueChecked<Smi>(main_isolate(),
-                                                                lane);
+              FixedArray::cast(*expected).GetValueChecked<Smi>(main_isolate(),
+                                                               lane);
           if (*actual_lane != *expected_lane) {
             return false;
           }

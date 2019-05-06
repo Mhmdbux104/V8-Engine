@@ -25,7 +25,7 @@ BUILTIN(BooleanConstructor) {
   Handle<Object> value = args.atOrUndefined(isolate, 1);
   Handle<JSFunction> target = args.target();
   Handle<JSReceiver> new_target = Handle<JSReceiver>::cast(args.new_target());
-  DCHECK(*target == target->native_context()->boolean_function());
+  DCHECK(*target == target->native_context().boolean_function());
   Handle<JSObject> result;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
       isolate, result,

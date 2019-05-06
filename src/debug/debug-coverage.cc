@@ -48,15 +48,15 @@ class SharedToCounterMap
 
 namespace {
 int StartPosition(SharedFunctionInfo info) {
-  int start = info->function_token_position();
-  if (start == kNoSourcePosition) start = info->StartPosition();
+  int start = info.function_token_position();
+  if (start == kNoSourcePosition) start = info.StartPosition();
   return start;
 }
 
 bool CompareSharedFunctionInfo(SharedFunctionInfo a, SharedFunctionInfo b) {
   int a_start = StartPosition(a);
   int b_start = StartPosition(b);
-  if (a_start == b_start) return a->EndPosition() > b->EndPosition();
+  if (a_start == b_start) return a.EndPosition() > b.EndPosition();
   return a_start < b_start;
 }
 
@@ -73,18 +73,18 @@ void SortBlockData(std::vector<CoverageBlock>& v) {
 }
 
 std::vector<CoverageBlock> GetSortedBlockData(SharedFunctionInfo shared) {
-  DCHECK(shared->HasCoverageInfo());
+  DCHECK(shared.HasCoverageInfo());
 
   CoverageInfo coverage_info =
-      CoverageInfo::cast(shared->GetDebugInfo()->coverage_info());
+      CoverageInfo::cast(shared.GetDebugInfo().coverage_info());
 
   std::vector<CoverageBlock> result;
-  if (coverage_info->SlotCount() == 0) return result;
+  if (coverage_info.SlotCount() == 0) return result;
 
-  for (int i = 0; i < coverage_info->SlotCount(); i++) {
-    const int start_pos = coverage_info->StartSourcePosition(i);
-    const int until_pos = coverage_info->EndSourcePosition(i);
-    const int count = coverage_info->BlockCount(i);
+  for (int i = 0; i < coverage_info.SlotCount(); i++) {
+    const int start_pos = coverage_info.StartSourcePosition(i);
+    const int until_pos = coverage_info.EndSourcePosition(i);
+    const int count = coverage_info.BlockCount(i);
 
     DCHECK_NE(kNoSourcePosition, start_pos);
     result.emplace_back(start_pos, until_pos, count);
@@ -365,13 +365,13 @@ void ClampToBinary(CoverageFunction* function) {
 }
 
 void ResetAllBlockCounts(SharedFunctionInfo shared) {
-  DCHECK(shared->HasCoverageInfo());
+  DCHECK(shared.HasCoverageInfo());
 
   CoverageInfo coverage_info =
-      CoverageInfo::cast(shared->GetDebugInfo()->coverage_info());
+      CoverageInfo::cast(shared.GetDebugInfo().coverage_info());
 
-  for (int i = 0; i < coverage_info->SlotCount(); i++) {
-    coverage_info->ResetBlockCount(i);
+  for (int i = 0; i < coverage_info.SlotCount(); i++) {
+    coverage_info.ResetBlockCount(i);
   }
 }
 
@@ -479,10 +479,10 @@ std::unique_ptr<Coverage> Coverage::Collect(
           isolate->factory()->feedback_vectors_for_profiling_tools());
       for (int i = 0; i < list->Length(); i++) {
         FeedbackVector vector = FeedbackVector::cast(list->Get(i));
-        SharedFunctionInfo shared = vector->shared_function_info();
-        DCHECK(shared->IsSubjectToDebugging());
-        uint32_t count = static_cast<uint32_t>(vector->invocation_count());
-        if (reset_count) vector->clear_invocation_count();
+        SharedFunctionInfo shared = vector.shared_function_info();
+        DCHECK(shared.IsSubjectToDebugging());
+        uint32_t count = static_cast<uint32_t>(vector.invocation_count());
+        if (reset_count) vector.clear_invocation_count();
         counter_map.Add(shared, count);
       }
       break;
@@ -495,11 +495,11 @@ std::unique_ptr<Coverage> Coverage::Collect(
       HeapIterator heap_iterator(isolate->heap());
       for (HeapObject current_obj = heap_iterator.next();
            !current_obj.is_null(); current_obj = heap_iterator.next()) {
-        if (!current_obj->IsFeedbackVector()) continue;
+        if (!current_obj.IsFeedbackVector()) continue;
         FeedbackVector vector = FeedbackVector::cast(current_obj);
-        SharedFunctionInfo shared = vector->shared_function_info();
-        if (!shared->IsSubjectToDebugging()) continue;
-        uint32_t count = static_cast<uint32_t>(vector->invocation_count());
+        SharedFunctionInfo shared = vector.shared_function_info();
+        if (!shared.IsSubjectToDebugging()) continue;
+        uint32_t count = static_cast<uint32_t>(vector.invocation_count());
         counter_map.Add(shared, count);
       }
       break;
@@ -512,7 +512,7 @@ std::unique_ptr<Coverage> Coverage::Collect(
   Script::Iterator scripts(isolate);
   for (Script script = scripts.Next(); !script.is_null();
        script = scripts.Next()) {
-    if (!script->IsUserJavaScript()) continue;
+    if (!script.IsUserJavaScript()) continue;
 
     // Create and add new script data.
     Handle<Script> script_handle(script, isolate);
@@ -537,7 +537,7 @@ std::unique_ptr<Coverage> Coverage::Collect(
     // Use sorted list to reconstruct function nesting.
     for (SharedFunctionInfo info : sorted) {
       int start = StartPosition(info);
-      int end = info->EndPosition();
+      int end = info.EndPosition();
       uint32_t count = counter_map.Get(info);
       // Find the correct outer function based on start position.
       while (!nesting.empty() && functions->at(nesting.back()).end <= start) {
@@ -550,8 +550,8 @@ std::unique_ptr<Coverage> Coverage::Collect(
             break;
           case v8::debug::CoverageMode::kBlockBinary:
           case v8::debug::CoverageMode::kPreciseBinary:
-            count = info->has_reported_binary_coverage() ? 0 : 1;
-            info->set_has_reported_binary_coverage(true);
+            count = info.has_reported_binary_coverage() ? 0 : 1;
+            info.set_has_reported_binary_coverage(true);
             break;
           case v8::debug::CoverageMode::kBestEffort:
             count = 1;
@@ -559,10 +559,10 @@ std::unique_ptr<Coverage> Coverage::Collect(
         }
       }
 
-      Handle<String> name(info->DebugName(), isolate);
+      Handle<String> name(info.DebugName(), isolate);
       CoverageFunction function(start, end, count, name);
 
-      if (IsBlockMode(collectionMode) && info->HasCoverageInfo()) {
+      if (IsBlockMode(collectionMode) && info.HasCoverageInfo()) {
         CollectBlockCoverage(&function, info, collectionMode);
       }
 
@@ -613,15 +613,15 @@ void Coverage::SelectMode(Isolate* isolate, debug::CoverageMode mode) {
       HeapIterator heap_iterator(isolate->heap());
       for (HeapObject o = heap_iterator.next(); !o.is_null();
            o = heap_iterator.next()) {
-        if (IsBinaryMode(mode) && o->IsSharedFunctionInfo()) {
+        if (IsBinaryMode(mode) && o.IsSharedFunctionInfo()) {
           // If collecting binary coverage, reset
           // SFI::has_reported_binary_coverage to avoid optimizing / inlining
           // functions before they have reported coverage.
           SharedFunctionInfo shared = SharedFunctionInfo::cast(o);
-          shared->set_has_reported_binary_coverage(false);
-        } else if (o->IsFeedbackVector()) {
+          shared.set_has_reported_binary_coverage(false);
+        } else if (o.IsFeedbackVector()) {
           // In any case, clear any collected invocation counts.
-          FeedbackVector::cast(o)->clear_invocation_count();
+          FeedbackVector::cast(o).clear_invocation_count();
         }
       }
 
