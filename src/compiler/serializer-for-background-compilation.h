@@ -189,6 +189,7 @@ namespace compiler {
   V(StaGlobal)                       \
   V(StaInArrayLiteral)               \
   V(StaKeyedProperty)                \
+  V(StaNamedOwnProperty)             \
   V(StaNamedProperty)                \
   V(Star)                            \
   V(TestIn)                          \
@@ -270,15 +271,17 @@ using HintsVector = ZoneVector<Hints>;
 // optimizations in the compiler, is copied to the heap broker.
 class SerializerForBackgroundCompilation {
  public:
-  SerializerForBackgroundCompilation(JSHeapBroker* broker, Zone* zone,
-                                     Handle<JSFunction> closure);
+  SerializerForBackgroundCompilation(JSHeapBroker* broker,
+                                     CompilationDependencies* dependencies,
+                                     Zone* zone, Handle<JSFunction> closure);
   Hints Run();  // NOTE: Returns empty for an already-serialized function.
 
   class Environment;
 
  private:
-  SerializerForBackgroundCompilation(JSHeapBroker* broker, Zone* zone,
-                                     CompilationSubject function,
+  SerializerForBackgroundCompilation(JSHeapBroker* broker,
+                                     CompilationDependencies* dependencies,
+                                     Zone* zone, CompilationSubject function,
                                      base::Optional<Hints> new_target,
                                      const HintsVector& arguments);
 
@@ -310,7 +313,8 @@ class SerializerForBackgroundCompilation {
   void ProcessFeedbackForKeyedPropertyAccess(FeedbackSlot slot,
                                              AccessMode mode);
   void ProcessFeedbackForNamedPropertyAccess(FeedbackSlot slot,
-                                             NameRef const& name);
+                                             NameRef const& name,
+                                             AccessMode mode);
   void ProcessMapForNamedPropertyAccess(MapRef const& map, NameRef const& name);
 
   Hints RunChildSerializer(CompilationSubject function,
@@ -318,10 +322,12 @@ class SerializerForBackgroundCompilation {
                            const HintsVector& arguments, bool with_spread);
 
   JSHeapBroker* broker() const { return broker_; }
+  CompilationDependencies* dependencies() const { return dependencies_; }
   Zone* zone() const { return zone_; }
   Environment* environment() const { return environment_; }
 
   JSHeapBroker* const broker_;
+  CompilationDependencies* const dependencies_;
   Zone* const zone_;
   Environment* const environment_;
   ZoneUnorderedMap<int, Environment*> stashed_environments_;
