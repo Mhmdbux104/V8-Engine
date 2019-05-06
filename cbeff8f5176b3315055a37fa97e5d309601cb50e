@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b3b52ec0_d71cb4e0",
+        "filename": "src/elements-kind.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-05-06T18:04:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31f4fedb_59f35009",
+      "revId": "cbeff8f5176b3315055a37fa97e5d309601cb50e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f4139fb_ec7ffe7f",
         "filename": "src/elements-kind.h",
         "patchSetId": 13
@@ -30,6 +48,24 @@
       "writtenOn": "2019-05-06T09:47:31Z",
       "side": 1,
       "message": "Can\u0027t we just check that we have an odd elements kind \u003c\u003d HOLEY_FROZEN_ELEMENTS? Please add a test similar to token checks in test/cctest/test-parsing.cc.",
+      "revId": "cbeff8f5176b3315055a37fa97e5d309601cb50e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7443b08_a8cd070f",
+        "filename": "src/elements-kind.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-05-06T18:04:59Z",
+      "side": 1,
+      "message": "Did you mean something like (kind%2\u003d\u003d1)\u0026\u0026(kind\u003c\u003dHOLEY_FROZEN_ELEMENTS)? Seem to me it is harder to read that way.",
+      "parentUuid": "6f4139fb_ec7ffe7f",
       "revId": "cbeff8f5176b3315055a37fa97e5d309601cb50e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
