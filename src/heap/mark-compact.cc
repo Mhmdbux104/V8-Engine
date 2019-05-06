@@ -906,7 +906,7 @@ class MarkCompactCollector::RootMarkingVisitor final : public RootVisitor {
 
  private:
   V8_INLINE void MarkObjectByPointer(Root root, FullObjectSlot p) {
-    if (!(*p)->IsHeapObject()) return;
+    if (!(*p).IsHeapObject()) return;
 
     collector_->MarkRootObject(root, HeapObject::cast(*p));
   }
@@ -957,7 +957,7 @@ class MarkCompactCollector::CustomRootBodyMarkingVisitor final
 
  private:
   V8_INLINE void MarkObject(HeapObject host, Object object) {
-    if (!object->IsHeapObject()) return;
+    if (!object.IsHeapObject()) return;
     collector_->MarkObject(host, HeapObject::cast(object));
   }
 
@@ -977,7 +977,7 @@ class InternalizedStringTableCleaner : public ObjectVisitor {
         heap_->mark_compact_collector()->non_atomic_marking_state();
     for (ObjectSlot p = start; p < end; ++p) {
       Object o = *p;
-      if (o->IsHeapObject()) {
+      if (o.IsHeapObject()) {
         HeapObject heap_object = HeapObject::cast(o);
         if (marking_state->IsWhite(heap_object)) {
           pointers_removed_++;
@@ -1025,14 +1025,14 @@ class ExternalStringTableCleaner : public RootVisitor {
     Object the_hole = ReadOnlyRoots(heap_).the_hole_value();
     for (FullObjectSlot p = start; p < end; ++p) {
       Object o = *p;
-      if (o->IsHeapObject()) {
+      if (o.IsHeapObject()) {
         HeapObject heap_object = HeapObject::cast(o);
         if (marking_state->IsWhite(heap_object)) {
-          if (o->IsExternalString()) {
+          if (o.IsExternalString()) {
             heap_->FinalizeExternalString(String::cast(o));
           } else {
             // The original external string may have been internalized.
-            DCHECK(o->IsThinString());
+            DCHECK(o.IsThinString());
           }
           // Set the entry to the_hole_value (as deleted).
           p.store(the_hole);
@@ -1058,13 +1058,13 @@ class MarkCompactWeakObjectRetainer : public WeakObjectRetainer {
     DCHECK(!marking_state_->IsGrey(heap_object));
     if (marking_state_->IsBlack(heap_object)) {
       return object;
-    } else if (object->IsAllocationSite() &&
+    } else if (object.IsAllocationSite() &&
                !(AllocationSite::cast(object)->IsZombie())) {
       // "dead" AllocationSites need to live long enough for a traversal of new
       // space. These sites get a one-time reprieve.
 
       Object nested = object;
-      while (nested->IsAllocationSite()) {
+      while (nested.IsAllocationSite()) {
         AllocationSite current_site = AllocationSite::cast(nested);
         // MarkZombie will override the nested_site, read it first before
         // marking
@@ -1487,7 +1487,7 @@ class EvacuateRecordOnlyVisitor final : public HeapObjectVisitor {
 
 bool MarkCompactCollector::IsUnmarkedHeapObject(Heap* heap, FullObjectSlot p) {
   Object o = *p;
-  if (!o->IsHeapObject()) return false;
+  if (!o.IsHeapObject()) return false;
   HeapObject heap_object = HeapObject::cast(o);
   return heap->mark_compact_collector()->non_atomic_marking_state()->IsWhite(
       heap_object);
@@ -2003,7 +2003,7 @@ void MarkCompactCollector::MarkDependentCodeForDeoptimization() {
 void MarkCompactCollector::ClearPotentialSimpleMapTransition(Map dead_target) {
   DCHECK(non_atomic_marking_state()->IsWhite(dead_target));
   Object potential_parent = dead_target->constructor_or_backpointer();
-  if (potential_parent->IsMap()) {
+  if (potential_parent.IsMap()) {
     Map parent = Map::cast(potential_parent);
     DisallowHeapAllocation no_gc_obviously;
     if (non_atomic_marking_state()->IsBlackOrGrey(parent) &&
@@ -2278,7 +2278,7 @@ void MarkCompactCollector::ClearWeakCollections() {
 #ifdef VERIFY_HEAP
       Object value = table->ValueAt(i);
 
-      if (value->IsHeapObject()) {
+      if (value.IsHeapObject()) {
         CHECK_IMPLIES(
             non_atomic_marking_state()->IsBlackOrGrey(key),
             non_atomic_marking_state()->IsBlackOrGrey(HeapObject::cast(value)));
@@ -2352,7 +2352,7 @@ void MarkCompactCollector::ClearJSWeakRefs() {
         heap()->AddDirtyJSFinalizationGroup(
             finalization_group,
             [](HeapObject object, ObjectSlot slot, Object target) {
-              if (target->IsHeapObject()) {
+              if (target.IsHeapObject()) {
                 RecordSlot(object, slot, HeapObject::cast(target));
               }
             });
@@ -2362,7 +2362,7 @@ void MarkCompactCollector::ClearJSWeakRefs() {
       // barrier is not enough, since it's disabled before GC.
       weak_cell->Nullify(isolate(),
                          [](HeapObject object, ObjectSlot slot, Object target) {
-                           if (target->IsHeapObject()) {
+                           if (target.IsHeapObject()) {
                              RecordSlot(object, slot, HeapObject::cast(target));
                            }
                          });
@@ -3027,7 +3027,7 @@ void MarkCompactCollector::EvacuatePagesInParallel() {
 class EvacuationWeakObjectRetainer : public WeakObjectRetainer {
  public:
   Object RetainAs(Object object) override {
-    if (object->IsHeapObject()) {
+    if (object.IsHeapObject()) {
       HeapObject heap_object = HeapObject::cast(object);
       MapWord map_word = heap_object->map_word();
       if (map_word.IsForwardingAddress()) {
@@ -4244,7 +4244,7 @@ class MinorMarkCompactCollector::RootMarkingVisitor : public RootVisitor {
 
  private:
   V8_INLINE void MarkObjectByPointer(FullObjectSlot p) {
-    if (!(*p)->IsHeapObject()) return;
+    if (!(*p).IsHeapObject()) return;
     collector_->MarkRootObject(HeapObject::cast(*p));
   }
   MinorMarkCompactCollector* const collector_;
@@ -4376,14 +4376,14 @@ class YoungGenerationExternalStringTableCleaner : public RootVisitor {
     // Visit all HeapObject pointers in [start, end).
     for (FullObjectSlot p = start; p < end; ++p) {
       Object o = *p;
-      if (o->IsHeapObject()) {
+      if (o.IsHeapObject()) {
         HeapObject heap_object = HeapObject::cast(o);
         if (marking_state_->IsWhite(heap_object)) {
-          if (o->IsExternalString()) {
+          if (o.IsExternalString()) {
             heap_->FinalizeExternalString(String::cast(*p));
           } else {
             // The original external string may have been internalized.
-            DCHECK(o->IsThinString());
+            DCHECK(o.IsThinString());
           }
           // Set the entry to the_hole_value (as deleted).
           p.store(ReadOnlyRoots(heap_).the_hole_value());

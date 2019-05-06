@@ -120,7 +120,7 @@ void Module::CreateIndirectExport(Isolate* isolate, Handle<Module> module,
                                   Handle<String> name,
                                   Handle<ModuleInfoEntry> entry) {
   Handle<ObjectHashTable> exports(module->exports(), isolate);
-  DCHECK(exports->Lookup(name)->IsTheHole(isolate));
+  DCHECK(exports->Lookup(name).IsTheHole(isolate));
   exports = ObjectHashTable::Put(exports, name, entry);
   module->set_exports(*exports);
 }
@@ -135,7 +135,7 @@ void Module::CreateExport(Isolate* isolate, Handle<Module> module,
   Handle<ObjectHashTable> exports(module->exports(), isolate);
   for (int i = 0, n = names->length(); i < n; ++i) {
     Handle<String> name(String::cast(names->get(i)), isolate);
-    DCHECK(exports->Lookup(name)->IsTheHole(isolate));
+    DCHECK(exports->Lookup(name).IsTheHole(isolate));
     exports = ObjectHashTable::Put(exports, name, cell);
   }
   module->set_exports(*exports);
@@ -177,7 +177,7 @@ void Module::PrintStatusTransition(Status new_status) {
     StdoutStream os;
     os << "Changing module status from " << status() << " to " << new_status
        << " for ";
-    script()->GetNameOrSourceURL()->Print(os);
+    script()->GetNameOrSourceURL().Print(os);
 #ifndef OBJECT_PRINT
     os << "\n";
 #endif  // OBJECT_PRINT
@@ -216,8 +216,8 @@ void Module::Reset(Isolate* isolate, Handle<Module> module) {
 
   DCHECK(module->status() == kPreInstantiating ||
          module->status() == kInstantiating);
-  DCHECK(module->exception()->IsTheHole(isolate));
-  DCHECK(module->import_meta()->IsTheHole(isolate));
+  DCHECK(module->exception().IsTheHole(isolate));
+  DCHECK(module->import_meta().IsTheHole(isolate));
   // The namespace object cannot exist, because it would have been created
   // by RunInitializationCode, which is called only after this module's SCC
   // succeeds instantiation.
@@ -249,9 +249,9 @@ void Module::Reset(Isolate* isolate, Handle<Module> module) {
 
 void Module::RecordError(Isolate* isolate) {
   DisallowHeapAllocation no_alloc;
-  DCHECK(exception()->IsTheHole(isolate));
+  DCHECK(exception().IsTheHole(isolate));
   Object the_exception = isolate->pending_exception();
-  DCHECK(!the_exception->IsTheHole(isolate));
+  DCHECK(!the_exception.IsTheHole(isolate));
 
   set_code(info());
 #ifdef DEBUG
@@ -264,7 +264,7 @@ void Module::RecordError(Isolate* isolate) {
 Object Module::GetException() {
   DisallowHeapAllocation no_alloc;
   DCHECK_EQ(status(), Module::kErrored);
-  DCHECK(!exception()->IsTheHole());
+  DCHECK(!exception().IsTheHole());
   return exception();
 }
 
@@ -275,13 +275,13 @@ SharedFunctionInfo Module::GetSharedFunctionInfo() const {
   switch (status()) {
     case kUninstantiated:
     case kPreInstantiating:
-      DCHECK(code()->IsSharedFunctionInfo());
+      DCHECK(code().IsSharedFunctionInfo());
       return SharedFunctionInfo::cast(code());
     case kInstantiating:
-      DCHECK(code()->IsJSFunction());
+      DCHECK(code().IsJSFunction());
       return JSFunction::cast(code())->shared();
     case kInstantiated:
-      DCHECK(code()->IsJSGeneratorObject());
+      DCHECK(code().IsJSGeneratorObject());
       return JSGeneratorObject::cast(code())->function()->shared();
     case kEvaluating:
     case kEvaluated:
@@ -363,7 +363,7 @@ MaybeHandle<Cell> Module::ResolveExport(Isolate* isolate, Handle<Module> module,
     // The export table may have changed but the entry in question should be
     // unchanged.
     Handle<ObjectHashTable> exports(module->exports(), isolate);
-    DCHECK(exports->Lookup(export_name)->IsModuleInfoEntry());
+    DCHECK(exports->Lookup(export_name).IsModuleInfoEntry());
 
     exports = ObjectHashTable::Put(exports, export_name, cell);
     module->set_exports(*exports);
@@ -389,7 +389,7 @@ MaybeHandle<Cell> Module::ResolveExportUsingStarExports(
     for (int i = 0, n = special_exports->length(); i < n; ++i) {
       i::Handle<i::ModuleInfoEntry> entry(
           i::ModuleInfoEntry::cast(special_exports->get(i)), isolate);
-      if (!entry->export_name()->IsUndefined(isolate)) {
+      if (!entry->export_name().IsUndefined(isolate)) {
         continue;  // Indirect export.
       }
 
@@ -415,7 +415,7 @@ MaybeHandle<Cell> Module::ResolveExportUsingStarExports(
     if (!unique_cell.is_null()) {
       // Found a unique star export for this name.
       Handle<ObjectHashTable> exports(module->exports(), isolate);
-      DCHECK(exports->Lookup(export_name)->IsTheHole(isolate));
+      DCHECK(exports->Lookup(export_name).IsTheHole(isolate));
       exports = ObjectHashTable::Put(exports, export_name, unique_cell);
       module->set_exports(*exports);
       return unique_cell;
@@ -439,7 +439,7 @@ bool Module::Instantiate(Isolate* isolate, Handle<Module> module,
   if (FLAG_trace_module_status) {
     StdoutStream os;
     os << "Instantiating module ";
-    module->script()->GetNameOrSourceURL()->Print(os);
+    module->script()->GetNameOrSourceURL().Print(os);
 #ifndef OBJECT_PRINT
     os << "\n";
 #endif  // OBJECT_PRINT
@@ -664,7 +664,7 @@ MaybeHandle<Object> Module::Evaluate(Isolate* isolate, Handle<Module> module) {
   if (FLAG_trace_module_status) {
     StdoutStream os;
     os << "Evaluating module ";
-    module->script()->GetNameOrSourceURL()->Print(os);
+    module->script()->GetNameOrSourceURL().Print(os);
 #ifndef OBJECT_PRINT
     os << "\n";
 #endif  // OBJECT_PRINT
@@ -748,7 +748,7 @@ MaybeHandle<Object> Module::Evaluate(Isolate* isolate, Handle<Module> module,
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, result, Execution::Call(isolate, resume, generator, 0, nullptr),
       Object);
-  DCHECK(JSIteratorResult::cast(*result)->done()->BooleanValue(isolate));
+  DCHECK(JSIteratorResult::cast(*result)->done().BooleanValue(isolate));
 
   CHECK(MaybeTransitionComponent(isolate, module, stack, kEvaluated));
   return handle(JSIteratorResult::cast(*result)->value(), isolate);
@@ -776,7 +776,7 @@ void FetchStarExports(Isolate* isolate, Handle<Module> module, Zone* zone,
   for (int i = 0, n = special_exports->length(); i < n; ++i) {
     Handle<ModuleInfoEntry> entry(
         ModuleInfoEntry::cast(special_exports->get(i)), isolate);
-    if (!entry->export_name()->IsUndefined(roots)) {
+    if (!entry->export_name().IsUndefined(roots)) {
       continue;  // Indirect export.
     }
 
@@ -799,7 +799,7 @@ void FetchStarExports(Isolate* isolate, Handle<Module> module, Zone* zone,
       Handle<String> name(String::cast(key), isolate);
 
       if (name->Equals(roots.default_string())) continue;
-      if (!exports->Lookup(name)->IsTheHole(roots)) continue;
+      if (!exports->Lookup(name).IsTheHole(roots)) continue;
 
       Handle<Cell> cell(Cell::cast(requested_exports->ValueAt(i)), isolate);
       auto insert_result = more_exports.insert(std::make_pair(name, cell));

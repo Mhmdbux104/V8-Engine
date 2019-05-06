@@ -643,7 +643,7 @@ void Map::DeprecateTransitionTree(Isolate* isolate) {
   for (int i = 0; i < num_transitions; ++i) {
     transitions.GetTarget(i)->DeprecateTransitionTree(isolate);
   }
-  DCHECK(!constructor_or_backpointer()->IsFunctionTemplateInfo());
+  DCHECK(!constructor_or_backpointer().IsFunctionTemplateInfo());
   set_is_deprecated(true);
   if (FLAG_trace_maps) {
     LOG(isolate, MapEvent("Deprecate", *this, Map()));
@@ -671,7 +671,7 @@ void Map::ReplaceDescriptors(Isolate* isolate, DescriptorArray new_descriptors,
                                    to_replace->number_of_descriptors());
   while (current->instance_descriptors() == to_replace) {
     Object next = current->GetBackPointer();
-    if (next->IsUndefined(isolate)) break;  // Stop overwriting at initial map.
+    if (next.IsUndefined(isolate)) break;  // Stop overwriting at initial map.
     current->SetEnumLength(kInvalidEnumCacheSentinel);
     current->UpdateDescriptors(isolate, new_descriptors, new_layout_descriptor,
                                current->NumberOfOwnDescriptors());
@@ -684,7 +684,7 @@ Map Map::FindRootMap(Isolate* isolate) const {
   Map result = *this;
   while (true) {
     Object back = result->GetBackPointer();
-    if (back->IsUndefined(isolate)) {
+    if (back.IsUndefined(isolate)) {
       // Initial map always owns descriptors and doesn't have unused entries
       // in the descriptor array.
       DCHECK(result->owns_descriptors());
@@ -702,7 +702,7 @@ Map Map::FindFieldOwner(Isolate* isolate, int descriptor) const {
   Map result = *this;
   while (true) {
     Object back = result->GetBackPointer();
-    if (back->IsUndefined(isolate)) break;
+    if (back.IsUndefined(isolate)) break;
     const Map parent = Map::cast(back);
     if (parent->NumberOfOwnDescriptors() <= descriptor) break;
     result = parent;
@@ -1149,7 +1149,7 @@ void Map::EnsureDescriptorSlack(Isolate* isolate, Handle<Map> map, int slack) {
   Map current = *map;
   while (current->instance_descriptors() == *descriptors) {
     Object next = current->GetBackPointer();
-    if (next->IsUndefined(isolate)) break;  // Stop overwriting at initial map.
+    if (next.IsUndefined(isolate)) break;  // Stop overwriting at initial map.
     current->UpdateDescriptors(isolate, *new_descriptors, layout_descriptor,
                                current->NumberOfOwnDescriptors());
     current = Map::cast(next);
@@ -1310,7 +1310,7 @@ Handle<Map> Map::TransitionElementsTo(Isolate* isolate, Handle<Map> map,
     if (native_context->GetInitialJSArrayMap(from_kind) == *map) {
       Object maybe_transitioned_map =
           native_context->get(Context::ArrayMapIndex(to_kind));
-      if (maybe_transitioned_map->IsMap()) {
+      if (maybe_transitioned_map.IsMap()) {
         return handle(Map::cast(maybe_transitioned_map), isolate);
       }
     }
@@ -1579,7 +1579,7 @@ void EnsureInitialMap(Isolate* isolate, Handle<Map> map) {
   // Function's initial map is a sloppy function map. Same holds for
   // GeneratorFunction / AsyncFunction and its initial map.
   Object constructor = map->GetConstructor();
-  DCHECK(constructor->IsJSFunction());
+  DCHECK(constructor.IsJSFunction());
   DCHECK(*map == JSFunction::cast(constructor)->initial_map() ||
          *map == *isolate->strict_function_map() ||
          *map == *isolate->strict_function_with_name_map() ||
@@ -2053,7 +2053,7 @@ bool CanHoldValue(DescriptorArray descriptors, int descriptor,
   if (details.location() == kField) {
     if (details.kind() == kData) {
       return IsGeneralizableTo(constness, details.constness()) &&
-             value->FitsRepresentation(details.representation()) &&
+             value.FitsRepresentation(details.representation()) &&
              descriptors->GetFieldType(descriptor)->NowContains(value);
     } else {
       DCHECK_EQ(kAccessor, details.kind());
@@ -2291,12 +2291,12 @@ Handle<Map> Map::TransitionToAccessorProperty(Isolate* isolate, Handle<Map> map,
 
     bool overwriting_accessor = false;
     if (!getter->IsNull(isolate) &&
-        !current_pair->get(ACCESSOR_GETTER)->IsNull(isolate) &&
+        !current_pair->get(ACCESSOR_GETTER).IsNull(isolate) &&
         current_pair->get(ACCESSOR_GETTER) != *getter) {
       overwriting_accessor = true;
     }
     if (!setter->IsNull(isolate) &&
-        !current_pair->get(ACCESSOR_SETTER)->IsNull(isolate) &&
+        !current_pair->get(ACCESSOR_SETTER).IsNull(isolate) &&
         current_pair->get(ACCESSOR_SETTER) != *setter) {
       overwriting_accessor = true;
     }
@@ -2531,7 +2531,7 @@ void Map::SetInstanceDescriptors(Isolate* isolate, DescriptorArray descriptors,
 Handle<PrototypeInfo> Map::GetOrCreatePrototypeInfo(Handle<JSObject> prototype,
                                                     Isolate* isolate) {
   Object maybe_proto_info = prototype->map()->prototype_info();
-  if (maybe_proto_info->IsPrototypeInfo()) {
+  if (maybe_proto_info.IsPrototypeInfo()) {
     return handle(PrototypeInfo::cast(maybe_proto_info), isolate);
   }
   Handle<PrototypeInfo> proto_info = isolate->factory()->NewPrototypeInfo();
@@ -2543,7 +2543,7 @@ Handle<PrototypeInfo> Map::GetOrCreatePrototypeInfo(Handle<JSObject> prototype,
 Handle<PrototypeInfo> Map::GetOrCreatePrototypeInfo(Handle<Map> prototype_map,
                                                     Isolate* isolate) {
   Object maybe_proto_info = prototype_map->prototype_info();
-  if (maybe_proto_info->IsPrototypeInfo()) {
+  if (maybe_proto_info.IsPrototypeInfo()) {
     return handle(PrototypeInfo::cast(maybe_proto_info), isolate);
   }
   Handle<PrototypeInfo> proto_info = isolate->factory()->NewPrototypeInfo();
@@ -2554,7 +2554,7 @@ Handle<PrototypeInfo> Map::GetOrCreatePrototypeInfo(Handle<Map> prototype_map,
 // static
 void Map::SetShouldBeFastPrototypeMap(Handle<Map> map, bool value,
                                       Isolate* isolate) {
-  if (value == false && !map->prototype_info()->IsPrototypeInfo()) {
+  if (value == false && !map->prototype_info().IsPrototypeInfo()) {
     // "False" is the implicit default value, so there's nothing to do.
     return;
   }
@@ -2585,7 +2585,7 @@ Handle<Object> Map::GetOrCreatePrototypeChainValidityCell(Handle<Map> map,
 
   Object maybe_cell = prototype->map()->prototype_validity_cell();
   // Return existing cell if it's still valid.
-  if (maybe_cell->IsCell()) {
+  if (maybe_cell.IsCell()) {
     Handle<Cell> cell(Cell::cast(maybe_cell), isolate);
     if (cell->value() == Smi::FromInt(Map::kPrototypeChainValid)) {
       return cell;
@@ -2602,7 +2602,7 @@ Handle<Object> Map::GetOrCreatePrototypeChainValidityCell(Handle<Map> map,
 bool Map::IsPrototypeChainInvalidated(Map map) {
   DCHECK(map->is_prototype_map());
   Object maybe_cell = map->prototype_validity_cell();
-  if (maybe_cell->IsCell()) {
+  if (maybe_cell.IsCell()) {
     Cell cell = Cell::cast(maybe_cell);
     return cell->value() != Smi::FromInt(Map::kPrototypeChainValid);
   }
@@ -2622,13 +2622,13 @@ void Map::SetPrototype(Isolate* isolate, Handle<Map> map,
     JSObject::OptimizeAsPrototype(prototype_jsobj, enable_prototype_setup_mode);
 
     Object maybe_constructor = prototype_jsobj->map()->GetConstructor();
-    if (maybe_constructor->IsJSFunction()) {
+    if (maybe_constructor.IsJSFunction()) {
       JSFunction constructor = JSFunction::cast(maybe_constructor);
       Object data = constructor->shared()->function_data();
-      is_hidden = (data->IsFunctionTemplateInfo() &&
+      is_hidden = (data.IsFunctionTemplateInfo() &&
                    FunctionTemplateInfo::cast(data)->hidden_prototype()) ||
                   prototype->IsJSGlobalObject();
-    } else if (maybe_constructor->IsFunctionTemplateInfo()) {
+    } else if (maybe_constructor.IsFunctionTemplateInfo()) {
       is_hidden =
           FunctionTemplateInfo::cast(maybe_constructor)->hidden_prototype() ||
           prototype->IsJSGlobalObject();

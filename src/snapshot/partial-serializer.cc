@@ -144,7 +144,7 @@ bool DataIsEmpty(const StartupData& data) { return data.raw_size == 0; }
 }  // anonymous namespace
 
 bool PartialSerializer::SerializeJSObjectWithEmbedderFields(Object obj) {
-  if (!obj->IsJSObject()) return false;
+  if (!obj.IsJSObject()) return false;
   JSObject js_obj = JSObject::cast(obj);
   int embedder_fields_count = js_obj->GetEmbedderFieldCount();
   if (embedder_fields_count == 0) return false;
@@ -170,14 +170,14 @@ bool PartialSerializer::SerializeJSObjectWithEmbedderFields(Object obj) {
     EmbedderDataSlot embedder_data_slot(js_obj, i);
     original_embedder_values.emplace_back(embedder_data_slot.load_raw(no_gc));
     Object object = embedder_data_slot.load_tagged();
-    if (object->IsHeapObject()) {
+    if (object.IsHeapObject()) {
       DCHECK(isolate()->heap()->Contains(HeapObject::cast(object)));
       serialized_data.push_back({nullptr, 0});
     } else {
       // If no serializer is provided and the field was empty, we serialize it
       // by default to nullptr.
       if (serialize_embedder_fields_.callback == nullptr &&
-          object->ptr() == 0) {
+          object.ptr() == 0) {
         serialized_data.push_back({nullptr, 0});
       } else {
         DCHECK_NOT_NULL(serialize_embedder_fields_.callback);

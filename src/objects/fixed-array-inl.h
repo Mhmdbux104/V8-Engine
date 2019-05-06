@@ -87,7 +87,7 @@ bool FixedArray::ContainsOnlySmisOrHoles() {
   ObjectSlot current = GetFirstElementAddress();
   for (int i = 0; i < length(); ++i, ++current) {
     Object candidate = *current;
-    if (!candidate->IsSmi() && candidate != the_hole) return false;
+    if (!candidate.IsSmi() && candidate != the_hole) return false;
   }
   return true;
 }
@@ -104,19 +104,19 @@ Handle<Object> FixedArray::get(FixedArray array, int index, Isolate* isolate) {
 template <class T>
 MaybeHandle<T> FixedArray::GetValue(Isolate* isolate, int index) const {
   Object obj = get(index);
-  if (obj->IsUndefined(isolate)) return MaybeHandle<T>();
+  if (obj.IsUndefined(isolate)) return MaybeHandle<T>();
   return Handle<T>(T::cast(obj), isolate);
 }
 
 template <class T>
 Handle<T> FixedArray::GetValueChecked(Isolate* isolate, int index) const {
   Object obj = get(index);
-  CHECK(!obj->IsUndefined(isolate));
+  CHECK(!obj.IsUndefined(isolate));
   return Handle<T>(T::cast(obj), isolate);
 }
 
 bool FixedArray::is_the_hole(Isolate* isolate, int index) {
-  return get(index)->IsTheHole(isolate);
+  return get(index).IsTheHole(isolate);
 }
 
 void FixedArray::set(int index, Smi value) {
@@ -465,7 +465,7 @@ void ArrayList::Set(int index, Object obj, WriteBarrierMode mode) {
 }
 
 void ArrayList::Clear(int index, Object undefined) {
-  DCHECK(undefined->IsUndefined());
+  DCHECK(undefined.IsUndefined());
   FixedArray::cast(*this)->set(kFirstIndex + index, undefined,
                                SKIP_WRITE_BARRIER);
 }
@@ -571,7 +571,7 @@ void FixedTypedArrayBase::set_external_pointer(void* value) {
 
 void* FixedTypedArrayBase::DataPtr() {
   return reinterpret_cast<void*>(
-      base_pointer()->ptr() + reinterpret_cast<intptr_t>(external_pointer()));
+      base_pointer().ptr() + reinterpret_cast<intptr_t>(external_pointer()));
 }
 
 int FixedTypedArrayBase::ElementSize(InstanceType type) {
@@ -838,16 +838,16 @@ Handle<Object> FixedTypedArray<Traits>::get(Isolate* isolate,
 template <class Traits>
 void FixedTypedArray<Traits>::SetValue(uint32_t index, Object value) {
   ElementType cast_value = Traits::defaultValue();
-  if (value->IsSmi()) {
+  if (value.IsSmi()) {
     int int_value = Smi::ToInt(value);
     cast_value = from(int_value);
-  } else if (value->IsHeapNumber()) {
+  } else if (value.IsHeapNumber()) {
     double double_value = HeapNumber::cast(value)->value();
     cast_value = from(double_value);
   } else {
     // Clamp undefined to the default value. All other types have been
     // converted to a number type further up in the call chain.
-    DCHECK(value->IsUndefined());
+    DCHECK(value.IsUndefined());
   }
   set(index, cast_value);
 }
@@ -855,14 +855,14 @@ void FixedTypedArray<Traits>::SetValue(uint32_t index, Object value) {
 template <>
 inline void FixedTypedArray<BigInt64ArrayTraits>::SetValue(uint32_t index,
                                                            Object value) {
-  DCHECK(value->IsBigInt());
+  DCHECK(value.IsBigInt());
   set(index, BigInt::cast(value)->AsInt64());
 }
 
 template <>
 inline void FixedTypedArray<BigUint64ArrayTraits>::SetValue(uint32_t index,
                                                             Object value) {
-  DCHECK(value->IsBigInt());
+  DCHECK(value.IsBigInt());
   set(index, BigInt::cast(value)->AsUint64());
 }
 

@@ -30,7 +30,7 @@ Handle<JSArray> TemplateObjectDescription::GetTemplateObject(
 
   uint32_t hash = shared_info->Hash();
   Object maybe_cached_template = template_weakmap->Lookup(shared_info, hash);
-  while (!maybe_cached_template->IsTheHole()) {
+  while (!maybe_cached_template.IsTheHole()) {
     CachedTemplateObject cached_template =
         CachedTemplateObject::cast(maybe_cached_template);
     if (cached_template->slot_id() == slot_id)

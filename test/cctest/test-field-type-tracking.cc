@@ -275,7 +275,7 @@ class Expectations {
       CHECK_EQ(kAccessor, details.kind());
       Object value = descriptors->GetStrongValue(descriptor);
       if (value == expected_value) return true;
-      if (!value->IsAccessorPair()) return false;
+      if (!value.IsAccessorPair()) return false;
       AccessorPair pair = AccessorPair::cast(value);
       return pair->Equals(expected_value, *setter_values_[descriptor]);
     }
@@ -522,7 +522,7 @@ TEST(ReconfigureAccessorToNonExistingDataField) {
   Handle<JSObject> obj = factory->NewJSObjectFromMap(map);
   JSObject::MigrateToMap(obj, prepared_map);
   FieldIndex index = FieldIndex::ForDescriptor(*prepared_map, 0);
-  CHECK(obj->RawFastPropertyAt(index)->IsUninitialized(isolate));
+  CHECK(obj->RawFastPropertyAt(index).IsUninitialized(isolate));
 #ifdef VERIFY_HEAP
   obj->ObjectVerify(isolate);
 #endif
@@ -557,7 +557,7 @@ TEST(ReconfigureAccessorToNonExistingDataFieldHeavy) {
 
   CHECK_EQ(1, obj->map()->NumberOfOwnDescriptors());
   CHECK(
-      obj->map()->instance_descriptors()->GetStrongValue(0)->IsAccessorPair());
+      obj->map()->instance_descriptors()->GetStrongValue(0).IsAccessorPair());
 
   Handle<Object> value(Smi::FromInt(42), isolate);
   JSObject::SetOwnPropertyIgnoreAttributes(obj, foo_str, value, NONE).Check();
@@ -566,7 +566,7 @@ TEST(ReconfigureAccessorToNonExistingDataFieldHeavy) {
   CHECK_EQ(1, obj->map()->NumberOfOwnDescriptors());
   FieldIndex index = FieldIndex::ForDescriptor(obj->map(), 0);
   Object the_value = obj->RawFastPropertyAt(index);
-  CHECK(the_value->IsSmi());
+  CHECK(the_value.IsSmi());
   CHECK_EQ(42, Smi::ToInt(the_value));
 }
 
@@ -703,7 +703,7 @@ void TestGeneralizeField(int detach_property_at_index, int property_index,
     Map tmp = *new_map;
     while (true) {
       Object back = tmp->GetBackPointer();
-      if (back->IsUndefined(isolate)) break;
+      if (back.IsUndefined(isolate)) break;
       tmp = Map::cast(back);
       CHECK(!tmp->is_stable());
     }

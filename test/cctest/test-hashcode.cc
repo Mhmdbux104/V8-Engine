@@ -30,14 +30,14 @@ int AddToSetAndGetHash(Isolate* isolate, Handle<JSObject> obj,
 
 void CheckFastObject(Handle<JSObject> obj, int hash) {
   CHECK(obj->HasFastProperties());
-  CHECK(obj->raw_properties_or_hash()->IsPropertyArray());
+  CHECK(obj->raw_properties_or_hash().IsPropertyArray());
   CHECK_EQ(Smi::FromInt(hash), obj->GetHash());
   CHECK_EQ(hash, obj->property_array()->Hash());
 }
 
 void CheckDictionaryObject(Handle<JSObject> obj, int hash) {
   CHECK(!obj->HasFastProperties());
-  CHECK(obj->raw_properties_or_hash()->IsDictionary());
+  CHECK(obj->raw_properties_or_hash().IsDictionary());
   CHECK_EQ(Smi::FromInt(hash), obj->GetHash());
   CHECK_EQ(hash, obj->property_dictionary()->Hash());
 }
@@ -98,7 +98,7 @@ TEST(AddHashCodeToSlowObject) {
   CHECK(obj->HasFastProperties());
   JSObject::NormalizeProperties(obj, CLEAR_INOBJECT_PROPERTIES, 0,
                                 "cctest/test-hashcode");
-  CHECK(obj->raw_properties_or_hash()->IsDictionary());
+  CHECK(obj->raw_properties_or_hash().IsDictionary());
 
   int hash = AddToSetAndGetHash(isolate, obj, false);
   CheckDictionaryObject(obj, hash);
@@ -137,7 +137,7 @@ TEST(TransitionFastWithPropertyArray) {
   CompileRun(source);
 
   Handle<JSObject> obj = GetGlobal<JSObject>("x");
-  CHECK(obj->raw_properties_or_hash()->IsPropertyArray());
+  CHECK(obj->raw_properties_or_hash().IsPropertyArray());
 
   int hash = AddToSetAndGetHash(isolate, obj, true);
   CHECK_EQ(hash, obj->property_array()->Hash());
@@ -159,10 +159,10 @@ TEST(TransitionFastWithPropertyArrayToSlow) {
   CompileRun(source);
 
   Handle<JSObject> obj = GetGlobal<JSObject>("x");
-  CHECK(obj->raw_properties_or_hash()->IsPropertyArray());
+  CHECK(obj->raw_properties_or_hash().IsPropertyArray());
 
   int hash = AddToSetAndGetHash(isolate, obj, true);
-  CHECK(obj->raw_properties_or_hash()->IsPropertyArray());
+  CHECK(obj->raw_properties_or_hash().IsPropertyArray());
   CHECK_EQ(hash, obj->property_array()->Hash());
 
   JSObject::NormalizeProperties(obj, KEEP_INOBJECT_PROPERTIES, 0,
@@ -181,7 +181,7 @@ TEST(TransitionSlowToSlow) {
   Handle<JSObject> obj = GetGlobal<JSObject>("x");
   JSObject::NormalizeProperties(obj, CLEAR_INOBJECT_PROPERTIES, 0,
                                 "cctest/test-hashcode");
-  CHECK(obj->raw_properties_or_hash()->IsDictionary());
+  CHECK(obj->raw_properties_or_hash().IsDictionary());
 
   int hash = AddToSetAndGetHash(isolate, obj, false);
   CHECK_EQ(hash, obj->property_dictionary()->Hash());
@@ -201,7 +201,7 @@ TEST(TransitionSlowToFastWithoutProperties) {
       isolate->factory()->NewJSObject(isolate->object_function());
   JSObject::NormalizeProperties(obj, CLEAR_INOBJECT_PROPERTIES, 0,
                                 "cctest/test-hashcode");
-  CHECK(obj->raw_properties_or_hash()->IsDictionary());
+  CHECK(obj->raw_properties_or_hash().IsDictionary());
 
   int hash = AddToSetAndGetHash(isolate, obj, false);
   CHECK_EQ(hash, obj->property_dictionary()->Hash());
@@ -221,7 +221,7 @@ TEST(TransitionSlowToFastWithPropertyArray) {
   CompileRun(source);
 
   Handle<JSObject> obj = GetGlobal<JSObject>("x");
-  CHECK(obj->raw_properties_or_hash()->IsDictionary());
+  CHECK(obj->raw_properties_or_hash().IsDictionary());
 
   int hash = AddToSetAndGetHash(isolate, obj, false);
   CHECK_EQ(hash, obj->property_dictionary()->Hash());

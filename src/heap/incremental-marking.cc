@@ -124,14 +124,14 @@ void IncrementalMarking::RecordWrites(FixedArray array) {
   if (source_page->ShouldSkipEvacuationSlotRecording<AccessMode::ATOMIC>()) {
     for (int i = 0; i < length; i++) {
       Object value = array->get(i);
-      if (value->IsHeapObject()) {
+      if (value.IsHeapObject()) {
         BaseRecordWrite(array, HeapObject::cast(value));
       }
     }
   } else {
     for (int i = 0; i < length; i++) {
       Object value = array->get(i);
-      if (value->IsHeapObject() &&
+      if (value.IsHeapObject() &&
           BaseRecordWrite(array, HeapObject::cast(value))) {
         collector->RecordSlot(source_page,
                               HeapObjectSlot(array->RawFieldOfElementAt(i)),
@@ -206,7 +206,7 @@ class IncrementalMarkingRootMarkingVisitor : public RootVisitor {
  private:
   void MarkObjectByPointer(FullObjectSlot p) {
     Object obj = *p;
-    if (!obj->IsHeapObject()) return;
+    if (!obj.IsHeapObject()) return;
 
     heap_->incremental_marking()->WhiteToGreyAndPush(HeapObject::cast(obj));
   }
@@ -477,7 +477,7 @@ bool IncrementalMarking::ShouldRetainMap(Map map, int age) {
     return false;
   }
   Object constructor = map->GetConstructor();
-  if (!constructor->IsHeapObject() ||
+  if (!constructor.IsHeapObject() ||
       marking_state()->IsWhite(HeapObject::cast(constructor))) {
     // The constructor is dead, no new objects with this map can
     // be created. Do not retain this map.
@@ -514,7 +514,7 @@ void IncrementalMarking::RetainMaps() {
         WhiteToGreyAndPush(map);
       }
       Object prototype = map->prototype();
-      if (age > 0 && prototype->IsHeapObject() &&
+      if (age > 0 && prototype.IsHeapObject() &&
           marking_state()->IsWhite(HeapObject::cast(prototype))) {
         // The prototype is not marked, age the map.
         new_age = age - 1;

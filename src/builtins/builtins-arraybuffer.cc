@@ -120,7 +120,7 @@ BUILTIN(ArrayBufferIsView) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(2, args.length());
   Object arg = args[1];
-  return isolate->heap()->ToBoolean(arg->IsJSArrayBufferView());
+  return isolate->heap()->ToBoolean(arg.IsJSArrayBufferView());
 }
 
 static Object SliceHelper(BuiltinArguments args, Isolate* isolate,

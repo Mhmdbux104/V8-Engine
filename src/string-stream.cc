@@ -179,15 +179,15 @@ void StringStream::Add(Vector<const char> format, Vector<FmtElm> elms) {
 }
 
 void StringStream::PrintObject(Object o) {
-  o->ShortPrint(this);
-  if (o->IsString()) {
+  o.ShortPrint(this);
+  if (o.IsString()) {
     if (String::cast(o)->length() <= String::kMaxShortPrintLength) {
       return;
     }
-  } else if (o->IsNumber() || o->IsOddball()) {
+  } else if (o.IsNumber() || o.IsOddball()) {
     return;
   }
-  if (o->IsHeapObject() && object_print_mode_ == kPrintObjectVerbose) {
+  if (o.IsHeapObject() && object_print_mode_ == kPrintObjectVerbose) {
     // TODO(delphick): Consider whether we can get the isolate without using
     // TLS.
     Isolate* isolate = Isolate::Current();
@@ -276,7 +276,7 @@ bool StringStream::Put(String str, int start, int end) {
 }
 
 void StringStream::PrintName(Object name) {
-  if (name->IsString()) {
+  if (name.IsString()) {
     String str = String::cast(name);
     if (str->length() > 0) {
       Put(str);
@@ -297,17 +297,17 @@ void StringStream::PrintUsingMap(JSObject js_object) {
     if (details.location() == kField) {
       DCHECK_EQ(kData, details.kind());
       Object key = descs->GetKey(i);
-      if (key->IsString() || key->IsNumber()) {
+      if (key.IsString() || key.IsNumber()) {
         int len = 3;
-        if (key->IsString()) {
+        if (key.IsString()) {
           len = String::cast(key)->length();
         }
         for (; len < 18; len++)
           Put(' ');
-        if (key->IsString()) {
+        if (key.IsString()) {
           Put(String::cast(key));
         } else {
-          key->ShortPrint();
+          key.ShortPrint();
         }
         Add(": ");
         FieldIndex index = FieldIndex::ForDescriptor(map, i);
@@ -327,7 +327,7 @@ void StringStream::PrintFixedArray(FixedArray array, unsigned int limit) {
   ReadOnlyRoots roots = array->GetReadOnlyRoots();
   for (unsigned int i = 0; i < 10 && i < limit; i++) {
     Object element = array->get(i);
-    if (element->IsTheHole(roots)) continue;
+    if (element.IsTheHole(roots)) continue;
     for (int len = 1; len < 18; len++) {
       Put(' ');
     }
@@ -380,7 +380,7 @@ void StringStream::PrintMentionedObjectCache(Isolate* isolate) {
         if (array->HasObjectElements()) {
           unsigned int limit = FixedArray::cast(array->elements())->length();
           unsigned int length =
-            static_cast<uint32_t>(JSArray::cast(array)->length()->Number());
+            static_cast<uint32_t>(JSArray::cast(array)->length().Number());
           if (length < limit) limit = length;
           PrintFixedArray(FixedArray::cast(array->elements()), limit);
         }
@@ -412,12 +412,12 @@ void StringStream::PrintPrototype(JSFunction fun, Object receiver) {
   Object name = fun->shared()->Name();
   bool print_name = false;
   Isolate* isolate = fun->GetIsolate();
-  if (receiver->IsNullOrUndefined(isolate) || receiver->IsTheHole(isolate) ||
-      receiver->IsJSProxy()) {
+  if (receiver.IsNullOrUndefined(isolate) || receiver.IsTheHole(isolate) ||
+      receiver.IsJSProxy()) {
     print_name = true;
   } else if (!isolate->context().is_null()) {
-    if (!receiver->IsJSObject()) {
-      receiver = receiver->GetPrototypeChainRootMap(isolate)->prototype();
+    if (!receiver.IsJSObject()) {
+      receiver = receiver.GetPrototypeChainRootMap(isolate)->prototype();
     }
 
     for (PrototypeIterator iter(isolate, JSObject::cast(receiver),
@@ -425,13 +425,13 @@ void StringStream::PrintPrototype(JSFunction fun, Object receiver) {
          !iter.IsAtEnd(); iter.Advance()) {
       if (iter.GetCurrent()->IsJSProxy()) break;
       Object key = iter.GetCurrent<JSObject>()->SlowReverseLookup(fun);
-      if (!key->IsUndefined(isolate)) {
-        if (!name->IsString() ||
-            !key->IsString() ||
+      if (!key.IsUndefined(isolate)) {
+        if (!name.IsString() ||
+            !key.IsString() ||
             !String::cast(name)->Equals(String::cast(key))) {
           print_name = true;
         }
-        if (name->IsString() && String::cast(name)->length() == 0) {
+        if (name.IsString() && String::cast(name)->length() == 0) {
           print_name = false;
         }
         name = key;

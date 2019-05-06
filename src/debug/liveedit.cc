@@ -812,7 +812,7 @@ class FunctionDataMap : public ThreadVisitor {
 
   bool Lookup(SharedFunctionInfo sfi, FunctionData** data) {
     int start_position = sfi->StartPosition();
-    if (!sfi->script()->IsScript() || start_position == -1) {
+    if (!sfi->script().IsScript() || start_position == -1) {
       return false;
     }
     Script script = Script::cast(sfi->script());
@@ -1146,7 +1146,7 @@ void LiveEdit::PatchScript(Isolate* isolate, Handle<Script> script,
     if (!sfi->HasBytecodeArray()) continue;
     FixedArray constants = sfi->GetBytecodeArray()->constant_pool();
     for (int i = 0; i < constants->length(); ++i) {
-      if (!constants->get(i)->IsSharedFunctionInfo()) continue;
+      if (!constants->get(i).IsSharedFunctionInfo()) continue;
       FunctionData* data = nullptr;
       if (!function_data_map.Lookup(SharedFunctionInfo::cast(constants->get(i)),
                                     &data)) {
@@ -1189,7 +1189,7 @@ void LiveEdit::PatchScript(Isolate* isolate, Handle<Script> script,
     if (!sfi->HasBytecodeArray()) continue;
     FixedArray constants = sfi->GetBytecodeArray()->constant_pool();
     for (int i = 0; i < constants->length(); ++i) {
-      if (!constants->get(i)->IsSharedFunctionInfo()) continue;
+      if (!constants->get(i).IsSharedFunctionInfo()) continue;
       SharedFunctionInfo inner_sfi =
           SharedFunctionInfo::cast(constants->get(i));
       // See if there is a mapping from this function's start position to a
@@ -1238,7 +1238,7 @@ void LiveEdit::PatchScript(Isolate* isolate, Handle<Script> script,
       // scripts function list.
       FixedArray constants = sfi->GetBytecodeArray()->constant_pool();
       for (int i = 0; i < constants->length(); ++i) {
-        if (!constants->get(i)->IsSharedFunctionInfo()) continue;
+        if (!constants->get(i).IsSharedFunctionInfo()) continue;
         SharedFunctionInfo inner_sfi =
             SharedFunctionInfo::cast(constants->get(i));
         DCHECK_EQ(inner_sfi->script(), *new_script);

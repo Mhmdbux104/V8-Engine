@@ -631,7 +631,7 @@ void PrintSloppyArgumentElements(std::ostream& os, ElementsKind kind,
     Object mapped_entry = elements->get_mapped_entry(i);
     os << "\n    " << raw_index << ": param(" << i
        << "): " << Brief(mapped_entry);
-    if (mapped_entry->IsTheHole()) {
+    if (mapped_entry.IsTheHole()) {
       os << " in the arguments_store[" << i << "]";
     } else {
       os << " in the context";
@@ -728,7 +728,7 @@ static void JSObjectPrintHeader(std::ostream& os, JSObject obj,
   if (obj->elements()->IsCowArray()) os << " (COW)";
   os << "]";
   Object hash = obj->GetHash();
-  if (hash->IsSmi()) {
+  if (hash.IsSmi()) {
     os << "\n - hash: " << Brief(hash);
   }
   if (obj->GetEmbedderFieldCount() > 0) {
@@ -741,7 +741,7 @@ static void JSObjectPrintBody(std::ostream& os,
                               bool print_elements = true) {
   os << "\n - properties: ";
   Object properties_or_hash = obj->raw_properties_or_hash();
-  if (!properties_or_hash->IsSmi()) {
+  if (!properties_or_hash.IsSmi()) {
     os << Brief(properties_or_hash);
   }
   os << " {";
@@ -799,7 +799,7 @@ void JSGeneratorObject::JSGeneratorObjectPrint(std::ostream& os) {  // NOLINT
     SharedFunctionInfo fun_info = function()->shared();
     if (fun_info->HasSourceCode()) {
       Script script = Script::cast(fun_info->script());
-      String script_name = script->name()->IsString()
+      String script_name = script->name().IsString()
                                ? String::cast(script->name())
                                : GetReadOnlyRoots().empty_string();
 
@@ -865,7 +865,7 @@ void Symbol::SymbolPrint(std::ostream& os) {  // NOLINT
   PrintHeader(os, "Symbol");
   os << "\n - hash: " << Hash();
   os << "\n - name: " << Brief(name());
-  if (name()->IsUndefined()) {
+  if (name().IsUndefined()) {
     os << " (" << PrivateSymbolToName() << ")";
   }
   os << "\n - private: " << is_private();
@@ -1253,19 +1253,19 @@ static const char* const weekdays[] = {
 void JSDate::JSDatePrint(std::ostream& os) {  // NOLINT
   JSObjectPrintHeader(os, *this, "JSDate");
   os << "\n - value: " << Brief(value());
-  if (!year()->IsSmi()) {
+  if (!year().IsSmi()) {
     os << "\n - time = NaN\n";
   } else {
     // TODO(svenpanne) Add some basic formatting to our streams.
     ScopedVector<char> buf(100);
     SNPrintF(buf, "\n - time = %s %04d/%02d/%02d %02d:%02d:%02d\n",
-             weekdays[weekday()->IsSmi() ? Smi::ToInt(weekday()) + 1 : 0],
-             year()->IsSmi() ? Smi::ToInt(year()) : -1,
-             month()->IsSmi() ? Smi::ToInt(month()) : -1,
-             day()->IsSmi() ? Smi::ToInt(day()) : -1,
-             hour()->IsSmi() ? Smi::ToInt(hour()) : -1,
-             min()->IsSmi() ? Smi::ToInt(min()) : -1,
-             sec()->IsSmi() ? Smi::ToInt(sec()) : -1);
+             weekdays[weekday().IsSmi() ? Smi::ToInt(weekday()) + 1 : 0],
+             year().IsSmi() ? Smi::ToInt(year()) : -1,
+             month().IsSmi() ? Smi::ToInt(month()) : -1,
+             day().IsSmi() ? Smi::ToInt(day()) : -1,
+             hour().IsSmi() ? Smi::ToInt(hour()) : -1,
+             min().IsSmi() ? Smi::ToInt(min()) : -1,
+             sec().IsSmi() ? Smi::ToInt(sec()) : -1);
     os << buf.begin();
   }
   JSObjectPrintBody(os, *this);
@@ -1275,9 +1275,9 @@ void JSDate::JSDatePrint(std::ostream& os) {  // NOLINT
 void JSProxy::JSProxyPrint(std::ostream& os) {  // NOLINT
   PrintHeader(os, "JSProxy");
   os << "\n - target: ";
-  target()->ShortPrint(os);
+  target().ShortPrint(os);
   os << "\n - handler: ";
-  handler()->ShortPrint(os);
+  handler().ShortPrint(os);
   os << "\n";
 }
 
@@ -1380,7 +1380,7 @@ void JSTypedArray::JSTypedArrayPrint(std::ostream& os) {  // NOLINT
   os << "\n - byte_offset: " << byte_offset();
   os << "\n - byte_length: " << byte_length();
   os << "\n - length: " << Brief(length());
-  if (!buffer()->IsJSArrayBuffer()) {
+  if (!buffer().IsJSArrayBuffer()) {
     os << "\n <invalid buffer>\n";
     return;
   }
@@ -1401,7 +1401,7 @@ void JSDataView::JSDataViewPrint(std::ostream& os) {  // NOLINT
   os << "\n - buffer =" << Brief(buffer());
   os << "\n - byte_offset: " << byte_offset();
   os << "\n - byte_length: " << byte_length();
-  if (!buffer()->IsJSArrayBuffer()) {
+  if (!buffer().IsJSArrayBuffer()) {
     os << "\n <invalid buffer>";
     return;
   }
@@ -1575,7 +1575,7 @@ void PropertyCell::PropertyCellPrint(std::ostream& os) {  // NOLINT
   property_details().PrintAsSlowTo(os);
   PropertyCellType cell_type = property_details().cell_type();
   os << "\n - cell_type: ";
-  if (value()->IsTheHole()) {
+  if (value().IsTheHole()) {
     switch (cell_type) {
       case PropertyCellType::kUninitialized:
         os << "Uninitialized";
@@ -2234,7 +2234,7 @@ void ScopeInfo::ScopeInfoPrint(std::ostream& os) {  // NOLINT
   if (HasFunctionName()) {
     os << "\n - function name(" << FunctionVariableField::decode(flags)
        << "): ";
-    FunctionName()->ShortPrint(os);
+    FunctionName().ShortPrint(os);
   }
   if (IsAsmModule()) os << "\n - asm module";
   if (HasSimpleParameters()) os << "\n - simple parameters";
@@ -2417,7 +2417,7 @@ void Name::NameShortPrint() {
   } else {
     DCHECK(this->IsSymbol());
     Symbol s = Symbol::cast(*this);
-    if (s->name()->IsUndefined()) {
+    if (s->name().IsUndefined()) {
       PrintF("#<%s>", s->PrivateSymbolToName());
     } else {
       PrintF("<%s>", String::cast(s->name())->ToCString().get());
@@ -2432,7 +2432,7 @@ int Name::NameShortPrint(Vector<char> str) {
   } else {
     DCHECK(this->IsSymbol());
     Symbol s = Symbol::cast(*this);
-    if (s->name()->IsUndefined()) {
+    if (s->name().IsUndefined()) {
       return SNPrintF(str, "#<%s>", s->PrivateSymbolToName());
     } else {
       return SNPrintF(str, "<%s>", String::cast(s->name())->ToCString().get());
@@ -2559,7 +2559,7 @@ void DescriptorArray::PrintDescriptorDetails(std::ostream& os, int descriptor,
     case kDescriptor:
       Object value = GetStrongValue(descriptor);
       os << Brief(value);
-      if (value->IsAccessorPair()) {
+      if (value.IsAccessorPair()) {
         AccessorPair pair = AccessorPair::cast(value);
         os << "(get: " << Brief(pair->getter())
            << ", set: " << Brief(pair->setter()) << ")";
@@ -2734,7 +2734,7 @@ V8_EXPORT_PRIVATE extern i::Object _v8_internal_Get_Object(void* object) {
 }
 
 V8_EXPORT_PRIVATE extern void _v8_internal_Print_Object(void* object) {
-  GetObjectFromRaw(object)->Print();
+  GetObjectFromRaw(object).Print();
 }
 
 V8_EXPORT_PRIVATE extern void _v8_internal_Print_Code(void* object) {
@@ -2778,7 +2778,7 @@ V8_EXPORT_PRIVATE extern void _v8_internal_Print_Code(void* object) {
 V8_EXPORT_PRIVATE extern void _v8_internal_Print_LayoutDescriptor(
     void* object) {
   i::Object o(GetObjectFromRaw(object));
-  if (!o->IsLayoutDescriptor()) {
+  if (!o.IsLayoutDescriptor()) {
     printf("Please provide a layout descriptor\n");
   } else {
     i::LayoutDescriptor::cast(o)->Print();
@@ -2792,7 +2792,7 @@ V8_EXPORT_PRIVATE extern void _v8_internal_Print_StackTrace() {
 
 V8_EXPORT_PRIVATE extern void _v8_internal_Print_TransitionTree(void* object) {
   i::Object o(GetObjectFromRaw(object));
-  if (!o->IsMap()) {
+  if (!o.IsMap()) {
     printf("Please provide a valid Map\n");
   } else {
 #if defined(DEBUG) || defined(OBJECT_PRINT)

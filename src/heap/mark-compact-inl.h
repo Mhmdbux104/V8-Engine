@@ -183,7 +183,7 @@ int MarkingVisitor<fixed_array_mode, retaining_path_mode, MarkingState>::
     } else {
       Object value_obj = *value_slot;
 
-      if (value_obj->IsHeapObject()) {
+      if (value_obj.IsHeapObject()) {
         HeapObject value = HeapObject::cast(value_obj);
         collector_->RecordSlot(table, value_slot, value);
 

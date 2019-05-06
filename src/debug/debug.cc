@@ -687,7 +687,7 @@ void Debug::ApplyBreakPoints(Handle<DebugInfo> debug_info) {
     if (!debug_info->HasInstrumentedBytecodeArray()) return;
     FixedArray break_points = debug_info->break_points();
     for (int i = 0; i < break_points->length(); i++) {
-      if (break_points->get(i)->IsUndefined(isolate_)) continue;
+      if (break_points->get(i).IsUndefined(isolate_)) continue;
       BreakPointInfo info = BreakPointInfo::cast(break_points->get(i));
       if (info->GetBreakPointCount(isolate_) == 0) continue;
       DCHECK(debug_info->HasInstrumentedBytecodeArray());
@@ -1092,7 +1092,7 @@ Handle<Object> Debug::GetSourceBreakLocations(
       debug_info->GetBreakPointCount(isolate));
   int count = 0;
   for (int i = 0; i < debug_info->break_points()->length(); ++i) {
-    if (!debug_info->break_points()->get(i)->IsUndefined(isolate)) {
+    if (!debug_info->break_points()->get(i).IsUndefined(isolate)) {
       BreakPointInfo break_point_info =
           BreakPointInfo::cast(debug_info->break_points()->get(i));
       int break_points = break_point_info->GetBreakPointCount(isolate);
@@ -1246,8 +1246,8 @@ void Debug::InstallDebugBreakTrampoline() {
         }
       } else if (obj->IsAccessorPair()) {
         AccessorPair accessor_pair = AccessorPair::cast(obj);
-        if (accessor_pair->getter()->IsFunctionTemplateInfo() ||
-            accessor_pair->setter()->IsFunctionTemplateInfo()) {
+        if (accessor_pair->getter().IsFunctionTemplateInfo() ||
+            accessor_pair->setter().IsFunctionTemplateInfo()) {
           needs_instantiate.push_back(handle(accessor_pair, isolate_));
         }
       }
@@ -1257,7 +1257,7 @@ void Debug::InstallDebugBreakTrampoline() {
   // Forcibly instantiate all lazy accessor pairs to make sure that they
   // properly hit the debug break trampoline.
   for (Handle<AccessorPair> accessor_pair : needs_instantiate) {
-    if (accessor_pair->getter()->IsFunctionTemplateInfo()) {
+    if (accessor_pair->getter().IsFunctionTemplateInfo()) {
       Handle<JSFunction> fun =
           ApiNatives::InstantiateFunction(
               handle(FunctionTemplateInfo::cast(accessor_pair->getter()),
@@ -1265,7 +1265,7 @@ void Debug::InstallDebugBreakTrampoline() {
               .ToHandleChecked();
       accessor_pair->set_getter(*fun);
     }
-    if (accessor_pair->setter()->IsFunctionTemplateInfo()) {
+    if (accessor_pair->setter().IsFunctionTemplateInfo()) {
       Handle<JSFunction> fun =
           ApiNatives::InstantiateFunction(
               handle(FunctionTemplateInfo::cast(accessor_pair->setter()),
@@ -1836,13 +1836,13 @@ bool Debug::IsBlackboxed(Handle<SharedFunctionInfo> shared) {
   Handle<DebugInfo> debug_info = GetOrCreateDebugInfo(shared);
   if (!debug_info->computed_debug_is_blackboxed()) {
     bool is_blackboxed =
-        !shared->IsSubjectToDebugging() || !shared->script()->IsScript();
+        !shared->IsSubjectToDebugging() || !shared->script().IsScript();
     if (!is_blackboxed) {
       SuppressDebug while_processing(this);
       HandleScope handle_scope(isolate_);
       PostponeInterruptsScope no_interrupts(isolate_);
       DisableBreak no_recursive_break(this);
-      DCHECK(shared->script()->IsScript());
+      DCHECK(shared->script().IsScript());
       Handle<Script> script(Script::cast(shared->script()), isolate_);
       DCHECK(script->IsUserJavaScript());
       debug::Location start = GetDebugLocation(script, shared->StartPosition());
@@ -1980,7 +1980,7 @@ void Debug::HandleDebugBreak(IgnoreBreakMode ignore_break_mode) {
   { JavaScriptFrameIterator it(isolate_);
     DCHECK(!it.done());
     Object fun = it.frame()->function();
-    if (fun->IsJSFunction()) {
+    if (fun.IsJSFunction()) {
       HandleScope scope(isolate_);
       Handle<JSFunction> function(JSFunction::cast(fun), isolate_);
       // Don't stop in builtin and blackboxed functions.

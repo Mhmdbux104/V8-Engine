@@ -53,7 +53,7 @@ CAST_ACCESSOR(AsmWasmData)
 
 #define OPTIONAL_ACCESSORS(holder, name, type, offset) \
   bool holder::has_##name() {                          \
-    return !READ_FIELD(*this, offset)->IsUndefined();  \
+    return !READ_FIELD(*this, offset).IsUndefined();  \
   }                                                    \
   ACCESSORS(holder, name, type, offset)
 

@@ -54,7 +54,7 @@ class FrameWriter {
   }
 
   void PushRawObject(Object obj, const char* debug_hint) {
-    intptr_t value = obj->ptr();
+    intptr_t value = obj.ptr();
     PushValue(value);
     if (trace_scope_ != nullptr) {
       DebugPrintOutputObject(obj, top_offset_, debug_hint);
@@ -121,10 +121,10 @@ class FrameWriter {
     if (trace_scope_ != nullptr) {
       PrintF(trace_scope_->file(), "    " V8PRIxPTR_FMT ": [top + %3d] <- ",
              output_address(output_offset), output_offset);
-      if (obj->IsSmi()) {
-        PrintF(V8PRIxPTR_FMT " <Smi %d>", obj->ptr(), Smi::cast(obj)->value());
+      if (obj.IsSmi()) {
+        PrintF(V8PRIxPTR_FMT " <Smi %d>", obj.ptr(), Smi::cast(obj)->value());
       } else {
-        obj->ShortPrint(trace_scope_->file());
+        obj.ShortPrint(trace_scope_->file());
       }
       PrintF(trace_scope_->file(), " ;  %s", debug_hint);
     }
@@ -162,7 +162,7 @@ Code Deoptimizer::FindDeoptimizingCode(Address addr) {
     Isolate* isolate = isolate_;
     Context native_context = function_->context()->native_context();
     Object element = native_context->DeoptimizedCodeListHead();
-    while (!element->IsUndefined(isolate)) {
+    while (!element.IsUndefined(isolate)) {
       Code code = Code::cast(element);
       CHECK(code->kind() == Code::OPTIMIZED_FUNCTION);
       if (code->contains(addr)) return code;
@@ -320,7 +320,7 @@ void Deoptimizer::DeoptimizeMarkedCodeForContext(Context context) {
   // Walk over all optimized code objects in this native context.
   Code prev;
   Object element = context->OptimizedCodeListHead();
-  while (!element->IsUndefined(isolate)) {
+  while (!element.IsUndefined(isolate)) {
     Code code = Code::cast(element);
     CHECK_EQ(code->kind(), Code::OPTIMIZED_FUNCTION);
     Object next = code->next_code_link();
@@ -377,7 +377,7 @@ void Deoptimizer::DeoptimizeAll(Isolate* isolate) {
   DisallowHeapAllocation no_allocation;
   // For all contexts, mark all code, then deoptimize.
   Object context = isolate->heap()->native_contexts_list();
-  while (!context->IsUndefined(isolate)) {
+  while (!context.IsUndefined(isolate)) {
     Context native_context = Context::cast(context);
     MarkAllCodeForContext(native_context);
     DeoptimizeMarkedCodeForContext(native_context);
@@ -398,7 +398,7 @@ void Deoptimizer::DeoptimizeMarkedCode(Isolate* isolate) {
   DisallowHeapAllocation no_allocation;
   // For all contexts, deoptimize code already marked.
   Object context = isolate->heap()->native_contexts_list();
-  while (!context->IsUndefined(isolate)) {
+  while (!context.IsUndefined(isolate)) {
     Context native_context = Context::cast(context);
     DeoptimizeMarkedCodeForContext(native_context);
     context = native_context->next_context_link();
@@ -408,7 +408,7 @@ void Deoptimizer::DeoptimizeMarkedCode(Isolate* isolate) {
 void Deoptimizer::MarkAllCodeForContext(Context context) {
   Object element = context->OptimizedCodeListHead();
   Isolate* isolate = context->GetIsolate();
-  while (!element->IsUndefined(isolate)) {
+  while (!element.IsUndefined(isolate)) {
     Code code = Code::cast(element);
     CHECK_EQ(code->kind(), Code::OPTIMIZED_FUNCTION);
     code->set_marked_for_deoptimization(true);
@@ -608,10 +608,10 @@ int Deoptimizer::GetDeoptimizedCodeCount(Isolate* isolate) {
   int length = 0;
   // Count all entries in the deoptimizing code list of every context.
   Object context = isolate->heap()->native_contexts_list();
-  while (!context->IsUndefined(isolate)) {
+  while (!context.IsUndefined(isolate)) {
     Context native_context = Context::cast(context);
     Object element = native_context->DeoptimizedCodeListHead();
-    while (!element->IsUndefined(isolate)) {
+    while (!element.IsUndefined(isolate)) {
       Code code = Code::cast(element);
       DCHECK(code->kind() == Code::OPTIMIZED_FUNCTION);
       if (!code->marked_for_deoptimization()) {
@@ -927,7 +927,7 @@ void Deoptimizer::DoComputeInterpretedFrame(TranslatedFrame* translated_frame,
   }
   // Read the context from the translations.
   Object context = context_pos->GetRawValue();
-  output_frame->SetContext(static_cast<intptr_t>(context->ptr()));
+  output_frame->SetContext(static_cast<intptr_t>(context.ptr()));
   frame_writer.PushTranslatedValue(context_pos, "context");
 
   // The function was mentioned explicitly in the BEGIN_FRAME.
@@ -1565,7 +1565,7 @@ void Deoptimizer::DoComputeBuiltinContinuation(
   // Get the possible JSFunction for the case that this is a
   // JavaScriptBuiltinContinuationFrame, which needs the JSFunction pointer
   // like a normal JavaScriptFrame.
-  const intptr_t maybe_function = value_iterator->GetRawValue()->ptr();
+  const intptr_t maybe_function = value_iterator->GetRawValue().ptr();
   ++value_iterator;
 
   ReadOnlyRoots roots(isolate());
@@ -1617,7 +1617,7 @@ void Deoptimizer::DoComputeBuiltinContinuation(
   // set (it was automatically added at the end of the FrameState by the
   // instruction selector).
   Object context = value_iterator->GetRawValue();
-  const intptr_t value = context->ptr();
+  const intptr_t value = context.ptr();
   TranslatedFrame::iterator context_register_value = value_iterator++;
   register_values[kContextRegister.code()] = context_register_value;
   output_frame->SetContext(value);
@@ -3080,7 +3080,7 @@ int TranslatedState::CreateNextTranslatedValue(
       if (trace_file != nullptr) {
         PrintF(trace_file, V8PRIxPTR_FMT " ; %s ", uncompressed_value,
                converter.NameOfCPURegister(input_reg));
-        Object(uncompressed_value)->ShortPrint(trace_file);
+        Object(uncompressed_value).ShortPrint(trace_file);
       }
       TranslatedValue translated_value =
           TranslatedValue::NewTagged(this, Object(uncompressed_value));
@@ -3209,7 +3209,7 @@ int TranslatedState::CreateNextTranslatedValue(
         PrintF(trace_file, V8PRIxPTR_FMT " ;  [fp %c %3d]  ",
                uncompressed_value, slot_offset < 0 ? '-' : '+',
                std::abs(slot_offset));
-        Object(uncompressed_value)->ShortPrint(trace_file);
+        Object(uncompressed_value).ShortPrint(trace_file);
       }
       TranslatedValue translated_value =
           TranslatedValue::NewTagged(this, Object(uncompressed_value));
@@ -3303,9 +3303,9 @@ int TranslatedState::CreateNextTranslatedValue(
       int literal_index = iterator->Next();
       Object value = literal_array->get(literal_index);
       if (trace_file != nullptr) {
-        PrintF(trace_file, V8PRIxPTR_FMT " ; (literal %2d) ", value->ptr(),
+        PrintF(trace_file, V8PRIxPTR_FMT " ; (literal %2d) ", value.ptr(),
                literal_index);
-        value->ShortPrint(trace_file);
+        value.ShortPrint(trace_file);
       }
 
       TranslatedValue translated_value =

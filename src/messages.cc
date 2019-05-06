@@ -97,7 +97,7 @@ void MessageHandler::ReportMessage(Isolate* isolate, const MessageLocation* loc,
     isolate->set_external_caught_exception(false);
 
     // Turn the exception on the message into a string if it is an object.
-    if (message->argument()->IsJSObject()) {
+    if (message->argument().IsJSObject()) {
       HandleScope scope(isolate);
       Handle<Object> argument(message->argument(), isolate);
 
@@ -148,7 +148,7 @@ void MessageHandler::ReportMessageNoExceptions(
   } else {
     for (int i = 0; i < global_length; i++) {
       HandleScope scope(isolate);
-      if (global_listeners->get(i)->IsUndefined(isolate)) continue;
+      if (global_listeners->get(i).IsUndefined(isolate)) continue;
       FixedArray listener = FixedArray::cast(global_listeners->get(i));
       Foreign callback_obj = Foreign::cast(listener->get(0));
       int32_t message_levels =
@@ -230,7 +230,7 @@ MaybeHandle<String> FormatEvalOrigin(Isolate* isolate, Handle<Script> script) {
   if (script->has_eval_from_shared()) {
     Handle<SharedFunctionInfo> eval_from_shared(script->eval_from_shared(),
                                                 isolate);
-    if (eval_from_shared->script()->IsScript()) {
+    if (eval_from_shared->script().IsScript()) {
       Handle<Script> eval_from_script =
           handle(Script::cast(eval_from_shared->script()), isolate);
       builder.AppendCString(" (");
@@ -246,7 +246,7 @@ MaybeHandle<String> FormatEvalOrigin(Isolate* isolate, Handle<Script> script) {
                Script::COMPILATION_TYPE_EVAL);
         // eval script originated from "real" source.
         Handle<Object> name_obj = handle(eval_from_script->name(), isolate);
-        if (eval_from_script->name()->IsString()) {
+        if (eval_from_script->name().IsString()) {
           builder.AppendString(Handle<String>::cast(name_obj));
 
           Script::PositionInfo info;
@@ -267,7 +267,7 @@ MaybeHandle<String> FormatEvalOrigin(Isolate* isolate, Handle<Script> script) {
             builder.AppendString(str);
           }
         } else {
-          DCHECK(!eval_from_script->name()->IsString());
+          DCHECK(!eval_from_script->name().IsString());
           builder.AppendCString("unknown source");
         }
       }
@@ -372,7 +372,7 @@ bool CheckMethodName(Isolate* isolate, Handle<JSReceiver> receiver,
 
 Handle<Object> ScriptNameOrSourceUrl(Handle<Script> script, Isolate* isolate) {
   Object name_or_url = script->source_url();
-  if (!name_or_url->IsString()) name_or_url = script->name();
+  if (!name_or_url.IsString()) name_or_url = script->name();
   return handle(name_or_url, isolate);
 }
 
@@ -428,7 +428,7 @@ Handle<Object> JSStackFrame::GetMethodName() {
         KeyAccumulator::GetOwnEnumPropertyKeys(isolate_, current_obj);
     for (int i = 0; i < keys->length(); i++) {
       HandleScope inner_scope(isolate_);
-      if (!keys->get(i)->IsName()) continue;
+      if (!keys->get(i).IsName()) continue;
       Handle<Name> name_key(Name::cast(keys->get(i)), isolate_);
       if (!CheckMethodName(isolate_, current_obj, name_key, function_,
                            LookupIterator::OWN_SKIP_INTERCEPTOR))
@@ -668,7 +668,7 @@ int JSStackFrame::GetPosition() const {
 }
 
 bool JSStackFrame::HasScript() const {
-  return function_->shared()->script()->IsScript();
+  return function_->shared()->script().IsScript();
 }
 
 Handle<Script> JSStackFrame::GetScript() const {

@@ -376,12 +376,12 @@ String JSReceiver::class_name() {
   }
   if (IsJSValue()) {
     Object value = JSValue::cast(*this)->value();
-    if (value->IsBoolean()) return roots.Boolean_string();
-    if (value->IsString()) return roots.String_string();
-    if (value->IsNumber()) return roots.Number_string();
-    if (value->IsBigInt()) return roots.BigInt_string();
-    if (value->IsSymbol()) return roots.Symbol_string();
-    if (value->IsScript()) return roots.Script_string();
+    if (value.IsBoolean()) return roots.Boolean_string();
+    if (value.IsString()) return roots.String_string();
+    if (value.IsNumber()) return roots.Number_string();
+    if (value.IsBigInt()) return roots.BigInt_string();
+    if (value.IsSymbol()) return roots.Symbol_string();
+    if (value.IsScript()) return roots.Script_string();
     UNREACHABLE();
   }
   if (IsJSWeakMap()) return roots.WeakMap_string();
@@ -389,16 +389,16 @@ String JSReceiver::class_name() {
   if (IsJSGlobalProxy()) return roots.global_string();
 
   Object maybe_constructor = map()->GetConstructor();
-  if (maybe_constructor->IsJSFunction()) {
+  if (maybe_constructor.IsJSFunction()) {
     JSFunction constructor = JSFunction::cast(maybe_constructor);
     if (constructor->shared()->IsApiFunction()) {
       maybe_constructor = constructor->shared()->get_api_func_data();
     }
   }
 
-  if (maybe_constructor->IsFunctionTemplateInfo()) {
+  if (maybe_constructor.IsFunctionTemplateInfo()) {
     FunctionTemplateInfo info = FunctionTemplateInfo::cast(maybe_constructor);
-    if (info->class_name()->IsString()) return String::cast(info->class_name());
+    if (info->class_name().IsString()) return String::cast(info->class_name());
   }
 
   return roots.Object_string();
@@ -416,7 +416,7 @@ std::pair<MaybeHandle<JSFunction>, Handle<String>> GetConstructorHelper(
   if (!receiver->IsJSProxy() && receiver->map()->new_target_is_base() &&
       !receiver->map()->is_prototype_map()) {
     Object maybe_constructor = receiver->map()->GetConstructor();
-    if (maybe_constructor->IsJSFunction()) {
+    if (maybe_constructor.IsJSFunction()) {
       JSFunction constructor = JSFunction::cast(maybe_constructor);
       String name = constructor->shared()->DebugName();
       if (name->length() != 0 &&
@@ -424,9 +424,9 @@ std::pair<MaybeHandle<JSFunction>, Handle<String>> GetConstructorHelper(
         return std::make_pair(handle(constructor, isolate),
                               handle(name, isolate));
       }
-    } else if (maybe_constructor->IsFunctionTemplateInfo()) {
+    } else if (maybe_constructor.IsFunctionTemplateInfo()) {
       FunctionTemplateInfo info = FunctionTemplateInfo::cast(maybe_constructor);
-      if (info->class_name()->IsString()) {
+      if (info->class_name().IsString()) {
         return std::make_pair(
             MaybeHandle<JSFunction>(),
             handle(String::cast(info->class_name()), isolate));
@@ -483,9 +483,9 @@ Handle<NativeContext> JSReceiver::GetCreationContext() {
   DCHECK(!receiver->IsExternal(GetIsolate()));
   Object constructor = receiver->map()->GetConstructor();
   JSFunction function;
-  if (constructor->IsJSFunction()) {
+  if (constructor.IsJSFunction()) {
     function = JSFunction::cast(constructor);
-  } else if (constructor->IsFunctionTemplateInfo()) {
+  } else if (constructor.IsFunctionTemplateInfo()) {
     // Remote objects don't have a creation context.
     return Handle<NativeContext>::null();
   } else if (receiver->IsJSGeneratorObject()) {
@@ -609,19 +609,19 @@ Object SetHashAndUpdateProperties(HeapObject properties, int hash) {
 int GetIdentityHashHelper(JSReceiver object) {
   DisallowHeapAllocation no_gc;
   Object properties = object->raw_properties_or_hash();
-  if (properties->IsSmi()) {
+  if (properties.IsSmi()) {
     return Smi::ToInt(properties);
   }
 
-  if (properties->IsPropertyArray()) {
+  if (properties.IsPropertyArray()) {
     return PropertyArray::cast(properties)->Hash();
   }
 
-  if (properties->IsNameDictionary()) {
+  if (properties.IsNameDictionary()) {
     return NameDictionary::cast(properties)->Hash();
   }
 
-  if (properties->IsGlobalDictionary()) {
+  if (properties.IsGlobalDictionary()) {
     return GlobalDictionary::cast(properties)->Hash();
   }
 
@@ -985,7 +985,7 @@ MaybeHandle<Object> GetPropertyWithInterceptorInternal(
   // interceptor calls.
   AssertNoContextChange ncc(isolate);
 
-  if (interceptor->getter()->IsUndefined(isolate)) {
+  if (interceptor->getter().IsUndefined(isolate)) {
     return isolate->factory()->undefined_value();
   }
 
@@ -1031,7 +1031,7 @@ Maybe<PropertyAttributes> GetPropertyAttributesWithInterceptorInternal(
   }
   PropertyCallbackArguments args(isolate, interceptor->data(), *receiver,
                                  *holder, Just(kDontThrow));
-  if (!interceptor->query()->IsUndefined(isolate)) {
+  if (!interceptor->query().IsUndefined(isolate)) {
     Handle<Object> result;
     if (it->IsElement()) {
       result = args.CallIndexedQuery(interceptor, it->index());
@@ -1043,7 +1043,7 @@ Maybe<PropertyAttributes> GetPropertyAttributesWithInterceptorInternal(
       CHECK(result->ToInt32(&value));
       return Just(static_cast<PropertyAttributes>(value));
     }
-  } else if (!interceptor->getter()->IsUndefined(isolate)) {
+  } else if (!interceptor->getter().IsUndefined(isolate)) {
     // TODO(verwaest): Use GetPropertyWithInterceptor?
     Handle<Object> result;
     if (it->IsElement()) {
@@ -1066,7 +1066,7 @@ Maybe<bool> SetPropertyWithInterceptorInternal(
   // interceptor calls.
   AssertNoContextChange ncc(isolate);
 
-  if (interceptor->setter()->IsUndefined(isolate)) return Just(false);
+  if (interceptor->setter().IsUndefined(isolate)) return Just(false);
 
   Handle<JSObject> holder = it->GetHolder<JSObject>();
   bool result;
@@ -1099,7 +1099,7 @@ Maybe<bool> DefinePropertyWithInterceptorInternal(
   // interceptor calls.
   AssertNoContextChange ncc(isolate);
 
-  if (interceptor->definer()->IsUndefined(isolate)) return Just(false);
+  if (interceptor->definer().IsUndefined(isolate)) return Just(false);
 
   Handle<JSObject> holder = it->GetHolder<JSObject>();
   bool result;
@@ -1521,7 +1521,7 @@ Maybe<bool> GetPropertyDescriptorWithInterceptor(LookupIterator* it,
 
   Isolate* isolate = it->isolate();
   Handle<InterceptorInfo> interceptor = it->GetInterceptor();
-  if (interceptor->descriptor()->IsUndefined(isolate)) return Just(false);
+  if (interceptor->descriptor().IsUndefined(isolate)) return Just(false);
 
   Handle<Object> result;
   Handle<JSObject> holder = it->GetHolder<JSObject>();
@@ -2367,9 +2367,9 @@ void JSObject::SetNormalizedProperty(Handle<JSObject> object, Handle<Name> name,
 void JSObject::JSObjectShortPrint(StringStream* accumulator) {
   switch (map()->instance_type()) {
     case JS_ARRAY_TYPE: {
-      double length = JSArray::cast(*this)->length()->IsUndefined()
+      double length = JSArray::cast(*this)->length().IsUndefined()
                           ? 0
-                          : JSArray::cast(*this)->length()->Number();
+                          : JSArray::cast(*this)->length().Number();
       accumulator->Add("<JSArray[%u]>", static_cast<uint32_t>(length));
       break;
     }
@@ -2392,7 +2392,7 @@ void JSObject::JSObjectShortPrint(StringStream* accumulator) {
     case JS_REGEXP_TYPE: {
       accumulator->Add("<JSRegExp");
       JSRegExp regexp = JSRegExp::cast(*this);
-      if (regexp->source()->IsString()) {
+      if (regexp->source().IsString()) {
         accumulator->Add(" ");
         String::cast(regexp->source())->StringShortPrint(accumulator);
       }
@@ -2404,7 +2404,7 @@ void JSObject::JSObjectShortPrint(StringStream* accumulator) {
       JSFunction function = JSFunction::cast(*this);
       Object fun_name = function->shared()->DebugName();
       bool printed = false;
-      if (fun_name->IsString()) {
+      if (fun_name.IsString()) {
         String str = String::cast(fun_name);
         if (str->length() > 0) {
           accumulator->Add("<JSFunction ");
@@ -2417,7 +2417,7 @@ void JSObject::JSObjectShortPrint(StringStream* accumulator) {
       }
       if (FLAG_trace_file_names) {
         Object source_name = Script::cast(function->shared()->script())->name();
-        if (source_name->IsString()) {
+        if (source_name.IsString()) {
           String str = String::cast(source_name);
           if (str->length() > 0) {
             accumulator->Add(" <");
@@ -2451,12 +2451,12 @@ void JSObject::JSObjectShortPrint(StringStream* accumulator) {
       Heap* heap = GetHeap();
       Object constructor = map_of_this->GetConstructor();
       bool printed = false;
-      if (constructor->IsHeapObject() &&
+      if (constructor.IsHeapObject() &&
           !heap->Contains(HeapObject::cast(constructor))) {
         accumulator->Add("!!!INVALID CONSTRUCTOR!!!");
       } else {
         bool global_object = IsJSGlobalProxy();
-        if (constructor->IsJSFunction()) {
+        if (constructor.IsJSFunction()) {
           if (!heap->Contains(JSFunction::cast(constructor)->shared())) {
             accumulator->Add("!!!INVALID SHARED ON CONSTRUCTOR!!!");
           } else {
@@ -2472,7 +2472,7 @@ void JSObject::JSObjectShortPrint(StringStream* accumulator) {
               printed = true;
             }
           }
-        } else if (constructor->IsFunctionTemplateInfo()) {
+        } else if (constructor.IsFunctionTemplateInfo()) {
           accumulator->Add(global_object ? "<RemoteObject>" : "<RemoteObject>");
           printed = true;
         }
@@ -2482,7 +2482,7 @@ void JSObject::JSObjectShortPrint(StringStream* accumulator) {
       }
       if (IsJSValue()) {
         accumulator->Add(" value = ");
-        JSValue::cast(*this)->value()->ShortPrint(accumulator);
+        JSValue::cast(*this)->value().ShortPrint(accumulator);
       }
       accumulator->Put('>');
       break;
@@ -2545,17 +2545,17 @@ void JSObject::PrintInstanceMigration(FILE* file, Map original_map,
 
 bool JSObject::IsUnmodifiedApiObject(FullObjectSlot o) {
   Object object = *o;
-  if (object->IsSmi()) return false;
+  if (object.IsSmi()) return false;
   HeapObject heap_object = HeapObject::cast(object);
-  if (!object->IsJSObject()) return false;
+  if (!object.IsJSObject()) return false;
   JSObject js_object = JSObject::cast(object);
   if (!js_object->IsDroppableApiWrapper()) return false;
   Object maybe_constructor = js_object->map()->GetConstructor();
-  if (!maybe_constructor->IsJSFunction()) return false;
+  if (!maybe_constructor.IsJSFunction()) return false;
   JSFunction constructor = JSFunction::cast(maybe_constructor);
   if (js_object->elements()->length() != 0) return false;
   // Check that the object is not a key in a WeakMap (over-approximation).
-  if (!js_object->GetIdentityHash()->IsUndefined()) return false;
+  if (!js_object->GetIdentityHash().IsUndefined()) return false;
 
   return constructor->initial_map() == heap_object->map();
 }
@@ -2571,12 +2571,12 @@ void JSObject::UpdatePrototypeUserRegistration(Handle<Map> old_map,
   old_map->set_prototype_info(Smi::kZero);
   if (FLAG_trace_prototype_users) {
     PrintF("Moving prototype_info %p from map %p to map %p.\n",
-           reinterpret_cast<void*>(new_map->prototype_info()->ptr()),
+           reinterpret_cast<void*>(new_map->prototype_info().ptr()),
            reinterpret_cast<void*>(old_map->ptr()),
            reinterpret_cast<void*>(new_map->ptr()));
   }
   if (was_registered) {
-    if (new_map->prototype_info()->IsPrototypeInfo()) {
+    if (new_map->prototype_info().IsPrototypeInfo()) {
       // The new map isn't registered with its prototype yet; reflect this fact
       // in the PrototypeInfo it just inherited from the old map.
       PrototypeInfo::cast(new_map->prototype_info())
@@ -2808,7 +2808,7 @@ void MigrateFastToFast(Handle<JSObject> object, Handle<Map> new_map) {
     // Can't use JSObject::FastPropertyAtPut() because proper map was not set
     // yet.
     if (new_map->IsUnboxedDoubleField(index)) {
-      DCHECK(value->IsMutableHeapNumber());
+      DCHECK(value.IsMutableHeapNumber());
       // Ensure that all bits of the double value are preserved.
       object->RawFastDoublePropertyAsBitsAtPut(
           index, MutableHeapNumber::cast(value)->value_as_bits());
@@ -3535,7 +3535,7 @@ Maybe<bool> JSObject::DeletePropertyWithInterceptor(LookupIterator* it,
 
   DCHECK_EQ(LookupIterator::INTERCEPTOR, it->state());
   Handle<InterceptorInfo> interceptor(it->GetInterceptor());
-  if (interceptor->deleter()->IsUndefined(isolate)) return Nothing<bool>();
+  if (interceptor->deleter().IsUndefined(isolate)) return Nothing<bool>();
 
   Handle<JSObject> holder = it->GetHolder<JSObject>();
   Handle<Object> receiver = it->GetReceiver();
@@ -3605,7 +3605,7 @@ bool TestDictionaryPropertiesIntegrityLevel(Dictionary dict,
   for (uint32_t i = 0; i < capacity; i++) {
     Object key;
     if (!dict->ToKey(roots, i, &key)) continue;
-    if (key->FilterKey(ALL_PROPERTIES)) continue;
+    if (key.FilterKey(ALL_PROPERTIES)) continue;
     PropertyDetails details = dict->DetailsAt(i);
     if (details.IsConfigurable()) return false;
     if (level == FROZEN && details.kind() == kData && !details.IsReadOnly()) {
@@ -3765,13 +3765,13 @@ void JSObject::ApplyAttributesToDictionary(
   for (int i = 0; i < capacity; i++) {
     Object k;
     if (!dictionary->ToKey(roots, i, &k)) continue;
-    if (k->FilterKey(ALL_PROPERTIES)) continue;
+    if (k.FilterKey(ALL_PROPERTIES)) continue;
     PropertyDetails details = dictionary->DetailsAt(i);
     int attrs = attributes;
     // READ_ONLY is an invalid attribute for JS setters/getters.
     if ((attributes & READ_ONLY) && details.kind() == kAccessor) {
       Object v = dictionary->ValueAt(i);
-      if (v->IsAccessorPair()) attrs &= ~READ_ONLY;
+      if (v.IsAccessorPair()) attrs &= ~READ_ONLY;
     }
     details = details.CopyAddAttributes(static_cast<PropertyAttributes>(attrs));
     dictionary->DetailsAtPut(isolate, i, details);
@@ -4110,7 +4110,7 @@ Object JSObject::SlowReverseLookup(Object value) {
   if (HasFastProperties()) {
     int number_of_own_descriptors = map()->NumberOfOwnDescriptors();
     DescriptorArray descs = map()->instance_descriptors();
-    bool value_is_number = value->IsNumber();
+    bool value_is_number = value.IsNumber();
     for (int i = 0; i < number_of_own_descriptors; i++) {
       PropertyDetails details = descs->GetDetails(i);
       if (details.location() == kField) {
@@ -4119,15 +4119,15 @@ Object JSObject::SlowReverseLookup(Object value) {
         if (IsUnboxedDoubleField(field_index)) {
           if (value_is_number) {
             double property = RawFastDoublePropertyAt(field_index);
-            if (property == value->Number()) {
+            if (property == value.Number()) {
               return descs->GetKey(i);
             }
           }
         } else {
           Object property = RawFastPropertyAt(field_index);
           if (field_index.is_double()) {
-            DCHECK(property->IsMutableHeapNumber());
-            if (value_is_number && property->Number() == value->Number()) {
+            DCHECK(property.IsMutableHeapNumber());
+            if (value_is_number && property.Number() == value.Number()) {
               return descs->GetKey(i);
             }
           } else if (property == value) {
@@ -4157,7 +4157,7 @@ void JSObject::PrototypeRegistryCompactionCallback(HeapObject value,
                                                    int new_index) {
   DCHECK(value->IsMap() && Map::cast(value)->is_prototype_map());
   Map map = Map::cast(value);
-  DCHECK(map->prototype_info()->IsPrototypeInfo());
+  DCHECK(map->prototype_info().IsPrototypeInfo());
   PrototypeInfo proto_info = PrototypeInfo::cast(map->prototype_info());
   DCHECK_EQ(old_index, proto_info->registry_slot());
   proto_info->set_registry_slot(new_index);
@@ -4220,7 +4220,7 @@ void JSObject::OptimizeAsPrototype(Handle<JSObject> object,
     // from the same context if undetectable from JS. This is to avoid keeping
     // memory alive unnecessarily.
     Object maybe_constructor = object->map()->GetConstructor();
-    if (maybe_constructor->IsJSFunction()) {
+    if (maybe_constructor.IsJSFunction()) {
       JSFunction constructor = JSFunction::cast(maybe_constructor);
       if (!constructor->shared()->IsApiFunction()) {
         Context context = constructor->context()->native_context();
@@ -4290,13 +4290,13 @@ void JSObject::LazyRegisterPrototypeUser(Handle<Map> user, Isolate* isolate) {
 bool JSObject::UnregisterPrototypeUser(Handle<Map> user, Isolate* isolate) {
   DCHECK(user->is_prototype_map());
   // If it doesn't have a PrototypeInfo, it was never registered.
-  if (!user->prototype_info()->IsPrototypeInfo()) return false;
+  if (!user->prototype_info().IsPrototypeInfo()) return false;
   // If it had no prototype before, see if it had users that might expect
   // registration.
   if (!user->prototype()->IsJSObject()) {
     Object users =
         PrototypeInfo::cast(user->prototype_info())->prototype_users();
-    return users->IsWeakArrayList();
+    return users.IsWeakArrayList();
   }
   Handle<JSObject> prototype(JSObject::cast(user->prototype()), isolate);
   Handle<PrototypeInfo> user_info =
@@ -4306,7 +4306,7 @@ bool JSObject::UnregisterPrototypeUser(Handle<Map> user, Isolate* isolate) {
   DCHECK(prototype->map()->is_prototype_map());
   Object maybe_proto_info = prototype->map()->prototype_info();
   // User knows its registry slot, prototype info and user registry must exist.
-  DCHECK(maybe_proto_info->IsPrototypeInfo());
+  DCHECK(maybe_proto_info.IsPrototypeInfo());
   Handle<PrototypeInfo> proto_info(PrototypeInfo::cast(maybe_proto_info),
                                    isolate);
   Handle<WeakArrayList> prototype_users(
@@ -4333,7 +4333,7 @@ void InvalidateOnePrototypeValidityCellInternal(Map map) {
            reinterpret_cast<void*>(map.ptr()));
   }
   Object maybe_cell = map->prototype_validity_cell();
-  if (maybe_cell->IsCell()) {
+  if (maybe_cell.IsCell()) {
     // Just set the value; the cell will be replaced lazily.
     Cell cell = Cell::cast(maybe_cell);
     cell->set_value(Smi::FromInt(Map::kPrototypeChainInvalid));
@@ -4344,9 +4344,9 @@ void InvalidatePrototypeChainsInternal(Map map) {
   InvalidateOnePrototypeValidityCellInternal(map);
 
   Object maybe_proto_info = map->prototype_info();
-  if (!maybe_proto_info->IsPrototypeInfo()) return;
+  if (!maybe_proto_info.IsPrototypeInfo()) return;
   PrototypeInfo proto_info = PrototypeInfo::cast(maybe_proto_info);
-  if (!proto_info->prototype_users()->IsWeakArrayList()) {
+  if (!proto_info->prototype_users().IsWeakArrayList()) {
     return;
   }
   WeakArrayList prototype_users =
@@ -4535,7 +4535,7 @@ static bool ShouldConvertToFastElements(JSObject object,
 
   if (object->IsJSArray()) {
     Object length = JSArray::cast(object)->length();
-    if (!length->IsSmi()) return false;
+    if (!length.IsSmi()) return false;
     *new_capacity = static_cast<uint32_t>(Smi::ToInt(length));
   } else if (object->IsJSSloppyArgumentsObject()) {
     return false;
@@ -4566,10 +4566,10 @@ static ElementsKind BestFittingFastElementsKind(JSObject object) {
   ElementsKind kind = HOLEY_SMI_ELEMENTS;
   for (int i = 0; i < dictionary->Capacity(); i++) {
     Object key = dictionary->KeyAt(i);
-    if (key->IsNumber()) {
+    if (key.IsNumber()) {
       Object value = dictionary->ValueAt(i);
-      if (!value->IsNumber()) return HOLEY_ELEMENTS;
-      if (!value->IsSmi()) {
+      if (!value.IsNumber()) return HOLEY_ELEMENTS;
+      if (!value.IsSmi()) {
         if (!FLAG_unbox_double_arrays) return HOLEY_ELEMENTS;
         kind = HOLEY_DOUBLE_ELEMENTS;
       }
@@ -4590,7 +4590,7 @@ void JSObject::AddDataElement(Handle<JSObject> object, uint32_t index,
   uint32_t new_capacity = 0;
 
   if (object->IsJSArray()) {
-    CHECK(JSArray::cast(*object)->length()->ToArrayLength(&old_length));
+    CHECK(JSArray::cast(*object)->length().ToArrayLength(&old_length));
   }
 
   ElementsKind kind = object->GetElementsKind();
@@ -5574,7 +5574,7 @@ Handle<PropertyCell> JSGlobalObject::EnsureEmptyPropertyCell(
     PropertyCellType original_cell_type = cell->property_details().cell_type();
     DCHECK(original_cell_type == PropertyCellType::kInvalidated ||
            original_cell_type == PropertyCellType::kUninitialized);
-    DCHECK(cell->value()->IsTheHole(isolate));
+    DCHECK(cell->value().IsTheHole(isolate));
     if (original_cell_type == PropertyCellType::kInvalidated) {
       cell = PropertyCell::InvalidateEntry(isolate, dictionary, entry);
     }
@@ -5627,7 +5627,7 @@ Address JSDate::GetField(Address raw_object, Address smi_index) {
   Smi index(smi_index);
   return JSDate::cast(object)
       ->DoGetField(static_cast<FieldIndex>(index->value()))
-      ->ptr();
+      .ptr();
 }
 
 Object JSDate::DoGetField(FieldIndex index) {
@@ -5637,10 +5637,10 @@ Object JSDate::DoGetField(FieldIndex index) {
 
   if (index < kFirstUncachedField) {
     Object stamp = cache_stamp();
-    if (stamp != date_cache->stamp() && stamp->IsSmi()) {
+    if (stamp != date_cache->stamp() && stamp.IsSmi()) {
       // Since the stamp is not NaN, the value is also not NaN.
       int64_t local_time_ms =
-          date_cache->ToLocal(static_cast<int64_t>(value()->Number()));
+          date_cache->ToLocal(static_cast<int64_t>(value().Number()));
       SetCachedFields(local_time_ms, date_cache);
     }
     switch (index) {
@@ -5664,10 +5664,10 @@ Object JSDate::DoGetField(FieldIndex index) {
   }
 
   if (index >= kFirstUTCField) {
-    return GetUTCField(index, value()->Number(), date_cache);
+    return GetUTCField(index, value().Number(), date_cache);
   }
 
-  double time = value()->Number();
+  double time = value().Number();
   if (std::isnan(time)) return GetReadOnlyRoots().nan_value();
 
   int64_t local_time_ms = date_cache->ToLocal(static_cast<int64_t>(time));

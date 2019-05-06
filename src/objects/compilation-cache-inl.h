@@ -53,7 +53,7 @@ uint32_t CompilationCacheShape::StringSharedHash(String source,
 
 uint32_t CompilationCacheShape::HashForObject(ReadOnlyRoots roots,
                                               Object object) {
-  if (object->IsNumber()) return static_cast<uint32_t>(object->Number());
+  if (object.IsNumber()) return static_cast<uint32_t>(object.Number());
 
   FixedArray val = FixedArray::cast(object);
   if (val->map() == roots.fixed_cow_array_map()) {

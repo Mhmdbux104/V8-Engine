@@ -515,12 +515,12 @@ void ObjectStatsCollectorImpl::RecordVirtualFunctionTemplateInfoDetails(
     FunctionTemplateInfo fti) {
   // named_property_handler and indexed_property_handler are recorded as
   // INTERCEPTOR_INFO_TYPE.
-  if (!fti->call_code()->IsUndefined(isolate())) {
+  if (!fti->call_code().IsUndefined(isolate())) {
     RecordSimpleVirtualObjectStats(
         fti, CallHandlerInfo::cast(fti->call_code()),
         ObjectStats::FUNCTION_TEMPLATE_INFO_ENTRIES_TYPE);
   }
-  if (!fti->GetInstanceCallHandler()->IsUndefined(isolate())) {
+  if (!fti->GetInstanceCallHandler().IsUndefined(isolate())) {
     RecordSimpleVirtualObjectStats(
         fti, CallHandlerInfo::cast(fti->GetInstanceCallHandler()),
         ObjectStats::FUNCTION_TEMPLATE_INFO_ENTRIES_TYPE);
@@ -581,7 +581,7 @@ void ObjectStatsCollectorImpl::RecordVirtualJSObjectDetails(JSObject object) {
     if (elements != ReadOnlyRoots(heap_).empty_fixed_array()) {
       size_t element_size =
           (elements->Size() - FixedArrayBase::kHeaderSize) / elements->length();
-      uint32_t length = JSArray::cast(object)->length()->Number();
+      uint32_t length = JSArray::cast(object)->length().Number();
       size_t over_allocated = (elements->length() - length) * element_size;
       RecordVirtualObjectStats(object, elements,
                                ObjectStats::ARRAY_ELEMENTS_TYPE,
@@ -757,7 +757,7 @@ void ObjectStatsCollectorImpl::CollectStatistics(
 void ObjectStatsCollectorImpl::CollectGlobalStatistics() {
   // Iterate boilerplates first to disambiguate them from regular JS objects.
   Object list = heap_->allocation_sites_list();
-  while (list->IsAllocationSite()) {
+  while (list.IsAllocationSite()) {
     AllocationSite site = AllocationSite::cast(list);
     RecordVirtualAllocationSiteDetails(site);
     list = site->weak_next();
@@ -867,10 +867,10 @@ void ObjectStatsCollectorImpl::RecordVirtualMapDetails(Map map) {
   }
 
   if (map->is_prototype_map()) {
-    if (map->prototype_info()->IsPrototypeInfo()) {
+    if (map->prototype_info().IsPrototypeInfo()) {
       PrototypeInfo info = PrototypeInfo::cast(map->prototype_info());
       Object users = info->prototype_users();
-      if (users->IsWeakFixedArray()) {
+      if (users.IsWeakFixedArray()) {
         RecordSimpleVirtualObjectStats(map, WeakArrayList::cast(users),
                                        ObjectStats::PROTOTYPE_USERS_TYPE);
       }
@@ -885,7 +885,7 @@ void ObjectStatsCollectorImpl::RecordVirtualScriptDetails(Script script) {
 
   // Log the size of external source code.
   Object raw_source = script->source();
-  if (raw_source->IsExternalString()) {
+  if (raw_source.IsExternalString()) {
     // The contents of external strings aren't on the heap, so we have to record
     // them manually. The on-heap String object is recorded indepentendely in
     // the normal pass.
@@ -898,7 +898,7 @@ void ObjectStatsCollectorImpl::RecordVirtualScriptDetails(Script script) {
             ? ObjectStats::SCRIPT_SOURCE_EXTERNAL_ONE_BYTE_TYPE
             : ObjectStats::SCRIPT_SOURCE_EXTERNAL_TWO_BYTE_TYPE,
         off_heap_size);
-  } else if (raw_source->IsString()) {
+  } else if (raw_source.IsString()) {
     String source = String::cast(raw_source);
     RecordSimpleVirtualObjectStats(
         script, source,
@@ -947,7 +947,7 @@ void ObjectStatsCollectorImpl::
     FixedArray array = FixedArray::cast(object);
     for (int i = 0; i < array->length(); i++) {
       Object entry = array->get(i);
-      if (!entry->IsHeapObject()) continue;
+      if (!entry.IsHeapObject()) continue;
       RecordVirtualObjectsForConstantPoolOrEmbeddedObjects(
           array, HeapObject::cast(entry), type);
     }
@@ -964,7 +964,7 @@ void ObjectStatsCollectorImpl::RecordVirtualBytecodeArrayDetails(
   FixedArray constant_pool = FixedArray::cast(bytecode->constant_pool());
   for (int i = 0; i < constant_pool->length(); i++) {
     Object entry = constant_pool->get(i);
-    if (entry->IsFixedArrayExact()) {
+    if (entry.IsFixedArrayExact()) {
       RecordVirtualObjectsForConstantPoolOrEmbeddedObjects(
           constant_pool, HeapObject::cast(entry),
           ObjectStats::EMBEDDED_OBJECT_TYPE);
@@ -1005,13 +1005,13 @@ void ObjectStatsCollectorImpl::RecordVirtualCodeDetails(Code code) {
   RecordSimpleVirtualObjectStats(code, code->relocation_info(),
                                  ObjectStats::RELOC_INFO_TYPE);
   Object source_position_table = code->source_position_table();
-  if (source_position_table->IsSourcePositionTableWithFrameCache()) {
+  if (source_position_table.IsSourcePositionTableWithFrameCache()) {
     RecordSimpleVirtualObjectStats(
         code,
         SourcePositionTableWithFrameCache::cast(source_position_table)
             ->source_position_table(),
         ObjectStats::SOURCE_POSITION_TABLE_TYPE);
-  } else if (source_position_table->IsHeapObject()) {
+  } else if (source_position_table.IsHeapObject()) {
     RecordSimpleVirtualObjectStats(code,
                                    HeapObject::cast(source_position_table),
                                    ObjectStats::SOURCE_POSITION_TABLE_TYPE);
@@ -1029,7 +1029,7 @@ void ObjectStatsCollectorImpl::RecordVirtualCodeDetails(Code code) {
   for (RelocIterator it(code, mode_mask); !it.done(); it.next()) {
     DCHECK(RelocInfo::IsEmbeddedObjectMode(it.rinfo()->rmode()));
     Object target = it.rinfo()->target_object();
-    if (target->IsFixedArrayExact()) {
+    if (target.IsFixedArrayExact()) {
       RecordVirtualObjectsForConstantPoolOrEmbeddedObjects(
           code, HeapObject::cast(target), ObjectStats::EMBEDDED_OBJECT_TYPE);
     }

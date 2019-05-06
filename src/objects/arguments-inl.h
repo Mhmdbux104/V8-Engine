@@ -70,7 +70,7 @@ bool JSSloppyArgumentsObject::GetSloppyArgumentsLength(Isolate* isolate,
   DCHECK(object->HasFastElements() || object->HasFastArgumentsElements());
   Object len_obj =
       object->InObjectPropertyAt(JSArgumentsObjectWithLength::kLengthIndex);
-  if (!len_obj->IsSmi()) return false;
+  if (!len_obj.IsSmi()) return false;
   *out = Max(0, Smi::ToInt(len_obj));
 
   FixedArray parameters = FixedArray::cast(object->elements());

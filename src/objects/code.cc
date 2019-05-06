@@ -193,8 +193,8 @@ namespace {
 template <typename Code>
 void DropStackFrameCacheCommon(Code code) {
   i::Object maybe_table = code->source_position_table();
-  if (maybe_table->IsUndefined() || maybe_table->IsByteArray()) return;
-  DCHECK(maybe_table->IsSourcePositionTableWithFrameCache());
+  if (maybe_table.IsUndefined() || maybe_table.IsByteArray()) return;
+  DCHECK(maybe_table.IsSourcePositionTableWithFrameCache());
   code->set_source_position_table(
       i::SourcePositionTableWithFrameCache::cast(maybe_table)
           ->source_position_table());
@@ -211,7 +211,7 @@ void AbstractCode::DropStackFrameCache() {
 
 int AbstractCode::SourcePosition(int offset) {
   Object maybe_table = source_position_table();
-  if (maybe_table->IsException()) return kNoSourcePosition;
+  if (maybe_table.IsException()) return kNoSourcePosition;
 
   ByteArray source_position_table = ByteArray::cast(maybe_table);
   int position = 0;
@@ -352,7 +352,7 @@ bool Code::Inlines(SharedFunctionInfo sfi) {
 Code::OptimizedCodeIterator::OptimizedCodeIterator(Isolate* isolate) {
   isolate_ = isolate;
   Object list = isolate->heap()->native_contexts_list();
-  next_context_ = list->IsUndefined(isolate_) ? Context() : Context::cast(list);
+  next_context_ = list.IsUndefined(isolate_) ? Context() : Context::cast(list);
 }
 
 Code Code::OptimizedCodeIterator::Next() {
@@ -365,14 +365,14 @@ Code Code::OptimizedCodeIterator::Next() {
       // Linked list of code exhausted. Get list of next context.
       next = next_context_->OptimizedCodeListHead();
       Object next_context = next_context_->next_context_link();
-      next_context_ = next_context->IsUndefined(isolate_)
+      next_context_ = next_context.IsUndefined(isolate_)
                           ? Context()
                           : Context::cast(next_context);
     } else {
       // Exhausted contexts.
       return Code();
     }
-    current_code_ = next->IsUndefined(isolate_) ? Code() : Code::cast(next);
+    current_code_ = next.IsUndefined(isolate_) ? Code() : Code::cast(next);
   } while (current_code_.is_null());
   DCHECK_EQ(Code::OPTIMIZED_FUNCTION, current_code_->kind());
   return current_code_;

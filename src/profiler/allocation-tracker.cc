@@ -244,9 +244,9 @@ unsigned AllocationTracker::AddFunctionInfo(SharedFunctionInfo shared,
     FunctionInfo* info = new FunctionInfo();
     info->name = names_->GetName(shared->DebugName());
     info->function_id = id;
-    if (shared->script()->IsScript()) {
+    if (shared->script().IsScript()) {
       Script script = Script::cast(shared->script());
-      if (script->name()->IsName()) {
+      if (script->name().IsName()) {
         Name name = Name::cast(script->name());
         info->script_name = names_->GetName(name);
       }

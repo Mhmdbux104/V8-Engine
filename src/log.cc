@@ -114,7 +114,7 @@ class CodeEventLogger::NameBuffer {
     } else {
       Symbol symbol = Symbol::cast(name);
       AppendBytes("symbol(");
-      if (!symbol->name()->IsUndefined()) {
+      if (!symbol->name().IsUndefined()) {
         AppendBytes("\"");
         AppendString(String::cast(symbol->name()));
         AppendBytes("\" ");
@@ -662,7 +662,7 @@ void JitLogger::LogRecordedBuffer(AbstractCode code, SharedFunctionInfo shared,
       code->IsCode() ? JitCodeEvent::JIT_CODE : JitCodeEvent::BYTE_CODE;
   event.code_len = code->InstructionSize();
   Handle<SharedFunctionInfo> shared_function_handle;
-  if (!shared.is_null() && shared->script()->IsScript()) {
+  if (!shared.is_null() && shared->script().IsScript()) {
     shared_function_handle =
         Handle<SharedFunctionInfo>(shared, shared->GetIsolate());
   }
@@ -1096,7 +1096,7 @@ TIMER_EVENTS_LIST(V)
 
 void Logger::ApiNamedPropertyAccess(const char* tag, JSObject holder,
                                     Object property_name) {
-  DCHECK(property_name->IsName());
+  DCHECK(property_name.IsName());
   if (!log_->IsEnabled() || !FLAG_log_api) return;
   Log::MessageBuilder msg(log_);
   msg << "api" << kNext << tag << kNext << holder->class_name() << kNext
@@ -1271,7 +1271,7 @@ void Logger::CodeCreateEvent(CodeEventListener::LogEventsAndTags tag,
 
   if (!FLAG_log_source_code) return;
   Object script_object = shared->script();
-  if (!script_object->IsScript()) return;
+  if (!script_object.IsScript()) return;
   Script script = Script::cast(script_object);
   if (!EnsureLogScriptSource(script)) return;
 
@@ -1457,7 +1457,7 @@ void Logger::ResourceEvent(const char* name, const char* tag) {
 void Logger::SuspectReadEvent(Name name, Object obj) {
   if (!log_->IsEnabled() || !FLAG_log_suspect) return;
   Log::MessageBuilder msg(log_);
-  String class_name = obj->IsJSObject()
+  String class_name = obj.IsJSObject()
                           ? JSObject::cast(obj)->class_name()
                           : ReadOnlyRoots(isolate_).empty_string();
   msg << "suspect-read" << kNext << class_name << kNext << name;
@@ -1505,7 +1505,7 @@ void Logger::CompilationCacheEvent(const char* action, const char* cache_type,
   if (!log_->IsEnabled() || !FLAG_log_function_events) return;
   Log::MessageBuilder msg(log_);
   int script_id = -1;
-  if (sfi->script()->IsScript()) {
+  if (sfi->script().IsScript()) {
     script_id = Script::cast(sfi->script())->id();
   }
   msg << "compilation-cache" << Logger::kNext << action << Logger::kNext
@@ -1546,12 +1546,12 @@ void Logger::ScriptDetails(Script script) {
   {
     Log::MessageBuilder msg(log_);
     msg << "script-details" << Logger::kNext << script->id() << Logger::kNext;
-    if (script->name()->IsString()) {
+    if (script->name().IsString()) {
       msg << String::cast(script->name());
     }
     msg << Logger::kNext << script->line_offset() << Logger::kNext
         << script->column_offset() << Logger::kNext;
-    if (script->source_mapping_url()->IsString()) {
+    if (script->source_mapping_url().IsString()) {
       msg << String::cast(script->source_mapping_url());
     }
     msg.WriteToLogFile();
@@ -1570,12 +1570,12 @@ bool Logger::EnsureLogScriptSource(Script script) {
   // This script has not been logged yet.
   logged_source_code_.insert(script_id);
   Object source_object = script->source();
-  if (!source_object->IsString()) return false;
+  if (!source_object.IsString()) return false;
   String source_code = String::cast(source_object);
   msg << "script-source" << kNext << script_id << kNext;
 
   // Log the script name.
-  if (script->name()->IsString()) {
+  if (script->name().IsString()) {
     msg << String::cast(script->name()) << kNext;
   } else {
     msg << "<unknown>" << kNext;
@@ -1632,11 +1632,11 @@ void Logger::ICEvent(const char* type, bool keyed, Map map, Object key,
   msg << type << kNext << reinterpret_cast<void*>(pc) << kNext << line << kNext
       << column << kNext << old_state << kNext << new_state << kNext
       << AsHex::Address(map.ptr()) << kNext;
-  if (key->IsSmi()) {
+  if (key.IsSmi()) {
     msg << Smi::ToInt(key);
-  } else if (key->IsNumber()) {
-    msg << key->Number();
-  } else if (key->IsName()) {
+  } else if (key.IsNumber()) {
+    msg << key.Number();
+  } else if (key.IsName()) {
     msg << Name::cast(key);
   }
   msg << kNext << modifier << kNext;
@@ -1726,7 +1726,7 @@ static int EnumerateCompiledFunctions(Heap* heap,
     if (obj->IsSharedFunctionInfo()) {
       SharedFunctionInfo sfi = SharedFunctionInfo::cast(obj);
       if (sfi->is_compiled() &&
-          (!sfi->script()->IsScript() ||
+          (!sfi->script().IsScript() ||
            Script::cast(sfi->script())->HasValidSource())) {
         AddFunctionAndCode(sfi, AbstractCode::cast(sfi->abstract_code()), sfis,
                            code_objects, compiled_funcs_count);
@@ -1738,7 +1738,7 @@ static int EnumerateCompiledFunctions(Heap* heap,
       JSFunction function = JSFunction::cast(obj);
       SharedFunctionInfo sfi = SharedFunctionInfo::cast(function->shared());
       Object maybe_script = sfi->script();
-      if (maybe_script->IsScript() &&
+      if (maybe_script.IsScript() &&
           !Script::cast(maybe_script)->HasValidSource()) {
         continue;
       }
@@ -2070,7 +2070,7 @@ void ExistingCodeLogger::LogCompiledFunctions() {
   // GetScriptLineNumber call.
   for (int i = 0; i < compiled_funcs_count; ++i) {
     SharedFunctionInfo::EnsureSourcePositionsAvailable(isolate_, sfis[i]);
-    if (sfis[i]->function_data()->IsInterpreterData()) {
+    if (sfis[i]->function_data().IsInterpreterData()) {
       LogExistingFunction(
           sfis[i],
           Handle<AbstractCode>(
@@ -2095,12 +2095,12 @@ void ExistingCodeLogger::LogCompiledFunctions() {
 void ExistingCodeLogger::LogExistingFunction(
     Handle<SharedFunctionInfo> shared, Handle<AbstractCode> code,
     CodeEventListener::LogEventsAndTags tag) {
-  if (shared->script()->IsScript()) {
+  if (shared->script().IsScript()) {
     Handle<Script> script(Script::cast(shared->script()), isolate_);
     int line_num = Script::GetLineNumber(script, shared->StartPosition()) + 1;
     int column_num =
         Script::GetColumnNumber(script, shared->StartPosition()) + 1;
-    if (script->name()->IsString()) {
+    if (script->name().IsString()) {
       Handle<String> script_name(String::cast(script->name()), isolate_);
       if (line_num > 0) {
         CALL_CODE_EVENT_HANDLER(
@@ -2121,7 +2121,7 @@ void ExistingCodeLogger::LogExistingFunction(
     // API function.
     FunctionTemplateInfo fun_data = shared->get_api_func_data();
     Object raw_call_data = fun_data->call_code();
-    if (!raw_call_data->IsUndefined(isolate_)) {
+    if (!raw_call_data.IsUndefined(isolate_)) {
       CallHandlerInfo call_data = CallHandlerInfo::cast(raw_call_data);
       Object callback_obj = call_data->callback();
       Address entry_point = v8::ToCData<Address>(callback_obj);

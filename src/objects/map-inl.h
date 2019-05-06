@@ -447,7 +447,7 @@ bool Map::is_abandoned_prototype_map() const {
 }
 
 bool Map::should_be_fast_prototype_map() const {
-  if (!prototype_info()->IsPrototypeInfo()) return false;
+  if (!prototype_info().IsPrototypeInfo()) return false;
   return PrototypeInfo::cast(prototype_info())->should_be_fast_map();
 }
 
@@ -694,7 +694,7 @@ void Map::AppendDescriptor(Isolate* isolate, Descriptor* desc) {
 
 HeapObject Map::GetBackPointer() const {
   Object object = constructor_or_backpointer();
-  if (object->IsMap()) {
+  if (object.IsMap()) {
     return Map::cast(object);
   }
   return GetReadOnlyRoots().undefined_value();
@@ -723,9 +723,9 @@ void Map::set_prototype_info(Object value, WriteBarrierMode mode) {
 
 void Map::SetBackPointer(Object value, WriteBarrierMode mode) {
   CHECK_GE(instance_type(), FIRST_JS_RECEIVER_TYPE);
-  CHECK(value->IsMap());
+  CHECK(value.IsMap());
   CHECK(GetBackPointer()->IsUndefined());
-  CHECK_IMPLIES(value->IsMap(), Map::cast(value)->GetConstructor() ==
+  CHECK_IMPLIES(value.IsMap(), Map::cast(value)->GetConstructor() ==
                                     constructor_or_backpointer());
   set_constructor_or_backpointer(value, mode);
 }
@@ -737,7 +737,7 @@ ACCESSORS(Map, constructor_or_backpointer, Object,
 
 bool Map::IsPrototypeValidityCellValid() const {
   Object validity_cell = prototype_validity_cell();
-  Object value = validity_cell->IsSmi() ? Smi::cast(validity_cell)
+  Object value = validity_cell.IsSmi() ? Smi::cast(validity_cell)
                                         : Cell::cast(validity_cell)->value();
   return value == Smi::FromInt(Map::kPrototypeChainValid);
 }
@@ -745,7 +745,7 @@ bool Map::IsPrototypeValidityCellValid() const {
 Object Map::GetConstructor() const {
   Object maybe_constructor = constructor_or_backpointer();
   // Follow any back pointers.
-  while (maybe_constructor->IsMap()) {
+  while (maybe_constructor.IsMap()) {
     maybe_constructor =
         Map::cast(maybe_constructor)->constructor_or_backpointer();
   }
@@ -754,17 +754,17 @@ Object Map::GetConstructor() const {
 
 FunctionTemplateInfo Map::GetFunctionTemplateInfo() const {
   Object constructor = GetConstructor();
-  if (constructor->IsJSFunction()) {
+  if (constructor.IsJSFunction()) {
     DCHECK(JSFunction::cast(constructor)->shared()->IsApiFunction());
     return JSFunction::cast(constructor)->shared()->get_api_func_data();
   }
-  DCHECK(constructor->IsFunctionTemplateInfo());
+  DCHECK(constructor.IsFunctionTemplateInfo());
   return FunctionTemplateInfo::cast(constructor);
 }
 
 void Map::SetConstructor(Object constructor, WriteBarrierMode mode) {
   // Never overwrite a back pointer with a constructor.
-  CHECK(!constructor_or_backpointer()->IsMap());
+  CHECK(!constructor_or_backpointer().IsMap());
   set_constructor_or_backpointer(constructor, mode);
 }
 

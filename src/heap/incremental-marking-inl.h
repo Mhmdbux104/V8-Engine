@@ -37,7 +37,7 @@ void IncrementalMarking::RecordWrite(HeapObject obj, ObjectSlot slot,
                                      Object value) {
   DCHECK_IMPLIES(slot.address() != kNullAddress, !HasWeakHeapObjectTag(*slot));
   DCHECK(!HasWeakHeapObjectTag(value));
-  if (IsMarking() && value->IsHeapObject()) {
+  if (IsMarking() && value.IsHeapObject()) {
     RecordWriteSlow(obj, HeapObjectSlot(slot), HeapObject::cast(value));
   }
 }

@@ -134,7 +134,7 @@ void IC::TraceIC(const char* type, Handle<Object> name, State old_state,
 
   Object maybe_function =
       Object(Memory<Address>(fp_ + JavaScriptFrameConstants::kFunctionOffset));
-  DCHECK(maybe_function->IsJSFunction());
+  DCHECK(maybe_function.IsJSFunction());
   JSFunction function = JSFunction::cast(maybe_function);
   int code_offset = 0;
   if (function->IsInterpreted()) {
@@ -232,12 +232,12 @@ static void LookupForRead(LookupIterator* it, bool is_has_property) {
       case LookupIterator::INTERCEPTOR: {
         // If there is a getter, return; otherwise loop to perform the lookup.
         Handle<JSObject> holder = it->GetHolder<JSObject>();
-        if (!holder->GetNamedInterceptor()->getter()->IsUndefined(
+        if (!holder->GetNamedInterceptor()->getter().IsUndefined(
                 it->isolate())) {
           return;
         }
         if (is_has_property &&
-            !holder->GetNamedInterceptor()->query()->IsUndefined(
+            !holder->GetNamedInterceptor()->query().IsUndefined(
                 it->isolate())) {
           return;
         }
@@ -1148,10 +1148,10 @@ Handle<Object> KeyedLoadIC::LoadElementHandler(Handle<Map> receiver_map,
                                                KeyedAccessLoadMode load_mode) {
   // Has a getter interceptor, or is any has and has a query interceptor.
   if (receiver_map->has_indexed_interceptor() &&
-      (!receiver_map->GetIndexedInterceptor()->getter()->IsUndefined(
+      (!receiver_map->GetIndexedInterceptor()->getter().IsUndefined(
            isolate()) ||
        (IsAnyHas() &&
-        !receiver_map->GetIndexedInterceptor()->query()->IsUndefined(
+        !receiver_map->GetIndexedInterceptor()->query().IsUndefined(
             isolate()))) &&
       !receiver_map->GetIndexedInterceptor()->non_masking()) {
     // TODO(jgruber): Update counter name.
@@ -1256,7 +1256,7 @@ bool ConvertKeyToIndex(Handle<Object> receiver, Handle<Object> key,
 bool IsOutOfBoundsAccess(Handle<Object> receiver, uint32_t index) {
   uint32_t length = 0;
   if (receiver->IsJSArray()) {
-    JSArray::cast(*receiver)->length()->ToArrayLength(&length);
+    JSArray::cast(*receiver)->length().ToArrayLength(&length);
   } else if (receiver->IsString()) {
     length = String::cast(*receiver)->length();
   } else if (receiver->IsJSObject()) {
@@ -1358,9 +1358,9 @@ bool StoreIC::LookupForWrite(LookupIterator* it, Handle<Object> value,
           InterceptorInfo info = holder->GetNamedInterceptor();
           if (it->HolderIsReceiverOrHiddenPrototype()) {
             return !info->non_masking() && receiver.is_identical_to(holder) &&
-                   !info->setter()->IsUndefined(isolate());
-          } else if (!info->getter()->IsUndefined(isolate()) ||
-                     !info->query()->IsUndefined(isolate())) {
+                   !info->setter().IsUndefined(isolate());
+          } else if (!info->getter().IsUndefined(isolate()) ||
+                     !info->query().IsUndefined(isolate())) {
             return false;
           }
           break;
@@ -1538,7 +1538,7 @@ void StoreIC::UpdateCaches(LookupIterator* lookup, Handle<Object> value,
       InterceptorInfo info =
           lookup->GetHolder<JSObject>()->GetNamedInterceptor();
       if (!lookup->HolderIsReceiverOrHiddenPrototype() &&
-          !info->getter()->IsUndefined(isolate())) {
+          !info->getter().IsUndefined(isolate())) {
         // Utilize premonomorphic state for global store ics that run into
         // an interceptor because the property doesn't exist yet.
         // After we actually set the property, we'll have more information.
@@ -1596,7 +1596,7 @@ MaybeObjectHandle StoreIC::ComputeHandler(LookupIterator* lookup) {
       Handle<JSObject> holder = lookup->GetHolder<JSObject>();
       USE(holder);
 
-      DCHECK(!holder->GetNamedInterceptor()->setter()->IsUndefined(isolate()));
+      DCHECK(!holder->GetNamedInterceptor()->setter().IsUndefined(isolate()));
       // TODO(jgruber): Update counter name.
       TRACE_HANDLER_STATS(isolate(), StoreIC_StoreInterceptorStub);
       return MaybeObjectHandle(BUILTIN_CODE(isolate(), StoreInterceptorIC));
@@ -2986,7 +2986,7 @@ RUNTIME_FUNCTION(Runtime_HasElementWithInterceptor) {
   PropertyCallbackArguments arguments(isolate, interceptor->data(), *receiver,
                                       *receiver, Just(kDontThrow));
 
-  if (!interceptor->query()->IsUndefined(isolate)) {
+  if (!interceptor->query().IsUndefined(isolate)) {
     Handle<Object> result = arguments.CallIndexedQuery(interceptor, index);
     if (!result.is_null()) {
       int32_t value;
@@ -2994,7 +2994,7 @@ RUNTIME_FUNCTION(Runtime_HasElementWithInterceptor) {
       return value == ABSENT ? ReadOnlyRoots(isolate).false_value()
                              : ReadOnlyRoots(isolate).true_value();
     }
-  } else if (!interceptor->getter()->IsUndefined(isolate)) {
+  } else if (!interceptor->getter().IsUndefined(isolate)) {
     Handle<Object> result = arguments.CallIndexedGetter(interceptor, index);
     if (!result.is_null()) {
       return ReadOnlyRoots(isolate).true_value();

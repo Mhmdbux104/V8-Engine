@@ -1017,7 +1017,7 @@ i::Address* V8::GlobalizeReference(i::Isolate* isolate, i::Address* obj) {
   i::Handle<i::Object> result = isolate->global_handles()->Create(*obj);
 #ifdef VERIFY_HEAP
   if (i::FLAG_verify_heap) {
-    i::Object(*obj)->ObjectVerify(isolate);
+    i::Object(*obj).ObjectVerify(isolate);
   }
 #endif  // VERIFY_HEAP
   return result.location();
@@ -1030,7 +1030,7 @@ i::Address* V8::GlobalizeTracedReference(i::Isolate* isolate, i::Address* obj,
       isolate->global_handles()->CreateTraced(*obj, slot);
 #ifdef VERIFY_HEAP
   if (i::FLAG_verify_heap) {
-    i::Object(*obj)->ObjectVerify(isolate);
+    i::Object(*obj).ObjectVerify(isolate);
   }
 #endif  // VERIFY_HEAP
   return result.location();
@@ -1165,7 +1165,7 @@ EscapableHandleScope::EscapableHandleScope(Isolate* v8_isolate) {
 
 i::Address* EscapableHandleScope::Escape(i::Address* escape_value) {
   i::Heap* heap = reinterpret_cast<i::Isolate*>(GetIsolate())->heap();
-  Utils::ApiCheck(i::Object(*escape_slot_)->IsTheHole(heap->isolate()),
+  Utils::ApiCheck(i::Object(*escape_slot_).IsTheHole(heap->isolate()),
                   "EscapableHandleScope::Escape", "Escape value set twice");
   if (escape_value == nullptr) {
     *escape_slot_ = i::ReadOnlyRoots(heap).undefined_value()->ptr();
@@ -1419,8 +1419,8 @@ void FunctionTemplate::SetPrototypeProviderTemplate(
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   i::Handle<i::Object> result = Utils::OpenHandle(*prototype_provider);
   auto info = Utils::OpenHandle(this);
-  CHECK(info->GetPrototypeTemplate()->IsUndefined(i_isolate));
-  CHECK(info->GetParentTemplate()->IsUndefined(i_isolate));
+  CHECK(info->GetPrototypeTemplate().IsUndefined(i_isolate));
+  CHECK(info->GetParentTemplate().IsUndefined(i_isolate));
   i::FunctionTemplateInfo::SetPrototypeProviderTemplate(i_isolate, info,
                                                         result);
 }
@@ -1437,7 +1437,7 @@ void FunctionTemplate::Inherit(v8::Local<FunctionTemplate> value) {
   EnsureNotInstantiated(info, "v8::FunctionTemplate::Inherit");
   i::Isolate* i_isolate = info->GetIsolate();
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
-  CHECK(info->GetPrototypeProviderTemplate()->IsUndefined(i_isolate));
+  CHECK(info->GetPrototypeProviderTemplate().IsUndefined(i_isolate));
   i::FunctionTemplateInfo::SetParentTemplate(i_isolate, info,
                                              Utils::OpenHandle(*value));
 }
@@ -1497,7 +1497,7 @@ MaybeLocal<FunctionTemplate> FunctionTemplate::FromSnapshot(Isolate* isolate,
   int int_index = static_cast<int>(index);
   if (int_index < serialized_objects->length()) {
     i::Object info = serialized_objects->get(int_index);
-    if (info->IsFunctionTemplateInfo()) {
+    if (info.IsFunctionTemplateInfo()) {
       return Utils::ToLocal(i::Handle<i::FunctionTemplateInfo>(
           i::FunctionTemplateInfo::cast(info), i_isolate));
     }
@@ -1605,7 +1605,7 @@ Local<ObjectTemplate> FunctionTemplate::InstanceTemplate() {
   }
   i::Isolate* isolate = handle->GetIsolate();
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
-  if (handle->GetInstanceTemplate()->IsUndefined(isolate)) {
+  if (handle->GetInstanceTemplate().IsUndefined(isolate)) {
     Local<ObjectTemplate> templ =
         ObjectTemplate::New(isolate, ToApiHandle<FunctionTemplate>(handle));
     i::FunctionTemplateInfo::SetInstanceTemplate(isolate, handle,
@@ -1713,7 +1713,7 @@ MaybeLocal<ObjectTemplate> ObjectTemplate::FromSnapshot(Isolate* isolate,
   int int_index = static_cast<int>(index);
   if (int_index < serialized_objects->length()) {
     i::Object info = serialized_objects->get(int_index);
-    if (info->IsObjectTemplateInfo()) {
+    if (info.IsObjectTemplateInfo()) {
       return Utils::ToLocal(i::Handle<i::ObjectTemplateInfo>(
           i::ObjectTemplateInfo::cast(info), i_isolate));
     }
@@ -1727,7 +1727,7 @@ static i::Handle<i::FunctionTemplateInfo> EnsureConstructor(
     i::Isolate* isolate,
     ObjectTemplate* object_template) {
   i::Object obj = Utils::OpenHandle(object_template)->constructor();
-  if (!obj->IsUndefined(isolate)) {
+  if (!obj.IsUndefined(isolate)) {
     i::FunctionTemplateInfo info = i::FunctionTemplateInfo::cast(obj);
     return i::Handle<i::FunctionTemplateInfo>(info, isolate);
   }
@@ -2119,7 +2119,7 @@ int UnboundScript::GetLineNumber(int code_pos) {
       i::Handle<i::SharedFunctionInfo>::cast(Utils::OpenHandle(this));
   i::Isolate* isolate = obj->GetIsolate();
   LOG_API(isolate, UnboundScript, GetLineNumber);
-  if (obj->script()->IsScript()) {
+  if (obj->script().IsScript()) {
     i::Handle<i::Script> script(i::Script::cast(obj->script()), isolate);
     return i::Script::GetLineNumber(script, code_pos);
   } else {
@@ -2133,7 +2133,7 @@ Local<Value> UnboundScript::GetScriptName() {
       i::Handle<i::SharedFunctionInfo>::cast(Utils::OpenHandle(this));
   i::Isolate* isolate = obj->GetIsolate();
   LOG_API(isolate, UnboundScript, GetName);
-  if (obj->script()->IsScript()) {
+  if (obj->script().IsScript()) {
     i::Object name = i::Script::cast(obj->script())->name();
     return Utils::ToLocal(i::Handle<i::Object>(name, isolate));
   } else {
@@ -2147,7 +2147,7 @@ Local<Value> UnboundScript::GetSourceURL() {
       i::Handle<i::SharedFunctionInfo>::cast(Utils::OpenHandle(this));
   i::Isolate* isolate = obj->GetIsolate();
   LOG_API(isolate, UnboundScript, GetSourceURL);
-  if (obj->script()->IsScript()) {
+  if (obj->script().IsScript()) {
     i::Object url = i::Script::cast(obj->script())->source_url();
     return Utils::ToLocal(i::Handle<i::Object>(url, isolate));
   } else {
@@ -2161,7 +2161,7 @@ Local<Value> UnboundScript::GetSourceMappingURL() {
       i::Handle<i::SharedFunctionInfo>::cast(Utils::OpenHandle(this));
   i::Isolate* isolate = obj->GetIsolate();
   LOG_API(isolate, UnboundScript, GetSourceMappingURL);
-  if (obj->script()->IsScript()) {
+  if (obj->script().IsScript()) {
     i::Object url = i::Script::cast(obj->script())->source_mapping_url();
     return Utils::ToLocal(i::Handle<i::Object>(url, isolate));
   } else {
@@ -2719,7 +2719,7 @@ void v8::TryCatch::operator delete[](void*, size_t) { base::OS::Abort(); }
 
 bool v8::TryCatch::HasCaught() const {
   return !i::Object(reinterpret_cast<i::Address>(exception_))
-              ->IsTheHole(isolate_);
+              .IsTheHole(isolate_);
 }
 
 
@@ -2754,7 +2754,7 @@ v8::Local<Value> v8::TryCatch::Exception() const {
 MaybeLocal<Value> v8::TryCatch::StackTrace(Local<Context> context) const {
   if (!HasCaught()) return v8::Local<Value>();
   i::Object raw_obj(reinterpret_cast<i::Address>(exception_));
-  if (!raw_obj->IsJSObject()) return v8::Local<Value>();
+  if (!raw_obj.IsJSObject()) return v8::Local<Value>();
   PREPARE_FOR_EXECUTION(context, TryCatch, StackTrace, Value);
   i::Handle<i::JSObject> obj(i::JSObject::cast(raw_obj), isolate_);
   i::Handle<i::String> name = isolate->factory()->stack_string();
@@ -2772,8 +2772,8 @@ MaybeLocal<Value> v8::TryCatch::StackTrace(Local<Context> context) const {
 
 v8::Local<v8::Message> v8::TryCatch::Message() const {
   i::Object message(reinterpret_cast<i::Address>(message_obj_));
-  DCHECK(message->IsJSMessageObject() || message->IsTheHole(isolate_));
-  if (HasCaught() && !message->IsTheHole(isolate_)) {
+  DCHECK(message.IsJSMessageObject() || message.IsTheHole(isolate_));
+  if (HasCaught() && !message.IsTheHole(isolate_)) {
     return v8::Utils::MessageToLocal(i::Handle<i::Object>(message, isolate_));
   } else {
     return v8::Local<v8::Message>();
@@ -2794,8 +2794,8 @@ void v8::TryCatch::Reset() {
 
 void v8::TryCatch::ResetInternal() {
   i::Object the_hole = i::ReadOnlyRoots(isolate_).the_hole_value();
-  exception_ = reinterpret_cast<void*>(the_hole->ptr());
-  message_obj_ = reinterpret_cast<void*>(the_hole->ptr());
+  exception_ = reinterpret_cast<void*>(the_hole.ptr());
+  message_obj_ = reinterpret_cast<void*>(the_hole.ptr());
 }
 
 
@@ -4911,7 +4911,7 @@ MaybeLocal<Object> Function::NewInstanceWithSideEffectType(
           i::JSFunction::cast(*self)->shared()->IsApiFunction());
     i::Object obj =
         i::JSFunction::cast(*self)->shared()->get_api_func_data()->call_code();
-    if (obj->IsCallHandlerInfo()) {
+    if (obj.IsCallHandlerInfo()) {
       i::CallHandlerInfo handler_info = i::CallHandlerInfo::cast(obj);
       if (!handler_info->IsSideEffectFreeCallHandlerInfo()) {
         handler_info->SetNextCallHasNoSideEffect();
@@ -4925,7 +4925,7 @@ MaybeLocal<Object> Function::NewInstanceWithSideEffectType(
   if (should_set_has_no_side_effect) {
     i::Object obj =
         i::JSFunction::cast(*self)->shared()->get_api_func_data()->call_code();
-    if (obj->IsCallHandlerInfo()) {
+    if (obj.IsCallHandlerInfo()) {
       i::CallHandlerInfo handler_info = i::CallHandlerInfo::cast(obj);
       if (has_pending_exception) {
         // Restore the map if an exception prevented restoration.
@@ -5039,7 +5039,7 @@ ScriptOrigin Function::GetScriptOrigin() const {
     return v8::ScriptOrigin(Local<Value>());
   }
   auto func = i::Handle<i::JSFunction>::cast(self);
-  if (func->shared()->script()->IsScript()) {
+  if (func->shared()->script().IsScript()) {
     i::Handle<i::Script> script(i::Script::cast(func->shared()->script()),
                                 func->GetIsolate());
     return GetScriptOriginForScript(func->GetIsolate(), script);
@@ -5057,7 +5057,7 @@ int Function::GetScriptLineNumber() const {
     return kLineOffsetNotFound;
   }
   auto func = i::Handle<i::JSFunction>::cast(self);
-  if (func->shared()->script()->IsScript()) {
+  if (func->shared()->script().IsScript()) {
     i::Handle<i::Script> script(i::Script::cast(func->shared()->script()),
                                 func->GetIsolate());
     return i::Script::GetLineNumber(script, func->shared()->StartPosition());
@@ -5072,7 +5072,7 @@ int Function::GetScriptColumnNumber() const {
     return kLineOffsetNotFound;
   }
   auto func = i::Handle<i::JSFunction>::cast(self);
-  if (func->shared()->script()->IsScript()) {
+  if (func->shared()->script().IsScript()) {
     i::Handle<i::Script> script(i::Script::cast(func->shared()->script()),
                                 func->GetIsolate());
     return i::Script::GetColumnNumber(script, func->shared()->StartPosition());
@@ -5087,7 +5087,7 @@ int Function::ScriptId() const {
     return v8::UnboundScript::kNoScriptId;
   }
   auto func = i::Handle<i::JSFunction>::cast(self);
-  if (!func->shared()->script()->IsScript()) {
+  if (!func->shared()->script().IsScript()) {
     return v8::UnboundScript::kNoScriptId;
   }
   i::Handle<i::Script> script(i::Script::cast(func->shared()->script()),
@@ -5705,7 +5705,7 @@ void v8::Object::SetAlignedPointerInInternalFields(int argc, int indices[],
 
 static void* ExternalValue(i::Object obj) {
   // Obscure semantics for undefined, but somehow checked in our unit tests...
-  if (obj->IsUndefined()) {
+  if (obj.IsUndefined()) {
     return nullptr;
   }
   i::Object foreign = i::JSObject::cast(obj)->GetEmbedderField(0);
@@ -5921,7 +5921,7 @@ static i::Handle<ObjectType> CreateEnvironment(
       // Migrate security handlers from global_template to
       // proxy_template.  Temporarily removing access check
       // information from the global template.
-      if (!global_constructor->GetAccessCheckInfo()->IsUndefined(isolate)) {
+      if (!global_constructor->GetAccessCheckInfo().IsUndefined(isolate)) {
         i::FunctionTemplateInfo::SetAccessCheckInfo(
             isolate, proxy_constructor,
             i::handle(global_constructor->GetAccessCheckInfo(), isolate));
@@ -5937,7 +5937,7 @@ static i::Handle<ObjectType> CreateEnvironment(
       // interceptors, we need to replace them temporarily with noop
       // interceptors, so the map is correctly marked as having interceptors,
       // but we don't invoke any.
-      if (!global_constructor->GetNamedPropertyHandler()->IsUndefined(
+      if (!global_constructor->GetNamedPropertyHandler().IsUndefined(
               isolate)) {
         named_interceptor =
             handle(global_constructor->GetNamedPropertyHandler(), isolate);
@@ -5945,7 +5945,7 @@ static i::Handle<ObjectType> CreateEnvironment(
             isolate, global_constructor,
             i::ReadOnlyRoots(isolate).noop_interceptor_info_handle());
       }
-      if (!global_constructor->GetIndexedPropertyHandler()->IsUndefined(
+      if (!global_constructor->GetIndexedPropertyHandler().IsUndefined(
               isolate)) {
         indexed_interceptor =
             handle(global_constructor->GetIndexedPropertyHandler(), isolate);
@@ -6136,7 +6136,7 @@ void Context::AllowCodeGenerationFromStrings(bool allow) {
 
 bool Context::IsCodeGenerationFromStringsAllowed() {
   i::Handle<i::Context> context = Utils::OpenHandle(this);
-  return !context->allow_code_gen_from_strings()->IsFalse(
+  return !context->allow_code_gen_from_strings().IsFalse(
       context->GetIsolate());
 }
 
@@ -6153,7 +6153,7 @@ i::Address* GetSerializedDataFromFixedArray(i::Isolate* isolate,
   if (index < static_cast<size_t>(list->length())) {
     int int_index = static_cast<int>(index);
     i::Object object = list->get(int_index);
-    if (!object->IsTheHole(isolate)) {
+    if (!object.IsTheHole(isolate)) {
       list->set_the_hole(isolate, int_index);
       // Shrink the list so that the last element is not the hole (unless it's
       // the first element, because we don't want to end up with a non-canonical
@@ -6635,7 +6635,7 @@ double v8::NumberObject::ValueOf() const {
   i::Handle<i::JSValue> jsvalue = i::Handle<i::JSValue>::cast(obj);
   i::Isolate* isolate = jsvalue->GetIsolate();
   LOG_API(isolate, NumberObject, NumberValue);
-  return jsvalue->value()->Number();
+  return jsvalue->value().Number();
 }
 
 Local<v8::Value> v8::BigIntObject::New(Isolate* isolate, int64_t value) {
@@ -6676,7 +6676,7 @@ bool v8::BooleanObject::ValueOf() const {
   i::Handle<i::JSValue> jsvalue = i::Handle<i::JSValue>::cast(obj);
   i::Isolate* isolate = jsvalue->GetIsolate();
   LOG_API(isolate, BooleanObject, BooleanValue);
-  return jsvalue->value()->IsTrue(isolate);
+  return jsvalue->value().IsTrue(isolate);
 }
 
 
@@ -6742,7 +6742,7 @@ double v8::Date::ValueOf() const {
   i::Handle<i::JSDate> jsdate = i::Handle<i::JSDate>::cast(obj);
   i::Isolate* isolate = jsdate->GetIsolate();
   LOG_API(isolate, Date, NumberValue);
-  return jsdate->value()->Number();
+  return jsdate->value().Number();
 }
 
 // Assert that the static TimeZoneDetection cast in
@@ -6835,10 +6835,10 @@ Local<v8::Array> v8::Array::New(Isolate* isolate, Local<Value>* elements,
 uint32_t v8::Array::Length() const {
   i::Handle<i::JSArray> obj = Utils::OpenHandle(this);
   i::Object length = obj->length();
-  if (length->IsSmi()) {
+  if (length.IsSmi()) {
     return i::Smi::ToInt(length);
   } else {
-    return static_cast<uint32_t>(length->Number());
+    return static_cast<uint32_t>(length.Number());
   }
 }
 
@@ -7541,7 +7541,7 @@ Local<ArrayBuffer> v8::ArrayBufferView::Buffer() {
   if (obj->IsJSDataView()) {
     i::Handle<i::JSDataView> data_view(i::JSDataView::cast(*obj),
                                        obj->GetIsolate());
-    DCHECK(data_view->buffer()->IsJSArrayBuffer());
+    DCHECK(data_view->buffer().IsJSArrayBuffer());
     buffer = i::handle(i::JSArrayBuffer::cast(data_view->buffer()),
                        data_view->GetIsolate());
   } else {
@@ -8831,7 +8831,7 @@ void Isolate::RemoveMessageListeners(MessageCallback that) {
   i::DisallowHeapAllocation no_gc;
   i::TemplateList listeners = isolate->heap()->message_listeners();
   for (int i = 0; i < listeners->length(); i++) {
-    if (listeners->get(i)->IsUndefined(isolate)) continue;  // skip deleted ones
+    if (listeners->get(i).IsUndefined(isolate)) continue;  // skip deleted ones
     i::FixedArray listener = i::FixedArray::cast(listeners->get(i));
     i::Foreign callback_obj = i::Foreign::cast(listener->get(0));
     if (callback_obj->foreign_address() == FUNCTION_ADDR(that)) {
@@ -9060,7 +9060,7 @@ void debug::SetContextId(Local<Context> context, int id) {
 
 int debug::GetContextId(Local<Context> context) {
   i::Object value = Utils::OpenHandle(*context)->debug_context_id();
-  return (value->IsSmi()) ? i::Smi::ToInt(value) : 0;
+  return (value.IsSmi()) ? i::Smi::ToInt(value) : 0;
 }
 
 void debug::SetInspector(Isolate* isolate,
@@ -9195,7 +9195,7 @@ std::vector<int> debug::Script::LineEnds() const {
   i::Isolate* isolate = script->GetIsolate();
   i::HandleScope scope(isolate);
   i::Script::InitLineEnds(script);
-  CHECK(script->line_ends()->IsFixedArray());
+  CHECK(script->line_ends().IsFixedArray());
   i::Handle<i::FixedArray> line_ends(i::FixedArray::cast(script->line_ends()),
                                      isolate);
   std::vector<int> result(line_ends->length());
@@ -9241,7 +9241,7 @@ Maybe<int> debug::Script::ContextId() const {
   i::HandleScope handle_scope(isolate);
   i::Handle<i::Script> script = Utils::OpenHandle(this);
   i::Object value = script->context_data();
-  if (value->IsSmi()) return Just(i::Smi::ToInt(value));
+  if (value.IsSmi()) return Just(i::Smi::ToInt(value));
   return Nothing<int>();
 }
 
@@ -9288,7 +9288,7 @@ bool debug::Script::GetPossibleBreakpoints(
   }
 
   i::Script::InitLineEnds(script);
-  CHECK(script->line_ends()->IsFixedArray());
+  CHECK(script->line_ends().IsFixedArray());
   i::Isolate* isolate = script->GetIsolate();
   i::Handle<i::FixedArray> line_ends =
       i::Handle<i::FixedArray>::cast(i::handle(script->line_ends(), isolate));
@@ -9348,7 +9348,7 @@ int debug::Script::GetSourceOffset(const debug::Location& location) const {
   }
 
   i::Script::InitLineEnds(script);
-  CHECK(script->line_ends()->IsFixedArray());
+  CHECK(script->line_ends().IsFixedArray());
   i::Handle<i::FixedArray> line_ends = i::Handle<i::FixedArray>::cast(
       i::handle(script->line_ends(), script->GetIsolate()));
   CHECK(line_ends->length());
@@ -9671,7 +9671,7 @@ v8::Local<v8::StackTrace> debug::GetDetailedStackTrace(
 MaybeLocal<debug::Script> debug::GeneratorObject::Script() {
   i::Handle<i::JSGeneratorObject> obj = Utils::OpenHandle(this);
   i::Object maybe_script = obj->function()->shared()->script();
-  if (!maybe_script->IsScript()) return MaybeLocal<debug::Script>();
+  if (!maybe_script.IsScript()) return MaybeLocal<debug::Script>();
   i::Handle<i::Script> script(i::Script::cast(maybe_script), obj->GetIsolate());
   return ToApiHandle<debug::Script>(script);
 }
@@ -9685,7 +9685,7 @@ debug::Location debug::GeneratorObject::SuspendedLocation() {
   i::Handle<i::JSGeneratorObject> obj = Utils::OpenHandle(this);
   CHECK(obj->is_suspended());
   i::Object maybe_script = obj->function()->shared()->script();
-  if (!maybe_script->IsScript()) return debug::Location();
+  if (!maybe_script.IsScript()) return debug::Location();
   i::Isolate* isolate = obj->GetIsolate();
   i::Handle<i::Script> script(i::Script::cast(maybe_script), isolate);
   i::Script::PositionInfo info;
