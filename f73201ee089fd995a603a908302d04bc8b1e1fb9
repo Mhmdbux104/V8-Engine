@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "20a0c7f0_85245cae",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2455,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-06T05:51:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f46b91c_daa653be",
+      "range": {
+        "startLine": 2445,
+        "startChar": 6,
+        "endLine": 2455,
+        "endChar": 7
+      },
+      "revId": "f73201ee089fd995a603a908302d04bc8b1e1fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93532842_ea558fb3",
         "filename": "src/torque/torque-parser.cc",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "af9f80eb_d1328516",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-06T05:51:55Z",
+      "side": 1,
+      "message": "Done, explicitly set to SourcePosition::Invalid() after creating the node.",
+      "parentUuid": "93532842_ea558fb3",
+      "range": {
+        "startLine": 229,
+        "startChar": 20,
+        "endLine": 229,
+        "endChar": 53
+      },
+      "revId": "f73201ee089fd995a603a908302d04bc8b1e1fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ddf9aa32_b1a220ed",
         "filename": "test/unittests/torque/ls-server-data-unittest.cc",
         "patchSetId": 3
@@ -62,6 +110,24 @@
       "revId": "f73201ee089fd995a603a908302d04bc8b1e1fb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f1f21a6_26e0aa25",
+        "filename": "test/unittests/torque/ls-server-data-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-06T05:51:55Z",
+      "side": 1,
+      "message": "That test would currently fail. \"otherwise goto Bailout\" is considered a \"goto\" statement, which are implemented in another CL (https://crrev.com/c/1594433). I will add a test case there to test this though.",
+      "parentUuid": "ddf9aa32_b1a220ed",
+      "revId": "f73201ee089fd995a603a908302d04bc8b1e1fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
