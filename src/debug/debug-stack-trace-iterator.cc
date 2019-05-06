@@ -71,7 +71,7 @@ int DebugStackTraceIterator::GetContextId() const {
   if (context->IsContext()) {
     Object value =
         Context::cast(*context)->native_context()->debug_context_id();
-    if (value->IsSmi()) return Smi::ToInt(value);
+    if (value.IsSmi()) return Smi::ToInt(value);
   }
   return 0;
 }

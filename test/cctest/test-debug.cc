@@ -4298,7 +4298,7 @@ i::MaybeHandle<i::Script> FindScript(
   Handle<i::String> i_name =
       isolate->factory()->NewStringFromAsciiChecked(name);
   for (const auto& script : scripts) {
-    if (!script->name()->IsString()) continue;
+    if (!script->name().IsString()) continue;
     if (i_name->Equals(i::String::cast(script->name()))) return script;
   }
   return i::MaybeHandle<i::Script>();
@@ -4327,7 +4327,7 @@ UNINITIALIZED_TEST(LoadedAtStartupScripts) {
       for (i::Script script = iterator.Next(); !script.is_null();
            script = iterator.Next()) {
         if (script->type() == i::Script::TYPE_NATIVE &&
-            script->name()->IsUndefined(i_isolate)) {
+            script->name().IsUndefined(i_isolate)) {
           continue;
         }
         ++count_by_type[script->type()];

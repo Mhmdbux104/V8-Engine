@@ -86,7 +86,7 @@ bool CallOptimization::IsCompatibleReceiverMap(Handle<Map> map,
         JSObject object = *api_holder;
         while (true) {
           Object prototype = object->map()->prototype();
-          if (!prototype->IsJSObject()) return false;
+          if (!prototype.IsJSObject()) return false;
           if (prototype == *holder) return true;
           object = JSObject::cast(prototype);
         }
@@ -98,11 +98,11 @@ bool CallOptimization::IsCompatibleReceiverMap(Handle<Map> map,
 
 void CallOptimization::Initialize(
     Isolate* isolate, Handle<FunctionTemplateInfo> function_template_info) {
-  if (function_template_info->call_code()->IsUndefined(isolate)) return;
+  if (function_template_info->call_code().IsUndefined(isolate)) return;
   api_call_info_ = handle(
       CallHandlerInfo::cast(function_template_info->call_code()), isolate);
 
-  if (!function_template_info->signature()->IsUndefined(isolate)) {
+  if (!function_template_info->signature().IsUndefined(isolate)) {
     expected_receiver_type_ =
         handle(FunctionTemplateInfo::cast(function_template_info->signature()),
                isolate);
@@ -125,10 +125,10 @@ void CallOptimization::AnalyzePossibleApiFunction(Isolate* isolate,
                                     isolate);
 
   // Require a C++ callback.
-  if (info->call_code()->IsUndefined(isolate)) return;
+  if (info->call_code().IsUndefined(isolate)) return;
   api_call_info_ = handle(CallHandlerInfo::cast(info->call_code()), isolate);
 
-  if (!info->signature()->IsUndefined(isolate)) {
+  if (!info->signature().IsUndefined(isolate)) {
     expected_receiver_type_ =
         handle(FunctionTemplateInfo::cast(info->signature()), isolate);
   }

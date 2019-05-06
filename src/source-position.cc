@@ -11,7 +11,7 @@ namespace internal {
 
 std::ostream& operator<<(std::ostream& out, const SourcePositionInfo& pos) {
   out << "<";
-  if (!pos.script.is_null() && pos.script->name()->IsString()) {
+  if (!pos.script.is_null() && pos.script->name().IsString()) {
     out << String::cast(pos.script->name())->ToCString(DISALLOW_NULLS).get();
   } else {
     out << "unknown";
@@ -84,13 +84,13 @@ void SourcePosition::Print(std::ostream& out,
                            SharedFunctionInfo function) const {
   Script::PositionInfo pos;
   Object source_name;
-  if (function->script()->IsScript()) {
+  if (function->script().IsScript()) {
     Script script = Script::cast(function->script());
     source_name = script->name();
     script->GetPositionInfo(ScriptOffset(), &pos, Script::WITH_OFFSET);
   }
   out << "<";
-  if (source_name->IsString()) {
+  if (source_name.IsString()) {
     out << String::cast(source_name)
                ->ToCString(DISALLOW_NULLS, ROBUST_STRING_TRAVERSAL)
                .get();
@@ -136,7 +136,7 @@ SourcePositionInfo::SourcePositionInfo(SourcePosition pos,
                                        Handle<SharedFunctionInfo> f)
     : position(pos),
       shared(f),
-      script(f.is_null() || !f->script()->IsScript()
+      script(f.is_null() || !f->script().IsScript()
                  ? Handle<Script>::null()
                  : handle(Script::cast(f->script()), f->GetIsolate())) {
   if (!script.is_null()) {

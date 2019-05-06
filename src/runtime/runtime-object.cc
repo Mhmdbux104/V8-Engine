@@ -102,7 +102,7 @@ bool DeleteObjectPropertyFast(Isolate* isolate, Handle<JSReceiver> receiver,
   if (!details.IsConfigurable()) return false;
   // (4) The map must have a back pointer.
   Object backpointer = map->GetBackPointer();
-  if (!backpointer->IsMap()) return false;
+  if (!backpointer.IsMap()) return false;
   // (5) The last transition must have been caused by adding a property
   // (and not any kind of special transition).
   if (Map::cast(backpointer)->NumberOfOwnDescriptors() != nof - 1) return false;
@@ -520,7 +520,7 @@ RUNTIME_FUNCTION(Runtime_GetProperty) {
           PropertyCell cell = dictionary->CellAt(entry);
           if (cell->property_details().kind() == kData) {
             Object value = cell->value();
-            if (!value->IsTheHole(isolate)) return value;
+            if (!value.IsTheHole(isolate)) return value;
             // If value is the hole (meaning, absent) do the general lookup.
           }
         }
@@ -885,7 +885,7 @@ RUNTIME_FUNCTION(Runtime_IsJSReceiver) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
   CONVERT_ARG_CHECKED(Object, obj, 0);
-  return isolate->heap()->ToBoolean(obj->IsJSReceiver());
+  return isolate->heap()->ToBoolean(obj.IsJSReceiver());
 }
 
 
@@ -893,7 +893,7 @@ RUNTIME_FUNCTION(Runtime_ClassOf) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
   CONVERT_ARG_CHECKED(Object, obj, 0);
-  if (!obj->IsJSReceiver()) return ReadOnlyRoots(isolate).null_value();
+  if (!obj.IsJSReceiver()) return ReadOnlyRoots(isolate).null_value();
   return JSReceiver::cast(obj)->class_name();
 }
 

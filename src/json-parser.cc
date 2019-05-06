@@ -331,7 +331,7 @@ Handle<Object> JsonParser<Char>::ParseJsonValue() {
   }
 
   if (stack_check.InterruptRequested() &&
-      isolate_->stack_guard()->HandleInterrupts()->IsException(isolate_)) {
+      isolate_->stack_guard()->HandleInterrupts().IsException(isolate_)) {
     return Handle<Object>::null();
   }
 
@@ -937,12 +937,12 @@ Handle<String> JsonParser<Char>::ScanJsonString() {
     Handle<String> result;
     while (true) {
       Object element = string_table->KeyAt(entry);
-      if (element->IsUndefined(isolate())) {
+      if (element.IsUndefined(isolate())) {
         // Lookup failure.
         result = Internalize(position_, length);
         break;
       }
-      if (!element->IsTheHole(isolate())) {
+      if (!element.IsTheHole(isolate())) {
         DisallowHeapAllocation no_gc;
         Vector<const Char> string_vector(chars_ + position_, length);
         if (String::cast(element)->IsOneByteEqualTo(

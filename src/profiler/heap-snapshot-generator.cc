@@ -528,7 +528,7 @@ void V8HeapExplorer::ExtractLocation(HeapEntry* entry, HeapObject object) {
 
 void V8HeapExplorer::ExtractLocationForJSFunction(HeapEntry* entry,
                                                   JSFunction func) {
-  if (!func->shared()->script()->IsScript()) return;
+  if (!func->shared()->script().IsScript()) return;
   Script script = Script::cast(func->shared()->script());
   int scriptId = script->id();
   int start = func->shared()->StartPosition();
@@ -584,9 +584,8 @@ HeapEntry* V8HeapExplorer::AddEntry(HeapObject object) {
     return AddEntry(object, HeapEntry::kCode, names_->GetName(name));
   } else if (object->IsScript()) {
     Object name = Script::cast(object)->name();
-    return AddEntry(
-        object, HeapEntry::kCode,
-        name->IsString() ? names_->GetName(String::cast(name)) : "");
+    return AddEntry(object, HeapEntry::kCode,
+                    name.IsString() ? names_->GetName(String::cast(name)) : "");
   } else if (object->IsNativeContext()) {
     return AddEntry(object, HeapEntry::kHidden, "system / NativeContext");
   } else if (object->IsContext()) {
@@ -813,8 +812,8 @@ void V8HeapExplorer::ExtractJSObjectReferences(HeapEntry* entry,
     JSFunction js_fun = JSFunction::cast(js_obj);
     if (js_fun->has_prototype_slot()) {
       Object proto_or_map = js_fun->prototype_or_initial_map();
-      if (!proto_or_map->IsTheHole(isolate)) {
-        if (!proto_or_map->IsMap()) {
+      if (!proto_or_map.IsTheHole(isolate)) {
+        if (!proto_or_map.IsMap()) {
           SetPropertyReference(entry, roots.prototype_string(), proto_or_map,
                                nullptr,
                                JSFunction::kPrototypeOrInitialMapOffset);
@@ -1033,11 +1032,11 @@ void V8HeapExplorer::ExtractMapReferences(HeapEntry* entry, Map map) {
                          Map::kLayoutDescriptorOffset);
   }
   Object constructor_or_backpointer = map->constructor_or_backpointer();
-  if (constructor_or_backpointer->IsMap()) {
+  if (constructor_or_backpointer.IsMap()) {
     TagObject(constructor_or_backpointer, "(back pointer)");
     SetInternalReference(entry, "back_pointer", constructor_or_backpointer,
                          Map::kConstructorOrBackPointerOffset);
-  } else if (constructor_or_backpointer->IsFunctionTemplateInfo()) {
+  } else if (constructor_or_backpointer.IsFunctionTemplateInfo()) {
     TagObject(constructor_or_backpointer, "(constructor function data)");
     SetInternalReference(entry, "constructor_function_data",
                          constructor_or_backpointer,
@@ -1064,7 +1063,7 @@ void V8HeapExplorer::ExtractSharedFunctionInfoReferences(
                   "(%s code)", Code::Kind2String(shared->GetCode()->kind())));
   }
 
-  if (shared->name_or_scope_info()->IsScopeInfo()) {
+  if (shared->name_or_scope_info().IsScopeInfo()) {
     TagObject(shared->name_or_scope_info(), "(function scope info)");
   }
   SetInternalReference(entry, "name_or_scope_info",
@@ -1334,15 +1333,15 @@ void V8HeapExplorer::ExtractPropertyReferences(JSObject js_obj,
 void V8HeapExplorer::ExtractAccessorPairProperty(HeapEntry* entry, Name key,
                                                  Object callback_obj,
                                                  int field_offset) {
-  if (!callback_obj->IsAccessorPair()) return;
+  if (!callback_obj.IsAccessorPair()) return;
   AccessorPair accessors = AccessorPair::cast(callback_obj);
   SetPropertyReference(entry, key, accessors, nullptr, field_offset);
   Object getter = accessors->getter();
-  if (!getter->IsOddball()) {
+  if (!getter.IsOddball()) {
     SetPropertyReference(entry, key, getter, "get %s");
   }
   Object setter = accessors->setter();
-  if (!setter->IsOddball()) {
+  if (!setter.IsOddball()) {
     SetPropertyReference(entry, key, setter, "set %s");
   }
 }
@@ -1356,7 +1355,7 @@ void V8HeapExplorer::ExtractElementReferences(JSObject js_obj,
                      ? Smi::ToInt(JSArray::cast(js_obj)->length())
                      : elements->length();
     for (int i = 0; i < length; ++i) {
-      if (!elements->get(i)->IsTheHole(roots)) {
+      if (!elements->get(i).IsTheHole(roots)) {
         SetElementReference(entry, i, elements->get(i));
       }
     }
@@ -1366,8 +1365,8 @@ void V8HeapExplorer::ExtractElementReferences(JSObject js_obj,
     for (int i = 0; i < length; ++i) {
       Object k = dictionary->KeyAt(i);
       if (!dictionary->IsKey(roots, k)) continue;
-      DCHECK(k->IsNumber());
-      uint32_t index = static_cast<uint32_t>(k->Number());
+      DCHECK(k.IsNumber());
+      uint32_t index = static_cast<uint32_t>(k.Number());
       SetElementReference(entry, index, dictionary->ValueAt(i));
     }
   }
@@ -1403,9 +1402,9 @@ String V8HeapExplorer::GetConstructorName(JSObject object) {
 }
 
 HeapEntry* V8HeapExplorer::GetEntry(Object obj) {
-  return obj->IsHeapObject() ? generator_->FindOrAddEntry(
-                                   reinterpret_cast<void*>(obj.ptr()), this)
-                             : nullptr;
+  return obj.IsHeapObject() ? generator_->FindOrAddEntry(
+                                  reinterpret_cast<void*>(obj.ptr()), this)
+                            : nullptr;
 }
 
 class RootsReferencesExtractor : public RootVisitor {
@@ -1496,7 +1495,7 @@ bool V8HeapExplorer::IterateAndExtractReferences(
 
 bool V8HeapExplorer::IsEssentialObject(Object object) {
   ReadOnlyRoots roots(heap_);
-  return object->IsHeapObject() && !object->IsOddball() &&
+  return object.IsHeapObject() && !object.IsOddball() &&
          object != roots.empty_byte_array() &&
          object != roots.empty_fixed_array() &&
          object != roots.empty_weak_fixed_array() &&
@@ -1511,13 +1510,13 @@ bool V8HeapExplorer::IsEssentialObject(Object object) {
 
 bool V8HeapExplorer::IsEssentialHiddenReference(Object parent,
                                                 int field_offset) {
-  if (parent->IsAllocationSite() &&
+  if (parent.IsAllocationSite() &&
       field_offset == AllocationSite::kWeakNextOffset)
     return false;
-  if (parent->IsCodeDataContainer() &&
+  if (parent.IsCodeDataContainer() &&
       field_offset == CodeDataContainer::kNextCodeLinkOffset)
     return false;
-  if (parent->IsContext() &&
+  if (parent.IsContext() &&
       field_offset == Context::OffsetOfElementAt(Context::NEXT_CONTEXT_LINK))
     return false;
   return true;
@@ -1689,7 +1688,7 @@ void V8HeapExplorer::SetGcSubrootReference(Root root, const char* description,
   // Add a shortcut to JS global object reference at snapshot root.
   // That allows the user to easily find global objects. They are
   // also used as starting points in distance calculations.
-  if (is_weak || !child_obj->IsNativeContext()) return;
+  if (is_weak || !child_obj.IsNativeContext()) return;
 
   JSGlobalObject global = Context::cast(child_obj)->global_object();
   if (!global->IsJSGlobalObject()) return;
@@ -1727,11 +1726,11 @@ class GlobalObjectsEnumerator : public RootVisitor {
   void VisitRootPointers(Root root, const char* description,
                          FullObjectSlot start, FullObjectSlot end) override {
     for (FullObjectSlot p = start; p < end; ++p) {
-      if (!(*p)->IsNativeContext()) continue;
+      if (!(*p).IsNativeContext()) continue;
       JSObject proxy = Context::cast(*p)->global_proxy();
       if (!proxy->IsJSGlobalProxy()) continue;
       Object global = proxy->map()->prototype();
-      if (!global->IsJSGlobalObject()) continue;
+      if (!global.IsJSGlobalObject()) continue;
       objects_.push_back(Handle<JSGlobalObject>(JSGlobalObject::cast(global),
                                                 proxy->GetIsolate()));
     }
@@ -1891,7 +1890,7 @@ HeapEntry* NativeObjectsExplorer::EntryForEmbedderGraphNode(
     EmbedderGraphImpl::V8NodeImpl* v8_node =
         static_cast<EmbedderGraphImpl::V8NodeImpl*>(node);
     Object object = v8_node->GetObject();
-    if (object->IsSmi()) return nullptr;
+    if (object.IsSmi()) return nullptr;
     return generator_->FindEntry(
         reinterpret_cast<void*>(Object::cast(object).ptr()));
   }

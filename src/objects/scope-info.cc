@@ -30,22 +30,22 @@ bool ScopeInfo::Equals(ScopeInfo other) const {
   for (int index = 0; index < length(); ++index) {
     Object entry = get(index);
     Object other_entry = other->get(index);
-    if (entry->IsSmi()) {
+    if (entry.IsSmi()) {
       if (entry != other_entry) return false;
     } else {
       if (HeapObject::cast(entry)->map()->instance_type() !=
           HeapObject::cast(other_entry)->map()->instance_type()) {
         return false;
       }
-      if (entry->IsString()) {
+      if (entry.IsString()) {
         if (!String::cast(entry)->Equals(String::cast(other_entry))) {
           return false;
         }
-      } else if (entry->IsScopeInfo()) {
+      } else if (entry.IsScopeInfo()) {
         if (!ScopeInfo::cast(entry)->Equals(ScopeInfo::cast(other_entry))) {
           return false;
         }
-      } else if (entry->IsModuleInfo()) {
+      } else if (entry.IsModuleInfo()) {
         if (!ModuleInfo::cast(entry)->Equals(ModuleInfo::cast(other_entry))) {
           return false;
         }
@@ -567,7 +567,7 @@ bool ScopeInfo::HasSharedFunctionName() const {
 
 void ScopeInfo::SetFunctionName(Object name) {
   DCHECK(HasFunctionName());
-  DCHECK(name->IsString() || name == SharedFunctionInfo::kNoSharedNameSentinel);
+  DCHECK(name.IsString() || name == SharedFunctionInfo::kNoSharedNameSentinel);
   set(FunctionNameInfoIndex(), name);
 }
 
@@ -609,12 +609,12 @@ Object ScopeInfo::InferredFunctionName() const {
 
 String ScopeInfo::FunctionDebugName() const {
   Object name = FunctionName();
-  if (name->IsString() && String::cast(name)->length() > 0) {
+  if (name.IsString() && String::cast(name)->length() > 0) {
     return String::cast(name);
   }
   if (HasInferredFunctionName()) {
     name = InferredFunctionName();
-    if (name->IsString()) return String::cast(name);
+    if (name.IsString()) return String::cast(name);
   }
   return GetReadOnlyRoots().empty_string();
 }

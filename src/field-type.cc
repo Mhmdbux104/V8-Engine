@@ -38,8 +38,8 @@ Handle<FieldType> FieldType::Class(Handle<Map> map, Isolate* isolate) {
 
 // static
 FieldType FieldType::cast(Object object) {
-  DCHECK(object == None() || object == Any() || object->IsMap());
-  return FieldType(object->ptr());
+  DCHECK(object == None() || object == Any() || object.IsMap());
+  return FieldType(object.ptr());
 }
 
 bool FieldType::IsClass() const { return this->IsMap(); }
@@ -79,7 +79,7 @@ void FieldType::PrintTo(std::ostream& os) const {
 bool FieldType::NowContains(Object value) const {
   if (*this == Any()) return true;
   if (*this == None()) return false;
-  if (!value->IsHeapObject()) return false;
+  if (!value.IsHeapObject()) return false;
   return HeapObject::cast(value)->map() == Map::cast(*this);
 }
 

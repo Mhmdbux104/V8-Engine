@@ -36,7 +36,7 @@ MapUpdater::MapUpdater(Isolate* isolate, Handle<Map> old_map)
   // We shouldn't try to update remote objects.
   DCHECK(!old_map->FindRootMap(isolate)
               ->GetConstructor()
-              ->IsFunctionTemplateInfo());
+              .IsFunctionTemplateInfo());
 }
 
 Name MapUpdater::GetKey(int descriptor) const {
@@ -89,7 +89,7 @@ Handle<FieldType> MapUpdater::GetOrComputeFieldType(
   if (location == kField) {
     return handle(GetFieldType(descriptor), isolate_);
   } else {
-    return GetValue(descriptor)->OptimalType(isolate_, representation);
+    return GetValue(descriptor).OptimalType(isolate_, representation);
   }
 }
 
@@ -102,7 +102,7 @@ Handle<FieldType> MapUpdater::GetOrComputeFieldType(
     return handle(descriptors->GetFieldType(descriptor), isolate_);
   } else {
     return descriptors->GetStrongValue(descriptor)
-        ->OptimalType(isolate_, representation);
+        .OptimalType(isolate_, representation);
   }
 }
 

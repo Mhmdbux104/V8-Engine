@@ -80,7 +80,7 @@ bool DebugInfo::HasBreakPoint(Isolate* isolate, int source_position) {
 
   // If there is no break point info object or no break points in the break
   // point info object there is no break point at this code offset.
-  if (break_point_info->IsUndefined(isolate)) return false;
+  if (break_point_info.IsUndefined(isolate)) return false;
   return BreakPointInfo::cast(break_point_info)->GetBreakPointCount(isolate) >
          0;
 }
@@ -89,7 +89,7 @@ bool DebugInfo::HasBreakPoint(Isolate* isolate, int source_position) {
 Object DebugInfo::GetBreakPointInfo(Isolate* isolate, int source_position) {
   DCHECK(HasBreakInfo());
   for (int i = 0; i < break_points()->length(); i++) {
-    if (!break_points()->get(i)->IsUndefined(isolate)) {
+    if (!break_points()->get(i).IsUndefined(isolate)) {
       BreakPointInfo break_point_info =
           BreakPointInfo::cast(break_points()->get(i));
       if (break_point_info->source_position() == source_position) {
@@ -104,7 +104,7 @@ bool DebugInfo::ClearBreakPoint(Isolate* isolate, Handle<DebugInfo> debug_info,
                                 Handle<BreakPoint> break_point) {
   DCHECK(debug_info->HasBreakInfo());
   for (int i = 0; i < debug_info->break_points()->length(); i++) {
-    if (debug_info->break_points()->get(i)->IsUndefined(isolate)) continue;
+    if (debug_info->break_points()->get(i).IsUndefined(isolate)) continue;
     Handle<BreakPointInfo> break_point_info = Handle<BreakPointInfo>(
         BreakPointInfo::cast(debug_info->break_points()->get(i)), isolate);
     if (BreakPointInfo::HasBreakPoint(isolate, break_point_info, break_point)) {
@@ -132,7 +132,7 @@ void DebugInfo::SetBreakPoint(Isolate* isolate, Handle<DebugInfo> debug_info,
   static const int kNoBreakPointInfo = -1;
   int index = kNoBreakPointInfo;
   for (int i = 0; i < debug_info->break_points()->length(); i++) {
-    if (debug_info->break_points()->get(i)->IsUndefined(isolate)) {
+    if (debug_info->break_points()->get(i).IsUndefined(isolate)) {
       index = i;
       break;
     }
@@ -165,7 +165,7 @@ Handle<Object> DebugInfo::GetBreakPoints(Isolate* isolate,
                                          int source_position) {
   DCHECK(HasBreakInfo());
   Object break_point_info = GetBreakPointInfo(isolate, source_position);
-  if (break_point_info->IsUndefined(isolate)) {
+  if (break_point_info.IsUndefined(isolate)) {
     return isolate->factory()->undefined_value();
   }
   return Handle<Object>(BreakPointInfo::cast(break_point_info)->break_points(),
@@ -177,7 +177,7 @@ int DebugInfo::GetBreakPointCount(Isolate* isolate) {
   DCHECK(HasBreakInfo());
   int count = 0;
   for (int i = 0; i < break_points()->length(); i++) {
-    if (!break_points()->get(i)->IsUndefined(isolate)) {
+    if (!break_points()->get(i).IsUndefined(isolate)) {
       BreakPointInfo break_point_info =
           BreakPointInfo::cast(break_points()->get(i));
       count += break_point_info->GetBreakPointCount(isolate);
@@ -191,7 +191,7 @@ Handle<Object> DebugInfo::FindBreakPointInfo(Isolate* isolate,
                                              Handle<BreakPoint> break_point) {
   DCHECK(debug_info->HasBreakInfo());
   for (int i = 0; i < debug_info->break_points()->length(); i++) {
-    if (!debug_info->break_points()->get(i)->IsUndefined(isolate)) {
+    if (!debug_info->break_points()->get(i).IsUndefined(isolate)) {
       Handle<BreakPointInfo> break_point_info = Handle<BreakPointInfo>(
           BreakPointInfo::cast(debug_info->break_points()->get(i)), isolate);
       if (BreakPointInfo::HasBreakPoint(isolate, break_point_info,
@@ -237,9 +237,9 @@ void BreakPointInfo::ClearBreakPoint(Isolate* isolate,
                                      Handle<BreakPointInfo> break_point_info,
                                      Handle<BreakPoint> break_point) {
   // If there are no break points just ignore.
-  if (break_point_info->break_points()->IsUndefined(isolate)) return;
+  if (break_point_info->break_points().IsUndefined(isolate)) return;
   // If there is a single break point clear it if it is the same.
-  if (!break_point_info->break_points()->IsFixedArray()) {
+  if (!break_point_info->break_points().IsFixedArray()) {
     if (IsEqual(BreakPoint::cast(break_point_info->break_points()),
                 *break_point)) {
       break_point_info->set_break_points(
@@ -248,7 +248,7 @@ void BreakPointInfo::ClearBreakPoint(Isolate* isolate,
     return;
   }
   // If there are multiple break points shrink the array
-  DCHECK(break_point_info->break_points()->IsFixedArray());
+  DCHECK(break_point_info->break_points().IsFixedArray());
   Handle<FixedArray> old_array = Handle<FixedArray>(
       FixedArray::cast(break_point_info->break_points()), isolate);
   Handle<FixedArray> new_array =
@@ -271,14 +271,14 @@ void BreakPointInfo::SetBreakPoint(Isolate* isolate,
                                    Handle<BreakPointInfo> break_point_info,
                                    Handle<BreakPoint> break_point) {
   // If there was no break point objects before just set it.
-  if (break_point_info->break_points()->IsUndefined(isolate)) {
+  if (break_point_info->break_points().IsUndefined(isolate)) {
     break_point_info->set_break_points(*break_point);
     return;
   }
   // If the break point object is the same as before just ignore.
   if (break_point_info->break_points() == *break_point) return;
   // If there was one break point object before replace with array.
-  if (!break_point_info->break_points()->IsFixedArray()) {
+  if (!break_point_info->break_points().IsFixedArray()) {
     Handle<FixedArray> array = isolate->factory()->NewFixedArray(2);
     array->set(0, break_point_info->break_points());
     array->set(1, *break_point);
@@ -304,11 +304,11 @@ bool BreakPointInfo::HasBreakPoint(Isolate* isolate,
                                    Handle<BreakPointInfo> break_point_info,
                                    Handle<BreakPoint> break_point) {
   // No break point.
-  if (break_point_info->break_points()->IsUndefined(isolate)) {
+  if (break_point_info->break_points().IsUndefined(isolate)) {
     return false;
   }
   // Single break point.
-  if (!break_point_info->break_points()->IsFixedArray()) {
+  if (!break_point_info->break_points().IsFixedArray()) {
     return IsEqual(BreakPoint::cast(break_point_info->break_points()),
                    *break_point);
   }
@@ -325,9 +325,9 @@ bool BreakPointInfo::HasBreakPoint(Isolate* isolate,
 // Get the number of break points.
 int BreakPointInfo::GetBreakPointCount(Isolate* isolate) {
   // No break point.
-  if (break_points()->IsUndefined(isolate)) return 0;
+  if (break_points().IsUndefined(isolate)) return 0;
   // Single break point.
-  if (!break_points()->IsFixedArray()) return 1;
+  if (!break_points().IsFixedArray()) return 1;
   // Multiple break points.
   return FixedArray::cast(break_points())->length();
 }

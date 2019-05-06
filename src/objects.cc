@@ -466,7 +466,7 @@ Handle<String> Object::NoSideEffectsToString(Isolate* isolate,
 
     IncrementalStringBuilder builder(isolate);
     builder.AppendCString("Symbol(");
-    if (symbol->name()->IsString()) {
+    if (symbol->name().IsString()) {
       builder.AppendString(handle(String::cast(symbol->name()), isolate));
     }
     builder.AppendCharacter(')');
@@ -616,7 +616,7 @@ bool StrictNumberEquals(double x, double y) {
 }
 
 bool StrictNumberEquals(const Object x, const Object y) {
-  return StrictNumberEquals(x->Number(), y->Number());
+  return StrictNumberEquals(x.Number(), y.Number());
 }
 
 bool StrictNumberEquals(Handle<Object> x, Handle<Object> y) {
@@ -781,13 +781,13 @@ Maybe<bool> Object::Equals(Isolate* isolate, Handle<Object> x,
 
 bool Object::StrictEquals(Object that) {
   if (this->IsNumber()) {
-    if (!that->IsNumber()) return false;
+    if (!that.IsNumber()) return false;
     return StrictNumberEquals(*this, that);
   } else if (this->IsString()) {
-    if (!that->IsString()) return false;
+    if (!that.IsString()) return false;
     return String::cast(*this)->Equals(String::cast(that));
   } else if (this->IsBigInt()) {
-    if (!that->IsBigInt()) return false;
+    if (!that.IsBigInt()) return false;
     return BigInt::EqualToBigInt(BigInt::cast(*this), BigInt::cast(that));
   }
   return *this == that;
@@ -945,7 +945,7 @@ MaybeHandle<FixedArray> CreateListFromArrayLikeFastPath(
       Handle<JSArray> array = Handle<JSArray>::cast(object);
       uint32_t length;
       if (!array->HasArrayPrototype(isolate) ||
-          !array->length()->ToUint32(&length) || !array->HasFastElements() ||
+          !array->length().ToUint32(&length) || !array->HasFastElements() ||
           !JSObject::PrototypeHasNoElements(isolate, *array)) {
         return MaybeHandle<FixedArray>();
       }
@@ -1243,14 +1243,14 @@ Handle<SharedFunctionInfo> FunctionTemplateInfo::GetOrCreateSharedFunctionInfo(
     Isolate* isolate, Handle<FunctionTemplateInfo> info,
     MaybeHandle<Name> maybe_name) {
   Object current_info = info->shared_function_info();
-  if (current_info->IsSharedFunctionInfo()) {
+  if (current_info.IsSharedFunctionInfo()) {
     return handle(SharedFunctionInfo::cast(current_info), isolate);
   }
   Handle<Name> name;
   Handle<String> name_string;
   if (maybe_name.ToHandle(&name) && name->IsString()) {
     name_string = Handle<String>::cast(name);
-  } else if (info->class_name()->IsString()) {
+  } else if (info->class_name().IsString()) {
     name_string = handle(String::cast(info->class_name()), isolate);
   } else {
     name_string = isolate->factory()->empty_string();
@@ -1279,17 +1279,17 @@ bool FunctionTemplateInfo::IsTemplateFor(Map map) {
   // Fetch the constructor function of the object.
   Object cons_obj = map->GetConstructor();
   Object type;
-  if (cons_obj->IsJSFunction()) {
+  if (cons_obj.IsJSFunction()) {
     JSFunction fun = JSFunction::cast(cons_obj);
     type = fun->shared()->function_data();
-  } else if (cons_obj->IsFunctionTemplateInfo()) {
+  } else if (cons_obj.IsFunctionTemplateInfo()) {
     type = FunctionTemplateInfo::cast(cons_obj);
   } else {
     return false;
   }
   // Iterate through the chain of inheriting function templates to
   // see if the required one occurs.
-  while (type->IsFunctionTemplateInfo()) {
+  while (type.IsFunctionTemplateInfo()) {
     if (type == *this) return true;
     type = FunctionTemplateInfo::cast(type)->GetParentTemplate();
   }
@@ -1622,7 +1622,7 @@ Map Object::GetPrototypeChainRootMap(Isolate* isolate) const {
 Smi Object::GetOrCreateHash(Isolate* isolate) {
   DisallowHeapAllocation no_gc;
   Object hash = Object::GetSimpleHash(*this);
-  if (hash->IsSmi()) return Smi::cast(hash);
+  if (hash.IsSmi()) return Smi::cast(hash);
 
   DCHECK(IsJSReceiver());
   return JSReceiver::cast(*this)->GetOrCreateIdentityHash(isolate);
@@ -1631,13 +1631,13 @@ Smi Object::GetOrCreateHash(Isolate* isolate) {
 bool Object::SameValue(Object other) {
   if (other == *this) return true;
 
-  if (IsNumber() && other->IsNumber()) {
-    return SameNumberValue(Number(), other->Number());
+  if (IsNumber() && other.IsNumber()) {
+    return SameNumberValue(Number(), other.Number());
   }
-  if (IsString() && other->IsString()) {
+  if (IsString() && other.IsString()) {
     return String::cast(*this)->Equals(String::cast(other));
   }
-  if (IsBigInt() && other->IsBigInt()) {
+  if (IsBigInt() && other.IsBigInt()) {
     return BigInt::EqualToBigInt(BigInt::cast(*this), BigInt::cast(other));
   }
   return false;
@@ -1646,17 +1646,17 @@ bool Object::SameValue(Object other) {
 bool Object::SameValueZero(Object other) {
   if (other == *this) return true;
 
-  if (IsNumber() && other->IsNumber()) {
+  if (IsNumber() && other.IsNumber()) {
     double this_value = Number();
-    double other_value = other->Number();
+    double other_value = other.Number();
     // +0 == -0 is true
     return this_value == other_value ||
            (std::isnan(this_value) && std::isnan(other_value));
   }
-  if (IsString() && other->IsString()) {
+  if (IsString() && other.IsString()) {
     return String::cast(*this)->Equals(String::cast(other));
   }
-  if (IsBigInt() && other->IsBigInt()) {
+  if (IsBigInt() && other.IsBigInt()) {
     return BigInt::EqualToBigInt(BigInt::cast(*this), BigInt::cast(other));
   }
   return false;
@@ -1817,7 +1817,7 @@ void MaybeObject::ShortPrint(StringStream* accumulator) {
 
 void MaybeObject::ShortPrint(std::ostream& os) { os << Brief(*this); }
 
-Brief::Brief(const Object v) : value(v->ptr()) {}
+Brief::Brief(const Object v) : value(v.ptr()) {}
 Brief::Brief(const MaybeObject v) : value(v.ptr()) {}
 
 std::ostream& operator<<(std::ostream& os, const Brief& v) {
@@ -2125,7 +2125,7 @@ void HeapObject::HeapObjectShortPrint(std::ostream& os) {  // NOLINT
       os << "<Cell value= ";
       HeapStringAllocator allocator;
       StringStream accumulator(&allocator);
-      Cell::cast(*this)->value()->ShortPrint(&accumulator);
+      Cell::cast(*this)->value().ShortPrint(&accumulator);
       os << accumulator.ToCString().get();
       os << '>';
       break;
@@ -2137,7 +2137,7 @@ void HeapObject::HeapObjectShortPrint(std::ostream& os) {  // NOLINT
       os << " value=";
       HeapStringAllocator allocator;
       StringStream accumulator(&allocator);
-      cell->value()->ShortPrint(&accumulator);
+      cell->value().ShortPrint(&accumulator);
       os << accumulator.ToCString().get();
       os << '>';
       break;
@@ -3345,7 +3345,7 @@ Maybe<bool> JSArray::ArraySetLength(Isolate* isolate, Handle<JSArray> a,
     USE(success);
   }
   uint32_t actual_new_len = 0;
-  CHECK(a->length()->ToArrayLength(&actual_new_len));
+  CHECK(a->length().ToArrayLength(&actual_new_len));
   // Steps 19d-v, 21. Return false if there were non-deletable elements.
   bool result = actual_new_len == new_len;
   if (!result) {
@@ -3849,7 +3849,7 @@ bool FixedArray::ContainsSortedNumbers() {
   for (int i = 1; i < length(); ++i) {
     Object a_obj = get(i - 1);
     Object b_obj = get(i);
-    if (!a_obj->IsNumber() || !b_obj->IsNumber()) return false;
+    if (!a_obj.IsNumber() || !b_obj.IsNumber()) return false;
 
     uint32_t a = NumberToUint32(a_obj);
     uint32_t b = NumberToUint32(b_obj);
@@ -4312,12 +4312,12 @@ Handle<Object> AccessorPair::GetComponent(Isolate* isolate,
                                           Handle<AccessorPair> accessor_pair,
                                           AccessorComponent component) {
   Object accessor = accessor_pair->get(component);
-  if (accessor->IsFunctionTemplateInfo()) {
+  if (accessor.IsFunctionTemplateInfo()) {
     return ApiNatives::InstantiateFunction(
                handle(FunctionTemplateInfo::cast(accessor), isolate))
         .ToHandleChecked();
   }
-  if (accessor->IsNull(isolate)) {
+  if (accessor.IsNull(isolate)) {
     return isolate->factory()->undefined_value();
   }
   return handle(accessor, isolate);
@@ -4442,11 +4442,11 @@ void WriteFixedArrayToFlat(FixedArray fixed_array, int length, String separator,
   uint32_t num_separators = 0;
   for (int i = 0; i < length; i++) {
     Object element = fixed_array->get(i);
-    const bool element_is_separator_sequence = element->IsSmi();
+    const bool element_is_separator_sequence = element.IsSmi();
 
     // If element is a Smi, it represents the number of separators to write.
     if (V8_UNLIKELY(element_is_separator_sequence)) {
-      CHECK(element->ToUint32(&num_separators));
+      CHECK(element.ToUint32(&num_separators));
       // Verify that Smis (number of separators) only occur when necessary:
       //   1) at the beginning
       //   2) at the end
@@ -4478,7 +4478,7 @@ void WriteFixedArrayToFlat(FixedArray fixed_array, int length, String separator,
     if (V8_UNLIKELY(element_is_separator_sequence)) {
       num_separators = 0;
     } else {
-      DCHECK(element->IsString());
+      DCHECK(element.IsString());
       String string = String::cast(element);
       const int string_length = string->length();
 
@@ -4659,22 +4659,22 @@ int Script::GetEvalPosition(Isolate* isolate, Handle<Script> script) {
 
 void Script::InitLineEnds(Handle<Script> script) {
   Isolate* isolate = script->GetIsolate();
-  if (!script->line_ends()->IsUndefined(isolate)) return;
+  if (!script->line_ends().IsUndefined(isolate)) return;
   DCHECK(script->type() != Script::TYPE_WASM ||
-         script->source_mapping_url()->IsString());
+         script->source_mapping_url().IsString());
 
   Object src_obj = script->source();
-  if (!src_obj->IsString()) {
-    DCHECK(src_obj->IsUndefined(isolate));
+  if (!src_obj.IsString()) {
+    DCHECK(src_obj.IsUndefined(isolate));
     script->set_line_ends(ReadOnlyRoots(isolate).empty_fixed_array());
   } else {
-    DCHECK(src_obj->IsString());
+    DCHECK(src_obj.IsString());
     Handle<String> src(String::cast(src_obj), isolate);
     Handle<FixedArray> array = String::CalculateLineEnds(isolate, src, true);
     script->set_line_ends(*array);
   }
 
-  DCHECK(script->line_ends()->IsFixedArray());
+  DCHECK(script->line_ends().IsFixedArray());
 }
 
 bool Script::GetPositionInfo(Handle<Script> script, int position,
@@ -4700,7 +4700,7 @@ bool Script::ContainsAsmModule() {
 namespace {
 bool GetPositionInfoSlow(const Script script, int position,
                          Script::PositionInfo* info) {
-  if (!script->source()->IsString()) return false;
+  if (!script->source().IsString()) return false;
   if (position < 0) position = 0;
 
   String source_string = String::cast(script->source());
@@ -4737,11 +4737,11 @@ bool Script::GetPositionInfo(int position, PositionInfo* info,
         ->GetPositionInfo(static_cast<uint32_t>(position), info);
   }
 
-  if (line_ends()->IsUndefined()) {
+  if (line_ends().IsUndefined()) {
     // Slow mode: we do not have line_ends. We have to iterate through source.
     if (!GetPositionInfoSlow(*this, position, info)) return false;
   } else {
-    DCHECK(line_ends()->IsFixedArray());
+    DCHECK(line_ends().IsFixedArray());
     FixedArray ends = FixedArray::cast(line_ends());
 
     const int ends_len = ends->length();
@@ -4785,7 +4785,7 @@ bool Script::GetPositionInfo(int position, PositionInfo* info,
     // Line end is position of the linebreak character.
     info->line_end = SMI_VALUE(ends->get(info->line));
     if (info->line_end > 0) {
-      DCHECK(source()->IsString());
+      DCHECK(source().IsString());
       String src = String::cast(source());
       if (src->length() >= info->line_end &&
           src->Get(info->line_end - 1) == '\r') {
@@ -4832,7 +4832,7 @@ int Script::GetLineNumber(int code_pos) const {
 
 Object Script::GetNameOrSourceURL() {
   // Keep in sync with ScriptNameOrSourceURL in messages.js.
-  if (!source_url()->IsUndefined()) return source_url();
+  if (!source_url().IsUndefined()) return source_url();
   return name();
 }
 
@@ -4855,16 +4855,16 @@ MaybeHandle<SharedFunctionInfo> Script::FindSharedFunctionInfo(
 
 std::unique_ptr<v8::tracing::TracedValue> Script::ToTracedValue() {
   auto value = v8::tracing::TracedValue::Create();
-  if (name()->IsString()) {
+  if (name().IsString()) {
     value->SetString("name", String::cast(name())->ToCString());
   }
   value->SetInteger("lineOffset", line_offset());
   value->SetInteger("columnOffset", column_offset());
-  if (source_mapping_url()->IsString()) {
+  if (source_mapping_url().IsString()) {
     value->SetString("sourceMappingURL",
                      String::cast(source_mapping_url())->ToCString());
   }
-  if (source()->IsString()) {
+  if (source().IsString()) {
     value->SetString("source", String::cast(source())->ToCString());
   }
   return value;
@@ -4900,7 +4900,7 @@ uint32_t SharedFunctionInfo::Hash() {
   // don't use the function's literal id since getting that is slow for compiled
   // funcitons.
   int start_pos = StartPosition();
-  int script_id = script()->IsScript() ? Script::cast(script())->id() : 0;
+  int script_id = script().IsScript() ? Script::cast(script())->id() : 0;
   return static_cast<uint32_t>(base::hash_combine(start_pos, script_id));
 }
 
@@ -4918,7 +4918,7 @@ std::unique_ptr<v8::tracing::TracedValue> SharedFunctionInfo::ToTracedValue() {
   value->SetInteger("formalParameterCount", internal_formal_parameter_count());
   value->SetString("languageMode", LanguageMode2String(language_mode()));
   value->SetString("kind", FunctionKind2String(kind()));
-  if (script()->IsScript()) {
+  if (script().IsScript()) {
     value->SetValue("script", Script::cast(script())->TraceIDRef());
     value->BeginDictionary("sourcePosition");
     Script::PositionInfo info;
@@ -4972,31 +4972,31 @@ Code SharedFunctionInfo::GetCode() const {
 
   Isolate* isolate = GetIsolate();
   Object data = function_data();
-  if (data->IsSmi()) {
+  if (data.IsSmi()) {
     // Holding a Smi means we are a builtin.
     DCHECK(HasBuiltinId());
     return isolate->builtins()->builtin(builtin_id());
-  } else if (data->IsBytecodeArray()) {
+  } else if (data.IsBytecodeArray()) {
     // Having a bytecode array means we are a compiled, interpreted function.
     DCHECK(HasBytecodeArray());
     return isolate->builtins()->builtin(Builtins::kInterpreterEntryTrampoline);
-  } else if (data->IsAsmWasmData()) {
+  } else if (data.IsAsmWasmData()) {
     // Having AsmWasmData means we are an asm.js/wasm function.
     DCHECK(HasAsmWasmData());
     return isolate->builtins()->builtin(Builtins::kInstantiateAsmJs);
-  } else if (data->IsUncompiledData()) {
+  } else if (data.IsUncompiledData()) {
     // Having uncompiled data (with or without scope) means we need to compile.
     DCHECK(HasUncompiledData());
     return isolate->builtins()->builtin(Builtins::kCompileLazy);
-  } else if (data->IsFunctionTemplateInfo()) {
+  } else if (data.IsFunctionTemplateInfo()) {
     // Having a function template info means we are an API function.
     DCHECK(IsApiFunction());
     return isolate->builtins()->builtin(Builtins::kHandleApiCall);
-  } else if (data->IsWasmExportedFunctionData()) {
+  } else if (data.IsWasmExportedFunctionData()) {
     // Having a WasmExportedFunctionData means the code is in there.
     DCHECK(HasWasmExportedFunctionData());
     return wasm_exported_function_data()->wrapper_code();
-  } else if (data->IsInterpreterData()) {
+  } else if (data.IsInterpreterData()) {
     Code code = InterpreterTrampoline();
     DCHECK(code->IsCode());
     DCHECK(code->is_interpreter_trampoline_builtin());
@@ -5074,7 +5074,7 @@ void SharedFunctionInfo::SetScript(Handle<SharedFunctionInfo> shared,
   // This is okay because the gc-time processing of these lists can tolerate
   // duplicates.
   if (script_object->IsScript()) {
-    DCHECK(!shared->script()->IsScript());
+    DCHECK(!shared->script().IsScript());
     Handle<Script> script = Handle<Script>::cast(script_object);
     Handle<WeakFixedArray> list =
         handle(script->shared_function_infos(), isolate);
@@ -5093,7 +5093,7 @@ void SharedFunctionInfo::SetScript(Handle<SharedFunctionInfo> shared,
         isolate->heap()->noscript_shared_function_infos();
     CHECK(noscript_list->RemoveOne(MaybeObjectHandle::Weak(shared)));
   } else {
-    DCHECK(shared->script()->IsScript());
+    DCHECK(shared->script().IsScript());
     Handle<WeakArrayList> list =
         isolate->factory()->noscript_shared_function_infos();
 
@@ -5175,8 +5175,8 @@ bool SharedFunctionInfo::PassesFilter(const char* raw_filter) {
 
 bool SharedFunctionInfo::HasSourceCode() const {
   Isolate* isolate = GetIsolate();
-  return !script()->IsUndefined(isolate) &&
-         !Script::cast(script())->source()->IsUndefined(isolate);
+  return !script().IsUndefined(isolate) &&
+         !Script::cast(script())->source().IsUndefined(isolate);
 }
 
 void SharedFunctionInfo::DiscardCompiledMetadata(
@@ -5289,7 +5289,7 @@ void TraceInlining(SharedFunctionInfo shared, const char* msg) {
 }  // namespace
 
 bool SharedFunctionInfo::IsInlineable() {
-  if (!script()->IsScript()) {
+  if (!script().IsScript()) {
     TraceInlining(*this, "false (no Script associated with it)");
     return false;
   }
@@ -5345,7 +5345,7 @@ int SharedFunctionInfo::FindIndexInScript(Isolate* isolate) const {
   DisallowHeapAllocation no_gc;
 
   Object script_obj = script();
-  if (!script_obj->IsScript()) return kFunctionLiteralIdInvalid;
+  if (!script_obj.IsScript()) return kFunctionLiteralIdInvalid;
 
   WeakFixedArray shared_info_list =
       Script::cast(script_obj)->shared_function_infos();
@@ -5548,7 +5548,7 @@ void SharedFunctionInfo::SetFunctionTokenPosition(int function_token_position,
 
 int SharedFunctionInfo::StartPosition() const {
   Object maybe_scope_info = name_or_scope_info();
-  if (maybe_scope_info->IsScopeInfo()) {
+  if (maybe_scope_info.IsScopeInfo()) {
     ScopeInfo info = ScopeInfo::cast(maybe_scope_info);
     if (info->HasPositionInfo()) {
       return info->StartPosition();
@@ -5565,7 +5565,7 @@ int SharedFunctionInfo::StartPosition() const {
 
 int SharedFunctionInfo::EndPosition() const {
   Object maybe_scope_info = name_or_scope_info();
-  if (maybe_scope_info->IsScopeInfo()) {
+  if (maybe_scope_info.IsScopeInfo()) {
     ScopeInfo info = ScopeInfo::cast(maybe_scope_info);
     if (info->HasPositionInfo()) {
       return info->EndPosition();
@@ -5597,7 +5597,7 @@ int SharedFunctionInfo::FunctionLiteralId(Isolate* isolate) const {
 
 void SharedFunctionInfo::SetPosition(int start_position, int end_position) {
   Object maybe_scope_info = name_or_scope_info();
-  if (maybe_scope_info->IsScopeInfo()) {
+  if (maybe_scope_info.IsScopeInfo()) {
     ScopeInfo info = ScopeInfo::cast(maybe_scope_info);
     if (info->HasPositionInfo()) {
       info->SetPositionInfo(start_position, end_position);
@@ -5753,7 +5753,7 @@ AllocationType AllocationSite::GetAllocationType() const {
 bool AllocationSite::IsNested() {
   DCHECK(FLAG_trace_track_allocation_sites);
   Object current = boilerplate()->GetHeap()->allocation_sites_list();
-  while (current->IsAllocationSite()) {
+  while (current.IsAllocationSite()) {
     AllocationSite current_site = AllocationSite::cast(current);
     if (current_site->nested_site() == *this) {
       return true;
@@ -5804,7 +5804,7 @@ bool JSArray::HasReadOnlyLength(Handle<JSArray> array) {
 bool JSArray::WouldChangeReadOnlyLength(Handle<JSArray> array,
                                         uint32_t index) {
   uint32_t length = 0;
-  CHECK(array->length()->ToArrayLength(&length));
+  CHECK(array->length().ToArrayLength(&length));
   if (length <= index) return HasReadOnlyLength(array);
   return false;
 }
@@ -5827,7 +5827,7 @@ void Dictionary<Derived, Shape>::Print(std::ostream& os) {
     Object k = dictionary->KeyAt(i);
     if (!dictionary->ToKey(roots, i, &k)) continue;
     os << "\n   ";
-    if (k->IsString()) {
+    if (k.IsString()) {
       String::cast(k)->StringPrint(os);
     } else {
       os << Brief(k);
@@ -5868,7 +5868,7 @@ const char* Symbol::PrivateSymbolToName() const {
 
 void Symbol::SymbolShortPrint(std::ostream& os) {
   os << "<Symbol:";
-  if (!name()->IsUndefined()) {
+  if (!name().IsUndefined()) {
     os << " ";
     HeapStringAllocator allocator;
     StringStream accumulator(&allocator);
@@ -5905,9 +5905,9 @@ class StringSharedKey : public HashTableKey {
 
   bool IsMatch(Object other) override {
     DisallowHeapAllocation no_allocation;
-    if (!other->IsFixedArray()) {
-      DCHECK(other->IsNumber());
-      uint32_t other_hash = static_cast<uint32_t>(other->Number());
+    if (!other.IsFixedArray()) {
+      DCHECK(other.IsNumber());
+      uint32_t other_hash = static_cast<uint32_t>(other.Number());
       return Hash() == other_hash;
     }
     FixedArray other_array = FixedArray::cast(other);
@@ -6118,7 +6118,7 @@ Handle<Object> JSPromise::TriggerPromiseReactions(Isolate* isolate,
     DisallowHeapAllocation no_gc;
     Object current = *reactions;
     Object reversed = Smi::kZero;
-    while (!current->IsSmi()) {
+    while (!current.IsSmi()) {
       Object next = PromiseReaction::cast(current)->next();
       PromiseReaction::cast(current)->set_next(reversed);
       reversed = current;
@@ -6436,7 +6436,7 @@ MaybeHandle<JSRegExp> JSRegExp::Initialize(Handle<JSRegExp> regexp,
 
   Map map = regexp->map();
   Object constructor = map->GetConstructor();
-  if (constructor->IsJSFunction() &&
+  if (constructor.IsJSFunction() &&
       JSFunction::cast(constructor)->initial_map() == map) {
     // If we still have the original map, set in-object properties directly.
     regexp->InObjectPropertyAtPut(JSRegExp::kLastIndexFieldIndex, Smi::kZero,
@@ -7234,8 +7234,8 @@ int SearchLiteralsMapEntry(CompilationCacheTable cache, int cache_entry,
 
   // Check that there's no confusion between FixedArray and WeakFixedArray (the
   // object used to be a FixedArray here).
-  DCHECK(!obj->IsFixedArray());
-  if (obj->IsWeakFixedArray()) {
+  DCHECK(!obj.IsFixedArray());
+  if (obj.IsWeakFixedArray()) {
     WeakFixedArray literals_map = WeakFixedArray::cast(obj);
     int length = literals_map->length();
     for (int i = 0; i < length; i += kLiteralEntryLength) {
@@ -7262,8 +7262,8 @@ void AddToFeedbackCellsMap(Handle<CompilationCacheTable> cache, int cache_entry,
 
   // Check that there's no confusion between FixedArray and WeakFixedArray (the
   // object used to be a FixedArray here).
-  DCHECK(!obj->IsFixedArray());
-  if (!obj->IsWeakFixedArray() || WeakFixedArray::cast(obj)->length() == 0) {
+  DCHECK(!obj.IsFixedArray());
+  if (!obj.IsWeakFixedArray() || WeakFixedArray::cast(obj)->length() == 0) {
     new_literals_map = isolate->factory()->NewWeakFixedArray(
         kLiteralInitialLength, AllocationType::kOld);
     entry = 0;
@@ -7352,11 +7352,11 @@ MaybeHandle<SharedFunctionInfo> CompilationCacheTable::LookupScript(
   int entry = table->FindEntry(isolate, &key);
   if (entry == kNotFound) return MaybeHandle<SharedFunctionInfo>();
   int index = EntryToIndex(entry);
-  if (!table->get(index)->IsFixedArray()) {
+  if (!table->get(index).IsFixedArray()) {
     return MaybeHandle<SharedFunctionInfo>();
   }
   Object obj = table->get(index + 1);
-  if (obj->IsSharedFunctionInfo()) {
+  if (obj.IsSharedFunctionInfo()) {
     return handle(SharedFunctionInfo::cast(obj), native_context->GetIsolate());
   }
   return MaybeHandle<SharedFunctionInfo>();
@@ -7373,9 +7373,9 @@ InfoCellPair CompilationCacheTable::LookupEval(
   int entry = table->FindEntry(isolate, &key);
   if (entry == kNotFound) return empty_result;
   int index = EntryToIndex(entry);
-  if (!table->get(index)->IsFixedArray()) return empty_result;
+  if (!table->get(index).IsFixedArray()) return empty_result;
   Object obj = table->get(EntryToIndex(entry) + 1);
-  if (obj->IsSharedFunctionInfo()) {
+  if (obj.IsSharedFunctionInfo()) {
     FeedbackCell feedback_cell =
         SearchLiteralsMap(*table, EntryToIndex(entry) + 2, *native_context);
     return InfoCellPair(SharedFunctionInfo::cast(obj), feedback_cell);
@@ -7471,7 +7471,7 @@ void CompilationCacheTable::Age() {
     int entry_index = EntryToIndex(entry);
     int value_index = entry_index + 1;
 
-    if (get(entry_index)->IsNumber()) {
+    if (get(entry_index).IsNumber()) {
       Smi count = Smi::cast(get(value_index));
       count = Smi::FromInt(count->value() - 1);
       if (count->value() == 0) {
@@ -7481,7 +7481,7 @@ void CompilationCacheTable::Age() {
       } else {
         NoWriteBarrierSet(*this, value_index, count);
       }
-    } else if (get(entry_index)->IsFixedArray()) {
+    } else if (get(entry_index).IsFixedArray()) {
       SharedFunctionInfo info = SharedFunctionInfo::cast(get(value_index));
       if (info->IsInterpreted() && info->GetBytecodeArray()->IsOld()) {
         for (int i = 0; i < kEntrySize; i++) {
@@ -7625,8 +7625,8 @@ Handle<Derived> Dictionary<Derived, Shape>::Add(Isolate* isolate,
 
   uint32_t entry = dictionary->FindInsertionEntry(hash);
   dictionary->SetEntry(isolate, entry, *k, *value, details);
-  DCHECK(dictionary->KeyAt(entry)->IsNumber() ||
-         Shape::Unwrap(dictionary->KeyAt(entry))->IsUniqueName());
+  DCHECK(dictionary->KeyAt(entry).IsNumber() ||
+         Shape::Unwrap(dictionary->KeyAt(entry)).IsUniqueName());
   dictionary->ElementAdded();
   if (entry_out) *entry_out = entry;
   return dictionary;
@@ -7671,7 +7671,7 @@ void NumberDictionary::UpdateMaxNumberKey(uint32_t key,
   }
   // Update max key value.
   Object max_index_object = get(kMaxNumberKeyIndex);
-  if (!max_index_object->IsSmi() || max_number_key() < key) {
+  if (!max_index_object.IsSmi() || max_number_key() < key) {
     FixedArray::set(kMaxNumberKeyIndex,
                     Smi::FromInt(key << kRequiresSlowElementsTagSize));
   }
@@ -7708,7 +7708,7 @@ int Dictionary<Derived, Shape>::NumberOfEnumerableProperties() {
   for (int i = 0; i < capacity; i++) {
     Object k;
     if (!this->ToKey(roots, i, &k)) continue;
-    if (k->FilterKey(ENUMERABLE_STRINGS)) continue;
+    if (k.FilterKey(ENUMERABLE_STRINGS)) continue;
     PropertyDetails details = this->DetailsAt(i);
     PropertyAttributes attr = details.attributes();
     if ((attr & ONLY_ENUMERABLE) == 0) result++;
@@ -7741,7 +7741,7 @@ void BaseNameDictionary<Derived, Shape>::CopyEnumKeysTo(
     Object key;
     if (!dictionary->ToKey(roots, i, &key)) continue;
     bool is_shadowing_key = false;
-    if (key->IsSymbol()) continue;
+    if (key.IsSymbol()) continue;
     PropertyDetails details = dictionary->DetailsAt(i);
     if (details.IsDontEnum()) {
       if (mode == KeyCollectionMode::kIncludePrototypes) {
@@ -7819,7 +7819,7 @@ void BaseNameDictionary<Derived, Shape>::CollectKeysTo(
     for (int i = 0; i < capacity; i++) {
       Object k;
       if (!raw_dictionary->ToKey(roots, i, &k)) continue;
-      if (k->FilterKey(filter)) continue;
+      if (k.FilterKey(filter)) continue;
       PropertyDetails details = raw_dictionary->DetailsAt(i);
       if ((details.attributes() & filter) != 0) {
         keys->AddShadowingKey(k);
@@ -7828,7 +7828,7 @@ void BaseNameDictionary<Derived, Shape>::CollectKeysTo(
       if (filter & ONLY_ALL_CAN_READ) {
         if (details.kind() != kAccessor) continue;
         Object accessors = raw_dictionary->ValueAt(i);
-        if (!accessors->IsAccessorInfo()) continue;
+        if (!accessors.IsAccessorInfo()) continue;
         if (!AccessorInfo::cast(accessors)->all_can_read()) continue;
       }
       array->set(array_size++, Smi::FromInt(i));
@@ -7845,7 +7845,7 @@ void BaseNameDictionary<Derived, Shape>::CollectKeysTo(
   for (int i = 0; i < array_size; i++) {
     int index = Smi::ToInt(array->get(i));
     Object key = dictionary->NameAt(index);
-    if (key->IsSymbol()) {
+    if (key.IsSymbol()) {
       has_seen_symbol = true;
       continue;
     }
@@ -7855,7 +7855,7 @@ void BaseNameDictionary<Derived, Shape>::CollectKeysTo(
     for (int i = 0; i < array_size; i++) {
       int index = Smi::ToInt(array->get(i));
       Object key = dictionary->NameAt(index);
-      if (!key->IsSymbol()) continue;
+      if (!key.IsSymbol()) continue;
       keys->AddKey(key, DO_NOT_CONVERT);
     }
   }
@@ -7906,7 +7906,7 @@ Object ObjectHashTableBase<Derived, Shape>::Lookup(Handle<Object> key) {
 
   // If the object does not have an identity hash, it was never used as a key.
   Object hash = key->GetHash();
-  if (hash->IsUndefined(roots)) {
+  if (hash.IsUndefined(roots)) {
     return roots.the_hole_value();
   }
   return Lookup(roots, key, Smi::ToInt(hash));
@@ -7988,7 +7988,7 @@ Handle<Derived> ObjectHashTableBase<Derived, Shape>::Remove(
   DCHECK(table->IsKey(table->GetReadOnlyRoots(), *key));
 
   Object hash = key->GetHash();
-  if (hash->IsUndefined()) {
+  if (hash.IsUndefined()) {
     *was_present = false;
     return table;
   }
@@ -8143,7 +8143,7 @@ Handle<PropertyCell> PropertyCell::InvalidateEntry(
   Handle<PropertyCell> new_cell = isolate->factory()->NewPropertyCell(name);
   new_cell->set_value(cell->value());
   dictionary->ValueAtPut(entry, *new_cell);
-  bool is_the_hole = cell->value()->IsTheHole(isolate);
+  bool is_the_hole = cell->value().IsTheHole(isolate);
   // Cell is officially mutable henceforth.
   PropertyDetails details = cell->property_details();
   details = details.set_cell_type(is_the_hole ? PropertyCellType::kUninitialized
@@ -8164,7 +8164,7 @@ Handle<PropertyCell> PropertyCell::InvalidateEntry(
 
 
 PropertyCellConstantType PropertyCell::GetConstantType() {
-  if (value()->IsSmi()) return PropertyCellConstantType::kSmi;
+  if (value().IsSmi()) return PropertyCellConstantType::kSmi;
   return PropertyCellConstantType::kStableMap;
 }
 
@@ -8172,9 +8172,9 @@ PropertyCellConstantType PropertyCell::GetConstantType() {
 static bool RemainsConstantType(Handle<PropertyCell> cell,
                                 Handle<Object> value) {
   // TODO(dcarney): double->smi and smi->double transition from kConstant
-  if (cell->value()->IsSmi() && value->IsSmi()) {
+  if (cell->value().IsSmi() && value->IsSmi()) {
     return true;
-  } else if (cell->value()->IsHeapObject() && value->IsHeapObject()) {
+  } else if (cell->value().IsHeapObject() && value->IsHeapObject()) {
     return HeapObject::cast(cell->value())->map() ==
                HeapObject::cast(*value)->map() &&
            HeapObject::cast(*value)->map()->is_stable();
@@ -8188,7 +8188,7 @@ PropertyCellType PropertyCell::UpdatedType(Isolate* isolate,
                                            PropertyDetails details) {
   PropertyCellType type = details.cell_type();
   DCHECK(!value->IsTheHole(isolate));
-  if (cell->value()->IsTheHole(isolate)) {
+  if (cell->value().IsTheHole(isolate)) {
     switch (type) {
       // Only allow a cell to transition once into constant state.
       case PropertyCellType::kUninitialized:
@@ -8231,7 +8231,7 @@ Handle<PropertyCell> PropertyCell::PrepareForValue(
   PropertyCellType old_type = original_details.cell_type();
   // Preserve the enumeration index unless the property was deleted or never
   // initialized.
-  if (cell->value()->IsTheHole(isolate)) {
+  if (cell->value().IsTheHole(isolate)) {
     index = dictionary->NextEnumerationIndex();
     dictionary->SetNextEnumerationIndex(index + 1);
   } else {
@@ -8300,21 +8300,21 @@ AccessCheckInfo AccessCheckInfo::Get(Isolate* isolate,
   DisallowHeapAllocation no_gc;
   DCHECK(receiver->map()->is_access_check_needed());
   Object maybe_constructor = receiver->map()->GetConstructor();
-  if (maybe_constructor->IsFunctionTemplateInfo()) {
+  if (maybe_constructor.IsFunctionTemplateInfo()) {
     Object data_obj =
         FunctionTemplateInfo::cast(maybe_constructor)->GetAccessCheckInfo();
-    if (data_obj->IsUndefined(isolate)) return AccessCheckInfo();
+    if (data_obj.IsUndefined(isolate)) return AccessCheckInfo();
     return AccessCheckInfo::cast(data_obj);
   }
   // Might happen for a detached context.
-  if (!maybe_constructor->IsJSFunction()) return AccessCheckInfo();
+  if (!maybe_constructor.IsJSFunction()) return AccessCheckInfo();
   JSFunction constructor = JSFunction::cast(maybe_constructor);
   // Might happen for the debug context.
   if (!constructor->shared()->IsApiFunction()) return AccessCheckInfo();
 
   Object data_obj =
       constructor->shared()->get_api_func_data()->GetAccessCheckInfo();
-  if (data_obj->IsUndefined(isolate)) return AccessCheckInfo();
+  if (data_obj.IsUndefined(isolate)) return AccessCheckInfo();
 
   return AccessCheckInfo::cast(data_obj);
 }
@@ -8326,7 +8326,7 @@ MaybeHandle<Name> FunctionTemplateInfo::TryGetCachedPropertyName(
     Handle<FunctionTemplateInfo> fti =
         Handle<FunctionTemplateInfo>::cast(getter);
     // Check if the accessor uses a cached property.
-    if (!fti->cached_property_name()->IsTheHole(isolate)) {
+    if (!fti->cached_property_name().IsTheHole(isolate)) {
       return handle(Name::cast(fti->cached_property_name()), isolate);
     }
   }
@@ -8477,7 +8477,7 @@ void JSFinalizationGroup::Cleanup(
   // It's possible that the cleared_cells list is empty, since
   // FinalizationGroup.unregister() removed all its elements before this task
   // ran. In that case, don't call the cleanup function.
-  if (!finalization_group->cleared_cells()->IsUndefined(isolate)) {
+  if (!finalization_group->cleared_cells().IsUndefined(isolate)) {
     // Construct the iterator.
     Handle<JSFinalizationGroupCleanupIterator> iterator;
     {

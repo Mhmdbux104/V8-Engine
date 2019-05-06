@@ -28,7 +28,7 @@ static bool ContainsOnlyValidKeys(Handle<FixedArray> array) {
   int len = array->length();
   for (int i = 0; i < len; i++) {
     Object e = array->get(i);
-    if (!(e->IsName() || e->IsNumber())) return false;
+    if (!(e.IsName() || e.IsNumber())) return false;
   }
   return true;
 }
@@ -328,7 +328,7 @@ Handle<FixedArray> GetFastEnumPropertyKeys(Isolate* isolate,
     PropertyDetails details = descriptors->GetDetails(i);
     if (details.IsDontEnum()) continue;
     Object key = descriptors->GetKey(i);
-    if (key->IsSymbol()) continue;
+    if (key.IsSymbol()) continue;
     keys->set(index, key);
     if (details.location() != kField) fields_only = false;
     index++;
@@ -345,7 +345,7 @@ Handle<FixedArray> GetFastEnumPropertyKeys(Isolate* isolate,
       PropertyDetails details = descriptors->GetDetails(i);
       if (details.IsDontEnum()) continue;
       Object key = descriptors->GetKey(i);
-      if (key->IsSymbol()) continue;
+      if (key.IsSymbol()) continue;
       DCHECK_EQ(kData, details.kind());
       DCHECK_EQ(kField, details.location());
       FieldIndex field_index = FieldIndex::ForDescriptor(*map, i);
@@ -531,7 +531,7 @@ Maybe<bool> CollectInterceptorKeysInternal(Handle<JSReceiver> receiver,
                                       *object, Just(kDontThrow));
 
   Handle<JSObject> result;
-  if (!interceptor->enumerator()->IsUndefined(isolate)) {
+  if (!interceptor->enumerator().IsUndefined(isolate)) {
     if (type == kIndexed) {
       result = enum_args.CallIndexedEnumerator(interceptor);
     } else {
@@ -543,7 +543,7 @@ Maybe<bool> CollectInterceptorKeysInternal(Handle<JSReceiver> receiver,
   if (result.is_null()) return Just(true);
 
   if ((accumulator->filter() & ONLY_ENUMERABLE) &&
-      !interceptor->query()->IsUndefined(isolate)) {
+      !interceptor->query().IsUndefined(isolate)) {
     FilterForEnumerableProperties(receiver, object, interceptor, accumulator,
                                   result, type);
   } else {
@@ -612,7 +612,7 @@ int CollectOwnPropertyNamesInternal(Handle<JSObject> object,
     if (filter & ONLY_ALL_CAN_READ) {
       if (details.kind() != kAccessor) continue;
       Object accessors = descs->GetStrongValue(i);
-      if (!accessors->IsAccessorInfo()) continue;
+      if (!accessors.IsAccessorInfo()) continue;
       if (!AccessorInfo::cast(accessors)->all_can_read()) continue;
     }
 
@@ -971,7 +971,7 @@ Maybe<bool> KeyAccumulator::CollectOwnJSProxyKeys(Handle<JSReceiver> receiver,
   // 21. Repeat, for each key that is an element of targetConfigurableKeys:
   for (int i = 0; i < target_configurable_keys->length(); ++i) {
     Object raw_key = target_configurable_keys->get(i);
-    if (raw_key->IsSmi()) continue;  // Zapped entry, was nonconfigurable.
+    if (raw_key.IsSmi()) continue;  // Zapped entry, was nonconfigurable.
     Handle<Name> key(Name::cast(raw_key), isolate_);
     // 21a. If key is not an element of uncheckedResultKeys, throw a
     //      TypeError exception.

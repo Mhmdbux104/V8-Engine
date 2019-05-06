@@ -408,7 +408,7 @@ PropertyAccessInfo AccessInfoFactory::ComputeAccessorDescriptorAccessInfo(
         Cell::cast(module_namespace->module()->exports()->Lookup(
             ReadOnlyRoots(isolate()), name, Smi::ToInt(name->GetHash()))),
         isolate());
-    if (cell->value()->IsTheHole(isolate())) {
+    if (cell->value().IsTheHole(isolate())) {
       // This module has not been fully initialized yet.
       return {};
     }

@@ -276,7 +276,7 @@ RUNTIME_FUNCTION(Runtime_StringBuilderConcat) {
   DCHECK_EQ(3, args.length());
   CONVERT_ARG_HANDLE_CHECKED(JSArray, array, 0);
   int32_t array_length;
-  if (!args[1]->ToInt32(&array_length)) {
+  if (!args[1].ToInt32(&array_length)) {
     THROW_NEW_ERROR_RETURN_FAILURE(isolate, NewInvalidStringLengthError());
   }
   CONVERT_ARG_HANDLE_CHECKED(String, special, 2);
@@ -311,7 +311,7 @@ RUNTIME_FUNCTION(Runtime_StringBuilderConcat) {
       return ReadOnlyRoots(isolate).empty_string();
     } else if (array_length == 1) {
       Object first = fixed_array->get(0);
-      if (first->IsString()) return first;
+      if (first.IsString()) return first;
     }
     length = StringBuilderConcatLength(special_length, fixed_array,
                                        array_length, &one_byte);
@@ -369,7 +369,7 @@ static int CopyCachedOneByteCharsToArray(Heap* heap, const uint8_t* chars,
   for (int j = 0; j < length; ++j) {
     Object element = elements->get(j);
     DCHECK(element == Smi::kZero ||
-           (element->IsString() && String::cast(element)->LooksValid()));
+           (element.IsString() && String::cast(element)->LooksValid()));
   }
 #endif
   return i;

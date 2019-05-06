@@ -117,7 +117,7 @@ MAKE_TO_LOCAL(ScriptOrModuleToLocal, Script, ScriptOrModule)
     DCHECK(that == nullptr ||                                         \
            v8::internal::Object(                                      \
                *reinterpret_cast<const v8::internal::Address*>(that)) \
-               ->Is##To());                                           \
+               .Is##To());                                            \
     return v8::internal::Handle<v8::internal::To>(                    \
         reinterpret_cast<v8::internal::Address*>(                     \
             const_cast<v8::From*>(that)));                            \

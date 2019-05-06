@@ -103,10 +103,10 @@ void Object::ObjectVerify(Isolate* isolate) {
 }
 
 void Object::VerifyPointer(Isolate* isolate, Object p) {
-  if (p->IsHeapObject()) {
+  if (p.IsHeapObject()) {
     HeapObject::VerifyHeapPointer(isolate, p);
   } else {
-    CHECK(p->IsSmi());
+    CHECK(p.IsSmi());
   }
 }
 
@@ -122,7 +122,7 @@ void MaybeObject::VerifyMaybeObjectPointer(Isolate* isolate, MaybeObject p) {
 namespace {
 void VerifyForeignPointer(Isolate* isolate, HeapObject host, Object foreign) {
   host->VerifyPointer(isolate, foreign);
-  CHECK(foreign->IsUndefined(isolate) || Foreign::IsNormalized(foreign));
+  CHECK(foreign.IsUndefined(isolate) || Foreign::IsNormalized(foreign));
 }
 }  // namespace
 
@@ -474,7 +474,7 @@ void HeapObject::HeapObjectVerify(Isolate* isolate) {
 
 // static
 void HeapObject::VerifyHeapPointer(Isolate* isolate, Object p) {
-  CHECK(p->IsHeapObject());
+  CHECK(p.IsHeapObject());
   HeapObject ho = HeapObject::cast(p);
   CHECK(isolate->heap()->Contains(ho));
 }
@@ -483,7 +483,7 @@ void Symbol::SymbolVerify(Isolate* isolate) {
   CHECK(IsSymbol());
   CHECK(HasHashCode());
   CHECK_GT(Hash(), 0);
-  CHECK(name()->IsUndefined(isolate) || name()->IsString());
+  CHECK(name().IsUndefined(isolate) || name().IsString());
   CHECK_IMPLIES(IsPrivateName(), IsPrivate());
 }
 
@@ -524,7 +524,7 @@ void FeedbackVector::FeedbackVectorVerify(Isolate* isolate) {
 template <class Traits>
 void FixedTypedArray<Traits>::FixedTypedArrayVerify(Isolate* isolate) {
   CHECK(IsHeapObject() && map()->instance_type() == Traits::kInstanceType);
-  if (base_pointer()->ptr() == ptr()) {
+  if (base_pointer().ptr() == ptr()) {
     CHECK_EQ(reinterpret_cast<Address>(external_pointer()),
              FixedTypedArrayBase::kDataOffset - kHeapObjectTag);
   } else {
@@ -564,7 +564,7 @@ void VerifyJSObjectElements(Isolate* isolate, JSObject object) {
     // allow the hole + smi values.
     for (int i = 0; i < elements->length(); i++) {
       Object value = elements->get(i);
-      CHECK(value->IsSmi() || value->IsTheHole(isolate));
+      CHECK(value.IsSmi() || value.IsTheHole(isolate));
     }
   } else if (object->HasObjectElements()) {
     for (int i = 0; i < elements->length(); i++) {
@@ -613,10 +613,10 @@ void JSObject::JSObjectVerify(Isolate* isolate) {
           VerifyObjectField(isolate, index.offset());
         }
         Object value = RawFastPropertyAt(index);
-        if (r.IsDouble()) DCHECK(value->IsMutableHeapNumber());
-        if (value->IsUninitialized(isolate)) continue;
-        if (r.IsSmi()) DCHECK(value->IsSmi());
-        if (r.IsHeapObject()) DCHECK(value->IsHeapObject());
+        if (r.IsDouble()) DCHECK(value.IsMutableHeapNumber());
+        if (value.IsUninitialized(isolate)) continue;
+        if (r.IsSmi()) DCHECK(value.IsSmi());
+        if (r.IsHeapObject()) DCHECK(value.IsHeapObject());
         FieldType field_type = descriptors->GetFieldType(i);
         bool type_is_none = field_type->IsNone();
         bool type_is_any = field_type->IsAny();
@@ -691,10 +691,10 @@ void Map::MapVerify(Isolate* isolate) {
   CHECK_IMPLIES(is_deprecated(), !is_stable());
   if (is_prototype_map()) {
     DCHECK(prototype_info() == Smi::kZero ||
-           prototype_info()->IsPrototypeInfo());
+           prototype_info().IsPrototypeInfo());
   }
-  CHECK(prototype_validity_cell()->IsSmi() ||
-        prototype_validity_cell()->IsCell());
+  CHECK(prototype_validity_cell().IsSmi() ||
+        prototype_validity_cell().IsCell());
 }
 
 void Map::DictionaryMapVerify(Isolate* isolate) {
@@ -823,7 +823,7 @@ void DescriptorArray::DescriptorArrayVerify(Isolate* isolate) {
       Object key = get(ToKeyIndex(descriptor))->cast<Object>();
       // number_of_descriptors() may be out of sync with the actual descriptors
       // written during descriptor array construction.
-      if (key->IsUndefined(isolate)) continue;
+      if (key.IsUndefined(isolate)) continue;
       PropertyDetails details = GetDetails(descriptor);
       if (Name::cast(key)->IsPrivate()) {
         CHECK_NE(details.attributes() & DONT_ENUM, 0);
@@ -838,7 +838,7 @@ void DescriptorArray::DescriptorArrayVerify(Isolate* isolate) {
             (value->GetHeapObjectIfWeak(&heap_object) && heap_object->IsMap()));
       } else {
         CHECK(!value->IsWeakOrCleared());
-        CHECK(!value->cast<Object>()->IsMap());
+        CHECK(!value->cast<Object>().IsMap());
       }
     }
   }
@@ -873,7 +873,7 @@ void SloppyArgumentsElements::SloppyArgumentsElementsVerify(Isolate* isolate,
   FixedArrayVerify(isolate);
   // Abort verification if only partially initialized (can't use arguments()
   // getter because it does FixedArray::cast()).
-  if (get(kArgumentsIndex)->IsUndefined(isolate)) return;
+  if (get(kArgumentsIndex).IsUndefined(isolate)) return;
 
   ElementsKind kind = holder->GetElementsKind();
   bool is_fast = kind == FAST_SLOPPY_ARGUMENTS_ELEMENTS;
@@ -898,7 +898,7 @@ void SloppyArgumentsElements::SloppyArgumentsElementsVerify(Isolate* isolate,
     // Verify that each context-mapped argument is either the hole or a valid
     // Smi within context length range.
     Object mapped = get_mapped_entry(i);
-    if (mapped->IsTheHole(isolate)) {
+    if (mapped.IsTheHole(isolate)) {
       // Slow sloppy arguments can be holey.
       if (!is_fast) continue;
       // Fast sloppy arguments elements are never holey. Either the element is
@@ -911,7 +911,7 @@ void SloppyArgumentsElements::SloppyArgumentsElementsVerify(Isolate* isolate,
     CHECK_LE(maxMappedIndex, mappedIndex);
     maxMappedIndex = mappedIndex;
     Object value = context_object->get(mappedIndex);
-    CHECK(value->IsObject());
+    CHECK(value.IsObject());
     // None of the context-mapped entries should exist in the arguments
     // elements.
     CHECK(!accessor->HasElement(holder, i, arg_elements));
@@ -949,53 +949,53 @@ void JSAsyncGeneratorObject::JSAsyncGeneratorObjectVerify(Isolate* isolate) {
 
 void JSValue::JSValueVerify(Isolate* isolate) {
   Object v = value();
-  if (v->IsHeapObject()) {
+  if (v.IsHeapObject()) {
     VerifyHeapPointer(isolate, v);
   }
 }
 
 void JSDate::JSDateVerify(Isolate* isolate) {
-  if (value()->IsHeapObject()) {
+  if (value().IsHeapObject()) {
     VerifyHeapPointer(isolate, value());
   }
-  CHECK(value()->IsUndefined(isolate) || value()->IsSmi() ||
-        value()->IsHeapNumber());
-  CHECK(year()->IsUndefined(isolate) || year()->IsSmi() || year()->IsNaN());
-  CHECK(month()->IsUndefined(isolate) || month()->IsSmi() || month()->IsNaN());
-  CHECK(day()->IsUndefined(isolate) || day()->IsSmi() || day()->IsNaN());
-  CHECK(weekday()->IsUndefined(isolate) || weekday()->IsSmi() ||
-        weekday()->IsNaN());
-  CHECK(hour()->IsUndefined(isolate) || hour()->IsSmi() || hour()->IsNaN());
-  CHECK(min()->IsUndefined(isolate) || min()->IsSmi() || min()->IsNaN());
-  CHECK(sec()->IsUndefined(isolate) || sec()->IsSmi() || sec()->IsNaN());
-  CHECK(cache_stamp()->IsUndefined(isolate) || cache_stamp()->IsSmi() ||
-        cache_stamp()->IsNaN());
+  CHECK(value().IsUndefined(isolate) || value().IsSmi() ||
+        value().IsHeapNumber());
+  CHECK(year().IsUndefined(isolate) || year().IsSmi() || year().IsNaN());
+  CHECK(month().IsUndefined(isolate) || month().IsSmi() || month().IsNaN());
+  CHECK(day().IsUndefined(isolate) || day().IsSmi() || day().IsNaN());
+  CHECK(weekday().IsUndefined(isolate) || weekday().IsSmi() ||
+        weekday().IsNaN());
+  CHECK(hour().IsUndefined(isolate) || hour().IsSmi() || hour().IsNaN());
+  CHECK(min().IsUndefined(isolate) || min().IsSmi() || min().IsNaN());
+  CHECK(sec().IsUndefined(isolate) || sec().IsSmi() || sec().IsNaN());
+  CHECK(cache_stamp().IsUndefined(isolate) || cache_stamp().IsSmi() ||
+        cache_stamp().IsNaN());
 
-  if (month()->IsSmi()) {
+  if (month().IsSmi()) {
     int month = Smi::ToInt(this->month());
     CHECK(0 <= month && month <= 11);
   }
-  if (day()->IsSmi()) {
+  if (day().IsSmi()) {
     int day = Smi::ToInt(this->day());
     CHECK(1 <= day && day <= 31);
   }
-  if (hour()->IsSmi()) {
+  if (hour().IsSmi()) {
     int hour = Smi::ToInt(this->hour());
     CHECK(0 <= hour && hour <= 23);
   }
-  if (min()->IsSmi()) {
+  if (min().IsSmi()) {
     int min = Smi::ToInt(this->min());
     CHECK(0 <= min && min <= 59);
   }
-  if (sec()->IsSmi()) {
+  if (sec().IsSmi()) {
     int sec = Smi::ToInt(this->sec());
     CHECK(0 <= sec && sec <= 59);
   }
-  if (weekday()->IsSmi()) {
+  if (weekday().IsSmi()) {
     int weekday = Smi::ToInt(this->weekday());
     CHECK(0 <= weekday && weekday <= 6);
   }
-  if (cache_stamp()->IsSmi()) {
+  if (cache_stamp().IsSmi()) {
     CHECK(Smi::ToInt(cache_stamp()) <=
           Smi::ToInt(isolate->date_cache()->stamp()));
   }
@@ -1063,7 +1063,7 @@ void JSBoundFunction::JSBoundFunctionVerify(Isolate* isolate) {
   VerifyObjectField(isolate, kBoundArgumentsOffset);
   CHECK(IsCallable());
 
-  if (!raw_bound_target_function()->IsUndefined(isolate)) {
+  if (!raw_bound_target_function().IsUndefined(isolate)) {
     CHECK(bound_target_function()->IsCallable());
     CHECK_EQ(IsConstructor(), bound_target_function()->IsConstructor());
   }
@@ -1102,9 +1102,9 @@ void SharedFunctionInfo::SharedFunctionInfoVerify(Isolate* isolate) {
   VerifyObjectField(isolate, kNameOrScopeInfoOffset);
 
   Object value = name_or_scope_info();
-  CHECK(value == kNoSharedNameSentinel || value->IsString() ||
-        value->IsScopeInfo());
-  if (value->IsScopeInfo()) {
+  CHECK(value == kNoSharedNameSentinel || value.IsString() ||
+        value.IsScopeInfo());
+  if (value.IsScopeInfo()) {
     CHECK_LT(0, ScopeInfo::cast(value)->length());
     CHECK_NE(value, ReadOnlyRoots(isolate).empty_scope_info());
   }
@@ -1114,8 +1114,8 @@ void SharedFunctionInfo::SharedFunctionInfoVerify(Isolate* isolate) {
         HasUncompiledDataWithPreparseData() ||
         HasUncompiledDataWithoutPreparseData());
 
-  CHECK(script_or_debug_info()->IsUndefined(isolate) ||
-        script_or_debug_info()->IsScript() || HasDebugInfo());
+  CHECK(script_or_debug_info().IsUndefined(isolate) ||
+        script_or_debug_info().IsScript() || HasDebugInfo());
 
   if (!is_compiled()) {
     CHECK(!HasFeedbackMetadata());
@@ -1178,11 +1178,11 @@ void Oddball::OddballVerify(Isolate* isolate) {
   Heap* heap = isolate->heap();
   VerifyHeapPointer(isolate, to_string());
   Object number = to_number();
-  if (number->IsHeapObject()) {
+  if (number.IsHeapObject()) {
     CHECK(number == ReadOnlyRoots(heap).nan_value() ||
           number == ReadOnlyRoots(heap).hole_nan_value());
   } else {
-    CHECK(number->IsSmi());
+    CHECK(number.IsSmi());
     int value = Smi::ToInt(number);
     // Hidden oddballs have negative smis.
     const int kLeastHiddenOddballNumber = -7;
@@ -1239,7 +1239,7 @@ void PropertyCell::PropertyCellVerify(Isolate* isolate) {
 void CodeDataContainer::CodeDataContainerVerify(Isolate* isolate) {
   CHECK(IsCodeDataContainer());
   VerifyObjectField(isolate, kNextCodeLinkOffset);
-  CHECK(next_code_link()->IsCode() || next_code_link()->IsUndefined(isolate));
+  CHECK(next_code_link().IsCode() || next_code_link().IsUndefined(isolate));
 }
 
 void Code::CodeVerify(Isolate* isolate) {
@@ -1268,7 +1268,7 @@ void Code::CodeVerify(Isolate* isolate) {
 
 void JSArray::JSArrayVerify(Isolate* isolate) {
   JSObjectVerify(isolate);
-  CHECK(length()->IsNumber() || length()->IsUndefined(isolate));
+  CHECK(length().IsNumber() || length().IsUndefined(isolate));
   // If a GC was caused while constructing this array, the elements
   // pointer may point to a one pointer filler map.
   if (!ElementsAreSafeToExamine()) return;
@@ -1277,9 +1277,9 @@ void JSArray::JSArrayVerify(Isolate* isolate) {
   if (elements()->length() == 0) {
     CHECK_EQ(elements(), ReadOnlyRoots(isolate).empty_fixed_array());
   }
-  if (!length()->IsNumber()) return;
+  if (!length().IsNumber()) return;
   // Verify that the length and the elements backing store are in sync.
-  if (length()->IsSmi() && (HasFastElements() || HasFrozenOrSealedElements())) {
+  if (length().IsSmi() && (HasFastElements() || HasFrozenOrSealedElements())) {
     if (elements()->length() > 0) {
       CHECK_IMPLIES(HasDoubleElements(), elements()->IsFixedDoubleArray());
       CHECK_IMPLIES(HasSmiOrObjectElements() || HasFrozenOrSealedElements(),
@@ -1293,9 +1293,9 @@ void JSArray::JSArrayVerify(Isolate* isolate) {
   } else {
     CHECK(HasDictionaryElements());
     uint32_t array_length;
-    CHECK(length()->ToArrayLength(&array_length));
+    CHECK(length().ToArrayLength(&array_length));
     if (array_length == 0xFFFFFFFF) {
-      CHECK(length()->ToArrayLength(&array_length));
+      CHECK(length().ToArrayLength(&array_length));
     }
     if (array_length != 0) {
       NumberDictionary dict = NumberDictionary::cast(elements());
@@ -1313,7 +1313,7 @@ void JSSet::JSSetVerify(Isolate* isolate) {
   CHECK(IsJSSet());
   JSObjectVerify(isolate);
   VerifyHeapPointer(isolate, table());
-  CHECK(table()->IsOrderedHashSet() || table()->IsUndefined(isolate));
+  CHECK(table().IsOrderedHashSet() || table().IsUndefined(isolate));
   // TODO(arv): Verify OrderedHashTable too.
 }
 
@@ -1321,7 +1321,7 @@ void JSMap::JSMapVerify(Isolate* isolate) {
   CHECK(IsJSMap());
   JSObjectVerify(isolate);
   VerifyHeapPointer(isolate, table());
-  CHECK(table()->IsOrderedHashMap() || table()->IsUndefined(isolate));
+  CHECK(table().IsOrderedHashMap() || table().IsUndefined(isolate));
   // TODO(arv): Verify OrderedHashTable too.
 }
 
@@ -1329,16 +1329,16 @@ void JSSetIterator::JSSetIteratorVerify(Isolate* isolate) {
   CHECK(IsJSSetIterator());
   JSObjectVerify(isolate);
   VerifyHeapPointer(isolate, table());
-  CHECK(table()->IsOrderedHashSet());
-  CHECK(index()->IsSmi());
+  CHECK(table().IsOrderedHashSet());
+  CHECK(index().IsSmi());
 }
 
 void JSMapIterator::JSMapIteratorVerify(Isolate* isolate) {
   CHECK(IsJSMapIterator());
   JSObjectVerify(isolate);
   VerifyHeapPointer(isolate, table());
-  CHECK(table()->IsOrderedHashMap());
-  CHECK(index()->IsSmi());
+  CHECK(table().IsOrderedHashMap());
+  CHECK(index().IsSmi());
 }
 
 void WeakCell::WeakCellVerify(Isolate* isolate) {
@@ -1346,33 +1346,33 @@ void WeakCell::WeakCellVerify(Isolate* isolate) {
 
   CHECK(target()->IsJSReceiver() || target()->IsUndefined(isolate));
 
-  CHECK(prev()->IsWeakCell() || prev()->IsUndefined(isolate));
-  if (prev()->IsWeakCell()) {
+  CHECK(prev().IsWeakCell() || prev().IsUndefined(isolate));
+  if (prev().IsWeakCell()) {
     CHECK_EQ(WeakCell::cast(prev())->next(), *this);
   }
 
-  CHECK(next()->IsWeakCell() || next()->IsUndefined(isolate));
-  if (next()->IsWeakCell()) {
+  CHECK(next().IsWeakCell() || next().IsUndefined(isolate));
+  if (next().IsWeakCell()) {
     CHECK_EQ(WeakCell::cast(next())->prev(), *this);
   }
 
-  CHECK_IMPLIES(key()->IsUndefined(isolate),
-                key_list_prev()->IsUndefined(isolate));
-  CHECK_IMPLIES(key()->IsUndefined(isolate),
-                key_list_next()->IsUndefined(isolate));
+  CHECK_IMPLIES(key().IsUndefined(isolate),
+                key_list_prev().IsUndefined(isolate));
+  CHECK_IMPLIES(key().IsUndefined(isolate),
+                key_list_next().IsUndefined(isolate));
 
-  CHECK(key_list_prev()->IsWeakCell() || key_list_prev()->IsUndefined(isolate));
-  if (key_list_prev()->IsWeakCell()) {
+  CHECK(key_list_prev().IsWeakCell() || key_list_prev().IsUndefined(isolate));
+  if (key_list_prev().IsWeakCell()) {
     CHECK_EQ(WeakCell::cast(key_list_prev())->key_list_next(), *this);
   }
 
-  CHECK(key_list_next()->IsWeakCell() || key_list_next()->IsUndefined(isolate));
-  if (key_list_next()->IsWeakCell()) {
+  CHECK(key_list_next().IsWeakCell() || key_list_next().IsUndefined(isolate));
+  if (key_list_next().IsWeakCell()) {
     CHECK_EQ(WeakCell::cast(key_list_next())->key_list_prev(), *this);
   }
 
-  CHECK(finalization_group()->IsUndefined(isolate) ||
-        finalization_group()->IsJSFinalizationGroup());
+  CHECK(finalization_group().IsUndefined(isolate) ||
+        finalization_group().IsJSFinalizationGroup());
 }
 
 void JSWeakRef::JSWeakRefVerify(Isolate* isolate) {
@@ -1385,13 +1385,13 @@ void JSFinalizationGroup::JSFinalizationGroupVerify(Isolate* isolate) {
   CHECK(IsJSFinalizationGroup());
   JSObjectVerify(isolate);
   VerifyHeapPointer(isolate, cleanup());
-  CHECK(active_cells()->IsUndefined(isolate) || active_cells()->IsWeakCell());
-  if (active_cells()->IsWeakCell()) {
-    CHECK(WeakCell::cast(active_cells())->prev()->IsUndefined(isolate));
+  CHECK(active_cells().IsUndefined(isolate) || active_cells().IsWeakCell());
+  if (active_cells().IsWeakCell()) {
+    CHECK(WeakCell::cast(active_cells())->prev().IsUndefined(isolate));
   }
-  CHECK(cleared_cells()->IsUndefined(isolate) || cleared_cells()->IsWeakCell());
-  if (cleared_cells()->IsWeakCell()) {
-    CHECK(WeakCell::cast(cleared_cells())->prev()->IsUndefined(isolate));
+  CHECK(cleared_cells().IsUndefined(isolate) || cleared_cells().IsWeakCell());
+  if (cleared_cells().IsWeakCell()) {
+    CHECK(WeakCell::cast(cleared_cells())->prev().IsUndefined(isolate));
   }
 }
 
@@ -1412,24 +1412,24 @@ void JSWeakMap::JSWeakMapVerify(Isolate* isolate) {
   CHECK(IsJSWeakMap());
   JSObjectVerify(isolate);
   VerifyHeapPointer(isolate, table());
-  CHECK(table()->IsEphemeronHashTable() || table()->IsUndefined(isolate));
+  CHECK(table().IsEphemeronHashTable() || table().IsUndefined(isolate));
 }
 
 void JSArrayIterator::JSArrayIteratorVerify(Isolate* isolate) {
   CHECK(IsJSArrayIterator());
   JSObjectVerify(isolate);
-  CHECK(iterated_object()->IsJSReceiver());
+  CHECK(iterated_object().IsJSReceiver());
 
-  CHECK_GE(next_index()->Number(), 0);
-  CHECK_LE(next_index()->Number(), kMaxSafeInteger);
+  CHECK_GE(next_index().Number(), 0);
+  CHECK_LE(next_index().Number(), kMaxSafeInteger);
 
-  if (iterated_object()->IsJSTypedArray()) {
+  if (iterated_object().IsJSTypedArray()) {
     // JSTypedArray::length is limited to Smi range.
-    CHECK(next_index()->IsSmi());
-    CHECK_LE(next_index()->Number(), Smi::kMaxValue);
-  } else if (iterated_object()->IsJSArray()) {
+    CHECK(next_index().IsSmi());
+    CHECK_LE(next_index().Number(), Smi::kMaxValue);
+  } else if (iterated_object().IsJSArray()) {
     // JSArray::length is limited to Uint32 range.
-    CHECK_LE(next_index()->Number(), kMaxUInt32);
+    CHECK_LE(next_index().Number(), kMaxUInt32);
   }
 }
 
@@ -1452,7 +1452,7 @@ void JSWeakSet::JSWeakSetVerify(Isolate* isolate) {
   CHECK(IsJSWeakSet());
   JSObjectVerify(isolate);
   VerifyHeapPointer(isolate, table());
-  CHECK(table()->IsEphemeronHashTable() || table()->IsUndefined(isolate));
+  CHECK(table().IsEphemeronHashTable() || table().IsUndefined(isolate));
 }
 
 void Microtask::MicrotaskVerify(Isolate* isolate) { CHECK(IsMicrotask()); }
@@ -1527,7 +1527,7 @@ void PromiseReaction::PromiseReactionVerify(Isolate* isolate) {
   CHECK(IsPromiseReaction());
 
   VerifyPointer(isolate, next());
-  CHECK(next()->IsSmi() || next()->IsPromiseReaction());
+  CHECK(next().IsSmi() || next().IsPromiseReaction());
   VerifyHeapPointer(isolate, reject_handler());
   CHECK(reject_handler()->IsUndefined(isolate) ||
         reject_handler()->IsCallable());
@@ -1546,7 +1546,7 @@ void JSPromise::JSPromiseVerify(Isolate* isolate) {
   VerifyPointer(isolate, reactions_or_result());
   VerifySmiField(kFlagsOffset);
   if (status() == Promise::kPending) {
-    CHECK(reactions()->IsSmi() || reactions()->IsPromiseReaction());
+    CHECK(reactions().IsSmi() || reactions().IsPromiseReaction());
   }
 }
 
@@ -1584,7 +1584,7 @@ void SmallOrderedHashTable<Derived>::SmallOrderedHashTableVerify(
        entry < Capacity(); entry++) {
     for (int offset = 0; offset < Derived::kEntrySize; offset++) {
       Object val = GetDataEntry(entry, offset);
-      CHECK(val->IsTheHole(isolate));
+      CHECK(val.IsTheHole(isolate));
     }
   }
 }
@@ -1595,7 +1595,7 @@ void SmallOrderedHashMap::SmallOrderedHashMapVerify(Isolate* isolate) {
        entry++) {
     for (int offset = 0; offset < kEntrySize; offset++) {
       Object val = GetDataEntry(entry, offset);
-      CHECK(val->IsTheHole(isolate));
+      CHECK(val.IsTheHole(isolate));
     }
   }
 }
@@ -1607,7 +1607,7 @@ void SmallOrderedHashSet::SmallOrderedHashSetVerify(Isolate* isolate) {
        entry++) {
     for (int offset = 0; offset < kEntrySize; offset++) {
       Object val = GetDataEntry(entry, offset);
-      CHECK(val->IsTheHole(isolate));
+      CHECK(val.IsTheHole(isolate));
     }
   }
 }
@@ -1620,7 +1620,7 @@ void SmallOrderedNameDictionary::SmallOrderedNameDictionaryVerify(
        entry++) {
     for (int offset = 0; offset < kEntrySize; offset++) {
       Object val = GetDataEntry(entry, offset);
-      CHECK(val->IsTheHole(isolate) ||
+      CHECK(val.IsTheHole(isolate) ||
             (PropertyDetails::Empty().AsSmi() == Smi::cast(val)));
     }
   }
@@ -1628,13 +1628,13 @@ void SmallOrderedNameDictionary::SmallOrderedNameDictionaryVerify(
 
 void JSRegExp::JSRegExpVerify(Isolate* isolate) {
   JSObjectVerify(isolate);
-  CHECK(data()->IsUndefined(isolate) || data()->IsFixedArray());
-  CHECK(source()->IsUndefined(isolate) || source()->IsString());
-  CHECK(flags()->IsUndefined() || flags()->IsSmi());
+  CHECK(data().IsUndefined(isolate) || data().IsFixedArray());
+  CHECK(source().IsUndefined(isolate) || source().IsString());
+  CHECK(flags().IsUndefined() || flags().IsSmi());
   switch (TypeTag()) {
     case JSRegExp::ATOM: {
       FixedArray arr = FixedArray::cast(data());
-      CHECK(arr->get(JSRegExp::kAtomPatternIndex)->IsString());
+      CHECK(arr->get(JSRegExp::kAtomPatternIndex).IsString());
       break;
     }
     case JSRegExp::IRREGEXP: {
@@ -1644,22 +1644,21 @@ void JSRegExp::JSRegExpVerify(Isolate* isolate) {
       Object one_byte_data = arr->get(JSRegExp::kIrregexpLatin1CodeIndex);
       // Smi : Not compiled yet (-1).
       // Code/ByteArray: Compiled code.
-      CHECK(
-          (one_byte_data->IsSmi() &&
-           Smi::ToInt(one_byte_data) == JSRegExp::kUninitializedValue) ||
-          (is_native ? one_byte_data->IsCode() : one_byte_data->IsByteArray()));
+      CHECK((one_byte_data.IsSmi() &&
+             Smi::ToInt(one_byte_data) == JSRegExp::kUninitializedValue) ||
+            (is_native ? one_byte_data.IsCode() : one_byte_data.IsByteArray()));
       Object uc16_data = arr->get(JSRegExp::kIrregexpUC16CodeIndex);
-      CHECK((uc16_data->IsSmi() &&
+      CHECK((uc16_data.IsSmi() &&
              Smi::ToInt(uc16_data) == JSRegExp::kUninitializedValue) ||
-            (is_native ? uc16_data->IsCode() : uc16_data->IsByteArray()));
+            (is_native ? uc16_data.IsCode() : uc16_data.IsByteArray()));
 
-      CHECK(arr->get(JSRegExp::kIrregexpCaptureCountIndex)->IsSmi());
-      CHECK(arr->get(JSRegExp::kIrregexpMaxRegisterCountIndex)->IsSmi());
+      CHECK(arr->get(JSRegExp::kIrregexpCaptureCountIndex).IsSmi());
+      CHECK(arr->get(JSRegExp::kIrregexpMaxRegisterCountIndex).IsSmi());
       break;
     }
     default:
       CHECK_EQ(JSRegExp::NOT_COMPILED, TypeTag());
-      CHECK(data()->IsUndefined(isolate));
+      CHECK(data().IsUndefined(isolate));
       break;
   }
 }
@@ -1668,18 +1667,18 @@ void JSRegExpStringIterator::JSRegExpStringIteratorVerify(Isolate* isolate) {
   CHECK(IsJSRegExpStringIterator());
   JSObjectVerify(isolate);
   CHECK(iterating_string()->IsString());
-  CHECK(iterating_regexp()->IsObject());
+  CHECK(iterating_regexp().IsObject());
   VerifySmiField(kFlagsOffset);
 }
 
 void JSProxy::JSProxyVerify(Isolate* isolate) {
   CHECK(IsJSProxy());
-  CHECK(map()->GetConstructor()->IsJSFunction());
+  CHECK(map()->GetConstructor().IsJSFunction());
   VerifyPointer(isolate, target());
   VerifyPointer(isolate, handler());
   if (!IsRevoked()) {
-    CHECK_EQ(target()->IsCallable(), map()->is_callable());
-    CHECK_EQ(target()->IsConstructor(), map()->is_constructor());
+    CHECK_EQ(target().IsCallable(), map()->is_callable());
+    CHECK_EQ(target().IsConstructor(), map()->is_constructor());
   }
   CHECK(map()->prototype()->IsNull(isolate));
   // There should be no properties on a Proxy.
@@ -1700,7 +1699,7 @@ void JSArrayBufferView::JSArrayBufferViewVerify(Isolate* isolate) {
   CHECK(IsJSArrayBufferView());
   JSObjectVerify(isolate);
   VerifyPointer(isolate, buffer());
-  CHECK(buffer()->IsJSArrayBuffer() || buffer()->IsUndefined(isolate) ||
+  CHECK(buffer().IsJSArrayBuffer() || buffer().IsUndefined(isolate) ||
         buffer() == Smi::kZero);
   CHECK_LE(byte_length(), JSArrayBuffer::kMaxByteLength);
   CHECK_LE(byte_offset(), JSArrayBuffer::kMaxByteLength);
@@ -1710,7 +1709,7 @@ void JSTypedArray::JSTypedArrayVerify(Isolate* isolate) {
   CHECK(IsJSTypedArray());
   JSArrayBufferViewVerify(isolate);
   VerifyPointer(isolate, raw_length());
-  CHECK(raw_length()->IsSmi() || raw_length()->IsUndefined(isolate));
+  CHECK(raw_length().IsSmi() || raw_length().IsUndefined(isolate));
   VerifyPointer(isolate, elements());
 }
 
@@ -1726,10 +1725,10 @@ void AsyncGeneratorRequest::AsyncGeneratorRequestVerify(Isolate* isolate) {
   VerifySmiField(kResumeModeOffset);
   CHECK_GE(resume_mode(), JSGeneratorObject::kNext);
   CHECK_LE(resume_mode(), JSGeneratorObject::kThrow);
-  CHECK(promise()->IsJSPromise());
+  CHECK(promise().IsJSPromise());
   VerifyPointer(isolate, value());
   VerifyPointer(isolate, next());
-  next()->ObjectVerify(isolate);
+  next().ObjectVerify(isolate);
 }
 
 void BigInt::BigIntVerify(Isolate* isolate) {
@@ -1746,18 +1745,18 @@ void JSModuleNamespace::JSModuleNamespaceVerify(Isolate* isolate) {
 void ModuleInfoEntry::ModuleInfoEntryVerify(Isolate* isolate) {
   CHECK(IsModuleInfoEntry());
 
-  CHECK(export_name()->IsUndefined(isolate) || export_name()->IsString());
-  CHECK(local_name()->IsUndefined(isolate) || local_name()->IsString());
-  CHECK(import_name()->IsUndefined(isolate) || import_name()->IsString());
+  CHECK(export_name().IsUndefined(isolate) || export_name().IsString());
+  CHECK(local_name().IsUndefined(isolate) || local_name().IsString());
+  CHECK(import_name().IsUndefined(isolate) || import_name().IsString());
 
   VerifySmiField(kModuleRequestOffset);
   VerifySmiField(kCellIndexOffset);
   VerifySmiField(kBegPosOffset);
   VerifySmiField(kEndPosOffset);
 
-  CHECK_IMPLIES(import_name()->IsString(), module_request() >= 0);
-  CHECK_IMPLIES(export_name()->IsString() && import_name()->IsString(),
-                local_name()->IsUndefined(isolate));
+  CHECK_IMPLIES(import_name().IsString(), module_request() >= 0);
+  CHECK_IMPLIES(export_name().IsString() && import_name().IsString(),
+                local_name().IsUndefined(isolate));
 }
 
 void Module::ModuleVerify(Isolate* isolate) {
@@ -1773,12 +1772,12 @@ void Module::ModuleVerify(Isolate* isolate) {
   VerifySmiField(kHashOffset);
   VerifySmiField(kStatusOffset);
 
-  CHECK((status() >= kEvaluating && code()->IsModuleInfo()) ||
-        (status() == kInstantiated && code()->IsJSGeneratorObject()) ||
-        (status() == kInstantiating && code()->IsJSFunction()) ||
-        (code()->IsSharedFunctionInfo()));
+  CHECK((status() >= kEvaluating && code().IsModuleInfo()) ||
+        (status() == kInstantiated && code().IsJSGeneratorObject()) ||
+        (status() == kInstantiating && code().IsJSFunction()) ||
+        (code().IsSharedFunctionInfo()));
 
-  CHECK_EQ(status() == kErrored, !exception()->IsTheHole(isolate));
+  CHECK_EQ(status() == kErrored, !exception().IsTheHole(isolate));
 
   CHECK(module_namespace()->IsUndefined(isolate) ||
         module_namespace()->IsJSModuleNamespace());
@@ -1789,7 +1788,7 @@ void Module::ModuleVerify(Isolate* isolate) {
 
   CHECK_EQ(requested_modules()->length(), info()->module_requests()->length());
 
-  CHECK(import_meta()->IsTheHole(isolate) || import_meta()->IsJSObject());
+  CHECK(import_meta().IsTheHole(isolate) || import_meta().IsJSObject());
 
   CHECK_NE(hash(), 0);
 }
@@ -1797,11 +1796,11 @@ void Module::ModuleVerify(Isolate* isolate) {
 void PrototypeInfo::PrototypeInfoVerify(Isolate* isolate) {
   CHECK(IsPrototypeInfo());
   Object module_ns = module_namespace();
-  CHECK(module_ns->IsJSModuleNamespace() || module_ns->IsUndefined(isolate));
-  if (prototype_users()->IsWeakArrayList()) {
+  CHECK(module_ns.IsJSModuleNamespace() || module_ns.IsUndefined(isolate));
+  if (prototype_users().IsWeakArrayList()) {
     PrototypeUsers::Verify(WeakArrayList::cast(prototype_users()));
   } else {
-    CHECK(prototype_users()->IsSmi());
+    CHECK(prototype_users().IsSmi());
   }
 }
 
@@ -1909,8 +1908,8 @@ void WasmDebugInfo::WasmDebugInfoVerify(Isolate* isolate) {
   VerifyObjectField(isolate, kInstanceOffset);
   CHECK(wasm_instance()->IsWasmInstanceObject());
   VerifyObjectField(isolate, kInterpreterHandleOffset);
-  CHECK(interpreter_handle()->IsUndefined(isolate) ||
-        interpreter_handle()->IsForeign());
+  CHECK(interpreter_handle().IsUndefined(isolate) ||
+        interpreter_handle().IsForeign());
   VerifyObjectField(isolate, kLocalsNamesOffset);
   VerifyObjectField(isolate, kCWasmEntriesOffset);
   VerifyObjectField(isolate, kCWasmEntryMapOffset);
@@ -1964,8 +1963,8 @@ void WasmTableObject::WasmTableObjectVerify(Isolate* isolate) {
   VerifyObjectField(isolate, kElementsOffset);
   CHECK(elements()->IsFixedArray());
   VerifyObjectField(isolate, kMaximumLengthOffset);
-  CHECK(maximum_length()->IsSmi() || maximum_length()->IsHeapNumber() ||
-        maximum_length()->IsUndefined(isolate));
+  CHECK(maximum_length().IsSmi() || maximum_length().IsHeapNumber() ||
+        maximum_length().IsUndefined(isolate));
   VerifyObjectField(isolate, kDispatchTablesOffset);
   VerifySmiField(kRawTypeOffset);
 }
@@ -1996,9 +1995,9 @@ void WasmExceptionObject::WasmExceptionObjectVerify(Isolate* isolate) {
 
 void DataHandler::DataHandlerVerify(Isolate* isolate) {
   CHECK(IsDataHandler());
-  CHECK_IMPLIES(!smi_handler()->IsSmi(),
-                smi_handler()->IsCode() && IsStoreHandler());
-  CHECK(validity_cell()->IsSmi() || validity_cell()->IsCell());
+  CHECK_IMPLIES(!smi_handler().IsSmi(),
+                smi_handler().IsCode() && IsStoreHandler());
+  CHECK(validity_cell().IsSmi() || validity_cell().IsCell());
   int data_count = data_field_count();
   if (data_count >= 1) {
     VerifyMaybeObjectField(isolate, kData1Offset);
@@ -2105,9 +2104,9 @@ void ObjectTemplateInfo::ObjectTemplateInfoVerify(Isolate* isolate) {
 void AllocationSite::AllocationSiteVerify(Isolate* isolate) {
   CHECK(IsAllocationSite());
   CHECK(dependent_code()->IsDependentCode());
-  CHECK(transition_info_or_boilerplate()->IsSmi() ||
-        transition_info_or_boilerplate()->IsJSObject());
-  CHECK(nested_site()->IsAllocationSite() || nested_site() == Smi::kZero);
+  CHECK(transition_info_or_boilerplate().IsSmi() ||
+        transition_info_or_boilerplate().IsJSObject());
+  CHECK(nested_site().IsAllocationSite() || nested_site() == Smi::kZero);
 }
 
 void AllocationMemento::AllocationMementoVerify(Isolate* isolate) {
@@ -2157,11 +2156,11 @@ void DebugInfo::DebugInfoVerify(Isolate* isolate) {
   VerifySmiField(kFlagsOffset);
   VerifySmiField(kDebuggerHintsOffset);
   CHECK(shared()->IsSharedFunctionInfo());
-  CHECK(script()->IsUndefined(isolate) || script()->IsScript());
-  CHECK(original_bytecode_array()->IsUndefined(isolate) ||
-        original_bytecode_array()->IsBytecodeArray());
-  CHECK(debug_bytecode_array()->IsUndefined(isolate) ||
-        debug_bytecode_array()->IsBytecodeArray());
+  CHECK(script().IsUndefined(isolate) || script().IsScript());
+  CHECK(original_bytecode_array().IsUndefined(isolate) ||
+        original_bytecode_array().IsBytecodeArray());
+  CHECK(debug_bytecode_array().IsUndefined(isolate) ||
+        debug_bytecode_array().IsBytecodeArray());
   CHECK(break_points()->IsFixedArray());
 }
 
@@ -2187,7 +2186,7 @@ void PreparseData::PreparseDataVerify(Isolate* isolate) {
 
   for (int i = 0; i < children_length(); ++i) {
     Object child = get_child_raw(i);
-    CHECK(child->IsNull() || child->IsPreparseData());
+    CHECK(child.IsNull() || child.IsPreparseData());
     VerifyPointer(isolate, child);
   }
 }
@@ -2241,7 +2240,7 @@ void JSDateTimeFormat::JSDateTimeFormatVerify(Isolate* isolate) {
   VerifyObjectField(isolate, kIcuDateIntervalFormatOffset);
   VerifySmiField(kFlagsOffset);
   VerifyObjectField(isolate, kBoundFormatOffset);
-  CHECK(bound_format()->IsUndefined(isolate) || bound_format()->IsJSFunction());
+  CHECK(bound_format().IsUndefined(isolate) || bound_format().IsJSFunction());
 }
 
 void JSListFormat::JSListFormatVerify(Isolate* isolate) {
@@ -2262,7 +2261,7 @@ void JSNumberFormat::JSNumberFormatVerify(Isolate* isolate) {
   VerifyObjectField(isolate, kLocaleOffset);
   VerifyObjectField(isolate, kIcuNumberFormatOffset);
   VerifyObjectField(isolate, kBoundFormatOffset);
-  CHECK(bound_format()->IsUndefined(isolate) || bound_format()->IsJSFunction());
+  CHECK(bound_format().IsUndefined(isolate) || bound_format().IsJSFunction());
   VerifySmiField(kFlagsOffset);
 }
 
@@ -2336,7 +2335,7 @@ void JSObject::IncrementSpillStatistics(Isolate* isolate,
       FixedArray e = FixedArray::cast(elements());
       int len = e->length();
       for (int i = 0; i < len; i++) {
-        if (e->get(i)->IsTheHole(isolate)) holes++;
+        if (e->get(i).IsTheHole(isolate)) holes++;
       }
       info->number_of_fast_used_elements_   += len - holes;
       info->number_of_fast_unused_elements_ += holes;
@@ -2472,7 +2471,7 @@ bool TransitionsAccessor::IsSortedNoDuplicates() {
 }
 
 static bool CheckOneBackPointer(Map current_map, Object target) {
-  return !target->IsMap() || Map::cast(target)->GetBackPointer() == current_map;
+  return !target.IsMap() || Map::cast(target)->GetBackPointer() == current_map;
 }
 
 bool TransitionsAccessor::IsConsistentWithBackPointers() {

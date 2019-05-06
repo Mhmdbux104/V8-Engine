@@ -1115,10 +1115,10 @@ static void AddToWeakNativeContextList(Isolate* isolate, Context context) {
   Heap* heap = isolate->heap();
 #ifdef DEBUG
   { // NOLINT
-    DCHECK(context->next_context_link()->IsUndefined(isolate));
+    DCHECK(context->next_context_link().IsUndefined(isolate));
     // Check that context is not in the list yet.
     for (Object current = heap->native_contexts_list();
-         !current->IsUndefined(isolate);
+         !current.IsUndefined(isolate);
          current = Context::cast(current)->next_context_link()) {
       DCHECK(current != context);
     }
@@ -1268,7 +1268,7 @@ Handle<JSGlobalObject> Genesis::CreateNewGlobals(
   // deserializer. Otherwise it's undefined.
   DCHECK(native_context()
              ->get(Context::GLOBAL_PROXY_INDEX)
-             ->IsUndefined(isolate()) ||
+             .IsUndefined(isolate()) ||
          native_context()->global_proxy() == *global_proxy);
   native_context()->set_global_proxy(*global_proxy);
 
@@ -3813,7 +3813,7 @@ Handle<JSFunction> Genesis::InstallTypedArray(const char* name,
   InstallConstant(isolate(), result, "BYTES_PER_ELEMENT", bytes_per_element);
 
   // Setup prototype object.
-  DCHECK(result->prototype()->IsJSObject());
+  DCHECK(result->prototype().IsJSObject());
   Handle<JSObject> prototype(JSObject::cast(result->prototype()), isolate());
 
   CHECK(JSObject::SetPrototype(prototype, typed_array_prototype, false,
@@ -4790,7 +4790,7 @@ bool Genesis::InstallNatives() {
 
     // Verification of important array prototype properties.
     Object length = proto->length();
-    CHECK(length->IsSmi());
+    CHECK(length.IsSmi());
     CHECK_EQ(Smi::ToInt(length), 0);
     CHECK(proto->HasSmiOrObjectElements());
     // This is necessary to enable fast checks for absence of elements
@@ -5198,7 +5198,7 @@ bool Genesis::ConfigureGlobalObjects(
     Handle<FunctionTemplateInfo> proxy_constructor(
         FunctionTemplateInfo::cast(global_proxy_data->constructor()),
         isolate());
-    if (!proxy_constructor->GetPrototypeTemplate()->IsUndefined(isolate())) {
+    if (!proxy_constructor->GetPrototypeTemplate().IsUndefined(isolate())) {
       Handle<ObjectTemplateInfo> global_object_data(
           ObjectTemplateInfo::cast(proxy_constructor->GetPrototypeTemplate()),
           isolate());
@@ -5329,7 +5329,7 @@ void Genesis::TransferNamedProperties(Handle<JSObject> from,
       int key_index = Smi::ToInt(key_indices->get(i));
       Object raw_key = properties->KeyAt(key_index);
       DCHECK(properties->IsKey(roots, raw_key));
-      DCHECK(raw_key->IsName());
+      DCHECK(raw_key.IsName());
       Handle<Name> key(Name::cast(raw_key), isolate());
       // If the property is already there we skip it.
       if (PropertyAlreadyExists(isolate(), to, key)) continue;

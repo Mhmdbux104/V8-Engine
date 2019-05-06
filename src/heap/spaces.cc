@@ -3721,7 +3721,7 @@ void LargeObjectSpace::Verify(Isolate* isolate) {
       FixedArray array = FixedArray::cast(object);
       for (int j = 0; j < array->length(); j++) {
         Object element = array->get(j);
-        if (element->IsHeapObject()) {
+        if (element.IsHeapObject()) {
           HeapObject element_object = HeapObject::cast(element);
           CHECK(heap()->Contains(element_object));
           CHECK(element_object->map()->IsMap());
@@ -3731,7 +3731,7 @@ void LargeObjectSpace::Verify(Isolate* isolate) {
       PropertyArray array = PropertyArray::cast(object);
       for (int j = 0; j < array->length(); j++) {
         Object property = array->get(j);
-        if (property->IsHeapObject()) {
+        if (property.IsHeapObject()) {
           HeapObject property_object = HeapObject::cast(property);
           CHECK(heap()->Contains(property_object));
           CHECK(property_object->map()->IsMap());

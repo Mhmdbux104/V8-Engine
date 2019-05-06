@@ -860,7 +860,7 @@ int FeedbackNexus::GetCallCount() {
   DCHECK(IsCallICKind(kind()));
 
   Object call_count = GetFeedbackExtra()->cast<Object>();
-  CHECK(call_count->IsSmi());
+  CHECK(call_count.IsSmi());
   uint32_t value = static_cast<uint32_t>(Smi::ToInt(call_count));
   return CallCountField::decode(value);
 }
@@ -869,7 +869,7 @@ void FeedbackNexus::SetSpeculationMode(SpeculationMode mode) {
   DCHECK(IsCallICKind(kind()));
 
   Object call_count = GetFeedbackExtra()->cast<Object>();
-  CHECK(call_count->IsSmi());
+  CHECK(call_count.IsSmi());
   uint32_t count = static_cast<uint32_t>(Smi::ToInt(call_count));
   uint32_t value = CallCountField::encode(CallCountField::decode(count));
   int result = static_cast<int>(value | SpeculationModeField::encode(mode));
@@ -880,7 +880,7 @@ SpeculationMode FeedbackNexus::GetSpeculationMode() {
   DCHECK(IsCallICKind(kind()));
 
   Object call_count = GetFeedbackExtra()->cast<Object>();
-  CHECK(call_count->IsSmi());
+  CHECK(call_count.IsSmi());
   uint32_t value = static_cast<uint32_t>(Smi::ToInt(call_count));
   return SpeculationModeField::decode(value);
 }
@@ -1297,7 +1297,7 @@ void FeedbackNexus::Collect(Handle<String> type, int position) {
         isolate, types, position,
         ArrayList::Add(isolate, position_specific_types, type));
   } else {
-    DCHECK(types->ValueAt(entry)->IsArrayList());
+    DCHECK(types->ValueAt(entry).IsArrayList());
     position_specific_types =
         handle(ArrayList::cast(types->ValueAt(entry)), isolate);
     if (!InList(position_specific_types, type)) {  // Add type
@@ -1329,7 +1329,7 @@ std::vector<int> FeedbackNexus::GetSourcePositions() const {
        index < types->length(); index += SimpleNumberDictionary::kEntrySize) {
     int key_index = index + SimpleNumberDictionary::kEntryKeyIndex;
     Object key = types->get(key_index);
-    if (key->IsSmi()) {
+    if (key.IsSmi()) {
       int position = Smi::cast(key)->value();
       source_positions.push_back(position);
     }
@@ -1357,7 +1357,7 @@ std::vector<Handle<String>> FeedbackNexus::GetTypesForSourcePositions(
   if (entry == SimpleNumberDictionary::kNotFound) {
     return types_for_position;
   }
-  DCHECK(types->ValueAt(entry)->IsArrayList());
+  DCHECK(types->ValueAt(entry).IsArrayList());
   Handle<ArrayList> position_specific_types =
       Handle<ArrayList>(ArrayList::cast(types->ValueAt(entry)), isolate);
   for (int i = 0; i < position_specific_types->Length(); i++) {
@@ -1380,7 +1380,7 @@ Handle<JSObject> ConvertToJSObject(Isolate* isolate,
        index += SimpleNumberDictionary::kEntrySize) {
     int key_index = index + SimpleNumberDictionary::kEntryKeyIndex;
     Object key = feedback->get(key_index);
-    if (key->IsSmi()) {
+    if (key.IsSmi()) {
       int value_index = index + SimpleNumberDictionary::kEntryValueIndex;
 
       Handle<ArrayList> position_specific_types(

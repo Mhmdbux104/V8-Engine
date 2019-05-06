@@ -94,7 +94,7 @@ void LogFunctionCompilation(CodeEventListener::LogEventsAndTags tag,
 
   int line_num = Script::GetLineNumber(script, shared->StartPosition()) + 1;
   int column_num = Script::GetColumnNumber(script, shared->StartPosition()) + 1;
-  String script_name = script->name()->IsString()
+  String script_name = script->name().IsString()
                            ? String::cast(script->name())
                            : ReadOnlyRoots(isolate).empty_string();
   CodeEventListener::LogEventsAndTags log_tag =
@@ -127,7 +127,7 @@ void LogFunctionCompilation(CodeEventListener::LogEventsAndTags tag,
 }
 
 ScriptOriginOptions OriginOptionsForEval(Object script) {
-  if (!script->IsScript()) return ScriptOriginOptions();
+  if (!script.IsScript()) return ScriptOriginOptions();
 
   const auto outer_origin_options = Script::cast(script)->origin_options();
   return ScriptOriginOptions(outer_origin_options.IsSharedCrossOrigin(),
@@ -379,7 +379,7 @@ void InstallBytecodeArray(Handle<BytecodeArray> bytecode_array,
       Script::GetLineNumber(script, shared_info->StartPosition()) + 1;
   int column_num =
       Script::GetColumnNumber(script, shared_info->StartPosition()) + 1;
-  String script_name = script->name()->IsString()
+  String script_name = script->name().IsString()
                            ? String::cast(script->name())
                            : ReadOnlyRoots(isolate).empty_string();
   CodeEventListener::LogEventsAndTags log_tag = Logger::ToNativeByScript(
@@ -796,7 +796,7 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
   // If code was pending optimization for testing, delete remove the strong root
   // that was preventing the bytecode from being flushed between marking and
   // optimization.
-  if (!isolate->heap()->pending_optimize_for_test_bytecode()->IsUndefined()) {
+  if (!isolate->heap()->pending_optimize_for_test_bytecode().IsUndefined()) {
     Handle<ObjectHashTable> table =
         handle(ObjectHashTable::cast(
                    isolate->heap()->pending_optimize_for_test_bytecode()),
@@ -833,7 +833,7 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
 
   DCHECK(!isolate->has_pending_exception());
   PostponeInterruptsScope postpone(isolate);
-  bool has_script = shared->script()->IsScript();
+  bool has_script = shared->script().IsScript();
   // BUG(5946): This DCHECK is necessary to make certain that we won't
   // tolerate the lack of a script without bytecode.
   DCHECK_IMPLIES(!has_script, shared->HasBytecodeArray());
@@ -1600,7 +1600,7 @@ MaybeHandle<JSFunction> Compiler::GetFunctionFromEval(
 bool Compiler::CodeGenerationFromStringsAllowed(Isolate* isolate,
                                                 Handle<Context> context,
                                                 Handle<String> source) {
-  DCHECK(context->allow_code_gen_from_strings()->IsFalse(isolate));
+  DCHECK(context->allow_code_gen_from_strings().IsFalse(isolate));
   // Check with callback if set.
   AllowCodeGenerationFromStringsCallback callback =
       isolate->allow_code_gen_callback();
@@ -1622,7 +1622,7 @@ MaybeHandle<JSFunction> Compiler::GetFunctionFromString(
 
   // Check if native context allows code generation from
   // strings. Throw an exception if it doesn't.
-  if (native_context->allow_code_gen_from_strings()->IsFalse(isolate) &&
+  if (native_context->allow_code_gen_from_strings().IsFalse(isolate) &&
       !CodeGenerationFromStringsAllowed(isolate, native_context, source)) {
     Handle<Object> error_message =
         native_context->ErrorMessageForCodeGenerationFromStrings();

@@ -158,7 +158,7 @@ int NativeRegExpMacroAssembler::CheckStackGuardState(
     return_value = EXCEPTION;
   } else {
     Object result = isolate->stack_guard()->HandleInterrupts();
-    if (result->IsException(isolate)) return_value = EXCEPTION;
+    if (result.IsException(isolate)) return_value = EXCEPTION;
   }
 
   DisallowHeapAllocation no_gc;

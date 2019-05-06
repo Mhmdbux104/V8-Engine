@@ -28,7 +28,7 @@ ACCESSORS(JSRegExp, last_index, Object, kLastIndexOffset)
 
 JSRegExp::Type JSRegExp::TypeTag() const {
   Object data = this->data();
-  if (data->IsUndefined()) return JSRegExp::NOT_COMPILED;
+  if (data.IsUndefined()) return JSRegExp::NOT_COMPILED;
   Smi smi = Smi::cast(FixedArray::cast(data)->get(kTagIndex));
   return static_cast<JSRegExp::Type>(smi->value());
 }
@@ -45,21 +45,21 @@ int JSRegExp::CaptureCount() {
 }
 
 JSRegExp::Flags JSRegExp::GetFlags() {
-  DCHECK(this->data()->IsFixedArray());
+  DCHECK(this->data().IsFixedArray());
   Object data = this->data();
   Smi smi = Smi::cast(FixedArray::cast(data)->get(kFlagsIndex));
   return Flags(smi->value());
 }
 
 String JSRegExp::Pattern() {
-  DCHECK(this->data()->IsFixedArray());
+  DCHECK(this->data().IsFixedArray());
   Object data = this->data();
   String pattern = String::cast(FixedArray::cast(data)->get(kSourceIndex));
   return pattern;
 }
 
 Object JSRegExp::CaptureNameMap() {
-  DCHECK(this->data()->IsFixedArray());
+  DCHECK(this->data().IsFixedArray());
   DCHECK_EQ(TypeTag(), IRREGEXP);
   Object value = DataAt(kIrregexpCaptureNameMapIndex);
   DCHECK_NE(value, Smi::FromInt(JSRegExp::kUninitializedValue));
@@ -81,11 +81,11 @@ void JSRegExp::SetDataAt(int index, Object value) {
 bool JSRegExp::HasCompiledCode() const {
   if (TypeTag() != IRREGEXP) return false;
 #ifdef DEBUG
-  DCHECK(DataAt(kIrregexpLatin1CodeIndex)->IsCode() ||
-         DataAt(kIrregexpLatin1CodeIndex)->IsByteArray() ||
+  DCHECK(DataAt(kIrregexpLatin1CodeIndex).IsCode() ||
+         DataAt(kIrregexpLatin1CodeIndex).IsByteArray() ||
          DataAt(kIrregexpLatin1CodeIndex) == Smi::FromInt(kUninitializedValue));
-  DCHECK(DataAt(kIrregexpUC16CodeIndex)->IsCode() ||
-         DataAt(kIrregexpUC16CodeIndex)->IsByteArray() ||
+  DCHECK(DataAt(kIrregexpUC16CodeIndex).IsCode() ||
+         DataAt(kIrregexpUC16CodeIndex).IsByteArray() ||
          DataAt(kIrregexpUC16CodeIndex) == Smi::FromInt(kUninitializedValue));
 #endif  // DEBUG
   Smi uninitialized = Smi::FromInt(kUninitializedValue);

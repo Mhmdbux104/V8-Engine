@@ -209,7 +209,7 @@ static void CopyDictionaryToObjectElements(
     int entry = from->FindEntry(isolate, i + from_start);
     if (entry != NumberDictionary::kNotFound) {
       Object value = from->ValueAt(entry);
-      DCHECK(!value->IsTheHole(isolate));
+      DCHECK(!value.IsTheHole(isolate));
       to->set(i + to_start, value, write_barrier_mode);
     } else {
       to->set_the_hole(isolate, i + to_start);
@@ -374,7 +374,7 @@ static void CopyPackedSmiToDoubleElements(FixedArrayBase from_base,
   for (uint32_t from_end = from_start + static_cast<uint32_t>(packed_size);
        from_start < from_end; from_start++, to_start++) {
     Object smi = from->get(from_start);
-    DCHECK(!smi->IsTheHole());
+    DCHECK(!smi.IsTheHole());
     to->set(to_start, Smi::ToInt(smi));
   }
 }
@@ -407,7 +407,7 @@ static void CopyObjectToDoubleElements(FixedArrayBase from_base,
     if (hole_or_object == the_hole) {
       to->set_the_hole(to_start);
     } else {
-      to->set(to_start, hole_or_object->Number());
+      to->set(to_start, hole_or_object.Number());
     }
   }
 }
@@ -437,7 +437,7 @@ static void CopyDictionaryToDoubleElements(
   for (int i = 0; i < copy_size; i++) {
     int entry = from->FindEntry(isolate, i + from_start);
     if (entry != NumberDictionary::kNotFound) {
-      to->set(i + to_start, from->ValueAt(entry)->Number());
+      to->set(i + to_start, from->ValueAt(entry).Number());
     } else {
       to->set_the_hole(i + to_start);
     }
@@ -479,13 +479,13 @@ static void SortIndices(
               Object a(elementA);
               Object b(elementB);
 #endif
-              if (a->IsSmi() || !a->IsUndefined(isolate)) {
-                if (!b->IsSmi() && b->IsUndefined(isolate)) {
+              if (a.IsSmi() || !a.IsUndefined(isolate)) {
+                if (!b.IsSmi() && b.IsUndefined(isolate)) {
                   return true;
                 }
-                return a->Number() < b->Number();
+                return a.Number() < b.Number();
               }
-              return !b->IsSmi() && b->IsUndefined(isolate);
+              return !b.IsSmi() && b.IsUndefined(isolate);
             });
   if (write_barrier_mode != SKIP_WRITE_BARRIER) {
     FIXED_ARRAY_ELEMENTS_WRITE_BARRIER(isolate->heap(), *indices, 0, sort_size);
@@ -586,7 +586,7 @@ class ElementsAccessorBase : public InternalElementsAccessor {
     int length = 0;
     if (holder->IsJSArray()) {
       Object length_obj = JSArray::cast(holder)->length();
-      if (length_obj->IsSmi()) {
+      if (length_obj.IsSmi()) {
         length = Smi::ToInt(length_obj);
       }
     } else {
@@ -762,7 +762,7 @@ class ElementsAccessorBase : public InternalElementsAccessor {
     DCHECK(!array->SetLengthWouldNormalize(length));
     DCHECK(IsFastElementsKind(array->GetElementsKind()));
     uint32_t old_length = 0;
-    CHECK(array->length()->ToArrayIndex(&old_length));
+    CHECK(array->length().ToArrayIndex(&old_length));
 
     if (old_length < length) {
       ElementsKind kind = array->GetElementsKind();
@@ -822,7 +822,7 @@ class ElementsAccessorBase : public InternalElementsAccessor {
 
   static uint32_t GetMaxIndex(JSObject receiver, FixedArrayBase elements) {
     if (receiver->IsJSArray()) {
-      DCHECK(JSArray::cast(receiver)->length()->IsSmi());
+      DCHECK(JSArray::cast(receiver)->length().IsSmi());
       return static_cast<uint32_t>(
           Smi::ToInt(JSArray::cast(receiver)->length()));
     }
@@ -1252,7 +1252,7 @@ class ElementsAccessorBase : public InternalElementsAccessor {
       if (convert == GetKeysConversion::kConvertToString) {
         for (uint32_t i = 0; i < nof_indices; i++) {
           Handle<Object> index_string = isolate->factory()->Uint32ToString(
-              combined_keys->get(i)->Number());
+              combined_keys->get(i).Number());
           combined_keys->set(i, *index_string);
         }
       }
@@ -1435,7 +1435,7 @@ class DictionaryElementsAccessor
         Handle<NumberDictionary>::cast(backing_store);
     int capacity = dict->Capacity();
     uint32_t old_length = 0;
-    CHECK(array->length()->ToArrayLength(&old_length));
+    CHECK(array->length().ToArrayLength(&old_length));
     {
       DisallowHeapAllocation no_gc;
       ReadOnlyRoots roots(isolate);
@@ -1446,7 +1446,7 @@ class DictionaryElementsAccessor
           for (int entry = 0; entry < capacity; entry++) {
             Object index = dict->KeyAt(entry);
             if (dict->IsKey(roots, index)) {
-              uint32_t number = static_cast<uint32_t>(index->Number());
+              uint32_t number = static_cast<uint32_t>(index.Number());
               if (length <= number && number < old_length) {
                 PropertyDetails details = dict->DetailsAt(entry);
                 if (!details.IsConfigurable()) length = number + 1;
@@ -1464,7 +1464,7 @@ class DictionaryElementsAccessor
           for (int entry = 0; entry < capacity; entry++) {
             Object index = dict->KeyAt(entry);
             if (dict->IsKey(roots, index)) {
-              uint32_t number = static_cast<uint32_t>(index->Number());
+              uint32_t number = static_cast<uint32_t>(index.Number());
               if (length <= number && number < old_length) {
                 dict->ClearEntry(isolate, entry);
                 removed_entries++;
@@ -1601,14 +1601,14 @@ class DictionaryElementsAccessor
     DisallowHeapAllocation no_gc;
     NumberDictionary dict = NumberDictionary::cast(store);
     Object index = dict->KeyAt(entry);
-    return !index->IsTheHole(isolate);
+    return !index.IsTheHole(isolate);
   }
 
   static uint32_t GetIndexForEntryImpl(FixedArrayBase store, uint32_t entry) {
     DisallowHeapAllocation no_gc;
     NumberDictionary dict = NumberDictionary::cast(store);
     uint32_t result = 0;
-    CHECK(dict->KeyAt(entry)->ToArrayIndex(&result));
+    CHECK(dict->KeyAt(entry).ToArrayIndex(&result));
     return result;
   }
 
@@ -1638,12 +1638,12 @@ class DictionaryElementsAccessor
 
   static uint32_t FilterKey(Handle<NumberDictionary> dictionary, int entry,
                             Object raw_key, PropertyFilter filter) {
-    DCHECK(raw_key->IsNumber());
-    DCHECK_LE(raw_key->Number(), kMaxUInt32);
+    DCHECK(raw_key.IsNumber());
+    DCHECK_LE(raw_key.Number(), kMaxUInt32);
     PropertyDetails details = dictionary->DetailsAt(entry);
     PropertyAttributes attr = details.attributes();
     if ((attr & filter) != 0) return kMaxUInt32;
-    return static_cast<uint32_t>(raw_key->Number());
+    return static_cast<uint32_t>(raw_key.Number());
   }
 
   static uint32_t GetKeyForEntryImpl(Isolate* isolate,
@@ -1719,9 +1719,9 @@ class DictionaryElementsAccessor
       Object k = dictionary->KeyAt(i);
       if (!dictionary->IsKey(roots, k)) continue;
       Object value = dictionary->ValueAt(i);
-      DCHECK(!value->IsTheHole(isolate));
-      DCHECK(!value->IsAccessorPair());
-      DCHECK(!value->IsAccessorInfo());
+      DCHECK(!value.IsTheHole(isolate));
+      DCHECK(!value.IsAccessorPair());
+      DCHECK(!value.IsAccessorInfo());
       accumulator->AddKey(value, convert);
     }
   }
@@ -1744,7 +1744,7 @@ class DictionaryElementsAccessor
       if (k == undefined) continue;
 
       uint32_t index;
-      if (!k->ToArrayIndex(&index) || index < start_from || index >= length) {
+      if (!k.ToArrayIndex(&index) || index < start_from || index >= length) {
         continue;
       }
 
@@ -1919,8 +1919,8 @@ class DictionaryElementsAccessor
     for (int i = 0; i < capacity; ++i) {
       Object k;
       if (!dictionary->ToKey(roots, i, &k)) continue;
-      DCHECK_LE(0.0, k->Number());
-      if (k->Number() > NumberDictionary::kRequiresSlowElementsLimit) {
+      DCHECK_LE(0.0, k.Number());
+      if (k.Number() > NumberDictionary::kRequiresSlowElementsLimit) {
         requires_slow_elements = true;
       } else {
         max_key = Max(max_key, Smi::ToInt(k));
@@ -2028,7 +2028,7 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
     if (ObjectInYoungGeneration(*backing_store)) return;
     uint32_t length = 0;
     if (obj->IsJSArray()) {
-      JSArray::cast(*obj)->length()->ToArrayLength(&length);
+      JSArray::cast(*obj)->length().ToArrayLength(&length);
     } else {
       length = static_cast<uint32_t>(store->length());
     }
@@ -2302,7 +2302,7 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
 
     length = std::min(elements_length, length);
 
-    if (!value->IsNumber()) {
+    if (!value.IsNumber()) {
       if (value == undefined) {
         // Search for `undefined` or The Hole. Even in the case of
         // PACKED_DOUBLE_ELEMENTS or PACKED_SMI_ELEMENTS, we might encounter The
@@ -2353,13 +2353,13 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
             continue;
           }
 
-          if (value->SameValueZero(element_k)) return Just(true);
+          if (value.SameValueZero(element_k)) return Just(true);
         }
         return Just(false);
       }
     } else {
-      if (!value->IsNaN()) {
-        double search_value = value->Number();
+      if (!value.IsNaN()) {
+        double search_value = value.Number();
         if (IsDoubleElementsKind(Subclass::kind())) {
           // Search for non-NaN Number in PACKED_DOUBLE_ELEMENTS or
           // HOLEY_DOUBLE_ELEMENTS --- Skip TheHole, and trust UCOMISD or
@@ -2381,7 +2381,7 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
 
           for (uint32_t k = start_from; k < length; ++k) {
             Object element_k = elements->get(k);
-            if (element_k->IsNumber() && element_k->Number() == search_value) {
+            if (element_k.IsNumber() && element_k.Number() == search_value) {
               return Just(true);
             }
           }
@@ -2414,7 +2414,7 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
           auto elements = FixedArray::cast(receiver->elements());
 
           for (uint32_t k = start_from; k < length; ++k) {
-            if (elements->get(k)->IsNaN()) return Just(true);
+            if (elements->get(k).IsNaN()) return Just(true);
           }
           return Just(false);
         }
@@ -2512,7 +2512,7 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
     WriteBarrierMode mode = raw_backing_store->GetWriteBarrierMode(no_gc);
     for (uint32_t i = 0; i < copy_size; i++) {
       Object argument = (*args)[src_index + i];
-      DCHECK(!argument->IsTheHole());
+      DCHECK(!argument.IsTheHole());
       Subclass::SetImpl(raw_backing_store, dst_index + i, argument, mode);
     }
   }
@@ -2639,12 +2639,12 @@ class FastSmiOrObjectElementsAccessor
     length = std::min(static_cast<uint32_t>(elements_base->length()), length);
 
     // Only FAST_{,HOLEY_}ELEMENTS can store non-numbers.
-    if (!value->IsNumber() && !IsObjectElementsKind(Subclass::kind()) &&
+    if (!value.IsNumber() && !IsObjectElementsKind(Subclass::kind()) &&
         !IsPackedFrozenOrSealedElementsKind(Subclass::kind())) {
       return Just<int64_t>(-1);
     }
     // NaN can never be found by strict equality.
-    if (value->IsNaN()) return Just<int64_t>(-1);
+    if (value.IsNaN()) return Just<int64_t>(-1);
 
     // k can be greater than receiver->length() below, but it is bounded by
     // elements_base->length() so we never read out of bounds. This means that
@@ -2652,7 +2652,7 @@ class FastSmiOrObjectElementsAccessor
     // always fail.
     FixedArray elements = FixedArray::cast(receiver->elements());
     for (uint32_t k = start_from; k < length; ++k) {
-      if (value->StrictEquals(elements->get(k))) return Just<int64_t>(k);
+      if (value.StrictEquals(elements->get(k))) return Just<int64_t>(k);
     }
     return Just<int64_t>(-1);
   }
@@ -2801,7 +2801,7 @@ class FastPackedSealedObjectElementsAccessor
                             uint32_t length,
                             Handle<FixedArrayBase> backing_store) {
     uint32_t old_length = 0;
-    CHECK(array->length()->ToArrayIndex(&old_length));
+    CHECK(array->length().ToArrayIndex(&old_length));
     if (length <= old_length) {
       // Cannot delete entries so do nothing.
       return;
@@ -2870,12 +2870,12 @@ class FastDoubleElementsAccessor
 
   static inline void SetImpl(FixedArrayBase backing_store, uint32_t entry,
                              Object value) {
-    FixedDoubleArray::cast(backing_store)->set(entry, value->Number());
+    FixedDoubleArray::cast(backing_store)->set(entry, value.Number());
   }
 
   static inline void SetImpl(FixedArrayBase backing_store, uint32_t entry,
                              Object value, WriteBarrierMode mode) {
-    FixedDoubleArray::cast(backing_store)->set(entry, value->Number());
+    FixedDoubleArray::cast(backing_store)->set(entry, value.Number());
   }
 
   static void CopyElementsImpl(Isolate* isolate, FixedArrayBase from,
@@ -2953,13 +2953,13 @@ class FastDoubleElementsAccessor
 
     if (start_from >= length) return Just<int64_t>(-1);
 
-    if (!value->IsNumber()) {
+    if (!value.IsNumber()) {
       return Just<int64_t>(-1);
     }
-    if (value->IsNaN()) {
+    if (value.IsNaN()) {
       return Just<int64_t>(-1);
     }
-    double numeric_search_value = value->Number();
+    double numeric_search_value = value.Number();
     FixedDoubleArray elements = FixedDoubleArray::cast(receiver->elements());
 
     for (uint32_t k = start_from; k < length; ++k) {
@@ -3426,7 +3426,7 @@ class TypedElementsAccessor
 
     DCHECK_LE(offset, destination->length_value());
     DCHECK_LE(length, destination->length_value() - offset);
-    DCHECK(source->length()->IsSmi());
+    DCHECK(source->length().IsSmi());
     DCHECK_LE(length, source->length_value());
 
     InstanceType source_type = source_elements->map()->instance_type();
@@ -3491,8 +3491,8 @@ class TypedElementsAccessor
 
     // Null prototypes are OK - we don't need to do prototype chain lookups on
     // them.
-    if (source_proto->IsNull(isolate)) return false;
-    if (source_proto->IsJSProxy()) return true;
+    if (source_proto.IsNull(isolate)) return false;
+    if (source_proto.IsJSProxy()) return true;
     if (!context->native_context()->is_initial_array_prototype(
             JSObject::cast(source_proto))) {
       return true;
@@ -3512,7 +3512,7 @@ class TypedElementsAccessor
     CHECK(!destination->WasDetached());
 
     size_t current_length;
-    DCHECK(source->length()->IsNumber() &&
+    DCHECK(source->length().IsNumber() &&
            TryNumberToSize(source->length(), &current_length) &&
            length <= current_length);
     USE(current_length);
@@ -3539,7 +3539,7 @@ class TypedElementsAccessor
 
       for (uint32_t i = 0; i < length; i++) {
         Object elem = source_store->get(i);
-        DCHECK(elem->IsSmi());
+        DCHECK(elem.IsSmi());
         int int_value = Smi::ToInt(elem);
         dest->set(offset + i, dest->from(int_value));
       }
@@ -3551,7 +3551,7 @@ class TypedElementsAccessor
           dest->SetValue(offset + i, undefined);
         } else {
           Object elem = source_store->get(i);
-          DCHECK(elem->IsSmi());
+          DCHECK(elem.IsSmi());
           int int_value = Smi::ToInt(elem);
           dest->set(offset + i, dest->from(int_value));
         }
@@ -3668,7 +3668,7 @@ class TypedElementsAccessor
     if (source->IsJSArray()) {
       Handle<JSArray> source_js_array = Handle<JSArray>::cast(source);
       size_t current_length;
-      if (source_js_array->length()->IsNumber() &&
+      if (source_js_array->length().IsNumber() &&
           TryNumberToSize(source_js_array->length(), &current_length)) {
         if (length <= current_length) {
           Handle<JSArray> source_array = Handle<JSArray>::cast(source);
@@ -3715,10 +3715,10 @@ class SloppyArgumentsElementsAccessor
       // Read context mapped entry.
       DisallowHeapAllocation no_gc;
       Object probe = elements->get_mapped_entry(entry);
-      DCHECK(!probe->IsTheHole(isolate));
+      DCHECK(!probe.IsTheHole(isolate));
       Context context = elements->context();
       int context_entry = Smi::ToInt(probe);
-      DCHECK(!context->get(context_entry)->IsTheHole(isolate));
+      DCHECK(!context->get(context_entry).IsTheHole(isolate));
       return handle(context->get(context_entry), isolate);
     } else {
       // Entry is not context mapped, defer to the arguments.
@@ -3751,20 +3751,20 @@ class SloppyArgumentsElementsAccessor
       // Store context mapped entry.
       DisallowHeapAllocation no_gc;
       Object probe = elements->get_mapped_entry(entry);
-      DCHECK(!probe->IsTheHole());
+      DCHECK(!probe.IsTheHole());
       Context context = elements->context();
       int context_entry = Smi::ToInt(probe);
-      DCHECK(!context->get(context_entry)->IsTheHole());
+      DCHECK(!context->get(context_entry).IsTheHole());
       context->set(context_entry, value);
     } else {
       //  Entry is not context mapped defer to arguments.
       FixedArray arguments = elements->arguments();
       Object current = ArgumentsAccessor::GetRaw(arguments, entry - length);
-      if (current->IsAliasedArgumentsEntry()) {
+      if (current.IsAliasedArgumentsEntry()) {
         AliasedArgumentsEntry alias = AliasedArgumentsEntry::cast(current);
         Context context = elements->context();
         int context_entry = alias->aliased_context_slot();
-        DCHECK(!context->get(context_entry)->IsTheHole());
+        DCHECK(!context->get(context_entry).IsTheHole());
         context->set(context_entry, value);
       } else {
         ArgumentsAccessor::SetImpl(arguments, entry - length, value);
@@ -3883,7 +3883,7 @@ class SloppyArgumentsElementsAccessor
                                  uint32_t index) {
     uint32_t length = elements->parameter_map_length();
     if (index >= length) return false;
-    return !elements->get_mapped_entry(index)->IsTheHole(isolate);
+    return !elements->get_mapped_entry(index).IsTheHole(isolate);
   }
 
   static void DeleteImpl(Handle<JSObject> obj, uint32_t entry) {
@@ -3936,7 +3936,7 @@ class SloppyArgumentsElementsAccessor
     uint32_t length = elements->parameter_map_length();
 
     for (uint32_t i = 0; i < length; ++i) {
-      if (elements->get_mapped_entry(i)->IsTheHole(isolate)) continue;
+      if (elements->get_mapped_entry(i).IsTheHole(isolate)) continue;
       if (convert == GetKeysConversion::kConvertToString) {
         Handle<String> index_string = isolate->factory()->Uint32ToString(i);
         list->set(insertion_index, *index_string);
@@ -4080,7 +4080,7 @@ class SlowSloppyArgumentsElementsAccessor
       AliasedArgumentsEntry alias = AliasedArgumentsEntry::cast(*result);
       Context context = elements->context();
       int context_entry = alias->aliased_context_slot();
-      DCHECK(!context->get(context_entry)->IsTheHole(isolate));
+      DCHECK(!context->get(context_entry).IsTheHole(isolate));
       return handle(context->get(context_entry), isolate);
     }
     return result;
@@ -4128,10 +4128,10 @@ class SlowSloppyArgumentsElementsAccessor
     uint32_t length = elements->parameter_map_length();
     if (entry < length) {
       Object probe = elements->get_mapped_entry(entry);
-      DCHECK(!probe->IsTheHole(isolate));
+      DCHECK(!probe.IsTheHole(isolate));
       Context context = elements->context();
       int context_entry = Smi::ToInt(probe);
-      DCHECK(!context->get(context_entry)->IsTheHole(isolate));
+      DCHECK(!context->get(context_entry).IsTheHole(isolate));
       context->set(context_entry, *value);
 
       // Redefining attributes of an aliased element destroys fast aliasing.
@@ -4459,7 +4459,7 @@ class StringWrapperElementsAccessor
   static String GetString(JSObject holder) {
     DCHECK(holder->IsJSValue());
     JSValue js_value = JSValue::cast(holder);
-    DCHECK(js_value->value()->IsString());
+    DCHECK(js_value->value().IsString());
     return String::cast(js_value->value());
   }
 };
@@ -4511,8 +4511,8 @@ void CheckArrayAbuse(Handle<JSObject> obj, const char* op, uint32_t index,
     elements_type = "object";
   }
 
-  if (raw_length->IsNumber()) {
-    double n = raw_length->Number();
+  if (raw_length.IsNumber()) {
+    double n = raw_length.Number();
     if (FastI2D(FastD2UI(n)) == n) {
       int32_t int32_length = DoubleToInt32(n);
       uint32_t compare_length = static_cast<uint32_t>(int32_length);
@@ -4613,7 +4613,7 @@ MaybeHandle<Object> ArrayConstructInitializeElements(Handle<JSArray> array,
       Handle<FixedDoubleArray> double_elms =
           Handle<FixedDoubleArray>::cast(elms);
       for (int entry = 0; entry < number_of_elements; entry++) {
-        double_elms->set(entry, (*args)[entry]->Number());
+        double_elms->set(entry, (*args)[entry].Number());
       }
       break;
     }
@@ -4740,7 +4740,7 @@ Handle<JSArray> ElementsAccessor::Concat(Isolate* isolate, Arguments* args,
     // performance degradation.
     JSArray array = JSArray::cast((*args)[i]);
     uint32_t len = 0;
-    array->length()->ToArrayLength(&len);
+    array->length().ToArrayLength(&len);
     if (len == 0) continue;
     ElementsKind from_kind = array->GetElementsKind();
     accessor->CopyElements(array, 0, from_kind, storage, insertion_index, len);

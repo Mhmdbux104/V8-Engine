@@ -1005,7 +1005,7 @@ void Heap::GarbageCollectionEpilogue() {
     // earlier invocation of the cleanup function didn't iterate through
     // them). See https://github.com/tc39/proposal-weakrefs/issues/34
     HandleScope handle_scope(isolate());
-    while (!isolate()->heap()->dirty_js_finalization_groups()->IsUndefined(
+    while (!isolate()->heap()->dirty_js_finalization_groups().IsUndefined(
         isolate())) {
       // Enqueue one microtask per JSFinalizationGroup.
       Handle<JSFinalizationGroup> finalization_group(
@@ -1574,7 +1574,7 @@ class StringTableVerifier : public ObjectVisitor {
     // Visit all HeapObject pointers in [start, end).
     for (ObjectSlot p = start; p < end; ++p) {
       DCHECK(!HasWeakHeapObjectTag(*p));
-      if ((*p)->IsHeapObject()) {
+      if ((*p).IsHeapObject()) {
         HeapObject object = HeapObject::cast(*p);
         // Check that the string is actually internalized.
         CHECK(object->IsTheHole(isolate_) || object->IsUndefined(isolate_) ||
@@ -2404,11 +2404,11 @@ void Heap::ForeachAllocationSite(
     Object list, const std::function<void(AllocationSite)>& visitor) {
   DisallowHeapAllocation disallow_heap_allocation;
   Object current = list;
-  while (current->IsAllocationSite()) {
+  while (current.IsAllocationSite()) {
     AllocationSite site = AllocationSite::cast(current);
     visitor(site);
     Object current_nested = site->nested_site();
-    while (current_nested->IsAllocationSite()) {
+    while (current_nested.IsAllocationSite()) {
       AllocationSite nested_site = AllocationSite::cast(current_nested);
       visitor(nested_site);
       current_nested = nested_site->nested_site();
@@ -2469,7 +2469,7 @@ void Heap::VisitExternalResources(v8::ExternalResourceVisitor* visitor) {
     void VisitRootPointers(Root root, const char* description,
                            FullObjectSlot start, FullObjectSlot end) override {
       for (FullObjectSlot p = start; p < end; ++p) {
-        DCHECK((*p)->IsExternalString());
+        DCHECK((*p).IsExternalString());
         visitor_->VisitExternalString(
             Utils::ToLocal(Handle<String>(String::cast(*p), isolate_)));
       }
@@ -3988,7 +3988,7 @@ class FixStaleLeftTrimmedHandlesVisitor : public RootVisitor {
 
  private:
   inline void FixHandle(FullObjectSlot p) {
-    if (!(*p)->IsHeapObject()) return;
+    if (!(*p).IsHeapObject()) return;
     HeapObject current = HeapObject::cast(*p);
     const MapWord map_word = current->map_word();
     if (!map_word.IsForwardingAddress() && current->IsFiller()) {
@@ -4827,7 +4827,7 @@ void Heap::RegisterExternallyReferencedObject(Address* location) {
   // The embedder is not aware of whether numbers are materialized as heap
   // objects are just passed around as Smis.
   Object object(*location);
-  if (!object->IsHeapObject()) return;
+  if (!object.IsHeapObject()) return;
   HeapObject heap_object = HeapObject::cast(object);
   DCHECK(Contains(heap_object));
   if (FLAG_incremental_marking_wrappers && incremental_marking()->IsMarking()) {
@@ -5029,7 +5029,7 @@ void Heap::CompactWeakArrayLists(AllocationType allocation) {
     for (HeapObject o = iterator.next(); !o.is_null(); o = iterator.next()) {
       if (o->IsPrototypeInfo()) {
         PrototypeInfo prototype_info = PrototypeInfo::cast(o);
-        if (prototype_info->prototype_users()->IsWeakArrayList()) {
+        if (prototype_info->prototype_users().IsWeakArrayList()) {
           prototype_infos.emplace_back(handle(prototype_info, isolate()));
         }
       }
@@ -5428,13 +5428,13 @@ void Heap::ExternalStringTable::CleanUpYoung() {
   Isolate* isolate = heap_->isolate();
   for (size_t i = 0; i < young_strings_.size(); ++i) {
     Object o = young_strings_[i];
-    if (o->IsTheHole(isolate)) {
+    if (o.IsTheHole(isolate)) {
       continue;
     }
     // The real external string is already in one of these vectors and was or
     // will be processed. Re-processing it will add a duplicate to the vector.
-    if (o->IsThinString()) continue;
-    DCHECK(o->IsExternalString());
+    if (o.IsThinString()) continue;
+    DCHECK(o.IsExternalString());
     if (InYoungGeneration(o)) {
       young_strings_[last++] = o;
     } else {
@@ -5450,13 +5450,13 @@ void Heap::ExternalStringTable::CleanUpAll() {
   Isolate* isolate = heap_->isolate();
   for (size_t i = 0; i < old_strings_.size(); ++i) {
     Object o = old_strings_[i];
-    if (o->IsTheHole(isolate)) {
+    if (o.IsTheHole(isolate)) {
       continue;
     }
     // The real external string is already in one of these vectors and was or
     // will be processed. Re-processing it will add a duplicate to the vector.
-    if (o->IsThinString()) continue;
-    DCHECK(o->IsExternalString());
+    if (o.IsThinString()) continue;
+    DCHECK(o.IsExternalString());
     DCHECK(!InYoungGeneration(o));
     old_strings_[last++] = o;
   }
@@ -5472,14 +5472,14 @@ void Heap::ExternalStringTable::TearDown() {
   for (size_t i = 0; i < young_strings_.size(); ++i) {
     Object o = young_strings_[i];
     // Dont finalize thin strings.
-    if (o->IsThinString()) continue;
+    if (o.IsThinString()) continue;
     heap_->FinalizeExternalString(ExternalString::cast(o));
   }
   young_strings_.clear();
   for (size_t i = 0; i < old_strings_.size(); ++i) {
     Object o = old_strings_[i];
     // Dont finalize thin strings.
-    if (o->IsThinString()) continue;
+    if (o.IsThinString()) continue;
     heap_->FinalizeExternalString(ExternalString::cast(o));
   }
   old_strings_.clear();
@@ -5538,9 +5538,9 @@ void Heap::AddDirtyJSFinalizationGroup(
     JSFinalizationGroup finalization_group,
     std::function<void(HeapObject object, ObjectSlot slot, Object target)>
         gc_notify_updated_slot) {
-  DCHECK(dirty_js_finalization_groups()->IsUndefined(isolate()) ||
-         dirty_js_finalization_groups()->IsJSFinalizationGroup());
-  DCHECK(finalization_group->next()->IsUndefined(isolate()));
+  DCHECK(dirty_js_finalization_groups().IsUndefined(isolate()) ||
+         dirty_js_finalization_groups().IsJSFinalizationGroup());
+  DCHECK(finalization_group->next().IsUndefined(isolate()));
   DCHECK(!finalization_group->scheduled_for_cleanup());
   finalization_group->set_scheduled_for_cleanup(true);
   finalization_group->set_next(dirty_js_finalization_groups());
@@ -5618,7 +5618,7 @@ bool Heap::GetObjectTypeName(size_t index, const char** object_type,
 size_t Heap::NumberOfNativeContexts() {
   int result = 0;
   Object context = native_contexts_list();
-  while (!context->IsUndefined(isolate())) {
+  while (!context.IsUndefined(isolate())) {
     ++result;
     Context native_context = Context::cast(context);
     context = native_context->next_context_link();
@@ -5662,7 +5662,7 @@ void VerifyPointersVisitor::VerifyPointersImpl(TSlot start, TSlot end) {
     if (object.GetHeapObject(&heap_object)) {
       VerifyHeapObjectImpl(heap_object);
     } else {
-      CHECK(object->IsSmi() || object->IsCleared());
+      CHECK(object.IsSmi() || object.IsCleared());
     }
   }
 }
@@ -5691,7 +5691,7 @@ void VerifySmisVisitor::VisitRootPointers(Root root, const char* description,
                                           FullObjectSlot start,
                                           FullObjectSlot end) {
   for (FullObjectSlot current = start; current < end; ++current) {
-    CHECK((*current)->IsSmi());
+    CHECK((*current).IsSmi());
   }
 }
 

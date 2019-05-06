@@ -108,7 +108,7 @@ void ProfilerListener::CodeCreateEvent(CodeEventListener::LogEventsAndTags tag,
                      CodeEntry::Equals>
       cached_inline_entries;
   bool is_shared_cross_origin = false;
-  if (shared->script()->IsScript()) {
+  if (shared->script().IsScript()) {
     Script script = Script::cast(shared->script());
     line_table.reset(new SourcePositionTable());
     HandleScope scope(isolate_);
@@ -148,7 +148,7 @@ void ProfilerListener::CodeCreateEvent(CodeEventListener::LogEventsAndTags tag,
               1;
 
           const char* resource_name =
-              (pos_info.script->name()->IsName())
+              (pos_info.script->name().IsName())
                   ? GetName(Name::cast(pos_info.script->name()))
                   : CodeEntry::kEmptyResourceName;
 
@@ -279,9 +279,9 @@ void ProfilerListener::SetterCallbackEvent(Name name, Address entry_point) {
 
 Name ProfilerListener::InferScriptName(Name name, SharedFunctionInfo info) {
   if (name->IsString() && String::cast(name)->length()) return name;
-  if (!info->script()->IsScript()) return name;
+  if (!info->script().IsScript()) return name;
   Object source_url = Script::cast(info->script())->source_url();
-  return source_url->IsName() ? Name::cast(source_url) : name;
+  return source_url.IsName() ? Name::cast(source_url) : name;
 }
 
 const char* ProfilerListener::GetFunctionName(SharedFunctionInfo shared) {

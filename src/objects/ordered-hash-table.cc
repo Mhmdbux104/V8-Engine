@@ -99,21 +99,21 @@ int OrderedHashTable<Derived, entrysize>::FindEntry(Isolate* isolate,
   int entry;
   // This special cases for Smi, so that we avoid the HandleScope
   // creation below.
-  if (key->IsSmi()) {
+  if (key.IsSmi()) {
     uint32_t hash = ComputeUnseededHash(Smi::ToInt(key));
     entry = HashToEntry(hash & Smi::kMaxValue);
   } else {
     HandleScope scope(isolate);
-    Object hash = key->GetHash();
+    Object hash = key.GetHash();
     // If the object does not have an identity hash, it was never used as a key
-    if (hash->IsUndefined(isolate)) return kNotFound;
+    if (hash.IsUndefined(isolate)) return kNotFound;
     entry = HashToEntry(Smi::ToInt(hash));
   }
 
   // Walk the chain in the bucket to find the key.
   while (entry != kNotFound) {
     Object candidate_key = KeyAt(entry);
-    if (candidate_key->SameValueZero(key)) break;
+    if (candidate_key.SameValueZero(key)) break;
     entry = NextChainEntry(entry);
   }
 
@@ -129,7 +129,7 @@ Handle<OrderedHashSet> OrderedHashSet::Add(Isolate* isolate,
   while (entry != kNotFound) {
     Object candidate_key = table->KeyAt(entry);
     // Do not add if we have the key already
-    if (candidate_key->SameValueZero(*key)) return table;
+    if (candidate_key.SameValueZero(*key)) return table;
     entry = table->NextChainEntry(entry);
   }
 
@@ -164,12 +164,12 @@ Handle<FixedArray> OrderedHashSet::ConvertToKeysArray(
     Object key = table->get(index);
     if (convert == GetKeysConversion::kConvertToString) {
       uint32_t index_value;
-      if (key->ToArrayIndex(&index_value)) {
+      if (key.ToArrayIndex(&index_value)) {
         // Avoid trashing the Number2String cache if indices get very large.
         bool use_cache = i < kMaxStringTableEntries;
         key = *isolate->factory()->Uint32ToString(index_value, use_cache);
       } else {
-        CHECK(key->IsName());
+        CHECK(key.IsName());
       }
     }
     result->set(i, key);
@@ -203,12 +203,12 @@ Handle<Derived> OrderedHashTable<Derived, entrysize>::Rehash(
   DisallowHeapAllocation no_gc;
   for (int old_entry = 0; old_entry < (nof + nod); ++old_entry) {
     Object key = table->KeyAt(old_entry);
-    if (key->IsTheHole(isolate)) {
+    if (key.IsTheHole(isolate)) {
       table->SetRemovedIndexAt(removed_holes_index++, old_entry);
       continue;
     }
 
-    Object hash = key->GetHash();
+    Object hash = key.GetHash();
     int bucket = Smi::ToInt(hash) & (new_buckets - 1);
     Object chain_entry = new_table->get(HashTableStartIndex() + bucket);
     new_table->set(HashTableStartIndex() + bucket, Smi::FromInt(new_entry));
@@ -278,10 +278,10 @@ bool OrderedHashTable<Derived, entrysize>::Delete(Isolate* isolate,
 Address OrderedHashMap::GetHash(Isolate* isolate, Address raw_key) {
   DisallowHeapAllocation no_gc;
   Object key(raw_key);
-  Object hash = key->GetHash();
+  Object hash = key.GetHash();
   // If the object does not have an identity hash, it was never used as a key
-  if (hash->IsUndefined(isolate)) return Smi::FromInt(-1).ptr();
-  DCHECK(hash->IsSmi());
+  if (hash.IsUndefined(isolate)) return Smi::FromInt(-1).ptr();
+  DCHECK(hash.IsSmi());
   DCHECK_GE(Smi::cast(hash)->value(), 0);
   return hash.ptr();
 }
@@ -299,7 +299,7 @@ Handle<OrderedHashMap> OrderedHashMap::Add(Isolate* isolate,
     while (entry != kNotFound) {
       Object candidate_key = table->KeyAt(entry);
       // Do not add if we have the key already
-      if (candidate_key->SameValueZero(raw_key)) return table;
+      if (candidate_key.SameValueZero(raw_key)) return table;
       entry = table->NextChainEntry(entry);
     }
   }
@@ -326,13 +326,13 @@ V8_EXPORT_PRIVATE int OrderedHashTable<OrderedNameDictionary, 3>::FindEntry(
     Isolate* isolate, Object key) {
   DisallowHeapAllocation no_gc;
 
-  DCHECK(key->IsUniqueName());
+  DCHECK(key.IsUniqueName());
   Name raw_key = Name::cast(key);
 
   int entry = HashToEntry(raw_key->Hash());
   while (entry != kNotFound) {
     Object candidate_key = KeyAt(entry);
-    DCHECK(candidate_key->IsTheHole() ||
+    DCHECK(candidate_key.IsTheHole() ||
            Name::cast(candidate_key)->IsUniqueName());
     if (candidate_key == raw_key) return entry;
 
@@ -377,7 +377,7 @@ Handle<OrderedNameDictionary> OrderedNameDictionary::Add(
 void OrderedNameDictionary::SetEntry(Isolate* isolate, int entry, Object key,
                                      Object value, PropertyDetails details) {
   DisallowHeapAllocation gc;
-  DCHECK_IMPLIES(!key->IsName(), key->IsTheHole(isolate));
+  DCHECK_IMPLIES(!key.IsName(), key.IsTheHole(isolate));
   DisallowHeapAllocation no_gc;
   int index = EntryToIndex(entry);
   this->set(index, key);
@@ -633,7 +633,7 @@ int V8_EXPORT_PRIVATE
 SmallOrderedHashTable<SmallOrderedNameDictionary>::FindEntry(Isolate* isolate,
                                                              Object key) {
   DisallowHeapAllocation no_gc;
-  DCHECK(key->IsUniqueName());
+  DCHECK(key.IsUniqueName());
   Name raw_key = Name::cast(key);
 
   int entry = HashToFirstEntry(raw_key->Hash());
@@ -692,7 +692,7 @@ MaybeHandle<SmallOrderedNameDictionary> SmallOrderedNameDictionary::Add(
 void SmallOrderedNameDictionary::SetEntry(Isolate* isolate, int entry,
                                           Object key, Object value,
                                           PropertyDetails details) {
-  DCHECK_IMPLIES(!key->IsName(), key->IsTheHole(isolate));
+  DCHECK_IMPLIES(!key.IsName(), key.IsTheHole(isolate));
   SetDataEntry(entry, SmallOrderedNameDictionary::kValueIndex, value);
   SetDataEntry(entry, SmallOrderedNameDictionary::kKeyIndex, key);
 
@@ -765,9 +765,9 @@ Handle<Derived> SmallOrderedHashTable<Derived>::Rehash(Isolate* isolate,
     DisallowHeapAllocation no_gc;
     for (int old_entry = 0; old_entry < (nof + nod); ++old_entry) {
       Object key = table->KeyAt(old_entry);
-      if (key->IsTheHole(isolate)) continue;
+      if (key.IsTheHole(isolate)) continue;
 
-      int hash = Smi::ToInt(key->GetHash());
+      int hash = Smi::ToInt(key.GetHash());
       int bucket = new_table->HashToBucket(hash);
       int chain = new_table->GetFirstEntry(bucket);
 
@@ -848,15 +848,15 @@ MaybeHandle<Derived> SmallOrderedHashTable<Derived>::Grow(
 template <class Derived>
 int SmallOrderedHashTable<Derived>::FindEntry(Isolate* isolate, Object key) {
   DisallowHeapAllocation no_gc;
-  Object hash = key->GetHash();
+  Object hash = key.GetHash();
 
-  if (hash->IsUndefined(isolate)) return kNotFound;
+  if (hash.IsUndefined(isolate)) return kNotFound;
   int entry = HashToFirstEntry(Smi::ToInt(hash));
 
   // Walk the chain in the bucket to find the key.
   while (entry != kNotFound) {
     Object candidate_key = KeyAt(entry);
-    if (candidate_key->SameValueZero(key)) return entry;
+    if (candidate_key.SameValueZero(key)) return entry;
     entry = GetNextEntry(entry);
   }
   return kNotFound;
@@ -1272,7 +1272,7 @@ bool OrderedHashTableIterator<Derived, TableType>::HasMore() {
   int index = Smi::ToInt(this->index());
   int used_capacity = table->UsedCapacity();
 
-  while (index < used_capacity && table->KeyAt(index)->IsTheHole(ro_roots)) {
+  while (index < used_capacity && table->KeyAt(index).IsTheHole(ro_roots)) {
     index++;
   }
 

@@ -127,18 +127,18 @@ class MaybeObject {
 class HeapObjectReference : public MaybeObject {
  public:
   explicit HeapObjectReference(Address address) : MaybeObject(address) {}
-  explicit HeapObjectReference(Object object) : MaybeObject(object->ptr()) {}
+  explicit HeapObjectReference(Object object) : MaybeObject(object.ptr()) {}
 
   static HeapObjectReference Strong(Object object) {
-    DCHECK(!object->IsSmi());
+    DCHECK(!object.IsSmi());
     DCHECK(!HasWeakHeapObjectTag(object));
     return HeapObjectReference(object);
   }
 
   static HeapObjectReference Weak(Object object) {
-    DCHECK(!object->IsSmi());
+    DCHECK(!object.IsSmi());
     DCHECK(!HasWeakHeapObjectTag(object));
-    return HeapObjectReference(object->ptr() | kWeakHeapObjectMask);
+    return HeapObjectReference(object.ptr() | kWeakHeapObjectMask);
   }
 
   V8_INLINE static HeapObjectReference ClearedValue(Isolate* isolate);

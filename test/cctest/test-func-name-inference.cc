@@ -63,7 +63,7 @@ static void CheckFunctionName(v8::Local<v8::Script> script,
   }
   Handle<i::Script> i_script(i::Script::cast(shared_function->script()),
                              isolate);
-  CHECK(i_script->source()->IsString());
+  CHECK(i_script->source().IsString());
   Handle<i::String> script_src(i::String::cast(i_script->source()), isolate);
 
   // Find the position of a given func source substring in the source.

@@ -167,8 +167,8 @@ void JSObject::EnsureCanContainElements(Handle<JSObject> object, TSlot objects,
       if (current == the_hole) {
         is_holey = true;
         target_kind = GetHoleyElementsKind(target_kind);
-      } else if (!current->IsSmi()) {
-        if (mode == ALLOW_CONVERTED_DOUBLE_ELEMENTS && current->IsNumber()) {
+      } else if (!current.IsSmi()) {
+        if (mode == ALLOW_CONVERTED_DOUBLE_ELEMENTS && current.IsNumber()) {
           if (IsSmiElementsKind(target_kind)) {
             if (is_holey) {
               target_kind = HOLEY_DOUBLE_ELEMENTS;
@@ -363,7 +363,7 @@ void JSObject::RawFastDoublePropertyAsBitsAtPut(FieldIndex index,
 
 void JSObject::FastPropertyAtPut(FieldIndex index, Object value) {
   if (IsUnboxedDoubleField(index)) {
-    DCHECK(value->IsMutableHeapNumber());
+    DCHECK(value.IsMutableHeapNumber());
     // Ensure that all bits of the double value are preserved.
     RawFastDoublePropertyAsBitsAtPut(
         index, MutableHeapNumber::cast(value)->value_as_bits());
@@ -380,7 +380,7 @@ void JSObject::WriteToField(int descriptor, PropertyDetails details,
   FieldIndex index = FieldIndex::ForDescriptor(map(), descriptor);
   if (details.representation().IsDouble()) {
     // Nothing more to be done.
-    if (value->IsUninitialized()) {
+    if (value.IsUninitialized()) {
       return;
     }
     // Manipulating the signaling NaN used for the hole and uninitialized
@@ -388,10 +388,10 @@ void JSObject::WriteToField(int descriptor, PropertyDetails details,
     // will change its value on ia32 (the x87 stack is used to return values
     // and stores to the stack silently clear the signalling bit).
     uint64_t bits;
-    if (value->IsSmi()) {
+    if (value.IsSmi()) {
       bits = bit_cast<uint64_t>(static_cast<double>(Smi::ToInt(value)));
     } else {
-      DCHECK(value->IsHeapNumber());
+      DCHECK(value.IsHeapNumber());
       bits = HeapNumber::cast(value)->value_as_bits();
     }
     if (IsUnboxedDoubleField(index)) {
@@ -425,9 +425,9 @@ Object JSObject::InObjectPropertyAtPut(int index, Object value,
 
 void JSObject::InitializeBody(Map map, int start_offset,
                               Object pre_allocated_value, Object filler_value) {
-  DCHECK_IMPLIES(filler_value->IsHeapObject(),
+  DCHECK_IMPLIES(filler_value.IsHeapObject(),
                  !ObjectInYoungGeneration(filler_value));
-  DCHECK_IMPLIES(pre_allocated_value->IsHeapObject(),
+  DCHECK_IMPLIES(pre_allocated_value.IsHeapObject(),
                  !ObjectInYoungGeneration(pre_allocated_value));
   int size = map->instance_size();
   int offset = start_offset;
@@ -604,7 +604,7 @@ Context JSFunction::context() {
 }
 
 bool JSFunction::has_context() const {
-  return READ_FIELD(*this, kContextOffset)->IsContext();
+  return READ_FIELD(*this, kContextOffset).IsContext();
 }
 
 JSGlobalProxy JSFunction::global_proxy() { return context()->global_proxy(); }
@@ -614,7 +614,7 @@ NativeContext JSFunction::native_context() {
 }
 
 void JSFunction::set_context(Object value) {
-  DCHECK(value->IsUndefined() || value->IsContext());
+  DCHECK(value.IsUndefined() || value.IsContext());
   WRITE_FIELD(*this, kContextOffset, value);
   WRITE_BARRIER(*this, kContextOffset, value);
 }
@@ -630,12 +630,12 @@ Map JSFunction::initial_map() { return Map::cast(prototype_or_initial_map()); }
 
 bool JSFunction::has_initial_map() {
   DCHECK(has_prototype_slot());
-  return prototype_or_initial_map()->IsMap();
+  return prototype_or_initial_map().IsMap();
 }
 
 bool JSFunction::has_instance_prototype() {
   DCHECK(has_prototype_slot());
-  return has_initial_map() || !prototype_or_initial_map()->IsTheHole();
+  return has_initial_map() || !prototype_or_initial_map().IsTheHole();
 }
 
 bool JSFunction::has_prototype() {
@@ -667,8 +667,8 @@ Object JSFunction::prototype() {
   if (map()->has_non_instance_prototype()) {
     Object prototype = map()->GetConstructor();
     // The map must have a prototype in that field, not a back pointer.
-    DCHECK(!prototype->IsMap());
-    DCHECK(!prototype->IsFunctionTemplateInfo());
+    DCHECK(!prototype.IsMap());
+    DCHECK(!prototype.IsFunctionTemplateInfo());
     return prototype;
   }
   return instance_prototype();
@@ -686,7 +686,7 @@ bool JSFunction::NeedsResetDueToFlushedBytecode() {
   Object maybe_shared = ACQUIRE_READ_FIELD(*this, kSharedFunctionInfoOffset);
   Object maybe_code = RELAXED_READ_FIELD(*this, kCodeOffset);
 
-  if (!maybe_shared->IsSharedFunctionInfo() || !maybe_code->IsCode()) {
+  if (!maybe_shared.IsSharedFunctionInfo() || !maybe_code.IsCode()) {
     return false;
   }
 
@@ -875,8 +875,8 @@ void JSReceiver::initialize_properties() {
 
 bool JSReceiver::HasFastProperties() const {
   DCHECK(
-      raw_properties_or_hash()->IsSmi() ||
-      (raw_properties_or_hash()->IsDictionary() == map()->is_dictionary_map()));
+      raw_properties_or_hash().IsSmi() ||
+      (raw_properties_or_hash().IsDictionary() == map()->is_dictionary_map()));
   return !map()->is_dictionary_map();
 }
 
@@ -885,7 +885,7 @@ NameDictionary JSReceiver::property_dictionary() const {
   DCHECK(!HasFastProperties());
 
   Object prop = raw_properties_or_hash();
-  if (prop->IsSmi()) {
+  if (prop.IsSmi()) {
     return GetReadOnlyRoots().empty_property_dictionary();
   }
 
@@ -898,7 +898,7 @@ PropertyArray JSReceiver::property_array() const {
   DCHECK(HasFastProperties());
 
   Object prop = raw_properties_or_hash();
-  if (prop->IsSmi() || prop == GetReadOnlyRoots().empty_fixed_array()) {
+  if (prop.IsSmi() || prop == GetReadOnlyRoots().empty_fixed_array()) {
     return GetReadOnlyRoots().empty_property_array();
   }
 

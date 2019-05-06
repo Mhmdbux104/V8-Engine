@@ -318,15 +318,15 @@ void JumpTableTargetOffsets::iterator::UpdateAndAdvanceToValid() {
   if (table_offset_ >= table_end_) return;
 
   Object current = accessor_->GetConstantAtIndex(table_offset_);
-  while (!current->IsSmi()) {
-    DCHECK(current->IsTheHole());
+  while (!current.IsSmi()) {
+    DCHECK(current.IsTheHole());
     ++table_offset_;
     ++index_;
     if (table_offset_ >= table_end_) break;
     current = accessor_->GetConstantAtIndex(table_offset_);
   }
   // Make sure we haven't reached the end of the table with a hole in current.
-  if (current->IsSmi()) {
+  if (current.IsSmi()) {
     current_ = Smi::cast(current);
   }
 }

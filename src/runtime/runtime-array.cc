@@ -282,10 +282,10 @@ Object RemoveArrayHoles(Isolate* isolate, Handle<JSReceiver> receiver,
     // number of stores of non-undefined, non-the-hole values.
     for (unsigned int i = 0; i < undefs; i++) {
       Object current = elements->get(i);
-      if (current->IsTheHole(isolate)) {
+      if (current.IsTheHole(isolate)) {
         holes--;
         undefs--;
-      } else if (current->IsUndefined(isolate)) {
+      } else if (current.IsUndefined(isolate)) {
         undefs--;
       } else {
         continue;
@@ -293,10 +293,10 @@ Object RemoveArrayHoles(Isolate* isolate, Handle<JSReceiver> receiver,
       // Position i needs to be filled.
       while (undefs > i) {
         current = elements->get(undefs);
-        if (current->IsTheHole(isolate)) {
+        if (current.IsTheHole(isolate)) {
           holes--;
           undefs--;
-        } else if (current->IsUndefined(isolate)) {
+        } else if (current.IsUndefined(isolate)) {
           undefs--;
         } else {
           elements->set(i, current, write_barrier);
@@ -432,7 +432,7 @@ RUNTIME_FUNCTION(Runtime_EstimateNumberOfElements) {
     int result = NumberDictionary::cast(elements)->NumberOfElements();
     return Smi::FromInt(result);
   } else {
-    DCHECK(array->length()->IsSmi());
+    DCHECK(array->length().IsSmi());
     // For packed elements, we know the exact number of elements
     int length = elements->length();
     ElementsKind kind = array->GetElementsKind();
@@ -712,7 +712,7 @@ RUNTIME_FUNCTION(Runtime_IsArray) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
   CONVERT_ARG_CHECKED(Object, obj, 0);
-  return isolate->heap()->ToBoolean(obj->IsJSArray());
+  return isolate->heap()->ToBoolean(obj.IsJSArray());
 }
 
 RUNTIME_FUNCTION(Runtime_ArraySpeciesConstructor) {
@@ -741,7 +741,7 @@ RUNTIME_FUNCTION(Runtime_ArrayIncludes_Slow) {
   {
     if (object->map()->instance_type() == JS_ARRAY_TYPE) {
       uint32_t len32 = 0;
-      bool success = JSArray::cast(*object)->length()->ToArrayLength(&len32);
+      bool success = JSArray::cast(*object)->length().ToArrayLength(&len32);
       DCHECK(success);
       USE(success);
       len = len32;
@@ -843,7 +843,7 @@ RUNTIME_FUNCTION(Runtime_ArrayIndexOf) {
   {
     if (object->IsJSArray()) {
       uint32_t len32 = 0;
-      bool success = JSArray::cast(*object)->length()->ToArrayLength(&len32);
+      bool success = JSArray::cast(*object)->length().ToArrayLength(&len32);
       DCHECK(success);
       USE(success);
       len = len32;

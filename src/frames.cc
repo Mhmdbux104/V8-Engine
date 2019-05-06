@@ -195,7 +195,7 @@ bool IsInterpreterFramePc(Isolate* isolate, Address pc,
         Memory<Address>(state->fp + StandardFrameConstants::kFunctionOffset));
     // There's no need to run a full ContainsSlow if we know the frame can't be
     // an InterpretedFrame,  so we do these fast checks first
-    if (StackFrame::IsTypeMarker(marker) || maybe_function->IsSmi()) {
+    if (StackFrame::IsTypeMarker(marker) || maybe_function.IsSmi()) {
       return false;
     } else if (!isolate->heap()->InSpaceSlow(pc, CODE_SPACE)) {
       return false;
@@ -388,7 +388,7 @@ bool SafeStackFrameIterator::IsValidCaller(StackFrame* frame) {
     // that it really an Smi.
     Object number_of_args =
         reinterpret_cast<ArgumentsAdaptorFrame*>(frame)->GetExpression(0);
-    if (!number_of_args->IsSmi()) {
+    if (!number_of_args.IsSmi()) {
       return false;
     }
   }
@@ -500,7 +500,7 @@ StackFrame::Type StackFrame::ComputeType(const StackFrameIteratorBase* iterator,
     Object maybe_function = Object(
         Memory<Address>(state->fp + StandardFrameConstants::kFunctionOffset));
     if (!StackFrame::IsTypeMarker(marker)) {
-      if (maybe_function->IsSmi()) {
+      if (maybe_function.IsSmi()) {
         return NATIVE;
       } else if (IsInterpreterFramePc(iterator->isolate(), *(state->pc_address),
                                       state)) {
@@ -696,7 +696,7 @@ StackFrame::Type ExitFrame::ComputeFrameType(Address fp) {
   const int offset = ExitFrameConstants::kFrameTypeOffset;
   Object marker(Memory<Address>(fp + offset));
 
-  if (!marker->IsSmi()) {
+  if (!marker.IsSmi()) {
     return EXIT;
   }
 
@@ -736,7 +736,7 @@ JSFunction BuiltinExitFrame::function() const {
 Object BuiltinExitFrame::receiver() const { return receiver_slot_object(); }
 
 bool BuiltinExitFrame::IsConstructor() const {
-  return !new_target_slot_object()->IsUndefined(isolate());
+  return !new_target_slot_object().IsUndefined(isolate());
 }
 
 Object BuiltinExitFrame::GetParameter(int i) const {
@@ -748,7 +748,7 @@ Object BuiltinExitFrame::GetParameter(int i) const {
 
 int BuiltinExitFrame::ComputeParametersCount() const {
   Object argc_slot = argc_slot_object();
-  DCHECK(argc_slot->IsSmi());
+  DCHECK(argc_slot.IsSmi());
   // Argc also counts the receiver, target, new target, and argc itself as args,
   // therefore the real argument count is argc - 4.
   int argc = Smi::ToInt(argc_slot) - 4;
@@ -1073,7 +1073,7 @@ int StubFrame::LookupExceptionHandlerInTable(int* stack_slots) {
 void OptimizedFrame::Iterate(RootVisitor* v) const { IterateCompiledFrame(v); }
 
 void JavaScriptFrame::SetParameterValue(int index, Object value) const {
-  Memory<Address>(GetParameterSlot(index)) = value->ptr();
+  Memory<Address>(GetParameterSlot(index)) = value.ptr();
 }
 
 bool JavaScriptFrame::IsConstructor() const {
@@ -1145,7 +1145,7 @@ Object JavaScriptFrame::unchecked_function() const {
   // During deoptimization of an optimized function, we may have yet to
   // materialize some closures on the stack. The arguments marker object
   // marks this case.
-  DCHECK(function_slot_object()->IsJSFunction() ||
+  DCHECK(function_slot_object().IsJSFunction() ||
          ReadOnlyRoots(isolate()).arguments_marker() == function_slot_object());
   return function_slot_object();
 }
@@ -1155,7 +1155,7 @@ Object JavaScriptFrame::receiver() const { return GetParameter(-1); }
 Object JavaScriptFrame::context() const {
   const int offset = StandardFrameConstants::kContextOffset;
   Object maybe_result(Memory<Address>(fp() + offset));
-  DCHECK(!maybe_result->IsSmi());
+  DCHECK(!maybe_result.IsSmi());
   return maybe_result;
 }
 
@@ -1181,11 +1181,11 @@ void JavaScriptFrame::PrintFunctionAndOffset(JSFunction function,
     SharedFunctionInfo shared = function->shared();
     int source_pos = code->SourcePosition(code_offset);
     Object maybe_script = shared->script();
-    if (maybe_script->IsScript()) {
+    if (maybe_script.IsScript()) {
       Script script = Script::cast(maybe_script);
       int line = script->GetLineNumber(source_pos) + 1;
       Object script_name_raw = script->name();
-      if (script_name_raw->IsString()) {
+      if (script_name_raw.IsString()) {
         String script_name = String::cast(script->name());
         std::unique_ptr<char[]> c_script_name =
             script_name->ToCString(DISALLOW_NULLS, ROBUST_STRING_TRAVERSAL);
@@ -1224,11 +1224,11 @@ void JavaScriptFrame::PrintTop(Isolate* isolate, FILE* file, bool print_args,
         // (we are intentionally only printing the actually
         // supplied parameters, not all parameters required)
         PrintF(file, "(this=");
-        frame->receiver()->ShortPrint(file);
+        frame->receiver().ShortPrint(file);
         const int length = frame->ComputeParametersCount();
         for (int i = 0; i < length; i++) {
           PrintF(file, ", ");
-          frame->GetParameter(i)->ShortPrint(file);
+          frame->GetParameter(i).ShortPrint(file);
         }
         PrintF(file, ")");
       }
@@ -1250,7 +1250,7 @@ void JavaScriptFrame::CollectFunctionAndOffsetForICStats(JSFunction function,
 
   int source_pos = code->SourcePosition(code_offset);
   Object maybe_script = shared->script();
-  if (maybe_script->IsScript()) {
+  if (maybe_script.IsScript()) {
     Script script = Script::cast(maybe_script);
     ic_info.line_num = script->GetLineNumber(source_pos) + 1;
     ic_info.script_name = ic_stats->GetOrCacheScriptName(script);
@@ -1312,7 +1312,7 @@ void JavaScriptBuiltinContinuationWithCatchFrame::SetException(
   // Only allow setting exception if previous value was the hole.
   CHECK_EQ(ReadOnlyRoots(isolate()).the_hole_value(),
            Object(Memory<Address>(exception_argument_slot)));
-  Memory<Address>(exception_argument_slot) = exception->ptr();
+  Memory<Address>(exception_argument_slot) = exception.ptr();
 }
 
 FrameSummary::JavaScriptFrameSummary::JavaScriptFrameSummary(
@@ -2056,7 +2056,7 @@ void JavaScriptFrame::Print(StringStream* accumulator,
   // or context slots.
   ScopeInfo scope_info = shared->scope_info();
   Object script_obj = shared->script();
-  if (script_obj->IsScript()) {
+  if (script_obj.IsScript()) {
     Script script = Script::cast(script_obj);
     accumulator->Add(" [");
     accumulator->PrintName(script->name());
@@ -2105,7 +2105,7 @@ void JavaScriptFrame::Print(StringStream* accumulator,
 
   // Try to get hold of the context of this frame.
   Context context;
-  if (this->context()->IsContext()) {
+  if (this->context().IsContext()) {
     context = Context::cast(this->context());
     while (context->IsWithContext()) {
       context = context->previous();

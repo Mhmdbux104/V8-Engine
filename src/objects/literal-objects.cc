@@ -113,7 +113,7 @@ void AddToDescriptorArrayTemplate(
              value_kind == ClassBoilerplate::kSetter);
       Object raw_accessor = descriptor_array_template->GetStrongValue(entry);
       AccessorPair pair;
-      if (raw_accessor->IsAccessorPair()) {
+      if (raw_accessor.IsAccessorPair()) {
         pair = AccessorPair::cast(raw_accessor);
       } else {
         Handle<AccessorPair> new_pair = isolate->factory()->NewAccessorPair();
@@ -165,7 +165,7 @@ constexpr int ComputeEnumerationIndex(int value_index) {
 }
 
 inline int GetExistingValueIndex(Object value) {
-  return value->IsSmi() ? Smi::ToInt(value) : -1;
+  return value.IsSmi() ? Smi::ToInt(value) : -1;
 }
 
 template <typename Dictionary, typename Key>
@@ -215,7 +215,7 @@ void AddToDictionaryTemplate(Isolate* isolate, Handle<Dictionary> dictionary,
     Object existing_value = dictionary->ValueAt(entry);
     if (value_kind == ClassBoilerplate::kData) {
       // Computed value is a normal method.
-      if (existing_value->IsAccessorPair()) {
+      if (existing_value.IsAccessorPair()) {
         AccessorPair current_pair = AccessorPair::cast(existing_value);
 
         int existing_getter_index =
@@ -257,13 +257,12 @@ void AddToDictionaryTemplate(Isolate* isolate, Handle<Dictionary> dictionary,
       } else {
         // Overwrite existing value if it was defined before the computed one
         // (AccessorInfo "length" property is always defined before).
-        DCHECK_IMPLIES(!existing_value->IsSmi(),
-                       existing_value->IsAccessorInfo());
-        DCHECK_IMPLIES(!existing_value->IsSmi(),
+        DCHECK_IMPLIES(!existing_value.IsSmi(),
+                       existing_value.IsAccessorInfo());
+        DCHECK_IMPLIES(!existing_value.IsSmi(),
                        AccessorInfo::cast(existing_value)->name() ==
                            *isolate->factory()->length_string());
-        if (!existing_value->IsSmi() ||
-            Smi::ToInt(existing_value) < key_index) {
+        if (!existing_value.IsSmi() || Smi::ToInt(existing_value) < key_index) {
           PropertyDetails details(kData, DONT_ENUM, PropertyCellType::kNoCell,
                                   enum_order);
           dictionary->DetailsAtPut(isolate, entry, details);
@@ -274,7 +273,7 @@ void AddToDictionaryTemplate(Isolate* isolate, Handle<Dictionary> dictionary,
       AccessorComponent component = value_kind == ClassBoilerplate::kGetter
                                         ? ACCESSOR_GETTER
                                         : ACCESSOR_SETTER;
-      if (existing_value->IsAccessorPair()) {
+      if (existing_value.IsAccessorPair()) {
         // Update respective component of existing AccessorPair.
         AccessorPair current_pair = AccessorPair::cast(existing_value);
 

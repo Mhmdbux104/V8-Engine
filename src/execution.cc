@@ -285,12 +285,12 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> Invoke(Isolate* isolate,
 
 #ifdef VERIFY_HEAP
   if (FLAG_verify_heap) {
-    value->ObjectVerify(isolate);
+    value.ObjectVerify(isolate);
   }
 #endif
 
   // Update the pending exception flag and return the value.
-  bool has_exception = value->IsException(isolate);
+  bool has_exception = value.IsException(isolate);
   DCHECK(has_exception == isolate->has_pending_exception());
   if (has_exception) {
     if (params.message_handling == Execution::MessageHandling::kReport) {

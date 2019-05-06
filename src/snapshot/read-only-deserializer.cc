@@ -51,7 +51,7 @@ void ReadOnlyDeserializer::DeserializeInto(Isolate* isolate) {
       // cache and eventually terminates the cache with undefined.
       VisitRootPointer(Root::kReadOnlyObjectCache, nullptr,
                        FullObjectSlot(&cache->at(i)));
-      if (cache->at(i)->IsUndefined(roots)) break;
+      if (cache->at(i).IsUndefined(roots)) break;
     }
     DeserializeDeferredObjects();
   }

@@ -612,7 +612,7 @@ void LookupIterator::PrepareTransitionToDataProperty(
           global, name(), PropertyCellType::kUninitialized, &entry);
       Handle<GlobalDictionary> dictionary(global->global_dictionary(),
                                           isolate_);
-      DCHECK(cell->value()->IsTheHole(isolate_));
+      DCHECK(cell->value().IsTheHole(isolate_));
       DCHECK(!value->IsTheHole(isolate_));
       transition_ = cell;
       // Assign an enumeration index to the property and update
@@ -912,13 +912,13 @@ bool LookupIterator::IsConstFieldValueEqualTo(Object value) const {
   Handle<JSObject> holder = GetHolder<JSObject>();
   FieldIndex field_index = FieldIndex::ForDescriptor(holder->map(), number_);
   if (property_details_.representation().IsDouble()) {
-    if (!value->IsNumber()) return false;
+    if (!value.IsNumber()) return false;
     uint64_t bits;
     if (holder->IsUnboxedDoubleField(field_index)) {
       bits = holder->RawFastDoublePropertyAsBitsAt(field_index);
     } else {
       Object current_value = holder->RawFastPropertyAt(field_index);
-      DCHECK(current_value->IsMutableHeapNumber());
+      DCHECK(current_value.IsMutableHeapNumber());
       bits = MutableHeapNumber::cast(current_value)->value_as_bits();
     }
     // Use bit representation of double to to check for hole double, since
@@ -930,14 +930,14 @@ bool LookupIterator::IsConstFieldValueEqualTo(Object value) const {
       // Uninitialized double field.
       return true;
     }
-    return Object::SameNumberValue(bit_cast<double>(bits), value->Number());
+    return Object::SameNumberValue(bit_cast<double>(bits), value.Number());
   } else {
     Object current_value = holder->RawFastPropertyAt(field_index);
-    if (current_value->IsUninitialized(isolate()) || current_value == value) {
+    if (current_value.IsUninitialized(isolate()) || current_value == value) {
       return true;
     }
-    return current_value->IsNumber() && value->IsNumber() &&
-           Object::SameNumberValue(current_value->Number(), value->Number());
+    return current_value.IsNumber() && value.IsNumber() &&
+           Object::SameNumberValue(current_value.Number(), value.Number());
   }
 }
 
@@ -1112,7 +1112,7 @@ LookupIterator::State LookupIterator::LookupInSpecialHolder(
         if (number == GlobalDictionary::kNotFound) return NOT_FOUND;
         number_ = static_cast<uint32_t>(number);
         PropertyCell cell = dict->CellAt(number_);
-        if (cell->value()->IsTheHole(isolate_)) return NOT_FOUND;
+        if (cell->value().IsTheHole(isolate_)) return NOT_FOUND;
         property_details_ = cell->property_details();
         has_property_ = true;
         switch (property_details_.kind()) {
