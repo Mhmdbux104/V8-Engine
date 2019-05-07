@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "962f20ec_9fa0f1a4",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-05-07T12:21:36Z",
+      "side": 1,
+      "message": "Are these really necessary here?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 38
+      },
+      "revId": "76d7ac8763cb4b8a21a48a238634a3aff44ceac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93191159_e344f236",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2007,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-05-07T12:21:36Z",
+      "side": 1,
+      "message": "This will basically check that getter() is either a Foreign, SmiZero or Undefined. Our Torque definition is missing the undefined case currently and says\ngetter: Foreign | Zero;\ninstead. To work around this problem, could you mark the fields @noVerify so we can fix that bug later on (since you are only flushing the bug, but did not introduce it)?",
+      "range": {
+        "startLine": 2007,
+        "startChar": 2,
+        "endLine": 2007,
+        "endChar": 22
+      },
+      "revId": "76d7ac8763cb4b8a21a48a238634a3aff44ceac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "641aa1f5_8e60ecb8",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3059,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-05-07T12:21:36Z",
+      "side": 1,
+      "message": "Maybe we could have a helper function GenerateClassFieldVerifer to shorten/increase readability of this function?",
+      "range": {
+        "startLine": 3020,
+        "startChar": 5,
+        "endLine": 3059,
+        "endChar": 25
+      },
+      "revId": "76d7ac8763cb4b8a21a48a238634a3aff44ceac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
