@@ -529,7 +529,7 @@ void FixedTypedArray<Traits>::FixedTypedArrayVerify(Isolate* isolate) {
              FixedTypedArrayBase::kDataOffset - kHeapObjectTag);
   } else {
     CHECK_EQ(Smi::kZero, base_pointer());
-    CHECK_EQ(0, length());
+    CHECK_EQ(0, number_of_elements_onheap_only());
   }
 }
 
