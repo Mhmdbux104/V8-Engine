@@ -94,6 +94,30 @@
       "revId": "367430a91f07fde8f7f4a7d988b9d4d3267c9a85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be65045c_19e69355",
+        "filename": "src/libplatform/default-worker-threads-task-runner.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-05-07T14:31:09Z",
+      "side": 1,
+      "message": "I think storing a separate size is nice, did that",
+      "parentUuid": "cbc05a94_03a75ba0",
+      "range": {
+        "startLine": 73,
+        "startChar": 18,
+        "endLine": 73,
+        "endChar": 43
+      },
+      "revId": "367430a91f07fde8f7f4a7d988b9d4d3267c9a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
