@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "f9b2d3c5_574b8058",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-07T08:29:36Z",
+      "side": 1,
+      "message": "code: Please lowercase.\nSharedFunctionInfo: Please remove duplication.",
+      "range": {
+        "startLine": 311,
+        "startChar": 1,
+        "endLine": 311,
+        "endChar": 47
+      },
+      "revId": "d4fd3de5d14ef780266e9764b7d212753a16407e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58607143_96cbbcd1",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-07T08:29:36Z",
+      "side": 1,
+      "message": "ObjectHashTable",
+      "range": {
+        "startLine": 313,
+        "startChar": 11,
+        "endLine": 313,
+        "endChar": 17
+      },
+      "revId": "d4fd3de5d14ef780266e9764b7d212753a16407e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27aa8d51_18993c45",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-07T08:29:36Z",
+      "side": 1,
+      "message": "JSModuleNamespace | Undefined",
+      "range": {
+        "startLine": 318,
+        "startChar": 20,
+        "endLine": 318,
+        "endChar": 30
+      },
+      "revId": "d4fd3de5d14ef780266e9764b7d212753a16407e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "661ca820_3f747171",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-07T08:29:36Z",
+      "side": 1,
+      "message": "The in_object_fields is kind of wrong. I think, at the moment this class can\u0027t be ported yet.",
+      "range": {
+        "startLine": 327,
+        "startChar": 0,
+        "endLine": 330,
+        "endChar": 1
+      },
+      "revId": "d4fd3de5d14ef780266e9764b7d212753a16407e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c8183cc9_6b2e6e58",
         "filename": "src/builtins/base.tq",
         "patchSetId": 11
