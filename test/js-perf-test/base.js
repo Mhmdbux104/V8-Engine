@@ -281,8 +281,7 @@ BenchmarkSuite.prototype.RunSingleBenchmark = function(benchmark, data) {
   var doDeterministic = config.doDeterministic !== undefined
                         ? config.doDeterministic
                         : benchmark.doDeterministic;
-
-  function Measure(data) {
+ function Measure(data) {
     var elapsed = 0;
     var start = new Date();
 
