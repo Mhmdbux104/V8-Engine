@@ -34,6 +34,43 @@ uint32_t StringHasher::AddCharacterCore(uint32_t running_hash, uint16_t c) {
   return running_hash;
 }
 
+// static
+uint32_t StringHasher::Hash(String string, uint64_t seed) {
+  if (string.IsOneByteRepresentation()) {
+    return DoHash<uint8_t>(string, seed);
+  }
+  return DoHash<uint16_t>(string, seed);
+}
+
+// static
+template <typename Char>
+uint32_t StringHasher::DoHash(String string, uint64_t seed) {
+  DisallowHeapAllocation no_gc;
+
+  int length = string.length();
+
+  std::unique_ptr<Char[]> buffer;
+  const Char* chars;
+
+  if (string.IsConsString()) {
+    buffer.reset(new Char[length]);
+    String::WriteToFlat(string, buffer.get(), 0, length);
+    chars = buffer.get();
+  } else {
+    String source = string;
+    size_t start = 0;
+    if (source.IsSlicedString()) {
+      SlicedString sliced = SlicedString::cast(source);
+      start = sliced.offset();
+      source = sliced.parent();
+    }
+    if (source.IsThinString()) source = ThinString::cast(source).actual();
+    chars = source.GetChars<Char>(no_gc) + start;
+  }
+
+  return HashSequentialString<Char>(chars, length, seed);
+}
+
 uint32_t StringHasher::GetHashCore(uint32_t running_hash) {
   running_hash += (running_hash << 3);
   running_hash ^= (running_hash >> 11);
@@ -128,29 +165,6 @@ uint32_t StringHasher::HashSequentialString(const schar* chars, int length,
       (GetHashCore(hash) << String::kHashShift) | String::kIsNotArrayIndexMask;
   DCHECK_EQ(result, expected);
   return result;
-}
-
-IteratingStringHasher::IteratingStringHasher(int len, uint64_t seed)
-    : StringHasher(len, seed) {}
-
-uint32_t IteratingStringHasher::Hash(String string, uint64_t seed) {
-  IteratingStringHasher hasher(string->length(), seed);
-  // Nothing to do.
-  if (hasher.has_trivial_hash()) return hasher.GetHashField();
-  ConsString cons_string = String::VisitFlat(&hasher, string);
-  if (cons_string.is_null()) return hasher.GetHashField();
-  hasher.VisitConsString(cons_string);
-  return hasher.GetHashField();
-}
-
-void IteratingStringHasher::VisitOneByteString(const uint8_t* chars,
-                                               int length) {
-  AddCharacters(chars, length);
-}
-
-void IteratingStringHasher::VisitTwoByteString(const uint16_t* chars,
-                                               int length) {
-  AddCharacters(chars, length);
 }
 
 std::size_t SeededStringHasher::operator()(const char* name) const {
