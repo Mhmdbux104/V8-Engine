@@ -6,6 +6,7 @@ include_rules = [
   "+src/flags.h",
   "+src/inspector/test-interface.h",
   "+src/locked-queue-inl.h",
+  "+src/snapshot/snapshot.h",
   "+src/utils.h",
   "+src/vector.h",
 ]
