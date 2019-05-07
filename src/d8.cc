@@ -3373,6 +3373,7 @@ int Shell::Main(int argc, char* argv[]) {
   std::ofstream trace_file;
   v8::base::EnsureConsoleOutput();
   if (!SetOptions(argc, argv)) return 1;
+  CHECK(!internal::FLAG_future);
   v8::V8::InitializeICUDefaultLocation(argv[0], options.icu_data_file);
 
   v8::platform::InProcessStackDumping in_process_stack_dumping =
