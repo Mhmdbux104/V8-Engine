@@ -69,6 +69,24 @@
       "revId": "cbeff8f5176b3315055a37fa97e5d309601cb50e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90ab2cc0_460dc0c8",
+        "filename": "src/elements-kind.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-05-07T08:35:21Z",
+      "side": 1,
+      "message": "Yup, I mean that way. Sure, it\u0027s harder to read, but it\u0027s also faster. It\u0027s hidden in a helper though that\u0027s easy to test.",
+      "parentUuid": "a7443b08_a8cd070f",
+      "revId": "cbeff8f5176b3315055a37fa97e5d309601cb50e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
