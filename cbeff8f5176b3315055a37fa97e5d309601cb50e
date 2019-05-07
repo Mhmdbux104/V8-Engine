@@ -87,6 +87,24 @@
       "revId": "cbeff8f5176b3315055a37fa97e5d309601cb50e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea1ee8b9_f37a7b4e",
+        "filename": "src/elements-kind.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-05-07T17:08:59Z",
+      "side": 1,
+      "message": "Got you. Will do in a follow-up CL",
+      "parentUuid": "90ab2cc0_460dc0c8",
+      "revId": "cbeff8f5176b3315055a37fa97e5d309601cb50e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
