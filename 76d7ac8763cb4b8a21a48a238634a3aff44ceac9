@@ -113,6 +113,30 @@
     },
     {
       "key": {
+        "uuid": "3bc40984_bd469041",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2007,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-05-07T23:33:13Z",
+      "side": 1,
+      "message": "Okay, I\u0027ve now learned that this is just one example of a widespread pattern involving fields that need to allow undefined in their verifier because the object might not be fully initialized. A very high-profile example is JSArray::length. We obviously don\u0027t want to change its type to Number|Undefined, because we know it can\u0027t be undefined and we have a lot of code using it that doesn\u0027t want to check for undefined. But the verifier must accept undefined, because it sometimes inspects JSArray instances that haven\u0027t fully initialized. I think we could probably get pretty good results with an update to the generator that allows undefined for every field on every type that derives from JSObject.",
+      "parentUuid": "4e735d5e_edeb5fea",
+      "range": {
+        "startLine": 2007,
+        "startChar": 2,
+        "endLine": 2007,
+        "endChar": 22
+      },
+      "revId": "76d7ac8763cb4b8a21a48a238634a3aff44ceac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "641aa1f5_8e60ecb8",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 2
