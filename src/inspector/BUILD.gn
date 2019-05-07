@@ -80,8 +80,19 @@ v8_header_set("inspector_test_headers") {
   ]
 }
 
+static_library("string_conversions") {
+  sources = [
+    "v8-string-conversions.cc",
+    "v8-string-conversions.h",
+  ]
+  deps = [
+    "../..:v8_libbase",
+  ]
+}
+
 v8_source_set("inspector") {
   deps = [
+    ":string_conversions",
     "../..:v8_version",
     "../../third_party/inspector_protocol:encoding",
   ]
