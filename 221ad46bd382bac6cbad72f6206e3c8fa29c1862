@@ -34,6 +34,24 @@
       "revId": "221ad46bd382bac6cbad72f6206e3c8fa29c1862",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f44473e_1d2178bc",
+        "filename": "src/builtins/proxy-set-property.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-07T07:33:05Z",
+      "side": 1,
+      "message": "Seems to work here: https://cs.chromium.org/chromium/src/v8/src/builtins/array-filter.tq?l\u003d199\u0026rcl\u003d500b858e326993ada2963b6ac399123a8acf731b",
+      "parentUuid": "537ae285_176eb234",
+      "revId": "221ad46bd382bac6cbad72f6206e3c8fa29c1862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
