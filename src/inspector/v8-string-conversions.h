@@ -1,0 +1,18 @@
+// Copyright 2019 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#ifndef V8_INSPECTOR_V8_STRING_CONVERSIONS_H_
+#define V8_INSPECTOR_V8_STRING_CONVERSIONS_H_
+
+#include <string>
+
+namespace v8_inspector {
+using UChar = uint16_t;
+
+std::basic_string<UChar> UTF8ToUTF16(const char* stringStart, size_t length);
+std::string UTF16ToUTF8(const UChar* stringStart, size_t length);
+
+}  // namespace v8_inspector
+
+#endif  // V8_INSPECTOR_V8_STRING_CONVERSIONS_H_
