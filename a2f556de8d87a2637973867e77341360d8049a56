@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd832331_9235d4a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-07T07:30:39Z",
+      "side": 1,
+      "message": "In hindsight this should\u0027ve had a more descriptive CL message; next time :)",
+      "revId": "a2f556de8d87a2637973867e77341360d8049a56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
