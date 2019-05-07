@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8183cc9_6b2e6e58",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-07T08:27:10Z",
+      "side": 1,
+      "message": "This probably doesn\u0027t do what it should; if we extend Tuple2, the fields declared here will be created *after* Tuple2\u0027s value1 and value2 fields, while we actually want to override those fields.\n\nWe\u0027ve solved similar problems by directly extending Struct instead of Tuple2 (and assigning a dedicated instance type). See e.g. https://chromium-review.googlesource.com/c/v8/v8/+/1575037. These are bigger changes and should be split into a separate CL.",
+      "revId": "d4fd3de5d14ef780266e9764b7d212753a16407e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25b04f46_05faf3aa",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-07T08:27:10Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "d4fd3de5d14ef780266e9764b7d212753a16407e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df3b3685_ab8c1b08",
+        "filename": "src/objects/module.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-07T08:27:10Z",
+      "side": 1,
+      "message": "nit: Use STATIC_ASSERT to avoid the dummy string.",
+      "revId": "d4fd3de5d14ef780266e9764b7d212753a16407e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
