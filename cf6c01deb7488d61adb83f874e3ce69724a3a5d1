@@ -16,6 +16,24 @@
       "revId": "cf6c01deb7488d61adb83f874e3ce69724a3a5d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79ed11fa_cefd940d",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-05-07T09:45:42Z",
+      "side": 1,
+      "message": "Done\n\nGood news: Tests caught this\nBad new: I didn\u0027t run them:(",
+      "parentUuid": "6d87f9b3_364997f2",
+      "revId": "cf6c01deb7488d61adb83f874e3ce69724a3a5d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
