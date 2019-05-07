@@ -2722,7 +2722,7 @@ void CodeStubAssembler::StoreObjectField(Node* object, int offset,
 
   OptimizedStoreField(MachineRepresentation::kTagged,
                       UncheckedCast<HeapObject>(object), offset, value,
-                      WriteBarrierKind::kFullWriteBarrier);
+                      compiler::WriteBarrierKind::kFullWriteBarrier);
 }
 
 void CodeStubAssembler::StoreObjectField(Node* object, Node* offset,
@@ -2738,7 +2738,7 @@ void CodeStubAssembler::StoreObjectField(Node* object, Node* offset,
 void CodeStubAssembler::StoreObjectFieldNoWriteBarrier(
     Node* object, int offset, Node* value, MachineRepresentation rep) {
   OptimizedStoreField(rep, UncheckedCast<HeapObject>(object), offset, value,
-                      WriteBarrierKind::kNoWriteBarrier);
+                      compiler::WriteBarrierKind::kNoWriteBarrier);
 }
 
 void CodeStubAssembler::StoreObjectFieldNoWriteBarrier(
@@ -2764,7 +2764,7 @@ void CodeStubAssembler::StoreMapNoWriteBarrier(Node* object, Node* map) {
   CSA_SLOW_ASSERT(this, IsMap(map));
   OptimizedStoreField(MachineRepresentation::kTaggedPointer,
                       UncheckedCast<HeapObject>(object), HeapObject::kMapOffset,
-                      map, WriteBarrierKind::kNoWriteBarrier);
+                      map, compiler::WriteBarrierKind::kNoWriteBarrier);
 }
 
 void CodeStubAssembler::StoreObjectFieldRoot(Node* object, int offset,

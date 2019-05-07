@@ -15,7 +15,7 @@
 #include "src/base/macros.h"
 #include "src/builtins/builtins.h"
 #include "src/code-factory.h"
-#include "src/globals.h"
+#include "src/compiler/write-barrier-kind.h"
 #include "src/heap/heap.h"
 #include "src/machine-type.h"
 #include "src/objects.h"
