@@ -247,9 +247,10 @@ int SerializerForBackgroundCompilation::Environment::RegisterToLocalIndex(
 }
 
 SerializerForBackgroundCompilation::SerializerForBackgroundCompilation(
-    JSHeapBroker* broker, Zone* zone, Handle<JSFunction> closure,
-    bool collect_source_positions)
+    JSHeapBroker* broker, CompilationDependencies* dependencies, Zone* zone,
+    Handle<JSFunction> closure, bool collect_source_positions)
     : broker_(broker),
+      dependencies_(dependencies),
       zone_(zone),
       collect_source_positions_(collect_source_positions),
       environment_(new (zone) Environment(zone, {closure, broker_->isolate()})),
@@ -258,10 +259,11 @@ SerializerForBackgroundCompilation::SerializerForBackgroundCompilation(
 }
 
 SerializerForBackgroundCompilation::SerializerForBackgroundCompilation(
-    JSHeapBroker* broker, Zone* zone, CompilationSubject function,
-    base::Optional<Hints> new_target, const HintsVector& arguments,
-    bool collect_source_positions)
+    JSHeapBroker* broker, CompilationDependencies* dependencies, Zone* zone,
+    CompilationSubject function, base::Optional<Hints> new_target,
+    const HintsVector& arguments, bool collect_source_positions)
     : broker_(broker),
+      dependencies_(dependencies),
       zone_(zone),
       collect_source_positions_(collect_source_positions),
       environment_(new (zone) Environment(zone, broker_->isolate(), function,
@@ -578,7 +580,7 @@ Hints SerializerForBackgroundCompilation::RunChildSerializer(
                              << *environment());
 
   SerializerForBackgroundCompilation child_serializer(
-      broker(), zone(), function, new_target, arguments,
+      broker(), dependencies(), zone(), function, new_target, arguments,
       collect_source_positions());
   return child_serializer.Run();
 }
@@ -876,7 +878,7 @@ void SerializerForBackgroundCompilation::ProcessMapForNamedPropertyAccess(
 
 // Note: We never use the same feedback slot for multiple names.
 void SerializerForBackgroundCompilation::ProcessFeedbackForNamedPropertyAccess(
-    FeedbackSlot slot, NameRef const& name) {
+    FeedbackSlot slot, NameRef const& name, AccessMode mode) {
   if (slot.IsInvalid()) return;
   if (environment()->function().feedback_vector.is_null()) return;
 
@@ -884,15 +886,28 @@ void SerializerForBackgroundCompilation::ProcessFeedbackForNamedPropertyAccess(
   FeedbackSource source(nexus);
   if (broker()->HasFeedback(source)) return;
 
-  MapHandles maps;
-  nexus.ExtractMaps(&maps);
-  for (Handle<Map> map : GetRelevantReceiverMaps(broker()->isolate(), maps)) {
-    ProcessMapForNamedPropertyAccess(MapRef(broker(), map), name);
+  ProcessedFeedback* result = nullptr;
+  if (nexus.ic_state() == UNINITIALIZED) {
+    result = new (broker()->zone()) InsufficientFeedback();
+  } else {
+    MapHandles maps;
+    nexus.ExtractMaps(&maps);
+    ZoneVector<PropertyAccessInfo> access_infos(broker()->zone());
+    for (Handle<Map> map : GetRelevantReceiverMaps(broker()->isolate(), maps)) {
+      MapRef map_ref(broker(), map);
+      ProcessMapForNamedPropertyAccess(map_ref, name);
+      AccessInfoFactory access_info_factory(broker(), dependencies(),
+                                            broker()->zone());
+      access_infos.push_back(access_info_factory.ComputePropertyAccessInfo(
+          map, name.object(), mode));
+    }
+    if (!access_infos.empty()) {
+      result = new (broker()->zone()) NamedAccessFeedback(name, access_infos);
+    }
+    // XXX Distinguish between megamorphic (-> nullptr) and junk-maps
+    // (->InsufficientFeedback).
   }
-
-  // NamedProperty support is still WIP. For now we don't have any actual data
-  // to store, so use nullptr to at least record that we processed the feedback.
-  broker()->SetFeedback(source, nullptr);
+  broker()->SetFeedback(source, result);
 }
 
 void SerializerForBackgroundCompilation::VisitLdaKeyedProperty(
@@ -907,7 +922,7 @@ void SerializerForBackgroundCompilation::VisitLdaKeyedProperty(
 void SerializerForBackgroundCompilation::ProcessNamedPropertyAccess(
     Hints const& receiver, NameRef const& name, FeedbackSlot slot,
     AccessMode mode) {
-  if (!slot.IsInvalid()) ProcessFeedbackForNamedPropertyAccess(slot, name);
+  ProcessFeedbackForNamedPropertyAccess(slot, name, mode);
 
   for (Handle<Map> map :
        GetRelevantReceiverMaps(broker()->isolate(), receiver.maps())) {
@@ -952,6 +967,11 @@ void SerializerForBackgroundCompilation::VisitLdaNamedProperty(
 void SerializerForBackgroundCompilation::VisitStaNamedProperty(
     BytecodeArrayIterator* iterator) {
   ProcessNamedPropertyAccess(iterator, AccessMode::kStore);
+}
+
+void SerializerForBackgroundCompilation::VisitStaNamedOwnProperty(
+    BytecodeArrayIterator* iterator) {
+  ProcessNamedPropertyAccess(iterator, AccessMode::kStoreInLiteral);
 }
 
 void SerializerForBackgroundCompilation::VisitTestIn(
