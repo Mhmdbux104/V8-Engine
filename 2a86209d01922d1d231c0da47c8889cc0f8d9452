@@ -22,6 +22,30 @@
       "revId": "2a86209d01922d1d231c0da47c8889cc0f8d9452",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e0e3e18_431c5166",
+        "filename": "src/libplatform/default-worker-threads-task-runner.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-05-07T14:38:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05817573_729a4e54",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 25
+      },
+      "revId": "2a86209d01922d1d231c0da47c8889cc0f8d9452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
