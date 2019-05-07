@@ -792,7 +792,8 @@ class V8_EXPORT_PRIVATE Factory {
   Handle<JSObject> NewExternal(void* value);
 
   // Creates a new CodeDataContainer for a Code object.
-  Handle<CodeDataContainer> NewCodeDataContainer(int flags);
+  Handle<CodeDataContainer> NewCodeDataContainer(
+      int flags, AllocationType allocation = AllocationType::kOld);
 
   // Allocates a new code object and initializes it as the trampoline to the
   // given off-heap entry point.
@@ -977,6 +978,10 @@ class V8_EXPORT_PRIVATE Factory {
       is_turbofanned_ = true;
       return *this;
     }
+    CodeBuilder& set_read_only_data_container() {
+      read_only_data_container_ = true;
+      return *this;
+    }
     CodeBuilder& set_stack_slots(int stack_slots) {
       stack_slots_ = stack_slots;
       return *this;
@@ -994,6 +999,7 @@ class V8_EXPORT_PRIVATE Factory {
     Handle<ByteArray> source_position_table_;
     Handle<DeoptimizationData> deoptimization_data_ =
         DeoptimizationData::Empty(isolate_);
+    bool read_only_data_container_ = false;
     bool is_movable_ = true;
     bool is_turbofanned_ = false;
     int stack_slots_ = 0;

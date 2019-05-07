@@ -86,7 +86,9 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
   // Allocate objects needed for code initialization.
   Handle<ByteArray> reloc_info =
       factory->NewByteArray(code_desc_.reloc_size, AllocationType::kOld);
-  Handle<CodeDataContainer> data_container = factory->NewCodeDataContainer(0);
+  Handle<CodeDataContainer> data_container = factory->NewCodeDataContainer(
+      0, read_only_data_container_ ? AllocationType::kReadOnly
+                                   : AllocationType::kOld);
   Handle<Code> code;
   {
     int object_size = ComputeCodeObjectSize(code_desc_);
@@ -2720,10 +2722,10 @@ Handle<JSObject> Factory::NewExternal(void* value) {
   return external;
 }
 
-Handle<CodeDataContainer> Factory::NewCodeDataContainer(int flags) {
+Handle<CodeDataContainer> Factory::NewCodeDataContainer(
+    int flags, AllocationType allocation) {
   Handle<CodeDataContainer> data_container(
-      CodeDataContainer::cast(
-          New(code_data_container_map(), AllocationType::kOld)),
+      CodeDataContainer::cast(New(code_data_container_map(), allocation)),
       isolate());
   data_container->set_next_code_link(*undefined_value(), SKIP_WRITE_BARRIER);
   data_container->set_kind_specific_flags(flags);

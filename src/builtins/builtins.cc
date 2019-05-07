@@ -301,6 +301,7 @@ Handle<Code> Builtins::GenerateOffHeapTrampolineFor(Isolate* isolate,
 
   return Factory::CodeBuilder(isolate, desc, Code::BUILTIN)
       .set_self_reference(generator.CodeObject())
+      .set_read_only_data_container()
       .Build();
 }
 
