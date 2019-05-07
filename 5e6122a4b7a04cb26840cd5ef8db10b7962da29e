@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c9ef2af_89da4e3b",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-05-07T15:46:47Z",
+      "side": 1,
+      "message": "Should this be CHECK instead of DCHECK? I think it should be used only for tests, so I guess better to fail sooner?",
+      "revId": "5e6122a4b7a04cb26840cd5ef8db10b7962da29e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
