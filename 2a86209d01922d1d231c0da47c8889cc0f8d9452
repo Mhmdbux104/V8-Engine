@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05817573_729a4e54",
+        "filename": "src/libplatform/default-worker-threads-task-runner.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-05-07T14:37:21Z",
+      "side": 1,
+      "message": "Nit: you could move it to the DCHECK to make it clear how it is used.",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 25
+      },
+      "revId": "2a86209d01922d1d231c0da47c8889cc0f8d9452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
