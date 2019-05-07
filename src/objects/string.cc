@@ -1233,8 +1233,7 @@ uint32_t String::ComputeAndSetHash() {
   DCHECK(!HasHashCode());
 
   // Store the hash code in the object.
-  uint32_t field =
-      IteratingStringHasher::Hash(*this, HashSeed(GetReadOnlyRoots()));
+  uint32_t field = StringHasher::Hash(*this, HashSeed(GetReadOnlyRoots()));
   set_hash_field(field);
 
   // Check the hash code is there.
