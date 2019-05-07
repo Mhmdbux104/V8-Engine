@@ -24,8 +24,14 @@
 
 namespace v8_inspector {
 namespace {
+using ::v8_inspector_protocol_encoding::span;
 using ::v8_inspector_protocol_encoding::SpanFrom;
 using IPEStatus = ::v8_inspector_protocol_encoding::Status;
+
+bool IsCBORMessage(const StringView& msg) {
+  return msg.is8Bit() && msg.length() >= 2 && msg.characters8()[0] == 0xd8 &&
+         msg.characters8()[1] == 0x5a;
+}
 }  // namespace
 
 // static
@@ -56,6 +62,22 @@ std::unique_ptr<V8InspectorSessionImpl> V8InspectorSessionImpl::create(
       inspector, contextGroupId, sessionId, channel, state));
 }
 
+std::unique_ptr<protocol::DictionaryValue> ParseState(const StringView& state) {
+  if (state.length() == 0 || !state.is8Bit())
+    return protocol::DictionaryValue::create();
+  span<uint8_t> serialized(state.characters8(), state.length());
+  std::vector<uint8_t> converted_cbor;
+  if (!IsCBORMessage(state)) {
+    IPEStatus status = ConvertJSONToCBOR(serialized, &converted_cbor);
+    if (!status.ok()) return protocol::DictionaryValue::create();
+    serialized = span<uint8_t>(converted_cbor.data(), converted_cbor.size());
+  }
+  std::unique_ptr<protocol::Value> value =
+      protocol::Value::parseBinary(serialized.data(), serialized.size());
+  if (!value) return protocol::DictionaryValue::create();
+  return protocol::DictionaryValue::cast(std::move(value));
+}
+
 V8InspectorSessionImpl::V8InspectorSessionImpl(V8InspectorImpl* inspector,
                                                int contextGroupId,
                                                int sessionId,
@@ -67,22 +89,13 @@ V8InspectorSessionImpl::V8InspectorSessionImpl(V8InspectorImpl* inspector,
       m_channel(channel),
       m_customObjectFormatterEnabled(false),
       m_dispatcher(this),
-      m_state(nullptr),
+      m_state(ParseState(savedState)),
       m_runtimeAgent(nullptr),
       m_debuggerAgent(nullptr),
       m_heapProfilerAgent(nullptr),
       m_profilerAgent(nullptr),
       m_consoleAgent(nullptr),
       m_schemaAgent(nullptr) {
-  if (savedState.length()) {
-    std::unique_ptr<protocol::Value> state =
-        protocol::StringUtil::parseJSON(toString16(savedState));
-    if (state) m_state = protocol::DictionaryValue::cast(std::move(state));
-    if (!m_state) m_state = protocol::DictionaryValue::create();
-  } else {
-    m_state = protocol::DictionaryValue::create();
-  }
-
   m_state->getBoolean("use_binary_protocol", &use_binary_protocol_);
 
   m_runtimeAgent.reset(new V8RuntimeAgentImpl(
@@ -337,8 +350,7 @@ void V8InspectorSessionImpl::reportAllContexts(V8RuntimeAgentImpl* agent) {
 
 void V8InspectorSessionImpl::dispatchProtocolMessage(
     const StringView& message) {
-  bool binary_protocol =
-      message.is8Bit() && message.length() && message.characters8()[0] == 0xD8;
+  bool binary_protocol = IsCBORMessage(message);
   if (binary_protocol) {
     use_binary_protocol_ = true;
     m_state->setBoolean("use_binary_protocol", true);
