@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27afb9e9_c258dc5d",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-05-07T15:59:02Z",
+      "side": 1,
+      "message": "nit - move this inside the if (immediately above the code which removes the entry from the table).",
+      "range": {
+        "startLine": 270,
+        "startChar": 2,
+        "endLine": 271,
+        "endChar": 48
+      },
+      "revId": "c32bec4dad587976aa33e31b424416a1a62ea08a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee639422_e20be228",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-05-07T15:59:02Z",
+      "side": 1,
+      "message": "nit - could you add the \"Check we called PrepareFunctionForOptimization\" comment / code so we can enable the same check here too",
+      "revId": "c32bec4dad587976aa33e31b424416a1a62ea08a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76e98f9f_eafa7b49",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-05-07T15:59:02Z",
+      "side": 1,
+      "message": "How about pulling this out to a helper function used in both places?",
+      "range": {
+        "startLine": 421,
+        "startChar": 4,
+        "endLine": 430,
+        "endChar": 5
+      },
+      "revId": "c32bec4dad587976aa33e31b424416a1a62ea08a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
