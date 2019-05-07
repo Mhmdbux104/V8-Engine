@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ae9bb669_94ba2cfc",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-05-07T15:40:35Z",
+      "side": 1,
+      "message": "Good point, these can be avoided. I needed them for cast operations to compile, but the cast operations are unnecessary with better parameter types. This version is generating the following:\n\nvoid ClassVerifiersFromDSL::JSSloppyArgumentsObjectVerify(\n    Object o, Isolate* isolate) {\n  JSArgumentsObject::cast(o)-\u003eJSArgumentsObjectVerify(isolate);\n  ...\n\n\nBut it should generate this instead:\n\nvoid ClassVerifiersFromDSL::JSSloppyArgumentsObjectVerify(\n    JSSloppyArgumentsObject o, Isolate* isolate) {\n  o-\u003eJSArgumentsObjectVerify(isolate);\n  ...",
+      "parentUuid": "962f20ec_9fa0f1a4",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 38
+      },
+      "revId": "76d7ac8763cb4b8a21a48a238634a3aff44ceac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "93191159_e344f236",
         "filename": "src/objects-debug.cc",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "4e735d5e_edeb5fea",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2007,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-05-07T15:40:35Z",
+      "side": 1,
+      "message": "Sure, I can skip verification on those fields for now. However, I think Foreign | Zero is probably the correct type based on DCHECKs elsewhere, such as this:\n\nbool AccessorInfo::has_getter() {\n  bool result \u003d getter() !\u003d Smi::kZero;\n  DCHECK_EQ(result,\n            getter() !\u003d Smi::kZero \u0026\u0026\n                Foreign::cast(getter())-\u003eforeign_address() !\u003d kNullAddress);\n  return result;\n}\n\nAlso worth noting, VerifyForeignPointer checks that the pointer in the Foreign is non-null. I\u0027d prefer to require that all Foreigns are always non-null and push the responsibility for checking it into ForeignVerify rather than every class that includes Foreign members, but that\u0027s probably a rather more involved change.",
+      "parentUuid": "93191159_e344f236",
+      "range": {
+        "startLine": 2007,
+        "startChar": 2,
+        "endLine": 2007,
+        "endChar": 22
+      },
+      "revId": "76d7ac8763cb4b8a21a48a238634a3aff44ceac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "641aa1f5_8e60ecb8",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2019-05-07T12:21:36Z",
       "side": 1,
       "message": "Maybe we could have a helper function GenerateClassFieldVerifer to shorten/increase readability of this function?",
+      "range": {
+        "startLine": 3020,
+        "startChar": 5,
+        "endLine": 3059,
+        "endChar": 25
+      },
+      "revId": "76d7ac8763cb4b8a21a48a238634a3aff44ceac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bee205d0_d9ad68e7",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3059,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-05-07T15:40:35Z",
+      "side": 1,
+      "message": "Great idea, thanks!",
+      "parentUuid": "641aa1f5_8e60ecb8",
       "range": {
         "startLine": 3020,
         "startChar": 5,
