@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "758f138c_aec1f1a5",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-07T09:51:45Z",
+      "side": 0,
+      "message": "This was removed, but AFAICT it\u0027s unused and not particularly important. Timers for snapshot creation \u0026 startup are preserved below.",
+      "revId": "c0bc087b26851aa68778af570dcb7e4d9219845b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
