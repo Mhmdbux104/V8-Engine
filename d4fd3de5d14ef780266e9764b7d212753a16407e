@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "f6ace4df_accc7514",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-07T08:45:35Z",
+      "side": 1,
+      "message": "Agreed it shouldn\u0027t be in the list of fields. It\u0027s a bit weird how in-object fields are set up in this class. I do think the class can be ported as long as we don\u0027t construct it from Torque code (remove in_object_fields from the fields list, add a kInObjectFieldsOffset constant in the .h class definition) but we\u0027ll need to be careful to make sure setup in bootstrapper.cc remains correct.\n\nThis would also be a good opportunity to make in-object field setup here more consistent with how we do it for other classes. E.g. JSRegExpResult https://cs.chromium.org/chromium/src/v8/src/objects/js-regexp.h?l\u003d199\u0026rcl\u003d500b858e326993ada2963b6ac399123a8acf731b.",
+      "parentUuid": "661ca820_3f747171",
+      "range": {
+        "startLine": 327,
+        "startChar": 0,
+        "endLine": 330,
+        "endChar": 1
+      },
+      "revId": "d4fd3de5d14ef780266e9764b7d212753a16407e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c8183cc9_6b2e6e58",
         "filename": "src/builtins/base.tq",
         "patchSetId": 11
