@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44cbb030_698df2e3",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-05-07T12:04:44Z",
+      "side": 1,
+      "message": "Nit: \"max_size_in_mb\", no need for the \"k_\" prefix.",
+      "range": {
+        "startLine": 219,
+        "startChar": 9,
+        "endLine": 219,
+        "endChar": 25
+      },
+      "revId": "5cbfdade854fae48ebffda7f8f7875250d504c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
