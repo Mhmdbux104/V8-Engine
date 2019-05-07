@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d87f9b3_364997f2",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-05-07T09:40:40Z",
+      "side": 1,
+      "message": "end_position() :)",
+      "revId": "cf6c01deb7488d61adb83f874e3ce69724a3a5d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
