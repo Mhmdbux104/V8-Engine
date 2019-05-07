@@ -2110,6 +2110,7 @@ v8_source_set("v8_base_without_compiler") {
     "src/compiler-dispatcher/optimizing-compile-dispatcher.h",
     "src/compiler.cc",
     "src/compiler.h",
+    "src/compiler/write-barrier-kind.h",
     "src/constant-pool.cc",
     "src/constant-pool.h",
     "src/constants-arch.h",
