@@ -46,3 +46,10 @@ specific_include_rules = {
     "+include/libplatform/v8-tracing.h",
   ],
 }
+
+specific_include_rules = {
+  "protobuf-compiler-main\.cc": [
+    "+third_party/protobuf/src/google/protobuf/compiler/command_line_interface.h",
+    "+third_party/protobuf/src/google/protobuf/compiler/cpp/cpp_generator.h",
+  ],
+}
