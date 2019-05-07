@@ -183,8 +183,9 @@ class V8_EXPORT_PRIVATE LoadElimination final
   class AbstractState final : public ZoneObject {
    public:
     AbstractState() {
-      for (size_t i = 0; i < arraysize(fields_); ++i) {
+      for (size_t i = 0; i < kMaxTrackedFields; ++i) {
         fields_[i] = nullptr;
+        const_fields_[i] = nullptr;
       }
     }
 
@@ -199,7 +200,9 @@ class V8_EXPORT_PRIVATE LoadElimination final
     bool LookupMaps(Node* object, ZoneHandleSet<Map>* object_maps) const;
 
     AbstractState const* AddField(Node* object, size_t index, Node* value,
-                                  MaybeHandle<Name> name, Zone* zone) const;
+                                  MaybeHandle<Name> name,
+                                  PropertyConstness constness,
+                                  Zone* zone) const;
     AbstractState const* KillField(const AliasStateInfo& alias_info,
                                    size_t index, MaybeHandle<Name> name,
                                    Zone* zone) const;
@@ -207,7 +210,9 @@ class V8_EXPORT_PRIVATE LoadElimination final
                                    MaybeHandle<Name> name, Zone* zone) const;
     AbstractState const* KillFields(Node* object, MaybeHandle<Name> name,
                                     Zone* zone) const;
-    Node* LookupField(Node* object, size_t index) const;
+    AbstractState const* KillAll(Zone* zone) const;
+    Node* LookupField(Node* object, size_t index,
+                      PropertyConstness constness) const;
 
     AbstractState const* AddElement(Node* object, Node* index, Node* value,
                                     MachineRepresentation representation,
@@ -220,8 +225,16 @@ class V8_EXPORT_PRIVATE LoadElimination final
     void Print() const;
 
    private:
+    using AbstractFields = std::array<AbstractField const*, kMaxTrackedFields>;
+
+    bool FieldsEquals(AbstractFields const& this_fields,
+                      AbstractFields const& that_fields) const;
+    void FieldsMerge(AbstractFields& this_fields,
+                     AbstractFields const& that_fields, Zone* zone);
+
     AbstractElements const* elements_ = nullptr;
-    AbstractField const* fields_[kMaxTrackedFields];
+    AbstractFields fields_;
+    AbstractFields const_fields_;
     AbstractMaps const* maps_ = nullptr;
   };
 

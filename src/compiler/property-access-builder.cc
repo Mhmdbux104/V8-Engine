@@ -272,6 +272,11 @@ Node* PropertyAccessBuilder::BuildLoadDataField(
         simplified()->LoadField(AccessBuilder::ForJSObjectPropertiesOrHash()),
         storage, *effect, *control);
   }
+  PropertyConstness constness = access_info.IsDataConstant()
+                                    ? PropertyConstness::kConst
+                                    : PropertyConstness::kMutable;
+  // TODO(gsps): Explicitly register ourselves as depending on constness?
+  //    dependencies()->DependOnFieldConstness(...)?
   FieldAccess field_access = {
       kTaggedBase,
       field_index.offset(),
@@ -280,7 +285,8 @@ Node* PropertyAccessBuilder::BuildLoadDataField(
       field_type,
       MachineType::TypeForRepresentation(field_representation),
       kFullWriteBarrier,
-      LoadSensitivity::kCritical};
+      LoadSensitivity::kCritical,
+      constness};
   if (field_representation == MachineRepresentation::kFloat64) {
     if (!field_index.is_inobject() || field_index.is_hidden_field() ||
         !FLAG_unbox_double_fields) {
