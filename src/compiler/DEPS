@@ -7,6 +7,7 @@
 specific_include_rules = {
   "code-assembler.h": [
     "-src/compiler",
+    "+src/compiler/write-barrier-kind.h",
   ],
   "pipeline.h": [
     "-src/compiler",
