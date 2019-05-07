@@ -16,9 +16,10 @@ class String;
 template <typename T>
 class Vector;
 
-class V8_EXPORT_PRIVATE StringHasher {
+class V8_EXPORT_PRIVATE StringHasher final {
  public:
-  explicit inline StringHasher(int length, uint64_t seed);
+  inline StringHasher(int length, uint64_t seed);
+  static inline uint32_t Hash(String string, uint64_t seed);
 
   template <typename schar>
   static inline uint32_t HashSequentialString(const schar* chars, int length,
@@ -37,11 +38,13 @@ class V8_EXPORT_PRIVATE StringHasher {
   // Reusable parts of the hashing algorithm.
   V8_INLINE static uint32_t AddCharacterCore(uint32_t running_hash, uint16_t c);
   V8_INLINE static uint32_t GetHashCore(uint32_t running_hash);
-  template <typename Char>
-  V8_INLINE static uint32_t ComputeRunningHash(uint32_t running_hash,
-                                               const Char* chars, int length);
 
- protected:
+  static inline uint32_t GetTrivialHash(int length);
+
+ private:
+  template <typename Char>
+  static uint32_t DoHash(String string, uint64_t seed);
+
   // Returns the value to store in the hash field of a string with
   // the given length and contents.
   uint32_t GetHashField();
@@ -52,7 +55,9 @@ class V8_EXPORT_PRIVATE StringHasher {
   template <typename Char>
   inline void AddCharacters(const Char* chars, int len);
 
- private:
+  template <typename Char>
+  V8_INLINE static uint32_t ComputeRunningHash(uint32_t running_hash,
+                                               const Char* chars, int length);
   // Add a character to the hash.
   inline void AddCharacter(uint16_t c);
   // Update index. Returns true if string is still an index.
@@ -63,18 +68,6 @@ class V8_EXPORT_PRIVATE StringHasher {
   uint32_t array_index_;
   bool is_array_index_;
   DISALLOW_COPY_AND_ASSIGN(StringHasher);
-};
-
-class IteratingStringHasher : public StringHasher {
- public:
-  static inline uint32_t Hash(String string, uint64_t seed);
-  inline void VisitOneByteString(const uint8_t* chars, int length);
-  inline void VisitTwoByteString(const uint16_t* chars, int length);
-
- private:
-  inline IteratingStringHasher(int len, uint64_t seed);
-  void VisitConsString(ConsString cons_string);
-  DISALLOW_COPY_AND_ASSIGN(IteratingStringHasher);
 };
 
 // Useful for std containers that require something ()'able.
