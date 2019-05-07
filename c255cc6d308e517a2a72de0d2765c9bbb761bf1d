@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0eb1cd80_5aa9f915",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-05-07T13:52:24Z",
+      "side": 0,
+      "message": "I like the rename to type.",
+      "range": {
+        "startLine": 236,
+        "startChar": 25,
+        "endLine": 236,
+        "endChar": 28
+      },
+      "revId": "c255cc6d308e517a2a72de0d2765c9bbb761bf1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
