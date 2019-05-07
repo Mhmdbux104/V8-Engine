@@ -214,6 +214,7 @@ Handle<ScopeInfo> ScopeInfo::Create(Isolate* isolate, Zone* zone, Scope* scope,
               VariableModeField::encode(var->mode()) |
               InitFlagField::encode(var->initialization_flag()) |
               MaybeAssignedFlagField::encode(var->maybe_assigned()) |
+              HoleCheckFlagField::encode(var->hole_check()) |
               ParameterNumberField::encode(ParameterNumberField::kMax);
           scope_info->set(context_local_base + local_index, *var->name(), mode);
           scope_info->set(context_local_info_base + local_index,
@@ -229,6 +230,7 @@ Handle<ScopeInfo> ScopeInfo::Create(Isolate* isolate, Zone* zone, Scope* scope,
               VariableModeField::encode(var->mode()) |
               InitFlagField::encode(var->initialization_flag()) |
               MaybeAssignedFlagField::encode(var->maybe_assigned()) |
+              HoleCheckFlagField::encode(var->hole_check()) |
               ParameterNumberField::encode(ParameterNumberField::kMax);
           scope_info->set(module_var_entry + kModuleVariablePropertiesOffset,
                           Smi::FromInt(properties));
@@ -267,6 +269,7 @@ Handle<ScopeInfo> ScopeInfo::Create(Isolate* isolate, Zone* zone, Scope* scope,
               VariableModeField::encode(var->mode()) |
               InitFlagField::encode(var->initialization_flag()) |
               MaybeAssignedFlagField::encode(var->maybe_assigned()) |
+              HoleCheckFlagField::encode(var->hole_check()) |
               ParameterNumberField::encode(ParameterNumberField::kMax);
           scope_info->set(context_local_base + local_index, *var->name(), mode);
           scope_info->set(context_local_info_base + local_index,
@@ -440,6 +443,7 @@ Handle<ScopeInfo> ScopeInfo::CreateForBootstrapping(Isolate* isolate,
         VariableModeField::encode(VariableMode::kConst) |
         InitFlagField::encode(kCreatedInitialized) |
         MaybeAssignedFlagField::encode(kNotAssigned) |
+        HoleCheckFlagField::encode(kRequired) |
         ParameterNumberField::encode(ParameterNumberField::kMax);
     scope_info->set(index++, Smi::FromInt(value));
   }
@@ -692,6 +696,14 @@ MaybeAssignedFlag ScopeInfo::ContextLocalMaybeAssignedFlag(int var) const {
   return MaybeAssignedFlagField::decode(value);
 }
 
+HoleCheckFlag ScopeInfo::ContextLocalHoleCheckFlag(int var) const {
+  DCHECK_LE(0, var);
+  DCHECK_LT(var, ContextLocalCount());
+  int info_index = ContextLocalInfosIndex() + var;
+  int value = Smi::ToInt(get(info_index));
+  return HoleCheckFlagField::decode(value);
+}
+
 // static
 bool ScopeInfo::VariableIsSynthetic(String name) {
   // There's currently no flag stored on the ScopeInfo to indicate that a
@@ -731,7 +743,8 @@ int ScopeInfo::ModuleIndex(String name, VariableMode* mode,
 int ScopeInfo::ContextSlotIndex(ScopeInfo scope_info, String name,
                                 VariableMode* mode,
                                 InitializationFlag* init_flag,
-                                MaybeAssignedFlag* maybe_assigned_flag) {
+                                MaybeAssignedFlag* maybe_assigned_flag,
+                                HoleCheckFlag* hole_check_flag) {
   DisallowHeapAllocation no_gc;
   DCHECK(name->IsInternalizedString());
   DCHECK_NOT_NULL(mode);
@@ -748,6 +761,9 @@ int ScopeInfo::ContextSlotIndex(ScopeInfo scope_info, String name,
     *mode = scope_info->ContextLocalMode(var);
     *init_flag = scope_info->ContextLocalInitFlag(var);
     *maybe_assigned_flag = scope_info->ContextLocalMaybeAssignedFlag(var);
+    if (hole_check_flag != nullptr) {
+      *hole_check_flag = scope_info->ContextLocalHoleCheckFlag(var);
+    }
     int result = Context::MIN_CONTEXT_SLOTS + var;
 
     DCHECK_LT(result, scope_info->ContextLength());
@@ -824,7 +840,8 @@ int ScopeInfo::ModuleVariablesIndex() const {
 void ScopeInfo::ModuleVariable(int i, String* name, int* index,
                                VariableMode* mode,
                                InitializationFlag* init_flag,
-                               MaybeAssignedFlag* maybe_assigned_flag) {
+                               MaybeAssignedFlag* maybe_assigned_flag,
+                               HoleCheckFlag* hole_check_flag) {
   DCHECK_LE(0, i);
   DCHECK_LT(i, Smi::ToInt(get(ModuleVariableCountIndex())));
 
@@ -846,6 +863,9 @@ void ScopeInfo::ModuleVariable(int i, String* name, int* index,
   }
   if (maybe_assigned_flag != nullptr) {
     *maybe_assigned_flag = MaybeAssignedFlagField::decode(properties);
+  }
+  if (hole_check_flag != nullptr) {
+    *hole_check_flag = HoleCheckFlagField::decode(properties);
   }
 }
 

@@ -72,6 +72,13 @@ class Variable final : public ZoneObject {
   void set_maybe_assigned() {
     bit_field_ = MaybeAssignedFlagField::update(bit_field_, kMaybeAssigned);
   }
+  HoleCheckFlag hole_check() const {
+    return ForceHoleInitializationField::decode(bit_field_) ? kRequired
+                                                            : kSkipped;
+  }
+  void set_hole_check(HoleCheckFlag flag) {
+    bit_field_ = HoleCheckFlagField::update(bit_field_, flag);
+  }
 
   int initializer_position() { return initializer_position_; }
   void set_initializer_position(int pos) { initializer_position_ = pos; }
@@ -225,6 +232,8 @@ class Variable final : public ZoneObject {
   class MaybeAssignedFlagField
       : public BitField16<MaybeAssignedFlag,
                           ForceHoleInitializationField::kNext, 1> {};
+  class HoleCheckFlagField
+      : public BitField16<HoleCheckFlag, MaybeAssignedFlagField::kNext, 1> {};
   Variable** next() { return &next_; }
   friend List;
   friend base::ThreadedListTraits<Variable>;

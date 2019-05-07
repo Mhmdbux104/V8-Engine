@@ -1192,6 +1192,8 @@ enum InitializationFlag : uint8_t { kNeedsInitialization, kCreatedInitialized };
 
 enum MaybeAssignedFlag : uint8_t { kNotAssigned, kMaybeAssigned };
 
+enum HoleCheckFlag : uint8_t { kRequired, kSkipped };
+
 enum ParseErrorType { kSyntaxError = 0, kReferenceError = 1 };
 
 
