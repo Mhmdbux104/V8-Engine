@@ -49,6 +49,23 @@
     },
     {
       "key": {
+        "uuid": "715fd194_bd395deb",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1728,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-05-07T17:52:22Z",
+      "side": 1,
+      "message": "I\u0027ve seen several cases of verifier functions that run full verification on things they point to, rather than just VerifyPointer and an IsX check. Is this necessary? It seems, based on my understanding, that the heap verifier would have already enumerated all reachable objects so it we\u0027re just duplicating work. Examples:\n\nvoid AsyncGeneratorRequest::AsyncGeneratorRequestVerify(Isolate* isolate) {\n  ...\n  next()-\u003eObjectVerify(isolate);\n}\n\nJSAsyncFunctionObject::JSAsyncFunctionObjectVerify(Isolate* isolate) {\n  ...\n  promise()-\u003eHeapObjectVerify(isolate);\n}\n\nvoid JSAsyncGeneratorObject::JSAsyncGeneratorObjectVerify(Isolate* isolate) {\n  ...\n  queue()-\u003eHeapObjectVerify(isolate);\n}",
+      "revId": "76d7ac8763cb4b8a21a48a238634a3aff44ceac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "93191159_e344f236",
         "filename": "src/objects-debug.cc",
         "patchSetId": 2
