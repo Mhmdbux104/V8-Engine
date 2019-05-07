@@ -52,6 +52,24 @@
       "revId": "221ad46bd382bac6cbad72f6206e3c8fa29c1862",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a176d77_616a8e7e",
+        "filename": "src/builtins/proxy-set-property.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-05-07T17:47:52Z",
+      "side": 1,
+      "message": "Sorry, I didn\u0027t mean that one label need one try block. \nWhen we jump to label, variables in the same scope (within the same try block) with the \u0027otherwise\u0027 statement are not recognized.\n\nIn line 38, we define a const \u0027target\u0027, the problem is that we need to pass that \u0027target\u0027 to label TrapUndefined in line 70. \nIf we remove the inner try block, the compiler does not recognize this \u0027target\u0027:\n./../src/builtins/proxy-set-property.tq:71:33: Torque error: cannot find \"target\"\n\nWe can do this by either: \n- Introduce wrapper macro around GetMethod (line 44) with explicit argument for the label \n- Replace \"target\" by \"proxy.target\" in line 72 but it is not pretty though.\n- Move the declaration of \u0027target\u0027 (line 38) out of try block.\n\nI don\u0027t think any option is pretty though. WDYT?",
+      "parentUuid": "4f44473e_1d2178bc",
+      "revId": "221ad46bd382bac6cbad72f6206e3c8fa29c1862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
