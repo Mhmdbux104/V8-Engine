@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8cd52b84_82518246",
+        "filename": "test/js-perf-test/BigInt/to-boolean.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-05-07T12:00:20Z",
+      "side": 1,
+      "message": "This dummy ensures that the feedback for benchmark.run() in the Measure function from base.js is not monomorphic, thereby preventing the benchmarks below from being inlined.\nThis ensures consistent behavior and comparable results.",
+      "range": {
+        "startLine": 9,
+        "startChar": 3,
+        "endLine": 12,
+        "endChar": 85
+      },
+      "revId": "a78478d89a64810593630757f89491332b736521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3220a4bd_8176164e",
+        "filename": "test/js-perf-test/base.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-05-07T12:00:20Z",
+      "side": 1,
+      "message": "Please undo this stray change.",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 25
+      },
+      "revId": "a78478d89a64810593630757f89491332b736521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
