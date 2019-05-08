@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5324e2e_812740bb",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-05-08T16:50:43Z",
+      "side": 1,
+      "message": "nit: a",
+      "range": {
+        "startLine": 91,
+        "startChar": 9,
+        "endLine": 91,
+        "endChar": 12
+      },
+      "revId": "12f8453e03b9e636c1f3dee7b800e8232dc3dd61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f678ebf_50e645d5",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-05-08T16:50:43Z",
+      "side": 1,
+      "message": "nit: a\n\n(since there are now two of them)",
+      "range": {
+        "startLine": 987,
+        "startChar": 68,
+        "endLine": 987,
+        "endChar": 71
+      },
+      "revId": "12f8453e03b9e636c1f3dee7b800e8232dc3dd61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
