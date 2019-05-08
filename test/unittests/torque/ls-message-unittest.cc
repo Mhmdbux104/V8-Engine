@@ -182,10 +182,12 @@ TEST(LanguageServerMessage, CleanCompileSendsNoDiagnostics) {
 
 TEST(LanguageServerMessage, NoSymbolsSendsEmptyResponse) {
   LanguageServerData::Scope server_data_scope;
+  SourceFileMap::Scope sourc_file_map_scope;
 
   DocumentSymbolRequest request;
   request.set_id(42);
   request.set_method("textDocument/documentSymbol");
+  request.params().textDocument().set_uri("test.tq");
 
   HandleMessage(request.GetJsonValue(), [](JsonValue& raw_response) {
     DocumentSymbolResponse response(raw_response);

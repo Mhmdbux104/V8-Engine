@@ -17,6 +17,7 @@ namespace torque {
 
 class GlobalContext : public ContextualClass<GlobalContext> {
  public:
+  GlobalContext() = default;
   explicit GlobalContext(Ast ast)
       : verbose_(false),
         collect_language_server_data_(false),
@@ -36,7 +37,7 @@ class GlobalContext : public ContextualClass<GlobalContext> {
     return ptr;
   }
 
-  static const std::vector<std::unique_ptr<Declarable>>& AllDeclarables() {
+  static const std::vector<std::shared_ptr<Declarable>>& AllDeclarables() {
     return Get().declarables_;
   }
 
@@ -87,7 +88,7 @@ class GlobalContext : public ContextualClass<GlobalContext> {
   bool force_assert_statements_;
   Namespace* default_namespace_;
   Ast ast_;
-  std::vector<std::unique_ptr<Declarable>> declarables_;
+  std::vector<std::shared_ptr<Declarable>> declarables_;
   std::vector<std::string> cpp_includes_;
   std::map<std::string, ClassType*> classes_;
 };
