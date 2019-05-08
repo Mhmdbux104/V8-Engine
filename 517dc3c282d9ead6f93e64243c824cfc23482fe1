@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef93e1cd_7423e6e5",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-05-08T15:13:36Z",
+      "side": 1,
+      "message": "write these as CodeDataContainer so it matches up with the type",
+      "range": {
+        "startLine": 91,
+        "startChar": 43,
+        "endLine": 91,
+        "endChar": 62
+      },
+      "revId": "517dc3c282d9ead6f93e64243c824cfc23482fe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5329332b_2ea7c584",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2801,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-05-08T15:13:36Z",
+      "side": 1,
+      "message": "Why is this one always kReadOnly? (Maybe add a comment to explain if this is always called during startup).",
+      "revId": "517dc3c282d9ead6f93e64243c824cfc23482fe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccd297af_ea937546",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-05-08T15:13:36Z",
+      "side": 1,
+      "message": "since this isn\u0027t the only CodeDataContainer for off-heap trampoline, perhaps add a trivial_ before trampoline?",
+      "range": {
+        "startLine": 950,
+        "startChar": 2,
+        "endLine": 950,
+        "endChar": 45
+      },
+      "revId": "517dc3c282d9ead6f93e64243c824cfc23482fe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
