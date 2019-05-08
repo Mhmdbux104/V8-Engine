@@ -30,19 +30,22 @@
 var calls = 0;
 
 function callsFReceiver(o) {
+    // return [].f.call(0, 1, 2, 3);
     return [].f.call(new Number(o.m), 1, 2, 3);
 }
 
 // For the HConstant
 Array.prototype.f = function() {
     calls++;
-    return +this;
+   // return +this;
+   return 0;
 };
 
 
 var o1 = {m: 1};
 var o2 = {a: 0, m:1};
 
+%PrepareFunctionForOptimization(callsFReceiver);
 var r1 = callsFReceiver(o1);
 callsFReceiver(o1);
 %OptimizeFunctionOnNextCall(callsFReceiver);
@@ -50,6 +53,9 @@ var r2 = callsFReceiver(o1);
 assertOptimized(callsFReceiver);
 callsFReceiver(o2);
 assertUnoptimized(callsFReceiver);
+
+// callsFReceiver should have deopted.
+%PrepareFunctionForOptimization(callsFReceiver);
 var r3 = callsFReceiver(o1);
 
 assertEquals(1, r1);
