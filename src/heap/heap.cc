@@ -4793,7 +4793,9 @@ int Heap::NextStressMarkingLimit() {
 
 void Heap::NotifyDeserializationComplete() {
   PagedSpaces spaces(this);
-  for (PagedSpace* s = spaces.next(); s != nullptr; s = spaces.next()) {
+  // TODO(v8:7464): PagedSpaces doesn't iterate over ro-space. Remove the
+  // read_only_space_ checks once it's off-heap/embedded.
+  for (PagedSpace* s = read_only_space_; s != nullptr; s = spaces.next()) {
     if (isolate()->snapshot_available()) s->ShrinkImmortalImmovablePages();
 #ifdef DEBUG
     // All pages right after bootstrapping must be marked as never-evacuate.
