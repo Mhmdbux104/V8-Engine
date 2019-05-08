@@ -307,6 +307,9 @@ enum CpuProfilingNamingMode {
   kDebugNaming,
 };
 
+// TODO(acomminos): optional bag of prefs
+class V8_EXPORT CpuProfilerOptions {};
+
 /**
  * Interface for controlling CPU profiling. Instance of the
  * profiler can be created using v8::CpuProfiler::New method.
@@ -352,6 +355,8 @@ class V8_EXPORT CpuProfiler {
    */
   void SetUsePreciseSampling(bool);
 
+  void StartProfiling(Local<String> title, Local<CpuProfilerOptions> options);
+
   /**
    * Starts collecting CPU profile. Title may be an empty string. It
    * is allowed to have several profiles being collected at
@@ -367,15 +372,19 @@ class V8_EXPORT CpuProfiler {
    * recorded by the profiler. Samples obtained after this limit will be
    * discarded.
    */
-  void StartProfiling(Local<String> title, CpuProfilingMode mode,
-                      bool record_samples = false,
-                      unsigned max_samples = kNoSampleLimit);
+  V8_DEPRECATED(
+      "Use StartProfiling(Local<String>, Local<CpuProfilerOptions>) instead.",
+      void StartProfiling(Local<String> title, CpuProfilingMode mode,
+                          bool record_samples = false,
+                          unsigned max_samples = kNoSampleLimit));
   /**
    * The same as StartProfiling above, but the CpuProfilingMode defaults to
    * kLeafNodeLineNumbers mode, which was the previous default behavior of the
    * profiler.
    */
-  void StartProfiling(Local<String> title, bool record_samples = false);
+  V8_DEPRECATED(
+      "Use StartProfiling(Local<String>, Local<CpuProfilerOptions>) instead.",
+      void StartProfiling(Local<String> title, bool record_samples = false));
 
   /**
    * Stops collecting CPU profile with a given title and returns it.
