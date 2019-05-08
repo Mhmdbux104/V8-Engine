@@ -39,6 +39,7 @@ DateCache::DateCache()
 
 void DateCache::ResetDateCache(
     base::TimezoneCache::TimeZoneDetection time_zone_detection) {
+  base::SharedMutexGuard<base::kExclusive> exclusive_guard(&shared_mutex_);
   if (stamp_->value() >= Smi::kMaxValue) {
     stamp_ = Smi::zero();
   } else {
@@ -82,6 +83,7 @@ void DateCache::ClearSegment(DST* segment) {
 
 void DateCache::YearMonthDayFromDays(
     int days, int* year, int* month, int* day) {
+  base::SharedMutexGuard<base::kShared> shared_guard(&shared_mutex_);
   if (ymd_valid_) {
     // Check conservatively if the given 'days' has
     // the same year and month as the cached 'days'.
@@ -416,6 +418,7 @@ int DateCache::DaylightSavingsOffsetInMs(int64_t time_ms) {
 
 
 void DateCache::ProbeDST(int time_sec) {
+  base::SharedMutexGuard<base::kShared> shared_guard(&shared_mutex_);
   DST* before = nullptr;
   DST* after = nullptr;
   DCHECK(before_ != after_);
