@@ -45,6 +45,30 @@
       "revId": "cbd6cededa6f9d004d561cb39dfe4e71658b05f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2d657ea_fd93aa07",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2946,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-05-08T14:57:43Z",
+      "side": 1,
+      "message": "It\u0027s allowed to be marked as parenthesized since returning failure_expression_ means we won\u0027t see future tokens.",
+      "parentUuid": "3d0b7b90_bfada86e",
+      "range": {
+        "startLine": 2946,
+        "startChar": 11,
+        "endLine": 2946,
+        "endChar": 30
+      },
+      "revId": "cbd6cededa6f9d004d561cb39dfe4e71658b05f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
