@@ -88,6 +88,24 @@
       "revId": "221ad46bd382bac6cbad72f6206e3c8fa29c1862",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a8e466a_7be634c6",
+        "filename": "src/builtins/proxy-set-property.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-05-08T12:25:14Z",
+      "side": 1,
+      "message": "I\u0027d also vote for using the label with arguments to flatten the try blocks (which I didn\u0027t know about either, so thanks, Jakob!).",
+      "parentUuid": "993a7e4d_33b07231",
+      "revId": "221ad46bd382bac6cbad72f6206e3c8fa29c1862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
