@@ -106,6 +106,24 @@
       "revId": "221ad46bd382bac6cbad72f6206e3c8fa29c1862",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1d75de2_423104f4",
+        "filename": "src/builtins/proxy-set-property.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-05-08T18:00:45Z",
+      "side": 1,
+      "message": "working now, thanks for your instruction :)",
+      "parentUuid": "8a8e466a_7be634c6",
+      "revId": "221ad46bd382bac6cbad72f6206e3c8fa29c1862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
