@@ -1228,13 +1228,13 @@ bool String::IsTwoByteEqualTo(Vector<const uc16> str) {
 }
 
 uint32_t String::ComputeAndSetHash() {
+  DCHECK(IsFlat());
   DisallowHeapAllocation no_gc;
   // Should only be called if hash code has not yet been computed.
   DCHECK(!HasHashCode());
 
   // Store the hash code in the object.
-  uint32_t field =
-      IteratingStringHasher::Hash(*this, HashSeed(GetReadOnlyRoots()));
+  uint32_t field = StringHasher::Hash(*this, HashSeed(GetReadOnlyRoots()));
   set_hash_field(field);
 
   // Check the hash code is there.
