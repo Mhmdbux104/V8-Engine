@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e1b5515f_0fbc6ba0",
+        "filename": "src/base/logging.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1126674
+      },
+      "writtenOn": "2019-05-08T19:00:11Z",
+      "side": 1,
+      "message": "The problem is that it bloats callsites, because every call site needs to generate code to pass in these values. Added a comment.",
+      "parentUuid": "f85e1667_c3d3b873",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 12
+      },
+      "revId": "c42e060d93638c981f59aa1c62c7fc9220b2eccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c06cfd15_9d56965d",
         "filename": "src/base/logging.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "c42e060d93638c981f59aa1c62c7fc9220b2eccd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa787a10_aae2fbfd",
+        "filename": "src/base/logging.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1126674
+      },
+      "writtenOn": "2019-05-08T19:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c06cfd15_9d56965d",
+      "range": {
+        "startLine": 31,
+        "startChar": 27,
+        "endLine": 31,
+        "endChar": 32
+      },
+      "revId": "c42e060d93638c981f59aa1c62c7fc9220b2eccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
