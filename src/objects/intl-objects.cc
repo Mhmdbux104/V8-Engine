@@ -1757,14 +1757,15 @@ class ICUTimezoneCache : public base::TimezoneCache {
                   int32_t* dst_offset);
 
   icu::TimeZone* timezone_;
-
   std::string timezone_name_;
   std::string dst_timezone_name_;
+  base::Mutex mutex_;
 };
 
 const char* ICUTimezoneCache::LocalTimezone(double time_ms) {
   bool is_dst = DaylightSavingsOffset(time_ms) != 0;
   std::string* name = is_dst ? &dst_timezone_name_ : &timezone_name_;
+  base::MutexGuard guard(&mutex_);
   if (name->empty()) {
     icu::UnicodeString result;
     GetTimeZone()->getDisplayName(is_dst, icu::TimeZone::LONG, result);
@@ -1797,6 +1798,7 @@ bool ICUTimezoneCache::GetOffsets(double time_ms, bool is_utc,
   // Once it's accepted by the upstream, get rid of cast. Note that casting
   // TimeZone to BasicTimeZone is safe because we know that icu::TimeZone used
   // here is a BasicTimeZone.
+  base::MutexGuard guard(&mutex_);
   if (is_utc) {
     GetTimeZone()->getOffset(time_ms, false, *raw_offset, *dst_offset, status);
   } else {
@@ -1822,6 +1824,7 @@ double ICUTimezoneCache::LocalTimeOffset(double time_ms, bool is_utc) {
 }
 
 void ICUTimezoneCache::Clear(TimeZoneDetection time_zone_detection) {
+  base::MutexGuard guard(&mutex_);
   delete timezone_;
   timezone_ = nullptr;
   timezone_name_.clear();
