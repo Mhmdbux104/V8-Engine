@@ -70,6 +70,24 @@
       "revId": "221ad46bd382bac6cbad72f6206e3c8fa29c1862",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "993a7e4d_33b07231",
+        "filename": "src/builtins/proxy-set-property.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-08T08:42:00Z",
+      "side": 1,
+      "message": "Could you pass `target` as an explicit argument to TrapUndefined? See https://cs.chromium.org/chromium/src/v8/src/builtins/base.tq?l\u003d2514\u0026rcl\u003d04840ca8d154596d7607afc7f8d098d73bb4ebb8 for an example of a label with arguments.",
+      "parentUuid": "5a176d77_616a8e7e",
+      "revId": "221ad46bd382bac6cbad72f6206e3c8fa29c1862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
