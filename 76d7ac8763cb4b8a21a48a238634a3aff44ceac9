@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "8f89d8e4_3899f595",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-05-08T15:10:39Z",
+      "side": 1,
+      "message": "I can see why the first has advantages (i.e. the cast does not need to be done up-front). I\u0027m ok with adding the includes and going with the first version.",
+      "parentUuid": "ae9bb669_94ba2cfc",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 38
+      },
+      "revId": "76d7ac8763cb4b8a21a48a238634a3aff44ceac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "715fd194_bd395deb",
         "filename": "src/objects-debug.cc",
         "patchSetId": 2
@@ -60,6 +84,24 @@
       "writtenOn": "2019-05-07T17:52:22Z",
       "side": 1,
       "message": "I\u0027ve seen several cases of verifier functions that run full verification on things they point to, rather than just VerifyPointer and an IsX check. Is this necessary? It seems, based on my understanding, that the heap verifier would have already enumerated all reachable objects so it we\u0027re just duplicating work. Examples:\n\nvoid AsyncGeneratorRequest::AsyncGeneratorRequestVerify(Isolate* isolate) {\n  ...\n  next()-\u003eObjectVerify(isolate);\n}\n\nJSAsyncFunctionObject::JSAsyncFunctionObjectVerify(Isolate* isolate) {\n  ...\n  promise()-\u003eHeapObjectVerify(isolate);\n}\n\nvoid JSAsyncGeneratorObject::JSAsyncGeneratorObjectVerify(Isolate* isolate) {\n  ...\n  queue()-\u003eHeapObjectVerify(isolate);\n}",
+      "revId": "76d7ac8763cb4b8a21a48a238634a3aff44ceac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1974959a_549c868c",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1728,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-05-08T15:10:39Z",
+      "side": 1,
+      "message": "Good point! We\u0027ve had some discussion about this, see https://bugs.chromium.org/p/v8/issues/detail?id\u003d5854#c7\n\nBasically, it might be the case that an API function calls (indirectly) into this verifier, and\nthen the chaining provides better coverage, although it introduces more work during heap verification triggered from the GC.\n\nIf it is only a hand full of examples, I\u0027d like to preserve the old behavior. If this means we can\u0027t use USE_TORQUE_VERIFIER in half the code base, we need to discuss again.",
+      "parentUuid": "715fd194_bd395deb",
       "revId": "76d7ac8763cb4b8a21a48a238634a3aff44ceac9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -125,6 +167,30 @@
       "side": 1,
       "message": "Okay, I\u0027ve now learned that this is just one example of a widespread pattern involving fields that need to allow undefined in their verifier because the object might not be fully initialized. A very high-profile example is JSArray::length. We obviously don\u0027t want to change its type to Number|Undefined, because we know it can\u0027t be undefined and we have a lot of code using it that doesn\u0027t want to check for undefined. But the verifier must accept undefined, because it sometimes inspects JSArray instances that haven\u0027t fully initialized. I think we could probably get pretty good results with an update to the generator that allows undefined for every field on every type that derives from JSObject.",
       "parentUuid": "4e735d5e_edeb5fea",
+      "range": {
+        "startLine": 2007,
+        "startChar": 2,
+        "endLine": 2007,
+        "endChar": 22
+      },
+      "revId": "76d7ac8763cb4b8a21a48a238634a3aff44ceac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "546edcdf_097f48d9",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2007,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-05-08T15:10:39Z",
+      "side": 1,
+      "message": "\u003e I think we could probably get pretty good results with an update to the generator that allows undefined for every field on every type that derives from JSObject.\n\nTo get this working, I would be OK with this. We should, however, somehow document this fact (even if it is just a comment in the right place).",
+      "parentUuid": "3bc40984_bd469041",
       "range": {
         "startLine": 2007,
         "startChar": 2,
