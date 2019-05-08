@@ -28,6 +28,7 @@ class Collator;
 class DecimalFormat;
 class FormattedValue;
 class SimpleDateFormat;
+class TimeZone;
 class UnicodeString;
 }
 
@@ -312,6 +313,8 @@ class Intl {
   static const std::set<std::string>& GetAvailableLocalesForLocale();
 
   static const std::set<std::string>& GetAvailableLocalesForDateFormat();
+
+  static icu::TimeZone* DefaultTimeZone();
 };
 
 }  // namespace internal

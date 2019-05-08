@@ -1793,7 +1793,7 @@ const char* ICUTimezoneCache::LocalTimezone(double time_ms) {
 
 icu::TimeZone* ICUTimezoneCache::GetTimeZone() {
   if (timezone_ == nullptr) {
-    timezone_ = icu::TimeZone::createDefault();
+    timezone_ = Intl::DefaultTimeZone();
   }
   return timezone_;
 }
@@ -1835,14 +1835,29 @@ double ICUTimezoneCache::LocalTimeOffset(double time_ms, bool is_utc) {
   return raw_offset + dst_offset;
 }
 
+static base::LazyMutex icu_timezone_mutex = LAZY_MUTEX_INITIALIZER;
+
 void ICUTimezoneCache::Clear(TimeZoneDetection time_zone_detection) {
   delete timezone_;
   timezone_ = nullptr;
   timezone_name_.clear();
   dst_timezone_name_.clear();
   if (time_zone_detection == TimeZoneDetection::kRedetect) {
-    icu::TimeZone::adoptDefault(icu::TimeZone::detectHostTimeZone());
+    icu::TimeZone* hostTimeZone = icu::TimeZone::detectHostTimeZone();
+    {
+      // adoptDefault cannot be called while createDefault is called from
+      // a different thread.
+      base::MutexGuard lock_guard(icu_timezone_mutex.Pointer());
+      icu::TimeZone::adoptDefault(hostTimeZone);
+    }
   }
+}
+
+icu::TimeZone* Intl::DefaultTimeZone() {
+  // createDefault cannot be called while adoptDefault is called from
+  // a different thread.
+  base::MutexGuard lock_guard(icu_timezone_mutex.Pointer());
+  return icu::TimeZone::createDefault();
 }
 
 base::TimezoneCache* Intl::CreateTimeZoneCache() {
