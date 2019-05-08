@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e4a1566_92c31c74",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-05-08T08:20:01Z",
+      "side": 1,
+      "message": "nit: No need to specify the write-barrier mode explicitly \"with write-barrier\" is the default.",
+      "range": {
+        "startLine": 699,
+        "startChar": 27,
+        "endLine": 699,
+        "endChar": 47
+      },
+      "revId": "d34c3cd4f8d0fb1e47d37ecd52f6bfb41c2fbd8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
