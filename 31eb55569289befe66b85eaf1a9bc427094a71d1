@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "6f8b7ae7_2ec34094",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-05-08T15:31:27Z",
+      "side": 1,
+      "message": "Here is an example of the kind of API that we should introduce:\n\nhttps://cs.chromium.org/chromium/src/v8/src/wasm/wasm-module.cc?g\u003d0\u0026l\u003d83",
+      "parentUuid": "5f19a623_83b7ed50",
+      "revId": "31eb55569289befe66b85eaf1a9bc427094a71d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a1802452_9042a25b",
         "filename": "src/wasm/wasm-code-manager.h",
         "patchSetId": 1
