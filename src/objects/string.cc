@@ -1227,14 +1227,55 @@ bool String::IsTwoByteEqualTo(Vector<const uc16> str) {
   return CompareChars(content.ToUC16Vector().begin(), str.begin(), slen) == 0;
 }
 
+namespace {
+
+template <typename Char>
+uint32_t HashString(String string, uint64_t seed) {
+  DisallowHeapAllocation no_gc;
+
+  int length = string.length();
+  if (length > String::kMaxHashCalcLength) {
+    return StringHasher::GetTrivialHash(length);
+  }
+
+  std::unique_ptr<Char[]> buffer;
+  const Char* chars;
+
+  if (string.IsConsString()) {
+    if (string.IsFlat()) {
+      chars = ConsString::cast(string).first().GetChars<Char>(no_gc);
+    } else {
+      buffer.reset(new Char[length]);
+      String::WriteToFlat(string, buffer.get(), 0, length);
+      chars = buffer.get();
+    }
+  } else {
+    String source = string;
+    size_t start = 0;
+    if (source.IsSlicedString()) {
+      SlicedString sliced = SlicedString::cast(source);
+      start = sliced.offset();
+      source = sliced.parent();
+    }
+    if (source.IsThinString()) source = ThinString::cast(source).actual();
+    chars = source.GetChars<Char>(no_gc) + start;
+  }
+
+  return StringHasher::HashSequentialString<Char>(chars, length, seed);
+}
+
+}  // namespace
+
 uint32_t String::ComputeAndSetHash() {
   DisallowHeapAllocation no_gc;
   // Should only be called if hash code has not yet been computed.
   DCHECK(!HasHashCode());
 
   // Store the hash code in the object.
-  uint32_t field =
-      IteratingStringHasher::Hash(*this, HashSeed(GetReadOnlyRoots()));
+  uint64_t seed = HashSeed(GetReadOnlyRoots());
+  uint32_t field = IsOneByteRepresentation()
+                       ? HashString<uint8_t>(*this, seed)
+                       : HashString<uint16_t>(*this, seed);
   set_hash_field(field);
 
   // Check the hash code is there.
