@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b355f387_472e0d0c",
+        "filename": "src/inspector/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2019-05-08T20:08:51Z",
+      "side": 1,
+      "message": "inspector_string_conversions",
+      "range": {
+        "startLine": 83,
+        "startChar": 15,
+        "endLine": 83,
+        "endChar": 33
+      },
+      "revId": "fa8bd41b0dfc8e9ad52833ac2e139e5810dc3399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13fdf2f1_8515c414",
+        "filename": "src/inspector/string-16.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2019-05-08T20:08:51Z",
+      "side": 1,
+      "message": "Should this be std::move(impl)?",
+      "range": {
+        "startLine": 64,
+        "startChar": 61,
+        "endLine": 64,
+        "endChar": 65
+      },
+      "revId": "fa8bd41b0dfc8e9ad52833ac2e139e5810dc3399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
