@@ -31,6 +31,12 @@ void FeedbackCell::clear_padding() {
          FeedbackCell::kAlignedSize - FeedbackCell::kUnalignedSize);
 }
 
+void FeedbackCell::reset() {
+  raw_feedback_cell()->set_value(ReadOnlyRoots(GetIsolate()).undefined_value());
+  raw_feedback_cell()->set_interrupt_budget(
+      FeedbackCell::GetInitialInterruptBudget());
+}
+
 }  // namespace internal
 }  // namespace v8
 
