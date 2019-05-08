@@ -695,8 +695,6 @@ Handle<Object> JsonParser<Char>::ParseJsonNumber(int sign, const Char* start) {
         return handle(Smi::FromInt(0), isolate_);
       }
       uc32 c = CurrentCharacter();
-      STATIC_ASSERT(Smi::IsValid(-999999999));
-      STATIC_ASSERT(Smi::IsValid(999999999));
       const int kMaxSmiLength = 9;
       if ((cursor_ - smi_start) <= kMaxSmiLength &&
           (!IsInRange(c, 0, static_cast<int32_t>(unibrow::Latin1::kMaxChar)) ||
