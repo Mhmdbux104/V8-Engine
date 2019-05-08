@@ -2938,6 +2938,7 @@ class AstNodeFactory final {
   }
 
   class ThisExpression* ThisExpression() {
+    this_expression_->clear_parenthesized();
     return this_expression_;
   }
 
