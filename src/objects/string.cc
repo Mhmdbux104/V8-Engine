@@ -282,12 +282,8 @@ bool String::SupportsExternalization() {
     return false;
   }
 
-#ifdef V8_COMPRESS_POINTERS
   // Small strings may not be in-place externalizable.
-  if (this->Size() < ExternalString::kUncachedSize) return false;
-#else
-  DCHECK_LE(ExternalString::kUncachedSize, this->Size());
-#endif
+  if (this->Size() < ExternalString::kSize) return false;
 
   return !isolate->heap()->IsInGCPostProcessing();
 }
