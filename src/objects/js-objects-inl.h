@@ -703,6 +703,8 @@ void JSFunction::ResetIfBytecodeFlushed() {
     set_code(GetIsolate()->builtins()->builtin(i::Builtins::kCompileLazy));
     raw_feedback_cell()->set_value(
         ReadOnlyRoots(GetIsolate()).undefined_value());
+    raw_feedback_cell()->set_interrupt_budget(
+        FeedbackCell::GetInitialInterruptBudget());
   }
 }
 
