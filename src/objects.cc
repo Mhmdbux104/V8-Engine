@@ -6860,7 +6860,7 @@ Handle<StringTable> StringTable::CautiousShrink(Isolate* isolate,
 namespace {
 
 template <typename Char>
-Address LookupString(Isolate* isolate, String string) {
+Address LookupString(Isolate* isolate, String string, size_t start) {
   DisallowHeapAllocation no_gc;
   StringTable table = isolate->heap()->string_table();
   uint64_t seed = HashSeed(isolate);
@@ -6871,19 +6871,12 @@ Address LookupString(Isolate* isolate, String string) {
   const Char* chars;
 
   if (string.IsConsString()) {
+    DCHECK(!IsFlat());
     buffer.reset(new Char[length]);
     String::WriteToFlat(string, buffer.get(), 0, length);
     chars = buffer.get();
   } else {
-    String source = string;
-    size_t start = 0;
-    if (source.IsSlicedString()) {
-      SlicedString sliced = SlicedString::cast(source);
-      start = sliced.offset();
-      source = sliced.parent();
-    }
-    if (source.IsThinString()) source = ThinString::cast(source).actual();
-    chars = source.GetChars<Char>(no_gc) + start;
+    chars = string.GetChars<Char>(no_gc) + start;
   }
   // TODO(verwaest): Internalize to one-byte when possible.
   SequentialStringKey<Char> key(Vector<const Char>(chars, length), seed);
@@ -6929,10 +6922,19 @@ Address StringTable::LookupStringIfExists_NoAllocate(Isolate* isolate,
   STATIC_ASSERT(
       !String::ArrayIndexValueBits::is_valid(ResultSentinel::kNotFound));
 
-  if (string.IsOneByteRepresentation()) {
-    return i::LookupString<uint8_t>(isolate, string);
+  size_t start = 0;
+  if (string.IsSlicedString()) {
+    SlicedString sliced = SlicedString::cast(string);
+    start = sliced.offset();
+    string = sliced.parent();
+  } else if (string.IsConsString() && string.IsFlat()) {
+    string = ConsString::cast(string).left();
   }
-  return i::LookupString<uint16_t>(isolate, string);
+  if (string.IsThinString()) source = ThinString::cast(string).actual();
+  if (string.IsOneByteRepresentation()) {
+    return i::LookupString<uint8_t>(isolate, string, start);
+  }
+  return i::LookupString<uint16_t>(isolate, string, start);
 }
 
 Handle<StringSet> StringSet::New(Isolate* isolate) {
