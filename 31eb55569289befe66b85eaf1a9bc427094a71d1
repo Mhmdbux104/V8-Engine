@@ -19,6 +19,41 @@
     },
     {
       "key": {
+        "uuid": "5f19a623_83b7ed50",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-05-08T09:29:31Z",
+      "side": 1,
+      "message": "Ok, having thought this through a bit more, I think we need to have an API on the isolate that loads a source map, given a URL. This would have to be implemented by the embedder, with the default implementation doing nothing. Then in d8 we can implement the API to load a local file. In Blink (Chromium), we would not implement this API yet.\n\nI\u0027ve been chatting with yangguo@ and we think there is need for a better long-term solution, but the above should work for this use case.",
+      "parentUuid": "306f7897_12d38dcb",
+      "revId": "31eb55569289befe66b85eaf1a9bc427094a71d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1802452_9042a25b",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-05-08T09:29:31Z",
+      "side": 1,
+      "message": "Can we get away with not having a per-code-object field for the source map? E.g. from the WasmCode object we can (or should) get to the native module and find that module\u0027s source map.",
+      "revId": "31eb55569289befe66b85eaf1a9bc427094a71d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "60103338_7af80170",
         "filename": "src/wasm/wasm-module.cc",
         "patchSetId": 1
