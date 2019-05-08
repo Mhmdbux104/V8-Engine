@@ -6480,6 +6480,8 @@ bool v8::String::MakeExternal(v8::String::ExternalStringResource* resource) {
     return false;
   }
 
+  if (obj.IsOneByteRepresentation()) return false;
+
   // It is safe to call GetIsolateFromWritableHeapObject because
   // SupportsExternalization already checked that the object is writable.
   i::Isolate* isolate;
@@ -6504,6 +6506,8 @@ bool v8::String::MakeExternal(
   if (obj->IsThinString()) {
     obj = i::ThinString::cast(obj)->actual();
   }
+
+  if (obj.IsTwoByteRepresentation()) return false;
 
   if (!obj->SupportsExternalization()) {
     return false;
