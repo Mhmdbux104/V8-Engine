@@ -2683,7 +2683,7 @@ void ImplementationVisitor::GenerateCatchBlock(
 }
 void ImplementationVisitor::VisitAllDeclarables() {
   CurrentCallable::Scope current_callable(nullptr);
-  const std::vector<std::unique_ptr<Declarable>>& all_declarables =
+  const std::vector<std::shared_ptr<Declarable>>& all_declarables =
       GlobalContext::AllDeclarables();
   // This has to be an index-based loop because all_declarables can be extended
   // during the loop.

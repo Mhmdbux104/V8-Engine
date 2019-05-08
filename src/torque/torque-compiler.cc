@@ -93,6 +93,10 @@ void CompileCurrentAst(TorqueCompilerOptions options) {
       implementation_visitor.GenerateImplementation(output_directory, n);
     }
   }
+
+  if (GlobalContext::collect_language_server_data()) {
+    LanguageServerData::MoveGlobalContext(GlobalContext::Get());
+  }
 }
 
 TorqueCompilerResult CollectResultFromContextuals() {

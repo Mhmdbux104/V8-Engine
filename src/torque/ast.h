@@ -195,7 +195,7 @@ class Ast {
 
  private:
   std::vector<Declaration*> declarations_;
-  std::vector<std::unique_ptr<AstNode>> nodes_;
+  std::vector<std::shared_ptr<AstNode>> nodes_;
 };
 
 static const char* const kThisParameterName = "this";
