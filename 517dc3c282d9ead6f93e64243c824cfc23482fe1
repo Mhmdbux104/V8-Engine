@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "62d2d25e_db539e7a",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-05-08T16:43:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef93e1cd_7423e6e5",
+      "range": {
+        "startLine": 91,
+        "startChar": 43,
+        "endLine": 91,
+        "endChar": 62
+      },
+      "revId": "517dc3c282d9ead6f93e64243c824cfc23482fe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5329332b_2ea7c584",
         "filename": "src/heap/factory.cc",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "517dc3c282d9ead6f93e64243c824cfc23482fe1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cc90eaa_64097e1b",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2801,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-05-08T16:43:24Z",
+      "side": 1,
+      "message": "It shouldn\u0027t be, this caused the crashes.",
+      "parentUuid": "5329332b_2ea7c584",
+      "revId": "517dc3c282d9ead6f93e64243c824cfc23482fe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "517dc3c282d9ead6f93e64243c824cfc23482fe1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1f9e74c_6cce169f",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-05-08T16:43:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccd297af_ea937546",
+      "range": {
+        "startLine": 950,
+        "startChar": 2,
+        "endLine": 950,
+        "endChar": 45
+      },
+      "revId": "517dc3c282d9ead6f93e64243c824cfc23482fe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
