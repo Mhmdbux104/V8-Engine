@@ -631,7 +631,7 @@ TEST(MakingExternalStringConditions) {
           .ToLocalChecked();
   i::DeleteArray(two_byte_string);
 
-  two_byte_string = AsciiToTwoByteString("s1234");
+  two_byte_string = AsciiToTwoByteString("s123456789");
   Local<String> local_string =
       String::NewFromTwoByte(env->GetIsolate(), two_byte_string,
                              v8::NewStringType::kNormal)
@@ -645,11 +645,8 @@ TEST(MakingExternalStringConditions) {
   CcTest::CollectGarbage(i::NEW_SPACE);  // in old gen now
   // Old space strings should be accepted.
   CHECK(local_string->CanMakeExternal());
-
-  // Tiny strings are not in-place externalizable when pointer compression is
-  // enabled.
-  CHECK_EQ(i::kTaggedSize == i::kSystemPointerSize,
-           tiny_local_string->CanMakeExternal());
+  // Tiny strings are not in-place externalizable.
+  CHECK(!tiny_local_string->CanMakeExternal());
 }
 
 
@@ -661,8 +658,8 @@ TEST(MakingExternalOneByteStringConditions) {
   CcTest::CollectGarbage(i::NEW_SPACE);
   CcTest::CollectGarbage(i::NEW_SPACE);
 
-  Local<String> tiny_local_string = v8_str("s");
-  Local<String> local_string = v8_str("s1234");
+  Local<String> tiny_local_string = v8_str("s1");
+  Local<String> local_string = v8_str("s123456789");
   // We should refuse to externalize new space strings.
   CHECK(!local_string->CanMakeExternal());
   // Trigger GCs so that the newly allocated string moves to old gen.
@@ -670,11 +667,8 @@ TEST(MakingExternalOneByteStringConditions) {
   CcTest::CollectGarbage(i::NEW_SPACE);  // in old gen now
   // Old space strings should be accepted.
   CHECK(local_string->CanMakeExternal());
-
-  // Tiny strings are not in-place externalizable when pointer compression is
-  // enabled.
-  CHECK_EQ(i::kTaggedSize == i::kSystemPointerSize,
-           tiny_local_string->CanMakeExternal());
+  // Tiny strings are not in-place externalizable.
+  CHECK(!tiny_local_string->CanMakeExternal());
 }
 
 
