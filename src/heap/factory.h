@@ -792,7 +792,8 @@ class V8_EXPORT_PRIVATE Factory {
   Handle<JSObject> NewExternal(void* value);
 
   // Creates a new CodeDataContainer for a Code object.
-  Handle<CodeDataContainer> NewCodeDataContainer(int flags);
+  Handle<CodeDataContainer> NewCodeDataContainer(int flags,
+                                                 AllocationType allocation);
 
   // Allocates a new code object and initializes it as the trampoline to the
   // given off-heap entry point.
@@ -977,6 +978,14 @@ class V8_EXPORT_PRIVATE Factory {
       is_turbofanned_ = true;
       return *this;
     }
+    // Indicates the code-data container should be allocated in read-only space.
+    // As an optimization, if the kind-specific flags match that of the
+    // canonical container, it will be used instead.
+    CodeBuilder& set_read_only_data_container(int32_t flags) {
+      read_only_data_container_ = true;
+      kind_specific_flags_ = flags;
+      return *this;
+    }
     CodeBuilder& set_stack_slots(int stack_slots) {
       stack_slots_ = stack_slots;
       return *this;
@@ -991,9 +1000,11 @@ class V8_EXPORT_PRIVATE Factory {
 
     MaybeHandle<Object> self_reference_;
     int32_t builtin_index_ = Builtins::kNoBuiltinId;
+    int32_t kind_specific_flags_ = 0;
     Handle<ByteArray> source_position_table_;
     Handle<DeoptimizationData> deoptimization_data_ =
         DeoptimizationData::Empty(isolate_);
+    bool read_only_data_container_ = false;
     bool is_movable_ = true;
     bool is_turbofanned_ = false;
     int stack_slots_ = 0;

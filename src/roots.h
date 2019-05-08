@@ -215,9 +215,11 @@ class RootVisitor;
   V(HeapNumber, minus_infinity_value, MinusInfinityValue)                      \
   /* Marker for self-references during code-generation */                      \
   V(HeapObject, self_reference_marker, SelfReferenceMarker)                    \
-  /* Canonical trampoline RelocInfo */                                         \
+  /* Canonical off-heap trampoline data */                                     \
   V(ByteArray, off_heap_trampoline_relocation_info,                            \
     OffHeapTrampolineRelocationInfo)                                           \
+  V(CodeDataContainer, off_heap_trampoline_code_data_container,                \
+    OffHeapTrampolineCodeDataContainer)                                        \
   /* Hash seed */                                                              \
   V(ByteArray, hash_seed, HashSeed)
 
