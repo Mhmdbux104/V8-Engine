@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e4f511a_d25d7257",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2941,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-05-08T14:55:23Z",
+      "side": 1,
+      "message": "This deserves a comment :) particularly one mentioning that it doesn\u0027t matter if `this` is mislabelled as unparenthesised in the AST.",
+      "range": {
+        "startLine": 2941,
+        "startChar": 4,
+        "endLine": 2941,
+        "endChar": 44
+      },
+      "revId": "cbd6cededa6f9d004d561cb39dfe4e71658b05f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d0b7b90_bfada86e",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2946,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-05-08T14:55:23Z",
+      "side": 1,
+      "message": "Shall we DCHECK is_parenthesized \u003d\u003d false on these other cached exprs, for consistency?",
+      "range": {
+        "startLine": 2946,
+        "startChar": 11,
+        "endLine": 2946,
+        "endChar": 30
+      },
+      "revId": "cbd6cededa6f9d004d561cb39dfe4e71658b05f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
