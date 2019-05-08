@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17694f0f_5b9b61a2",
+        "filename": "src/string-hasher-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-05-08T12:02:33Z",
+      "side": 1,
+      "message": "Maybe\n  DCHECK_LT(String::kMaxHashCalcLength, length);\nto avoid accidental improper usage in the future?",
+      "revId": "df3dfa87410a597c5d4804ef4d59a513f0f64776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
