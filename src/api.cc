@@ -6534,7 +6534,10 @@ bool v8::String::CanMakeExternal() {
   }
 
   // Only old space strings should be externalized.
-  return !i::Heap::InYoungGeneration(obj);
+  if (i::Heap::InYoungGeneration(obj)) return false;
+
+  // Check that the {obj} can fit an ExternalString.
+  return obj->Size() >= i::ExternalString::kSize;
 }
 
 bool v8::String::StringEquals(Local<String> that) {
