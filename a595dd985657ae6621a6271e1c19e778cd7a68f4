@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72859e92_5f7e6e37",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-08T11:16:12Z",
+      "side": 1,
+      "message": "Is this a left-over? I don\u0027t see a use-site of this, but I may be blind :)",
+      "range": {
+        "startLine": 608,
+        "startChar": 0,
+        "endLine": 620,
+        "endChar": 0
+      },
+      "revId": "a595dd985657ae6621a6271e1c19e778cd7a68f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78f07cec_9a42e52b",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-08T11:16:12Z",
+      "side": 1,
+      "message": "nit: Uppercase for methods (\"Contains\").",
+      "range": {
+        "startLine": 640,
+        "startChar": 7,
+        "endLine": 640,
+        "endChar": 15
+      },
+      "revId": "a595dd985657ae6621a6271e1c19e778cd7a68f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1759b9a1_649ba2d5",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-08T11:16:12Z",
+      "side": 1,
+      "message": "Drive-by comment: Assuming more annotations are coming, we could have an \"Annotations\" class/enum with a \"kGeneratePrint\" field or similar.",
+      "range": {
+        "startLine": 648,
+        "startChar": 46,
+        "endLine": 648,
+        "endChar": 59
+      },
+      "revId": "a595dd985657ae6621a6271e1c19e778cd7a68f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f21e2a74_586d4249",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1373,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-08T11:16:12Z",
+      "side": 1,
+      "message": "We can replace \"YieldMatchedInput\" here with \"MakeIdentifierFromMatchedInput\". Then the \"annotation\" rule becomes unnecessary and this rule can be renamed to \"annotation\"",
+      "range": {
+        "startLine": 1373,
+        "startChar": 39,
+        "endLine": 1373,
+        "endChar": 56
+      },
+      "revId": "a595dd985657ae6621a6271e1c19e778cd7a68f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
