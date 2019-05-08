@@ -283,7 +283,8 @@ class V8_PLATFORM_EXPORT TracingController
   std::unordered_set<v8::TracingController::TraceStateObserver*> observers_;
   std::atomic_bool recording_{false};
 #ifdef V8_USE_PERFETTO
-  std::atomic_bool perfetto_recording_{false};
+  bool perfetto_recording_{false};
+  std::unique_ptr<base::SharedMutex> shared_mutex_;
   std::unique_ptr<PerfettoTracingController> perfetto_tracing_controller_;
 #endif
 
