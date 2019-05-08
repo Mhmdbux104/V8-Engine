@@ -357,7 +357,8 @@ void String::Set(int index, uint16_t value) {
 
 bool String::IsFlat() {
   if (!StringShape(*this).IsCons()) return true;
-  return ConsString::cast(*this)->second()->length() == 0;
+  // Only flattened strings have second part empty.
+  return ConsString::cast(*this).second().length() == 0;
 }
 
 String String::GetUnderlying() {
