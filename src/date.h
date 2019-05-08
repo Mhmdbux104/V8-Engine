@@ -239,6 +239,7 @@ class V8_EXPORT_PRIVATE DateCache {
   const char* dst_tz_name_;
 
   base::TimezoneCache* tz_cache_;
+  base::Mutex mutex_;
 };
 
 }  // namespace internal
