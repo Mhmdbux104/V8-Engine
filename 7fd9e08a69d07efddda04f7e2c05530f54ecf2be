@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0450c94_46ba5457",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4927,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-05-08T11:27:07Z",
+      "side": 1,
+      "message": "can you add a short comment here explaining why we use the literal position (basically, the commit message)?",
+      "range": {
+        "startLine": 4927,
+        "startChar": 57,
+        "endLine": 4927,
+        "endChar": 71
+      },
+      "revId": "7fd9e08a69d07efddda04f7e2c05530f54ecf2be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
