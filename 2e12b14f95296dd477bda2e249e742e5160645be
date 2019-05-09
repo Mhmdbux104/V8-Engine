@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a286e61_dbc55c13",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3375,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-05-09T13:59:34Z",
+      "side": 1,
+      "message": "Nit: Is not this CHECK subsumed by the check just before the return?\n\n(I guess I am arguing this could be made into dcheck.)",
+      "range": {
+        "startLine": 3375,
+        "startChar": 2,
+        "endLine": 3375,
+        "endChar": 23
+      },
+      "revId": "2e12b14f95296dd477bda2e249e742e5160645be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
