@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5559782_b7d39f43",
+        "filename": "test/cctest/test-factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-05-09T15:20:53Z",
+      "side": 1,
+      "message": "Not keen on the name.\n\nMaybe better to call it SetupIsolateWithSmallHeap (or SmallOldSpace)? Then your isolate_scope variable makes more sense.",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 26
+      },
+      "revId": "3a00b53777f251eaa3ce4de91b640c0bb1ad339c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41dc0abf_e3190359",
+        "filename": "test/cctest/test-factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-05-09T15:20:53Z",
+      "side": 1,
+      "message": "Not sure why you need this block, since it covers all of the rest of the function.",
+      "range": {
+        "startLine": 80,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 3
+      },
+      "revId": "3a00b53777f251eaa3ce4de91b640c0bb1ad339c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
