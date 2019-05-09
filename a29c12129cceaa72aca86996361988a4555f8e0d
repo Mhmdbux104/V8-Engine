@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cdc45906_dad806d3",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-05-09T09:00:00Z",
+      "side": 1,
+      "message": "I think this is already implicitly requested to be inlined so you can drop the macro (see https://chromium.googlesource.com/chromium/src/+/master/styleguide/c++/c++-dos-and-donts.md#stop-inlining-code-in-headers). It\u0027s a POD class so having the constructor in the header is fine.",
+      "range": {
+        "startLine": 325,
+        "startChar": 2,
+        "endLine": 325,
+        "endChar": 11
+      },
+      "revId": "a29c12129cceaa72aca86996361988a4555f8e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "090cbe3d_0d1af238",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10166,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-05-09T09:00:00Z",
+      "side": 1,
+      "message": "Could you plumb these two into i::CpuProfiler::i::CpuProfiler() from here using the options class? Then we could remove the extra two StartProfiling() methods on the internal profiler class. Or does that cause a lot of churn for tests? If so we could do it as a follow-up when we mark the old StartProfiling() functions V8_DEPRECATE_SOON (then our tests aren\u0027t allowed to use them anymore)",
+      "range": {
+        "startLine": 10155,
+        "startChar": 0,
+        "endLine": 10166,
+        "endChar": 0
+      },
+      "revId": "a29c12129cceaa72aca86996361988a4555f8e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
