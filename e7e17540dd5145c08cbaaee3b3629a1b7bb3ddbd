@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3e7ebf3_8237ef2e",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-05-09T15:53:58Z",
+      "side": 1,
+      "message": "There was a conflict at this place. In original CL, this line was moved from line 140, but it contain \u0027I\u0027 directive, whereas this version moves \u0027F\u0027 directly. Is this correct?",
+      "revId": "e7e17540dd5145c08cbaaee3b3629a1b7bb3ddbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
