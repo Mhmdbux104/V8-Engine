@@ -79,9 +79,10 @@ static const char* reason(const i::DeoptimizeReason reason) {
 TEST(StartStop) {
   i::Isolate* isolate = CcTest::i_isolate();
   CpuProfilesCollection profiles(isolate);
-  ProfileGenerator generator(&profiles);
+  ProfilerCodeObserver code_observer(isolate);
+  ProfileGenerator generator(&profiles, code_observer.code_map());
   std::unique_ptr<ProfilerEventsProcessor> processor(
-      new SamplingEventsProcessor(isolate, &generator,
+      new SamplingEventsProcessor(isolate, &generator, &code_observer,
                                   v8::base::TimeDelta::FromMicroseconds(100),
                                   true));
   processor->Start();
@@ -163,9 +164,12 @@ TEST(CodeEvents) {
   i::AbstractCode moved_code = CreateCode(&env);
 
   CpuProfilesCollection* profiles = new CpuProfilesCollection(isolate);
-  ProfileGenerator* generator = new ProfileGenerator(profiles);
+  ProfilerCodeObserver code_observer(isolate);
+  ProfileGenerator* generator =
+      new ProfileGenerator(profiles, code_observer.code_map());
   ProfilerEventsProcessor* processor = new SamplingEventsProcessor(
-      isolate, generator, v8::base::TimeDelta::FromMicroseconds(100), true);
+      isolate, generator, &code_observer,
+      v8::base::TimeDelta::FromMicroseconds(100), true);
   processor->Start();
   ProfilerListener profiler_listener(isolate, processor);
   isolate->logger()->AddCodeEventListener(&profiler_listener);
@@ -222,9 +226,11 @@ TEST(TickEvents) {
   i::AbstractCode frame3_code = CreateCode(&env);
 
   CpuProfilesCollection* profiles = new CpuProfilesCollection(isolate);
-  ProfileGenerator* generator = new ProfileGenerator(profiles);
+  ProfilerCodeObserver code_observer(isolate);
+  ProfileGenerator* generator =
+      new ProfileGenerator(profiles, code_observer.code_map());
   ProfilerEventsProcessor* processor = new SamplingEventsProcessor(
-      CcTest::i_isolate(), generator,
+      CcTest::i_isolate(), generator, &code_observer,
       v8::base::TimeDelta::FromMicroseconds(100), true);
   CpuProfiler profiler(isolate, kDebugNaming, profiles, generator, processor);
   profiles->StartProfiling("", false);
@@ -291,9 +297,11 @@ TEST(Issue1398) {
   i::AbstractCode code = CreateCode(&env);
 
   CpuProfilesCollection* profiles = new CpuProfilesCollection(isolate);
-  ProfileGenerator* generator = new ProfileGenerator(profiles);
+  ProfilerCodeObserver code_observer(isolate);
+  ProfileGenerator* generator =
+      new ProfileGenerator(profiles, code_observer.code_map());
   ProfilerEventsProcessor* processor = new SamplingEventsProcessor(
-      CcTest::i_isolate(), generator,
+      CcTest::i_isolate(), generator, &code_observer,
       v8::base::TimeDelta::FromMicroseconds(100), true);
   CpuProfiler profiler(isolate, kDebugNaming, profiles, generator, processor);
   profiles->StartProfiling("", false);
@@ -1155,9 +1163,11 @@ static void TickLines(bool optimize) {
   CHECK_NE(code_address, kNullAddress);
 
   CpuProfilesCollection* profiles = new CpuProfilesCollection(isolate);
-  ProfileGenerator* generator = new ProfileGenerator(profiles);
+  ProfilerCodeObserver code_observer(isolate);
+  ProfileGenerator* generator =
+      new ProfileGenerator(profiles, code_observer.code_map());
   ProfilerEventsProcessor* processor = new SamplingEventsProcessor(
-      CcTest::i_isolate(), generator,
+      CcTest::i_isolate(), generator, &code_observer,
       v8::base::TimeDelta::FromMicroseconds(100), true);
   CpuProfiler profiler(isolate, kDebugNaming, profiles, generator, processor);
   profiles->StartProfiling("", false);
@@ -2376,55 +2386,6 @@ TEST(DeoptAtSecondLevelInlinedSource) {
   iprofiler->DeleteProfile(iprofile);
 }
 
-
-// deopt in untracked function
-TEST(DeoptUntrackedFunction) {
-  if (!CcTest::i_isolate()->use_optimizer() || i::FLAG_always_opt) return;
-  i::FLAG_allow_natives_syntax = true;
-  v8::HandleScope scope(CcTest::isolate());
-  v8::Local<v8::Context> env = CcTest::NewContext({PROFILER_EXTENSION_ID});
-  v8::Context::Scope context_scope(env);
-  ProfilerHelper helper(env);
-  i::CpuProfiler* iprofiler =
-      reinterpret_cast<i::CpuProfiler*>(helper.profiler());
-
-  //   0.........1.........2.........3.........4.........5.........6.........7
-  const char* source =
-      "function test(left, right) { return opt_function(left, right); }\n"
-      "\n"
-      "%PrepareFunctionForOptimization(test);\n"
-      "\n"
-      "test(10, 10);\n"
-      "\n"
-      "%OptimizeFunctionOnNextCall(test)\n"
-      "\n"
-      "test(10, 10);\n"
-      "\n"
-      "startProfiling();\n"  // profiler started after compilation.
-      "\n"
-      "test(undefined, 10);\n"
-      "\n"
-      "stopProfiling();\n"
-      "\n";
-
-  v8::Local<v8::Script> inlined_script = v8_compile(inlined_source);
-  inlined_script->Run(env).ToLocalChecked();
-
-  v8::Local<v8::Script> script = v8_compile(source);
-  script->Run(env).ToLocalChecked();
-
-  i::CpuProfile* iprofile = iprofiler->GetProfile(0);
-  iprofile->Print();
-  v8::CpuProfile* profile = reinterpret_cast<v8::CpuProfile*>(iprofile);
-
-  const char* branch[] = {"", "test"};
-  const ProfileNode* itest_node =
-      GetSimpleBranch(env, profile, branch, arraysize(branch));
-  CHECK_EQ(0U, itest_node->deopt_infos().size());
-
-  iprofiler->DeleteProfile(iprofile);
-}
-
 using v8::platform::tracing::TraceBuffer;
 using v8::platform::tracing::TraceConfig;
 using v8::platform::tracing::TraceObject;
@@ -2609,34 +2570,6 @@ TEST(StaticCollectSampleAPI) {
   GetChild(env.local(), start_node, "CallStaticCollectSample");
 
   profile->Delete();
-}
-
-TEST(CodeEntriesMemoryLeak) {
-  v8::HandleScope scope(CcTest::isolate());
-  v8::Local<v8::Context> env = CcTest::NewContext({PROFILER_EXTENSION_ID});
-  v8::Context::Scope context_scope(env);
-
-  std::string source = "function start() {}\n";
-  for (int i = 0; i < 1000; ++i) {
-    source += "function foo" + std::to_string(i) + "() { return " +
-              std::to_string(i) +
-              "; }\n"
-              "foo" +
-              std::to_string(i) + "();\n";
-  }
-  CompileRun(source.c_str());
-  v8::Local<v8::Function> function = GetFunction(env, "start");
-
-  ProfilerHelper helper(env);
-
-  for (int j = 0; j < 100; ++j) {
-    v8::CpuProfile* profile = helper.Run(function, nullptr, 0);
-    profile->Delete();
-  }
-
-  i::CpuProfiler* profiler =
-      reinterpret_cast<i::CpuProfiler*>(helper.profiler());
-  CHECK(!profiler->profiler_listener_for_test());
 }
 
 TEST(NativeFrameStackTrace) {
@@ -2865,9 +2798,10 @@ TEST(FastStopProfiling) {
 TEST(LowPrecisionSamplingStartStopInternal) {
   i::Isolate* isolate = CcTest::i_isolate();
   CpuProfilesCollection profiles(isolate);
-  ProfileGenerator generator(&profiles);
+  ProfilerCodeObserver code_observer(isolate);
+  ProfileGenerator generator(&profiles, code_observer.code_map());
   std::unique_ptr<ProfilerEventsProcessor> processor(
-      new SamplingEventsProcessor(isolate, &generator,
+      new SamplingEventsProcessor(isolate, &generator, &code_observer,
                                   v8::base::TimeDelta::FromMicroseconds(100),
                                   false));
   processor->Start();
@@ -2955,6 +2889,49 @@ TEST(DebugNaming) {
   CHECK(FindChild(prop_assignment_named_test, "object.propNamed"));
 
   profiler->Dispose();
+}
+
+// Tests that functions compiled after a started profiler is stopped are still
+// visible when the profiler is started again. (https://crbug.com/v8/9151)
+TEST(Bug9151StaleCodeEntries) {
+  LocalContext env;
+  v8::HandleScope scope(env->GetIsolate());
+
+  v8::Local<v8::FunctionTemplate> func_template =
+      v8::FunctionTemplate::New(env->GetIsolate(), CallCollectSample);
+  v8::Local<v8::Function> func =
+      func_template->GetFunction(env.local()).ToLocalChecked();
+  func->SetName(v8_str("CallCollectSample"));
+  env->Global()->Set(env.local(), v8_str("CallCollectSample"), func).FromJust();
+
+  v8::CpuProfiler* profiler = v8::CpuProfiler::New(env->GetIsolate());
+  v8::Local<v8::String> profile_name = v8_str("");
+
+  // Warm up the profiler to create the initial code map.
+  profiler->StartProfiling(profile_name);
+  profiler->StopProfiling(profile_name);
+
+  // Log a function compilation (executed once to force a compilation).
+  CompileRun(R"(
+      function start() {
+        CallCollectSample();
+      }
+      start();
+  )");
+
+  // Restart the profiler, and execute both the JS function and callback.
+  profiler->StartProfiling(profile_name, true);
+  CompileRun("start();");
+  v8::CpuProfile* profile = profiler->StopProfiling(profile_name);
+
+  auto* root = profile->GetTopDownRoot();
+  auto* toplevel = GetChild(env.local(), root, "");
+
+  auto* start = FindChild(env.local(), toplevel, "start");
+  CHECK(start);
+
+  auto* callback = FindChild(env.local(), start, "CallCollectSample");
+  CHECK(callback);
 }
 
 enum class EntryCountMode { kAll, kOnlyInlined };
