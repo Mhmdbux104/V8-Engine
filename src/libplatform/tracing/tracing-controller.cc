@@ -71,6 +71,9 @@ TracingController::~TracingController() {
 void TracingController::Initialize(TraceBuffer* trace_buffer) {
   trace_buffer_.reset(trace_buffer);
   mutex_.reset(new base::Mutex());
+#ifdef V8_USE_PERFETTO
+  start_stop_mutex_ = base::make_unique<base::SharedMutex>();
+#endif  // V8_USE_PERFETTO
 }
 
 int64_t TracingController::CurrentTimestampMicroseconds() {
@@ -157,7 +160,16 @@ uint64_t TracingController::AddTraceEventWithTimestamp(
   int64_t cpu_now_us = CurrentCpuTimestampMicroseconds();
 
 #ifdef V8_USE_PERFETTO
-  if (perfetto_recording_.load()) {
+  // TODO(petermarshall): Taking a lock for every trace event is not great. We
+  // need to figure out how to finalize all the TraceWriter objects properly.
+
+  // The shared lock here ensures that the main thread will not stop tracing
+  // while we are writing this trace event, meaning that the value of
+  // perfetto_recording_ and and the TraceWriter will be valid until we have
+  // finished writing this trace event.
+  base::SharedMutexGuard<base::MutexSharedType::kShared> guard(
+      start_stop_mutex_.get());
+  if (perfetto_recording_) {
     ::perfetto::TraceWriter* writer =
         perfetto_tracing_controller_->GetOrCreateThreadLocalWriter();
     // TODO(petermarshall): We shouldn't start one packet for each event.
@@ -219,11 +231,13 @@ void TracingController::UpdateTraceEventDuration(
 #ifdef V8_USE_PERFETTO
   // TODO(petermarshall): Should we still record the end of unfinished events
   // when tracing has stopped?
-  if (perfetto_recording_.load()) {
-    // TODO(petermarshall): We shouldn't start one packet for each event. We
-    // should try to bundle them together in one bundle.
-    auto* writer = perfetto_tracing_controller_->GetOrCreateThreadLocalWriter();
-
+  // TODO(petermarshall): We shouldn't start one packet for each event. We
+  // should try to bundle them together in one bundle.
+  base::SharedMutexGuard<base::MutexSharedType::kShared> guard(
+      start_stop_mutex_.get());
+  if (perfetto_recording_) {
+    ::perfetto::TraceWriter* writer =
+        perfetto_tracing_controller_->GetOrCreateThreadLocalWriter();
     auto packet = writer->NewTracePacket();
     auto* trace_event_bundle = packet->set_chrome_events();
     auto* trace_event = trace_event_bundle->add_trace_events();
@@ -276,8 +290,12 @@ void TracingController::StartTracing(TraceConfig* trace_config) {
   ds_config->set_name("v8.trace_events");
 
   // TODO(petermarshall): Set all the params from |perfetto_trace_config|.
-  perfetto_tracing_controller_->StartTracing(perfetto_trace_config);
-  perfetto_recording_.store(true);
+  {
+    base::SharedMutexGuard<base::MutexSharedType::kExclusive> guard(
+        start_stop_mutex_.get());
+    perfetto_tracing_controller_->StartTracing(perfetto_trace_config);
+    perfetto_recording_ = true;
+  }
 #endif  // V8_USE_PERFETTO
 
   trace_config_.reset(trace_config);
@@ -310,9 +328,18 @@ void TracingController::StopTracing() {
   }
 
 #ifdef V8_USE_PERFETTO
-  perfetto_recording_.store(false);
-  perfetto_tracing_controller_->StopTracing();
-  perfetto_tracing_controller_.reset();
+  {
+    // Taking the exclusive lock here ensures that all other threads are not
+    // currently writing trace events in AddTraceEvent(). StopTracing() deletes
+    // the TraceWriters that threads need to create trace events, so we wait for
+    // them all to finish their critical section in AddTraceEvent() before
+    // stopping tracing.
+    base::SharedMutexGuard<base::MutexSharedType::kExclusive> guard(
+        start_stop_mutex_.get());
+    perfetto_recording_ = false;
+    perfetto_tracing_controller_->StopTracing();
+    perfetto_tracing_controller_.reset();
+  }
 #endif  // V8_USE_PERFETTO
 
   {

@@ -64,10 +64,6 @@ void PerfettoTracingController::StopTracing() {
   task_runner_->PostTask([this] {
     // Causes each thread-local writer to be deleted which will trigger a
     // final Flush() on each writer as well.
-    // TODO(petermarshall): There as a race here where the writer is still being
-    // used by a thread writing trace events (the thread read the value of
-    // perfetto_recording_ before it was changed). We either need to synchronize
-    // all tracing threads here or use TLS destructors like Chrome.
     writers_to_finalize_.clear();
 
     // Trigger the consumer to finish. This can trigger multiple calls to
@@ -103,6 +99,8 @@ PerfettoTracingController::GetOrCreateThreadLocalWriter() {
     return static_cast<::perfetto::TraceWriter*>(
         base::Thread::GetExistingThreadLocal(writer_key_));
   }
+  // TODO(petermarshall): We never actually remove the trace writer from the
+  // TLS so it will point to an invalid object if we re-start tracing.
 
   std::unique_ptr<::perfetto::TraceWriter> tw = producer_->CreateTraceWriter();
 
