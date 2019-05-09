@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15c2e1a5_224c48eb",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-09T10:43:25Z",
+      "side": 1,
+      "message": "This looks like the correct signature, let\u0027s remove the other one (with {JSReceiver, Object}) below?",
+      "revId": "cac2b7339343196ab0fc29b4f3c74fc4f08da6de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f890b055_19966ed4",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-09T10:43:25Z",
+      "side": 1,
+      "message": "nit: Maybe \u0027check_in_runtime\u0027 as above, and make it deferred?",
+      "revId": "cac2b7339343196ab0fc29b4f3c74fc4f08da6de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab912efe_6525fa6f",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-09T10:43:25Z",
+      "side": 1,
+      "message": "The runtime fn name could be consistent with above (which has a \u0027Result\u0027 suffix). Not needed for this CL though.",
+      "revId": "cac2b7339343196ab0fc29b4f3c74fc4f08da6de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06685809_75f1ef93",
+        "filename": "src/builtins/proxy-has-property.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-09T10:43:25Z",
+      "side": 1,
+      "message": "Suggestion: just inline proxy.handler and rename \u0027handlerJSReceiver\u0027 to \u0027handler\u0027.",
+      "revId": "cac2b7339343196ab0fc29b4f3c74fc4f08da6de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
