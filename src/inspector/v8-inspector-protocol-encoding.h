@@ -1,3 +1,4 @@
+
 // Copyright 2019 the V8 project authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
@@ -15,6 +16,10 @@ namespace v8_inspector {
 
 ::v8_inspector_protocol_encoding::Status ConvertJSONToCBOR(
     ::v8_inspector_protocol_encoding::span<uint8_t> json,
+    std::vector<uint8_t>* cbor);
+
+::v8_inspector_protocol_encoding::Status ConvertJSONToCBOR(
+    ::v8_inspector_protocol_encoding::span<uint16_t> json,
     std::vector<uint8_t>* cbor);
 
 }  // namespace v8_inspector
