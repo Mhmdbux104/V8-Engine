@@ -22,6 +22,30 @@
       "revId": "ec56eabb74530fe40f6cb26166c201667440d350",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "729b66b8_3cd6b853",
+        "filename": "src/objects/object-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-05-09T14:50:39Z",
+      "side": 1,
+      "message": "It\u0027s going to be a primitive type-size object and we pass Object/HeapObject and friends by value in our code base. So it\u0027s just for being uniform.",
+      "parentUuid": "a86d9661_ed3e16aa",
+      "range": {
+        "startLine": 32,
+        "startChar": 28,
+        "endLine": 32,
+        "endChar": 38
+      },
+      "revId": "ec56eabb74530fe40f6cb26166c201667440d350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
