@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4bed1cef_2c689705",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1725,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-05-09T08:25:52Z",
+      "side": 1,
+      "message": "Nit: Could you add a test where `input0.node !\u003d nullptr \u0026\u0026 input1.node !\u003d nullptr` but\n`input0.location.GetType() !\u003d input1.location.GetType()`?",
+      "range": {
+        "startLine": 1724,
+        "startChar": 4,
+        "endLine": 1725,
+        "endChar": 65
+      },
+      "revId": "c7473dcdc59bc9c9b87766943f75e3539dfa61db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "836c50c6_1bb934f1",
+        "filename": "test/unittests/compiler/arm64/instruction-selector-arm64-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4672,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-05-09T08:25:52Z",
+      "side": 1,
+      "message": "nit, instead of using raw numbers here, you could first store them in constants to make the code more understandable.\n\nconst int expected_poke_pair \u003d 1;\nconst int expected_poke \u003d 1;\nTestPokePair(m, zone(), builder, nodes, arraysize(nodes), expected_poke_pair, expected_poke);",
+      "range": {
+        "startLine": 4672,
+        "startChar": 62,
+        "endLine": 4672,
+        "endChar": 63
+      },
+      "revId": "c7473dcdc59bc9c9b87766943f75e3539dfa61db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
