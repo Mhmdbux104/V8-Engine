@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1cc97ce5_a1c1ffd8",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-05-09T17:19:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15c2e1a5_224c48eb",
+      "revId": "cac2b7339343196ab0fc29b4f3c74fc4f08da6de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f890b055_19966ed4",
         "filename": "src/builtins/builtins-proxy-gen.cc",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "cac2b7339343196ab0fc29b4f3c74fc4f08da6de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f09dbe1a_6822f627",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-05-09T17:19:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f890b055_19966ed4",
+      "revId": "cac2b7339343196ab0fc29b4f3c74fc4f08da6de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "dc1b0214_e8e6b4f7",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-05-09T17:19:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab912efe_6525fa6f",
+      "revId": "cac2b7339343196ab0fc29b4f3c74fc4f08da6de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06685809_75f1ef93",
         "filename": "src/builtins/proxy-has-property.tq",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "cac2b7339343196ab0fc29b4f3c74fc4f08da6de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b213cb1_8ef6eb48",
+        "filename": "src/builtins/proxy-has-property.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-05-09T17:19:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06685809_75f1ef93",
+      "revId": "cac2b7339343196ab0fc29b4f3c74fc4f08da6de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
