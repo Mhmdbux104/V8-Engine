@@ -376,9 +376,17 @@ void CpuProfiler::CollectSample() {
   }
 }
 
+void CpuProfiler::StartProfiling(String title, CpuProfilingOptions options) {
+  if (profiles_->StartProfiling(profiles_->GetName(title), options)) {
+    TRACE_EVENT0("v8", "CpuProfiler::StartProfiling");
+    StartProcessorIfNotStarted();
+  }
+}
+
 void CpuProfiler::StartProfiling(const char* title, bool record_samples,
                                  ProfilingMode mode, unsigned max_samples) {
-  if (profiles_->StartProfiling(title, record_samples, mode, max_samples)) {
+  CpuProfilingOptions options(mode, record_samples, max_samples);
+  if (profiles_->StartProfiling(title, options)) {
     TRACE_EVENT0("v8", "CpuProfiler::StartProfiling");
     StartProcessorIfNotStarted();
   }
