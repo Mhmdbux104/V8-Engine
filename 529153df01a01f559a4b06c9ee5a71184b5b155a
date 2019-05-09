@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "bcb83279_acfa9332",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-05-09T11:05:59Z",
+      "side": 1,
+      "message": "Also, if there are no const fields, then we could just use the canonical empty_state(), no?",
+      "range": {
+        "startLine": 588,
+        "startChar": 3,
+        "endLine": 588,
+        "endChar": 79
+      },
+      "revId": "529153df01a01f559a4b06c9ee5a71184b5b155a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e75ad307_49233725",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-05-09T11:05:59Z",
+      "side": 1,
+      "message": "I suspect anything can happen in unreachable code.",
+      "range": {
+        "startLine": 846,
+        "startChar": 0,
+        "endLine": 849,
+        "endChar": 28
+      },
+      "revId": "529153df01a01f559a4b06c9ee5a71184b5b155a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4603b59_ec3d78e2",
+        "filename": "src/compiler/property-access-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-05-09T11:05:59Z",
+      "side": 1,
+      "message": "Yes, it would be wrong not to do this.\n\nIt would be an interesting exercise to write a test case that would miscompile when the dependency is missing.",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 52
+      },
+      "revId": "529153df01a01f559a4b06c9ee5a71184b5b155a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "40976458_63afffd4",
         "filename": "src/compiler/property-access-builder.cc",
         "patchSetId": 2
@@ -13,6 +82,24 @@
       "writtenOn": "2019-05-07T13:54:30Z",
       "side": 1,
       "message": "Should we also propagate constness to storage_acccess?",
+      "revId": "529153df01a01f559a4b06c9ee5a71184b5b155a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43394325_376eadd1",
+        "filename": "src/compiler/property-access-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-05-09T11:05:59Z",
+      "side": 1,
+      "message": "Yes, I think it would make sense.",
+      "parentUuid": "40976458_63afffd4",
       "revId": "529153df01a01f559a4b06c9ee5a71184b5b155a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
