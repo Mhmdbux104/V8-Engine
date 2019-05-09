@@ -16,6 +16,24 @@
       "revId": "49fb963b3c9335b84aad9171040890ab4ae58ce4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d79d93d9_d041dca9",
+        "filename": "include/libplatform/v8-tracing.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-05-09T09:33:31Z",
+      "side": 1,
+      "message": "I renamed it and added comments at the callsites",
+      "parentUuid": "1921538b_afea81d4",
+      "revId": "49fb963b3c9335b84aad9171040890ab4ae58ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
