@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "e62ad8bf_269a5f9e",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-09T11:12:07Z",
+      "side": 1,
+      "message": "I think we should have a fast-path if there are no const fields, since then we can return empty_state without allocating anything.",
+      "range": {
+        "startLine": 588,
+        "startChar": 2,
+        "endLine": 588,
+        "endChar": 79
+      },
+      "revId": "529153df01a01f559a4b06c9ee5a71184b5b155a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e75ad307_49233725",
         "filename": "src/compiler/load-elimination.cc",
         "patchSetId": 2
@@ -41,6 +64,52 @@
         "startChar": 0,
         "endLine": 849,
         "endChar": 28
+      },
+      "revId": "529153df01a01f559a4b06c9ee5a71184b5b155a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1f93682_526b1018",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-09T11:12:07Z",
+      "side": 1,
+      "message": "I think it will certainly fail if we didn\u0027t see any load or store for this object before.",
+      "range": {
+        "startLine": 846,
+        "startChar": 6,
+        "endLine": 849,
+        "endChar": 28
+      },
+      "revId": "529153df01a01f559a4b06c9ee5a71184b5b155a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c44691d1_55131125",
+        "filename": "src/compiler/load-elimination.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-09T11:12:07Z",
+      "side": 1,
+      "message": "I think this could just be:\nfields_ \u003d {};\nconst_fields_ \u003d {};\nThis way we don\u0027t bake in the assumption that they have the same length.",
+      "range": {
+        "startLine": 186,
+        "startChar": 6,
+        "endLine": 189,
+        "endChar": 7
       },
       "revId": "529153df01a01f559a4b06c9ee5a71184b5b155a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
