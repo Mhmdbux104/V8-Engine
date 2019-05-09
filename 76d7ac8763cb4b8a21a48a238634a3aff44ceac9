@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "d6d5bf5a_27493faa",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-05-09T18:02:04Z",
+      "side": 1,
+      "message": "Well, HeapObject::HeapObjectVerify is already doing the casts, so the second version works pretty well (and helps prevent copy-paste errors).",
+      "parentUuid": "8f89d8e4_3899f595",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 38
+      },
+      "revId": "76d7ac8763cb4b8a21a48a238634a3aff44ceac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "715fd194_bd395deb",
         "filename": "src/objects-debug.cc",
         "patchSetId": 2
@@ -105,6 +129,24 @@
       "revId": "76d7ac8763cb4b8a21a48a238634a3aff44ceac9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f139b2fe_c5a206f2",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1728,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-05-09T18:02:04Z",
+      "side": 1,
+      "message": "Okay, thanks. I only saw those three, so I\u0027ll just leave them.",
+      "parentUuid": "1974959a_549c868c",
+      "revId": "76d7ac8763cb4b8a21a48a238634a3aff44ceac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -203,6 +245,30 @@
     },
     {
       "key": {
+        "uuid": "e59883a2_ffd19477",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2007,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-05-09T18:02:04Z",
+      "side": 1,
+      "message": "Added a comment at implementation-visitor.cc:3023. I\u0027m happy to also add a paragraph in https://v8.dev/docs/torque about this decision (and while I\u0027m at it, I\u0027d update the class declaration portion a bit because it\u0027s missing some important pieces like `extern`).",
+      "parentUuid": "546edcdf_097f48d9",
+      "range": {
+        "startLine": 2007,
+        "startChar": 2,
+        "endLine": 2007,
+        "endChar": 22
+      },
+      "revId": "76d7ac8763cb4b8a21a48a238634a3aff44ceac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "641aa1f5_8e60ecb8",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 2
@@ -247,6 +313,30 @@
       "revId": "76d7ac8763cb4b8a21a48a238634a3aff44ceac9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee2c13c5_e7af7369",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3059,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-05-09T18:02:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bee205d0_d9ad68e7",
+      "range": {
+        "startLine": 3020,
+        "startChar": 5,
+        "endLine": 3059,
+        "endChar": 25
+      },
+      "revId": "76d7ac8763cb4b8a21a48a238634a3aff44ceac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
