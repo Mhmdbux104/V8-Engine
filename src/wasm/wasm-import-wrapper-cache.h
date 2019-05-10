@@ -30,6 +30,9 @@ class WasmImportWrapperCache {
                                            compiler::WasmImportCallKind kind,
                                            FunctionSig* sig);
 
+  V8_EXPORT_PRIVATE WasmCode* Get(compiler::WasmImportCallKind kind,
+                                  FunctionSig* sig);
+
  private:
   friend class NativeModule;
   using CacheKey = std::pair<uint8_t, FunctionSig>;

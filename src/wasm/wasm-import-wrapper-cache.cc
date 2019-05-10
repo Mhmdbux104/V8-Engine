@@ -23,22 +23,32 @@ WasmImportWrapperCache::~WasmImportWrapperCache() {
 WasmCode* WasmImportWrapperCache::GetOrCompile(
     WasmEngine* wasm_engine, Counters* counters,
     compiler::WasmImportCallKind kind, FunctionSig* sig) {
-  base::MutexGuard lock(&mutex_);
   CacheKey key(static_cast<uint8_t>(kind), *sig);
+  mutex_.Lock();
   WasmCode*& cached = entry_map_[key];
+  mutex_.Unlock();
   if (cached == nullptr) {
-    // TODO(wasm): no need to hold the lock while compiling an import wrapper.
     bool source_positions = native_module_->module()->origin == kAsmJsOrigin;
     // Keep the {WasmCode} alive until we explicitly call {IncRef}.
     WasmCodeRefScope code_ref_scope;
-    cached = compiler::CompileWasmImportCallWrapper(
+    auto wasm_code = compiler::CompileWasmImportCallWrapper(
         wasm_engine, native_module_, kind, sig, source_positions);
+    mutex_.Lock();
+    cached = wasm_code;
+    mutex_.Unlock();
     cached->IncRef();
     counters->wasm_generated_code_size()->Increment(
         cached->instructions().length());
     counters->wasm_reloc_size()->Increment(cached->reloc_info().length());
   }
   return cached;
+}
+
+WasmCode* WasmImportWrapperCache::Get(compiler::WasmImportCallKind kind,
+                                      FunctionSig* sig) {
+  base::LockGuard<base::Mutex> lock(&mutex_);
+  CacheKey key(static_cast<uint8_t>(kind), *sig);
+  return entry_map_[key];
 }
 
 }  // namespace wasm
