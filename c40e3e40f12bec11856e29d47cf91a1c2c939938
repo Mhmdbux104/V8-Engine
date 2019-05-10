@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0740c328_8247ed16",
+        "filename": "src/unwinding-info-win64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-05-10T07:32:20Z",
+      "side": 1,
+      "message": "Please add here:\n(i.e. from embedded.cc).",
+      "range": {
+        "startLine": 102,
+        "startChar": 41,
+        "endLine": 102,
+        "endChar": 42
+      },
+      "revId": "c40e3e40f12bec11856e29d47cf91a1c2c939938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
