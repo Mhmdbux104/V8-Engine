@@ -179,7 +179,7 @@ class InstanceBuilder {
   T* GetRawGlobalPtr(const WasmGlobal& global);
 
   // Process initialization of globals.
-  void InitGlobals();
+  void InitGlobals(Handle<WasmInstanceObject> instance);
 
   // Allocate memory for a module instance as a new JSArrayBuffer.
   Handle<JSArrayBuffer> AllocateMemory(uint32_t initial_pages,
@@ -376,7 +376,7 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
   //--------------------------------------------------------------------------
   // Process the initialization for the module's globals.
   //--------------------------------------------------------------------------
-  InitGlobals();
+  InitGlobals(instance);
 
   //--------------------------------------------------------------------------
   // Initialize the indirect tables.
@@ -796,6 +796,10 @@ bool InstanceBuilder::ProcessImportedFunction(
       Address imported_target = imported_function->GetWasmCallTarget();
       ImportedFunctionEntry entry(instance, func_index);
       entry.SetWasmToWasm(*imported_instance, imported_target);
+      // Also store the {WasmExportedFunction} in the instance to preserve its
+      // identity.
+      WasmInstanceObject::SetWasmExportedFunction(
+          isolate_, instance, func_index, imported_function);
       break;
     }
     case compiler::WasmImportCallKind::kWasmToCapi: {
@@ -1212,7 +1216,7 @@ T* InstanceBuilder::GetRawGlobalPtr(const WasmGlobal& global) {
 }
 
 // Process initialization of globals.
-void InstanceBuilder::InitGlobals() {
+void InstanceBuilder::InitGlobals(Handle<WasmInstanceObject> instance) {
   for (auto global : module_->globals) {
     if (global.mutability && global.imported) {
       continue;
@@ -1243,6 +1247,17 @@ void InstanceBuilder::InitGlobals() {
                              ReadOnlyRoots(isolate_).null_value(),
                              SKIP_WRITE_BARRIER);
         break;
+      case WasmInitExpr::kRefFuncConst: {
+        DCHECK(enabled_.anyref || enabled_.eh);
+        if (global.imported) break;  // We already initialized imported globals.
+
+        tagged_globals_->set(
+            global.offset,
+            *WasmInstanceObject::GetOrCreateWasmExportedFunction(
+                isolate_, instance, global.init.val.function_index),
+            SKIP_WRITE_BARRIER);
+        break;
+      }
       case WasmInitExpr::kGlobalIndex: {
         // Initialize with another global.
         uint32_t new_offset = global.offset;
@@ -1372,31 +1387,9 @@ void InstanceBuilder::ProcessExports(Handle<WasmInstanceObject> instance) {
       case kExternalFunction: {
         // Wrap and export the code as a JSFunction.
         // TODO(wasm): reduce duplication with LoadElemSegment() further below
-        const WasmFunction& function = module_->functions[exp.index];
         MaybeHandle<WasmExportedFunction> wasm_exported_function =
-            WasmInstanceObject::GetWasmExportedFunction(isolate_, instance,
-                                                        exp.index);
-        if (wasm_exported_function.is_null()) {
-          // Wrap the exported code as a JSFunction.
-          Handle<Code> export_code =
-              export_wrappers->GetValueChecked<Code>(isolate_, export_index);
-          MaybeHandle<String> func_name;
-          if (is_asm_js) {
-            // For modules arising from asm.js, honor the names section.
-            WireBytesRef func_name_ref = module_->LookupFunctionName(
-                ModuleWireBytes(module_object_->native_module()->wire_bytes()),
-                function.func_index);
-            func_name = WasmModuleObject::ExtractUtf8StringFromModuleBytes(
-                            isolate_, module_object_, func_name_ref)
-                            .ToHandleChecked();
-          }
-          wasm_exported_function = WasmExportedFunction::New(
-              isolate_, instance, func_name, function.func_index,
-              static_cast<int>(function.sig->parameter_count()), export_code);
-          WasmInstanceObject::SetWasmExportedFunction(
-              isolate_, instance, exp.index,
-              wasm_exported_function.ToHandleChecked());
-        }
+            WasmInstanceObject::GetOrCreateWasmExportedFunction(
+                isolate_, instance, exp.index);
         desc.set_value(wasm_exported_function.ToHandleChecked());
         export_index++;
         break;

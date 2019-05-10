@@ -1816,8 +1816,7 @@ WasmInstanceObject::GetOrCreateWasmExportedFunction(
 
   const WasmModule* module = instance->module_object()->module();
   const WasmFunction& function = module->functions[function_index];
-  // Exported functions got their wrapper compiled during instantiation.
-  CHECK(!function.exported);
+
   Handle<Code> wrapper_code =
       compiler::CompileJSToWasmWrapper(isolate, function.sig, function.imported)
           .ToHandleChecked();
