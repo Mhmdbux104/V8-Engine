@@ -2,6 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include 'src/builtins/builtins-string-gen.h'
+
 namespace string {
   // ES6 #sec-string.prototype.tostring
   transitioning javascript builtin
@@ -13,5 +15,52 @@ namespace string {
   transitioning javascript builtin
   StringPrototypeValueOf(implicit context: Context)(receiver: Object): Object {
     return ToThisValue(receiver, kString, 'String.prototype.valueOf');
+  }
+
+  extern macro StringBuiltinsAssembler::LoadSurrogatePairAt(
+      String, intptr, intptr, constexpr UnicodeEncoding): int32;
+  extern macro StringFromSingleCodePoint(int32, constexpr UnicodeEncoding):
+      String;
+
+  extern macro ElementOffsetFromIndex(
+      intptr, constexpr ElementsKind, constexpr ParameterMode): intptr;
+
+  // This function assumes StringPrimitiveWithNoCustomIteration is true.
+  transitioning builtin StringToList(implicit context: Context)(string: String):
+      JSArray {
+    const kind = PACKED_ELEMENTS;
+    const length: intptr = string.length_intptr;
+
+    const map: Map = LoadJSArrayElementsMap(kind, LoadNativeContext(context));
+    const array: JSArray = AllocateJSArray(
+        kind, map, length, SmiTag(length), Null, INTPTR_PARAMETERS,
+        kAllowLargeObjectAllocation);
+    const elements = Cast<FixedArray>(array.elements) otherwise unreachable;
+    const firstToElementOffset: intptr =
+        ElementOffsetFromIndex(0, kind, INTPTR_PARAMETERS);
+    const firstOffset: intptr = firstToElementOffset +
+        IntPtrConstant(kFixedArrayHeaderSize) - IntPtrConstant(kHeapObjectTag);
+    let varOffset = firstOffset;
+    let varPosition: intptr = 0;
+    // Loop condition.
+    while (varPosition < length) {
+      const encoding = UTF16;
+      const ch: int32 =
+          LoadSurrogatePairAt(string, length, varPosition, encoding);
+      const value: String = StringFromSingleCodePoint(ch, encoding);
+
+      StoreFixedArrayElement(elements, varOffset, value);
+      // Increment the position.
+      varPosition = varPosition + value.length_intptr;
+      // Increment the array offset and continue the loop.
+      varOffset = varOffset + IntPtrConstant(kTaggedSize);
+    }
+    const newLength: intptr =
+        (varOffset - firstOffset) / IntPtrConstant(kTaggedSize);
+    assert(newLength >= 0);
+    assert(length >= newLength);
+    array.length = SmiTag(newLength);
+
+    return array;
   }
 }

@@ -765,6 +765,8 @@ extern class WasmDebugInfo extends Struct {
 
 extern class WasmExceptionTag extends Struct { index: Smi; }
 
+const kHeapObjectTag: constexpr int31 generates 'kHeapObjectTag';
+const kTaggedSize: constexpr int31 generates 'kTaggedSize';
 const kSmiTagSize: constexpr int31 generates 'kSmiTagSize';
 const V8_INFINITY: constexpr float64 generates 'V8_INFINITY';
 
@@ -886,6 +888,8 @@ const kSmiMaxValue: constexpr uintptr generates 'kSmiMaxValue';
 const kStringMaxLength: constexpr int31 generates 'String::kMaxLength';
 const kFixedArrayMaxLength:
     constexpr int31 generates 'FixedArray::kMaxLength';
+const kFixedArrayHeaderSize:
+    constexpr int31 generates 'FixedArray::kHeaderSize';
 const kFixedTypedArrayBaseHeaderSize: constexpr intptr
     generates 'FixedTypedArrayBase::kHeaderSize';
 const kObjectAlignmentMask: constexpr intptr
@@ -2216,6 +2220,9 @@ extern macro CopyFixedArrayElements(
     constexpr ElementsKind, FixedArray, constexpr ElementsKind, FixedArray, Smi,
     Smi, Smi): void;
 
+extern macro AllocateJSArray(
+    constexpr ElementsKind, Map, intptr, Smi, Object, constexpr ParameterMode,
+    constexpr AllocationFlags): JSArray;
 extern macro AllocateJSArray(constexpr ElementsKind, Map, intptr, Smi): JSArray;
 extern macro AllocateJSArray(constexpr ElementsKind, Map, Smi, Smi): JSArray;
 extern macro AllocateJSArray(Map, FixedArrayBase, Smi): JSArray;
