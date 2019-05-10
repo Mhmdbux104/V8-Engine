@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32b8d5c6_66f52437",
+        "filename": "src/torque/types.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-05-10T13:59:20Z",
+      "side": 1,
+      "message": "This has bugged me in the past, thanks!",
+      "range": {
+        "startLine": 328,
+        "startChar": 2,
+        "endLine": 328,
+        "endChar": 31
+      },
+      "revId": "5860c076641601ef52910ef7bb9fa59919d82e73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
