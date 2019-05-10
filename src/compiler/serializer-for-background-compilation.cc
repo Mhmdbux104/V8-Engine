@@ -18,12 +18,22 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
+FunctionBlueprint::FunctionBlueprint(
+    Handle<SharedFunctionInfo> shared_in,
+    Handle<FeedbackVector> feedback_vector_in,
+    const VirtualContextsSet& virtual_contexts_in,
+    const ConstantsSet& concrete_contexts_in)
+    : shared(shared_in),
+      feedback_vector(feedback_vector_in),
+      virtual_contexts(virtual_contexts_in),
+      concrete_contexts(concrete_contexts_in) {}
+
 using BytecodeArrayIterator = interpreter::BytecodeArrayIterator;
 
 CompilationSubject::CompilationSubject(Handle<JSFunction> closure,
                                        Isolate* isolate)
-    : blueprint_{handle(closure->shared(), isolate),
-                 handle(closure->feedback_vector(), isolate)},
+    : blueprint_(handle(closure->shared(), isolate),
+                 handle(closure->feedback_vector(), isolate)),
       closure_(closure) {
   CHECK(closure->has_feedback_vector());
 }
@@ -39,6 +49,16 @@ const BlueprintsSet& Hints::function_blueprints() const {
   return function_blueprints_;
 }
 
+const ContextHintsSet& Hints::virtual_contexts() const {
+  return virtual_contexts_;
+}
+
+void Hints::AddVirtualContext(VirtualContext virtual_context);
+// Add this to the set of virtual_contexts.
+PrintF("AddVirtualContext()\n");
+virtual_contexts_.insert(virtual_context);
+}  // namespace compiler
+
 void Hints::AddConstant(Handle<Object> constant) {
   constants_.insert(constant);
 }
@@ -53,16 +73,26 @@ void Hints::Add(const Hints& other) {
   for (auto x : other.constants()) AddConstant(x);
   for (auto x : other.maps()) AddMap(x);
   for (auto x : other.function_blueprints()) AddFunctionBlueprint(x);
+  for (auto x : other.virtual_contexts()) AddVirtualContext(x);
 }
 
 bool Hints::IsEmpty() const {
-  return constants().empty() && maps().empty() && function_blueprints().empty();
+  return virtual_contexts().empty() && constants().empty() && maps().empty() &&
+         function_blueprints().empty();
 }
 
 std::ostream& operator<<(std::ostream& out,
                          const FunctionBlueprint& blueprint) {
   out << Brief(*blueprint.shared) << std::endl;
   out << Brief(*blueprint.feedback_vector) << std::endl;
+  !blueprint.virtual_contexts.empty() &&
+      out << "\t\tVirtual Contexts (" << blueprint.virtual_contexts.size()
+          << "):" << std::endl;
+  for (auto x : blueprint.virtual_contexts) out << Brief(*x) << std::endl;
+  !blueprint.concrete_contexts.empty() &&
+      out << "\t\tConcrete Contexts (" << blueprint.concrete_contexts.size()
+          << "):" << std::endl;
+  for (auto x : blueprint.concrete_contexts) out << Brief(*x) << std::endl;
   return out;
 }
 
@@ -77,10 +107,15 @@ std::ostream& operator<<(std::ostream& out, const Hints& hints) {
       out << "\t\tBlueprints (" << hints.function_blueprints().size()
           << "):" << std::endl;
   for (auto x : hints.function_blueprints()) out << x;
+  !hints.virtual_contexts().empty() && out << "\t\tVirtual Contexts ("
+                                           << hints.virtual_contexts().size()
+                                           << "):" << std::endl;
+  for (auto x : hints.virtual_contexts()) out << Brief(*x) << std::endl;
   return out;
 }
 
 void Hints::Clear() {
+  virtual_contexts_.clear();
   constants_.clear();
   maps_.clear();
   function_blueprints_.clear();
@@ -103,6 +138,9 @@ class SerializerForBackgroundCompilation::Environment : public ZoneObject {
 
   FunctionBlueprint function() const { return function_; }
 
+  Hints& current_context_hints() {
+    return environment_hints_[current_context_index()];
+  }
   Hints& accumulator_hints() { return environment_hints_[accumulator_index()]; }
   Hints& register_hints(interpreter::Register reg) {
     int local_index = RegisterToLocalIndex(reg);
@@ -161,9 +199,13 @@ SerializerForBackgroundCompilation::Environment::Environment(
   Handle<JSFunction> closure;
   if (function.closure().ToHandle(&closure)) {
     environment_hints_[function_closure_index()].AddConstant(closure);
+    Handle<Context> context(closure.context(), broker()->isolate());
+    environment_hints_[context_index()].AddConstant(context);
   } else {
     environment_hints_[function_closure_index()].AddFunctionBlueprint(
         function.blueprint());
+    // TODO(mvstanton): copy the hints in the blueprint to the environment hints
+    // for the context register too.
   }
 }
 
@@ -394,6 +436,112 @@ void SerializerForBackgroundCompilation::VisitLdaConstant(
       handle(iterator->GetConstantForIndexOperand(0), broker()->isolate()));
 }
 
+void SerializerForBackgroundCompilation::VisitPushContext(
+    BytecodeArrayIterator* iterator) {
+  // Transfer context hints to the argument register hints.
+  Hints& current_context_hints = environment()->current_context_hints();
+  Hints& old_context_hints =
+      environment()->register_hints(iterator->GetRegisterOperand(0));
+
+  old_context_hints.Clear();
+  old_context_hints.Add(current_context_hints);
+
+  // New Context is in the accumulator. Put those hints into the current context
+  // register hints.
+  current_context_hints.Clear();
+  current_context_hints.Add(environment()->accumulator_hints());
+
+  // TODO(mvstanton): Clear all uninvolved registers (like ClearEphemeralHints).
+}
+
+void SerializerForBackgroundCompilation::VisitPopContext(
+    BytecodeArrayIterator* iterator) {
+  // Replace current context hints with hints given in the argument register.
+  Hints& current_context_hints = environment()->current_context_hints();
+  Hints& new_context_hints =
+      environment()->register_hints(iterator->GetRegisterOperand(0));
+
+  current_context_hints.Clear();
+  current_context_hints.Add(new_context_hints);
+
+  // TODO(mvstanton): Clear all uninvolved registers (like ClearEphemeralHints).
+}
+
+void SerializerForBackgroundCompilation::HandleContextSlot(
+    const Hints& context_hints, int slot, int depth, bool immutable_load) {
+  environment()->accumulator_hints().Clear();
+
+  for (auto x : context_hints.constants()) {
+    if (x->IsContext()) {
+      // Walk this context to the given depth and serialize the slot found.
+      ContextRef context_ref(broker(), x);
+      context_ref.SerializeContextChain();
+      for (int inner_depth = depth; inner_depth > 0; --inner_depth) {
+        context_ref = context_ref.previous();
+      }
+      if (immutable_load) {
+        context_ref.SerializeSlot(slot);
+        // Also, put the object into the constant hints for the accumulator.
+        Handle<Object> slot_value(context_ref.object()->get(slot));
+        environment()->accumulator_hints().AddConstant(slot_value);
+      }
+    }
+  }
+  // TODO(mvstanton): Should the VirtualContexts also be walked in order
+  // to (at least) make sure their contexts are serialized?
+}
+
+void SerializerForBackgroundCompilation::VisitLdaContextSlot(
+    BytecodeArrayIterator* iterator) {
+  const int slot = iterator->GetIndexOperand(1);
+  const int depth = iterator->GetUnsignedImmediateOperand(2);
+  Hints& context_hints =
+      environment()->register_hints(iterator->GetRegisterOperand(0));
+  HandleContextSlot(context_hints, slot, depth, slot, false);
+}
+
+void SerializerForBackgroundCompilation::VisitLdaCurrentContextSlot(
+    BytecodeArrayIterator* iterator) {
+  const int slot = iterator->GetIndexOperand(0);
+  const int depth = 0;
+  Hints& context_hints = environment()->current_context_hints();
+  HandleContextSlot(context_hints, slot, depth, slot, false);
+}
+
+void SerializerForBackgroundCompilation::VisitLdaImmutableContextSlot(
+    BytecodeArrayIterator* iterator) {
+  const int slot = iterator->GetIndexOperand(1);
+  const int depth = iterator->GetUnsignedImmediateOperand(2);
+  Hints& context_hints =
+      environment()->register_hints(iterator->GetRegisterOperand(0));
+  HandleContextSlot(context_hints, slot, depth, true);
+}
+
+void SerializerForBackgroundCompilation::VisitLdaImmutableCurrentContextSlot(
+    BytecodeArrayIterator* iterator) {
+  const int slot = iterator->GetIndexOperand(0);
+  const int depth = 0;
+  Hints& context_hints = environment()->current_context_hints();
+  HandleContextSlot(context_hints, slot, depth, true);
+}
+
+void SerializerForBackgroundCompilation::VisitStaContextSlot(
+    BytecodeArrayIterator* iterator) {
+  const int slot = iterator->GetIndexOperand(0);
+  const int depth = iterator->GetUnsignedImmediateOperand(2);
+  Hints& context_hints =
+      environment()->register_hints(iterator->GetRegisterOperand(0));
+  HandleContextSlot(context_hints, slot, depth, false);
+}
+
+void SerializerForBackgroundCompilation::VisitStaCurrentContextSlot(
+    BytecodeArrayIterator* iterator) {
+  const int slot = iterator->GetIndexOperand(0);
+  const int depth = 0;
+  Hints& context_hints = environment()->current_context_hints();
+  HandleContextSlot(context_hints, slot, depth, false);
+}
+
 void SerializerForBackgroundCompilation::VisitLdar(
     BytecodeArrayIterator* iterator) {
   environment()->accumulator_hints().Clear();
@@ -416,6 +564,44 @@ void SerializerForBackgroundCompilation::VisitMov(
   environment()->register_hints(dst).Add(environment()->register_hints(src));
 }
 
+// TODO(mvstanton): What about CreateCatchContext? And CreateWithContext, hmm?
+void SerializerForBackgroundCompilation::VisitCreateBlockContext(
+    BytecodeArrayIterator* iterator) {
+  HandleCreateContext();
+}
+
+void SerializerForBackgroundCompilation::VisitCreateEvalContext(
+    BytecodeArrayIterator* iterator) {
+  HandleCreateContext();
+}
+
+void SerializerForBackgroundCompilation::HandleCreateContext() {
+  Hints& accumulator_hints = environment()->accumulator_hints();
+  Hints& current_context_hints = environment->current_context_hints();
+
+  accumulator_hints.Clear();
+
+  // For each constant context, we must create a virtual context from
+  // it of distance one.
+  for (auto x : current_context_hints.constants()) {
+    if (x->IsContext()) {
+      accumulator_hints.AddVirtualContext(VirtualContext{1, x});
+    }
+  }
+
+  // For each virtual context, we must create a virtual context from
+  // it of distance {existing distance} + 1.
+  for (auto x : current_context_hints.virtual_contexts()) {
+    accumulator_hints.AddVirtualContext(
+        VirtualContext{x.distance + 1, x.context});
+  }
+}
+
+void SerializerForBackgroundCompilation::VisitCreateFunctionContext(
+    BytecodeArrayIterator* iterator) {
+  HandleCreateContext();
+}
+
 void SerializerForBackgroundCompilation::VisitCreateClosure(
     BytecodeArrayIterator* iterator) {
   Handle<SharedFunctionInfo> shared(
@@ -429,8 +615,17 @@ void SerializerForBackgroundCompilation::VisitCreateClosure(
 
   environment()->accumulator_hints().Clear();
   if (cell_value->IsFeedbackVector()) {
-    environment()->accumulator_hints().AddFunctionBlueprint(
-        {shared, Handle<FeedbackVector>::cast(cell_value)});
+    // Gather the context hints from the current context register hint
+    // structure.
+    ContextHintsSet new_context_hints(
+        environment()->current_context_hints().virtual_contexts());
+    ConstantsSet new_constants_set(
+        environment()->current_context_hints().constants());
+    FunctionBlueprint blueprint(shared,
+                                Handle<FeedbackVector>::cast(cell_value),
+                                new_context_hints, new_constants_set);
+
+    environment()->accumulator_hints().AddFunctionBlueprint(blueprint);
   }
 }
 

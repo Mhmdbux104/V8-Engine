@@ -34,16 +34,9 @@ namespace compiler {
   V(Abort)                        \
   V(CallRuntime)                  \
   V(CallRuntimeForPair)           \
-  V(CreateBlockContext)           \
-  V(CreateEvalContext)            \
-  V(CreateFunctionContext)        \
   V(Debugger)                     \
-  V(PopContext)                   \
-  V(PushContext)                  \
   V(ResumeGenerator)              \
   V(ReThrow)                      \
-  V(StaContextSlot)               \
-  V(StaCurrentContextSlot)        \
   V(SuspendGenerator)             \
   V(SwitchOnGeneratorState)       \
   V(Throw)
@@ -80,10 +73,6 @@ namespace compiler {
   V(ForInStep)                      \
   V(GetTemplateObject)              \
   V(Inc)                            \
-  V(LdaContextSlot)                 \
-  V(LdaCurrentContextSlot)          \
-  V(LdaImmutableContextSlot)        \
-  V(LdaImmutableCurrentContextSlot) \
   V(LogicalNot)                     \
   V(Mod)                            \
   V(ModSmi)                         \
@@ -166,10 +155,21 @@ namespace compiler {
   V(Construct)                       \
   V(ConstructWithSpread)             \
   V(CreateClosure)                   \
+  V(CreateBlockContext)              \
+  V(CreateEvalContext)               \
+  V(CreateFunctionContext)           \
   V(ExtraWide)                       \
   V(GetSuperConstructor)             \
   V(Illegal)                         \
+  V(PopContext)                      \
+  V(PushContext)                     \
   V(LdaConstant)                     \
+  V(LdaContextSlot)                  \
+  V(LdaCurrentContextSlot)           \
+  V(LdaImmutableContextSlot)         \
+  V(LdaImmutableCurrentContextSlot)  \
+  V(StaContextSlot)                  \
+  V(StaCurrentContextSlot)           \
   V(LdaFalse)                        \
   V(LdaGlobal)                       \
   V(LdaGlobalInsideTypeof)           \
@@ -208,9 +208,31 @@ struct HandleComparator {
   }
 };
 
+struct VirtualContext {
+  unsigned int distance;
+  Handle<Context> context;
+
+  VirtualContext() : distance(0) {}
+
+  bool operator<(const VirtualContext& other) const {
+    return HandleComparator<Context>()(context, other.context) &&
+           distance < other.distance;
+  }
+};
+
+using ConstantsSet = ZoneSet<Handle<Object>, HandleComparator<Object>>;
+using VirtualContextsSet = ZoneSet<VirtualContext>;
+
 struct FunctionBlueprint {
   Handle<SharedFunctionInfo> shared;
   Handle<FeedbackVector> feedback_vector;
+  VirtualContextsSet virtual_contexts;
+  ConstantsSet concrete_contexts;
+
+  FunctionBlueprint(Handle<SharedFunctionInfo> shared_in,
+                    Handle<FeedbackVector> feedback_vector_in,
+                    const VirtualContextsSet& virtual_contexts_in,
+                    const ConstantsSet& concrete_contexts_in);
 
   bool operator<(const FunctionBlueprint& other) const {
     // A feedback vector is never used for more than one SFI, so it can
@@ -236,7 +258,6 @@ class CompilationSubject {
   MaybeHandle<JSFunction> closure_;
 };
 
-using ConstantsSet = ZoneSet<Handle<Object>, HandleComparator<Object>>;
 using MapsSet = ZoneSet<Handle<Map>, HandleComparator<Map>>;
 using BlueprintsSet = ZoneSet<FunctionBlueprint>;
 
@@ -247,6 +268,9 @@ class Hints {
   const ConstantsSet& constants() const;
   const MapsSet& maps() const;
   const BlueprintsSet& function_blueprints() const;
+  const VirtualContextsSet& virtual_contexts() const;
+
+  void AddVirtualContext(VirtualContext virtual_context);
 
   void AddConstant(Handle<Object> constant);
   void AddMap(Handle<Map> map);
@@ -258,6 +282,7 @@ class Hints {
   bool IsEmpty() const;
 
  private:
+  VirtualContextsSet virtual_contexts_;
   ConstantsSet constants_;
   MapsSet maps_;
   BlueprintsSet function_blueprints_;
@@ -312,6 +337,10 @@ class SerializerForBackgroundCompilation {
   void ProcessFeedbackForNamedPropertyAccess(FeedbackSlot slot,
                                              NameRef const& name);
   void ProcessMapForNamedPropertyAccess(MapRef const& map, NameRef const& name);
+
+  void HandleCreateContext();
+  void HandleContextSlot(const Hints& context_hints, int slot, int depth,
+                         bool immutable_load);
 
   Hints RunChildSerializer(CompilationSubject function,
                            base::Optional<Hints> new_target,
