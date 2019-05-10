@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "726ab55b_92db384d",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-05-10T12:56:29Z",
+      "side": 1,
+      "message": "Note that I adapted ComputeDataFieldAccessInfo to degrade PropertyAccessInfos to mutable when DependOnFieldConstness fails.\n\nThis is necessary, since there actually *are* cases in which the access is const according to feedback, but we can\u0027t depend on this. For instance, a JSArray might migrate to another element kind, which in turn prevents us from completing a call to DependOnFieldConstness successfully.\n\nAs far as I can tell this change shouldn\u0027t prevent any optimizations further down the line: we\u0027d still be obliged to depend on field constness, which will then fail anyways.",
+      "revId": "3f82e1fb5cc0f4d1fd13507660c3aaa19c34d521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
