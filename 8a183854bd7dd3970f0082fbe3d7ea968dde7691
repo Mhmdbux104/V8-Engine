@@ -16,6 +16,24 @@
       "revId": "8a183854bd7dd3970f0082fbe3d7ea968dde7691",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31ef51c1_89854b28",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-10T13:55:14Z",
+      "side": 1,
+      "message": "The destructor needs to free the reservations, so it needs some way to get to the WasmCodeManager of the engine.",
+      "parentUuid": "7dae8a11_8af275b7",
+      "revId": "8a183854bd7dd3970f0082fbe3d7ea968dde7691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
