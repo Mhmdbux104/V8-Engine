@@ -6749,7 +6749,7 @@ Reduction JSCallReducer::ReduceRegExpPrototypeTest(Node* node) {
   MapHandles const& regexp_maps = inference.GetMaps();
 
   // Compute property access info for "exec" on {resolution}.
-  PropertyAccessInfo ai_exec;
+  PropertyAccessInfo ai_exec(graph()->zone());
   {
     ZoneVector<PropertyAccessInfo> access_infos(graph()->zone());
     AccessInfoFactory access_info_factory(broker(), dependencies(),
