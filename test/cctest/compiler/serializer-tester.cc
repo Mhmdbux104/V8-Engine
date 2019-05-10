@@ -233,6 +233,7 @@ TEST(SerializeConstructSuper) {
 }
 
 TEST(SerializeConditionalJump) {
+  FLAG_lazy_feedback_allocation = false;
   CheckForSerializedInlinee(
       "function g(callee) { callee(); };"
       "function h() {};"
