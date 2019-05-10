@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5bf38199_d08729f7",
+        "filename": "test/intl/relative-time-format/numberingSystems.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-05-10T14:24:40Z",
+      "side": 1,
+      "message": "Can you check the result against a static list of formatted results? \n\nassertEquals(byLocale.format(123, \"day\"), \" ...\")\nassertEquals(byOptions.format(123, \"day\"), \"...\")\n\nThe options and locale formatting go through the same code path once we create the locale, so this would be better coverage IMO.",
+      "revId": "54f8b91859a57b63d1ea5f78faaca12bdf784e6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
