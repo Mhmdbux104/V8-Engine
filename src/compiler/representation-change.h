@@ -231,7 +231,7 @@ class UseInfo {
   static UseInfo CheckedNumberAsFloat64(IdentifyZeros identify_zeros,
                                         const VectorSlotPair& feedback) {
     return UseInfo(MachineRepresentation::kFloat64,
-                   Truncation::Any(identify_zeros), TypeCheckKind::kNumber,
+                   Truncation::Float64(identify_zeros), TypeCheckKind::kNumber,
                    feedback);
   }
   static UseInfo CheckedNumberAsWord32(const VectorSlotPair& feedback) {
@@ -241,7 +241,7 @@ class UseInfo {
   static UseInfo CheckedNumberOrOddballAsFloat64(
       IdentifyZeros identify_zeros, const VectorSlotPair& feedback) {
     return UseInfo(MachineRepresentation::kFloat64,
-                   Truncation::Any(identify_zeros),
+                   Truncation::Float64(identify_zeros),
                    TypeCheckKind::kNumberOrOddball, feedback);
   }
   static UseInfo CheckedNumberOrOddballAsWord32(
