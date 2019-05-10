@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b43e4486_c6cec676",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-05-10T14:08:46Z",
+      "side": 1,
+      "message": "I think we can remove kInitalOldGenerationLimitFactor. This is a tuning artefact which is no longer needed with this change.",
+      "range": {
+        "startLine": 188,
+        "startChar": 41,
+        "endLine": 188,
+        "endChar": 72
+      },
+      "revId": "6f8057ca09e8322f2d53e7a87334188f91e737d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
