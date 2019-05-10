@@ -37,6 +37,7 @@ function read(a, index) {
 }
 
 var a = new Int8Array(0x2000001);
+%PrepareFunctionForOptimize(read);
 read(a, 0);
 read(a, 0);
 %OptimizeFunctionOnNextCall(read);
