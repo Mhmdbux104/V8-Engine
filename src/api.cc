@@ -10532,6 +10532,13 @@ void EmbedderHeapTracer::FinalizeTracing() {
   }
 }
 
+bool EmbedderHeapTracer::HeapLimitReached() const {
+  CHECK(isolate_);
+  i::Heap* const heap = reinterpret_cast<i::Isolate*>(isolate_)->heap();
+  return heap->IncrementalMarkingLimitReached() !=
+         i::Heap::IncrementalMarkingLimit::kNoLimit;
+}
+
 void EmbedderHeapTracer::GarbageCollectionForTesting(
     EmbedderStackState stack_state) {
   CHECK(isolate_);
