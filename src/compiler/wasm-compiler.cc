@@ -3018,6 +3018,65 @@ Node* WasmGraphBuilder::ReturnCallIndirect(uint32_t table_index,
                            kReturnCall);
 }
 
+void WasmGraphBuilder::BuildHostCall(Address address) {
+  // Store arguments on our stack, then align the stack for calling to C.
+  int param_bytes = 0;
+  for (wasm::ValueType type : sig_->parameters()) {
+    param_bytes += wasm::ValueTypes::MemSize(type);
+  }
+  int return_bytes = 0;
+  for (wasm::ValueType type : sig_->returns()) {
+    return_bytes += wasm::ValueTypes::MemSize(type);
+  }
+
+  int stack_slot_bytes = std::max(param_bytes, return_bytes);
+  Node* stack_slot = stack_slot_bytes == 0
+                         ? mcgraph()->IntPtrConstant(0)
+                         : graph()->NewNode(mcgraph()->machine()->StackSlot(
+                               stack_slot_bytes, 8));
+
+  int offset = 0;
+  int param_count = static_cast<int>(sig_->parameter_count());
+  for (int i = 0; i < param_count; ++i) {
+    wasm::ValueType type = sig_->GetParam(i);
+    // Start from the parameter with index 1 to drop the instance_node.
+    SetEffect(graph()->NewNode(GetSafeStoreOperator(offset, type), stack_slot,
+                               Int32Constant(offset), Param(i + 1), Effect(),
+                               Control()));
+    offset += wasm::ValueTypes::ElementSizeInBytes(type);
+  }
+
+  const ExternalReference ref = ExternalReference::Create(address);
+  Node* function = graph()->NewNode(mcgraph()->common()->ExternalConstant(ref));
+
+  MachineType host_sig_types[] = {MachineType::Pointer(),
+                                  MachineType::Pointer()};
+  MachineSignature host_sig(0, 2, host_sig_types);
+  WasmInstanceCacheNodes instance_cache;
+  InitInstanceCache(&instance_cache);
+  BuildCCall(&host_sig, function, stack_slot, instance_cache.mem_start);
+
+  DCHECK_LT(sig_->return_count(), wasm::kV8MaxWasmFunctionMultiReturns);
+  int return_count = static_cast<int>(sig_->return_count());
+  if (return_count == 0) {
+    Return(Int32Constant(0));
+  } else {
+    Node** returns = Buffer(return_count);
+    offset = 0;
+    for (int i = 0; i < return_count; ++i) {
+      wasm::ValueType type = sig_->GetReturn(i);
+      Node* val = SetEffect(graph()->NewNode(
+          mcgraph()->machine()->Load(wasm::ValueTypes::MachineTypeFor(type)),
+          stack_slot, Int32Constant(offset), Effect(), Control()));
+      returns[i] = val;
+      offset += wasm::ValueTypes::ElementSizeInBytes(type);
+    }
+    Return(return_count, returns);
+  }
+
+  if (ContainsInt64(sig_)) LowerInt64();
+}
+
 Node* WasmGraphBuilder::BuildI32Rol(Node* left, Node* right) {
   // Implement Rol by Ror since TurboFan does not have Rol opcode.
   // TODO(weiliang): support Word32Rol opcode in TurboFan.
