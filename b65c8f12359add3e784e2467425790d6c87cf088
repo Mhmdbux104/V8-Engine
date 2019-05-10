@@ -22,6 +22,30 @@
       "revId": "b65c8f12359add3e784e2467425790d6c87cf088",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74f6d2d6_09da641b",
+        "filename": "src/base/logging.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1126674
+      },
+      "writtenOn": "2019-05-10T18:55:43Z",
+      "side": 1,
+      "message": "Hmm, yeah, didn\u0027t intentionally remove that. Added it in.",
+      "parentUuid": "c6bed348_9f55c9c7",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 17
+      },
+      "revId": "b65c8f12359add3e784e2467425790d6c87cf088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
