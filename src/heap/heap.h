@@ -2073,6 +2073,9 @@ class Heap {
   // The Isolate constructs us.
   friend class Isolate;
 
+  // The EmbedderHeapTracer.
+  friend class ::v8::EmbedderHeapTracer;
+
   // Used in cctest.
   friend class heap::HeapTester;
 

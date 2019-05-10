@@ -7204,6 +7204,12 @@ class V8_EXPORT EmbedderHeapTracer {
    */
   void FinalizeTracing();
 
+  /*
+   * Called by the embedder to check if heap limit has been reached
+   * and collection is about to be performed.
+   */
+  bool HeapLimitReached() const;
+
   /**
    * Returns true if the TracedGlobal handle should be considered as root for
    * the currently running non-tracing garbage collection and false otherwise.
