@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e89d216_44511b69",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-05-10T17:52:44Z",
+      "side": 1,
+      "message": "or zero",
+      "range": {
+        "startLine": 355,
+        "startChar": 31,
+        "endLine": 355,
+        "endChar": 42
+      },
+      "revId": "28f68d69d0995ef3f376dd47b73512dc0e9b62ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c2b1c4a_89a64e82",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-05-10T17:52:44Z",
+      "side": 1,
+      "message": "Let\u0027s not update the legacy API.",
+      "revId": "28f68d69d0995ef3f376dd47b73512dc0e9b62ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "037ba1e9_8c6e7591",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-05-10T17:52:44Z",
+      "side": 1,
+      "message": "Can you please add a comment for this one.",
+      "range": {
+        "startLine": 36,
+        "startChar": 65,
+        "endLine": 36,
+        "endChar": 69
+      },
+      "revId": "28f68d69d0995ef3f376dd47b73512dc0e9b62ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42e283d3_b492061c",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-05-10T17:52:44Z",
+      "side": 1,
+      "message": "move under if, and make it \"early return\".",
+      "revId": "28f68d69d0995ef3f376dd47b73512dc0e9b62ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc88e16b_1795f097",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-05-10T17:52:44Z",
+      "side": 1,
+      "message": "not needed, the default constructor is called automatically.",
+      "revId": "28f68d69d0995ef3f376dd47b73512dc0e9b62ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cce1ffb_2f12990d",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-05-10T17:52:44Z",
+      "side": 1,
+      "message": "I wonder if instead of plumbing the source_sampling_interval we can\nremember timestamp of the last recorded sample and then skip all other samples with timestamps within the sampling_interval_. Technically, I mean:\n\nif (timestamp \u003c next_sample_timestamp_)\n  return false;\nnext_sample_timestamp_ \u003d timestamp + sampling_interval_;\nreturn true;",
+      "revId": "28f68d69d0995ef3f376dd47b73512dc0e9b62ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cde46e76_bdd76a3a",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-05-10T17:52:44Z",
+      "side": 1,
+      "message": "We shouldn\u0027t update the stats in it\u0027s a subsample. Right?",
+      "revId": "28f68d69d0995ef3f376dd47b73512dc0e9b62ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
