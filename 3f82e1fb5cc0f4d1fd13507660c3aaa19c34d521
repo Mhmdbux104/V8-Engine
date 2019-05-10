@@ -16,6 +16,24 @@
       "revId": "3f82e1fb5cc0f4d1fd13507660c3aaa19c34d521",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65b50987_46bfaeb1",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-05-10T13:06:28Z",
+      "side": 1,
+      "message": "In addition, we could now presumably remove the calls to DependOnFieldConstness in PropertyAccessBuilder and JSNativeContextSpecialization. WDYT?",
+      "parentUuid": "726ab55b_92db384d",
+      "revId": "3f82e1fb5cc0f4d1fd13507660c3aaa19c34d521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
