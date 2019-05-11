@@ -289,6 +289,8 @@ std::string StructType::ToExplicitString() const {
   return result.str();
 }
 
+constexpr ClassFlags ClassType::kInternalFlags;
+
 ClassType::ClassType(const Type* parent, Namespace* nspace,
                      const std::string& name, ClassFlags flags,
                      const std::string& generates, const ClassDeclaration* decl,
@@ -327,7 +329,8 @@ std::string ClassType::ToExplicitString() const {
 }
 
 bool ClassType::AllowInstantiation() const {
-  return !IsExtern() || nspace()->IsDefaultNamespace();
+  return (!IsExtern() || nspace()->IsDefaultNamespace()) &&
+         (!IsAbstract() || IsInstantiatedAbstractClass());
 }
 
 void ClassType::Finalize() const {
@@ -337,6 +340,12 @@ void ClassType::Finalize() const {
   if (parent()) {
     if (const ClassType* super_class = ClassType::DynamicCast(parent())) {
       if (super_class->HasIndexedField()) flags_ |= ClassFlag::kHasIndexedField;
+      if (!super_class->IsAbstract() && !HasSameInstanceTypeAsParent()) {
+        ReportLintError(
+            "Super class is not abstract and does not have the same "
+            "instance type as this class.",
+            this->decl_->name->pos);
+      }
     }
   }
   TypeVisitor::VisitClassFieldsAndMethods(const_cast<ClassType*>(this),
