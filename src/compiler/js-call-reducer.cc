@@ -3538,6 +3538,10 @@ Reduction JSCallReducer::ReduceJSCall(Node* node,
       return ReduceStringPrototypeIndexOf(node);
     case Builtins::kStringPrototypeCharAt:
       return ReduceStringPrototypeCharAt(node);
+    case Builtins::kStringPrototypeStartsWith:
+      return ReduceStringPrototypeStartsWith(node);
+    case Builtins::kStringPrototypeEndsWith:
+      return ReduceStringPrototypeEndsWith(node);
     case Builtins::kStringPrototypeCharCodeAt:
       return ReduceStringPrototypeStringAt(simplified()->StringCharCodeAt(),
                                            node);
@@ -5063,6 +5067,93 @@ Reduction JSCallReducer::ReduceStringPrototypeStartsWith(Node* node) {
           Node* search_first = jsgraph()->Constant(str.GetFirstChar());
           vtrue = graph()->NewNode(simplified()->NumberEqual(), string_first,
                                    search_first);
+        }
+
+        control = graph()->NewNode(common()->Merge(2), if_true, if_false);
+        Node* value =
+            graph()->NewNode(common()->Phi(MachineRepresentation::kTagged, 2),
+                             vtrue, vfalse, control);
+        effect =
+            graph()->NewNode(common()->EffectPhi(2), etrue, efalse, control);
+
+        ReplaceWithValue(node, value, effect, control);
+        return Replace(value);
+      }
+    }
+  }
+
+  return NoChange();
+}
+
+// ES section 21.1.3.6
+// String.prototype.endsWith ( searchString [ , endPosition ] )
+Reduction JSCallReducer::ReduceStringPrototypeEndsWith(Node* node) {
+  DCHECK_EQ(IrOpcode::kJSCall, node->opcode());
+  CallParameters const& p = CallParametersOf(node->op());
+  if (p.speculation_mode() == SpeculationMode::kDisallowSpeculation) {
+    return NoChange();
+  }
+
+  Node* search_string = NodeProperties::GetValueInput(node, 2);
+  HeapObjectMatcher m(search_string);
+
+  if (m.HasValue()) {
+    ObjectRef target_ref = m.Ref(broker());
+    if (target_ref.IsString()) {
+      StringRef str = target_ref.AsString();
+      if (str.length() == 1) {
+        Node* string = NodeProperties::GetValueInput(node, 1);
+
+        Node* effect = NodeProperties::GetEffectInput(node);
+        Node* control = NodeProperties::GetControlInput(node);
+
+        string = effect = graph()->NewNode(
+            simplified()->CheckString(p.feedback()), string, effect, control);
+
+        Node* string_length =
+            graph()->NewNode(simplified()->StringLength(), string);
+        Node* end_position =
+            node->op()->ValueInputCount() >= 4
+                ? NodeProperties::GetValueInput(node, 3)
+                : graph()->NewNode(simplified()->NumberSubtract(),
+                                   string_length, jsgraph()->OneConstant());
+        end_position = effect =
+            graph()->NewNode(simplified()->CheckSmi(p.feedback()), end_position,
+                             effect, control);
+
+        // Branch: if (string_length == 0) return false
+        Node* check =
+            graph()->NewNode(simplified()->NumberEqual(), string_length,
+                             jsgraph()->ZeroConstant());
+        Node* branch = graph()->NewNode(common()->Branch(BranchHint::kFalse),
+                                        check, control);
+
+        // Length of {string} is zero.
+        Node* if_true = graph()->NewNode(common()->IfTrue(), branch);
+        Node* etrue = effect;
+        Node* vtrue = jsgraph()->FalseConstant();
+
+        // Length of {string} is non-zero.
+        Node* if_false = graph()->NewNode(common()->IfFalse(), branch);
+        Node* efalse = effect;
+        Node* vfalse;
+        {
+          // Since length of string is non-zero, end_position
+          // (string.length() - 1) cannot be negative. Unfortunately, the typer
+          // cannot figure it out by itself yet.
+          end_position = efalse =
+              graph()->NewNode(common()->TypeGuard(Type::Unsigned32()),
+                               end_position, effect, control);
+          Node* masked_position =
+              graph()->NewNode(simplified()->PoisonIndex(), end_position);
+
+          Node* string_first = efalse =
+              graph()->NewNode(simplified()->StringCharCodeAt(), string,
+                               masked_position, efalse, control);
+          Node* search_first = jsgraph()->Constant(str.GetFirstChar());
+
+          vfalse = graph()->NewNode(simplified()->NumberEqual(), string_first,
+                                    search_first);
         }
 
         control = graph()->NewNode(common()->Merge(2), if_true, if_false);
