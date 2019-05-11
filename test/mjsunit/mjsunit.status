@@ -221,6 +221,9 @@
   # Runs out of stack space in debug builds.
   'big-array-literal': [PASS, ['mode == debug', SKIP]],
 
+  # BUG(v8:9005, v8:9221).
+  'wasm/grow-shared-memory': [SKIP],
+
   # BUG(v8:6306).
   'wasm/huge-memory': [SKIP],
 
