@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5feefb7_3d97e966",
+        "filename": "src/builtins/string.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-05-11T18:50:20Z",
+      "side": 1,
+      "message": "I want to do \"array.elements[varOffset] \u003d value\" here but it is not working. Please kindly suggest a better solution if any. Thanks :)",
+      "revId": "6b1b10c49943a54aca63870a54f6dd2667ccc7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
