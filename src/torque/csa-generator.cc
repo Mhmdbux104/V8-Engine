@@ -260,6 +260,8 @@ void CSAGenerator::EmitInstruction(const CallIntrinsicInstruction& instruction,
   } else if (instruction.intrinsic->ExternalName() ==
              "%AllocateInternalClass") {
     out_ << "CodeStubAssembler(state_).AllocateUninitializedFixedArray";
+  } else if (instruction.intrinsic->ExternalName() == "%AllocateClass") {
+    out_ << "CodeStubAssembler(state_).AllocateStruct";
   } else {
     ReportError("no built in intrinsic with name " +
                 instruction.intrinsic->ExternalName());
@@ -716,7 +718,7 @@ void CSAGenerator::EmitInstruction(
     out_ << field.aggregate->GetGeneratedTNodeTypeName() << "::k"
          << CamelifyString(field.name_and_type.name) << "Offset";
   } else {
-    out_ << "FixedArray::kHeaderSize + " << field.offset;
+    out_ << "Struct::kHeaderSize + " << field.offset;
   }
   out_ << ");\n"
        << "    USE(" << stack->Top() << ");\n";

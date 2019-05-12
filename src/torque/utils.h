@@ -72,6 +72,7 @@ template <class... Args>
 
 std::string CapifyStringWithUnderscores(const std::string& camellified_string);
 std::string CamelifyString(const std::string& underscore_string);
+std::string SnakifyString(const std::string& camel_string);
 std::string DashifyString(const std::string& underscore_string);
 
 void ReplaceFileContentsIfDifferent(const std::string& file_path,
