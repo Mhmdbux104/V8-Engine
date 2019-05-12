@@ -191,6 +191,8 @@ intrinsic %GetAllocationBaseSize<Class: type>(map: Map): intptr;
 intrinsic %Allocate<Class: type>(size: intptr): Class;
 intrinsic %AllocateInternalClass<Class: type>(slotCount: constexpr intptr):
     Class;
+intrinsic %AllocateClass<Class: type>(instanceKind: constexpr InstanceType):
+    Class;
 
 intrinsic %GetSizeWithIndexedField<T: type>(
     baseSize: intptr, indexSize: T, fieldSize: int32): intptr {

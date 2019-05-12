@@ -161,9 +161,8 @@ const ClassType* TypeVisitor::ComputeType(ClassDeclaration* decl) {
       ReportError("Only extern classes can specify a generated type.");
     }
     new_class = TypeOracle::GetClassType(
-        TypeOracle::GetTaggedType(), decl->name->value, decl->is_extern,
-        decl->generate_print, decl->generate_verify, decl->transient,
-        "FixedArray", decl, alias);
+        TypeOracle::GetTaggedType(), decl->name->value, decl->is_extern, true,
+        true, decl->transient, "HeapObject", decl, alias);
   }
   GlobalContext::RegisterClass(decl->name->value, new_class);
   return new_class;

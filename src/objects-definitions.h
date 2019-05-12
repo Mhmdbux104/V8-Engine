@@ -7,9 +7,15 @@
 
 #include "src/heap-symbols.h"
 
+#include "torque-generated/instance-types-from-dsl.h"
+
 namespace v8 {
 
 namespace internal {
+
+class InternalClass;
+class SmiPair;
+class SortState;
 
 // All Maps have a field instance_type containing a InstanceType.
 // It describes the type of the instances.
@@ -217,7 +223,8 @@ namespace internal {
   V(JS_WEAK_MAP_TYPE)                                    \
   V(JS_WEAK_SET_TYPE)                                    \
   V(JS_TYPED_ARRAY_TYPE)                                 \
-  V(JS_DATA_VIEW_TYPE)
+  V(JS_DATA_VIEW_TYPE)                                   \
+  TORQUE_DEFINED_CLASS_TYPES(V)
 
 #define INSTANCE_TYPE_LIST_AFTER_INTL(V) \
   V(WASM_EXCEPTION_TYPE)                 \
@@ -354,14 +361,18 @@ namespace internal {
 #define STRUCT_LIST_ADAPTER(V, NAME, Name, name) V(NAME, Name, name)
 
 // Produces (NAME, Name, name) entries.
-#define STRUCT_LIST(V) STRUCT_LIST_GENERATOR(STRUCT_LIST_ADAPTER, V)
+#define STRUCT_LIST(V)                          \
+  STRUCT_LIST_GENERATOR(STRUCT_LIST_ADAPTER, V) \
+  TORQUE_CLASS_LIST_GENERATOR(STRUCT_LIST_ADAPTER, V)
 
 // Adapts one STRUCT_LIST_GENERATOR entry to the STRUCT_MAPS_LIST entry
 #define STRUCT_MAPS_LIST_ADAPTER(V, NAME, Name, name) \
   V(Map, name##_map, Name##Map)
 
 // Produces (Map, struct_name_map, StructNameMap) entries
-#define STRUCT_MAPS_LIST(V) STRUCT_LIST_GENERATOR(STRUCT_MAPS_LIST_ADAPTER, V)
+#define STRUCT_MAPS_LIST(V)                          \
+  STRUCT_LIST_GENERATOR(STRUCT_MAPS_LIST_ADAPTER, V) \
+  TORQUE_CLASS_LIST_GENERATOR(STRUCT_MAPS_LIST_ADAPTER, V)
 
 //
 // The following macros define list of allocation size objects and list of

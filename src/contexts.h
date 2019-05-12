@@ -7,7 +7,7 @@
 
 #include "src/function-kind.h"
 #include "src/objects/fixed-array.h"
-#include "torque-generated/class-definitions-from-dsl.h"
+#include "torque-generated/field-offsets-from-dsl.h"
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 

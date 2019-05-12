@@ -64,6 +64,7 @@
 #include "src/regexp/jsregexp.h"
 #include "src/transitions-inl.h"
 #include "src/wasm/wasm-objects-inl.h"
+#include "torque-generated/class-definitions-from-dsl.h"
 #include "torque-generated/class-verifiers-from-dsl.h"
 
 namespace v8 {

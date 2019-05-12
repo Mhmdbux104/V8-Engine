@@ -1308,6 +1308,25 @@ TNode<HeapObject> CodeStubAssembler::Allocate(int size_in_bytes,
   return CodeStubAssembler::Allocate(IntPtrConstant(size_in_bytes), flags);
 }
 
+TNode<HeapObject> CodeStubAssembler::AllocateStruct(
+    InstanceType instance_type) {
+  Map map = Map::GetStructMap(isolate(), instance_type);
+  TNode<HeapObject> result = Allocate(map.instance_size());
+  RootIndex index;
+  switch (instance_type) {
+#define MAKE_CASE(TYPE, Name, name)  \
+  case TYPE:                         \
+    index = RootIndex::k##Name##Map; \
+    break;
+    STRUCT_LIST(MAKE_CASE)
+#undef MAKE_CASE
+    default:
+      UNREACHABLE();
+  }
+  StoreMap(result, LoadRoot(index));
+  return result;
+}
+
 TNode<HeapObject> CodeStubAssembler::InnerAllocate(TNode<HeapObject> previous,
                                                    TNode<IntPtrT> offset) {
   return UncheckedCast<HeapObject>(
