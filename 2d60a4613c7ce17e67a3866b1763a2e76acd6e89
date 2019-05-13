@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7b4ebc7_e5225275",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6570,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-05-13T12:49:47Z",
+      "side": 1,
+      "message": "Can you call this buffer_or_receiver? More descriptive. Almost everything is an object",
+      "range": {
+        "startLine": 6570,
+        "startChar": 8,
+        "endLine": 6570,
+        "endChar": 14
+      },
+      "revId": "2d60a4613c7ce17e67a3866b1763a2e76acd6e89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f166266a_a17a8251",
+        "filename": "src/objects/js-array-buffer-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-05-13T12:49:47Z",
+      "side": 1,
+      "message": "JSArrayBuffer::backing_store() uses a reinterpret case. Is there a reason to be different?",
+      "range": {
+        "startLine": 182,
+        "startChar": 9,
+        "endLine": 182,
+        "endChar": 30
+      },
+      "revId": "2d60a4613c7ce17e67a3866b1763a2e76acd6e89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
