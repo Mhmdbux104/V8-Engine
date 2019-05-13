@@ -1606,6 +1606,14 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
       AllocationFlags allocation_flags = kNone);
 
   TNode<JSArray> AllocateJSArray(ElementsKind kind, TNode<Map> array_map,
+                                 Node* capacity, TNode<Smi> length,
+                                 ParameterMode capacity_mode,
+                                 AllocationFlags allocation_flags) {
+    return AllocateJSArray(kind, array_map, capacity, length, nullptr,
+                           capacity_mode, allocation_flags);
+  }
+
+  TNode<JSArray> AllocateJSArray(ElementsKind kind, TNode<Map> array_map,
                                  TNode<Smi> capacity, TNode<Smi> length) {
     return AllocateJSArray(kind, array_map, capacity, length, nullptr,
                            SMI_PARAMETERS);
