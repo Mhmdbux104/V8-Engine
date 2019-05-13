@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ede37cd_ef9c932c",
+        "filename": "src/libplatform/tracing/perfetto-tracing-controller.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002871
+      },
+      "writtenOn": "2019-05-13T09:54:48Z",
+      "side": 1,
+      "message": "You still need a thread local destructor though.\nThe 2nd part is true, perfetto is able to get data scraping the buffer without them having to do anything, but you still need to destroy them to avoid memory leak.\nTHe risk is that if something creates and destroys lot of threads in v8:\n1) You leak one TraceWriter object per thread\n2) Each TraceWriter keeps holing onto a chunk of the shared memory buffer, and at some point you\u0027ll find impossible to write trace events because all the leaked trace writers keeps holding onto the SMB.\n\nBut I think that\u0027s your TODO above so you\u0027ll probably look into that next? (Or maybe wait to switch to our client api that seems very close and should deal with that)",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 60
+      },
+      "revId": "1ed87925d6df66888c35d50ab6e539b68bdc2185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
