@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60f7caf1_dca76820",
+        "filename": "src/compiler/representation-change.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-05-13T07:27:48Z",
+      "side": 1,
+      "message": "This does not look correct because it would propagate up that you do not care about the undefined ~\u003d NaN distinction (among other distinctions), but the numberness check definitely does care.",
+      "range": {
+        "startLine": 234,
+        "startChar": 19,
+        "endLine": 234,
+        "endChar": 54
+      },
+      "revId": "068b811fdad8faf216d3c3f048c54912b329711a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
