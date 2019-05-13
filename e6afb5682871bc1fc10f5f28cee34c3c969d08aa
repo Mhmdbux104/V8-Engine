@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0dc252a4_b3982016",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-05-13T12:10:13Z",
+      "side": 1,
+      "message": "Since this no longer depends on the native module, maybe a more generic name is appropriate, such as WasmCodeRegion or WasmCodeAllocator?",
+      "revId": "e6afb5682871bc1fc10f5f28cee34c3c969d08aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
