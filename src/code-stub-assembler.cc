@@ -5890,6 +5890,36 @@ void CodeStubAssembler::ThrowTypeError(Node* context, MessageTemplate message,
   Unreachable();
 }
 
+void CodeStubAssembler::ThrowTypeErrorIfStrict(Node* context,
+                                               MessageTemplate message,
+                                               char const* arg0,
+                                               char const* arg1) {
+  Node* arg0_node = nullptr;
+  if (arg0) arg0_node = StringConstant(arg0);
+  Node* arg1_node = nullptr;
+  if (arg1) arg1_node = StringConstant(arg1);
+  ThrowTypeErrorIfStrict(context, message, arg0_node, arg1_node);
+}
+
+void CodeStubAssembler::ThrowTypeErrorIfStrict(Node* context,
+                                               MessageTemplate message,
+                                               Node* arg0, Node* arg1,
+                                               Node* arg2) {
+  Node* template_index = SmiConstant(static_cast<int>(message));
+  if (arg0 == nullptr) {
+    CallRuntime(Runtime::kThrowTypeErrorIfStrict, context, template_index);
+  } else if (arg1 == nullptr) {
+    CallRuntime(Runtime::kThrowTypeErrorIfStrict, context, template_index,
+                arg0);
+  } else if (arg2 == nullptr) {
+    CallRuntime(Runtime::kThrowTypeErrorIfStrict, context, template_index, arg0,
+                arg1);
+  } else {
+    CallRuntime(Runtime::kThrowTypeErrorIfStrict, context, template_index, arg0,
+                arg1, arg2);
+  }
+}
+
 TNode<BoolT> CodeStubAssembler::InstanceTypeEqual(
     SloppyTNode<Int32T> instance_type, int type) {
   return Word32Equal(instance_type, Int32Constant(type));
