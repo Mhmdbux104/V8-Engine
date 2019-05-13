@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c8e6978c_7df9728c",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-05-13T21:35:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e89d216_44511b69",
+      "range": {
+        "startLine": 355,
+        "startChar": 31,
+        "endLine": 355,
+        "endChar": 42
+      },
+      "revId": "28f68d69d0995ef3f376dd47b73512dc0e9b62ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c2b1c4a_89a64e82",
         "filename": "include/v8-profiler.h",
         "patchSetId": 16
@@ -39,6 +63,24 @@
       "revId": "28f68d69d0995ef3f376dd47b73512dc0e9b62ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "129c2dda_24f25095",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-05-13T21:35:33Z",
+      "side": 1,
+      "message": "Done, updated for CpuProfilingOptions.",
+      "parentUuid": "8c2b1c4a_89a64e82",
+      "revId": "28f68d69d0995ef3f376dd47b73512dc0e9b62ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "9e03c568_a528ddde",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-05-13T21:35:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "037ba1e9_8c6e7591",
+      "range": {
+        "startLine": 36,
+        "startChar": 65,
+        "endLine": 36,
+        "endChar": 69
+      },
+      "revId": "28f68d69d0995ef3f376dd47b73512dc0e9b62ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42e283d3_b492061c",
         "filename": "src/profiler/cpu-profiler.cc",
         "patchSetId": 16
@@ -79,6 +145,24 @@
       "revId": "28f68d69d0995ef3f376dd47b73512dc0e9b62ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da291b98_eb1d167f",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-05-13T21:35:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42e283d3_b492061c",
+      "revId": "28f68d69d0995ef3f376dd47b73512dc0e9b62ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "392c9264_63693efe",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-05-13T21:35:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc88e16b_1795f097",
+      "revId": "28f68d69d0995ef3f376dd47b73512dc0e9b62ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3cce1ffb_2f12990d",
         "filename": "src/profiler/profile-generator.cc",
         "patchSetId": 16
@@ -116,6 +218,24 @@
     },
     {
       "key": {
+        "uuid": "cfce5dd4_d101bf97",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-05-13T21:35:33Z",
+      "side": 1,
+      "message": "This changes the subsampling concept from the idea of logical ticks to based on measured timestamps, which does seem pretty reasonable. I\u0027d be worried about variations in signal delivery causing samples to be lost with this approach. Consider the following:\n\nLet the time that SIGPROF is sent be `t_0`. Suppose there\u0027s a queuing delay of `e_0` microseconds before the signal handler is run. Thus, the actual time the timestamp gets recorded is `t_0 + e_0`.\n\nConsider `t_1 \u003d t_0 + s`, the time the next signal is dispatched (for some sampling interval `s`). It may have a different queuing delay, resulting in the signal handler being run at `t_0 + s + e_1`. Observe that the CpuProfile will be expecting the next sample to have timestamp `t_0 + s + e_0`. If `e_1 \u003c e_0`, the sample will be discarded erroneously.",
+      "parentUuid": "3cce1ffb_2f12990d",
+      "revId": "28f68d69d0995ef3f376dd47b73512dc0e9b62ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cde46e76_bdd76a3a",
         "filename": "src/profiler/profile-generator.cc",
         "patchSetId": 16
@@ -130,6 +250,24 @@
       "revId": "28f68d69d0995ef3f376dd47b73512dc0e9b62ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c13c7bd_646e0b0a",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-05-13T21:35:33Z",
+      "side": 1,
+      "message": "Whoops, right. Fixed.",
+      "parentUuid": "cde46e76_bdd76a3a",
+      "revId": "28f68d69d0995ef3f376dd47b73512dc0e9b62ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
