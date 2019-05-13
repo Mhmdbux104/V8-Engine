@@ -1241,6 +1241,11 @@ extern macro ThrowTypeError(implicit context: Context)(
     constexpr MessageTemplate, Object, Object): never;
 extern macro ThrowTypeError(implicit context: Context)(
     constexpr MessageTemplate, Object, Object, Object): never;
+extern macro ThrowTypeErrorIfStrict(implicit context: Context)(
+    constexpr MessageTemplate): void;
+extern macro ThrowTypeErrorIfStrict(implicit context: Context)(
+    constexpr MessageTemplate, Object, Object): void;
+
 extern macro ArraySpeciesCreate(Context, Object, Number): JSReceiver;
 extern macro ArrayCreate(implicit context: Context)(Number): JSArray;
 extern macro BuildAppendJSArray(

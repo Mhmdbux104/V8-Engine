@@ -2130,6 +2130,12 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                       char const* arg0 = nullptr, char const* arg1 = nullptr);
   void ThrowTypeError(Node* context, MessageTemplate message, Node* arg0,
                       Node* arg1 = nullptr, Node* arg2 = nullptr);
+  void ThrowTypeErrorIfStrict(Node* context, MessageTemplate message,
+                              char const* arg0 = nullptr,
+                              char const* arg1 = nullptr);
+  void ThrowTypeErrorIfStrict(Node* context, MessageTemplate message,
+                              Node* arg0, Node* arg1 = nullptr,
+                              Node* arg2 = nullptr);
 
   // Type checks.
   // Check whether the map is for an object with special properties, such as a
