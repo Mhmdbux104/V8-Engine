@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e1dffad_f6a9cf53",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1250,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-05-13T11:03:03Z",
+      "side": 1,
+      "message": "nit: I think this should not be needed for \"exception handling\". Lets restrict the DCHECK to just {DCHECK(enabled_.anyref)} instead.",
+      "range": {
+        "startLine": 1250,
+        "startChar": 34,
+        "endLine": 1250,
+        "endChar": 45
+      },
+      "revId": "685eef74d2d0623009486ec1a3925b8d954a54ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74292b09_90fd939a",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1255,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-05-13T11:03:03Z",
+      "side": 1,
+      "message": "This looks like a gcmole violation. I need to check why gcmole didn\u0027t flag this on the try-run.",
+      "range": {
+        "startLine": 1255,
+        "startChar": 12,
+        "endLine": 1255,
+        "endChar": 64
+      },
+      "revId": "685eef74d2d0623009486ec1a3925b8d954a54ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "139eb4ec_b95f15bf",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1257,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-05-13T11:03:03Z",
+      "side": 1,
+      "message": "Skipping the write barrier here looks wrong. We cannot guarantee that the exported function doesn\u0027t violate the marking invariant.",
+      "range": {
+        "startLine": 1257,
+        "startChar": 12,
+        "endLine": 1257,
+        "endChar": 30
+      },
+      "revId": "685eef74d2d0623009486ec1a3925b8d954a54ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e491e4b4_7500c538",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-05-13T11:03:03Z",
+      "side": 1,
+      "message": "nit: Comment is out of date I think.",
+      "range": {
+        "startLine": 289,
+        "startChar": 24,
+        "endLine": 289,
+        "endChar": 42
+      },
+      "revId": "685eef74d2d0623009486ec1a3925b8d954a54ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57065662_5c49ebf3",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-05-13T11:03:03Z",
+      "side": 1,
+      "message": "nit: Likewise.",
+      "range": {
+        "startLine": 326,
+        "startChar": 24,
+        "endLine": 326,
+        "endChar": 42
+      },
+      "revId": "685eef74d2d0623009486ec1a3925b8d954a54ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
