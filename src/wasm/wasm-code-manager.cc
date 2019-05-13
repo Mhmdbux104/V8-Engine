@@ -1036,10 +1036,8 @@ NativeModule::~NativeModule() {
   import_wrapper_cache_.reset();
 }
 
-WasmCodeManager::WasmCodeManager(WasmMemoryTracker* memory_tracker,
-                                 size_t max_committed)
-    : memory_tracker_(memory_tracker),
-      max_committed_code_space_(max_committed),
+WasmCodeManager::WasmCodeManager(size_t max_committed)
+    : max_committed_code_space_(max_committed),
 #if defined(V8_OS_WIN_X64)
       is_win64_unwind_info_disabled_for_testing_(false),
 #endif
@@ -1100,13 +1098,13 @@ VirtualMemory WasmCodeManager::TryAllocate(size_t size, void* hint) {
   v8::PageAllocator* page_allocator = GetPlatformPageAllocator();
   DCHECK_GT(size, 0);
   size = RoundUp(size, page_allocator->AllocatePageSize());
-  if (!memory_tracker_->ReserveAddressSpace(size)) return {};
+  if (!BackingStore::ReserveAddressSpace(size)) return {};
   if (hint == nullptr) hint = page_allocator->GetRandomMmapAddr();
 
   VirtualMemory mem(page_allocator, size, hint,
                     page_allocator->AllocatePageSize());
   if (!mem.IsReserved()) {
-    memory_tracker_->ReleaseReservation(size);
+    BackingStore::ReleaseReservation(size);
     return {};
   }
   TRACE_HEAP("VMem alloc: %p:%p (%zu)\n",
@@ -1403,7 +1401,7 @@ void WasmCodeManager::FreeNativeModule(NativeModule* native_module) {
 #endif
 
     lookup_map_.erase(code_space.address());
-    memory_tracker_->ReleaseReservation(code_space.size());
+    BackingStore::ReleaseReservation(code_space.size());
     code_space.Free();
     DCHECK(!code_space.IsReserved());
   }

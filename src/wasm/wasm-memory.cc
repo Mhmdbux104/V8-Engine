@@ -546,8 +546,8 @@ Handle<JSArrayBuffer> SetupArrayBuffer(Isolate* isolate, void* backing_store,
   Handle<JSArrayBuffer> buffer =
       isolate->factory()->NewJSArrayBuffer(shared, AllocationType::kOld);
   constexpr bool is_wasm_memory = true;
-  JSArrayBuffer::Setup(buffer, isolate, is_external, backing_store, size,
-                       shared, is_wasm_memory);
+  JSArrayBuffer::Attach(buffer, isolate, is_external, backing_store, size,
+                        shared, is_wasm_memory);
   buffer->set_is_detachable(false);
   return buffer;
 }
