@@ -115,6 +115,8 @@
 #include "src/wasm/wasm-objects.h"
 #include "src/zone/zone.h"
 
+#include "torque-generated/class-definitions-from-dsl.h"
+
 namespace v8 {
 namespace internal {
 

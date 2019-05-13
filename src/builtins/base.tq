@@ -189,7 +189,7 @@ extern class DescriptorArray extends HeapObject {
 // than building the definition from C++.
 intrinsic %GetAllocationBaseSize<Class: type>(map: Map): intptr;
 intrinsic %Allocate<Class: type>(size: intptr): Class;
-intrinsic %AllocateInternalClass<Class: type>(slotCount: constexpr intptr):
+intrinsic %AllocateStruct<Class: type>(instanceKind: constexpr InstanceType):
     Class;
 
 intrinsic %GetSizeWithIndexedField<T: type>(

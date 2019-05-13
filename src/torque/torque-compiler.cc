@@ -81,6 +81,12 @@ void CompileCurrentAst(TorqueCompilerOptions options) {
     output_header_path += "/builtin-definitions-from-dsl.h";
     implementation_visitor.GenerateBuiltinDefinitions(output_header_path);
 
+    output_header_path = output_directory + "/instance-types-from-dsl.h";
+    implementation_visitor.GenerateInstanceTypes(output_header_path);
+
+    output_header_path = output_directory + "/field-offsets-from-dsl.h";
+    implementation_visitor.GenerateFieldOffsets(output_header_path);
+
     output_header_path = output_directory + "/class-definitions-from-dsl.h";
     implementation_visitor.GenerateClassDefinitions(output_header_path);
 

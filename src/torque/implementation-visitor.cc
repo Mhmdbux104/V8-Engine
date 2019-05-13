@@ -78,7 +78,7 @@ void ImplementationVisitor::BeginNamespaceFile(Namespace* nspace) {
     header << "#include \"src/code-stub-assembler.h\"\n";
   }
   header << "#include \"src/utils.h\"\n";
-  header << "#include \"torque-generated/class-definitions-from-dsl.h\"\n";
+  header << "#include \"torque-generated/field-offsets-from-dsl.h\"\n";
   header << "\n";
 
   header << "namespace v8 {\n"
@@ -1439,9 +1439,9 @@ VisitResult ImplementationVisitor::Visit(NewExpression* expr) {
   } else {
     Arguments allocate_arguments;
     allocate_arguments.parameters.push_back(
-        VisitResult(TypeOracle::GetConstexprIntPtrType(),
-                    std::to_string(class_type->size() / kTaggedSize)));
-    allocate_result = GenerateCall("%AllocateInternalClass", allocate_arguments,
+        VisitResult(TypeOracle::GetConstexprInstanceTypeType(),
+                    CapifyStringWithUnderscores(class_type->name()) + "_TYPE"));
+    allocate_result = GenerateCall("%AllocateStruct", allocate_arguments,
                                    {class_type}, false);
   }
 
@@ -2808,15 +2808,52 @@ void CompleteFieldSection(FieldSectionType* section,
 
 }  // namespace
 
-void ImplementationVisitor::GenerateClassDefinitions(std::string& file_name) {
+void ImplementationVisitor::GenerateInstanceTypes(std::string& file_name) {
   std::stringstream new_contents_stream;
-  new_contents_stream << "#ifndef V8_CLASS_BUILTIN_DEFINITIONS_FROM_DSL_H_\n"
-                         "#define V8_CLASS_BUILTIN_DEFINITIONS_FROM_DSL_H_\n"
+  new_contents_stream << "#ifndef V8_INSTANCE_TYPES_FROM_DSL_H_\n"
+                         "#define V8_INSTANCE_TYPES_FROM_DSL_H_\n"
+                         "\n\n";
+
+  new_contents_stream << "#define TORQUE_DEFINED_CLASS_TYPES(V) \\\n";
+
+  // Output definitions for non-external classes
+  for (auto i : GlobalContext::GetClasses()) {
+    ClassType* type = i.second;
+    if (type->IsExtern()) continue;
+    std::string type_name = CapifyStringWithUnderscores(type->name()) + "_TYPE";
+    new_contents_stream << "  V(" << type_name << ") \\\n";
+  }
+
+  new_contents_stream << "\n\n";
+
+  new_contents_stream << "#define TORQUE_CLASS_LIST_GENERATOR(V, _) \\\n";
+
+  // Output definitions for non-external classes
+  for (auto i : GlobalContext::GetClasses()) {
+    ClassType* type = i.second;
+    if (type->IsExtern()) continue;
+    std::string type_name = CapifyStringWithUnderscores(type->name()) + "_TYPE";
+    std::string variable_name = SnakeifyString(type->name());
+    new_contents_stream << "  V(_, " << type_name << ", " << type->name()
+                        << ", " << variable_name << ") \\\n";
+  }
+
+  new_contents_stream << "\n";
+
+  new_contents_stream << "\n#endif  // V8_INSTANCE_TYPES_FROM_DSL_H_\n";
+
+  std::string new_contents(new_contents_stream.str());
+  ReplaceFileContentsIfDifferent(file_name, new_contents);
+}
+
+void ImplementationVisitor::GenerateFieldOffsets(std::string& file_name) {
+  std::stringstream new_contents_stream;
+  new_contents_stream << "#ifndef V8_FIELD_OFFSETS_FROM_DSL_H_\n"
+                         "#define V8_FIELD_OFFSETS_FROM_DSL_H_\n"
                          "\n\n";
 
   for (auto i : GlobalContext::GetClasses()) {
     ClassType* type = i.second;
-    if (!type->IsExtern()) continue;
 
     // TODO(danno): Ideally (and we've got several core V8 dev's feedback
     // supporting this), Torque should generate the constants for the offsets
@@ -2868,6 +2905,74 @@ void ImplementationVisitor::GenerateClassDefinitions(std::string& file_name) {
     new_contents_stream << "\n";
   }
 
+  new_contents_stream << "\n";
+
+  new_contents_stream << "\n#endif  // V8_FIELD_OFFSETS_FROM_DSL_H_\n";
+
+  std::string new_contents(new_contents_stream.str());
+  ReplaceFileContentsIfDifferent(file_name, new_contents);
+}
+
+void ImplementationVisitor::GenerateClassDefinitions(std::string& file_name) {
+  std::stringstream new_contents_stream;
+  new_contents_stream << "#ifndef V8_CLASS_BUILTIN_DEFINITIONS_FROM_DSL_H_\n"
+                         "#define V8_CLASS_BUILTIN_DEFINITIONS_FROM_DSL_H_\n"
+                         "\n";
+
+  new_contents_stream << "#include \"src/objects.h\"\n";
+  new_contents_stream << "#include \"src/objects/struct.h\"\n";
+  new_contents_stream << "#include \"src/utils.h\"\n";
+  new_contents_stream
+      << "#include \"torque-generated/field-offsets-from-dsl.h\"\n";
+  new_contents_stream
+      << "\n// Has to be the last include (doesn't have include guards):\n"
+         "#include \"src/objects/object-macros.h\"\n";
+
+  new_contents_stream << "\nnamespace v8 {\nnamespace internal {\n\n";
+
+  for (auto i : GlobalContext::GetClasses()) {
+    ClassType* type = i.second;
+    if (type->IsExtern()) continue;
+    new_contents_stream << "class " << type->name() << ": public Struct {\n";
+    new_contents_stream << " public:\n";
+    for (auto f : type->fields()) {
+      new_contents_stream
+          << "  DECL_ACCESSORS(" << f.name_and_type.name << ", "
+          << "HeapObject"  // f.name_and_type.type->GetGeneratedTNodeTypeName()
+          << ")\n";
+    }
+
+    std::string super_class = "Struct";
+    new_contents_stream << "  DEFINE_FIELD_OFFSET_CONSTANTS(" << super_class
+                        << "::kHeaderSize, ";
+    new_contents_stream << "TORQUE_GENERATED_"
+                        << CapifyStringWithUnderscores(type->name())
+                        << "_FIELDS)\n";
+
+    new_contents_stream << "  DECL_CAST(" << type->name() << ")\n";
+    new_contents_stream << "  DECL_PRINTER(" << type->name() << ")\n";
+    new_contents_stream << "  DECL_VERIFIER(" << type->name() << ")\n";
+
+    new_contents_stream << "  OBJECT_CONSTRUCTORS(" << type->name() << ", "
+                        << super_class << ");\n";
+
+    new_contents_stream << "};\n\n";
+
+    for (auto f : type->fields()) {
+      new_contents_stream << "ACCESSORS(" << type->name() << ", "
+                          << f.name_and_type.name << ", "
+                          << "HeapObject, " << type->name() << "::k"
+                          << CamelifyString(f.name_and_type.name) << "Offset"
+                          << ")\n";
+    }
+
+    new_contents_stream << "CAST_ACCESSOR(" << type->name() << ")\n";
+    new_contents_stream << "OBJECT_CONSTRUCTORS_IMPL(" << type->name() << ", "
+                        << super_class << ")\n\n";
+  }
+
+  new_contents_stream << "}\n}\n";
+
   new_contents_stream
       << "\n#endif  // V8_CLASS_BUILTIN_DEFINITIONS_FROM_DSL_H_\n";
 
@@ -2882,7 +2987,9 @@ void ImplementationVisitor::GeneratePrintDefinitions(std::string& file_name) {
 
   new_contents_stream << "#include \"src/objects.h\"\n\n";
   new_contents_stream << "#include <iosfwd>\n\n";
-  new_contents_stream << "#include \"src/objects/struct-inl.h\"\n\n";
+  new_contents_stream << "#include \"src/objects/struct-inl.h\"\n";
+  new_contents_stream
+      << "#include \"torque-generated/class-definitions-from-dsl.h\"\n\n";
 
   new_contents_stream << "namespace v8 {\n";
   new_contents_stream << "namespace internal {\n\n";
@@ -2982,7 +3089,9 @@ void GenerateClassFieldVerifier(const std::string& class_name,
     if (class_type.IsSubtypeOf(TypeOracle::GetJSObjectType())) {
       type_check += " || " + strong_value + ".IsUndefined(isolate)";
     }
-    cc_contents << "    CHECK(" << type_check << ");\n";
+    if (!type_check.empty()) {
+      cc_contents << "    CHECK(" << type_check << ");\n";
+    }
   }
   cc_contents << "  }\n";
 }
@@ -3007,6 +3116,7 @@ void ImplementationVisitor::GenerateClassVerifiers(
   for (const std::string& include_path : GlobalContext::CppIncludes()) {
     cc_contents << "#include " << StringLiteralQuote(include_path) << "\n";
   }
+  cc_contents << "#include \"torque-generated/class-definitions-from-dsl.h\"\n";
   cc_contents << "#include \"torque-generated/" << file_name << ".h\"\n";
   cc_contents
       << "\n// Has to be the last include (doesn't have include guards):\n"
@@ -3026,7 +3136,7 @@ void ImplementationVisitor::GenerateClassVerifiers(
 
   for (auto i : GlobalContext::GetClasses()) {
     ClassType* type = i.second;
-    if (!type->IsExtern() || !type->ShouldGenerateVerify()) continue;
+    if (!type->ShouldGenerateVerify()) continue;
 
     std::string method_name = i.first + "Verify";
 
@@ -3066,6 +3176,16 @@ void ImplementationVisitor::GenerateClassVerifiers(
     }
 
     cc_contents << "}\n";
+
+    // Internal classes need an implementation of their verifier that calls
+    // through to the static method in the verifier class.
+    if (!type->IsExtern()) {
+      cc_contents << "void " << type->name() << "::" << type->name()
+                  << "Verify(Isolate* isolate) {\n";
+      cc_contents << "  ClassVerifiersFromDSL::" << type->name()
+                  << "Verify(*this, isolate);\n";
+      cc_contents << "}\n";
+    }
   }
 
   h_contents << "};\n";
