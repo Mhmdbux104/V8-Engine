@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aab46981_c7ed449b",
+        "filename": "src/torque/server-data.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-13T21:17:24Z",
+      "side": 1,
+      "message": "I\u0027d call it SetGlobalContext. The move-semantics is clear from the signature already (and will involve an std::move at the callsite probably).",
+      "range": {
+        "startLine": 47,
+        "startChar": 14,
+        "endLine": 47,
+        "endChar": 31
+      },
+      "revId": "306201a9664f972e3d24a99ea3c5653408981632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
