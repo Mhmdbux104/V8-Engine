@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b5fe289_07df57e9",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-05-13T09:44:20Z",
+      "side": 1,
+      "message": "indexed?",
+      "range": {
+        "startLine": 211,
+        "startChar": 26,
+        "endLine": 211,
+        "endChar": 33
+      },
+      "revId": "da5650940613994aa318ac9df43b4a8040a345bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
