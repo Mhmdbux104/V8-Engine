@@ -22,6 +22,30 @@
       "revId": "1ed87925d6df66888c35d50ab6e539b68bdc2185",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "566f60b6_0fc3a887",
+        "filename": "src/libplatform/tracing/perfetto-tracing-controller.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-05-13T11:48:51Z",
+      "side": 1,
+      "message": "Yes we\u0027ll still need to deal with that. I guess LSAN would complain with the current setup actually because we never delete the trace writers.\n\nMost concurrency uses the platform task runners meaning we are limited to ~8 threads and thread-local trace writers, but there are some systems e.g. CPU profiling which still use base::Thread directly. For the CPU profiler on Node.js servers it\u0027s a common use-case to start/stop profiling (causing recreation of the profiling thread) multiple times to get long, continuous profiling at a low frequency so this would hit this leak case.\n\nI\u0027ll leave it as a TODO here, either I\u0027ll add TLS destructors to the platform the pthread/ other solution on windows or wait for the client library as you say.",
+      "parentUuid": "0ede37cd_ef9c932c",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 60
+      },
+      "revId": "1ed87925d6df66888c35d50ab6e539b68bdc2185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
