@@ -16,6 +16,24 @@
       "revId": "130238e9776447a3853b29039d5038fb502eff91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69bd1ecd_b226505f",
+        "filename": "test/unittests/date-cache-unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2019-05-13T17:43:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8e2a69a4_07adb334",
+      "revId": "130238e9776447a3853b29039d5038fb502eff91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
