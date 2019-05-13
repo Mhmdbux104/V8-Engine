@@ -209,6 +209,30 @@
     },
     {
       "key": {
+        "uuid": "bc5ab332_80702c5e",
+        "filename": "src/objects/backing-store.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-05-13T08:18:56Z",
+      "side": 1,
+      "message": "Nevermind, just realized that this is to match SAB allocations and not just Wasm.",
+      "parentUuid": "bfd87bfc_7a51a10b",
+      "range": {
+        "startLine": 159,
+        "startChar": 6,
+        "endLine": 159,
+        "endChar": 32
+      },
+      "revId": "7526e16a6ff04437607b876fdf6c0ce6227d477f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f384d43d_911c4a3a",
         "filename": "src/objects/js-array-buffer.cc",
         "patchSetId": 12
