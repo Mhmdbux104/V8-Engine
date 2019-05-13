@@ -712,7 +712,8 @@ namespace {
 Maybe<icu::UnicodeString> IcuFormatNumber(
     Isolate* isolate,
     const icu::number::LocalizedNumberFormatter& number_format,
-    Handle<Object> numeric_obj, icu::FieldPositionIterator* fp_iter) {
+    Handle<Object> numeric_obj, bool get_field_positions,
+    icu::FieldPositionIterator& fp_iter) {
   // If it is BigInt, handle it differently.
   UErrorCode status = U_ZERO_ERROR;
   icu::number::FormattedNumber formatted;
@@ -728,7 +729,9 @@ Maybe<icu::UnicodeString> IcuFormatNumber(
     double number = numeric_obj->Number();
     formatted = number_format.formatDouble(number, status);
   }
-  formatted.getAllFieldPositions(*fp_iter, status);
+  if (get_field_positions) {
+    formatted.getAllFieldPositions(fp_iter, status);
+  }
   icu::UnicodeString result = formatted.toString(status);
   if (U_FAILURE(status)) {
     THROW_NEW_ERROR_RETURN_VALUE(isolate,
@@ -746,8 +749,9 @@ MaybeHandle<String> JSNumberFormat::FormatNumeric(
     Handle<Object> numeric_obj) {
   DCHECK(numeric_obj->IsNumeric());
 
+  icu::FieldPositionIterator dummy;
   Maybe<icu::UnicodeString> maybe_format =
-      IcuFormatNumber(isolate, number_format, numeric_obj, nullptr);
+      IcuFormatNumber(isolate, number_format, numeric_obj, false, dummy);
   MAYBE_RETURN(maybe_format, Handle<String>());
   return Intl::ToString(isolate, maybe_format.FromJust());
 }
@@ -924,7 +928,7 @@ MaybeHandle<JSArray> JSNumberFormat::FormatToParts(
 
   icu::FieldPositionIterator fp_iter;
   Maybe<icu::UnicodeString> maybe_format =
-      IcuFormatNumber(isolate, *fmt, numeric_obj, &fp_iter);
+      IcuFormatNumber(isolate, *fmt, numeric_obj, true, fp_iter);
   MAYBE_RETURN(maybe_format, Handle<JSArray>());
 
   Handle<JSArray> result = factory->NewJSArray(0);
