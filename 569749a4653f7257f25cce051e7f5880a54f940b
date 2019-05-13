@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f51b2daf_b339b350",
+        "filename": "src/global-handles.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-05-13T08:03:41Z",
+      "side": 1,
+      "message": "Please add a comment that the newly queued callbacks will be processed by the outer GC.",
+      "range": {
+        "startLine": 967,
+        "startChar": 2,
+        "endLine": 967,
+        "endChar": 30
+      },
+      "revId": "569749a4653f7257f25cce051e7f5880a54f940b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
