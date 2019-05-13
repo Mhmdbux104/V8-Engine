@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3b95c32_4e126a3c",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-05-13T16:55:19Z",
+      "side": 1,
+      "message": "Non-const reference parameters violate the C++ style guide: https://google.github.io/styleguide/cppguide.html#Reference_Arguments",
+      "revId": "a51e7bf4e79f36a099b694735723724fbdc9cb23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
