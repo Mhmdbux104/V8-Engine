@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9c62fb6_7e158624",
+        "filename": "test/mjsunit/es6/regress/regress-proxy-set-strict-mode.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-05-13T07:42:09Z",
+      "side": 1,
+      "message": "nit: we normally name the regression tests with the bug number for easier reference. E.g. in that case the name should be \"regress-9234.js\".",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "a0fdbb23d5e161869c2e6a3e9ada2dab6f155112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2eb22c38_10134cf2",
+        "filename": "test/mjsunit/es6/regress/regress-proxy-set-strict-mode.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-05-13T07:42:09Z",
+      "side": 1,
+      "message": "nit: spaces inside the {} and a semi-colon after the \"return\". Same goes for the set trap below.",
+      "range": {
+        "startLine": 15,
+        "startChar": 47,
+        "endLine": 15,
+        "endChar": 48
+      },
+      "revId": "a0fdbb23d5e161869c2e6a3e9ada2dab6f155112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc147d50_48e377c6",
+        "filename": "test/mjsunit/es6/regress/regress-proxy-set-strict-mode.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-05-13T07:42:09Z",
+      "side": 1,
+      "message": "I guess this function should be called here? Same goes for privateSymbolStrict.",
+      "revId": "a0fdbb23d5e161869c2e6a3e9ada2dab6f155112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "456cdec5_7d9a3983",
+        "filename": "test/mjsunit/es6/regress/regress-proxy-set-strict-mode.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-05-13T07:42:09Z",
+      "side": 1,
+      "message": "nit: space before",
+      "range": {
+        "startLine": 28,
+        "startChar": 28,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "a0fdbb23d5e161869c2e6a3e9ada2dab6f155112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
