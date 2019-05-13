@@ -16,6 +16,24 @@
       "revId": "c7b9fd25995b903c6fc71540e1eb63efaa83a064",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "867a3b37_ef50e06e",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2019-05-13T17:06:41Z",
+      "side": 0,
+      "message": "ok, I see. That will make UBSan happy enough. I thought it is no liking the deref itself.",
+      "parentUuid": "5dcaecdf_93260113",
+      "revId": "c7b9fd25995b903c6fc71540e1eb63efaa83a064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
