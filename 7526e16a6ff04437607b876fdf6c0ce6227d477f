@@ -212,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "28325c78_5f11bbda",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-05-13T10:23:58Z",
+      "side": 1,
+      "message": "Acq/Rel is probably good enough as you are guaranteed:\n- Only main thread can grow (I really hope so).\n- Growing means holding a reference, meaning that no release can happen.\n- Vice versa: Releasing memory means there\u0027s no reference which means there\u0027s no grow.",
+      "parentUuid": "5e2cd24d_f19a04d5",
+      "range": {
+        "startLine": 412,
+        "startChar": 4,
+        "endLine": 412,
+        "endChar": 16
+      },
+      "revId": "7526e16a6ff04437607b876fdf6c0ce6227d477f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4b0119ba_6feee167",
         "filename": "src/objects/backing-store.cc",
         "patchSetId": 12
