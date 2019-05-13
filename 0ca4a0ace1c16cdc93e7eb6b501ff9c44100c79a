@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "099876e4_73474ee3",
+        "filename": "src/compiler/js-call-reducer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-05-13T08:01:02Z",
+      "side": 1,
+      "message": "You need to hook this up in JSCallReducer::ReduceJSCall.",
+      "range": {
+        "startLine": 125,
+        "startChar": 12,
+        "endLine": 125,
+        "endChar": 43
+      },
+      "revId": "0ca4a0ace1c16cdc93e7eb6b501ff9c44100c79a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98225a5d_4edace87",
+        "filename": "test/mjsunit/compiler/string-startswith.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-05-13T08:01:02Z",
+      "side": 1,
+      "message": "You need to remove this parameter, otherwise the optimization will not trigger, because the parameter pos will be present and its value will be undefined. That this happens is unfortunate, but generally the case given the way we write reductions in js-call-reducer.cc.",
+      "range": {
+        "startLine": 8,
+        "startChar": 23,
+        "endLine": 8,
+        "endChar": 26
+      },
+      "revId": "0ca4a0ace1c16cdc93e7eb6b501ff9c44100c79a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
