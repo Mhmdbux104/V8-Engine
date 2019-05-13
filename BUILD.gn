@@ -186,7 +186,7 @@ declare_args() {
   v8_check_header_includes = false
 
   # Enable sharing read-only space across isolates.
-  v8_enable_shared_ro_heap = false
+  v8_enable_shared_ro_heap = true
 }
 
 # We reuse the snapshot toolchain for building torque and other generators to
