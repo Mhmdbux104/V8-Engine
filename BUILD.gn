@@ -1047,7 +1047,7 @@ action("run_torque") {
 
   outputs = [
     "$target_gen_dir/torque-generated/builtin-definitions-from-dsl.h",
-    "$target_gen_dir/torque-generated/class-definitions-from-dsl.h",
+    "$target_gen_dir/torque-generated/field-offsets-tq.h",
     "$target_gen_dir/torque-generated/class-verifiers-from-dsl.cc",
     "$target_gen_dir/torque-generated/class-verifiers-from-dsl.h",
     "$target_gen_dir/torque-generated/objects-printer-from-dsl.cc",

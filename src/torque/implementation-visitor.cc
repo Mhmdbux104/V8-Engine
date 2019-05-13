@@ -78,7 +78,7 @@ void ImplementationVisitor::BeginNamespaceFile(Namespace* nspace) {
     header << "#include \"src/code-stub-assembler.h\"\n";
   }
   header << "#include \"src/utils.h\"\n";
-  header << "#include \"torque-generated/class-definitions-from-dsl.h\"\n";
+  header << "#include \"torque-generated/field-offsets-tq.h\"\n";
   header << "\n";
 
   header << "namespace v8 {\n"
