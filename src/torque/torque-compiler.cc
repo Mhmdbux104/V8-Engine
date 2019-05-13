@@ -81,8 +81,9 @@ void CompileCurrentAst(TorqueCompilerOptions options) {
     output_header_path += "/builtin-definitions-from-dsl.h";
     implementation_visitor.GenerateBuiltinDefinitions(output_header_path);
 
-    output_header_path = output_directory + "/class-definitions-from-dsl.h";
-    implementation_visitor.GenerateClassDefinitions(output_header_path);
+    std::string output_header_basename =
+        output_directory + "/class-definitions-from-dsl";
+    implementation_visitor.GenerateClassFieldOffsets(output_header_basename);
 
     std::string output_source_path =
         output_directory + "/objects-printer-from-dsl.cc";
