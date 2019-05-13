@@ -279,6 +279,8 @@ class WasmGraphBuilder {
   Node* ReturnCallIndirect(uint32_t table_index, uint32_t sig_index,
                            Node** args, wasm::WasmCodePosition position);
 
+  void BuildHostCall(Address address);
+
   Node* Invert(Node* node);
 
   Node* GetGlobal(uint32_t index);
@@ -522,6 +524,7 @@ class WasmGraphBuilder {
 
   Node* BuildCFuncInstruction(ExternalReference ref, MachineType type,
                               Node* input0, Node* input1 = nullptr);
+
   Node* BuildF32Trunc(Node* input);
   Node* BuildF32Floor(Node* input);
   Node* BuildF32Ceil(Node* input);
