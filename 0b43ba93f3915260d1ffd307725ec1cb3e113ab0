@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c9131dc_bebe9326",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1251,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-05-13T14:33:22Z",
+      "side": 1,
+      "message": "question: Compared to the previous patch-set the {if (global.imported) break} line is now missing. Was that an intentional change?",
+      "range": {
+        "startLine": 1250,
+        "startChar": 0,
+        "endLine": 1251,
+        "endChar": 76
+      },
+      "revId": "0b43ba93f3915260d1ffd307725ec1cb3e113ab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
