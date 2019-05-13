@@ -2,6 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include 'src/builtins/builtins-string-gen.h'
+
 namespace string {
   // ES6 #sec-string.prototype.tostring
   transitioning javascript builtin
@@ -13,5 +15,40 @@ namespace string {
   transitioning javascript builtin
   StringPrototypeValueOf(implicit context: Context)(receiver: Object): Object {
     return ToThisValue(receiver, kString, 'String.prototype.valueOf');
+  }
+
+  extern macro StringBuiltinsAssembler::LoadSurrogatePairAt(
+      String, intptr, intptr, constexpr UnicodeEncoding): int32;
+  extern macro StringFromSingleCodePoint(int32, constexpr UnicodeEncoding):
+      String;
+
+  // This function assumes StringPrimitiveWithNoCustomIteration is true.
+  transitioning builtin StringToList(implicit context: Context)(string: String):
+      JSArray {
+    const kind = PACKED_ELEMENTS;
+    const length: intptr = string.length_intptr;
+
+    const map: Map = LoadJSArrayElementsMap(kind, LoadNativeContext(context));
+    const array: JSArray = AllocateJSArray(
+        kind, map, length, SmiTag(length), INTPTR_PARAMETERS,
+        kAllowLargeObjectAllocation);
+    let varPosition: intptr = 0;
+    let newLength: Smi = 0;
+    const elements = UnsafeCast<FixedArray>(array.elements);
+    while (varPosition < length) {
+      const encoding = UTF16;
+      const ch: int32 =
+          LoadSurrogatePairAt(string, length, varPosition, encoding);
+      const value: String = StringFromSingleCodePoint(ch, encoding);
+      elements[newLength] = value;
+      // Increment and continue the loop.
+      varPosition = varPosition + value.length_intptr;
+      newLength = newLength + 1;
+    }
+    assert(newLength >= 0);
+    assert(SmiTag(length) >= newLength);
+    array.length = newLength;
+
+    return array;
   }
 }
