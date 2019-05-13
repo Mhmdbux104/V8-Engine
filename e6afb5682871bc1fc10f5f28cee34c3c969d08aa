@@ -16,6 +16,24 @@
       "revId": "e6afb5682871bc1fc10f5f28cee34c3c969d08aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aca93c06_09664d0d",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-13T12:26:40Z",
+      "side": 1,
+      "message": "It still manages all allocations of a single NativeModule, but I agree that the name is not very nice. Changed to WasmCodeAllocator.",
+      "parentUuid": "0dc252a4_b3982016",
+      "revId": "e6afb5682871bc1fc10f5f28cee34c3c969d08aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
