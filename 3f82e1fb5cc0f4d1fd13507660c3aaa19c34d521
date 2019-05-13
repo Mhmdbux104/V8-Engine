@@ -34,6 +34,46 @@
       "revId": "3f82e1fb5cc0f4d1fd13507660c3aaa19c34d521",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e80dee9d_6e6b8200",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-13T21:04:47Z",
+      "side": 1,
+      "message": "that-\u003econst_fields_ \u003d const_fields_;",
+      "range": {
+        "startLine": 594,
+        "startChar": 6,
+        "endLine": 596,
+        "endChar": 7
+      },
+      "revId": "3f82e1fb5cc0f4d1fd13507660c3aaa19c34d521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6996bcd9_c20a7674",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-13T21:04:47Z",
+      "side": 1,
+      "message": "Would it make sense to have a fallback to lookup a non-const field for a const load? To avoid regressions since const loads don\u0027t see any stores in this CL.",
+      "revId": "3f82e1fb5cc0f4d1fd13507660c3aaa19c34d521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
