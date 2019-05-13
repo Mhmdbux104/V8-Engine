@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fc19975e_d355dc37",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-05-13T21:28:44Z",
+      "side": 1,
+      "message": "yes, we can avoid all of that with indexed writes.",
+      "parentUuid": "d01dfa0d_9d645178",
+      "revId": "6b1b10c49943a54aca63870a54f6dd2667ccc7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b5feefb7_3d97e966",
         "filename": "src/builtins/string.tq",
         "patchSetId": 2
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "8e57f2b7_7e537ffe",
+        "filename": "src/builtins/string.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-05-13T21:28:44Z",
+      "side": 1,
+      "message": "my bad, I thought offset was index. It is working now.",
+      "parentUuid": "fd43bd5d_22dd4c5b",
+      "revId": "6b1b10c49943a54aca63870a54f6dd2667ccc7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "471f1944_17e651d2",
         "filename": "src/code-stub-assembler.h",
         "patchSetId": 2
@@ -65,6 +101,24 @@
       "writtenOn": "2019-05-13T11:18:58Z",
       "side": 1,
       "message": "I don\u0027t think the new overload is needed; why not add AllocationFlags here (with default value kNone)?",
+      "revId": "6b1b10c49943a54aca63870a54f6dd2667ccc7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b66c10ee_47881ac6",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1624,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-05-13T21:28:44Z",
+      "side": 1,
+      "message": "I created this new overload because I don\u0027t know how to pass nullptr value in Torque",
+      "parentUuid": "471f1944_17e651d2",
       "revId": "6b1b10c49943a54aca63870a54f6dd2667ccc7eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
