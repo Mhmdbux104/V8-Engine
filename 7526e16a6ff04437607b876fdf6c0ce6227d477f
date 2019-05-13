@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67d6bfdb_8ea428fb",
+        "filename": "src/api.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 7716,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-05-13T08:07:33Z",
+      "side": 1,
+      "message": "Create a function for externalization and call from both versions of GetContents?",
+      "range": {
+        "startLine": 7716,
+        "startChar": 6,
+        "endLine": 7716,
+        "endChar": 17
+      },
+      "revId": "7526e16a6ff04437607b876fdf6c0ce6227d477f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c116e847_c1cf58cf",
+        "filename": "src/builtins/builtins-arraybuffer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-05-13T08:07:33Z",
+      "side": 1,
+      "message": "Maybe handle failure in branch and fall through for success?",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 19
+      },
+      "revId": "7526e16a6ff04437607b876fdf6c0ce6227d477f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fddd2f91_c2c3c17d",
+        "filename": "src/heap/array-buffer-tracker-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-05-13T08:07:33Z",
+      "side": 1,
+      "message": "nit: maybe explicitly construct without move here to make it clear that we increase the ref count.",
+      "range": {
+        "startLine": 161,
+        "startChar": 15,
+        "endLine": 161,
+        "endChar": 21
+      },
+      "revId": "7526e16a6ff04437607b876fdf6c0ce6227d477f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d93a7fb_dbfb1db8",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2561,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-05-13T08:07:33Z",
+      "side": 1,
+      "message": "Since I had to go back and double-check the API here: Would it make sense to convert it into std::shared_ptr before passing it along (with move) to see that from this point on it\u0027s shared ptrs?",
+      "range": {
+        "startLine": 2561,
+        "startChar": 53,
+        "endLine": 2561,
+        "endChar": 57
+      },
+      "revId": "7526e16a6ff04437607b876fdf6c0ce6227d477f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "113acc00_ac2eb8c8",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-05-13T08:07:33Z",
+      "side": 1,
+      "message": "This is available as Heap::EagerlyFreeExternalMemory(). \n\nNot sure we need to optimize this path though as MemoryPressureLevel::kCritical will do that as well.",
+      "range": {
+        "startLine": 238,
+        "startChar": 9,
+        "endLine": 238,
+        "endChar": 13
+      },
+      "revId": "7526e16a6ff04437607b876fdf6c0ce6227d477f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb9246f5_085d84a2",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-05-13T08:07:33Z",
+      "side": 1,
+      "message": "This should race with the concurrent collector that calls the destructor, no? Are we relying on unrelated fence to guard this one here?\n\n(In the past we avoided this race by prohibiting size changes of already existing ABs as we stored their length in the ABTracker TrackingData map.",
+      "range": {
+        "startLine": 412,
+        "startChar": 4,
+        "endLine": 412,
+        "endChar": 16
+      },
+      "revId": "7526e16a6ff04437607b876fdf6c0ce6227d477f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b0119ba_6feee167",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-05-13T08:07:33Z",
+      "side": 1,
+      "message": "Not yet allowed C++11 feature.",
+      "range": {
+        "startLine": 456,
+        "startChar": 7,
+        "endLine": 456,
+        "endChar": 15
+      },
+      "revId": "7526e16a6ff04437607b876fdf6c0ce6227d477f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e586277b_482c767d",
+        "filename": "src/objects/backing-store.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-05-13T08:07:33Z",
+      "side": 1,
+      "message": "nit: Capitalization.",
+      "range": {
+        "startLine": 150,
+        "startChar": 20,
+        "endLine": 150,
+        "endChar": 30
+      },
+      "revId": "7526e16a6ff04437607b876fdf6c0ce6227d477f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfd87bfc_7a51a10b",
+        "filename": "src/objects/backing-store.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-05-13T08:07:33Z",
+      "side": 1,
+      "message": "Unless I am missing something this is Wasm only, no? Lets mention that and give the type a prefix.",
+      "range": {
+        "startLine": 159,
+        "startChar": 6,
+        "endLine": 159,
+        "endChar": 32
+      },
+      "revId": "7526e16a6ff04437607b876fdf6c0ce6227d477f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f384d43d_911c4a3a",
+        "filename": "src/objects/js-array-buffer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-05-13T08:07:33Z",
+      "side": 1,
+      "message": "SetupUnique and SetupShared are completely equal (including their Heap counterparts) with the exception of passing along unique_ptr and shared_ptr? \n\nIf we cannot DCHECK anything, we might as well merge it and take shared_ptr from this point on?",
+      "range": {
+        "startLine": 74,
+        "startChar": 20,
+        "endLine": 74,
+        "endChar": 31
+      },
+      "revId": "7526e16a6ff04437607b876fdf6c0ce6227d477f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
