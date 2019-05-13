@@ -50,6 +50,11 @@ class JSLocale : public JSObject {
   static Handle<String> ToString(Isolate* isolate, Handle<JSLocale> locale);
   static std::string ToString(Handle<JSLocale> locale);
 
+  // Helper function
+  static bool IsUnicodeScriptSubtag(const std::string& value);
+  static bool IsUnicodeRegionSubtag(const std::string& value);
+  static bool StartsWithUnicodeLanguageId(const std::string& value);
+
   DECL_CAST(JSLocale)
 
   DECL_ACCESSORS(icu_locale, Managed<icu::Locale>)

@@ -153,6 +153,7 @@ bool IsCheckRange(const std::string& str, size_t min, size_t max,
   }
   return true;
 }
+
 bool IsAlpha(const std::string& str, size_t min, size_t max) {
   return IsCheckRange(str, min, max, [](char c) -> bool {
     return InRange(c, 'a', 'z') || InRange(c, 'A', 'Z');
@@ -170,21 +171,6 @@ bool IsAlphanum(const std::string& str, size_t min, size_t max) {
   });
 }
 
-bool IsUnicodeLanguageSubtag(const std::string& value) {
-  // unicode_language_subtag = alpha{2,3} | alpha{5,8};
-  return IsAlpha(value, 2, 3) || IsAlpha(value, 5, 8);
-}
-
-bool IsUnicodeScriptSubtag(const std::string& value) {
-  // unicode_script_subtag = alpha{4} ;
-  return IsAlpha(value, 4, 4);
-}
-
-bool IsUnicodeRegionSubtag(const std::string& value) {
-  // unicode_region_subtag = (alpha{2} | digit{3});
-  return IsAlpha(value, 2, 2) || IsDigit(value, 3, 3);
-}
-
 bool IsDigitAlphanum3(const std::string& value) {
   return value.length() == 4 && InRange(value[0], '0', '9') &&
          IsAlphanum(value.substr(1), 3, 3);
@@ -199,9 +185,26 @@ bool IsExtensionSingleton(const std::string& value) {
   return IsAlphanum(value, 1, 1);
 }
 
+bool IsUnicodeLanguageSubtag(const std::string& value) {
+  // unicode_language_subtag = alpha{2,3} | alpha{5,8};
+  return IsAlpha(value, 2, 3) || IsAlpha(value, 5, 8);
+}
+
+}  // namespace
+
+bool JSLocale::IsUnicodeScriptSubtag(const std::string& value) {
+  // unicode_script_subtag = alpha{4} ;
+  return IsAlpha(value, 4, 4);
+}
+
+bool JSLocale::IsUnicodeRegionSubtag(const std::string& value) {
+  // unicode_region_subtag = (alpha{2} | digit{3});
+  return IsAlpha(value, 2, 2) || IsDigit(value, 3, 3);
+}
+
 // TODO(ftang) Replace the following check w/ icu::LocaleBuilder
 // once ICU64 land in March 2019.
-bool StartsWithUnicodeLanguageId(const std::string& value) {
+bool JSLocale::StartsWithUnicodeLanguageId(const std::string& value) {
   // unicode_language_id =
   // unicode_language_subtag (sep unicode_script_subtag)?
   //   (sep unicode_region_subtag)? (sep unicode_variant_subtag)* ;
@@ -222,11 +225,11 @@ bool StartsWithUnicodeLanguageId(const std::string& value) {
   if (IsExtensionSingleton(tokens[1])) return true;
 
   size_t index = 1;
-  if (IsUnicodeScriptSubtag(tokens[index])) {
+  if (JSLocale::IsUnicodeScriptSubtag(tokens[index])) {
     index++;
     if (index == tokens.size()) return true;
   }
-  if (IsUnicodeRegionSubtag(tokens[index])) {
+  if (JSLocale::IsUnicodeRegionSubtag(tokens[index])) {
     index++;
   }
   while (index < tokens.size()) {
@@ -236,6 +239,8 @@ bool StartsWithUnicodeLanguageId(const std::string& value) {
   }
   return true;
 }
+
+namespace {
 
 Maybe<std::string> ApplyOptionsToTag(Isolate* isolate, Handle<String> tag,
                                      Handle<JSReceiver> options) {
@@ -251,7 +256,7 @@ Maybe<std::string> ApplyOptionsToTag(Isolate* isolate, Handle<String> tag,
   CHECK_NOT_NULL(*bcp47_tag);
   // 2. If IsStructurallyValidLanguageTag(tag) is false, throw a RangeError
   // exception.
-  if (!StartsWithUnicodeLanguageId(*bcp47_tag)) {
+  if (!JSLocale::StartsWithUnicodeLanguageId(*bcp47_tag)) {
     THROW_NEW_ERROR_RETURN_VALUE(
         isolate, NewRangeError(MessageTemplate::kLocaleBadParameters),
         Nothing<std::string>());
@@ -294,7 +299,7 @@ Maybe<std::string> ApplyOptionsToTag(Isolate* isolate, Handle<String> tag,
   if (maybe_script.FromJust()) {
     // a. If script does not match the unicode_script_subtag production, throw
     //    a RangeError exception.
-    if (!IsUnicodeScriptSubtag(script_str.get())) {
+    if (!JSLocale::IsUnicodeScriptSubtag(script_str.get())) {
       THROW_NEW_ERROR_RETURN_VALUE(
           isolate, NewRangeError(MessageTemplate::kLocaleBadParameters),
           Nothing<std::string>());
@@ -311,7 +316,7 @@ Maybe<std::string> ApplyOptionsToTag(Isolate* isolate, Handle<String> tag,
   if (maybe_region.FromJust()) {
     // a. If region does not match the region production, throw a RangeError
     // exception.
-    if (!IsUnicodeRegionSubtag(region_str.get())) {
+    if (!JSLocale::IsUnicodeRegionSubtag(region_str.get())) {
       THROW_NEW_ERROR_RETURN_VALUE(
           isolate, NewRangeError(MessageTemplate::kLocaleBadParameters),
           Nothing<std::string>());
@@ -341,7 +346,7 @@ Maybe<std::string> ApplyOptionsToTag(Isolate* isolate, Handle<String> tag,
   // 11. If script is not undefined, then
   if (maybe_script.FromJust()) {
     // a. If tag does not contain a unicode_script_subtag production, then
-    if (tokens.size() < 2 || !IsUnicodeScriptSubtag(tokens[1])) {
+    if (tokens.size() < 2 || !JSLocale::IsUnicodeScriptSubtag(tokens[1])) {
       // i. Set tag to the concatenation of the unicode_language_subtag
       //    production of tag, "-", script, and the rest of tag.
       tokens.insert(tokens.begin() + 1, script_str.get());
@@ -362,10 +367,11 @@ Maybe<std::string> ApplyOptionsToTag(Isolate* isolate, Handle<String> tag,
     // b. Else,
     // i. Set tag to tag with the substring corresponding to the
     //    unicode_region_subtag production replaced by the string region.
-    if (tokens.size() > 1 && IsUnicodeRegionSubtag(tokens[1])) {
+    if (tokens.size() > 1 && JSLocale::IsUnicodeRegionSubtag(tokens[1])) {
       tokens[1] = region_str.get();
-    } else if (tokens.size() > 1 && IsUnicodeScriptSubtag(tokens[1])) {
-      if (tokens.size() > 2 && IsUnicodeRegionSubtag(tokens[2])) {
+    } else if (tokens.size() > 1 &&
+               JSLocale::IsUnicodeScriptSubtag(tokens[1])) {
+      if (tokens.size() > 2 && JSLocale::IsUnicodeRegionSubtag(tokens[2])) {
         tokens[2] = region_str.get();
       } else {
         tokens.insert(tokens.begin() + 2, region_str.get());
