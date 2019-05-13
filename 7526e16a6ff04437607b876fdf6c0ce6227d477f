@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2ba40c53_0423974c",
+        "filename": "src/api.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 7716,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-05-13T09:19:25Z",
+      "side": 1,
+      "message": "Tried that. The problem is that there are two different classes, ArrayBuffer and SharedArrayBuffer, and they each have a Contents struct. Thus I tried a templatized function, but alas, the constructor of these is private, so an external function cannot create them, so it\u0027d need to be a friend, but that friend declaration would be public. Thus leaving as TODO.",
+      "parentUuid": "67d6bfdb_8ea428fb",
+      "range": {
+        "startLine": 7716,
+        "startChar": 6,
+        "endLine": 7716,
+        "endChar": 17
+      },
+      "revId": "7526e16a6ff04437607b876fdf6c0ce6227d477f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c116e847_c1cf58cf",
         "filename": "src/builtins/builtins-arraybuffer.cc",
         "patchSetId": 12
@@ -117,6 +141,30 @@
     },
     {
       "key": {
+        "uuid": "abe7972c_eeff383d",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-05-13T09:19:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "113acc00_ac2eb8c8",
+      "range": {
+        "startLine": 238,
+        "startChar": 9,
+        "endLine": 238,
+        "endChar": 13
+      },
+      "revId": "7526e16a6ff04437607b876fdf6c0ce6227d477f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb9246f5_085d84a2",
         "filename": "src/objects/backing-store.cc",
         "patchSetId": 12
@@ -128,6 +176,30 @@
       "writtenOn": "2019-05-13T08:07:33Z",
       "side": 1,
       "message": "This should race with the concurrent collector that calls the destructor, no? Are we relying on unrelated fence to guard this one here?\n\n(In the past we avoided this race by prohibiting size changes of already existing ABs as we stored their length in the ABTracker TrackingData map.",
+      "range": {
+        "startLine": 412,
+        "startChar": 4,
+        "endLine": 412,
+        "endChar": 16
+      },
+      "revId": "7526e16a6ff04437607b876fdf6c0ce6227d477f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e2cd24d_f19a04d5",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-05-13T09:19:25Z",
+      "side": 1,
+      "message": "Yes, there is an inherent race here that I need to think through here, but it only happens for growing shared wasm memories. I think I need to do a store with release semantics and think through whether grow memory interrupts can be lost.",
+      "parentUuid": "eb9246f5_085d84a2",
       "range": {
         "startLine": 412,
         "startChar": 4,
@@ -163,6 +235,30 @@
     },
     {
       "key": {
+        "uuid": "70888017_71d45476",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-05-13T09:19:25Z",
+      "side": 1,
+      "message": "This will leak without using weak pointers. Do you know why weak pointers are not allowed?",
+      "parentUuid": "4b0119ba_6feee167",
+      "range": {
+        "startLine": 456,
+        "startChar": 7,
+        "endLine": 456,
+        "endChar": 15
+      },
+      "revId": "7526e16a6ff04437607b876fdf6c0ce6227d477f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e586277b_482c767d",
         "filename": "src/objects/backing-store.h",
         "patchSetId": 12
@@ -183,6 +279,30 @@
       "revId": "7526e16a6ff04437607b876fdf6c0ce6227d477f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "155b5e93_51d913de",
+        "filename": "src/objects/backing-store.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-05-13T09:19:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e586277b_482c767d",
+      "range": {
+        "startLine": 150,
+        "startChar": 20,
+        "endLine": 150,
+        "endChar": 30
+      },
+      "revId": "7526e16a6ff04437607b876fdf6c0ce6227d477f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -233,6 +353,30 @@
     },
     {
       "key": {
+        "uuid": "176df00f_3b1d0848",
+        "filename": "src/objects/backing-store.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-05-13T09:19:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bc5ab332_80702c5e",
+      "range": {
+        "startLine": 159,
+        "startChar": 6,
+        "endLine": 159,
+        "endChar": 32
+      },
+      "revId": "7526e16a6ff04437607b876fdf6c0ce6227d477f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f384d43d_911c4a3a",
         "filename": "src/objects/js-array-buffer.cc",
         "patchSetId": 12
@@ -244,6 +388,30 @@
       "writtenOn": "2019-05-13T08:07:33Z",
       "side": 1,
       "message": "SetupUnique and SetupShared are completely equal (including their Heap counterparts) with the exception of passing along unique_ptr and shared_ptr? \n\nIf we cannot DCHECK anything, we might as well merge it and take shared_ptr from this point on?",
+      "range": {
+        "startLine": 74,
+        "startChar": 20,
+        "endLine": 74,
+        "endChar": 31
+      },
+      "revId": "7526e16a6ff04437607b876fdf6c0ce6227d477f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9eb39f0d_88a3c7f4",
+        "filename": "src/objects/js-array-buffer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-05-13T09:19:25Z",
+      "side": 1,
+      "message": "I have unified these APIs in my latest version, will upload a new patchset.",
+      "parentUuid": "f384d43d_911c4a3a",
       "range": {
         "startLine": 74,
         "startChar": 20,
