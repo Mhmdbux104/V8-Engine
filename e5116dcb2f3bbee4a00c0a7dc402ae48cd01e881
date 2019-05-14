@@ -16,6 +16,24 @@
       "revId": "e5116dcb2f3bbee4a00c0a7dc402ae48cd01e881",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f72cb92_380bdb87",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1280850
+      },
+      "writtenOn": "2019-05-14T18:15:12Z",
+      "side": 1,
+      "message": "Sweet, I added the macro and removed the \u003d 0.\n\nI\u0027m thinking it should be ok to leave the \u003d 0 there, it\u0027s a little bit more honest since I can\u0027t provide a default implementation of it anyway, the macro seems to prevent that.",
+      "parentUuid": "5cfe286e_2f623e22",
+      "revId": "e5116dcb2f3bbee4a00c0a7dc402ae48cd01e881",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
