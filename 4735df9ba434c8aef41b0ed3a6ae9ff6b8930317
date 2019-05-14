@@ -46,6 +46,30 @@
       "revId": "4735df9ba434c8aef41b0ed3a6ae9ff6b8930317",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da72bd9b_ee831d53",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-14T12:53:16Z",
+      "side": 1,
+      "message": "As discussed offline, changed to CurrentSourcePosition::Get() as this will be used at call-sites where the implicit specialization is created on-the-fly.",
+      "parentUuid": "8502df23_2295b54e",
+      "range": {
+        "startLine": 325,
+        "startChar": 32,
+        "endLine": 325,
+        "endChar": 63
+      },
+      "revId": "4735df9ba434c8aef41b0ed3a6ae9ff6b8930317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
