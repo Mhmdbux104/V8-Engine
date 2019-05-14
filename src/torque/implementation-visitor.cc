@@ -2717,7 +2717,8 @@ void ImplementationVisitor::Visit(Declarable* declarable) {
   }
 }
 
-void ImplementationVisitor::GenerateBuiltinDefinitions(std::string& file_name) {
+void ImplementationVisitor::GenerateBuiltinDefinitions(
+    const std::string& file_name) {
   std::stringstream new_contents_stream;
   new_contents_stream
       << "#ifndef V8_BUILTINS_BUILTIN_DEFINITIONS_FROM_DSL_H_\n"
@@ -2856,7 +2857,221 @@ void CompleteFieldSection(FieldSectionType* section,
   }
 }
 
+void GeneratePrintDefinitionsForClass(std::ostream& out, const ClassType* type,
+                                      const std::string& gen_name,
+                                      const std::string& gen_name_T,
+                                      const std::string template_params) {
+  out << template_params << "\n";
+  out << "void " << gen_name_T << "::" << type->name()
+      << "Print(std::ostream& os) {\n";
+  out << "  this->PrintHeader(os, \"" << gen_name << "\");\n";
+  auto hierarchy = type->GetHierarchy();
+  std::map<std::string, const AggregateType*> field_names;
+  for (const AggregateType* aggregate_type : hierarchy) {
+    for (const Field& f : aggregate_type->fields()) {
+      if (f.name_and_type.name == "map") continue;
+      out << "  os << \"\\n - " << f.name_and_type.name << ": \" << "
+          << "Brief(this->" << f.name_and_type.name << "());\n";
+    }
+  }
+  out << "  os << \"\\n\";\n";
+  out << "}\n\n";
+}
+
+class CppClassGenerator {
+ public:
+  CppClassGenerator(const ClassType* type, std::ostream& header,
+                    std::ostream& inl_header, std::ostream& impl)
+      : type_(type),
+        super_(type->GetSuperClass()),
+        name_(type->name()),
+        gen_name_("TorqueGenerated" + name_),
+        gen_name_T_(gen_name_ + "<D, P>"),
+        gen_name_I_(gen_name_ + "<" + name_ + ", " + super_->name() + ">"),
+        hdr_(header),
+        inl_(inl_header),
+        impl_(impl) {}
+  const std::string template_decl() const {
+    return "template <class D, class P>";
+  }
+
+  void GenerateClass();
+
+ private:
+  void GenerateClassConstructors();
+  void GenerateClassFieldAccessor(const Field& f);
+  void GenerateClassCasts();
+
+  const ClassType* type_;
+  const ClassType* super_;
+  const std::string name_;
+  const std::string gen_name_;
+  const std::string gen_name_T_;
+  const std::string gen_name_I_;
+  std::ostream& hdr_;
+  std::ostream& inl_;
+  std::ostream& impl_;
+};
+
+void CppClassGenerator::GenerateClass() {
+  hdr_ << "class " << name_ << ";\n\n";
+
+  hdr_ << template_decl() << "\n";
+  hdr_ << "class " << gen_name_ << " : public P {\n";
+  hdr_ << "  static_assert(std::is_same<" << name_ << ", D>::value,\n"
+       << "    \"Use this class as direct base for " << name_ << " \");\n";
+  hdr_ << "public: \n";
+  hdr_ << "  using Super = P;\n";
+  for (const Field& f : type_->fields()) {
+    GenerateClassFieldAccessor(f);
+  }
+
+  GenerateClassCasts();
+
+  if (type_->ShouldGeneratePrint()) {
+    hdr_ << "\n  DECL_PRINTER(" << name_ << ")\n";
+  }
+
+  if (type_->ShouldGenerateVerify()) {
+    hdr_ << "\n  V8_EXPORT_PRIVATE void " << name_
+         << "Verify(Isolate* isolate);\n";
+
+    impl_ << "\ntemplate <>\n";
+    impl_ << "void " << gen_name_I_ << "::" << name_
+          << "Verify(Isolate* isolate) {\n";
+    impl_ << "  TorqueGeneratedClassVerifiers::" << name_ << "Verify(" << name_
+          << "::cast(*this), "
+             "isolate);\n";
+    impl_ << "}\n";
+  }
+
+  hdr_ << "\n  DEFINE_FIELD_OFFSET_CONSTANTS(P::kHeaderSize,\n    "
+       << "TORQUE_GENERATED_" << CapifyStringWithUnderscores(name_)
+       << "_FIELDS)\n";
+
+  GenerateClassConstructors();
+
+  hdr_ << "};\n\n";
+}
+
+void CppClassGenerator::GenerateClassCasts() {
+  hdr_ << "  V8_INLINE static D cast(Object object) {\n";
+  hdr_ << "    return D(object.ptr());\n";
+  hdr_ << "  }\n";
+
+  hdr_ << "  V8_INLINE static D unchecked_cast(Object object) {\n";
+  hdr_ << "    return bit_cast<D>(object);\n";
+  hdr_ << "  }\n";
+}
+
+void CppClassGenerator::GenerateClassConstructors() {
+  hdr_ << "public:\n";
+  hdr_ << "  constexpr " << gen_name_ << "() : P() {}\n";
+  hdr_ << "  D* operator->() { return static_cast<D*>(this); }\n";
+  hdr_ << "  const D* operator->() const { return static_cast<D*>(this); }\n";
+
+  hdr_ << "protected:\n";
+  hdr_ << "  inline explicit " << gen_name_ << "(Address ptr);\n";
+
+  inl_ << "template<class D, class P>\n";
+  inl_ << "inline " << gen_name_T_ << "::" << gen_name_ << "(Address ptr)\n";
+  inl_ << "  : P(ptr) {\n";
+  if (type_->IsInstantiatedAbstractClass()) {
+    // This is a hack to prevent wrong instance type checks.
+    inl_ << "  // Instance check omitted because class is annotated with "
+            "@dirtyInstantiatedAbstractClass.\n";
+  } else {
+    inl_ << "  SLOW_DCHECK(this->Is" << name_ << "());\n";
+  }
+  inl_ << "}\n";
+}
+
+// TODO(sigurds): Keep in sync with DECL_ACCESSORS and ACCESSORS macro.
+void CppClassGenerator::GenerateClassFieldAccessor(const Field& f) {
+  const std::string& name = f.name_and_type.name;
+  const std::string& type = f.name_and_type.type->GetGeneratedTNodeTypeName();
+
+  hdr_ << "  inline " << type << " " << name << "() const;\n";
+  hdr_ << "  inline void set_" << name << "(" << type << " value,\n";
+  hdr_ << "    WriteBarrierMode mode = UPDATE_WRITE_BARRIER);\n\n";
+
+  const std::string offset =
+      "k" + CamelifyString(f.name_and_type.name) + "Offset";
+  inl_ << "template <class D, class P>\n";
+  inl_ << "  " << type << " " << gen_name_ << "<D, P>::" << name
+       << "() const {\n";
+  inl_ << "  " << type << " value = " << type << "::cast(READ_FIELD(*this, "
+       << offset << "));\n";
+  inl_ << "  return value;\n";
+  inl_ << "}\n";
+  inl_ << "template <class D, class P>\n";
+  inl_ << "void " << gen_name_ << "<D, P>::set_" << name << "(" << type
+       << " value, WriteBarrierMode mode) {\n";
+  inl_ << "  WRITE_FIELD(*this, " << offset << ", value);\n";
+  inl_ << "  CONDITIONAL_WRITE_BARRIER(*this, " << offset
+       << ", value, mode);\n";
+  inl_ << "}\n\n";
+}
+
 }  // namespace
+
+void ImplementationVisitor::GenerateClassDefinitions(
+    const std::string& output_directory) {
+  std::stringstream header;
+  header << "#ifndef V8_CLASS_DEFINITIONS_TQ_H_\n"
+            "#define V8_CLASS_DEFINITIONS_TQ_H_\n"
+            "\n\n";
+
+  header << "#include \"src/objects.h\"\n";
+  header << "#include \"src/objects/heap-number.h\"\n";
+  header << "#include \"torque-generated/field-offsets-tq.h\"\n";
+  header << "#include \"src/objects/object-macros.h\"\n\n";
+  header << "#include <type_traits>\n\n";
+  header << "namespace v8 {\n";
+  header << "namespace internal {\n\n";
+  header << "using BuiltinPtr = Smi;\n\n";
+
+  std::stringstream implementation;
+  implementation << "#include \"torque-generated/class-definitions-tq.h\"\n\n";
+  implementation << "#include \"torque-generated/class-verifiers-tq.h\"\n\n";
+  implementation << "#include \"src/objects/struct-inl.h\"\n\n";
+  implementation << "namespace v8 {\n";
+  implementation << "namespace internal {\n\n";
+
+  std::stringstream inline_header;
+  inline_header << "#ifndef V8_CLASS_DEFINITIONS_TQ_INL_H_\n"
+                   "#define V8_CLASS_DEFINITIONS_TQ_INL_H_\n"
+                   "\n\n";
+  inline_header << "#include \"torque-generated/class-definitions-tq.h\"\n\n";
+  inline_header << "#include \"src/objects/object-macros.h\"\n\n";
+  inline_header << "namespace v8 {\n";
+  inline_header << "namespace internal {\n\n";
+
+  for (auto i : GlobalContext::GetClasses()) {
+    ClassType* type = i.second;
+    if (!type->GenerateCppClassDefinitions()) continue;
+    CppClassGenerator g(type, header, inline_header, implementation);
+    g.GenerateClass();
+  }
+
+  implementation << "}  // namespace internal\"\n";
+  implementation << "}  // namespace v8\"\n\n";
+
+  inline_header << "}  // namespace internal\"\n";
+  inline_header << "}  // namespace v8\"\n\n";
+  inline_header << "#include \"src/objects/object-macros-undef.h\"\n\n";
+  inline_header << "\n#endif  // V8_CLASS_DEFINITIONS_TQ_INL_H_\n";
+
+  header << "}  // namespace internal\"\n";
+  header << "}  // namespace v8\"\n\n";
+  header << "#include \"src/objects/object-macros-undef.h\"\n\n";
+  header << "\n#endif  // V8_CLASS_DEFINITIONS_TQ_H_\n";
+
+  std::string file_basename = output_directory + "/class-definitions-tq";
+  ReplaceFileContentsIfDifferent(file_basename + ".h", header.str());
+  ReplaceFileContentsIfDifferent(file_basename + "-inl.h", inline_header.str());
+  ReplaceFileContentsIfDifferent(file_basename + ".cc", implementation.str());
+}
 
 void ImplementationVisitor::GenerateClassFieldOffsets(
     const std::string& output_directory) {
@@ -2865,15 +3080,18 @@ void ImplementationVisitor::GenerateClassFieldOffsets(
                          "#define V8_FIELD_OFFSETS_TQ_H_\n"
                          "\n\n";
 
+  new_contents_stream << "#include \"src/objects.h\"\n";
+  new_contents_stream << "#include \"src/objects/heap-number.h\"\n";
+
   for (auto i : GlobalContext::GetClasses()) {
     ClassType* type = i.second;
     if (!type->IsExtern()) continue;
 
     // TODO(danno): Ideally (and we've got several core V8 dev's feedback
     // supporting this), Torque should generate the constants for the offsets
-    // directly and not go through the existing layer of macros, which actually
-    // currently just serves to additionally obfuscate where these values come
-    // from.
+    // directly and not go through the existing layer of macros, which
+    // actually currently just serves to additionally obfuscate where these
+    // values come from.
     new_contents_stream << "#define ";
     new_contents_stream << "TORQUE_GENERATED_"
                         << CapifyStringWithUnderscores(i.first)
@@ -2931,45 +3149,42 @@ void ImplementationVisitor::GenerateClassFieldOffsets(
   ReplaceFileContentsIfDifferent(output_header_path, new_contents);
 }
 
-void ImplementationVisitor::GeneratePrintDefinitions(std::string& file_name) {
-  std::stringstream new_contents_stream;
+void ImplementationVisitor::GeneratePrintDefinitions(
+    const std::string& file_name) {
+  std::stringstream out;
 
-  new_contents_stream << "#ifdef OBJECT_PRINT\n\n";
+  out << "#ifdef OBJECT_PRINT\n\n";
 
-  new_contents_stream << "#include \"src/objects.h\"\n\n";
-  new_contents_stream << "#include <iosfwd>\n\n";
-  new_contents_stream << "#include \"src/objects/struct-inl.h\"\n\n";
+  out << "#include \"src/objects.h\"\n\n";
+  out << "#include <iosfwd>\n\n";
+  out << "#include \"src/objects/struct-inl.h\"\n\n";
 
-  new_contents_stream << "namespace v8 {\n";
-  new_contents_stream << "namespace internal {\n\n";
+  out << "namespace v8 {\n";
+  out << "namespace internal {\n\n";
 
   for (auto i : GlobalContext::GetClasses()) {
-    ClassType* type = i.second;
+    const ClassType* type = i.second;
     if (!type->ShouldGeneratePrint()) continue;
-
-    new_contents_stream << "void " << type->name() << "::" << type->name()
-                        << "Print(std::ostream& os) {\n";
-    new_contents_stream << "  PrintHeader(os, \"" << type->name() << "\");\n";
-    auto hierarchy = type->GetHierarchy();
-    std::map<std::string, const AggregateType*> field_names;
-    for (const AggregateType* aggregate_type : hierarchy) {
-      for (const Field& f : aggregate_type->fields()) {
-        if (f.name_and_type.name == "map") continue;
-        new_contents_stream << "  os << \"\\n - " << f.name_and_type.name
-                            << ": \" << "
-                            << "Brief(" << f.name_and_type.name << "());\n";
-      }
+    if (type->IsExtern() && type->GenerateCppClassDefinitions()) {
+      const ClassType* super = type->GetSuperClass();
+      std::string gen_name = "TorqueGenerated" + type->name();
+      std::string gen_name_T =
+          gen_name + "<" + type->name() + ", " + super->name() + ">";
+      std::string template_decl = "template <>";
+      GeneratePrintDefinitionsForClass(out, type, gen_name, gen_name_T,
+                                       template_decl);
+    } else {
+      GeneratePrintDefinitionsForClass(out, type, type->name(), type->name(),
+                                       "");
     }
-    new_contents_stream << "  os << \"\\n\";\n";
-    new_contents_stream << "}\n\n";
   }
 
-  new_contents_stream << "}  // namespace internal\"\n";
-  new_contents_stream << "}  // namespace v8\"\n";
+  out << "}  // namespace internal\"\n";
+  out << "}  // namespace v8\"\n";
 
-  new_contents_stream << "\n#endif  // OBJECT_PRINT\n\n";
+  out << "\n#endif  // OBJECT_PRINT\n\n";
 
-  std::string new_contents(new_contents_stream.str());
+  std::string new_contents(out.str());
   ReplaceFileContentsIfDifferent(file_name, new_contents);
 }
 
@@ -3058,7 +3273,7 @@ void ImplementationVisitor::GenerateClassVerifiers(
   h_contents << enabled_check;
   cc_contents << enabled_check;
 
-  h_contents << "\n#include \"src/objects.h\"\n";
+  cc_contents << "\n#include \"src/objects.h\"\n";
 
   for (const std::string& include_path : GlobalContext::CppIncludes()) {
     cc_contents << "#include " << StringLiteralQuote(include_path) << "\n";
@@ -3075,6 +3290,12 @@ void ImplementationVisitor::GenerateClassVerifiers(
   h_contents << namespaces;
   cc_contents << namespaces;
 
+  for (auto i : GlobalContext::GetClasses()) {
+    ClassType* type = i.second;
+    if (!type->IsExtern() || !type->ShouldGenerateVerify()) continue;
+    h_contents << "class " << type->name() << ";\n";
+  }
+
   const char* verifier_class = "TorqueGeneratedClassVerifiers";
 
   h_contents << "class " << verifier_class << "{\n";
@@ -3085,7 +3306,6 @@ void ImplementationVisitor::GenerateClassVerifiers(
     if (!type->IsExtern() || !type->ShouldGenerateVerify()) continue;
 
     std::string method_name = i.first + "Verify";
-
     h_contents << "  static void " << method_name << "(" << i.first
                << " o, Isolate* isolate);\n";
 

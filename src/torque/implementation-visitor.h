@@ -275,9 +275,10 @@ bool IsCompatibleSignature(const Signature& sig, const TypeVector& types,
 
 class ImplementationVisitor {
  public:
-  void GenerateBuiltinDefinitions(std::string& file_name);
-  void GenerateClassFieldOffsets(const std::string& output_directory);
-  void GeneratePrintDefinitions(std::string& file_name);
+  void GenerateBuiltinDefinitions(const std::string& file_name);
+  void GenerateClassFieldOffsets(const std::string& header_file_name);
+  void GenerateClassDefinitions(const std::string& output_directory);
+  void GeneratePrintDefinitions(const std::string& file_name);
   void GenerateClassVerifiers(const std::string& output_directory);
 
   VisitResult Visit(Expression* expr);

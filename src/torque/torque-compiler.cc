@@ -82,6 +82,7 @@ void CompileCurrentAst(TorqueCompilerOptions options) {
     implementation_visitor.GenerateBuiltinDefinitions(output_header_path);
 
     implementation_visitor.GenerateClassFieldOffsets(output_directory);
+    implementation_visitor.GenerateClassDefinitions(output_directory);
 
     std::string output_source_path =
         output_directory + "/objects-printer-tq.cc";
