@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d67b608_d4415e9b",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1551,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-05-14T08:11:53Z",
+      "side": 1,
+      "message": "Not your change, but this branch seems redundant as we are copying the elements and ranges are guaranteed to be disjoint.",
+      "range": {
+        "startLine": 1551,
+        "startChar": 4,
+        "endLine": 1551,
+        "endChar": 20
+      },
+      "revId": "d1428935ba8d0466bdf7f8c6b48fb6c99ca4559e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
