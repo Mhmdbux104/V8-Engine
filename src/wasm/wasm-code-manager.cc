@@ -448,6 +448,12 @@ base::SmallVector<base::AddressRegion, 1> SplitRangeByReservationsIfNeeded(
     if (commit_end == overlap_end) commit_end = overlap_start;
     if (commit_start >= commit_end) break;
   }
+#ifdef SLOW_DCHECK
+  // The returned vector should cover the full range.
+  size_t total_split_size = 0;
+  for (auto split : split_ranges) total_split_size += split.size();
+  DCHECK_EQ(range.size(), total_split_size);
+#endif
   return split_ranges;
 }
 }  // namespace
@@ -594,9 +600,14 @@ void WasmCodeAllocator::FreeCode(Vector<WasmCode* const> codes) {
         std::min(RoundDown(merged_region.end(), commit_page_size),
                  RoundUp(region.end(), commit_page_size));
     if (discard_start >= discard_end) continue;
-    // TODO(clemensh): Reenable after fixing https://crbug.com/960707.
-    // allocator->DiscardSystemPages(reinterpret_cast<void*>(discard_start),
-    //                               discard_end - discard_start);
+    base::AddressRegion discard_range{discard_start,
+                                      discard_end - discard_start};
+    // TODO(clemensh): Update committed_code_space_ counter.
+    for (base::AddressRegion split_range :
+         SplitRangeByReservationsIfNeeded(discard_range, owned_code_space_)) {
+      allocator->DiscardSystemPages(
+          reinterpret_cast<void*>(split_range.begin()), split_range.size());
+    }
   }
 }
 
