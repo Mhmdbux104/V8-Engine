@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "343d9986_cf5a1cae",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-05-14T18:28:51Z",
+      "side": 1,
+      "message": "Can we simplify the code to e.g.:\nprofile_interval \u003d std::max(profile-\u003esampling_interval() / base_sampling_interval, 1) * base_sampling_interval.",
+      "revId": "2afe073ed3ac5f6fae8d4e4141002a10337b76ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "531150b7_cbc1e4e8",
+        "filename": "src/profiler/tick-sample.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-05-14T18:28:51Z",
+      "side": 1,
+      "message": "base::TimeDelta?",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 9
+      },
+      "revId": "2afe073ed3ac5f6fae8d4e4141002a10337b76ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
