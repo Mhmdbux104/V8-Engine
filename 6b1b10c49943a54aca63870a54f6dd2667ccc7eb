@@ -122,6 +122,24 @@
       "revId": "6b1b10c49943a54aca63870a54f6dd2667ccc7eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "574153e0_64c38eac",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1624,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-14T07:49:53Z",
+      "side": 1,
+      "message": "I meant we could extend the AllocateJSArray declaration in line 1622 to be:\n\n TNode\u003cJSArray\u003e AllocateJSArray(ElementsKind kind, TNode\u003cMap\u003e array_map,\n                                TNode\u003cIntPtrT\u003e capacity, TNode\u003cSmi\u003e length,\n                                AllocationFlags allocation_flags \u003d kNone)\n\nThat way we don\u0027t add a new overload, all args are typed, and we don\u0027t pass the unneeded ParameterMode arg.",
+      "parentUuid": "b66c10ee_47881ac6",
+      "revId": "6b1b10c49943a54aca63870a54f6dd2667ccc7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

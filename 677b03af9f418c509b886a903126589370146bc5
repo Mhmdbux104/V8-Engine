@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6959e756_50ee9599",
+        "filename": "src/builtins/string.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-14T07:49:53Z",
+      "side": 1,
+      "message": "More suggestions, wdyt:\n\n* Change newLength -\u003e arrayLength, length -\u003e stringLength, varPosition -\u003e i.\n* Change to a for-loop below:\n\n let i: intptr;\n for (i \u003d 0; i \u003c length; i++) {\n  ...\n }\n \n const arrayLength \u003d SmiTag(i);\n\n* Create the encoding constant outside the loop.",
+      "revId": "677b03af9f418c509b886a903126589370146bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
