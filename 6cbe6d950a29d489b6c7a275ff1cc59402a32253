@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ab06f7a_b7e83642",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5860,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-05-14T12:17:42Z",
+      "side": 1,
+      "message": "Can you also assert that slots recording implies marking?",
+      "range": {
+        "startLine": 5860,
+        "startChar": 1,
+        "endLine": 5860,
+        "endChar": 60
+      },
+      "revId": "6cbe6d950a29d489b6c7a275ff1cc59402a32253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9e72814_9e682dab",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-05-14T12:17:42Z",
+      "side": 1,
+      "message": "Please keep it private. We do not want store_buffer to be used outside the heap",
+      "range": {
+        "startLine": 851,
+        "startChar": 2,
+        "endLine": 851,
+        "endChar": 61
+      },
+      "revId": "6cbe6d950a29d489b6c7a275ff1cc59402a32253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
