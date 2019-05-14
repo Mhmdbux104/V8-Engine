@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c413dcc6_22ae9372",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-05-14T19:32:22Z",
+      "side": 1,
+      "message": "Sure. Since it rounds up, I used:\n\n`std::max((profile-\u003esampling_interval() + base_sampling_interval - 1) / base_sampling_interval, 1) * base_sampling_interval.`",
+      "parentUuid": "343d9986_cf5a1cae",
+      "revId": "2afe073ed3ac5f6fae8d4e4141002a10337b76ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "531150b7_cbc1e4e8",
         "filename": "src/profiler/tick-sample.h",
         "patchSetId": 17
@@ -39,6 +57,30 @@
       "revId": "2afe073ed3ac5f6fae8d4e4141002a10337b76ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1a13843_0aa84b29",
+        "filename": "src/profiler/tick-sample.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-05-14T19:32:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "531150b7_cbc1e4e8",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 9
+      },
+      "revId": "2afe073ed3ac5f6fae8d4e4141002a10337b76ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
