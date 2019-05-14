@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d81741e_b17b9ce6",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 1246,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-14T11:05:23Z",
+      "side": 1,
+      "message": "Last nit 1: it feels weird that the *torque* macro now has a \u0027RT\u0027 suffix while the actual runtime function doesn\u0027t. IMO it should be the other way around (or we can just remove the wrapper torque macros).\n\n2: not sure we need a FromConstrexpr\u003cSmi, constexpr MessageTemplate\u003e, why not explicitly create the SmiConstant at the callsite?",
+      "revId": "76e4e0da136fcf3eb2a7576d747e458aabb18df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a1144b6_283903e1",
+        "filename": "src/builtins/proxy-set-property.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-14T11:05:23Z",
+      "side": 1,
+      "message": "Suggestion: maybe add a \u0027CallThrowTypeErrorIfStrict\u0027 helper in this file?",
+      "revId": "76e4e0da136fcf3eb2a7576d747e458aabb18df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
