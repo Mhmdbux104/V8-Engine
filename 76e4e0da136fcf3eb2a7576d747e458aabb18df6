@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b48c4f1f_e3a36c7a",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 1246,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-05-14T11:48:11Z",
+      "side": 1,
+      "message": "Done. remove the wrapper macro, type cast at callsite",
+      "parentUuid": "9d81741e_b17b9ce6",
+      "revId": "76e4e0da136fcf3eb2a7576d747e458aabb18df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a1144b6_283903e1",
         "filename": "src/builtins/proxy-set-property.tq",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "76e4e0da136fcf3eb2a7576d747e458aabb18df6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4899c9b_e2fcbef7",
+        "filename": "src/builtins/proxy-set-property.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-05-14T11:48:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a1144b6_283903e1",
+      "revId": "76e4e0da136fcf3eb2a7576d747e458aabb18df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
