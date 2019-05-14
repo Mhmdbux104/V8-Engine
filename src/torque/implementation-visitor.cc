@@ -58,7 +58,7 @@ void ImplementationVisitor::BeginNamespaceFile(Namespace* nspace) {
 
   for (Namespace* n : GlobalContext::Get().GetNamespaces()) {
     source << "#include \"torque-generated/builtins-" +
-                  DashifyString(n->name()) + "-from-dsl-gen.h\"\n";
+                  DashifyString(n->name()) + "-gen-tq.h\"\n";
   }
   source << "\n";
 
@@ -78,7 +78,7 @@ void ImplementationVisitor::BeginNamespaceFile(Namespace* nspace) {
     header << "#include \"src/code-stub-assembler.h\"\n";
   }
   header << "#include \"src/utils.h\"\n";
-  header << "#include \"torque-generated/class-definitions-from-dsl.h\"\n";
+  header << "#include \"torque-generated/field-offsets-tq.h\"\n";
   header << "\n";
 
   header << "namespace v8 {\n"
@@ -499,7 +499,7 @@ void ImplementationVisitor::Visit(Builtin* builtin) {
         << "  TNode<IntPtrT> arguments_length(ChangeInt32ToIntPtr(argc));\n";
     source_out() << "  TNode<RawPtrT> arguments_frame = "
                     "UncheckedCast<RawPtrT>(LoadFramePointer());\n";
-    source_out() << "  BaseBuiltinsFromDSLAssembler::Arguments "
+    source_out() << "  TorqueGeneratedBaseBuiltinsAssembler::Arguments "
                     "torque_arguments(GetFrameArguments(arguments_frame, "
                     "arguments_length));\n";
     source_out() << "  CodeStubArguments arguments(this, torque_arguments);\n";
@@ -1579,7 +1579,7 @@ void ImplementationVisitor::GenerateImplementation(const std::string& dir,
                                                    Namespace* nspace) {
   std::string new_source(nspace->source());
   std::string base_file_name =
-      "builtins-" + DashifyString(nspace->name()) + "-from-dsl-gen";
+      "builtins-" + DashifyString(nspace->name()) + "-gen-tq";
 
   std::string source_file_name = dir + "/" + base_file_name + ".cc";
   ReplaceFileContentsIfDifferent(source_file_name, new_source);
@@ -2856,7 +2856,7 @@ void CompleteFieldSection(FieldSectionType* section,
 
 }  // namespace
 
-void ImplementationVisitor::GenerateClassDefinitions(std::string& file_name) {
+void ImplementationVisitor::GenerateClassFieldOffsets(std::string& file_name) {
   std::stringstream new_contents_stream;
   new_contents_stream << "#ifndef V8_CLASS_BUILTIN_DEFINITIONS_FROM_DSL_H_\n"
                          "#define V8_CLASS_BUILTIN_DEFINITIONS_FROM_DSL_H_\n"
@@ -3039,7 +3039,7 @@ void GenerateClassFieldVerifier(const std::string& class_name,
 
 void ImplementationVisitor::GenerateClassVerifiers(
     const std::string& output_directory) {
-  const char* file_name = "class-verifiers-from-dsl";
+  const char* file_name = "class-verifiers-tq";
   std::stringstream h_contents;
   std::stringstream cc_contents;
   h_contents << "#ifndef V8_CLASS_VERIFIERS_FROM_DSL_H_\n"
@@ -3067,7 +3067,7 @@ void ImplementationVisitor::GenerateClassVerifiers(
   h_contents << namespaces;
   cc_contents << namespaces;
 
-  const char* verifier_class = "ClassVerifiersFromDSL";
+  const char* verifier_class = "TorqueGeneratedClassVerifiers";
 
   h_contents << "class " << verifier_class << "{\n";
   h_contents << " public:\n";
