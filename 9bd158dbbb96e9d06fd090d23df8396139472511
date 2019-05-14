@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32ad18ce_f34d5c84",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-05-14T20:08:46Z",
+      "side": 1,
+      "message": "You don\u0027t need std::max(1, ...) if you\u0027re rounding up. right?\n\nbtw, https://cs.chromium.org/chromium/src/v8/src/base/macros.h?type\u003dcs\u0026q\u003droundup+f:v8\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d373",
+      "range": {
+        "startLine": 804,
+        "startChar": 34,
+        "endLine": 804,
+        "endChar": 42
+      },
+      "revId": "9bd158dbbb96e9d06fd090d23df8396139472511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
