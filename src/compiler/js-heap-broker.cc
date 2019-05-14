@@ -3371,14 +3371,6 @@ ProcessedFeedback const* JSHeapBroker::GetFeedback(
   return it->second;
 }
 
-ElementAccessFeedback const* JSHeapBroker::GetElementAccessFeedback(
-    FeedbackSource const& source) const {
-  ProcessedFeedback const* feedback = GetFeedback(source);
-  if (feedback == nullptr) return nullptr;
-  CHECK_EQ(feedback->kind(), ProcessedFeedback::kElementAccess);
-  return static_cast<ElementAccessFeedback const*>(feedback);
-}
-
 GlobalAccessFeedback const* JSHeapBroker::GetGlobalAccessFeedback(
     FeedbackSource const& source) const {
   ProcessedFeedback const* feedback = GetFeedback(source);
@@ -3436,6 +3428,61 @@ ElementAccessFeedback const* JSHeapBroker::ProcessFeedbackMapsForElementAccess(
   return result;
 }
 
+// ProcessedFeedback const*
+// JSHeapBroker::ProcessFeedbackForPropertyAccess(FeedbackNexus const& nexus) {
+//  /*
+//  if (nexus.ic_state() == UNINITIALIZED) {
+//    return new (broker()->zone()) InsufficientFeedback();
+//  }
+//
+//  MapHandles maps;
+//  if (nexus.ExtractMaps(&maps) == 0) {  // Megamorphic.
+//    return nullptr;
+//  }
+//
+//  maps = GetRelevantReceiverMaps(broker()->isolate(), maps);
+//  if (maps.empty()) {
+//    return new (broker()->zone()) InsufficientFeedback();
+//  }
+//
+//  base::Optional<NameRef> name =
+//      static_name.has_value() ? static_name :
+//      broker()->GetNameFeedback(nexus);
+//  if (name.has_value()) {
+//    return ProcessFeedbackMapsForNamedAccess(maps, mode, *name);
+//  } else if (nexus.GetKeyType() == ELEMENT && nexus.ic_state() != MEGAMORPHIC)
+//  {
+//    return ProcessFeedbackMapsForElementAccess(maps, mode);
+//  } else {
+//    return nullptr;
+//  }
+//  */
+//
+//  if (nexus.ic_state() == UNINITIALIZED) {
+//    return new (zone()) InsufficientFeedback();
+//  } else {
+//    MapHandles receiver_maps;
+//    if (!ExtractReceiverMaps(receiver, effect, nexus, &receiver_maps)) {
+//      processed = new (zone()) InsufficientFeedback();
+//    } else if (!receiver_maps.empty()) {
+//      base::Optional<NameRef> name = broker()->GetNameFeedback(nexus);
+//      if (name.has_value()) {
+//        DCHECK_EQ(nexus.GetKeyType(), PROPERTY);
+//        ZoneVector<PropertyAccessInfo> access_infos(zone());
+//        AccessInfoFactory access_info_factory(broker(), dependencies(),
+//                                              zone());
+//        access_info_factory.ComputePropertyAccessInfos(
+//            receiver_maps, name->object(), access_mode, &access_infos);
+//        processed = new (zone()) NamedAccessFeedback(*name, access_infos);
+//      } else if (nexus.GetKeyType() == ELEMENT &&
+//                 MEGAMORPHIC != nexus.ic_state()) {
+//        processed =
+//            broker()->ProcessFeedbackMapsForElementAccess(receiver_maps);
+//      }
+//    }
+//  }
+//}
+
 GlobalAccessFeedback const* JSHeapBroker::ProcessFeedbackForGlobalAccess(
     FeedbackSource const& source) {
   FeedbackNexus nexus(source.vector, source.slot);
@@ -3485,6 +3532,23 @@ GlobalAccessFeedback const* JSHeapBroker::ProcessFeedbackForGlobalAccess(
 
 std::ostream& operator<<(std::ostream& os, const ObjectRef& ref) {
   return os << ref.data();
+}
+
+base::Optional<NameRef> JSHeapBroker::GetNameFeedback(
+    FeedbackNexus const& nexus) {
+  Name raw_name = nexus.GetName();
+  if (raw_name.is_null()) return base::nullopt;
+  return NameRef(this, handle(raw_name, isolate()));
+}
+
+ElementAccessFeedback const* ProcessedFeedback::AsElementAccess() const {
+  CHECK_EQ(kElementAccess, kind());
+  return static_cast<ElementAccessFeedback const*>(this);
+}
+
+NamedAccessFeedback const* ProcessedFeedback::AsNamedAccess() const {
+  CHECK_EQ(kNamedAccess, kind());
+  return static_cast<NamedAccessFeedback const*>(this);
 }
 
 #undef BIMODAL_ACCESSOR
