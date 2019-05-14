@@ -217,6 +217,10 @@ std::string CapifyStringWithUnderscores(const std::string& camellified_string) {
     if (previousWasLower && isupper(current)) {
       result += "_";
     }
+    if (current == '.' || current == '-') {
+      result += "_";
+      continue;
+    }
     result += toupper(current);
     previousWasLower = (islower(current));
   }
