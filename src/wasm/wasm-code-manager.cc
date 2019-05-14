@@ -10,6 +10,7 @@
 #include "src/base/adapters.h"
 #include "src/base/macros.h"
 #include "src/base/platform/platform.h"
+#include "src/base/small-vector.h"
 #include "src/counters.h"
 #include "src/disassembler.h"
 #include "src/globals.h"
@@ -415,6 +416,42 @@ WasmCodeAllocator::~WasmCodeAllocator() {
                                   committed_code_space());
 }
 
+namespace {
+// On Windows, we cannot commit a region that straddles different reservations
+// of virtual memory. Because we bump-allocate, and because, if we need more
+// memory, we append that memory at the end of the owned_code_space_ list, we
+// traverse that list in reverse order to find the reservation(s) that guide how
+// to chunk the region to commit.
+#if V8_OS_WIN
+constexpr bool kNeedsToSplitRangeByReservations = true;
+#else
+constexpr bool kNeedsToSplitRangeByReservations = false;
+#endif
+
+base::SmallVector<base::AddressRegion, 1> SplitRangeByReservationsIfNeeded(
+    base::AddressRegion range,
+    const std::vector<VirtualMemory>& owned_code_space) {
+  if (!kNeedsToSplitRangeByReservations) return {range};
+
+  Address commit_start = range.begin();
+  Address commit_end = range.end();
+  base::SmallVector<base::AddressRegion, 1> split_ranges;
+  for (auto& vmem : base::Reversed(owned_code_space)) {
+    if (commit_end <= vmem.address() || vmem.end() <= commit_start) continue;
+    Address overlap_start = std::max(commit_start, vmem.address());
+    Address overlap_end = std::min(commit_end, vmem.end());
+    DCHECK_LT(overlap_start, overlap_end);
+    split_ranges.emplace_back(overlap_start, overlap_end - overlap_start);
+    // Opportunistically reduce the commit range. This might terminate the
+    // loop early.
+    if (commit_start == overlap_start) commit_start = overlap_end;
+    if (commit_end == overlap_end) commit_end = overlap_start;
+    if (commit_start >= commit_end) break;
+  }
+  return split_ranges;
+}
+}  // namespace
+
 Vector<byte> WasmCodeAllocator::AllocateForCode(NativeModule* native_module,
                                                 size_t size) {
   base::MutexGuard lock(&mutex_);
@@ -450,6 +487,7 @@ Vector<byte> WasmCodeAllocator::AllocateForCode(NativeModule* native_module,
   const Address commit_page_size = page_allocator->CommitPageSize();
   Address commit_start = RoundUp(code_space.begin(), commit_page_size);
   Address commit_end = RoundUp(code_space.end(), commit_page_size);
+  base::AddressRegion commit_range{commit_start, commit_end - commit_start};
   // {commit_start} will be either code_space.start or the start of the next
   // page. {commit_end} will be the start of the page after the one in which
   // the allocation ends.
@@ -458,37 +496,17 @@ Vector<byte> WasmCodeAllocator::AllocateForCode(NativeModule* native_module,
   // We just need to commit what's not committed. The page in which we
   // start is already committed (or we start at the beginning of a page).
   // The end needs to be committed all through the end of the page.
-  if (commit_start < commit_end) {
+  if (!commit_range.is_empty()) {
     committed_code_space_.fetch_add(commit_end - commit_start);
     // Committed code cannot grow bigger than maximum code space size.
     DCHECK_LE(committed_code_space_.load(), kMaxWasmCodeMemory);
-#if V8_OS_WIN
-    // On Windows, we cannot commit a region that straddles different
-    // reservations of virtual memory. Because we bump-allocate, and because, if
-    // we need more memory, we append that memory at the end of the
-    // owned_code_space_ list, we traverse that list in reverse order to find
-    // the reservation(s) that guide how to chunk the region to commit.
-    for (auto& vmem : base::Reversed(owned_code_space_)) {
-      if (commit_end <= vmem.address() || vmem.end() <= commit_start) continue;
-      Address start = std::max(commit_start, vmem.address());
-      Address end = std::min(commit_end, vmem.end());
-      size_t commit_size = static_cast<size_t>(end - start);
-      if (!code_manager_->Commit(start, commit_size)) {
+    for (base::AddressRegion split_range :
+         SplitRangeByReservationsIfNeeded(commit_range, owned_code_space_)) {
+      if (!code_manager_->Commit(split_range.begin(), split_range.size())) {
         V8::FatalProcessOutOfMemory(nullptr, "wasm code commit");
         UNREACHABLE();
       }
-      // Opportunistically reduce the commit range. This might terminate the
-      // loop early.
-      if (commit_start == start) commit_start = end;
-      if (commit_end == end) commit_end = start;
-      if (commit_start >= commit_end) break;
     }
-#else
-    if (!code_manager_->Commit(commit_start, commit_end - commit_start)) {
-      V8::FatalProcessOutOfMemory(nullptr, "wasm code commit");
-      UNREACHABLE();
-    }
-#endif
   }
   DCHECK(IsAligned(code_space.begin(), kCodeAlignment));
   allocated_code_space_.Merge(code_space);
