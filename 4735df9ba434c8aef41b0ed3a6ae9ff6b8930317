@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b3ccd9d_684af2ad",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-14T12:32:41Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be CurrentSourcePosition::Get()?",
+      "range": {
+        "startLine": 325,
+        "startChar": 32,
+        "endLine": 325,
+        "endChar": 63
+      },
+      "revId": "4735df9ba434c8aef41b0ed3a6ae9ff6b8930317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
