@@ -52,6 +52,24 @@
       "revId": "677b03af9f418c509b886a903126589370146bc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22dfc4f1_2ddb5455",
+        "filename": "src/builtins/string.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-14T11:58:24Z",
+      "side": 1,
+      "message": "Ah yes you\u0027re right; we cannot initialize arrayLength from i after the loop.",
+      "parentUuid": "076942a3_a3054efb",
+      "revId": "677b03af9f418c509b886a903126589370146bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
