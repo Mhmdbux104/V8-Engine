@@ -848,6 +848,8 @@ class Heap {
   void VerifyClearedSlot(HeapObject object, ObjectSlot slot);
 #endif
 
+  StoreBuffer* store_buffer() { return store_buffer_.get(); }
+
   // ===========================================================================
   // Incremental marking API. ==================================================
   // ===========================================================================
@@ -1451,8 +1453,6 @@ class Heap {
 #define ROOT_ACCESSOR(type, name, CamelName) inline void set_##name(type value);
   ROOT_LIST(ROOT_ACCESSOR)
 #undef ROOT_ACCESSOR
-
-  StoreBuffer* store_buffer() { return store_buffer_.get(); }
 
   void set_current_gc_flags(int flags) {
     current_gc_flags_ = flags;
