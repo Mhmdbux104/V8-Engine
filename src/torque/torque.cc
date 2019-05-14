@@ -53,7 +53,7 @@ int WrappedMain(int argc, const char** argv) {
               << ": Lint error: " << error.message << "\n";
   }
 
-  if (!result.lint_errors.empty()) v8::base::OS::Abort();
+  // if (!result.lint_errors.empty()) v8::base::OS::Abort();
 
   return 0;
 }
