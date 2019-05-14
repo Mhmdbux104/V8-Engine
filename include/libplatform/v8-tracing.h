@@ -18,6 +18,7 @@ namespace v8 {
 
 namespace base {
 class Mutex;
+class SharedMutex;
 }  // namespace base
 
 namespace platform {
@@ -283,7 +284,8 @@ class V8_PLATFORM_EXPORT TracingController
   std::unordered_set<v8::TracingController::TraceStateObserver*> observers_;
   std::atomic_bool recording_{false};
 #ifdef V8_USE_PERFETTO
-  std::atomic_bool perfetto_recording_{false};
+  bool perfetto_recording_{false};
+  std::unique_ptr<base::SharedMutex> start_stop_mutex_;
   std::unique_ptr<PerfettoTracingController> perfetto_tracing_controller_;
 #endif
 
