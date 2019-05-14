@@ -26,7 +26,8 @@ class DecompressionEliminationTest : public GraphTest {
  protected:
   Reduction Reduce(Node* node) {
     StrictMock<MockAdvancedReducerEditor> editor;
-    DecompressionElimination decompression_elimination(&editor);
+    DecompressionElimination decompression_elimination(&editor, graph(),
+                                                       machine());
     return decompression_elimination.Reduce(node);
   }
   MachineOperatorBuilder* machine() { return &machine_; }
@@ -247,6 +248,74 @@ TEST_F(DecompressionEliminationTest,
   Reduction r = Reduce(changeToCompressed);
   ASSERT_TRUE(r.Changed());
   EXPECT_EQ(load, r.replacement());
+}
+
+// -----------------------------------------------------------------------------
+// Comparison of two decompressions
+
+TEST_F(DecompressionEliminationTest, TwoDecompressionComparison) {
+  // Skip test if pointer compression is not enabled
+  if (!COMPRESS_POINTERS_BOOL) {
+    return;
+  }
+
+  // Define variables
+  Node* const control = graph()->start();
+  Node* object = Parameter(Type::Any(), 0);
+  Node* effect = graph()->start();
+  Node* index = Parameter(Type::UnsignedSmall(), 1);
+
+  const Operator* comparisonOps[] = {
+      machine()->Word64Equal(),           machine()->Int64LessThan(),
+      machine()->Int64LessThanOrEqual(),  machine()->Uint64LessThan(),
+      machine()->Uint64LessThanOrEqual(), machine()->Float64Equal(),
+      machine()->Float64LessThan(),       machine()->Float64LessThanOrEqual()};
+
+  const IrOpcode::Value comparisonOpcodes32bits[] = {
+      IrOpcode::kWord32Equal,           IrOpcode::kInt32LessThan,
+      IrOpcode::kInt32LessThanOrEqual,  IrOpcode::kUint32LessThan,
+      IrOpcode::kUint32LessThanOrEqual, IrOpcode::kFloat32Equal,
+      IrOpcode::kFloat32LessThan,       IrOpcode::kFloat32LessThanOrEqual};
+
+  const Operator* DecompressionOps[] = {
+      machine()->ChangeCompressedToTagged(),
+      machine()->ChangeCompressedSignedToTaggedSigned(),
+      machine()->ChangeCompressedPointerToTaggedPointer()};
+
+  const ElementAccess ElementAccesses[] = {
+      {kTaggedBase, kTaggedSize, Type::Any(), MachineType::AnyTagged(),
+       kNoWriteBarrier},
+      {kTaggedBase, kTaggedSize, Type::Any(), MachineType::TaggedSigned(),
+       kNoWriteBarrier},
+      {kTaggedBase, kTaggedSize, Type::Any(), MachineType::TaggedPointer(),
+       kNoWriteBarrier}};
+
+  ASSERT_EQ(arraysize(DecompressionOps), arraysize(ElementAccesses));
+
+  // For every comparison
+  for (size_t i = 0; i < arraysize(comparisonOps); ++i) {
+    // For every decompression (lhs)
+    for (size_t j = 0; j < arraysize(DecompressionOps); ++j) {
+      // For every decompression (rhs)
+      for (size_t k = 0; k < arraysize(DecompressionOps); ++k) {
+        // Create the graph
+        Node* load1 =
+            graph()->NewNode(simplified()->LoadElement(ElementAccesses[j]),
+                             object, index, effect, control);
+        Node* changeToTagged1 = graph()->NewNode(DecompressionOps[j], load1);
+        Node* load2 =
+            graph()->NewNode(simplified()->LoadElement(ElementAccesses[k]),
+                             object, index, effect, control);
+        Node* changeToTagged2 = graph()->NewNode(DecompressionOps[j], load2);
+        Node* comparison = graph()->NewNode(comparisonOps[i], changeToTagged1,
+                                            changeToTagged2);
+        // Reduce
+        Reduction r = Reduce(comparison);
+        ASSERT_TRUE(r.Changed());
+        EXPECT_EQ(r.replacement()->opcode(), comparisonOpcodes32bits[i]);
+      }
+    }
+  }
 }
 
 }  // namespace compiler
