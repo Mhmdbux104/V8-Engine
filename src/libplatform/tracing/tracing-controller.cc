@@ -71,6 +71,9 @@ TracingController::~TracingController() {
 void TracingController::Initialize(TraceBuffer* trace_buffer) {
   trace_buffer_.reset(trace_buffer);
   mutex_.reset(new base::Mutex());
+#ifdef V8_USE_PERFETTO
+  start_stop_mutex_ = base::make_unique<base::SharedMutex>();
+#endif  // V8_USE_PERFETTO
 }
 
 int64_t TracingController::CurrentTimestampMicroseconds() {
@@ -129,6 +132,43 @@ void AddArgsToTraceProto(
     }
   }
 }
+
+void ConvertTempTraceRecordToTraceEvent(
+    TempTraceRecord* trace_record,
+    ::perfetto::protos::pbzero::ChromeTraceEvent* trace_event) {
+  trace_event->set_name(trace_record->name);
+  trace_event->set_timestamp(trace_record->timestamp);
+  trace_event->set_phase(trace_record->phase);
+  trace_event->set_thread_id(trace_record->thread_id);
+  trace_event->set_duration(trace_record->duration);
+  trace_event->set_thread_duration(trace_record->thread_duration);
+  if (trace_record->scope) trace_event->set_scope(trace_record->scope);
+  trace_event->set_id(trace_record->id);
+  trace_event->set_flags(trace_record->flags);
+  if (trace_record->category_enabled_flag) {
+    const char* category_group_name = TracingController::GetCategoryGroupName(
+        trace_record->category_enabled_flag);
+    DCHECK_NOT_NULL(category_group_name);
+    trace_event->set_category_group_name(category_group_name);
+  }
+  trace_event->set_process_id(trace_record->process_id);
+  trace_event->set_thread_timestamp(trace_record->thread_timestamp);
+  trace_event->set_bind_id(trace_record->bind_id);
+
+  std::unique_ptr<v8::ConvertableToTraceFormat> convertables[kTraceMaxNumArgs];
+  for (int i = 0; i < trace_record->num_args; i++) {
+    if (trace_record->arg_types[i] == TRACE_VALUE_TYPE_CONVERTABLE) {
+      convertables[i] = std::unique_ptr<v8::ConvertableToTraceFormat>(
+          trace_record->arg_convertables[i]);
+    }
+  }
+
+  // TODO(petermarshall): Who owns the arg_convertables at this point?
+  AddArgsToTraceProto(trace_event, trace_record->num_args,
+                      trace_record->arg_names, trace_record->arg_types,
+                      trace_record->arg_values, convertables);
+}
+
 #endif  // V8_USE_PERFETTO
 
 }  // namespace
@@ -155,47 +195,91 @@ uint64_t TracingController::AddTraceEventWithTimestamp(
     std::unique_ptr<v8::ConvertableToTraceFormat>* arg_convertables,
     unsigned int flags, int64_t timestamp) {
   int64_t cpu_now_us = CurrentCpuTimestampMicroseconds();
+  uint64_t handle = 0;
 
 #ifdef V8_USE_PERFETTO
-  if (perfetto_recording_.load()) {
-    ::perfetto::TraceWriter* writer =
-        perfetto_tracing_controller_->GetOrCreateThreadLocalWriter();
-    // TODO(petermarshall): We shouldn't start one packet for each event.
-    // We should try to bundle them together in one bundle.
-    auto packet = writer->NewTracePacket();
-    auto* trace_event_bundle = packet->set_chrome_events();
-    auto* trace_event = trace_event_bundle->add_trace_events();
+  // TODO(petermarshall): Taking a lock for every trace event is not great. We
+  // need to figure out how to finalize all the TraceWriter objects properly.
 
-    trace_event->set_name(name);
-    trace_event->set_timestamp(timestamp);
-    // TODO(petermarshall): Deal with instant (X) vs B/E events. Need to return
-    // a handle that can be used to edit the event in
-    // UpdateTraceEventDuration().
-    trace_event->set_phase(phase);
-    trace_event->set_thread_id(base::OS::GetCurrentThreadId());
-    trace_event->set_duration(0);
-    trace_event->set_thread_duration(0);
-    if (scope) trace_event->set_scope(scope);
-    trace_event->set_id(id);
-    trace_event->set_flags(flags);
-    if (category_enabled_flag) {
-      const char* category_group_name =
-          GetCategoryGroupName(category_enabled_flag);
-      DCHECK_NOT_NULL(category_group_name);
-      trace_event->set_category_group_name(category_group_name);
+  // The shared lock here ensures that the main thread will not stop tracing
+  // while we are writing this trace event, meaning that the value of
+  // perfetto_recording_ and and the TraceWriter will be valid until we have
+  // finished writing this trace event.
+  base::SharedMutexGuard<base::MutexSharedType::kShared> guard(
+      start_stop_mutex_.get());
+  if (perfetto_recording_) {
+    if (phase != TRACE_EVENT_PHASE_COMPLETE) {
+      ::perfetto::TraceWriter* writer =
+          perfetto_tracing_controller_->GetOrCreateThreadLocalWriter();
+      // TODO(petermarshall): We shouldn't start one packet for each event.
+      // We should try to bundle them together in one bundle.
+      auto packet = writer->NewTracePacket();
+      auto* trace_event_bundle = packet->set_chrome_events();
+      auto* trace_event = trace_event_bundle->add_trace_events();
+
+      trace_event->set_name(name);
+      trace_event->set_timestamp(timestamp);
+      trace_event->set_phase(phase);
+      trace_event->set_thread_id(base::OS::GetCurrentThreadId());
+      trace_event->set_duration(0);
+      trace_event->set_thread_duration(0);
+      if (scope) trace_event->set_scope(scope);
+      trace_event->set_id(id);
+      trace_event->set_flags(flags);
+      if (category_enabled_flag) {
+        const char* category_group_name =
+            GetCategoryGroupName(category_enabled_flag);
+        DCHECK_NOT_NULL(category_group_name);
+        trace_event->set_category_group_name(category_group_name);
+      }
+      trace_event->set_process_id(base::OS::GetCurrentProcessId());
+      trace_event->set_thread_timestamp(cpu_now_us);
+      trace_event->set_bind_id(bind_id);
+
+      AddArgsToTraceProto(trace_event, num_args, arg_names, arg_types,
+                          arg_values, arg_convertables);
+
+      packet->Finalize();
+    } else {
+      // It is a Complete event. We need to create a TempTraceRecord. For a
+      // handle we just use the index into the unfinished event stack.
+
+      // 'Complete'/'X' events expect a handle to be returned that can be used
+      // with UpdateTraceEventDuration() to set their duration when they finish.
+      // This isn't directly compatible with Perfetto so we need to maintain a
+      // thread-local stack of unfinished Complete events.
+      TempTraceRecord* temp_trace_object =
+          perfetto_tracing_controller_->NewUnfinishedCompleteEvent(&handle);
+      CHECK_NOT_NULL(temp_trace_object);
+
+      temp_trace_object->name = name;
+      temp_trace_object->timestamp = timestamp;
+      temp_trace_object->phase = phase;
+      temp_trace_object->thread_id = base::OS::GetCurrentThreadId();
+      temp_trace_object->duration = 0;
+      temp_trace_object->thread_duration = 0;
+      temp_trace_object->scope = scope;
+      temp_trace_object->id = id;
+      temp_trace_object->flags = flags;
+      temp_trace_object->category_enabled_flag = category_enabled_flag;
+      temp_trace_object->process_id = base::OS::GetCurrentProcessId();
+      temp_trace_object->thread_timestamp = cpu_now_us;
+      temp_trace_object->bind_id = bind_id;
+      temp_trace_object->num_args = num_args;
+      DCHECK_LE(num_args, kTraceMaxNumArgs);
+      for (int i = 0; i < num_args; i++) {
+        temp_trace_object->arg_names[i] = arg_names[i];
+        temp_trace_object->arg_types[i] = arg_types[i];
+        temp_trace_object->arg_values[i] = arg_values[i];
+        if (arg_types[i] == TRACE_VALUE_TYPE_CONVERTABLE) {
+          temp_trace_object->arg_convertables[i] =
+              arg_convertables[i].release();
+        }
+      }
     }
-    trace_event->set_process_id(base::OS::GetCurrentProcessId());
-    trace_event->set_thread_timestamp(cpu_now_us);
-    trace_event->set_bind_id(bind_id);
-
-    AddArgsToTraceProto(trace_event, num_args, arg_names, arg_types, arg_values,
-                        arg_convertables);
-
-    packet->Finalize();
   }
 #endif  // V8_USE_PERFETTO
 
-  uint64_t handle = 0;
   if (recording_.load(std::memory_order_acquire)) {
     TraceObject* trace_object = trace_buffer_->AddTraceEvent(&handle);
     if (trace_object) {
@@ -219,28 +303,27 @@ void TracingController::UpdateTraceEventDuration(
 #ifdef V8_USE_PERFETTO
   // TODO(petermarshall): Should we still record the end of unfinished events
   // when tracing has stopped?
-  if (perfetto_recording_.load()) {
-    // TODO(petermarshall): We shouldn't start one packet for each event. We
-    // should try to bundle them together in one bundle.
-    auto* writer = perfetto_tracing_controller_->GetOrCreateThreadLocalWriter();
+  // TODO(petermarshall): We shouldn't start one packet for each event. We
+  // should try to bundle them together in one bundle.
+  base::SharedMutexGuard<base::MutexSharedType::kShared> guard(
+      start_stop_mutex_.get());
+  if (perfetto_recording_) {
+    ::perfetto::TraceWriter* writer =
+        perfetto_tracing_controller_->GetOrCreateThreadLocalWriter();
 
     auto packet = writer->NewTracePacket();
     auto* trace_event_bundle = packet->set_chrome_events();
     auto* trace_event = trace_event_bundle->add_trace_events();
 
-    // TODO(petermarshall): Properly deal with begin/end events by using a
-    // thread-local stack of pending events like
-    // chrome_bundle_thread_local_event_sink.cc does.
-    trace_event->set_phase('E');
-    if (category_enabled_flag) {
-      const char* category_group_name =
-          GetCategoryGroupName(category_enabled_flag);
-      DCHECK_NOT_NULL(category_group_name);
-      trace_event->set_category_group_name(category_group_name);
-    }
-    trace_event->set_name(name);
-    trace_event->set_timestamp(now_us);
-    trace_event->set_thread_timestamp(cpu_now_us);
+    // TODO(petermarshall): The handle here is wrong because it is the handle
+    // for the legacy tracing controller, not perfetto. We can't remember both
+    // but we run both controllers side-by-side right now. This will be removed
+    // when the don't run side-by-side anymore.
+    TempTraceRecord* temp_trace_record =
+        perfetto_tracing_controller_->GetAndRemoveEventByHandle(handle);
+    temp_trace_record->UpdateDuration(now_us, cpu_now_us);
+    ConvertTempTraceRecordToTraceEvent(temp_trace_record, trace_event);
+    packet->Finalize();
   }
 #endif  // V8_USE_PERFETTO
 
@@ -276,8 +359,12 @@ void TracingController::StartTracing(TraceConfig* trace_config) {
   ds_config->set_name("v8.trace_events");
 
   // TODO(petermarshall): Set all the params from |perfetto_trace_config|.
-  perfetto_tracing_controller_->StartTracing(perfetto_trace_config);
-  perfetto_recording_.store(true);
+  {
+    base::SharedMutexGuard<base::MutexSharedType::kExclusive> guard(
+        start_stop_mutex_.get());
+    perfetto_tracing_controller_->StartTracing(perfetto_trace_config);
+    perfetto_recording_ = true;
+  }
 #endif  // V8_USE_PERFETTO
 
   trace_config_.reset(trace_config);
@@ -310,9 +397,18 @@ void TracingController::StopTracing() {
   }
 
 #ifdef V8_USE_PERFETTO
-  perfetto_recording_.store(false);
-  perfetto_tracing_controller_->StopTracing();
-  perfetto_tracing_controller_.reset();
+  {
+    // Taking the exclusive lock here ensures that all other threads are not
+    // currently writing trace events in AddTraceEvent(). StopTracing() deletes
+    // the TraceWriters that threads need to create trace events, so we wait for
+    // them all to finish their critical section in AddTraceEvent() before
+    // stopping tracing.
+    base::SharedMutexGuard<base::MutexSharedType::kExclusive> guard(
+        start_stop_mutex_.get());
+    perfetto_recording_ = false;
+    perfetto_tracing_controller_->StopTracing();
+    perfetto_tracing_controller_.reset();
+  }
 #endif  // V8_USE_PERFETTO
 
   {

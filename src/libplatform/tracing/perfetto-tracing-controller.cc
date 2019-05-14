@@ -16,6 +16,10 @@ namespace v8 {
 namespace platform {
 namespace tracing {
 
+thread_local size_t PerfettoTracingController::unfinished_stack_index_ = 0;
+thread_local TempTraceRecord
+    PerfettoTracingController::unfinished_complete_events_[kCompleteStackSize];
+
 PerfettoTracingController::PerfettoTracingController()
     : writer_key_(base::Thread::CreateThreadLocalKey()),
       producer_ready_semaphore_(0),
@@ -104,6 +108,8 @@ PerfettoTracingController::GetOrCreateThreadLocalWriter() {
     return static_cast<::perfetto::TraceWriter*>(
         base::Thread::GetExistingThreadLocal(writer_key_));
   }
+  // TODO(petermarshall): We never actually remove the trace writer from the
+  // TLS so it will point to an invalid object if we re-start tracing.
 
   // We leak the TraceWriter objects created for each thread. Perfetto has a
   // way of getting events from leaked TraceWriters and we can avoid needing a
@@ -113,6 +119,21 @@ PerfettoTracingController::GetOrCreateThreadLocalWriter() {
 
   base::Thread::SetThreadLocal(writer_key_, writer);
   return writer;
+}
+
+TempTraceRecord* PerfettoTracingController::NewUnfinishedCompleteEvent(
+    uint64_t* index_out) {
+  if (unfinished_stack_index_ == kCompleteStackSize) return nullptr;
+  *index_out = unfinished_stack_index_;
+  return &unfinished_complete_events_[unfinished_stack_index_++];
+}
+
+TempTraceRecord* PerfettoTracingController::GetAndRemoveEventByHandle(
+    uint64_t handle) {
+  USE(handle);
+  // TODO(petermarshall): Check that the handle is correct once we only run
+  // perfetto and not the legacy tracing controller.
+  return &unfinished_complete_events_[--unfinished_stack_index_];
 }
 
 void PerfettoTracingController::OnProducerReady() {
