@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5cfe286e_2f623e22",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-05-14T17:43:12Z",
+      "side": 1,
+      "message": "Noone will notice the comment. Please follow the deprecation procedure\nhttps://v8.dev/docs/api#how-to-change-v8%E2%80%99s-public-api\nYou also need to make the method non-pure, so implementers can stop overriding it.",
+      "revId": "e5116dcb2f3bbee4a00c0a7dc402ae48cd01e881",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
