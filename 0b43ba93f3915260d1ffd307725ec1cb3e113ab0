@@ -22,6 +22,30 @@
       "revId": "0b43ba93f3915260d1ffd307725ec1cb3e113ab0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1b17f64_6913cf33",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1251,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-05-14T12:02:30Z",
+      "side": 1,
+      "message": "It was not an intentional change. However, I think this line was a nop, and it does not matter that I removed it.",
+      "parentUuid": "2c9131dc_bebe9326",
+      "range": {
+        "startLine": 1250,
+        "startChar": 0,
+        "endLine": 1251,
+        "endChar": 76
+      },
+      "revId": "0b43ba93f3915260d1ffd307725ec1cb3e113ab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
