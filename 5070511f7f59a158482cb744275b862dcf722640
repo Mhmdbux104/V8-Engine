@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46b3c389_a4464e9d",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-05-14T20:00:04Z",
+      "side": 1,
+      "message": "Nit: DCHECK_EQ",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 8
+      },
+      "revId": "5070511f7f59a158482cb744275b862dcf722640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce6a8690_97598116",
+        "filename": "src/profiler/cpu-profiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-05-14T20:00:04Z",
+      "side": 1,
+      "message": "Could you put this as a member of CpuProfiler directly? Given it counts the number of active CPU profilers (all of them are now considered \u0027active\u0027 from the POV of listening to code events) that seems appropriate",
+      "range": {
+        "startLine": 274,
+        "startChar": 2,
+        "endLine": 274,
+        "endChar": 16
+      },
+      "revId": "5070511f7f59a158482cb744275b862dcf722640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00666626_5c410476",
+        "filename": "src/profiler/profile-generator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-05-14T20:00:04Z",
+      "side": 1,
+      "message": "Not used?",
+      "range": {
+        "startLine": 485,
+        "startChar": 6,
+        "endLine": 485,
+        "endChar": 24
+      },
+      "revId": "5070511f7f59a158482cb744275b862dcf722640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
