@@ -10,6 +10,7 @@
 #include <memory>
 #include <vector>
 
+#include "include/libplatform/v8-tracing.h"  // For kTraceMaxNumArgs
 #include "src/base/platform/platform.h"
 #include "src/base/platform/semaphore.h"
 
@@ -26,6 +27,33 @@ namespace tracing {
 class PerfettoJSONConsumer;
 class PerfettoProducer;
 class PerfettoTaskRunner;
+
+struct TempTraceRecord {
+  const char* name;
+  int64_t timestamp;
+  char phase;
+  int thread_id;
+  uint64_t duration;
+  uint64_t thread_duration;
+  const char* scope;
+  uint64_t id;
+  unsigned int flags;
+  const uint8_t* category_enabled_flag;
+  int process_id;
+  int64_t thread_timestamp;
+  uint64_t bind_id;
+  int num_args;
+  const char* arg_names[kTraceMaxNumArgs];
+  uint8_t arg_types[kTraceMaxNumArgs];
+  uint64_t arg_values[kTraceMaxNumArgs];
+  // Takes ownerships of these convertables.
+  v8::ConvertableToTraceFormat* arg_convertables[kTraceMaxNumArgs];
+
+  void UpdateDuration(int64_t now_timestamp, int64_t now_thread_timestamp) {
+    duration = now_timestamp - timestamp;
+    thread_duration = now_thread_timestamp - thread_timestamp;
+  }
+};
 
 // This is the top-level interface for performing tracing with perfetto. The
 // user of this class should call StartTracing() to start tracing, and
@@ -50,6 +78,17 @@ class PerfettoTracingController {
   // PerfettoTracingController creates and owns the TraceWriter.
   ::perfetto::TraceWriter* GetOrCreateThreadLocalWriter();
 
+  // Adds a TempTraceRecord to the pending event stack. Sets |index_out| to
+  // the index of the TempTraceRecord on the event stack. If the stack is full,
+  // returns nullptr and does not set index_out.
+  TempTraceRecord* NewPendingEvent(uint64_t* index_out);
+
+  // Retrieves a TempTraceRecord from the pending event stack. The handle
+  // must reference the top object in the stack. Removes the object from the
+  // stack; calling NewPendingEvent() will invalidate the result of this
+  // function.
+  TempTraceRecord* GetAndRemoveEventByHandle(uint64_t handle);
+
  private:
   // Signals the producer_ready_semaphore_.
   void OnProducerReady();
@@ -70,6 +109,18 @@ class PerfettoTracingController {
 
   // TODO(petermarshall): pass this in instead.
   std::ofstream trace_file_;
+
+  // Same depth that Chrome uses. This is essentially the maximum number of
+  // nested 'X' trace events that perfetto can handle.
+  static constexpr size_t kPendingStackSize = 30;
+  // Thread-local stack of pending 'X' events which come in two parts - begin
+  // and end, but we haven't received the end part yet.
+  base::Thread::LocalStorageKey pending_events_stack_key_;
+  // Index of the next free slot in the pending events stack. There are no free
+  // slots if the pending events index == kPendingStackSize.
+  base::Thread::LocalStorageKey pending_events_index_key_;
+  TempTraceRecord* pending_events_stack() const;
+  void InitializeThreadLocals();
 
   DISALLOW_COPY_AND_ASSIGN(PerfettoTracingController);
 };
