@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34f881f5_4ad998d7",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2721,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-14T13:11:50Z",
+      "side": 1,
+      "message": "nit: Could probably be a std::move, as the string gets copied twice otherwise. Tobias will know for sure though.",
+      "range": {
+        "startLine": 2721,
+        "startChar": 57,
+        "endLine": 2721,
+        "endChar": 62
+      },
+      "revId": "b15151597a54cc71469e1f48722f77e9d42ea3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
