@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37c0331f_ff18a890",
+        "filename": "src/compiler/decompression-elimination.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-05-14T12:17:31Z",
+      "side": 1,
+      "message": "Coming in a following CL.",
+      "range": {
+        "startLine": 39,
+        "startChar": 9,
+        "endLine": 39,
+        "endChar": 46
+      },
+      "revId": "35a92228f0eead137a4c1b6ade55973ca544d035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
