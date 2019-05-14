@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60b49306_e83624f0",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-05-14T10:33:02Z",
+      "side": 1,
+      "message": "Can\u0027t we remove API completely now?",
+      "revId": "04cb65dc45ca1123cff4f403e049067528bf89db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
