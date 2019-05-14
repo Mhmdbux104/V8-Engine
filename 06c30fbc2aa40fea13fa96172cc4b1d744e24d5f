@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ce1bf8d_44eb9613",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-05-14T16:40:00Z",
+      "side": 1,
+      "message": "The parent class should be {CancelableTask}. You can use Isolate::cancelable_task_manager() as the CancelableTaskManager.\n\nUsing {CancelableTask} allows you to abort the task when the Isolate tears down. Otherwise the task could execute when the isolate is already gone. In general, any task in V8 should be a {CancelableTask}.",
+      "range": {
+        "startLine": 75,
+        "startChar": 48,
+        "endLine": 75,
+        "endChar": 52
+      },
+      "revId": "06c30fbc2aa40fea13fa96172cc4b1d744e24d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8e80a49_92b55d2b",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-05-14T16:40:00Z",
+      "side": 1,
+      "message": "Here you could use an early continue (similar to an early return) to reduce the indentation level. In general this makes code more readable.",
+      "range": {
+        "startLine": 1168,
+        "startChar": 4,
+        "endLine": 1168,
+        "endChar": 65
+      },
+      "revId": "06c30fbc2aa40fea13fa96172cc4b1d744e24d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0345f21d_b95ccd83",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1170,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-05-14T16:40:00Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 1170,
+        "startChar": 6,
+        "endLine": 1170,
+        "endChar": 32
+      },
+      "revId": "06c30fbc2aa40fea13fa96172cc4b1d744e24d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57105e7f_68d06887",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1191,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-05-14T16:40:00Z",
+      "side": 1,
+      "message": "When I did parallel compilation of wasm functions, I got told that when background work is blocking the main thread, the main thread should participate in the work. Thereby you guarantee progress, even when all background tasks are busy doing something else.",
+      "range": {
+        "startLine": 1191,
+        "startChar": 4,
+        "endLine": 1191,
+        "endChar": 21
+      },
+      "revId": "06c30fbc2aa40fea13fa96172cc4b1d744e24d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea61748a_84f7ca07",
+        "filename": "src/wasm/wasm-import-wrapper-cache.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-05-14T16:40:00Z",
+      "side": 1,
+      "message": "I think it should be possible to do this completely without a lock.\n* All CacheKeys can be calculated ahead of time, and they can also be entered in the {entry_map_} ahead of time.\n* Once the {entry_map_} contains all keys, the wrappers can be stored in the map in parallel. As each key exists only once, there should not be a collision in the {entry_map_} anymore.\n\nWhat do you think?",
+      "revId": "06c30fbc2aa40fea13fa96172cc4b1d744e24d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76709fee_7a3c7eb1",
+        "filename": "src/wasm/wasm-import-wrapper-cache.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-05-14T16:40:00Z",
+      "side": 1,
+      "message": "Do you need the lock here? Is this function called while the {entry_map_} is still changing?",
+      "revId": "06c30fbc2aa40fea13fa96172cc4b1d744e24d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
