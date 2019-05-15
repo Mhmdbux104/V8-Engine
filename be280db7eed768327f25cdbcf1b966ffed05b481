@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b2369cf_ad01b23a",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-15T12:51:08Z",
+      "side": 1,
+      "message": "Note: This include was already missing before, as {base::AddressRegion} is already being used in the {DisjointAllocationPool}.",
+      "revId": "be280db7eed768327f25cdbcf1b966ffed05b481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
