@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "96adfe8b_10afc39a",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1191,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-05-15T11:09:25Z",
+      "side": 1,
+      "message": "Ah thanks for reminding me, Andreas. We should do that, e.g. by having a workqueue from which the main thread also pulls work.",
+      "parentUuid": "1778db04_860cf2b2",
+      "range": {
+        "startLine": 1191,
+        "startChar": 4,
+        "endLine": 1191,
+        "endChar": 21
+      },
+      "revId": "06c30fbc2aa40fea13fa96172cc4b1d744e24d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea61748a_84f7ca07",
         "filename": "src/wasm/wasm-import-wrapper-cache.cc",
         "patchSetId": 2
