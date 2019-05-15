@@ -478,8 +478,10 @@ static void SortIndices(Isolate* isolate, Handle<FixedArray> indices,
   AtomicSlot end(start + sort_size);
   std::sort(start, end, [isolate](Tagged_t elementA, Tagged_t elementB) {
 #ifdef V8_COMPRESS_POINTERS
-    Object a(DecompressTaggedAny(isolate->isolate_root(), elementA));
-    Object b(DecompressTaggedAny(isolate->isolate_root(), elementB));
+    Object a(DecompressTaggedAny<OnHeapAddressKind::kIsolateRoot>(
+        isolate->isolate_root(), elementA));
+    Object b(DecompressTaggedAny<OnHeapAddressKind::kIsolateRoot>(
+        isolate->isolate_root(), elementB));
 #else
     Object a(elementA);
     Object b(elementB);

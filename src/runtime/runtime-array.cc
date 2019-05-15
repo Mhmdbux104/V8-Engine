@@ -16,6 +16,7 @@
 #include "src/objects/arguments-inl.h"
 #include "src/objects/hash-table-inl.h"
 #include "src/objects/js-array-inl.h"
+#include "src/objects/slots-atomic-inl.h"
 #include "src/prototype.h"
 #include "src/runtime/runtime-utils.h"
 
@@ -278,42 +279,43 @@ Object RemoveArrayHoles(Isolate* isolate, Handle<JSReceiver> receiver,
     // Split elements into defined, undefined and the_hole, in that order.  Only
     // count locations for undefined and the hole, and fill them afterwards.
     WriteBarrierMode write_barrier = elements->GetWriteBarrierMode(no_gc);
-    unsigned int undefs = limit;
-    unsigned int holes = limit;
-    // Assume most arrays contain no holes and undefined values, so minimize the
-    // number of stores of non-undefined, non-the-hole values.
-    for (unsigned int i = 0; i < undefs; i++) {
-      Object current = elements->get(i);
-      if (current->IsTheHole(isolate)) {
-        holes--;
-        undefs--;
-      } else if (current->IsUndefined(isolate)) {
-        undefs--;
-      } else {
-        continue;
-      }
-      // Position i needs to be filled.
-      while (undefs > i) {
-        current = elements->get(undefs);
-        if (current->IsTheHole(isolate)) {
-          holes--;
-          undefs--;
-        } else if (current->IsUndefined(isolate)) {
-          undefs--;
-        } else {
-          elements->set(i, current, write_barrier);
-          break;
-        }
-      }
-    }
-    result = undefs;
-    while (undefs < holes) {
-      elements->set_undefined(isolate, undefs);
-      undefs++;
-    }
-    while (holes < limit) {
-      elements->set_the_hole(isolate, holes);
-      holes++;
+
+    ObjectSlot start(elements.RawFieldOfElementAt(0));
+    unsigned int undefs = 0;
+    unsigned int holes = 0;
+    ObjectSlot start_of_undefined(std::remove_if(
+        AtomicSlot(start), AtomicSlot(start + limit),
+        [&holes, &undefs, isolate](Tagged_t element) {
+          if (HAS_SMI_TAG(element)) return false;
+#ifdef V8_COMPRESS_POINTERS
+          Object current(
+              DecompressTaggedPointer<OnHeapAddressKind::kIsolateRoot>(
+                  isolate->isolate_root(), element));
+#else
+          Object current(element);
+#endif
+          if (current.IsTheHole(isolate)) {
+            ++holes;
+            return true;
+
+          } else if (current.IsUndefined(isolate)) {
+            ++undefs;
+            return true;
+          }
+          return false;
+        }));
+    ObjectSlot start_of_holes(start_of_undefined + undefs);
+    DCHECK_EQ(start_of_holes + holes, start + limit);
+    // Set result to the end of non-holey elements.
+    result = limit - holes;
+    MemsetTagged(start_of_undefined, ReadOnlyRoots(isolate).undefined_value(),
+                 undefs);
+    MemsetTagged(start_of_holes, ReadOnlyRoots(isolate).the_hole_value(),
+                 holes);
+
+    if (write_barrier != SKIP_WRITE_BARRIER) {
+      isolate->heap()->WriteBarrierForRange(elements, start,
+                                            start_of_undefined);
     }
   }
 
