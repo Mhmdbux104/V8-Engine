@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a757ceb8_0e053c42",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-05-15T18:44:16Z",
+      "side": 1,
+      "message": "This is Address to allow unit testing, right?",
+      "range": {
+        "startLine": 643,
+        "startChar": 0,
+        "endLine": 643,
+        "endChar": 7
+      },
+      "revId": "83e40623bfe368b864560716da1cdb15949b3f95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c8b6d06_b4dc201c",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-05-15T18:44:16Z",
+      "side": 1,
+      "message": "Maybe make the whole class V8_EXPORT_PRIVATE? Then the annotations from the methods can be removed.",
+      "range": {
+        "startLine": 237,
+        "startChar": 6,
+        "endLine": 237,
+        "endChar": 24
+      },
+      "revId": "83e40623bfe368b864560716da1cdb15949b3f95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8180991e_8db33084",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-05-15T18:44:16Z",
+      "side": 1,
+      "message": "nit: const method (should not need to change the data structure)",
+      "range": {
+        "startLine": 243,
+        "startChar": 25,
+        "endLine": 243,
+        "endChar": 33
+      },
+      "revId": "83e40623bfe368b864560716da1cdb15949b3f95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eba01623_d4611437",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-05-15T18:44:16Z",
+      "side": 1,
+      "message": "nit: const method (should not need to change the data structure)",
+      "range": {
+        "startLine": 244,
+        "startChar": 28,
+        "endLine": 244,
+        "endChar": 62
+      },
+      "revId": "83e40623bfe368b864560716da1cdb15949b3f95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
