@@ -22,6 +22,30 @@
       "revId": "bb72dad538a0e7bf8baf57c9b2e1eed090a795e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c20d4656_2a7122a3",
+        "filename": "src/compiler/decompression-elimination.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-05-15T10:11:11Z",
+      "side": 1,
+      "message": "Uploading a new patchset with just Word64Equal as the comparison.",
+      "parentUuid": "273b68ba_1f313027",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 55
+      },
+      "revId": "bb72dad538a0e7bf8baf57c9b2e1eed090a795e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
