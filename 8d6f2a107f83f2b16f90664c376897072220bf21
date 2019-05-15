@@ -16,6 +16,24 @@
       "revId": "8d6f2a107f83f2b16f90664c376897072220bf21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9652198_5b628826",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 3374,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-15T11:34:58Z",
+      "side": 1,
+      "message": "Alternatively, perhaps we can set\nv8_enable_fast_torque \u003d v8_enable_fast_mksnapshot\nas a default. Then folks who set v8_enable_fast_mksnapshot will get the (probably) desired behavior automatically, but you can still set it individually if you just want to debug Torque or mksnapshot, for example.",
+      "parentUuid": "4ac592a6_33e69f06",
+      "revId": "8d6f2a107f83f2b16f90664c376897072220bf21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
