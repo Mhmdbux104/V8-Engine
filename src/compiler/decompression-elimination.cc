@@ -10,8 +10,12 @@ namespace internal {
 namespace compiler {
 
 DecompressionElimination::DecompressionElimination(
-    Editor* editor, Graph* graph, MachineOperatorBuilder* machine)
-    : AdvancedReducer(editor), graph_(graph), machine_(machine) {}
+    Editor* editor, Graph* graph, MachineOperatorBuilder* machine,
+    CommonOperatorBuilder* common)
+    : AdvancedReducer(editor),
+      graph_(graph),
+      machine_(machine),
+      common_(common) {}
 
 bool DecompressionElimination::IsValidDecompress(
     IrOpcode::Value compressOpcode, IrOpcode::Value decompressOpcode) {
@@ -44,6 +48,11 @@ Reduction DecompressionElimination::ReduceCompress(Node* node) {
   }
 }
 
+Node* DecompressionElimination::GetCompressedNode(Node* decompression) {
+  DCHECK_EQ(decompression->InputCount(), 1);
+  return decompression->InputAt(0);
+}
+
 Reduction DecompressionElimination::ReduceWord64Equal(Node* node) {
   DCHECK_EQ(node->opcode(), IrOpcode::kWord64Equal);
 
@@ -54,14 +63,52 @@ Reduction DecompressionElimination::ReduceWord64Equal(Node* node) {
   if (IrOpcode::IsDecompressOpcode(lhs->opcode()) &&
       IrOpcode::IsDecompressOpcode(rhs->opcode())) {
     // Do a Word32Equal on the two input nodes before they are decompressed
-    DCHECK_EQ(lhs->InputCount(), 1);
-    Node* newLhs = lhs->InputAt(0);
-    DCHECK_EQ(rhs->InputCount(), 1);
-    Node* newRhs = rhs->InputAt(0);
-    return Replace(graph()->NewNode(machine()->Word32Equal(), newLhs, newRhs));
+    lhs = GetCompressedNode(lhs);
+    rhs = GetCompressedNode(rhs);
+    return Replace(graph()->NewNode(machine()->Word32Equal(), lhs, rhs));
+  } else if ((IrOpcode::IsDecompressOpcode(lhs->opcode()) &&
+              IsReduceableConstantOpcode(rhs->opcode())) ||
+             (IrOpcode::IsDecompressOpcode(rhs->opcode()) &&
+              IsReduceableConstantOpcode(lhs->opcode()))) {
+    // Check which one is the decompress and which one is the constant
+    bool lhsIsDecompress =
+        IrOpcode::IsDecompressOpcode(node->InputAt(0)->opcode());
+    lhs = lhsIsDecompress ? GetCompressedNode(lhs) : Get32BitConstant(lhs);
+    rhs = lhsIsDecompress ? Get32BitConstant(rhs) : GetCompressedNode(rhs);
+    return Replace(graph()->NewNode(machine()->Word32Equal(), lhs, rhs));
+  } else {
+    return NoChange();
   }
+}
 
-  return NoChange();
+bool DecompressionElimination::IsReduceableConstantOpcode(
+    IrOpcode::Value opcode) {
+  switch (opcode) {
+    case IrOpcode::kInt64Constant:
+    case IrOpcode::kHeapConstant:
+      return true;
+    // case IrOpcode::kRelocatableInt64Constant:
+    default:
+      return false;
+  }
+}
+
+Node* DecompressionElimination::Get32BitConstant(Node* constant) {
+  const Operator* newConstant = nullptr;
+  switch (constant->opcode()) {
+    case IrOpcode::kInt64Constant:
+      newConstant = common()->Int32Constant(
+          static_cast<int32_t>(OpParameter<int64_t>(constant->op())));
+      break;
+    case IrOpcode::kHeapConstant:
+      // TODO(solanes): write the TODO to explain why this is like this and a
+      // possible way of fixing it
+      return constant;
+    default:
+      UNREACHABLE();
+  }
+  DCHECK_NE(newConstant, nullptr);
+  return graph()->NewNode(newConstant);
 }
 
 Reduction DecompressionElimination::Reduce(Node* node) {
