@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aea1313d_22afc919",
+        "filename": "src/compiler/decompression-elimination.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-05-15T10:33:33Z",
+      "side": 1,
+      "message": "Do we need this as a seperate function? Cant\u0027 we just inline this here (ReduceWord64EqualTwoDecompresses is a clunky name IMO)",
+      "range": {
+        "startLine": 56,
+        "startChar": 11,
+        "endLine": 56,
+        "endChar": 43
+      },
+      "revId": "ba89b8c28ac2a66cac40f04009568a887d9dc2d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c654df3c_34f8afb2",
+        "filename": "src/compiler/decompression-elimination.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-05-15T10:33:33Z",
+      "side": 1,
+      "message": "Rewrite to do a Word32Equal on the two input nodes before they are decompressed",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 52
+      },
+      "revId": "ba89b8c28ac2a66cac40f04009568a887d9dc2d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13e7032c_00d3c711",
+        "filename": "src/compiler/decompression-elimination.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-05-15T10:33:33Z",
+      "side": 1,
+      "message": "nit - newline above",
+      "revId": "ba89b8c28ac2a66cac40f04009568a887d9dc2d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
