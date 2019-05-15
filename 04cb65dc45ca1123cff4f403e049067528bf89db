@@ -34,6 +34,24 @@
       "revId": "04cb65dc45ca1123cff4f403e049067528bf89db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9152cd6_ae67e8c6",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-15T07:34:38Z",
+      "side": 1,
+      "message": "Yes, i will remove API in a follow up CL.",
+      "parentUuid": "b2d45417_3cb42986",
+      "revId": "04cb65dc45ca1123cff4f403e049067528bf89db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
