@@ -39,6 +39,30 @@
       "revId": "c0bc087b26851aa68778af570dcb7e4d9219845b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc93b211_41ee1525",
+        "filename": "test/inspector/DEPS",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-15T09:54:16Z",
+      "side": 0,
+      "message": "I had some changes here originally which I decided to revert, but I kept the whitespace edit since our DEPS files usually end in \\n (and this one didn\u0027t).",
+      "parentUuid": "42d092e2_5a070e45",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 1
+      },
+      "revId": "c0bc087b26851aa68778af570dcb7e4d9219845b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
