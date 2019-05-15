@@ -1767,7 +1767,8 @@ MaybeObjectHandle StoreIC::ComputeHandler(LookupIterator* lookup) {
 
 void KeyedStoreIC::UpdateStoreElement(Handle<Map> receiver_map,
                                       KeyedAccessStoreMode store_mode,
-                                      bool receiver_was_cow) {
+                                      bool receiver_was_cow,
+                                      Handle<Map> new_receiver_map) {
   MapHandles target_receiver_maps;
   TargetMaps(&target_receiver_maps);
   if (target_receiver_maps.empty()) {
@@ -1821,6 +1822,17 @@ void KeyedStoreIC::UpdateStoreElement(Handle<Map> receiver_map,
       // grow at the end of the array, handle OOB accesses or copy COW arrays
       // and still stay MONOMORPHIC.
       Handle<Object> handler = StoreElementHandler(receiver_map, store_mode);
+      return ConfigureVectorState(Handle<Name>(), receiver_map, handler);
+    }
+    // TODO(hack): This is just a quick hack to get performance numbers. This
+    // just checks if it was Holey of the expected type and if yes, just stays
+    // monomorphic. We should do it properly by adding a store mode in the
+    // KeyedStoreMode.
+    if (GetHoleyElementsKind(transitioned_receiver_map->elements_kind()) ==
+        new_receiver_map->elements_kind()) {
+      store_mode = GetNonTransitioningStoreMode(store_mode, receiver_was_cow);
+      Handle<Object> handler =
+          StoreElementHandler(new_receiver_map, store_mode);
       return ConfigureVectorState(Handle<Name>(), receiver_map, handler);
     }
   }
@@ -2210,7 +2222,9 @@ MaybeHandle<Object> KeyedStoreIC::Store(Handle<Object> object,
           // prototype chain does have dictionary elements. This ensures that
           // other non-dictionary receivers in the polymorphic case benefit
           // from fast path keyed stores.
-          UpdateStoreElement(old_receiver_map, store_mode, receiver_was_cow);
+          Handle<JSReceiver> receiver = Handle<JSReceiver>::cast(object);
+          UpdateStoreElement(old_receiver_map, store_mode, receiver_was_cow,
+                             handle(receiver->map(), isolate()));
         } else {
           set_slow_stub_reason("dictionary or proxy prototype");
         }
@@ -2271,7 +2285,8 @@ void StoreInArrayLiteralIC::Store(Handle<JSArray> array, Handle<Object> index,
 
   if (index->IsSmi()) {
     DCHECK(!old_array_map->is_abandoned_prototype_map());
-    UpdateStoreElement(old_array_map, store_mode, array_was_cow);
+    UpdateStoreElement(old_array_map, store_mode, array_was_cow,
+                       handle(array->map(), isolate()));
   } else {
     set_slow_stub_reason("index out of Smi range");
   }
