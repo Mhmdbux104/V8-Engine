@@ -5,8 +5,8 @@
 #include "src/asmjs/asm-scanner.h"
 
 #include "src/char-predicates-inl.h"
-#include "src/conversions.h"
 #include "src/flags.h"
+#include "src/numbers/conversions.h"
 #include "src/parsing/scanner.h"
 
 namespace v8 {
