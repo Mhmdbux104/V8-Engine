@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c41b98fe_f44aa76c",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-05-15T12:46:08Z",
+      "side": 1,
+      "message": "As you want. I think it can still be called a cache, because we still do the lookup. Also, I\u0027m not sure if renaming the class makes the code more understandable enough to be worth your time.",
+      "parentUuid": "98587783_10b24b6b",
+      "range": {
+        "startLine": 89,
+        "startChar": 46,
+        "endLine": 89,
+        "endChar": 58
+      },
+      "revId": "65591a21cbdb6422d68504b55679e917c4fb017c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8f4890ee_7d604372",
         "filename": "src/wasm/module-instantiate.cc",
         "patchSetId": 4
