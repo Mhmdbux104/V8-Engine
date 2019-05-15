@@ -16,6 +16,29 @@
       "revId": "c0bc087b26851aa68778af570dcb7e4d9219845b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42d092e2_5a070e45",
+        "filename": "test/inspector/DEPS",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-05-15T09:17:24Z",
+      "side": 0,
+      "message": "stray edit?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 1
+      },
+      "revId": "c0bc087b26851aa68778af570dcb7e4d9219845b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
