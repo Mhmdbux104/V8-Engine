@@ -34,6 +34,24 @@
       "revId": "8d6f2a107f83f2b16f90664c376897072220bf21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc713372_c76fefd6",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 3374,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-05-15T17:16:21Z",
+      "side": 1,
+      "message": "Good point, we should enable this improvement for most people with a minimum of args.gn fuss. Updated to use the value of v8_enable_fast_mksnapshot unless v8_enable_fast_torque\u003dfalse is specified.",
+      "parentUuid": "b9652198_5b628826",
+      "revId": "8d6f2a107f83f2b16f90664c376897072220bf21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
