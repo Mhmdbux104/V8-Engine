@@ -20,25 +20,51 @@ WasmImportWrapperCache::~WasmImportWrapperCache() {
   WasmCode::DecrementRefCount(VectorOf(ptrs));
 }
 
+void WasmImportWrapperCache::CreateEntries(
+    const std::unordered_set<CacheKey, base::hash<CacheKey>>& keys) {
+  for (auto& key : keys) {
+    entry_map_.emplace(key, nullptr);
+  }
+}
+
+WasmCode* WasmImportWrapperCache::Compile(WasmEngine* wasm_engine,
+                                          Counters* counters,
+                                          compiler::WasmImportCallKind kind,
+                                          FunctionSig* sig) {
+  CacheKey key(static_cast<uint8_t>(kind), *sig);
+  auto it = entry_map_.find(key);
+  // Entry should exist, so that we don't insert a new one and invalidate
+  // other threads' iterators/references.
+  DCHECK(it != entry_map_.end());
+  // But it should not have been compiled yet.
+  DCHECK(it->second == nullptr);
+  bool source_positions = native_module_->module()->origin == kAsmJsOrigin;
+  // Keep the {WasmCode} alive until we explicitly call {IncRef}.
+  WasmCodeRefScope code_ref_scope;
+  auto wasm_code = compiler::CompileWasmImportCallWrapper(
+      wasm_engine, native_module_, kind, sig, source_positions);
+  it->second = wasm_code;
+  wasm_code->IncRef();
+  counters->wasm_generated_code_size()->Increment(
+      wasm_code->instructions().length());
+  counters->wasm_reloc_size()->Increment(wasm_code->reloc_info().length());
+  return wasm_code;
+}
+
+WasmCode* WasmImportWrapperCache::Get(compiler::WasmImportCallKind kind,
+                                      FunctionSig* sig) {
+  CacheKey key(static_cast<uint8_t>(kind), *sig);
+  return entry_map_[key];
+}
+
 WasmCode* WasmImportWrapperCache::GetOrCompile(
     WasmEngine* wasm_engine, Counters* counters,
     compiler::WasmImportCallKind kind, FunctionSig* sig) {
-  base::MutexGuard lock(&mutex_);
-  CacheKey key(static_cast<uint8_t>(kind), *sig);
-  WasmCode*& cached = entry_map_[key];
-  if (cached == nullptr) {
-    // TODO(wasm): no need to hold the lock while compiling an import wrapper.
-    bool source_positions = native_module_->module()->origin == kAsmJsOrigin;
-    // Keep the {WasmCode} alive until we explicitly call {IncRef}.
-    WasmCodeRefScope code_ref_scope;
-    cached = compiler::CompileWasmImportCallWrapper(
-        wasm_engine, native_module_, kind, sig, source_positions);
-    cached->IncRef();
-    counters->wasm_generated_code_size()->Increment(
-        cached->instructions().length());
-    counters->wasm_reloc_size()->Increment(cached->reloc_info().length());
+  auto wasm_code = Get(kind, sig);
+  if (!wasm_code) {
+    wasm_code = Compile(wasm_engine, counters, kind, sig);
   }
-  return cached;
+  return wasm_code;
 }
 
 }  // namespace wasm
