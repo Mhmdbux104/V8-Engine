@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ac592a6_33e69f06",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 3374,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-15T07:39:35Z",
+      "side": 1,
+      "message": "Is there any value in adding a new flag vs. just gating this behind v8_enable_fast_mksnapshot?",
+      "revId": "8d6f2a107f83f2b16f90664c376897072220bf21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
