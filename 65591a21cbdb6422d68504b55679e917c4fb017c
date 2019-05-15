@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "98587783_10b24b6b",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-05-15T12:02:01Z",
+      "side": 1,
+      "message": "It is not really a cache anymore then, should I also rename the class to {WasmImportWrappers} and edit the corresponding tests?",
+      "parentUuid": "8693fe7e_bc3cf216",
+      "range": {
+        "startLine": 89,
+        "startChar": 46,
+        "endLine": 89,
+        "endChar": 58
+      },
+      "revId": "65591a21cbdb6422d68504b55679e917c4fb017c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8f4890ee_7d604372",
         "filename": "src/wasm/module-instantiate.cc",
         "patchSetId": 4
