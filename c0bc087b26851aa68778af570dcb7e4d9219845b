@@ -63,6 +63,30 @@
       "revId": "c0bc087b26851aa68778af570dcb7e4d9219845b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cba21570_206c257a",
+        "filename": "test/inspector/DEPS",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-05-15T11:15:57Z",
+      "side": 0,
+      "message": "ack.",
+      "parentUuid": "dc93b211_41ee1525",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 1
+      },
+      "revId": "c0bc087b26851aa68778af570dcb7e4d9219845b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
