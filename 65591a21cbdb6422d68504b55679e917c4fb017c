@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8693fe7e_bc3cf216",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-05-15T11:42:23Z",
+      "side": 1,
+      "message": "With the pre-calculation of the keys, this could just be a {Compile} instead of a {GetOrCompile}. If the wrapper were already there, then something went wrong. Can you either introduce a {Compile} function, or add a DCHECK here, where you check that import_wrapper_cache()-\u003eGet does not return anything?",
+      "range": {
+        "startLine": 89,
+        "startChar": 46,
+        "endLine": 89,
+        "endChar": 58
+      },
+      "revId": "65591a21cbdb6422d68504b55679e917c4fb017c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f4890ee_7d604372",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1172,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-05-15T11:42:23Z",
+      "side": 1,
+      "message": "Can you add a comment here somewhere where you say that you first collect all wrappers you have to compile eventually, and then in a second step you compile all of them in parallel.",
+      "revId": "65591a21cbdb6422d68504b55679e917c4fb017c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
