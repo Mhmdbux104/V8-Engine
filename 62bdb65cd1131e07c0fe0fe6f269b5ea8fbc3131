@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1bb15615_7100f04e",
+        "filename": "src/d8/d8-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-15T11:22:56Z",
+      "side": 1,
+      "message": "nit: since this is only used locally within a single function, and defined right before that, I think we should undef it right after that function.",
+      "revId": "62bdb65cd1131e07c0fe0fe6f269b5ea8fbc3131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afb726b5_f5fe67e5",
+        "filename": "src/d8/d8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-15T11:22:56Z",
+      "side": 1,
+      "message": "nit: while you are reformatting, you could also remove this newline.",
+      "revId": "62bdb65cd1131e07c0fe0fe6f269b5ea8fbc3131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
