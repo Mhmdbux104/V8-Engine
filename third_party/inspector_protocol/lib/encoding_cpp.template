@@ -638,6 +638,16 @@ std::unique_ptr<StreamingParserHandler> NewCBOREncoder(std::string* out,
 // =============================================================================
 // cbor::CBORTokenizer - for parsing individual CBOR items
 // =============================================================================
+namespace {
+// On the wire, CBOR uses 1, 2, 4, and 8 byte long integer values to represent
+// the length of strings and byte arrays. E.g., the maximal length of a string
+// in that representation could be std::numeric_limits<uint64_t>::max().  But,
+// since we support 32 bit architectures (e.g. Nexus 5), we reject messages
+// containing constants exceeding a payload length that can be represented in
+// std::ptrdiff_t for these architecures, when we run on these architectures.
+constexpr uint64_t kMaxPayloadLength =
+    std::numeric_limits<std::ptrdiff_t>::max();
+}  // namespace
 
 CBORTokenizer::CBORTokenizer(span<uint8_t> bytes) : bytes_(bytes) {
   ReadNextToken(/*enter_envelope=*/false);
@@ -720,6 +730,7 @@ void CBORTokenizer::ReadNextToken(bool enter_envelope) {
     token_tag_ = CBORTokenTag::DONE;
     return;
   }
+  const std::ptrdiff_t remaining_bytes = bytes_.size() - status_.pos;
   switch (bytes_[status_.pos]) {
     case kStopByte:
       SetToken(CBORTokenTag::STOP, 1);
@@ -740,21 +751,27 @@ void CBORTokenizer::ReadNextToken(bool enter_envelope) {
       SetToken(CBORTokenTag::NULL_VALUE, 1);
       return;
     case kExpectedConversionToBase64Tag: {  // BINARY
-      int8_t bytes_read = internals::ReadTokenStart(
+      const int8_t bytes_read = internals::ReadTokenStart(
           bytes_.subspan(status_.pos + 1), &token_start_type_,
           &token_start_internal_value_);
-      int64_t token_byte_length = 1 + bytes_read + token_start_internal_value_;
-      if (-1 == bytes_read || token_start_type_ != MajorType::BYTE_STRING ||
-          status_.pos + token_byte_length > bytes_.size()) {
+      if (bytes_read == -1 || token_start_internal_value_ > kMaxPayloadLength ||
+          token_start_type_ != MajorType::BYTE_STRING) {
         SetError(Error::CBOR_INVALID_BINARY);
         return;
       }
-      SetToken(CBORTokenTag::BINARY,
-               static_cast<std::ptrdiff_t>(token_byte_length));
+      const std::ptrdiff_t token_byte_length =
+          /* payload length: */
+          static_cast<std::ptrdiff_t>(token_start_internal_value_) +
+          /* tag before token start: */ 1 + /* token start: */ bytes_read;
+      if (token_byte_length < 0 || token_byte_length > remaining_bytes) {
+        SetError(Error::CBOR_INVALID_BINARY);
+        return;
+      }
+      SetToken(CBORTokenTag::BINARY, token_byte_length);
       return;
     }
     case kInitialByteForDouble: {  // DOUBLE
-      if (status_.pos + kEncodedDoubleSize > bytes_.size()) {
+      if (kEncodedDoubleSize > remaining_bytes) {
         SetError(Error::CBOR_INVALID_DOUBLE);
         return;
       }
@@ -762,7 +779,7 @@ void CBORTokenizer::ReadNextToken(bool enter_envelope) {
       return;
     }
     case kInitialByteForEnvelope: {  // ENVELOPE
-      if (status_.pos + kEncodedEnvelopeHeaderSize > bytes_.size()) {
+      if (kEncodedEnvelopeHeaderSize > remaining_bytes) {
         SetError(Error::CBOR_INVALID_ENVELOPE);
         return;
       }
@@ -774,24 +791,25 @@ void CBORTokenizer::ReadNextToken(bool enter_envelope) {
       // Read the length of the byte string.
       token_start_internal_value_ = ReadBytesMostSignificantByteFirst<uint32_t>(
           bytes_.subspan(status_.pos + 2));
-      // Make sure the payload is contained within the message.
-      if (token_start_internal_value_ + kEncodedEnvelopeHeaderSize +
-              status_.pos >
-          static_cast<std::size_t>(bytes_.size())) {
+      if (token_start_internal_value_ > kMaxPayloadLength) {
         SetError(Error::CBOR_INVALID_ENVELOPE);
         return;
       }
-      auto length = static_cast<std::ptrdiff_t>(token_start_internal_value_);
-      SetToken(CBORTokenTag::ENVELOPE, kEncodedEnvelopeHeaderSize + length);
+      std::ptrdiff_t token_byte_length =
+          static_cast<std::ptrdiff_t>(token_start_internal_value_) +
+          kEncodedEnvelopeHeaderSize;
+      if (token_byte_length < 0 || token_byte_length > remaining_bytes) {
+        SetError(Error::CBOR_INVALID_ENVELOPE);
+        return;
+      }
+      SetToken(CBORTokenTag::ENVELOPE, token_byte_length);
       return;
     }
     default: {
-      span<uint8_t> remainder =
-          bytes_.subspan(status_.pos, bytes_.size() - status_.pos);
-      assert(!remainder.empty());
-      int8_t token_start_length = internals::ReadTokenStart(
-          remainder, &token_start_type_, &token_start_internal_value_);
-      bool success = token_start_length != -1;
+      const int8_t token_start_length = internals::ReadTokenStart(
+          bytes_.subspan(status_.pos), &token_start_type_,
+          &token_start_internal_value_);
+      const bool success = token_start_length != -1;
       switch (token_start_type_) {
         case MajorType::UNSIGNED:  // INT32.
           if (!success || std::numeric_limits<int32_t>::max() <
@@ -811,36 +829,39 @@ void CBORTokenizer::ReadNextToken(bool enter_envelope) {
           SetToken(CBORTokenTag::INT32, token_start_length);
           return;
         case MajorType::STRING: {  // STRING8.
-          if (!success) {
+          if (!success || token_start_internal_value_ > kMaxPayloadLength) {
             SetError(Error::CBOR_INVALID_STRING8);
             return;
           }
-          auto length =
-              static_cast<std::ptrdiff_t>(token_start_internal_value_);
-          if (remainder.size() < token_start_length + length) {
+          std::ptrdiff_t token_byte_length =
+              static_cast<std::ptrdiff_t>(token_start_internal_value_) +
+              token_start_length;
+          if (token_byte_length < 0 || token_byte_length > remaining_bytes) {
             SetError(Error::CBOR_INVALID_STRING8);
             return;
           }
-          SetToken(CBORTokenTag::STRING8, token_start_length + length);
+          SetToken(CBORTokenTag::STRING8, token_byte_length);
           return;
         }
         case MajorType::BYTE_STRING: {  // STRING16.
-          if (!success) {
+          if (!success || token_start_internal_value_ > kMaxPayloadLength) {
             SetError(Error::CBOR_INVALID_STRING16);
             return;
           }
-          auto length =
-              static_cast<std::ptrdiff_t>(token_start_internal_value_);
-          if (remainder.size() < token_start_length + length) {
+          if (token_start_internal_value_ & 1) {
+            // Length must be divisible by 2 since UTF16 is 2 bytes per
+            // character.
             SetError(Error::CBOR_INVALID_STRING16);
             return;
           }
-          if (length & 1) {
-            // Must be divisible by 2 since UTF16 is 2 bytes per character.
+          std::ptrdiff_t token_byte_length =
+              static_cast<std::ptrdiff_t>(token_start_internal_value_) +
+              token_start_length;
+          if (token_byte_length < 0 || token_byte_length > remaining_bytes) {
             SetError(Error::CBOR_INVALID_STRING16);
             return;
           }
-          SetToken(CBORTokenTag::STRING16, token_start_length + length);
+          SetToken(CBORTokenTag::STRING16, token_byte_length);
           return;
         }
         case MajorType::ARRAY:
