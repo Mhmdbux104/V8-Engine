@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72f6264e_882b70e4",
+        "filename": "src/base/small-vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-15T10:45:53Z",
+      "side": 1,
+      "message": "Note: two of the three added includes were missing before: \u003calgorithm\u003e is needed for std::max, and \u003cutility\u003e for std::move.",
+      "revId": "a435c0dcadc10d6274ce6857779f3426db3de3d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
