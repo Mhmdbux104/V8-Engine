@@ -22,6 +22,30 @@
       "revId": "a3d78e56c74227cc304cadbcc35836bbb18a6b6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bcd775e_4c22805f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4245,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-05-15T18:02:29Z",
+      "side": 1,
+      "message": "This and the brand checking are done to avoid the memory overhead of storing the methods on the object (since the private methods are not on the prototype, conceptually they are per-instance).\n\nFor example, a call like this\n\nclass A {\n  #method(arg) {}\n\n  constructor(arg) {\n    this.#method(arg);\n  }\n}\n\nis transformed to something like (pseudocode):\n\nclass A {\n  function #method(arg) {}\n\n  constructor(arg) {\n    #method.call(this, arg);\n  }\n}\n\n\nwhere #method() is looked up from the block context associated with the class and shared across instances. Since users cannot declare variables that starts with the # in the context, we can declare them with those names and statically resolve the references to these methods, in order to avoid looking them up from the instances. This was why https://chromium-review.googlesource.com/c/v8/v8/+/1301018 was abandoned - that approach stored the methods on the instances and in the worse case results in n * m pointers when there are n private methods on each of the m instances.\n\n\u003e If this is really what we want I think we are misusing the KEYED_PROPERTY ast node here and should use something else to represent private brand checks.\n\nMaybe we should use a new AssignType here, like..BRANDED_PROPERTY?",
+      "parentUuid": "969219d3_74800c2c",
+      "range": {
+        "startLine": 4244,
+        "startChar": 8,
+        "endLine": 4245,
+        "endChar": 50
+      },
+      "revId": "a3d78e56c74227cc304cadbcc35836bbb18a6b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
