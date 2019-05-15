@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69412b67_6e562d8a",
+        "filename": "src/numbers/OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-05-15T13:06:34Z",
+      "side": 1,
+      "message": "nit: alpha-sort?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 20
+      },
+      "revId": "967ba4842bb98fe4052c89b3504225de7726387c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
