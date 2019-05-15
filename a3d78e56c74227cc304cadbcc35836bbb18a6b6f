@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "969219d3_74800c2c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4245,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-05-15T12:40:43Z",
+      "side": 1,
+      "message": "This doesn\u0027t look right. We are visiting the key as the result, when the result should be the value in the object with that key. If this is really what we want I think we are misusing the KEYED_PROPERTY ast node here and should use something else to represent private brand checks.",
+      "range": {
+        "startLine": 4244,
+        "startChar": 8,
+        "endLine": 4245,
+        "endChar": 50
+      },
+      "revId": "a3d78e56c74227cc304cadbcc35836bbb18a6b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
