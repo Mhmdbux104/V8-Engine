@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "baba1955_961dab85",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2928,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-05-16T22:08:51Z",
+      "side": 1,
+      "message": "I see I\u0027ve caused a merge conflict for you, sorry. My change was to allow fields of type void in any section as zero-size offset markers, so we maybe could do something like:\n\nif (f.name_and_type.type \u003d\u003d TypeOracle::GetVoidType()) {\n  return current_;\n}",
+      "revId": "333670add1c179fa7bdab115b9d634557c5e17c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
