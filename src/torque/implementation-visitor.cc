@@ -2849,75 +2849,6 @@ void ImplementationVisitor::GenerateBuiltinDefinitions(
 
 namespace {
 
-enum class FieldSectionType {
-  kNoSection = 0,
-  kWeakSection,
-  kStrongSection,
-  kScalarSection
-};
-
-void PossiblyStartTagged(FieldSectionType* section,
-                         std::set<FieldSectionType>* completed_sections,
-                         std::stringstream* o) {
-  if (completed_sections->count(FieldSectionType::kWeakSection) == 0 &&
-      completed_sections->count(FieldSectionType::kStrongSection) == 0 &&
-      *section != FieldSectionType::kWeakSection &&
-      *section != FieldSectionType::kStrongSection) {
-    *o << "V(kStartOfPointerFieldsOffset, 0) \\\n";
-  }
-}
-
-void PossiblyEndTagged(FieldSectionType* section,
-                       std::set<FieldSectionType>* completed_sections,
-                       std::stringstream* o) {
-  if (completed_sections->count(FieldSectionType::kWeakSection) != 0 &&
-      completed_sections->count(FieldSectionType::kStrongSection) != 0) {
-    *o << "V(kEndOfTaggedFieldsOffset, 0) \\\n";
-  }
-}
-
-void ProcessFieldInSection(FieldSectionType* section,
-                           std::set<FieldSectionType>* completed_sections,
-                           FieldSectionType field_section,
-                           std::stringstream* o) {
-  if (*section != FieldSectionType::kNoSection) {
-    if (*section != field_section) {
-      if (completed_sections->count(field_section) != 0) {
-        ReportError("reopening of weak, strong or scalar field section");
-      }
-      completed_sections->insert(*section);
-      if (*section == FieldSectionType::kWeakSection) {
-        *o << "V(kEndOfWeakFieldsOffset, 0) \\\n";
-        PossiblyEndTagged(section, completed_sections, o);
-      } else if (*section == FieldSectionType::kStrongSection) {
-        *o << "V(kEndOfStrongFieldsOffset, 0) \\\n";
-        PossiblyEndTagged(section, completed_sections, o);
-      }
-    }
-  }
-  if (*section != field_section) {
-    if (field_section == FieldSectionType::kWeakSection) {
-      PossiblyStartTagged(section, completed_sections, o);
-      *o << "V(kStartOfWeakFieldsOffset, 0) \\\n";
-    } else if (field_section == FieldSectionType::kStrongSection) {
-      PossiblyStartTagged(section, completed_sections, o);
-      *o << "V(kStartOfStrongFieldsOffset, 0) \\\n";
-    }
-  }
-  *section = field_section;
-}
-
-void CompleteFieldSection(FieldSectionType* section,
-                          std::set<FieldSectionType>* completed_sections,
-                          FieldSectionType field_section,
-                          std::stringstream* o) {
-  if (completed_sections->count(field_section) == 0) {
-    ProcessFieldInSection(section, completed_sections, field_section, o);
-    ProcessFieldInSection(section, completed_sections,
-                          FieldSectionType::kNoSection, o);
-  }
-}
-
 class CppClassGenerator {
  public:
   CppClassGenerator(const ClassType* type, std::ostream& header,
@@ -3110,12 +3041,136 @@ void ImplementationVisitor::GenerateClassDefinitions(
   ReplaceFileContentsIfDifferent(file_basename + ".cc", implementation.str());
 }
 
+namespace {
+
+enum class FieldSectionType : uint32_t {
+  kNoSection = 0,
+  kWeakSection = 1 << 0,
+  kStrongSection = 2 << 0,
+  kScalarSection = 3 << 0
+};
+
+bool IsPointerSection(FieldSectionType type) {
+  return type == FieldSectionType::kWeakSection ||
+         type == FieldSectionType::kStrongSection;
+}
+
+using FieldSections = base::Flags<FieldSectionType>;
+
+std::ostream& operator<<(std::ostream& out, const FieldSectionType& type) {
+  switch (type) {
+    case FieldSectionType::kNoSection:
+      out << "NoSection";
+      break;
+    case FieldSectionType::kWeakSection:
+      out << "WeakFields";
+      break;
+    case FieldSectionType::kStrongSection:
+      out << "StrongFields";
+      break;
+    case FieldSectionType::kScalarSection:
+      out << "ScalarFields";
+      break;
+  }
+  return out;
+}
+
+class FieldOffsetsGenerator {
+ public:
+  FieldOffsetsGenerator(std::ostream& out, const ClassType* type)
+      : out_(out), type_(type) {
+    out_ << "#define ";
+    out_ << "TORQUE_GENERATED_" << CapifyStringWithUnderscores(type->name())
+         << "_FIELDS(V) \\\n";
+  }
+
+  ~FieldOffsetsGenerator() { CHECK(is_finished_); }
+
+  void RecordOffsetFor(const Field& f) {
+    CHECK(!is_finished_);
+    UpdateSection(f);
+    size_t field_size;
+    std::string size_string;
+    std::string machine_type;
+    std::tie(field_size, size_string, machine_type) =
+        f.GetFieldSizeInformation();
+    out_ << "V(k" << CamelifyString(f.name_and_type.name) << "Offset, "
+         << size_string << ") \\\n";
+  }
+
+  void Finish() {
+    End(current_);
+    if (!(completed_ & FieldSectionType::kWeakSection)) {
+      Begin(FieldSectionType::kWeakSection);
+      End(FieldSectionType::kWeakSection);
+    }
+    if (!(completed_ & FieldSectionType::kStrongSection)) {
+      Begin(FieldSectionType::kStrongSection);
+      End(FieldSectionType::kStrongSection);
+    }
+    is_finished_ = true;
+    if (type_->IsAbstract()) {
+      out_ << "V(kHeaderSize, 0) \\\n";
+    }
+    if (!type_->IsAbstract() || type_->IsInstantiatedAbstractClass()) {
+      out_ << "V(kSize, 0) \\\n";
+    }
+  }
+
+ private:
+  FieldSectionType GetSectionFor(const Field& f) {
+    if (f.name_and_type.type->IsSubtypeOf(TypeOracle::GetTaggedType())) {
+      if (f.is_weak) {
+        return FieldSectionType::kWeakSection;
+      } else {
+        return FieldSectionType::kStrongSection;
+      }
+    } else {
+      return FieldSectionType::kScalarSection;
+    }
+  }
+  void UpdateSection(const Field& f) {
+    FieldSectionType type = GetSectionFor(f);
+    if (current_ == type) return;
+    if (IsPointerSection(type)) {
+      if (completed_ & type) {
+        std::stringstream s;
+        s << "cannot declare field " << f.name_and_type.name << " in class "
+          << type_->name() << ", because section " << type
+          << " to which it belongs has already been finished.";
+        ReportLintError(s.str(), f.pos);
+      }
+    }
+    End(current_);
+    current_ = type;
+    Begin(current_);
+  }
+  void Begin(FieldSectionType type) {
+    DCHECK(type != FieldSectionType::kNoSection);
+    if (!IsPointerSection(type)) return;
+    out_ << "V(kStartOf" << type << "Offset, 0) \\\n";
+  }
+  void End(FieldSectionType type) {
+    if (!IsPointerSection(type)) return;
+    completed_ |= type;
+    out_ << "V(kEndOf" << type << "Offset, 0) \\\n";
+  }
+
+  FieldSectionType current_ = FieldSectionType::kNoSection;
+  FieldSections completed_ = FieldSectionType::kNoSection;
+  std::ostream& out_;
+  const ClassType* type_;
+  bool is_finished_ = false;
+};
+
+}  // namespace
+
 void ImplementationVisitor::GenerateClassFieldOffsets(
     const std::string& output_directory) {
-  std::stringstream new_contents_stream;
+  std::stringstream header;
   std::string file_name = "field-offsets-tq.h";
   {
-    IncludeGuardScope include_guard(new_contents_stream, file_name);
+    IncludeGuardScope include_guard(header, file_name);
 
     for (const TypeAlias* alias : GlobalContext::GetClasses()) {
       const ClassType* type = ClassType::DynamicCast(alias->type());
@@ -3126,59 +3181,18 @@ void ImplementationVisitor::GenerateClassFieldOffsets(
       // directly and not go through the existing layer of macros, which
       // actually currently just serves to additionally obfuscate where these
       // values come from.
-      new_contents_stream << "#define ";
-      new_contents_stream << "TORQUE_GENERATED_"
-                          << CapifyStringWithUnderscores(type->name())
-                          << "_FIELDS(V) \\\n";
-      std::vector<Field> fields = type->fields();
-      FieldSectionType section = FieldSectionType::kNoSection;
-      std::set<FieldSectionType> completed_sections;
-      for (auto f : fields) {
+      FieldOffsetsGenerator g(header, type);
+      for (auto f : type->fields()) {
         CurrentSourcePosition::Scope scope(f.pos);
-        if (f.name_and_type.type->IsSubtypeOf(TypeOracle::GetTaggedType())) {
-          if (f.is_weak) {
-            ProcessFieldInSection(&section, &completed_sections,
-                                  FieldSectionType::kWeakSection,
-                                  &new_contents_stream);
-          } else {
-            ProcessFieldInSection(&section, &completed_sections,
-                                  FieldSectionType::kStrongSection,
-                                  &new_contents_stream);
-          }
-        } else {
-          ProcessFieldInSection(&section, &completed_sections,
-                                FieldSectionType::kScalarSection,
-                                &new_contents_stream);
-        }
-        size_t field_size;
-        std::string size_string;
-        std::string machine_type;
-        std::tie(field_size, size_string, machine_type) =
-            f.GetFieldSizeInformation();
-        new_contents_stream << "V(k" << CamelifyString(f.name_and_type.name)
-                            << "Offset, " << size_string << ") \\\n";
+        g.RecordOffsetFor(f);
       }
-      ProcessFieldInSection(&section, &completed_sections,
-                            FieldSectionType::kNoSection, &new_contents_stream);
-      CompleteFieldSection(&section, &completed_sections,
-                           FieldSectionType::kWeakSection,
-                           &new_contents_stream);
-      CompleteFieldSection(&section, &completed_sections,
-                           FieldSectionType::kStrongSection,
-                           &new_contents_stream);
+      g.Finish();
 
-      if (type->IsAbstract()) {
-        new_contents_stream << "V(kHeaderSize, 0) \\\n";
-      }
-      if (!type->IsAbstract() || type->IsInstantiatedAbstractClass()) {
-        new_contents_stream << "V(kSize, 0) \\\n";
-      }
-      new_contents_stream << "\n";
+      header << "\n";
     }
   }
   const std::string output_header_path = output_directory + "/" + file_name;
-  std::string new_contents(new_contents_stream.str());
-  ReplaceFileContentsIfDifferent(output_header_path, new_contents);
+  ReplaceFileContentsIfDifferent(output_header_path, header.str());
 }
 
 namespace {
