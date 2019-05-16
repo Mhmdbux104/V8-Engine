@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ea1ee3bd_37f652cf",
+        "filename": "src/torque/global-context.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-05-16T09:12:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8717d950_d287e501",
+      "revId": "10168ec35352f24c5ea077fc181096f8416c718d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b821e9bc_e4c3f8df",
         "filename": "src/torque/type-visitor.cc",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "10168ec35352f24c5ea077fc181096f8416c718d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83bde739_d41defcd",
+        "filename": "src/torque/type-visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-05-16T09:12:56Z",
+      "side": 1,
+      "message": "Great idea, thanks!",
+      "parentUuid": "b821e9bc_e4c3f8df",
+      "range": {
+        "startLine": 166,
+        "startChar": 2,
+        "endLine": 166,
+        "endChar": 38
+      },
+      "revId": "10168ec35352f24c5ea077fc181096f8416c718d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
