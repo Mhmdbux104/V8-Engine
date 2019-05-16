@@ -16,6 +16,24 @@
       "revId": "c92e6d13ecbdd40d1f241ef2b95aeb95723c70b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ad14e02_75508c1d",
+        "filename": "src/compiler/typed-optimization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1114374
+      },
+      "writtenOn": "2019-05-16T17:18:14Z",
+      "side": 1,
+      "message": "Thanks! I just couldn\u0027t think of a good name that also wouldn\u0027t require a line break in the comparison.",
+      "parentUuid": "bce3c8a7_c794e555",
+      "revId": "c92e6d13ecbdd40d1f241ef2b95aeb95723c70b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
