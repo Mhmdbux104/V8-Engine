@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25e12432_ea4a0ebd",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-05-16T09:49:28Z",
+      "side": 1,
+      "message": "nit: I am somewhat hesitant to use realese-acquire semantics only here and sequential-consistency for all other accesses to this atomic. Should we keep it in sync for now and drop this argument? Or is there a reasoning behind this that I am overlooking?",
+      "range": {
+        "startLine": 1222,
+        "startChar": 50,
+        "endLine": 1222,
+        "endChar": 75
+      },
+      "revId": "62890808672e62d9364e28d1eda597d6f830eb39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
