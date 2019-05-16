@@ -163,7 +163,7 @@ const ClassType* TypeVisitor::ComputeType(ClassDeclaration* decl) {
         TypeOracle::GetClassType(TypeOracle::GetTaggedType(), decl->name->value,
                                  decl->flags, "FixedArray", decl, alias);
   }
-  GlobalContext::RegisterClass(decl->name->value, new_class);
+  GlobalContext::RegisterClass(alias);
   return new_class;
 }
 
