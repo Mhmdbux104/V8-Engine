@@ -2895,6 +2895,7 @@ void Heap::CreateFillerForArray(T object, int elements_to_trim,
 
 void Heap::MakeHeapIterable() {
   mark_compact_collector()->EnsureSweepingCompleted();
+  mark_compact_collector()->sweeper()->EnsureIterabilityCompleted();
 }
 
 

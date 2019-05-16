@@ -408,17 +408,10 @@ int Sweeper::ParallelSweepSpace(AllocationSpace identity,
 }
 
 int Sweeper::ParallelSweepPage(Page* page, AllocationSpace identity) {
-  // Early bailout for pages that are swept outside of the regular sweeping
-  // path. This check here avoids taking the lock first, avoiding deadlocks.
-  if (page->SweepingDone()) return 0;
-
   DCHECK(IsValidSweepingSpace(identity));
   int max_freed = 0;
   {
     base::MutexGuard guard(page->mutex());
-    // If this page was already swept in the meantime, we can return here.
-    if (page->SweepingDone()) return 0;
-
     // If the page is a code page, the CodePageMemoryModificationScope changes
     // the page protection mode from rx -> rw while sweeping.
     CodePageMemoryModificationScope code_page_scope(page);
@@ -496,16 +489,6 @@ Page* Sweeper::GetSweepingPageSafe(AllocationSpace space) {
     sweeping_list_[space_index].pop_back();
   }
   return page;
-}
-
-void Sweeper::EnsurePageIsIterable(Page* page) {
-  AllocationSpace space = page->owner()->identity();
-  if (IsValidSweepingSpace(space)) {
-    SweepOrWaitUntilSweepingCompleted(page);
-  } else {
-    DCHECK(IsValidIterabilitySpace(space));
-    EnsureIterabilityCompleted();
-  }
 }
 
 void Sweeper::EnsureIterabilityCompleted() {
