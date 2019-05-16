@@ -35,6 +35,7 @@
 #include "src/objects/js-collection-inl.h"
 #ifdef V8_INTL_SUPPORT
 #include "src/objects/js-date-time-format-inl.h"
+#include "src/objects/js-display-names-inl.h"
 #endif  // V8_INTL_SUPPORT
 #include "src/objects/js-generator-inl.h"
 #ifdef V8_INTL_SUPPORT
@@ -379,6 +380,9 @@ void HeapObject::HeapObjectPrint(std::ostream& os) {  // NOLINT
       break;
     case JS_INTL_DATE_TIME_FORMAT_TYPE:
       JSDateTimeFormat::cast(*this)->JSDateTimeFormatPrint(os);
+      break;
+    case JS_INTL_DISPLAY_NAMES_TYPE:
+      JSDisplayNames::cast(*this)->JSDisplayNamesPrint(os);
       break;
     case JS_INTL_LIST_FORMAT_TYPE:
       JSListFormat::cast(*this)->JSListFormatPrint(os);
@@ -2143,6 +2147,12 @@ void JSDateTimeFormat::JSDateTimeFormatPrint(std::ostream& os) {  // NOLINT
   os << "\n - icu date interval format: " << Brief(icu_date_interval_format());
   os << "\n - bound format: " << Brief(bound_format());
   os << "\n - hour cycle: " << HourCycleAsString();
+  JSObjectPrintBody(os, *this);
+}
+
+void JSDisplayNames::JSDisplayNamesPrint(std::ostream& os) {  // NOLINT
+  JSObjectPrintHeader(os, *this, "JSDisplayNames");
+  os << "\n - display names internal: " << Brief(display_names_internal());
   JSObjectPrintBody(os, *this);
 }
 
