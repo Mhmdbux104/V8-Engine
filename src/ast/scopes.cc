@@ -10,7 +10,7 @@
 #include "src/ast/ast.h"
 #include "src/base/optional.h"
 #include "src/bootstrapper.h"
-#include "src/counters.h"
+#include "src/logging/counters.h"
 #include "src/message-template.h"
 #include "src/objects-inl.h"
 #include "src/objects/module-inl.h"
