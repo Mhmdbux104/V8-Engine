@@ -22,6 +22,30 @@
       "revId": "62890808672e62d9364e28d1eda597d6f830eb39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e530737c_d3ec5d7c",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-16T09:58:53Z",
+      "side": 1,
+      "message": "Oh, good catch, I planned to generally use acquire-release as for other counters. Will do that in a separate CL though. Removed the argument for now.",
+      "parentUuid": "25e12432_ea4a0ebd",
+      "range": {
+        "startLine": 1222,
+        "startChar": 50,
+        "endLine": 1222,
+        "endChar": 75
+      },
+      "revId": "62890808672e62d9364e28d1eda597d6f830eb39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
