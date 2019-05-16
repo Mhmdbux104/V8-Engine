@@ -1814,15 +1814,26 @@ WasmInstanceObject::GetOrCreateWasmExportedFunction(
     return result;
   }
 
-  const WasmModule* module = instance->module_object()->module();
+  Handle<WasmModuleObject> module_object(instance->module_object(), isolate);
+  const WasmModule* module = module_object->module();
   const WasmFunction& function = module->functions[function_index];
-  Handle<Code> wrapper_code =
-      compiler::CompileJSToWasmWrapper(isolate, function.sig, function.imported)
-          .ToHandleChecked();
-
+  const int sig_index = module->signature_map.Find(*function.sig);
+  CHECK_GE(sig_index, 0);
+  MaybeHandle<Code> maybe_wrapper =
+      module_object->export_wrappers()->GetValue<Code>(isolate, sig_index);
+  Handle<Code> wrapper;
+  if (!maybe_wrapper.ToHandle(&wrapper)) {
+    // The wrapper may not exist yet if no function in the exports section has
+    // this signature. We compile it and store the wrapper in the module for
+    // later use.
+    wrapper = compiler::CompileJSToWasmWrapper(isolate, function.sig,
+                                               function.imported)
+                  .ToHandleChecked();
+    module_object->export_wrappers()->set(sig_index, *wrapper);
+  }
   result = WasmExportedFunction::New(
       isolate, instance, function_index,
-      static_cast<int>(function.sig->parameter_count()), wrapper_code);
+      static_cast<int>(function.sig->parameter_count()), wrapper);
 
   WasmInstanceObject::SetWasmExportedFunction(isolate, instance, function_index,
                                               result);
