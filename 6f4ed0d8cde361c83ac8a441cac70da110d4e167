@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e13f53f_5c7e8781",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-05-16T14:03:50Z",
+      "side": 1,
+      "message": "nit: times out",
+      "range": {
+        "startLine": 9,
+        "startChar": 46,
+        "endLine": 9,
+        "endChar": 54
+      },
+      "revId": "6f4ed0d8cde361c83ac8a441cac70da110d4e167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffb4ae7f_2cff7cff",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-05-16T14:03:50Z",
+      "side": 1,
+      "message": "Please reference https://crbug.com/v8/9246 here as well.",
+      "revId": "6f4ed0d8cde361c83ac8a441cac70da110d4e167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
