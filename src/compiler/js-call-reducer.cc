@@ -2737,10 +2737,6 @@ Reduction JSCallReducer::ReduceCallApiFunction(
     Node* node, const SharedFunctionInfoRef& shared) {
   DCHECK_EQ(IrOpcode::kJSCall, node->opcode());
   CallParameters const& p = CallParametersOf(node->op());
-  if (p.speculation_mode() == SpeculationMode::kDisallowSpeculation) {
-    return NoChange();
-  }
-
   int const argc = static_cast<int>(p.arity()) - 2;
   Node* global_proxy =
       jsgraph()->Constant(native_context().global_proxy_object());
@@ -2761,6 +2757,12 @@ Reduction JSCallReducer::ReduceCallApiFunction(
   MapInference inference(broker(), receiver, effect);
   if (inference.HaveMaps()) {
     MapHandles const& receiver_maps = inference.GetMaps();
+
+    // We may need to check {receiver_maps} again below, so better
+    // make sure we are allowed to speculate in this case.
+    if (p.speculation_mode() == SpeculationMode::kDisallowSpeculation) {
+      return NoChange();
+    }
 
     // Check that all {receiver_maps} are actually JSReceiver maps and
     // that the {function_template_info} accepts them without access
