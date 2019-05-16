@@ -45,6 +45,30 @@
       "revId": "7139790470672f05ef8f65794fa6f115e0886b7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5159671_f8f8d70c",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-05-16T15:57:25Z",
+      "side": 1,
+      "message": "Yeah, lots of these TODOs are really just me pointing out things for the review. Is there a better convention for this? It\u0027s a bit unfortunate that comments on Gerrit are lost whenever a new patch set is pushed.",
+      "parentUuid": "f768b25b_d5b7a92f",
+      "range": {
+        "startLine": 827,
+        "startChar": 0,
+        "endLine": 828,
+        "endChar": 79
+      },
+      "revId": "7139790470672f05ef8f65794fa6f115e0886b7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
