@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60a47872_dfdff939",
+        "filename": "src/ast/ast-source-ranges.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-16T11:06:08Z",
+      "side": 1,
+      "message": "It would be good to say what this represents.",
+      "revId": "d3581535be7971f30d57d3c3edee187b792430c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f116d5d1_6cf5359b",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-16T11:06:08Z",
+      "side": 1,
+      "message": "Do you want to do this even if we return nullptr below?",
+      "revId": "d3581535be7971f30d57d3c3edee187b792430c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
