@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c10e5daf_3dc3b109",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2385,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-05-16T14:53:00Z",
+      "side": 0,
+      "message": "Howcome you\u0027re deleting these tests?",
+      "range": {
+        "startLine": 2385,
+        "startChar": 5,
+        "endLine": 2385,
+        "endChar": 27
+      },
+      "revId": "5a56664273e70be1106b530b5164933804010662",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
