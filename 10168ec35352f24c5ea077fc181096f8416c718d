@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "8717d950_d287e501",
+        "filename": "src/torque/global-context.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-16T08:50:06Z",
+      "side": 1,
+      "message": "q: Should we make sure here that only TypeAlias with namespace scope are allowed here?\nOtherwise we might have duplicated classes here if this gets called by accident when creating class TypeAliases for specialization scopes.",
+      "revId": "10168ec35352f24c5ea077fc181096f8416c718d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b821e9bc_e4c3f8df",
         "filename": "src/torque/type-visitor.cc",
         "patchSetId": 1
