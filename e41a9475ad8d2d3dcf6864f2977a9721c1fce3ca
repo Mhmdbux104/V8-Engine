@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "77c30be1_72e55134",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1667,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-05-16T21:20:48Z",
+      "side": 1,
+      "message": "A lot of the comments and notes I added are mostly there as talking points during the review. I\u0027ll try to instead post such annotations on Gerrit in future CLs, since Jaro also was surprised by some of the things I left in the comments.",
+      "parentUuid": "1f8fe851_3fed68ca",
+      "range": {
+        "startLine": 1666,
+        "startChar": 6,
+        "endLine": 1667,
+        "endChar": 77
+      },
+      "revId": "e41a9475ad8d2d3dcf6864f2977a9721c1fce3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7910cf94_17b8a4aa",
         "filename": "src/compiler/js-create-lowering.cc",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2019-05-16T16:59:51Z",
       "side": 1,
       "message": "This is undefined behavior (casting a pointer to a type different from the dynamic type it points to and using it). The safe alternative is bit_cast: https://cs.chromium.org/chromium/src/v8/src/base/macros.h?type\u003dcs\u0026q\u003dbit_cast",
+      "range": {
+        "startLine": 1668,
+        "startChar": 11,
+        "endLine": 1668,
+        "endChar": 53
+      },
+      "revId": "e41a9475ad8d2d3dcf6864f2977a9721c1fce3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b5278eb_c94e1a09",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1668,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-05-16T21:20:48Z",
+      "side": 1,
+      "message": "That\u0027s good to know, thanks!\n\nIt seems like this kind of problem could also be readily detected by the compiler or a linter, but running presubmit checks didn\u0027t give me any warning of that sort -- is there some flag I can activate?",
+      "parentUuid": "7910cf94_17b8a4aa",
       "range": {
         "startLine": 1668,
         "startChar": 11,
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "69a13658_49ba0621",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2582,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-05-16T21:20:48Z",
+      "side": 1,
+      "message": "Sounds good to me.",
+      "parentUuid": "40ea92d7_17374610",
+      "range": {
+        "startLine": 2582,
+        "startChar": 12,
+        "endLine": 2582,
+        "endChar": 45
+      },
+      "revId": "e41a9475ad8d2d3dcf6864f2977a9721c1fce3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b141ef7f_d7e13b6f",
         "filename": "src/compiler/load-elimination.cc",
         "patchSetId": 7
@@ -123,6 +195,24 @@
       "side": 1,
       "message": "Is this change an improvement or necessary for correctness?",
       "parentUuid": "b141ef7f_d7e13b6f",
+      "revId": "e41a9475ad8d2d3dcf6864f2977a9721c1fce3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63747667_f7004285",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1308,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-05-16T21:20:48Z",
+      "side": 1,
+      "message": "My understanding was that it would be incorrect as is, since the load elimination might, e.g., provide a non-zero value when the lower bits are all zeros (or something to that effect). Perhaps Jaro can chime in, and point us to a concrete example of such a strange load, so I can see how it all plays out.",
+      "parentUuid": "4267e921_821414d4",
       "revId": "e41a9475ad8d2d3dcf6864f2977a9721c1fce3ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

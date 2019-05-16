@@ -22,6 +22,30 @@
       "revId": "3cb560adfe26edb586a0e6e655e5a7c4755cad1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1f8feb2_fa137b04",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-05-16T21:20:48Z",
+      "side": 0,
+      "message": "Yes, I don\u0027t see any reason why it\u0027d be less correct to do so now than before. In terms of guarding against missed opportunities to propagate constness, yes, we\u0027d still benefit from it, but, also yes, less so. My main reason for removing it, is that it obscures the clarity of an increasingly complicated piece of code, while its benefit is somewhat unclear. That being said, I\u0027m not strictly against leaving it in -- after all, we\u0027re also still recording const stores two-fold (in fields and const_fields), which is in a very similar vein for a similar reason.",
+      "parentUuid": "31149da7_3834c9c1",
+      "range": {
+        "startLine": 604,
+        "startChar": 0,
+        "endLine": 606,
+        "endChar": 3
+      },
+      "revId": "3cb560adfe26edb586a0e6e655e5a7c4755cad1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
