@@ -1895,7 +1895,7 @@ USE_TORQUE_VERIFIER(InterpreterData)
 void JSV8BreakIterator::JSV8BreakIteratorVerify(Isolate* isolate) {
   JSObjectVerify(isolate);
   VerifyObjectField(isolate, kLocaleOffset);
-  VerifyObjectField(isolate, kTypeOffset);
+  VerifyObjectField(isolate, kBreakIteratorTypeOffset);
   VerifyObjectField(isolate, kBreakIteratorOffset);
   VerifyObjectField(isolate, kUnicodeStringOffset);
   VerifyObjectField(isolate, kBoundAdoptTextOffset);
@@ -1908,7 +1908,7 @@ void JSV8BreakIterator::JSV8BreakIteratorVerify(Isolate* isolate) {
 void JSCollator::JSCollatorVerify(Isolate* isolate) {
   CHECK(IsJSCollator());
   JSObjectVerify(isolate);
-  VerifyObjectField(isolate, kICUCollatorOffset);
+  VerifyObjectField(isolate, kIcuCollatorOffset);
   VerifyObjectField(isolate, kBoundCompareOffset);
 }
 
