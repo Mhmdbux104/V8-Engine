@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8af6fb0f_1c36afb7",
+        "filename": "src/json-parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-05-16T13:39:54Z",
+      "side": 1,
+      "message": "kDoubleSize",
+      "range": {
+        "startLine": 540,
+        "startChar": 33,
+        "endLine": 540,
+        "endChar": 47
+      },
+      "revId": "6af593cb20060d362735a307d19139ccd823a94b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d080b931_23c296d2",
+        "filename": "src/json-parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-05-16T13:39:54Z",
+      "side": 1,
+      "message": "You can do\n  DCHECK_EQ(Max(filler_address, mutable_double_address), end + kTaggedSize);\ninstead of last two DCHECKs.",
+      "revId": "6af593cb20060d362735a307d19139ccd823a94b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
