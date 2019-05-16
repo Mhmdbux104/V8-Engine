@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4343afe3_2ce8f69c",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-05-16T14:55:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a1bb485_6f69d154",
+      "range": {
+        "startLine": 150,
+        "startChar": 11,
+        "endLine": 150,
+        "endChar": 33
+      },
+      "revId": "14469edeb4eb04b4c7cd734423d1dd08976a5801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "443ab689_580f923e",
         "filename": "src/builtins/base.tq",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2019-04-12T12:06:51Z",
       "side": 1,
       "message": "This uses the \u0027[]\u003d\u0027 overloads, so it only works for FixedArray, but I guess that\u0027s ok for now. Perhaps we should add a TODO to change this to slices once available.",
+      "range": {
+        "startLine": 166,
+        "startChar": 6,
+        "endLine": 166,
+        "endChar": 18
+      },
+      "revId": "14469edeb4eb04b4c7cd734423d1dd08976a5801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86de0641_392dff39",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-05-16T14:55:13Z",
+      "side": 1,
+      "message": "Yes, this is a bit hacky, but I still think it makes the code more readable. I\u0027ll add the TODO.",
+      "parentUuid": "443ab689_580f923e",
       "range": {
         "startLine": 166,
         "startChar": 6,
