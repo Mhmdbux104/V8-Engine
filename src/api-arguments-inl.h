@@ -8,6 +8,7 @@
 #include "src/api-arguments.h"
 
 #include "src/api-inl.h"
+#include "src/counters.h"
 #include "src/debug/debug.h"
 #include "src/objects/api-callbacks.h"
 #include "src/objects/slots-inl.h"

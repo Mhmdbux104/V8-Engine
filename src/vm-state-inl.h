@@ -6,6 +6,8 @@
 #define V8_VM_STATE_INL_H_
 
 #include "src/vm-state.h"
+
+#include "src/isolate.h"
 #include "src/log.h"
 #include "src/simulator.h"
 #include "src/tracing/trace-event.h"
