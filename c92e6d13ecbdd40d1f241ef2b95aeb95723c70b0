@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bce3c8a7_c794e555",
+        "filename": "src/compiler/typed-optimization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-05-16T16:47:08Z",
+      "side": 1,
+      "message": "In principle the other ResolvesRenames also is part of an optimization, so maybe use a specific name like ResolveSameValueRenames here?\n\nSorry about introducing this with the same name in the first place; I forgot about the jumbo builds...",
+      "revId": "c92e6d13ecbdd40d1f241ef2b95aeb95723c70b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
