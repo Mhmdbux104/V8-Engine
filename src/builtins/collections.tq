@@ -5,8 +5,8 @@
 #include 'src/builtins/builtins-collections-gen.h'
 
 namespace collections {
-  macro LoadKeyValuePairNoSideEffects(implicit context: Context)(o: Object):
-      KeyValuePair
+  export macro LoadKeyValuePairNoSideEffects(implicit context: Context)(
+      o: Object): KeyValuePair
       labels MayHaveSideEffects {
     typeswitch (o) {
       case (a: FastJSArray): {
@@ -42,8 +42,8 @@ namespace collections {
     }
   }
 
-  transitioning macro LoadKeyValuePair(implicit context: Context)(o: Object):
-      KeyValuePair {
+  export transitioning macro
+  LoadKeyValuePair(implicit context: Context)(o: Object): KeyValuePair {
     try {
       return LoadKeyValuePairNoSideEffects(o) otherwise Generic;
     }

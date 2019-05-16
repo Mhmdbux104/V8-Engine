@@ -31,8 +31,8 @@ namespace arguments {
   // It is difficult to actually check/assert this, since interpreted or JITted
   // frames are StandardFrames, but so are hand-written builtins. Doing that
   // more refined check would be prohibitively expensive.
-  macro GetArgumentsFrameAndCount(implicit context: Context)(f: JSFunction):
-      ArgumentsInfo {
+  export macro GetArgumentsFrameAndCount(implicit context: Context)(
+      f: JSFunction): ArgumentsInfo {
     let frame: Frame = LoadParentFramePointer();
     assert(frame.function == f);
 
