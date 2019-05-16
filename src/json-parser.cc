@@ -354,7 +354,6 @@ JsonString JsonParser<Char>::ScanJsonPropertyKey(JsonContinuation* cont) {
         if (NextCharacter() == '"') {
           advance();
           // Record element information.
-          cont->elements++;
           DCHECK_LE(0, cont->max_index);
           return JsonString(0);
         }
@@ -368,7 +367,6 @@ JsonString JsonParser<Char>::ScanJsonPropertyKey(JsonContinuation* cont) {
           if (CurrentCharacter() == '"') {
             advance();
             // Record element information.
-            cont->elements++;
             cont->max_index = Max(cont->max_index, index);
             return JsonString(index);
           }
@@ -400,28 +398,25 @@ Handle<Map> ParentOfDescriptorOwner(Isolate* isolate, Handle<Map> maybe_root,
 
 template <typename Char>
 Handle<Object> JsonParser<Char>::BuildJsonObject(
-    const JsonContinuation& cont,
-    const std::vector<JsonProperty>& property_stack, Handle<Map> feedback) {
-  size_t start = cont.index;
-  int length = static_cast<int>(property_stack.size() - start);
-  int named_length = length - cont.elements;
-
-  Handle<Map> initial_map = factory()->ObjectLiteralMapFromCache(
+    const JsonContinuation& cont, const std::vector<JsonProperty>& named_stack,
+    const std::vector<JsonProperty>& indexed_stack, Handle<Map> feedback) {
+  // Then deal with named properties.
+  int start = cont.index;
+  int named_length = static_cast<int>(named_stack.size() - start);
+  Handle<Map> map = factory()->ObjectLiteralMapFromCache(
       isolate_->native_context(), named_length);
 
-  Handle<Map> map = initial_map;
-
+  // First handle indexed properties.
   Handle<FixedArrayBase> elements = factory()->empty_fixed_array();
-
-  // First store the elements.
-  if (cont.elements > 0) {
+  int elements_length = static_cast<int>(indexed_stack.size() - cont.elements);
+  if (elements_length > 0) {
+    int start = cont.elements;
     // Store as dictionary elements if that would use less memory.
-    if (ShouldConvertToSlowElements(cont.elements, cont.max_index + 1)) {
+    if (ShouldConvertToSlowElements(elements_length, cont.max_index + 1)) {
       Handle<NumberDictionary> elms =
-          NumberDictionary::New(isolate_, cont.elements);
-      for (int i = 0; i < length; i++) {
-        const JsonProperty& property = property_stack[start + i];
-        if (!property.string.is_index()) continue;
+          NumberDictionary::New(isolate_, elements_length);
+      for (int i = 0; i < elements_length; i++) {
+        const JsonProperty& property = indexed_stack[start + i];
         uint32_t index = property.string.index();
         Handle<Object> value = property.value;
         elms = NumberDictionary::Set(isolate_, elms, index, value);
@@ -435,9 +430,8 @@ Handle<Object> JsonParser<Char>::BuildJsonObject(
       WriteBarrierMode mode = elms->GetWriteBarrierMode(no_gc);
       DCHECK_EQ(HOLEY_ELEMENTS, map->elements_kind());
 
-      for (int i = 0; i < length; i++) {
-        const JsonProperty& property = property_stack[start + i];
-        if (!property.string.is_index()) continue;
+      for (int i = 0; i < elements_length; i++) {
+        const JsonProperty& property = indexed_stack[start + i];
         uint32_t index = property.string.index();
         Handle<Object> value = property.value;
         elms->set(static_cast<int>(index), *value, mode);
@@ -453,12 +447,11 @@ Handle<Object> JsonParser<Char>::BuildJsonObject(
           ? 0
           : feedback->NumberOfOwnDescriptors();
 
-  int i;
-  int descriptor = 0;
   int new_mutable_double = 0;
-  for (i = 0; i < length; i++) {
-    const JsonProperty& property = property_stack[start + i];
-    if (property.string.is_index()) continue;
+  int descriptor;
+  for (descriptor = 0; descriptor < named_length; descriptor++) {
+    const JsonProperty& property = named_stack[start + descriptor];
+    DCHECK(!property.string.is_index());
     Handle<String> expected;
     Handle<Map> target;
     if (descriptor < feedback_descriptors) {
@@ -494,7 +487,8 @@ Handle<Object> JsonParser<Char>::BuildJsonObject(
 
     Handle<Object> value = property.value;
 
-    PropertyDetails details = target->instance_descriptors()->GetDetails(i);
+    PropertyDetails details =
+        target->instance_descriptors()->GetDetails(descriptor);
     Representation expected_representation = details.representation();
 
     if (!value->FitsRepresentation(expected_representation)) {
@@ -525,13 +519,14 @@ Handle<Object> JsonParser<Char>::BuildJsonObject(
                ->GetFieldType(descriptor)
                ->NowContains(value));
     map = target;
-    descriptor++;
   }
 
   // Fast path: Write all transitioned named properties.
-  if (i == length && descriptor < feedback_descriptors) {
-    map = ParentOfDescriptorOwner(isolate_, map, map, descriptor);
-  }
+
+  // If we read all named properties, we either use the feedback map, or we have
+  // already found the right parent.
+  DCHECK_IMPLIES(descriptor == named_length,
+                 descriptor >= feedback_descriptors);
 
   // Preallocate all mutable heap numbers so we don't need to allocate while
   // setting up the object. Otherwise verification of that object may fail.
@@ -544,24 +539,23 @@ Handle<Object> JsonParser<Char>::BuildJsonObject(
         factory()->NewByteArray(kMutableDoubleSize * new_mutable_double);
   }
 
-  Handle<JSObject> object = initial_map->is_dictionary_map()
+  Handle<JSObject> object = map->is_dictionary_map()
                                 ? factory()->NewSlowJSObjectFromMap(map)
                                 : factory()->NewJSObjectFromMap(map);
   object->set_elements(*elements);
 
   int mutable_double = 0;
+  int already_transitioned = descriptor;
   {
-    descriptor = 0;
     DisallowHeapAllocation no_gc;
     WriteBarrierMode mode = object->GetWriteBarrierMode(no_gc);
-    for (int j = 0; j < i; j++) {
-      const JsonProperty& property = property_stack[start + j];
-      if (property.string.is_index()) continue;
+    for (descriptor = 0; descriptor < already_transitioned; descriptor++) {
+      const JsonProperty& property = named_stack[start + descriptor];
+      DCHECK(!property.string.is_index());
       PropertyDetails details =
           map->instance_descriptors()->GetDetails(descriptor);
       Object value = *property.value;
       FieldIndex index = FieldIndex::ForDescriptor(*map, descriptor);
-      descriptor++;
 
       if (details.representation().IsDouble()) {
         if (object->IsUnboxedDoubleField(index)) {
@@ -615,10 +609,10 @@ Handle<Object> JsonParser<Char>::BuildJsonObject(
   }
 
   // Slow path: define remaining named properties.
-  for (; i < length; i++) {
+  for (; descriptor < named_length; descriptor++) {
     HandleScope scope(isolate_);
-    const JsonProperty& property = property_stack[start + i];
-    if (property.string.is_index()) continue;
+    const JsonProperty& property = named_stack[start + descriptor];
+    DCHECK(!property.string.is_index());
     Handle<String> key = MakeString(property.string);
 #ifdef DEBUG
     uint32_t index;
@@ -676,11 +670,13 @@ Handle<Object> JsonParser<Char>::BuildJsonArray(
 template <typename Char>
 MaybeHandle<Object> JsonParser<Char>::ParseJsonValue() {
   std::vector<JsonContinuation> cont_stack;
-  std::vector<JsonProperty> property_stack;
+  std::vector<JsonProperty> named_stack;
+  std::vector<JsonProperty> indexed_stack;
   std::vector<Handle<Object>> element_stack;
 
   cont_stack.reserve(16);
-  property_stack.reserve(16);
+  named_stack.reserve(16);
+  indexed_stack.reserve(16);
   element_stack.reserve(16);
 
   JsonContinuation cont(isolate_, JsonContinuation::kReturn, 0);
@@ -716,12 +712,19 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue() {
 
           // Start parsing an object with properties.
           cont_stack.emplace_back(std::move(cont));
-          cont = JsonContinuation(isolate_, JsonContinuation::kObjectProperty,
-                                  property_stack.size());
+          cont = std::move(
+              JsonContinuation(isolate_, JsonContinuation::kObjectProperty,
+                               named_stack.size(), indexed_stack.size()));
 
           // Parse the property key.
           ExpectNext(JsonToken::STRING);
-          property_stack.emplace_back(ScanJsonPropertyKey(&cont));
+          JsonString key = ScanJsonPropertyKey(&cont);
+          cont.indexed_property = key.is_index();
+          if (cont.indexed_property) {
+            indexed_stack.emplace_back(key);
+          } else {
+            named_stack.emplace_back(key);
+          }
 
           ExpectNext(JsonToken::COLON);
 
@@ -738,8 +741,8 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue() {
 
           // Start parsing an array with elements.
           cont_stack.emplace_back(std::move(cont));
-          cont = JsonContinuation(isolate_, JsonContinuation::kArrayElement,
-                                  element_stack.size());
+          cont = std::move(JsonContinuation(
+              isolate_, JsonContinuation::kArrayElement, element_stack.size()));
 
           // Continue to start producing the first array element.
           continue;
@@ -794,13 +797,23 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue() {
 
         case JsonContinuation::kObjectProperty: {
           // Store the previous property value into its property info.
-          property_stack.back().value = value;
+          if (cont.indexed_property) {
+            indexed_stack.back().value = value;
+          } else {
+            named_stack.back().value = value;
+          }
 
           if (V8_LIKELY(Check(JsonToken::COMMA))) {
             // Parse the property key.
             ExpectNext(JsonToken::STRING);
 
-            property_stack.emplace_back(ScanJsonPropertyKey(&cont));
+            JsonString key = ScanJsonPropertyKey(&cont);
+            cont.indexed_property = key.is_index();
+            if (cont.indexed_property) {
+              indexed_stack.emplace_back(key);
+            } else {
+              named_stack.emplace_back(key);
+            }
             ExpectNext(JsonToken::COLON);
 
             // Break to start producing the subsequent property value.
@@ -815,8 +828,9 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue() {
             feedback =
                 handle(JSObject::cast(*element_stack.back())->map(), isolate_);
           }
-          value = BuildJsonObject(cont, property_stack, feedback);
-          property_stack.resize(cont.index);
+          value = BuildJsonObject(cont, named_stack, indexed_stack, feedback);
+          named_stack.resize(cont.index);
+          indexed_stack.resize(cont.elements);
           Expect(JsonToken::RBRACE);
 
           // Return the object.

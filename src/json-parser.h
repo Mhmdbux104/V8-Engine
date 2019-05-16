@@ -156,22 +156,26 @@ class JsonParser final {
  private:
   struct JsonContinuation {
     enum Type : uint8_t { kReturn, kObjectProperty, kArrayElement };
-    JsonContinuation(Isolate* isolate, Type type, size_t index)
+    JsonContinuation(Isolate* isolate, Type type, size_t index,
+                     size_t elements = 0)
         : scope(isolate),
           type_(type),
           index(static_cast<uint32_t>(index)),
           max_index(0),
-          elements(0) {}
+          elements(static_cast<uint32_t>(elements)),
+          indexed_property(false) {}
 
     Type type() const { return static_cast<Type>(type_); }
-    void set_type(Type type) { type_ = static_cast<uint8_t>(type); }
 
     HandleScope scope;
     // Unfortunately GCC doesn't like packing Type in two bits.
     uint32_t type_ : 2;
     uint32_t index : 30;
     uint32_t max_index;
-    uint32_t elements;
+    uint32_t elements : 31;
+    bool indexed_property : 1;
+
+    MOVE_ONLY_NO_DEFAULT_CONSTRUCTOR(JsonContinuation);
   };
 
   JsonParser(Isolate* isolate, Handle<String> source);
@@ -285,9 +289,10 @@ class JsonParser final {
   // one of "true", "false", or "null", or an object or array literal.
   MaybeHandle<Object> ParseJsonValue();
 
-  Handle<Object> BuildJsonObject(
-      const JsonContinuation& cont,
-      const std::vector<JsonProperty>& property_stack, Handle<Map> feedback);
+  Handle<Object> BuildJsonObject(const JsonContinuation& cont,
+                                 const std::vector<JsonProperty>& named_stack,
+                                 const std::vector<JsonProperty>& indexed_stack,
+                                 Handle<Map> feedback);
   Handle<Object> BuildJsonArray(
       const JsonContinuation& cont,
       const std::vector<Handle<Object>>& element_stack);
