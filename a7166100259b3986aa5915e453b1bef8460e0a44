@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2e14355_83b1b242",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2764,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-16T12:37:51Z",
+      "side": 1,
+      "message": "You\u0027ll have to either\n1) use inference.NoChange() here, or\n2) move this code up efore the GetMaps() call.\n\nIn case 1) you might as well move it down before the call to RelyOnMapsPreferStability below.",
+      "revId": "a7166100259b3986aa5915e453b1bef8460e0a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
