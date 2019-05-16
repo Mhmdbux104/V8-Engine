@@ -1214,6 +1214,10 @@ namespace internal {
   /* ecma402 #sec-intl.datetimeformat.supportedlocalesof */            \
   CPP(DateTimeFormatSupportedLocalesOf)                                \
   /* ecma402 #sec-intl.getcanonicallocales */                          \
+  CPP(DisplayNamesConstructor)                                         \
+  CPP(DisplayNamesSupportedLocalesOf)                                  \
+  CPP(DisplayNamesPrototypeOf)                                         \
+  CPP(DisplayNamesPrototypeResolvedOptions)                            \
   CPP(IntlGetCanonicalLocales)                                         \
   /* ecma402 #sec-intl-listformat-constructor */                       \
   CPP(ListFormatConstructor)                                           \
