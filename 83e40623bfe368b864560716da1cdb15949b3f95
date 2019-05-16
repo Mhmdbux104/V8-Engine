@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fb7674ae_e65bfdd4",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-05-16T12:44:37Z",
+      "side": 1,
+      "message": "Yes. To return a Code object you would need heap.",
+      "parentUuid": "a757ceb8_0e053c42",
+      "range": {
+        "startLine": 643,
+        "startChar": 0,
+        "endLine": 643,
+        "endChar": 7
+      },
+      "revId": "83e40623bfe368b864560716da1cdb15949b3f95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5c8b6d06_b4dc201c",
         "filename": "src/heap/spaces.h",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "83e40623bfe368b864560716da1cdb15949b3f95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51ed97a5_831290aa",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-05-16T12:44:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c8b6d06_b4dc201c",
+      "range": {
+        "startLine": 237,
+        "startChar": 6,
+        "endLine": 237,
+        "endChar": 24
+      },
+      "revId": "83e40623bfe368b864560716da1cdb15949b3f95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "78229bc1_535f3a97",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-05-16T12:44:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8180991e_8db33084",
+      "range": {
+        "startLine": 243,
+        "startChar": 25,
+        "endLine": 243,
+        "endChar": 33
+      },
+      "revId": "83e40623bfe368b864560716da1cdb15949b3f95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eba01623_d4611437",
         "filename": "src/heap/spaces.h",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "83e40623bfe368b864560716da1cdb15949b3f95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f0d4417_596dd57b",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-05-16T12:44:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eba01623_d4611437",
+      "range": {
+        "startLine": 244,
+        "startChar": 28,
+        "endLine": 244,
+        "endChar": 62
+      },
+      "revId": "83e40623bfe368b864560716da1cdb15949b3f95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
