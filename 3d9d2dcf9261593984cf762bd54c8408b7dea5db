@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12ec65ab_eb92cf91",
+        "filename": "src/object-layout/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-05-16T09:39:44Z",
+      "side": 1,
+      "message": "maybe +ulan for transitions?",
+      "revId": "3d9d2dcf9261593984cf762bd54c8408b7dea5db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
