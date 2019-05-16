@@ -6,6 +6,7 @@
 #define V8_ARGUMENTS_H_
 
 #include "src/allocation.h"
+#include "src/counters.h"
 #include "src/handles.h"
 #include "src/objects.h"
 #include "src/objects/slots.h"

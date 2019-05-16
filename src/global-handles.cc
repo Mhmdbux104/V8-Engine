@@ -7,6 +7,7 @@
 #include "src/api-inl.h"
 #include "src/base/compiler-specific.h"
 #include "src/cancelable-task.h"
+#include "src/counters.h"
 #include "src/heap/embedder-tracing.h"
 #include "src/heap/heap-write-barrier-inl.h"
 #include "src/objects-inl.h"
