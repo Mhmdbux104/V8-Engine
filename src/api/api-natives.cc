@@ -2,9 +2,9 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "src/api-natives.h"
+#include "src/api/api-natives.h"
 
-#include "src/api-inl.h"
+#include "src/api/api-inl.h"
 #include "src/isolate-inl.h"
 #include "src/lookup.h"
 #include "src/message-template.h"
