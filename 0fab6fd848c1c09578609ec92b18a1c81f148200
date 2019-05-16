@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54671b70_00474274",
+        "filename": "src/json-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-05-16T10:45:07Z",
+      "side": 1,
+      "message": "kTaggedSize !\u003d kDoubleSize",
+      "range": {
+        "startLine": 589,
+        "startChar": 14,
+        "endLine": 589,
+        "endChar": 33
+      },
+      "revId": "0fab6fd848c1c09578609ec92b18a1c81f148200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55268480_763b9113",
+        "filename": "src/json-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-05-16T10:45:07Z",
+      "side": 1,
+      "message": "It\u0027s enough to compute aligned allocation_address only once for the first allocation and then you can just add kMutableDoubleSize to it without bothering about alignment.",
+      "revId": "0fab6fd848c1c09578609ec92b18a1c81f148200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73b9bbba_7da26509",
+        "filename": "src/json-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-05-16T10:45:07Z",
+      "side": 1,
+      "message": "It would be nice to DCHECK that we filled the whole byte array and no garbage will suddenly appear after the following operation.",
+      "revId": "0fab6fd848c1c09578609ec92b18a1c81f148200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b772e202_532a0253",
+        "filename": "src/json-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-05-16T10:45:07Z",
+      "side": 1,
+      "message": "// Make all the MutableHaapNumbers created in the buffer \"alive\" for real.",
+      "revId": "0fab6fd848c1c09578609ec92b18a1c81f148200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
