@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "1f8fe851_3fed68ca",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1667,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-16T16:59:51Z",
+      "side": 1,
+      "message": "Leftover code?",
+      "range": {
+        "startLine": 1666,
+        "startChar": 6,
+        "endLine": 1667,
+        "endChar": 77
+      },
+      "revId": "e41a9475ad8d2d3dcf6864f2977a9721c1fce3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7910cf94_17b8a4aa",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1668,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-16T16:59:51Z",
+      "side": 1,
+      "message": "This is undefined behavior (casting a pointer to a type different from the dynamic type it points to and using it). The safe alternative is bit_cast: https://cs.chromium.org/chromium/src/v8/src/base/macros.h?type\u003dcs\u0026q\u003dbit_cast",
+      "range": {
+        "startLine": 1668,
+        "startChar": 11,
+        "endLine": 1668,
+        "endChar": 53
+      },
+      "revId": "e41a9475ad8d2d3dcf6864f2977a9721c1fce3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7e25b18_2343be23",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2531,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-16T16:59:51Z",
+      "side": 1,
+      "message": "I think this is safe. In principle, we might even be more agressive: As long as the field has this representation, which we depend on I guesss, the MutableHeapNumber won\u0027t be changed, so it\u0027s kind of always const. Or did I miss something?",
+      "range": {
+        "startLine": 2529,
+        "startChar": 12,
+        "endLine": 2531,
+        "endChar": 41
+      },
+      "revId": "e41a9475ad8d2d3dcf6864f2977a9721c1fce3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40ea92d7_17374610",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2582,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-16T16:59:51Z",
+      "side": 1,
+      "message": "How about calling this store_to_existing_constant_field?",
+      "range": {
+        "startLine": 2582,
+        "startChar": 12,
+        "endLine": 2582,
+        "endChar": 45
+      },
+      "revId": "e41a9475ad8d2d3dcf6864f2977a9721c1fce3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b141ef7f_d7e13b6f",
         "filename": "src/compiler/load-elimination.cc",
         "patchSetId": 7
@@ -13,6 +105,24 @@
       "writtenOn": "2019-05-16T15:57:25Z",
       "side": 1,
       "message": "As Jaro pointed out, this is probably unsafe right now, since we sometimes generate special Loads of doubles, but reading only the lower four bytes. Assuming that these strange loads are reflected in the machine_type of the FieldAccess, we could bail out of any load elimination in that case. (This might be more straightforward once we also track the field owner.)",
+      "revId": "e41a9475ad8d2d3dcf6864f2977a9721c1fce3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4267e921_821414d4",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1308,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-16T16:59:51Z",
+      "side": 1,
+      "message": "Is this change an improvement or necessary for correctness?",
+      "parentUuid": "b141ef7f_d7e13b6f",
       "revId": "e41a9475ad8d2d3dcf6864f2977a9721c1fce3ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

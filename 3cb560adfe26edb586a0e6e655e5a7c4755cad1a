@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31149da7_3834c9c1",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-16T16:59:51Z",
+      "side": 0,
+      "message": "It should be less necessary, but it\u0027s still safe to do so, no? And it might pock up values from stores we didn\u0027t label properly like the iterator one.",
+      "range": {
+        "startLine": 604,
+        "startChar": 0,
+        "endLine": 606,
+        "endChar": 3
+      },
+      "revId": "3cb560adfe26edb586a0e6e655e5a7c4755cad1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
