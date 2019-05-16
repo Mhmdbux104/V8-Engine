@@ -12,7 +12,6 @@
 #include "src/base/bits.h"
 #include "src/code-factory.h"
 #include "src/execution.h"
-#include "src/field-type.h"
 #include "src/frames-inl.h"
 #include "src/handles-inl.h"
 #include "src/ic/call-optimization.h"
@@ -22,6 +21,7 @@
 #include "src/ic/stub-cache.h"
 #include "src/isolate-inl.h"
 #include "src/numbers/conversions.h"
+#include "src/object-layout/field-type.h"
 #include "src/objects/api-callbacks.h"
 #include "src/objects/data-handler-inl.h"
 #include "src/objects/hash-table-inl.h"
@@ -32,7 +32,7 @@
 #ifdef V8_TRACE_FEEDBACK_UPDATES
 #include "src/ostreams.h"
 #endif  // V8_TRACE_FEEDBACK_UPDATES
-#include "src/prototype.h"
+#include "src/object-layout/prototype.h"
 #include "src/runtime-profiler.h"
 #include "src/runtime/runtime-utils.h"
 #include "src/runtime/runtime.h"

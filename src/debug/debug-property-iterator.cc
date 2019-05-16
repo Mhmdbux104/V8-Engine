@@ -7,9 +7,9 @@
 #include "src/api-inl.h"
 #include "src/base/flags.h"
 #include "src/keys.h"
+#include "src/object-layout/property-descriptor.h"
+#include "src/object-layout/property-details.h"
 #include "src/objects/js-array-buffer-inl.h"
-#include "src/property-descriptor.h"
-#include "src/property-details.h"
 
 namespace v8 {
 

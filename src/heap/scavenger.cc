@@ -13,10 +13,10 @@
 #include "src/heap/objects-visiting-inl.h"
 #include "src/heap/scavenger-inl.h"
 #include "src/heap/sweeper.h"
+#include "src/object-layout/transitions-inl.h"
 #include "src/objects-body-descriptors-inl.h"
 #include "src/objects/data-handler-inl.h"
 #include "src/objects/embedder-data-array-inl.h"
-#include "src/transitions-inl.h"
 #include "src/utils-inl.h"
 
 namespace v8 {

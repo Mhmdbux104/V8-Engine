@@ -6,10 +6,10 @@
 
 #include "src/arguments-inl.h"
 #include "src/counters.h"
-#include "src/elements.h"
 #include "src/heap/factory.h"
 #include "src/heap/heap-inl.h"  // For ToBoolean. TODO(jkummerow): Drop.
 #include "src/isolate-inl.h"
+#include "src/object-layout/elements.h"
 #include "src/objects-inl.h"
 
 namespace v8 {

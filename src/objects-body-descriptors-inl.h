@@ -10,6 +10,7 @@
 #include <algorithm>
 
 #include "src/feedback-vector.h"
+#include "src/object-layout/transitions.h"
 #include "src/objects/cell.h"
 #include "src/objects/data-handler.h"
 #include "src/objects/foreign-inl.h"
@@ -19,7 +20,6 @@
 #include "src/objects/oddball.h"
 #include "src/objects/ordered-hash-table.h"
 #include "src/reloc-info.h"
-#include "src/transitions.h"
 #include "src/wasm/wasm-objects-inl.h"
 
 namespace v8 {

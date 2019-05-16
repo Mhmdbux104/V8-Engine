@@ -6,8 +6,8 @@
 
 #include "src/api-inl.h"
 #include "src/isolate-inl.h"
-#include "src/lookup.h"
 #include "src/message-template.h"
+#include "src/object-layout/lookup.h"
 #include "src/objects/api-callbacks.h"
 #include "src/objects/hash-table-inl.h"
 #include "src/objects/property-cell.h"

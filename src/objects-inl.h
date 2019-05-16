@@ -21,9 +21,11 @@
 #include "src/heap/factory.h"
 #include "src/heap/heap-write-barrier-inl.h"
 #include "src/keys.h"
-#include "src/lookup-inl.h"  // TODO(jkummerow): Drop.
 #include "src/numbers/conversions.h"
 #include "src/numbers/double.h"
+#include "src/object-layout/lookup-inl.h"  // TODO(jkummerow): Drop.
+#include "src/object-layout/property-details.h"
+#include "src/object-layout/property.h"
 #include "src/objects/bigint.h"
 #include "src/objects/heap-number-inl.h"
 #include "src/objects/heap-object.h"
@@ -37,8 +39,6 @@
 #include "src/objects/smi-inl.h"
 #include "src/objects/tagged-impl-inl.h"
 #include "src/objects/templates.h"
-#include "src/property-details.h"
-#include "src/property.h"
 #include "src/v8memory.h"
 
 // Has to be the last include (doesn't have include guards):

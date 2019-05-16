@@ -13,10 +13,10 @@
 #include "src/heap/incremental-marking.h"
 #include "src/heap/objects-visiting-inl.h"
 #include "src/heap/remembered-set.h"
+#include "src/object-layout/transitions.h"
 #include "src/objects/js-collection-inl.h"
 #include "src/objects/js-weak-refs-inl.h"
 #include "src/objects/slots-inl.h"
-#include "src/transitions.h"
 
 namespace v8 {
 namespace internal {

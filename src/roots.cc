@@ -4,7 +4,7 @@
 
 #include "src/roots.h"
 
-#include "src/elements-kind.h"
+#include "src/object-layout/elements-kind.h"
 #include "src/objects-inl.h"
 #include "src/visitors.h"
 

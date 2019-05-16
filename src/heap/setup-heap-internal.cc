@@ -14,7 +14,7 @@
 #include "src/interpreter/interpreter.h"
 #include "src/isolate.h"
 #include "src/layout-descriptor.h"
-#include "src/lookup-cache.h"
+#include "src/object-layout/lookup-cache.h"
 #include "src/objects-inl.h"
 #include "src/objects/arguments.h"
 #include "src/objects/cell-inl.h"

@@ -7,9 +7,9 @@
 #include "src/base/functional.h"
 #include "src/heap/factory.h"
 #include "src/isolate.h"
+#include "src/object-layout/property-descriptor.h"
 #include "src/objects-inl.h"
 #include "src/objects/template-objects-inl.h"
-#include "src/property-descriptor.h"
 
 namespace v8 {
 namespace internal {

@@ -2,10 +2,10 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "src/property.h"
+#include "src/object-layout/property.h"
 
-#include "src/field-type.h"
 #include "src/handles-inl.h"
+#include "src/object-layout/field-type.h"
 #include "src/objects-inl.h"
 #include "src/objects/name-inl.h"
 #include "src/objects/smi.h"

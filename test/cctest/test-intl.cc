@@ -4,7 +4,7 @@
 
 #ifdef V8_INTL_SUPPORT
 
-#include "src/lookup.h"
+#include "src/object-layout/lookup.h"
 #include "src/objects-inl.h"
 #include "src/objects/intl-objects.h"
 #include "src/objects/js-break-iterator.h"

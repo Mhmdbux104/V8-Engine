@@ -13,6 +13,8 @@
 #include "src/heap/combined-heap.h"
 #include "src/layout-descriptor.h"
 #include "src/numbers/conversions.h"
+#include "src/object-layout/prototype.h"
+#include "src/object-layout/transitions-inl.h"
 #include "src/objects-body-descriptors.h"
 #include "src/objects-inl.h"
 #include "src/objects/allocation-site-inl.h"
@@ -32,8 +34,6 @@
 #include "src/profiler/allocation-tracker.h"
 #include "src/profiler/heap-profiler.h"
 #include "src/profiler/heap-snapshot-generator-inl.h"
-#include "src/prototype.h"
-#include "src/transitions-inl.h"
 #include "src/vector.h"
 #include "src/visitors.h"
 

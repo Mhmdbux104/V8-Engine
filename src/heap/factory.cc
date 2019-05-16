@@ -23,6 +23,7 @@
 #include "src/isolate-inl.h"
 #include "src/log.h"
 #include "src/numbers/conversions.h"
+#include "src/object-layout/transitions-inl.h"
 #include "src/objects/allocation-site-inl.h"
 #include "src/objects/api-callbacks.h"
 #include "src/objects/arguments-inl.h"
@@ -48,7 +49,6 @@
 #include "src/objects/stack-frame-info-inl.h"
 #include "src/objects/struct-inl.h"
 #include "src/objects/template-objects-inl.h"
-#include "src/transitions-inl.h"
 #include "src/unicode-inl.h"
 
 namespace v8 {

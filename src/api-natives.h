@@ -9,8 +9,8 @@
 #include "src/base/macros.h"
 #include "src/handles.h"
 #include "src/maybe-handles.h"
+#include "src/object-layout/property-details.h"
 #include "src/objects.h"
-#include "src/property-details.h"
 
 namespace v8 {
 namespace internal {

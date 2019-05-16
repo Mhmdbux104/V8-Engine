@@ -6,13 +6,13 @@
 
 #include "src/char-predicates-inl.h"
 #include "src/debug/debug.h"
-#include "src/field-type.h"
 #include "src/hash-seed-inl.h"
 #include "src/message-template.h"
 #include "src/numbers/conversions.h"
+#include "src/object-layout/field-type.h"
+#include "src/object-layout/property-descriptor.h"
 #include "src/objects-inl.h"
 #include "src/objects/hash-table-inl.h"
-#include "src/property-descriptor.h"
 #include "src/string-hasher.h"
 
 namespace v8 {

@@ -8,10 +8,11 @@
 #include "src/objects/js-objects.h"
 
 #include "src/feedback-vector.h"
-#include "src/field-index-inl.h"
 #include "src/heap/heap-write-barrier.h"
 #include "src/keys.h"
-#include "src/lookup-inl.h"
+#include "src/object-layout/field-index-inl.h"
+#include "src/object-layout/lookup-inl.h"
+#include "src/object-layout/prototype-inl.h"
 #include "src/objects/embedder-data-slot-inl.h"
 #include "src/objects/feedback-cell-inl.h"
 #include "src/objects/hash-table-inl.h"
@@ -20,7 +21,6 @@
 #include "src/objects/shared-function-info.h"
 #include "src/objects/slots.h"
 #include "src/objects/smi-inl.h"
-#include "src/prototype-inl.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"

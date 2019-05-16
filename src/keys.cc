@@ -5,19 +5,19 @@
 #include "src/keys.h"
 
 #include "src/api-arguments-inl.h"
-#include "src/elements-inl.h"
-#include "src/field-index-inl.h"
 #include "src/handles-inl.h"
 #include "src/heap/factory.h"
 #include "src/identity-map.h"
 #include "src/isolate-inl.h"
+#include "src/object-layout/elements-inl.h"
+#include "src/object-layout/field-index-inl.h"
+#include "src/object-layout/property-descriptor.h"
+#include "src/object-layout/prototype.h"
 #include "src/objects-inl.h"
 #include "src/objects/api-callbacks.h"
 #include "src/objects/hash-table-inl.h"
 #include "src/objects/module-inl.h"
 #include "src/objects/ordered-hash-table-inl.h"
-#include "src/property-descriptor.h"
-#include "src/prototype.h"
 
 namespace v8 {
 namespace internal {
