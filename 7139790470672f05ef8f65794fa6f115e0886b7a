@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1d1575a_658ccac6",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-05-16T12:09:50Z",
+      "side": 1,
+      "message": "This comment needs to be updated now.",
+      "range": {
+        "startLine": 817,
+        "startChar": 5,
+        "endLine": 817,
+        "endChar": 61
+      },
+      "revId": "7139790470672f05ef8f65794fa6f115e0886b7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f768b25b_d5b7a92f",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-05-16T12:09:50Z",
+      "side": 1,
+      "message": "This comment is not really standalone because it is not clear what \"before\" means. Perhaps just remove this comment.",
+      "range": {
+        "startLine": 827,
+        "startChar": 0,
+        "endLine": 828,
+        "endChar": 79
+      },
+      "revId": "7139790470672f05ef8f65794fa6f115e0886b7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
