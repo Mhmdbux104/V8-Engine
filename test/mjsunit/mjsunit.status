@@ -340,8 +340,6 @@
   # code coverage needs feedback vectors
   'code-coverage-ad-hoc': [SKIP],
   'code-coverage-class-fields': [SKIP],
-  'code-coverage-block-noopt': [SKIP],
-  'code-coverage-block': [SKIP],
   'code-coverage-precise': [SKIP],
 
   # Needs feedback vector - tests for allocation sites
