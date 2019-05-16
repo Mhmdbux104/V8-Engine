@@ -143,7 +143,11 @@ class DescriptorArray : public HeapObject {
                                 TORQUE_GENERATED_DESCRIPTOR_ARRAY_FIELDS)
   static constexpr int kHeaderSize = kSize;
 
-  STATIC_ASSERT(IsAligned(kStartOfPointerFieldsOffset, kTaggedSize));
+  static_assert(kStartOfStrongFieldsOffset == kEndOfStrongFieldsOffset,
+                "no strong fields");
+  static_assert(kEndOfWeakFieldsOffset == kSize,
+                "weak fields at end of object");
+  STATIC_ASSERT(IsAligned(kStartOfWeakFieldsOffset, kTaggedSize));
   STATIC_ASSERT(IsAligned(kHeaderSize, kTaggedSize));
 
   // Garbage collection support.
@@ -165,8 +169,7 @@ class DescriptorArray : public HeapObject {
   inline ObjectSlot GetKeySlot(int descriptor);
   inline MaybeObjectSlot GetValueSlot(int descriptor);
 
-  using BodyDescriptor =
-    FlexibleWeakBodyDescriptor<kStartOfPointerFieldsOffset>;
+  using BodyDescriptor = FlexibleWeakBodyDescriptor<kStartOfWeakFieldsOffset>;
 
   // Layout of descriptor.
   // Naming is consistent with Dictionary classes for easy templating.
