@@ -160,6 +160,11 @@ struct WasmEngine::IsolateInfo {
 
   // The foreground task runner of the isolate (can be called from background).
   std::shared_ptr<v8::TaskRunner> foreground_task_runner;
+
+  // The maximum number of GC triggered by a NativeModule reported so far. If
+  // during counter sampling (see callback installed in {AddIsolate}) a higher
+  // value is found on any module, a sample is added and this value is updated.
+  int8_t max_num_code_gcs_per_module = 0;
 };
 
 struct WasmEngine::NativeModuleInfo {
@@ -175,6 +180,10 @@ struct WasmEngine::NativeModuleInfo {
   // Code that is not being executed in any isolate any more, but the ref count
   // did not drop to zero yet.
   std::unordered_set<WasmCode*> dead_code;
+
+  // Number of code GCs triggered because code in this native module became
+  // potentially dead.
+  int8_t num_code_gcs_triggered;
 };
 
 WasmEngine::WasmEngine()
@@ -522,8 +531,16 @@ void WasmEngine::AddIsolate(Isolate* isolate) {
     WasmEngine* engine = isolate->wasm_engine();
     base::MutexGuard lock(&engine->mutex_);
     DCHECK_EQ(1, engine->isolates_.count(isolate));
-    for (auto* native_module : engine->isolates_[isolate]->native_modules) {
+    int8_t max_gcs = 0;
+    IsolateInfo* info = engine->isolates_[isolate].get();
+    for (auto* native_module : info->native_modules) {
       native_module->SampleCodeSize(counters, NativeModule::kSampling);
+      auto* native_module_info = engine->native_modules_[native_module].get();
+      max_gcs = std::max(max_gcs, native_module_info->num_code_gcs_triggered);
+    }
+    if (max_gcs > info->max_num_code_gcs_per_module) {
+      counters->wasm_module_max_number_triggered_code_gcs()->AddSample(max_gcs);
+      info->max_num_code_gcs_per_module = max_gcs;
     }
   };
   isolate->heap()->AddGCEpilogueCallback(callback, v8::kGCTypeMarkSweepCompact,
@@ -725,8 +742,9 @@ bool WasmEngine::AddPotentiallyDeadCode(WasmCode* code) {
   base::MutexGuard guard(&mutex_);
   auto it = native_modules_.find(code->native_module());
   DCHECK_NE(native_modules_.end(), it);
-  if (it->second->dead_code.count(code)) return false;  // Code is already dead.
-  auto added = it->second->potentially_dead_code.insert(code);
+  NativeModuleInfo* info = it->second.get();
+  if (info->dead_code.count(code)) return false;  // Code is already dead.
+  auto added = info->potentially_dead_code.insert(code);
   if (!added.second) return false;  // An entry already existed.
   new_potentially_dead_code_size_ += code->instructions().size();
   if (FLAG_wasm_code_gc) {
@@ -736,17 +754,21 @@ bool WasmEngine::AddPotentiallyDeadCode(WasmCode* code) {
             ? 0
             : 1 * MB + code_manager_.committed_code_space() / 10;
     if (new_potentially_dead_code_size_ > dead_code_limit) {
+      bool inc_gc_count =
+          info->num_code_gcs_triggered < std::numeric_limits<int8_t>::max();
       if (current_gc_info_ == nullptr) {
         TRACE_CODE_GC(
             "Triggering GC (potentially dead: %zu bytes; limit: %zu bytes).\n",
             new_potentially_dead_code_size_, dead_code_limit);
         TriggerGC();
+        if (inc_gc_count) ++info->num_code_gcs_triggered;
       } else if (!current_gc_info_->run_another_gc) {
         TRACE_CODE_GC(
             "Scheduling another GC after the current one (potentially dead: "
             "%zu bytes; limit: %zu bytes).\n",
             new_potentially_dead_code_size_, dead_code_limit);
         current_gc_info_->run_another_gc = true;
+        if (inc_gc_count) ++info->num_code_gcs_triggered;
       }
     }
   }
