@@ -92,11 +92,11 @@ PropertyAccessInfo PropertyAccessInfo::DataConstant(
     Zone* zone, Handle<Map> receiver_map,
     ZoneVector<CompilationDependencies::Dependency const*>&& dependencies,
     FieldIndex field_index, MachineRepresentation field_representation,
-    Type field_type, MaybeHandle<Map> field_map, MaybeHandle<JSObject> holder) {
-  return PropertyAccessInfo(kDataConstant, holder, MaybeHandle<Map>(),
-                            field_index, field_representation, field_type,
-                            field_map, {{receiver_map}, zone},
-                            std::move(dependencies));
+    Type field_type, MaybeHandle<Map> field_map, MaybeHandle<JSObject> holder,
+    MaybeHandle<Map> transition_map) {
+  return PropertyAccessInfo(kDataConstant, holder, transition_map, field_index,
+                            field_representation, field_type, field_map,
+                            {{receiver_map}, zone}, std::move(dependencies));
 }
 
 // static
@@ -814,9 +814,22 @@ PropertyAccessInfo AccessInfoFactory::LookupTransition(
       dependencies()->TransitionDependencyOffTheRecord(
           MapRef(broker(), transition_map)));
   // Transitioning stores are never stores to constant fields.
-  return PropertyAccessInfo::DataField(
-      zone(), map, std::move(unrecorded_dependencies), field_index,
-      field_representation, field_type, field_map, holder, transition_map);
+  // TODO(gsps): If all we ever do is a const store (but no corresponding
+  //   const load), do we have to register a dependency on constness?
+  //   Furthermore, would we have to do it "off the record" as above?
+  switch (details.constness()) {
+    case PropertyConstness::kMutable:
+      return PropertyAccessInfo::DataField(
+          zone(), map, std::move(unrecorded_dependencies), field_index,
+          field_representation, field_type, field_map, holder, transition_map);
+    case PropertyConstness::kConst:
+      // TODO(gsps): Note that this introduces a case somewhat different from
+      //   what existed before: We return a DataConstant WITH a transition map.
+      return PropertyAccessInfo::DataConstant(
+          zone(), map, std::move(unrecorded_dependencies), field_index,
+          field_representation, field_type, field_map, holder, transition_map);
+  }
+  UNREACHABLE();
 }
 
 }  // namespace compiler
