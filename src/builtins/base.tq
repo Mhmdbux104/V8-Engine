@@ -2604,8 +2604,6 @@ extern macro IsJSArrayMap(Map): bool;
 extern macro IsExtensibleMap(Map): bool;
 extern macro IsJSValue(HeapObject): bool;
 extern macro IsCustomElementsReceiverInstanceType(int32): bool;
-extern macro IsFastJSArrayWithNoCustomIteration(implicit context: Context)(
-    Object): bool;
 extern macro Typeof(Object): Object;
 
 // Return true iff number is NaN.
@@ -2696,7 +2694,7 @@ struct KeyValuePair {
 
 // Macro definitions for compatibility that expose functionality to the CSA
 // using "legacy" APIs. In Torque code, these should not be used.
-macro IsFastJSArray(o: Object, context: Context): bool {
+export macro IsFastJSArray(o: Object, context: Context): bool {
   try {
     // Long-term, it's likely not a good idea to have this slow-path test here,
     // since it fundamentally breaks the type system.
@@ -2709,7 +2707,7 @@ macro IsFastJSArray(o: Object, context: Context): bool {
   return Is<FastJSArray>(o);
 }
 
-macro BranchIfFastJSArray(o: Object, context: Context): never
+export macro BranchIfFastJSArray(o: Object, context: Context): never
     labels True, False {
   // Long-term, it's likely not a good idea to have this slow-path test here,
   // since it fundamentally breaks the type system.
@@ -2717,7 +2715,7 @@ macro BranchIfFastJSArray(o: Object, context: Context): never
   BranchIf<FastJSArray>(o) otherwise True, False;
 }
 
-macro BranchIfFastJSArrayForRead(o: Object, context: Context): never
+export macro BranchIfFastJSArrayForRead(o: Object, context: Context): never
     labels True, False {
   // Long-term, it's likely not a good idea to have this slow-path test here,
   // since it fundamentally breaks the type system.
@@ -2738,7 +2736,8 @@ macro BranchIfFastJSArrayForCopy(o: Object, context: Context): never
   BranchIf<FastJSArrayForCopy>(o) otherwise True, False;
 }
 
-macro IsFastJSArrayWithNoCustomIteration(context: Context, o: Object): bool {
+export macro IsFastJSArrayWithNoCustomIteration(
+    context: Context, o: Object): bool {
   return Is<FastJSArrayWithNoCustomIteration>(o);
 }
 
@@ -2795,7 +2794,7 @@ transitioning builtin FastCreateDataProperty(implicit context: Context)(
   return Undefined;
 }
 
-transitioning macro ToStringImpl(context: Context, o: Object): String {
+export transitioning macro ToStringImpl(context: Context, o: Object): String {
   let result: Object = o;
   while (true) {
     typeswitch (result) {
