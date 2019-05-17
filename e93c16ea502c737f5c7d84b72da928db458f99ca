@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e304450e_31cba5fc",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-05-17T15:42:43Z",
+      "side": 1,
+      "message": "I assume there\u0027s going to be a follow-up CL that deals with writes? :-)",
+      "range": {
+        "startLine": 347,
+        "startChar": 8,
+        "endLine": 348,
+        "endChar": 49
+      },
+      "revId": "e93c16ea502c737f5c7d84b72da928db458f99ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
