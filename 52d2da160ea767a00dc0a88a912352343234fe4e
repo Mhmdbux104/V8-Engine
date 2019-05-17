@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c19d2777_c5c69937",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2019-05-17T01:52:09Z",
+      "side": 1,
+      "message": "nit: DCHECK_EQ(status, ZX_OK) would be more helpful in case of failure.",
+      "range": {
+        "startLine": 156,
+        "startChar": 2,
+        "endLine": 156,
+        "endChar": 25
+      },
+      "revId": "52d2da160ea767a00dc0a88a912352343234fe4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
