@@ -12,6 +12,20 @@
 #include "src/base/bits.h"
 #include "src/base/ieee754.h"
 #include "src/memcopy.h"
+
+#if defined(V8_OS_WIN)
+#if defined(ADDRESS_SANITIZER) || defined(MEMORY_SANITIZER) || \
+    defined(THREAD_SANITIZER) || defined(LEAK_SANITIZER) ||    \
+    defined(UNDEFINED_SANITIZER)
+// With ASAN on Windows we have to reset the thread-in-wasm flag. Exceptions
+// caused by ASAN let the thread-in-wasm flag get out of sync. Even marking
+// functions with DISABLE_ASAN is not sufficient when the compiler produces
+// calls to memset. Therefore we add this test-specific code for ASAN on
+// Windows.
+#include "src/trap-handler/trap-handler.h"
+#endif
+#endif
+
 #include "src/utils.h"
 #include "src/v8memory.h"
 #include "src/wasm/wasm-external-refs.h"
@@ -281,8 +295,23 @@ DISABLE_ASAN void memory_copy_wrapper(Address dst, Address src, uint32_t size) {
 // Asan on Windows triggers exceptions in this function that confuse the
 // WebAssembly trap handler, so Asan is disabled. See the comment on
 // memory_copy_wrapper above for more info.
-DISABLE_ASAN void memory_fill_wrapper(Address dst, uint32_t value,
-                                      uint32_t size) {
+void memory_fill_wrapper(Address dst, uint32_t value, uint32_t size) {
+#if defined(V8_OS_WIN)
+#if defined(ADDRESS_SANITIZER) || defined(MEMORY_SANITIZER) || \
+    defined(THREAD_SANITIZER) || defined(LEAK_SANITIZER) ||    \
+    defined(UNDEFINED_SANITIZER)
+  // With ASAN on Windows we have to reset the thread-in-wasm flag. Exceptions
+  // caused by ASAN let the thread-in-wasm flag get out of sync. Even marking
+  // functions with DISABLE_ASAN is not sufficient when the compiler produces
+  // calls to memset. Therefore we add this test-specific code for ASAN on
+  // Windows.
+  bool thread_was_in_wasm = trap_handler::IsThreadInWasm();
+  if (thread_was_in_wasm) {
+    trap_handler::ClearThreadInWasm();
+  }
+#endif
+#endif
+
   // Use an explicit forward copy to match the required semantics for the
   // memory.fill instruction. It is assumed that the caller of this function
   // has already performed bounds checks, so {dst + size} should not overflow.
@@ -292,6 +321,20 @@ DISABLE_ASAN void memory_fill_wrapper(Address dst, uint32_t value,
   for (; size > 0; size--) {
     *dst8++ = value8;
   }
+#if defined(V8_OS_WIN)
+#if defined(ADDRESS_SANITIZER) || defined(MEMORY_SANITIZER) || \
+    defined(THREAD_SANITIZER) || defined(LEAK_SANITIZER) ||    \
+    defined(UNDEFINED_SANITIZER)
+  // With ASAN on Windows we have to reset the thread-in-wasm flag. Exceptions
+  // caused by ASAN let the thread-in-wasm flag get out of sync. Even marking
+  // functions with DISABLE_ASAN is not sufficient when the compiler produces
+  // calls to memset. Therefore we add this test-specific code for ASAN on
+  // Windows.
+  if (thread_was_in_wasm) {
+    trap_handler::SetThreadInWasm();
+  }
+#endif
+#endif
 }
 
 static WasmTrapCallbackForTesting wasm_trap_callback_for_testing = nullptr;
