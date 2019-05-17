@@ -1616,17 +1616,64 @@ Node* JSCreateLowering::AllocateFastLiteral(Node* effect, Node* control,
     DCHECK_EQ(kData, property_details.kind());
     NameRef property_name = boilerplate_map.GetPropertyKey(i);
     FieldIndex index = boilerplate_map.GetFieldIndexFor(i);
-    FieldAccess access = {
-        kTaggedBase,        index.offset(), property_name.object(),
-        MaybeHandle<Map>(), Type::Any(),    MachineType::TypeCompressedTagged(),
-        kFullWriteBarrier};
+    // TODO(gsps): Figure out which of the stored values correspond to
+    //   initialized ones and should thus potentially be marked const.
+    FieldAccess access = {kTaggedBase,
+                          index.offset(),
+                          property_name.object(),
+                          MaybeHandle<Map>(),
+                          Type::Any(),
+                          MachineType::TypeCompressedTagged(),
+                          kFullWriteBarrier,
+                          LoadSensitivity::kUnsafe,
+                          property_details.constness()};
     Node* value;
     if (boilerplate_map.IsUnboxedDoubleField(i)) {
+      // NOTE(gsps): Dealing with unboxed double fields is messy.
+      //    So far, I have observed three distinct cases:
+      //    a) The store is initializing, i.e., the user-provided values of the
+      //       literal are found in the boilerplate. This is safe, regardless
+      //       of access.constness.
+      //       (Example: object literal with literal field value)
+      //    b) The store is not initializing, i.e., by analogy to the
+      //       non-unboxed-double case below, is_uninitialized would be true.
+      //       This becomes an issue when the access is marked const, because
+      //       we assert in load elimination that we will never see two
+      //       consecutive const stores.
+      //       I observed two sub-cases:
+      //     b1) The double_value is some very small (on the order of e-310)
+      //         garbage value, varying upon every run of the compiler.
+      //         Since the values always come from a similar range, I suspect
+      //         that this is a pointer that is reinterpreted as a double.
+      //         What saves us in this case, is that (from my anecdotal data)
+      //         such field accesses are never marked const; concretely this
+      //         seemed to stem from some limitation in constness tracking,
+      //         working in our favor.
+      //         (Example: object literal with not-statically-known field value)
+      //     b2) The double_value is the double-coerced value of the hole.
+      //         I assume the boilerplate initially picks up the hole value
+      //         and that value is then coerced to its double correspondent
+      //         when we switch to the unboxed double representation for this
+      //         field.
+      //         Given that this coerced value is a special NaN, we can
+      //         presumably rely on it being distinct from any literal NaN that
+      //         the user could have provided.
       access.machine_type = MachineType::Float64();
       access.type = Type::Number();
-      value = jsgraph()->Constant(boilerplate.RawFastDoublePropertyAt(index));
+      double double_value = boilerplate.RawFastDoublePropertyAt(index);
+      if (bit_cast<uint64_t>(double_value) == kHoleNanInt64) {
+        access.constness = PropertyConstness::kMutable;
+      }
+      value = jsgraph()->Constant(double_value);
     } else {
       ObjectRef boilerplate_value = boilerplate.RawFastPropertyAt(index);
+      bool is_uninitialized =
+          boilerplate_value.IsHeapObject() &&
+          boilerplate_value.AsHeapObject().map().oddball_type() ==
+              OddballType::kUninitialized;
+      if (is_uninitialized) {
+        access.constness = PropertyConstness::kMutable;
+      }
       if (boilerplate_value.IsJSObject()) {
         JSObjectRef boilerplate_object = boilerplate_value.AsJSObject();
         value = effect = AllocateFastLiteral(effect, control,
@@ -1643,10 +1690,6 @@ Node* JSCreateLowering::AllocateFastLiteral(Node* effect, Node* control,
         value = effect = builder.Finish();
       } else if (property_details.representation().IsSmi()) {
         // Ensure that value is stored as smi.
-        bool is_uninitialized =
-            boilerplate_value.IsHeapObject() &&
-            boilerplate_value.AsHeapObject().map().oddball_type() ==
-                OddballType::kUninitialized;
         value = is_uninitialized
                     ? jsgraph()->ZeroConstant()
                     : jsgraph()->Constant(boilerplate_value.AsSmi());
