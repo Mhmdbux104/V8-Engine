@@ -459,6 +459,14 @@ extern class JSModuleNamespace extends JSObject {
   to_string_tag_field: Object;
 }
 
+@abstract
+@dirtyInstantiatedAbstractClass
+extern class CallHandlerInfo extends Struct {
+  callback: Object;
+  js_callback: Object;
+  data: Object;
+}
+
 @hasSameInstanceTypeAsParent
 @noVerifier
 extern class TemplateList extends FixedArray {
