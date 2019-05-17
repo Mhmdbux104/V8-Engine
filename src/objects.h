@@ -625,6 +625,26 @@ class Object : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
     }
   };
 
+  template <class T,
+            typename std::enable_if<std::is_arithmetic<T>::value ||
+                                        std::is_same<T, void*>::value ||
+                                        std::is_same<T, Object>::value,
+                                    int>::type = 0>
+  inline T ReadField(size_t offset) const {
+    // Pointer compression causes types larger than kTaggedSize to be unaligned.
+#ifdef V8_COMPRESS_POINTERS
+    constexpr bool v8_pointer_compression_unaligned = sizeof(T) > kTaggedSize;
+#else
+    constexpr bool v8_pointer_compression_unaligned = false;
+#endif
+    if (std::is_same<T, double>::value || v8_pointer_compression_unaligned) {
+      // Bug(v8:8875) Double fields may be unaligned.
+      return ReadUnalignedValue<T>(field_address(offset));
+    } else {
+      return Memory<T>(field_address(offset));
+    }
+  }
+
  private:
   friend class CompressedObjectSlot;
   friend class FullObjectSlot;
@@ -667,7 +687,105 @@ class Object : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
       Isolate* isolate, Handle<Object> input);
   V8_WARN_UNUSED_RESULT static MaybeHandle<Object> ConvertToIndex(
       Isolate* isolate, Handle<Object> input, MessageTemplate error_index);
+
+  inline Address field_address(size_t offset) const {
+    return ptr() + offset - kHeapObjectTag;
+  }
 };
+
+/*
+template <>
+inline double Object::ReadField(size_t offset) const {
+  return ReadDoubleValue(field_address(offset));
+}
+
+template <>
+inline float Object::ReadField(size_t offset) const {
+  return *reinterpret_cast<const float*>(field_address(offset));
+}
+
+
+// TODO(ishell, v8:8875): When pointer compression is enabled 8-byte size fields
+// (external pointers, doubles and BigInt data) are only kTaggedSize aligned so
+// we have to use unaligned pointer friendly way of accessing them in order to
+// avoid undefined behavior in C++ code.
+#ifdef V8_COMPRESS_POINTERS
+
+template <>
+inline int32_t Object::ReadField(size_t offset) const {
+  return ReadUnalignedValue<int32_t>(field_address(offset));
+}
+
+template <>
+inline uint32_t Object::ReadField(size_t offset) const {
+  return ReadUnalignedValue<uint32_t>(field_address(offset));
+}
+
+template <>
+inline int64_t Object::ReadField(size_t offset) const {
+  return ReadUnalignedValue<int64_t>(field_address(offset));
+}
+
+template <>
+inline uint64_t Object::ReadField(size_t offset) const {
+  return ReadUnalignedValue<uint64_t>(field_address(offset));
+}
+
+template <>
+inline void* Object::ReadField(size_t offset) const {
+  return ReadUnalignedValue<void*>(field_address(offset));
+}
+
+#else  // V8_COMPRESS_POINTERS
+
+template <>
+inline int32_t Object::ReadField(size_t offset) const {
+  return *reinterpret_cast<const int32_t*>(field_address(offset));
+}
+
+template <>
+inline uint32_t Object::ReadField(size_t offset) const {
+  return *reinterpret_cast<const uint32_t*>(field_address(offset));
+}
+
+template <>
+inline int64_t Object::ReadField(size_t offset) const {
+  return *reinterpret_cast<const int64_t*>(field_address(offset));
+}
+
+template <>
+inline uint64_t Object::ReadField(size_t offset) const {
+  return *reinterpret_cast<const uint64_t*>(field_address(offset));
+}
+
+template <>
+inline void* Object::ReadField(size_t offset) const {
+  return *reinterpret_cast<void* const*>(field_address(offset));
+}
+
+#endif  // V8_COMPRESS_POINTERS
+
+template <>
+inline int16_t Object::ReadField(size_t offset) const {
+  return *reinterpret_cast<const int16_t*>(field_address(offset));
+}
+
+template <>
+inline uint16_t Object::ReadField(size_t offset) const {
+  return *reinterpret_cast<const uint16_t*>(field_address(offset));
+}
+
+template <>
+inline int8_t Object::ReadField(size_t offset) const {
+  return *reinterpret_cast<const int8_t*>(field_address(offset));
+}
+
+template <>
+inline uint8_t Object::ReadField(size_t offset) const {
+  return *reinterpret_cast<const uint8_t*>(field_address(offset));
+}
+
+*/
 
 V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os, const Object& obj);
 
