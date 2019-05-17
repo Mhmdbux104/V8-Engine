@@ -46,6 +46,30 @@
       "revId": "3cb560adfe26edb586a0e6e655e5a7c4755cad1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45db464a_01ec0742",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-05-17T09:33:24Z",
+      "side": 0,
+      "message": "Actually, this shouldn\u0027t be done here unconditionally, since ReduceStoreField also uses LookupField to detect redundant (or impossible stores). In a newer patch set, I moved this functionality into ReduceLoadField instead.",
+      "parentUuid": "a1f8feb2_fa137b04",
+      "range": {
+        "startLine": 604,
+        "startChar": 0,
+        "endLine": 606,
+        "endChar": 3
+      },
+      "revId": "3cb560adfe26edb586a0e6e655e5a7c4755cad1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
