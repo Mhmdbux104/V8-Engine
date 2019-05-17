@@ -22,6 +22,30 @@
       "revId": "52d2da160ea767a00dc0a88a912352343234fe4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fdcd686_089afa9f",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1116524
+      },
+      "writtenOn": "2019-05-17T01:56:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c19d2777_c5c69937",
+      "range": {
+        "startLine": 156,
+        "startChar": 2,
+        "endLine": 156,
+        "endChar": 25
+      },
+      "revId": "52d2da160ea767a00dc0a88a912352343234fe4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
