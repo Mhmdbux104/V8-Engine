@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6d59f6d3_1a45f9db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-05-17T15:15:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e13f53f_5c7e8781",
+      "range": {
+        "startLine": 9,
+        "startChar": 46,
+        "endLine": 9,
+        "endChar": 54
+      },
+      "revId": "6f4ed0d8cde361c83ac8a441cac70da110d4e167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ffb4ae7f_2cff7cff",
         "filename": "test/mjsunit/mjsunit.status",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "6f4ed0d8cde361c83ac8a441cac70da110d4e167",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45a55bbb_7a7dc938",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-05-17T15:15:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffb4ae7f_2cff7cff",
+      "revId": "6f4ed0d8cde361c83ac8a441cac70da110d4e167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
