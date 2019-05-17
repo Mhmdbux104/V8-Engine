@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "0d06bb3b_a5b5f583",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1740,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-05-17T12:52:52Z",
+      "side": 1,
+      "message": "When the \"Lightweight map checks and equality checks of tagged values\" are in place, this should be removed.",
+      "range": {
+        "startLine": 1738,
+        "startChar": 2,
+        "endLine": 1740,
+        "endChar": 3
+      },
+      "revId": "e649317555587f760463279c15cb9a3484efbc86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a573afc4_64d55ad3",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 2
