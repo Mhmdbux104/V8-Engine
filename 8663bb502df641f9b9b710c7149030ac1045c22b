@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74f768c2_03b982fb",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-05-17T12:07:06Z",
+      "side": 1,
+      "message": "nit: move to line 1071 where other arm64 starts.",
+      "range": {
+        "startLine": 990,
+        "startChar": 4,
+        "endLine": 997,
+        "endChar": 5
+      },
+      "revId": "8663bb502df641f9b9b710c7149030ac1045c22b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab56c28a_9be7e656",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-05-17T12:07:06Z",
+      "side": 1,
+      "message": "nit: Move up before the android builders, because on arm it\u0027s the same order.",
+      "range": {
+        "startLine": 455,
+        "startChar": 2,
+        "endLine": 459,
+        "endChar": 0
+      },
+      "revId": "8663bb502df641f9b9b710c7149030ac1045c22b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "791ce640_7d3e4774",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-05-17T12:07:06Z",
+      "side": 1,
+      "message": "nit: One up or one down for better alpha sorting...",
+      "range": {
+        "startLine": 113,
+        "startChar": 16,
+        "endLine": 113,
+        "endChar": 22
+      },
+      "revId": "8663bb502df641f9b9b710c7149030ac1045c22b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
