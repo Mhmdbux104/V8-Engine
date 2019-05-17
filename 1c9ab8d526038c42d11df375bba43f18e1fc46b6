@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d25bf63_585a6e5f",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-05-17T11:45:23Z",
+      "side": 1,
+      "message": "Would be better to create the handle for the receiver map after the early returns, but ok :)",
+      "revId": "1c9ab8d526038c42d11df375bba43f18e1fc46b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf8efbbe_850dfb01",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-05-17T11:45:23Z",
+      "side": 1,
+      "message": "Apparently this isn\u0027t guaranteed to be a field...",
+      "revId": "1c9ab8d526038c42d11df375bba43f18e1fc46b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
