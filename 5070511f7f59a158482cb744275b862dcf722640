@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "9e4bc535_037cf9db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-05-17T16:40:11Z",
+      "side": 1,
+      "message": "Hmm, we don\u0027t want to do extra work when the profiler is off.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 70
+      },
+      "revId": "5070511f7f59a158482cb744275b862dcf722640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "46b3c389_a4464e9d",
         "filename": "src/profiler/cpu-profiler.cc",
         "patchSetId": 1
