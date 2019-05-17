@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb28e27f_4f63b4c5",
+        "filename": "src/torque/declarations.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-17T05:12:26Z",
+      "side": 1,
+      "message": "nit: As per CL description, I think we should leave a TODO or comment here, that this code can go away once we verify external macros properly.",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 3
+      },
+      "revId": "7f6e67dfd733e7b31707b16bad487c8f338637a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
