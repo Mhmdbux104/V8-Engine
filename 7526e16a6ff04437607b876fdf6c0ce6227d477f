@@ -283,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "0546d341_50c4c2f5",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-05-17T13:39:33Z",
+      "side": 1,
+      "message": "After reviewing the Chromium style guide, std::weak_ptr is \"under discussion\", though no specific discussion is given. Given that V8 is using shared_ptr for smart pointer management, though it is a banned API in Chromium due to the alternative RefScopedPtr which predates it, I think we should go ahead with std::weak_ptr here.",
+      "parentUuid": "70888017_71d45476",
+      "range": {
+        "startLine": 456,
+        "startChar": 7,
+        "endLine": 456,
+        "endChar": 15
+      },
+      "revId": "7526e16a6ff04437607b876fdf6c0ce6227d477f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e586277b_482c767d",
         "filename": "src/objects/backing-store.h",
         "patchSetId": 12
