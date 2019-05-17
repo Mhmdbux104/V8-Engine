@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a573afc4_64d55ad3",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1849,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-05-17T11:31:07Z",
+      "side": 1,
+      "message": "Should I do the same on LowerCompareMaps?",
+      "range": {
+        "startLine": 1849,
+        "startChar": 31,
+        "endLine": 1849,
+        "endChar": 47
+      },
+      "revId": "e649317555587f760463279c15cb9a3484efbc86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
