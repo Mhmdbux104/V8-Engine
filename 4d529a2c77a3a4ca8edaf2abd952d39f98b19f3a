@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8787daf2_c8f18348",
+        "filename": "src/objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-05-17T15:53:52Z",
+      "side": 1,
+      "message": "What is this needed for? Can we find an alternative?",
+      "range": {
+        "startLine": 631,
+        "startChar": 40,
+        "endLine": 631,
+        "endChar": 70
+      },
+      "revId": "4d529a2c77a3a4ca8edaf2abd952d39f98b19f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
