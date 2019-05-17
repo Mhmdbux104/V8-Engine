@@ -8,6 +8,19 @@ new BenchmarkSuite('Spread_OneByteShort', [1000], [
                 Spread_OneByteShortTearDown),
 ]);
 
+function assertEquals(expected, actual, message) {
+  var isSame =
+      expected === actual || typeof expected !== expected && actual !== actual;
+  if (isSame) return true;
+  var details = `Expected:  ${String(expected)}\n` +
+                `But found: ${String(actual)}`;
+  var lines = ["Benchmark Error:", details];
+  if (message !== undefined) {
+    lines = ["Benchmark Error:", details, "", String(message)];
+  }
+  throw new Error(lines.join("\n"));
+}
+
 var result;
 var string;
 function Spread_OneByteShortSetup() {

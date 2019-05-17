@@ -2,21 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-
-// Performance.now is used in latency benchmarks, the fallback is Date.now.
-var performance = performance || {};
-performance.now = (function() {
-  return performance.now       ||
-         performance.mozNow    ||
-         performance.msNow     ||
-         performance.oNow      ||
-         performance.webkitNow ||
-         Date.now;
-})();
-
 // Simple framework for running the benchmark suites and
 // computing a score based on the timing measurements.
-
 
 // A benchmark has a name (string) and a function that will be run to
 // do the performance measurement. The optional setup and tearDown
@@ -36,7 +23,6 @@ function Benchmark(name, doWarmup, doDeterministic, deterministicIterations,
   this.minIterations = minIterations ? minIterations : 32;
 }
 
-
 // Benchmark results hold the benchmark and the measured time used to
 // run the benchmark. The benchmark score is computed later once a
 // full benchmark suite has run to completion. If latency is set to 0
@@ -46,7 +32,6 @@ function BenchmarkResult(benchmark, time, latency) {
   this.time = time;
   this.latency = latency;
 }
-
 
 // Automatically convert results to numbers. Used by the geometric
 // mean computation.
@@ -92,13 +77,6 @@ BenchmarkSuite.config = {
   doDeterministic: undefined
 };
 
-
-// Override the alert function to throw an exception instead.
-alert = function(s) {
-  throw "Alert called with argument: " + s;
-};
-
-
 // To make the benchmark results predictable, we replace Math.random
 // with a 100% deterministic alternative.
 BenchmarkSuite.ResetRNG = function() {
@@ -118,69 +96,17 @@ BenchmarkSuite.ResetRNG = function() {
   })();
 }
 
-
-// Runs all registered benchmark suites and optionally yields between
-// each individual benchmark to avoid running for too long in the
-// context of browsers. Once done, the final score is reported to the
-// runner.
-BenchmarkSuite.RunSuites = function(runner, skipBenchmarks) {
-  skipBenchmarks = typeof skipBenchmarks === 'undefined' ? [] : skipBenchmarks;
-  var continuation = null;
-  var suites = BenchmarkSuite.suites;
-  var length = suites.length;
+// Runs all registered benchmark suites. Each benchmark reports its score after
+// it runs.
+BenchmarkSuite.RunSuites = function(runner) {
+  const suites = BenchmarkSuite.suites;
   BenchmarkSuite.scores = [];
-  var index = 0;
-  function RunStep() {
-    while (continuation || index < length) {
-      if (continuation) {
-        continuation = continuation();
-      } else {
-        var suite = suites[index++];
-        if (runner.NotifyStart) runner.NotifyStart(suite.name);
-        if (skipBenchmarks.indexOf(suite.name) > -1) {
-          suite.NotifySkipped(runner);
-        } else {
-          continuation = suite.RunStep(runner);
-        }
-      }
-      if (continuation && typeof window != 'undefined' && window.setTimeout) {
-        window.setTimeout(RunStep, 25);
-        return;
-      }
-    }
 
-    // show final result
-    if (runner.NotifyScore) {
-      var score = BenchmarkSuite.GeometricMean(BenchmarkSuite.scores);
-      var formatted = BenchmarkSuite.FormatScore(100 * score);
-      runner.NotifyScore(formatted);
-    }
+  for (let index = 0; index < suites.length; index++) {
+    const suite = suites[index];
+    suite.Run(runner);
   }
-  RunStep();
 }
-
-
-// Counts the total number of registered benchmarks. Useful for
-// showing progress as a percentage.
-BenchmarkSuite.CountBenchmarks = function() {
-  var result = 0;
-  var suites = BenchmarkSuite.suites;
-  for (var i = 0; i < suites.length; i++) {
-    result += suites[i].benchmarks.length;
-  }
-  return result;
-}
-
-
-// Computes the geometric mean of a set of numbers.
-BenchmarkSuite.GeometricMean = function(numbers) {
-  var log = 0;
-  for (var i = 0; i < numbers.length; i++) {
-    log += Math.log(numbers[i]);
-  }
-  return Math.pow(Math.E, log / numbers.length);
-}
-
 
 // Computes the geometric mean of a set of throughput time measurements.
 BenchmarkSuite.GeometricMeanTime = function(measurements) {
@@ -190,7 +116,6 @@ BenchmarkSuite.GeometricMeanTime = function(measurements) {
   }
   return Math.pow(Math.E, log / measurements.length);
 }
-
 
 // Computes the geometric mean of a set of rms measurements.
 BenchmarkSuite.GeometricMeanLatency = function(measurements) {
@@ -209,7 +134,6 @@ BenchmarkSuite.GeometricMeanLatency = function(measurements) {
   }
 }
 
-
 // Converts a score value to a string with at least three significant
 // digits.
 BenchmarkSuite.FormatScore = function(value) {
@@ -219,14 +143,6 @@ BenchmarkSuite.FormatScore = function(value) {
     return value.toPrecision(3);
   }
 }
-
-// Notifies the runner that we're done running a single benchmark in
-// the benchmark suite. This can be useful to report progress.
-BenchmarkSuite.prototype.NotifyStep = function(result) {
-  this.results.push(result);
-  if (this.runner.NotifyStep) this.runner.NotifyStep(result.benchmark.name);
-}
-
 
 // Notifies the runner that we're done with running a suite and that
 // we have a result which can be reported to the user if needed.
@@ -251,25 +167,12 @@ BenchmarkSuite.prototype.NotifyResult = function() {
   }
 }
 
-
-BenchmarkSuite.prototype.NotifySkipped = function(runner) {
-  BenchmarkSuite.scores.push(1);  // push default reference score.
-  if (runner.NotifyResult) {
-    runner.NotifyResult(this.name, "Skipped");
-  }
-}
-
-
 // Notifies the runner that running a benchmark resulted in an error.
 BenchmarkSuite.prototype.NotifyError = function(error) {
   if (this.runner.NotifyError) {
     this.runner.NotifyError(this.name, error);
   }
-  if (this.runner.NotifyStep) {
-    this.runner.NotifyStep(this.name);
-  }
 }
-
 
 // Runs a single benchmark for at least a second and computes the
 // average time it takes to run a single iteration.
@@ -313,84 +216,34 @@ BenchmarkSuite.prototype.RunSingleBenchmark = function(benchmark, data) {
     if (data.hectoruns * 100 < benchmark.minIterations) return data;
     var usec = (data.elapsed * 10) / data.hectoruns;
     var rms = (benchmark.rmsResult != null) ? benchmark.rmsResult() : 0;
-    this.NotifyStep(new BenchmarkResult(benchmark, usec, rms));
+    this.results.push(new BenchmarkResult(benchmark, usec, rms));
     return null;
   }
 }
 
-
-// This function starts running a suite, but stops between each
-// individual benchmark in the suite and returns a continuation
-// function which can be invoked to run the next benchmark. Once the
-// last benchmark has been executed, null is returned.
-BenchmarkSuite.prototype.RunStep = function(runner) {
+BenchmarkSuite.prototype.Run = function(runner) {
   BenchmarkSuite.ResetRNG();
   this.results = [];
   this.runner = runner;
   var length = this.benchmarks.length;
-  var index = 0;
   var suite = this;
   var data;
 
-  // Run the setup, the actual benchmark, and the tear down in three
-  // separate steps to allow the framework to yield between any of the
-  // steps.
-
-  function RunNextSetup() {
-    if (index < length) {
-      try {
-        suite.benchmarks[index].Setup();
-      } catch (e) {
-        suite.NotifyError(e);
-        return null;
+  for (let index = 0; index < length; index++) {
+    try {
+      suite.benchmarks[index].Setup();
+      while (data !== null) {
+        data = suite.RunSingleBenchmark(suite.benchmarks[index], data);
       }
-      return RunNextBenchmark;
-    }
-    suite.NotifyResult();
-    return null;
-  }
-
-  function RunNextBenchmark() {
-    try {
-      data = suite.RunSingleBenchmark(suite.benchmarks[index], data);
+      suite.benchmarks[index].TearDown();
+      suite.NotifyResult();
     } catch (e) {
       suite.NotifyError(e);
-      return null;
+      return;
     }
-    // If data is null, we're done with this benchmark.
-    return (data == null) ? RunNextTearDown : RunNextBenchmark();
   }
-
-  function RunNextTearDown() {
-    try {
-      suite.benchmarks[index++].TearDown();
-    } catch (e) {
-      suite.NotifyError(e);
-      return null;
-    }
-    return RunNextSetup;
-  }
-
-  // Start out running the setup.
-  return RunNextSetup();
 }
-
-
 
 function assert(condition, message) {
   if (!condition) throw Error(message);
-}
-
-
-function assertEquals(expected, actual, message) {
-  var isSame =
-      expected === actual || typeof expected !== expected && actual !== actual;
-  if (isSame) return true;
-  var details = `Expected:  ${String(expected)}\n` +
-                `But found: ${String(actual)}`;
-  var lines = ["Benchmark Error:", details];
-  if (message !== undefined) {
-    lines = ["Benchmark Error:", details, "", String(message)];
-  }
-  throw new Error(lines.join("\n"));
 }

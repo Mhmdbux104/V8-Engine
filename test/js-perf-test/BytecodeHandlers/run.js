@@ -13,8 +13,6 @@ function PrintResult(name, result) {
   print(name + '-BytecodeHandler(Score): ' + result);
 }
 
-function PrintStep(name) {}
-
 function PrintError(name, error) {
   PrintResult(name, error);
   success = false;
@@ -25,5 +23,4 @@ BenchmarkSuite.config.doWarmup = undefined;
 BenchmarkSuite.config.doDeterministic = undefined;
 
 BenchmarkSuite.RunSuites({ NotifyResult: PrintResult,
-                           NotifyError: PrintError,
-                           NotifyStep: PrintStep });
+                           NotifyError: PrintError });
