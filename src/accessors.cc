@@ -7,7 +7,7 @@
 #include "src/api/api-inl.h"
 #include "src/contexts.h"
 #include "src/counters.h"
-#include "src/deoptimizer.h"
+#include "src/deoptimizer/deoptimizer.h"
 #include "src/execution.h"
 #include "src/field-index-inl.h"
 #include "src/frames-inl.h"

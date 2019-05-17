@@ -9,7 +9,7 @@
 #include "src/code-factory.h"
 #include "src/counters.h"
 #include "src/debug/debug.h"
-#include "src/deoptimizer.h"
+#include "src/deoptimizer/deoptimizer.h"
 #include "src/frame-constants.h"
 #include "src/frames.h"
 // For interpreter_entry_return_pc_offset. TODO(jkummerow): Drop.

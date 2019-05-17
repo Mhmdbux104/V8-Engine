@@ -5,7 +5,7 @@
 #include "src/lookup.h"
 
 #include "src/counters.h"
-#include "src/deoptimizer.h"
+#include "src/deoptimizer/deoptimizer.h"
 #include "src/elements.h"
 #include "src/field-type.h"
 #include "src/init/bootstrapper.h"

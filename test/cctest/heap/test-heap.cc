@@ -32,7 +32,7 @@
 #include "src/assembler-inl.h"
 #include "src/compilation-cache.h"
 #include "src/debug/debug.h"
-#include "src/deoptimizer.h"
+#include "src/deoptimizer/deoptimizer.h"
 #include "src/elements.h"
 #include "src/execution.h"
 #include "src/field-type.h"

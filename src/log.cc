@@ -12,7 +12,7 @@
 #include "src/bailout-reason.h"
 #include "src/base/platform/platform.h"
 #include "src/counters.h"
-#include "src/deoptimizer.h"
+#include "src/deoptimizer/deoptimizer.h"
 #include "src/global-handles.h"
 #include "src/init/bootstrapper.h"
 #include "src/interpreter/bytecodes.h"
