@@ -9,8 +9,6 @@ function PrintResult(name, result) {
   print(name + '-ArrayIndexOfIncludesPolymorphic(Score): ' + result);
 }
 
-function PrintStep(name) {}
-
 function PrintError(name, error) {
   PrintResult(name, error);
 }
@@ -19,5 +17,4 @@ BenchmarkSuite.config.doWarmup = undefined;
 BenchmarkSuite.config.doDeterministic = undefined;
 
 BenchmarkSuite.RunSuites({ NotifyResult: PrintResult,
-                           NotifyError: PrintError,
-                           NotifyStep: PrintStep });
+                           NotifyError: PrintError });
