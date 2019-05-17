@@ -35,19 +35,20 @@ int WrappedMain(int argc, const char** argv) {
   // resolve the file name. Needed to report errors and lint warnings.
   SourceFileMap::Scope source_file_map_scope(result.source_file_map);
 
-  if (result.error) {
-    TorqueError& error = *result.error;
-    if (error.position) std::cerr << PositionAsString(*error.position) << ": ";
-    std::cerr << "Torque error: " << error.message << "\n";
-    v8::base::OS::Abort();
+  for (const TorqueMessage& message : result.messages) {
+    if (message.position) {
+      std::cerr << PositionAsString(*message.position) << ": ";
+    }
+    if (message.kind == TorqueMessage::Kind::kLint) {
+      std::cerr << "Lint error: ";
+    } else {
+      std::cerr << "Torque error: ";
+    }
+
+    std::cerr << message.message << "\n";
   }
 
-  for (const LintError& error : result.lint_errors) {
-    std::cerr << PositionAsString(error.position)
-              << ": Lint error: " << error.message << "\n";
-  }
-
-  if (!result.lint_errors.empty()) v8::base::OS::Abort();
+  if (!result.messages.empty()) v8::base::OS::Abort();
 
   return 0;
 }

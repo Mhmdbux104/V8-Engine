@@ -65,6 +65,8 @@ class ContextualVariable {
     return *Top();
   }
 
+  static bool HasScope() { return Top() != nullptr; }
+
  private:
   V8_EXPORT_PRIVATE static VarType*& Top();
 };
