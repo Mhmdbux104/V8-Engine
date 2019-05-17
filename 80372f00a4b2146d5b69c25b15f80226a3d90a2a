@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05db7a22_7f07c865",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-05-17T16:29:05Z",
+      "side": 1,
+      "message": "This #ifdef is a bit verbose and repetitive. Might be nice to #define a new value for this case and use it in all the places.",
+      "revId": "80372f00a4b2146d5b69c25b15f80226a3d90a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66932833_17b1b95c",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-05-17T16:29:05Z",
+      "side": 1,
+      "message": "Personally I would prefer having this comment once and referring to it from the other places. Not sure if that\u0027s typically the way it\u0027s done, though.",
+      "revId": "80372f00a4b2146d5b69c25b15f80226a3d90a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
