@@ -12,7 +12,12 @@
 #include "src/heap/spaces.h"
 #include "src/objects-inl.h"
 #include "src/objects/heap-object-inl.h"
+#include "src/snapshot/embedded-heap-file-writer.h"
 #include "src/snapshot/read-only-deserializer.h"
+
+#define ADD_EXTERN(type, name, default) extern "C" type const name;
+EMBEDDED_HEAP_LABEL_LIST(ADD_EXTERN)
+#undef ADD_EXTERN
 
 namespace v8 {
 namespace internal {
@@ -32,6 +37,9 @@ void ReadOnlyHeap::SetUp(Isolate* isolate, ReadOnlyDeserializer* des) {
   // space.
   DCHECK_IMPLIES(shared_ro_heap != nullptr, des != nullptr);
 
+  printf("Got blob %p of size %d\n", v8_embedded_heap_blob_,
+         v8_embedded_heap_blob_size_);
+  printf("Got ro-roots %p\n", v8_embedded_heap_read_only_roots_);
   base::CallOnce(&setup_ro_heap_once, [isolate, des]() {
     shared_ro_heap = CreateAndAttachToIsolate(isolate);
     if (des != nullptr) shared_ro_heap->DeseralizeIntoIsolate(isolate, des);
@@ -81,6 +89,10 @@ void ReadOnlyHeap::InitFromIsolate(Isolate* isolate) {
   read_only_space_->Seal(ReadOnlySpace::SealMode::kDoNotDetachFromHeap);
 #endif
   init_complete_ = true;
+  // Run the embedded heap writer, now that the space is sealed.
+  if (isolate->embedded_heap_file_writer() != nullptr) {
+    isolate->embedded_heap_file_writer()->CreateEmbeddedHeap(this);
+  }
 }
 
 void ReadOnlyHeap::OnHeapTearDown() {

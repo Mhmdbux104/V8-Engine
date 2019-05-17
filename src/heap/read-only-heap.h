@@ -53,7 +53,15 @@ class ReadOnlyHeap final {
   std::vector<Object>* read_only_object_cache() {
     return &read_only_object_cache_;
   }
+
   ReadOnlySpace* read_only_space() const { return read_only_space_; }
+
+#ifdef V8_SHARED_RO_HEAP
+  const Address* shared_read_only_roots() const {
+    DCHECK(init_complete_);
+    return read_only_roots_;
+  }
+#endif
 
  private:
   // Creates a new read-only heap and attaches it to the provided isolate.
