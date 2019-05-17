@@ -2756,6 +2756,11 @@ Reduction JSCallReducer::ReduceCallApiFunction(
   CallOptimization call_optimization(isolate(), function_template_info);
   if (!call_optimization.is_simple_api_call()) return NoChange();
 
+  bool const accept_any_receiver =
+      function_template_info->accept_any_receiver();
+  bool const signature_is_undefined =
+      function_template_info->signature()->IsUndefined(isolate());
+
   // Try to infer the {receiver} maps from the graph.
   MapInference inference(broker(), receiver, effect);
   if (inference.HaveMaps()) {
@@ -2780,27 +2785,37 @@ Reduction JSCallReducer::ReduceCallApiFunction(
     // The same is true for the instance type, e.g. we still know that the
     // instance type is JSObject even if that information is unreliable, and
     // the "access check needed" bit, which also cannot change later.
-    for (Handle<Map> map : receiver_maps) {
-      MapRef receiver_map(broker(), map);
-      if (!receiver_map.IsJSReceiverMap() ||
-          (receiver_map.is_access_check_needed() &&
-           !function_template_info->accept_any_receiver())) {
-        return inference.NoChange();
+    if (!accept_any_receiver) {
+      for (Handle<Map> map : receiver_maps) {
+        MapRef receiver_map(broker(), map);
+        if (!receiver_map.IsJSReceiverMap() ||
+            receiver_map.is_access_check_needed()) {
+          return inference.NoChange();
+        }
       }
     }
 
     // See if we can constant-fold the compatible receiver checks.
-    CallOptimization::HolderLookup lookup;
-    Handle<JSObject> api_holder =
-        call_optimization.LookupHolderOfExpectedType(receiver_maps[0], &lookup);
-    if (lookup == CallOptimization::kHolderNotFound)
-      return inference.NoChange();
-    for (size_t i = 1; i < receiver_maps.size(); ++i) {
-      CallOptimization::HolderLookup lookupi;
-      Handle<JSObject> holderi = call_optimization.LookupHolderOfExpectedType(
-          receiver_maps[i], &lookupi);
-      if (lookup != lookupi) return inference.NoChange();
-      if (!api_holder.is_identical_to(holderi)) return inference.NoChange();
+    if (!signature_is_undefined) {
+      CallOptimization::HolderLookup lookup;
+      Handle<JSObject> api_holder =
+          call_optimization.LookupHolderOfExpectedType(receiver_maps[0],
+                                                       &lookup);
+      if (lookup == CallOptimization::kHolderNotFound) {
+        return inference.NoChange();
+      }
+      for (size_t i = 1; i < receiver_maps.size(); ++i) {
+        CallOptimization::HolderLookup lookupi;
+        Handle<JSObject> holderi = call_optimization.LookupHolderOfExpectedType(
+            receiver_maps[i], &lookupi);
+        if (lookup != lookupi) return inference.NoChange();
+        if (!api_holder.is_identical_to(holderi)) return inference.NoChange();
+      }
+
+      // Determine the appropriate holder for the {lookup}.
+      holder = lookup == CallOptimization::kHolderFound
+                   ? jsgraph()->HeapConstant(api_holder)
+                   : receiver;
     }
 
     // We may need to check {receiver_maps} again below, so better
@@ -2813,13 +2828,7 @@ Reduction JSCallReducer::ReduceCallApiFunction(
     // map checks or stability dependencies.
     inference.RelyOnMapsPreferStability(dependencies(), jsgraph(), &effect,
                                         control, p.feedback());
-
-    // Determine the appropriate holder for the {lookup}.
-    holder = lookup == CallOptimization::kHolderFound
-                 ? jsgraph()->HeapConstant(api_holder)
-                 : receiver;
-  } else if (function_template_info->accept_any_receiver() &&
-             function_template_info->signature()->IsUndefined(isolate())) {
+  } else if (accept_any_receiver && signature_is_undefined) {
     // We haven't found any {receiver_maps}, but we might still be able to
     // optimize the API call depending on the {function_template_info}.
     // If the API function accepts any kind of {receiver}, we only need to
@@ -2844,8 +2853,8 @@ Reduction JSCallReducer::ReduceCallApiFunction(
     // that does those checks dynamically. This is still significantly
     // faster than the generic call sequence.
     Builtins::Name builtin_name =
-        !function_template_info->accept_any_receiver()
-            ? (function_template_info->signature()->IsUndefined(isolate())
+        !accept_any_receiver
+            ? (signature_is_undefined
                    ? Builtins::kCallFunctionTemplate_CheckAccess
                    : Builtins::
                          kCallFunctionTemplate_CheckAccessAndCompatibleReceiver)
