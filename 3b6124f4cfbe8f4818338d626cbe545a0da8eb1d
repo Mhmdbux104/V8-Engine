@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6374f8b_fc02d10b",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1892,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-05-17T16:19:48Z",
+      "side": 1,
+      "message": "What about this test? Would it be reasonable to make this change to this as well? (It also fails with --enable-lazy-source-positions)\n\nI guess not since this is a test for javascript in a browser-like context not node.",
+      "range": {
+        "startLine": 1892,
+        "startChar": 5,
+        "endLine": 1892,
+        "endChar": 41
+      },
+      "revId": "3b6124f4cfbe8f4818338d626cbe545a0da8eb1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
