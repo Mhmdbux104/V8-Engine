@@ -2794,8 +2794,13 @@ Reduction JSCallReducer::ReduceCallApiFunction(
     CallOptimization::HolderLookup lookup;
     Handle<JSObject> api_holder =
         call_optimization.LookupHolderOfExpectedType(receiver_maps[0], &lookup);
-    if (lookup == CallOptimization::kHolderNotFound)
+    // If the API function has no signature, then the lookup returns a null
+    // handle and thus the code below will accept any maps.
+    DCHECK_IMPLIES(function_template_info->signature()->IsUndefined(isolate()),
+                   api_holder.is_null());
+    if (lookup == CallOptimization::kHolderNotFound) {
       return inference.NoChange();
+    }
     for (size_t i = 1; i < receiver_maps.size(); ++i) {
       CallOptimization::HolderLookup lookupi;
       Handle<JSObject> holderi = call_optimization.LookupHolderOfExpectedType(
