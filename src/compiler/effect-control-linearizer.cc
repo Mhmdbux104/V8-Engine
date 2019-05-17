@@ -1735,6 +1735,9 @@ Node* EffectControlLinearizer::LowerPoisonIndex(Node* node) {
 void EffectControlLinearizer::LowerCheckMaps(Node* node, Node* frame_state) {
   CheckMapsParameters const& p = CheckMapsParametersOf(node->op());
   Node* value = node->InputAt(0);
+  if (COMPRESS_POINTERS_BOOL) {
+    value = graph()->NewNode(machine()->ChangeCompressedToTagged(), value);
+  }
 
   ZoneHandleSet<Map> const& maps = p.maps();
   size_t const map_count = maps.size();
