@@ -11,7 +11,7 @@
 // running the benchmark, but the running time of these functions will
 // not be accounted for in the benchmark score.
 function Benchmark(name, doWarmup, doDeterministic, deterministicIterations,
-                   run, setup, tearDown, rmsResult, minIterations) {
+                   run, setup, tearDown) {
   this.name = name;
   this.doWarmup = doWarmup;
   this.doDeterministic = doDeterministic;
@@ -19,18 +19,15 @@ function Benchmark(name, doWarmup, doDeterministic, deterministicIterations,
   this.run = run;
   this.Setup = setup ? setup : function() { };
   this.TearDown = tearDown ? tearDown : function() { };
-  this.rmsResult = rmsResult ? rmsResult : null;
-  this.minIterations = minIterations ? minIterations : 32;
+  this.minIterations = 32;
 }
 
 // Benchmark results hold the benchmark and the measured time used to
 // run the benchmark. The benchmark score is computed later once a
-// full benchmark suite has run to completion. If latency is set to 0
-// then there is no latency score for this benchmark.
-function BenchmarkResult(benchmark, time, latency) {
+// full benchmark suite has run to completion.
+function BenchmarkResult(benchmark, time) {
   this.benchmark = benchmark;
   this.time = time;
-  this.latency = latency;
 }
 
 // Automatically convert results to numbers. Used by the geometric
@@ -62,12 +59,6 @@ function createSuiteWithWarmup(name, reference, run, setup, tearDown) {
 
 // Keep track of all declared benchmark suites.
 BenchmarkSuite.suites = [];
-
-// Scores are not comparable across versions. Bump the version if
-// you're making changes that will affect that scores, e.g. if you add
-// a new benchmark or change an existing one.
-BenchmarkSuite.version = '1';
-
 
 // Defines global benchsuite running mode that overrides benchmark suite
 // behavior. Intended to be set by the benchmark driver. Undefined
@@ -117,23 +108,6 @@ BenchmarkSuite.GeometricMeanTime = function(measurements) {
   return Math.pow(Math.E, log / measurements.length);
 }
 
-// Computes the geometric mean of a set of rms measurements.
-BenchmarkSuite.GeometricMeanLatency = function(measurements) {
-  var log = 0;
-  var hasLatencyResult = false;
-  for (var i = 0; i < measurements.length; i++) {
-    if (measurements[i].latency != 0) {
-      log += Math.log(measurements[i].latency);
-      hasLatencyResult = true;
-    }
-  }
-  if (hasLatencyResult) {
-    return Math.pow(Math.E, log / measurements.length);
-  } else {
-    return 0;
-  }
-}
-
 // Converts a score value to a string with at least three significant
 // digits.
 BenchmarkSuite.FormatScore = function(value) {
@@ -153,17 +127,6 @@ BenchmarkSuite.prototype.NotifyResult = function() {
   if (this.runner.NotifyResult) {
     var formatted = BenchmarkSuite.FormatScore(100 * score);
     this.runner.NotifyResult(this.name, formatted);
-  }
-  if (this.reference.length == 2) {
-    var meanLatency = BenchmarkSuite.GeometricMeanLatency(this.results);
-    if (meanLatency != 0) {
-      var scoreLatency = this.reference[1] / meanLatency;
-      BenchmarkSuite.scores.push(scoreLatency);
-      if (this.runner.NotifyResult) {
-        var formattedLatency = BenchmarkSuite.FormatScore(100 * scoreLatency)
-        this.runner.NotifyResult(this.name + "Latency", formattedLatency);
-      }
-    }
   }
 }
 
@@ -215,8 +178,7 @@ BenchmarkSuite.prototype.RunSingleBenchmark = function(benchmark, data) {
     // If we've run too few iterations, we continue for another second.
     if (data.hectoruns * 100 < benchmark.minIterations) return data;
     var usec = (data.elapsed * 10) / data.hectoruns;
-    var rms = (benchmark.rmsResult != null) ? benchmark.rmsResult() : 0;
-    this.results.push(new BenchmarkResult(benchmark, usec, rms));
+    this.results.push(new BenchmarkResult(benchmark, usec));
     return null;
   }
 }
