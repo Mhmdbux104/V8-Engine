@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "275b5753_4e71a9d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-05-20T11:40:32Z",
+      "side": 1,
+      "message": "there\u0027s a missing word here.",
+      "range": {
+        "startLine": 12,
+        "startChar": 33,
+        "endLine": 12,
+        "endChar": 61
+      },
+      "revId": "85669207077eb8be0769ee3472f1fe2f3e0f8291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47013515_c5fac999",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-05-20T11:40:32Z",
+      "side": 1,
+      "message": "this is the only use of this function and it always adds Smi::kZero. Perhaps you should call it ExtendReadOnlyObjectCache()? (Note name style: this is not a simple accessor/mutator).",
+      "range": {
+        "startLine": 46,
+        "startChar": 32,
+        "endLine": 46,
+        "endChar": 59
+      },
+      "revId": "85669207077eb8be0769ee3472f1fe2f3e0f8291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
