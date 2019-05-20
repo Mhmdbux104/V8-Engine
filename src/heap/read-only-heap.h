@@ -59,6 +59,13 @@ class ReadOnlyHeap final {
 
   ReadOnlySpace* read_only_space() const { return read_only_space_; }
 
+#ifdef V8_SHARED_RO_HEAP
+  const Address* shared_read_only_roots() const {
+    DCHECK(init_complete_);
+    return read_only_roots_;
+  }
+#endif
+
  private:
   // Creates a new read-only heap and attaches it to the provided isolate.
   static ReadOnlyHeap* CreateAndAttachToIsolate(Isolate* isolate);
@@ -70,16 +77,22 @@ class ReadOnlyHeap final {
   // further writes, marks it as read-only and detaches it from the heap (unless
   // sharing is disabled).
   void InitFromIsolate(Isolate* isolate);
+  // TODO(goszczycki): Comment.
+#ifdef V8_SHARED_RO_HEAP
+  void InitFromEmbeddedHeap();
+#endif
 
   bool init_complete_ = false;
   ReadOnlySpace* read_only_space_ = nullptr;
-  std::vector<Object> read_only_object_cache_;
 
+  // There are only used if the embedded heap is not present.
+  std::vector<Object> read_only_object_cache_;
 #ifdef V8_SHARED_RO_HEAP
-  Address read_only_roots_[kEntriesCount];
+  Address* read_only_roots_;
 #endif
 
-  explicit ReadOnlyHeap(ReadOnlySpace* ro_space) : read_only_space_(ro_space) {}
+  explicit ReadOnlyHeap(ReadOnlySpace* ro_space);
+  ~ReadOnlyHeap();
   DISALLOW_COPY_AND_ASSIGN(ReadOnlyHeap);
 };
 

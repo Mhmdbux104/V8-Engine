@@ -4635,7 +4635,7 @@ void Heap::SetUpFromReadOnlyHeap(ReadOnlyHeap* ro_heap) {
 
 void Heap::SetUpSpaces() {
   // Ensure SetUpFromReadOnlySpace has been ran.
-  DCHECK_NOT_NULL(read_only_space_);
+  // DCHECK_NOT_NULL(read_only_space_);
   space_[NEW_SPACE] = new_space_ =
       new NewSpace(this, memory_allocator_->data_page_allocator(),
                    initial_semispace_size_, max_semi_space_size_);

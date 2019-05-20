@@ -188,9 +188,13 @@ declare_args() {
   # specific hook).
   v8_check_header_includes = false
 
-  # Enable sharing read-only space across isolates.
+  # Enable sharing read-only heap across isolates.
   # Sets -DV8_SHARED_RO_HEAP.
   v8_enable_shared_ro_heap = ""
+
+  # Enable embedding the read-only into the binary.
+  # Sets -DV8_EMBEDDED_RO_HEAP
+  v8_enable_embedded_ro_heap = false
 }
 
 # We reuse the snapshot toolchain for building torque and other generators to
@@ -251,6 +255,8 @@ assert(!v8_enable_lite_mode || v8_use_snapshot,
 assert(
     !v8_enable_pointer_compression || !v8_enable_shared_ro_heap,
     "Pointer compression is not supported with shared read-only heap enabled")
+assert(!v8_enable_embedded_ro_heap || v8_enable_shared_ro_heap,
+       "Embedded read-only heap implies shared read-only heap")
 
 v8_random_seed = "314159265"
 v8_toolset_for_shell = "host"
@@ -450,6 +456,9 @@ config("features") {
   }
   if (v8_enable_shared_ro_heap) {
     defines += [ "V8_SHARED_RO_HEAP" ]
+  }
+  if (v8_enable_embedded_ro_heap) {
+    defines += [ "V8_EMBEDDED_RO_HEAP" ]
   }
   if (v8_use_perfetto) {
     defines += [ "V8_USE_PERFETTO" ]
@@ -1212,6 +1221,7 @@ template("run_mksnapshot") {
 
     args += invoker.args
 
+    # TODO(goszczycki): embdded_heap.S can clash with this.
     if (v8_enable_embedded_builtins) {
       outputs += [ "$target_gen_dir/embedded${suffix}.S" ]
       args += [
@@ -1224,6 +1234,14 @@ template("run_mksnapshot") {
           invoker.embedded_variant,
         ]
       }
+    }
+
+    if (v8_enable_embedded_ro_heap) {
+      outputs += [ "$target_gen_dir/embedded_heap.S" ]
+      args += [
+        "--embedded_heap_src",
+        rebase_path("$target_gen_dir/embedded_heap.S", root_build_dir),
+      ]
     }
 
     if (v8_random_seed != "0") {
@@ -1393,6 +1411,7 @@ v8_source_set("v8_nosnapshot") {
   sources = [
     "$target_gen_dir/extras-libraries.cc",
     "src/snapshot/embedded-empty.cc",
+    "src/snapshot/embedded-heap-empty.cc",
     "src/snapshot/snapshot-empty.cc",
   ]
 
@@ -1435,6 +1454,12 @@ if (v8_use_snapshot && !v8_use_external_startup_data) {
       sources += [ "$target_gen_dir/embedded.S" ]
     } else {
       sources += [ "src/snapshot/embedded-empty.cc" ]
+    }
+
+    if (v8_enable_embedded_ro_heap) {
+      sources += [ "$target_gen_dir/embedded_heap.S" ]
+    } else {
+      sources += [ "src/snapshot/embedded-heap-empty.cc" ]
     }
 
     configs = [ ":internal_config" ]
@@ -1488,6 +1513,12 @@ if (v8_use_snapshot && v8_use_external_startup_data) {
       }
     } else {
       sources += [ "src/snapshot/embedded-empty.cc" ]
+    }
+
+    if (v8_enable_embedded_ro_heap) {
+      sources += [ "$target_gen_dir/embedded_heap.S" ]
+    } else {
+      sources += [ "src/snapshot/embedded-heap-empty.cc" ]
     }
 
     configs = [ ":internal_config" ]
@@ -2771,6 +2802,8 @@ v8_source_set("v8_base_without_compiler") {
     "src/snapshot/deserializer.h",
     "src/snapshot/embedded-data.cc",
     "src/snapshot/embedded-data.h",
+    "src/snapshot/embedded-heap-file-writer.cc",
+    "src/snapshot/embedded-heap-file-writer.h",
     "src/snapshot/natives-common.cc",
     "src/snapshot/natives.h",
     "src/snapshot/object-deserializer.cc",

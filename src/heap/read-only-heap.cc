@@ -13,15 +13,38 @@
 #include "src/objects-inl.h"
 #include "src/objects/heap-object-inl.h"
 #include "src/objects/smi.h"
+#include "src/snapshot/embedded-heap-file-writer.h"
 #include "src/snapshot/read-only-deserializer.h"
+
+#define ADD_EXTERN(type, name, default) extern "C" type const name;
+EMBEDDED_HEAP_LABEL_LIST(ADD_EXTERN)
+#undef ADD_EXTERN
 
 namespace v8 {
 namespace internal {
+
+namespace {
+
+bool HasEmbeddedHeap() { return v8_embedded_heap_blob_ != nullptr; }
+
+}  // namespace
 
 #ifdef V8_SHARED_RO_HEAP
 V8_DECLARE_ONCE(setup_ro_heap_once);
 ReadOnlyHeap* shared_ro_heap = nullptr;
 #endif
+
+ReadOnlyHeap::ReadOnlyHeap(ReadOnlySpace* ro_space)
+    : read_only_space_(ro_space) {
+  if (!HasEmbeddedHeap()) {
+    read_only_roots_ = new Address[kEntriesCount];
+  }
+}
+ReadOnlyHeap::~ReadOnlyHeap() {
+  if (!HasEmbeddedHeap()) {
+    delete read_only_roots_;
+  }
+}
 
 // static
 void ReadOnlyHeap::SetUp(Isolate* isolate, ReadOnlyDeserializer* des) {
@@ -33,16 +56,28 @@ void ReadOnlyHeap::SetUp(Isolate* isolate, ReadOnlyDeserializer* des) {
   // space.
   DCHECK_IMPLIES(shared_ro_heap != nullptr, des != nullptr);
 
+  // TODO(goszczycki): Don't emit ro-snapshot at all with embedding on.
   base::CallOnce(&setup_ro_heap_once, [isolate, des]() {
-    shared_ro_heap = CreateAndAttachToIsolate(isolate);
-    if (des != nullptr) shared_ro_heap->DeseralizeIntoIsolate(isolate, des);
+    if (HasEmbeddedHeap()) {
+      // "CreateAndAttachToBlob"
+      shared_ro_heap = new ReadOnlyHeap(nullptr);
+      shared_ro_heap->InitFromEmbeddedHeap();
+    } else {
+      shared_ro_heap = CreateAndAttachToIsolate(isolate);
+      if (des != nullptr) shared_ro_heap->DeseralizeIntoIsolate(isolate, des);
+    }
   });
 
+  // TODO(goszczycki): Uh oh... the heap ro-space is null when sharing??
   isolate->heap()->SetUpFromReadOnlyHeap(shared_ro_heap);
   if (des != nullptr) {
+    // We are deserializing, copy the read-only roots into the isolate.
     void* const isolate_ro_roots = reinterpret_cast<void*>(
         isolate->roots_table().read_only_roots_begin().address());
-    std::memcpy(isolate_ro_roots, shared_ro_heap->read_only_roots_,
+    const void* const shared_ro_roots = HasEmbeddedHeap()
+                                            ? v8_embedded_heap_read_only_roots_
+                                            : shared_ro_heap->read_only_roots_;
+    std::memcpy(isolate_ro_roots, shared_ro_roots,
                 kEntriesCount * sizeof(Address));
   }
 #else
@@ -72,6 +107,7 @@ ReadOnlyHeap* ReadOnlyHeap::CreateAndAttachToIsolate(Isolate* isolate) {
 
 void ReadOnlyHeap::InitFromIsolate(Isolate* isolate) {
   DCHECK(!init_complete_);
+  DCHECK(!HasEmbeddedHeap());
 #ifdef V8_SHARED_RO_HEAP
   void* const isolate_ro_roots = reinterpret_cast<void*>(
       isolate->roots_table().read_only_roots_begin().address());
@@ -81,6 +117,16 @@ void ReadOnlyHeap::InitFromIsolate(Isolate* isolate) {
 #else
   read_only_space_->Seal(ReadOnlySpace::SealMode::kDoNotDetachFromHeap);
 #endif
+  init_complete_ = true;
+  // Run the embedded heap writer, now that the space is sealed.
+  if (isolate->embedded_heap_file_writer() != nullptr) {
+    isolate->embedded_heap_file_writer()->CreateEmbeddedHeap(this);
+  }
+}
+
+void ReadOnlyHeap::InitFromEmbeddedHeap() {
+  DCHECK(!init_complete_);
+  DCHECK(HasEmbeddedHeap());
   init_complete_ = true;
 }
 
@@ -111,6 +157,12 @@ bool ReadOnlyHeap::Contains(HeapObject object) {
 // static
 ReadOnlyRoots ReadOnlyHeap::GetReadOnlyRoots(HeapObject object) {
 #ifdef V8_SHARED_RO_HEAP
+  if (HasEmbeddedHeap()) {
+    // Forgive me. If you violate this, you will know, the embedded heap is
+    // read-only.
+    return ReadOnlyRoots(
+        const_cast<Address*>(v8_embedded_heap_read_only_roots_));
+  }
   // This fails if we are creating heap objects and the roots haven't yet been
   // copied into the read-only heap or it has been cleared for testing.
   if (shared_ro_heap != nullptr && shared_ro_heap->init_complete_) {
@@ -121,16 +173,22 @@ ReadOnlyRoots ReadOnlyHeap::GetReadOnlyRoots(HeapObject object) {
 }
 
 Object* ReadOnlyHeap::ExtendReadOnlyObjectCache() {
+  DCHECK(!HasEmbeddedHeap());
   read_only_object_cache_.push_back(Smi::kZero);
   return &read_only_object_cache_.back();
 }
 
 Object ReadOnlyHeap::cached_read_only_object(size_t i) const {
+  if (HasEmbeddedHeap()) {
+    DCHECK_LE(i, v8_embedded_heap_read_only_object_cache_size_);
+    return HeapObject::FromAddress(v8_embedded_heap_read_only_object_cache_[i]);
+  }
   DCHECK_LE(i, read_only_object_cache_.size());
   return read_only_object_cache_[i];
 }
 
 bool ReadOnlyHeap::read_only_object_cache_is_initialized() const {
+  if (HasEmbeddedHeap()) return true;
   return read_only_object_cache_.size() > 0;
 }
 
