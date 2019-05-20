@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24479724_a8c61260",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-05-20T08:16:24Z",
+      "side": 0,
+      "message": "question: Is this flag still needed? AFAICT it only guards the {Counters::soft_deopts_executed} counter by now. WDYT?",
+      "range": {
+        "startLine": 437,
+        "startChar": 15,
+        "endLine": 437,
+        "endChar": 36
+      },
+      "revId": "3dd5661204514ea2e9ae209a1e8ebffa9840f3f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0c30b81_5aff83ba",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-05-20T08:16:24Z",
+      "side": 0,
+      "message": "nit: The comment sounds outdated by now, should we drop it?",
+      "range": {
+        "startLine": 509,
+        "startChar": 0,
+        "endLine": 510,
+        "endChar": 75
+      },
+      "revId": "3dd5661204514ea2e9ae209a1e8ebffa9840f3f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d9afcca_f061f9ae",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-05-20T08:16:24Z",
+      "side": 0,
+      "message": "Likewise.",
+      "range": {
+        "startLine": 370,
+        "startChar": 15,
+        "endLine": 370,
+        "endChar": 36
+      },
+      "revId": "3dd5661204514ea2e9ae209a1e8ebffa9840f3f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
