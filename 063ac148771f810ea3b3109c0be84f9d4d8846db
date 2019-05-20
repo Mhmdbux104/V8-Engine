@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d108797a_067cfa0e",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-05-20T16:24:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e50a3b4_19769561",
+      "revId": "063ac148771f810ea3b3109c0be84f9d4d8846db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c40fa78c_53981c90",
         "filename": "src/wasm/module-instantiate.cc",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2019-05-20T14:54:46Z",
       "side": 1,
       "message": "All of these fields can be const, right?",
+      "revId": "063ac148771f810ea3b3109c0be84f9d4d8846db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "065eb0c2_ef0f9d4a",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-05-20T16:24:05Z",
+      "side": 1,
+      "message": "They cannot because of CompileWasmImportCallWrapper which takes non-const args.",
+      "parentUuid": "c40fa78c_53981c90",
       "revId": "063ac148771f810ea3b3109c0be84f9d4d8846db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "56f30d82_0bc3df86",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-05-20T16:24:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0415db57_1ecbef71",
+      "revId": "063ac148771f810ea3b3109c0be84f9d4d8846db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59f99b20_bf57e238",
         "filename": "src/wasm/module-instantiate.cc",
         "patchSetId": 8
@@ -67,6 +121,24 @@
       "revId": "063ac148771f810ea3b3109c0be84f9d4d8846db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22bf7f0d_ddccc4a8",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1174,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-05-20T16:24:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59f99b20_bf57e238",
+      "revId": "063ac148771f810ea3b3109c0be84f9d4d8846db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "fa19e1fa_fad46ba2",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1204,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-05-20T16:24:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f238aff_70fb315c",
+      "revId": "063ac148771f810ea3b3109c0be84f9d4d8846db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c020a32_d66ca31f",
         "filename": "src/wasm/wasm-import-wrapper-cache.cc",
         "patchSetId": 8
@@ -101,6 +191,24 @@
       "revId": "063ac148771f810ea3b3109c0be84f9d4d8846db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e28873e_f298f381",
+        "filename": "src/wasm/wasm-import-wrapper-cache.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-05-20T16:24:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c020a32_d66ca31f",
+      "revId": "063ac148771f810ea3b3109c0be84f9d4d8846db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "c8d2c5a2_6139ab11",
+        "filename": "src/wasm/wasm-import-wrapper-cache.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-05-20T16:24:05Z",
+      "side": 1,
+      "message": "I can move it, but please note that GetOrCompile relies on Compile now, and that Compile still needs access to the cache.",
+      "parentUuid": "a9409a1d_a6aadeeb",
+      "revId": "063ac148771f810ea3b3109c0be84f9d4d8846db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eb440a57_b54dfbd2",
         "filename": "src/wasm/wasm-import-wrapper-cache.h",
         "patchSetId": 8
@@ -135,6 +261,24 @@
       "revId": "063ac148771f810ea3b3109c0be84f9d4d8846db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bebb1d93_019849af",
+        "filename": "src/wasm/wasm-import-wrapper-cache.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-05-20T16:24:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb440a57_b54dfbd2",
+      "revId": "063ac148771f810ea3b3109c0be84f9d4d8846db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
