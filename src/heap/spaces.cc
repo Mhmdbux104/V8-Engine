@@ -1914,11 +1914,13 @@ bool PagedSpace::RefillLinearAllocationAreaFromFreeList(size_t size_in_bytes) {
   // if it is big enough.
   FreeLinearAllocationArea();
 
+#ifndef V8_SINGLE_GENERATION
   if (!is_local()) {
     heap()->StartIncrementalMarkingIfAllocationLimitIsReached(
         heap()->GCFlagsForIncrementalMarking(),
         kGCCallbackScheduleIdleGarbageCollection);
   }
+#endif
 
   size_t new_node_size = 0;
   FreeSpace new_node = free_list_.Allocate(size_in_bytes, &new_node_size);

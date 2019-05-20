@@ -528,7 +528,7 @@ void MacroAssembler::RecordWrite(Register object, Register address,
     // Skip barrier if writing a smi.
     JumpIfSmi(value, &done);
   }
-
+#ifndef V8_SINGLE_GENERATION
   CheckPageFlag(value,
                 value,  // Used as scratch.
                 MemoryChunk::kPointersToHereAreInterestingMask, zero, &done,
@@ -540,6 +540,7 @@ void MacroAssembler::RecordWrite(Register object, Register address,
                 zero,
                 &done,
                 Label::kNear);
+#endif
 
   CallRecordWriteStub(object, address, remembered_set_action, fp_mode);
 

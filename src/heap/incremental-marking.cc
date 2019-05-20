@@ -280,6 +280,7 @@ void IncrementalMarking::Deactivate() {
 }
 
 void IncrementalMarking::Start(GarbageCollectionReason gc_reason) {
+#ifndef V8_SINGLE_GENERATION
   if (FLAG_trace_incremental_marking) {
     int old_generation_size_mb =
         static_cast<int>(heap()->OldGenerationSizeOfObjects() / MB);
@@ -330,6 +331,7 @@ void IncrementalMarking::Start(GarbageCollectionReason gc_reason) {
   heap_->AddAllocationObserversToAllSpaces(&old_generation_observer_,
                                            &new_generation_observer_);
   incremental_marking_job()->Start(heap_);
+#endif
 }
 
 

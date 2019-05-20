@@ -352,6 +352,7 @@ class RecordWriteCodeStubAssembler : public CodeStubAssembler {
 };
 
 TF_BUILTIN(RecordWrite, RecordWriteCodeStubAssembler) {
+#ifndef V8_SINGLE_GENERATION
   Label generational_wb(this);
   Label incremental_wb(this);
   Label exit(this);
@@ -385,7 +386,6 @@ TF_BUILTIN(RecordWrite, RecordWriteCodeStubAssembler) {
       TNode<BoolT> value_is_young =
           IsPageFlagSet(value, MemoryChunk::kIsInYoungGenerationMask);
       GotoIfNot(value_is_young, &incremental_wb);
-
       TNode<IntPtrT> object =
           BitcastTaggedToWord(Parameter(Descriptor::kObject));
       TNode<BoolT> object_is_young =
@@ -451,6 +451,7 @@ TF_BUILTIN(RecordWrite, RecordWriteCodeStubAssembler) {
 
   BIND(&exit);
   IncrementCounter(isolate()->counters()->write_barriers(), 1);
+#endif
   Return(TrueConstant());
 }
 
