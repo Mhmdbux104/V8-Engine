@@ -1251,20 +1251,35 @@ bool ConvertKeyToIndex(Handle<Object> receiver, Handle<Object> key,
   return false;
 }
 
-bool IsOutOfBoundsAccess(Handle<Object> receiver, uint32_t index) {
-  size_t length;
+bool GetLength(Handle<Object> receiver, size_t* length) {
   if (receiver->IsJSArray()) {
-    length = JSArray::cast(*receiver)->length()->Number();
+    *length = JSArray::cast(*receiver)->length()->Number();
   } else if (receiver->IsJSTypedArray()) {
-    length = JSTypedArray::cast(*receiver)->length();
+    *length = JSTypedArray::cast(*receiver)->length();
   } else if (receiver->IsJSObject()) {
-    length = JSObject::cast(*receiver)->elements()->length();
+    *length = JSObject::cast(*receiver)->elements()->length();
   } else if (receiver->IsString()) {
-    length = String::cast(*receiver)->length();
+    *length = String::cast(*receiver)->length();
   } else {
     return false;
   }
+  return true;
+}
+
+bool IsOutOfBoundsAccess(Handle<Object> receiver, uint32_t index) {
+  size_t length;
+  if (!GetLength(receiver, &length)) return false;
   return index >= length;
+}
+
+bool DoesTransitionToHoley(Handle<JSObject> receiver, uint32_t index) {
+  // If receiver is already holey we don't need any further transitions.
+  if (receiver->HasHoleyElements()) return false;
+
+  size_t length;
+  if (!GetLength(receiver, &length)) return false;
+  // Return true if this store introduces one or more holes.
+  return index > length;
 }
 
 KeyedAccessLoadMode GetLoadMode(Isolate* isolate, Handle<Object> receiver,
@@ -1770,6 +1785,9 @@ void KeyedStoreIC::UpdateStoreElement(Handle<Map> receiver_map,
   MapHandles target_receiver_maps;
   TargetMaps(&target_receiver_maps);
   if (target_receiver_maps.empty()) {
+    // TODO(mythria): Instead of computing transition_mode and using it to
+    // compute the transitioned map check if we can use new map of the
+    // receiver.
     Handle<Map> monomorphic_map =
         ComputeTransitionedMap(receiver_map, transition_mode);
     Handle<Object> handler = StoreElementHandler(monomorphic_map, store_mode);
@@ -1791,6 +1809,9 @@ void KeyedStoreIC::UpdateStoreElement(Handle<Map> receiver_map,
   KeyedAccessStoreMode old_store_mode = GetKeyedAccessStoreMode();
   Handle<Map> previous_receiver_map = target_receiver_maps.at(0);
   if (state() == MONOMORPHIC) {
+    // TODO(mythria): Instead of computing transition_mode and using it to
+    // compute the transitioned map check if we can use new map of the
+    // receiver.
     Handle<Map> transitioned_receiver_map =
         ComputeTransitionedMap(receiver_map, transition_mode);
     if ((receiver_map.is_identical_to(previous_receiver_map) &&
@@ -1900,6 +1921,16 @@ Handle<Map> KeyedStoreIC::ComputeTransitionedMap(
                               ? HOLEY_DOUBLE_ELEMENTS
                               : PACKED_DOUBLE_ELEMENTS;
       return Map::TransitionElementsTo(isolate(), map, kind);
+    }
+    case TransitionMode::kTransitionToObjectHoley: {
+      return Map::TransitionElementsTo(isolate(), map, HOLEY_ELEMENTS);
+    }
+    case TransitionMode::kTransitionToDoubleHoley: {
+      return Map::TransitionElementsTo(isolate(), map, HOLEY_DOUBLE_ELEMENTS);
+    }
+    case TransitionMode::kTransitionToHoley: {
+      return Map::TransitionElementsTo(
+          isolate(), map, GetHoleyElementsKind(map->elements_kind()));
     }
     case TransitionMode::kNoTransition:
       return map;
@@ -2041,23 +2072,26 @@ KeyedAccessStoreMode GetStoreMode(Handle<JSObject> receiver, uint32_t index) {
   return receiver->elements()->IsCowArray() ? STORE_HANDLE_COW : STANDARD_STORE;
 }
 
-TransitionMode GetTransitionMode(Handle<JSObject> receiver,
+TransitionMode GetTransitionMode(Handle<JSObject> receiver, uint32_t index,
                                  Handle<Object> value) {
-  // TODO(mythria): Also consider index and the current length and handle
-  // transitions to HOLEY.
+  bool needs_holey = DoesTransitionToHoley(receiver, index);
   if (receiver->HasSmiElements()) {
     if (value->IsHeapNumber()) {
-      return TransitionMode::kTransitionToDouble;
+      return needs_holey ? TransitionMode::kTransitionToDoubleHoley
+                         : TransitionMode::kTransitionToDouble;
     }
     if (value->IsHeapObject()) {
-      return TransitionMode::kTransitionToObject;
+      return needs_holey ? TransitionMode::kTransitionToObjectHoley
+                         : TransitionMode::kTransitionToObject;
     }
   } else if (receiver->HasDoubleElements()) {
     if (!value->IsSmi() && !value->IsHeapNumber()) {
-      return TransitionMode::kTransitionToObject;
+      return needs_holey ? TransitionMode::kTransitionToObjectHoley
+                         : TransitionMode::kTransitionToObject;
     }
   }
-  return TransitionMode::kNoTransition;
+  return needs_holey ? TransitionMode::kTransitionToHoley
+                     : TransitionMode::kNoTransition;
 }
 
 }  // namespace
@@ -2138,7 +2172,7 @@ MaybeHandle<Object> KeyedStoreIC::Store(Handle<Object> object,
         uint32_t index = static_cast<uint32_t>(Smi::ToInt(*key));
         Handle<JSObject> receiver_object = Handle<JSObject>::cast(object);
         store_mode = GetStoreMode(receiver_object, index);
-        transition_mode = GetTransitionMode(receiver_object, value);
+        transition_mode = GetTransitionMode(receiver_object, index, value);
       }
     }
   }
@@ -2228,7 +2262,7 @@ void StoreInArrayLiteralIC::Store(Handle<JSArray> array, Handle<Object> index,
     DCHECK_GE(Smi::ToInt(*index), 0);
     uint32_t index32 = static_cast<uint32_t>(Smi::ToInt(*index));
     store_mode = GetStoreMode(array, index32);
-    transition_mode = GetTransitionMode(array, value);
+    transition_mode = GetTransitionMode(array, index32, value);
   }
 
   Handle<Map> old_array_map(array->map(), isolate());

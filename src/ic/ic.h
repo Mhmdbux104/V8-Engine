@@ -336,8 +336,11 @@ enum KeyedStoreIncrementLength { kDontIncrementLength, kIncrementLength };
 
 enum class TransitionMode {
   kNoTransition,
+  kTransitionToHoley,
   kTransitionToDouble,
-  kTransitionToObject
+  kTransitionToObject,
+  kTransitionToDoubleHoley,
+  kTransitionToObjectHoley,
 };
 
 class KeyedStoreIC : public StoreIC {
