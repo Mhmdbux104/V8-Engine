@@ -92,8 +92,8 @@ function CreateHoleyObjectArray() {
 }
 
 function CreateDictionaryArray() {
-  array_to_sort = Array.from(template_array);
-  array_to_sort[%MaxSmi()] = 42;
+  array_to_sort = new Array(5);
+  array_to_sort[4000] = 42;
 
   AssertDictionaryElements();
 }
