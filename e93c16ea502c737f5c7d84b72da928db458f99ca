@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e4994b36_550928a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-05-20T08:33:54Z",
+      "side": 1,
+      "message": "After talking in person, we determined that \n  - allowing HeapNumbers\u0027 double field to be unaligned\n  - not requiring alignment for fields larger than kTaggedSize\nshould be enough.\n\nThis reflects that currently we have unaligned fields in\n  - Foreign object uses READ_UINTPTR_FIELD\n  - FixedArrays use ReadUnalignedValue/WriteUnalignedValue",
+      "parentUuid": "99682e62_16305f81",
+      "revId": "e93c16ea502c737f5c7d84b72da928db458f99ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e304450e_31cba5fc",
         "filename": "src/objects/object-macros.h",
         "patchSetId": 2
@@ -80,6 +98,24 @@
       "revId": "e93c16ea502c737f5c7d84b72da928db458f99ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85caaa2c_66e6aed5",
+        "filename": "src/v8memory.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-05-20T08:33:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c6e9ec2_06170137",
+      "revId": "e93c16ea502c737f5c7d84b72da928db458f99ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
