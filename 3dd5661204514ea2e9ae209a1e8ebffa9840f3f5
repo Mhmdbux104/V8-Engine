@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a4795600_57cefd7f",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-05-20T10:55:07Z",
+      "side": 0,
+      "message": "Yeah, I originally tried to remove this one as well, but I was not sure if counting would not get imprecise. Will remove in a separate CL.",
+      "parentUuid": "24479724_a8c61260",
+      "range": {
+        "startLine": 437,
+        "startChar": 15,
+        "endLine": 437,
+        "endChar": 36
+      },
+      "revId": "3dd5661204514ea2e9ae209a1e8ebffa9840f3f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e0c30b81_5aff83ba",
         "filename": "src/deoptimizer.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "3dd5661204514ea2e9ae209a1e8ebffa9840f3f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3f71ee2_7491c3ab",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-05-20T10:55:07Z",
+      "side": 0,
+      "message": "Done.\n\nAlso removed the other comment above.",
+      "parentUuid": "e0c30b81_5aff83ba",
+      "range": {
+        "startLine": 509,
+        "startChar": 0,
+        "endLine": 510,
+        "endChar": 75
+      },
+      "revId": "3dd5661204514ea2e9ae209a1e8ebffa9840f3f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
