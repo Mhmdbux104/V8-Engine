@@ -215,6 +215,8 @@ DEFINE_IMPLICATION(harmony_import_meta, harmony_dynamic_import)
 #ifdef V8_INTL_SUPPORT
 #define HARMONY_INPROGRESS(V)                   \
   HARMONY_INPROGRESS_BASE(V)                    \
+  V(harmony_intl_date_format_more_options,      \
+    "Add more options to DateTimeFormat")       \
   V(harmony_intl_add_calendar_numbering_system, \
     "Add calendar and numberingSystem to DateTimeFormat")
 #else
