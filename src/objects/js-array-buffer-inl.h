@@ -29,7 +29,7 @@ CAST_ACCESSOR(JSTypedArray)
 CAST_ACCESSOR(JSDataView)
 
 size_t JSArrayBuffer::byte_length() const {
-  return READ_UINTPTR_FIELD(*this, kByteLengthOffset);
+  return ReadField<uintptr_t>(kByteLengthOffset);
 }
 
 void JSArrayBuffer::set_byte_length(size_t value) {
@@ -37,7 +37,7 @@ void JSArrayBuffer::set_byte_length(size_t value) {
 }
 
 void* JSArrayBuffer::backing_store() const {
-  intptr_t ptr = READ_INTPTR_FIELD(*this, kBackingStoreOffset);
+  intptr_t ptr = ReadField<intptr_t>(kBackingStoreOffset);
   return reinterpret_cast<void*>(ptr);
 }
 
@@ -97,7 +97,7 @@ void JSArrayBuffer::set_bit_field(uint32_t bits) {
 }
 
 uint32_t JSArrayBuffer::bit_field() const {
-  return READ_UINT32_FIELD(*this, kBitFieldOffset);
+  return ReadField<uint32_t>(kBitFieldOffset);
 }
 
 // |bit_field| fields.
@@ -111,7 +111,7 @@ BIT_FIELD_ACCESSORS(JSArrayBuffer, bit_field, is_shared,
                     JSArrayBuffer::IsSharedBit)
 
 size_t JSArrayBufferView::byte_offset() const {
-  return READ_UINTPTR_FIELD(*this, kByteOffsetOffset);
+  return ReadField<uintptr_t>(kByteOffsetOffset);
 }
 
 void JSArrayBufferView::set_byte_offset(size_t value) {
@@ -119,7 +119,7 @@ void JSArrayBufferView::set_byte_offset(size_t value) {
 }
 
 size_t JSArrayBufferView::byte_length() const {
-  return READ_UINTPTR_FIELD(*this, kByteLengthOffset);
+  return ReadField<uintptr_t>(kByteLengthOffset);
 }
 
 void JSArrayBufferView::set_byte_length(size_t value) {
@@ -133,7 +133,7 @@ bool JSArrayBufferView::WasDetached() const {
 }
 
 size_t JSTypedArray::length() const {
-  return READ_UINTPTR_FIELD(*this, kLengthOffset);
+  return ReadField<uintptr_t>(kLengthOffset);
 }
 
 void JSTypedArray::set_length(size_t value) {
@@ -171,7 +171,7 @@ MaybeHandle<JSTypedArray> JSTypedArray::Validate(Isolate* isolate,
 }
 
 void* JSDataView::data_pointer() const {
-  intptr_t ptr = READ_INTPTR_FIELD(*this, kDataPointerOffset);
+  intptr_t ptr = ReadField<intptr_t>(kDataPointerOffset);
   return reinterpret_cast<void*>(ptr);
 }
 
