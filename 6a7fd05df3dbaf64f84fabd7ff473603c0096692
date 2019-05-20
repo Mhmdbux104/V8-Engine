@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d15f2694_dd0c5bc1",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-05-20T12:51:34Z",
+      "side": 0,
+      "message": "This should be clear with \u0027ExtendReadOnlyObjectCache\u0027 so I\u0027m keeping it removed.",
+      "parentUuid": "2c0aee66_a9a14eaf",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 48,
+        "endChar": 66
+      },
+      "revId": "6a7fd05df3dbaf64f84fabd7ff473603c0096692",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9541845_92f8d25a",
         "filename": "src/snapshot/read-only-deserializer.cc",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "9bf0f998_033f7a0f",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-05-20T12:51:34Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "a9541845_92f8d25a",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 29
+      },
+      "revId": "6a7fd05df3dbaf64f84fabd7ff473603c0096692",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1275515e_1d8cb89a",
         "filename": "src/snapshot/read-only-deserializer.cc",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "6a7fd05df3dbaf64f84fabd7ff473603c0096692",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3f532bc_994757ca",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-05-20T12:51:34Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "1275515e_1d8cb89a",
+      "range": {
+        "startLine": 50,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 75
+      },
+      "revId": "6a7fd05df3dbaf64f84fabd7ff473603c0096692",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

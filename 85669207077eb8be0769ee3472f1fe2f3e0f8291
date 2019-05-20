@@ -45,6 +45,30 @@
       "revId": "85669207077eb8be0769ee3472f1fe2f3e0f8291",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c963806_f9ea5861",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-05-20T12:51:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47013515_c5fac999",
+      "range": {
+        "startLine": 46,
+        "startChar": 32,
+        "endLine": 46,
+        "endChar": 59
+      },
+      "revId": "85669207077eb8be0769ee3472f1fe2f3e0f8291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
