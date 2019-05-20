@@ -1,0 +1,418 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "451a56a3_f0fe1d62",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-05-20T13:33:15Z",
+      "side": 1,
+      "message": "nit: let\u0027s use DCHECK here (no need to execute this check in release mode).\n\nAgain several times below.",
+      "range": {
+        "startLine": 139,
+        "startChar": 6,
+        "endLine": 139,
+        "endChar": 11
+      },
+      "revId": "b8a1278bc7ba4088111ec670bacf1f8dbc786a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "042afb55_0cb4086c",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-05-20T13:33:15Z",
+      "side": 1,
+      "message": "nit: trailing underscore for private members, i.e.: map_",
+      "range": {
+        "startLine": 222,
+        "startChar": 48,
+        "endLine": 222,
+        "endChar": 51
+      },
+      "revId": "b8a1278bc7ba4088111ec670bacf1f8dbc786a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51dfabb5_02ec3ce0",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-05-20T13:33:15Z",
+      "side": 1,
+      "message": "nit: I don\u0027t think we need \"break\" after \"return\".",
+      "range": {
+        "startLine": 334,
+        "startChar": 6,
+        "endLine": 334,
+        "endChar": 12
+      },
+      "revId": "b8a1278bc7ba4088111ec670bacf1f8dbc786a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07b53cc0_a76e4270",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-05-20T13:33:15Z",
+      "side": 1,
+      "message": "nit: trailing full stop please. Again for the next couple of method comments.",
+      "range": {
+        "startLine": 386,
+        "startChar": 42,
+        "endLine": 386,
+        "endChar": 50
+      },
+      "revId": "b8a1278bc7ba4088111ec670bacf1f8dbc786a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bff926f_3835ec05",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-05-20T13:33:15Z",
+      "side": 1,
+      "message": "I like having all these examples :-)",
+      "range": {
+        "startLine": 390,
+        "startChar": 2,
+        "endLine": 390,
+        "endChar": 71
+      },
+      "revId": "b8a1278bc7ba4088111ec670bacf1f8dbc786a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aca23d7_f71a436d",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-05-20T13:33:15Z",
+      "side": 1,
+      "message": "nit: Did you mean to put this after the switch{} ?",
+      "range": {
+        "startLine": 449,
+        "startChar": 6,
+        "endLine": 449,
+        "endChar": 20
+      },
+      "revId": "b8a1278bc7ba4088111ec670bacf1f8dbc786a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74fb73f8_771a5d68",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-05-20T13:33:15Z",
+      "side": 1,
+      "message": "How about a DCHECK(skeleton.indexOf(\"compact-short\") \u003e\u003d 0); to document the preconditions here?",
+      "range": {
+        "startLine": 462,
+        "startChar": 6,
+        "endLine": 462,
+        "endChar": 19
+      },
+      "revId": "b8a1278bc7ba4088111ec670bacf1f8dbc786a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6893721_7d190c0d",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-05-20T13:33:15Z",
+      "side": 1,
+      "message": "nit: trailing punctuation please.",
+      "range": {
+        "startLine": 788,
+        "startChar": 51,
+        "endLine": 788,
+        "endChar": 58
+      },
+      "revId": "b8a1278bc7ba4088111ec670bacf1f8dbc786a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df4a3acf_48df8aed",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-05-20T13:33:15Z",
+      "side": 1,
+      "message": "nit: this comment doesn\u0027t say anything that the next line of code doesn\u0027t also say. Maybe just drop it?",
+      "range": {
+        "startLine": 836,
+        "startChar": 2,
+        "endLine": 836,
+        "endChar": 29
+      },
+      "revId": "b8a1278bc7ba4088111ec670bacf1f8dbc786a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65cad500_1b4e164b",
+        "filename": "test/intl/number-format/unified/currency-sign.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-05-20T13:33:15Z",
+      "side": 1,
+      "message": "nit: debugging leftovers? Please drop these print statements.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 16
+      },
+      "revId": "b8a1278bc7ba4088111ec670bacf1f8dbc786a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd2b94d4_9dfe3547",
+        "filename": "test/intl/number-format/unified/currency-sign.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-05-20T13:33:15Z",
+      "side": 1,
+      "message": "nit: 80col",
+      "range": {
+        "startLine": 38,
+        "startChar": 72,
+        "endLine": 38,
+        "endChar": 87
+      },
+      "revId": "b8a1278bc7ba4088111ec670bacf1f8dbc786a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a5f9ffb_2410f514",
+        "filename": "test/intl/number-format/unified/notation.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-05-20T13:33:15Z",
+      "side": 1,
+      "message": "nit: please drop",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 79
+      },
+      "revId": "b8a1278bc7ba4088111ec670bacf1f8dbc786a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dc6f16d_daca5f00",
+        "filename": "test/intl/number-format/unified/notation.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-05-20T13:33:15Z",
+      "side": 1,
+      "message": "nit: trailing punctuation please.",
+      "range": {
+        "startLine": 41,
+        "startChar": 44,
+        "endLine": 41,
+        "endChar": 49
+      },
+      "revId": "b8a1278bc7ba4088111ec670bacf1f8dbc786a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e4b1717_d014068b",
+        "filename": "test/intl/number-format/unified/notation.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-05-20T13:33:15Z",
+      "side": 1,
+      "message": "nit: 80col, here and several times below. Suggestion: pull out a variable\n\n  let notation \u003d \"compact\";\n\nand then just refer to that in the literals:\n\n  nf \u003d new Intl.NumberFormat(\"de\", {notation, compactDisplay: \"short\"});",
+      "range": {
+        "startLine": 43,
+        "startChar": 80,
+        "endLine": 43,
+        "endChar": 81
+      },
+      "revId": "b8a1278bc7ba4088111ec670bacf1f8dbc786a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1aba4756_23aadf6a",
+        "filename": "test/intl/number-format/unified/sign-display.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-05-20T13:33:15Z",
+      "side": 1,
+      "message": "nit: drop this please",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 34
+      },
+      "revId": "b8a1278bc7ba4088111ec670bacf1f8dbc786a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57122537_4217064b",
+        "filename": "test/intl/number-format/unified/style-unit.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-05-20T13:33:15Z",
+      "side": 1,
+      "message": "nit: default",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "b8a1278bc7ba4088111ec670bacf1f8dbc786a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40bfc4aa_58f6ac47",
+        "filename": "test/intl/number-format/unified/style-unit.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-05-20T13:33:15Z",
+      "side": 1,
+      "message": "nit: 80col",
+      "range": {
+        "startLine": 74,
+        "startChar": 80,
+        "endLine": 74,
+        "endChar": 86
+      },
+      "revId": "b8a1278bc7ba4088111ec670bacf1f8dbc786a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81eb065a_b00739c8",
+        "filename": "test/intl/number-format/unified/unit-display.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-05-20T13:33:15Z",
+      "side": 1,
+      "message": "nit: please drop this",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 31
+      },
+      "revId": "b8a1278bc7ba4088111ec670bacf1f8dbc786a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
