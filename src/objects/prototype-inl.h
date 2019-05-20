@@ -46,9 +46,7 @@ PrototypeIterator::PrototypeIterator(Isolate* isolate, Map receiver_map,
       is_at_end_(object_->IsNull(isolate_)),
       seen_proxies_(0) {
   if (!is_at_end_ && where_to_end_ == END_AT_NON_HIDDEN) {
-    DCHECK(object_->IsJSReceiver());
-    Map map = JSReceiver::cast(object_)->map();
-    is_at_end_ = !map->has_hidden_prototype();
+    is_at_end_ = !JSReceiver::cast(object_)->IsJSGlobalProxy();
   }
 }
 
@@ -61,9 +59,7 @@ PrototypeIterator::PrototypeIterator(Isolate* isolate, Handle<Map> receiver_map,
       is_at_end_(handle_->IsNull(isolate_)),
       seen_proxies_(0) {
   if (!is_at_end_ && where_to_end_ == END_AT_NON_HIDDEN) {
-    DCHECK(handle_->IsJSReceiver());
-    Map map = JSReceiver::cast(*handle_)->map();
-    is_at_end_ = !map->has_hidden_prototype();
+    is_at_end_ = !Handle<JSReceiver>::cast(handle_)->IsJSGlobalProxy();
   }
 }
 
@@ -96,7 +92,7 @@ void PrototypeIterator::AdvanceIgnoringProxies() {
   Map map = HeapObject::cast(object)->map();
 
   HeapObject prototype = map->prototype();
-  is_at_end_ = where_to_end_ == END_AT_NON_HIDDEN ? !map->has_hidden_prototype()
+  is_at_end_ = where_to_end_ == END_AT_NON_HIDDEN ? !map->IsJSGlobalProxyMap()
                                                   : prototype->IsNull(isolate_);
 
   if (handle_.is_null()) {

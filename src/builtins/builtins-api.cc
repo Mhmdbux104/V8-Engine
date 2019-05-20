@@ -34,12 +34,11 @@ JSReceiver GetCompatibleReceiver(Isolate* isolate, FunctionTemplateInfo info,
 
   // Check the receiver. Fast path for receivers with no hidden prototypes.
   if (signature->IsTemplateFor(js_obj_receiver)) return receiver;
-  if (!js_obj_receiver->map()->has_hidden_prototype()) return JSReceiver();
-  for (PrototypeIterator iter(isolate, js_obj_receiver, kStartAtPrototype,
-                              PrototypeIterator::END_AT_NON_HIDDEN);
-       !iter.IsAtEnd(); iter.Advance()) {
-    JSObject current = iter.GetCurrent<JSObject>();
-    if (signature->IsTemplateFor(current)) return current;
+  Map js_obj_receiver_map = js_obj_receiver->map();
+  if (js_obj_receiver_map->IsJSGlobalProxyMap()) {
+    JSGlobalObject prototype =
+        JSGlobalObject::cast(js_obj_receiver_map->prototype());
+    if (signature->IsTemplateFor(prototype)) return prototype;
   }
   return JSReceiver();
 }
