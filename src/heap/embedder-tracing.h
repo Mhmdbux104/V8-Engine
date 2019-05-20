@@ -76,7 +76,28 @@ class V8_EXPORT_PRIVATE LocalEmbedderHeapTracer final {
     embedder_worklist_empty_ = is_empty;
   }
 
+  void IncreaseAllocatedSize(size_t bytes) {
+    remote_stats_.allocated_size += bytes;
+    remote_stats_.accumulated_allocated_size += bytes;
+    if (remote_stats_.allocated_size >
+        remote_stats_.allocated_size_limit_for_check) {
+      StartIncrementalMarkingIfNeeded();
+      remote_stats_.allocated_size_limit_for_check =
+          remote_stats_.allocated_size + kEmbedderAllocatedThreshold;
+    }
+  }
+
+  void StartIncrementalMarkingIfNeeded();
+
+  size_t allocated_size() const { return remote_stats_.allocated_size; }
+  size_t accumulated_allocated_size() const {
+    return remote_stats_.accumulated_allocated_size;
+  }
+  double embedder_speed() const { return remote_stats_.processing_speed; }
+
  private:
+  static constexpr size_t kEmbedderAllocatedThreshold = 128 * KB;
+
   Isolate* const isolate_;
   EmbedderHeapTracer* remote_tracer_ = nullptr;
 
@@ -87,6 +108,14 @@ class V8_EXPORT_PRIVATE LocalEmbedderHeapTracer final {
   // thread. This is opportunistic as concurrent marking tasks may hold local
   // segments of potential embedder fields to move to the main thread.
   bool embedder_worklist_empty_ = false;
+
+  struct RemoteStatistics {
+    double last_processing_time = 0.0;
+    size_t allocated_size = 0;
+    size_t allocated_size_limit_for_check = 0;
+    size_t accumulated_allocated_size = 0;
+    double processing_speed = 0.0;
+  } remote_stats_;
 
   friend class EmbedderStackStateScope;
 };

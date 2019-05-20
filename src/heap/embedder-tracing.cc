@@ -31,7 +31,11 @@ void LocalEmbedderHeapTracer::TracePrologue(
 void LocalEmbedderHeapTracer::TraceEpilogue() {
   if (!InUse()) return;
 
-  remote_tracer_->TraceEpilogue();
+  EmbedderHeapTracer::TraceSummary summary;
+  remote_tracer_->TraceEpilogue(&summary);
+  remote_stats_.last_processing_time = summary.time;
+  remote_stats_.allocated_size = summary.allocated_size;
+  remote_stats_.processing_speed = summary.allocated_size / summary.time;
 }
 
 void LocalEmbedderHeapTracer::EnterFinalPause() {
@@ -98,6 +102,13 @@ void LocalEmbedderHeapTracer::ProcessingScope::AddWrapperInfoForTesting(
     WrapperInfo info) {
   wrapper_cache_.push_back(info);
   FlushWrapperCacheIfFull();
+}
+
+void LocalEmbedderHeapTracer::StartIncrementalMarkingIfNeeded() {
+  Heap* heap = isolate_->heap();
+  heap->StartIncrementalMarkingIfAllocationLimitIsReached(
+      heap->GCFlagsForIncrementalMarking(),
+      kGCCallbackScheduleIdleGarbageCollection);
 }
 
 }  // namespace internal
