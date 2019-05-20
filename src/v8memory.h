@@ -5,6 +5,7 @@
 #ifndef V8_V8MEMORY_H_
 #define V8_V8MEMORY_H_
 
+#include "src/base/macros.h"
 #include "src/globals.h"
 
 namespace v8 {
@@ -15,13 +16,12 @@ namespace internal {
 // Note that this class currently relies on undefined behaviour. There is a
 // proposal (http://wg21.link/p0593r2) to make it defined behaviour though.
 template <class T>
-T& Memory(Address addr) {
-  // {addr} must be aligned.
-  DCHECK_EQ(0, addr & (alignof(T) - 1));
+inline T& Memory(Address addr) {
+  DCHECK(IsAligned(addr, alignof(T)));
   return *reinterpret_cast<T*>(addr);
 }
 template <class T>
-T& Memory(byte* addr) {
+inline T& Memory(byte* addr) {
   return Memory<T>(reinterpret_cast<Address>(addr));
 }
 
