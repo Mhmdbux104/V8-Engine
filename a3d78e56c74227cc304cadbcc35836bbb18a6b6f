@@ -70,6 +70,30 @@
       "revId": "a3d78e56c74227cc304cadbcc35836bbb18a6b6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5494f31_7d651603",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4245,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-05-20T13:44:18Z",
+      "side": 1,
+      "message": "I\u0027m still not clear on how the code above gets desugared and what the KEYED_PROPERTY load is meant to be returning. This is returning the key passed to the operation, not the value of the property loaded from using that key on the reciever, so it fundimentally isn\u0027t a property load (the brand check internally does a property load on the brand, but that isn\u0027t re result of this AST node).\n\n\u003e Maybe we should use a new AssignType here, like..BRANDED_PROPERTY?\n\nThat would seem preferable to adding property-\u003erequires_brand_check(). As above though, I\u0027m not sure this should be a property load if the result isn\u0027t the value stored at that property in the reciever.",
+      "parentUuid": "6bcd775e_4c22805f",
+      "range": {
+        "startLine": 4244,
+        "startChar": 8,
+        "endLine": 4245,
+        "endChar": 50
+      },
+      "revId": "a3d78e56c74227cc304cadbcc35836bbb18a6b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
