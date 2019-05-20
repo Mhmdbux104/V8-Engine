@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4fc660c_2d7c6add",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-20T07:54:55Z",
+      "side": 1,
+      "message": "I think these two should have type \"Foreign | Undefined\", but I am not sure. Tobias, wdyt?",
+      "range": {
+        "startLine": 463,
+        "startChar": 0,
+        "endLine": 464,
+        "endChar": 22
+      },
+      "revId": "c4259dad9fa3abe37ae4e76adabc54bf968320fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
