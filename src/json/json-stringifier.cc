@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "src/json-stringifier.h"
+#include "src/json/json-stringifier.h"
 
 #include "src/lookup.h"
 #include "src/message-template.h"
