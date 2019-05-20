@@ -7,7 +7,7 @@
 #include "src/builtins/builtins.h"
 #include "src/counters.h"
 #include "src/heap/heap-inl.h"  // For ToBoolean. TODO(jkummerow): Drop.
-#include "src/json-stringifier.h"
+#include "src/json/json-stringifier.h"
 #include "src/objects-inl.h"
 
 namespace v8 {
