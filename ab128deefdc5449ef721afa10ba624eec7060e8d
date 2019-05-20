@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e37b1a63_52876493",
+        "filename": "src/builtins/builtins-api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-05-20T13:55:44Z",
+      "side": 1,
+      "message": "This won\u0027t always work. You can detach the global proxy from the global object, after which the prototype is simply null.",
+      "revId": "ab128deefdc5449ef721afa10ba624eec7060e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
