@@ -324,7 +324,9 @@ class V8_EXPORT_PRIVATE IncrementalMarking {
   MarkCompactCollector::MarkingWorklist* const marking_worklist_;
   WeakObjects* weak_objects_;
 
+#ifndef V8_SINGLE_GENERATION
   double start_time_ms_;
+#endif
   size_t initial_old_generation_size_;
   size_t old_generation_allocation_counter_;
   size_t bytes_marked_;
