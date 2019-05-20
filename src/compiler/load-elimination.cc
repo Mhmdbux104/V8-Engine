@@ -249,10 +249,15 @@ void LoadElimination::AbstractElements::Print() const {
   }
 }
 
-Node* LoadElimination::AbstractField::Lookup(Node* object) const {
+Node* LoadElimination::AbstractField::Lookup(
+    Node* object, MachineRepresentation representation) const {
   for (auto pair : info_for_node_) {
     if (pair.first->IsDead()) continue;
-    if (MustAlias(object, pair.first)) return pair.second.value;
+    bool same_size = ElementSizeLog2Of(pair.second.representation) ==
+                     ElementSizeLog2Of(representation);
+    if (same_size && MustAlias(object, pair.first)) {
+      return pair.second.value;
+    }
   }
   return nullptr;
 }
@@ -304,9 +309,10 @@ LoadElimination::AbstractField const* LoadElimination::AbstractField::Kill(
 
 void LoadElimination::AbstractField::Print() const {
   for (auto pair : info_for_node_) {
-    PrintF("    #%d:%s -> #%d:%s\n", pair.first->id(),
+    PrintF("    #%d:%s -> #%d:%s [repr=%s]\n", pair.first->id(),
            pair.first->op()->mnemonic(), pair.second.value->id(),
-           pair.second.value->op()->mnemonic());
+           pair.second.value->op()->mnemonic(),
+           MachineReprToString(pair.second.representation));
   }
 }
 
@@ -524,16 +530,16 @@ LoadElimination::AbstractState::KillElement(Node* object, Node* index,
 }
 
 LoadElimination::AbstractState const* LoadElimination::AbstractState::AddField(
-    Node* object, size_t index, Node* value, MaybeHandle<Name> name,
+    Node* object, size_t index, LoadElimination::FieldInfo info,
     PropertyConstness constness, Zone* zone) const {
   AbstractState* that = new (zone) AbstractState(*this);
   AbstractFields& fields = constness == PropertyConstness::kConst
                                ? that->const_fields_
                                : that->fields_;
   if (fields[index]) {
-    fields[index] = fields[index]->Extend(object, value, name, zone);
+    fields[index] = fields[index]->Extend(object, info, zone);
   } else {
-    fields[index] = new (zone) AbstractField(object, value, name, zone);
+    fields[index] = new (zone) AbstractField(object, info, zone);
   }
   return that;
 }
@@ -595,11 +601,12 @@ LoadElimination::AbstractState const* LoadElimination::AbstractState::KillAll(
 }
 
 Node* LoadElimination::AbstractState::LookupField(
-    Node* object, size_t index, PropertyConstness constness) const {
+    Node* object, size_t index, PropertyConstness constness,
+    MachineRepresentation representation) const {
   AbstractFields const& fields =
       constness == PropertyConstness::kConst ? const_fields_ : fields_;
   if (AbstractField const* this_field = fields[index]) {
-    return this_field->Lookup(object);
+    return this_field->Lookup(object, representation);
   }
   return nullptr;
 }
@@ -733,9 +740,8 @@ Reduction LoadElimination::ReduceEnsureWritableFastElements(Node* node) {
   state = state->KillField(object, FieldIndexOf(JSObject::kElementsOffset),
                            MaybeHandle<Name>(), zone());
   // Add the new elements on {object}.
-  state =
-      state->AddField(object, FieldIndexOf(JSObject::kElementsOffset), node,
-                      MaybeHandle<Name>(), PropertyConstness::kMutable, zone());
+  state = state->AddField(object, FieldIndexOf(JSObject::kElementsOffset),
+                          FieldInfo(node), PropertyConstness::kMutable, zone());
   return UpdateState(node, state);
 }
 
@@ -760,9 +766,8 @@ Reduction LoadElimination::ReduceMaybeGrowFastElements(Node* node) {
   state = state->KillField(object, FieldIndexOf(JSObject::kElementsOffset),
                            MaybeHandle<Name>(), zone());
   // Add the new elements on {object}.
-  state =
-      state->AddField(object, FieldIndexOf(JSObject::kElementsOffset), node,
-                      MaybeHandle<Name>(), PropertyConstness::kMutable, zone());
+  state = state->AddField(object, FieldIndexOf(JSObject::kElementsOffset),
+                          FieldInfo(node), PropertyConstness::kMutable, zone());
   return UpdateState(node, state);
 }
 
@@ -851,10 +856,13 @@ Reduction LoadElimination::ReduceLoadField(Node* node,
     int field_index = FieldIndexOf(access);
     if (field_index >= 0) {
       PropertyConstness constness = access.constness;
-      Node* replacement = state->LookupField(object, field_index, constness);
+      MachineRepresentation representation =
+          access.machine_type.representation();
+      Node* replacement =
+          state->LookupField(object, field_index, constness, representation);
       if (!replacement && constness == PropertyConstness::kConst) {
-        replacement = state->LookupField(object, field_index,
-                                         PropertyConstness::kMutable);
+        replacement = state->LookupField(
+            object, field_index, PropertyConstness::kMutable, representation);
       }
       if (replacement) {
         // Make sure we don't resurrect dead {replacement} nodes.
@@ -875,8 +883,8 @@ Reduction LoadElimination::ReduceLoadField(Node* node,
           return Replace(replacement);
         }
       }
-      state = state->AddField(object, field_index, node, access.name, constness,
-                              zone());
+      FieldInfo info(node, access.name, representation);
+      state = state->AddField(object, field_index, info, constness, zone());
     }
   }
   Handle<Map> field_map;
@@ -910,8 +918,10 @@ Reduction LoadElimination::ReduceStoreField(Node* node,
     int field_index = FieldIndexOf(access);
     if (field_index >= 0) {
       PropertyConstness constness = access.constness;
+      MachineRepresentation representation =
+          access.machine_type.representation();
       Node* const old_value =
-          state->LookupField(object, field_index, constness);
+          state->LookupField(object, field_index, constness, representation);
 
       if (constness == PropertyConstness::kConst && old_value) {
         // At runtime, we should never see two consecutive const stores, i.e.,
@@ -928,16 +938,18 @@ Reduction LoadElimination::ReduceStoreField(Node* node,
         return Replace(effect);
       }
 
+      FieldInfo new_info(new_value, access.name, representation);
+
       // Kill all potentially aliasing fields and record the new value.
       state = state->KillField(object, field_index, access.name, zone());
-      state = state->AddField(object, field_index, new_value, access.name,
+      state = state->AddField(object, field_index, new_info,
                               PropertyConstness::kMutable, zone());
       if (constness == PropertyConstness::kConst) {
         // For const stores, we track information in both the const and the
         // mutable world to guard against field accesses that should have
         // been marked const, but were not.
-        state = state->AddField(object, field_index, new_value, access.name,
-                                constness, zone());
+        state =
+            state->AddField(object, field_index, new_info, constness, zone());
       }
     } else {
       // Unsupported StoreField operator.
@@ -1310,22 +1322,20 @@ int LoadElimination::FieldIndexOf(FieldAccess const& access) {
     case MachineRepresentation::kSimd128:
       UNREACHABLE();
     case MachineRepresentation::kWord32:
-      if (kInt32Size != kTaggedSize) {
-        return -1;  // We currently only track tagged pointer size fields.
+      if (kTaggedSize > kInt32Size) {
+        return -1;  // Would conflate distinct accesses to same field index.
       }
       break;
     case MachineRepresentation::kWord64:
-      if (kInt64Size != kTaggedSize) {
-        return -1;  // We currently only track tagged pointer size fields.
-      }
+      DCHECK(kTaggedSize <= kInt64Size);
       break;
     case MachineRepresentation::kWord8:
     case MachineRepresentation::kWord16:
     case MachineRepresentation::kFloat32:
       return -1;  // Currently untracked.
     case MachineRepresentation::kFloat64:
-      if (kDoubleSize != kTaggedSize) {
-        return -1;  // We currently only track tagged pointer size fields.
+      if (kTaggedSize > kDoubleSize) {
+        return -1;  // Would conflate distinct accesses to same field index.
       }
       break;
     case MachineRepresentation::kTaggedSigned:
