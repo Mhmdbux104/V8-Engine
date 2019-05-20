@@ -22,6 +22,30 @@
       "revId": "5a56664273e70be1106b530b5164933804010662",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa38ff43_7bec8889",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2385,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-05-20T22:36:28Z",
+      "side": 0,
+      "message": "Since it\u0027s no longer possible to have an untracked function with an alive CpuProfiler, these tests are no longer relevant.",
+      "parentUuid": "c10e5daf_3dc3b109",
+      "range": {
+        "startLine": 2385,
+        "startChar": 5,
+        "endLine": 2385,
+        "endChar": 27
+      },
+      "revId": "5a56664273e70be1106b530b5164933804010662",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

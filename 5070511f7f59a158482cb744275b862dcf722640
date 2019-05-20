@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d8708608_44fb0d68",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-05-20T22:36:28Z",
+      "side": 1,
+      "message": "Perhaps we should add a flag here to make logging optionally performed lazily (i.e. old behaviour)? For some use cases we definitely want to be able to quickly start up profiling without blocking the main thread on building the code map (particularly for the web-exposed profiler).",
+      "parentUuid": "9e4bc535_037cf9db",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 70
+      },
+      "revId": "5070511f7f59a158482cb744275b862dcf722640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46b3c389_a4464e9d",
         "filename": "src/profiler/cpu-profiler.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "5070511f7f59a158482cb744275b862dcf722640",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b4a0bb8_73f3707d",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-05-20T22:36:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46b3c389_a4464e9d",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 8
+      },
+      "revId": "5070511f7f59a158482cb744275b862dcf722640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "6651d532_d6f11009",
+        "filename": "src/profiler/cpu-profiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-05-20T22:36:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce6a8690_97598116",
+      "range": {
+        "startLine": 274,
+        "startChar": 2,
+        "endLine": 274,
+        "endChar": 16
+      },
+      "revId": "5070511f7f59a158482cb744275b862dcf722640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00666626_5c410476",
         "filename": "src/profiler/profile-generator.h",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "5070511f7f59a158482cb744275b862dcf722640",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf116081_22192866",
+        "filename": "src/profiler/profile-generator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-05-20T22:36:28Z",
+      "side": 1,
+      "message": "Ah, nice catch. Removed.",
+      "parentUuid": "00666626_5c410476",
+      "range": {
+        "startLine": 485,
+        "startChar": 6,
+        "endLine": 485,
+        "endChar": 24
+      },
+      "revId": "5070511f7f59a158482cb744275b862dcf722640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
