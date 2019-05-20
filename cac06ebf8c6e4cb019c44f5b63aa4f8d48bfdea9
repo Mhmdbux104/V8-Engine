@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "de20203c_07e6fb97",
+        "filename": "src/compiler/decompression-elimination.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-05-20T16:03:41Z",
+      "side": 1,
+      "message": "Addressed in the parent CL.",
+      "parentUuid": "508cd7fb_832654e8",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 35
+      },
+      "revId": "cac06ebf8c6e4cb019c44f5b63aa4f8d48bfdea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a76df075_36902789",
         "filename": "src/compiler/decompression-elimination.cc",
         "patchSetId": 7
@@ -62,6 +86,24 @@
       "revId": "cac06ebf8c6e4cb019c44f5b63aa4f8d48bfdea9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb0e2507_8253dbac",
+        "filename": "src/compiler/decompression-elimination.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-05-20T16:03:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24168501_be7b3d10",
+      "revId": "cac06ebf8c6e4cb019c44f5b63aa4f8d48bfdea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
