@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "de1fa4f8_d9881c96",
+        "filename": "src/builtins/builtins-function.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-05-20T12:53:25Z",
+      "side": 1,
+      "message": "I agree that option 3 seems preferable: Let the embedder see the entire context at once. I\u0027d presume that you\u0027d typically only allow trusted strings to go through and be assembled into a function, possibly finding untrusted parts and properly escaping them properly?).\n\nI presume that CL will look somewhat like this CL though.\n\nAs a side-note, I do wonder whether we should call the callback before ToString, or after something like a new ToTrustedString conversion? This is clearly out of my area of expertise though :)",
+      "parentUuid": "107a8e2f_ca62db42",
+      "revId": "9217029bce5584839184da8d57c76ba5f7a35018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2b192fa1_95840392",
         "filename": "src/builtins/builtins-function.cc",
         "patchSetId": 8
