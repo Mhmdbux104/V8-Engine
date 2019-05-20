@@ -46,6 +46,30 @@
       "revId": "a3d78e56c74227cc304cadbcc35836bbb18a6b6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "552c58c8_e94114f6",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4245,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-05-20T09:47:08Z",
+      "side": 1,
+      "message": "Ping...does the reasoning sounds okay to you? Would it be better if we use a new AssignType here?",
+      "parentUuid": "6bcd775e_4c22805f",
+      "range": {
+        "startLine": 4244,
+        "startChar": 8,
+        "endLine": 4245,
+        "endChar": 50
+      },
+      "revId": "a3d78e56c74227cc304cadbcc35836bbb18a6b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
