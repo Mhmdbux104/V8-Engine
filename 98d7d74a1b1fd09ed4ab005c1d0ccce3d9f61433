@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5acf6356_99651892",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-20T08:21:25Z",
+      "side": 1,
+      "message": "As discussed offline, this will happen in a separate CL.",
+      "parentUuid": "8dff1485_e04d157e",
+      "revId": "98d7d74a1b1fd09ed4ab005c1d0ccce3d9f61433",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b602866_b8f4c959",
         "filename": "src/compiler/js-typed-lowering.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "98d7d74a1b1fd09ed4ab005c1d0ccce3d9f61433",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ea6e55d_5ca17b8f",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1458,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-20T08:21:25Z",
+      "side": 1,
+      "message": "Moved the DCHECK down here and made the variable constant true.",
+      "parentUuid": "4b602866_b8f4c959",
+      "revId": "98d7d74a1b1fd09ed4ab005c1d0ccce3d9f61433",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
