@@ -114,6 +114,20 @@ Reduction DecompressionElimination::ReduceWord64Equal(Node* node) {
   }
 }
 
+Reduction DecompressionElimination::ReduceTypedStateValues(Node* node) {
+  DCHECK_EQ(node->opcode(), IrOpcode::kTypedStateValues);
+
+  bool anyChange = false;
+  for (int i = 0; i < node->InputCount(); ++i) {
+    Node* input = node->InputAt(i);
+    if (IrOpcode::IsDecompressOpcode(input->opcode())) {
+      node->ReplaceInput(i, GetCompressedNode(input));
+      anyChange = true;
+    }
+  }
+  return anyChange ? Changed(node) : NoChange();
+}
+
 Reduction DecompressionElimination::Reduce(Node* node) {
   DisallowHeapAccess no_heap_access;
 
@@ -124,6 +138,8 @@ Reduction DecompressionElimination::Reduce(Node* node) {
       return ReduceCompress(node);
     case IrOpcode::kWord64Equal:
       return ReduceWord64Equal(node);
+    case IrOpcode::kTypedStateValues:
+      return ReduceTypedStateValues(node);
     default:
       break;
   }

@@ -65,6 +65,8 @@ class V8_EXPORT_PRIVATE DecompressionElimination final
   Graph* const graph_;
   MachineOperatorBuilder* const machine_;
   CommonOperatorBuilder* const common_;
+  // Replaces TypedStateValues's input decompressions with their parent node
+  Reduction ReduceTypedStateValues(Node* node);
 };
 
 }  // namespace compiler
