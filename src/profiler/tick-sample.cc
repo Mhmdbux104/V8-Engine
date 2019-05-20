@@ -11,7 +11,7 @@
 #include "src/frames-inl.h"
 #include "src/heap/heap-inl.h"  // For MemoryAllocator::code_range.
 #include "src/logging/counters.h"
-#include "src/msan.h"
+#include "src/sanitizer/msan.h"
 #include "src/simulator.h"
 #include "src/vm-state-inl.h"
 
