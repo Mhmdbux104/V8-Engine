@@ -71,11 +71,24 @@ Reduction DecompressionElimination::ReduceCompress(Node* node) {
   Node* input_node = node->InputAt(0);
   if (IrOpcode::IsDecompressOpcode(input_node->opcode())) {
     DCHECK(IsValidDecompress(node->opcode(), input_node->opcode()));
-    DCHECK_EQ(input_node->InputCount(), 1);
-    return Replace(input_node->InputAt(0));
+    return Replace(GetCompressedNode(input_node));
   } else {
     return NoChange();
   }
+}
+
+Reduction DecompressionElimination::ReduceTypedStateValues(Node* node) {
+  DCHECK_EQ(node->opcode(), IrOpcode::kTypedStateValues);
+
+  bool any_change = false;
+  for (int i = 0; i < node->InputCount(); ++i) {
+    Node* input = node->InputAt(i);
+    if (IrOpcode::IsDecompressOpcode(input->opcode())) {
+      node->ReplaceInput(i, GetCompressedNode(input));
+      any_change = true;
+    }
+  }
+  return any_change ? Changed(node) : NoChange();
 }
 
 Reduction DecompressionElimination::ReduceWord64Equal(Node* node) {
@@ -123,6 +136,8 @@ Reduction DecompressionElimination::Reduce(Node* node) {
     case IrOpcode::kChangeTaggedSignedToCompressedSigned:
     case IrOpcode::kChangeTaggedPointerToCompressedPointer:
       return ReduceCompress(node);
+    case IrOpcode::kTypedStateValues:
+      return ReduceTypedStateValues(node);
     case IrOpcode::kWord64Equal:
       return ReduceWord64Equal(node);
     default:
