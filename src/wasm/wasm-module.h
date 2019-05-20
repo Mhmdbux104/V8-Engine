@@ -219,6 +219,14 @@ struct V8_EXPORT_PRIVATE WasmModule {
   WireBytesRef LookupFunctionName(const ModuleWireBytes& wire_bytes,
                                   uint32_t function_index) const;
   void AddFunctionNameForTesting(int function_index, WireBytesRef name);
+
+  // Returns the number of possible export wrappers for a given module.
+  static int NumExportWrappers(const WasmModule& module);
+
+  // Returns the wrapper index for a function in {module} with signature {sig}
+  // and origin defined by {is_import}.
+  static int GetExportWrapperIndex(const WasmModule& module,
+                                   const FunctionSig& sig, bool is_import);
 };
 
 size_t EstimateStoredSize(const WasmModule* module);
