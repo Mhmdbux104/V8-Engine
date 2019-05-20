@@ -83,6 +83,8 @@ def postprocess(output):
       r"\n\1otherwise", output)
   output = re.sub(r'_OtheSaLi',
       r"otherwise", output)
+  output = re.sub(r'@ export',
+      r"@export", output)
 
   while True:
     old = output
