@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7f17e21_a0046fd6",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-05-20T08:45:27Z",
+      "side": 1,
+      "message": "Probably it makes sense to inline these [Read|Write]BlahValue() functions here to make it clear whether the address is expected to be aligned or not.",
+      "revId": "fa1b99f52b8bf7331eabc412132dc75c886cdbf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
