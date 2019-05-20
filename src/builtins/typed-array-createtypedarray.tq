@@ -374,8 +374,8 @@ namespace typed_array_createtypedarray {
     }
   }
 
-  transitioning macro TypedArraySpeciesCreateByLength(implicit context:
-                                                          Context)(
+  export transitioning macro TypedArraySpeciesCreateByLength(implicit context:
+                                                                 Context)(
       methodName: constexpr string, exemplar: JSTypedArray,
       length: PositiveSmi): JSTypedArray {
     const numArgs: constexpr int31 = 1;
