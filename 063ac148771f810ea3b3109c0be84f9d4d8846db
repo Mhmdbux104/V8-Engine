@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e50a3b4_19769561",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-20T14:54:46Z",
+      "side": 1,
+      "message": "Accessing information of the isolate is very dangerous from a background task and has lead to data races and UAF before. Can you just store the engine and the (async) counters (see Isolate::async_counters) directly instead?",
+      "revId": "063ac148771f810ea3b3109c0be84f9d4d8846db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c40fa78c_53981c90",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-20T14:54:46Z",
+      "side": 1,
+      "message": "All of these fields can be const, right?",
+      "revId": "063ac148771f810ea3b3109c0be84f9d4d8846db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0415db57_1ecbef71",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-20T14:54:46Z",
+      "side": 1,
+      "message": "You can use the more specific DCHECK_NOT_NULL here.",
+      "revId": "063ac148771f810ea3b3109c0be84f9d4d8846db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59f99b20_bf57e238",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1174,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-20T14:54:46Z",
+      "side": 1,
+      "message": "Nit: missing period at EOL.",
+      "revId": "063ac148771f810ea3b3109c0be84f9d4d8846db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f238aff_70fb315c",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1204,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-20T14:54:46Z",
+      "side": 1,
+      "message": "Starting one task per wrapper looks like a lot of overhead. I assume this improves performance anyway?\nIf this is just meant as a first step and you want to refactor this anyway, then please leave a TODO here so this is documented.",
+      "revId": "063ac148771f810ea3b3109c0be84f9d4d8846db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c020a32_d66ca31f",
+        "filename": "src/wasm/wasm-import-wrapper-cache.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-20T14:54:46Z",
+      "side": 1,
+      "message": "nit: DCHECK_NULL",
+      "revId": "063ac148771f810ea3b3109c0be84f9d4d8846db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9409a1d_a6aadeeb",
+        "filename": "src/wasm/wasm-import-wrapper-cache.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-20T14:54:46Z",
+      "side": 1,
+      "message": "This method does not belong here. Can we put this logic in either module-compiler.cc or module-instantiate.cc?",
+      "revId": "063ac148771f810ea3b3109c0be84f9d4d8846db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb440a57_b54dfbd2",
+        "filename": "src/wasm/wasm-import-wrapper-cache.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-20T14:54:46Z",
+      "side": 1,
+      "message": "Please mention what this method returns.",
+      "revId": "063ac148771f810ea3b3109c0be84f9d4d8846db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
