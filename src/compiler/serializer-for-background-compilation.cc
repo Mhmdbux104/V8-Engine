@@ -18,18 +18,41 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
+FunctionBlueprint::FunctionBlueprint(Handle<SharedFunctionInfo> shared,
+                                     Handle<FeedbackVector> feedback_vector,
+                                     const VirtualContextsSet& virtual_contexts,
+                                     const ConstantsSet& concrete_contexts)
+    : shared_(shared),
+      feedback_vector_(feedback_vector),
+      virtual_contexts_(virtual_contexts),
+      concrete_contexts_(concrete_contexts) {}
+
+FunctionBlueprint::FunctionBlueprint(Handle<SharedFunctionInfo> shared,
+                                     Handle<FeedbackVector> feedback_vector,
+                                     Handle<Context> context, Zone* zone)
+    : shared_(shared),
+      feedback_vector_(feedback_vector),
+      virtual_contexts_(zone),
+      concrete_contexts_(zone) {
+  concrete_contexts_.insert(context);
+}
+
 using BytecodeArrayIterator = interpreter::BytecodeArrayIterator;
 
 CompilationSubject::CompilationSubject(Handle<JSFunction> closure,
-                                       Isolate* isolate)
-    : blueprint_{handle(closure->shared(), isolate),
-                 handle(closure->feedback_vector(), isolate)},
+                                       Isolate* isolate, Zone* zone)
+    : blueprint_(handle(closure->shared(), isolate),
+                 handle(closure->feedback_vector(), isolate),
+                 handle(closure->context(), isolate), zone),
       closure_(closure) {
   CHECK(closure->has_feedback_vector());
 }
 
 Hints::Hints(Zone* zone)
-    : constants_(zone), maps_(zone), function_blueprints_(zone) {}
+    : virtual_contexts_(zone),
+      constants_(zone),
+      maps_(zone),
+      function_blueprints_(zone) {}
 
 const ConstantsSet& Hints::constants() const { return constants_; }
 
@@ -38,6 +61,16 @@ const MapsSet& Hints::maps() const { return maps_; }
 const BlueprintsSet& Hints::function_blueprints() const {
   return function_blueprints_;
 }
+
+const VirtualContextsSet& Hints::virtual_contexts() const {
+  return virtual_contexts_;
+}
+
+void Hints::AddVirtualContext(VirtualContext virtual_context) {
+  // Add this to the set of virtual_contexts.
+  PrintF("AddVirtualContext()\n");
+  virtual_contexts_.insert(virtual_context);
+}  // namespace compiler
 
 void Hints::AddConstant(Handle<Object> constant) {
   constants_.insert(constant);
@@ -53,34 +86,66 @@ void Hints::Add(const Hints& other) {
   for (auto x : other.constants()) AddConstant(x);
   for (auto x : other.maps()) AddMap(x);
   for (auto x : other.function_blueprints()) AddFunctionBlueprint(x);
+  for (auto x : other.virtual_contexts()) AddVirtualContext(x);
 }
 
 bool Hints::IsEmpty() const {
-  return constants().empty() && maps().empty() && function_blueprints().empty();
+  return virtual_contexts().empty() && constants().empty() && maps().empty() &&
+         function_blueprints().empty();
+}
+
+std::ostream& operator<<(std::ostream& out,
+                         const VirtualContext& virtual_context) {
+  out << "Distance " << virtual_context.distance << " from "
+      << Brief(*virtual_context.context) << std::endl;
+  return out;
 }
 
 std::ostream& operator<<(std::ostream& out,
                          const FunctionBlueprint& blueprint) {
-  out << Brief(*blueprint.shared) << std::endl;
-  out << Brief(*blueprint.feedback_vector) << std::endl;
+  out << "\t\t\t" << Brief(*blueprint.shared()) << std::endl;
+  out << "\t\t\t" << Brief(*blueprint.feedback_vector()) << std::endl;
+  !blueprint.virtual_contexts().empty() &&
+      out << "\t\tVirtual Contexts (" << blueprint.virtual_contexts().size()
+          << "):" << std::endl;
+  for (auto x : blueprint.virtual_contexts()) {
+    out << "\t\t\t" << x << std::endl;
+  }
+  !blueprint.concrete_contexts().empty() &&
+      out << "\t\tConcrete Contexts (" << blueprint.concrete_contexts().size()
+          << "):" << std::endl;
+  for (auto x : blueprint.concrete_contexts()) {
+    out << "\t\t\t" << Brief(*x) << std::endl;
+  }
   return out;
 }
 
 std::ostream& operator<<(std::ostream& out, const Hints& hints) {
   !hints.constants().empty() &&
       out << "\t\tConstants (" << hints.constants().size() << "):" << std::endl;
-  for (auto x : hints.constants()) out << Brief(*x) << std::endl;
+  for (auto x : hints.constants()) out << "\t\t\t" << Brief(*x) << std::endl;
   !hints.maps().empty() && out << "\t\tMaps (" << hints.maps().size()
                                << "):" << std::endl;
-  for (auto x : hints.maps()) out << Brief(*x) << std::endl;
+  for (auto x : hints.maps()) out << "\t\t\t" << Brief(*x) << std::endl;
   !hints.function_blueprints().empty() &&
       out << "\t\tBlueprints (" << hints.function_blueprints().size()
           << "):" << std::endl;
   for (auto x : hints.function_blueprints()) out << x;
+  !hints.virtual_contexts().empty() && out << "\t\tVirtual Contexts ("
+                                           << hints.virtual_contexts().size()
+                                           << "):" << std::endl;
+  for (auto x : hints.virtual_contexts()) out << "\t\t\t" << x << std::endl;
   return out;
 }
 
+void Hints::Print() const {
+  StdoutStream os;
+  os << *this;
+  os << std::flush;
+}
+
 void Hints::Clear() {
+  virtual_contexts_.clear();
   constants_.clear();
   maps_.clear();
   function_blueprints_.clear();
@@ -100,9 +165,13 @@ class SerializerForBackgroundCompilation::Environment : public ZoneObject {
   void Merge(Environment* other);
 
   friend std::ostream& operator<<(std::ostream& out, const Environment& env);
+  void Print() const;
 
   FunctionBlueprint function() const { return function_; }
 
+  Hints& current_context_hints() {
+    return environment_hints_[current_context_index()];
+  }
   Hints& accumulator_hints() { return environment_hints_[accumulator_index()]; }
   Hints& register_hints(interpreter::Register reg) {
     int local_index = RegisterToLocalIndex(reg);
@@ -119,13 +188,54 @@ class SerializerForBackgroundCompilation::Environment : public ZoneObject {
     }
   }
 
+  void ClearEphemeralHintsExceptContext() {
+    DCHECK_EQ(environment_hints_.size(), function_closure_index() + 1);
+    for (int i = 0; i < function_closure_index(); ++i) {
+      if (i != current_context_index()) {
+        environment_hints_[i].Clear();
+      }
+    }
+  }
+
+  void ClearEphemeralHintsExceptContextAndAccumulator() {
+    DCHECK_EQ(environment_hints_.size(), function_closure_index() + 1);
+    for (int i = 0; i < function_closure_index(); ++i) {
+      if (i != current_context_index() && i != accumulator_index()) {
+        environment_hints_[i].Clear();
+      }
+    }
+  }
+
+  void ClearEphemeralHintsExceptGiven(interpreter::Register reg) {
+    DCHECK_EQ(environment_hints_.size(), function_closure_index() + 1);
+    const int index = RegisterToLocalIndex(reg);
+    for (int i = 0; i < function_closure_index(); ++i) {
+      if (i != index) {
+        environment_hints_[i].Clear();
+      }
+    }
+  }
+
+  void ClearEphemeralHintsExceptContextAndGiven(interpreter::Register reg) {
+    DCHECK_EQ(environment_hints_.size(), function_closure_index() + 1);
+    const int index = RegisterToLocalIndex(reg);
+    for (int i = 0; i < function_closure_index(); ++i) {
+      if (i != current_context_index() && i != index) {
+        environment_hints_[i].Clear();
+      }
+    }
+  }
+
   // Appends the hints for the given register range to {dst} (in order).
   void ExportRegisterHints(interpreter::Register first, size_t count,
                            HintsVector& dst);
 
- private:
+  int accumulator_index() const { return parameter_count() + register_count(); }
+  int current_context_index() const { return accumulator_index() + 1; }
+  int function_closure_index() const { return current_context_index() + 1; }
   int RegisterToLocalIndex(interpreter::Register reg) const;
 
+ private:
   Zone* zone() const { return zone_; }
   int parameter_count() const { return parameter_count_; }
   int register_count() const { return register_count_; }
@@ -142,9 +252,20 @@ class SerializerForBackgroundCompilation::Environment : public ZoneObject {
   // [ parameters | registers | accumulator | context | closure ]
   // The first parameter is the receiver.
   HintsVector environment_hints_;
-  int accumulator_index() const { return parameter_count() + register_count(); }
-  int current_context_index() const { return accumulator_index() + 1; }
-  int function_closure_index() const { return current_context_index() + 1; }
+  const char* DecorateIndex(int index) const {
+    if (index < parameter_count()) {
+      return " (parameter) ";
+    } else if (index < (parameter_count() + register_count())) {
+      return " (register) ";
+    } else if (index == accumulator_index()) {
+      return " (accumulator) ";
+    } else if (index == current_context_index()) {
+      return " (context) ";
+    } else if (index == function_closure_index()) {
+      return " (closure) ";
+    }
+    return "";
+  }
   int environment_hints_size() const { return function_closure_index() + 1; }
 
   Hints return_value_hints_;
@@ -154,8 +275,9 @@ SerializerForBackgroundCompilation::Environment::Environment(
     Zone* zone, CompilationSubject function)
     : zone_(zone),
       function_(function.blueprint()),
-      parameter_count_(function_.shared->GetBytecodeArray()->parameter_count()),
-      register_count_(function_.shared->GetBytecodeArray()->register_count()),
+      parameter_count_(
+          function_.shared()->GetBytecodeArray()->parameter_count()),
+      register_count_(function_.shared()->GetBytecodeArray()->register_count()),
       environment_hints_(environment_hints_size(), Hints(zone), zone),
       return_value_hints_(zone) {
   Handle<JSFunction> closure;
@@ -165,6 +287,21 @@ SerializerForBackgroundCompilation::Environment::Environment(
     environment_hints_[function_closure_index()].AddFunctionBlueprint(
         function.blueprint());
   }
+
+  // Consume blueprint context hint information.
+  Hints& hints = environment_hints_[current_context_index()];
+  for (auto x : function.blueprint().virtual_contexts()) {
+    hints.AddVirtualContext(x);
+  }
+  for (auto x : function.blueprint().concrete_contexts()) {
+    hints.AddConstant(x);
+  }
+}
+
+void SerializerForBackgroundCompilation::Environment::Print() const {
+  StdoutStream dbg_os;
+  dbg_os << *this;
+  dbg_os << std::flush;
 }
 
 SerializerForBackgroundCompilation::Environment::Environment(
@@ -186,7 +323,8 @@ SerializerForBackgroundCompilation::Environment::Environment(
   }
 
   interpreter::Register new_target_reg =
-      function_.shared->GetBytecodeArray()
+      function_.shared()
+          ->GetBytecodeArray()
           ->incoming_new_target_or_generator_register();
   if (new_target_reg.is_valid()) {
     DCHECK(register_hints(new_target_reg).IsEmpty());
@@ -215,7 +353,7 @@ std::ostream& operator<<(
     const SerializerForBackgroundCompilation::Environment& env) {
   std::ostringstream output_stream;
   output_stream << "Function ";
-  env.function_.shared->Name()->Print(output_stream);
+  env.function_.shared()->Name()->Print(output_stream);
   output_stream << "Parameter count: " << env.parameter_count() << std::endl;
   output_stream << "Register count: " << env.register_count() << std::endl;
 
@@ -223,7 +361,8 @@ std::ostream& operator<<(
   for (size_t i = 0; i < env.environment_hints_.size(); ++i) {
     if (env.environment_hints_[i].IsEmpty()) continue;
 
-    output_stream << "\tSlot " << i << std::endl;
+    output_stream << "\tSlot " << i << env.DecorateIndex(static_cast<int>(i))
+                  << std::endl;
     output_stream << env.environment_hints_[i];
   }
   output_stream << "Return value:\n";
@@ -253,7 +392,8 @@ SerializerForBackgroundCompilation::SerializerForBackgroundCompilation(
       dependencies_(dependencies),
       zone_(zone),
       collect_source_positions_(collect_source_positions),
-      environment_(new (zone) Environment(zone, {closure, broker_->isolate()})),
+      environment_(new (zone) Environment(
+          zone, CompilationSubject(closure, broker_->isolate(), zone))),
       stashed_environments_(zone) {
   JSFunctionRef(broker, closure).Serialize();
 }
@@ -276,10 +416,13 @@ SerializerForBackgroundCompilation::SerializerForBackgroundCompilation(
 }
 
 Hints SerializerForBackgroundCompilation::Run() {
-  SharedFunctionInfoRef shared(broker(), environment()->function().shared);
-  FeedbackVectorRef feedback_vector(broker(),
-                                    environment()->function().feedback_vector);
+  SharedFunctionInfoRef shared(broker(), environment()->function().shared());
+  FeedbackVectorRef feedback_vector(
+      broker(), environment()->function().feedback_vector());
   if (shared.IsSerializedForCompilation(feedback_vector)) {
+    TRACE_BROKER(broker(), "Already ran serializer for SharedFunctionInfo "
+                               << Brief(*shared.object())
+                               << ", bailing out.\n");
     return Hints(zone());
   }
   shared.SetSerializedForCompilation(feedback_vector);
@@ -299,12 +442,16 @@ Hints SerializerForBackgroundCompilation::Run() {
 
 void SerializerForBackgroundCompilation::TraverseBytecode() {
   BytecodeArrayRef bytecode_array(
-      broker(), handle(environment()->function().shared->GetBytecodeArray(),
+      broker(), handle(environment()->function().shared()->GetBytecodeArray(),
                        broker()->isolate()));
   BytecodeArrayIterator iterator(bytecode_array.object());
 
   for (; !iterator.done(); iterator.Advance()) {
     MergeAfterJump(&iterator);
+
+    TRACE_BROKER(broker(), "bytecode: " << iterator.current_bytecode());
+    TRACE_BROKER(broker(), "current environment: " << *environment());
+
     switch (iterator.current_bytecode()) {
 #define DEFINE_BYTECODE_CASE(name)     \
   case interpreter::Bytecode::k##name: \
@@ -409,6 +556,124 @@ void SerializerForBackgroundCompilation::VisitLdaConstant(
       handle(iterator->GetConstantForIndexOperand(0), broker()->isolate()));
 }
 
+void SerializerForBackgroundCompilation::VisitPushContext(
+    BytecodeArrayIterator* iterator) {
+  // We want to clear all hints except for the current context, and
+  // the accumulator.
+  environment()->ClearEphemeralHintsExceptContextAndAccumulator();
+
+  // Transfer context hints to the argument register hints.
+  Hints& current_context_hints = environment()->current_context_hints();
+  Hints& saved_context_hints =
+      environment()->register_hints(iterator->GetRegisterOperand(0));
+  saved_context_hints.Add(current_context_hints);
+
+  // New Context is in the accumulator. Put those hints into the current context
+  // register hints.
+  current_context_hints.Clear();
+  current_context_hints.Add(environment()->accumulator_hints());
+}
+
+void SerializerForBackgroundCompilation::VisitPopContext(
+    BytecodeArrayIterator* iterator) {
+  // We want to clear all hints except for the passed in register.
+  environment()->ClearEphemeralHintsExceptGiven(
+      iterator->GetRegisterOperand(0));
+
+  // Replace current context hints with hints given in the argument register.
+  Hints& new_context_hints =
+      environment()->register_hints(iterator->GetRegisterOperand(0));
+  environment()->current_context_hints().Add(new_context_hints);
+}
+
+void SerializerForBackgroundCompilation::HandleContextSlot(
+    const Hints& context_hints, int slot, int depth, bool immutable_load) {
+  environment()->accumulator_hints().Clear();
+
+  for (auto x : context_hints.constants()) {
+    if (x->IsContext()) {
+      // Walk this context to the given depth and serialize the slot found.
+      ContextRef context_ref(broker(), x);
+      context_ref.SerializeContextChain();
+      for (int inner_depth = depth; inner_depth > 0; --inner_depth) {
+        context_ref = context_ref.previous();
+      }
+      if (immutable_load) {
+        context_ref.SerializeSlot(slot);
+        Object slot_value = context_ref.object()->get(slot);
+        // Also, put the object into the constant hints for the accumulator.
+        Handle<Object> slot_value_handle(slot_value, broker()->isolate());
+        environment()->accumulator_hints().AddConstant(slot_value_handle);
+      }
+    }
+  }
+  for (auto x : context_hints.virtual_contexts()) {
+    if (x.distance <= static_cast<unsigned int>(depth)) {
+      ContextRef context_ref(broker(), x.context);
+      context_ref.SerializeContextChain();
+    }
+  }
+}
+
+void SerializerForBackgroundCompilation::VisitLdaContextSlot(
+    BytecodeArrayIterator* iterator) {
+  const int slot = iterator->GetIndexOperand(1);
+  const int depth = iterator->GetUnsignedImmediateOperand(2);
+  Hints& context_hints =
+      environment()->register_hints(iterator->GetRegisterOperand(0));
+  HandleContextSlot(context_hints, slot, depth, false);
+}
+
+void SerializerForBackgroundCompilation::VisitLdaCurrentContextSlot(
+    BytecodeArrayIterator* iterator) {
+  const int slot = iterator->GetIndexOperand(0);
+  const int depth = 0;
+  Hints& context_hints = environment()->current_context_hints();
+  HandleContextSlot(context_hints, slot, depth, false);
+}
+
+void SerializerForBackgroundCompilation::VisitLdaImmutableContextSlot(
+    BytecodeArrayIterator* iterator) {
+  const int slot = iterator->GetIndexOperand(1);
+  const int depth = iterator->GetUnsignedImmediateOperand(2);
+  Hints& context_hints =
+      environment()->register_hints(iterator->GetRegisterOperand(0));
+  HandleContextSlot(context_hints, slot, depth, true);
+}
+
+void SerializerForBackgroundCompilation::VisitLdaImmutableCurrentContextSlot(
+    BytecodeArrayIterator* iterator) {
+  const int slot = iterator->GetIndexOperand(0);
+  const int depth = 0;
+  Hints& context_hints = environment()->current_context_hints();
+  HandleContextSlot(context_hints, slot, depth, true);
+}
+
+void SerializerForBackgroundCompilation::VisitStaContextSlot(
+    BytecodeArrayIterator* iterator) {
+  // We want to clear all slots except for the one given by
+  // the register and the context slot.
+  environment()->ClearEphemeralHintsExceptContextAndGiven(
+      iterator->GetRegisterOperand(0));
+
+  const int slot = iterator->GetIndexOperand(1);
+  const int depth = iterator->GetUnsignedImmediateOperand(2);
+  Hints& register_hints =
+      environment()->register_hints(iterator->GetRegisterOperand(0));
+  HandleContextSlot(register_hints, slot, depth, false);
+}
+
+void SerializerForBackgroundCompilation::VisitStaCurrentContextSlot(
+    BytecodeArrayIterator* iterator) {
+  // We want to clear all slots except for the current context register.
+  environment()->ClearEphemeralHintsExceptContext();
+
+  const int slot = iterator->GetIndexOperand(0);
+  const int depth = 0;
+  Hints& context_hints = environment()->current_context_hints();
+  HandleContextSlot(context_hints, slot, depth, false);
+}
+
 void SerializerForBackgroundCompilation::VisitLdar(
     BytecodeArrayIterator* iterator) {
   environment()->accumulator_hints().Clear();
@@ -431,6 +696,55 @@ void SerializerForBackgroundCompilation::VisitMov(
   environment()->register_hints(dst).Add(environment()->register_hints(src));
 }
 
+void SerializerForBackgroundCompilation::VisitCreateFunctionContext(
+    BytecodeArrayIterator* iterator) {
+  HandleCreateContext();
+}
+
+void SerializerForBackgroundCompilation::VisitCreateBlockContext(
+    BytecodeArrayIterator* iterator) {
+  HandleCreateContext();
+}
+
+void SerializerForBackgroundCompilation::VisitCreateEvalContext(
+    BytecodeArrayIterator* iterator) {
+  HandleCreateContext();
+}
+
+void SerializerForBackgroundCompilation::VisitCreateWithContext(
+    BytecodeArrayIterator* iterator) {
+  HandleCreateContext();
+}
+
+void SerializerForBackgroundCompilation::VisitCreateCatchContext(
+    BytecodeArrayIterator* iterator) {
+  HandleCreateContext();
+}
+
+void SerializerForBackgroundCompilation::HandleCreateContext() {
+  // We want to clear all hints except for the current context.
+  environment()->ClearEphemeralHintsExceptContext();
+
+  Hints& accumulator_hints = environment()->accumulator_hints();
+  Hints& current_context_hints = environment()->current_context_hints();
+
+  // For each constant context, we must create a virtual context from
+  // it of distance one.
+  for (auto x : current_context_hints.constants()) {
+    if (x->IsContext()) {
+      Handle<Context> as_context(Handle<Context>::cast(x));
+      accumulator_hints.AddVirtualContext(VirtualContext(1, as_context));
+    }
+  }
+
+  // For each virtual context, we must create a virtual context from
+  // it of distance {existing distance} + 1.
+  for (auto x : current_context_hints.virtual_contexts()) {
+    accumulator_hints.AddVirtualContext(
+        VirtualContext(x.distance + 1, x.context));
+  }
+}
+
 void SerializerForBackgroundCompilation::VisitCreateClosure(
     BytecodeArrayIterator* iterator) {
   Handle<SharedFunctionInfo> shared(
@@ -438,7 +752,7 @@ void SerializerForBackgroundCompilation::VisitCreateClosure(
       broker()->isolate());
 
   Handle<FeedbackCell> feedback_cell =
-      environment()->function().feedback_vector->GetClosureFeedbackCell(
+      environment()->function().feedback_vector()->GetClosureFeedbackCell(
           iterator->GetIndexOperand(1));
   FeedbackCellRef feedback_cell_ref(broker(), feedback_cell);
   Handle<Object> cell_value(feedback_cell->value(), broker()->isolate());
@@ -446,8 +760,17 @@ void SerializerForBackgroundCompilation::VisitCreateClosure(
 
   environment()->accumulator_hints().Clear();
   if (cell_value->IsFeedbackVector()) {
-    environment()->accumulator_hints().AddFunctionBlueprint(
-        {shared, Handle<FeedbackVector>::cast(cell_value)});
+    // Gather the context hints from the current context register hint
+    // structure.
+    VirtualContextsSet new_context_hints(
+        environment()->current_context_hints().virtual_contexts());
+    ConstantsSet new_constants_set(
+        environment()->current_context_hints().constants());
+    FunctionBlueprint blueprint(shared,
+                                Handle<FeedbackVector>::cast(cell_value),
+                                new_context_hints, new_constants_set);
+
+    environment()->accumulator_hints().AddFunctionBlueprint(blueprint);
   }
 }
 
@@ -573,7 +896,7 @@ Hints SerializerForBackgroundCompilation::RunChildSerializer(
     padded.pop_back();  // Remove the spread element.
     // Fill the rest with empty hints.
     padded.resize(
-        function.blueprint().shared->GetBytecodeArray()->parameter_count(),
+        function.blueprint().shared()->GetBytecodeArray()->parameter_count(),
         Hints(zone()));
     return RunChildSerializer(function, new_target, padded, false);
   }
@@ -607,8 +930,14 @@ void SerializerForBackgroundCompilation::ProcessCallOrConstruct(
     const HintsVector& arguments, FeedbackSlot slot, bool with_spread) {
   // Incorporate feedback into hints.
   base::Optional<HeapObjectRef> feedback = GetHeapObjectFeedback(
-      broker(), environment()->function().feedback_vector, slot);
-  if (feedback.has_value() && feedback->map().is_callable()) {
+      broker(), environment()->function().feedback_vector(), slot);
+  if (!feedback.has_value()) {
+    // Don't simulate bytecode for calls with no feedback.
+    environment()->accumulator_hints().Clear();
+    return;
+  }
+
+  if (feedback->map().is_callable()) {
     if (new_target.has_value()) {
       // Construct; feedback is new_target, which often is also the callee.
       new_target->AddConstant(feedback->object());
@@ -629,11 +958,12 @@ void SerializerForBackgroundCompilation::ProcessCallOrConstruct(
       continue;
 
     environment()->accumulator_hints().Add(RunChildSerializer(
-        {function, broker()->isolate()}, new_target, arguments, with_spread));
+        CompilationSubject(function, broker()->isolate(), zone()), new_target,
+        arguments, with_spread));
   }
 
   for (auto hint : callee.function_blueprints()) {
-    if (!hint.shared->IsInlineable()) continue;
+    if (!hint.shared()->IsInlineable()) continue;
     environment()->accumulator_hints().Add(RunChildSerializer(
         CompilationSubject(hint), new_target, arguments, with_spread));
   }
@@ -729,8 +1059,8 @@ GlobalAccessFeedback const*
 SerializerForBackgroundCompilation::ProcessFeedbackForGlobalAccess(
     FeedbackSlot slot) {
   if (slot.IsInvalid()) return nullptr;
-  if (environment()->function().feedback_vector.is_null()) return nullptr;
-  FeedbackSource source(environment()->function().feedback_vector, slot);
+  if (environment()->function().feedback_vector().is_null()) return nullptr;
+  FeedbackSource source(environment()->function().feedback_vector(), slot);
 
   if (broker()->HasFeedback(source)) {
     return broker()->GetGlobalAccessFeedback(source);
@@ -834,9 +1164,9 @@ SerializerForBackgroundCompilation::ProcessFeedbackMapsForNamedAccess(
 void SerializerForBackgroundCompilation::ProcessFeedbackForPropertyAccess(
     FeedbackSlot slot, AccessMode mode, base::Optional<NameRef> static_name) {
   if (slot.IsInvalid()) return;
-  if (environment()->function().feedback_vector.is_null()) return;
+  if (environment()->function().feedback_vector().is_null()) return;
 
-  FeedbackNexus nexus(environment()->function().feedback_vector, slot);
+  FeedbackNexus nexus(environment()->function().feedback_vector(), slot);
   FeedbackSource source(nexus);
   if (broker()->HasFeedback(source)) return;
 
