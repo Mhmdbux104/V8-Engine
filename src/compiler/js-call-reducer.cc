@@ -3565,6 +3565,8 @@ Reduction JSCallReducer::ReduceJSCall(Node* node,
       return ReduceStringPrototypeSubstr(node);
     case Builtins::kStringPrototypeStartsWith:
       return ReduceStringPrototypeStartsWith(node);
+    case Builtins::kStringPrototypeEndsWith:
+      return ReduceStringPrototypeEndsWith(node);
 #ifdef V8_INTL_SUPPORT
     case Builtins::kStringPrototypeToLowerCaseIntl:
       return ReduceStringPrototypeToLowerCaseIntl(node);
@@ -5077,6 +5079,97 @@ Reduction JSCallReducer::ReduceStringPrototypeStartsWith(Node* node) {
           Node* search_first = jsgraph()->Constant(str.GetFirstChar());
           vtrue = graph()->NewNode(simplified()->NumberEqual(), string_first,
                                    search_first);
+        }
+
+        control = graph()->NewNode(common()->Merge(2), if_true, if_false);
+        Node* value =
+            graph()->NewNode(common()->Phi(MachineRepresentation::kTagged, 2),
+                             vtrue, vfalse, control);
+        effect =
+            graph()->NewNode(common()->EffectPhi(2), etrue, efalse, control);
+
+        ReplaceWithValue(node, value, effect, control);
+        return Replace(value);
+      }
+    }
+  }
+
+  return NoChange();
+}
+
+// ES section 21.1.3.6
+// String.prototype.endsWith ( searchString [ , endPosition ] )
+Reduction JSCallReducer::ReduceStringPrototypeEndsWith(Node* node) {
+  DCHECK_EQ(IrOpcode::kJSCall, node->opcode());
+  CallParameters const& p = CallParametersOf(node->op());
+  if (p.speculation_mode() == SpeculationMode::kDisallowSpeculation) {
+    return NoChange();
+  }
+  if (node->op()->ValueInputCount() < 3) {
+    Node* value = jsgraph()->FalseConstant();
+    ReplaceWithValue(node, value);
+    return Replace(value);
+  }
+
+  Node* string = NodeProperties::GetValueInput(node, 1);
+  Node* search_string = NodeProperties::GetValueInput(node, 2);
+  Node* effect = NodeProperties::GetEffectInput(node);
+  Node* control = NodeProperties::GetControlInput(node);
+
+  HeapObjectMatcher m(search_string);
+  if (m.HasValue()) {
+    ObjectRef target_ref = m.Ref(broker());
+    if (target_ref.IsString()) {
+      StringRef str = target_ref.AsString();
+      if (str.length() == 1) {
+        string = effect = graph()->NewNode(
+            simplified()->CheckString(p.feedback()), string, effect, control);
+        Node* string_length =
+            graph()->NewNode(simplified()->StringLength(), string);
+
+        Node* position;
+        if (node->op()->ValueInputCount() >= 4) {
+          Node* end_position = NodeProperties::GetValueInput(node, 3);
+          end_position = effect =
+              graph()->NewNode(simplified()->NumberMax(), end_position,
+                               jsgraph()->ZeroConstant());
+          end_position = effect = graph()->NewNode(simplified()->NumberMin(),
+                                                   end_position, string_length);
+          position = graph()->NewNode(simplified()->NumberSubtract(),
+                                      end_position, jsgraph()->OneConstant());
+        } else {
+          position = graph()->NewNode(simplified()->NumberSubtract(),
+                                      string_length, jsgraph()->OneConstant());
+        }
+        position = effect = graph()->NewNode(
+            simplified()->CheckSmi(p.feedback()), position, effect, control);
+
+        Node* check = graph()->NewNode(simplified()->NumberLessThan(), position,
+                                       jsgraph()->ZeroConstant());
+        Node* branch = graph()->NewNode(common()->Branch(BranchHint::kNone),
+                                        check, control);
+
+        Node* if_true = graph()->NewNode(common()->IfTrue(), branch);
+        Node* etrue = effect;
+        Node* vtrue = jsgraph()->FalseConstant();
+
+        Node* if_false = graph()->NewNode(common()->IfFalse(), branch);
+        Node* efalse = effect;
+        Node* vfalse;
+        {
+          position = efalse =
+              graph()->NewNode(common()->TypeGuard(Type::Unsigned32()),
+                               position, efalse, if_false);
+          Node* masked_position =
+              graph()->NewNode(simplified()->PoisonIndex(), position);
+
+          Node* string_first = efalse =
+              graph()->NewNode(simplified()->StringCharCodeAt(), string,
+                               masked_position, efalse, if_false);
+          Node* search_first = jsgraph()->Constant(str.GetFirstChar());
+
+          vfalse = graph()->NewNode(simplified()->NumberEqual(), string_first,
+                                    search_first);
         }
 
         control = graph()->NewNode(common()->Merge(2), if_true, if_false);
