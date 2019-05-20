@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d898378_253881dd",
+        "filename": "src/deoptimizer/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-05-20T07:26:00Z",
+      "side": 1,
+      "message": "+sigurds@chromium.org, +tebbi@chromium.org, please",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 24
+      },
+      "revId": "b573a420ee1e6738b9ff1c43755c5c652a4eaa14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
