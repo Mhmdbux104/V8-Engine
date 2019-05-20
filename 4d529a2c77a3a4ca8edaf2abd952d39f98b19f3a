@@ -22,6 +22,30 @@
       "revId": "4d529a2c77a3a4ca8edaf2abd952d39f98b19f3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a139f6a_b5c5a27b",
+        "filename": "src/objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-05-20T12:53:58Z",
+      "side": 1,
+      "message": "This is a leftover, I removed it.",
+      "parentUuid": "8787daf2_c8f18348",
+      "range": {
+        "startLine": 631,
+        "startChar": 40,
+        "endLine": 631,
+        "endChar": 70
+      },
+      "revId": "4d529a2c77a3a4ca8edaf2abd952d39f98b19f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
