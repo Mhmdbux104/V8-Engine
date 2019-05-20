@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "914d737b_4cad439d",
+        "filename": "src/objects/fixed-array-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-05-20T08:54:21Z",
+      "side": 0,
+      "message": "I\u0027d prefer to keep this to flush out any bugs with the recent typed array length changes, is there a way to check if the map is a forwarding point and then not do the check?",
+      "range": {
+        "startLine": 70,
+        "startChar": 49,
+        "endLine": 70,
+        "endChar": 50
+      },
+      "revId": "20d90b769bb121f69776c5966f75f18275504a3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
