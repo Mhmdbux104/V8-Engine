@@ -37,6 +37,52 @@
     },
     {
       "key": {
+        "uuid": "7fb59a81_62b83264",
+        "filename": "src/compiler/decompression-elimination.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-05-20T07:20:32Z",
+      "side": 1,
+      "message": "Nit: new_lhs, new_rhs",
+      "range": {
+        "startLine": 58,
+        "startChar": 10,
+        "endLine": 58,
+        "endChar": 16
+      },
+      "revId": "547c48b32fa0da606afa439c728f128526b9e039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca3413b0_3da73d95",
+        "filename": "src/compiler/decompression-elimination.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-05-20T07:20:32Z",
+      "side": 1,
+      "message": "Nit: You could also change the node in place (which is a bit more memory efficient).\n\nnode-\u003eReplaceInput(0, lhs-\u003eInputAt(0));\nnode-\u003eReplaceInput(1, rhs-\u003eInputAt(0));\nNodeProperties::ChangeOp(node, machine()-\u003eWord32Equal());\nreturn Changed(node);",
+      "range": {
+        "startLine": 61,
+        "startChar": 11,
+        "endLine": 61,
+        "endChar": 61
+      },
+      "revId": "547c48b32fa0da606afa439c728f128526b9e039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f495a891_32f64639",
         "filename": "src/compiler/decompression-elimination.h",
         "patchSetId": 10
