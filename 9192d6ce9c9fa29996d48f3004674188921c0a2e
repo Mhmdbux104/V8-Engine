@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90536612_980102d2",
+        "filename": "src/heap/embedder-tracing.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-05-20T14:56:16Z",
+      "side": 1,
+      "message": "fyi: This is between the young (64K) and old (256K) thresholds.",
+      "range": {
+        "startLine": 99,
+        "startChar": 26,
+        "endLine": 99,
+        "endChar": 53
+      },
+      "revId": "9192d6ce9c9fa29996d48f3004674188921c0a2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9514fd8d_641f6f33",
+        "filename": "src/heap/heap-controller.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-05-20T14:56:16Z",
+      "side": 1,
+      "message": "I am assuming the same kMaxSize, which is used for the max growing factor, for the combined one.",
+      "range": {
+        "startLine": 81,
+        "startChar": 37,
+        "endLine": 81,
+        "endChar": 41
+      },
+      "revId": "9192d6ce9c9fa29996d48f3004674188921c0a2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4120648d_090bcb0b",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2615,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-05-20T14:56:16Z",
+      "side": 1,
+      "message": "fyi: Configuration relies on V8 Scavenges.",
+      "range": {
+        "startLine": 2615,
+        "startChar": 10,
+        "endLine": 2615,
+        "endChar": 33
+      },
+      "revId": "9192d6ce9c9fa29996d48f3004674188921c0a2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
