@@ -10,8 +10,23 @@ namespace internal {
 namespace compiler {
 
 DecompressionElimination::DecompressionElimination(
-    Editor* editor, Graph* graph, MachineOperatorBuilder* machine)
-    : AdvancedReducer(editor), graph_(graph), machine_(machine) {}
+    Editor* editor, Graph* graph, MachineOperatorBuilder* machine,
+    CommonOperatorBuilder* common)
+    : AdvancedReducer(editor),
+      graph_(graph),
+      machine_(machine),
+      common_(common) {}
+
+bool DecompressionElimination::IsReduceableConstantOpcode(
+    IrOpcode::Value opcode) {
+  switch (opcode) {
+    case IrOpcode::kInt64Constant:
+    case IrOpcode::kHeapConstant:
+      return true;
+    default:
+      return false;
+  }
+}
 
 bool DecompressionElimination::IsValidDecompress(
     IrOpcode::Value compressOpcode, IrOpcode::Value decompressOpcode) {
@@ -28,6 +43,30 @@ bool DecompressionElimination::IsValidDecompress(
     default:
       UNREACHABLE();
   }
+}
+
+Node* DecompressionElimination::Get32BitConstant(Node* constant) {
+  switch (constant->opcode()) {
+    case IrOpcode::kInt64Constant:
+      return graph()->NewNode(common()->Int32Constant(
+          static_cast<int32_t>(OpParameter<int64_t>(constant->op()))));
+      break;
+    case IrOpcode::kHeapConstant:
+      // TODO(v8:8977): The HeapConstant remains as 64 bits. This does not
+      // affect the comparison and it will still work correctly. However, we are
+      // introducing a 64 bit value in the stream where a 32 bit one will
+      // suffice. Currently there is no "CompressedHeapConstant", and
+      // introducing a new opcode and handling it correctly throught the
+      // pipeline seems that it will involve quite a bit of work.
+      return constant;
+    default:
+      UNREACHABLE();
+  }
+}
+
+Node* DecompressionElimination::GetCompressedNode(Node* decompression) {
+  DCHECK_EQ(decompression->InputCount(), 1);
+  return decompression->InputAt(0);
 }
 
 Reduction DecompressionElimination::ReduceCompress(Node* node) {
@@ -51,18 +90,28 @@ Reduction DecompressionElimination::ReduceWord64Equal(Node* node) {
   Node* lhs = node->InputAt(0);
   Node* rhs = node->InputAt(1);
 
-  if (IrOpcode::IsDecompressOpcode(lhs->opcode()) &&
-      IrOpcode::IsDecompressOpcode(rhs->opcode())) {
+  bool lhs_is_decompress = IrOpcode::IsDecompressOpcode(lhs->opcode());
+  bool rhs_is_decompress = IrOpcode::IsDecompressOpcode(rhs->opcode());
+  bool lhs_is_Constant = IsReduceableConstantOpcode(lhs->opcode());
+  bool rhs_is_Constant = IsReduceableConstantOpcode(rhs->opcode());
+
+  if (lhs_is_decompress && rhs_is_decompress) {
     // Do a Word32Equal on the two input nodes before they are decompressed.
-    DCHECK_EQ(lhs->InputCount(), 1);
-    node->ReplaceInput(0, lhs->InputAt(0));
-    DCHECK_EQ(rhs->InputCount(), 1);
-    node->ReplaceInput(1, rhs->InputAt(0));
+    node->ReplaceInput(0, GetCompressedNode(lhs));
+    node->ReplaceInput(1, GetCompressedNode(rhs));
     NodeProperties::ChangeOp(node, machine()->Word32Equal());
     return Changed(node);
+  } else if ((lhs_is_decompress && rhs_is_Constant) ||
+             (lhs_is_Constant && rhs_is_decompress)) {
+    node->ReplaceInput(
+        0, lhs_is_decompress ? GetCompressedNode(lhs) : Get32BitConstant(lhs));
+    node->ReplaceInput(
+        1, lhs_is_decompress ? Get32BitConstant(rhs) : GetCompressedNode(rhs));
+    NodeProperties::ChangeOp(node, machine()->Word32Equal());
+    return Changed(node);
+  } else {
+    return NoChange();
   }
-
-  return NoChange();
 }
 
 Reduction DecompressionElimination::Reduce(Node* node) {
