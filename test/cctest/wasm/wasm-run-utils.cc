@@ -146,16 +146,6 @@ Handle<JSFunction> TestingModuleBuilder::WrapCode(uint32_t index) {
   Handle<JSFunction> ret = WasmExportedFunction::New(
       isolate_, instance_object(), static_cast<int>(index),
       static_cast<int>(sig->parameter_count()), ret_code);
-
-  // Add reference to the exported wrapper code.
-  Handle<WasmModuleObject> module_object(instance_object()->module_object(),
-                                         isolate_);
-  Handle<FixedArray> old_arr(module_object->export_wrappers(), isolate_);
-  Handle<FixedArray> new_arr =
-      isolate_->factory()->NewFixedArray(old_arr->length() + 1);
-  old_arr->CopyTo(0, *new_arr, 0, old_arr->length());
-  new_arr->set(old_arr->length(), *ret_code);
-  module_object->set_export_wrappers(*new_arr);
   return ret;
 }
 
@@ -313,6 +303,14 @@ Handle<WasmInstanceObject> TestingModuleBuilder::InitInstanceObject() {
   // interpreter when we get a memory. We do have globals, though.
   native_module_ = module_object->native_module();
   native_module_->ReserveCodeTableForTesting(kMaxFunctions);
+
+  // For some tests we need the {exports_wrappers} array with one entry per
+  // canonicalized signature. At this point we don't know how many signatures
+  // there will be, so we just assume an arbitrary number.
+  size_t max_num_sigs = 5;
+  Handle<FixedArray> export_wrappers =
+      isolate_->factory()->NewFixedArray(static_cast<int>(max_num_sigs));
+  module_object->set_export_wrappers(*export_wrappers);
 
   auto instance = WasmInstanceObject::New(isolate_, module_object);
   instance->set_exceptions_table(*isolate_->factory()->empty_fixed_array());
