@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "583f9cbe_e5aea25a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-20T13:56:57Z",
+      "side": 1,
+      "message": "typo (\"we\")",
+      "range": {
+        "startLine": 19,
+        "startChar": 38,
+        "endLine": 19,
+        "endChar": 40
+      },
+      "revId": "581345855aeef251e8fb18d56c0e29830cf65f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcf2b943_81705e0d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-20T13:56:57Z",
+      "side": 1,
+      "message": "stray whitespace at beginning of line",
+      "revId": "581345855aeef251e8fb18d56c0e29830cf65f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1d7ad73_c9934c62",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2201,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-20T13:56:57Z",
+      "side": 1,
+      "message": "These DCHECKs are already part of FixedArray::set. You can drop them here.",
+      "revId": "581345855aeef251e8fb18d56c0e29830cf65f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "555da397_a31546e0",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-20T13:56:57Z",
+      "side": 1,
+      "message": "I think we put other static functions outside of this struct, since it\u0027s a struct, so it should actually not have any methods except for initialization methods.\nSo I think we should just move the two new methods out of this struct.\nAlso, can we rename \"NumExportWrappers\" to \"MaxNumExportWrappers\"?",
+      "revId": "581345855aeef251e8fb18d56c0e29830cf65f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef844206_d524d263",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-20T13:56:57Z",
+      "side": 1,
+      "message": "FixedArray::GetValue adds unnecessary complexity here IMO.\nCan we implement this bare-metal, like\nHandle\u003cObject\u003e wrapper(module_object-\u003eexport_wrappers()-\u003eget(wrapper_index), isolate);\nif (wrapper-\u003eIsUndefined(isolate)) {\n  wrapper \u003d ...\n?",
+      "range": {
+        "startLine": 1827,
+        "startChar": 0,
+        "endLine": 1830,
+        "endChar": 42
+      },
+      "revId": "581345855aeef251e8fb18d56c0e29830cf65f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3f3a2bd_6cfdfb52",
+        "filename": "test/cctest/wasm/wasm-run-utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-20T13:56:57Z",
+      "side": 1,
+      "message": "As discussed offline, can you check how many tests actually need this FixedArray, and if it\u0027s not too many, add a function called \"SetNumSignaturesForTesting\" to set this number in each test?\n\nAlso, this whole approach only works if the signature map is set up with all signatures. How is this ensured currently? I think the only testing method that adds to the signature map is TestingModuleBuilder::AddSignature. Maybe we can add a check there that not too many signatures are created? Or we dynamically increase the fixed array?\n\nThat\u0027s all just proposals, the general feedback is that this current implementation looks very fragile, and it\u0027s not even clear if it works at all.",
+      "revId": "581345855aeef251e8fb18d56c0e29830cf65f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19ace252_55cfb44e",
+        "filename": "test/cctest/wasm/wasm-run-utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-20T13:56:57Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be 2 * max_num_sigs?",
+      "revId": "581345855aeef251e8fb18d56c0e29830cf65f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
