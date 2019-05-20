@@ -50,9 +50,22 @@ class ReadOnlyHeap final {
   // heap to be re-created on next set up.
   V8_EXPORT_PRIVATE static void ClearSharedHeapForTest();
 
-  std::vector<Object>* read_only_object_cache() {
-    return &read_only_object_cache_;
+  // Returns a read-only cache entry at a particular index.
+  Object cached_read_only_object(size_t i) const {
+    DCHECK_LE(i, read_only_object_cache_.size());
+    return read_only_object_cache_[i];
   }
+
+  // Creates a new read-only object cache entry and returns a reference to it.
+  Object* new_cached_read_only_object(Object object) {
+    read_only_object_cache_.push_back(object);
+    return &read_only_object_cache_.back();
+  }
+
+  size_t read_only_object_cache_size() const {
+    return read_only_object_cache_.size();
+  }
+
   ReadOnlySpace* read_only_space() const { return read_only_space_; }
 
  private:
