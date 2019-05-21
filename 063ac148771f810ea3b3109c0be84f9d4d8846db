@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "59bb1865_4c706eea",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-21T12:47:16Z",
+      "side": 1,
+      "message": "What about the non-pointer fields? Any reason to keep them non-const?\nFor them, you can use the usual syntax of \"const \u003ctype\u003e \u003cname\u003e\".",
+      "parentUuid": "1fc8f8cf_753a1f33",
+      "revId": "063ac148771f810ea3b3109c0be84f9d4d8846db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0415db57_1ecbef71",
         "filename": "src/wasm/module-instantiate.cc",
         "patchSetId": 8
