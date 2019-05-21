@@ -230,6 +230,8 @@ extern class SourcePositionTableWithFrameCache extends Struct {
   stack_frame_cache: Object;
 }
 
+// We make this class abstract to get kHeaderSize instead of kSize.
+@abstract
 extern class DescriptorArray extends HeapObject {
   number_of_all_descriptors: uint16;
   number_of_descriptors: uint16;
