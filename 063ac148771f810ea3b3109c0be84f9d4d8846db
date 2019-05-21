@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "190ef23c_a941a178",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-21T09:03:54Z",
+      "side": 1,
+      "message": "I meant making the fields const, not the pointees. So for example \"WasmEngine* const engine_\". That should work for all fields.",
+      "parentUuid": "065eb0c2_ef0f9d4a",
+      "revId": "063ac148771f810ea3b3109c0be84f9d4d8846db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0415db57_1ecbef71",
         "filename": "src/wasm/module-instantiate.cc",
         "patchSetId": 8
@@ -241,6 +259,24 @@
       "side": 1,
       "message": "I can move it, but please note that GetOrCompile relies on Compile now, and that Compile still needs access to the cache.",
       "parentUuid": "a9409a1d_a6aadeeb",
+      "revId": "063ac148771f810ea3b3109c0be84f9d4d8846db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "667393e1_7bb03d0c",
+        "filename": "src/wasm/wasm-import-wrapper-cache.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-21T09:03:54Z",
+      "side": 1,
+      "message": "Yes, that\u0027s fine. The cache should only implement caching logic, not compilation logic. The compilation method can then use (and fill) the cache of course.",
+      "parentUuid": "c8d2c5a2_6139ab11",
       "revId": "063ac148771f810ea3b3109c0be84f9d4d8846db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
