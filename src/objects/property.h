@@ -7,8 +7,8 @@
 
 #include <iosfwd>
 
+#include "src/execution/handles.h"
 #include "src/globals.h"
-#include "src/handles.h"
 #include "src/maybe-handles.h"
 #include "src/objects.h"
 #include "src/objects/name.h"

@@ -7,7 +7,7 @@
 
 #include "src/objects/elements.h"
 
-#include "src/handles-inl.h"
+#include "src/execution/handles-inl.h"
 #include "src/objects-inl.h"
 
 namespace v8 {

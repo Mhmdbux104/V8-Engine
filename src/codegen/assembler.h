@@ -42,10 +42,10 @@
 #include "src/codegen/reglist.h"
 #include "src/codegen/reloc-info.h"
 #include "src/deoptimizer/deoptimize-reason.h"
+#include "src/execution/handles.h"
 #include "src/external-reference.h"
 #include "src/flags.h"
 #include "src/globals.h"
-#include "src/handles.h"
 #include "src/objects.h"
 
 namespace v8 {

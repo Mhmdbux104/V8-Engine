@@ -7,8 +7,8 @@
 
 #include <vector>
 
+#include "src/execution/handles.h"
 #include "src/globals.h"
-#include "src/handles.h"
 
 namespace v8 {
 namespace debug {

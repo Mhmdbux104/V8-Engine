@@ -6,8 +6,8 @@
 
 #include "src/compiler/type-cache.h"
 #include "src/contexts.h"
-#include "src/frames.h"
-#include "src/handles-inl.h"
+#include "src/execution/frames.h"
+#include "src/execution/handles-inl.h"
 #include "src/heap/heap.h"
 #include "src/objects-inl.h"
 #include "src/objects/arguments.h"

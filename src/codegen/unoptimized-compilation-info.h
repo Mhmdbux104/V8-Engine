@@ -8,9 +8,9 @@
 #include <memory>
 
 #include "src/codegen/source-position-table.h"
+#include "src/execution/handles.h"
 #include "src/feedback-vector.h"
 #include "src/globals.h"
-#include "src/handles.h"
 #include "src/objects.h"
 #include "src/utils.h"
 

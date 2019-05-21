@@ -9,7 +9,7 @@
 #include "src/compiler/graph.h"
 #include "src/compiler/js-graph.h"
 #include "src/compiler/node.h"
-#include "src/handles-inl.h"
+#include "src/execution/handles-inl.h"
 #include "src/objects-inl.h"
 
 namespace v8 {

@@ -7,8 +7,8 @@
 
 #include <functional>
 
-#include "src/handles.h"
-#include "src/simulator.h"
+#include "src/execution/handles.h"
+#include "src/execution/simulator.h"
 
 namespace v8 {
 namespace internal {

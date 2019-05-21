@@ -7,8 +7,8 @@
 #include "include/v8.h"
 
 #include "src/codegen/code-desc.h"
-#include "src/handles-inl.h"
-#include "src/isolate.h"
+#include "src/execution/handles-inl.h"
+#include "src/execution/isolate.h"
 #include "test/cctest/cctest.h"
 
 namespace v8 {

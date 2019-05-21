@@ -6,8 +6,8 @@
 
 #include <memory>
 
-#include "src/accessors.h"
 #include "src/ast/prettyprinter.h"
+#include "src/builtins/accessors.h"
 #include "src/callable.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/macro-assembler.h"

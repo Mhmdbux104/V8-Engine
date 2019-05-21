@@ -8,12 +8,12 @@
 
 #include "include/v8-profiler.h"
 #include "src/asan.h"
+#include "src/execution/simulator.h"
+#include "src/execution/vm-state-inl.h"
 #include "src/frames-inl.h"
 #include "src/heap/heap-inl.h"  // For MemoryAllocator::code_range.
 #include "src/logging/counters.h"
 #include "src/msan.h"
-#include "src/simulator.h"
-#include "src/vm-state-inl.h"
 
 namespace v8 {
 namespace {

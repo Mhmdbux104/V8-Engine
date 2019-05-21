@@ -5,8 +5,8 @@
 #ifndef V8_VECTOR_SLOT_PAIR_H_
 #define V8_VECTOR_SLOT_PAIR_H_
 
+#include "src/execution/handles.h"
 #include "src/globals.h"
-#include "src/handles.h"
 #include "src/utils.h"
 
 namespace v8 {
