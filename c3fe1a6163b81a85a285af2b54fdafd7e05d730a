@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f7d0ace_9d27f73e",
+        "filename": "src/libplatform/tracing/perfetto-consumer-base.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-21T11:59:02Z",
+      "side": 1,
+      "message": "What\u0027s the connection to StopTracing? I guess it got lost during the class move?",
+      "revId": "c3fe1a6163b81a85a285af2b54fdafd7e05d730a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
