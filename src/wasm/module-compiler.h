@@ -10,6 +10,7 @@
 #include <memory>
 
 #include "src/cancelable-task.h"
+#include "src/compiler/wasm-compiler.h"
 #include "src/globals.h"
 #include "src/wasm/compilation-environment.h"
 #include "src/wasm/wasm-features.h"
@@ -45,6 +46,15 @@ std::shared_ptr<NativeModule> CompileToNativeModule(
 V8_EXPORT_PRIVATE
 void CompileJsToWasmWrappers(Isolate* isolate, const WasmModule* module,
                              Handle<FixedArray> export_wrappers);
+
+// Compiles the wrapper for this (kind, sig) pair and sets the corresponding
+// cache entry.  Assumes the key already exists in the cache but has not been
+// compiled yet.
+V8_EXPORT_PRIVATE
+WasmCode* CompileImportWrapper(WasmEngine* engine, NativeModule* native_module,
+                               Counters* counters,
+                               compiler::WasmImportCallKind kind,
+                               FunctionSig* sig);
 
 V8_EXPORT_PRIVATE Handle<Script> CreateWasmScript(
     Isolate* isolate, const ModuleWireBytes& wire_bytes,
