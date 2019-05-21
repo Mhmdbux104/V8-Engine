@@ -16,6 +16,24 @@
       "revId": "c3fe1a6163b81a85a285af2b54fdafd7e05d730a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3933cd4e_9ceb93bc",
+        "filename": "src/libplatform/tracing/perfetto-consumer-base.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-05-21T12:06:08Z",
+      "side": 1,
+      "message": "I put a longer comment explaining what\u0027s going on and why",
+      "parentUuid": "4f7d0ace_9d27f73e",
+      "revId": "c3fe1a6163b81a85a285af2b54fdafd7e05d730a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
