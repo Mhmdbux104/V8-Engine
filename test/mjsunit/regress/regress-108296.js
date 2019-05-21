@@ -49,4 +49,5 @@ f(true, a, a);
 f(false, a, a);
 f(false, a, a);
 %OptimizeFunctionOnNextCall(f);
+%DebugPrint(f);
 f(true, a, a);
