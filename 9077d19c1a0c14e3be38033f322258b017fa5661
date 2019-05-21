@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36e8b1d7_310d326a",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2961,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-21T21:46:41Z",
+      "side": 1,
+      "message": "I think this comment should be updated to refer to the direct mechanism, saying that this one is just legacy support.",
+      "range": {
+        "startLine": 2957,
+        "startChar": 6,
+        "endLine": 2961,
+        "endChar": 26
+      },
+      "revId": "9077d19c1a0c14e3be38033f322258b017fa5661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
