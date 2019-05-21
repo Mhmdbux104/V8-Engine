@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c59cca83_0ca3499e",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-21T13:02:16Z",
+      "side": 1,
+      "message": "The @@toStringTag value is a Javascript property that is stored in-object when a JSModuleNamespace is created. The shape of the JSModuleNamespace can change however, so it\u0027s not guaranteed that the property remains at the same offset (in particular, when the object moves to dictionary mode, the property moves into the dictionary).",
+      "revId": "42fee61a97c7168a13d4e4c6d3454e21b1488fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
