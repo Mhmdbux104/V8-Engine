@@ -1,0 +1,293 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07e75e6e_e758a654",
+        "filename": "test/mozilla/mozilla.status",
+        "patchSetId": 6
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-21T13:09:54Z",
+      "side": 1,
+      "message": "Do we have a bug to link here?",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5f061d5_045912ce",
+        "filename": "test/webkit/webkit.status",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-21T13:09:54Z",
+      "side": 1,
+      "message": "And here",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3931da6b_37d896f4",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-21T13:09:54Z",
+      "side": 1,
+      "message": "nit: The comment needs to be updated.",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b10d65e_cca639d2",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-21T13:09:54Z",
+      "side": 1,
+      "message": "typo \u0027inital\u0027 ;)",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bac0d6dd_a0386b58",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-21T13:09:54Z",
+      "side": 1,
+      "message": "nr or even \u0027numberOfUndefined\u0027",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74e8f917_ea51289d",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-21T13:09:54Z",
+      "side": 1,
+      "message": "q: would it be better to leave these uninitialized here and initialize for the generic path that in Slow below?",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59a2d63b_16d9b022",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-21T13:09:54Z",
+      "side": 1,
+      "message": "initialized",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34121e7d_fe1e4b84",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-21T13:09:54Z",
+      "side": 1,
+      "message": "The only diff is now a skipped write barrier, right? Would it make sense to now divide the fast paths into SmiElements/ObjectElements rather than FastPackedSmiElements/FastSmiOrObjectElements? \n\nOr is the compiler now smart enough to skip these write barriers on its own?",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ef8f80b_ef9c7636",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-21T13:09:54Z",
+      "side": 1,
+      "message": "Not kStrict?",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "791b9287_3e4ce227",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-21T13:09:54Z",
+      "side": 1,
+      "message": "nit: ..IntoWorkArray seems fine, the caller doesn\u0027t care that a growable FA is used internally.",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e07f0c37_2db35dfa",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-21T13:09:54Z",
+      "side": 1,
+      "message": "Reading this, I still wonder whether the overhead of just letting GrowableFixedArray handle growth would be measurable. Since it uses a doubling strategy the total allocations / writes are still O(n).",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4796e534_5c1e9836",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-21T13:09:54Z",
+      "side": 1,
+      "message": "Are you planning to impl this before landing? Or does an iteration up to max smi take long enough? :)",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26881f4b_518aec28",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 1274,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-21T13:09:54Z",
+      "side": 1,
+      "message": "Are we sure this can\u0027t be a HeapNumber n s.t. 0 \u003c\u003d n \u003c\u003d kSmiMaxValue? Should we assert(IsNumberNormalized(..)) just to be certain?",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20a4cff1_e207986d",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 1279,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-21T13:09:54Z",
+      "side": 1,
+      "message": "nit: also here, prefer nr or number",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4dd4ad5_4d353c9b",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 1283,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-21T13:09:54Z",
+      "side": 1,
+      "message": "What about\n\n if (element \u003d\u003d Hole) {\n   // Explanation of what happens with holes.\n } else if (elements \u003d\u003d Undefined) {\n } else {\n }",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "241aabcb_17ff1198",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 1307,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-21T13:09:54Z",
+      "side": 1,
+      "message": "A comment explaining all the different lengths here may be useful in the future :)\n\nCould we store nOfNonUndefined on the sortState as well? It feels a bit weird the way we pass it around now. Or at least rename \u0027length\u0027 to \u0027numberOfNonUndefined\u0027.",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82595215_c15e7e03",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 1317,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-21T13:09:54Z",
+      "side": 1,
+      "message": "q: do we still need CallStore/CallLoad helpers now that they always succeed?",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
