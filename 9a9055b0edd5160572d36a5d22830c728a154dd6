@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c26dd05_25367590",
+        "filename": "BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 3502,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-05-21T11:00:08Z",
+      "side": 1,
+      "message": "question: Is it OK for \"libbase\" to be including and compiling source that are not in the src/base directory?",
+      "range": {
+        "startLine": 3500,
+        "startChar": 0,
+        "endLine": 3502,
+        "endChar": 27
+      },
+      "revId": "9a9055b0edd5160572d36a5d22830c728a154dd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
