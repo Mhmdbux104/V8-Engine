@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "cfa11fab_49600e7f",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-21T13:07:00Z",
+      "side": 1,
+      "message": "I don\u0027t think this is a weak field. It\u0027s just we use the FlexibleWeakBodyDescriptor because the payload can contain MaybeObject pointers, which also happens to handle ordinary tagged fields.",
+      "range": {
+        "startLine": 239,
+        "startChar": 2,
+        "endLine": 239,
+        "endChar": 7
+      },
+      "revId": "24cdfc17eda90994a4fe9212de1e1776263feab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4e4b0c9f_290de305",
         "filename": "src/objects-body-descriptors-inl.h",
         "patchSetId": 5
@@ -42,6 +65,52 @@
         "startChar": 4,
         "endLine": 253,
         "endChar": 17
+      },
+      "revId": "24cdfc17eda90994a4fe9212de1e1776263feab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c7a108c_b93154d1",
+        "filename": "src/objects/descriptor-array-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-21T13:07:00Z",
+      "side": 1,
+      "message": "I think this needs some static_assert\u0027s, to make sure it\u0027s the beginning of the pointer range up to the end of the header.",
+      "range": {
+        "startLine": 95,
+        "startChar": 18,
+        "endLine": 95,
+        "endChar": 59
+      },
+      "revId": "24cdfc17eda90994a4fe9212de1e1776263feab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6f69456_0ddee21a",
+        "filename": "src/objects/descriptor-array.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-21T13:07:00Z",
+      "side": 1,
+      "message": "Perhaps we should have a constant here that expresses \"all tagged fields until end of header\". If we always put pointers last, we could offer such an offset automatically I guess.",
+      "range": {
+        "startLine": 172,
+        "startChar": 52,
+        "endLine": 172,
+        "endChar": 76
       },
       "revId": "24cdfc17eda90994a4fe9212de1e1776263feab1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
