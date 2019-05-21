@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "125aa998_6d9c0f33",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-21T21:40:13Z",
+      "side": 1,
+      "message": "How about: We make this class definition abstract since it is missing the variable-sized part, which is still impossible to express in Torque.",
+      "range": {
+        "startLine": 233,
+        "startChar": 31,
+        "endLine": 233,
+        "endChar": 67
+      },
+      "revId": "e046c8263a4a8fcfc67294aa026bb37cfc822711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8fad138_1ed0beac",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-21T21:40:13Z",
+      "side": 1,
+      "message": "How about adding a comment here as a placeholder for the missing fields?",
+      "revId": "e046c8263a4a8fcfc67294aa026bb37cfc822711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ad03f53_5c46f19e",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2919,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-21T21:40:13Z",
+      "side": 1,
+      "message": "nit: How about calling this current_section_",
+      "range": {
+        "startLine": 2919,
+        "startChar": 19,
+        "endLine": 2919,
+        "endChar": 27
+      },
+      "revId": "e046c8263a4a8fcfc67294aa026bb37cfc822711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a174ef08_98a2f805",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2920,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-21T21:40:13Z",
+      "side": 1,
+      "message": "... and completed_sections_",
+      "range": {
+        "startLine": 2920,
+        "startChar": 16,
+        "endLine": 2920,
+        "endChar": 26
+      },
+      "revId": "e046c8263a4a8fcfc67294aa026bb37cfc822711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
