@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c957f014_91d841b2",
+        "filename": "include/v8.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 7146,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-05-21T15:33:40Z",
+      "side": 1,
+      "message": "Please be a bit more specific about what these values are.",
+      "range": {
+        "startLine": 7146,
+        "startChar": 7,
+        "endLine": 7146,
+        "endChar": 11
+      },
+      "revId": "d7c10cfa3fe6da5ba0a60db49118b2459565ca4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f074dc68_29c85d1b",
+        "filename": "src/heap/embedder-tracing.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-05-21T15:33:40Z",
+      "side": 1,
+      "message": "Why?",
+      "range": {
+        "startLine": 38,
+        "startChar": 39,
+        "endLine": 38,
+        "endChar": 45
+      },
+      "revId": "d7c10cfa3fe6da5ba0a60db49118b2459565ca4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d922d6f4_b4df162a",
+        "filename": "src/heap/embedder-tracing.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-05-21T15:33:40Z",
+      "side": 1,
+      "message": "Add comments for these fields.",
+      "range": {
+        "startLine": 111,
+        "startChar": 2,
+        "endLine": 111,
+        "endChar": 8
+      },
+      "revId": "d7c10cfa3fe6da5ba0a60db49118b2459565ca4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d6bff71_762ec7bd",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-05-21T15:33:40Z",
+      "side": 1,
+      "message": "Why don\u0027t you move this one to the other constant in gc-tracer.h?",
+      "range": {
+        "startLine": 21,
+        "startChar": 17,
+        "endLine": 21,
+        "endChar": 56
+      },
+      "revId": "d7c10cfa3fe6da5ba0a60db49118b2459565ca4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f866850_424a4aba",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1475,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-05-21T15:33:40Z",
+      "side": 1,
+      "message": "Why this policy?",
+      "range": {
+        "startLine": 1475,
+        "startChar": 10,
+        "endLine": 1475,
+        "endChar": 37
+      },
+      "revId": "d7c10cfa3fe6da5ba0a60db49118b2459565ca4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c80eb58d_5dbe28cd",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1880,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-05-21T15:33:40Z",
+      "side": 1,
+      "message": "This function is getting scary long... can you move this code and its surrounding lines to a separate functions. That would help grokability.",
+      "range": {
+        "startLine": 1880,
+        "startChar": 2,
+        "endLine": 1880,
+        "endChar": 8
+      },
+      "revId": "d7c10cfa3fe6da5ba0a60db49118b2459565ca4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e01449f4_b155e1da",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1822,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-05-21T15:33:40Z",
+      "side": 1,
+      "message": "I think so. Let\u0027s do this in a follow up change. It would be good to have a max for Oilpan anyway. And that should be configured over the API.",
+      "range": {
+        "startLine": 1822,
+        "startChar": 22,
+        "endLine": 1822,
+        "endChar": 29
+      },
+      "revId": "d7c10cfa3fe6da5ba0a60db49118b2459565ca4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d711dd2_7233dc64",
+        "filename": "test/unittests/heap/gc-tracer-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-05-21T15:33:40Z",
+      "side": 1,
+      "message": "Don\u0027t you want to test it with external memory?",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 9
+      },
+      "revId": "d7c10cfa3fe6da5ba0a60db49118b2459565ca4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
