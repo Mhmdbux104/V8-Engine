@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0aa449f7_dd0c6842",
+        "filename": "test/js-perf-test/base.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-05-21T15:14:25Z",
+      "side": 1,
+      "message": "I want to remove custom NotifyResult calls because that means we need to provide a regex for every benchmark in the config file in case they print something different to stdout.",
+      "parentUuid": "b98f020b_d2fb30f0",
+      "range": {
+        "startLine": 155,
+        "startChar": 49,
+        "endLine": 155,
+        "endChar": 51
+      },
+      "revId": "c2d0be0df1f61e12532df6432e17523068a2d8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "66757474_0e487db2",
         "filename": "test/js-perf-test/base.js",
         "patchSetId": 3
@@ -36,6 +60,24 @@
       "writtenOn": "2019-05-21T14:33:25Z",
       "side": 1,
       "message": "Can we call NotifyStep(benchmark.name, formatted, usec); here as well? A suite usually consists of several benchmarks, and this would make it easy to print the results for each benchmark by modifying run.js locally.",
+      "revId": "c2d0be0df1f61e12532df6432e17523068a2d8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "332c3d87_34bf589c",
+        "filename": "test/js-perf-test/base.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-05-21T15:14:25Z",
+      "side": 1,
+      "message": "I removed NotifyStep() though? BTW the long-term goal here is to completely remove BenchmarkSuite because each benchmark should run in a fresh v8 process",
+      "parentUuid": "66757474_0e487db2",
       "revId": "c2d0be0df1f61e12532df6432e17523068a2d8ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
