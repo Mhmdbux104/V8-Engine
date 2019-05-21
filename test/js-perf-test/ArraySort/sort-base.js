@@ -93,7 +93,8 @@ function CreateHoleyObjectArray() {
 
 function CreateDictionaryArray() {
   array_to_sort = Array.from(template_array);
-  array_to_sort[%MaxSmi()] = 42;
+  Object.defineProperty(array_to_sort, kArraySize + 1, {get: () => 42});
+  array_to_sort.length = kArraySize;
 
   AssertDictionaryElements();
 }
