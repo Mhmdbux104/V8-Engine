@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c8b0703_4614ae80",
+        "filename": "test/mjsunit/wasm/bulk-memory.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-21T09:09:11Z",
+      "side": 1,
+      "message": "nit: this fits in one line now.",
+      "revId": "69791d00c844551f3b8e3187b6c8629554a7f949",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69b1ab72_54c752aa",
+        "filename": "test/mjsunit/wasm/bulk-memory.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-21T09:09:11Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "69791d00c844551f3b8e3187b6c8629554a7f949",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "891e147b_eeccc0be",
+        "filename": "test/mjsunit/wasm/bulk-memory.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-21T09:09:11Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "69791d00c844551f3b8e3187b6c8629554a7f949",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
