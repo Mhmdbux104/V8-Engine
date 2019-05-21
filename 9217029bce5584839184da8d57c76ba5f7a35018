@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "b1115265_7dc1c753",
+        "filename": "src/builtins/builtins-function.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2019-05-21T11:45:29Z",
+      "side": 1,
+      "message": "Ok, agreed on #3 then. Would you be ok with dropping it from this CL and doing that in a a follow-up, or should I try getting it all in this  CL?\n\n\n-----------------------\n\nOn expected use:\nI assume the 99% use case will be to either block or pass through. E.g., when you have some \"inventive\" framework that uses the Function constructor for a certain purpose (like, as their module system or somesuch), then at that point they will wrap source strings into TrustedScript, and then the callback would accept all the TrustedScripts, and block all else.\nA common variant is to use trusted types in non-enforcing mode, where you just accept all inputs, but report unexpected ones. Basically, auditing your own code on whether you overlooked \"inventive\" usage somewhere deep down in your own code.\n\nActually escaping things is something the API allows. IMHO this makes a lot of sense for HTML or URLs, less so for scripts. I could imagine script use, if e.g. you have a huge amount of event handlers of a certain form [onXXX\u003d\"callMyFramework(this, e, \u0027some additional info\u0027);\"] In that case, one could add some relatively simple checking+escaping to force everything into this form. I do expect that to be a rare(r) use case, though. Essentially, if you nilly willy generate JavaScript in your app, then you will likely have to fix that anyway. However, allowing people to fix this step-by-step, where initially you let some bad usage slide, makes it much easier to deploy TT.",
+      "parentUuid": "de1fa4f8_d9881c96",
+      "revId": "9217029bce5584839184da8d57c76ba5f7a35018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2b192fa1_95840392",
         "filename": "src/builtins/builtins-function.cc",
         "patchSetId": 8
