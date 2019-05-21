@@ -76,8 +76,6 @@ BIT_FIELD_ACCESSORS(Map, relaxed_bit_field, has_prototype_slot,
 // |bit_field2| fields.
 BIT_FIELD_ACCESSORS(Map, bit_field2, is_extensible, Map::IsExtensibleBit)
 BIT_FIELD_ACCESSORS(Map, bit_field2, is_prototype_map, Map::IsPrototypeMapBit)
-BIT_FIELD_ACCESSORS(Map, bit_field2, has_hidden_prototype,
-                    Map::HasHiddenPrototypeBit)
 
 // |bit_field3| fields.
 BIT_FIELD_ACCESSORS(Map, bit_field3, owns_descriptors, Map::OwnsDescriptorsBit)
@@ -456,6 +454,10 @@ void Map::set_elements_kind(ElementsKind elements_kind) {
 
 ElementsKind Map::elements_kind() const {
   return Map::ElementsKindBits::decode(bit_field2());
+}
+
+bool Map::has_hidden_prototype() const {
+  return IsJSGlobalProxyMap() && prototype()->IsJSGlobalObject();
 }
 
 bool Map::has_fast_smi_elements() const {
