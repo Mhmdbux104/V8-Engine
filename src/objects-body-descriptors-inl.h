@@ -248,8 +248,11 @@ class JSWeakRef::BodyDescriptor final : public BodyDescriptorBase {
 class SharedFunctionInfo::BodyDescriptor final : public BodyDescriptorBase {
  public:
   static bool IsValidSlot(Map map, HeapObject obj, int offset) {
-    return FixedBodyDescriptor<kStartOfPointerFieldsOffset,
-                               kEndOfTaggedFieldsOffset,
+    // Leverage the fact that for SharedFunctionInfo, weak fields and
+    // strong fields directly follow each other.
+    STATIC_ASSERT(kEndOfWeakFieldsOffset == kStartOfStrongFieldsOffset);
+    return FixedBodyDescriptor<kStartOfWeakFieldsOffset,
+                               kEndOfStrongFieldsOffset,
                                kAlignedSize>::IsValidSlot(map, obj, offset);
   }
 
@@ -258,7 +261,7 @@ class SharedFunctionInfo::BodyDescriptor final : public BodyDescriptorBase {
                                  ObjectVisitor* v) {
     IterateCustomWeakPointer(obj, kFunctionDataOffset, v);
     IteratePointers(obj, SharedFunctionInfo::kStartOfStrongFieldsOffset,
-                    SharedFunctionInfo::kEndOfTaggedFieldsOffset, v);
+                    SharedFunctionInfo::kEndOfStrongFieldsOffset, v);
   }
 
   static inline int SizeOf(Map map, HeapObject object) {
@@ -714,8 +717,11 @@ class WasmInstanceObject::BodyDescriptor final : public BodyDescriptorBase {
 class Map::BodyDescriptor final : public BodyDescriptorBase {
  public:
   static bool IsValidSlot(Map map, HeapObject obj, int offset) {
-    return offset >= Map::kStartOfPointerFieldsOffset &&
-           offset < Map::kEndOfTaggedFieldsOffset;
+    static_assert(
+        Map::kEndOfStrongFieldsOffset == Map::kStartOfWeakFieldsOffset,
+        "weak fields must follow strong fields");
+    return offset >= Map::kStartOfStrongFieldsOffset &&
+           offset < Map::kEndOfWeakFieldsOffset;
   }
 
   template <typename ObjectVisitor>

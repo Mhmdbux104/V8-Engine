@@ -236,7 +236,7 @@ extern class DescriptorArray extends HeapObject {
   number_of_descriptors: uint16;
   raw_number_of_marked_descriptors: uint16;
   filler16_bits: uint16;
-  enum_cache: EnumCache;
+  weak enum_cache: EnumCache;
 }
 
 // These intrinsics should never be called from Torque code. They're used
