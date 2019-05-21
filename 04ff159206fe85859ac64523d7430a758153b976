@@ -1,0 +1,273 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee73f60b_e4bee0d7",
+        "filename": "src/contexts-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-05-21T09:39:20Z",
+      "side": 1,
+      "message": "Address",
+      "range": {
+        "startLine": 241,
+        "startChar": 16,
+        "endLine": 241,
+        "endChar": 21
+      },
+      "revId": "04ff159206fe85859ac64523d7430a758153b976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2906c2c2_60cd0694",
+        "filename": "src/objects.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-05-21T09:39:20Z",
+      "side": 1,
+      "message": "How about reading void* values as Address instead? We\u0027ll have to reinterpret_cast the result anyway.",
+      "revId": "04ff159206fe85859ac64523d7430a758153b976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e237b05_5a7d5003",
+        "filename": "src/objects/bigint.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-05-21T09:39:20Z",
+      "side": 1,
+      "message": "digit_t",
+      "range": {
+        "startLine": 90,
+        "startChar": 21,
+        "endLine": 90,
+        "endChar": 30
+      },
+      "revId": "04ff159206fe85859ac64523d7430a758153b976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb0eb1ac_a786186e",
+        "filename": "src/objects/fixed-array-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-05-21T09:39:20Z",
+      "side": 1,
+      "message": "Just\n  return reinterpret_cast\u003cvoid*\u003e(ReadField\u003cAddress\u003e(kExternalPointerOffset));",
+      "revId": "04ff159206fe85859ac64523d7430a758153b976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be41f9b6_2f150a56",
+        "filename": "src/objects/foreign-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-05-21T09:39:20Z",
+      "side": 1,
+      "message": "Address",
+      "range": {
+        "startLine": 30,
+        "startChar": 19,
+        "endLine": 30,
+        "endChar": 29
+      },
+      "revId": "04ff159206fe85859ac64523d7430a758153b976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32e7f66f_6be5ee2a",
+        "filename": "src/objects/js-array-buffer-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-05-21T09:39:20Z",
+      "side": 1,
+      "message": "Just\n  return reinterpret_cast\u003cvoid*\u003e(ReadField\u003cAddress\u003e(kBackingStoreOffset));",
+      "revId": "04ff159206fe85859ac64523d7430a758153b976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54bd14d6_bb007f53",
+        "filename": "src/objects/js-array-buffer-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-05-21T09:39:20Z",
+      "side": 1,
+      "message": "Address ptr \u003d ReadField\u003cAddress\u003e(...)",
+      "revId": "04ff159206fe85859ac64523d7430a758153b976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2968764d_6121a150",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-05-21T09:39:20Z",
+      "side": 1,
+      "message": "// BUG(v8:8875): Double fields may be unaligned.",
+      "revId": "04ff159206fe85859ac64523d7430a758153b976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f86f44b5_1340f2bf",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-05-21T09:39:20Z",
+      "side": 1,
+      "message": "Address",
+      "range": {
+        "startLine": 554,
+        "startChar": 19,
+        "endLine": 554,
+        "endChar": 28
+      },
+      "revId": "04ff159206fe85859ac64523d7430a758153b976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0666653_9f992dbd",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-05-21T09:39:20Z",
+      "side": 1,
+      "message": "Address",
+      "range": {
+        "startLine": 567,
+        "startChar": 41,
+        "endLine": 567,
+        "endChar": 50
+      },
+      "revId": "04ff159206fe85859ac64523d7430a758153b976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb04493b_e203a7f2",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-05-21T09:39:20Z",
+      "side": 1,
+      "message": "Address",
+      "range": {
+        "startLine": 579,
+        "startChar": 20,
+        "endLine": 579,
+        "endChar": 29
+      },
+      "revId": "04ff159206fe85859ac64523d7430a758153b976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ddee6c9_9aaea4d2",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-05-21T09:39:20Z",
+      "side": 1,
+      "message": "Address",
+      "range": {
+        "startLine": 589,
+        "startChar": 47,
+        "endLine": 589,
+        "endChar": 56
+      },
+      "revId": "04ff159206fe85859ac64523d7430a758153b976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "528b8100_dfb2b08f",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-05-21T09:39:20Z",
+      "side": 1,
+      "message": "Address",
+      "range": {
+        "startLine": 624,
+        "startChar": 47,
+        "endLine": 624,
+        "endChar": 56
+      },
+      "revId": "04ff159206fe85859ac64523d7430a758153b976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
