@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "336896be_08b10464",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1799,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-05-21T16:07:04Z",
+      "side": 1,
+      "message": "That\u0027s right. It\u0027s a little complicated how it does it though, and can be optimized. If this is fast enough, I\u0027m fine with landing this cl as is though.",
+      "parentUuid": "1a843719_01a73081",
+      "revId": "251fef8409fa91d284be7eaa7cf4cce1329b55ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "283600d4_5ea13c01",
         "filename": "src/ic/ic.cc",
         "patchSetId": 1
@@ -47,6 +65,23 @@
       "writtenOn": "2019-05-21T13:56:45Z",
       "side": 1,
       "message": "In the earlier implementation, we always used the computed transitioned_map if the incoming map is same as the map we have seen earlier and we expected a transition. With this new check, the behaviour might change if we have transitioned to a map which doesn\u0027t satisfy the IsTransitionOfMonomorphicTarget check. One thing I can think of is when we transition to dictionary elements, we won\u0027t treat it as a monomorphic case anymore. We would actually transition to Megamorphic. Not sure if we want to stay monomorphic in that case. \n\nI am not sure if I am missing some other cases here.",
+      "revId": "251fef8409fa91d284be7eaa7cf4cce1329b55ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b6d3544_d8fb6c9f",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2124,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-05-21T16:07:04Z",
+      "side": 1,
+      "message": "Are we sure we have a JSReceiver here?",
       "revId": "251fef8409fa91d284be7eaa7cf4cce1329b55ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
