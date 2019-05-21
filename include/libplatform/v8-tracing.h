@@ -14,6 +14,12 @@
 #include "libplatform/libplatform-export.h"
 #include "v8-platform.h"  // NOLINT(build/include)
 
+namespace perfetto {
+namespace protos {
+class ChromeTraceEvent;
+}  // namespace protos
+}  // namespace perfetto
+
 namespace v8 {
 
 namespace base {
@@ -244,6 +250,8 @@ class V8_PLATFORM_EXPORT TracingController
   // Must be called before StartTracing() if V8_USE_PERFETTO is true. Provides
   // the output stream for the JSON trace data.
   void InitializeForPerfetto(std::ostream* output_stream);
+  void InitializeForTestingPerfetto(
+      std::vector<perfetto::protos::ChromeTraceEvent>* events_out);
 #endif
 
   // v8::TracingController implementation.
