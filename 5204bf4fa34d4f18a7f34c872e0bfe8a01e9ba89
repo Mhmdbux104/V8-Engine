@@ -22,6 +22,30 @@
       "revId": "5204bf4fa34d4f18a7f34c872e0bfe8a01e9ba89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c3970fb_54a3ac3f",
+        "filename": "src/api/api-natives.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-21T10:44:52Z",
+      "side": 1,
+      "message": "Ack, done.",
+      "parentUuid": "08bcc43e_8888ebbb",
+      "range": {
+        "startLine": 290,
+        "startChar": 19,
+        "endLine": 290,
+        "endChar": 31
+      },
+      "revId": "5204bf4fa34d4f18a7f34c872e0bfe8a01e9ba89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
