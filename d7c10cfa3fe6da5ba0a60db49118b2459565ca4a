@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "12d21d0d_78da273c",
+        "filename": "include/v8.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 7146,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-05-21T18:14:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c957f014_91d841b2",
+      "range": {
+        "startLine": 7146,
+        "startChar": 7,
+        "endLine": 7146,
+        "endChar": 11
+      },
+      "revId": "d7c10cfa3fe6da5ba0a60db49118b2459565ca4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f074dc68_29c85d1b",
         "filename": "src/heap/embedder-tracing.cc",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "d7c10cfa3fe6da5ba0a60db49118b2459565ca4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d12c449a_81f0de93",
+        "filename": "src/heap/embedder-tracing.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-05-21T18:14:33Z",
+      "side": 1,
+      "message": "Added a comment: This allows for setting the new limit close to the old allocated size. In practice this should never happen. We do need to reset the value for limit here anyway so we may as well cover this case.",
+      "parentUuid": "f074dc68_29c85d1b",
+      "range": {
+        "startLine": 38,
+        "startChar": 39,
+        "endLine": 38,
+        "endChar": 45
+      },
+      "revId": "d7c10cfa3fe6da5ba0a60db49118b2459565ca4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b87decf4_4fa4f6ee",
+        "filename": "src/heap/embedder-tracing.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-05-21T18:14:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d922d6f4_b4df162a",
+      "range": {
+        "startLine": 111,
+        "startChar": 2,
+        "endLine": 111,
+        "endChar": 8
+      },
+      "revId": "d7c10cfa3fe6da5ba0a60db49118b2459565ca4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d6bff71_762ec7bd",
         "filename": "src/heap/gc-tracer.cc",
         "patchSetId": 6
@@ -91,6 +163,30 @@
       "revId": "d7c10cfa3fe6da5ba0a60db49118b2459565ca4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ec9acbb_8a0ad725",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-05-21T18:14:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d6bff71_762ec7bd",
+      "range": {
+        "startLine": 21,
+        "startChar": 17,
+        "endLine": 21,
+        "endChar": 56
+      },
+      "revId": "d7c10cfa3fe6da5ba0a60db49118b2459565ca4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "95aaea69_fb8798f7",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1475,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-05-21T18:14:33Z",
+      "side": 1,
+      "message": "At this point the IncrementalMarkingLimit is set to start incremental marking. We need to figure out the reason (which controller is responsible). Will improve this in a followup.",
+      "parentUuid": "2f866850_424a4aba",
+      "range": {
+        "startLine": 1475,
+        "startChar": 10,
+        "endLine": 1475,
+        "endChar": 37
+      },
+      "revId": "d7c10cfa3fe6da5ba0a60db49118b2459565ca4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c80eb58d_5dbe28cd",
         "filename": "src/heap/heap.cc",
         "patchSetId": 6
@@ -137,6 +257,30 @@
       "revId": "d7c10cfa3fe6da5ba0a60db49118b2459565ca4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9ce8844_4487d41d",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1880,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-05-21T18:14:33Z",
+      "side": 1,
+      "message": "Ack, will do so in a followup.",
+      "parentUuid": "c80eb58d_5dbe28cd",
+      "range": {
+        "startLine": 1880,
+        "startChar": 2,
+        "endLine": 1880,
+        "endChar": 8
+      },
+      "revId": "d7c10cfa3fe6da5ba0a60db49118b2459565ca4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "5b12e2c6_af3cdd0c",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1822,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-05-21T18:14:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e01449f4_b155e1da",
+      "range": {
+        "startLine": 1822,
+        "startChar": 22,
+        "endLine": 1822,
+        "endChar": 29
+      },
+      "revId": "d7c10cfa3fe6da5ba0a60db49118b2459565ca4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d711dd2_7233dc64",
         "filename": "test/unittests/heap/gc-tracer-unittest.cc",
         "patchSetId": 6
@@ -183,6 +351,30 @@
       "revId": "d7c10cfa3fe6da5ba0a60db49118b2459565ca4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "250b421f_7a450daf",
+        "filename": "test/unittests/heap/gc-tracer-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-05-21T18:14:33Z",
+      "side": 1,
+      "message": "Will add a few tests in a followup.",
+      "parentUuid": "4d711dd2_7233dc64",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 9
+      },
+      "revId": "d7c10cfa3fe6da5ba0a60db49118b2459565ca4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
