@@ -22,6 +22,30 @@
       "revId": "925f98b6551be7a1bf2c389553948a13ab0e808c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a0e4115_c3882fc4",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-21T14:24:20Z",
+      "side": 0,
+      "message": "I find the comment strange: we wrote the code such that they have the same layout so we don\u0027t need to make presumptions here.\n\nIf you want to have a comment here, I would suggest something like:\n\nThe {other} environment is guaranteed to have the same layout as {this} because it comes from an earlier bytecode in the same function.",
+      "parentUuid": "48b94673_4544c838",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 30
+      },
+      "revId": "925f98b6551be7a1bf2c389553948a13ab0e808c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

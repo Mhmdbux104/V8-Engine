@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2a891ab5_37462339",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-21T14:24:20Z",
+      "side": 1,
+      "message": "This CL introduces the concept of dead environments. Using an empty hints vector to represent \"dead\" is an implementation detail and is intentionally hidden behind these methods.",
+      "parentUuid": "a0a9274c_1f6d3f2b",
+      "range": {
+        "startLine": 96,
+        "startChar": 7,
+        "endLine": 96,
+        "endChar": 13
+      },
+      "revId": "5396796a40c201b84e0c0494a55c955aeedcbf58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1aa201c8_e0236ae2",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2019-05-21T13:45:51Z",
       "side": 1,
       "message": "Nit: Do we plan to add more logic to the Kill/Revive/IsDead methods or to change the environment_hints_ to some non-standard data structure, that\u0027s not implementing the empty.resize interface? If not, then this DCHECK and the DCHECK on L107 seem redundant to me, as they are testing std::vector\u0027s behaviour.",
+      "revId": "5396796a40c201b84e0c0494a55c955aeedcbf58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c9a9789_9c5d4f53",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-21T14:24:20Z",
+      "side": 1,
+      "message": "Think of these DCHECKs as documentation and partial specification of the methods and their relationship to each other.",
+      "parentUuid": "1aa201c8_e0236ae2",
       "revId": "5396796a40c201b84e0c0494a55c955aeedcbf58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "b16b8457_92ad9df7",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-21T14:24:20Z",
+      "side": 1,
+      "message": "I\u0027m not sure what\u0027s needed exactly, at the very least we will have to pass around the OSR entry point and start there rather than at offset 0. Maybe also something related to the loop peeling that the graph builder does.",
+      "parentUuid": "1869f622_5bc01eb9",
+      "range": {
+        "startLine": 308,
+        "startChar": 45,
+        "endLine": 308,
+        "endChar": 46
+      },
+      "revId": "5396796a40c201b84e0c0494a55c955aeedcbf58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d9c85f93_a11f5e0b",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 2
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "3a54f91e_37bee4fa",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-21T14:24:20Z",
+      "side": 1,
+      "message": "I had considered that but since it would only save a few lines here and add significantly more elsewhere I had decided against it.",
+      "parentUuid": "d9c85f93_a11f5e0b",
+      "revId": "5396796a40c201b84e0c0494a55c955aeedcbf58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aea473f3_81b4cdf7",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 2
@@ -93,6 +177,24 @@
       "writtenOn": "2019-05-21T13:45:51Z",
       "side": 1,
       "message": "Following the previous suggestion, this could be simply\nif (!table_iterator.done()) {\n  table_iterator.Advance();\n  if (envitorment()-\u003eIsEmpty()) ...\n} else if { ... }\n\nNote that this implies including the comparison against iterator.current_offset() in the HandlerTableIterator::done method.",
+      "revId": "5396796a40c201b84e0c0494a55c955aeedcbf58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bc24167_558a7c22",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-21T14:24:20Z",
+      "side": 1,
+      "message": "Hmm let me think more about this.",
+      "parentUuid": "aea473f3_81b4cdf7",
       "revId": "5396796a40c201b84e0c0494a55c955aeedcbf58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
