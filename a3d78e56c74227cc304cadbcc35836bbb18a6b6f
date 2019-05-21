@@ -142,6 +142,30 @@
       "revId": "a3d78e56c74227cc304cadbcc35836bbb18a6b6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df678d7b_77a5a3b9",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4245,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-05-21T15:10:03Z",
+      "side": 1,
+      "message": "Yes, that is what the operation desugars to.\n\nHow would we be able to get to the brand variable when creating the AST node? With the key in the node we are able to tell because the brand must be in the same scope as the variable that the method resolves to:\n\n\nproperty-\u003ekey()-\u003eAsVariableProxy()-\u003evar()-\u003escope()-\u003eAsClassScope()-\u003ebrand()\n\nWhen parsing the .# access, the brand may not be created yet. The brand also depends on the method being accessed. A method in the inner class may access a private method declared in the outer class. We currently can only finish the variable resolution after the scope analysis is performed. Can we rewrite the AST at that point?\n\n\nclass B {\n  create() {\n    class E {\n      access(obj) {\n        // How could we resolve to the brand of B here if the\n        // Property node for brand check is not associated with #foo?\n        return obj.#foo();\n      }\n    }\n    return new E();\n  }\n  #foo() { return 1; }\n}\n\nnew B().create().access(new B());",
+      "parentUuid": "952d9893_63aaee8f",
+      "range": {
+        "startLine": 4244,
+        "startChar": 8,
+        "endLine": 4245,
+        "endChar": 50
+      },
+      "revId": "a3d78e56c74227cc304cadbcc35836bbb18a6b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
