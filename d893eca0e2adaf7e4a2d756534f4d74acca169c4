@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7e73016_b7d46f07",
+        "filename": "tools/wasm-compilation-hints/wasm-objdump-compilation-hints.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-21T09:42:11Z",
+      "side": 1,
+      "message": "nit: superfluous parentheses.",
+      "revId": "d893eca0e2adaf7e4a2d756534f4d74acca169c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
