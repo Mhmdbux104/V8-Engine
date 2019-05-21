@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00788236_536e3d26",
+        "filename": "include/v8.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 7195,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-05-21T09:11:48Z",
+      "side": 1,
+      "message": "Add a comment about expected TraceSummary?",
+      "range": {
+        "startLine": 7195,
+        "startChar": 1,
+        "endLine": 7195,
+        "endChar": 64
+      },
+      "revId": "ca13a4a5b1814cd4e3bf1f554bed02dc79d13587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78c7a82b_b1737069",
+        "filename": "src/heap/embedder-tracing.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-05-21T09:11:48Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we reset the limit here too?",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 37,
+        "endChar": 30
+      },
+      "revId": "ca13a4a5b1814cd4e3bf1f554bed02dc79d13587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fcb5347_87fcb48c",
+        "filename": "src/heap/embedder-tracing.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-05-21T09:11:48Z",
+      "side": 1,
+      "message": "Handle summary.time \u003d\u003d 0 or close to 0?",
+      "range": {
+        "startLine": 38,
+        "startChar": 59,
+        "endLine": 38,
+        "endChar": 72
+      },
+      "revId": "ca13a4a5b1814cd4e3bf1f554bed02dc79d13587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fac41eb_f388aef5",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1892,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-05-21T09:11:48Z",
+      "side": 1,
+      "message": "We could average the speed by recording it in GC tracer first.",
+      "range": {
+        "startLine": 1892,
+        "startChar": 24,
+        "endLine": 1892,
+        "endChar": 70
+      },
+      "revId": "ca13a4a5b1814cd4e3bf1f554bed02dc79d13587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
