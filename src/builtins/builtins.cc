@@ -9,7 +9,7 @@
 #include "src/builtins/builtins-descriptors.h"
 #include "src/callable.h"
 #include "src/code-tracer.h"
-#include "src/isolate.h"
+#include "src/execution/isolate.h"
 #include "src/macro-assembler.h"
 #include "src/objects-inl.h"
 #include "src/objects/fixed-array.h"

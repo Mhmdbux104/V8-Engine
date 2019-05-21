@@ -10,7 +10,7 @@
 
 #include "src/base/bits.h"
 #include "src/base/small-vector.h"
-#include "src/frames.h"
+#include "src/execution/frames.h"
 #include "src/macro-assembler.h"
 #include "src/wasm/baseline/liftoff-assembler-defs.h"
 #include "src/wasm/baseline/liftoff-register.h"

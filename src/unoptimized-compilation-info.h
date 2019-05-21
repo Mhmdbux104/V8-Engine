@@ -7,9 +7,9 @@
 
 #include <memory>
 
+#include "src/execution/handles.h"
 #include "src/feedback-vector.h"
 #include "src/globals.h"
-#include "src/handles.h"
 #include "src/objects.h"
 #include "src/source-position-table.h"
 #include "src/utils.h"

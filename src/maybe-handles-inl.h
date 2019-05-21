@@ -7,7 +7,7 @@
 
 #include "src/maybe-handles.h"
 
-#include "src/handles-inl.h"
+#include "src/execution/handles-inl.h"
 #include "src/objects/maybe-object-inl.h"
 
 namespace v8 {

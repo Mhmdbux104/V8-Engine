@@ -4,7 +4,7 @@
 
 #include "src/signature.h"
 
-#include "src/handles.h"
+#include "src/execution/handles.h"
 #include "src/objects-inl.h"
 #include "src/v8.h"
 #include "src/zone/zone-containers.h"

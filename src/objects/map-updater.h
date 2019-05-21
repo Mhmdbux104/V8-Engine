@@ -5,8 +5,8 @@
 #ifndef V8_OBJECTS_MAP_UPDATER_H_
 #define V8_OBJECTS_MAP_UPDATER_H_
 
+#include "src/execution/handles.h"
 #include "src/globals.h"
-#include "src/handles.h"
 #include "src/objects/elements-kind.h"
 #include "src/objects/field-type.h"
 #include "src/objects/map.h"

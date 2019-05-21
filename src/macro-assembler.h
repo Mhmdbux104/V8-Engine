@@ -5,7 +5,7 @@
 #ifndef V8_MACRO_ASSEMBLER_H_
 #define V8_MACRO_ASSEMBLER_H_
 
-#include "src/frames.h"
+#include "src/execution/frames.h"
 #include "src/heap/heap.h"
 #include "src/turbo-assembler.h"
 

@@ -6,8 +6,8 @@
 
 #include "src/builtins/builtins-utils-gen.h"
 #include "src/builtins/builtins.h"
+#include "src/execution/isolate.h"
 #include "src/globals.h"
-#include "src/isolate.h"
 #include "src/macro-assembler.h"
 #include "src/objects/api-callbacks.h"
 #include "src/objects/arguments.h"

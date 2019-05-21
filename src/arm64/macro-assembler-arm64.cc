@@ -10,8 +10,8 @@
 #include "src/callable.h"
 #include "src/code-factory.h"
 #include "src/debug/debug.h"
+#include "src/execution/frame-constants.h"
 #include "src/external-reference-table.h"
-#include "src/frame-constants.h"
 #include "src/frames-inl.h"
 #include "src/heap/heap-inl.h"  // For MemoryChunk.
 #include "src/init/bootstrapper.h"

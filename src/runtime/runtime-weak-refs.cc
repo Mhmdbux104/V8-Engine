@@ -4,9 +4,9 @@
 
 #include "include/v8.h"
 #include "src/api/api.h"
-#include "src/arguments-inl.h"
-#include "src/execution.h"
-#include "src/handles-inl.h"
+#include "src/execution/arguments-inl.h"
+#include "src/execution/execution.h"
+#include "src/execution/handles-inl.h"
 #include "src/logging/counters.h"
 #include "src/objects-inl.h"
 #include "src/objects/js-weak-refs-inl.h"

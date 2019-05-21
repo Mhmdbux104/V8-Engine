@@ -30,12 +30,12 @@
 #include "src/v8.h"
 
 #include "src/base/platform/platform.h"
+#include "src/execution/simulator.h"
 #include "src/heap/factory.h"
 #include "src/macro-assembler.h"
 #include "src/objects-inl.h"
 #include "src/objects/smi.h"
 #include "src/ostreams.h"
-#include "src/simulator.h"
 #include "src/x64/assembler-x64-inl.h"
 #include "test/cctest/cctest.h"
 #include "test/common/assembler-tester.h"

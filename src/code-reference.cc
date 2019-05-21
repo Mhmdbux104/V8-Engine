@@ -5,8 +5,8 @@
 #include "src/code-reference.h"
 
 #include "src/code-desc.h"
+#include "src/execution/handles-inl.h"
 #include "src/globals.h"
-#include "src/handles-inl.h"
 #include "src/objects-inl.h"
 #include "src/wasm/wasm-code-manager.h"
 

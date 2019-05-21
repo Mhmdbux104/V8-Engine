@@ -8,9 +8,9 @@
 #include <memory>
 
 #include "src/bailout-reason.h"
-#include "src/frames.h"
+#include "src/execution/frames.h"
+#include "src/execution/handles.h"
 #include "src/globals.h"
-#include "src/handles.h"
 #include "src/objects.h"
 #include "src/source-position-table.h"
 #include "src/utils.h"

@@ -5,9 +5,9 @@
 #ifndef V8_FRAMES_INL_H_
 #define V8_FRAMES_INL_H_
 
-#include "src/frame-constants.h"
-#include "src/frames.h"
-#include "src/isolate.h"
+#include "src/execution/frame-constants.h"
+#include "src/execution/frames.h"
+#include "src/execution/isolate.h"
 #include "src/objects-inl.h"
 #include "src/v8memory.h"
 

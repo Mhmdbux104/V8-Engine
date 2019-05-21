@@ -6,9 +6,9 @@
 
 #include <memory>
 
-#include "src/accessors.h"
 #include "src/assembler-inl.h"
 #include "src/ast/prettyprinter.h"
+#include "src/builtins/accessors.h"
 #include "src/callable.h"
 #include "src/diagnostics/disasm.h"
 #include "src/frames-inl.h"

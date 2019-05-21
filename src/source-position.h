@@ -7,9 +7,9 @@
 
 #include <ostream>
 
+#include "src/execution/handles.h"
 #include "src/flags.h"
 #include "src/globals.h"
-#include "src/handles.h"
 #include "src/utils.h"
 
 namespace v8 {

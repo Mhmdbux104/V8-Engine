@@ -7,10 +7,10 @@
 #include "src/code-factory.h"
 #include "src/code-stub-assembler.h"
 #include "src/contexts.h"
+#include "src/execution/isolate.h"
 #include "src/feedback-vector.h"
 #include "src/ic/accessor-assembler.h"
 #include "src/interface-descriptors.h"
-#include "src/isolate.h"
 #include "src/objects-inl.h"
 
 namespace v8 {

@@ -6,7 +6,7 @@
 #include "src/arm64/assembler-arm64-inl.h"
 #include "src/arm64/macro-assembler-arm64-inl.h"
 #include "src/deoptimizer/deoptimizer.h"
-#include "src/frame-constants.h"
+#include "src/execution/frame-constants.h"
 #include "src/register-configuration.h"
 #include "src/safepoint-table.h"
 

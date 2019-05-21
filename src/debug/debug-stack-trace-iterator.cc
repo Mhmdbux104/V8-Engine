@@ -9,8 +9,8 @@
 #include "src/debug/debug-scope-iterator.h"
 #include "src/debug/debug.h"
 #include "src/debug/liveedit.h"
+#include "src/execution/isolate.h"
 #include "src/frames-inl.h"
-#include "src/isolate.h"
 
 namespace v8 {
 

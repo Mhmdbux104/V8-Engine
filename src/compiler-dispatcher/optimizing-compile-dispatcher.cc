@@ -8,7 +8,7 @@
 #include "src/base/template-utils.h"
 #include "src/cancelable-task.h"
 #include "src/compiler.h"
-#include "src/isolate.h"
+#include "src/execution/isolate.h"
 #include "src/logging/counters.h"
 #include "src/logging/log.h"
 #include "src/objects-inl.h"

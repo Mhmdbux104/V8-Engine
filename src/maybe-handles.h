@@ -7,7 +7,7 @@
 
 #include <type_traits>
 
-#include "src/handles.h"
+#include "src/execution/handles.h"
 
 namespace v8 {
 namespace internal {

@@ -9,10 +9,10 @@
 
 #include "src/debug/debug-interface.h"
 #include "src/debug/interface-types.h"
-#include "src/frames.h"
+#include "src/execution/frames.h"
+#include "src/execution/handles.h"
+#include "src/execution/isolate.h"
 #include "src/globals.h"
-#include "src/handles.h"
-#include "src/isolate.h"
 #include "src/objects/debug-objects.h"
 #include "src/source-position-table.h"
 

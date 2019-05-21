@@ -7,9 +7,9 @@
 
 #include "src/compiler/code-assembler.h"
 #include "src/compiler/raw-machine-assembler.h"
-#include "src/handles.h"
+#include "src/execution/handles.h"
+#include "src/execution/isolate.h"
 #include "src/interface-descriptors.h"
-#include "src/isolate.h"
 #include "test/cctest/compiler/function-tester.h"
 
 namespace v8 {

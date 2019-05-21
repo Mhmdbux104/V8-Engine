@@ -7,8 +7,8 @@
 
 #include <memory>
 
+#include "src/execution/isolate.h"
 #include "src/globals.h"
-#include "src/isolate.h"
 #include "src/machine-type.h"
 #include "src/register-arch.h"
 

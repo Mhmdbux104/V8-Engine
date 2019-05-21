@@ -5,8 +5,8 @@
 #ifndef V8_PARSING_PREPARSE_DATA_H_
 #define V8_PARSING_PREPARSE_DATA_H_
 
+#include "src/execution/handles.h"
 #include "src/globals.h"
-#include "src/handles.h"
 #include "src/maybe-handles.h"
 #include "src/vector.h"
 #include "src/zone/zone-chunk-list.h"

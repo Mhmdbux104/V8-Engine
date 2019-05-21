@@ -13,7 +13,7 @@
 #include "src/base/platform/elapsed-timer.h"
 #include "src/code-events.h"
 #include "src/contexts.h"
-#include "src/isolate.h"
+#include "src/execution/isolate.h"
 #include "src/zone/zone.h"
 
 namespace v8 {

@@ -4,12 +4,12 @@
 
 #include "src/builtins/builtins-arguments-gen.h"
 
-#include "src/arguments.h"
 #include "src/builtins/builtins-utils-gen.h"
 #include "src/builtins/builtins.h"
 #include "src/code-factory.h"
 #include "src/code-stub-assembler.h"
-#include "src/frame-constants.h"
+#include "src/execution/arguments.h"
+#include "src/execution/frame-constants.h"
 #include "src/interface-descriptors.h"
 #include "src/objects-inl.h"
 #include "src/objects/arguments.h"

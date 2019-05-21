@@ -7,7 +7,7 @@
 #include "src/arm/frame-constants-arm.h"
 
 #include "src/assembler-inl.h"
-#include "src/frame-constants.h"
+#include "src/execution/frame-constants.h"
 #include "src/macro-assembler.h"
 
 namespace v8 {

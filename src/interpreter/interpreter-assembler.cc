@@ -8,7 +8,7 @@
 #include <ostream>
 
 #include "src/code-factory.h"
-#include "src/frames.h"
+#include "src/execution/frames.h"
 #include "src/interface-descriptors.h"
 #include "src/interpreter/bytecodes.h"
 #include "src/interpreter/interpreter.h"
