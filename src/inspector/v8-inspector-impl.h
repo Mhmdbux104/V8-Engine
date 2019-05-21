@@ -132,6 +132,8 @@ class V8InspectorImpl : public V8Inspector {
 
     protocol::Response setTimeout(double timeout);
 
+    bool taskTimeout() { return m_taskTimeout; }
+
    private:
     class TerminateTask;
     struct CancelToken;
@@ -140,6 +142,7 @@ class V8InspectorImpl : public V8Inspector {
     v8::Isolate* m_isolate;
     std::shared_ptr<CancelToken> m_cancelToken;
     v8::Isolate::SafeForTerminationScope m_safeForTerminationScope;
+    bool m_taskTimeout;
   };
 
  private:
