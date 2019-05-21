@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5af9d233_b659e5ff",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1776,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-05-21T13:56:45Z",
+      "side": 1,
+      "message": "I am not sure if we need a IsTransitionOfMonomorphicTarget check here, or if just a check on elements kind is sufficient. IsTransitionOfMonomorphicTarget also checks that there are no changes in the properties. Since new_receiver_map is obtained after storing an element, I don\u0027t think there should be any changes to properties.",
+      "revId": "251fef8409fa91d284be7eaa7cf4cce1329b55ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a843719_01a73081",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1799,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-05-21T13:56:45Z",
+      "side": 1,
+      "message": "IsTransitionOfMonomorphicTarget checks if the target_map can be obtained from the source_map without any re-writes to the properties [1]. I think this check should be sufficient right? Am I missing some cases here?\n\n[1] https://cs.chromium.org/chromium/src/v8/src/ic/ic.cc?type\u003dcs\u0026g\u003d0\u0026l\u003d666",
+      "revId": "251fef8409fa91d284be7eaa7cf4cce1329b55ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "283600d4_5ea13c01",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1800,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-05-21T13:56:45Z",
+      "side": 1,
+      "message": "In the earlier implementation, we always used the computed transitioned_map if the incoming map is same as the map we have seen earlier and we expected a transition. With this new check, the behaviour might change if we have transitioned to a map which doesn\u0027t satisfy the IsTransitionOfMonomorphicTarget check. One thing I can think of is when we transition to dictionary elements, we won\u0027t treat it as a monomorphic case anymore. We would actually transition to Megamorphic. Not sure if we want to stay monomorphic in that case. \n\nI am not sure if I am missing some other cases here.",
+      "revId": "251fef8409fa91d284be7eaa7cf4cce1329b55ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
