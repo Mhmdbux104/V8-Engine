@@ -260,7 +260,8 @@ class CacheableSourceFileProcessor(SourceFileProcessor):
       print('Could not find the formatter for % files' % self.file_type)
       sys.exit(1)
 
-    command = [sys.executable, format_processor]
+#    command = [sys.executable, format_processor]
+    command = [format_processor]
     command.extend(options)
 
     return command
@@ -279,6 +280,7 @@ class CacheableSourceFileProcessor(SourceFileProcessor):
     print (
       'Total %s files found that require formatting: %d' %
       (self.file_type, len(files_requiring_changes)))
+    print(files_requiring_changes)
     if self.use_cache:
       for file in files_requiring_changes:
         cache.RemoveFile(file)
@@ -291,6 +293,8 @@ class CacheableSourceFileProcessor(SourceFileProcessor):
     command = self.GetProcessorCommand()
     worker = self.GetProcessorWorker()
 
+    print(command)
+    print(worker)
     commands = [command + [file] for file in files]
     count = multiprocessing.cpu_count()
     pool = multiprocessing.Pool(count)
@@ -303,6 +307,7 @@ class CacheableSourceFileProcessor(SourceFileProcessor):
       sys.exit(1)
 
     unformatted_files = []
+    print(results)
     for index, errors in enumerate(results):
       if errors > 0:
         unformatted_files.append(files[index])
@@ -347,6 +352,7 @@ class CppLintProcessor(CacheableSourceFileProcessor):
       path = path.strip('"')
       cpplint = os.path.join(path, 'cpplint.py')
       if os.path.isfile(cpplint):
+        print('CppLint file: {}'.format(cpplint))
         return cpplint, arguments
 
     return None, arguments

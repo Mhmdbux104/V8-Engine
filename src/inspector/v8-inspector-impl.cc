@@ -397,7 +397,8 @@ V8InspectorImpl::EvaluateScope::EvaluateScope(
     const InjectedScript::Scope& scope)
     : m_scope(scope),
       m_isolate(scope.inspector()->isolate()),
-      m_safeForTerminationScope(m_isolate) {}
+      m_safeForTerminationScope(m_isolate),
+      m_taskTimeout(false) {}
 
 struct V8InspectorImpl::EvaluateScope::CancelToken {
   v8::base::Mutex m_mutex;
@@ -417,20 +418,25 @@ V8InspectorImpl::EvaluateScope::~EvaluateScope() {
 
 class V8InspectorImpl::EvaluateScope::TerminateTask : public v8::Task {
  public:
-  TerminateTask(v8::Isolate* isolate, std::shared_ptr<CancelToken> token)
-      : m_isolate(isolate), m_token(std::move(token)) {}
+  TerminateTask(v8::Isolate* isolate, std::shared_ptr<CancelToken> token,
+                bool* timeoutOccurredFlag)
+      : m_isolate(isolate),
+        m_token(std::move(token)),
+        m_timeoutOccurred(timeoutOccurredFlag) {}
 
   void Run() override {
     // CancelToken contains m_canceled bool which may be changed from main
     // thread, so lock mutex first.
     v8::base::MutexGuard lock(&m_token->m_mutex);
     if (m_token->m_canceled) return;
+    if (m_timeoutOccurred != nullptr) *m_timeoutOccurred = true;
     m_isolate->TerminateExecution();
   }
 
  private:
   v8::Isolate* m_isolate;
   std::shared_ptr<CancelToken> m_token;
+  bool* m_timeoutOccurred;
 };
 
 protocol::Response V8InspectorImpl::EvaluateScope::setTimeout(double timeout) {
@@ -439,7 +445,9 @@ protocol::Response V8InspectorImpl::EvaluateScope::setTimeout(double timeout) {
   }
   m_cancelToken.reset(new CancelToken());
   v8::debug::GetCurrentPlatform()->CallDelayedOnWorkerThread(
-      v8::base::make_unique<TerminateTask>(m_isolate, m_cancelToken), timeout);
+      v8::base::make_unique<TerminateTask>(m_isolate, m_cancelToken,
+                                           &m_taskTimeout),
+      timeout);
   return protocol::Response::OK();
 }
 
