@@ -22,6 +22,30 @@
       "revId": "12eb0574c752018d0cfd453ea8daed45a55b97fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3b46337_cb1cba3f",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-21T15:51:18Z",
+      "side": 1,
+      "message": "Ack, I didn\u0027t really know what the code is doing or testing. So since there was a check before, I thought I just re-add it. Dropped it now.\nIs this comment just about this one CHECK, or generally all the CHECKs in this file?",
+      "parentUuid": "d22aa6d9_6430ab2f",
+      "range": {
+        "startLine": 755,
+        "startChar": 8,
+        "endLine": 755,
+        "endChar": 54
+      },
+      "revId": "12eb0574c752018d0cfd453ea8daed45a55b97fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
