@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2056b93d_24b59218",
+        "filename": "include/v8.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 7195,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-05-21T11:44:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00788236_536e3d26",
+      "range": {
+        "startLine": 7195,
+        "startChar": 1,
+        "endLine": 7195,
+        "endChar": 64
+      },
+      "revId": "ca13a4a5b1814cd4e3bf1f554bed02dc79d13587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78c7a82b_b1737069",
         "filename": "src/heap/embedder-tracing.cc",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "ca13a4a5b1814cd4e3bf1f554bed02dc79d13587",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c8703fd_8284772e",
+        "filename": "src/heap/embedder-tracing.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-05-21T11:44:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78c7a82b_b1737069",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 37,
+        "endChar": 30
+      },
+      "revId": "ca13a4a5b1814cd4e3bf1f554bed02dc79d13587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "0cfb20c7_16fcfc19",
+        "filename": "src/heap/embedder-tracing.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-05-21T11:44:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fcb5347_87fcb48c",
+      "range": {
+        "startLine": 38,
+        "startChar": 59,
+        "endLine": 38,
+        "endChar": 72
+      },
+      "revId": "ca13a4a5b1814cd4e3bf1f554bed02dc79d13587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6fac41eb_f388aef5",
         "filename": "src/heap/heap.cc",
         "patchSetId": 5
@@ -91,6 +163,30 @@
       "revId": "ca13a4a5b1814cd4e3bf1f554bed02dc79d13587",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dda93b8b_821cfbb2",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1892,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-05-21T11:44:30Z",
+      "side": 1,
+      "message": "Done. As discussed offline, lets chat tomorrow how to deal with the different kinds of averages we have.",
+      "parentUuid": "6fac41eb_f388aef5",
+      "range": {
+        "startLine": 1892,
+        "startChar": 24,
+        "endLine": 1892,
+        "endChar": 70
+      },
+      "revId": "ca13a4a5b1814cd4e3bf1f554bed02dc79d13587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
