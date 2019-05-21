@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96cc1073_db04b4a3",
+        "filename": "src/codegen/type-traits.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-05-21T09:25:50Z",
+      "side": 1,
+      "message": "suggestion: I am fine with this living here for now, but this is not specific to code generation and we could think about moving this to either \"base\" or \"util\" instead.",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 33
+      },
+      "revId": "3924b86cb29b4208a00dfd572dcf5b813e109a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
