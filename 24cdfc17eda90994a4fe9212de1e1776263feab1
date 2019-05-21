@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e4b0c9f_290de305",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-05-21T11:42:49Z",
+      "side": 1,
+      "message": "Nit: use static_assert to be consistent with the rest?",
+      "range": {
+        "startLine": 253,
+        "startChar": 4,
+        "endLine": 253,
+        "endChar": 17
+      },
+      "revId": "24cdfc17eda90994a4fe9212de1e1776263feab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
