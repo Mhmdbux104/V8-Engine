@@ -16,6 +16,29 @@
       "revId": "d893eca0e2adaf7e4a2d756534f4d74acca169c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97676f83_51c59751",
+        "filename": "tools/wasm-compilation-hints/wasm.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-05-21T09:49:57Z",
+      "side": 1,
+      "message": "nit: alphasort",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 10,
+        "endChar": 9
+      },
+      "revId": "d893eca0e2adaf7e4a2d756534f4d74acca169c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
