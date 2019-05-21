@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "ad8d32e5_0d7a07e3",
+        "filename": "src/builtins/builtins-function.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2019-05-21T11:52:32Z",
+      "side": 1,
+      "message": "On: \"I do wonder whether we should call the callback before ToString, or after something like a new ToTrustedString conversion?\"\n\nI\u0027ve looked at that repeatedly, and always dropped it. The problem is that ToString looses the trusted type wrapper, since the ToString result of a trusted type is just the regular, untrusted string. So if we\u0027d ToString-ify everything before passing it to the callback, the callback can no longer know which strings were originally trusted, and which ones were not.\n\nThis kind of makes sense to me, in that I view the ToString-ification as a sensible default, and when you deploy trusted types you - instead of accepting the default - put a callback in charge of deciding.\n\n\nMaybe there\u0027s a better design, but as long as the trusted type is just a FunctionTemplate that wraps a string, I think this will be difficult to change. Anything I\u0027m overlooking?",
+      "parentUuid": "b1115265_7dc1c753",
+      "revId": "9217029bce5584839184da8d57c76ba5f7a35018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2b192fa1_95840392",
         "filename": "src/builtins/builtins-function.cc",
         "patchSetId": 8
