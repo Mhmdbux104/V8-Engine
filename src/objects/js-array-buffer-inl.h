@@ -33,7 +33,7 @@ size_t JSArrayBuffer::byte_length() const {
 }
 
 void JSArrayBuffer::set_byte_length(size_t value) {
-  WRITE_UINTPTR_FIELD(*this, kByteLengthOffset, value);
+  WriteField<uintptr_t>(kByteLengthOffset, value);
 }
 
 void* JSArrayBuffer::backing_store() const {
@@ -43,7 +43,7 @@ void* JSArrayBuffer::backing_store() const {
 
 void JSArrayBuffer::set_backing_store(void* value, WriteBarrierMode mode) {
   intptr_t ptr = reinterpret_cast<intptr_t>(value);
-  WRITE_INTPTR_FIELD(*this, kBackingStoreOffset, ptr);
+  WriteField<intptr_t>(kBackingStoreOffset, ptr);
 }
 
 size_t JSArrayBuffer::allocation_length() const {
@@ -93,7 +93,7 @@ void JSArrayBuffer::clear_padding() {
 }
 
 void JSArrayBuffer::set_bit_field(uint32_t bits) {
-  WRITE_UINT32_FIELD(*this, kBitFieldOffset, bits);
+  WriteField<uint32_t>(kBitFieldOffset, bits);
 }
 
 uint32_t JSArrayBuffer::bit_field() const {
@@ -115,7 +115,7 @@ size_t JSArrayBufferView::byte_offset() const {
 }
 
 void JSArrayBufferView::set_byte_offset(size_t value) {
-  WRITE_UINTPTR_FIELD(*this, kByteOffsetOffset, value);
+  WriteField<uintptr_t>(kByteOffsetOffset, value);
 }
 
 size_t JSArrayBufferView::byte_length() const {
@@ -123,7 +123,7 @@ size_t JSArrayBufferView::byte_length() const {
 }
 
 void JSArrayBufferView::set_byte_length(size_t value) {
-  WRITE_UINTPTR_FIELD(*this, kByteLengthOffset, value);
+  WriteField<uintptr_t>(kByteLengthOffset, value);
 }
 
 ACCESSORS(JSArrayBufferView, buffer, Object, kBufferOffset)
@@ -137,7 +137,7 @@ size_t JSTypedArray::length() const {
 }
 
 void JSTypedArray::set_length(size_t value) {
-  WRITE_UINTPTR_FIELD(*this, kLengthOffset, value);
+  WriteField<uintptr_t>(kLengthOffset, value);
 }
 
 bool JSTypedArray::is_on_heap() const {
@@ -177,7 +177,7 @@ void* JSDataView::data_pointer() const {
 
 void JSDataView::set_data_pointer(void* value) {
   intptr_t ptr = reinterpret_cast<intptr_t>(value);
-  WRITE_INTPTR_FIELD(*this, kDataPointerOffset, ptr);
+  WriteField<intptr_t>(kDataPointerOffset, ptr);
 }
 
 }  // namespace internal
