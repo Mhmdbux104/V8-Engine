@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0a9274c_1f6d3f2b",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-05-21T13:45:51Z",
+      "side": 1,
+      "message": "How about the following renames? IMO they convey the essence of the change in a clearer way, but I\u0027m open for discussion of course:\nIsDead -\u003e IsEmpty\nKill -\u003e Shrink\nReviveForHandlerCode -\u003e Expand",
+      "range": {
+        "startLine": 96,
+        "startChar": 7,
+        "endLine": 96,
+        "endChar": 13
+      },
+      "revId": "5396796a40c201b84e0c0494a55c955aeedcbf58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1aa201c8_e0236ae2",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-05-21T13:45:51Z",
+      "side": 1,
+      "message": "Nit: Do we plan to add more logic to the Kill/Revive/IsDead methods or to change the environment_hints_ to some non-standard data structure, that\u0027s not implementing the empty.resize interface? If not, then this DCHECK and the DCHECK on L107 seem redundant to me, as they are testing std::vector\u0027s behaviour.",
+      "revId": "5396796a40c201b84e0c0494a55c955aeedcbf58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1869f622_5bc01eb9",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-05-21T13:45:51Z",
+      "side": 1,
+      "message": "Could you be a little bit more descriptive into what is needed to support OSR here?",
+      "range": {
+        "startLine": 308,
+        "startChar": 45,
+        "endLine": 308,
+        "endChar": 46
+      },
+      "revId": "5396796a40c201b84e0c0494a55c955aeedcbf58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9c85f93_a11f5e0b",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-05-21T13:45:51Z",
+      "side": 1,
+      "message": "How about turning this set into a class HandlerTableIterator, constructed out of BytecodeArrayIterator? The new class will internally hold the std::set and do the copying below in its constructor. Then it could provide simple interface to be used below, e.g.\n  HandlerTableIterator table_iterator(iterator);\nsee also the suggestion below.\nThe motivation for this is mainly reusability and not introducing some logic not specific about the serializer into it.",
+      "revId": "5396796a40c201b84e0c0494a55c955aeedcbf58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aea473f3_81b4cdf7",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-05-21T13:45:51Z",
+      "side": 1,
+      "message": "Following the previous suggestion, this could be simply\nif (!table_iterator.done()) {\n  table_iterator.Advance();\n  if (envitorment()-\u003eIsEmpty()) ...\n} else if { ... }\n\nNote that this implies including the comparison against iterator.current_offset() in the HandlerTableIterator::done method.",
+      "revId": "5396796a40c201b84e0c0494a55c955aeedcbf58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e22ae323_563e6d44",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-05-21T13:45:51Z",
+      "side": 1,
+      "message": "Nit: New line after that one and the one in ProcessNamedPropertyAccess.",
+      "revId": "5396796a40c201b84e0c0494a55c955aeedcbf58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
