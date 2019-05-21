@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b4d74a5_bf300f41",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-05-21T09:10:43Z",
+      "side": 1,
+      "message": "And maybe also\n  DCHECK_EQ(string_-\u003eIsSeqTwoByteString(), sizeof(Char) !\u003d 1);\n\nHowever, typename CharTraits\u003cChar\u003e::String should probably already address that.",
+      "revId": "4cbe0e611aee6c8e29dc9c53018116bbdacf2210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
