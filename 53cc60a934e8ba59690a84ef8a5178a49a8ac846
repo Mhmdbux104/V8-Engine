@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a1bf942_c50a3599",
+        "filename": "src/snapshot/embedded-file-writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-05-22T11:35:16Z",
+      "side": 1,
+      "message": "Do you need these nullptr checks for arch and os? Seems like you need it for variant because there is a different default value but for arch and os this will just set it to nullptr again?",
+      "range": {
+        "startLine": 163,
+        "startChar": 25,
+        "endLine": 163,
+        "endChar": 39
+      },
+      "revId": "53cc60a934e8ba59690a84ef8a5178a49a8ac846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
