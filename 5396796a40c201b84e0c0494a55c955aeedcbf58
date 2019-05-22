@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "80ff66be_a6a1434c",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-05-22T07:37:53Z",
+      "side": 1,
+      "message": "I prefer the original names because they describe meaning rather than an implementation detail.\n\nIf we are going into name bikeshedding, I am proposing\nIsDead -\u003eIsUnreachable\nKill -\u003e SetUnreachable\n\n(But I am also fine with the names in this CL.)",
+      "parentUuid": "2a891ab5_37462339",
+      "range": {
+        "startLine": 96,
+        "startChar": 7,
+        "endLine": 96,
+        "endChar": 13
+      },
+      "revId": "5396796a40c201b84e0c0494a55c955aeedcbf58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1aa201c8_e0236ae2",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 2
@@ -119,6 +143,30 @@
       "side": 1,
       "message": "I\u0027m not sure what\u0027s needed exactly, at the very least we will have to pass around the OSR entry point and start there rather than at offset 0. Maybe also something related to the loop peeling that the graph builder does.",
       "parentUuid": "1869f622_5bc01eb9",
+      "range": {
+        "startLine": 308,
+        "startChar": 45,
+        "endLine": 308,
+        "endChar": 46
+      },
+      "revId": "5396796a40c201b84e0c0494a55c955aeedcbf58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "177c30ed_98a2251d",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-05-22T07:37:53Z",
+      "side": 1,
+      "message": "Still, perhaps some short explanation why we do not bailout on uninitialized for osr would be good.\n\nI am wondering whether it would not make more sense to revive environment in loop entries if we are compiling for osr.",
+      "parentUuid": "b16b8457_92ad9df7",
       "range": {
         "startLine": 308,
         "startChar": 45,
