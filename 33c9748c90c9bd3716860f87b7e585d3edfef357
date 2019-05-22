@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "825ff26e_a8a62327",
+        "filename": "tools/wasm-compilation-hints/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-05-22T10:47:57Z",
+      "side": 1,
+      "message": "nit: Please alpha-sort.",
+      "revId": "33c9748c90c9bd3716860f87b7e585d3edfef357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
