@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7df7faf5_a04551ce",
+        "filename": "src/builtins/string.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-22T06:28:13Z",
+      "side": 1,
+      "message": "No I think we can remove it.",
+      "parentUuid": "b1a836f4_b04f0154",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 31
+      },
+      "revId": "d3771412338024b63a748e9d553a5a8b04b5f408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "78894a9f_2ebf03db",
         "filename": "src/builtins/string.tq",
         "patchSetId": 1
