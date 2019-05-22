@@ -166,6 +166,30 @@
       "revId": "a3d78e56c74227cc304cadbcc35836bbb18a6b6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a00386ec_e71540d5",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4245,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-05-22T11:54:33Z",
+      "side": 1,
+      "message": "I don\u0027t know about variable resolution and scope analysis - +Toon who might have ideas here.\n\nOne option might be to add an explicit ASTNode for the Brand variable (similar to the ThisExpression node), then you could find the appropriate scope in the bytecode generator when visiting this AST node.",
+      "parentUuid": "df678d7b_77a5a3b9",
+      "range": {
+        "startLine": 4244,
+        "startChar": 8,
+        "endLine": 4245,
+        "endChar": 50
+      },
+      "revId": "a3d78e56c74227cc304cadbcc35836bbb18a6b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
