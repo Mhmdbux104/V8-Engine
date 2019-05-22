@@ -22,6 +22,30 @@
       "revId": "9077d19c1a0c14e3be38033f322258b017fa5661",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81e169d3_01132309",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2961,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-05-22T09:05:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36e8b1d7_310d326a",
+      "range": {
+        "startLine": 2957,
+        "startChar": 6,
+        "endLine": 2961,
+        "endChar": 26
+      },
+      "revId": "9077d19c1a0c14e3be38033f322258b017fa5661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
