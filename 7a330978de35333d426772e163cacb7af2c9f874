@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f034c6f9_bf8e75e4",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1620,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-05-22T14:48:47Z",
+      "side": 1,
+      "message": "Not sure why the TODO is here. Is not this what the code below is doing?",
+      "range": {
+        "startLine": 1619,
+        "startChar": 0,
+        "endLine": 1620,
+        "endChar": 70
+      },
+      "revId": "7a330978de35333d426772e163cacb7af2c9f874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b773781_e9a4128b",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1653,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-05-22T14:48:47Z",
+      "side": 1,
+      "message": "This is actually specially chosen signalling NaN (the tagged hole is a different value). It is passed in C++ land as int64 only to protect it from the C++.",
+      "range": {
+        "startLine": 1653,
+        "startChar": 17,
+        "endLine": 1653,
+        "endChar": 73
+      },
+      "revId": "7a330978de35333d426772e163cacb7af2c9f874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "299d7044_58900a9d",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1663,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-05-22T14:48:47Z",
+      "side": 1,
+      "message": "This will have to be RawFastDoublePropertyAsBitsAt. C++ compiler is allowed to change NaN bit patterns.",
+      "range": {
+        "startLine": 1663,
+        "startChar": 40,
+        "endLine": 1663,
+        "endChar": 63
+      },
+      "revId": "7a330978de35333d426772e163cacb7af2c9f874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4901b204_da903ae9",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2241,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-05-22T14:48:47Z",
+      "side": 1,
+      "message": "Looking at the DCHECK below, this should be always true. Perhaps the DCHECK should be pulled before this statement, and this clause should be removed from here.",
+      "range": {
+        "startLine": 2240,
+        "startChar": 35,
+        "endLine": 2241,
+        "endChar": 80
+      },
+      "revId": "7a330978de35333d426772e163cacb7af2c9f874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
