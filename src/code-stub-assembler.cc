@@ -3193,6 +3193,25 @@ TNode<UintPtrT> CodeStubAssembler::LoadBigIntDigit(TNode<BigInt> bigint,
       MachineType::UintPtr()));
 }
 
+TNode<UintPtrT> CodeStubAssembler::LoadBigIntDigit(TNode<BigInt> bigint,
+                                                   TNode<Int32T> digit_index) {
+  TNode<Int32T> offset = Int32Add(
+      Int32Constant(BigInt::kDigitsOffset),
+      Signed(Int32Mul(digit_index, Int32Constant(kSystemPointerSize))));
+  return UncheckedCast<UintPtrT>(LoadObjectField(
+      bigint, ChangeInt32ToIntPtr(offset), MachineType::UintPtr()));
+}
+
+void CodeStubAssembler::StoreBigIntDigit(TNode<BigInt> bigint,
+                                         TNode<Int32T> digit_index,
+                                         TNode<UintPtrT> digit) {
+  TNode<Int32T> offset = Int32Add(
+      Int32Constant(BigInt::kDigitsOffset),
+      Signed(Int32Mul(digit_index, Int32Constant(kSystemPointerSize))));
+  StoreObjectFieldNoWriteBarrier(bigint, ChangeInt32ToIntPtr(offset), digit,
+                                 UintPtrT::kMachineRepresentation);
+}
+
 TNode<String> CodeStubAssembler::AllocateSeqOneByteString(
     uint32_t length, AllocationFlags flags) {
   Comment("AllocateSeqOneByteString");
