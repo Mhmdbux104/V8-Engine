@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a72257a0_4d93cdc3",
+        "filename": "src/compiler/load-elimination.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-05-22T14:54:44Z",
+      "side": 1,
+      "message": "Nit: I am not too exciting about the type alias for this. Mostly because it hides the fact that it is a pointer, so it is not immediately clear what statements like `if (result) ...` do.",
+      "range": {
+        "startLine": 138,
+        "startChar": 3,
+        "endLine": 138,
+        "endChar": 16
+      },
+      "revId": "7fab2a22ec2f01c3cba6a3294f58cf14f09b1f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
