@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "05505e60_c0407e6d",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-05-22T19:22:12Z",
+      "side": 1,
+      "message": "I decided to do that later, preferring to get a review from Georg if possible before he begins travel/other-work.",
+      "parentUuid": "c1463a9d_1ff7054f",
+      "range": {
+        "startLine": 439,
+        "startChar": 41,
+        "endLine": 439,
+        "endChar": 57
+      },
+      "revId": "2854a6376fd34fadfaedcb48443cae2b0389b56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a9ea9dbf_94020c39",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-05-22T19:19:42Z",
       "side": 1,
       "message": "take an arg to indicate depth required (so it\u0027s not so much)",
+      "range": {
+        "startLine": 478,
+        "startChar": 18,
+        "endLine": 478,
+        "endChar": 39
+      },
+      "revId": "2854a6376fd34fadfaedcb48443cae2b0389b56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12792ecc_8cdc9019",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-05-22T19:22:12Z",
+      "side": 1,
+      "message": "I\u0027d like to do this as a follow-on if that\u0027s cool.",
+      "parentUuid": "a9ea9dbf_94020c39",
       "range": {
         "startLine": 478,
         "startChar": 18,
