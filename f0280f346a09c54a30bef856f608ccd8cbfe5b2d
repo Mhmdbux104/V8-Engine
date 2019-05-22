@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8cea0076_3f435f06",
+        "filename": "src/snapshot/embedded-file-writer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-05-22T12:26:47Z",
+      "side": 1,
+      "message": "side-note: This can go in the .cc file if you refactor any of this later, much bigger than we normally include inline and probably not super performance critical to inline",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 18
+      },
+      "revId": "f0280f346a09c54a30bef856f608ccd8cbfe5b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08618f9f_5dfa9f64",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-base.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-05-22T12:26:47Z",
+      "side": 1,
+      "message": "I would just call this EmbeddedFileWriterBase, the \u0027platform\u0027 bit comes from platform-dependent. This interface is platform independent (but I don\u0027t think we need that in the name)",
+      "range": {
+        "startLine": 41,
+        "startChar": 6,
+        "endLine": 41,
+        "endChar": 36
+      },
+      "revId": "f0280f346a09c54a30bef856f608ccd8cbfe5b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e6f59df_b38ba5db",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-base.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-05-22T12:26:47Z",
+      "side": 1,
+      "message": "Can you put this in the .cc file and use \u003d default?\nhttps://chromium.googlesource.com/chromium/src/+/master/styleguide/c++/c++-dos-and-donts.md#prefer-to-use",
+      "range": {
+        "startLine": 43,
+        "startChar": 44,
+        "endLine": 43,
+        "endChar": 46
+      },
+      "revId": "f0280f346a09c54a30bef856f608ccd8cbfe5b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98fd757a_21ee2269",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-generic.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-05-22T12:26:47Z",
+      "side": 1,
+      "message": "I\u0027d rename to GenericEmbeddedFileWriter (extends EmbeddedFileWriterBase)",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 39
+      },
+      "revId": "f0280f346a09c54a30bef856f608ccd8cbfe5b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
