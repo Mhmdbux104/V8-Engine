@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97a10343_b5814536",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2208,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-22T14:11:20Z",
+      "side": 1,
+      "message": "nit: Please make this \"auto*\". That single character helps a lot IMO, and also makes clear that we don\u0027t accidentally copy some big data structure here.",
+      "revId": "21da2dd80ce0536ffcd6c69e256a4986789bd26c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53e2b8db_b9824bd6",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2217,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-22T14:11:20Z",
+      "side": 1,
+      "message": "Similarly, \"auto*\" or even \"WasmCode*\", as you prefer.",
+      "revId": "21da2dd80ce0536ffcd6c69e256a4986789bd26c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2c329de_1a66ffbe",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-22T14:11:20Z",
+      "side": 1,
+      "message": "The style guide forbids non-const references: https://google.github.io/styleguide/cppguide.html#Reference_Arguments",
+      "revId": "21da2dd80ce0536ffcd6c69e256a4986789bd26c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c97cbd5_eb869b1a",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-22T14:11:20Z",
+      "side": 1,
+      "message": "Similarly here. Please store this in a pointer, and make the field const (also {semaphore_}).",
+      "revId": "21da2dd80ce0536ffcd6c69e256a4986789bd26c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a80fb40_1ab20dfd",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-22T14:11:20Z",
+      "side": 1,
+      "message": "It looks like this field is only being accessed inside of {CompileImportWrappers}. Can you make it a local variable instead?",
+      "revId": "21da2dd80ce0536ffcd6c69e256a4986789bd26c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd6ce040_118f8169",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-22T14:11:20Z",
+      "side": 1,
+      "message": "nit: two spaces, please replace by single space.",
+      "revId": "21da2dd80ce0536ffcd6c69e256a4986789bd26c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b203b602_279eeb11",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1252,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-22T14:11:20Z",
+      "side": 1,
+      "message": "The style guide recomments to put this in a single line: https://google.github.io/styleguide/cppguide.html#Local_Variables\n\nE.g. while (base::Optional\u003c...\u003e key \u003d ...) { ... }",
+      "range": {
+        "startLine": 1251,
+        "startChar": 0,
+        "endLine": 1252,
+        "endChar": 47
+      },
+      "revId": "21da2dd80ce0536ffcd6c69e256a4986789bd26c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "808dc61f_fb06872a",
+        "filename": "src/wasm/wasm-import-wrapper-cache.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-22T14:11:20Z",
+      "side": 1,
+      "message": "Hm, this breaks the encapsulation of this class now. It\u0027s also not documented that the mutex must be held in {Get()} and {Set()}. So either completely remove the mutex from this class, requiring callers to synchronize correctly, or introduce another mechanism in this class to hold the lock without exposing it directly, and ensure that the lock is held in {Get()} and {Set()}.\nOr some other solution :)",
+      "revId": "21da2dd80ce0536ffcd6c69e256a4986789bd26c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
