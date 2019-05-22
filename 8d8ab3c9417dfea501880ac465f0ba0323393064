@@ -93,6 +93,30 @@
       "revId": "8d8ab3c9417dfea501880ac465f0ba0323393064",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5cbdc28_18095781",
+        "filename": "src/compiler/decompression-elimination.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-05-22T11:17:00Z",
+      "side": 1,
+      "message": "Right, but I think we would also need to emit appropriate relocinfo (that I don\u0027t think that previous approach did, but Michael added support for recently).",
+      "parentUuid": "97170046_de368aeb",
+      "range": {
+        "startLine": 58,
+        "startChar": 18,
+        "endLine": 60,
+        "endChar": 65
+      },
+      "revId": "8d8ab3c9417dfea501880ac465f0ba0323393064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
