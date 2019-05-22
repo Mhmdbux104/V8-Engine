@@ -212,6 +212,24 @@
     },
     {
       "key": {
+        "uuid": "c7f5b38e_e31e8253",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-22T09:22:00Z",
+      "side": 1,
+      "message": "Wouldn\u0027t we avoid initialization for the generic path if we\u0027re on the fast paths?",
+      "parentUuid": "a80d348a_55dc3937",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "59a2d63b_16d9b022",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 6
@@ -282,6 +300,24 @@
     },
     {
       "key": {
+        "uuid": "19b2f274_f3efe0df",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-22T09:22:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8e3b3353_cc747507",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ef8f80b_ef9c7636",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 6
@@ -314,6 +350,24 @@
       "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "185627e1_c8a891c1",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-22T09:22:00Z",
+      "side": 1,
+      "message": "Ah I see, thanks. Preserving previous behavior sgtm.",
+      "parentUuid": "2cde2c29_7505f99c",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -387,6 +441,24 @@
     },
     {
       "key": {
+        "uuid": "d8147347_21783b66",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-22T09:22:00Z",
+      "side": 1,
+      "message": "Ack, thanks for checking.",
+      "parentUuid": "e28f2c54_3573a400",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4796e534_5c1e9836",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 6
@@ -419,6 +491,24 @@
       "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba36dd13_d952fb57",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-22T09:22:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2e0b2706_9d295281",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -521,6 +611,24 @@
       "side": 1,
       "message": "Nice. Even better than using continue :)",
       "parentUuid": "b4dd4ad5_4d353c9b",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83c44d91_57cd3ddd",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 1283,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-22T09:22:00Z",
+      "side": 1,
+      "message": "Btw, there\u0027s an actual Hole constant we could use instead of IsTheHole :) Seems a bit more torque-ish.",
+      "parentUuid": "1754296b_8e0fb3f3",
       "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

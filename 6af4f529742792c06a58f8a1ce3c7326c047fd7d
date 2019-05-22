@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7466555_73b65c2b",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 1279,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-22T09:22:00Z",
+      "side": 1,
+      "message": "compacted. Does VSC have a spell-checker? :p",
+      "revId": "6af4f529742792c06a58f8a1ce3c7326c047fd7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
