@@ -23,16 +23,21 @@ using FunctionSig = Signature<ValueType>;
 // Implements a cache for import wrappers.
 class WasmImportWrapperCache {
  public:
+  using CacheKey = std::pair<uint8_t, FunctionSig>;
+
   ~WasmImportWrapperCache();
 
-  V8_EXPORT_PRIVATE WasmCode* GetOrCompile(WasmEngine* wasm_engine,
-                                           Counters* counters,
-                                           compiler::WasmImportCallKind kind,
-                                           FunctionSig* sig);
+  // Creates the entry and sets it to nullptr if it does not exist yet.
+  V8_EXPORT_PRIVATE WasmCode* Get(compiler::WasmImportCallKind kind,
+                                  FunctionSig* sig);
+
+  V8_EXPORT_PRIVATE void Set(compiler::WasmImportCallKind kind,
+                             FunctionSig* sig, WasmCode* wasm_code);
+
+  base::Mutex* mutex() { return &mutex_; }
 
  private:
   friend class NativeModule;
-  using CacheKey = std::pair<uint8_t, FunctionSig>;
 
   mutable base::Mutex mutex_;
   NativeModule* native_module_;

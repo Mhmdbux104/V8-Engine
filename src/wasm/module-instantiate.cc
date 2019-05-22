@@ -48,6 +48,69 @@ uint32_t EvalUint32InitExpr(Handle<WasmInstanceObject> instance,
       UNREACHABLE();
   }
 }
+
+// Queue of import wrapper keys to compile for an instance.
+class ImportWrapperQueue {
+ public:
+  // Removes an arbitrary cache key from the queue and returns it.
+  // If the queue is empty, returns nullopt.
+  // Thread-safe.
+  base::Optional<WasmImportWrapperCache::CacheKey> pop() {
+    base::Optional<WasmImportWrapperCache::CacheKey> key = base::nullopt;
+    base::LockGuard<base::Mutex> lock(&mutex_);
+    auto it = queue.begin();
+    if (it != queue.end()) {
+      key = *it;
+      queue.erase(it);
+    }
+    return key;
+  }
+
+  // Add the given key to the queue.
+  // Not thread-safe.
+  void insert(const WasmImportWrapperCache::CacheKey& key) {
+    queue.insert(key);
+  }
+
+ private:
+  base::Mutex mutex_;
+  std::unordered_set<WasmImportWrapperCache::CacheKey,
+                     base::hash<WasmImportWrapperCache::CacheKey>>
+      queue;
+};
+
+class CompileImportWrapperTask final : public CancelableTask {
+ public:
+  CompileImportWrapperTask(CancelableTaskManager* task_manager,
+                           WasmEngine* engine, Counters* counters,
+                           NativeModule* native_module,
+                           ImportWrapperQueue& queue,
+                           base::Semaphore* semaphore)
+      : CancelableTask(task_manager),
+        engine_(engine),
+        counters_(counters),
+        native_module_(native_module),
+        queue_(queue),
+        semaphore_(semaphore) {}
+
+  void RunInternal() override {
+    base::Optional<WasmImportWrapperCache::CacheKey> key;
+    while ((key = queue_.pop())) {
+      CompileImportWrapper(
+          engine_, native_module_, counters_,
+          static_cast<compiler::WasmImportCallKind>(key->first), &key->second);
+    }
+    semaphore_->Signal();
+  }
+
+ private:
+  WasmEngine* const engine_;
+  Counters* const counters_;
+  NativeModule* const native_module_;
+  ImportWrapperQueue& queue_;
+  base::Semaphore* semaphore_;
+};
+
 }  // namespace
 
 // A helper class to simplify instantiating a module from a module object.
@@ -84,6 +147,7 @@ class InstanceBuilder {
   std::vector<Handle<WasmExceptionObject>> exception_wrappers_;
   Handle<WasmExportedFunction> start_function_;
   std::vector<SanitizedImport> sanitized_imports_;
+  ImportWrapperQueue import_wrapper_queue_;
 
 // Helper routines to print out errors with imports.
 #define ERROR_THROWER_WITH_MESSAGE(TYPE)                                      \
@@ -169,6 +233,10 @@ class InstanceBuilder {
                                        Handle<String> import_name,
                                        const WasmGlobal& global,
                                        Handle<WasmGlobalObject> global_object);
+
+  // Compile import wrappers in parallel.  The result goes into the native
+  // module's import_wrapper_cache.
+  void CompileImportWrappers(Handle<WasmInstanceObject> instance);
 
   // Process the imports, including functions, tables, globals, and memory, in
   // order, loading them from the {ffi_} object. Returns the number of imported
@@ -822,8 +890,10 @@ bool InstanceBuilder::ProcessImportedFunction(
     default: {
       // The imported function is a callable.
       NativeModule* native_module = instance->module_object()->native_module();
-      WasmCode* wasm_code = native_module->import_wrapper_cache()->GetOrCompile(
-          isolate_->wasm_engine(), isolate_->counters(), kind, expected_sig);
+      // Cache was populated by CompileImportWrappers.
+      WasmCode* wasm_code =
+          native_module->import_wrapper_cache()->Get(kind, expected_sig);
+      DCHECK_NOT_NULL(wasm_code);
       ImportedFunctionEntry entry(instance, func_index);
       if (wasm_code->kind() == WasmCode::kWasmToJsWrapper) {
         // Wasm to JS wrappers are treated specially in the import table.
@@ -1130,6 +1200,66 @@ bool InstanceBuilder::ProcessImportedGlobal(Handle<WasmInstanceObject> instance,
   return false;
 }
 
+void InstanceBuilder::CompileImportWrappers(
+    Handle<WasmInstanceObject> instance) {
+  int num_imports = static_cast<int>(module_->import_table.size());
+  NativeModule* native_module = instance->module_object()->native_module();
+  WasmImportWrapperCache* cache = native_module->import_wrapper_cache();
+
+  // Compilation is done in two steps:
+  // 1) Insert nullptr entries in the cache for wrappers that need to be
+  // compiled. 2) Compile wrappers in background tasks using the
+  // ImportWrapperQueue. This way the cache won't invalidate other iterators
+  // when inserting a new WasmCode, since the key will already be there. The
+  // cache is still modified in the current thread, so we need the following
+  // lock to prevent data-races between two parallel instantiations of the same
+  // module.
+  base::LockGuard<base::Mutex> lock(cache->mutex());
+  for (int index = 0; index < num_imports; ++index) {
+    Handle<Object> value = sanitized_imports_[index].value;
+    if (module_->import_table[index].kind != kExternalFunction ||
+        !value->IsCallable()) {
+      continue;
+    }
+    auto js_receiver = Handle<JSReceiver>::cast(value);
+    uint32_t func_index = module_->import_table[index].index;
+    FunctionSig* sig = module_->functions[func_index].sig;
+    auto kind =
+        compiler::GetWasmImportCallKind(js_receiver, sig, enabled_.bigint);
+    if (kind == compiler::WasmImportCallKind::kWasmToWasm ||
+        kind == compiler::WasmImportCallKind::kLinkError ||
+        kind == compiler::WasmImportCallKind::kWasmToCapi) {
+      continue;
+    }
+    if (cache->Get(kind, sig) != nullptr) {
+      // Cache entry already exists, no need to compile it again.
+      continue;
+    }
+    import_wrapper_queue_.insert({static_cast<uint8_t>(kind), *sig});
+  }
+
+  base::Semaphore semaphore(0);
+  const int max_background_tasks = GetMaxBackgroundTasks();
+  for (int i = 0; i < max_background_tasks; ++i) {
+    auto task = base::make_unique<CompileImportWrapperTask>(
+        isolate_->cancelable_task_manager(), isolate_->wasm_engine(),
+        isolate_->counters(), native_module, import_wrapper_queue_, &semaphore);
+    V8::GetCurrentPlatform()->CallOnWorkerThread(std::move(task));
+  }
+
+  // Also compile in the current thread, in case there are no worker threads.
+  base::Optional<WasmImportWrapperCache::CacheKey> key;
+  while ((key = import_wrapper_queue_.pop())) {
+    CompileImportWrapper(
+        isolate_->wasm_engine(), native_module, isolate_->counters(),
+        static_cast<compiler::WasmImportCallKind>(key->first), &key->second);
+  }
+  // Wait for background tasks to finish.
+  for (int i = 0; i < max_background_tasks; ++i) {
+    semaphore.Wait();
+  }
+}
+
 // Process the imports, including functions, tables, globals, and memory, in
 // order, loading them from the {ffi_} object. Returns the number of imported
 // functions.
@@ -1138,6 +1268,8 @@ int InstanceBuilder::ProcessImports(Handle<WasmInstanceObject> instance) {
   int num_imported_tables = 0;
 
   DCHECK_EQ(module_->import_table.size(), sanitized_imports_.size());
+
+  CompileImportWrappers(instance);
   int num_imports = static_cast<int>(module_->import_table.size());
   for (int index = 0; index < num_imports; ++index) {
     const WasmImport& import = module_->import_table[index];
