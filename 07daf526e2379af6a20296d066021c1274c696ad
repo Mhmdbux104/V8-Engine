@@ -16,6 +16,24 @@
       "revId": "07daf526e2379af6a20296d066021c1274c696ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08317bfc_b896bf28",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-05-22T19:26:47Z",
+      "side": 1,
+      "message": "Hey, fantastic!",
+      "parentUuid": "2f080432_c48ab321",
+      "revId": "07daf526e2379af6a20296d066021c1274c696ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
