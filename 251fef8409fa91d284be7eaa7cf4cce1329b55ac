@@ -85,6 +85,24 @@
       "revId": "251fef8409fa91d284be7eaa7cf4cce1329b55ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "815b52f5_b1d4a0c0",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2124,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-05-22T11:02:35Z",
+      "side": 1,
+      "message": "It would be a JSReceiver here, because of earlier checks. Though in this case to just get a map casting to HeapObject is sufficient.",
+      "parentUuid": "4b6d3544_d8fb6c9f",
+      "revId": "251fef8409fa91d284be7eaa7cf4cce1329b55ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
