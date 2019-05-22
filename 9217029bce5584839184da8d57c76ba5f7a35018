@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "ed37b688_7c677912",
+        "filename": "src/builtins/builtins-function.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-05-22T09:41:57Z",
+      "side": 1,
+      "message": "It\u0027s fine to do this in another CL.\n\nFor the second question: What I meant is that toString may be rendering an entire object as code. E.g., you could have a library that parses a random language to an AST, with a toString method that renders the AST as JS source. You could use something like toTrustedString to still render it to something more primitive; a tree of trusted + possibly untrusted strings interspersed that are easier to verify; instead of requiring the verifier to understand those AST objects.",
+      "parentUuid": "ad8d32e5_0d7a07e3",
+      "revId": "9217029bce5584839184da8d57c76ba5f7a35018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2b192fa1_95840392",
         "filename": "src/builtins/builtins-function.cc",
         "patchSetId": 8
