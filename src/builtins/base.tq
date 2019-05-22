@@ -1273,7 +1273,8 @@ extern class FeedbackVector extends HeapObject {
   length: int32;
   invocation_count: int32;
   profiler_ticks: int32;
-  deopt_count: int32;
+  @if(TAGGED_SIZE_8_BYTES) optional_padding: uint32;
+  @ifnot(TAGGED_SIZE_8_BYTES) optional_padding: void;
 }
 
 extern class FeedbackCell extends Struct {
