@@ -48,6 +48,10 @@ class V8_EXPORT_PRIVATE DecompressionElimination final
   // Can be used for Any, Signed, and Pointer compressions.
   Reduction ReduceCompress(Node* node);
 
+  // Replaces Phi's input decompressions with their parent node, if and only if
+  // all of the Phi's inputs are Decompress nodes.
+  Reduction ReducePhi(Node* node);
+
   // Replaces TypedStateValues's input decompressions with their parent node.
   Reduction ReduceTypedStateValues(Node* node);
 
