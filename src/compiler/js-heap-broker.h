@@ -436,6 +436,7 @@ class FunctionTemplateInfoRef : public HeapObjectRef {
 
   void Serialize();
   ObjectRef call_code() const;
+  bool needs_receiver_check() const;
 };
 
 class CallHandlerInfoRef : public HeapObjectRef {
