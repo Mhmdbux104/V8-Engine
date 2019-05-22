@@ -39,4 +39,4 @@ cat $log_file | $d8_exec --enable-os-system \
   $tools_path/profile.js $tools_path/profile_view.js \
   $tools_path/logreader.js $tools_path/arguments.js \
   $tools_path/tickprocessor.js $tools_path/SourceMap.js \
-  $tools_path/tickprocessor-driver.js -- $@ 2>/dev/null
+  $tools_path/tickprocessor-driver.js -- $@ #2>/dev/null
