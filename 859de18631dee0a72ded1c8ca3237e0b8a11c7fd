@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6ceb741f_a190c98f",
+        "filename": "test/mozilla/mozilla.status",
+        "patchSetId": 6
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-22T07:36:12Z",
+      "side": 1,
+      "message": "Apparently I created one back in January. Added it here and in the CL description.",
+      "parentUuid": "07e75e6e_e758a654",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5f061d5_045912ce",
         "filename": "test/webkit/webkit.status",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef8800b5_86a4d232",
+        "filename": "test/webkit/webkit.status",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-22T07:36:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5f061d5_045912ce",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "34efc327_d9d524d0",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-22T07:36:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3931da6b_37d896f4",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b10d65e_cca639d2",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 6
@@ -67,6 +121,24 @@
       "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25a85d3b_858686bf",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-22T07:36:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b10d65e_cca639d2",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "0d5e7927_6acdb5c9",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-22T07:36:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bac0d6dd_a0386b58",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74e8f917_ea51289d",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 6
@@ -98,6 +188,24 @@
       "writtenOn": "2019-05-21T13:09:54Z",
       "side": 1,
       "message": "q: would it be better to leave these uninitialized here and initialize for the generic path that in Slow below?",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a80d348a_55dc3937",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-22T07:36:12Z",
+      "side": 1,
+      "message": "The only advantage I see is that we would get an early warning if the try block fails to properly initialize the pointers.\n\nAs adding fast-paths rarely happens and assigning function pointers is relatively cheap, I would leave it as is. wdyt?",
+      "parentUuid": "74e8f917_ea51289d",
       "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "dc524a10_35b8688e",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-22T07:36:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59a2d63b_16d9b022",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34121e7d_fe1e4b84",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 6
@@ -132,6 +258,24 @@
       "writtenOn": "2019-05-21T13:09:54Z",
       "side": 1,
       "message": "The only diff is now a skipped write barrier, right? Would it make sense to now divide the fast paths into SmiElements/ObjectElements rather than FastPackedSmiElements/FastSmiOrObjectElements? \n\nOr is the compiler now smart enough to skip these write barriers on its own?",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e3b3353_cc747507",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-22T07:36:12Z",
+      "side": 1,
+      "message": "Renamed to FastSmiElements and FastObjectElements.\n\nI don\u0027t think the compiler can help us here. Collapsing them into one fast-path would make the differentiation between Smi EK and Object EK a runtime decision. So at compile time the compiler has to assume the worst and insert the write barrier.",
+      "parentUuid": "34121e7d_fe1e4b84",
       "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "2cde2c29_7505f99c",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-22T07:36:12Z",
+      "side": 1,
+      "message": "With kStrict this will throw a TypeError when an accessor pair is installed at the provided index. \"sloopy\" was also used in the generic C++ version.\n\nI am not sure what the right semantics would be in case of an accessor. Setting it to null or undefined might be one option, doing nothing would be another.",
+      "parentUuid": "0ef8f80b_ef9c7636",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "791b9287_3e4ce227",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 6
@@ -172,6 +334,24 @@
     },
     {
       "key": {
+        "uuid": "bfa3c23c_5ee01b7a",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-22T07:36:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "791b9287_3e4ce227",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e07f0c37_2db35dfa",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 6
@@ -183,6 +363,24 @@
       "writtenOn": "2019-05-21T13:09:54Z",
       "side": 1,
       "message": "Reading this, I still wonder whether the overhead of just letting GrowableFixedArray handle growth would be measurable. Since it uses a doubling strategy the total allocations / writes are still O(n).",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e28f2c54_3573a400",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-22T07:36:12Z",
+      "side": 1,
+      "message": "Some microbenchmarks regressed between 5-10% so I\u0027d like to keep current capacity calculation. Even though it might be an over-approximation for sparse arrays/objects. wdyt?",
+      "parentUuid": "e07f0c37_2db35dfa",
       "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -206,6 +404,24 @@
     },
     {
       "key": {
+        "uuid": "2e0b2706_9d295281",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-22T07:36:12Z",
+      "side": 1,
+      "message": "This is more a nod to the spec, which would require us to go all the way up to 2**53-1 in the generic case. Added a link to the bug to the comment.",
+      "parentUuid": "4796e534_5c1e9836",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "26881f4b_518aec28",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 6
@@ -220,6 +436,24 @@
       "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "466c2de4_5ed13096",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 1274,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-22T07:36:12Z",
+      "side": 1,
+      "message": "Added the assert.",
+      "parentUuid": "26881f4b_518aec28",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -240,6 +474,24 @@
     },
     {
       "key": {
+        "uuid": "489e63dc_8941890c",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 1279,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-22T07:36:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20a4cff1_e207986d",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4dd4ad5_4d353c9b",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 6
@@ -254,6 +506,24 @@
       "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1754296b_8e0fb3f3",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 1283,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-22T07:36:12Z",
+      "side": 1,
+      "message": "Nice. Even better than using continue :)",
+      "parentUuid": "b4dd4ad5_4d353c9b",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -274,6 +544,24 @@
     },
     {
       "key": {
+        "uuid": "ba4673ef_5ff16044",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 1307,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-22T07:36:12Z",
+      "side": 1,
+      "message": "Renamed to numberOfNonUndefined.",
+      "parentUuid": "241aabcb_17ff1198",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82595215_c15e7e03",
         "filename": "third_party/v8/builtins/array-sort.tq",
         "patchSetId": 6
@@ -288,6 +576,24 @@
       "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d600522d_848e2f81",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 1317,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-22T07:36:12Z",
+      "side": 1,
+      "message": "No, removed.",
+      "parentUuid": "82595215_c15e7e03",
+      "revId": "859de18631dee0a72ded1c8ca3237e0b8a11c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
