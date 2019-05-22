@@ -48,6 +48,9 @@ class V8_EXPORT_PRIVATE DecompressionElimination final
   // Can be used for Any, Signed, and Pointer compressions.
   Reduction ReduceCompress(Node* node);
 
+  // TODO(solanes): write comment
+  Reduction ReducePhi(Node* node);
+
   // Replaces TypedStateValues's input decompressions with their parent node.
   Reduction ReduceTypedStateValues(Node* node);
 
