@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59cabf33_241b6549",
+        "filename": "src/compiler/decompression-elimination.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-05-22T07:17:39Z",
+      "side": 1,
+      "message": "Naming nit: Would not GetCompressedConstantFor be better?",
+      "range": {
+        "startLine": 48,
+        "startChar": 35,
+        "endLine": 48,
+        "endChar": 40
+      },
+      "revId": "8d8ab3c9417dfea501880ac465f0ba0323393064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed054e9d_78a8bddd",
+        "filename": "src/compiler/decompression-elimination.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-05-22T07:17:39Z",
+      "side": 1,
+      "message": "Right, we will have to introduce that one.\n\nHave you looked at the generated code? It would be interesting to see if we can use the constants as immediates.",
+      "range": {
+        "startLine": 58,
+        "startChar": 18,
+        "endLine": 60,
+        "endChar": 65
+      },
+      "revId": "8d8ab3c9417dfea501880ac465f0ba0323393064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
