@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d21132dc_381e6baa",
+        "filename": "src/snapshot/embedded-file-writer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-22T13:26:16Z",
+      "side": 1,
+      "message": "Already done in https://chromium-review.googlesource.com/c/v8/v8/+/1624207 :)",
+      "parentUuid": "8cea0076_3f435f06",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 18
+      },
+      "revId": "f0280f346a09c54a30bef856f608ccd8cbfe5b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08618f9f_5dfa9f64",
         "filename": "src/snapshot/embedded/platform-embedded-file-writer-base.h",
         "patchSetId": 12
@@ -45,6 +69,30 @@
       "revId": "f0280f346a09c54a30bef856f608ccd8cbfe5b2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1be4ac3_649ed3cc",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-base.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-22T13:26:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "08618f9f_5dfa9f64",
+      "range": {
+        "startLine": 41,
+        "startChar": 6,
+        "endLine": 41,
+        "endChar": 36
+      },
+      "revId": "f0280f346a09c54a30bef856f608ccd8cbfe5b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3b3ed140_5e25a400",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-base.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-22T13:26:16Z",
+      "side": 1,
+      "message": "Changed to \u0027\u003d default\u0027, left it in the .h (seems to be common practice in V8 and a separate impl in the .cc feels like overkill to me in this case).",
+      "parentUuid": "0e6f59df_b38ba5db",
+      "range": {
+        "startLine": 43,
+        "startChar": 44,
+        "endLine": 43,
+        "endChar": 46
+      },
+      "revId": "f0280f346a09c54a30bef856f608ccd8cbfe5b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98fd757a_21ee2269",
         "filename": "src/snapshot/embedded/platform-embedded-file-writer-generic.h",
         "patchSetId": 12
@@ -91,6 +163,30 @@
       "revId": "f0280f346a09c54a30bef856f608ccd8cbfe5b2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b28a367_57391812",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-generic.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-22T13:26:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "98fd757a_21ee2269",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 39
+      },
+      "revId": "f0280f346a09c54a30bef856f608ccd8cbfe5b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
