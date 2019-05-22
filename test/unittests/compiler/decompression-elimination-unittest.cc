@@ -251,6 +251,392 @@ TEST_F(DecompressionEliminationTest,
 }
 
 // -----------------------------------------------------------------------------
+// TypedStateValues
+
+TEST_F(DecompressionEliminationTest, TypedStateValuesOneDecompress) {
+  // Skip test if pointer compression is not enabled
+  if (!COMPRESS_POINTERS_BOOL) {
+    return;
+  }
+
+  // Define variables
+  Node* const control = graph()->start();
+  Node* object = Parameter(Type::Any(), 0);
+  Node* effect = graph()->start();
+  Node* index = Parameter(Type::UnsignedSmall(), 1);
+  const int numberOfInputs = 1;
+  const ZoneVector<MachineType>* types =
+      new (graph()->zone()->New(sizeof(ZoneVector<MachineType>)))
+          ZoneVector<MachineType>(numberOfInputs, graph()->zone());
+  SparseInputMask dense = SparseInputMask::Dense();
+
+  const ElementAccess ElementAccesses[] = {
+      {kTaggedBase, kTaggedSize, Type::Any(), MachineType::AnyTagged(),
+       kNoWriteBarrier},
+      {kTaggedBase, kTaggedSize, Type::Any(), MachineType::TaggedSigned(),
+       kNoWriteBarrier},
+      {kTaggedBase, kTaggedSize, Type::Any(), MachineType::TaggedPointer(),
+       kNoWriteBarrier}};
+
+  // For every access
+  for (size_t i = 0; i < arraysize(ElementAccesses); ++i) {
+    // Create the graph
+    Node* load = graph()->NewNode(simplified()->LoadElement(ElementAccesses[i]),
+                                  object, index, effect, control);
+    Node* changeToTagged = graph()->NewNode(
+        machine()->ChangeCompressedPointerToTaggedPointer(), load);
+    Node* typedStateValuesOneDecompress = graph()->NewNode(
+        common()->TypedStateValues(types, dense), changeToTagged);
+
+    // Reduce
+    StrictMock<MockAdvancedReducerEditor> editor;
+    DecompressionElimination decompression_elimination(&editor, graph(),
+                                                       machine(), common());
+    Reduction r =
+        decompression_elimination.Reduce(typedStateValuesOneDecompress);
+    ASSERT_TRUE(r.Changed());
+  }
+}
+
+TEST_F(DecompressionEliminationTest, TypedStateValuesTwoDecompresses) {
+  // Skip test if pointer compression is not enabled
+  if (!COMPRESS_POINTERS_BOOL) {
+    return;
+  }
+
+  // Define variables
+  Node* const control = graph()->start();
+  Node* object = Parameter(Type::Any(), 0);
+  Node* effect = graph()->start();
+  Node* index = Parameter(Type::UnsignedSmall(), 1);
+  const int numberOfInputs = 3;
+  const ZoneVector<MachineType>* types =
+      new (graph()->zone()->New(sizeof(ZoneVector<MachineType>)))
+          ZoneVector<MachineType>(numberOfInputs, graph()->zone());
+  SparseInputMask dense = SparseInputMask::Dense();
+  const ElementAccess ElementAccesses[] = {
+      {kTaggedBase, kTaggedSize, Type::Any(), MachineType::AnyTagged(),
+       kNoWriteBarrier},
+      {kTaggedBase, kTaggedSize, Type::Any(), MachineType::TaggedSigned(),
+       kNoWriteBarrier},
+      {kTaggedBase, kTaggedSize, Type::Any(), MachineType::TaggedPointer(),
+       kNoWriteBarrier}};
+
+  // For every access
+  for (size_t i = 0; i < arraysize(ElementAccesses); ++i) {
+    // Create the graph
+    Node* load1 =
+        graph()->NewNode(simplified()->LoadElement(ElementAccesses[i]), object,
+                         index, effect, control);
+    Node* changeToTagged1 = graph()->NewNode(
+        machine()->ChangeCompressedPointerToTaggedPointer(), load1);
+    Node* load2 =
+        graph()->NewNode(simplified()->LoadElement(ElementAccesses[i]), object,
+                         index, effect, control);
+    Node* changeToTagged2 = graph()->NewNode(
+        machine()->ChangeCompressedPointerToTaggedPointer(), load2);
+    Node* typedStateValuesOneDecompress =
+        graph()->NewNode(common()->TypedStateValues(types, dense),
+                         changeToTagged1, load1, changeToTagged2);
+
+    // Reduce
+    StrictMock<MockAdvancedReducerEditor> editor;
+    DecompressionElimination decompression_elimination(&editor, graph(),
+                                                       machine(), common());
+    Reduction r =
+        decompression_elimination.Reduce(typedStateValuesOneDecompress);
+    ASSERT_TRUE(r.Changed());
+  }
+}
+
+TEST_F(DecompressionEliminationTest, TypedStateValuesAllDecompresses) {
+  // Skip test if pointer compression is not enabled
+  if (!COMPRESS_POINTERS_BOOL) {
+    return;
+  }
+
+  // Define variables
+  Node* const control = graph()->start();
+  Node* object = Parameter(Type::Any(), 0);
+  Node* effect = graph()->start();
+  Node* index = Parameter(Type::UnsignedSmall(), 1);
+  const int numberOfInputs = 3;
+  const ZoneVector<MachineType>* types =
+      new (graph()->zone()->New(sizeof(ZoneVector<MachineType>)))
+          ZoneVector<MachineType>(numberOfInputs, graph()->zone());
+  SparseInputMask dense = SparseInputMask::Dense();
+  const ElementAccess ElementAccesses[] = {
+      {kTaggedBase, kTaggedSize, Type::Any(), MachineType::AnyTagged(),
+       kNoWriteBarrier},
+      {kTaggedBase, kTaggedSize, Type::Any(), MachineType::TaggedSigned(),
+       kNoWriteBarrier},
+      {kTaggedBase, kTaggedSize, Type::Any(), MachineType::TaggedPointer(),
+       kNoWriteBarrier}};
+
+  // For every access
+  for (size_t i = 0; i < arraysize(ElementAccesses); ++i) {
+    // Create the graph
+    Node* load1 =
+        graph()->NewNode(simplified()->LoadElement(ElementAccesses[i]), object,
+                         index, effect, control);
+    Node* changeToTagged1 = graph()->NewNode(
+        machine()->ChangeCompressedPointerToTaggedPointer(), load1);
+    Node* load2 =
+        graph()->NewNode(simplified()->LoadElement(ElementAccesses[i]), object,
+                         index, effect, control);
+    Node* changeToTagged2 = graph()->NewNode(
+        machine()->ChangeCompressedPointerToTaggedPointer(), load2);
+    Node* load3 =
+        graph()->NewNode(simplified()->LoadElement(ElementAccesses[i]), object,
+                         index, effect, control);
+    Node* changeToTagged3 = graph()->NewNode(
+        machine()->ChangeCompressedPointerToTaggedPointer(), load3);
+    Node* typedStateValuesOneDecompress =
+        graph()->NewNode(common()->TypedStateValues(types, dense),
+                         changeToTagged1, changeToTagged2, changeToTagged3);
+
+    // Reduce
+    StrictMock<MockAdvancedReducerEditor> editor;
+    DecompressionElimination decompression_elimination(&editor, graph(),
+                                                       machine(), common());
+    Reduction r =
+        decompression_elimination.Reduce(typedStateValuesOneDecompress);
+    ASSERT_TRUE(r.Changed());
+  }
+}
+
+TEST_F(DecompressionEliminationTest, TypedStateValuesNoDecompresses) {
+  // Skip test if pointer compression is not enabled
+  if (!COMPRESS_POINTERS_BOOL) {
+    return;
+  }
+
+  // Define variables
+  Node* const control = graph()->start();
+  Node* object = Parameter(Type::Any(), 0);
+  Node* effect = graph()->start();
+  Node* index = Parameter(Type::UnsignedSmall(), 1);
+  const int numberOfInputs = 3;
+  const ZoneVector<MachineType>* types =
+      new (graph()->zone()->New(sizeof(ZoneVector<MachineType>)))
+          ZoneVector<MachineType>(numberOfInputs, graph()->zone());
+  SparseInputMask dense = SparseInputMask::Dense();
+  const ElementAccess ElementAccesses[] = {
+      {kTaggedBase, kTaggedSize, Type::Any(), MachineType::AnyTagged(),
+       kNoWriteBarrier},
+      {kTaggedBase, kTaggedSize, Type::Any(), MachineType::TaggedSigned(),
+       kNoWriteBarrier},
+      {kTaggedBase, kTaggedSize, Type::Any(), MachineType::TaggedPointer(),
+       kNoWriteBarrier}};
+
+  // For every access
+  for (size_t i = 0; i < arraysize(ElementAccesses); ++i) {
+    // Create the graph
+    Node* load = graph()->NewNode(simplified()->LoadElement(ElementAccesses[i]),
+                                  object, index, effect, control);
+    Node* typedStateValuesOneDecompress = graph()->NewNode(
+        common()->TypedStateValues(types, dense), load, load, load);
+
+    // Reduce
+    StrictMock<MockAdvancedReducerEditor> editor;
+    DecompressionElimination decompression_elimination(&editor, graph(),
+                                                       machine(), common());
+    Reduction r =
+        decompression_elimination.Reduce(typedStateValuesOneDecompress);
+    ASSERT_FALSE(r.Changed());
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Word64Equal comparison of two decompressions
+
+TEST_F(DecompressionEliminationTest, TwoDecompressionWord64Equal) {
+  // Skip test if pointer compression is not enabled
+  if (!COMPRESS_POINTERS_BOOL) {
+    return;
+  }
+
+  // Define variables
+  Node* const control = graph()->start();
+  Node* object = Parameter(Type::Any(), 0);
+  Node* effect = graph()->start();
+  Node* index = Parameter(Type::UnsignedSmall(), 1);
+
+  const Operator* DecompressionOps[] = {
+      machine()->ChangeCompressedToTagged(),
+      machine()->ChangeCompressedSignedToTaggedSigned(),
+      machine()->ChangeCompressedPointerToTaggedPointer()};
+
+  const ElementAccess ElementAccesses[] = {
+      {kTaggedBase, kTaggedSize, Type::Any(), MachineType::AnyTagged(),
+       kNoWriteBarrier},
+      {kTaggedBase, kTaggedSize, Type::Any(), MachineType::TaggedSigned(),
+       kNoWriteBarrier},
+      {kTaggedBase, kTaggedSize, Type::Any(), MachineType::TaggedPointer(),
+       kNoWriteBarrier}};
+
+  ASSERT_EQ(arraysize(DecompressionOps), arraysize(ElementAccesses));
+
+  // For every decompression (lhs)
+  for (size_t j = 0; j < arraysize(DecompressionOps); ++j) {
+    // For every decompression (rhs)
+    for (size_t k = 0; k < arraysize(DecompressionOps); ++k) {
+      // Create the graph
+      Node* load1 =
+          graph()->NewNode(simplified()->LoadElement(ElementAccesses[j]),
+                           object, index, effect, control);
+      Node* changeToTagged1 = graph()->NewNode(DecompressionOps[j], load1);
+      Node* load2 =
+          graph()->NewNode(simplified()->LoadElement(ElementAccesses[k]),
+                           object, index, effect, control);
+      Node* changeToTagged2 = graph()->NewNode(DecompressionOps[j], load2);
+      Node* comparison = graph()->NewNode(machine()->Word64Equal(),
+                                          changeToTagged1, changeToTagged2);
+      // Reduce
+      Reduction r = Reduce(comparison);
+      ASSERT_TRUE(r.Changed());
+      EXPECT_EQ(r.replacement()->opcode(), IrOpcode::kWord32Equal);
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Word64Equal comparison of decompress and a constant
+
+TEST_F(DecompressionEliminationTest, DecompressionConstantWord64Equal) {
+  // Skip test if pointer compression is not enabled
+  if (!COMPRESS_POINTERS_BOOL) {
+    return;
+  }
+
+  // Define variables
+  Node* const control = graph()->start();
+  Node* object = Parameter(Type::Any(), 0);
+  Node* effect = graph()->start();
+  Node* index = Parameter(Type::UnsignedSmall(), 1);
+
+  const Operator* DecompressionOps[] = {
+      machine()->ChangeCompressedToTagged(),
+      machine()->ChangeCompressedSignedToTaggedSigned(),
+      machine()->ChangeCompressedPointerToTaggedPointer()};
+
+  const ElementAccess ElementAccesses[] = {
+      {kTaggedBase, kTaggedSize, Type::Any(), MachineType::AnyTagged(),
+       kNoWriteBarrier},
+      {kTaggedBase, kTaggedSize, Type::Any(), MachineType::TaggedSigned(),
+       kNoWriteBarrier},
+      {kTaggedBase, kTaggedSize, Type::Any(), MachineType::TaggedPointer(),
+       kNoWriteBarrier}};
+
+  ASSERT_EQ(arraysize(DecompressionOps), arraysize(ElementAccesses));
+
+  const int64_t constants[] = {static_cast<int64_t>(0x0000000000000000),
+                               static_cast<int64_t>(0x0000000000000001),
+                               static_cast<int64_t>(0x0000FFFFFFFF0000),
+                               static_cast<int64_t>(0x7FFFFFFFFFFFFFFF),
+                               static_cast<int64_t>(0x8000000000000000),
+                               static_cast<int64_t>(0x8000000000000001),
+                               static_cast<int64_t>(0x8000FFFFFFFF0000),
+                               static_cast<int64_t>(0x8FFFFFFFFFFFFFFF),
+                               static_cast<int64_t>(0xFFFFFFFFFFFFFFFF)};
+
+  // For every decompression (lhs)
+  for (size_t j = 0; j < arraysize(DecompressionOps); ++j) {
+    // For every constant (rhs)
+    for (size_t k = 0; k < arraysize(constants); ++k) {
+      // Test with both (lhs, rhs) combinations
+      for (bool lhsIsDecompression : {false, true}) {
+        // Create the graph
+        Node* load =
+            graph()->NewNode(simplified()->LoadElement(ElementAccesses[j]),
+                             object, index, effect, control);
+        Node* changeToTagged = graph()->NewNode(DecompressionOps[j], load);
+        Node* constant =
+            graph()->NewNode(common()->Int64Constant(constants[k]));
+
+        Node* lhs = lhsIsDecompression ? changeToTagged : constant;
+        Node* rhs = lhsIsDecompression ? constant : changeToTagged;
+        Node* comparison = graph()->NewNode(machine()->Word64Equal(), lhs, rhs);
+        // Reduce
+        Reduction r = Reduce(comparison);
+        ASSERT_TRUE(r.Changed());
+        EXPECT_EQ(r.replacement()->opcode(), IrOpcode::kWord32Equal);
+      }
+    }
+  }
+}
+
+TEST_F(DecompressionEliminationTest, DecompressionHeapConstantWord64Equal) {
+  // Skip test if pointer compression is not enabled
+  if (!COMPRESS_POINTERS_BOOL) {
+    return;
+  }
+
+  // Define variables
+  Node* const control = graph()->start();
+  Node* object = Parameter(Type::Any(), 0);
+  Node* effect = graph()->start();
+  Node* index = Parameter(Type::UnsignedSmall(), 1);
+
+  const Operator* DecompressionOps[] = {
+      machine()->ChangeCompressedToTagged(),
+      machine()->ChangeCompressedSignedToTaggedSigned(),
+      machine()->ChangeCompressedPointerToTaggedPointer()};
+
+  const ElementAccess ElementAccesses[] = {
+      {kTaggedBase, kTaggedSize, Type::Any(), MachineType::AnyTagged(),
+       kNoWriteBarrier},
+      {kTaggedBase, kTaggedSize, Type::Any(), MachineType::TaggedSigned(),
+       kNoWriteBarrier},
+      {kTaggedBase, kTaggedSize, Type::Any(), MachineType::TaggedPointer(),
+       kNoWriteBarrier}};
+
+  ASSERT_EQ(arraysize(DecompressionOps), arraysize(ElementAccesses));
+
+  const Handle<HeapNumber> heapConstants[] = {
+      factory()->NewHeapNumber(0.0),
+      factory()->NewHeapNumber(-0.0),
+      factory()->NewHeapNumber(11.2),
+      factory()->NewHeapNumber(-11.2),
+      factory()->NewHeapNumber(3.1415 + 1.4142),
+      factory()->NewHeapNumber(3.1415 - 1.4142),
+      factory()->NewHeapNumber(0x0000000000000000),
+      factory()->NewHeapNumber(0x0000000000000001),
+      factory()->NewHeapNumber(0x0000FFFFFFFF0000),
+      factory()->NewHeapNumber(0x7FFFFFFFFFFFFFFF),
+      factory()->NewHeapNumber(0x8000000000000000),
+      factory()->NewHeapNumber(0x8000000000000001),
+      factory()->NewHeapNumber(0x8000FFFFFFFF0000),
+      factory()->NewHeapNumber(0x8FFFFFFFFFFFFFFF),
+      factory()->NewHeapNumber(0xFFFFFFFFFFFFFFFF)};
+
+  // For every decompression (lhs)
+  for (size_t j = 0; j < arraysize(DecompressionOps); ++j) {
+    // For every constant (rhs)
+    for (size_t k = 0; k < arraysize(heapConstants); ++k) {
+      // Test with both (lhs, rhs) combinations
+      for (bool lhsIsDecompression : {false, true}) {
+        // Create the graph
+        Node* load =
+            graph()->NewNode(simplified()->LoadElement(ElementAccesses[j]),
+                             object, index, effect, control);
+        Node* changeToTagged = graph()->NewNode(DecompressionOps[j], load);
+        Node* constant =
+            graph()->NewNode(common()->HeapConstant(heapConstants[k]));
+
+        Node* lhs = lhsIsDecompression ? changeToTagged : constant;
+        Node* rhs = lhsIsDecompression ? constant : changeToTagged;
+        Node* comparison = graph()->NewNode(machine()->Word64Equal(), lhs, rhs);
+        // Reduce
+        Reduction r = Reduce(comparison);
+        ASSERT_TRUE(r.Changed());
+        EXPECT_EQ(r.replacement()->opcode(), IrOpcode::kWord32Equal);
+      }
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
 // Word64Equal comparison of two decompressions
 
 TEST_F(DecompressionEliminationTest, TwoDecompressionWord64Equal) {
