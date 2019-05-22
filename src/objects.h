@@ -170,6 +170,8 @@
 //           - PromiseRejectReactionJobTask
 //         - PromiseResolveThenableJobTask
 //       - Module
+//         - JSModule
+//         - SyntheticModule
 //       - ModuleInfoEntry
 //     - FeedbackCell
 //     - FeedbackVector

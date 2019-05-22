@@ -14,10 +14,11 @@
 #include "src/objects/bigint.h"
 #include "src/objects/js-collection.h"
 #include "src/objects/js-generator.h"
+#include "src/objects/js-module.h"
 #include "src/objects/js-promise.h"
 #include "src/objects/js-proxy.h"
-#include "src/objects/module.h"
 #include "src/objects/shared-function-info.h"
+#include "src/objects/synthetic-module.h"
 
 #include "src/objects/templates.h"
 
@@ -114,6 +115,8 @@ class RegisteredExtension {
   V(UnboundModuleScript, SharedFunctionInfo)   \
   V(UnboundScript, SharedFunctionInfo)         \
   V(Module, Module)                            \
+  V(JSModule, JSModule)                        \
+  V(SyntheticModule, SyntheticModule)          \
   V(Function, JSReceiver)                      \
   V(Message, JSMessageObject)                  \
   V(Context, Context)                          \
@@ -146,6 +149,10 @@ class Utils {
       v8::internal::Handle<v8::internal::Object> obj);
   static inline Local<Module> ToLocal(
       v8::internal::Handle<v8::internal::Module> obj);
+  static inline Local<JSModule> ToLocal(
+      v8::internal::Handle<v8::internal::JSModule> obj);
+  static inline Local<SyntheticModule> ToLocal(
+      v8::internal::Handle<v8::internal::SyntheticModule> obj);
   static inline Local<Name> ToLocal(
       v8::internal::Handle<v8::internal::Name> obj);
   static inline Local<String> ToLocal(
