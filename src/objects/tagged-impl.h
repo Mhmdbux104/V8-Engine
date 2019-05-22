@@ -8,6 +8,7 @@
 #include "include/v8-internal.h"
 #include "include/v8.h"
 #include "src/globals.h"
+#include "src/objects/object-list-macros.h"
 
 namespace v8 {
 namespace internal {
@@ -23,7 +24,15 @@ namespace internal {
 template <HeapObjectReferenceType kRefType, typename StorageType>
 class TaggedImpl {
  public:
+  static_assert(std::is_same<StorageType, Address>::value ||
+                    std::is_same<StorageType, Tagged_t>::value,
+                "StorageType must be either Address or Tagged_t");
+
   static const bool kCanBeWeak = kRefType == HeapObjectReferenceType::WEAK;
+
+  static const bool kIsFull = std::is_same<StorageType, Address>::value;
+  static const bool kIsCompressed = (kTaggedSize < kSystemPointerSize) &&
+                                    std::is_same<StorageType, Tagged_t>::value;
 
   constexpr TaggedImpl() : ptr_{} {}
   explicit constexpr TaggedImpl(StorageType ptr) : ptr_(ptr) {}
@@ -88,41 +97,64 @@ class TaggedImpl {
     return kCanBeWeak && HAS_WEAK_HEAP_OBJECT_TAG(ptr_);
   }
 
+  //
+  // The following set of methods get HeapObject out of the tagged value
+  // which may involve decompression in this case  requires
+  //
+
   // If this tagged value is a strong pointer to a HeapObject, returns true and
   // sets *result. Otherwise returns false.
   inline bool GetHeapObjectIfStrong(HeapObject* result) const;
+  inline bool GetHeapObjectIfStrong(ROOT_PARAM, HeapObject* result) const;
 
   // DCHECKs that this tagged value is a strong pointer to a HeapObject and
   // returns the HeapObject.
   inline HeapObject GetHeapObjectAssumeStrong() const;
+  inline HeapObject GetHeapObjectAssumeStrong(ROOT_PARAM) const;
 
   // If this tagged value is a weak pointer to a HeapObject, returns true and
   // sets *result. Otherwise returns false.
   inline bool GetHeapObjectIfWeak(HeapObject* result) const;
+  inline bool GetHeapObjectIfWeak(ROOT_PARAM, HeapObject* result) const;
 
   // DCHECKs that this tagged value is a weak pointer to a HeapObject and
   // returns the HeapObject.
   inline HeapObject GetHeapObjectAssumeWeak() const;
+  inline HeapObject GetHeapObjectAssumeWeak(ROOT_PARAM) const;
 
   // If this tagged value is a strong or weak pointer to a HeapObject, returns
   // true and sets *result. Otherwise returns false.
   inline bool GetHeapObject(HeapObject* result) const;
+  inline bool GetHeapObject(ROOT_PARAM, HeapObject* result) const;
+
   inline bool GetHeapObject(HeapObject* result,
+                            HeapObjectReferenceType* reference_type) const;
+  inline bool GetHeapObject(ROOT_PARAM, HeapObject* result,
                             HeapObjectReferenceType* reference_type) const;
 
   // DCHECKs that this tagged value is a strong or a weak pointer to a
   // HeapObject and returns the HeapObject.
   inline HeapObject GetHeapObject() const;
+  inline HeapObject GetHeapObject(ROOT_PARAM) const;
 
   // DCHECKs that this tagged value is a strong or a weak pointer to a
   // HeapObject or a Smi and returns the HeapObject or Smi.
   inline Object GetHeapObjectOrSmi() const;
+  inline Object GetHeapObjectOrSmi(ROOT_PARAM) const;
 
+  // Cast operation is available only for full non-weak tagged values.
   template <typename T>
   T cast() const {
+    if (kIsCompressed) UNREACHABLE();
     DCHECK(!HAS_WEAK_HEAP_OBJECT_TAG(ptr_));
     return T::cast(Object(ptr_));
   }
+
+#define IS_TYPE_FUNCTION_DECL(Type, Value)         \
+  V8_INLINE bool Is##Type(Isolate* isolate) const; \
+  V8_INLINE bool Is##Type(ReadOnlyRoots roots) const;
+  ODDBALL_LIST(IS_TYPE_FUNCTION_DECL)
+#undef IS_TYPE_FUNCTION_DECL
 
   // Prints this object without details.
   void ShortPrint(FILE* out = stdout);
