@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "437741d9_93871ac7",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-05-22T19:19:42Z",
+      "side": 1,
+      "message": "This conditional will be removed in favor of Georg\u0027s pending CL.",
+      "range": {
+        "startLine": 950,
+        "startChar": 4,
+        "endLine": 950,
+        "endChar": 15
+      },
+      "revId": "17db098324ed974ff42362f71bc85aa26fb0a4e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
