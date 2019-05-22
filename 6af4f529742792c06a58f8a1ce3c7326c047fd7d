@@ -16,6 +16,24 @@
       "revId": "6af4f529742792c06a58f8a1ce3c7326c047fd7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "117547cf_c83169fc",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 1279,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-22T12:10:02Z",
+      "side": 1,
+      "message": "Forgot to enable it for Torque files xD",
+      "parentUuid": "f7466555_73b65c2b",
+      "revId": "6af4f529742792c06a58f8a1ce3c7326c047fd7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
