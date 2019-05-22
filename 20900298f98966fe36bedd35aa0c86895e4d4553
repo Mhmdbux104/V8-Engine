@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91e5d338_61e49036",
+        "filename": "test/cctest/wasm/wasm-run-utils.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-22T13:48:48Z",
+      "side": 1,
+      "message": "Not sure what purpose this field serves. Would this be replaced by a {SignatureMap::is_frozen()} accessor? Or would that we weaker for some reason I don\u0027t see?",
+      "revId": "20900298f98966fe36bedd35aa0c86895e4d4553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
