@@ -234,6 +234,11 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> Invoke(Isolate* isolate,
     return isolate->factory()->undefined_value();
   }
 
+  if (isolate->context()->native_context()->frozen()->value()) {
+    // TODO(hajimehoshi): Fix test crashes.
+    // TODO(hajimehoshi): Implement this.
+  }
+
   // Placeholder for return value.
   Object value;
 
