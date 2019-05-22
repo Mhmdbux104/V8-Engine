@@ -62,7 +62,7 @@ static const std::vector<PatternItem> BuildPatternItems() {
   const std::vector<const char*> k2DigitNumeric = {"2-digit", "numeric"};
   const std::vector<const char*> kNarrowLongShort2DigitNumeric = {
       "narrow", "long", "short", "2-digit", "numeric"};
-  const std::vector<PatternItem> kPatternItems = {
+  std::vector<PatternItem> items = {
       PatternItem("weekday",
                   {{"EEEEE", "narrow"},
                    {"EEEE", "long"},
@@ -75,37 +75,59 @@ static const std::vector<PatternItem> BuildPatternItems() {
                   {{"GGGGG", "narrow"}, {"GGGG", "long"}, {"GGG", "short"}},
                   kNarrowLongShort),
       PatternItem("year", {{"yy", "2-digit"}, {"y", "numeric"}},
-                  k2DigitNumeric),
-      // Sometimes we get L instead of M for month - standalone name.
-      PatternItem("month",
-                  {{"MMMMM", "narrow"},
-                   {"MMMM", "long"},
-                   {"MMM", "short"},
-                   {"MM", "2-digit"},
-                   {"M", "numeric"},
-                   {"LLLLL", "narrow"},
-                   {"LLLL", "long"},
-                   {"LLL", "short"},
-                   {"LL", "2-digit"},
-                   {"L", "numeric"}},
-                  kNarrowLongShort2DigitNumeric),
-      PatternItem("day", {{"dd", "2-digit"}, {"d", "numeric"}}, k2DigitNumeric),
-      PatternItem("hour",
-                  {{"HH", "2-digit"},
-                   {"H", "numeric"},
-                   {"hh", "2-digit"},
-                   {"h", "numeric"},
-                   {"kk", "2-digit"},
-                   {"k", "numeric"},
-                   {"KK", "2-digit"},
-                   {"K", "numeric"}},
-                  k2DigitNumeric),
-      PatternItem("minute", {{"mm", "2-digit"}, {"m", "numeric"}},
-                  k2DigitNumeric),
-      PatternItem("second", {{"ss", "2-digit"}, {"s", "numeric"}},
-                  k2DigitNumeric),
-      PatternItem("timeZoneName", {{"zzzz", "long"}, {"z", "short"}},
-                  kLongShort)};
+                  k2DigitNumeric)};
+  if (FLAG_harmony_intl_dateformat_quarter) {
+    items.push_back(PatternItem("quarter",
+                                {{"QQQQQ", "narrow"},
+                                 {"QQQQ", "long"},
+                                 {"QQQ", "short"},
+                                 {"qqqqq", "narrow"},
+                                 {"qqqq", "long"},
+                                 {"qqq", "short"}},
+                                kNarrowLongShort));
+  }
+  // Sometimes we get L instead of M for month - standalone name.
+  items.push_back(PatternItem("month",
+                              {{"MMMMM", "narrow"},
+                               {"MMMM", "long"},
+                               {"MMM", "short"},
+                               {"MM", "2-digit"},
+                               {"M", "numeric"},
+                               {"LLLLL", "narrow"},
+                               {"LLLL", "long"},
+                               {"LLL", "short"},
+                               {"LL", "2-digit"},
+                               {"L", "numeric"}},
+                              kNarrowLongShort2DigitNumeric));
+  items.push_back(PatternItem("day", {{"dd", "2-digit"}, {"d", "numeric"}},
+                              k2DigitNumeric));
+  if (FLAG_harmony_intl_dateformat_day_period) {
+    items.push_back(PatternItem("dayPeriod",
+                                {{"BBBBB", "narrow"},
+                                 {"bbbbb", "narrow"},
+                                 {"BBBB", "long"},
+                                 {"bbbb", "long"},
+                                 {"B", "short"},
+                                 {"b", "short"}},
+                                kNarrowLongShort));
+  }
+  items.push_back(PatternItem("hour",
+                              {{"HH", "2-digit"},
+                               {"H", "numeric"},
+                               {"hh", "2-digit"},
+                               {"h", "numeric"},
+                               {"kk", "2-digit"},
+                               {"k", "numeric"},
+                               {"KK", "2-digit"},
+                               {"K", "numeric"}},
+                              k2DigitNumeric));
+  items.push_back(PatternItem("minute", {{"mm", "2-digit"}, {"m", "numeric"}},
+                              k2DigitNumeric));
+  items.push_back(PatternItem("second", {{"ss", "2-digit"}, {"s", "numeric"}},
+                              k2DigitNumeric));
+  items.push_back(PatternItem("timeZoneName",
+                              {{"zzzz", "long"}, {"z", "short"}}, kLongShort));
+  const std::vector<PatternItem> kPatternItems = items;
   return kPatternItems;
 }
 
@@ -348,6 +370,16 @@ Handle<String> DateTimeStyleAsString(Isolate* isolate,
   }
 }
 
+int MillisecondDigitsFromPattern(const std::string& pattern) {
+  int result = 0;
+  for (size_t i = 0; i < pattern.length() && result < 3; i++) {
+    if (pattern[i] == 'S') {
+      result++;
+    }
+  }
+  return result;
+}
+
 }  // namespace
 
 // ecma402 #sec-intl.datetimeformat.prototype.resolvedoptions
@@ -495,6 +527,7 @@ MaybeHandle<JSObject> JSDateTimeFormat::ResolvedOptions(
     }
   }
 
+  bool has_second = false;
   // If dateStyle and timeStyle are undefined, then internal slots
   // listed in "Table 1: Components of date and time formats" will be set
   // in Step 33.f.iii.1 of InitializeDateTimeFormat
@@ -509,6 +542,9 @@ MaybeHandle<JSObject> JSDateTimeFormat::ResolvedOptions(
                     factory->NewStringFromAsciiChecked(pair.value.c_str()),
                     Just(kDontThrow))
                     .FromJust());
+          if (item.property == "second") {
+            has_second = true;
+          }
           break;
         }
       }
@@ -530,6 +566,13 @@ MaybeHandle<JSObject> JSDateTimeFormat::ResolvedOptions(
               isolate, options, factory->timeStyle_string(),
               DateTimeStyleAsString(isolate, date_time_format->time_style()),
               Just(kDontThrow))
+              .FromJust());
+  }
+  if (FLAG_harmony_intl_dateformat_millisecond_digits && has_second) {
+    int msd = MillisecondDigitsFromPattern(pattern);
+    CHECK(JSReceiver::CreateDataProperty(
+              isolate, options, factory->millisecondDigits_string(),
+              factory->NewNumberFromInt(msd), Just(kDontThrow))
               .FromJust());
   }
 
@@ -743,8 +786,11 @@ MaybeHandle<JSObject> JSDateTimeFormat::ToDateTimeOptions(
   // 4. If required is "date" or "any", then
   if (required == RequiredOption::kAny || required == RequiredOption::kDate) {
     // a. For each of the property names "weekday", "year", "month", "day", do
-    const std::vector<std::string> list({"weekday", "year", "month", "day"});
-    Maybe<bool> maybe_needs_default = NeedsDefault(isolate, options, list);
+    const std::vector<std::string> list1({"weekday", "year", "month", "day"});
+    const std::vector<std::string> list2(
+        {"weekday", "year", "quarter", "month", "day"});
+    Maybe<bool> maybe_needs_default = NeedsDefault(
+        isolate, options, FLAG_harmony_intl_dateformat_quarter ? list2 : list1);
     MAYBE_RETURN(maybe_needs_default, Handle<JSObject>());
     needs_default = maybe_needs_default.FromJust();
   }
@@ -752,8 +798,19 @@ MaybeHandle<JSObject> JSDateTimeFormat::ToDateTimeOptions(
   // 5. If required is "time" or "any", then
   if (required == RequiredOption::kAny || required == RequiredOption::kTime) {
     // a. For each of the property names "hour", "minute", "second", do
-    const std::vector<std::string> list({"hour", "minute", "second"});
-    Maybe<bool> maybe_needs_default = NeedsDefault(isolate, options, list);
+    const std::vector<std::string> list1({"hour", "minute", "second"});
+    const std::vector<std::string> list2(
+        {"dayPeriod", "hour", "minute", "second"});
+    const std::vector<std::string> list3(
+        {"hour", "minute", "second", "millisecondDigits"});
+    const std::vector<std::string> list4(
+        {"dayPeriod", "hour", "minute", "second", "millisecondDigits"});
+    Maybe<bool> maybe_needs_default = NeedsDefault(
+        isolate, options,
+        FLAG_harmony_intl_dateformat_day_period
+            ? (FLAG_harmony_intl_dateformat_millisecond_digits ? list4 : list2)
+            : (FLAG_harmony_intl_dateformat_millisecond_digits ? list3
+                                                               : list1));
     MAYBE_RETURN(maybe_needs_default, Handle<JSObject>());
     needs_default &= maybe_needs_default.FromJust();
   }
@@ -1400,6 +1457,7 @@ MaybeHandle<JSDateTimeFormat> JSDateTimeFormat::Initialize(
   // 33. Else,
   if (icu_date_format.get() == nullptr) {
     bool has_hour_option = false;
+    bool has_second_option = false;
     // b. For each row of Table 5, except the header row, do
     std::string skeleton;
     for (const PatternData& item : GetPatternData(hc)) {
@@ -1418,6 +1476,20 @@ MaybeHandle<JSDateTimeFormat> JSDateTimeFormat::Initialize(
         DCHECK_NOT_NULL(input.get());
         // iii. Set opt.[[<prop>]] to value.
         skeleton += item.map.find(input.get())->second;
+        if (FLAG_harmony_intl_dateformat_millisecond_digits) {
+          if (item.property == "second") {
+            has_second_option = true;
+          }
+        }
+      }
+    }
+    if (has_second_option) {
+      Maybe<int> maybe_msd =
+          Intl::GetNumberOption(isolate, options, "millisecondDigits", 0, 3, 0);
+      MAYBE_RETURN(maybe_msd, MaybeHandle<JSDateTimeFormat>());
+      int msd = maybe_msd.FromJust();
+      for (int i = 0; i < msd; i++) {
+        skeleton += "S";
       }
     }
 
@@ -1517,6 +1589,9 @@ Handle<String> IcuDateFieldIdToDateType(int32_t field_id, Isolate* isolate) {
     case UDAT_EXTENDED_YEAR_FIELD:
     case UDAT_YEAR_NAME_FIELD:
       return isolate->factory()->year_string();
+    case UDAT_QUARTER_FIELD:
+    case UDAT_STANDALONE_QUARTER_FIELD:
+      return isolate->factory()->quarter_string();
     case UDAT_MONTH_FIELD:
     case UDAT_STANDALONE_MONTH_FIELD:
       return isolate->factory()->month_string();
@@ -1536,6 +1611,8 @@ Handle<String> IcuDateFieldIdToDateType(int32_t field_id, Isolate* isolate) {
     case UDAT_STANDALONE_DAY_FIELD:
       return isolate->factory()->weekday_string();
     case UDAT_AM_PM_FIELD:
+    case UDAT_AM_PM_MIDNIGHT_NOON_FIELD:
+    case UDAT_FLEXIBLE_DAY_PERIOD_FIELD:
       return isolate->factory()->dayPeriod_string();
     case UDAT_TIMEZONE_FIELD:
     case UDAT_TIMEZONE_RFC_FIELD:
@@ -1547,6 +1624,8 @@ Handle<String> IcuDateFieldIdToDateType(int32_t field_id, Isolate* isolate) {
       return isolate->factory()->timeZoneName_string();
     case UDAT_ERA_FIELD:
       return isolate->factory()->era_string();
+    case UDAT_FRACTIONAL_SECOND_FIELD:
+      return isolate->factory()->fractionalSecond_string();
     default:
       // Other UDAT_*_FIELD's cannot show up because there is no way to specify
       // them via options of Intl.DateTimeFormat.
