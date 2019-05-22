@@ -180,6 +180,9 @@ namespace internal {
   T(ProxyDeletePropertyNonConfigurable,                                        \
     "'deleteProperty' on proxy: trap returned truish for property '%' which "  \
     "is non-configurable in the proxy target")                                 \
+  T(ProxyDeletePropertyNonExtensible,                                          \
+    "'deleteProperty' on proxy: trap returned truish for property '%' which "  \
+    "is non-extensible in the proxy target")                                   \
   T(ProxyGetNonConfigurableData,                                               \
     "'get' on proxy: property '%' is a read-only and "                         \
     "non-configurable data property on the proxy target but the proxy "        \
