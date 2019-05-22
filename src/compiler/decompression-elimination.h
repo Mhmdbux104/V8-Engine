@@ -52,6 +52,13 @@ class V8_EXPORT_PRIVATE DecompressionElimination final
   // all of the Phi's inputs are Decompress nodes.
   Reduction ReducePhi(Node* node);
 
+  // Removes constant compressions before stores when the constant is being
+  // used as the store's value, going from
+  //     Constant <- Compress <- Store
+  // to
+  //     Compressed_Constant <- Store
+  Reduction ReduceStore(Node* node);
+
   // Replaces TypedStateValues's input decompressions with their parent node.
   Reduction ReduceTypedStateValues(Node* node);
 
