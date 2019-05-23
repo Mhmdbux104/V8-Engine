@@ -640,6 +640,12 @@ TNode<IntPtrT> CodeStubAssembler::TryIntPtrAdd(TNode<IntPtrT> a,
   return Projection<0>(pair);
 }
 
+CodeStubAssembler::UintPtrWithCarryResult
+CodeStubAssembler::UintPtrAddWithCarry(TNode<UintPtrT> a, TNode<UintPtrT> b) {
+  TNode<PairT<UintPtrT, BoolT>> pair = UintPtrAddWithOverflow(a, b);
+  return UintPtrWithCarryResult{Projection<0>(pair), Projection<1>(pair)};
+}
+
 TNode<IntPtrT> CodeStubAssembler::TryIntPtrSub(TNode<IntPtrT> a,
                                                TNode<IntPtrT> b,
                                                Label* if_overflow) {
@@ -3155,12 +3161,12 @@ TNode<BigInt> CodeStubAssembler::AllocateBigInt(TNode<IntPtrT> length) {
 TNode<BigInt> CodeStubAssembler::AllocateRawBigInt(TNode<IntPtrT> length) {
   // This is currently used only for 64-bit wide BigInts. If more general
   // applicability is required, a large-object check must be added.
-  CSA_ASSERT(this, UintPtrLessThan(length, IntPtrConstant(3)));
+  // CSA_ASSERT(this, UintPtrLessThan(length, IntPtrConstant(3)));
 
   TNode<IntPtrT> size =
       IntPtrAdd(IntPtrConstant(BigInt::kHeaderSize),
                 Signed(WordShl(length, kSystemPointerSizeLog2)));
-  Node* raw_result = Allocate(size, kNone);
+  Node* raw_result = Allocate(size, kAllowLargeObjectAllocation);
   StoreMapNoWriteBarrier(raw_result, RootIndex::kBigIntMap);
   if (FIELD_SIZE(BigInt::kOptionalPaddingOffset) != 0) {
     DCHECK_EQ(4, FIELD_SIZE(BigInt::kOptionalPaddingOffset));
