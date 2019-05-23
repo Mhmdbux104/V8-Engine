@@ -286,6 +286,30 @@
       "revId": "a3d78e56c74227cc304cadbcc35836bbb18a6b6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd776d2a_ea0bdefb",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4245,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-05-23T15:40:18Z",
+      "side": 1,
+      "message": "We\u0027ll only know whether something like `this.#foo` is loading a method or a private field after scope analysis reveals what `#foo` is referencing here. When building the AST we do not know yet where it should be loaded from.",
+      "parentUuid": "0a5f6736_d7b4bb61",
+      "range": {
+        "startLine": 4244,
+        "startChar": 8,
+        "endLine": 4245,
+        "endChar": 50
+      },
+      "revId": "a3d78e56c74227cc304cadbcc35836bbb18a6b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
