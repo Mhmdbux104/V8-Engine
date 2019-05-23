@@ -971,6 +971,11 @@ Node* CodeAssembler::AtomicLoad(MachineType type, Node* base, Node* offset) {
   return raw_assembler()->AtomicLoad(type, base, offset);
 }
 
+Node* CodeAssembler::LoadFromObject(MachineType type, TNode<HeapObject> object,
+                                    TNode<IntPtrT> offset) {
+  return raw_assembler()->LoadFromObject(type, object, offset);
+}
+
 TNode<Object> CodeAssembler::LoadRoot(RootIndex root_index) {
   if (RootsTable::IsImmortalImmovable(root_index)) {
     Handle<Object> root = isolate()->root_handle(root_index);
@@ -994,6 +999,21 @@ TNode<Object> CodeAssembler::LoadRoot(RootIndex root_index) {
 Node* CodeAssembler::Store(Node* base, Node* value) {
   return raw_assembler()->Store(MachineRepresentation::kTagged, base, value,
                                 kFullWriteBarrier);
+}
+
+void CodeAssembler::StoreToObject(MachineRepresentation rep,
+                                  TNode<HeapObject> object,
+                                  TNode<IntPtrT> offset, Node* value,
+                                  bool full_write_barrier) {
+  WriteBarrierKind write_barrier;
+  if (full_write_barrier) {
+    write_barrier = WriteBarrierKind::kFullWriteBarrier;
+  } else if (CanBeTaggedPointer(rep)) {
+    write_barrier = WriteBarrierKind::kAssertNoWriteBarrier;
+  } else {
+    write_barrier = WriteBarrierKind::kNoWriteBarrier;
+  }
+  raw_assembler()->StoreToObject(rep, object, offset, value, write_barrier);
 }
 
 void CodeAssembler::OptimizedStoreField(MachineRepresentation rep,
