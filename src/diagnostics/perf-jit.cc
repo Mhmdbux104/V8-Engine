@@ -34,7 +34,7 @@
 #include "src/diagnostics/eh-frame.h"
 #include "src/objects/objects-inl.h"
 #include "src/ostreams.h"
-#include "src/snapshot/embedded-data.h"
+#include "src/snapshot/embedded/embedded-data.h"
 #include "src/wasm/wasm-code-manager.h"
 
 #if V8_OS_LINUX
