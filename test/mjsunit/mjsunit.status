@@ -896,10 +896,10 @@
 }],  # 'arch == ppc64'
 
 ##############################################################################
-['arch == s390x', {
+['arch == s390x or system == aix', {
   # stack overflow
   'regress/regress-crbug-178790': [PASS, ['mode == debug', SKIP]],
-}],  # 'arch == s390x'
+}],  # 'arch == s390x or system == aix'
 
 ##############################################################################
 ['variant == stress', {
