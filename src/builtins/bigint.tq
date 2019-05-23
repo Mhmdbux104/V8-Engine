@@ -8,9 +8,9 @@
 // in global namespace
 @noVerifier
 extern class BigIntBase extends HeapObject generates 'TNode<BigInt>' {
-  bitfield: int32;
+  bitfield: uint32;
   optional_padding: int32;
-  digits: uintptr;
+  digits: intptr;
 }
 
 type BigInt extends BigIntBase;
@@ -124,38 +124,6 @@ namespace bigint {
     return false;
   }
 
-  macro DigitAdd(x: uintptr, y: uintptr): DigitResult {
-    const result: uintptr = x + y;
-    let handover: uintptr = 0;
-    if (result < x) {
-      ++handover;
-    }
-    //    const handover: uintptr = result < x ? 1 : 0;
-    return DigitResult{result, handover: handover};
-  }
-
-  // macro DigitAdd3(x: uintptr, y: uintptr, carry: uintptr): DigitResult {
-  //   // TODO(nicohartmann): check whether we can use platform supported
-  //   2-digit types here if constexpr(HaveTwoDigitType()) {
-  //     assert(false);
-  //   }
-  //   let newCarry: uintptr = 0;
-  //   let sum = x + y;
-
-  //   if(sum < x) {
-  //     ++newCarry;
-  //   }
-  //   const sumxy = sum;
-  //   sum += carry;
-  //   if(sum < sumxy) {
-  //     ++newCarry;
-  //   }
-  //   return DigitResult{
-  //     result: sum,
-  //     handover: newCarry
-  //   };
-  // }
-
   macro DigitSub(x: uintptr, y: uintptr, borrow: uintptr): DigitResult {
     // TODO(nicohartmann): check whether we can use platform supported 2-digit
     // types here
@@ -199,24 +167,31 @@ namespace bigint {
     let digitResult = DigitResult{result: 0, handover: 0};
     let i: intptr = 0;
     for (; i < ylength; ++i) {
-      digitResult = DigitAdd(LoadBigIntDigit(x, i), digitResult.handover);
-      digitResult = DigitAdd(LoadBigIntDigit(y, i), digitResult.result);
-      StoreBigIntDigit(result, i, digitResult.result);
+      const r1: UintPtrWithCarryResult =
+          UintPtrAddWithCarry(LoadBigIntDigit(x, i), digitResult.handover);
+      const r2: UintPtrWithCarryResult =
+          UintPtrAddWithCarry(r1.result, LoadBigIntDigit(y, i));
+      digitResult.handover = Convert<uintptr>(
+          Unsigned(Convert<int32>(r1.carry) + Convert<int32>(r2.carry)));
+      StoreBigIntDigit(result, i, r2.result);
     }
 
     for (; i < xlength; ++i) {
-      digitResult = DigitAdd(LoadBigIntDigit(x, i), digitResult.handover);
-      StoreBigIntDigit(result, i, digitResult.result);
+      const r1: UintPtrWithCarryResult =
+          UintPtrAddWithCarry(LoadBigIntDigit(x, i), digitResult.handover);
+      digitResult.handover =
+          Convert<uintptr>(Unsigned(Convert<int32>(r1.carry)));
+      StoreBigIntDigit(result, i, r1.result);
     }
-
     StoreBigIntDigit(result, i, digitResult.handover);
+
     return MakeImmutable(result);
   }
 
   macro MutableBigIntAbsoluteAdd(implicit context: Context)(
       x: BigInt, y: BigInt, resultSign: bool): BigInt {
-    const xlength = DecodeBigIntLength(x);
-    const ylength = DecodeBigIntLength(y);
+    const xlength = Convert<intptr>(DecodeBigIntLength(x));
+    const ylength = Convert<intptr>(DecodeBigIntLength(y));
 
     if (xlength < ylength) {
       return MutableBigIntAbsoluteAddImpl(y, x, resultSign, ylength, xlength);
