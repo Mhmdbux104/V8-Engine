@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "23d44d7c_b56eb720",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-05-23T15:11:34Z",
+      "side": 1,
+      "message": "Usually we put the V8-specific prefixes in the macros.h file and prefix them with \"V8PRI\" to avoid clashes. Should we do that in this case as well? WDYT?",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 15
+      },
+      "revId": "ce655102f65703a541ff7d8eaa61b3aa46fbbd0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4afdc185_20103e4c",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 1
