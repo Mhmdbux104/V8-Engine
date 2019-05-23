@@ -377,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "5cd1e34d_e8f6faa7",
+        "filename": "src/compiler/serializer-for-background-compilation.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-05-23T20:36:29Z",
+      "side": 1,
+      "message": "Yeah, I think so, however Georg raises a good point about the move of CallRuntime down into the more relaxed CLEAR_ACCUMULATOR_LIST list. I\u0027ll go ahead and reply now with my question to y\u0027all reviewers on the CallRuntime question.",
+      "parentUuid": "028bcd57_55180f40",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 22
+      },
+      "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2da0d49c_435ea0bc",
         "filename": "src/compiler/serializer-for-background-compilation.h",
         "patchSetId": 10
@@ -388,6 +412,24 @@
       "writtenOn": "2019-05-23T15:49:29Z",
       "side": 1,
       "message": "Was this needed for any tests? Runtime calls can be very powerful.",
+      "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34b694b0_8f9a8eae",
+        "filename": "src/compiler/serializer-for-background-compilation.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-05-23T20:36:29Z",
+      "side": 1,
+      "message": "I have 8 test failures in this case. For example, in one test we have the following sequence:\n\nCreateFunctionContext\nPushContext r2         (sets the new virtual context in context reg, moves old one to r2)\n...\nCallRuntime\nCallRuntime\n...\nLdaImmutableContextSlot r2, ...   (hopes to load a slot from r2)\n\nIf we keep CallRuntime in the clear environment list, then we throw away the hint in r2.\nI can\u0027t imagine making that work -- I think if we risk leaving bad hints laying around, then we\u0027ll have to admit runtime functions on an as-needed and case by case basis. In my case the functions are EnsureFeedbackVectorForFunction and NeverOptimizeFunction.\n\nThese functions don\u0027t affect the registers, however I get your point that others may.\n\nHow about this: we handle CallRuntime and by default we clear the environment, but for particular functions we know what they do and do less clearing. WDYT?",
+      "parentUuid": "2da0d49c_435ea0bc",
       "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
