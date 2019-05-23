@@ -147,6 +147,10 @@ int CallDescriptor::CalculateFixedFrameSize() const {
     case kCallBuiltinPointer:
       return TypedFrameConstants::kFixedSlotCount;
     case kCallWasmFunction:
+      // TODO(jkummerow): This is a hack. Separate out the "wasm-to-capi"
+      // frame type, let that have 2 slots, and then WasmFunction and
+      // WasmImportWrapper can go back to sharing the same constant "1".
+      return WasmCompiledFrameConstants::kFixedSlotCount - 1;
     case kCallWasmImportWrapper:
       return WasmCompiledFrameConstants::kFixedSlotCount;
   }

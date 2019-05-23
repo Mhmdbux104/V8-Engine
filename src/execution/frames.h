@@ -389,7 +389,8 @@ class ExitFrame : public StackFrame {
   // Compute the state and type of an exit frame given a frame
   // pointer. Used when constructing the first stack frame seen by an
   // iterator and the frames following entry frames.
-  static Type GetStateForFramePointer(Address fp, State* state);
+  static Type GetStateForFramePointer(Isolate* isolate, Address fp,
+                                      State* state);
   static Address ComputeStackPointer(Address fp);
   static StackFrame::Type ComputeFrameType(Address fp);
   static void FillState(Address fp, Address sp, State* state);
