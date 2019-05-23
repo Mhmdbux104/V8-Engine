@@ -141,6 +141,24 @@
       "revId": "21da2dd80ce0536ffcd6c69e256a4986789bd26c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b019376_4fa4b247",
+        "filename": "src/wasm/wasm-import-wrapper-cache.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-05-23T08:55:56Z",
+      "side": 1,
+      "message": "I agree exposing the mutex is not great.  But the mutex cannot be declared in InstanceBuilder since it needs to be shared by all instantiations of the module.  I could expose the mutex through methods in the cache but that essentially exposes the mutex itself.  Last thing I can think of is making InstanceBuilder a friend class.  What would you recommend?",
+      "parentUuid": "808dc61f_fb06872a",
+      "revId": "21da2dd80ce0536ffcd6c69e256a4986789bd26c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
