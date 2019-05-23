@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47e35eba_89f67601",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-23T14:50:06Z",
+      "side": 1,
+      "message": "How about using Cast\u003cJSObject\u003e instead?",
+      "range": {
+        "startLine": 148,
+        "startChar": 4,
+        "endLine": 149,
+        "endChar": 52
+      },
+      "revId": "97ee0d544c0320da0d021664914783235d48ea0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77e905bd_11612359",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 1271,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-23T14:50:06Z",
+      "side": 1,
+      "message": "Why not define a global constant for this? Either extern or namespace.",
+      "range": {
+        "startLine": 1269,
+        "startChar": 4,
+        "endLine": 1271,
+        "endChar": 42
+      },
+      "revId": "97ee0d544c0320da0d021664914783235d48ea0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
