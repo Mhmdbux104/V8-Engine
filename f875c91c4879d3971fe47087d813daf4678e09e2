@@ -2,6 +2,358 @@
   "comments": [
     {
       "key": {
+        "uuid": "c4cbd661_c80ac208",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-23T15:49:29Z",
+      "side": 1,
+      "message": "Let\u0027s keep the \u0027using\u0027 directives at the top.",
+      "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "878192a1_0a22ec7d",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-23T15:49:29Z",
+      "side": 1,
+      "message": "I think the code is self-explanatory ;)",
+      "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf3f7a13_268ab145",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-23T15:49:29Z",
+      "side": 1,
+      "message": "Nit: let\u0027s move this new condition to the end, in sync with Add",
+      "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfe41c7f_5738b570",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-23T15:49:29Z",
+      "side": 1,
+      "message": "Nit: remove the empty line and inline the {hints} variable, in sync with the  other Add* calls above.",
+      "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b445314_04a4ea4f",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-23T15:49:29Z",
+      "side": 1,
+      "message": "How about \"current context hints\" and \"destination register\" for clarity?",
+      "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40fc9acf_3c6c93c7",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-23T15:49:29Z",
+      "side": 1,
+      "message": "We should replace the hints for that register, not only add to them. I.e., do a Clear() first.",
+      "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ecfb07f_25ec6d16",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-23T15:49:29Z",
+      "side": 1,
+      "message": "Nit: In line with the other helpers we defined I would call this one ProcessContextAccess or ProcessContextSlotAccess.",
+      "range": {
+        "startLine": 542,
+        "startChar": 41,
+        "endLine": 542,
+        "endChar": 58
+      },
+      "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cea6ef61_1ee2ce59",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-23T15:49:29Z",
+      "side": 1,
+      "message": "This is already done at the call-site when needed. Doing it here would be wrong for stores.",
+      "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01a72a8e_a96b342f",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-23T15:49:29Z",
+      "side": 1,
+      "message": "Please add a comment somewhere in this function that this is for JSContextSpecialization::ReduceJSLoadContext and ...Store...",
+      "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "335b0997_b6712c0b",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-23T15:49:29Z",
+      "side": 1,
+      "message": "It would be great if this could take the distance as argument and only do as much work as needed.",
+      "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a2fc3e1_1da42f87",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-23T15:49:29Z",
+      "side": 1,
+      "message": "Let\u0027s define a helper previous(int n \u003d 1) on ContextRef. We\u0027re doing this loop in a few places. This will also eliminate the need for inner_depth.",
+      "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57a10963_0b293d9e",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-23T15:49:29Z",
+      "side": 1,
+      "message": "I just saw that in that function we log the wrong message:\n\n  TRACE(broker, \"Serializing script context slot \" \u003c\u003c index);\n\nThis should not say \" script\". If you don\u0027t mind, please fix it for me.",
+      "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0a5c9e5_35765c55",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-23T15:49:29Z",
+      "side": 1,
+      "message": "Let\u0027s avoid having the naked pointer around and just do\nHandle\u003cObject\u003e slot_value(\n    context_ref.object()-\u003eget(slot), broker()-\u003eisolate());\nAlso below.",
+      "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bb4e629_7a980429",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-23T15:49:29Z",
+      "side": 1,
+      "message": "Nit: move this up, before 1 and 2",
+      "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b1aa795_88dfb4da",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-23T15:49:29Z",
+      "side": 1,
+      "message": "I think we don\u0027t need this, see below.",
+      "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09f755a6_d1fe48a9",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-23T15:49:29Z",
+      "side": 1,
+      "message": "I think for now all we need to do for module variable access is to serialize for the\n  javascript()-\u003eLoadContext(depth, Context::EXTENSION_INDEX, true)\noperation that the graph builder inserts.\n\nThat would be:\n  environment()-\u003eaccumulator_hints().Clear();\n  HandleContextSlot(current_context_hints, EXTENSION_INDEX, depth, true);\n\nThere\u0027s more to do when we get to the reduction of JSLoadModule in native context specialization.",
+      "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac62e922_4e085d71",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-23T15:49:29Z",
+      "side": 1,
+      "message": "Nit: ProcessCreateContext",
+      "range": {
+        "startLine": 712,
+        "startChar": 2,
+        "endLine": 712,
+        "endChar": 21
+      },
+      "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3441f11_8ba7dabd",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-23T15:49:29Z",
+      "side": 1,
+      "message": "Please put a reference here to BytecodeGraphBuilder::VisitCallJSRuntime.",
+      "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9004064a_07bd91cf",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-23T15:49:29Z",
+      "side": 1,
+      "message": "Given that the graph builder does\n  javascript()-\u003eLoadContext(0, Context::NATIVE_CONTEXT_INDEX, true);\nand\n  javascript()-\u003eLoadContext(0, index, true),\nI think here we should do (pseudo code):\n  HandleContextSlot(current_context_hints, NATIVE_CONTEXT_INDEX, 0, true);\n  HandleContextSlot({Constant(native_context)}, index, 0, true);\n\nIt\u0027s weird though that we build a load to get the native context since we can just put it in the graph as a constant. We should probably change the graph builder in that regard.\n\nThe only issue with calling HandleContextSlot here is that that would add hints to the accumulator. So we should either change HandleContextSlot such that it returns a base::Optional\u003cObjectRef\u003e and ignore it here (and add it to the accumulator hint elsewhere), or just keep the ad-hoc call to SerializeSlot.",
+      "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b61d659d_ef7a0ac8",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-23T15:49:29Z",
+      "side": 1,
+      "message": "This can be removed, my CL landed.",
+      "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "028bcd57_55180f40",
         "filename": "src/compiler/serializer-for-background-compilation.h",
         "patchSetId": 10
@@ -19,6 +371,125 @@
         "endLine": 35,
         "endChar": 22
       },
+      "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2da0d49c_435ea0bc",
+        "filename": "src/compiler/serializer-for-background-compilation.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-23T15:49:29Z",
+      "side": 1,
+      "message": "Was this needed for any tests? Runtime calls can be very powerful.",
+      "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1adff3b2_45713168",
+        "filename": "src/compiler/serializer-for-background-compilation.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-23T15:49:29Z",
+      "side": 1,
+      "message": "Having this here feels wrong. We shouldn\u0027t preserve register hints beyond a throw because we\u0027ll never execute beyond it. We should either stick to the old behavior or kill the environment when seeing a throw.",
+      "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f5c539d_97942a64",
+        "filename": "src/compiler/serializer-for-background-compilation.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-23T15:49:29Z",
+      "side": 1,
+      "message": "Please keep in alphabetical order (also elsewhere).",
+      "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffeae735_374dc389",
+        "filename": "src/compiler/serializer-for-background-compilation.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-23T15:49:29Z",
+      "side": 1,
+      "message": "Hmm do we need this one? Would be nice to know that every virtual context is valid.",
+      "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a086b9e0_f58a4d25",
+        "filename": "src/compiler/serializer-for-background-compilation.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-23T15:49:29Z",
+      "side": 1,
+      "message": "Let\u0027s make this a CHECK_GT.",
+      "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e469aeae_92b0480e",
+        "filename": "src/compiler/serializer-for-background-compilation.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-23T15:49:29Z",
+      "side": 1,
+      "message": "Nit: Move this down behind AddFunctionBlueprint, in sync with the getters.",
+      "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21883c16_10b94e8d",
+        "filename": "src/compiler/serializer-for-background-compilation.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-23T15:49:29Z",
+      "side": 1,
+      "message": "How about a single JSFunction argument (plus the zone)?",
       "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
