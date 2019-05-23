@@ -23,8 +23,9 @@ namespace internal {
 
 class Isolate;
 
-typedef uintptr_t Address;
-static const Address kNullAddress = 0;
+using Address = uintptr_t;
+#define PRIaddr PRIxPTR
+static constexpr Address kNullAddress = 0;
 
 /**
  * Configuration of tagging scheme.
