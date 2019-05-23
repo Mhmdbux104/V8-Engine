@@ -353,16 +353,7 @@ Handle<BigInt> MutableBigInt::MakeImmutable(Handle<MutableBigInt> result) {
   while (new_length > 0 && result->digit(new_length - 1) == 0) new_length--;
   int to_trim = old_length - new_length;
   if (to_trim != 0) {
-    int size_delta = to_trim * kDigitSize;
-    Address new_end = result->address() + BigInt::SizeFor(new_length);
-    Heap* heap = result->GetHeap();
-    if (!heap->IsLargeObject(*result)) {
-      // We do not create a filler for objects in large object space.
-      // TODO(hpayer): We should shrink the large object page if the size
-      // of the object changed significantly.
-      heap->CreateFillerObjectAt(new_end, size_delta, ClearRecordedSlots::kNo);
-    }
-    result->synchronized_set_length(new_length);
+    MutableBigInt_MakeImmutableHelper(result->ptr(), new_length, to_trim);
 
     // Canonicalize -0n.
     if (new_length == 0) {
@@ -2673,6 +2664,23 @@ void BigInt::BigIntPrint(std::ostream& os) {
   os << std::dec << "\n";
 }
 #endif  // OBJECT_PRINT
+
+void MutableBigInt_MakeImmutableHelper(Address addr, intptr_t new_length,
+                                       intptr_t to_trim) {
+  MutableBigInt result = MutableBigInt::unchecked_cast(Object(addr));
+
+  int size_delta = static_cast<int>(to_trim) * MutableBigInt::kDigitSize;
+  Address new_end =
+      result.address() + BigInt::SizeFor(static_cast<int>(new_length));
+  Heap* heap = result.GetHeap();
+  if (!heap->IsLargeObject(result)) {
+    // We do not create a filler for objects in large object space.
+    // TODO(hpayer): We should shrink the large object page if the size
+    // of the object changed significantly.
+    heap->CreateFillerObjectAt(new_end, size_delta, ClearRecordedSlots::kNo);
+  }
+  result.synchronized_set_length(static_cast<int>(new_length));
+}
 
 }  // namespace internal
 }  // namespace v8
