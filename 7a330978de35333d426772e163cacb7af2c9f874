@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "cf4e18f4_cd811f94",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1620,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-05-23T12:05:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3f602c2_dd5f5be1",
+      "range": {
+        "startLine": 1619,
+        "startChar": 0,
+        "endLine": 1620,
+        "endChar": 70
+      },
+      "revId": "7a330978de35333d426772e163cacb7af2c9f874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b773781_e9a4128b",
         "filename": "src/compiler/js-create-lowering.cc",
         "patchSetId": 11
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "651b23e4_c7abf6e5",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1653,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-05-23T12:05:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0ef058e_04e0002d",
+      "range": {
+        "startLine": 1653,
+        "startChar": 17,
+        "endLine": 1653,
+        "endChar": 73
+      },
+      "revId": "7a330978de35333d426772e163cacb7af2c9f874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82595d32_83667683",
         "filename": "src/compiler/js-create-lowering.cc",
         "patchSetId": 11
@@ -107,6 +155,24 @@
       "writtenOn": "2019-05-22T18:15:03Z",
       "side": 1,
       "message": "These are good observations! Let\u0027s try to answer the underlying questions so that we can say something more authoritative here.",
+      "revId": "7a330978de35333d426772e163cacb7af2c9f874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc6f316b_d39bffa0",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1660,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-05-23T12:05:06Z",
+      "side": 1,
+      "message": "In the light of recent/upcoming changes, I cut down this comment to only explain the essentials in the kHoleNanInt64 case. Why? Firstly, I can\u0027t reproduce case b1) anymore, which is apparently thanks to Benedikt fixing a bug. With this change the boilerplate values we can observe are already much better behaved, requiring less verbose explanations, I think. Furthermore, unboxed double fields will probably go away in the near future, making all this obsolete.",
+      "parentUuid": "82595d32_83667683",
       "revId": "7a330978de35333d426772e163cacb7af2c9f874",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -160,6 +226,30 @@
     },
     {
       "key": {
+        "uuid": "d0598b0c_60db195b",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1663,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-05-23T12:05:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ccbe89f_5884ce9e",
+      "range": {
+        "startLine": 1663,
+        "startChar": 40,
+        "endLine": 1663,
+        "endChar": 63
+      },
+      "revId": "7a330978de35333d426772e163cacb7af2c9f874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4901b204_da903ae9",
         "filename": "src/compiler/js-native-context-specialization.cc",
         "patchSetId": 11
@@ -195,6 +285,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "4901b204_da903ae9",
+      "range": {
+        "startLine": 2240,
+        "startChar": 35,
+        "endLine": 2241,
+        "endChar": 80
+      },
+      "revId": "7a330978de35333d426772e163cacb7af2c9f874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a1a5c1a_51616bee",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2241,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-05-23T12:05:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1ce4858_ff89f921",
       "range": {
         "startLine": 2240,
         "startChar": 35,

@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "cfd77d0f_782019f3",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2531,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-05-23T12:05:06Z",
+      "side": 1,
+      "message": "As discussed, the payload itself is most likely not always const.",
+      "parentUuid": "e7e25b18_2343be23",
+      "range": {
+        "startLine": 2529,
+        "startChar": 12,
+        "endLine": 2531,
+        "endChar": 41
+      },
+      "revId": "e41a9475ad8d2d3dcf6864f2977a9721c1fce3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40ea92d7_17374610",
         "filename": "src/compiler/js-native-context-specialization.cc",
         "patchSetId": 7
@@ -288,6 +312,24 @@
       "revId": "e41a9475ad8d2d3dcf6864f2977a9721c1fce3ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44d63da1_296d4744",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1308,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-05-23T12:05:06Z",
+      "side": 1,
+      "message": "Delayed this to a later point.",
+      "parentUuid": "63747667_f7004285",
+      "revId": "e41a9475ad8d2d3dcf6864f2977a9721c1fce3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
