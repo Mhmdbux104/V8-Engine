@@ -127,6 +127,9 @@ class CodeEventDispatcher {
 
   void CodeCreateEvent(LogEventsAndTags tag, AbstractCode code,
                        const char* comment) {
+    if (std::string(comment) == "RecordWrite") {
+      printf("Hello RecordWrite\n");
+    }
     CODE_EVENT_DISPATCH(CodeCreateEvent(tag, code, comment));
   }
   void CodeCreateEvent(LogEventsAndTags tag, AbstractCode code, Name name) {
