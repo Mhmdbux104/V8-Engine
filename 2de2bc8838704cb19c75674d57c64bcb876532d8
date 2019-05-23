@@ -22,6 +22,30 @@
       "revId": "2de2bc8838704cb19c75674d57c64bcb876532d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61ef9409_a0173928",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-23T09:06:56Z",
+      "side": 0,
+      "message": "This restriction should go away with the next CL, but you\u0027re right, let\u0027s keep the check for now.",
+      "parentUuid": "982b0914_b23b61d1",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 24
+      },
+      "revId": "2de2bc8838704cb19c75674d57c64bcb876532d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
