@@ -503,10 +503,6 @@ TEST_F(DecompressionEliminationTest, PhiTwoDecompressesOneSignedOnePointer) {
                                         MachineType::CompressedPointer(),
                                         kNoWriteBarrier};
 
-  const ElementAccess any_access = {kTaggedBase, kTaggedSize, Type::Any(),
-                                    MachineType::AnyCompressed(),
-                                    kNoWriteBarrier};
-
   // Create the graph
   Node* load1 = graph()->NewNode(simplified()->LoadElement(signed_access),
                                  object, index, effect, control);
