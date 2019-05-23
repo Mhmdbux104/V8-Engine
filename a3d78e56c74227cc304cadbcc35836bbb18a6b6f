@@ -214,6 +214,30 @@
       "revId": "a3d78e56c74227cc304cadbcc35836bbb18a6b6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abba8dea_3452eacc",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4245,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-05-23T12:51:01Z",
+      "side": 1,
+      "message": "That also sounds good to me (the reason I suggested a LoadBrand AST node is I thought that might be reusable for other private method / field / accessor implementations, but maybe we could make a PrivateMethod AST node equally extendable.",
+      "parentUuid": "620f28e2_7eea6998",
+      "range": {
+        "startLine": 4244,
+        "startChar": 8,
+        "endLine": 4245,
+        "endChar": 50
+      },
+      "revId": "a3d78e56c74227cc304cadbcc35836bbb18a6b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
