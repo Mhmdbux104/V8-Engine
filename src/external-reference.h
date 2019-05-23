@@ -153,6 +153,8 @@ class StatsCounter;
   V(log_enter_external_function, "Logger::EnterExternal")                     \
   V(log_leave_external_function, "Logger::LeaveExternal")                     \
   V(mod_two_doubles_operation, "mod_two_doubles")                             \
+  V(mutable_big_int_make_immutable_helper_function,                           \
+    "MutableBigInt_MakeImmutableHelper")                                      \
   V(new_deoptimizer_function, "Deoptimizer::New()")                           \
   V(orderedhashmap_gethash_raw, "orderedhashmap_gethash_raw")                 \
   V(printf_function, "printf")                                                \

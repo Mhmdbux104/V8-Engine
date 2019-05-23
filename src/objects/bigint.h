@@ -16,6 +16,9 @@
 namespace v8 {
 namespace internal {
 
+void MutableBigInt_MakeImmutableHelper(Address addr, int32_t new_length,
+                                       int32_t to_trim);
+
 class BigInt;
 class ValueDeserializer;
 class ValueSerializer;
@@ -23,6 +26,8 @@ class ValueSerializer;
 // BigIntBase is just the raw data object underlying a BigInt. Use with care!
 // Most code should be using BigInts instead.
 class BigIntBase : public HeapObject {
+  friend void MutableBigInt_MakeImmutableHelper(Address, int32_t, int32_t);
+
  public:
   inline int length() const {
     int32_t bitfield = RELAXED_READ_INT32_FIELD(*this, kBitfieldOffset);
