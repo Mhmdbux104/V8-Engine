@@ -16,6 +16,24 @@
       "revId": "9c42fd926b842fb0b592fe25f827b9ed607d65fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "978212d0_6f5d55c5",
+        "filename": "test/mjsunit/compiler/load-elimination-const-field.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-05-23T12:33:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e74be4f4_eae6a701",
+      "revId": "9c42fd926b842fb0b592fe25f827b9ed607d65fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
