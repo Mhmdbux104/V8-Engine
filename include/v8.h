@@ -1238,6 +1238,8 @@ class V8_EXPORT Location {
 /**
  * A compiled JavaScript module.
  */
+class JSModule;
+class SyntheticModule;
 class V8_EXPORT Module {
  public:
   /**
@@ -1326,6 +1328,17 @@ class V8_EXPORT Module {
    * kEvaluated or kErrored.
    */
   Local<UnboundModuleScript> GetUnboundModuleScript();
+
+  // Callback defined in the embedder
+  typedef v8::MaybeLocal<v8::Value> (*SyntheticModuleEvaluationSteps)(
+      Local<Context> context, Local<Module> module);
+
+  static Local<Module> CreateSyntheticModule(
+      Isolate* isolate, const std::vector<Local<v8::String>>& export_names,
+      SyntheticModuleEvaluationSteps evaluation_steps);
+
+  void SetSyntheticModuleExport(Local<String> export_name,
+                                Local<v8::Value> export_value);
 };
 
 /**

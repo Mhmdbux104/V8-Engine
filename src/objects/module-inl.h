@@ -5,7 +5,9 @@
 #ifndef V8_OBJECTS_MODULE_INL_H_
 #define V8_OBJECTS_MODULE_INL_H_
 
+#include "src/objects/js-module.h"
 #include "src/objects/module.h"
+#include "src/objects/synthetic-module.h"
 
 #include "src/objects-inl.h"  // Needed for write barriers
 #include "src/objects/scope-info.h"
@@ -17,27 +19,44 @@ namespace v8 {
 namespace internal {
 
 OBJECT_CONSTRUCTORS_IMPL(Module, Struct)
+OBJECT_CONSTRUCTORS_IMPL(JSModule, Module)
+OBJECT_CONSTRUCTORS_IMPL(SyntheticModule, Module)
 OBJECT_CONSTRUCTORS_IMPL(ModuleInfoEntry, Struct)
 OBJECT_CONSTRUCTORS_IMPL(JSModuleNamespace, JSObject)
 
 NEVER_READ_ONLY_SPACE_IMPL(Module)
+NEVER_READ_ONLY_SPACE_IMPL(JSModule)
+NEVER_READ_ONLY_SPACE_IMPL(SyntheticModule)
 
 CAST_ACCESSOR(Module)
-ACCESSORS(Module, code, Object, kCodeOffset)
+CAST_ACCESSOR(JSModule)
+CAST_ACCESSOR(SyntheticModule)
 ACCESSORS(Module, exports, ObjectHashTable, kExportsOffset)
-ACCESSORS(Module, regular_exports, FixedArray, kRegularExportsOffset)
-ACCESSORS(Module, regular_imports, FixedArray, kRegularImportsOffset)
 ACCESSORS(Module, module_namespace, HeapObject, kModuleNamespaceOffset)
-ACCESSORS(Module, requested_modules, FixedArray, kRequestedModulesOffset)
-ACCESSORS(Module, script, Script, kScriptOffset)
 ACCESSORS(Module, exception, Object, kExceptionOffset)
-ACCESSORS(Module, import_meta, Object, kImportMetaOffset)
 SMI_ACCESSORS(Module, status, kStatusOffset)
 SMI_ACCESSORS(Module, dfs_index, kDfsIndexOffset)
 SMI_ACCESSORS(Module, dfs_ancestor_index, kDfsAncestorIndexOffset)
 SMI_ACCESSORS(Module, hash, kHashOffset)
 
-ModuleInfo Module::info() const {
+bool Module::IsJSModule() const {
+  return map()->instance_type() == JS_MODULE_TYPE;
+}
+
+bool Module::IsSyntheticModule() const {
+  return map()->instance_type() == SYNTHETIC_MODULE_TYPE;
+}
+
+ACCESSORS(JSModule, code, Object, kCodeOffset)
+ACCESSORS(JSModule, regular_exports, FixedArray, kRegularExportsOffset)
+ACCESSORS(JSModule, regular_imports, FixedArray, kRegularImportsOffset)
+ACCESSORS(JSModule, requested_modules, FixedArray, kRequestedModulesOffset)
+ACCESSORS(JSModule, script, Script, kScriptOffset)
+ACCESSORS(JSModule, import_meta, Object, kImportMetaOffset)
+
+ACCESSORS(SyntheticModule, export_names, FixedArray, kExportNamesOffset)
+
+ModuleInfo JSModule::info() const {
   return (status() >= kEvaluating)
              ? ModuleInfo::cast(code())
              : GetSharedFunctionInfo()->scope_info()->ModuleDescriptorInfo();

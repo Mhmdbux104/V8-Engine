@@ -27,6 +27,7 @@ class FunctionLiteral;
 class FunctionTemplateInfo;
 class JSAsyncGeneratorObject;
 class JSGlobalProxy;
+class JSModule;
 class JSPromise;
 class JSProxy;
 class JSProxyRevocableResult;
@@ -53,6 +54,7 @@ class ScriptContextTable;
 class SharedFunctionInfo;
 class StringStream;
 class Symbol;
+class SyntheticModule;
 class FeedbackCell;
 class FeedbackMetadata;
 class FeedbackVector;
@@ -181,6 +183,7 @@ class ZoneForwardList;
   V(Map)                                       \
   V(MapCache)                                  \
   V(Microtask)                                 \
+  V(Module)                                    \
   V(ModuleInfo)                                \
   V(MutableHeapNumber)                         \
   V(Name)                                      \
