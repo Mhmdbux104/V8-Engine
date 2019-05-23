@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e038d6ed_c785f951",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-23T10:56:18Z",
+      "side": 1,
+      "message": "No, but I changed it for consistency.",
+      "parentUuid": "fdc5b9a5_6aabaa63",
+      "range": {
+        "startLine": 396,
+        "startChar": 43,
+        "endLine": 396,
+        "endChar": 46
+      },
+      "revId": "07daf526e2379af6a20296d066021c1274c696ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2f080432_c48ab321",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 5
