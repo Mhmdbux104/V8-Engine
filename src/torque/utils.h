@@ -231,7 +231,11 @@ class Stack {
   void Poke(BottomOffset from_bottom, T x) {
     elements_.at(from_bottom.offset) = std::move(x);
   }
-  void Push(T x) { elements_.push_back(std::move(x)); }
+  void Push(T x) {
+    // This is a workaround for an ASAN-container-overflow false positive.
+    elements_.reserve(elements_.size() + 1);
+    elements_.push_back(std::move(x));
+  }
   StackRange TopRange(size_t slot_count) const {
     DCHECK_GE(Size(), slot_count);
     return StackRange{AboveTop() - slot_count, AboveTop()};
