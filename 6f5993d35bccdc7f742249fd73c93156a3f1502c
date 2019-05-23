@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa61822c_53bfc04f",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-05-23T12:39:12Z",
+      "side": 1,
+      "message": "does this one need it too? Otherwise this probably needs a DCHECK.",
+      "range": {
+        "startLine": 1006,
+        "startChar": 22,
+        "endLine": 1006,
+        "endChar": 39
+      },
+      "revId": "6f5993d35bccdc7f742249fd73c93156a3f1502c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
