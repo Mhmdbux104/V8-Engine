@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9fe9b9d_e2610e85",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-23T15:09:37Z",
+      "side": 1,
+      "message": "oops, I think I missed this before. This should also be one line according to the style guide. That also avoids the ugly double-parentheses.",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 35
+      },
+      "revId": "4e732ef9963d022f1caf5dba8aa5ae8e3413eb15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
