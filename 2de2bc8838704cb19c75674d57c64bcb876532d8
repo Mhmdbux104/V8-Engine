@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "982b0914_b23b61d1",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-23T05:14:33Z",
+      "side": 0,
+      "message": "q: Are extern classes no longer restricted to the default namespace? Otherwise we should keep the check + error message.",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 24
+      },
+      "revId": "2de2bc8838704cb19c75674d57c64bcb876532d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
