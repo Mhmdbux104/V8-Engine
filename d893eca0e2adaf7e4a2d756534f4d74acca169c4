@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5a2195bb_7779202f",
+        "filename": "tools/wasm-compilation-hints/wasm-objdump-compilation-hints.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-05-23T09:18:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7e73016_b7d46f07",
+      "revId": "d893eca0e2adaf7e4a2d756534f4d74acca169c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97676f83_51c59751",
         "filename": "tools/wasm-compilation-hints/wasm.py",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "d893eca0e2adaf7e4a2d756534f4d74acca169c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d85dde8a_e1cead13",
+        "filename": "tools/wasm-compilation-hints/wasm.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1332625
+      },
+      "writtenOn": "2019-05-23T09:18:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97676f83_51c59751",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 10,
+        "endChar": 9
+      },
+      "revId": "d893eca0e2adaf7e4a2d756534f4d74acca169c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
