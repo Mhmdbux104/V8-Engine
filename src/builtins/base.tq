@@ -532,7 +532,7 @@ extern class JSBoundFunction extends JSObject {
 type Callable = JSFunction | JSBoundFunction | JSProxy;
 
 extern class FixedTypedArrayBase extends FixedArrayBase {
-  base_pointer: Smi;
+  base_pointer: FixedTypedArrayBase | Smi;
   external_pointer: RawPtr;
 }
 extern operator '.length_intptr' macro LoadAndUntagFixedArrayBaseLength(
@@ -628,16 +628,20 @@ extern class JSTypedArray extends JSArrayBufferView {
         IsMockArrayBufferAllocatorFlag() ||
         Convert<uintptr>(externalPointer) >= Convert<uintptr>(backingStore));
 
-    this.buffer = buffer;
     this.elements = new FixedTypedArrayBase{
       map,
       length: 0,
       base_pointer: basePointer,
       external_pointer: externalPointer
     };
+    this.buffer = buffer;
+    this.external_pointer = externalPointer;
+    this.base_pointer = basePointer;
   }
 
   length: uintptr;
+  external_pointer: RawPtr;
+  base_pointer: FixedTypedArrayBase | Smi;
 }
 
 @noVerifier
@@ -744,7 +748,7 @@ extern class PropertyCell extends HeapObject {
   dependent_code: DependentCode;
 }
 
-extern class JSDataView extends JSArrayBufferView {}
+extern class JSDataView extends JSArrayBufferView { data_pointer: RawPtr; }
 
 type ElementsKind generates 'TNode<Int32T>' constexpr 'ElementsKind';
 type LanguageMode extends Smi constexpr 'LanguageMode';
@@ -1428,7 +1432,6 @@ extern transitioning runtime TransitionElementsKindWithKind(
 extern macro LoadBufferObject(RawPtr, constexpr int32): Object;
 extern macro LoadBufferPointer(RawPtr, constexpr int32): RawPtr;
 extern macro LoadBufferSmi(RawPtr, constexpr int32): Smi;
-extern macro LoadFixedTypedArrayOnHeapBackingStore(FixedTypedArrayBase): RawPtr;
 
 extern macro LoadRoot(constexpr RootIndex): Object;
 extern macro StoreRoot(constexpr RootIndex, Object): Object;
@@ -2286,8 +2289,8 @@ extern macro IsMockArrayBufferAllocatorFlag(): bool;
 extern macro IsPrototypeTypedArrayPrototype(implicit context: Context)(Map):
     bool;
 
-extern operator '.data_ptr' macro TypedArrayBuiltinsAssembler::LoadDataPtr(
-    JSTypedArray): RawPtr;
+extern operator '.data_ptr' macro LoadJSTypedArrayBackingStore(JSTypedArray):
+    RawPtr;
 
 extern operator '.elements_kind' macro LoadMapElementsKind(Map): ElementsKind;
 extern operator '.elements_kind' macro LoadElementsKind(JSTypedArray):
