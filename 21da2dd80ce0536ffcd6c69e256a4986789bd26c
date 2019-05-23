@@ -159,6 +159,24 @@
       "revId": "21da2dd80ce0536ffcd6c69e256a4986789bd26c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74b6c2e3_454e7163",
+        "filename": "src/wasm/wasm-import-wrapper-cache.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-23T09:14:21Z",
+      "side": 1,
+      "message": "You could introduce an inner class called \"ModificationScope\", and move all methods that require synchronization in there. It would be a friend of WasmImportWrapperCache, and manipulate the fields directly. And it would include a MutexGuard for the mutex stored in WasmImportWrapperCache. That way, you don\u0027t need to expose the mutex and you still guarantee that everyone holds the mutex.\n\nMethods that don\u0027t need synchronization can stay members of WasmImportWrapperCache and should be \"safe\" in that they check that they indeed don\u0027t modify the stored set.",
+      "parentUuid": "2b019376_4fa4b247",
+      "revId": "21da2dd80ce0536ffcd6c69e256a4986789bd26c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
