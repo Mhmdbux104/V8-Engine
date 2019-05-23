@@ -69,8 +69,9 @@ Reduction DecompressionElimination::ReduceCompress(Node* node) {
 
   DCHECK_EQ(node->InputCount(), 1);
   Node* input_node = node->InputAt(0);
-  if (IrOpcode::IsDecompressOpcode(input_node->opcode())) {
-    DCHECK(IsValidDecompress(node->opcode(), input_node->opcode()));
+  IrOpcode::Value input_opcode = input_node->opcode();
+  if (IrOpcode::IsDecompressOpcode(input_opcode)) {
+    DCHECK(IsValidDecompress(node->opcode(), input_opcode));
     DCHECK_EQ(input_node->InputCount(), 1);
     return Replace(input_node->InputAt(0));
   } else {
@@ -135,6 +136,26 @@ Reduction DecompressionElimination::ReducePhi(Node* node) {
   return Replace(graph()->NewNode(op, node));
 }
 
+Reduction DecompressionElimination::ReduceStore(Node* node) {
+  DCHECK(node->opcode() == IrOpcode::kStoreElement ||
+         node->opcode() == IrOpcode::kStoreField);
+
+  const int value_index = node->op()->ValueInputCount() - 1;
+  // value_node has the node of the value that it is going to be stored
+  Node* value_node = node->InputAt(value_index);
+  IrOpcode::Value input_opcode = value_node->opcode();
+  if (IrOpcode::IsCompressOpcode(input_opcode)) {
+    DCHECK_EQ(value_node->InputCount(), 1);
+    Node* parent = value_node->InputAt(0);
+    if (IsReduceableConstantOpcode(parent->opcode())) {
+      node->ReplaceInput(value_index, GetCompressedConstant(parent));
+      return Changed(node);
+    }
+  }
+
+  return NoChange();
+}
+
 Reduction DecompressionElimination::ReduceTypedStateValues(Node* node) {
   DCHECK_EQ(node->opcode(), IrOpcode::kTypedStateValues);
 
@@ -191,12 +212,15 @@ Reduction DecompressionElimination::Reduce(Node* node) {
   DisallowHeapAccess no_heap_access;
 
   switch (node->opcode()) {
-    case IrOpcode::kChangeTaggedToCompressed:
-    case IrOpcode::kChangeTaggedSignedToCompressedSigned:
+    case IrOpcode::kChangeTaggedToCompressed:              // Fall through.
+    case IrOpcode::kChangeTaggedSignedToCompressedSigned:  // Fall through.
     case IrOpcode::kChangeTaggedPointerToCompressedPointer:
       return ReduceCompress(node);
     case IrOpcode::kPhi:
       return ReducePhi(node);
+    case IrOpcode::kStoreElement:  // Fall through.
+    case IrOpcode::kStoreField:
+      return ReduceStore(node);
     case IrOpcode::kTypedStateValues:
       return ReduceTypedStateValues(node);
     case IrOpcode::kWord64Equal:
