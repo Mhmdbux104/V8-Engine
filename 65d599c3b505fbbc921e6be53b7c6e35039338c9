@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "325e2270_fc47f158",
+        "filename": "src/codegen/safepoint-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-23T13:56:10Z",
+      "side": 1,
+      "message": "This is the only information stored in {info_} now. Does it still make sense to keep this bitfield?",
+      "revId": "65d599c3b505fbbc921e6be53b7c6e35039338c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
