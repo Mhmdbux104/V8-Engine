@@ -238,6 +238,30 @@
       "revId": "a3d78e56c74227cc304cadbcc35836bbb18a6b6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "073d4250_ab857e8f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4245,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-05-23T12:59:09Z",
+      "side": 1,
+      "message": "A new AST node sounds good to me, though I think we\u0027ll have to extend it to private field access as well (like PrivateMember instead of just PrivateMethod). Since private methods can also be accessed without being called, at the point of parsing, we cannot can\u0027t make the decision on which node to construct yet if we still use Property for private fields.\n\nDoes using a new AST node for both private methods and fields access sound good to you?",
+      "parentUuid": "abba8dea_3452eacc",
+      "range": {
+        "startLine": 4244,
+        "startChar": 8,
+        "endLine": 4245,
+        "endChar": 50
+      },
+      "revId": "a3d78e56c74227cc304cadbcc35836bbb18a6b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
