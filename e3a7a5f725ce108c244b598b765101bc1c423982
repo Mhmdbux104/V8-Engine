@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96d05f39_dde1d15e",
+        "filename": "src/execution/message-template.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-23T09:31:20Z",
+      "side": 1,
+      "message": "It\u0027s not the property that is non-extensible, it\u0027s the target object itself. Please reword accordingly, for example:\n\n\u0027deleteProperty\u0027 on proxy: trap returned truish for property \u0027%\u0027 but the\nproxy target is not extensible",
+      "revId": "e3a7a5f725ce108c244b598b765101bc1c423982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11896e67_a9ad59bb",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3102,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-23T09:31:20Z",
+      "side": 1,
+      "message": "I\u0027d just inline {extensible_target} here and rename {maybe_extensible} to {extensible} for consistency with {owned}",
+      "revId": "e3a7a5f725ce108c244b598b765101bc1c423982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "488f7b8d_92581192",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3477,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-23T09:31:20Z",
+      "side": 1,
+      "message": "This message text doesn\u0027t fit the situation (same as below).",
+      "range": {
+        "startLine": 3477,
+        "startChar": 29,
+        "endLine": 3477,
+        "endChar": 64
+      },
+      "revId": "e3a7a5f725ce108c244b598b765101bc1c423982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de60faa5_8810f518",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3639,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-23T09:31:20Z",
+      "side": 1,
+      "message": "The error message doesn\u0027t fit this situation because it says that the property either doesn\u0027t exist or is not configurable (i.e. the situation in 17a).",
+      "range": {
+        "startLine": 3639,
+        "startChar": 29,
+        "endLine": 3639,
+        "endChar": 74
+      },
+      "revId": "e3a7a5f725ce108c244b598b765101bc1c423982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
