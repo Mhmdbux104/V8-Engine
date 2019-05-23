@@ -22,6 +22,30 @@
       "revId": "2745a5278f579b20594615a47118167bc4b4b6d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef4c78aa_011118da",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-23T11:28:01Z",
+      "side": 1,
+      "message": "Done. (I\u0027m used to the \u0027typedef struct {...} name pattern from C, and I see it in a couple of places in the V8 codebase.)",
+      "parentUuid": "0c8c262a_4e6dc208",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 21
+      },
+      "revId": "2745a5278f579b20594615a47118167bc4b4b6d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
