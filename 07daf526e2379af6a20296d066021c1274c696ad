@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "fdc5b9a5_6aabaa63",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-05-23T10:53:28Z",
+      "side": 1,
+      "message": "Nit: Would it make any difference if that was cend instead?",
+      "range": {
+        "startLine": 396,
+        "startChar": 43,
+        "endLine": 396,
+        "endChar": 46
+      },
+      "revId": "07daf526e2379af6a20296d066021c1274c696ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2f080432_c48ab321",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 5
@@ -31,6 +54,24 @@
       "side": 1,
       "message": "Hey, fantastic!",
       "parentUuid": "2f080432_c48ab321",
+      "revId": "07daf526e2379af6a20296d066021c1274c696ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e61ceb59_e83ffc06",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-05-23T10:53:28Z",
+      "side": 1,
+      "message": "Very nice indeed, thanks!",
+      "parentUuid": "08317bfc_b896bf28",
       "revId": "07daf526e2379af6a20296d066021c1274c696ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
