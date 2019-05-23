@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfa8c2ca_dc8df4dd",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-05-23T16:53:01Z",
+      "side": 1,
+      "message": "I\u0027ll use StrongTaggedValue here in a follow-up CL once I add IsUndefined(isolate) to TaggedImpl.",
+      "revId": "f9f1da13a6a3ac7e9deab7f449103e30852c6d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
