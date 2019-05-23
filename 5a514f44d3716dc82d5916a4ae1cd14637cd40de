@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24bef84f_b5878c3a",
+        "filename": "test/wasm-api-tests/testcfg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-05-23T14:57:46Z",
+      "side": 1,
+      "message": "Except for this constant and function {get_shell(self)} below, this entire file is copied from test/unittests/.",
+      "range": {
+        "startLine": 24,
+        "startChar": 47,
+        "endLine": 24,
+        "endChar": 63
+      },
+      "revId": "5a514f44d3716dc82d5916a4ae1cd14637cd40de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
