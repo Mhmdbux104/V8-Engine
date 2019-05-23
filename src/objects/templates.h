@@ -184,6 +184,8 @@ class FunctionTemplateInfo : public TemplateInfo {
 
   inline bool BreakAtEntry();
 
+  inline bool needs_receiver_check(Isolate* isolate) const;
+
   // Helper function for cached accessors.
   static MaybeHandle<Name> TryGetCachedPropertyName(Isolate* isolate,
                                                     Handle<Object> getter);

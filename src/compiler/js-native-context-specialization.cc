@@ -2033,6 +2033,7 @@ Node* JSNativeContextSpecialization::InlinePropertyGetterCall(
             : jsgraph()->Constant(access_info.holder().ToHandleChecked());
     SharedFunctionInfoRef shared_info(
         broker(), frame_info.shared_info().ToHandleChecked());
+
     value = InlineApiCall(receiver, holder, frame_state, nullptr, effect,
                           control, shared_info, function_template_info);
   }

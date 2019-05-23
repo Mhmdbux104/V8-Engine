@@ -128,6 +128,10 @@ bool FunctionTemplateInfo::BreakAtEntry() {
   return false;
 }
 
+bool FunctionTemplateInfo::needs_receiver_check(Isolate* isolate) const {
+  return !accept_any_receiver() || !signature()->IsUndefined(isolate);
+}
+
 FunctionTemplateInfo FunctionTemplateInfo::GetParent(Isolate* isolate) {
   Object parent = GetParentTemplate();
   return parent->IsUndefined(isolate) ? FunctionTemplateInfo()

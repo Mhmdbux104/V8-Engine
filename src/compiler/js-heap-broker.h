@@ -12,6 +12,7 @@
 #include "src/function-kind.h"
 #include "src/globals.h"
 #include "src/handles.h"
+#include "src/ic/call-optimization.h"
 #include "src/objects.h"
 #include "src/objects/instance-type.h"
 #include "src/ostreams.h"
@@ -117,6 +118,16 @@ class V8_EXPORT_PRIVATE ObjectRef {
   Handle<Object> object() const;
 
   bool equals(const ObjectRef& other) const;
+  struct equal_to {
+    size_t operator()(const ObjectRef& lhs, const ObjectRef& rhs) const {
+      return lhs.equals(rhs);
+    }
+  };
+  struct hash {
+    size_t operator()(const ObjectRef& ref) const {
+      return Handle<Object>::hash()(ref.object());
+    }
+  };
 
   bool IsSmi() const;
   int AsSmi() const;
@@ -436,6 +447,24 @@ class FunctionTemplateInfoRef : public HeapObjectRef {
 
   void Serialize();
   ObjectRef call_code() const;
+  bool needs_receiver_check() const;
+
+  struct HolderLookupResult {
+    HolderLookupResult(CallOptimization::HolderLookup lookup_,
+                       JSObjectRef holder_)
+        : lookup(lookup_), holder(holder_) {}
+    CallOptimization::HolderLookup lookup;
+    JSObjectRef holder;
+  };
+
+  // TODO(mslekova): Rethink storage for the map.
+  typedef std::unordered_map<MapRef, HolderLookupResult, ObjectRef::hash,
+                             ObjectRef::equal_to>
+      HolderLookupMap;
+  HolderLookupMap& holder_lookup() { return holder_lookup_; }
+
+ private:
+  HolderLookupMap holder_lookup_;
 };
 
 class CallHandlerInfoRef : public HeapObjectRef {
