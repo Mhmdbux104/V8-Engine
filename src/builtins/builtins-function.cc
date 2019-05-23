@@ -34,6 +34,28 @@ MaybeHandle<Object> CreateDynamicFunction(Isolate* isolate,
     return isolate->factory()->undefined_value();
   }
 
+  // Run the embedder checks and let it update the function body that is passed
+  // in as the last entry in args.
+  Handle<Object> body_object;
+  if (argc > 0) {
+    MaybeHandle<String> source;
+    bool unknown_object;
+    std::tie(source, unknown_object) = Compiler::GetFunctionFromStringPrecheck(
+        isolate, handle(target->native_context(), isolate), args.at(argc));
+    if (!source.is_null()) {
+      body_object = source.ToHandleChecked();
+    } else if (unknown_object) {
+      body_object = args.at(argc);
+    } else {
+      Handle<Object> error_message =
+          target->native_context()->ErrorMessageForCodeGenerationFromStrings();
+      THROW_NEW_ERROR(
+          isolate,
+          NewEvalError(MessageTemplate::kCodeGenFromStrings, error_message),
+          Object);
+    }
+  }
+
   // Build the source string.
   Handle<String> source;
   int parameters_end_pos = kNoSourcePosition;
@@ -59,7 +81,7 @@ MaybeHandle<Object> CreateDynamicFunction(Isolate* isolate,
     if (argc > 0) {
       Handle<String> body;
       ASSIGN_RETURN_ON_EXCEPTION(
-          isolate, body, Object::ToString(isolate, args.at(argc)), Object);
+          isolate, body, Object::ToString(isolate, body_object), Object);
       builder.AppendString(body);
     }
     builder.AppendCString("\n})");
@@ -80,7 +102,7 @@ MaybeHandle<Object> CreateDynamicFunction(Isolate* isolate,
   {
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, function,
-        Compiler::GetFunctionFromString(
+        Compiler::GetFunctionFromStringPostcheck(
             handle(target->native_context(), isolate), source,
             ONLY_SINGLE_FUNCTION_LITERAL, parameters_end_pos),
         Object);
