@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7dd630bc_f4eb5d42",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-05-23T14:33:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6e02673_52b31369",
+      "revId": "dd20e872817292f6c6a590bfadd3e69f5ac78775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ec6b694_40850f8e",
         "filename": "src/wasm/module-instantiate.cc",
         "patchSetId": 15
@@ -33,6 +51,24 @@
       "revId": "dd20e872817292f6c6a590bfadd3e69f5ac78775",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d760bd7a_7f378625",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-05-23T14:33:17Z",
+      "side": 1,
+      "message": "No good reason, done.",
+      "parentUuid": "0ec6b694_40850f8e",
+      "revId": "dd20e872817292f6c6a590bfadd3e69f5ac78775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "5552e00b_36d1f52d",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-05-23T14:33:17Z",
+      "side": 1,
+      "message": "Thanks for pointing out the CancelAndWait function. This is much cleaner.",
+      "parentUuid": "7775557c_7f3c4081",
+      "revId": "dd20e872817292f6c6a590bfadd3e69f5ac78775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cecaba8f_bf18cd23",
         "filename": "src/wasm/wasm-code-manager.h",
         "patchSetId": 15
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "33b35a59_ac1ccc7c",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-05-23T14:33:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cecaba8f_bf18cd23",
+      "revId": "dd20e872817292f6c6a590bfadd3e69f5ac78775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "95f88359_03685148",
         "filename": "src/wasm/wasm-import-wrapper-cache.h",
         "patchSetId": 15
@@ -81,6 +153,24 @@
       "writtenOn": "2019-05-23T13:45:51Z",
       "side": 1,
       "message": "Can this be private?",
+      "revId": "dd20e872817292f6c6a590bfadd3e69f5ac78775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79398da9_e25a71d0",
+        "filename": "src/wasm/wasm-import-wrapper-cache.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-05-23T14:33:17Z",
+      "side": 1,
+      "message": "It is used in module-instantiate.cc, for the queue of keys.",
+      "parentUuid": "95f88359_03685148",
       "revId": "dd20e872817292f6c6a590bfadd3e69f5ac78775",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "9a43e6d3_9cdebd25",
+        "filename": "src/wasm/wasm-import-wrapper-cache.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-05-23T14:33:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a12df1eb_053f6f4a",
+      "revId": "dd20e872817292f6c6a590bfadd3e69f5ac78775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25f04f5d_ec841402",
         "filename": "src/wasm/wasm-import-wrapper-cache.h",
         "patchSetId": 15
@@ -118,6 +226,24 @@
       "revId": "dd20e872817292f6c6a590bfadd3e69f5ac78775",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3c569fe_1df28914",
+        "filename": "src/wasm/wasm-import-wrapper-cache.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-05-23T14:33:17Z",
+      "side": 1,
+      "message": "Removed.  I wanted to make it clear that the operator[] itself is not thread-safe, but you are probably right that this is self-explanatory.",
+      "parentUuid": "25f04f5d_ec841402",
+      "revId": "dd20e872817292f6c6a590bfadd3e69f5ac78775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
