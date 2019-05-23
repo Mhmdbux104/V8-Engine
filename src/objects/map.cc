@@ -2638,15 +2638,9 @@ void Map::SetPrototype(Isolate* isolate, Handle<Map> map,
 
     Object maybe_constructor = prototype_jsobj->map()->GetConstructor();
     if (maybe_constructor->IsJSFunction()) {
-      JSFunction constructor = JSFunction::cast(maybe_constructor);
-      Object data = constructor->shared()->function_data();
-      is_hidden = (data->IsFunctionTemplateInfo() &&
-                   FunctionTemplateInfo::cast(data)->hidden_prototype()) ||
-                  prototype->IsJSGlobalObject();
+      is_hidden = prototype->IsJSGlobalObject();
     } else if (maybe_constructor->IsFunctionTemplateInfo()) {
-      is_hidden =
-          FunctionTemplateInfo::cast(maybe_constructor)->hidden_prototype() ||
-          prototype->IsJSGlobalObject();
+      is_hidden = prototype->IsJSGlobalObject();
     }
   } else {
     DCHECK(prototype->IsNull(isolate) || prototype->IsJSProxy());
