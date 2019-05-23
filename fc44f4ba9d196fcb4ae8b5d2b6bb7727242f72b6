@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "862f6bb6_885e28ab",
+        "filename": "src/objects/tagged-impl-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-05-23T16:32:09Z",
+      "side": 1,
+      "message": "I think CHECK(kIsFull) will be even better.",
+      "parentUuid": "401569fd_82518cd3",
+      "revId": "fc44f4ba9d196fcb4ae8b5d2b6bb7727242f72b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "533d00d5_78b38e45",
         "filename": "src/objects/tagged-impl-inl.h",
         "patchSetId": 9
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "18245fb4_a769284f",
+        "filename": "src/objects/tagged-impl-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-05-23T16:32:09Z",
+      "side": 1,
+      "message": "Both kIsFull and kIsCompressed are already compile-time constants.\n\nI need the #ifdefs because DecompressXXX() functions are not available on 32-bit architectures. WDYT, does it makes sense to add UNREACHABLE() implementations for Compress/Decompress functions on 32-bit architectures?",
+      "parentUuid": "533d00d5_78b38e45",
+      "revId": "fc44f4ba9d196fcb4ae8b5d2b6bb7727242f72b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7f32ea7_d68b3232",
         "filename": "src/objects/tagged-impl.h",
         "patchSetId": 9
@@ -50,6 +86,24 @@
       "revId": "fc44f4ba9d196fcb4ae8b5d2b6bb7727242f72b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e11a55f_5969dbe4",
+        "filename": "src/objects/tagged-impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-05-23T16:32:09Z",
+      "side": 1,
+      "message": "Given static_assert above it could even be\n  kIsFull \u003d sizeof(StorageType) \u003d\u003d kSystemPointerSize;\n\nI added CHECK(kIsFull)s and it seems that we don\u0027t even need kIsCompressed - the code already looks fine.",
+      "parentUuid": "e7f32ea7_d68b3232",
+      "revId": "fc44f4ba9d196fcb4ae8b5d2b6bb7727242f72b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
