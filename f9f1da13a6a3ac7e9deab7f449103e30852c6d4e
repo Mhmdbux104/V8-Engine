@@ -16,6 +16,29 @@
       "revId": "f9f1da13a6a3ac7e9deab7f449103e30852c6d4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f330fb7d_fb332fbf",
+        "filename": "src/objects/tagged-impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-05-23T17:01:07Z",
+      "side": 1,
+      "message": "\" \"",
+      "range": {
+        "startLine": 102,
+        "startChar": 49,
+        "endLine": 102,
+        "endChar": 50
+      },
+      "revId": "f9f1da13a6a3ac7e9deab7f449103e30852c6d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
