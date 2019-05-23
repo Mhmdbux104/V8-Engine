@@ -5943,6 +5943,12 @@ i::Address* Context::GetDataFromSnapshotOnce(size_t index) {
   return GetSerializedDataFromFixedArray(i_isolate, list, index);
 }
 
+void Context::Freeze() {
+  i::Handle<i::Context> context = Utils::OpenHandle(this);
+  internal::Smi frozen = internal::Smi::FromInt(true);
+  context->set_frozen(frozen);
+}
+
 MaybeLocal<v8::Object> ObjectTemplate::NewInstance(Local<Context> context) {
   PREPARE_FOR_EXECUTION(context, ObjectTemplate, NewInstance, Object);
   auto self = Utils::OpenHandle(this);

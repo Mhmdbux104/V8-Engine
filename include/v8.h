@@ -9416,6 +9416,8 @@ class V8_EXPORT Context {
   template <class T>
   V8_INLINE MaybeLocal<T> GetDataFromSnapshotOnce(size_t index);
 
+  void Freeze();
+
   /**
    * Stack-allocated class which sets the execution context for all
    * operations executed within a local scope.
