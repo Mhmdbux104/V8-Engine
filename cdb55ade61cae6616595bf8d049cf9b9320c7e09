@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3505761_163233e1",
+        "filename": "src/compiler/load-elimination.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-23T19:12:50Z",
+      "side": 1,
+      "message": "Initializing this to something like MachineRepresentation::kNone can avoid nondeterministic bugs in the case of uninitialized memory.",
+      "range": {
+        "startLine": 116,
+        "startChar": 26,
+        "endLine": 116,
+        "endChar": 40
+      },
+      "revId": "cdb55ade61cae6616595bf8d049cf9b9320c7e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
