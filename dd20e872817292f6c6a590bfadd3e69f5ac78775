@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6e02673_52b31369",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-23T13:45:51Z",
+      "side": 1,
+      "message": "another two spaces.",
+      "revId": "dd20e872817292f6c6a590bfadd3e69f5ac78775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ec6b694_40850f8e",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-23T13:45:51Z",
+      "side": 1,
+      "message": "Why is this the only non-const field?",
+      "revId": "dd20e872817292f6c6a590bfadd3e69f5ac78775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7775557c_7f3c4081",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-23T13:45:51Z",
+      "side": 1,
+      "message": "You need to ensure that these tasks finish before this method returns, otherwise the tasks might access freed memory. You can accomplish this by having your own CancelableTaskManager here locally, or by making them pure {Task}s and having your own mechanism to signal cancellation to them. Note that the task itself will eventually be deallocated by the platform, but this deallocation (as well as the execution) might happen after this method has finished.\n\nIf you have your own CancelableTaskManager, you can probably also get rid of the Semaphore and just use \"CancelAndWait\" of that manager.",
+      "revId": "dd20e872817292f6c6a590bfadd3e69f5ac78775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cecaba8f_bf18cd23",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-23T13:45:51Z",
+      "side": 1,
+      "message": "This field seems to be unused.",
+      "revId": "dd20e872817292f6c6a590bfadd3e69f5ac78775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95f88359_03685148",
+        "filename": "src/wasm/wasm-import-wrapper-cache.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-23T13:45:51Z",
+      "side": 1,
+      "message": "Can this be private?",
+      "revId": "dd20e872817292f6c6a590bfadd3e69f5ac78775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a12df1eb_053f6f4a",
+        "filename": "src/wasm/wasm-import-wrapper-cache.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-23T13:45:51Z",
+      "side": 1,
+      "message": "nit: two spaces. We usually just put one.",
+      "revId": "dd20e872817292f6c6a590bfadd3e69f5ac78775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25f04f5d_ec841402",
+        "filename": "src/wasm/wasm-import-wrapper-cache.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-23T13:45:51Z",
+      "side": 1,
+      "message": "I don\u0027t get this second sentence. Can you reformulate, or remove? I think the semantics of this class is clear from the implementation.",
+      "revId": "dd20e872817292f6c6a590bfadd3e69f5ac78775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
