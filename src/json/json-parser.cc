@@ -1020,10 +1020,11 @@ Handle<String> JsonParser<Char>::MakeString(const JsonString& string,
     }
     if (chars_may_relocate_) {
       return factory()->InternalizeString(Handle<SeqString>::cast(source_),
-                                          string.start(), string.length());
+                                          string.start(), string.length(),
+                                          string.needs_conversion());
     }
     Vector<const Char> chars(chars_ + string.start(), string.length());
-    return factory()->InternalizeString(chars);
+    return factory()->InternalizeString(chars, string.needs_conversion());
   }
 
   if (sizeof(Char) == 1 ? V8_LIKELY(!string.needs_conversion())
