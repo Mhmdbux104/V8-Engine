@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "db09b4e6_3880d756",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-23T15:36:06Z",
+      "side": 1,
+      "message": "As discussed offline, I dropped this instead and now use the standard PRIxPTR. No need to add our own mystic thing.",
+      "parentUuid": "23d44d7c_b56eb720",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 15
+      },
+      "revId": "ce655102f65703a541ff7d8eaa61b3aa46fbbd0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4afdc185_20103e4c",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "ce655102f65703a541ff7d8eaa61b3aa46fbbd0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aac7b6c3_32d5273e",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-23T15:36:06Z",
+      "side": 1,
+      "message": "Ack, I now added it everywhere.",
+      "parentUuid": "4afdc185_20103e4c",
+      "range": {
+        "startLine": 518,
+        "startChar": 33,
+        "endLine": 518,
+        "endChar": 43
+      },
+      "revId": "ce655102f65703a541ff7d8eaa61b3aa46fbbd0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
