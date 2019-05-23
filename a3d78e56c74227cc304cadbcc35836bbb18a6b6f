@@ -190,6 +190,30 @@
       "revId": "a3d78e56c74227cc304cadbcc35836bbb18a6b6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "620f28e2_7eea6998",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4245,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-05-23T12:48:20Z",
+      "side": 1,
+      "message": "What about adding a PrivateMethod AST node that does exactly what the listed branch does? I think it does make sense to keep the code roughly as what you implemented, but it\u0027s true that reusing keyed access for this is pretty hacky: it\u0027s neither a keyed access (it\u0027s actually named) nor are you even returning anything from the object at all (you\u0027re simply checking the object).\n\nThat PrivateMethod ast node would still refer to a VariableProxy (the private name) that\u0027s resolved to the right scope (and hence the brand).",
+      "parentUuid": "a00386ec_e71540d5",
+      "range": {
+        "startLine": 4244,
+        "startChar": 8,
+        "endLine": 4245,
+        "endChar": 50
+      },
+      "revId": "a3d78e56c74227cc304cadbcc35836bbb18a6b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
