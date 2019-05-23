@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c8c262a_4e6dc208",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-05-23T11:15:51Z",
+      "side": 1,
+      "message": "Can\u0027t this just be \"struct BytecodeAndScale {...};\"?",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 21
+      },
+      "revId": "2745a5278f579b20594615a47118167bc4b4b6d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
