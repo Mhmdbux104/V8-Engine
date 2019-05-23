@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "401569fd_82518cd3",
+        "filename": "src/objects/tagged-impl-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-05-23T15:09:51Z",
+      "side": 1,
+      "message": "DCHECK(!kIsCompressed)?",
+      "revId": "fc44f4ba9d196fcb4ae8b5d2b6bb7727242f72b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "533d00d5_78b38e45",
+        "filename": "src/objects/tagged-impl-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-05-23T15:09:51Z",
+      "side": 1,
+      "message": "If you define kIsFull as I mentioned above, you shouldn\u0027t need this ifdef. Same in similar code all around.",
+      "revId": "fc44f4ba9d196fcb4ae8b5d2b6bb7727242f72b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7f32ea7_d68b3232",
+        "filename": "src/objects/tagged-impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-05-23T15:09:51Z",
+      "side": 1,
+      "message": "kTaggedSize \u003d\u003d kSystemPointerSize || std::IsSame... so it can be compiled away with compression off? Basically !kIsCompressed.",
+      "revId": "fc44f4ba9d196fcb4ae8b5d2b6bb7727242f72b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
