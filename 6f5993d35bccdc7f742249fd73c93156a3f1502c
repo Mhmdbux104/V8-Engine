@@ -94,6 +94,30 @@
       "revId": "6f5993d35bccdc7f742249fd73c93156a3f1502c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36d673f4_401b2fc4",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-05-23T12:58:07Z",
+      "side": 1,
+      "message": "looks like the hint and internalization logic could all go between 992 and 993 then.",
+      "parentUuid": "6ca20ba3_4cdf026d",
+      "range": {
+        "startLine": 1006,
+        "startChar": 22,
+        "endLine": 1006,
+        "endChar": 39
+      },
+      "revId": "6f5993d35bccdc7f742249fd73c93156a3f1502c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
