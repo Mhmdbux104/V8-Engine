@@ -563,6 +563,9 @@ class V8_EXPORT_PRIVATE NativeModule final {
   // hence needs to be destructed first when this native module dies.
   std::unique_ptr<CompilationState> compilation_state_;
 
+  // Protects the cache from concurrent instantiations of this module.
+  mutable base::Mutex import_wrapper_cache_mutex_;
+
   // A cache of the import wrappers, keyed on the kind and signature.
   std::unique_ptr<WasmImportWrapperCache> import_wrapper_cache_;
 
