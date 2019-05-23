@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b795a88_b15b9c5a",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2150,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-05-23T12:37:16Z",
+      "side": 1,
+      "message": "This is why the test is still commented out, right?",
+      "range": {
+        "startLine": 2149,
+        "startChar": 2,
+        "endLine": 2150,
+        "endChar": 56
+      },
+      "revId": "360eaa0918f0701ef00145ed93a6711983d42812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
