@@ -483,14 +483,22 @@ class V8_EXPORT_PRIVATE Bytecodes final : public AllStatic {
   // Returns byte value of bytecode.
   static uint8_t ToByte(Bytecode bytecode) {
     DCHECK_LE(bytecode, Bytecode::kLast);
+    return ToByteUnchecked(bytecode);
+  }
+
+  static constexpr uint8_t ToByteUnchecked(Bytecode bytecode) {
     return static_cast<uint8_t>(bytecode);
   }
 
   // Returns bytecode for |value|.
   static Bytecode FromByte(uint8_t value) {
-    Bytecode bytecode = static_cast<Bytecode>(value);
+    Bytecode bytecode = FromByteUnchecked(value);
     DCHECK_LE(bytecode, Bytecode::kLast);
     return bytecode;
+  }
+
+  static constexpr Bytecode FromByteUnchecked(uint8_t value) {
+    return static_cast<Bytecode>(value);
   }
 
   // Returns the prefix bytecode representing an operand scale to be
