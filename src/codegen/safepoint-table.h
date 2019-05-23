@@ -15,8 +15,6 @@
 namespace v8 {
 namespace internal {
 
-class Register;
-
 class SafepointEntry {
  public:
   SafepointEntry() : info_(0), bits_(nullptr), trampoline_pc_(-1) {}
@@ -58,18 +56,10 @@ class SafepointEntry {
            DeoptimizationIndexField::kMax;
   }
 
-  bool has_doubles() const {
-    DCHECK(is_valid());
-    return SaveDoublesField::decode(info_);
-  }
-
   uint8_t* bits() {
     DCHECK(is_valid());
     return bits_;
   }
-
-  bool HasRegisters() const;
-  bool HasRegisterAt(int reg_index) const;
 
  private:
   unsigned info_;
@@ -162,26 +152,16 @@ class SafepointTable {
 
 class Safepoint {
  public:
-  typedef enum {
-    kSimple = 0,
-    kWithRegisters = 1 << 0,
-    kWithDoubles = 1 << 1,
-    kWithRegistersAndDoubles = kWithRegisters | kWithDoubles
-  } Kind;
-
   enum DeoptMode { kNoLazyDeopt, kLazyDeopt };
 
   static const int kNoDeoptimizationIndex =
       SafepointEntry::DeoptimizationIndexField::kMax;
 
   void DefinePointerSlot(int index) { indexes_->push_back(index); }
-  void DefinePointerRegister(Register reg);
 
  private:
-  Safepoint(ZoneChunkList<int>* indexes, ZoneChunkList<int>* registers)
-      : indexes_(indexes), registers_(registers) {}
+  explicit Safepoint(ZoneChunkList<int>* indexes) : indexes_(indexes) {}
   ZoneChunkList<int>* const indexes_;
-  ZoneChunkList<int>* const registers_;
 
   friend class SafepointTableBuilder;
 };
@@ -198,8 +178,7 @@ class SafepointTableBuilder {
   unsigned GetCodeOffset() const;
 
   // Define a new safepoint for the current position in the body.
-  Safepoint DefineSafepoint(Assembler* assembler, Safepoint::Kind kind,
-                            Safepoint::DeoptMode mode);
+  Safepoint DefineSafepoint(Assembler* assembler, Safepoint::DeoptMode mode);
 
   // Record deoptimization index for lazy deoptimization for the last
   // outstanding safepoints.
@@ -222,21 +201,14 @@ class SafepointTableBuilder {
   struct DeoptimizationInfo {
     unsigned pc;
     unsigned deopt_index;
-    bool has_doubles;
     int trampoline;
     ZoneChunkList<int>* indexes;
-    ZoneChunkList<int>* registers;
-    DeoptimizationInfo(Zone* zone, unsigned pc, Safepoint::Kind kind)
+    DeoptimizationInfo(Zone* zone, unsigned pc)
         : pc(pc),
           deopt_index(Safepoint::kNoDeoptimizationIndex),
-          has_doubles(kind & Safepoint::kWithDoubles),
           trampoline(-1),
           indexes(new (zone) ZoneChunkList<int>(
-              zone, ZoneChunkList<int>::StartMode::kSmall)),
-          registers(kind & Safepoint::kWithRegisters
-                        ? new (zone) ZoneChunkList<int>(
-                              zone, ZoneChunkList<int>::StartMode::kSmall)
-                        : nullptr) {}
+              zone, ZoneChunkList<int>::StartMode::kSmall)) {}
   };
 
   // Encodes all fields of a {DeoptimizationInfo} except {pc} and {trampoline}.
