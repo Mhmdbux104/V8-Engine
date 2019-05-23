@@ -12,6 +12,8 @@
 #endif
 #include "src/objects/heap-object.h"
 #include "src/objects/smi.h"
+#include "src/ptr-compr-inl.h"
+#include "src/roots-inl.h"
 
 namespace v8 {
 namespace internal {
@@ -19,7 +21,7 @@ namespace internal {
 template <HeapObjectReferenceType kRefType, typename StorageType>
 bool TaggedImpl<kRefType, StorageType>::ToSmi(Smi* value) const {
   if (HAS_SMI_TAG(ptr_)) {
-    *value = Smi::cast(Object(ptr_));
+    *value = ToSmi();
     return true;
   }
   return false;
@@ -28,12 +30,22 @@ bool TaggedImpl<kRefType, StorageType>::ToSmi(Smi* value) const {
 template <HeapObjectReferenceType kRefType, typename StorageType>
 Smi TaggedImpl<kRefType, StorageType>::ToSmi() const {
   DCHECK(HAS_SMI_TAG(ptr_));
-  return Smi::cast(Object(ptr_));
+#ifdef V8_COMPRESS_POINTERS
+  if (kIsCompressed) {
+    return Smi(DecompressTaggedSigned(static_cast<Tagged_t>(ptr_)));
+  }
+#endif
+  return Smi(ptr_);
 }
+
+//
+// TaggedImpl::GetHeapObject(HeapObject* result) implementation.
+//
 
 template <HeapObjectReferenceType kRefType, typename StorageType>
 bool TaggedImpl<kRefType, StorageType>::GetHeapObject(
     HeapObject* result) const {
+  if (kIsCompressed) UNREACHABLE();
   if (!IsStrongOrWeak()) return false;
   *result = GetHeapObject();
   return true;
@@ -41,7 +53,27 @@ bool TaggedImpl<kRefType, StorageType>::GetHeapObject(
 
 template <HeapObjectReferenceType kRefType, typename StorageType>
 bool TaggedImpl<kRefType, StorageType>::GetHeapObject(
+    ROOT_PARAM, HeapObject* result) const {
+  if (kIsFull) return GetHeapObject(result);
+#ifdef V8_COMPRESS_POINTERS
+  if (!IsStrongOrWeak()) return false;
+  *result = GetHeapObject(ROOT_VALUE);
+  return true;
+#else
+  UNREACHABLE();
+#endif
+}
+
+//
+// TaggedImpl::GetHeapObject(HeapObject* result,
+//                           HeapObjectReferenceType* reference_type)
+// implementation.
+//
+
+template <HeapObjectReferenceType kRefType, typename StorageType>
+bool TaggedImpl<kRefType, StorageType>::GetHeapObject(
     HeapObject* result, HeapObjectReferenceType* reference_type) const {
+  if (kIsCompressed) UNREACHABLE();
   if (!IsStrongOrWeak()) return false;
   *reference_type = IsWeakOrCleared() ? HeapObjectReferenceType::WEAK
                                       : HeapObjectReferenceType::STRONG;
@@ -50,8 +82,29 @@ bool TaggedImpl<kRefType, StorageType>::GetHeapObject(
 }
 
 template <HeapObjectReferenceType kRefType, typename StorageType>
+bool TaggedImpl<kRefType, StorageType>::GetHeapObject(
+    ROOT_PARAM, HeapObject* result,
+    HeapObjectReferenceType* reference_type) const {
+  if (kIsFull) return GetHeapObject(result, reference_type);
+#ifdef V8_COMPRESS_POINTERS
+  if (!IsStrongOrWeak()) return false;
+  *reference_type = IsWeakOrCleared() ? HeapObjectReferenceType::WEAK
+                                      : HeapObjectReferenceType::STRONG;
+  *result = GetHeapObject(ROOT_VALUE);
+  return true;
+#else
+  UNREACHABLE();
+#endif
+}
+
+//
+// TaggedImpl::GetHeapObjectIfStrong(HeapObject* result) implementation.
+//
+
+template <HeapObjectReferenceType kRefType, typename StorageType>
 bool TaggedImpl<kRefType, StorageType>::GetHeapObjectIfStrong(
     HeapObject* result) const {
+  if (kIsCompressed) UNREACHABLE();
   if (IsStrong()) {
     *result = HeapObject::cast(Object(ptr_));
     return true;
@@ -60,15 +113,53 @@ bool TaggedImpl<kRefType, StorageType>::GetHeapObjectIfStrong(
 }
 
 template <HeapObjectReferenceType kRefType, typename StorageType>
+bool TaggedImpl<kRefType, StorageType>::GetHeapObjectIfStrong(
+    ROOT_PARAM, HeapObject* result) const {
+  if (kIsFull) return GetHeapObjectIfStrong(result);
+#ifdef V8_COMPRESS_POINTERS
+  if (IsStrong()) {
+    *result =
+        HeapObject::cast(Object(DecompressTaggedPointer(ROOT_VALUE, ptr_)));
+    return true;
+  }
+  return false;
+#else
+  UNREACHABLE();
+#endif
+}
+
+//
+// TaggedImpl::GetHeapObjectAssumeStrong() implementation.
+//
+
+template <HeapObjectReferenceType kRefType, typename StorageType>
 HeapObject TaggedImpl<kRefType, StorageType>::GetHeapObjectAssumeStrong()
     const {
+  if (kIsCompressed) UNREACHABLE();
   DCHECK(IsStrong());
   return HeapObject::cast(Object(ptr_));
 }
 
 template <HeapObjectReferenceType kRefType, typename StorageType>
+HeapObject TaggedImpl<kRefType, StorageType>::GetHeapObjectAssumeStrong(
+    ROOT_PARAM) const {
+  if (kIsFull) return GetHeapObjectAssumeStrong();
+#ifdef V8_COMPRESS_POINTERS
+  DCHECK(IsStrong());
+  return HeapObject::cast(Object(DecompressTaggedPointer(ROOT_VALUE, ptr_)));
+#else
+  UNREACHABLE();
+#endif
+}
+
+//
+// TaggedImpl::GetHeapObjectIfWeak(HeapObject* result) implementation
+//
+
+template <HeapObjectReferenceType kRefType, typename StorageType>
 bool TaggedImpl<kRefType, StorageType>::GetHeapObjectIfWeak(
     HeapObject* result) const {
+  if (kIsCompressed) UNREACHABLE();
   if (kCanBeWeak) {
     if (IsWeak()) {
       *result = GetHeapObject();
@@ -82,13 +173,55 @@ bool TaggedImpl<kRefType, StorageType>::GetHeapObjectIfWeak(
 }
 
 template <HeapObjectReferenceType kRefType, typename StorageType>
+bool TaggedImpl<kRefType, StorageType>::GetHeapObjectIfWeak(
+    ROOT_PARAM, HeapObject* result) const {
+  if (kIsFull) return GetHeapObjectIfWeak(result);
+#ifdef V8_COMPRESS_POINTERS
+  if (kCanBeWeak) {
+    if (IsWeak()) {
+      *result = GetHeapObject(ROOT_VALUE);
+      return true;
+    }
+    return false;
+  } else {
+    DCHECK(!HAS_WEAK_HEAP_OBJECT_TAG(ptr_));
+    return false;
+  }
+#else
+  UNREACHABLE();
+#endif
+}
+
+//
+// TaggedImpl::GetHeapObjectAssumeWeak() implementation.
+//
+
+template <HeapObjectReferenceType kRefType, typename StorageType>
 HeapObject TaggedImpl<kRefType, StorageType>::GetHeapObjectAssumeWeak() const {
+  if (kIsCompressed) UNREACHABLE();
   DCHECK(IsWeak());
   return GetHeapObject();
 }
 
 template <HeapObjectReferenceType kRefType, typename StorageType>
+HeapObject TaggedImpl<kRefType, StorageType>::GetHeapObjectAssumeWeak(
+    ROOT_PARAM) const {
+  if (kIsFull) return GetHeapObjectAssumeWeak();
+#ifdef V8_COMPRESS_POINTERS
+  DCHECK(IsWeak());
+  return GetHeapObject(ROOT_VALUE);
+#else
+  UNREACHABLE();
+#endif
+}
+
+//
+// TaggedImpl::GetHeapObject() implementation.
+//
+
+template <HeapObjectReferenceType kRefType, typename StorageType>
 HeapObject TaggedImpl<kRefType, StorageType>::GetHeapObject() const {
+  if (kIsCompressed) UNREACHABLE();
   DCHECK(!IsSmi());
   if (kCanBeWeak) {
     DCHECK(!IsCleared());
@@ -100,11 +233,47 @@ HeapObject TaggedImpl<kRefType, StorageType>::GetHeapObject() const {
 }
 
 template <HeapObjectReferenceType kRefType, typename StorageType>
+HeapObject TaggedImpl<kRefType, StorageType>::GetHeapObject(ROOT_PARAM) const {
+  if (kIsFull) return GetHeapObject();
+#ifdef V8_COMPRESS_POINTERS
+  DCHECK(!IsSmi());
+  if (kCanBeWeak) {
+    DCHECK(!IsCleared());
+    return HeapObject::cast(Object(
+        DecompressTaggedPointer(ROOT_VALUE, ptr_ & ~kWeakHeapObjectMask)));
+  } else {
+    DCHECK(!HAS_WEAK_HEAP_OBJECT_TAG(ptr_));
+    return HeapObject::cast(Object(DecompressTaggedPointer(ROOT_VALUE, ptr_)));
+  }
+#else
+  UNREACHABLE();
+#endif
+}
+
+//
+// TaggedImpl::GetHeapObjectOrSmi() implementation.
+//
+
+template <HeapObjectReferenceType kRefType, typename StorageType>
 Object TaggedImpl<kRefType, StorageType>::GetHeapObjectOrSmi() const {
+  if (kIsCompressed) UNREACHABLE();
   if (IsSmi()) {
     return Object(ptr_);
   }
   return GetHeapObject();
+}
+
+template <HeapObjectReferenceType kRefType, typename StorageType>
+Object TaggedImpl<kRefType, StorageType>::GetHeapObjectOrSmi(ROOT_PARAM) const {
+  if (kIsFull) return GetHeapObjectOrSmi();
+#ifdef V8_COMPRESS_POINTERS
+  if (IsSmi()) {
+    return Object(DecompressTaggedSigned(ptr_));
+  }
+  return GetHeapObject(ROOT_VALUE);
+#else
+  UNREACHABLE();
+#endif
 }
 
 }  // namespace internal
