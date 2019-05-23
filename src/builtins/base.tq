@@ -1268,7 +1268,10 @@ extern class FeedbackVector extends HeapObject {
   length: int32;
   invocation_count: int32;
   profiler_ticks: int32;
-  deopt_count: int32;
+  // TODO(jarin) The padding is not necessary on platforms with 4 bytes
+  // tagged pointers, we should remove it. Platform-specific padding
+  // interacts badly with GCMole, so we need to address that first.
+  padding: uint32;
 }
 
 extern class FeedbackCell extends Struct {
