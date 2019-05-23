@@ -19,7 +19,7 @@
 #include "src/logging/log.h"
 #include "src/objects/objects-inl.h"
 #include "src/ostreams.h"
-#include "src/snapshot/embedded-data.h"
+#include "src/snapshot/embedded/embedded-data.h"
 #include "src/vector.h"
 #include "src/wasm/compilation-environment.h"
 #include "src/wasm/function-compiler.h"

@@ -17,7 +17,7 @@
 #include "src/objects/allocation-site-inl.h"
 #include "src/ostreams.h"
 #include "src/roots-inl.h"
-#include "src/snapshot/embedded-data.h"
+#include "src/snapshot/embedded/embedded-data.h"
 
 #ifdef ENABLE_DISASSEMBLER
 #include "src/codegen/code-comments.h"
