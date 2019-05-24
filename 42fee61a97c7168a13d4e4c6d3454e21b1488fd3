@@ -16,6 +16,24 @@
       "revId": "42fee61a97c7168a13d4e4c6d3454e21b1488fd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03afac17_7fa86dbe",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1322339
+      },
+      "writtenOn": "2019-05-24T19:01:56Z",
+      "side": 1,
+      "message": "so what would you suggest as the best way to port this class to torque? Or for now remove it from the CL and not port it to torque at all?",
+      "parentUuid": "c59cca83_0ca3499e",
+      "revId": "42fee61a97c7168a13d4e4c6d3454e21b1488fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
