@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8abd2277_5c47e5a2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-24T09:27:47Z",
+      "side": 1,
+      "message": "For code GC, I always used \"[wasm][gc]\" prefix. Can you add this? And while you are there, do you insist on that dot in the title? ;)",
+      "revId": "77a47ec78472daf39599e348029367fbb8c9172c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9aab915_a237a130",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-24T09:27:47Z",
+      "side": 1,
+      "message": "Please also link the code GC tracking bug: 8217",
+      "revId": "77a47ec78472daf39599e348029367fbb8c9172c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
