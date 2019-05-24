@@ -6,6 +6,7 @@ include_rules = [
   "-src/compiler",
   "+src/compiler/pipeline.h",
   "+src/compiler/code-assembler.h",
+  "+src/compiler/type-hints.h",
   "+src/compiler/wasm-compiler.h",
   "-src/heap",
   "+src/heap/combined-heap.h",

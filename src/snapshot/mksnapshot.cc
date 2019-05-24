@@ -11,7 +11,7 @@
 #include "src/base/platform/platform.h"
 #include "src/codegen/assembler-arch.h"
 #include "src/codegen/source-position-table.h"
-#include "src/flags.h"
+#include "src/flags/flags.h"
 #include "src/sanitizer/msan.h"
 #include "src/snapshot/embedded-file-writer.h"
 #include "src/snapshot/natives.h"
