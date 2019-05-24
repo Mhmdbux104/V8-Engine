@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4cec70cc_c062d9d4",
+        "filename": "src/compiler/decompression-elimination.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-05-24T19:38:15Z",
+      "side": 1,
+      "message": "Nit: reduceable -\u003e reducible?",
+      "range": {
+        "startLine": 78,
+        "startChar": 15,
+        "endLine": 78,
+        "endChar": 25
+      },
+      "revId": "955269b5396cb1ccec25a4aa3343c0d3628a457a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
