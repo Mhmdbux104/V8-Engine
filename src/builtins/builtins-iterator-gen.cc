@@ -268,12 +268,16 @@ TF_BUILTIN(IterableToListMayPreserveHoles, IteratorBuiltinsAssembler) {
 void IteratorBuiltinsAssembler::FastIterableToList(
     TNode<Context> context, TNode<Object> iterable,
     TVariable<Object>* var_result, Label* slow) {
-  Label done(this), check_string(this), check_map(this), check_set(this);
+  Label done(this), check_string(this), check_map(this), check_set(this),
+      fast_jsarray(this);
 
-  GotoIfNot(IsFastJSArrayWithNoCustomIteration(context, iterable),
-            &check_string);
+  GotoIf(IsFastJSArrayWithNoCustomIteration(context, iterable), &fast_jsarray);
+  GotoIf(IsFastJSArrayForReadWithNoCustomIteration(context, iterable),
+         &fast_jsarray);
+  Goto(&check_string);
 
   // Fast path for fast JSArray.
+  BIND(&fast_jsarray);
   *var_result =
       CallBuiltin(Builtins::kCloneFastJSArrayFillingHoles, context, iterable);
   Goto(&done);
