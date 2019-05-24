@@ -1441,6 +1441,7 @@ bool NativeModule::IsRedirectedToInterpreter(uint32_t func_index) {
 }
 
 void NativeModule::FreeCode(Vector<WasmCode* const> codes) {
+  TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.wasm"), "NativeModule::FreeCode");
   // Free the code space.
   code_allocator_.FreeCode(codes);
 
