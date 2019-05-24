@@ -207,6 +207,12 @@ TEST(Torque, ConditionalFields) {
                            HasSubstr("aligned"));
 }
 
+TEST(Torque, ConstexprLetBindingDoesNotCrash) {
+  ExpectFailingCompilation(
+      R"(macro FooBar() { let foo = 0; })",
+      HasSubstr("cannot declare variable with constexpr type"));
+}
+
 }  // namespace torque
 }  // namespace internal
 }  // namespace v8
