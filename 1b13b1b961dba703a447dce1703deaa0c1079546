@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "496f6dc7_a7411d53",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1521,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-05-24T11:37:44Z",
+      "side": 1,
+      "message": "This code path can only be triggered with passive element segments. This has not been implemented for multiple tables yet. I added a check in https://crrev.com/c/1622105 for the case you describe.",
+      "parentUuid": "582d78a1_661ea53f",
+      "range": {
+        "startLine": 1521,
+        "startChar": 8,
+        "endLine": 1521,
+        "endChar": 66
+      },
+      "revId": "1b13b1b961dba703a447dce1703deaa0c1079546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "496cc6e9_647e60c9",
         "filename": "test/unittests/wasm/module-decoder-unittest.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "1b13b1b961dba703a447dce1703deaa0c1079546",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bad9f18f_ca0ec0b7",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-05-24T11:37:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "496cc6e9_647e60c9",
+      "range": {
+        "startLine": 1229,
+        "startChar": 0,
+        "endLine": 1230,
+        "endChar": 13
+      },
+      "revId": "1b13b1b961dba703a447dce1703deaa0c1079546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
