@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c69467dd_4ac4b96a",
+        "filename": "tools/tickprocessor.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-05-24T08:16:25Z",
+      "side": 0,
+      "message": "Does not this remove skipping the duplicates? If yes, then perhaps it should be reflected in the comment. Why is it not necessary anymore?\n\nShould not it be changed to a condition that only skips the duplicate if the prevEntry did not have an end?",
+      "range": {
+        "startLine": 650,
+        "startChar": 9,
+        "endLine": 650,
+        "endChar": 56
+      },
+      "revId": "aa1b81b697ca4c0e1eb51b2efb7064343c866c59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "441367fd_33d7a057",
+        "filename": "tools/linux-tick-processor",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-05-24T08:16:25Z",
+      "side": 1,
+      "message": "Is this commented out? Then perhaps it would be better to just remove it.\n\nI remember on some platform the symbolizer spits out bunch of things to stderr, and this was a hacky way to get rid of that. Have you verified the script still works on linux and mac (without spitting stuff out to the console).",
+      "range": {
+        "startLine": 42,
+        "startChar": 44,
+        "endLine": 42,
+        "endChar": 56
+      },
+      "revId": "debf1606e32d9236cbd19d398e6de18e44d0421a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
