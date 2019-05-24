@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8e62740_6670da40",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-05-24T05:09:34Z",
+      "side": 1,
+      "message": "Please use a sequence of two GotoIfNot here instead of the Word32Or, as that generates better code.",
+      "revId": "a764ddf87958b29a612799fb2a74d53d72c900df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
