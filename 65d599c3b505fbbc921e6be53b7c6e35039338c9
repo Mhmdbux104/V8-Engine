@@ -16,6 +16,24 @@
       "revId": "65d599c3b505fbbc921e6be53b7c6e35039338c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a697ed90_2e888b7e",
+        "filename": "src/codegen/safepoint-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-05-24T08:02:32Z",
+      "side": 1,
+      "message": "Done. Also renamed {info} to {deopt_index}.",
+      "parentUuid": "325e2270_fc47f158",
+      "revId": "65d599c3b505fbbc921e6be53b7c6e35039338c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
