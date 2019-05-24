@@ -22,6 +22,30 @@
       "revId": "b4b2f4bf565aa3e38f76a78cb7c59a6b0c581d59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "154ec495_e19295fe",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-24T11:31:02Z",
+      "side": 1,
+      "message": "Improved error message, but left as fatal (as explained offline).",
+      "parentUuid": "bedee817_a477d48a",
+      "range": {
+        "startLine": 554,
+        "startChar": 6,
+        "endLine": 555,
+        "endChar": 79
+      },
+      "revId": "b4b2f4bf565aa3e38f76a78cb7c59a6b0c581d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
