@@ -196,6 +196,24 @@
     },
     {
       "key": {
+        "uuid": "86098134_b6e0e9dd",
+        "filename": "src/compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1626,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2019-05-24T11:34:39Z",
+      "side": 1,
+      "message": "\u003e You can either add a new counter or add a new one.\n\nI think I\u0027ll add a new counter, then. :-)\n\n\nkGetMoreDataCallback seems to be used exclusively by the streaming parser. I suspect it\u0027d be confusing to re-use that, so I added a new counter. (Also for the existing callback in CodeGenerationFromStringsAllowed.)",
+      "parentUuid": "73400333_7b0e3f6e",
+      "revId": "9217029bce5584839184da8d57c76ba5f7a35018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0faade45_4df65c77",
         "filename": "src/compiler.cc",
         "patchSetId": 8
@@ -231,6 +249,24 @@
     },
     {
       "key": {
+        "uuid": "9c15e03f_26bfca49",
+        "filename": "src/compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1651,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2019-05-24T11:34:39Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "f0b43d1d_4d272dcf",
+      "revId": "9217029bce5584839184da8d57c76ba5f7a35018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88a622bd_11449d40",
         "filename": "src/compiler.cc",
         "patchSetId": 8
@@ -245,6 +281,24 @@
       "revId": "9217029bce5584839184da8d57c76ba5f7a35018",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed81398d_e40592ea",
+        "filename": "src/compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1687,
+      "author": {
+        "id": 1117099
+      },
+      "writtenOn": "2019-05-24T11:34:39Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "88a622bd_11449d40",
+      "revId": "9217029bce5584839184da8d57c76ba5f7a35018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
