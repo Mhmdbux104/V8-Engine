@@ -2995,17 +2995,8 @@ class TypedElementsAccessor
 
   static inline void SetImpl(Handle<JSObject> holder, uint32_t entry,
                              Object value) {
-    SetImpl(holder->elements(), entry, value);
-  }
-
-  static inline void SetImpl(FixedArrayBase backing_store, uint32_t entry,
-                             Object value) {
-    BackingStore::cast(backing_store).SetValue(entry, value);
-  }
-
-  static inline void SetImpl(FixedArrayBase backing_store, uint32_t entry,
-                             Object value, WriteBarrierMode mode) {
-    BackingStore::cast(backing_store)->SetValue(entry, value);
+    Handle<JSTypedArray> typed_array = Handle<JSTypedArray>::cast(holder);
+    BackingStore::cast(typed_array->elements()).SetValue(entry, value);
   }
 
   static Handle<Object> GetImpl(Isolate* isolate, FixedArrayBase backing_store,
@@ -3116,8 +3107,7 @@ class TypedElementsAccessor
     CHECK_LE(end, array->length());
 
     DisallowHeapAllocation no_gc;
-    BackingStore elements = BackingStore::cast(receiver->elements());
-    ctype* data = static_cast<ctype*>(elements.DataPtr());
+    ctype* data = static_cast<ctype*>(array->DataPtr());
     if (COMPRESS_POINTERS_BOOL && alignof(ctype) > kTaggedSize) {
       // TODO(ishell, v8:8875): See UnalignedSlot<T> for details.
       std::fill(UnalignedSlot<ctype>(data + start),
@@ -3297,12 +3287,10 @@ class TypedElementsAccessor
 
     DCHECK(!typed_array.WasDetached());
 
-    BackingStore elements = BackingStore::cast(typed_array.elements());
-
     size_t len = typed_array.length();
     if (len == 0) return;
 
-    ctype* data = static_cast<ctype*>(elements.DataPtr());
+    ctype* data = static_cast<ctype*>(typed_array.DataPtr());
     if (COMPRESS_POINTERS_BOOL && alignof(ctype) > kTaggedSize) {
       // TODO(ishell, v8:8875): See UnalignedSlot<T> for details.
       std::reverse(UnalignedSlot<ctype>(data),
@@ -3340,18 +3328,13 @@ class TypedElementsAccessor
     size_t count = end - start;
     DCHECK_LE(count, destination.length());
 
-    FixedTypedArrayBase src_elements =
-        FixedTypedArrayBase::cast(source.elements());
-    BackingStore dest_elements = BackingStore::cast(destination.elements());
-
     size_t element_size = source.element_size();
     uint8_t* source_data =
-        static_cast<uint8_t*>(src_elements.DataPtr()) + start * element_size;
+        static_cast<uint8_t*>(source.DataPtr()) + start * element_size;
+    uint8_t* dest_data = static_cast<uint8_t*>(destination.DataPtr());
 
     // Fast path for the same type result array
     if (source.type() == destination.type()) {
-      uint8_t* dest_data = static_cast<uint8_t*>(dest_elements.DataPtr());
-
       // The spec defines the copy-step iteratively, which means that we
       // cannot use memcpy if the buffer is shared.
       uint8_t* end_ptr = source_data + count * element_size;
@@ -3362,10 +3345,10 @@ class TypedElementsAccessor
     }
 
     switch (source.GetElementsKind()) {
-#define TYPED_ARRAY_CASE(Type, type, TYPE, ctype)                           \
-  case TYPE##_ELEMENTS:                                                     \
-    CopyBetweenBackingStores<Type##ArrayTraits>(source_data, dest_elements, \
-                                                count, 0);                  \
+#define TYPED_ARRAY_CASE(Type, type, TYPE, ...)                   \
+  case TYPE##_ELEMENTS:                                           \
+    CopyBetweenBackingStores<Type##ArrayTraits>(                  \
+        source_data, reinterpret_cast<ctype*>(dest_data), count); \
     break;
       TYPED_ARRAYS(TYPED_ARRAY_CASE)
 #undef TYPED_ARRAY_CASE
@@ -3375,15 +3358,14 @@ class TypedElementsAccessor
     }
   }
 
-  static bool HasSimpleRepresentation(InstanceType type) {
-    return !(type == FIXED_FLOAT32_ARRAY_TYPE ||
-             type == FIXED_FLOAT64_ARRAY_TYPE ||
-             type == FIXED_UINT8_CLAMPED_ARRAY_TYPE);
+  static bool HasSimpleRepresentation(ExternalArrayType type) {
+    return !(type == kExternalFloat32Array || type == kExternalFloat64Array ||
+             type == kExternalUint8ClampedArray);
   }
 
   template <typename SourceTraits>
-  static void CopyBetweenBackingStores(void* source_data_ptr, BackingStore dest,
-                                       size_t length, uint32_t offset) {
+  static void CopyBetweenBackingStores(void* source_data_ptr,
+                                       ctype* dest_data_ptr, size_t length) {
     DisallowHeapAllocation no_gc;
     for (uint32_t i = 0; i < length; i++) {
       // We use scalar accessors to avoid boxing/unboxing, so there are no
@@ -3391,7 +3373,7 @@ class TypedElementsAccessor
       typename SourceTraits::ElementType elem =
           FixedTypedArray<SourceTraits>::get_scalar_from_data_ptr(
               source_data_ptr, i);
-      dest.set(offset + i, dest.from(elem));
+      *dest_data_ptr++ = BackingStore::from(elem);
     }
   }
 
@@ -3405,25 +3387,20 @@ class TypedElementsAccessor
     CHECK(!source.WasDetached());
     CHECK(!destination.WasDetached());
 
-    FixedTypedArrayBase source_elements =
-        FixedTypedArrayBase::cast(source.elements());
-    BackingStore destination_elements =
-        BackingStore::cast(destination.elements());
-
     DCHECK_LE(offset, destination.length());
     DCHECK_LE(length, destination.length() - offset);
     DCHECK_LE(length, source.length());
 
-    InstanceType source_type = source_elements.map().instance_type();
-    InstanceType destination_type = destination_elements.map().instance_type();
+    ExternalArrayType source_type = source.type();
+    ExternalArrayType destination_type = destination.type();
 
     bool same_type = source_type == destination_type;
     bool same_size = source.element_size() == destination.element_size();
     bool both_are_simple = HasSimpleRepresentation(source_type) &&
                            HasSimpleRepresentation(destination_type);
 
-    uint8_t* source_data = static_cast<uint8_t*>(source_elements.DataPtr());
-    uint8_t* dest_data = static_cast<uint8_t*>(destination_elements.DataPtr());
+    uint8_t* source_data = static_cast<uint8_t*>(source.DataPtr());
+    uint8_t* dest_data = static_cast<uint8_t*>(destination.DataPtr());
     size_t source_byte_length = source.byte_length();
     size_t dest_byte_length = destination.byte_length();
 
@@ -3448,10 +3425,10 @@ class TypedElementsAccessor
       }
 
       switch (source.GetElementsKind()) {
-#define TYPED_ARRAY_CASE(Type, type, TYPE, ctype)           \
-  case TYPE##_ELEMENTS:                                     \
-    CopyBetweenBackingStores<Type##ArrayTraits>(            \
-        source_data, destination_elements, length, offset); \
+#define TYPED_ARRAY_CASE(Type, type, TYPE, ...)                             \
+  case TYPE##_ELEMENTS:                                                     \
+    CopyBetweenBackingStores<Type##ArrayTraits>(                            \
+        source_data, reinterpret_cast<ctype*>(dest_data) + offset, length); \
     break;
         TYPED_ARRAYS(TYPED_ARRAY_CASE)
         default:
@@ -3506,7 +3483,6 @@ class TypedElementsAccessor
     USE(dest_length);
 
     ElementsKind kind = source.GetElementsKind();
-    BackingStore dest = BackingStore::cast(destination.elements());
 
     // When we find the hole, we normally have to look up the element on the
     // prototype chain, which is not handled here and we return false instead.
@@ -3515,7 +3491,9 @@ class TypedElementsAccessor
     // the hole into undefined.
     if (HoleyPrototypeLookupRequired(isolate, context, source)) return false;
 
-    Object undefined = ReadOnlyRoots(isolate).undefined_value();
+    Oddball undefined = ReadOnlyRoots(isolate).undefined_value();
+    ctype* dest_data = reinterpret_cast<ctype*>(
+        reinterpret_cast<byte*>(destination.DataPtr()) + offset);
 
     // Fastpath for packed Smi kind.
     if (kind == PACKED_SMI_ELEMENTS) {
@@ -3523,21 +3501,17 @@ class TypedElementsAccessor
 
       for (uint32_t i = 0; i < length; i++) {
         Object elem = source_store.get(i);
-        DCHECK(elem.IsSmi());
-        int int_value = Smi::ToInt(elem);
-        dest.set(offset + i, dest.from(int_value));
+        *dest_data++ = BackingStore::from(Smi::ToInt(elem));
       }
       return true;
     } else if (kind == HOLEY_SMI_ELEMENTS) {
       FixedArray source_store = FixedArray::cast(source.elements());
       for (uint32_t i = 0; i < length; i++) {
         if (source_store.is_the_hole(isolate, i)) {
-          dest.SetValue(offset + i, undefined);
+          *dest_data++ = BackingStore::from(undefined.to_number_raw());
         } else {
           Object elem = source_store.get(i);
-          DCHECK(elem.IsSmi());
-          int int_value = Smi::ToInt(elem);
-          dest.set(offset + i, dest.from(int_value));
+          *dest_data++ = BackingStore::from(Smi::ToInt(elem));
         }
       }
       return true;
@@ -3550,17 +3524,17 @@ class TypedElementsAccessor
         // Use the from_double conversion for this specific TypedArray type,
         // rather than relying on C++ to convert elem.
         double elem = source_store.get_scalar(i);
-        dest.set(offset + i, dest.from(elem));
+        *dest_data++ = BackingStore::from(elem);
       }
       return true;
     } else if (kind == HOLEY_DOUBLE_ELEMENTS) {
       FixedDoubleArray source_store = FixedDoubleArray::cast(source.elements());
       for (uint32_t i = 0; i < length; i++) {
         if (source_store.is_the_hole(i)) {
-          dest.SetValue(offset + i, undefined);
+          *dest_data++ = BackingStore::from(undefined.to_number_raw());
         } else {
           double elem = source_store.get_scalar(i);
-          dest.set(offset + i, dest.from(elem));
+          *dest_data++ = BackingStore::from(elem);
         }
       }
       return true;
@@ -3572,8 +3546,6 @@ class TypedElementsAccessor
                                        Handle<JSTypedArray> destination,
                                        size_t length, uint32_t offset) {
     Isolate* isolate = destination->GetIsolate();
-    Handle<BackingStore> destination_elements(
-        BackingStore::cast(destination->elements()), isolate);
     for (uint32_t i = 0; i < length; i++) {
       LookupIterator it(isolate, source, i);
       Handle<Object> elem;
@@ -3597,7 +3569,7 @@ class TypedElementsAccessor
       }
       // The spec says we store the length, then get each element, so we don't
       // need to check changes to length.
-      destination_elements->SetValue(offset + i, *elem);
+      SetImpl(destination, offset + i, *elem);
     }
     return *isolate->factory()->undefined_value();
   }

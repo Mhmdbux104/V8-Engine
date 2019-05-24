@@ -697,6 +697,8 @@ template <class Traits>
 typename Traits::ElementType FixedTypedArray<Traits>::get_scalar_from_data_ptr(
     void* data_ptr, int index) {
   typename Traits::ElementType* ptr = reinterpret_cast<ElementType*>(data_ptr);
+  // TODO(bmeurer, v8:4153): Move this logic into the traits, since we need
+  // the TSAN skipping.
   // The JavaScript memory model allows for racy reads and writes to a
   // SharedArrayBuffer's backing store, which will always be a FixedTypedArray.
   // ThreadSanitizer will catch these racy accesses and warn about them, so we
@@ -726,6 +728,8 @@ void FixedTypedArray<Traits>::set(int index, ElementType value) {
   // TODO(bmeurer, v8:4153): Solve this differently.
   // CHECK((index < this->length()));
   CHECK_GE(index, 0);
+  // TODO(bmeurer, v8:4153): Move this logic into the traits, since we need
+  // the TSAN skipping.
   // See the comment in FixedTypedArray<Traits>::get_scalar.
   auto* ptr = reinterpret_cast<ElementType*>(DataPtr());
   TSAN_ANNOTATE_IGNORE_WRITES_BEGIN;
