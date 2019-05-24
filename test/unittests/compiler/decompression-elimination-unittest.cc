@@ -30,6 +30,33 @@ class DecompressionEliminationTest : public GraphTest {
                                                        machine(), common());
     return decompression_elimination.Reduce(node);
   }
+
+  const Operator* decompressionFromAccess(const ElementAccess access) {
+    switch (access.machine_type.representation()) {
+      case MachineRepresentation::kCompressed:
+        return machine()->ChangeCompressedToTagged();
+      case MachineRepresentation::kCompressedSigned:
+        return machine()->ChangeCompressedSignedToTaggedSigned();
+      case MachineRepresentation::kCompressedPointer:
+        return machine()->ChangeCompressedPointerToTaggedPointer();
+      default:
+        UNREACHABLE();
+    }
+  }
+
+  const Operator* compressionFromAccess(const ElementAccess access) {
+    switch (access.machine_type.representation()) {
+      case MachineRepresentation::kCompressed:
+        return machine()->ChangeTaggedToCompressed();
+      case MachineRepresentation::kCompressedSigned:
+        return machine()->ChangeTaggedSignedToCompressedSigned();
+      case MachineRepresentation::kCompressedPointer:
+        return machine()->ChangeTaggedPointerToCompressedPointer();
+      default:
+        UNREACHABLE();
+    }
+  }
+
   MachineOperatorBuilder* machine() { return &machine_; }
   SimplifiedOperatorBuilder* simplified() { return &simplified_; }
 
@@ -52,202 +79,44 @@ TEST_F(DecompressionEliminationTest, BasicDecompressionCompression) {
   Node* object = Parameter(Type::Any(), 0);
   Node* effect = graph()->start();
   Node* index = Parameter(Type::UnsignedSmall(), 1);
-  ElementAccess const access = {kTaggedBase, kTaggedSize, Type::Any(),
-                                MachineType::AnyTagged(), kNoWriteBarrier};
 
-  // Create the graph
-  Node* load = graph()->NewNode(simplified()->LoadElement(access), object,
-                                index, effect, control);
-  Node* changeToTagged =
-      graph()->NewNode(machine()->ChangeCompressedToTagged(), load);
-  Node* changeToCompressed =
-      graph()->NewNode(machine()->ChangeTaggedToCompressed(), changeToTagged);
-  effect = graph()->NewNode(simplified()->StoreElement(access), object, index,
-                            changeToCompressed, effect, control);
-
-  // Reduce
-  Reduction r = Reduce(changeToCompressed);
-  ASSERT_TRUE(r.Changed());
-  EXPECT_EQ(load, r.replacement());
-}
-
-TEST_F(DecompressionEliminationTest, BasicDecompressionCompressionSigned) {
-  // Skip test if pointer compression is not enabled
-  if (!COMPRESS_POINTERS_BOOL) {
-    return;
-  }
-
-  // Define variables
-  Node* const control = graph()->start();
-  Node* object = Parameter(Type::Any(), 0);
-  Node* effect = graph()->start();
-  Node* index = Parameter(Type::UnsignedSmall(), 1);
-  ElementAccess const access = {kTaggedBase, kTaggedSize, Type::Any(),
-                                MachineType::TaggedSigned(), kNoWriteBarrier};
-
-  // Create the graph
-  Node* load = graph()->NewNode(simplified()->LoadElement(access), object,
-                                index, effect, control);
-  Node* changeToTagged =
-      graph()->NewNode(machine()->ChangeCompressedSignedToTaggedSigned(), load);
-  Node* changeToCompressed = graph()->NewNode(
-      machine()->ChangeTaggedSignedToCompressedSigned(), changeToTagged);
-  effect = graph()->NewNode(simplified()->StoreElement(access), object, index,
-                            changeToCompressed, effect, control);
-
-  // Reduce
-  Reduction r = Reduce(changeToCompressed);
-  ASSERT_TRUE(r.Changed());
-  EXPECT_EQ(load, r.replacement());
-}
-
-TEST_F(DecompressionEliminationTest, BasicDecompressionCompressionPointer) {
-  // Skip test if pointer compression is not enabled
-  if (!COMPRESS_POINTERS_BOOL) {
-    return;
-  }
-
-  // Define variables
-  Node* const control = graph()->start();
-  Node* object = Parameter(Type::Any(), 0);
-  Node* effect = graph()->start();
-  Node* index = Parameter(Type::UnsignedSmall(), 1);
-  ElementAccess const access = {kTaggedBase, kTaggedSize, Type::Any(),
-                                MachineType::TaggedPointer(), kNoWriteBarrier};
-
-  // Create the graph
-  Node* load = graph()->NewNode(simplified()->LoadElement(access), object,
-                                index, effect, control);
-  Node* changeToTagged = graph()->NewNode(
-      machine()->ChangeCompressedPointerToTaggedPointer(), load);
-  Node* changeToCompressed = graph()->NewNode(
-      machine()->ChangeTaggedPointerToCompressedPointer(), changeToTagged);
-  effect = graph()->NewNode(simplified()->StoreElement(access), object, index,
-                            changeToCompressed, effect, control);
-
-  // Reduce
-  Reduction r = Reduce(changeToCompressed);
-  ASSERT_TRUE(r.Changed());
-  EXPECT_EQ(load, r.replacement());
-}
-
-// -----------------------------------------------------------------------------
-// Direct Decompression & Compression - border cases
-
-// For example, if we are lowering a CheckedCompressedToTaggedPointer in the
-// effect linearization phase we will change that to
-// ChangeCompressedPointerToTaggedPointer. Then, we might end up with a chain of
-// Parent <- ChangeCompressedPointerToTaggedPointer <- ChangeTaggedToCompressed
-// <- Child.
-// Similarly, we have cases with Signed instead of pointer.
-// The following border case tests will test that the functionality is robust
-// enough to handle that.
-
-TEST_F(DecompressionEliminationTest,
-       BasicDecompressionCompressionBorderCaseSigned) {
-  // Skip test if pointer compression is not enabled
-  if (!COMPRESS_POINTERS_BOOL) {
-    return;
-  }
-
-  // Define variables
-  Node* const control = graph()->start();
-  Node* object = Parameter(Type::Any(), 0);
-  Node* effect = graph()->start();
-  Node* index = Parameter(Type::UnsignedSmall(), 1);
-  ElementAccess const loadAccess = {kTaggedBase, kTaggedSize, Type::Any(),
-                                    MachineType::AnyTagged(), kNoWriteBarrier};
-  ElementAccess const storeAccess = {kTaggedBase, kTaggedSize, Type::Any(),
-                                     MachineType::TaggedSigned(),
-                                     kNoWriteBarrier};
-
-  // Create the graph
-  Node* load = graph()->NewNode(simplified()->LoadElement(loadAccess), object,
-                                index, effect, control);
-  Node* changeToTagged =
-      graph()->NewNode(machine()->ChangeCompressedSignedToTaggedSigned(), load);
-  Node* changeToCompressed =
-      graph()->NewNode(machine()->ChangeTaggedToCompressed(), changeToTagged);
-  effect = graph()->NewNode(simplified()->StoreElement(storeAccess), object,
-                            index, changeToCompressed, effect, control);
-
-  // Reduce
-  Reduction r = Reduce(changeToCompressed);
-  ASSERT_TRUE(r.Changed());
-  EXPECT_EQ(load, r.replacement());
-}
-
-TEST_F(DecompressionEliminationTest,
-       BasicDecompressionCompressionBorderCasePointer) {
-  // Skip test if pointer compression is not enabled
-  if (!COMPRESS_POINTERS_BOOL) {
-    return;
-  }
-
-  // Define variables
-  Node* const control = graph()->start();
-  Node* object = Parameter(Type::Any(), 0);
-  Node* effect = graph()->start();
-  Node* index = Parameter(Type::UnsignedSmall(), 1);
-  ElementAccess const loadAccess = {kTaggedBase, kTaggedSize, Type::Any(),
-                                    MachineType::AnyTagged(), kNoWriteBarrier};
-  ElementAccess const storeAccess = {kTaggedBase, kTaggedSize, Type::Any(),
-                                     MachineType::TaggedPointer(),
-                                     kNoWriteBarrier};
-
-  // Create the graph
-  Node* load = graph()->NewNode(simplified()->LoadElement(loadAccess), object,
-                                index, effect, control);
-  Node* changeToTagged = graph()->NewNode(
-      machine()->ChangeCompressedPointerToTaggedPointer(), load);
-  Node* changeToCompressed =
-      graph()->NewNode(machine()->ChangeTaggedToCompressed(), changeToTagged);
-  effect = graph()->NewNode(simplified()->StoreElement(storeAccess), object,
-                            index, changeToCompressed, effect, control);
-
-  // Reduce
-  Reduction r = Reduce(changeToCompressed);
-  ASSERT_TRUE(r.Changed());
-  EXPECT_EQ(load, r.replacement());
-}
-
-// We also have cases of ChangeCompressedToTagged <-
-// ChangeTaggedPointerToCompressedPointer, where the
-// ChangeTaggedPointerToCompressedPointer was introduced while lowering a
-// NewConsString on effect control linearizer
-
-TEST_F(DecompressionEliminationTest,
-       BasicDecompressionCompressionBorderCasePointerDecompression) {
-  // Skip test if pointer compression is not enabled
-  if (!COMPRESS_POINTERS_BOOL) {
-    return;
-  }
-
-  // Define variables
-  Node* const control = graph()->start();
-  Node* object = Parameter(Type::Any(), 0);
-  Node* effect = graph()->start();
-  Node* index = Parameter(Type::UnsignedSmall(), 1);
-  ElementAccess const loadAccess = {kTaggedBase, kTaggedSize, Type::Any(),
-                                    MachineType::TaggedPointer(),
+  ElementAccess const any_access = {kTaggedBase, kTaggedSize, Type::Any(),
+                                    MachineType::AnyCompressed(),
                                     kNoWriteBarrier};
-  ElementAccess const storeAccess = {kTaggedBase, kTaggedSize, Type::Any(),
-                                     MachineType::AnyTagged(), kNoWriteBarrier};
+  ElementAccess const signed_access = {kTaggedBase, kTaggedSize, Type::Any(),
+                                       MachineType::CompressedSigned(),
+                                       kNoWriteBarrier};
+  ElementAccess const pointer_access = {kTaggedBase, kTaggedSize, Type::Any(),
+                                        MachineType::CompressedPointer(),
+                                        kNoWriteBarrier};
 
-  // Create the graph
-  Node* load = graph()->NewNode(simplified()->LoadElement(loadAccess), object,
-                                index, effect, control);
-  Node* changeToTagged = graph()->NewNode(
-      machine()->ChangeCompressedPointerToTaggedPointer(), load);
-  Node* changeToCompressed =
-      graph()->NewNode(machine()->ChangeTaggedToCompressed(), changeToTagged);
-  effect = graph()->NewNode(simplified()->StoreElement(storeAccess), object,
-                            index, changeToCompressed, effect, control);
+  const ElementAccess load_accesses[] = {
+      any_access,    any_access,     any_access,    signed_access,
+      signed_access, pointer_access, pointer_access};
 
-  // Reduce
-  Reduction r = Reduce(changeToCompressed);
-  ASSERT_TRUE(r.Changed());
-  EXPECT_EQ(load, r.replacement());
+  const ElementAccess store_accesses[] = {
+      any_access,    signed_access, pointer_access, any_access,
+      signed_access, any_access,    pointer_access};
+
+  ASSERT_EQ(arraysize(load_accesses), arraysize(store_accesses));
+
+  for (size_t i = 0; i < arraysize(load_accesses); ++i) {
+    // Create the graph
+    Node* load = graph()->NewNode(simplified()->LoadElement(load_accesses[i]),
+                                  object, index, effect, control);
+    Node* changeToTagged =
+        graph()->NewNode(decompressionFromAccess(load_accesses[i]), load);
+    Node* changeToCompressed = graph()->NewNode(
+        compressionFromAccess(store_accesses[i]), changeToTagged);
+    effect =
+        graph()->NewNode(simplified()->StoreElement(store_accesses[i]), object,
+                         index, changeToCompressed, effect, control);
+
+    // Reduce
+    Reduction r = Reduce(changeToCompressed);
+    ASSERT_TRUE(r.Changed());
+    EXPECT_EQ(load, r.replacement());
+  }
 }
 
 // -----------------------------------------------------------------------------
