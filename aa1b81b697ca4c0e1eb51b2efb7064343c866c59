@@ -46,6 +46,30 @@
       "revId": "aa1b81b697ca4c0e1eb51b2efb7064343c866c59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60a8ee51_88ad03b8",
+        "filename": "tools/tickprocessor.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-05-24T09:14:11Z",
+      "side": 0,
+      "message": "Hmm I just realized the tests are testing for non-zero sized duplicates, which this change breaks - is this something we have to deal with? If so I\u0027ll need to fix this bug differently.",
+      "parentUuid": "02e02785_f525a018",
+      "range": {
+        "startLine": 650,
+        "startChar": 9,
+        "endLine": 650,
+        "endChar": 56
+      },
+      "revId": "aa1b81b697ca4c0e1eb51b2efb7064343c866c59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
