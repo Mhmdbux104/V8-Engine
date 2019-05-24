@@ -3221,26 +3221,18 @@ void SetupArrayBufferView(i::Isolate* isolate,
 }  // namespace
 
 Handle<JSTypedArray> Factory::NewJSTypedArray(ExternalArrayType type,
-                                              AllocationType allocation) {
-  Handle<JSFunction> typed_array_fun(GetTypedArrayFun(type, isolate()),
-                                     isolate());
-  Handle<Map> map(typed_array_fun->initial_map(), isolate());
-  return Handle<JSTypedArray>::cast(NewJSObjectFromMap(map, allocation));
-}
-
-Handle<JSTypedArray> Factory::NewJSTypedArray(ElementsKind elements_kind,
-                                              AllocationType allocation) {
-  Handle<JSFunction> typed_array_fun(GetTypedArrayFun(elements_kind, isolate()),
-                                     isolate());
-  Handle<Map> map(typed_array_fun->initial_map(), isolate());
-  return Handle<JSTypedArray>::cast(NewJSObjectFromMap(map, allocation));
-}
-
-Handle<JSTypedArray> Factory::NewJSTypedArray(ExternalArrayType type,
                                               Handle<JSArrayBuffer> buffer,
                                               size_t byte_offset, size_t length,
                                               AllocationType allocation) {
-  Handle<JSTypedArray> obj = NewJSTypedArray(type, allocation);
+  Handle<FixedTypedArrayBase> elements = NewFixedTypedArrayWithExternalPointer(
+      type, static_cast<uint8_t*>(buffer->backing_store()) + byte_offset,
+      allocation);
+
+  Handle<JSFunction> typed_array_fun(GetTypedArrayFun(type, isolate()),
+                                     isolate());
+  Handle<Map> map(typed_array_fun->initial_map(), isolate());
+  Handle<JSTypedArray> obj =
+      Handle<JSTypedArray>::cast(NewJSObjectFromMap(map, allocation));
 
   size_t element_size;
   ElementsKind elements_kind;
@@ -3255,11 +3247,10 @@ Handle<JSTypedArray> Factory::NewJSTypedArray(ExternalArrayType type,
   SetupArrayBufferView(isolate(), obj, buffer, byte_offset, byte_length);
 
   obj->set_length(length);
+  obj->set_external_pointer(elements->external_pointer());
+  obj->set_base_pointer(elements->base_pointer());
 
-  Handle<FixedTypedArrayBase> elements = NewFixedTypedArrayWithExternalPointer(
-      type, static_cast<uint8_t*>(buffer->backing_store()) + byte_offset,
-      allocation);
-  Handle<Map> map = JSObject::GetElementsTransitionMap(obj, elements_kind);
+  map = JSObject::GetElementsTransitionMap(obj, elements_kind);
   JSObject::SetMapAndElements(obj, map, elements);
   return obj;
 }
@@ -3267,13 +3258,6 @@ Handle<JSTypedArray> Factory::NewJSTypedArray(ExternalArrayType type,
 Handle<JSTypedArray> Factory::NewJSTypedArray(ElementsKind elements_kind,
                                               size_t number_of_elements,
                                               AllocationType allocation) {
-  Handle<JSTypedArray> obj = NewJSTypedArray(elements_kind, allocation);
-  DCHECK_EQ(obj->GetEmbedderFieldCount(),
-            v8::ArrayBufferView::kEmbedderFieldCount);
-  for (int i = 0; i < v8::ArrayBufferView::kEmbedderFieldCount; i++) {
-    obj->SetEmbedderField(i, Smi::kZero);
-  }
-
   size_t element_size;
   ExternalArrayType array_type;
   TypeAndSizeForElementsKind(elements_kind, &array_type, &element_size);
@@ -3284,18 +3268,24 @@ Handle<JSTypedArray> Factory::NewJSTypedArray(ElementsKind elements_kind,
   CHECK(number_of_elements <= static_cast<size_t>(Smi::kMaxValue));
   size_t byte_length = number_of_elements * element_size;
 
-  obj->set_byte_offset(0);
-  obj->set_byte_length(byte_length);
-  obj->set_length(number_of_elements);
-
   Handle<JSArrayBuffer> buffer =
       NewJSArrayBuffer(SharedFlag::kNotShared, allocation);
   JSArrayBuffer::Setup(buffer, isolate(), true, nullptr, byte_length,
                        SharedFlag::kNotShared);
-  obj->set_buffer(*buffer);
   Handle<FixedTypedArrayBase> elements = NewFixedTypedArray(
       number_of_elements, byte_length, array_type, true, allocation);
+
+  Handle<JSFunction> typed_array_fun(GetTypedArrayFun(elements_kind, isolate()),
+                                     isolate());
+  Handle<Map> map(typed_array_fun->initial_map(), isolate());
+  Handle<JSTypedArray> obj =
+      Handle<JSTypedArray>::cast(NewJSObjectFromMap(map, allocation));
+  SetupArrayBufferView(isolate(), obj, buffer, 0, byte_length);
   obj->set_elements(*elements);
+  obj->set_buffer(*buffer);
+  obj->set_length(number_of_elements);
+  obj->set_external_pointer(elements->external_pointer());
+  obj->set_base_pointer(elements->base_pointer());
   return obj;
 }
 

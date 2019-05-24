@@ -248,11 +248,10 @@ ArrayBuiltinsAssembler::ArrayBuiltinsAssembler(
 
     FastLoopBody body = [&](Node* index) {
       GotoIf(IsDetachedBuffer(array_buffer), detached);
-      Node* elements = LoadElements(typed_array);
       Node* base_ptr =
-          LoadObjectField(elements, FixedTypedArrayBase::kBasePointerOffset);
+          LoadObjectField(typed_array, JSTypedArray::kBasePointerOffset);
       Node* external_ptr =
-          LoadObjectField(elements, FixedTypedArrayBase::kExternalPointerOffset,
+          LoadObjectField(typed_array, JSTypedArray::kExternalPointerOffset,
                           MachineType::Pointer());
       Node* data_ptr = IntPtrAdd(BitcastTaggedToWord(base_ptr), external_ptr);
       Node* value = LoadFixedTypedArrayElementAsTagged(
@@ -1668,12 +1667,9 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
            &allocate_iterator_result);
 
     TNode<Int32T> elements_kind = LoadMapElementsKind(array_map);
-    Node* elements = LoadElements(CAST(array));
-    Node* base_ptr =
-        LoadObjectField(elements, FixedTypedArrayBase::kBasePointerOffset);
-    Node* external_ptr =
-        LoadObjectField(elements, FixedTypedArrayBase::kExternalPointerOffset,
-                        MachineType::Pointer());
+    Node* base_ptr = LoadObjectField(array, JSTypedArray::kBasePointerOffset);
+    Node* external_ptr = LoadObjectField(
+        array, JSTypedArray::kExternalPointerOffset, MachineType::Pointer());
     TNode<WordT> data_ptr =
         IntPtrAdd(BitcastTaggedToWord(base_ptr), external_ptr);
     var_value.Bind(LoadFixedTypedArrayElementAsTagged(data_ptr, CAST(index),
