@@ -471,6 +471,24 @@
     },
     {
       "key": {
+        "uuid": "8043e550_6e97ee74",
+        "filename": "src/compiler/serializer-for-background-compilation.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-05-24T09:49:24Z",
+      "side": 1,
+      "message": "Okay, right on. I chatted with Jaro a bit about it, and we thought that maybe the right thing is to clear *map* feedback on runtime calls. Constants, Virtual Contexts, and FunctionBlueprints are \"structural.\" Mostly, runtime calls won\u0027t alter them.\n\nThis means we divide hints into different types...I\u0027m tempted to use the words \"structural\" and \"ephemeral\" but that would be an overload of ephemeral which we already use to mean registers...",
+      "parentUuid": "4e805e19_65d930a6",
+      "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1adff3b2_45713168",
         "filename": "src/compiler/serializer-for-background-compilation.h",
         "patchSetId": 10
