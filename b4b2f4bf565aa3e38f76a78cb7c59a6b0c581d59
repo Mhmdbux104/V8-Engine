@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bedee817_a477d48a",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-05-24T10:55:29Z",
+      "side": 1,
+      "message": "This is not fatal, so we could use Error().\nWe could use the position of the identifier.\nWe could report Error(\"Use const instead of let for a variable of constexpr type \", *type)",
+      "range": {
+        "startLine": 554,
+        "startChar": 6,
+        "endLine": 555,
+        "endChar": 79
+      },
+      "revId": "b4b2f4bf565aa3e38f76a78cb7c59a6b0c581d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
