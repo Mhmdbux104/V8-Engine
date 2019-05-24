@@ -7056,6 +7056,13 @@ enum JitCodeEventOptions {
 typedef void (*JitCodeEventHandler)(const JitCodeEvent* event);
 
 /**
+ * Callback function passed to SetHostCallResolver.
+ *
+ * \param function_name Name of imported host function.
+ */
+typedef void* (*HostCallResolver)(Local<String> module, Local<String> function);
+
+/**
  * Callback function passed to SetUnhandledExceptionCallback.
  */
 #if defined(V8_OS_WIN)
@@ -7316,6 +7323,12 @@ class V8_EXPORT Isolate {
      * notified each time code is added, moved or removed.
      */
     JitCodeEventHandler code_event_handler;
+
+    /**
+     * Allows the host application to provide the address of a function that is
+     * imported by a WebAssembly module.
+     */
+    HostCallResolver host_call_resolver;
 
     /**
      * ResourceConstraints to use for the new Isolate.
@@ -8296,6 +8309,10 @@ class V8_EXPORT Isolate {
    */
   void SetJitCodeEventHandler(JitCodeEventOptions options,
                               JitCodeEventHandler event_handler);
+
+  void SetHostCallResolver(HostCallResolver resolver);
+
+  Local<Value> ReconstituteValue(internal::Address address);
 
   /**
    * Modifies the stack limit for this Isolate.
