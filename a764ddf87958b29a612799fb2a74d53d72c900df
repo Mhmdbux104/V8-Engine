@@ -16,6 +16,24 @@
       "revId": "a764ddf87958b29a612799fb2a74d53d72c900df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82a50c7c_c440ae5a",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-05-24T17:49:20Z",
+      "side": 1,
+      "message": "Since it is not with or, then to avoid Word32Or in this case I need to create a new label. WDYT?",
+      "parentUuid": "a8e62740_6670da40",
+      "revId": "a764ddf87958b29a612799fb2a74d53d72c900df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
