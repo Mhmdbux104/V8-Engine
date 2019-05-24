@@ -70,10 +70,13 @@ Reduction DecompressionElimination::ReduceCompress(Node* node) {
 
   DCHECK_EQ(node->InputCount(), 1);
   Node* input_node = node->InputAt(0);
-  if (IrOpcode::IsDecompressOpcode(input_node->opcode())) {
-    DCHECK(IsValidDecompress(node->opcode(), input_node->opcode()));
+  IrOpcode::Value input_opcode = input_node->opcode();
+  if (IrOpcode::IsDecompressOpcode(input_opcode)) {
+    DCHECK(IsValidDecompress(node->opcode(), input_opcode));
     DCHECK_EQ(input_node->InputCount(), 1);
     return Replace(input_node->InputAt(0));
+  } else if (IsReduceableConstantOpcode(input_opcode)) {
+    return Replace(GetCompressedConstant(input_node));
   } else {
     return NoChange();
   }
