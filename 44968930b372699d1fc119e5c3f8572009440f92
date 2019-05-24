@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d92a60a_1c382834",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-24T09:22:05Z",
+      "side": 1,
+      "message": "I opened a bug for running the header include checks also on a gcc bot. Please also add this bug: v8:9290",
+      "revId": "44968930b372699d1fc119e5c3f8572009440f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02ffb702_d31d8ce1",
+        "filename": "src/handles/maybe-handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-24T09:22:05Z",
+      "side": 1,
+      "message": "nit: this part could be skipped.",
+      "range": {
+        "startLine": 85,
+        "startChar": 58,
+        "endLine": 85,
+        "endChar": 67
+      },
+      "revId": "44968930b372699d1fc119e5c3f8572009440f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
