@@ -441,3 +441,13 @@ assertEquals(arrSpread.length, arrLike.length);
 assertEquals(arrSpread[0], 'a');
 assertEquals(arrSpread[1], 'b');
 assertEquals(arrSpread[2], 'c');
+
+// Spread with holey
+function countArgs() {
+  return arguments.length;
+}
+var arr = ['a', ,'c'];
+Object.preventExtensions(arr);
+assertEquals(countArgs(...arr), 3);
+assertEquals(countArgs(...[...arr]), 3);
+assertEquals(countArgs.apply(this, [...arr]), 3);
