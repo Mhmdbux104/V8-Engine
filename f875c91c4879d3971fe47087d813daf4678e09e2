@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "3a6d8d2f_d0cd883a",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-24T09:41:19Z",
+      "side": 1,
+      "message": "I think we can\u0027t rely on always having serialized the context chain, so we should make this return an optional and log missing data when we get back nothing.",
+      "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c4cbd661_c80ac208",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 10
@@ -430,6 +447,24 @@
       "side": 1,
       "message": "I have 8 test failures in this case. For example, in one test we have the following sequence:\n\nCreateFunctionContext\nPushContext r2         (sets the new virtual context in context reg, moves old one to r2)\n...\nCallRuntime\nCallRuntime\n...\nLdaImmutableContextSlot r2, ...   (hopes to load a slot from r2)\n\nIf we keep CallRuntime in the clear environment list, then we throw away the hint in r2.\nI can\u0027t imagine making that work -- I think if we risk leaving bad hints laying around, then we\u0027ll have to admit runtime functions on an as-needed and case by case basis. In my case the functions are EnsureFeedbackVectorForFunction and NeverOptimizeFunction.\n\nThese functions don\u0027t affect the registers, however I get your point that others may.\n\nHow about this: we handle CallRuntime and by default we clear the environment, but for particular functions we know what they do and do less clearing. WDYT?",
       "parentUuid": "2da0d49c_435ea0bc",
+      "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e805e19_65d930a6",
+        "filename": "src/compiler/serializer-for-background-compilation.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-24T09:41:19Z",
+      "side": 1,
+      "message": "I see. I think it\u0027s fine to move CallRuntime here, our tests are full of them because of all the % calls. We can tune later if necessary.",
+      "parentUuid": "34b694b0_8f9a8eae",
       "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
