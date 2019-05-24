@@ -70,6 +70,30 @@
       "revId": "aa1b81b697ca4c0e1eb51b2efb7064343c866c59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6a8f0ff_710f3446",
+        "filename": "tools/tickprocessor.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-05-24T11:30:47Z",
+      "side": 0,
+      "message": "I\u0027ve removed this part and made the change seperately in https://chromium-review.googlesource.com/c/v8/v8/+/1627985",
+      "parentUuid": "60a8ee51_88ad03b8",
+      "range": {
+        "startLine": 650,
+        "startChar": 9,
+        "endLine": 650,
+        "endChar": 56
+      },
+      "revId": "aa1b81b697ca4c0e1eb51b2efb7064343c866c59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
