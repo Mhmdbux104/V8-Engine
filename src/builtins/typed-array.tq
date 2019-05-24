@@ -55,8 +55,8 @@ namespace typed_array {
       ElementsKind): bool;
   extern macro LoadFixedTypedArrayElementAsTagged(
       RawPtr, Smi, constexpr ElementsKind, constexpr ParameterMode): Object;
-  extern macro StoreFixedTypedArrayElementFromTagged(
-      Context, FixedTypedArrayBase, Smi, Object, constexpr ElementsKind,
+  extern macro StoreJSTypedArrayElementFromTagged(
+      Context, JSTypedArray, Smi, Object, constexpr ElementsKind,
       constexpr ParameterMode);
 
   type LoadFn = builtin(Context, JSTypedArray, Smi) => Object;
@@ -193,12 +193,11 @@ namespace typed_array {
   }
 
   builtin StoreFixedElement<T: type>(
-      context: Context, array: JSTypedArray, index: Smi,
+      context: Context, typedArray: JSTypedArray, index: Smi,
       value: Object): Object {
-    const elements: FixedTypedArrayBase =
-        UnsafeCast<FixedTypedArrayBase>(array.elements);
-    StoreFixedTypedArrayElementFromTagged(
-        context, elements, index, value, KindForArrayType<T>(), SMI_PARAMETERS);
+    StoreJSTypedArrayElementFromTagged(
+        context, typedArray, index, value, KindForArrayType<T>(),
+        SMI_PARAMETERS);
     return Undefined;
   }
 

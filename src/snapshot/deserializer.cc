@@ -291,9 +291,9 @@ HeapObject Deserializer::PostProcessNewObject(HeapObject obj, int space) {
     JSTypedArray typed_array = JSTypedArray::cast(obj);
     CHECK_LE(typed_array.byte_offset(), Smi::kMaxValue);
     int32_t byte_offset = static_cast<int32_t>(typed_array.byte_offset());
+    FixedTypedArrayBase elements =
+        FixedTypedArrayBase::cast(typed_array.elements());
     if (byte_offset > 0) {
-      FixedTypedArrayBase elements =
-          FixedTypedArrayBase::cast(typed_array.elements());
       // Must be off-heap layout.
       DCHECK(!typed_array.is_on_heap());
 
@@ -302,6 +302,8 @@ HeapObject Deserializer::PostProcessNewObject(HeapObject obj, int space) {
           byte_offset);
       elements.set_external_pointer(pointer_with_offset);
     }
+    typed_array.set_base_pointer(elements.base_pointer());
+    typed_array.set_external_pointer(elements.external_pointer());
   } else if (obj.IsJSArrayBuffer()) {
     JSArrayBuffer buffer = JSArrayBuffer::cast(obj);
     // Only fixup for the off-heap case.

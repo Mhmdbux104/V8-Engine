@@ -669,25 +669,6 @@ class FixedTypedArray : public FixedTypedArrayBase {
 
   DECL_CAST(FixedTypedArray<Traits>)
 
-  static inline ElementType get_scalar_from_data_ptr(void* data_ptr, int index);
-  inline ElementType get_scalar(int index);
-  static inline Handle<Object> get(Isolate* isolate, FixedTypedArray array,
-                                   int index);
-  inline void set(int index, ElementType value);
-
-  static inline ElementType from(int value);
-  static inline ElementType from(uint32_t value);
-  static inline ElementType from(double value);
-  static inline ElementType from(int64_t value);
-  static inline ElementType from(uint64_t value);
-
-  static inline ElementType FromHandle(Handle<Object> value,
-                                       bool* lossless = nullptr);
-
-  // This accessor applies the correct conversion from Smi, HeapNumber
-  // and undefined.
-  inline void SetValue(uint32_t index, Object value);
-
   DECL_PRINTER(FixedTypedArray)
   DECL_VERIFIER(FixedTypedArray)
 

@@ -56,9 +56,11 @@ namespace typed_array_createtypedarray {
       const elements =
           AllocateOnHeapElements(elementsInfo.map, totalSize, length);
       typedArray.elements = elements;
+      typedArray.external_pointer = elements.external_pointer;
+      typedArray.base_pointer = elements.base_pointer;
 
       if constexpr (initialize) {
-        const backingStore = LoadFixedTypedArrayOnHeapBackingStore(elements);
+        const backingStore = typedArray.data_ptr;
         typed_array::CallCMemset(backingStore, 0, byteLength);
       }
     }
@@ -296,6 +298,8 @@ namespace typed_array_createtypedarray {
     array.byte_offset = 0;
     array.byte_length = 0;
     array.length = 0;
+    // TODO(v8:4153): Oh god...
+    array.base_pointer = Convert<Smi>(0);
 
     // 5. Let elementSize be the Number value of the Element Size value in Table
     // 56 for constructorName.
