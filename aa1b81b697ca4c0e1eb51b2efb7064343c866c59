@@ -22,6 +22,30 @@
       "revId": "aa1b81b697ca4c0e1eb51b2efb7064343c866c59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02e02785_f525a018",
+        "filename": "tools/tickprocessor.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-05-24T09:12:30Z",
+      "side": 0,
+      "message": "The condition (prevEntry.start \u003c funcInfo.start) above captures the duplicates zero-sized duplicates. This block only outputs an event for funcInfo if it has an .end, which it only has if it isn\u0027t zero sized. The block above tries to catch cases where entries that don\u0027t have an end, and size them such that they take the space to the next entry.  In the example:\n\n a [0, 100]\n b [100, -]\n c [100, -]\n d [100, 120]\n e [120, -]\n f [120, 130]\n\nIn the previous code we would only get outputs:\n 0-100 \u003d a\n\nAnd [d] and [f] would be missing because the \"prevEntry.start !\u003d funcInfo.start\" in the second block would reject them, and [b,c,f] would be missing since \"prevEntry.start \u003c funcInfo.start\" in the first block would reject them.\n\nWith the new code we get:\n  0-100 \u003d a, 100-120 \u003d d, 120-130 \u003d f\n\nas expected, and [b,c,f] zero length entries are all still rejected due to the \"prevEntry.start \u003c funcInfo.start\" in the first block.",
+      "parentUuid": "c69467dd_4ac4b96a",
+      "range": {
+        "startLine": 650,
+        "startChar": 9,
+        "endLine": 650,
+        "endChar": 56
+      },
+      "revId": "aa1b81b697ca4c0e1eb51b2efb7064343c866c59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

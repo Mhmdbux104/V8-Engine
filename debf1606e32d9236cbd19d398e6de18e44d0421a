@@ -22,6 +22,30 @@
       "revId": "debf1606e32d9236cbd19d398e6de18e44d0421a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "999322ab_3bdd9846",
+        "filename": "tools/linux-tick-processor",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-05-24T09:12:30Z",
+      "side": 1,
+      "message": "Opps this was debugging. Yeah this does still spit out errors to stderr. I\u0027ve added the redirect back, but it was confusing to me for a while when trying to debug this where my stderr messages were going, it would be nice if we could avoid this or redirect the output of nm instead of the whole script.",
+      "parentUuid": "441367fd_33d7a057",
+      "range": {
+        "startLine": 42,
+        "startChar": 44,
+        "endLine": 42,
+        "endChar": 56
+      },
+      "revId": "debf1606e32d9236cbd19d398e6de18e44d0421a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
