@@ -95,6 +95,7 @@ class V8_EXPORT_PRIVATE Type : public TypeBase {
   }
   bool IsVoidOrNever() const { return IsVoid() || IsNever(); }
   std::string GetGeneratedTypeName() const;
+  bool HasGeneratedTNodeTypeName() const;
   std::string GetGeneratedTNodeTypeName() const;
   virtual bool IsConstexpr() const {
     if (parent()) DCHECK(!parent()->IsConstexpr());

@@ -217,6 +217,8 @@ class TypeOracle : public ContextualClass<TypeOracle> {
     return false;
   }
 
+  static std::set<std::string> AllTNodeTypes();
+
   static void FinalizeClassTypes();
 
  private:

@@ -10,10 +10,23 @@ namespace torque {
 
 DEFINE_CONTEXTUAL_VARIABLE(TypeOracle)
 
+// static
 void TypeOracle::FinalizeClassTypes() {
   for (const std::unique_ptr<AggregateType>& p : Get().struct_types_) {
     p->Finalize();
   }
+}
+
+// static
+std::set<std::string> TypeOracle::AllTNodeTypes() {
+  TypeOracle& self = Get();
+  std::set<std::string> result;
+  for (const std::unique_ptr<Type>& p : self.nominal_types_) {
+    if (p->HasGeneratedTNodeTypeName()) {
+      result.insert(p->GetGeneratedTNodeTypeName());
+    }
+  }
+  return result;
 }
 
 }  // namespace torque

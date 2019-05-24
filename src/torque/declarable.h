@@ -178,9 +178,6 @@ class Namespace : public Scope {
   explicit Namespace(const std::string& name)
       : Scope(Declarable::kNamespace), name_(name) {}
   const std::string& name() const { return name_; }
-  std::string ExternalName() const {
-    return "TorqueGenerated" + CamelifyString(name()) + "BuiltinsAssembler";
-  }
   bool IsDefaultNamespace() const;
   bool IsTestNamespace() const;
   std::ostream& source_stream() { return source_stream_; }
@@ -231,18 +228,19 @@ class NamespaceConstant : public Value {
  public:
   DECLARE_DECLARABLE_BOILERPLATE(NamespaceConstant, constant)
 
-  Expression* body() { return body_; }
-  std::string ExternalAssemblerName() const {
-    return Namespace::cast(ParentScope())->ExternalName();
-  }
+  const std::string& external_name() const { return external_name_; }
+  Expression* body() const { return body_; }
 
  private:
   friend class Declarations;
-  explicit NamespaceConstant(Identifier* constant_name, const Type* type,
+  explicit NamespaceConstant(Identifier* constant_name,
+                             std::string external_name, const Type* type,
                              Expression* body)
       : Value(Declarable::kNamespaceConstant, type, constant_name),
+        external_name_(std::move(external_name)),
         body_(body) {}
 
+  std::string external_name_;
   Expression* body_;
 };
 
@@ -317,21 +315,25 @@ class Macro : public Callable {
     return Callable::ShouldBeInlined();
   }
 
-  const std::string& external_assembler_name() const {
+  const base::Optional<std::string>& external_assembler_name() const {
     return external_assembler_name_;
   }
   bool IsAccessibleFromCSA() const { return accessible_from_csa_; }
+  bool IsExportedToCSA() const {
+    return accessible_from_csa_ && !external_assembler_name_;
+  }
 
  protected:
   Macro(Declarable::Kind kind, std::string external_name,
-        std::string readable_name, std::string external_assembler_name,
+        std::string readable_name,
+        base::Optional<std::string> external_assembler_name,
         const Signature& signature, bool transitioning,
         base::Optional<Statement*> body, bool is_user_defined,
         bool accessible_from_csa)
       : Callable(kind, std::move(external_name), std::move(readable_name),
                  signature, transitioning, body),
-        external_assembler_name_(std::move(external_assembler_name)),
-        accessible_from_csa_(accessible_from_csa) {
+        accessible_from_csa_(accessible_from_csa),
+        external_assembler_name_(std::move(external_assembler_name)) {
     SetIsUserDefined(is_user_defined);
     if (signature.parameter_types.var_args) {
       ReportError("Varargs are not supported for macros.");
@@ -341,15 +343,17 @@ class Macro : public Callable {
  private:
   friend class Declarations;
   Macro(std::string external_name, std::string readable_name,
-        std::string external_assembler_name, const Signature& signature,
-        bool transitioning, base::Optional<Statement*> body,
-        bool is_user_defined, bool accessible_from_csa)
+        base::Optional<std::string> external_assembler_name,
+        const Signature& signature, bool transitioning,
+        base::Optional<Statement*> body, bool is_user_defined,
+        bool accessible_from_csa)
       : Macro(Declarable::kMacro, std::move(external_name),
-              std::move(readable_name), external_assembler_name, signature,
-              transitioning, body, is_user_defined, accessible_from_csa) {}
+              std::move(readable_name), std::move(external_assembler_name),
+              signature, transitioning, body, is_user_defined,
+              accessible_from_csa) {}
 
-  std::string external_assembler_name_;
   bool accessible_from_csa_;
+  base::Optional<std::string> external_assembler_name_;
 };
 
 class Method : public Macro {
@@ -366,11 +370,11 @@ class Method : public Macro {
  private:
   friend class Declarations;
   Method(AggregateType* aggregate_type, std::string external_name,
-         std::string readable_name, std::string external_assembler_name,
-         const Signature& signature, bool transitioning, Statement* body)
+         std::string readable_name, const Signature& signature,
+         bool transitioning, Statement* body)
       : Macro(Declarable::kMethod, std::move(external_name),
-              std::move(readable_name), std::move(external_assembler_name),
-              signature, transitioning, body, true, false),
+              std::move(readable_name), base::nullopt, signature, transitioning,
+              body, true, false),
         aggregate_type_(aggregate_type) {}
   AggregateType* aggregate_type_;
 };

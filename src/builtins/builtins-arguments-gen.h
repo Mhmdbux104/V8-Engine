@@ -15,13 +15,10 @@ typedef compiler::Node Node;
 typedef compiler::CodeAssemblerState CodeAssemblerState;
 typedef compiler::CodeAssemblerLabel CodeAssemblerLabel;
 
-class ArgumentsBuiltinsAssembler
-    : public CodeStubAssembler,
-      public TorqueGeneratedArgumentsBuiltinsAssembler {
+class ArgumentsBuiltinsAssembler : public CodeStubAssembler {
  public:
   explicit ArgumentsBuiltinsAssembler(CodeAssemblerState* state)
-      : CodeStubAssembler(state),
-        TorqueGeneratedArgumentsBuiltinsAssembler(state) {}
+      : CodeStubAssembler(state) {}
 
   Node* EmitFastNewStrictArguments(Node* context, Node* function);
   Node* EmitFastNewSloppyArguments(Node* context, Node* function);
