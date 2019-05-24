@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87276b49_7e766f7d",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-05-24T07:04:40Z",
+      "side": 1,
+      "message": "Stray debug print?",
+      "range": {
+        "startLine": 756,
+        "startChar": 4,
+        "endLine": 756,
+        "endChar": 24
+      },
+      "revId": "e4e237301bcbdaa7c7568dcccfc40e3b590af00e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
