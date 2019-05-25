@@ -360,11 +360,9 @@ namespace internal {
 #define FOR_EACH_INTRINSIC_REGEXP(F, I)             \
   I(IsRegExp, 1, 1)                                 \
   F(RegExpExec, 4, 1)                               \
-  F(RegExpExecMultiple, 4, 1)                       \
   F(RegExpInitializeAndCompile, 3, 1)               \
   F(RegExpReplaceRT, 3, 1)                          \
   F(RegExpSplit, 3, 1)                              \
-  F(StringReplaceNonGlobalRegExpWithFunction, 3, 1) \
   F(StringSplit, 3, 1)
 
 #define FOR_EACH_INTRINSIC_SCOPES(F, I)   \
@@ -398,7 +396,6 @@ namespace internal {
   F(GetSubstitution, 5, 1)                \
   F(InternalizeString, 1, 1)              \
   F(StringAdd, 2, 1)                      \
-  F(StringBuilderConcat, 3, 1)            \
   F(StringCharCodeAt, 2, 1)               \
   F(StringEqual, 2, 1)                    \
   F(StringEscapeQuotes, 1, 1)             \
