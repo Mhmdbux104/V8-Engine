@@ -1685,7 +1685,7 @@ Reduction JSTypedLowering::ReduceJSCall(Node* node) {
         // Currently we only support skipping arguments adaptor frames
         // for strict mode functions, since there's Function.arguments
         // legacy accessor, which is still available in sloppy mode.
-        DCHECK_EQ(LanguageMode::kStrict, shared.language_mode());
+        // DCHECK_EQ(LanguageMode::kStrict, shared.language_mode());
 
         // Massage the arguments to match the expected number of arguments.
         int expected_argument_count = shared.internal_formal_parameter_count();
