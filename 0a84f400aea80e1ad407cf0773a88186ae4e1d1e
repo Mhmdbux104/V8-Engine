@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "48e570fa_55193fdc",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 18
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-05-27T13:27:32Z",
+      "side": 1,
+      "message": "Could we have a more descriptive comment here?",
+      "range": {
+        "startLine": 285,
+        "startChar": 22,
+        "endLine": 285,
+        "endChar": 31
+      },
+      "revId": "0a84f400aea80e1ad407cf0773a88186ae4e1d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ece041cb_74d68b4a",
         "filename": "src/builtins/typed-array-createtypedarray.tq",
         "patchSetId": 18
