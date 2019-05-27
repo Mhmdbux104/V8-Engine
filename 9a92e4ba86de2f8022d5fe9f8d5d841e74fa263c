@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d939416e_b9ca105c",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-05-27T08:59:46Z",
+      "side": 1,
+      "message": "That\u0027s only 2 pointers on x64; I think we can go a little higher in order to widen the fast path. How about 32? Or 80, because we have pretty good intuition that \"most\" strings fit into an 80-column line?",
+      "range": {
+        "startLine": 201,
+        "startChar": 35,
+        "endLine": 201,
+        "endChar": 37
+      },
+      "revId": "9a92e4ba86de2f8022d5fe9f8d5d841e74fa263c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
