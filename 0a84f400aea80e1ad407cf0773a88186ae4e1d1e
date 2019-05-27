@@ -94,6 +94,30 @@
       "revId": "0a84f400aea80e1ad407cf0773a88186ae4e1d1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98639c09_6efc6b7e",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 18
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-27T08:28:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "849fe15f_8e205db6",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 286,
+        "endChar": 41
+      },
+      "revId": "0a84f400aea80e1ad407cf0773a88186ae4e1d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
