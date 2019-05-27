@@ -190,6 +190,20 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> Invoke(Isolate* isolate,
   }
 #endif
 
+  Handle<Context> context(isolate->context(), isolate);
+  if (!context->script_execution_callback().IsUndefined(isolate)) {
+    v8::Context::ScriptExecutionCallback callback =
+        v8::ToCData<v8::Context::ScriptExecutionCallback>(
+            context->script_execution_callback());
+    v8::Isolate* api_isolate = reinterpret_cast<v8::Isolate*>(isolate);
+    v8::Local<v8::Context> api_context = v8::Utils::ToLocal(context);
+    if (!callback(api_isolate, api_context)) {
+      DCHECK(!isolate->has_scheduled_exception());
+      isolate->ThrowIllegalOperation();
+      return MaybeHandle<Object>();
+    }
+  }
+
   // api callbacks can be called directly, unless we want to take the detour
   // through JS to set up a frame for break-at-entry.
   if (params.target->IsJSFunction()) {

@@ -9402,6 +9402,15 @@ class V8_EXPORT Context {
   V8_INLINE MaybeLocal<T> GetDataFromSnapshotOnce(size_t index);
 
   /**
+   * Define a callback to be fired upon executing JavaScript in this context.
+   * If the callback returns false, throw an exception. Do not schedule an
+   * exception in the callback itself.
+   */
+  typedef bool (*ScriptExecutionCallback)(Isolate* isolate,
+                                          Local<Context> context);
+  void SetScriptExecutionCallback(ScriptExecutionCallback callback);
+
+  /**
    * Stack-allocated class which sets the execution context for all
    * operations executed within a local scope.
    */
