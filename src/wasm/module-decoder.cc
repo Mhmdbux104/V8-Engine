@@ -1683,7 +1683,7 @@ class ModuleDecoderImpl : public Decoder {
     // In the MVP, this is a table or memory index field that must be 0, but
     // we've repurposed it as a flags field in the bulk memory proposal.
     uint32_t flags;
-    if (enabled_features_.bulk_memory) {
+    if (enabled_features_.bulk_memory || enabled_features_.anyref) {
       flags = consume_u32v("flags");
       if (failed()) return;
     } else {
@@ -1700,6 +1700,11 @@ class ModuleDecoderImpl : public Decoder {
       read_index = false;
       read_offset = true;
     } else if (flags == SegmentFlags::kPassive) {
+      if (!enabled_features_.bulk_memory) {
+        error(
+            "Passive element segments require --experimental-wasm-bulk-memory");
+        return;
+      }
       *is_active = false;
       read_index = false;
       read_offset = false;
