@@ -2616,104 +2616,64 @@ TEST(DeoptUntrackedFunction) {
   iprofiler->DeleteProfile(iprofile);
 }
 
-using v8::platform::tracing::TraceBuffer;
-using v8::platform::tracing::TraceConfig;
-using v8::platform::tracing::TraceObject;
+// TEST(TracingCpuProfiler) {
+//   v8::HandleScope scope(CcTest::isolate());
+//   v8::Local<v8::Context> env = CcTest::NewContext({PROFILER_EXTENSION_ID});
+//   v8::Context::Scope context_scope(env);
 
-namespace {
+//   CpuProfileEventChecker* event_checker = new CpuProfileEventChecker();
+//   auto* tracing_controller =
+//       static_cast<v8::platform::tracing::TracingController*>(
+//           i::V8::GetCurrentPlatform()->GetTracingController());
 
-class CpuProfileEventChecker : public v8::platform::tracing::TraceWriter {
- public:
-  void AppendTraceEvent(TraceObject* trace_event) override {
-    if (trace_event->name() != std::string("Profile") &&
-        trace_event->name() != std::string("ProfileChunk"))
-      return;
-    CHECK(!profile_id_ || trace_event->id() == profile_id_);
-    CHECK_EQ(1, trace_event->num_args());
-    CHECK_EQ(TRACE_VALUE_TYPE_CONVERTABLE, trace_event->arg_types()[0]);
-    profile_id_ = trace_event->id();
-    v8::ConvertableToTraceFormat* arg =
-        trace_event->arg_convertables()[0].get();
-    result_json_ += result_json_.empty() ? "[" : ",\n";
-    arg->AppendAsTraceFormat(&result_json_);
-  }
-  void Flush() override { result_json_ += "]"; }
+//   std::ostringstream perfetto_output;
+//   tracing_controller->InitializeForPerfetto(&perfetto_output);
 
-  const std::string& result_json() const { return result_json_; }
-  void Reset() {
-    result_json_.clear();
-    profile_id_ = 0;
-  }
+//   bool result = false;
+//   for (int run_duration = 50; !result; run_duration += 50) {
+//     // TraceConfig* trace_config = new TraceConfig();
+//     // trace_config->AddIncludedCategory(
+//     //     TRACE_DISABLED_BY_DEFAULT("v8.cpu_profiler"));
+//     // trace_config->AddIncludedCategory(
+//     //     TRACE_DISABLED_BY_DEFAULT("v8.cpu_profiler.hires"));
 
- private:
-  std::string result_json_;
-  uint64_t profile_id_ = 0;
-};
+//     std::string test_code = R"(
+//         function foo() {
+//           let s = 0;
+//           const endTime = Date.now() + )" +
+//                             std::to_string(run_duration) + R"(
+//           while (Date.now() < endTime) s += Math.cos(s);
+//           return s;
+//         }
+//         foo();)";
 
-}  // namespace
+//     tracing_controller->StartTracing();
+//     CompileRun(test_code.c_str());
+//     tracing_controller->StopTracing();
 
-TEST(TracingCpuProfiler) {
-  v8::HandleScope scope(CcTest::isolate());
-  v8::Local<v8::Context> env = CcTest::NewContext({PROFILER_EXTENSION_ID});
-  v8::Context::Scope context_scope(env);
+//     std::string profile_json = perfetto_output.str();
+//     event_checker->Reset();
+//     CHECK_LT(0u, profile_json.length());
+//     printf("Profile JSON: %s\n", profile_json.c_str());
 
-  CpuProfileEventChecker* event_checker = new CpuProfileEventChecker();
-  TraceBuffer* ring_buffer =
-      TraceBuffer::CreateTraceBufferRingBuffer(1, event_checker);
-  auto* tracing_controller =
-      static_cast<v8::platform::tracing::TracingController*>(
-          i::V8::GetCurrentPlatform()->GetTracingController());
-  tracing_controller->Initialize(ring_buffer);
+//     std::string profile_checker_code = R"(
+//         function checkProfile(json) {
+//           const profile_header = json[0];
+//           if (typeof profile_header['startTime'] !== 'number')
+//             return false;
+//           return json.some(event => (event.lines || []).some(line => line));
+//         }
+//         checkProfile()" + profile_json +
+//                                        ")";
+//     result = CompileRunChecked(CcTest::isolate(),
+//     profile_checker_code.c_str())
+//                  ->IsTrue();
+//   }
 
-#ifdef V8_USE_PERFETTO
-  std::ostringstream perfetto_output;
-  tracing_controller->InitializeForPerfetto(&perfetto_output);
-#endif
-
-  bool result = false;
-  for (int run_duration = 50; !result; run_duration += 50) {
-    TraceConfig* trace_config = new TraceConfig();
-    trace_config->AddIncludedCategory(
-        TRACE_DISABLED_BY_DEFAULT("v8.cpu_profiler"));
-    trace_config->AddIncludedCategory(
-        TRACE_DISABLED_BY_DEFAULT("v8.cpu_profiler.hires"));
-
-    std::string test_code = R"(
-        function foo() {
-          let s = 0;
-          const endTime = Date.now() + )" +
-                            std::to_string(run_duration) + R"(
-          while (Date.now() < endTime) s += Math.cos(s);
-          return s;
-        }
-        foo();)";
-
-    tracing_controller->StartTracing(trace_config);
-    CompileRun(test_code.c_str());
-    tracing_controller->StopTracing();
-
-    std::string profile_json = event_checker->result_json();
-    event_checker->Reset();
-    CHECK_LT(0u, profile_json.length());
-    printf("Profile JSON: %s\n", profile_json.c_str());
-
-    std::string profile_checker_code = R"(
-        function checkProfile(json) {
-          const profile_header = json[0];
-          if (typeof profile_header['startTime'] !== 'number')
-            return false;
-          return json.some(event => (event.lines || []).some(line => line));
-        }
-        checkProfile()" + profile_json +
-                                       ")";
-    result = CompileRunChecked(CcTest::isolate(), profile_checker_code.c_str())
-                 ->IsTrue();
-  }
-
-  static_cast<v8::platform::tracing::TracingController*>(
-      i::V8::GetCurrentPlatform()->GetTracingController())
-      ->Initialize(nullptr);
-}
+//   static_cast<v8::platform::tracing::TracingController*>(
+//       i::V8::GetCurrentPlatform()->GetTracingController())
+//       ->Initialize(nullptr);
+// }
 
 TEST(Issue763073) {
   class AllowNativesSyntax {
