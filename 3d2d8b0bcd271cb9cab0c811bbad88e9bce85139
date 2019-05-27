@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b792c20_a263afa1",
+        "filename": "include/libplatform/v8-tracing.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-27T11:32:14Z",
+      "side": 1,
+      "message": "nit: Bit confused (only read the comment so far, haven\u0027t looked at the impl). \n\n- So if this is called, the `output_stream` above is ignored, right? But one still needs to call InitializeForPerfetto? Would it make sense to remove this complication and just output both JSON and to the listener? \n- I\u0027d vote for \u0027Set\u0027 instead of \u0027Add\u0027 if only one listener can exist.",
+      "revId": "3d2d8b0bcd271cb9cab0c811bbad88e9bce85139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a662b06_447cb69c",
+        "filename": "src/libplatform/tracing/json-trace-event-listener.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-27T11:32:14Z",
+      "side": 1,
+      "message": "override (I\u0027m surprised the compiler doesn\u0027t complain).",
+      "revId": "3d2d8b0bcd271cb9cab0c811bbad88e9bce85139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
