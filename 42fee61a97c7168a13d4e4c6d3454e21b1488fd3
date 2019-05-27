@@ -52,6 +52,24 @@
       "revId": "42fee61a97c7168a13d4e4c6d3454e21b1488fd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f86e2d7f_5547ea73",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-27T08:20:41Z",
+      "side": 1,
+      "message": "I think we should just not include the in-object fields in Torque. I think the existing mechanism with the enum defining kToStringTagFieldIndex on the C++ side is fine and can stay this way for now.",
+      "parentUuid": "0c56e76e_eb5593e9",
+      "revId": "42fee61a97c7168a13d4e4c6d3454e21b1488fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
