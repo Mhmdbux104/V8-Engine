@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b0785c3_64210fa6",
+        "filename": "src/execution/message-template.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-27T00:42:57Z",
+      "side": 1,
+      "message": "\"non-configurable\" to match \"writable\"",
+      "range": {
+        "startLine": 211,
+        "startChar": 60,
+        "endLine": 211,
+        "endChar": 75
+      },
+      "revId": "f6983eb10d51a67c3ec8dde7189d6b40a5a1e0e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
