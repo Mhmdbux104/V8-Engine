@@ -70,6 +70,30 @@
       "revId": "0a84f400aea80e1ad407cf0773a88186ae4e1d1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "849fe15f_8e205db6",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 18
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-05-27T08:24:52Z",
+      "side": 1,
+      "message": "No, for external case, base_pointer has to be Smi 0. And undefined would be really dangerous here, since for access we just do \"external_pointer+base_pointer\". Smi 0 is less dangerous in general, since the first page is not mapped and thus accesses due to misinitialization are more likely to crash, compared to having undefined in base_pointer.",
+      "parentUuid": "92b519e1_9b9fb4ca",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 286,
+        "endChar": 41
+      },
+      "revId": "0a84f400aea80e1ad407cf0773a88186ae4e1d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
