@@ -11,225 +11,458 @@ namespace regexp_replace {
   extern builtin
   SubString(implicit context: Context)(String, Smi, Smi): String;
 
-  extern runtime RegExpExecMultiple(implicit context: Context)(
-      JSRegExp, String, RegExpMatchInfo, JSArray): Null | JSArray;
   extern transitioning runtime
-  RegExpReplaceRT(Context, JSReceiver, String, Object): String;
-  extern transitioning runtime
-  StringBuilderConcat(implicit context: Context)(JSArray, Smi, String): String;
-  extern transitioning runtime
-  StringReplaceNonGlobalRegExpWithFunction(implicit context: Context)(
-      String, JSRegExp, Callable): String;
+  RegExpReplaceRT(implicit context: Context)(JSReceiver, String, Object):
+      String;
 
+  // TODO(pwong): consider supporting special keyword replacement `$`.
+  // extern macro StringBuiltinsAssembler::GetSubstitution(
+  //   implicit context: Context)(String, Smi, Smi, String): String;
+
+  // TODO(pwong): Rewrite external macro AdvanceStringIndex to torque.
+  // - Take a string length
+  // - For FastJSRegExp, use Smi arithmetic (avoid NumberInc)
+  // - Test for unicode FIRST. Currently, unicode is checked AFTER adding 1 to
+  // lastIndex, which if unicode is false the addition is thrown away.
+  // Fast
   extern macro
-  RegExpBuiltinsAssembler::AdvanceStringIndexFast(String, Number, bool): Smi;
+  RegExpBuiltinsAssembler::AdvanceStringIndex(String, Smi, bool): Smi;
+  // Slow
   extern macro
-  RegExpBuiltinsAssembler::RegExpPrototypeExecBodyWithoutResultFast(
-      implicit context: Context)(JSReceiver, String):
+  RegExpBuiltinsAssembler::AdvanceStringIndex(String, Number, bool): Number;
+
+  // TODO(pwong): Consider specializing no captures with a `collectCaptures:
+  // bool` to collect capture start/end indices or not.
+  extern macro
+  RegExpBuiltinsAssembler::RegExpPrototypeExecBodyWithoutResult(
+      implicit context: Context)(JSReceiver, String, constexpr bool):
       RegExpMatchInfo labels IfDidNotMatch;
-
-  transitioning macro RegExpReplaceCallableNoExplicitCaptures(implicit context:
-                                                                  Context)(
-      matchesElements: FixedArray, matchesLength: intptr, string: String,
-      replaceFn: Callable) {
-    let matchStart: Smi = 0;
-    for (let i: intptr = 0; i < matchesLength; i++) {
-      typeswitch (matchesElements.objects[i]) {
-        // Element represents a slice.
-        case (elSmi: Smi): {
-          // The slice's match start and end is either encoded as one or two
-          // smis. A positive smi indicates a single smi encoding (see
-          // ReplacementStringBuilder::AddSubjectSlice()).
-          if (elSmi > 0) {
-            // For single smi encoding, see
-            // StringBuilderSubstringLength::encode() and
-            // StringBuilderSubstringPosition::encode().
-            const elInt: intptr = Convert<intptr>(elSmi);
-            const newMatchStart: intptr = (elInt >> 11) + (elInt & 0x7FF);
-            matchStart = Convert<Smi>(newMatchStart);
-          } else {
-            // For two smi encoding, the length is negative followed by the
-            // match start.
-            const nextEl: Smi = UnsafeCast<Smi>(matchesElements.objects[++i]);
-            matchStart = nextEl - elSmi;
-          }
-        }
-        // Element represents the matched substring, which is then passed to the
-        // replace function.
-        case (elString: String): {
-          const replacementObj: Object =
-              Call(context, replaceFn, Undefined, elString, matchStart, string);
-          const replacement: String = ToString_Inline(context, replacementObj);
-          matchesElements.objects[i] = replacement;
-          matchStart += elString.length_smi;
-        }
-        case (Object): deferred {
-          unreachable;
-        }
-      }
-    }
+  macro IsFastRegExpType<T: type>(): constexpr bool {
+    return false;
+  }
+  IsFastRegExpType<FastJSRegExp>(): constexpr bool {
+    return true;
+  }
+  macro RegExpPrototypeExecBodyWithoutResult<T: type>(
+      implicit context: Context)(rx: T, string: String):
+      RegExpMatchInfo labels IfDidNotMatch {
+    return RegExpPrototypeExecBodyWithoutResult(
+        rx, string, IsFastRegExpType<T>()) otherwise IfDidNotMatch;
   }
 
-  transitioning macro
-  RegExpReplaceCallableWithExplicitCaptures(implicit context: Context)(
-      matchesElements: FixedArray, matchesLength: intptr, string: String,
-      replaceFn: Callable) {
-    for (let i: intptr = 0; i < matchesLength; i++) {
-      const elArray =
-          Cast<JSArray>(matchesElements.objects[i]) otherwise continue;
-
-      // The JSArray is expanded into the function args by Reflect.apply().
-      // TODO(jgruber): Remove indirection through Call->ReflectApply.
-      const replacementObj: Object = Call(
-          context, GetReflectApply(), Undefined, replaceFn, Undefined, elArray);
-
-      // Overwrite the i'th element in the results with the string
-      // we got back from the callback function.
-      matchesElements.objects[i] = ToString_Inline(context, replacementObj);
-    }
+  macro SubStringInline(implicit context: Context)(
+      string: String, start: Smi, end: Smi): String {
+    return start == end ? kEmptyString : SubString(string, start, end);
+  }
+  macro ConcatSubString(implicit context: Context)(
+      acc: String, string: String, start: Smi, end: Smi): String {
+    return start == end ? acc : acc + SubString(string, start, end);
+  }
+  macro ConcatString(implicit context: Context)(a: String, b: String): String {
+    // Verify replace has been canonicalized.
+    assert(b == kEmptyString || b.length_uint32 != 0);
+    return b == kEmptyString ? a : a + b;
   }
 
-  transitioning macro RegExpReplaceFastGlobalCallable(implicit context:
-                                                          Context)(
-      regexp: FastJSRegExp, string: String, replaceFn: Callable): String {
-    regexp.lastIndex = 0;
+  type OnMatchFn = builtin(
+      Context, Object, String, Object, RegExpMatchInfo, Smi, Smi,
+      Smi) => Object;
+  type OnFinalizeFn = builtin(Context, Object, JSRegExp, String, Object) =>
+      String;
 
-    const kInitialCapacity: Smi = 16;
-    const kInitialLength: Smi = 0;
-    const result: Null | JSArray = RegExpExecMultiple(
-        regexp, string, GetRegExpLastMatchInfo(),
-        AllocateJSArray(
-            PACKED_ELEMENTS, GetFastPackedElementsJSArrayMap(),
-            kInitialCapacity, kInitialLength));
-
-    regexp.lastIndex = 0;
-
-    // If no matches, return the subject string.
-    if (result == Null) return string;
-
-    const matches: JSArray = UnsafeCast<JSArray>(result);
-    const matchesLength: Smi = Cast<Smi>(matches.length) otherwise unreachable;
-    const matchesLengthInt: intptr = Convert<intptr>(matchesLength);
-    const matchesElements: FixedArray =
-        UnsafeCast<FixedArray>(matches.elements);
-
-    // Reload last match info since it might have changed.
-    const nofCaptures: Smi = GetRegExpLastMatchInfo().NumberOfCaptures();
-
-    // If the number of captures is two then there are no explicit captures in
-    // the regexp, just the implicit capture that captures the whole match. In
-    // this case we can simplify quite a bit and end up with something faster.
-    if (nofCaptures == 2) {
-      RegExpReplaceCallableNoExplicitCaptures(
-          matchesElements, matchesLengthInt, string, replaceFn);
-    } else {
-      RegExpReplaceCallableWithExplicitCaptures(
-          matchesElements, matchesLengthInt, string, replaceFn);
+  struct Strategy {
+    Match(implicit context: Context)(
+        string: String, replacer: Object, match: RegExpMatchInfo,
+        matchStart: Smi, matchEnd: Smi, lastMatchEnd: Smi) {
+      const onMatchFn: OnMatchFn = this.onMatchFn;
+      const newAccumulator: Object = onMatchFn == OnMatchNoDollarString ?
+          OnMatchNoDollarStringInline(
+              this.accumulator, string, replacer, matchStart, lastMatchEnd) :
+          onMatchFn(
+              context, this.accumulator, string, replacer, match, matchStart,
+              matchEnd, lastMatchEnd);
+      this.accumulator = newAccumulator;
     }
-
-    return StringBuilderConcat(matches, matchesLength, string);
+    Finalize(implicit context: Context)(
+        rx: JSRegExp, string: String, replacer: Object): String {
+      const onFinalizeFn: OnFinalizeFn = this.onFinalizeFn;
+      return onFinalizeFn == OnFinalizeNoDollarString ?
+          OnFinalizeNoDollarStringInline(this.accumulator) :
+          onFinalizeFn(context, this.accumulator, rx, string, replacer);
+    }
+    accumulator: Object;
+    const captureCount: Smi;
+    const onMatchFn: OnMatchFn;
+    const onFinalizeFn: OnFinalizeFn;
   }
 
-  transitioning macro RegExpReplaceFastString(implicit context: Context)(
-      regexp: FastJSRegExp, string: String, replaceString: String): String {
-    // The fast path is reached only if {receiver} is an unmodified JSRegExp
-    // instance, {replace_value} is non-callable, and ToString({replace_value})
-    // does not contain '$', i.e. we're doing a simple string replacement.
-    let result: String = kEmptyString;
+  macro Process<T: type>(implicit context: Context)(
+      initialRx: T, string: String, replacer: Object,
+      initialStrategy: Strategy): String {
+    let rx: T = initialRx;
+    let strategy: Strategy = initialStrategy;
     let lastMatchEnd: Smi = 0;
-    let unicode: bool = false;
-    let replaceLength: Smi = replaceString.length_smi;
-    const global: bool = regexp.global;
-
-    if (global) {
-      unicode = regexp.unicode;
-      regexp.lastIndex = 0;
-    }
+    let hasMatches: bool = false;
+    const stableRx: JSRegExp = rx;
+    const global: bool = rx.global;
+    if (global) rx.lastIndex = 0;
 
     while (true) {
-      const match: RegExpMatchInfo = RegExpPrototypeExecBodyWithoutResultFast(
-          regexp, string) otherwise break;
+      const match: RegExpMatchInfo =
+          RegExpPrototypeExecBodyWithoutResult(rx, string) otherwise break;
+      hasMatches = true;
       const matchStart: Smi = match.GetStartOfCapture(0);
       const matchEnd: Smi = match.GetEndOfCapture(0);
-
-      // TODO(jgruber): We could skip many of the checks that using SubString
-      // here entails.
-      result = result + SubString(string, lastMatchEnd, matchStart);
+      strategy.Match(
+          string, replacer, match, matchStart, matchEnd, lastMatchEnd);
+      rx = UnsafeCast<T>(stableRx);
       lastMatchEnd = matchEnd;
-
-      if (replaceLength != 0) result = result + replaceString;
 
       // Non-global case ends here after the first replacement.
       if (!global) break;
 
       // If match is the empty string, we have to increment lastIndex.
-      if (matchEnd == matchStart) {
-        regexp.lastIndex =
-            AdvanceStringIndexFast(string, regexp.lastIndex, unicode);
+      if (lastMatchEnd == matchStart) deferred {
+          rx.lastIndex = AdvanceStringIndex(string, rx.lastIndex, rx.unicode);
+        }
+    }
+    if (!hasMatches) return string;
+
+    const result: String = strategy.Finalize(stableRx, string, replacer);
+
+    // TODO(pwong): Make this ConcatSubString(result, string, lastMatchEnd,
+    // string.length_smi);
+    const stringLength: Smi = string.length_smi;
+    if (lastMatchEnd == stringLength) return result;
+    return result + SubStringInline(string, lastMatchEnd, stringLength);
+  }
+
+  builtin OnMatchNoDollarString(
+      context: Context, acc: Object, string: String, replace: Object,
+      match: RegExpMatchInfo, matchStart: Smi, matchEnd: Smi,
+      lastMatchEnd: Smi): Object {
+    unreachable;
+  }
+  macro OnMatchNoDollarStringInline(implicit context: Context)(
+      acc: Object, string: String, replace: Object, matchStart: Smi,
+      lastMatchEnd: Smi): Object {
+    const result: String = ConcatSubString(
+        UnsafeCast<String>(acc), string, lastMatchEnd, matchStart);
+    return ConcatString(result, UnsafeCast<String>(replace));
+  }
+  builtin OnFinalizeNoDollarString(
+      context: Context, acc: Object, rx: JSRegExp, string: String,
+      replacer: Object): String {
+    unreachable;
+  }
+  macro OnFinalizeNoDollarStringInline(implicit context: Context)(acc: Object):
+      String {
+    return UnsafeCast<String>(acc);
+  }
+  macro NewStrategyNoDollarString(): Strategy {
+    // The fast path is reached only if {receiver} is an unmodified JSRegExp
+    // instance, {replace_value} is non-callable, and ToString({replace_value})
+    // does not contain '$', i.e. we're doing a simple string replacement.
+    return Strategy{
+      accumulator: kEmptyString,
+      captureCount: 0,
+      onMatchFn: OnMatchNoDollarString,
+      onFinalizeFn: OnFinalizeNoDollarString
+    };
+  }
+
+  // TODO(pwong): Support FixedTypedArrays.
+  const kLengthIndex: constexpr int31 = 0;
+  const kFirstElementIndex: constexpr int31 = 1;
+
+  struct PairSmi {
+    const first: Smi;
+    const second: Smi;
+  }
+  // TODO(pwong): Figure out how to use the growable-fixed-array instead of
+  // dupe-ing it here.
+  // TODO(pwong): Compare with a rope structure.
+  struct GrowableFixedArray {
+    Push(obj: Object) {
+      assert(this.length <= this.capacity);
+      this.EnsureCapcity(this.length + 1);
+      this.array.objects[++this.length] = obj;
+      this.array.objects[kLengthIndex] = Convert<Smi>(this.length);
+    }
+    Push(pair: PairSmi) {
+      assert(this.length <= this.capacity);
+      this.EnsureCapcity(this.length + 2);
+      this.array.objects[++this.length] = pair.first;
+      this.array.objects[++this.length] = pair.second;
+      this.array.objects[kLengthIndex] = Convert<Smi>(this.length);
+    }
+    EnsureCapcity(requestedLength: intptr) {
+      if (requestedLength >= this.capacity) {
+        const kStart: constexpr int31 = 0;
+        const newCapacity = this.capacity + (this.capacity >> 1) + 16;
+        assert(newCapacity >= requestedLength);
+        this.array = ExtractFixedArray(
+            this.array, kStart, this.capacity, newCapacity, kFixedArrays);
+        this.capacity = newCapacity;
       }
     }
+    array: FixedArray;
+    capacity: intptr;
+    length: intptr;
+  }
 
-    return result + SubString(string, lastMatchEnd, string.length_smi);
+  macro NewGrowableFixedArray(implicit context: Context)(array: FixedArray):
+      GrowableFixedArray {
+    if (array == kEmptyFixedArray) {
+      return GrowableFixedArray{array, capacity: 0, length: 0};
+    } else {
+      return GrowableFixedArray{
+        array,
+        capacity: array.length_intptr,
+        length: Convert<intptr>(UnsafeCast<Smi>(array.objects[kLengthIndex]))
+      };
+    }
+  }
+
+  struct GrowableFixedArrayIterator {
+    Next(): Object labels NoMore {
+      if (this.i > this.length) goto NoMore;
+      return this.array.objects[this.i++];
+    }
+    NextPairSmi(implicit context: Context)(): PairSmi labels NoMore {
+      if (this.i + 1 > this.length) goto NoMore;
+      const first: Smi = UnsafeCast<Smi>(this.array.objects[this.i++]);
+      const second: Smi = UnsafeCast<Smi>(this.array.objects[this.i++]);
+      return PairSmi{first, second};
+    }
+    i: intptr;
+    const array: FixedArray;
+    const length: intptr;
+  }
+  macro NewGrowableFixedArrayIterator(implicit context: Context)(
+      array: FixedArray): GrowableFixedArrayIterator {
+    const length: intptr = array == kEmptyFixedArray ?
+        0 :
+        Convert<intptr>(UnsafeCast<Smi>(array.objects[kLengthIndex]));
+    return GrowableFixedArrayIterator{i: kFirstElementIndex, array, length};
+  }
+
+  builtin OnMatchCallableNoCaptures(
+      context: Context, acc: Object, string: String, replace: Object,
+      match: RegExpMatchInfo, matchStart: Smi, matchEnd: Smi,
+      lastMatchEnd: Smi): Object {
+    // TODO(pwong): Add RegExpResultsCache::Lookup() (see SearchRegExpMultiple)
+    // TODO(pwong): Add RegExpResultsCache::Enter() (see SearchRegExpMultiple)
+    let gfa: GrowableFixedArray =
+        NewGrowableFixedArray(UnsafeCast<FixedArray>(acc));
+    gfa.Push(PairSmi{first: matchStart, second: matchEnd});
+    return gfa.array;
+  }
+  transitioning builtin OnFinalizeCallableNoCaptures(
+      context: Context, acc: Object, rx: JSRegExp, string: String,
+      replacer: Object): String {
+    const replaceFn: Callable = UnsafeCast<Callable>(replacer);
+    let iter = NewGrowableFixedArrayIterator(UnsafeCast<FixedArray>(acc));
+    let result: String = kEmptyString;
+    let lastMatchEnd: Smi = 0;
+    while (true) {
+      const pair: PairSmi = iter.NextPairSmi() otherwise break;
+      const matchStart: Smi = pair.first;
+      const matchEnd: Smi = pair.second;
+
+      // Append unmatched string.
+      result = ConcatSubString(result, string, lastMatchEnd, matchStart);
+
+      // Append replacement string.
+      const matched: String =
+          SubStringInline(string, matchStart, lastMatchEnd = matchEnd);
+      const replacementObj: Object =
+          Call(context, replaceFn, Undefined, matched, matchStart, string);
+      result = ConcatString(result, ToString_Inline(context, replacementObj));
+    }
+    return result;
+  }
+
+  macro CreateCaptureNameGroup(implicit context: Context)(
+      captureNames: FixedArray, els: FixedArray): JSObject {
+    assert(captureNames != kEmptyFixedArray);
+    // TODO(pwong): Captured names length shouldn't change, pass it in and hoist
+    // out of loop in caller.
+    const namesLength: intptr = captureNames.length_intptr;
+    const nofProperties: intptr = namesLength >> 1;
+    const properties: NameDictionary = AllocateNameDictionary(nofProperties);
+    for (let i: intptr = 0; i < namesLength;) {
+      const name: String = UnsafeCast<String>(captureNames.objects[i++]);
+      const index: Smi = UnsafeCast<Smi>(captureNames.objects[i++]);
+      const capture: Object = els.objects[index];
+      Add(properties, name, capture) otherwise unreachable;
+    }
+    return AllocateJSObjectFromMap(
+        GetSlowObjectWithNullPrototypeMap(), properties);
+  }
+  builtin OnMatchCallableWithCaptures(
+      context: Context, acc: Object, string: String, replace: Object,
+      match: RegExpMatchInfo, matchStart: Smi, matchEnd: Smi,
+      lastMatchEnd: Smi): Object {
+    // TODO(pwong): Can we use CaptureCount? This would avoid NumberOfCaptures
+    // lookup.
+    const nofCaptured: intptr = Convert<intptr>(match.NumberOfCaptures()) >> 1;
+
+    // TODO(pwong): Surely there's a way to express this as an internal class...
+    //   class CaptureMatchInfo {
+    //     const nofCaptures: Smi;
+    //     const strings[length]: String;
+    //     const lastMatchEndIndex: Smi;
+    //     namedCapturGroup: Object;
+    //   }
+
+    // Aguments for callable:
+    // [0] - Matched String
+    // [0...n] - Captured Strings
+    // [n] - Matched Start Index
+    // [n+1] - Last Matched End Index
+    // TODO(pwong): Should we be checking for a max (max number of callable
+    // arguments) and throw MessageTemplate::kTooManyArguments? See
+    // GetArgcForReplaceCallable. May need to add a test aswell.
+    const length: intptr = 3 + nofCaptured;
+    const callableArgs: FixedArray =
+        AllocateFixedArrayWithUndefined(length, kNone);
+
+    // [0] - Matched String
+    callableArgs.objects[0] = SubStringInline(string, matchStart, matchEnd);
+
+    // [1...n] - Captured Strings
+    let i: intptr = 1;
+    for (; i < nofCaptured; i++) {
+      const captureStart: Smi = match.GetStartOfCapture(i);
+      const captureEnd: Smi = match.GetEndOfCapture(i);
+      // -1 indicates the capture group did not match anything.
+      if (captureStart != -1) {
+        callableArgs.objects[i] =
+            SubStringInline(string, captureStart, captureEnd);
+      }
+    }
+    // [n] - Matched Start Index
+    callableArgs.objects[i++] = matchStart;
+    // [n+1] - Last Matched End Index
+    callableArgs.objects[i++] = lastMatchEnd;
+
+    let gfa: GrowableFixedArray =
+        NewGrowableFixedArray(UnsafeCast<FixedArray>(acc));
+    gfa.Push(callableArgs);
+    return gfa.array;
+  }
+  transitioning builtin OnFinalizeCallableWithCaptures(
+      context: Context, acc: Object, rx: JSRegExp, string: String,
+      replacer: Object): String {
+    const replaceFn: Callable = UnsafeCast<Callable>(replacer);
+    const captureCount: intptr = Convert<intptr>(rx.CaptureCount());
+    const captureNames: FixedArray = rx.CaptureNameMap();
+    // [0...n] - Captured Strings
+    // [n]     - Matched Start Index
+    // [n+1]   - Last Matched End Index
+    // [n+2]   - Named Captures
+    const elsLength: intptr = 1 + 3 + captureCount;
+    const argsLength = Convert<Smi>(
+        captureNames == kEmptyFixedArray ? elsLength - 1 : elsLength);
+    const argsMap: Map = GetFastPackedElementsJSArrayMap();
+    let iter = NewGrowableFixedArrayIterator(UnsafeCast<FixedArray>(acc));
+    let result: String = kEmptyString;
+    while (true) {
+      const els = UnsafeCast<FixedArray>(iter.Next() otherwise break);
+      assert(elsLength == els.length_intptr);
+      assert(argsLength <= els.length);
+
+      // Append unmatched string
+      const lastMatchEnd = UnsafeCast<Smi>(els.objects[elsLength - 2]);
+      const matchStart = UnsafeCast<Smi>(els.objects[elsLength - 3]);
+      result = ConcatSubString(result, string, lastMatchEnd, matchStart);
+
+      // Replace the last entry with the string
+      els.objects[elsLength - 2] = string;
+
+      // TODO(pwong): vvv Find the spec text's name for this object.
+      // Create Named Captures Group object
+      if (captureNames != kEmptyFixedArray) deferred {
+          els.objects[elsLength - 1] =
+              CreateCaptureNameGroup(captureNames, els);
+        }
+
+      const args = new JSArray{
+        map: argsMap,
+        properties_or_hash: kEmptyFixedArray,
+        elements: els,
+        length: argsLength
+      };
+      const replacementObj: Object = Call(
+          context, GetReflectApply(), Undefined, replaceFn, Undefined, args);
+      result = ConcatString(result, ToString_Inline(context, replacementObj));
+    }
+    return result;
+  }
+  macro NewStrategyCallable(implicit context: Context)(rx: JSRegExp): Strategy {
+    const captureCount: Smi = rx.CaptureCount();
+    if (captureCount == 0) {
+      return Strategy{
+        accumulator: kEmptyFixedArray,
+        captureCount,
+        onMatchFn: OnMatchCallableNoCaptures,
+        onFinalizeFn: OnFinalizeCallableNoCaptures
+      };
+    }
+
+    return Strategy{
+      accumulator: kEmptyFixedArray,
+      captureCount,
+      onMatchFn: OnMatchCallableWithCaptures,
+      onFinalizeFn: OnFinalizeCallableWithCaptures
+    };
+  }
+
+  macro CanonicalizeEmptyString(s: String): String {
+    return s.length_uint32 == 0 ? kEmptyString : s;
   }
 
   transitioning builtin RegExpReplace(implicit context: Context)(
-      regexp: FastJSRegExp, string: String, replaceValue: Object): String {
+      rx: JSRegExp, string: String, replaceValue: Object): String {
     // TODO(pwong): Remove assert when all callers (StringPrototypeReplace) are
     // from Torque.
-    assert(Is<FastJSRegExp>(regexp));
+    assert(Is<FastJSRegExp>(rx));
 
     // 2. Is {replace_value} callable?
-    typeswitch (replaceValue) {
-      case (replaceFn: Callable): {
-        return regexp.global ?
-            RegExpReplaceFastGlobalCallable(regexp, string, replaceFn) :
-            StringReplaceNonGlobalRegExpWithFunction(string, regexp, replaceFn);
-      }
-      case (Object): {
-        const stableRegexp: JSRegExp = regexp;
-        const replaceString: String = ToString_Inline(context, replaceValue);
-
-        try {
-          // ToString(replaceValue) could potentially change the shape of the
-          // RegExp object. Recheck that we are still on the fast path and bail
-          // to runtime otherwise.
-          const fastRegexp = Cast<FastJSRegExp>(stableRegexp) otherwise Runtime;
-          if (StringIndexOf(
-                  replaceString, SingleCharacterStringConstant('$'), 0) != -1) {
-            goto Runtime;
-          }
-
-          return RegExpReplaceFastString(fastRegexp, string, replaceString);
+    let strategy: Strategy;
+    let replacer: Object = replaceValue;
+    if (!Is<Callable>(replacer)) {
+      const replaceString: String = replacer =
+          CanonicalizeEmptyString(ToString_Inline(context, replaceValue));
+      // ToString(replaceValue) could potentially change the shape of the
+      // RegExp object. Recheck that we are still on the fast path and bail
+      // to runtime otherwise.
+      if (StringIndexOf(replaceString, SingleCharacterStringConstant('$'), 0) !=
+          -1)
+        deferred {
+          return RegExpReplaceRT(rx, string, replaceString);
         }
-        label Runtime deferred {
-          return RegExpReplaceRT(context, stableRegexp, string, replaceString);
-        }
-      }
+      strategy = NewStrategyNoDollarString();
+    } else {
+      // TODO(pwong): I don't know why this gives a small perf boost for bench
+      // 1/2 (167 vs 161)
+      // rx.CaptureCount();
+      // rx.CaptureCount();
+      strategy = NewStrategyCallable(rx);
+    }
+    try {
+      const fastRx = Cast<FastJSRegExp>(rx) otherwise IfSlow;
+      return Process(fastRx, string, replacer, strategy);
+    }
+    label IfSlow {
+      return Process(rx, string, replacer, strategy);
     }
   }
 
   transitioning javascript builtin RegExpPrototypeReplace(
       context: Context, receiver: Object, ...arguments): Object {
     const methodName: constexpr string = 'RegExp.prototype.@@replace';
-
-    // RegExpPrototypeReplace is a bit of a beast - a summary of dispatch logic:
-    //
-    // if (!IsFastRegExp(receiver)) CallRuntime(RegExpReplace)
-    // if (IsCallable(replace)) {
-    //   if (IsGlobal(receiver)) {
-    //     // Called 'fast-path' but contains several runtime calls.
-    //     RegExpReplaceFastGlobalCallable()
-    //   } else {
-    //     CallRuntime(StringReplaceNonGlobalRegExpWithFunction)
-    //   }
-    // } else {
-    //   if (replace.contains("$")) {
-    //     CallRuntime(RegExpReplace)
-    //   } else {
-    //     RegExpReplaceFastString()
-    //   }
-    // }
-
     const string: Object = arguments[0];
     const replaceValue: Object = arguments[1];
 
@@ -247,7 +480,9 @@ namespace regexp_replace {
       return RegExpReplace(fastRx, s, replaceValue);
     }
     label Runtime deferred {
-      return RegExpReplaceRT(context, rx, s, replaceValue);
+      // TODO(pwong): Figure out why this needed.  RegExpReplace should be able
+      // to handle "slow" JSRegExp.
+      return RegExpReplaceRT(rx, s, replaceValue);
     }
   }
 
