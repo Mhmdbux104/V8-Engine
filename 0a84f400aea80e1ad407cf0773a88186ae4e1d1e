@@ -46,6 +46,30 @@
       "revId": "0a84f400aea80e1ad407cf0773a88186ae4e1d1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92b519e1_9b9fb4ca",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 18
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-05-27T08:22:51Z",
+      "side": 1,
+      "message": "Then the type of \"base_pointer\" could be changed to \"ByteArray | Undefined\" and set to Undefined here instead of smi zero?",
+      "parentUuid": "9357bfad_22bc3be0",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 286,
+        "endChar": 41
+      },
+      "revId": "0a84f400aea80e1ad407cf0773a88186ae4e1d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
