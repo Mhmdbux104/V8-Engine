@@ -853,10 +853,9 @@ bool JSObject::HasFixedTypedArrayElements() {
   return map().has_fixed_typed_array_elements();
 }
 
-#define FIXED_TYPED_ELEMENTS_CHECK(Type, type, TYPE, ctype)          \
-  bool JSObject::HasFixed##Type##Elements() {                        \
-    FixedArrayBase array = elements();                               \
-    return array.map().instance_type() == FIXED_##TYPE##_ARRAY_TYPE; \
+#define FIXED_TYPED_ELEMENTS_CHECK(Type, type, TYPE, ctype) \
+  bool JSObject::HasFixed##Type##Elements() {               \
+    return map().elements_kind() == TYPE##_ELEMENTS;        \
   }
 
 TYPED_ARRAYS(FIXED_TYPED_ELEMENTS_CHECK)
