@@ -10715,6 +10715,95 @@ static void GlobalObjectInstancePropertiesGet(
   ApiTestFuzzer::Fuzz();
 }
 
+static bool throw_on_script_execution = false;
+static int script_execution_count = 0;
+static bool ScriptExecutionCallback(v8::Isolate* isolate,
+                                    Local<Context> context) {
+  script_execution_count++;
+  return !throw_on_script_execution;
+}
+
+THREADED_TEST(ContextScriptExecutionCallback) {
+  v8::Isolate* isolate = CcTest::isolate();
+  v8::HandleScope handle_scope(isolate);
+  LocalContext context;
+
+  script_execution_count = 0;
+  {
+    v8::TryCatch try_catch(isolate);
+    ExpectTrue("1 + 1 == 2");
+    CHECK_EQ(0, script_execution_count);
+    CHECK(!try_catch.HasCaught());
+  }
+
+  context->SetScriptExecutionCallback(ScriptExecutionCallback);
+  throw_on_script_execution = false;
+
+  {  // Script execution triggers callback.
+    v8::TryCatch try_catch(isolate);
+    CHECK_EQ(0, script_execution_count);
+    ExpectTrue("2 + 2 == 4");
+    CHECK_EQ(1, script_execution_count);
+    CHECK(!try_catch.HasCaught());
+  }
+
+  {  // Accessor does not trigger callback.
+    v8::TryCatch try_catch(isolate);
+    CHECK_EQ(1, script_execution_count);
+    Local<Object> array =
+        CompileRun("[1]")->ToObject(context.local()).ToLocalChecked();
+    CHECK_EQ(2, script_execution_count);
+    CHECK_EQ(1, array->Get(context.local(), v8_str("length"))
+                    .ToLocalChecked()
+                    ->Int32Value(context.local())
+                    .FromJust());
+    CHECK_EQ(2, script_execution_count);
+    CHECK(!try_catch.HasCaught());
+  }
+
+  {  // Function binding triggers callback.
+    v8::Local<v8::FunctionTemplate> function_template =
+        v8::FunctionTemplate::New(isolate, DummyCallHandler);
+    v8::Local<v8::Function> function =
+        function_template->GetFunction(context.local()).ToLocalChecked();
+
+    v8::TryCatch try_catch(isolate);
+    CHECK_EQ(2, script_execution_count);
+
+    CHECK_EQ(13.4,
+             function->Call(context.local(), v8::Undefined(isolate), 0, nullptr)
+                 .ToLocalChecked()
+                 ->NumberValue(context.local())
+                 .FromJust());
+    CHECK_EQ(3, script_execution_count);
+    CHECK(!try_catch.HasCaught());
+  }
+
+  script_execution_count = 0;
+  throw_on_script_execution = true;
+
+  {  // Script execution triggers callback.
+    v8::TryCatch try_catch(isolate);
+    CHECK_EQ(0, script_execution_count);
+    CHECK(CompileRun(context.local(), "2 + 2 == 4").IsEmpty());
+    CHECK_EQ(1, script_execution_count);
+    CHECK(try_catch.HasCaught());
+  }
+
+  {  // Function binding triggers callback.
+    v8::Local<v8::FunctionTemplate> function_template =
+        v8::FunctionTemplate::New(isolate, DummyCallHandler);
+    v8::Local<v8::Function> function =
+        function_template->GetFunction(context.local()).ToLocalChecked();
+
+    v8::TryCatch try_catch(isolate);
+    CHECK_EQ(1, script_execution_count);
+    CHECK(function->Call(context.local(), v8::Undefined(isolate), 0, nullptr)
+              .IsEmpty());
+    CHECK_EQ(2, script_execution_count);
+    CHECK(try_catch.HasCaught());
+  }
+}
 
 THREADED_TEST(GlobalObjectInstanceProperties) {
   v8::Isolate* isolate = CcTest::isolate();
