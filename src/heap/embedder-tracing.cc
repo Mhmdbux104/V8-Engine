@@ -34,10 +34,10 @@ void LocalEmbedderHeapTracer::TraceEpilogue() {
 
   EmbedderHeapTracer::TraceSummary summary;
   remote_tracer_->TraceEpilogue(&summary);
-  remote_stats_.allocated_size = summary.allocated_size;
+  remote_stats_.used_size = summary.allocated_size;
   // Force a check next time increased memory is reported. This allows for
   // setting limits close to actual heap sizes.
-  remote_stats_.allocated_size_limit_for_check = 0;
+  remote_stats_.used_size_limit_for_check = 0;
   constexpr double kMinReportingTimeMs = 0.5;
   if (summary.time > kMinReportingTimeMs) {
     isolate_->heap()->tracer()->RecordEmbedderSpeed(summary.allocated_size,
