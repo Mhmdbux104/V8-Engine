@@ -307,18 +307,19 @@ HeapObject Deserializer::PostProcessNewObject(HeapObject obj, int space) {
     // Only fixup for the off-heap case.
     if (buffer.backing_store() != nullptr) {
       Smi store_index(reinterpret_cast<Address>(buffer.backing_store()));
-      void* backing_store = off_heap_backing_stores_[store_index.value()];
-
-      buffer.set_backing_store(backing_store);
-      isolate_->heap()->RegisterNewArrayBuffer(buffer);
+      auto backing_store = backing_stores_[store_index.value()];
+      CHECK(backing_store);
+      buffer.Attach(backing_store);
     }
   } else if (obj.IsFixedTypedArrayBase()) {
     FixedTypedArrayBase fta = FixedTypedArrayBase::cast(obj);
     // Only fixup for the off-heap case.
     if (fta.base_pointer() == Smi::kZero) {
       Smi store_index(reinterpret_cast<Address>(fta.external_pointer()));
-      void* backing_store = off_heap_backing_stores_[store_index.value()];
-      fta.set_external_pointer(backing_store);
+      auto backing_store = backing_stores_[store_index.value()];
+      auto buffer_start =
+          backing_store ? backing_store->buffer_start() : nullptr;
+      fta.set_external_pointer(buffer_start);
     }
   } else if (obj.IsBytecodeArray()) {
     // TODO(mythria): Remove these once we store the default values for these
@@ -682,12 +683,12 @@ bool Deserializer::ReadData(TSlot current, TSlot limit, int source_space,
 
       case kOffHeapBackingStore: {
         int byte_length = source_.GetInt();
-        byte* backing_store = static_cast<byte*>(
-            isolate->array_buffer_allocator()->AllocateUninitialized(
-                byte_length));
+        std::unique_ptr<BackingStore> backing_store =
+            BackingStore::Allocate(isolate, byte_length, SharedFlag::kNotShared,
+                                   InitializedFlag::kUninitialized);
         CHECK_NOT_NULL(backing_store);
-        source_.CopyRaw(backing_store, byte_length);
-        off_heap_backing_stores_.push_back(backing_store);
+        source_.CopyRaw(backing_store->buffer_start(), byte_length);
+        backing_stores_.push_back(std::move(backing_store));
         break;
       }
 
