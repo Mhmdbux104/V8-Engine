@@ -523,6 +523,24 @@
     },
     {
       "key": {
+        "uuid": "4537cd9b_c34d71b4",
+        "filename": "src/compiler/serializer-for-background-compilation.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-27T04:17:42Z",
+      "side": 1,
+      "message": "Interesting idea. Let\u0027s discuss further when I\u0027m back!",
+      "parentUuid": "8043e550_6e97ee74",
+      "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1adff3b2_45713168",
         "filename": "src/compiler/serializer-for-background-compilation.h",
         "patchSetId": 10
