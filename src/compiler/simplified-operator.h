@@ -142,6 +142,47 @@ V8_EXPORT_PRIVATE ElementAccess const& ElementAccessOf(const Operator* op)
 
 ExternalArrayType ExternalArrayTypeOf(const Operator* op) V8_WARN_UNUSED_RESULT;
 
+// An access descriptor for loads/stores of Csa-accessible structures ...
+// * always tagged base pointers
+// ? header_size needed ?
+struct ObjectAccess {
+  // int header_size;                      // size of the header, without tag.
+  // Type type;                            // type of the field.
+  MachineType machine_type;             // machine type of the field.
+  WriteBarrierKind write_barrier_kind;  // write barrier hint.
+  // LoadSensitivity load_sensitivity;     // load safety for poisoning.
+
+  ObjectAccess()
+      : /*base_is_tagged(kTaggedBase),*/
+        /*header_size(0),*/
+        // type(Type::None()),
+        machine_type(MachineType::None()),
+        write_barrier_kind(kFullWriteBarrier) {}
+  // , load_sensitivity(LoadSensitivity::kUnsafe) {}
+
+  ObjectAccess(/*BaseTaggedness base_is_tagged, int header_size,*/
+               // Type type,
+               MachineType machine_type, WriteBarrierKind write_barrier_kind)
+      // LoadSensitivity load_sensitivity = LoadSensitivity::kUnsafe)
+      : /*base_is_tagged(base_is_tagged),*/
+        /*header_size(header_size),*/
+        // type(type),
+        machine_type(machine_type),
+        write_barrier_kind(write_barrier_kind) {}
+  // , load_sensitivity(load_sensitivity) {}
+
+  int tag() const { return kHeapObjectTag; }
+};
+
+V8_EXPORT_PRIVATE bool operator==(ObjectAccess const&, ObjectAccess const&);
+
+size_t hash_value(ObjectAccess const&);
+
+V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream&, ObjectAccess const&);
+
+V8_EXPORT_PRIVATE ObjectAccess const& ObjectAccessOf(const Operator* op)
+    V8_WARN_UNUSED_RESULT;
+
 // The ConvertReceiverMode is used as parameter by ConvertReceiver operators.
 ConvertReceiverMode ConvertReceiverModeOf(Operator const* op)
     V8_WARN_UNUSED_RESULT;
@@ -828,6 +869,12 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
   // store-element [base + index], object value, only with fast arrays.
   const Operator* TransitionAndStoreNonNumberElement(Handle<Map> fast_map,
                                                      Type value_type);
+
+  // load-from-object [base + offset]
+  const Operator* LoadFromObject(ObjectAccess const&);
+
+  // store-to-object [base + offset], value
+  const Operator* StoreToObject(ObjectAccess const&);
 
   // load-typed-element buffer, [base + external + index]
   const Operator* LoadTypedElement(ExternalArrayType const&);
