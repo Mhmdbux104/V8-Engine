@@ -2588,16 +2588,7 @@ void Heap::VisitExternalResources(v8::ExternalResourceVisitor* visitor) {
 }
 
 STATIC_ASSERT(IsAligned(FixedDoubleArray::kHeaderSize, kDoubleAlignment));
-
-#ifdef V8_COMPRESS_POINTERS
-// TODO(ishell, v8:8875): When pointer compression is enabled the kHeaderSize
-// is only kTaggedSize aligned but we can keep using unaligned access since
-// both x64 and arm64 architectures (where pointer compression supported)
-// allow unaligned access to doubles.
-STATIC_ASSERT(IsAligned(FixedTypedArrayBase::kDataOffset, kTaggedSize));
-#else
-STATIC_ASSERT(IsAligned(FixedTypedArrayBase::kDataOffset, kDoubleAlignment));
-#endif
+STATIC_ASSERT(IsAligned(ByteArray::kHeaderSize, kDoubleAlignment));
 
 #ifdef V8_HOST_ARCH_32_BIT
 STATIC_ASSERT((HeapNumber::kValueOffset & kDoubleAlignmentMask) == kTaggedSize);
@@ -2920,7 +2911,6 @@ void Heap::RightTrimFixedArray(FixedArrayBase object, int elements_to_trim) {
   DCHECK_GE(elements_to_trim, 0);
 
   int bytes_to_trim;
-  DCHECK(!object.IsFixedTypedArrayBase());
   if (object.IsByteArray()) {
     int new_size = ByteArray::SizeFor(len - elements_to_trim);
     bytes_to_trim = ByteArray::SizeFor(len) - new_size;
