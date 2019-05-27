@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2be6ca7a_70c724ea",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-05-27T14:19:23Z",
+      "side": 1,
+      "message": "Using for consistency?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 50
+      },
+      "revId": "83e8dab409d4ec1562aff03187c56612655e844d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95342254_e0aaeb50",
+        "filename": "src/builtins/builtins-iterator-gen.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-05-27T14:19:23Z",
+      "side": 1,
+      "message": "Using decl for consistency with other files where this is used?",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 28
+      },
+      "revId": "83e8dab409d4ec1562aff03187c56612655e844d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
