@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f3f7012_6b40d392",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3144,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-05-27T08:44:21Z",
+      "side": 1,
+      "message": "Turn this into a check?\nLet\u0027s also check that byte_offset + byte_length does not overflow? (the check above holds in case of overflow).",
+      "range": {
+        "startLine": 3144,
+        "startChar": 2,
+        "endLine": 3144,
+        "endChar": 11
+      },
+      "revId": "166ff17d2eed54bf16a665510d4a3f2a4d047577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77ff1d83_5b5c57f4",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3166,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-05-27T08:44:21Z",
+      "side": 1,
+      "message": "Please check for overflow here.",
+      "range": {
+        "startLine": 3166,
+        "startChar": 23,
+        "endLine": 3166,
+        "endChar": 44
+      },
+      "revId": "166ff17d2eed54bf16a665510d4a3f2a4d047577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
