@@ -22,6 +22,30 @@
       "revId": "3f07c825b061c9631ca8709132be4fafcb0266ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00e90e6d_4ec471bb",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1837,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-05-27T08:50:14Z",
+      "side": 0,
+      "message": "As per offline discussion, changed the DCHECKs in NewJSTypedArray to CHECKs and added some more CHECKs to NewJSArrayBufferView.",
+      "parentUuid": "fa12ebb9_c39c889a",
+      "range": {
+        "startLine": 1837,
+        "startChar": 2,
+        "endLine": 1837,
+        "endChar": 67
+      },
+      "revId": "3f07c825b061c9631ca8709132be4fafcb0266ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
