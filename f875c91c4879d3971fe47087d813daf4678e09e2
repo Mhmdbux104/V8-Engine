@@ -371,6 +371,40 @@
     },
     {
       "key": {
+        "uuid": "6e0e8f69_67cc7ba6",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-27T04:16:40Z",
+      "side": 1,
+      "message": "I find both the description and the function name somewhat unclear. How about renaming the function to SerializeCurrentContextChain and replacing the comment with \"// For BytecodeGraphBuilder::CheckContextExtensions.\"\n\nBut actually ... I think there\u0027s no need for this function. What we need to do is prepare for the following accesses, right?\n  javascript()-\u003eLoadContext(d, Context::EXTENSION_INDEX, false));\nforall d in [0,depth)                    \n\nSo we should just call HandleContextSlot(current_hits, EXTENSION, d, false) here. It suffices to do it for d \u003d depth-1 but a comment would be good saying this shortcut relies on the \"false\" immutability argument.\n\nBTW: The graph builder can insert a JSLoadGlobal for this bytecode. But we\u0027re not serializing for that at the moment. Please add a TODO(neis). I\u0027m actually wondering how useful it is to optimize for these lookups at all.",
+      "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd3d78e9_888c113e",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-27T04:16:40Z",
+      "side": 1,
+      "message": "CheckContextExtensions is used in graph building also for LdaLookupContextSlot, so we need to do the same thing as discussed above for LdaLookupGlobalSlot (in addition to the HandleContextSlot that you already do here). Same below.",
+      "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "028bcd57_55180f40",
         "filename": "src/compiler/serializer-for-background-compilation.h",
         "patchSetId": 10
