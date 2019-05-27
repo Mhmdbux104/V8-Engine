@@ -128,10 +128,12 @@ class FunctionTemplateInfoData : public HeapObjectData {
 
   void Serialize(JSHeapBroker* broker);
   ObjectData* call_code() const { return call_code_; }
+  bool needs_receiver_check() const { return needs_receiver_check_; }
 
  private:
   bool serialized_ = false;
   ObjectData* call_code_ = nullptr;
+  bool needs_receiver_check_ = false;
 };
 
 class CallHandlerInfoData : public HeapObjectData {
@@ -193,6 +195,9 @@ void FunctionTemplateInfoData::Serialize(JSHeapBroker* broker) {
   if (call_code_->IsCallHandlerInfo()) {
     call_code_->AsCallHandlerInfo()->Serialize(broker);
   }
+
+  needs_receiver_check_ =
+      function_template_info->needs_receiver_check(broker->isolate());
 }
 
 void CallHandlerInfoData::Serialize(JSHeapBroker* broker) {
@@ -2650,6 +2655,15 @@ BIMODAL_ACCESSOR(PropertyCell, Object, value)
 BIMODAL_ACCESSOR_C(PropertyCell, PropertyDetails, property_details)
 
 BIMODAL_ACCESSOR(FunctionTemplateInfo, Object, call_code)
+bool FunctionTemplateInfoRef::needs_receiver_check() const {
+  if (broker()->mode() == JSHeapBroker::kDisabled) {
+    AllowHandleDereference allow_handle_dereference;
+    AllowHandleAllocation allow_handle_allocation;
+
+    return object()->needs_receiver_check(broker()->isolate());
+  }
+  return data()->AsFunctionTemplateInfo()->needs_receiver_check();
+}
 
 BIMODAL_ACCESSOR(CallHandlerInfo, Object, data)
 
