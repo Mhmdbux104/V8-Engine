@@ -2307,12 +2307,14 @@ wasm::WasmCompilationResult Pipeline::GenerateCodeForWasmNativeStub(
   code_generator->tasm()->GetCode(
       nullptr, &result.code_desc, code_generator->safepoint_table_builder(),
       static_cast<int>(code_generator->GetHandlerTableOffset()));
+  result.func_index = wasm::WasmCode::kAnonymousFuncIndex;
   result.instr_buffer = instruction_buffer->ReleaseBuffer();
   result.source_positions = code_generator->GetSourcePositionTable();
   result.protected_instructions = code_generator->GetProtectedInstructions();
   result.frame_slot_count = code_generator->frame()->GetTotalFrameSlotCount();
   result.tagged_parameter_slots = call_descriptor->GetTaggedParameterSlots();
   result.result_tier = wasm::ExecutionTier::kTurbofan;
+  result.kind = kind;
 
   DCHECK(result.succeeded());
 
