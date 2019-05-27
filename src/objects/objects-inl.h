@@ -421,8 +421,9 @@ CAST_ACCESSOR(RegExpMatchInfo)
 CAST_ACCESSOR(ScopeInfo)
 
 bool Object::HasValidElements() {
-  // Dictionary is covered under FixedArray.
-  return IsFixedArray() || IsFixedDoubleArray() || IsFixedTypedArrayBase();
+  // Dictionary is covered under FixedArray. ByteArray is used
+  // for the JSTypedArray backing stores.
+  return IsFixedArray() || IsFixedDoubleArray() || IsByteArray();
 }
 
 bool Object::FilterKey(PropertyFilter filter) {
@@ -802,7 +803,7 @@ AllocationAlignment HeapObject::RequiredAlignment(Map map) {
 #endif  // V8_COMPRESS_POINTERS
 #ifdef V8_HOST_ARCH_32_BIT
   int instance_type = map.instance_type();
-  if (instance_type == FIXED_FLOAT64_ARRAY_TYPE ||
+  if (instance_type == BYTE_ARRAY_TYPE ||  // Typed array elements.
       instance_type == FIXED_DOUBLE_ARRAY_TYPE) {
     return kDoubleAligned;
   }
