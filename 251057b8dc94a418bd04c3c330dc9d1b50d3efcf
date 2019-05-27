@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07c105ac_94dbbc26",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 2352,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-05-27T13:26:30Z",
+      "side": 1,
+      "message": "This looks like it removes the call to ToBigInt() inside EmitBigTypedArrayElementStore, is that intentional?\n\nOh I see now you pushed it into StoreElement. Just unrelated cleanup?",
+      "range": {
+        "startLine": 2352,
+        "startChar": 6,
+        "endLine": 2352,
+        "endChar": 18
+      },
+      "revId": "251057b8dc94a418bd04c3c330dc9d1b50d3efcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9a120f3_b862e478",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-05-27T13:26:30Z",
+      "side": 1,
+      "message": "Can you just use is_on_heap()?",
+      "range": {
+        "startLine": 293,
+        "startChar": 20,
+        "endLine": 293,
+        "endChar": 32
+      },
+      "revId": "251057b8dc94a418bd04c3c330dc9d1b50d3efcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
