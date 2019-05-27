@@ -34,6 +34,24 @@
       "revId": "a764ddf87958b29a612799fb2a74d53d72c900df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bcb55b6_a12ba3ab",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-05-27T05:08:28Z",
+      "side": 1,
+      "message": "Ah, right. Then leave it like this.",
+      "parentUuid": "82a50c7c_c440ae5a",
+      "revId": "a764ddf87958b29a612799fb2a74d53d72c900df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
