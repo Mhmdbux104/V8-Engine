@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5701460e_7c75b254",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-27T06:46:48Z",
+      "side": 1,
+      "message": "Was this necessary for some reason or just because we don\u0027t in fact need to record the reloc info?",
+      "revId": "dec5f0799a3568aa0a6f5325d23888199971c693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a96162c_76bd3580",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-win.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-27T06:46:48Z",
+      "side": 1,
+      "message": "👍 :)",
+      "revId": "dec5f0799a3568aa0a6f5325d23888199971c693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
