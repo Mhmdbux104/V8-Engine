@@ -421,8 +421,9 @@ CAST_ACCESSOR(RegExpMatchInfo)
 CAST_ACCESSOR(ScopeInfo)
 
 bool Object::HasValidElements() {
-  // Dictionary is covered under FixedArray.
-  return IsFixedArray() || IsFixedDoubleArray() || IsFixedTypedArrayBase();
+  // Dictionary is covered under FixedArray. ByteArray is used
+  // for the JSTypedArray backing stores.
+  return IsFixedArray() || IsFixedDoubleArray() || IsByteArray();
 }
 
 bool Object::FilterKey(PropertyFilter filter) {
