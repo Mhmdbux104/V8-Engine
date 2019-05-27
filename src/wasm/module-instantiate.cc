@@ -1225,7 +1225,9 @@ void InstanceBuilder::CompileImportWrappers(
       continue;
     }
     WasmImportWrapperCache::CacheKey key(kind, sig);
-    if (cache_scope[key] != nullptr) {
+    WasmCode* wasm_code = cache_scope[key];
+    DCHECK_IMPLIES(kind == compiler::kDefaultImportCallKind, wasm_code);
+    if (wasm_code != nullptr) {
       // Cache entry already exists, no need to compile it again.
       continue;
     }
