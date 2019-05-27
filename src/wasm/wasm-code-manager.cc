@@ -348,6 +348,23 @@ void WasmCode::Disassemble(const char* name, std::ostream& os,
 #endif  // ENABLE_DISASSEMBLER
 }
 
+WasmCode::Kind GetCodeKind(const WasmCompilationResult& result) {
+  switch (result.kind) {
+    case Code::WASM_TO_JS_FUNCTION:
+      return WasmCode::Kind::kWasmToJsWrapper;
+    default:
+      switch (result.result_tier) {
+        case ExecutionTier::kInterpreter:
+          return WasmCode::Kind::kInterpreterEntry;
+        case ExecutionTier::kLiftoff:
+        case ExecutionTier::kTurbofan:
+          return WasmCode::Kind::kFunction;
+        case ExecutionTier::kNone:
+          UNREACHABLE();
+      }
+  }
+}
+
 const char* GetWasmCodeKindAsString(WasmCode::Kind kind) {
   switch (kind) {
     case WasmCode::kFunction:
@@ -930,27 +947,13 @@ WasmCode* NativeModule::PublishCode(std::unique_ptr<WasmCode> code) {
   return PublishCodeLocked(std::move(code));
 }
 
-namespace {
-WasmCode::Kind GetCodeKindForExecutionTier(ExecutionTier tier) {
-  switch (tier) {
-    case ExecutionTier::kInterpreter:
-      return WasmCode::Kind::kInterpreterEntry;
-    case ExecutionTier::kLiftoff:
-    case ExecutionTier::kTurbofan:
-      return WasmCode::Kind::kFunction;
-    case ExecutionTier::kNone:
-      UNREACHABLE();
-  }
-}
-}  // namespace
-
 WasmCode* NativeModule::PublishCodeLocked(std::unique_ptr<WasmCode> code) {
   // The caller must hold the {allocation_mutex_}, thus we fail to lock it here.
   DCHECK(!allocation_mutex_.TryLock());
 
-  if (!code->IsAnonymous()) {
+  if (!code->IsAnonymous() &&
+      code->index() >= module_->num_imported_functions) {
     DCHECK_LT(code->index(), num_functions());
-    DCHECK_LE(module_->num_imported_functions, code->index());
 
     // Assume an order of execution tiers that represents the quality of their
     // generated code.
@@ -1413,12 +1416,12 @@ std::vector<WasmCode*> NativeModule::AddCompiledCode(
     size_t code_size = RoundUp<kCodeAlignment>(result.code_desc.instr_size);
     Vector<byte> this_code_space = code_space.SubVector(0, code_size);
     code_space += code_size;
+
     generated_code.emplace_back(AddCodeWithCodeSpace(
         result.func_index, result.code_desc, result.frame_slot_count,
         result.tagged_parameter_slots, std::move(result.protected_instructions),
-        std::move(result.source_positions),
-        GetCodeKindForExecutionTier(result.result_tier), result.result_tier,
-        this_code_space));
+        std::move(result.source_positions), GetCodeKind(result),
+        result.result_tier, this_code_space));
   }
   DCHECK_EQ(0, code_space.size());
 

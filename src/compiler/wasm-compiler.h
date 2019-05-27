@@ -103,12 +103,15 @@ enum class WasmImportCallKind : uint8_t {
   kUseCallBuiltin
 };
 
+const WasmImportCallKind kDefaultImportCallKind =
+    WasmImportCallKind::kJSFunctionArityMatchSloppy;
+
 V8_EXPORT_PRIVATE WasmImportCallKind
 GetWasmImportCallKind(Handle<JSReceiver> callable, wasm::FunctionSig* sig,
                       bool has_bigint_feature);
 
 // Compiles an import call wrapper, which allows WASM to call imports.
-V8_EXPORT_PRIVATE wasm::WasmCode* CompileWasmImportCallWrapper(
+V8_EXPORT_PRIVATE wasm::WasmCompilationResult CompileWasmImportCallWrapper(
     wasm::WasmEngine*, wasm::NativeModule*, WasmImportCallKind,
     wasm::FunctionSig*, bool source_positions);
 
