@@ -8,6 +8,7 @@
 
 #include "src/compiler/js-heap-broker.h"
 #include "src/handles/handles-inl.h"
+#include "src/ic/call-optimization.h"
 #include "src/interpreter/bytecode-array-iterator.h"
 #include "src/objects/code.h"
 #include "src/objects/shared-function-info-inl.h"
@@ -750,15 +751,29 @@ void SerializerForBackgroundCompilation::ProcessCallOrConstruct(
     if (!hint->IsJSFunction()) continue;
 
     Handle<JSFunction> function = Handle<JSFunction>::cast(hint);
-    if (!function->shared().IsInlineable() || !function->has_feedback_vector())
-      continue;
+    Handle<SharedFunctionInfo> shared =
+        handle(function->shared(), broker()->isolate());
+
+    if (shared->IsApiFunction()) {
+      ProcessApiCall(shared, arguments);
+      DCHECK(!shared->IsInlineable());
+    }
+
+    if (!shared->IsInlineable() || !function->has_feedback_vector()) continue;
 
     environment()->accumulator_hints().Add(RunChildSerializer(
         {function, broker()->isolate()}, new_target, arguments, with_spread));
   }
 
   for (auto hint : callee.function_blueprints()) {
-    if (!hint.shared->IsInlineable()) continue;
+    Handle<SharedFunctionInfo> shared = hint.shared;
+
+    if (shared->IsApiFunction()) {
+      ProcessApiCall(shared, arguments);
+      DCHECK(!shared->IsInlineable());
+    }
+
+    if (!shared->IsInlineable()) continue;
     environment()->accumulator_hints().Add(RunChildSerializer(
         CompilationSubject(hint), new_target, arguments, with_spread));
   }
@@ -784,6 +799,82 @@ void SerializerForBackgroundCompilation::ProcessCallVarArgs(
   environment()->ExportRegisterHints(first_reg, reg_count, arguments);
 
   ProcessCallOrConstruct(callee, base::nullopt, arguments, slot);
+}
+
+void SerializerForBackgroundCompilation::ProcessApiCall(
+    Handle<SharedFunctionInfo> target, const HintsVector& arguments) {
+  SharedFunctionInfoRef target_ref(broker(), target);
+  Handle<FunctionTemplateInfo> target_template_info(
+      FunctionTemplateInfo::cast(target->function_data()), broker()->isolate());
+  FunctionTemplateInfoRef tti_ref(broker(), target_template_info);
+  tti_ref.Serialize();
+  target_ref.SetApiFunction(tti_ref);
+
+  CallOptimization call_optimization(broker()->isolate(), target_template_info);
+
+  if (!call_optimization.is_simple_api_call()) return;
+  if (!tti_ref.needs_receiver_check()) return;
+
+  // TODO(mslekova): Remove this and the following test tracing.
+  TRACE_BROKER(broker(), "Serializing call API receiver(s) with environment:\n"
+                             << *environment());
+
+  CHECK_GE(arguments.size(), 1);
+  Hints receiver_hints = arguments[0];
+  for (auto hint : receiver_hints.constants()) {
+    if (hint->IsUndefined()) {
+      // The receiver is the global proxy.
+      Handle<JSGlobalProxy> global_proxy =
+          broker()->native_context().global_proxy_object().object();
+      ProcessReceiverMapForApiCall(
+          tti_ref, handle(global_proxy->map(), broker()->isolate()));
+      continue;
+    }
+
+    // We have a receiver that is not the global proxy.
+    if (!hint->IsJSReceiver()) continue;
+    Handle<JSReceiver> receiver(Handle<JSReceiver>::cast(hint));
+
+    ProcessReceiverMapForApiCall(tti_ref,
+                                 handle(receiver->map(), broker()->isolate()));
+  }
+
+  for (auto receiver_map : receiver_hints.maps()) {
+    ProcessReceiverMapForApiCall(tti_ref, receiver_map);
+  }
+}
+
+void SerializerForBackgroundCompilation::ProcessReceiverMapForApiCall(
+    FunctionTemplateInfoRef& target, Handle<Map> receiver) {
+  // We should not skip access checks for the global proxy/object.
+  if (receiver->is_access_check_needed() && !receiver->has_hidden_prototype()) {
+    return;
+  }
+
+  MapRef receiver_map(broker(), receiver);
+  if (target.holder_lookup().find(receiver_map) != target.holder_lookup().end())
+    return;
+
+  CallOptimization call_optimization(broker()->isolate(), target.object());
+  CallOptimization::HolderLookup lookup;
+  Handle<JSObject> holder =
+      call_optimization.LookupHolderOfExpectedType(receiver, &lookup);
+
+  // TODO(mslekova): Remove this temporary logging
+  TRACE_BROKER(broker(), "Serializing holder for target:" << target);
+
+  switch (lookup) {
+    case CallOptimization::kHolderFound: {
+      JSObjectRef holder_ref(broker(), holder);
+      TRACE_BROKER(broker(), "Lookup result: holder found;" << holder_ref);
+      target.holder_lookup().insert({receiver_map, {lookup, holder_ref}});
+      break;
+    }
+    default: {
+      TRACE_BROKER(broker(), "Lookup result:" << lookup);
+      target.holder_lookup().insert({receiver_map, {lookup, base::nullopt}});
+    }
+  }
 }
 
 void SerializerForBackgroundCompilation::ProcessJump(
