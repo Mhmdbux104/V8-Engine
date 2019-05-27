@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "dcf9b675_f3c5b674",
+        "filename": "src/execution/frame-constants.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-05-27T09:49:22Z",
+      "side": 1,
+      "message": "It looks dangerous to increase the frame-size of all {WasmCompiledFrame} frames. I think we should introduce a {WasmImportWrapperFrameConstants} or similar (no strong opinion on the exact name) to make sure the fixed frame size of {WasmCompiledFrame} remains unchanged. This would also allow us to drop the compensation code that subtracts this slot again in {StandardFrame::IterateCompiledFrame} and {CallDescriptor::CalculateFixedFrameSize} for this. WDYT?",
+      "range": {
+        "startLine": 257,
+        "startChar": 27,
+        "endLine": 257,
+        "endChar": 28
+      },
+      "revId": "5a514f44d3716dc82d5916a4ae1cd14637cd40de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6635bb2a_0a4b34b9",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-05-27T09:49:22Z",
+      "side": 1,
+      "message": "nit: This parameter looks like a leftover (maybe from a previous iteration). Would it be possible to remove it again?",
+      "range": {
+        "startLine": 677,
+        "startChar": 52,
+        "endLine": 677,
+        "endChar": 68
+      },
+      "revId": "5a514f44d3716dc82d5916a4ae1cd14637cd40de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07ce4ea7_82a19ec1",
+        "filename": "test/wasm-api-tests/callbacks.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-05-27T09:49:22Z",
+      "side": 1,
+      "message": "nit: \"stage4\"",
+      "range": {
+        "startLine": 160,
+        "startChar": 43,
+        "endLine": 160,
+        "endChar": 49
+      },
+      "revId": "5a514f44d3716dc82d5916a4ae1cd14637cd40de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "24bef84f_b5878c3a",
         "filename": "test/wasm-api-tests/testcfg.py",
         "patchSetId": 2
