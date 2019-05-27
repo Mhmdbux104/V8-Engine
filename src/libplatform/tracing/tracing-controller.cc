@@ -12,7 +12,6 @@
 #include "src/base/platform/mutex.h"
 #include "src/base/platform/time.h"
 
-#ifdef V8_USE_PERFETTO
 #include "base/trace_event/common/trace_event_common.h"
 #include "perfetto/trace/chrome/chrome_trace_event.pbzero.h"
 #include "perfetto/trace/trace_packet.pbzero.h"
@@ -22,7 +21,6 @@
 #include "perfetto/tracing/core/trace_writer.h"
 #include "src/libplatform/tracing/json-trace-event-listener.h"
 #include "src/libplatform/tracing/perfetto-tracing-controller.h"
-#endif  // V8_USE_PERFETTO
 
 namespace v8 {
 namespace platform {
@@ -52,10 +50,12 @@ const int g_num_builtin_categories = 3;
 // Skip default categories.
 v8::base::AtomicWord g_category_index = g_num_builtin_categories;
 
-TracingController::TracingController() = default;
+TracingController::TracingController() { mutex_.reset(new base::Mutex()); }
 
 TracingController::~TracingController() {
-  StopTracing();
+  if (perfetto_recording_.load()) {
+    StopTracing();
+  }
 
   {
     // Free memory for category group names allocated via strdup.
@@ -69,12 +69,7 @@ TracingController::~TracingController() {
   }
 }
 
-void TracingController::Initialize(TraceBuffer* trace_buffer) {
-  trace_buffer_.reset(trace_buffer);
-  mutex_.reset(new base::Mutex());
-}
 
-#ifdef V8_USE_PERFETTO
 void TracingController::InitializeForPerfetto(std::ostream* output_stream) {
   output_stream_ = output_stream;
   DCHECK_NOT_NULL(output_stream);
@@ -85,7 +80,6 @@ void TracingController::SetTraceEventListenerForTesting(
     TraceEventListener* listener) {
   listener_for_testing_ = listener;
 }
-#endif
 
 int64_t TracingController::CurrentTimestampMicroseconds() {
   return base::TimeTicks::HighResolutionNow().ToInternalValue();
@@ -97,7 +91,18 @@ int64_t TracingController::CurrentCpuTimestampMicroseconds() {
 
 namespace {
 
-#ifdef V8_USE_PERFETTO
+class TraceObject {
+ public:
+  union ArgValue {
+    bool as_bool;
+    uint64_t as_uint;
+    int64_t as_int;
+    double as_double;
+    const void* as_pointer;
+    const char* as_string;
+  };
+};
+
 void AddArgsToTraceProto(
     ::perfetto::protos::pbzero::ChromeTraceEvent* event, int num_args,
     const char** arg_names, const uint8_t* arg_types,
@@ -143,7 +148,6 @@ void AddArgsToTraceProto(
     }
   }
 }
-#endif  // V8_USE_PERFETTO
 
 }  // namespace
 
@@ -170,7 +174,6 @@ uint64_t TracingController::AddTraceEventWithTimestamp(
     unsigned int flags, int64_t timestamp) {
   int64_t cpu_now_us = CurrentCpuTimestampMicroseconds();
 
-#ifdef V8_USE_PERFETTO
   if (perfetto_recording_.load()) {
     // Don't use COMPLETE events with perfetto - instead transform them into
     // BEGIN/END pairs. This avoids the need for a thread-local stack of pending
@@ -208,22 +211,8 @@ uint64_t TracingController::AddTraceEventWithTimestamp(
 
     packet->Finalize();
   }
-#endif  // V8_USE_PERFETTO
 
-  uint64_t handle = 0;
-  if (recording_.load(std::memory_order_acquire)) {
-    TraceObject* trace_object = trace_buffer_->AddTraceEvent(&handle);
-    if (trace_object) {
-      {
-        base::MutexGuard lock(mutex_.get());
-        trace_object->Initialize(phase, category_enabled_flag, name, scope, id,
-                                 bind_id, num_args, arg_names, arg_types,
-                                 arg_values, arg_convertables, flags, timestamp,
-                                 cpu_now_us);
-      }
-    }
-  }
-  return handle;
+  return 0;
 }
 
 void TracingController::UpdateTraceEventDuration(
@@ -231,7 +220,6 @@ void TracingController::UpdateTraceEventDuration(
   int64_t now_us = CurrentTimestampMicroseconds();
   int64_t cpu_now_us = CurrentCpuTimestampMicroseconds();
 
-#ifdef V8_USE_PERFETTO
   // TODO(petermarshall): Should we still record the end of unfinished events
   // when tracing has stopped?
   if (perfetto_recording_.load()) {
@@ -252,11 +240,6 @@ void TracingController::UpdateTraceEventDuration(
 
     packet->Finalize();
   }
-#endif  // V8_USE_PERFETTO
-
-  TraceObject* trace_object = trace_buffer_->GetEventByHandle(handle);
-  if (!trace_object) return;
-  trace_object->UpdateDuration(now_us, cpu_now_us);
 }
 
 const char* TracingController::GetCategoryGroupName(
@@ -275,8 +258,7 @@ const char* TracingController::GetCategoryGroupName(
   return g_category_groups[category_index];
 }
 
-void TracingController::StartTracing(TraceConfig* trace_config) {
-#ifdef V8_USE_PERFETTO
+void TracingController::StartTracing() {
   perfetto_tracing_controller_ = base::make_unique<PerfettoTracingController>();
 
   if (listener_for_testing_) {
@@ -292,16 +274,16 @@ void TracingController::StartTracing(TraceConfig* trace_config) {
   auto* ds_config = perfetto_trace_config.add_data_sources()->mutable_config();
   ds_config->set_name("v8.trace_events");
 
+  DCHECK_NOT_NULL(output_stream_);
+  DCHECK(output_stream_->good());
+
   // TODO(petermarshall): Set all the params from |perfetto_trace_config|.
   perfetto_tracing_controller_->StartTracing(perfetto_trace_config);
   perfetto_recording_.store(true);
-#endif  // V8_USE_PERFETTO
 
-  trace_config_.reset(trace_config);
   std::unordered_set<v8::TracingController::TraceStateObserver*> observers_copy;
   {
     base::MutexGuard lock(mutex_.get());
-    recording_.store(true, std::memory_order_release);
     UpdateCategoryGroupEnabledFlags();
     observers_copy = observers_;
   }
@@ -311,11 +293,6 @@ void TracingController::StartTracing(TraceConfig* trace_config) {
 }
 
 void TracingController::StopTracing() {
-  bool expected = true;
-  if (!recording_.compare_exchange_strong(expected, false)) {
-    return;
-  }
-  DCHECK(trace_buffer_);
   UpdateCategoryGroupEnabledFlags();
   std::unordered_set<v8::TracingController::TraceStateObserver*> observers_copy;
   {
@@ -326,24 +303,16 @@ void TracingController::StopTracing() {
     o->OnTraceDisabled();
   }
 
-#ifdef V8_USE_PERFETTO
   perfetto_recording_.store(false);
   perfetto_tracing_controller_->StopTracing();
   perfetto_tracing_controller_.reset();
   json_listener_.reset();
-#endif  // V8_USE_PERFETTO
-
-  {
-    base::MutexGuard lock(mutex_.get());
-    trace_buffer_->Flush();
-  }
 }
 
 void TracingController::UpdateCategoryGroupEnabledFlag(size_t category_index) {
   unsigned char enabled_flag = 0;
   const char* category_group = g_category_groups[category_index];
-  if (recording_.load(std::memory_order_acquire) &&
-      trace_config_->IsCategoryGroupEnabled(category_group)) {
+  if (perfetto_recording_.load(std::memory_order_acquire)) {
     enabled_flag |= ENABLED_FOR_RECORDING;
   }
 
@@ -351,7 +320,7 @@ void TracingController::UpdateCategoryGroupEnabledFlag(size_t category_index) {
   // TODO(primiano): this is a temporary workaround for catapult:#2341,
   // to guarantee that metadata events are always added even if the category
   // filter is "-*". See crbug.com/618054 for more details and long-term fix.
-  if (recording_.load(std::memory_order_acquire) &&
+  if (perfetto_recording_.load(std::memory_order_acquire) &&
       !strcmp(category_group, "__metadata")) {
     enabled_flag |= ENABLED_FOR_RECORDING;
   }
@@ -422,7 +391,7 @@ void TracingController::AddTraceStateObserver(
   {
     base::MutexGuard lock(mutex_.get());
     observers_.insert(observer);
-    if (!recording_.load(std::memory_order_acquire)) return;
+    if (!perfetto_recording_.load(std::memory_order_acquire)) return;
   }
   // Fire the observer if recording is already in progress.
   observer->OnTraceEnabled();
