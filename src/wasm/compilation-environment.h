@@ -87,8 +87,9 @@ class WireBytesStorage {
 };
 
 // Callbacks will receive either {kFailedCompilation} or both
-// {kFinishedBaselineCompilation} and {kFinishedTopTierCompilation}, in that
-// order. If tier up is off, both events are delivered right after each other.
+// {kFinishedBaselineFunctionCompilation} and
+// {kFinishedTopTierFunctionCompilation}, in that order. If tier up is off, both
+// events are delivered right after each other.
 enum class CompilationEvent : uint8_t {
   kFinishedBaselineCompilation,
   kFinishedTopTierCompilation,
