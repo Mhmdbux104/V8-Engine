@@ -11,12 +11,11 @@
 #include "src/builtins/builtins.h"
 #include "src/codegen/code-stub-assembler.h"
 #include "src/heap/factory-inl.h"
-#include "torque-generated/builtins-base-gen-tq.h"
 
 namespace v8 {
 namespace internal {
 
-typedef TorqueGeneratedIteratorBuiltinsAssembler::IteratorRecord IteratorRecord;
+typedef TorqueStructIteratorRecord IteratorRecord;
 
 using compiler::Node;
 
