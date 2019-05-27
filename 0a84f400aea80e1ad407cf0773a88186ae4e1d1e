@@ -22,6 +22,30 @@
       "revId": "0a84f400aea80e1ad407cf0773a88186ae4e1d1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9357bfad_22bc3be0",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 18
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-05-27T08:20:28Z",
+      "side": 1,
+      "message": "No. It just needs to be initialized to something, as we can trigger GCs before the typed array is setup properly. See the TODO with my name above.",
+      "parentUuid": "ece041cb_74d68b4a",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 286,
+        "endChar": 41
+      },
+      "revId": "0a84f400aea80e1ad407cf0773a88186ae4e1d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
