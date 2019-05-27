@@ -34,6 +34,24 @@
       "revId": "42fee61a97c7168a13d4e4c6d3454e21b1488fd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c56e76e_eb5593e9",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-27T06:13:50Z",
+      "side": 1,
+      "message": "Tobias, I think you had some thoughts on how to deal with in-object fields in Torque.",
+      "parentUuid": "03afac17_7fa86dbe",
+      "revId": "42fee61a97c7168a13d4e4c6d3454e21b1488fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
