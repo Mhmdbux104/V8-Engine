@@ -93,6 +93,30 @@
       "revId": "3f07c825b061c9631ca8709132be4fafcb0266ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81726bae_8fa0fbfa",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-05-27T13:53:02Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "9856759e_05be6e93",
+      "range": {
+        "startLine": 201,
+        "startChar": 13,
+        "endLine": 201,
+        "endChar": 43
+      },
+      "revId": "3f07c825b061c9631ca8709132be4fafcb0266ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

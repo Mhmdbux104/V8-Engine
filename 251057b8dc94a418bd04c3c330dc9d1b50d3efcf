@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8296842d_9ea37ee6",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 2352,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-05-27T13:53:02Z",
+      "side": 1,
+      "message": "Yes. I had to unify this a bit, otherwise it was close to impossible to follow the logic 🙈",
+      "parentUuid": "07c105ac_94dbbc26",
+      "range": {
+        "startLine": 2352,
+        "startChar": 6,
+        "endLine": 2352,
+        "endChar": 18
+      },
+      "revId": "251057b8dc94a418bd04c3c330dc9d1b50d3efcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b9a120f3_b862e478",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 23
@@ -45,6 +69,30 @@
       "revId": "251057b8dc94a418bd04c3c330dc9d1b50d3efcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41442848_c5366639",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-05-27T13:53:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9a120f3_b862e478",
+      "range": {
+        "startLine": 293,
+        "startChar": 20,
+        "endLine": 293,
+        "endChar": 32
+      },
+      "revId": "251057b8dc94a418bd04c3c330dc9d1b50d3efcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

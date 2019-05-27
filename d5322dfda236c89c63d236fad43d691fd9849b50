@@ -22,6 +22,30 @@
       "revId": "d5322dfda236c89c63d236fad43d691fd9849b50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b796f279_1d58ad6f",
+        "filename": "src/objects/js-array-buffer-inl.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-05-27T13:53:02Z",
+      "side": 1,
+      "message": "Would love to, but C++ doesn\u0027t allow reinterpret_cast\u003c\u003e in constexpr.",
+      "parentUuid": "4abd1061_ef767e9a",
+      "range": {
+        "startLine": 162,
+        "startChar": 20,
+        "endLine": 162,
+        "endChar": 49
+      },
+      "revId": "d5322dfda236c89c63d236fad43d691fd9849b50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
