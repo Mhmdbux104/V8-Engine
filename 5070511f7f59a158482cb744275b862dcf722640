@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "d1dbb776_3eeb7625",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-05-28T14:22:54Z",
+      "side": 1,
+      "message": "This definitely changes the expectation at the API level. Having an alive profiler object will now keep the logged code objects even when no profiles are running. But at least the user has the option to delete the profiler if they don\u0027t want that. I think it\u0027s useful for Node.js where people want to do continuous profiling on the server too and want to start/stop profiles without the blocking overhead, so a similar use-case.\n\nI\u0027m fine with it going behind a flag, too.",
+      "parentUuid": "d8708608_44fb0d68",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 70
+      },
+      "revId": "5070511f7f59a158482cb744275b862dcf722640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46b3c389_a4464e9d",
         "filename": "src/profiler/cpu-profiler.cc",
         "patchSetId": 1
