@@ -1,0 +1,276 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6df0106a_0e224e52",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6164,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-28T12:09:32Z",
+      "side": 1,
+      "message": "Please remove this TODO, this should be fixed with this CL.",
+      "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5511f698_4b9d10e2",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-28T12:09:32Z",
+      "side": 1,
+      "message": "nit: new code should use constexpr according to the style guide.",
+      "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01ad2dbf_95accb75",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-28T12:09:32Z",
+      "side": 1,
+      "message": "Do we have numbers showing that sloppy is indeed the common mode (not strict)? Did you check this for several sites?\nI am wondering whether we should have the distinction between sloppy and strict anyway, or whether the code could just check this on the callable object.\nBen, do you know how expensive it would be to check for strict/sloppy at runtime?",
+      "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c7c08aa_c573dee1",
+        "filename": "src/wasm/function-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-28T12:09:32Z",
+      "side": 1,
+      "message": "We should not depend on the Code object here. Is there another way to determine the Code kind later, without storing it here? Maybe from the requested tier, which seems to be {kNone} for import wrappers?",
+      "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93eb2896_1a330fbc",
+        "filename": "src/wasm/function-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-28T12:09:32Z",
+      "side": 1,
+      "message": "As noted above, this field should not be necessary.",
+      "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69e38382_5271c949",
+        "filename": "src/wasm/function-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-28T12:09:32Z",
+      "side": 1,
+      "message": "Please undo this change. The style guide mandates signed types wherever possible, so we should actually try to convert more {uint32_t} to {int}. But that\u0027s a separate issue, so for now, please leave this as {int}.",
+      "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05928e14_e73a16a5",
+        "filename": "src/wasm/function-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-28T12:09:32Z",
+      "side": 1,
+      "message": "Passing the NativeModule here is dangerous, as it might die during compilation. See {ExecuteCompilationUnits}, where the {BackgroundCompileScope} is released during actual compilation, with the explicit goal that the {NativeModule} can die at that point.",
+      "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44049f8f_11b95ebc",
+        "filename": "src/wasm/function-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-28T12:09:32Z",
+      "side": 1,
+      "message": "Same here ({NativeModule} can die).",
+      "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd0c19c1_fca2ac62",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-28T12:09:32Z",
+      "side": 1,
+      "message": "This synchronizes over all background compile tasks. The code above (in {AddCompiledCode}) is crafted carefully to avoid this, as it easily introduces significant synchronization overhead.\nCan we at least make this conditional on whether import wrappers have actually been compiled?\n\nI am actually wondering if this needs synchronization at all. Can\u0027t we use the same trick as before and ensure that all the keys already exist in the map, so we don\u0027t actually modify the structure of the map here, we just update one contained value?",
+      "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8eed05e6_b79a84d7",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-28T12:09:32Z",
+      "side": 1,
+      "message": "This is a bit unrelated to this CL, but for import wrappers you can actually drop this. We don\u0027t ever decrease the ref count of import wrappers anyway.",
+      "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b79f475c_78507f88",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-28T12:09:32Z",
+      "side": 1,
+      "message": "This change breaks the general idea of the {BackgroundCompileScope}. As the comment on the {BackgroundCompileScope} sais, it should only be helt as shortly as possible. Otherwise we will unneccessarily keep the {NativeModule} alive, and keep compilation/tier-up going even though the {NativeModule} is not being used any more.",
+      "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19ed6361_bb4aa391",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-28T12:09:32Z",
+      "side": 1,
+      "message": "Two things:\n1. It seems that {import_wrapper_keys} actually stores function indexes, so the name should reflect that.\n2. Why is this data structure needed at all? It is filled in {InitializeCompilationProgress}, called a few lines above. Can\u0027t we just add the units directly without this intermediate data structure?",
+      "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a7270f4_d5b72fe7",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1901,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-28T12:09:32Z",
+      "side": 1,
+      "message": "Same as above: It looks like we can avoid the {import_wrapper_keys} data structure here as well.",
+      "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d0ab1ac_a221c553",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2209,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-28T12:09:32Z",
+      "side": 1,
+      "message": "This logic seems to be missing the case where all functions (baseline and top tier) are already finished, and now the last import wrapper finishes. In that case, we need to call the callbacks with both {kFinishedBaselineCompilation} and {kFinishedTopTierCompilation}. Also, the code below has TRACE_EVENT scopes to make these callbacks visible in the trace.\nCan you please restructure this code such that it reuses as much of the existing code (for calling callbacks) as possible?",
+      "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0560865b_a83bb088",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2406,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-28T12:09:32Z",
+      "side": 1,
+      "message": "Similar to above: this {IncRef} can be dropped.",
+      "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6447bbc9_5ca6e936",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-28T12:09:32Z",
+      "side": 1,
+      "message": "As noted above, this should be inferred from the function index or requested tier instead of the Code::Kind.",
+      "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

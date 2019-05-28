@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b367155_e85d02af",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1411,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-28T12:09:32Z",
+      "side": 0,
+      "message": "Why did you remove these DCHECKS? They check very basic properties of the callback, in this case that kFinishedBaselineCompilation is always the first event (neither top-tier-finished not failed-compilation should have been triggered before).",
+      "revId": "f58b7e172777aaf37e1662234ca3e1d14bd0627c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77d2648d_9fcaddf4",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1422,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-05-28T12:09:32Z",
+      "side": 0,
+      "message": "Same here.",
+      "revId": "f58b7e172777aaf37e1662234ca3e1d14bd0627c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
