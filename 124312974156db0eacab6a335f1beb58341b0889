@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "439220d6_b470673c",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-05-28T12:29:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b59b186_4acae2c1",
+      "range": {
+        "startLine": 890,
+        "startChar": 11,
+        "endLine": 890,
+        "endChar": 27
+      },
+      "revId": "124312974156db0eacab6a335f1beb58341b0889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b34b009_4c1834a6",
         "filename": "src/codegen/code-stub-assembler.h",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "124312974156db0eacab6a335f1beb58341b0889",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f25651d8_34c77d4c",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-05-28T12:29:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b34b009_4c1834a6",
+      "range": {
+        "startLine": 909,
+        "startChar": 42,
+        "endLine": 911,
+        "endChar": 53
+      },
+      "revId": "124312974156db0eacab6a335f1beb58341b0889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1b78b3a1_b84b593c",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-05-28T12:29:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5866242_16d75a99",
+      "range": {
+        "startLine": 1023,
+        "startChar": 4,
+        "endLine": 1024,
+        "endChar": 20
+      },
+      "revId": "124312974156db0eacab6a335f1beb58341b0889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "21f8e630_24da741b",
         "filename": "src/compiler/raw-machine-assembler.h",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2019-05-27T14:59:11Z",
       "side": 1,
       "message": "How about changing the interface of this to generate the Node* too? Then the use-sites become simpler. Like in InsertCompressionIfNeeded.",
+      "range": {
+        "startLine": 130,
+        "startChar": 42,
+        "endLine": 130,
+        "endChar": 69
+      },
+      "revId": "124312974156db0eacab6a335f1beb58341b0889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "292be8b4_ef9515c5",
+        "filename": "src/compiler/raw-machine-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-05-28T12:29:36Z",
+      "side": 1,
+      "message": "I thought about doing that originally, but it\u0027s a bit inconvenient, since the MachineType returned is used to create the original Load/LoadFromObject node, and the resulting node then has to be used as input to the Decompression node. Is it acceptable to return a closure that builds the final node? :-)",
+      "parentUuid": "21f8e630_24da741b",
       "range": {
         "startLine": 130,
         "startChar": 42,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "6c39c142_b8928e99",
+        "filename": "src/compiler/raw-machine-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-05-28T12:29:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4ebb3ba_6b4da2f1",
+      "range": {
+        "startLine": 174,
+        "startChar": 17,
+        "endLine": 174,
+        "endChar": 63
+      },
+      "revId": "124312974156db0eacab6a335f1beb58341b0889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "523baad0_844e3860",
         "filename": "src/compiler/raw-machine-assembler.h",
         "patchSetId": 3
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "1017fe68_0e23719f",
+        "filename": "src/compiler/raw-machine-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-05-28T12:29:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "523baad0_844e3860",
+      "range": {
+        "startLine": 180,
+        "startChar": 4,
+        "endLine": 180,
+        "endChar": 75
+      },
+      "revId": "124312974156db0eacab6a335f1beb58341b0889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6fef0630_49ff1773",
         "filename": "src/compiler/simplified-operator.cc",
         "patchSetId": 3
@@ -151,6 +295,30 @@
       "writtenOn": "2019-05-27T14:59:11Z",
       "side": 1,
       "message": "This doesn\u0027t check all fields.",
+      "range": {
+        "startLine": 128,
+        "startChar": 9,
+        "endLine": 128,
+        "endChar": 46
+      },
+      "revId": "124312974156db0eacab6a335f1beb58341b0889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c32613f_d779a89c",
+        "filename": "src/compiler/simplified-operator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-05-28T12:29:36Z",
+      "side": 1,
+      "message": "Yes, but that was the idea, since equality and hashing on FieldAccess also ignores write_barrier. I don\u0027t know whether the same argument found in the comment of those implementations also applies here.",
+      "parentUuid": "6fef0630_49ff1773",
       "range": {
         "startLine": 128,
         "startChar": 9,
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "46252ac2_5f329e47",
+        "filename": "src/compiler/simplified-operator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-05-28T12:29:36Z",
+      "side": 1,
+      "message": "See above.",
+      "parentUuid": "7c934574_76f635a2",
+      "range": {
+        "startLine": 133,
+        "startChar": 9,
+        "endLine": 133,
+        "endChar": 49
+      },
+      "revId": "124312974156db0eacab6a335f1beb58341b0889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1df3975a_8468ad91",
         "filename": "src/compiler/simplified-operator.cc",
         "patchSetId": 3
@@ -206,6 +398,30 @@
       "revId": "124312974156db0eacab6a335f1beb58341b0889",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "021e255f_a8f078f5",
+        "filename": "src/compiler/simplified-operator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-05-28T12:29:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1df3975a_8468ad91",
+      "range": {
+        "startLine": 138,
+        "startChar": 5,
+        "endLine": 138,
+        "endChar": 30
+      },
+      "revId": "124312974156db0eacab6a335f1beb58341b0889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "ec99557a_08401c1f",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-05-28T12:29:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd3bb37d_aca36ec7",
+      "range": {
+        "startLine": 147,
+        "startChar": 3,
+        "endLine": 147,
+        "endChar": 25
+      },
+      "revId": "124312974156db0eacab6a335f1beb58341b0889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6f6aa50_2e724f7a",
         "filename": "src/compiler/simplified-operator.h",
         "patchSetId": 3
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "c1b0e8b5_7f3f27ad",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-05-28T12:29:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6f6aa50_2e724f7a",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 150,
+        "endChar": 16
+      },
+      "revId": "124312974156db0eacab6a335f1beb58341b0889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "087c63dd_e133bfdb",
         "filename": "src/compiler/typer.cc",
         "patchSetId": 3
@@ -275,6 +539,30 @@
       "revId": "124312974156db0eacab6a335f1beb58341b0889",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b08eefa0_4c79fd1a",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2157,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-05-28T12:29:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "087c63dd_e133bfdb",
+      "range": {
+        "startLine": 2157,
+        "startChar": 54,
+        "endLine": 2157,
+        "endChar": 73
+      },
+      "revId": "124312974156db0eacab6a335f1beb58341b0889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
