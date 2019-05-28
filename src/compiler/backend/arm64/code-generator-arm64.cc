@@ -226,6 +226,8 @@ class Arm64OperandConverter final : public InstructionOperandConverter {
         return Operand(constant.ToExternalReference());
       case Constant::kHeapObject:
         return Operand(constant.ToHeapObject());
+      case Constant::kCompressedHeapObject:
+        return Operand(constant.ToHeapObject());
       case Constant::kDelayedStringConstant:
         return Operand::EmbeddedStringConstant(
             constant.ToDelayedStringConstant());
@@ -2668,6 +2670,14 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
         __ LoadRoot(dst, index);
       } else {
         __ Mov(dst, src_object);
+      }
+    } else if (src.type() == Constant::kCompressedHeapObject) {
+      Handle<HeapObject> src_object = src.ToHeapObject();
+      RootIndex index;
+      if (IsMaterializableFromRoot(src_object, &index)) {
+        __ LoadRoot(dst, index);
+      } else {
+        __ Mov(dst.W(), src_object);
       }
     } else {
       __ Mov(dst, g.ToImmediate(source));
