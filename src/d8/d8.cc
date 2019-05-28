@@ -1954,7 +1954,9 @@ Local<Context> Shell::CreateEvaluationContext(Isolate* isolate) {
   Local<ObjectTemplate> global_template = CreateGlobalTemplate(isolate);
   EscapableHandleScope handle_scope(isolate);
   Local<Context> context = Context::New(isolate, nullptr, global_template);
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   DCHECK(!context.IsEmpty());
+  i_isolate->set_load_source_map_callback(ReadFile);
   InitializeModuleEmbedderData(context);
   if (options.include_arguments) {
     Context::Scope scope(context);

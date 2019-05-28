@@ -12,6 +12,7 @@
 #include "src/vector.h"
 #include "src/wasm/signature-map.h"
 #include "src/wasm/wasm-constants.h"
+#include "src/wasm/wasm-module-sourcemap.h"
 #include "src/wasm/wasm-opcodes.h"
 
 namespace v8 {
@@ -213,6 +214,7 @@ struct V8_EXPORT_PRIVATE WasmModule {
   mutable std::unique_ptr<std::unordered_map<uint32_t, WireBytesRef>>
       function_names;
   std::string source_map_url;
+  std::shared_ptr<WasmModuleSourceMap> source_map;
 
   explicit WasmModule(std::unique_ptr<Zone> signature_zone = nullptr);
 
