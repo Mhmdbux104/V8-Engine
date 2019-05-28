@@ -6,7 +6,6 @@
 #define V8_LIBPLATFORM_TRACING_PERFETTO_TRACING_CONTROLLER_H_
 
 #include <atomic>
-#include <fstream>
 #include <memory>
 #include <vector>
 
