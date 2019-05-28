@@ -30,11 +30,6 @@ template <typename sinkchar>
 void StringBuilderConcatHelper(String special, sinkchar* sink,
                                FixedArray fixed_array, int array_length);
 
-// Returns the result length of the concatenation.
-// On illegal argument, -1 is returned.
-int StringBuilderConcatLength(int special_length, FixedArray fixed_array,
-                              int array_length, bool* one_byte);
-
 class FixedArrayBuilder {
  public:
   explicit FixedArrayBuilder(Isolate* isolate, int initial_capacity);
@@ -52,8 +47,6 @@ class FixedArrayBuilder {
 
   int capacity();
 
-  Handle<JSArray> ToJSArray(Handle<JSArray> target_array);
-
  private:
   Handle<FixedArray> array_;
   int length_;
@@ -65,9 +58,8 @@ class ReplacementStringBuilder {
   ReplacementStringBuilder(Heap* heap, Handle<String> subject,
                            int estimated_part_count);
 
-  // Caution: Callers must ensure the builder has enough capacity.
-  static inline void AddSubjectSlice(FixedArrayBuilder* builder, int from,
-                                     int to) {
+  void AddSubjectSlice(int from, int to) {
+    EnsureCapacity(2);  // Subject slices are encoded with up to two smis.
     DCHECK_GE(from, 0);
     int length = to - from;
     DCHECK_GT(length, 0);
@@ -75,17 +67,13 @@ class ReplacementStringBuilder {
         StringBuilderSubstringPosition::is_valid(from)) {
       int encoded_slice = StringBuilderSubstringLength::encode(length) |
                           StringBuilderSubstringPosition::encode(from);
-      builder->Add(Smi::FromInt(encoded_slice));
+      array_builder_.Add(Smi::FromInt(encoded_slice));
     } else {
       // Otherwise encode as two smis.
-      builder->Add(Smi::FromInt(-length));
-      builder->Add(Smi::FromInt(from));
+      array_builder_.Add(Smi::FromInt(-length));
+      array_builder_.Add(Smi::FromInt(from));
     }
-  }
 
-  void AddSubjectSlice(int from, int to) {
-    EnsureCapacity(2);  // Subject slices are encoded with up to two smis.
-    AddSubjectSlice(&array_builder_, from, to);
     IncrementCharacterCount(to - from);
   }
 
