@@ -6,6 +6,7 @@
 #define V8_WASM_FUNCTION_COMPILER_H_
 
 #include "src/codegen/code-desc.h"
+#include "src/objects/code.h"
 #include "src/trap-handler/trap-handler.h"
 #include "src/wasm/compilation-environment.h"
 #include "src/wasm/function-body-decoder.h"
@@ -56,17 +57,18 @@ struct WasmCompilationResult {
   int func_index;
   ExecutionTier requested_tier;
   ExecutionTier result_tier;
+  Code::Kind kind;
 };
 
 class V8_EXPORT_PRIVATE WasmCompilationUnit final {
  public:
   static ExecutionTier GetDefaultExecutionTier(const WasmModule*);
 
-  WasmCompilationUnit(int index, ExecutionTier tier)
+  WasmCompilationUnit(uint32_t index, ExecutionTier tier)
       : func_index_(index), tier_(tier) {}
 
   WasmCompilationResult ExecuteCompilation(
-      WasmEngine*, CompilationEnv*, const std::shared_ptr<WireBytesStorage>&,
+      NativeModule*, CompilationEnv*, const std::shared_ptr<WireBytesStorage>&,
       Counters*, WasmFeatures* detected);
 
   ExecutionTier tier() const { return tier_; }
@@ -77,7 +79,15 @@ class V8_EXPORT_PRIVATE WasmCompilationUnit final {
                                   ExecutionTier);
 
  private:
-  int func_index_;
+  WasmCompilationResult ExecuteFunctionCompilation(
+      WasmEngine* wasm_engine, CompilationEnv* env,
+      const std::shared_ptr<WireBytesStorage>& wire_bytes_storage,
+      Counters* counters, WasmFeatures* detected);
+
+  WasmCompilationResult ExecuteImportWrapperCompilation(
+      NativeModule* native_module);
+
+  uint32_t func_index_;
   ExecutionTier tier_;
 };
 
