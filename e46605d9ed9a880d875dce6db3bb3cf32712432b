@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "6cff4b5e_3b5b921c",
+        "filename": "src/execution/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-05-28T11:22:53Z",
+      "side": 1,
+      "message": "Could you add mythria@ here - she has done a lot of changes in runtime-profiler and a few other things here.",
+      "revId": "e46605d9ed9a880d875dce6db3bb3cf32712432b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ac21b81f_618d7b55",
         "filename": "src/objects/OWNERS",
         "patchSetId": 1
@@ -31,6 +48,104 @@
       "side": 1,
       "message": "Likewise, I\u0027d like to be added as an owner here. If have touched/refactored parts of the objects model (e.g. on-heap code layout, managed \u0026 friends) and reviewed several other refactorings.",
       "parentUuid": "ac21b81f_618d7b55",
+      "revId": "e46605d9ed9a880d875dce6db3bb3cf32712432b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed9e66e2_878bb029",
+        "filename": "src/objects/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-05-28T11:22:53Z",
+      "side": 1,
+      "message": "It feels like objects/ should be a COMMON_OWNERS directory since many changes involve modification to on-heap objects",
+      "parentUuid": "52bae3d8_bfdad56d",
+      "revId": "e46605d9ed9a880d875dce6db3bb3cf32712432b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9acaa51_88824dcf",
+        "filename": "src/third_party/siphash/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-05-28T11:22:53Z",
+      "side": 1,
+      "message": "Can we increase the bus factor here and add someone else too?",
+      "revId": "e46605d9ed9a880d875dce6db3bb3cf32712432b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00f16883_a46a309e",
+        "filename": "src/third_party/utf8-decoder/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-05-28T11:22:53Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "e46605d9ed9a880d875dce6db3bb3cf32712432b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d774abf_719bdb53",
+        "filename": "test/memory/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-05-28T11:22:53Z",
+      "side": 1,
+      "message": "Does this really need specific owners given it\u0027s a test directory? Side comment - from looking at the code this seems to be related to snapshot blobs - I don\u0027t think \"memory\" is a very good name for the directory (I would immediately think of heap tests living here).",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "e46605d9ed9a880d875dce6db3bb3cf32712432b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbafdf21_93bcdd81",
+        "filename": "test/mkgrokdump/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-05-28T11:22:53Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 1,
+        "startChar": 8,
+        "endLine": 1,
+        "endChar": 16
+      },
       "revId": "e46605d9ed9a880d875dce6db3bb3cf32712432b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
