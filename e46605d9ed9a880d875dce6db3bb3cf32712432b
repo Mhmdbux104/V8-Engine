@@ -16,6 +16,24 @@
       "revId": "e46605d9ed9a880d875dce6db3bb3cf32712432b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52bae3d8_bfdad56d",
+        "filename": "src/objects/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-05-28T11:07:00Z",
+      "side": 1,
+      "message": "Likewise, I\u0027d like to be added as an owner here. If have touched/refactored parts of the objects model (e.g. on-heap code layout, managed \u0026 friends) and reviewed several other refactorings.",
+      "parentUuid": "ac21b81f_618d7b55",
+      "revId": "e46605d9ed9a880d875dce6db3bb3cf32712432b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
