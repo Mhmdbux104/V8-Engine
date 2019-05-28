@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "42e01ff0_c33682b7",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-28T14:41:06Z",
+      "side": 1,
+      "message": "You might consider using @generateCppClass to also remove most of the CPP boilerplate. See Tuple3.",
+      "range": {
+        "startLine": 462,
+        "startChar": 13,
+        "endLine": 462,
+        "endChar": 29
+      },
+      "revId": "c4259dad9fa3abe37ae4e76adabc54bf968320fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c4fc660c_2d7c6add",
         "filename": "src/builtins/base.tq",
         "patchSetId": 2
