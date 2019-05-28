@@ -46,6 +46,30 @@
       "revId": "9a92e4ba86de2f8022d5fe9f8d5d841e74fa263c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc059454_c3540980",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-05-28T15:12:34Z",
+      "side": 1,
+      "message": "Thanks for the feedback! Increased to 80 based on both of your comments.",
+      "parentUuid": "d5e70ef3_0f1903dc",
+      "range": {
+        "startLine": 201,
+        "startChar": 35,
+        "endLine": 201,
+        "endChar": 37
+      },
+      "revId": "9a92e4ba86de2f8022d5fe9f8d5d841e74fa263c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
