@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f703b6a2_52c98a48",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1322339
+      },
+      "writtenOn": "2019-05-28T21:08:50Z",
+      "side": 1,
+      "message": "Ack\n\nit now uses annotation @generateCppClass. \nCallHandlerInfo doesn\u0027t use Torque verifier and printer since, it also checks whether it is side_effect free or not.",
+      "parentUuid": "42e01ff0_c33682b7",
+      "range": {
+        "startLine": 462,
+        "startChar": 13,
+        "endLine": 462,
+        "endChar": 29
+      },
+      "revId": "c4259dad9fa3abe37ae4e76adabc54bf968320fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4fc660c_2d7c6add",
         "filename": "src/builtins/base.tq",
         "patchSetId": 2
@@ -69,6 +93,30 @@
       "revId": "c4259dad9fa3abe37ae4e76adabc54bf968320fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40ab6562_defe23de",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1322339
+      },
+      "writtenOn": "2019-05-28T21:08:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9dac977b_294fc5e3",
+      "range": {
+        "startLine": 463,
+        "startChar": 0,
+        "endLine": 464,
+        "endChar": 22
+      },
+      "revId": "c4259dad9fa3abe37ae4e76adabc54bf968320fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
