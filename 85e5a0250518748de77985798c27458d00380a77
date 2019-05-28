@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98fd56ea_7ac80b15",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-05-28T23:21:12Z",
+      "side": 1,
+      "message": "This pattern doesn\u0027t seem great; ideally Module::ResolveExport would be a pure virtual.  However we\u0027re limited by the enforced lack on VTables on Object-derived types.  Reusing my comment from the other review:\n\n Functions like\nModule::PrepareInstantiate, Module::ResolveExport etc. would ideally be a pure virtual, with implementations on JSModule and SyntheticModule.  However without the ability to do virtual calls, we\u0027ve ended up implementing a sort of \"manual virtual dispatch\" where Module::PrepareInstantiate checks the type of the module\nit is called on and then redirects the call to the PrepareInstantiate on the appropriate subtype.\n\nThis pattern is shared by several other Module methods.  This doesn\u0027t seem like an entirely\nsatisfactory workaround, but other possibilities we\u0027ve looked at don\u0027t seem any better:\n- At module construction, basically write our own vtable; stash function pointers to the\n  appropriate subclass methods that we\u0027ll call later.  This seems hacky and has runtime cost.\n- Don\u0027t introduce Module subtypes; just keep everything in Module.  The resulting code would be harder to reason about, and we\u0027d be wasting space since data members for all module types would need to exist on every module.\n- Make Module no longer inerit from Object so that it can have a vtable.  I\u0027m not sure how feasible this is; would there still be a way to include its HeapObject-derived members in GC tracing?\n\nAny insight here is appreciated.",
+      "range": {
+        "startLine": 124,
+        "startChar": 2,
+        "endLine": 125,
+        "endChar": 33
+      },
+      "revId": "85e5a0250518748de77985798c27458d00380a77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
