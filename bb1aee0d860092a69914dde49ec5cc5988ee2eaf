@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "229cb012_154b335d",
+        "filename": "src/execution/frame-constants.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-05-28T08:32:42Z",
+      "side": 1,
+      "message": "nit: Do we still need this value in {WasmCompiledFrameConstants} or can we drop it?",
+      "range": {
+        "startLine": 256,
+        "startChar": 2,
+        "endLine": 256,
+        "endChar": 77
+      },
+      "revId": "bb1aee0d860092a69914dde49ec5cc5988ee2eaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
