@@ -222,6 +222,11 @@ class InstructionSelectorTest : public TestWithNativeContextAndZone {
       return ToConstant(operand).ToHeapObject();
     }
 
+    Handle<CompressedHeapObject> ToCompressedHeapObject(
+        const InstructionOperand* operand) const {
+      return ToConstant(operand).ToCompressedHeapObject();
+    }
+
     int ToVreg(const InstructionOperand* operand) const {
       if (operand->IsConstant()) {
         return ConstantOperand::cast(operand)->virtual_register();

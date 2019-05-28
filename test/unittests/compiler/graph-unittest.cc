@@ -71,7 +71,6 @@ Node* GraphTest::HeapConstant(const Handle<HeapObject>& value) {
   return node;
 }
 
-
 Node* GraphTest::FalseConstant() {
   return HeapConstant(factory()->false_value());
 }

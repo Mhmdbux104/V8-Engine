@@ -289,7 +289,14 @@ class TypeBase {
  protected:
   friend class Type;
 
-  enum Kind { kHeapConstant, kOtherNumberConstant, kTuple, kUnion, kRange };
+  enum Kind {
+    kCompressedHeapConstant,
+    kHeapConstant,
+    kOtherNumberConstant,
+    kTuple,
+    kUnion,
+    kRange
+  };
 
   Kind kind() const { return kind_; }
   explicit TypeBase(Kind kind) : kind_(kind) {}
@@ -372,6 +379,9 @@ class V8_EXPORT_PRIVATE Type {
   static Type HeapConstant(JSHeapBroker* broker, Handle<i::Object> value,
                            Zone* zone);
   static Type HeapConstant(const HeapObjectRef& value, Zone* zone);
+  static Type CompressedHeapConstant(JSHeapBroker* broker,
+                                     Handle<i::Object> value, Zone* zone);
+  static Type CompressedHeapConstant(const HeapObjectRef& value, Zone* zone);
   static Type Range(double min, double max, Zone* zone);
   static Type Range(RangeType::Limits lims, Zone* zone);
   static Type Tuple(Type first, Type second, Type third, Zone* zone);
@@ -406,6 +416,9 @@ class V8_EXPORT_PRIVATE Type {
   bool IsBitset() const { return payload_ & 1; }
   bool IsRange() const { return IsKind(TypeBase::kRange); }
   bool IsHeapConstant() const { return IsKind(TypeBase::kHeapConstant); }
+  bool IsCompressedHeapConstant() const {
+    return IsKind(TypeBase::kCompressedHeapConstant);
+  }
   bool IsOtherNumberConstant() const {
     return IsKind(TypeBase::kOtherNumberConstant);
   }

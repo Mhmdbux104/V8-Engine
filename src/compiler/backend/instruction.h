@@ -20,6 +20,7 @@
 #include "src/compiler/frame.h"
 #include "src/compiler/opcodes.h"
 #include "src/numbers/double.h"
+#include "src/objects/compressed-heap-object.h"
 #include "src/zone/zone-allocator.h"
 
 namespace v8 {
@@ -1007,6 +1008,7 @@ class V8_EXPORT_PRIVATE Constant final {
     kFloat32,
     kFloat64,
     kExternalReference,
+    kCompressedHeapObject,
     kHeapObject,
     kRpoNumber,
     kDelayedStringConstant
@@ -1020,6 +1022,8 @@ class V8_EXPORT_PRIVATE Constant final {
       : type_(kExternalReference), value_(bit_cast<intptr_t>(ref.address())) {}
   explicit Constant(Handle<HeapObject> obj)
       : type_(kHeapObject), value_(bit_cast<intptr_t>(obj)) {}
+  explicit Constant(Handle<CompressedHeapObject> obj)
+      : type_(kCompressedHeapObject), value_(bit_cast<intptr_t>(obj)) {}
   explicit Constant(RpoNumber rpo) : type_(kRpoNumber), value_(rpo.ToInt()) {}
   explicit Constant(const StringConstantBase* str)
       : type_(kDelayedStringConstant), value_(bit_cast<intptr_t>(str)) {}
@@ -1071,6 +1075,7 @@ class V8_EXPORT_PRIVATE Constant final {
   }
 
   Handle<HeapObject> ToHeapObject() const;
+  Handle<CompressedHeapObject> ToCompressedHeapObject() const;
   Handle<Code> ToCode() const;
   const StringConstantBase* ToDelayedStringConstant() const;
 

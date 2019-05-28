@@ -124,6 +124,7 @@ Type::bitset Type::BitsetLub() const {
     return bitset;
   }
   if (IsHeapConstant()) return AsHeapConstant()->Lub();
+  // if (IsCompressedHeapConstant()) return AsCompressedHeapConstant()->Lub();
   if (IsOtherNumberConstant()) {
     return AsOtherNumberConstant()->Lub();
   }
@@ -950,12 +951,15 @@ Type Type::NormalizeUnion(UnionType* unioned, int size, Zone* zone) {
 
 int Type::NumConstants() const {
   DisallowHeapAllocation no_allocation;
-  if (this->IsHeapConstant() || this->IsOtherNumberConstant()) {
+  if (this->IsHeapConstant() || this->IsCompressedHeapConstant() ||
+      this->IsOtherNumberConstant()) {
     return 1;
   } else if (this->IsUnion()) {
     int result = 0;
     for (int i = 0, n = this->AsUnion()->Length(); i < n; ++i) {
-      if (this->AsUnion()->Get(i).IsHeapConstant()) ++result;
+      if (this->AsUnion()->Get(i).IsHeapConstant() ||
+          this->AsUnion()->Get(i).IsCompressedHeapConstant())
+        ++result;
     }
     return result;
   } else {

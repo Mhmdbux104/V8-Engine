@@ -536,6 +536,13 @@ Handle<HeapObject> Constant::ToHeapObject() const {
   return value;
 }
 
+Handle<CompressedHeapObject> Constant::ToCompressedHeapObject() const {
+  DCHECK_EQ(kCompressedHeapObject, type());
+  Handle<CompressedHeapObject> value(
+      reinterpret_cast<Address*>(static_cast<intptr_t>(value_)));
+  return value;
+}
+
 Handle<Code> Constant::ToCode() const {
   DCHECK_EQ(kHeapObject, type());
   Handle<Code> value(reinterpret_cast<Address*>(static_cast<intptr_t>(value_)));
@@ -563,6 +570,9 @@ std::ostream& operator<<(std::ostream& os, const Constant& constant) {
       return os << constant.ToExternalReference().address();
     case Constant::kHeapObject:
       return os << Brief(*constant.ToHeapObject());
+    case Constant::kCompressedHeapObject:
+      // TODO(solanes): write this correctly
+      return os;
     case Constant::kRpoNumber:
       return os << "RPO" << constant.ToRpoNumber().ToInt();
     case Constant::kDelayedStringConstant:
