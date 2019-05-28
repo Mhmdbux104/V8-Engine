@@ -22,6 +22,30 @@
       "revId": "955269b5396cb1ccec25a4aa3343c0d3628a457a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "040cbd37_a98c048b",
+        "filename": "src/compiler/decompression-elimination.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-05-28T10:46:38Z",
+      "side": 1,
+      "message": "They are synonyms. Changed to reducible since that was the way it was already written in parts of the codebase.",
+      "parentUuid": "4cec70cc_c062d9d4",
+      "range": {
+        "startLine": 78,
+        "startChar": 15,
+        "endLine": 78,
+        "endChar": 25
+      },
+      "revId": "955269b5396cb1ccec25a4aa3343c0d3628a457a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
