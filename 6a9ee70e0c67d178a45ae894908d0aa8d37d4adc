@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2590c9d_b61b96f9",
+        "filename": "src/heap/embedder-tracing.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-05-28T07:55:39Z",
+      "side": 1,
+      "message": "Nit: If this check would be based on allocated_size, then we wouldn\u0027t have to decrement allocated_size_limit_for_check in DecreaseAllocatedSize",
+      "range": {
+        "startLine": 82,
+        "startChar": 8,
+        "endLine": 82,
+        "endChar": 73
+      },
+      "revId": "6a9ee70e0c67d178a45ae894908d0aa8d37d4adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
