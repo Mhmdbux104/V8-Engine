@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8eff519f_d92dd869",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5362,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-05-29T17:30:11Z",
+      "side": 1,
+      "message": "perhaps rename to HasMore? Or invert to IsDone?\n\nActually Java\u0027s iterator has next() and HasNext() (but ofc it\u0027s lower camel case so next would be Next to match).",
+      "range": {
+        "startLine": 5362,
+        "startChar": 20,
+        "endLine": 5362,
+        "endChar": 28
+      },
+      "revId": "7926234e5a5d7d0f6f0f3e3c0a7e010cf4ef6e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
