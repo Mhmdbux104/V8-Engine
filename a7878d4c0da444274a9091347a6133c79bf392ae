@@ -1,0 +1,249 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35fb75e6_4cda6dc8",
+        "filename": "include/v8.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1241,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-29T07:23:10Z",
+      "side": 1,
+      "message": "I think this should be in api.h as there\u0027s no need for the embedder to know about the class.",
+      "revId": "a7878d4c0da444274a9091347a6133c79bf392ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf8cecab_89fb72db",
+        "filename": "src/api/api.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-29T07:23:10Z",
+      "side": 1,
+      "message": "The second one isn\u0027t needed yet, maybe not even later (given that in the original CL you don\u0027t use JSModule anywhere in v8.h).",
+      "revId": "a7878d4c0da444274a9091347a6133c79bf392ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d8d4a99_40ea84d2",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1755,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-29T07:23:10Z",
+      "side": 1,
+      "message": "This function should just call the appropriate subclass printer (we never want to merely print \"Module\" because we always have something more specific). And PrintFields can be a local helper function here in this file rather than a protected method on Module.",
+      "revId": "a7878d4c0da444274a9091347a6133c79bf392ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74c964c8_915a54a3",
+        "filename": "src/objects/js-module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-29T07:23:10Z",
+      "side": 1,
+      "message": "I think the code up to here belongs into Module::PrepareInstantiate. It would be strange if Subclass::PrepareInstantiate would behave differently.\n\nSame for FinishInstantiate and Evaluate.",
+      "revId": "a7878d4c0da444274a9091347a6133c79bf392ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cb98b93_50243654",
+        "filename": "src/objects/js-module.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-29T07:23:10Z",
+      "side": 1,
+      "message": "Please rename this to JSModuleInfo/SourceTextModuleInfo.",
+      "range": {
+        "startLine": 149,
+        "startChar": 6,
+        "endLine": 149,
+        "endChar": 16
+      },
+      "revId": "a7878d4c0da444274a9091347a6133c79bf392ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d20a36c_22d62748",
+        "filename": "src/objects/js-module.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-29T07:23:10Z",
+      "side": 1,
+      "message": "Similarly for this class.",
+      "range": {
+        "startLine": 175,
+        "startChar": 15,
+        "endLine": 175,
+        "endChar": 31
+      },
+      "revId": "a7878d4c0da444274a9091347a6133c79bf392ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14a19c17_35d17752",
+        "filename": "src/objects/js-module.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-29T07:23:10Z",
+      "side": 1,
+      "message": "And this.",
+      "range": {
+        "startLine": 194,
+        "startChar": 6,
+        "endLine": 194,
+        "endChar": 21
+      },
+      "revId": "a7878d4c0da444274a9091347a6133c79bf392ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a86f27ac_e22bb3bc",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-29T07:23:10Z",
+      "side": 1,
+      "message": "Nit: Handle\u003cScript\u003e script(JSModule::cast(*this).script(), GetIsolate());",
+      "revId": "a7878d4c0da444274a9091347a6133c79bf392ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36127943_0879430c",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-29T07:23:10Z",
+      "side": 1,
+      "message": "Handle\u003cJSModule\u003e self(JSModule::cast(*this), GetIsolate());",
+      "revId": "a7878d4c0da444274a9091347a6133c79bf392ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a6da90a_829082ed",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-29T07:23:10Z",
+      "side": 1,
+      "message": "This should be IsModule.",
+      "range": {
+        "startLine": 80,
+        "startChar": 22,
+        "endLine": 80,
+        "endChar": 32
+      },
+      "revId": "a7878d4c0da444274a9091347a6133c79bf392ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c7061d3_fb8176bb",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-29T07:23:10Z",
+      "side": 1,
+      "message": "Please use braces for multi-line if.",
+      "revId": "a7878d4c0da444274a9091347a6133c79bf392ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d936ba2_157d7ed0",
+        "filename": "src/objects/module.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-29T07:23:10Z",
+      "side": 1,
+      "message": "Please remove this TODO.",
+      "revId": "a7878d4c0da444274a9091347a6133c79bf392ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71c8b907_013b74ae",
+        "filename": "src/objects/module.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-29T07:23:10Z",
+      "side": 1,
+      "message": "This should not be here but on Object, defined by mapping JSModule to JS_MODULE_TYPE in instance-types.h.\n\nAnd IsModule should no longer be defined via the entry in STRUCT_LIST_GENERATOR (object-definitions.h) but also via instance-types.h (eventually in INSTANCE_TYPE_CHECKERS_RANGE). I guess it no longer makes sense to have Module derive from Struct.",
+      "revId": "a7878d4c0da444274a9091347a6133c79bf392ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
