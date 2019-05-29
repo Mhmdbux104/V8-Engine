@@ -16,6 +16,24 @@
       "revId": "e483fb2731c13e811783bbb4bd2a70272027c15b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67e1cdf7_a593b531",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-05-29T15:04:19Z",
+      "side": 1,
+      "message": "Thanks for the feedback! Discussing in https://bugs.chromium.org/p/v8/issues/detail?id\u003d9311",
+      "parentUuid": "a51f4d62_d80f3750",
+      "revId": "e483fb2731c13e811783bbb4bd2a70272027c15b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
