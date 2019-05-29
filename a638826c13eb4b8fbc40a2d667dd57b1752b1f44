@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0d4e116_75741bc5",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4350,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-05-29T09:28:26Z",
+      "side": 1,
+      "message": "This just checks if (elements_kind \u003d\u003d PackedElementsKind(kind) || elements_kind \u003d\u003d HoleyElementsKind(kind)). I couldn\u0027t find a better way of implementing boolean or. I just used two branches.",
+      "revId": "a638826c13eb4b8fbc40a2d667dd57b1752b1f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
