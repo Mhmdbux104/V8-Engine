@@ -59,6 +59,24 @@
     },
     {
       "key": {
+        "uuid": "fe62c28a_a59fafa9",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5321,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-05-29T09:41:27Z",
+      "side": 1,
+      "message": "Oh, my assumption was that CopyFixedArrayElements converts holes by default, but you are right - CopyFixedArrayElements does not convert holes.",
+      "parentUuid": "d3c285bd_80e2179e",
+      "revId": "af1b5207a2dd99eb038eb3d13656218975b5169b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dfa1a22b_d4d6aaac",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 1
