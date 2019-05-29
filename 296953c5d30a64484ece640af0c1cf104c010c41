@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f40f6038_0f705e30",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-05-29T12:59:19Z",
+      "side": 1,
+      "message": "Does it, though? The type-check doesn\u0027t allow BigInt\u0027s, no?",
+      "range": {
+        "startLine": 848,
+        "startChar": 4,
+        "endLine": 850,
+        "endChar": 33
+      },
+      "revId": "296953c5d30a64484ece640af0c1cf104c010c41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
