@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "745a9ccf_cd2561a3",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5318,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-05-29T08:57:56Z",
+      "side": 1,
+      "message": "Nit: Preserve",
+      "range": {
+        "startLine": 5318,
+        "startChar": 5,
+        "endLine": 5318,
+        "endChar": 13
+      },
+      "revId": "af1b5207a2dd99eb038eb3d13656218975b5169b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9aff6d56_df02b4de",
+        "filename": "test/mjsunit/regress/regress-crbug-967101.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-05-29T08:57:56Z",
+      "side": 1,
+      "message": "Nit: consistent",
+      "range": {
+        "startLine": 25,
+        "startChar": 35,
+        "endLine": 25,
+        "endChar": 44
+      },
+      "revId": "af1b5207a2dd99eb038eb3d13656218975b5169b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
