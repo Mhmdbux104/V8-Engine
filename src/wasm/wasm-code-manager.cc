@@ -920,8 +920,6 @@ std::unique_ptr<WasmCode> NativeModule::AddCodeWithCodeSpace(
   code->MaybePrint();
   code->Validate();
 
-  code->RegisterTrapHandlerData();
-
   return code;
 }
 
@@ -990,6 +988,8 @@ WasmCode* NativeModule::PublishCodeLocked(std::unique_ptr<WasmCode> code) {
           jump_table_->instruction_start(), slot_idx, code->instruction_start(),
           WasmCode::kFlushICache);
     }
+
+    code->RegisterTrapHandlerData();
   }
   WasmCodeRefScope::AddRef(code.get());
   WasmCode* result = code.get();
