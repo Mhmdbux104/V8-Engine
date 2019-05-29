@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "68fabc9b_1dd3645e",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5318,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-05-29T17:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "745a9ccf_cd2561a3",
+      "range": {
+        "startLine": 5318,
+        "startChar": 5,
+        "endLine": 5318,
+        "endChar": 13
+      },
+      "revId": "af1b5207a2dd99eb038eb3d13656218975b5169b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "234c45f7_f294301d",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "af1b5207a2dd99eb038eb3d13656218975b5169b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd160b4a_54678248",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5320,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-05-29T17:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "234c45f7_f294301d",
+      "revId": "af1b5207a2dd99eb038eb3d13656218975b5169b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -77,6 +119,24 @@
     },
     {
       "key": {
+        "uuid": "243ef87b_e32d03ce",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5321,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-05-29T17:22:17Z",
+      "side": 1,
+      "message": "Yes we want to preserve holes for holey sealed elements",
+      "parentUuid": "fe62c28a_a59fafa9",
+      "revId": "af1b5207a2dd99eb038eb3d13656218975b5169b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dfa1a22b_d4d6aaac",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 1
@@ -91,6 +151,24 @@
       "revId": "af1b5207a2dd99eb038eb3d13656218975b5169b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37895c57_0d16f3ad",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6429,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-05-29T17:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfa1a22b_d4d6aaac",
+      "revId": "af1b5207a2dd99eb038eb3d13656218975b5169b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +189,24 @@
     },
     {
       "key": {
+        "uuid": "911054db_e7bfe677",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10662,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-05-29T17:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47858e69_a6e82c4f",
+      "revId": "af1b5207a2dd99eb038eb3d13656218975b5169b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6b3e3a6_ad06d640",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 1
@@ -125,6 +221,24 @@
       "revId": "af1b5207a2dd99eb038eb3d13656218975b5169b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0961c7b6_c61b028e",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10688,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-05-29T17:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6b3e3a6_ad06d640",
+      "revId": "af1b5207a2dd99eb038eb3d13656218975b5169b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -145,6 +259,24 @@
     },
     {
       "key": {
+        "uuid": "97f1045d_afd0eefd",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10692,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-05-29T17:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "291cf25c_a545f6c7",
+      "revId": "af1b5207a2dd99eb038eb3d13656218975b5169b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74fd05ef_fc1405d3",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 1
@@ -162,6 +294,24 @@
     },
     {
       "key": {
+        "uuid": "84e2ac69_fc7d2711",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10698,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-05-29T17:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74fd05ef_fc1405d3",
+      "revId": "af1b5207a2dd99eb038eb3d13656218975b5169b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e5886cf_61b074d8",
         "filename": "test/mjsunit/regress/regress-crbug-967101.js",
         "patchSetId": 1
@@ -176,6 +326,24 @@
       "revId": "af1b5207a2dd99eb038eb3d13656218975b5169b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd41a431_3511501d",
+        "filename": "test/mjsunit/regress/regress-crbug-967101.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-05-29T17:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e5886cf_61b074d8",
+      "revId": "af1b5207a2dd99eb038eb3d13656218975b5169b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
