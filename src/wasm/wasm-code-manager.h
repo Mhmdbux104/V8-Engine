@@ -39,6 +39,7 @@ class WasmCodeManager;
 struct WasmCompilationResult;
 class WasmEngine;
 class WasmMemoryTracker;
+class WasmHostCallWrapperCache;
 class WasmImportWrapperCache;
 struct WasmModule;
 
@@ -458,6 +459,10 @@ class V8_EXPORT_PRIVATE NativeModule final {
     return import_wrapper_cache_.get();
   }
 
+  WasmHostCallWrapperCache* host_call_wrapper_cache() const {
+    return host_call_wrapper_cache_.get();
+  }
+
   ~NativeModule();
 
   const WasmFeatures& enabled_features() const { return enabled_features_; }
@@ -565,6 +570,9 @@ class V8_EXPORT_PRIVATE NativeModule final {
 
   // A cache of the import wrappers, keyed on the kind and signature.
   std::unique_ptr<WasmImportWrapperCache> import_wrapper_cache_;
+
+  // A cache of the host call wrappers, keyed on the address and signature.
+  std::unique_ptr<WasmHostCallWrapperCache> host_call_wrapper_cache_;
 
   // This mutex protects concurrent calls to {AddCode} and friends.
   mutable base::Mutex allocation_mutex_;

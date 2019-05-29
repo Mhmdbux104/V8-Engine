@@ -227,6 +227,8 @@ class V8_EXPORT_PRIVATE ValueTypes {
       case kWasmI32:
       case kWasmF32:
         return 2;
+      case kWasmAnyRef:
+        return kSystemPointerSizeLog2;
       case kWasmI64:
       case kWasmF64:
         return 3;
