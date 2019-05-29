@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc22cc18_6ec4c24e",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 9411,
+      "author": {
+        "id": 1115913
+      },
+      "writtenOn": "2019-05-29T10:41:18Z",
+      "side": 1,
+      "message": "Sorry, but I started to think that this could be a per-isolate thing instead of per-context, like disallowing-execution-scope.\n\nWhat we\u0027d like to do is to ban JavaScript execution at frozen frame contexts when the task is executed on per-thread task runners, and what we could do is to add hooks before task execution. At the hooks, there is no way to expect which context is used. A task might execute JavaScript at multiple different contexts.\n\nIf SetScriptExecutionCallback is a function of an isolate instead of a context, we can add a hook before the task execution. As the context is passed to the callback, we can detect whether the frame context is frozen.",
+      "revId": "dbe16c8111d0b60b5bae4333ad54a36cec1cffba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
