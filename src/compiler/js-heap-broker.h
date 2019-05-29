@@ -10,6 +10,7 @@
 #include "src/compiler/refs-map.h"
 #include "src/globals.h"
 #include "src/handles/handles.h"
+#include "src/ic/call-optimization.h"
 #include "src/objects/feedback-vector.h"
 #include "src/objects/function-kind.h"
 #include "src/objects/instance-type.h"
@@ -117,7 +118,6 @@ class V8_EXPORT_PRIVATE ObjectRef {
   Handle<Object> object() const;
 
   bool equals(const ObjectRef& other) const;
-
   bool IsSmi() const;
   int AsSmi() const;
 
@@ -429,15 +429,6 @@ class FeedbackVectorRef : public HeapObjectRef {
   void SerializeSlots();
 };
 
-class FunctionTemplateInfoRef : public HeapObjectRef {
- public:
-  using HeapObjectRef::HeapObjectRef;
-  Handle<FunctionTemplateInfo> object() const;
-
-  void Serialize();
-  ObjectRef call_code() const;
-};
-
 class CallHandlerInfoRef : public HeapObjectRef {
  public:
   using HeapObjectRef::HeapObjectRef;
@@ -540,6 +531,49 @@ class V8_EXPORT_PRIVATE MapRef : public HeapObjectRef {
   // this map as initial map.
   ObjectRef GetConstructor() const;
   base::Optional<MapRef> AsElementsKind(ElementsKind kind) const;
+
+  struct equal_to {
+    size_t operator()(const MapRef& lhs, const MapRef& rhs) const {
+      return lhs.equals(rhs);
+    }
+  };
+  struct hash {
+    size_t operator()(const MapRef& ref) const {
+      return Handle<Map>::hash()(ref.object());
+    }
+  };
+};
+
+class FunctionTemplateInfoRef : public HeapObjectRef {
+ public:
+  using HeapObjectRef::HeapObjectRef;
+  Handle<FunctionTemplateInfo> object() const;
+
+  void Serialize(bool is_simple_api_call);
+  ObjectRef call_code() const;
+  bool needs_receiver_check() const;
+  bool signature_is_undefined() const;
+  bool accept_any_receiver() const;
+  bool is_simple_api_call() const;
+
+  struct HolderLookupResult {
+    HolderLookupResult(CallOptimization::HolderLookup lookup_,
+                       base::Optional<JSObjectRef> holder_)
+        : lookup(lookup_), holder(holder_) {}
+    CallOptimization::HolderLookup lookup;
+    base::Optional<JSObjectRef> holder;
+  };
+
+  // TODO(mslekova): Rethink storage for the map.
+  typedef std::unordered_map<MapRef, HolderLookupResult, MapRef::hash,
+                             MapRef::equal_to>
+      HolderLookupMap;
+  HolderLookupMap& holder_lookup() { return holder_lookup_; }
+  base::Optional<JSObjectRef> LookupHolderOfExpectedType(
+      MapRef receiver_map, CallOptimization::HolderLookup& out_lookup);
+
+ private:
+  HolderLookupMap holder_lookup_;
 };
 
 class FixedArrayBaseRef : public HeapObjectRef {
@@ -627,6 +661,9 @@ class V8_EXPORT_PRIVATE SharedFunctionInfoRef : public HeapObjectRef {
 
   bool IsSerializedForCompilation(FeedbackVectorRef feedback) const;
   void SetSerializedForCompilation(FeedbackVectorRef feedback);
+
+  void SetApiFunction(FunctionTemplateInfoRef fti);
+  base::Optional<ObjectRef> function_data() const;
 };
 
 class StringRef : public NameRef {
