@@ -22,6 +22,30 @@
       "revId": "d634ad166b91bd11e9d6cd1675ee4d8b8f80ee6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2d8711b_c68ea3ac",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1687,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-05-29T10:30:21Z",
+      "side": 1,
+      "message": "I refactored the code now to make it more readable.",
+      "parentUuid": "188f546f_36dee3d3",
+      "range": {
+        "startLine": 1687,
+        "startChar": 6,
+        "endLine": 1687,
+        "endChar": 36
+      },
+      "revId": "d634ad166b91bd11e9d6cd1675ee4d8b8f80ee6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
