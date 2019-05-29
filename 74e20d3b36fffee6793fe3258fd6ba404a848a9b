@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd752817_0d621fd7",
+        "filename": "src/api/OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-05-29T09:36:43Z",
+      "side": 1,
+      "message": "Should we make API owned by the same set of people as include/v8.h since they are often changed together?",
+      "revId": "74e20d3b36fffee6793fe3258fd6ba404a848a9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
