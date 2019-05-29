@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a51f4d62_d80f3750",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-29T12:45:07Z",
+      "side": 1,
+      "message": "IMO it\u0027s a bit strange to mark these fields as @noVerifier due to the way structs are set up (\u003d alloc a struct first with fields initialized to undefined, then manually initialize the fields). \n\nI\u0027d prefer either adding Undefined as a possible type for each affected field (this currently reflects reality), or refactor Struct initialization to adhere to these object layout definitions (and never expose the initial Undefined value to GC).\n\nWdyt?\n\nAlso, @noVerifier is a bit confusing for folks not familiar with Torque. It implies the field isn\u0027t verified at all, while it\u0027s actually only the Torque-generated verifier that doesn\u0027t verify the field.",
+      "revId": "e483fb2731c13e811783bbb4bd2a70272027c15b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
