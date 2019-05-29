@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef8f245a_d6fc85ca",
+        "filename": "src/base/vlq-base64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-05-29T15:24:46Z",
+      "side": 1,
+      "message": "2019 for the copyright year.",
+      "revId": "cfdfcd7a80c5eb9c9272cd9a415f946c51e2859d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fd238b7_9606fae6",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-05-29T15:24:46Z",
+      "side": 1,
+      "message": "I\u0027m not sure the length calculation is correct here. You are using the string length, which is in characters, and then allocating that number of bytes, and then writing out UTF-8, which can be actually longer than the number of bytes. \n\nAlso, we should probably avoid the use of the \u0027char\u0027 C type and instead make this explicit with uint8_t.",
+      "revId": "cfdfcd7a80c5eb9c9272cd9a415f946c51e2859d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
