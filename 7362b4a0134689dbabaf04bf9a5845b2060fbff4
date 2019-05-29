@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef716e57_e118d2df",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-05-29T08:47:30Z",
+      "side": 1,
+      "message": "suggestion: Instead of passing in the {type} to the the stack pointer computation method, we could dispatch here to two different methods for deriving the stack pointer which could be located in their appropriate class. I am thinking along the lines of ...\n\nAddress sp \u003d (type \u003d\u003d WASM_EXIT) ? WasmExitFrame::ComputeStackPointer(fp)\n                                 : ExitFrame::ComputeStackPointer(fp);\n\nI feel this is slightly more readable. WDYT?",
+      "range": {
+        "startLine": 672,
+        "startChar": 2,
+        "endLine": 672,
+        "endChar": 45
+      },
+      "revId": "7362b4a0134689dbabaf04bf9a5845b2060fbff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
