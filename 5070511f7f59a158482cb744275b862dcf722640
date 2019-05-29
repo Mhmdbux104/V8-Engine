@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "22974ef5_da8211f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-05-29T17:53:44Z",
+      "side": 1,
+      "message": "I probably missed the discussion, but why can\u0027t we solve the issue described in the bug by reiterating the heap and recording CodeEntries we missed?\n\nRemoving the blocking overhead is nice though. However it comes at the cost that overhead is just spread along the entire execution time slowing the code down.\n\nBtw, can you please measure how big the blocking pause could be, and what is the slowdown of having a CpuProfiler alive, but not recording.",
+      "parentUuid": "d1dbb776_3eeb7625",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 70
+      },
+      "revId": "5070511f7f59a158482cb744275b862dcf722640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "46b3c389_a4464e9d",
         "filename": "src/profiler/cpu-profiler.cc",
         "patchSetId": 1
