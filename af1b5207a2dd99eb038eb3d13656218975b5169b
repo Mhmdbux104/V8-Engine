@@ -25,6 +25,142 @@
     },
     {
       "key": {
+        "uuid": "234c45f7_f294301d",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5320,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-29T09:16:24Z",
+      "side": 1,
+      "message": "IsSealedElementsKind",
+      "revId": "af1b5207a2dd99eb038eb3d13656218975b5169b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3c285bd_80e2179e",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5321,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-29T09:16:24Z",
+      "side": 1,
+      "message": "What is the difference to L5326 below? I may be missing something but this call looks identical.",
+      "revId": "af1b5207a2dd99eb038eb3d13656218975b5169b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfa1a22b_d4d6aaac",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6429,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-29T09:16:24Z",
+      "side": 1,
+      "message": "IsSealedElementsKind",
+      "revId": "af1b5207a2dd99eb038eb3d13656218975b5169b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47858e69_a6e82c4f",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10662,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-29T09:16:24Z",
+      "side": 1,
+      "message": "nit: Since we\u0027re here, let\u0027s update this too.",
+      "revId": "af1b5207a2dd99eb038eb3d13656218975b5169b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6b3e3a6_ad06d640",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10688,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-29T09:16:24Z",
+      "side": 1,
+      "message": "nit: The comment just repeats the code below, maybe it\u0027d make more sense to say *why* we bail out in this case.",
+      "revId": "af1b5207a2dd99eb038eb3d13656218975b5169b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "291cf25c_a545f6c7",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10692,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-29T09:16:24Z",
+      "side": 1,
+      "message": "shorter: IsTheHole(target_value)",
+      "revId": "af1b5207a2dd99eb038eb3d13656218975b5169b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74fd05ef_fc1405d3",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10698,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-29T09:16:24Z",
+      "side": 1,
+      "message": "nit: Same here",
+      "revId": "af1b5207a2dd99eb038eb3d13656218975b5169b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e5886cf_61b074d8",
+        "filename": "test/mjsunit/regress/regress-crbug-967101.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-05-29T09:16:24Z",
+      "side": 1,
+      "message": "Nit here and below, end comments with a \u0027.\u0027 please.",
+      "revId": "af1b5207a2dd99eb038eb3d13656218975b5169b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9aff6d56_df02b4de",
         "filename": "test/mjsunit/regress/regress-crbug-967101.js",
         "patchSetId": 1
