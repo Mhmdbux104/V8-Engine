@@ -286,6 +286,8 @@ int RelocInfo::target_address_size() {
   if (IsCodedSpecially()) {
     return Assembler::kSpecialTargetSize;
   } else {
+    // TODO(v8:8977): IsCompressedEmbeddedObject(rmode_) is never true here. Are
+    // we actually reducing the size?
     return IsCompressedEmbeddedObject(rmode_) ? kTaggedSize
                                               : kSystemPointerSize;
   }
