@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f24d92aa_fe0ab29e",
+        "filename": "include/v8.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1241,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-05-30T00:40:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35fb75e6_4cda6dc8",
+      "revId": "a7878d4c0da444274a9091347a6133c79bf392ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf8cecab_89fb72db",
         "filename": "src/api/api.h",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "a7878d4c0da444274a9091347a6133c79bf392ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2b58f34_e4ad9241",
+        "filename": "src/api/api.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-05-30T00:40:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf8cecab_89fb72db",
+      "revId": "a7878d4c0da444274a9091347a6133c79bf392ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "47ad6362_c10cece8",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1755,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-05-30T00:40:16Z",
+      "side": 1,
+      "message": "I\u0027d used a protected member for the printer helper because Module::exception is protected.  In order to use a local helper function I\u0027ve now made Module::exception public.  Not sure if this is better; I can change it back if you\u0027d prefer.",
+      "parentUuid": "0d8d4a99_40ea84d2",
+      "revId": "a7878d4c0da444274a9091347a6133c79bf392ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74c964c8_915a54a3",
         "filename": "src/objects/js-module.cc",
         "patchSetId": 5
@@ -67,6 +121,24 @@
       "revId": "a7878d4c0da444274a9091347a6133c79bf392ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2799bd37_6aea2312",
+        "filename": "src/objects/js-module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-05-30T00:40:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74c964c8_915a54a3",
+      "revId": "a7878d4c0da444274a9091347a6133c79bf392ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "e11211a9_b06c1e5b",
+        "filename": "src/objects/js-module.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-05-30T00:40:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cb98b93_50243654",
+      "range": {
+        "startLine": 149,
+        "startChar": 6,
+        "endLine": 149,
+        "endChar": 16
+      },
+      "revId": "a7878d4c0da444274a9091347a6133c79bf392ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d20a36c_22d62748",
         "filename": "src/objects/js-module.h",
         "patchSetId": 5
@@ -113,6 +209,30 @@
       "revId": "a7878d4c0da444274a9091347a6133c79bf392ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15d2e990_7d36ed26",
+        "filename": "src/objects/js-module.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-05-30T00:40:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d20a36c_22d62748",
+      "range": {
+        "startLine": 175,
+        "startChar": 15,
+        "endLine": 175,
+        "endChar": 31
+      },
+      "revId": "a7878d4c0da444274a9091347a6133c79bf392ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -139,6 +259,30 @@
     },
     {
       "key": {
+        "uuid": "c0f82993_eef820f1",
+        "filename": "src/objects/js-module.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-05-30T00:40:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14a19c17_35d17752",
+      "range": {
+        "startLine": 194,
+        "startChar": 6,
+        "endLine": 194,
+        "endChar": 21
+      },
+      "revId": "a7878d4c0da444274a9091347a6133c79bf392ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a86f27ac_e22bb3bc",
         "filename": "src/objects/module.cc",
         "patchSetId": 5
@@ -156,6 +300,24 @@
     },
     {
       "key": {
+        "uuid": "6f97f8ff_8b933147",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-05-30T00:40:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a86f27ac_e22bb3bc",
+      "revId": "a7878d4c0da444274a9091347a6133c79bf392ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36127943_0879430c",
         "filename": "src/objects/module.cc",
         "patchSetId": 5
@@ -170,6 +332,24 @@
       "revId": "a7878d4c0da444274a9091347a6133c79bf392ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ee1389d_d9dd99a6",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-05-30T00:40:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36127943_0879430c",
+      "revId": "a7878d4c0da444274a9091347a6133c79bf392ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -213,6 +393,24 @@
     },
     {
       "key": {
+        "uuid": "dc153931_3506f76e",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-05-30T00:40:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c7061d3_fb8176bb",
+      "revId": "a7878d4c0da444274a9091347a6133c79bf392ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d936ba2_157d7ed0",
         "filename": "src/objects/module.h",
         "patchSetId": 5
@@ -230,6 +428,24 @@
     },
     {
       "key": {
+        "uuid": "4070cb95_b7a9cd97",
+        "filename": "src/objects/module.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-05-30T00:40:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d936ba2_157d7ed0",
+      "revId": "a7878d4c0da444274a9091347a6133c79bf392ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71c8b907_013b74ae",
         "filename": "src/objects/module.h",
         "patchSetId": 5
@@ -241,6 +457,24 @@
       "writtenOn": "2019-05-29T07:23:10Z",
       "side": 1,
       "message": "This should not be here but on Object, defined by mapping JSModule to JS_MODULE_TYPE in instance-types.h.\n\nAnd IsModule should no longer be defined via the entry in STRUCT_LIST_GENERATOR (object-definitions.h) but also via instance-types.h (eventually in INSTANCE_TYPE_CHECKERS_RANGE). I guess it no longer makes sense to have Module derive from Struct.",
+      "revId": "a7878d4c0da444274a9091347a6133c79bf392ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28ae9562_43135789",
+        "filename": "src/objects/module.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-05-30T00:40:16Z",
+      "side": 1,
+      "message": "It turns out that this (and its definition in module-inl.h) can just be deleted without other changes; I guess the one already being provided by STRUCT_LIST_GENERATOR was sufficient.\n\nHowever per the rest of your comment, in the latest patchset I\u0027ve made SourceTextModule/Module no longer inherit from Struct, removed SourceTextModule from STRUCT_LIST_GENERATOR, and added it to INSTANCE_TYPE_CHECKERS_SINGLE_BASE instead.  This in turn required adding a bunch of boilerplate to create the Map for SourceTextModuleRecord used to allocate the object in Factory::NewSourceTextModule(), e.g. to the TYPED_VISITOR_ID_LIST in objects-visiting.h and to the STRONG_READ_ONLY_ROOTS_LIST in roots.h.  However, I\u0027m now getting a runtime crash during Factory::NewSourceTextModule() because the result of source_text_module_map() is null, despite the ALLOCATE_MAP for SourceTextModuleRecord that I added to Heap::CreateInitialMaps() in setup-heap-internal.h.\n\nDo you have any idea what I\u0027m missing here?",
+      "parentUuid": "71c8b907_013b74ae",
       "revId": "a7878d4c0da444274a9091347a6133c79bf392ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
