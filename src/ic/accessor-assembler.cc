@@ -2400,26 +2400,39 @@ void AccessorAssembler::TryProbeStubCacheTable(
   const int kMultiplier = sizeof(StubCache::Entry) >> Name::kHashShift;
   entry_offset = IntPtrMul(entry_offset, IntPtrConstant(kMultiplier));
 
-  // Check that the key in the entry matches the name.
+  // Some sanity checks of the StubCache::Entry ordering
+  DCHECK_EQ(kTaggedSize * 2, stub_cache->map_reference(table).address() -
+                                 stub_cache->key_reference(table).address());
+  DCHECK_EQ(kTaggedSize, stub_cache->value_reference(table).address() -
+                             stub_cache->key_reference(table).address());
+
   Node* key_base = ExternalConstant(
       ExternalReference::Create(stub_cache->key_reference(table)));
-  Node* entry_key = Load(MachineType::Pointer(), key_base, entry_offset);
-  GotoIf(WordNotEqual(name, entry_key), if_miss);
 
-  // Get the map entry from the cache.
-  DCHECK_EQ(kSystemPointerSize * 2,
-            stub_cache->map_reference(table).address() -
-                stub_cache->key_reference(table).address());
-  Node* entry_map =
-      Load(MachineType::Pointer(), key_base,
-           IntPtrAdd(entry_offset, IntPtrConstant(kSystemPointerSize * 2)));
-  GotoIf(WordNotEqual(map, entry_map), if_miss);
+  // Check that the key in the entry matches the name.
+  Node* cached_key =
+      Load(MachineType::TypeCompressedTaggedPointer(), key_base, entry_offset);
+#ifdef V8_COMPRESS_POINTERS
+  Node* requested_key = ChangeTaggedToCompressed(name);
+#else
+  Node* requested_key = name;
+#endif
+  GotoIf(WordNotEqual(requested_key, cached_key), if_miss);
 
-  DCHECK_EQ(kSystemPointerSize, stub_cache->value_reference(table).address() -
-                                    stub_cache->key_reference(table).address());
+  // Check that the map in the entry matches.
+  Node* cached_map =
+      Load(MachineType::TypeCompressedTaggedPointer(), key_base,
+           IntPtrAdd(entry_offset, IntPtrConstant(kTaggedSize * 2)));
+#ifdef V8_COMPRESS_POINTERS
+  Node* requested_map = ChangeTaggedToCompressed(map);
+#else
+  Node* requested_map = map;
+#endif
+  GotoIf(WordNotEqual(requested_map, cached_map), if_miss);
+
   TNode<MaybeObject> handler = ReinterpretCast<MaybeObject>(
       Load(MachineType::AnyTagged(), key_base,
-           IntPtrAdd(entry_offset, IntPtrConstant(kSystemPointerSize))));
+           IntPtrAdd(entry_offset, IntPtrConstant(kTaggedSize))));
 
   // We found the handler.
   *var_handler = handler;
