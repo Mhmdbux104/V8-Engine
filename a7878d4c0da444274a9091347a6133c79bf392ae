@@ -376,6 +376,30 @@
     },
     {
       "key": {
+        "uuid": "9761827a_d8c264fb",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-05-30T22:32:34Z",
+      "side": 1,
+      "message": "With the current change, Module is no longer an INSTANCE_TYPE, as it was replaced with SOURCE_TEXT_MODULE_RECORD.  So, we don\u0027t have an IsModule() anymore.  When SyntheticModule is added, we\u0027ll use INSTANCE_TYPE_CHECKERS_RANGE to define IsModule().  Is it OK to use IsJSModule()/IsSourceTextModule() here until then?  Or is there some other best practice for providing an IsModule() without actually adding back MODULE_TYPE?",
+      "parentUuid": "7a6da90a_829082ed",
+      "range": {
+        "startLine": 80,
+        "startChar": 22,
+        "endLine": 80,
+        "endChar": 32
+      },
+      "revId": "a7878d4c0da444274a9091347a6133c79bf392ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c7061d3_fb8176bb",
         "filename": "src/objects/module.cc",
         "patchSetId": 5
@@ -478,6 +502,24 @@
       "revId": "a7878d4c0da444274a9091347a6133c79bf392ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a1b2abf_ebee9b5b",
+        "filename": "src/objects/module.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-05-30T22:32:34Z",
+      "side": 1,
+      "message": "The crash I was seeing was apparently an artifact from bad partial builds; it went away after an \u0027autoninja -t clean\u0027 and a rebuild.\n\nI\u0027m wondering though, why is it preferable to no longer have JSModule/SourceTextModule be a struct?  Moving it out of STRUCT_LIST_GENERATOR required manually creating a bunch of boilerplate that had been previously created for us via the various STRUCT macros.",
+      "parentUuid": "28ae9562_43135789",
+      "revId": "a7878d4c0da444274a9091347a6133c79bf392ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
