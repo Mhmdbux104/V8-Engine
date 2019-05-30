@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23deb449_66b763b3",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2763,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-05-30T05:44:00Z",
+      "side": 1,
+      "message": "I had to change the type here. i::Object doesn\u0027t seem to have GetIsolate().",
+      "range": {
+        "startLine": 2763,
+        "startChar": 0,
+        "endLine": 2763,
+        "endChar": 75
+      },
+      "revId": "b788c6667ac5dbddf74b0f8befe39c794f8903bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
