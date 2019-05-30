@@ -10,8 +10,65 @@
 #include "src/ic/ic-inl.h"
 #include "src/logging/counters.h"
 
+#ifdef V8_COMPRESS_POINTERS
+#include "src/common/ptr-compr-inl.h"
+#endif
+
 namespace v8 {
 namespace internal {
+
+inline bool EntryCheckFieldEqual(Address always_decompressed,
+                                 Tagged_t maybe_compressed) {
+#ifdef V8_COMPRESS_POINTERS
+  return DecompressTaggedPointer(always_decompressed, maybe_compressed) ==
+         always_decompressed;
+#else
+  return maybe_compressed == always_decompressed;
+#endif
+}
+
+Name StubCache::ReadEntryName(StubCache::Entry* selected_entry) {
+#ifdef V8_COMPRESS_POINTERS
+  DEFINE_ROOT_VALUE(isolate());
+  return Name::cast(
+      Object(DecompressTaggedPointer(ROOT_VALUE, selected_entry->key)));
+#else
+  return Name::cast(Object(selected_entry->key));
+#endif
+}
+
+MaybeObject StubCache::ReadEntryHandler(StubCache::Entry* selected_entry) {
+#ifdef V8_COMPRESS_POINTERS
+  DEFINE_ROOT_VALUE(isolate());
+  return MaybeObject(
+      DecompressTaggedPointer(ROOT_VALUE, selected_entry->value));
+#else
+  return MaybeObject(selected_entry->value);
+#endif
+}
+
+Map StubCache::ReadEntryMap(StubCache::Entry* selected_entry) {
+#ifdef V8_COMPRESS_POINTERS
+  DEFINE_ROOT_VALUE(isolate());
+  return Map::cast(
+      Object(DecompressTaggedPointer(ROOT_VALUE, selected_entry->map)));
+#else
+  return Map::cast(Object(selected_entry->map));
+#endif
+}
+
+void StubCache::WriteEntry(StubCache::Entry* selected_entry, Name name, Map map,
+                           MaybeObject handler) {
+#ifdef V8_COMPRESS_POINTERS
+  selected_entry->key = CompressTagged(name.ptr());
+  selected_entry->map = CompressTagged(map.ptr());
+  selected_entry->value = CompressTagged(handler.ptr());
+#else
+  selected_entry->key = name.ptr();
+  selected_entry->map = map.ptr();
+  selected_entry->value = handler.ptr();
+#endif
+}
 
 StubCache::StubCache(Isolate* isolate) : isolate_(isolate) {
   // Ensure the nullptr (aka Smi::kZero) which StubCache::Get() returns
@@ -85,25 +142,24 @@ void StubCache::Set(Name name, Map map, MaybeObject handler) {
   // Compute the primary entry.
   int primary_offset = PrimaryOffset(name, map);
   Entry* primary = entry(primary_, primary_offset);
-  MaybeObject old_handler(primary->value);
+  MaybeObject old_handler = ReadEntryHandler(primary);
+  Map undefined_map = ReadOnlyRoots(isolate()).undefined_map();
 
   // If the primary entry has useful data in it, we retire it to the
   // secondary cache before overwriting it.
   if (old_handler != MaybeObject::FromObject(
-                         isolate_->builtins()->builtin(Builtins::kIllegal)) &&
-      primary->map != kNullAddress) {
-    Map old_map = Map::cast(Object(primary->map));
-    int seed = PrimaryOffset(Name::cast(Object(primary->key)), old_map);
-    int secondary_offset =
-        SecondaryOffset(Name::cast(Object(primary->key)), seed);
+                         isolate()->builtins()->builtin(Builtins::kIllegal)) &&
+      !EntryCheckFieldEqual(undefined_map.ptr(), primary->map)) {
+    Map old_map = ReadEntryMap(primary);
+    int seed = PrimaryOffset(ReadEntryName(primary), old_map);
+    int secondary_offset = SecondaryOffset(ReadEntryName(primary), seed);
     Entry* secondary = entry(secondary_, secondary_offset);
     *secondary = *primary;
   }
 
   // Update primary cache.
-  primary->key = name.ptr();
-  primary->value = handler.ptr();
-  primary->map = map.ptr();
+  WriteEntry(primary, name, map, handler);
+
   isolate()->counters()->megamorphic_stub_cache_updates()->Increment();
 }
 
@@ -111,13 +167,15 @@ MaybeObject StubCache::Get(Name name, Map map) {
   DCHECK(CommonStubCacheChecks(this, name, map, MaybeObject()));
   int primary_offset = PrimaryOffset(name, map);
   Entry* primary = entry(primary_, primary_offset);
-  if (primary->key == name.ptr() && primary->map == map.ptr()) {
-    return MaybeObject(primary->value);
+  if (EntryCheckFieldEqual(name.ptr(), primary->key) &&
+      EntryCheckFieldEqual(map.ptr(), primary->map)) {
+    return ReadEntryHandler(primary);
   }
   int secondary_offset = SecondaryOffset(name, primary_offset);
   Entry* secondary = entry(secondary_, secondary_offset);
-  if (secondary->key == name.ptr() && secondary->map == map.ptr()) {
-    return MaybeObject(secondary->value);
+  if (EntryCheckFieldEqual(name.ptr(), secondary->key) &&
+      EntryCheckFieldEqual(map.ptr(), secondary->map)) {
+    return ReadEntryHandler(secondary);
   }
   return MaybeObject();
 }
@@ -126,15 +184,12 @@ void StubCache::Clear() {
   MaybeObject empty = MaybeObject::FromObject(
       isolate_->builtins()->builtin(Builtins::kIllegal));
   Name empty_string = ReadOnlyRoots(isolate()).empty_string();
+  Map undefined_map = ReadOnlyRoots(isolate()).undefined_map();
   for (int i = 0; i < kPrimaryTableSize; i++) {
-    primary_[i].key = empty_string.ptr();
-    primary_[i].map = kNullAddress;
-    primary_[i].value = empty.ptr();
+    WriteEntry(&primary_[i], empty_string, undefined_map, empty);
   }
   for (int j = 0; j < kSecondaryTableSize; j++) {
-    secondary_[j].key = empty_string.ptr();
-    secondary_[j].map = kNullAddress;
-    secondary_[j].value = empty.ptr();
+    WriteEntry(&secondary_[j], empty_string, undefined_map, empty);
   }
 }
 
