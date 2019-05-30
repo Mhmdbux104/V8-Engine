@@ -5,6 +5,7 @@
 #ifndef V8_IC_STUB_CACHE_H_
 #define V8_IC_STUB_CACHE_H_
 
+#include "src/common/globals.h"
 #include "src/objects/name.h"
 
 namespace v8 {
@@ -31,15 +32,15 @@ class SCTableReference {
 class V8_EXPORT_PRIVATE StubCache {
  public:
   struct Entry {
-    // The values here have plain Address types because they are read
-    // directly from generated code. As a nice side effect, this keeps
-    // #includes lightweight.
-    Address key;
+    // {key} is a tagged Name pointer, may be cleared by setting to empty
+    // string.
+    Tagged_t key;
     // {value} is a tagged heap object reference (weak or strong), equivalent
     // to a MaybeObject's payload.
-    Address value;
-    // {map} is a tagged Map pointer, or nullptr.
-    Address map;
+    Tagged_t value;
+    // {map} is a tagged Map pointer, may be cleared by setting to undefined
+    // map.
+    Tagged_t map;
   };
 
   void Initialize();
@@ -129,6 +130,12 @@ class V8_EXPORT_PRIVATE StubCache {
     return reinterpret_cast<Entry*>(reinterpret_cast<Address>(table) +
                                     offset * multiplier);
   }
+
+  Name ReadEntryName(Entry* selected_entry);
+  MaybeObject ReadEntryHandler(Entry* selected_entry);
+  Map ReadEntryMap(Entry* selected_entry);
+  void WriteEntry(Entry* selected_entry, Name name, Map map,
+                  MaybeObject handler);
 
  private:
   Entry primary_[kPrimaryTableSize];
