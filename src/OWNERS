@@ -1,5 +1,8 @@
-per-file intl.*=cira@chromium.org
-per-file intl.*=mnita@google.com
-per-file intl.*=jshin@chromium.org
+per-file intl-*=cira@chromium.org
+per-file intl-*=mnita@google.com
+per-file intl-*=jshin@chromium.org
+per-file *-intl*=cira@chromium.org
+per-file *-intl*=mnita@google.com
+per-file *-intl*=jshin@chromium.org
 
 # COMPONENT: Blink>JavaScript
