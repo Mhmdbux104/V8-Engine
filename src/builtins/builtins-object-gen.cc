@@ -1258,6 +1258,25 @@ TF_BUILTIN(ObjectIs, ObjectBuiltinsAssembler) {
   Return(FalseConstant());
 }
 
+// ES #sec-object.is
+TF_BUILTIN(ObjectIsExtensible, ObjectBuiltinsAssembler) {
+  Node* object = Parameter(Descriptor::kObject);
+  Node* context = Parameter(Descriptor::kContext);
+
+  Label proxy(this), return_false(this);
+  GotoIf(TaggedIsSmi(object), &return_false);
+  GotoIfNot(IsJSReceiver(object), &return_false);
+  GotoIf(IsJSProxy(object), &proxy);
+
+  Return(CallRuntime(Runtime::kObjectIsExtensible, context, object));
+
+  BIND(&proxy);
+  Return(CallBuiltin(Builtins::kProxyIsExtensible, context, object));
+
+  BIND(&return_false);
+  Return(FalseConstant());
+}
+
 TF_BUILTIN(CreateIterResultObject, ObjectBuiltinsAssembler) {
   Node* const value = Parameter(Descriptor::kValue);
   Node* const done = Parameter(Descriptor::kDone);
