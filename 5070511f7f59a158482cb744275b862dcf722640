@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "b7e603e7_638d1d05",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2019-05-30T00:11:12Z",
+      "side": 1,
+      "message": "We can\u0027t record the CodeEntry objects that we missed, since there may have been relocations that have occurred since we last tracked the heap contents that may cause conflicts between other known CodeEntry objects.\n\nIt\u0027s important to note that the overhead is not necessarily spread across the whole execution time by having logging active- enabling logging requires a traversal of the entire contents of the heap via HeapIterator, not just the SFIs.\n\nI\u0027ll see if I can get some numbers for logging overhead and time spent blocking. On facebook.com, the latter was around ~300ms on a high-end desktop machine when the page was fully loaded.",
+      "parentUuid": "22974ef5_da8211f6",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 70
+      },
+      "revId": "5070511f7f59a158482cb744275b862dcf722640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46b3c389_a4464e9d",
         "filename": "src/profiler/cpu-profiler.cc",
         "patchSetId": 1
