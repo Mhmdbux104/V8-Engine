@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7585619_d49e0881",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-05-30T15:11:11Z",
+      "side": 1,
+      "message": "Just curious: where is it not possible?",
+      "range": {
+        "startLine": 10,
+        "startChar": 36,
+        "endLine": 10,
+        "endChar": 59
+      },
+      "revId": "e24e5a42224e6bb143b64c54141b8a4a907ae0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9cebe9e_e9a9b057",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-05-30T15:11:11Z",
+      "side": 1,
+      "message": "this is just a tidy-up or is necessary to make this work?",
+      "range": {
+        "startLine": 108,
+        "startChar": 15,
+        "endLine": 108,
+        "endChar": 29
+      },
+      "revId": "e24e5a42224e6bb143b64c54141b8a4a907ae0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
