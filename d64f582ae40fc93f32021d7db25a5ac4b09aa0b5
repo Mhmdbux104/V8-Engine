@@ -16,6 +16,24 @@
       "revId": "d64f582ae40fc93f32021d7db25a5ac4b09aa0b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1baf4ad1_3c806ded",
+        "filename": "OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-05-30T20:32:40Z",
+      "side": 0,
+      "message": "That would introduce a short window where COMMON_OWNERS would have ownership over stuff they currently don\u0027t due to set noparent. Is that ok?",
+      "parentUuid": "5bc4fd4a_ad032e7d",
+      "revId": "d64f582ae40fc93f32021d7db25a5ac4b09aa0b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
