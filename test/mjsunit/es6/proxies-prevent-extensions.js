@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-
+// Reflect.
 (function () {
   // No trap.
 
@@ -16,7 +16,6 @@
   assertFalse(Reflect.isExtensible(target));
   assertFalse(Reflect.isExtensible(proxy));
 })();
-
 
 (function () {
   // "Undefined" trap.
@@ -81,5 +80,86 @@
 
   // Trap returns trueish and target is not extensible.
   Reflect.preventExtensions(target);
+  assertTrue(Reflect.preventExtensions(proxy));
+})();
+
+// Object.
+(function () {
+  // No trap.
+
+  var target = {};
+  var handler = {};
+  var proxy = new Proxy(target, handler);
+
+  assertTrue(Object.isExtensible(target));
+  assertTrue(Object.isExtensible(proxy));
+  Object.preventExtensions(proxy);
+  assertFalse(Object.isExtensible(target));
+  assertFalse(Object.isExtensible(proxy));
+})();
+
+(function () {
+  // "Undefined" trap.
+
+  var target = {};
+  var handler = { preventExtensions: null };
+  var proxy = new Proxy(target, handler);
+
+  assertTrue(Object.isExtensible(target));
+  assertTrue(Object.isExtensible(proxy));
+  Object.preventExtensions(proxy);
+  assertFalse(Object.isExtensible(target));
+  assertFalse(Object.isExtensible(proxy));
+})();
+
+
+(function () {
+  // Invalid trap.
+
+  var target = {};
+  var handler = { preventExtensions: 42 };
+  var proxy = new Proxy(target, handler);
+
+  assertThrows(() => {Object.preventExtensions(proxy)}, TypeError);
+})();
+
+
+(function () {
+  var target = {};
+  var handler = { isExtensible() {return "bla"} };
+  var proxy = new Proxy(target, handler);
+
+  // Trap returns trueish and target is extensible.
+  assertTrue(Object.isExtensible(proxy));
+
+  // Trap returns trueish but target is not extensible.
+  Object.preventExtensions(target);
+  assertThrows(() => {Object.isExtensible(proxy)}, TypeError);
+})();
+
+
+(function () {
+  // Trap returns falsish.
+
+  var target = {};
+  var handler = { preventExtensions() {return 0} };
+  var proxy = new Proxy(target, handler);
+
+  assertFalse(Reflect.preventExtensions(proxy));
+  Object.preventExtensions(target);
+  assertFalse(Reflect.preventExtensions(proxy));
+})();
+
+
+(function () {
+  var target = {};
+  var handler = { preventExtensions() {return Symbol()} };
+  var proxy = new Proxy(target, handler);
+
+  // Trap returns trueish but target is extensible.
+  assertThrows(() => {Object.preventExtensions(proxy)}, TypeError);
+
+  // Trap returns trueish and target is not extensible.
+  Object.preventExtensions(target);
   assertTrue(Reflect.preventExtensions(proxy));
 })();
