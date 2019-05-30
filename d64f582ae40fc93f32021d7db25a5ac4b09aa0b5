@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5bc4fd4a_ad032e7d",
+        "filename": "OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-05-30T09:05:40Z",
+      "side": 0,
+      "message": "Can you seperate this change out and make it first so it\u0027s clear when COMMON_OWNERS stop being owners of everything.",
+      "revId": "d64f582ae40fc93f32021d7db25a5ac4b09aa0b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
