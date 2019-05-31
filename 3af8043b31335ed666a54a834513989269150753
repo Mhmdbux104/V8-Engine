@@ -22,6 +22,30 @@
       "revId": "3af8043b31335ed666a54a834513989269150753",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a041bed3_484cb0b0",
+        "filename": "src/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-05-31T06:54:08Z",
+      "side": 1,
+      "message": "Introduced INTL_OWNERS.\n\nSince we already passed the branch point, and I would like to open a follow-up discussion on whether to move files in src/builtins and src/runtime, I\u0027d like to punt on moving files for now.",
+      "parentUuid": "abbe8d85_2b2b9f1e",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 35
+      },
+      "revId": "3af8043b31335ed666a54a834513989269150753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
