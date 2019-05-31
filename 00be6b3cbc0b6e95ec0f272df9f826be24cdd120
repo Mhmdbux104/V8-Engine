@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75b8b8a5_77cfa81f",
+        "filename": "src/inspector/v8-inspector-session-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-05-31T21:12:23Z",
+      "side": 1,
+      "message": "What\u0027s the point of doing this? Isn\u0027t it slower than parsing JSON directly?",
+      "revId": "00be6b3cbc0b6e95ec0f272df9f826be24cdd120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
