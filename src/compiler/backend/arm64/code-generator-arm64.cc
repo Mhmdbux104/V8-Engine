@@ -2676,8 +2676,10 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
       if (IsMaterializableFromRoot(src_object, &index)) {
         __ LoadRoot(dst, index);
       } else {
-        // TODO(v8:8977): Add the needed RelocInfo and make this mov on 32 bits
-        __ Mov(dst, src_object);
+        // TODO(v8:8977): Even though this mov happens on 32 bits (Note the
+        // .W()), we still have to add the needed RelocInfo on arm64 to make the
+        // CompressedHeapObject actually be compressed.
+        __ Mov(dst.W(), Immediate(src_object, true));
       }
     } else {
       __ Mov(dst, g.ToImmediate(source));

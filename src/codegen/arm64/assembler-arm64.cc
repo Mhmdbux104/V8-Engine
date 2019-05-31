@@ -288,6 +288,11 @@ void Immediate::InitializeHandle(Handle<HeapObject> handle) {
   rmode_ = RelocInfo::FULL_EMBEDDED_OBJECT;
 }
 
+void Immediate::InitializeCompressedHandle(Handle<HeapObject> handle) {
+  value_ = static_cast<intptr_t>(handle.address());
+  rmode_ = RelocInfo::COMPRESSED_EMBEDDED_OBJECT;
+}
+
 bool Operand::NeedsRelocation(const Assembler* assembler) const {
   RelocInfo::Mode rmode = immediate_.rmode();
 
@@ -1505,9 +1510,6 @@ void Assembler::ldr(const CPURegister& rt, const Operand& operand) {
 }
 
 void Assembler::ldr(const CPURegister& rt, const Immediate& imm) {
-  // Currently we only support 64-bit literals.
-  DCHECK(rt.Is64Bits());
-
   RecordRelocInfo(imm.rmode(), imm.value());
   BlockConstPoolFor(1);
   // The load will be patched when the constpool is emitted, patching code
