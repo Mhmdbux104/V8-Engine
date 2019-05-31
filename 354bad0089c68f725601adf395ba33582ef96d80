@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "f190493c_2275ef09",
+        "filename": "test/intl/regress-9312.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-05-31T09:57:23Z",
+      "side": 1,
+      "message": "Use a Map instead:\n\n```\nconst aliases \u003d new Map([\n  [\u0027sh\u0027, \u0027sr-Latn\u0027],\n  [\u0027in\u0027, \u0027id\u0027],\n  [\u0027mo\u0027, \u0027ro\u0027],\n  [\u0027iw\u0027, \u0027he\u0027],\n  [\u0027no\u0027, \u0027nb\u0027],\n  [\u0027tl\u0027, \u0027fil\u0027],\n  [\u0027iw-IL\u0027, \u0027he-IL\u0027],\n  [\u0027sr-CS\u0027, \u0027sr-Cyrl-RS\u0027],\n]);\n```\n\nAnd then to iterate on line 20:\n\n```\nfor (const [from, to] of aliases) {\n```",
+      "revId": "354bad0089c68f725601adf395ba33582ef96d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "936068f5_67ee11f1",
         "filename": "test/intl/regress-9312.js",
         "patchSetId": 2
@@ -70,6 +87,24 @@
     },
     {
       "key": {
+        "uuid": "0ff2797a_dcc354b0",
+        "filename": "test/intl/regress-9312.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-05-31T09:57:23Z",
+      "side": 1,
+      "message": "…but see my comment above about using a Map instead.",
+      "parentUuid": "bb2a3050_4c8c42d7",
+      "revId": "354bad0089c68f725601adf395ba33582ef96d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bceff889_64a08a1d",
         "filename": "test/intl/regress-9312.js",
         "patchSetId": 2
@@ -104,6 +139,23 @@
     },
     {
       "key": {
+        "uuid": "7563f62e_12996393",
+        "filename": "test/intl/regress-9312.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-05-31T09:57:23Z",
+      "side": 1,
+      "message": "Use a template literal instead:\n\n`Expected to see the same output from ${from} and ${to}.`",
+      "revId": "354bad0089c68f725601adf395ba33582ef96d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "777c8bf2_2b4cb13f",
         "filename": "test/intl/regress-9312.js",
         "patchSetId": 2
@@ -115,6 +167,23 @@
       "writtenOn": "2019-05-31T09:52:29Z",
       "side": 1,
       "message": "These should both be const",
+      "revId": "354bad0089c68f725601adf395ba33582ef96d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ca63d71_769407e0",
+        "filename": "test/intl/regress-9312.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-05-31T09:57:23Z",
+      "side": 1,
+      "message": "Same here:\n\n`Expected to see the same output from ${from} and ${to}.`",
       "revId": "354bad0089c68f725601adf395ba33582ef96d80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
