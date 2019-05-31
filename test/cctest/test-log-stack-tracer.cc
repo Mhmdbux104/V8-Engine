@@ -138,6 +138,7 @@ static void CreateTraceCallerFunction(v8::Local<v8::Context> context,
 // execution of a native function called from JS code. In this case,
 // TickSample::Trace uses Isolate::c_entry_fp as a starting point for stack
 // walking.
+__attribute__((no_sanitize("address")))
 TEST(CFromJSStackTrace) {
   // BUG(1303) Inlining of JSFuncDoTrace() in JSTrace below breaks this test.
   i::FLAG_turbo_inlining = false;
