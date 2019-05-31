@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "65ebcf65_da489a78",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2414,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-05-31T10:51:46Z",
+      "side": 1,
+      "message": "If this is MachineType::TaggedPointer, we will automatically do the Load of kCompressedPointer and add a Change node (https://cs.chromium.org/chromium/src/v8/src/compiler/raw-machine-assembler.h?l\u003d130). Then, the if guards below are not needed.\nThen, the DecompressionElimination reducer can recognize the pattern and simplify the comparison.\n\nIn this vein, we are having the CSA code be unaware of compressed representations.",
+      "range": {
+        "startLine": 2414,
+        "startChar": 24,
+        "endLine": 2414,
+        "endChar": 51
+      },
+      "revId": "012bdcf33e008b3c390da658f7ea8961b9f42093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03a0af20_0e37780f",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 2
@@ -25,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "f0d66956_9d34441e",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2416,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-05-31T10:51:46Z",
+      "side": 1,
+      "message": "See new comments",
+      "parentUuid": "03a0af20_0e37780f",
+      "range": {
+        "startLine": 2416,
+        "startChar": 24,
+        "endLine": 2416,
+        "endChar": 48
+      },
+      "revId": "012bdcf33e008b3c390da658f7ea8961b9f42093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa4a8db9_4648ee46",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 2
@@ -41,6 +88,53 @@
         "startChar": 9,
         "endLine": 2420,
         "endChar": 21
+      },
+      "revId": "012bdcf33e008b3c390da658f7ea8961b9f42093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a07a628_a8eda0cf",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2420,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-05-31T10:51:46Z",
+      "side": 1,
+      "message": "See new comments",
+      "parentUuid": "fa4a8db9_4648ee46",
+      "range": {
+        "startLine": 2420,
+        "startChar": 9,
+        "endLine": 2420,
+        "endChar": 21
+      },
+      "revId": "012bdcf33e008b3c390da658f7ea8961b9f42093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "62f25aed_d6ab5e93",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2424,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-05-31T10:51:46Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 2424,
+        "startChar": 11,
+        "endLine": 2424,
+        "endChar": 51
       },
       "revId": "012bdcf33e008b3c390da658f7ea8961b9f42093",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -71,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "f185dabc_e2d10f4a",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2427,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-05-31T10:51:46Z",
+      "side": 1,
+      "message": "See new comments",
+      "parentUuid": "4d841283_0fe90a30",
+      "range": {
+        "startLine": 2427,
+        "startChar": 24,
+        "endLine": 2427,
+        "endChar": 48
+      },
+      "revId": "012bdcf33e008b3c390da658f7ea8961b9f42093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50559f32_8a87255e",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 2
@@ -87,6 +205,53 @@
         "startChar": 9,
         "endLine": 2431,
         "endChar": 21
+      },
+      "revId": "012bdcf33e008b3c390da658f7ea8961b9f42093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5f6f3bf_6b71b930",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2431,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-05-31T10:51:46Z",
+      "side": 1,
+      "message": "See new comments",
+      "parentUuid": "50559f32_8a87255e",
+      "range": {
+        "startLine": 2431,
+        "startChar": 9,
+        "endLine": 2431,
+        "endChar": 21
+      },
+      "revId": "012bdcf33e008b3c390da658f7ea8961b9f42093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5f21e23_7484497d",
+        "filename": "src/ic/stub-cache.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-05-31T10:51:46Z",
+      "side": 1,
+      "message": "Is there a way to not have these if def guards here? Maybe creating an auxiliary function that will decompress / compress when pointer compression is enabled and just return the value when not.\n\nAlso, we have a constexpr (COMPRESS_POINTERS_BOOL) that has the same value than the ifdef and we are trying to use that instead of the ifdef when possible.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 27
       },
       "revId": "012bdcf33e008b3c390da658f7ea8961b9f42093",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
