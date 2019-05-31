@@ -16,6 +16,23 @@
       "revId": "40e6d638a661aa7564a6d63cfce938ffa5e10a20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e070e59b_960f8cbb",
+        "filename": "src/objects/module.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-31T01:50:00Z",
+      "side": 1,
+      "message": "Please move up to GetException (or vice versa).",
+      "revId": "40e6d638a661aa7564a6d63cfce938ffa5e10a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
