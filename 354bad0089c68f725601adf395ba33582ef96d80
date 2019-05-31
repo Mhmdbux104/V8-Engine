@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae89cc9e_251ad8b1",
+        "filename": "test/intl/regress-9312.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-05-31T09:52:29Z",
+      "side": 1,
+      "message": "const",
+      "revId": "354bad0089c68f725601adf395ba33582ef96d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "936068f5_67ee11f1",
+        "filename": "test/intl/regress-9312.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-05-31T09:52:29Z",
+      "side": 1,
+      "message": "const",
+      "revId": "354bad0089c68f725601adf395ba33582ef96d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "839afa51_5a101f14",
+        "filename": "test/intl/regress-9312.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-05-31T09:52:29Z",
+      "side": 1,
+      "message": "const",
+      "revId": "354bad0089c68f725601adf395ba33582ef96d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb2a3050_4c8c42d7",
+        "filename": "test/intl/regress-9312.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-05-31T09:52:29Z",
+      "side": 1,
+      "message": "for (const {from, to} of alias) {",
+      "revId": "354bad0089c68f725601adf395ba33582ef96d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bceff889_64a08a1d",
+        "filename": "test/intl/regress-9312.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-05-31T09:52:29Z",
+      "side": 1,
+      "message": "These should both be const",
+      "revId": "354bad0089c68f725601adf395ba33582ef96d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4146080f_f93de328",
+        "filename": "test/intl/regress-9312.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-05-31T09:52:29Z",
+      "side": 1,
+      "message": "for (let m \u003d 0; m \u003c 12; m++) {",
+      "revId": "354bad0089c68f725601adf395ba33582ef96d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "777c8bf2_2b4cb13f",
+        "filename": "test/intl/regress-9312.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-05-31T09:52:29Z",
+      "side": 1,
+      "message": "These should both be const",
+      "revId": "354bad0089c68f725601adf395ba33582ef96d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
