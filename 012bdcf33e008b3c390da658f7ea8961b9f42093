@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03a0af20_0e37780f",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2416,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-05-31T09:35:14Z",
+      "side": 1,
+      "message": "nit: Should this be ChangeTaggedPointerToCompressedPointer? All the compressions currently are functionally the same, except that they are assigned a different MachineRepresentation (https://cs.chromium.org/chromium/src/v8/src/compiler/machine-graph-verifier.cc?l\u003d220). In this case, it seems like name is always a pointer and requested_key should have kCompressedPointer machine representation.\n\nIgor WDYT?\n\nIf we go this route, to call that function you need to add ChangeTaggedPointerToCompressedPointer to code-assembler.cc.",
+      "range": {
+        "startLine": 2416,
+        "startChar": 24,
+        "endLine": 2416,
+        "endChar": 48
+      },
+      "revId": "012bdcf33e008b3c390da658f7ea8961b9f42093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa4a8db9_4648ee46",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2420,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-05-31T09:35:14Z",
+      "side": 1,
+      "message": "The comparison here will be a 64 bit when pointer compression is on and will fail when verifying CSA. You can test this by adding \u0027v8_enable_verify_csa \u003d true\u0027 to the gn args. When in pointer compression, this comparison has to be done in 32 bits (i.e Word32NotEqual)",
+      "range": {
+        "startLine": 2420,
+        "startChar": 9,
+        "endLine": 2420,
+        "endChar": 21
+      },
+      "revId": "012bdcf33e008b3c390da658f7ea8961b9f42093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d841283_0fe90a30",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2427,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-05-31T09:35:14Z",
+      "side": 1,
+      "message": "Same as nit above",
+      "range": {
+        "startLine": 2427,
+        "startChar": 24,
+        "endLine": 2427,
+        "endChar": 48
+      },
+      "revId": "012bdcf33e008b3c390da658f7ea8961b9f42093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50559f32_8a87255e",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2431,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-05-31T09:35:14Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 2431,
+        "startChar": 9,
+        "endLine": 2431,
+        "endChar": 21
+      },
+      "revId": "012bdcf33e008b3c390da658f7ea8961b9f42093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
