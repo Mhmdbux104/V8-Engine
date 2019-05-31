@@ -35,7 +35,8 @@ class SafepointTableBuilder;
 class Immediate {
  public:
   template <typename T>
-  inline explicit Immediate(Handle<T> handle);
+  inline explicit Immediate(
+      Handle<T> handle, RelocInfo::Mode mode = RelocInfo::FULL_EMBEDDED_OBJECT);
 
   // This is allowed to be an implicit constructor because Immediate is
   // a wrapper class that doesn't normally perform any type conversion.
@@ -49,8 +50,8 @@ class Immediate {
   RelocInfo::Mode rmode() const { return rmode_; }
 
  private:
-  V8_EXPORT_PRIVATE void InitializeHandle(Handle<HeapObject> value);
-
+  V8_EXPORT_PRIVATE void InitializeHandle(Handle<HeapObject> value,
+                                          RelocInfo::Mode mode);
   int64_t value_;
   RelocInfo::Mode rmode_;
 };
@@ -309,9 +310,16 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // the branch/call instruction at pc.
   inline static Address target_pointer_address_at(Address pc);
 
+  // TODO(solanes): Write comment
+  inline static Address target_pointer_compressed_address_at(Address pc);
+
   // Read/Modify the code target address in the branch/call instruction at pc.
   // The isolate argument is unused (and may be nullptr) when skipping flushing.
   inline static Address target_address_at(Address pc, Address constant_pool);
+
+  // TODO(solanes): Write comment
+  inline static Address target_compressed_address_at(Address pc,
+                                                     Address constant_pool);
   inline static void set_target_address_at(
       Address pc, Address constant_pool, Address target,
       ICacheFlushMode icache_flush_mode = FLUSH_ICACHE_IF_NEEDED);

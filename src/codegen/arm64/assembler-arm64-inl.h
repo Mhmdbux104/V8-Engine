@@ -222,8 +222,9 @@ struct ImmediateInitializer<ExternalReference> {
 };
 
 template <typename T>
-Immediate::Immediate(Handle<T> value) {
-  InitializeHandle(value);
+Immediate::Immediate(Handle<T> value, RelocInfo::Mode mode) {
+  DCHECK(RelocInfo::IsEmbeddedObjectMode(mode));
+  InitializeHandle(value, mode);
 }
 
 template <typename T>
@@ -494,6 +495,19 @@ Address Assembler::target_address_at(Address pc, Address constant_pool) {
   }
 }
 
+Address Assembler::target_pointer_compressed_address_at(Address pc) {
+  Instruction* instr = reinterpret_cast<Instruction*>(pc);
+  DCHECK(instr->IsLdrLiteralW());
+  return reinterpret_cast<Address>(instr->ImmPCOffsetTarget());
+}
+
+Address Assembler::target_compressed_address_at(Address pc,
+                                                Address constant_pool) {
+  Instruction* instr = reinterpret_cast<Instruction*>(pc);
+  DCHECK(instr->IsLdrLiteralW());
+  return Memory<Address>(target_pointer_compressed_address_at(pc));
+}
+
 Handle<Code> Assembler::code_target_object_handle_at(Address pc) {
   Instruction* instr = reinterpret_cast<Instruction*>(pc);
   if (instr->IsLdrLiteralX()) {
@@ -571,6 +585,8 @@ void Assembler::set_target_address_at(Address pc, Address constant_pool,
     // in this case, only the constant pool contents change. The instruction
     // accessing the constant pool remains unchanged, so a flush is not
     // required.
+  } else if (instr->IsLdrLiteralW()) {
+    Memory<Address>(target_pointer_compressed_address_at(pc)) = target;
   } else {
     DCHECK(instr->IsBranchAndLink() || instr->IsUnconditionalBranch());
     if (target == 0) {
@@ -629,12 +645,20 @@ Address RelocInfo::constant_pool_entry_address() {
 }
 
 HeapObject RelocInfo::target_object() {
-  DCHECK(IsCodeTarget(rmode_) || IsFullEmbeddedObject(rmode_));
+  DCHECK(IsCodeTarget(rmode_) || IsEmbeddedObjectMode(rmode_));
+  if (IsCompressedEmbeddedObject(rmode_)) {
+    return HeapObject::cast(
+        Object(Assembler::target_compressed_address_at(pc_, constant_pool_)));
+  }
   return HeapObject::cast(
       Object(Assembler::target_address_at(pc_, constant_pool_)));
 }
 
 HeapObject RelocInfo::target_object_no_host(Isolate* isolate) {
+  if (IsCompressedEmbeddedObject(rmode_)) {
+    return HeapObject::cast(
+        Object(Assembler::target_compressed_address_at(pc_, constant_pool_)));
+  }
   return target_object();
 }
 
@@ -642,6 +666,9 @@ Handle<HeapObject> RelocInfo::target_object_handle(Assembler* origin) {
   if (IsFullEmbeddedObject(rmode_)) {
     return Handle<HeapObject>(reinterpret_cast<Address*>(
         Assembler::target_address_at(pc_, constant_pool_)));
+  } else if (IsCompressedEmbeddedObject(rmode_)) {
+    return Handle<HeapObject>(reinterpret_cast<Address*>(
+        Assembler::target_compressed_address_at(pc_, constant_pool_)));
   } else {
     DCHECK(IsCodeTarget(rmode_));
     return origin->code_target_object_handle_at(pc_);
@@ -651,9 +678,14 @@ Handle<HeapObject> RelocInfo::target_object_handle(Assembler* origin) {
 void RelocInfo::set_target_object(Heap* heap, HeapObject target,
                                   WriteBarrierMode write_barrier_mode,
                                   ICacheFlushMode icache_flush_mode) {
-  DCHECK(IsCodeTarget(rmode_) || IsFullEmbeddedObject(rmode_));
-  Assembler::set_target_address_at(pc_, constant_pool_, target.ptr(),
-                                   icache_flush_mode);
+  DCHECK(IsCodeTarget(rmode_) || IsEmbeddedObjectMode(rmode_));
+  if (IsCompressedEmbeddedObject(rmode_)) {
+    Assembler::set_target_address_at(pc_, constant_pool_, target.ptr(),
+                                     icache_flush_mode);
+  } else {
+    Assembler::set_target_address_at(pc_, constant_pool_, target.ptr(),
+                                     icache_flush_mode);
+  }
   if (write_barrier_mode == UPDATE_WRITE_BARRIER && !host().is_null()) {
     WriteBarrierForCode(host(), this, target);
   }
@@ -701,6 +733,7 @@ Address RelocInfo::target_off_heap_target() {
 }
 
 void RelocInfo::WipeOut() {
+  // TODO(solanes): Why is compressed embedded not reaching here?
   DCHECK(IsFullEmbeddedObject(rmode_) || IsCodeTarget(rmode_) ||
          IsRuntimeEntry(rmode_) || IsExternalReference(rmode_) ||
          IsInternalReference(rmode_) || IsOffHeapTarget(rmode_));
