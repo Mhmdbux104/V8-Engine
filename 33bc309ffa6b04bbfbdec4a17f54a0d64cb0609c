@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8755beb3_84d16160",
+        "filename": "src/compiler/csa-load-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-05-31T12:39:49Z",
+      "side": 1,
+      "message": "Nit: Are the braces necessary?",
+      "range": {
+        "startLine": 24,
+        "startChar": 11,
+        "endLine": 24,
+        "endChar": 22
+      },
+      "revId": "33bc309ffa6b04bbfbdec4a17f54a0d64cb0609c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7870cd2_839ff0b4",
+        "filename": "src/compiler/csa-load-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-05-31T12:39:49Z",
+      "side": 1,
+      "message": "Why DebugBreak and DebugAbort propagate the input state? Is it so that we can continue executing after DebugBreak in gdb?",
+      "range": {
+        "startLine": 63,
+        "startChar": 13,
+        "endLine": 63,
+        "endChar": 38
+      },
+      "revId": "33bc309ffa6b04bbfbdec4a17f54a0d64cb0609c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
