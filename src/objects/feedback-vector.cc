@@ -962,20 +962,23 @@ int FeedbackNexus::ExtractMaps(MapHandles* maps) const {
     HeapObject heap_object;
     for (int i = 0; i < array.length(); i += increment) {
       DCHECK(array.Get(i)->IsWeakOrCleared());
-      if (array.Get(i)->GetHeapObjectIfWeak(&heap_object)) {
+      if (array.Get(i)->GetHeapObjectIfWeak(&heap_object) &&
+          !array.Get(i + 1)->IsCleared()) {
         Map map = Map::cast(heap_object);
         maps->push_back(handle(map, isolate));
         found++;
       }
     }
     return found;
-  } else if (feedback->GetHeapObjectIfWeak(&heap_object)) {
+  } else if (feedback->GetHeapObjectIfWeak(&heap_object) &&
+             !GetFeedbackExtra()->IsCleared()) {
     Map map = Map::cast(heap_object);
     maps->push_back(handle(map, isolate));
     return 1;
   } else if (feedback->GetHeapObjectIfStrong(&heap_object) &&
              heap_object ==
-                 heap_object.GetReadOnlyRoots().premonomorphic_symbol()) {
+                 heap_object.GetReadOnlyRoots().premonomorphic_symbol() &&
+             !GetFeedbackExtra()->IsCleared()) {
     if (GetFeedbackExtra()->GetHeapObjectIfWeak(&heap_object)) {
       Map map = Map::cast(heap_object);
       maps->push_back(handle(map, isolate));
