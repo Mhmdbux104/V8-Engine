@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "aa92293a_44e86023",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6164,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-05-31T13:12:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6df0106a_0e224e52",
+      "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5511f698_4b9d10e2",
         "filename": "src/compiler/wasm-compiler.h",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "5f3cdbf5_fb661c50",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-05-31T13:12:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5511f698_4b9d10e2",
+      "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01ad2dbf_95accb75",
         "filename": "src/compiler/wasm-compiler.h",
         "patchSetId": 5
@@ -47,6 +83,24 @@
       "writtenOn": "2019-05-28T12:09:32Z",
       "side": 1,
       "message": "Do we have numbers showing that sloppy is indeed the common mode (not strict)? Did you check this for several sites?\nI am wondering whether we should have the distinction between sloppy and strict anyway, or whether the code could just check this on the callable object.\nBen, do you know how expensive it would be to check for strict/sloppy at runtime?",
+      "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9e75bd7_020d7b93",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-05-31T13:12:56Z",
+      "side": 1,
+      "message": "I checked with Zen Garden and Google Earth. In both cases sloppy seems to be the most common.",
+      "parentUuid": "01ad2dbf_95accb75",
       "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "eb7e6fe7_e8db8d73",
+        "filename": "src/wasm/function-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-05-31T13:12:56Z",
+      "side": 1,
+      "message": "The problem is with imported functions which are math intrinsics. They also have requested_tier \u003d\u003d kNone and cannot be differentiated from a wrapper based on their index, but their code kind is kFunction, not kWasmToJsWrapper. As discussed I am replacing the kind field with a bool field to at least avoid this include.",
+      "parentUuid": "6c7c08aa_c573dee1",
+      "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93eb2896_1a330fbc",
         "filename": "src/wasm/function-compiler.h",
         "patchSetId": 5
@@ -84,6 +156,24 @@
       "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9850e68_cf1f0e85",
+        "filename": "src/wasm/function-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-05-31T13:12:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93eb2896_1a330fbc",
+      "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "9652652b_56804eff",
+        "filename": "src/wasm/function-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-05-31T13:12:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69e38382_5271c949",
+      "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05928e14_e73a16a5",
         "filename": "src/wasm/function-compiler.h",
         "patchSetId": 5
@@ -118,6 +226,24 @@
       "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6881ea1e_f9e1df64",
+        "filename": "src/wasm/function-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-05-31T13:12:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05928e14_e73a16a5",
+      "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "ea206cd0_6d27bf60",
+        "filename": "src/wasm/function-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-05-31T13:12:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44049f8f_11b95ebc",
+      "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd0c19c1_fca2ac62",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 5
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "fbeee381_833ba1a8",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-05-31T13:12:56Z",
+      "side": 1,
+      "message": "You\u0027re right, the data-race this modification scope was meant to prevent should not happen here, only at instantiation.",
+      "parentUuid": "fd0c19c1_fca2ac62",
+      "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8eed05e6_b79a84d7",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 5
@@ -166,6 +328,24 @@
       "writtenOn": "2019-05-28T12:09:32Z",
       "side": 1,
       "message": "This is a bit unrelated to this CL, but for import wrappers you can actually drop this. We don\u0027t ever decrease the ref count of import wrappers anyway.",
+      "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec857cc2_52a8a572",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-05-31T13:12:56Z",
+      "side": 1,
+      "message": "Removing it leads to crashes. I am leaving it here until we figure this out.",
+      "parentUuid": "8eed05e6_b79a84d7",
       "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "f220200c_f00c259e",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-05-31T13:12:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b79f475c_78507f88",
+      "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19ed6361_bb4aa391",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 5
@@ -203,6 +401,24 @@
       "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec4ead86_f47f2310",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-05-31T13:12:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19ed6361_bb4aa391",
+      "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -223,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "07678e52_69629276",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1901,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-05-31T13:12:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a7270f4_d5b72fe7",
+      "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d0ab1ac_a221c553",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 5
@@ -237,6 +471,24 @@
       "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca432848_8edee477",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2209,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-05-31T13:12:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d0ab1ac_a221c553",
+      "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -271,6 +523,24 @@
       "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e6a5ed3_25e070f2",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-05-31T13:12:56Z",
+      "side": 1,
+      "message": "See other reply.",
+      "parentUuid": "6447bbc9_5ca6e936",
+      "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
