@@ -308,10 +308,13 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // Return the address in the constant pool of the code target address used by
   // the branch/call instruction at pc.
   inline static Address target_pointer_address_at(Address pc);
+  inline static Address target_pointer_compressed_address_at(Address pc);
 
   // Read/Modify the code target address in the branch/call instruction at pc.
   // The isolate argument is unused (and may be nullptr) when skipping flushing.
   inline static Address target_address_at(Address pc, Address constant_pool);
+  inline static Address target_compressed_address_at(Address pc,
+                                                     Address constant_pool);
   inline static void set_target_address_at(
       Address pc, Address constant_pool, Address target,
       ICacheFlushMode icache_flush_mode = FLUSH_ICACHE_IF_NEEDED);

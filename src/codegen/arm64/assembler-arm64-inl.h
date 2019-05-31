@@ -488,10 +488,27 @@ Address Assembler::target_address_at(Address pc, Address constant_pool) {
   Instruction* instr = reinterpret_cast<Instruction*>(pc);
   if (instr->IsLdrLiteralX()) {
     return Memory<Address>(target_pointer_address_at(pc));
+  } else if (instr->IsLdrLiteralW()) {
+    // TODO(solanes): delete this else if when we are passing the compressed
+    // RelocInfo along
+    return Memory<Address>(target_pointer_compressed_address_at(pc));
   } else {
     DCHECK(instr->IsBranchAndLink() || instr->IsUnconditionalBranch());
     return reinterpret_cast<Address>(instr->ImmPCOffsetTarget());
   }
+}
+
+Address Assembler::target_pointer_compressed_address_at(Address pc) {
+  Instruction* instr = reinterpret_cast<Instruction*>(pc);
+  DCHECK(instr->IsLdrLiteralW());
+  return reinterpret_cast<Address>(instr->ImmPCOffsetTarget());
+}
+
+Address Assembler::target_compressed_address_at(Address pc,
+                                                Address constant_pool) {
+  Instruction* instr = reinterpret_cast<Instruction*>(pc);
+  DCHECK(instr->IsLdrLiteralW());
+  return Memory<Address>(target_pointer_compressed_address_at(pc));
 }
 
 Handle<Code> Assembler::code_target_object_handle_at(Address pc) {
@@ -571,6 +588,8 @@ void Assembler::set_target_address_at(Address pc, Address constant_pool,
     // in this case, only the constant pool contents change. The instruction
     // accessing the constant pool remains unchanged, so a flush is not
     // required.
+  } else if (instr->IsLdrLiteralW()) {
+    Memory<Address>(target_pointer_compressed_address_at(pc)) = target;
   } else {
     DCHECK(instr->IsBranchAndLink() || instr->IsUnconditionalBranch());
     if (target == 0) {
@@ -630,11 +649,19 @@ Address RelocInfo::constant_pool_entry_address() {
 
 HeapObject RelocInfo::target_object() {
   DCHECK(IsCodeTarget(rmode_) || IsFullEmbeddedObject(rmode_));
+  if (IsCompressedEmbeddedObject(rmode_)) {
+    return HeapObject::cast(
+        Object(Assembler::target_compressed_address_at(pc_, constant_pool_)));
+  }
   return HeapObject::cast(
       Object(Assembler::target_address_at(pc_, constant_pool_)));
 }
 
 HeapObject RelocInfo::target_object_no_host(Isolate* isolate) {
+  if (IsCompressedEmbeddedObject(rmode_)) {
+    return HeapObject::cast(
+        Object(Assembler::target_compressed_address_at(pc_, constant_pool_)));
+  }
   return target_object();
 }
 
@@ -642,6 +669,9 @@ Handle<HeapObject> RelocInfo::target_object_handle(Assembler* origin) {
   if (IsFullEmbeddedObject(rmode_)) {
     return Handle<HeapObject>(reinterpret_cast<Address*>(
         Assembler::target_address_at(pc_, constant_pool_)));
+  } else if (IsCompressedEmbeddedObject(rmode_)) {
+    return Handle<HeapObject>(reinterpret_cast<Address*>(
+        Assembler::target_compressed_address_at(pc_, constant_pool_)));
   } else {
     DCHECK(IsCodeTarget(rmode_));
     return origin->code_target_object_handle_at(pc_);
