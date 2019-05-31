@@ -930,27 +930,29 @@ WasmCode* NativeModule::PublishCode(std::unique_ptr<WasmCode> code) {
   return PublishCodeLocked(std::move(code));
 }
 
-namespace {
-WasmCode::Kind GetCodeKindForExecutionTier(ExecutionTier tier) {
-  switch (tier) {
-    case ExecutionTier::kInterpreter:
-      return WasmCode::Kind::kInterpreterEntry;
-    case ExecutionTier::kLiftoff:
-    case ExecutionTier::kTurbofan:
-      return WasmCode::Kind::kFunction;
-    case ExecutionTier::kNone:
-      UNREACHABLE();
+WasmCode::Kind GetCodeKind(const WasmCompilationResult& result) {
+  if (result.is_wasm_to_js_wrapper) {
+    return WasmCode::Kind::kWasmToJsWrapper;
+  } else {
+    switch (result.result_tier) {
+      case ExecutionTier::kInterpreter:
+        return WasmCode::Kind::kInterpreterEntry;
+      case ExecutionTier::kLiftoff:
+      case ExecutionTier::kTurbofan:
+        return WasmCode::Kind::kFunction;
+      case ExecutionTier::kNone:
+        UNREACHABLE();
+    }
   }
 }
-}  // namespace
 
 WasmCode* NativeModule::PublishCodeLocked(std::unique_ptr<WasmCode> code) {
   // The caller must hold the {allocation_mutex_}, thus we fail to lock it here.
   DCHECK(!allocation_mutex_.TryLock());
 
-  if (!code->IsAnonymous()) {
+  if (!code->IsAnonymous() &&
+      code->index() >= module_->num_imported_functions) {
     DCHECK_LT(code->index(), num_functions());
-    DCHECK_LE(module_->num_imported_functions, code->index());
 
     // Assume an order of execution tiers that represents the quality of their
     // generated code.
@@ -1416,9 +1418,8 @@ std::vector<WasmCode*> NativeModule::AddCompiledCode(
     generated_code.emplace_back(AddCodeWithCodeSpace(
         result.func_index, result.code_desc, result.frame_slot_count,
         result.tagged_parameter_slots, std::move(result.protected_instructions),
-        std::move(result.source_positions),
-        GetCodeKindForExecutionTier(result.result_tier), result.result_tier,
-        this_code_space));
+        std::move(result.source_positions), GetCodeKind(result),
+        result.result_tier, this_code_space));
   }
   DCHECK_EQ(0, code_space.size());
 

@@ -45,6 +45,8 @@ class WasmImportWrapperCache {
     base::MutexGuard guard_;
   };
 
+  V8_EXPORT_PRIVATE WasmCode*& operator[](const CacheKey& key);
+
   // Assumes the key exists in the map.
   V8_EXPORT_PRIVATE WasmCode* Get(compiler::WasmImportCallKind kind,
                                   FunctionSig* sig) const;
