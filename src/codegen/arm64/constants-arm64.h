@@ -28,7 +28,7 @@ STATIC_ASSERT(sizeof(1) == sizeof(int32_t));
 namespace v8 {
 namespace internal {
 
-constexpr size_t kMaxPCRelativeCodeRangeInMB = 128;
+constexpr size_t kMaxPCRelativeCodeRangeSize = 128 * MB;
 
 constexpr uint8_t kInstrSize = 4;
 constexpr uint8_t kInstrSizeLog2 = 2;

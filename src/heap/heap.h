@@ -251,9 +251,10 @@ class Heap {
       256 * MB * kPointerMultiplier;
 
   // These constants control heap configuration based on the physical memory.
-  static const size_t kPhysicalMemoryToOldSpaceRatio = 4;
-  static const size_t kOldSpaceToSemiSpaceRatio = 128;
-  static const size_t kOldSpaceToSemiSpaceRatioLowMemory = 256;
+  static const size_t kPhysicalMemoryToOldGenerationRatio = 4;
+  static const size_t kOldGenerationToSemiSpaceRatio = 128;
+  static const size_t kOldGenerationToSemiSpaceRatioLowMemory = 256;
+  static const size_t kNewLargeObjectSpaceToSemiSpaceRatio = 1;
   static const size_t kLowMemory = 512 * MB;
   static const size_t kMinSemiSpaceSize = 512 * KB * kPointerMultiplier;
   static const size_t kMaxSemiSpaceSize = 8192 * KB * kPointerMultiplier;
@@ -623,13 +624,7 @@ class Heap {
   // Initialization. ===========================================================
   // ===========================================================================
 
-  // Configure heap sizes
-  // max_semi_space_size_in_kb: maximum semi-space size in KB
-  // max_old_generation_size_in_mb: maximum old generation size in MB
-  // code_range_size_in_mb: code range size in MB
-  void ConfigureHeap(size_t max_semi_space_size_in_kb,
-                     size_t max_old_generation_size_in_mb,
-                     size_t code_range_size_in_mb);
+  void ConfigureHeap(const v8::ResourceConstraints& constraints);
   void ConfigureHeapDefault();
 
   // Prepares the heap, setting up for deserialization.
@@ -1046,9 +1041,15 @@ class Heap {
   size_t InitialSemiSpaceSize() { return initial_semispace_size_; }
   size_t MaxOldGenerationSize() { return max_old_generation_size_; }
 
-  V8_EXPORT_PRIVATE static void ComputeMaxSpaceSizes(uint64_t physical_memory,
-                                                     size_t* old_space_size,
-                                                     size_t* semi_space_size);
+  V8_EXPORT_PRIVATE static size_t HeapSizeFromPhysicalMemory(
+      uint64_t physical_memory);
+  V8_EXPORT_PRIVATE static void GenerationSizesFromHeapSize(
+      size_t heap_size, size_t* young_generation_size,
+      size_t* old_generation_size);
+  V8_EXPORT_PRIVATE static size_t YoungGenerationSizeFromSemiSpaceSize(
+      size_t semi_space_size);
+  V8_EXPORT_PRIVATE static size_t SemiSpaceSizeFromYoungGenerationSize(
+      size_t young_generation_size);
 
   // Returns the capacity of the heap in bytes w/o growing. Heap grows when
   // more spaces are needed until it reaches the limit.

@@ -701,7 +701,7 @@ class VFPRegisters {
 };
 
 // Relative jumps on ARM can address ±32 MB.
-constexpr size_t kMaxPCRelativeCodeRangeInMB = 32;
+constexpr size_t kMaxPCRelativeCodeRangeSize = 32 * MB;
 
 }  // namespace internal
 }  // namespace v8

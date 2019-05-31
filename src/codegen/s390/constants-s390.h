@@ -29,7 +29,7 @@
 namespace v8 {
 namespace internal {
 
-constexpr size_t kMaxPCRelativeCodeRangeInMB = 4096;
+constexpr size_t kMaxPCRelativeCodeRangeSize = 4096 * MB;
 
 // Number of registers
 const int kNumRegisters = 16;

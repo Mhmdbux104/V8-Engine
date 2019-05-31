@@ -14,7 +14,7 @@ namespace internal {
 // TODO(sigurds): Choose best value.
 constexpr int kRootRegisterBias = 128;
 
-constexpr size_t kMaxPCRelativeCodeRangeInMB = 2048;
+constexpr size_t kMaxPCRelativeCodeRangeSize = 2048u * MB;
 }  // namespace internal
 }  // namespace v8
 

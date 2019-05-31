@@ -102,7 +102,7 @@ namespace v8 {
 namespace internal {
 
 // TODO(sigurds): Change this value once we use relative jumps.
-constexpr size_t kMaxPCRelativeCodeRangeInMB = 0;
+constexpr size_t kMaxPCRelativeCodeRangeSize = 0;
 
 // -----------------------------------------------------------------------------
 // Registers and FPURegisters.
