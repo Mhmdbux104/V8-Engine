@@ -47,9 +47,10 @@ Handle<JSObject> CallOptimization::LookupHolderOfExpectedType(
     *holder_lookup = kHolderIsReceiver;
     return Handle<JSObject>::null();
   }
-  if (object_map->has_hidden_prototype()) {
-    JSObject raw_prototype = JSObject::cast(object_map->prototype());
-    Handle<JSObject> prototype(raw_prototype, raw_prototype.GetIsolate());
+  if (object_map->IsJSGlobalProxyMap()) {
+    JSGlobalObject raw_prototype =
+        JSGlobalObject::cast(object_map->prototype());
+    Handle<JSGlobalObject> prototype(raw_prototype, raw_prototype.GetIsolate());
     object_map = handle(prototype->map(), prototype->GetIsolate());
     if (expected_receiver_type_->IsTemplateFor(*object_map)) {
       *holder_lookup = kHolderFound;
@@ -59,7 +60,6 @@ Handle<JSObject> CallOptimization::LookupHolderOfExpectedType(
   *holder_lookup = kHolderNotFound;
   return Handle<JSObject>::null();
 }
-
 
 bool CallOptimization::IsCompatibleReceiver(Handle<Object> receiver,
                                             Handle<JSObject> holder) const {
