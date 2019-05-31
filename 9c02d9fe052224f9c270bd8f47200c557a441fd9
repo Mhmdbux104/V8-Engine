@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3d0dd3c0_97deaf56",
+        "filename": "src/builtins/proxy-is-extensible.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-05-31T20:19:55Z",
+      "side": 1,
+      "message": "yeah, torque will do UnsafeCast. Removed, i think it is redundant too",
+      "parentUuid": "1c8683c0_603dcee5",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 29
+      },
+      "revId": "9c02d9fe052224f9c270bd8f47200c557a441fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "137c78cd_d8dd056b",
         "filename": "src/builtins/proxy-is-extensible.tq",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "efb8bb65_3fc9ceea",
+        "filename": "src/builtins/proxy-is-extensible.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-05-31T20:19:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "137c78cd_d8dd056b",
+      "range": {
+        "startLine": 31,
+        "startChar": 46,
+        "endLine": 31,
+        "endChar": 49
+      },
+      "revId": "9c02d9fe052224f9c270bd8f47200c557a441fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "633a9d81_99112262",
         "filename": "src/runtime/runtime-object.cc",
         "patchSetId": 4
@@ -62,6 +110,24 @@
       "revId": "9c02d9fe052224f9c270bd8f47200c557a441fd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5aaeeb49_5d252a62",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-05-31T20:19:55Z",
+      "side": 1,
+      "message": "That\u0027s a nice catch! I fixed this and added a test for this as well",
+      "parentUuid": "633a9d81_99112262",
+      "revId": "9c02d9fe052224f9c270bd8f47200c557a441fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "4b57896d_dabd1422",
+        "filename": "test/mjsunit/es6/proxies-prevent-extensions.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-05-31T20:19:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7b68d7e_527b5305",
+      "range": {
+        "startLine": 129,
+        "startChar": 33,
+        "endLine": 129,
+        "endChar": 34
+      },
+      "revId": "9c02d9fe052224f9c270bd8f47200c557a441fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ec7c957_4323cb75",
         "filename": "test/mjsunit/es6/proxies-prevent-extensions.js",
         "patchSetId": 4
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "1d810f81_afb3c7fc",
+        "filename": "test/mjsunit/es6/proxies-prevent-extensions.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-05-31T20:19:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ec7c957_4323cb75",
+      "range": {
+        "startLine": 150,
+        "startChar": 40,
+        "endLine": 150,
+        "endChar": 41
+      },
+      "revId": "9c02d9fe052224f9c270bd8f47200c557a441fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f16cdc2_b6fa0ad4",
         "filename": "test/mjsunit/es6/proxies-prevent-extensions.js",
         "patchSetId": 4
@@ -131,6 +245,30 @@
       "revId": "9c02d9fe052224f9c270bd8f47200c557a441fd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54dac896_391d606b",
+        "filename": "test/mjsunit/es6/proxies-prevent-extensions.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-05-31T20:19:55Z",
+      "side": 1,
+      "message": "AFAIK, Reflect.preventExtensions and Object.preventExtensions is doing the same thing except that Reflect.preventExtensions return boolean and Object.preventExtensions return the object itself.",
+      "parentUuid": "9f16cdc2_b6fa0ad4",
+      "range": {
+        "startLine": 161,
+        "startChar": 14,
+        "endLine": 161,
+        "endChar": 21
+      },
+      "revId": "9c02d9fe052224f9c270bd8f47200c557a441fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
