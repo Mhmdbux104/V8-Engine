@@ -556,7 +556,7 @@ class BaseTestRunner(object):
       if not utils.GuessOS() in ['macos', 'windows']:
         # LSAN is not available on mac and windows.
         asan_options.append('detect_leaks=1')
-      else:
+      else: 
         asan_options.append('detect_leaks=0')
       os.environ['ASAN_OPTIONS'] = ":".join(asan_options)
 
