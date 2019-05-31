@@ -168,6 +168,7 @@ void DisableSignalStackDump() {
   g_dump_stack_in_signal_handler = false;
 }
 
+__attribute__((no_sanitize("address")))
 StackTrace::StackTrace() {
   // When walking our own stack, use CaptureStackBackTrace().
   count_ = CaptureStackBackTrace(0, arraysize(trace_), trace_, nullptr);
