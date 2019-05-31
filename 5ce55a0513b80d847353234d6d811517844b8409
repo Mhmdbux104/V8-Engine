@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "439fd95c_35233628",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1322339
+      },
+      "writtenOn": "2019-05-31T02:02:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ea744b2d_d15a7e3c",
+      "revId": "5ce55a0513b80d847353234d6d811517844b8409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8982443_dce58440",
         "filename": "src/builtins/base.tq",
         "patchSetId": 4
