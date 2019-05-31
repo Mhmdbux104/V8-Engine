@@ -178,8 +178,13 @@ class MessageBuffer : public StringBuffer {
         m_serialized.reset(
             new BinaryStringBuffer(m_message->serializeToBinary()));
       } else {
-        m_serialized =
-            StringBuffer::create(toStringView(m_message->serializeToJSON()));
+        std::vector<uint8_t> cbor = m_message->serializeToBinary();
+        std::vector<uint8_t> json;
+        IPEStatus status = ConvertCBORToJSON(SpanFrom(cbor), &json);
+        DCHECK(status.ok());
+        String16 string16(reinterpret_cast<const char*>(json.data()),
+                          json.size());
+        m_serialized = StringBufferImpl::adopt(string16);
       }
       m_message.reset(nullptr);
     }
@@ -357,20 +362,29 @@ void V8InspectorSessionImpl::reportAllContexts(V8RuntimeAgentImpl* agent) {
 
 void V8InspectorSessionImpl::dispatchProtocolMessage(
     const StringView& message) {
-  bool binary_protocol = IsCBORMessage(message);
-  if (binary_protocol) {
+  using ::v8_inspector_protocol_encoding::span;
+  using ::v8_inspector_protocol_encoding::SpanFrom;
+  span<uint8_t> cbor;
+  std::vector<uint8_t> converted_cbor;
+  if (IsCBORMessage(message)) {
     use_binary_protocol_ = true;
     m_state->setBoolean("use_binary_protocol", true);
-  }
-
-  int callId;
-  std::unique_ptr<protocol::Value> parsed_message;
-  if (binary_protocol) {
-    parsed_message = protocol::Value::parseBinary(
-        message.characters8(), static_cast<unsigned>(message.length()));
+    cbor = span<uint8_t>(message.characters8(), message.length());
   } else {
-    parsed_message = protocol::StringUtil::parseJSON(message);
+    IPEStatus status =
+        message.is8Bit()
+            ? ConvertJSONToCBOR(
+                  span<uint8_t>(message.characters8(), message.length()),
+                  &converted_cbor)
+            : ConvertJSONToCBOR(
+                  span<uint16_t>(message.characters16(), message.length()),
+                  &converted_cbor);
+    if (!status.ok()) return;
+    cbor = SpanFrom(converted_cbor);
   }
+  int callId;
+  std::unique_ptr<protocol::Value> parsed_message =
+      protocol::Value::parseBinary(cbor.data(), cbor.size());
   String16 method;
   if (m_dispatcher.parseCommand(parsed_message.get(), &callId, &method)) {
     // Pass empty string instead of the actual message to save on a conversion.
