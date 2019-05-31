@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "923f3877_a9a1da46",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1755,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-31T01:47:48Z",
+      "side": 1,
+      "message": "I see, that change is fine with me.",
+      "parentUuid": "47ad6362_c10cece8",
+      "revId": "a7878d4c0da444274a9091347a6133c79bf392ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74c964c8_915a54a3",
         "filename": "src/objects/js-module.cc",
         "patchSetId": 5
@@ -400,6 +418,30 @@
     },
     {
       "key": {
+        "uuid": "aadfa104_91a1a091",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-31T01:47:48Z",
+      "side": 1,
+      "message": "Can\u0027t you simply add Module to INSTANCE_TYPE_CHECKERS_SINGLE_BASE as well? And move it to ...RANGE later on.\n\nI wanted to try it myself but the code doesn\u0027t compile at the moment.",
+      "parentUuid": "9761827a_d8c264fb",
+      "range": {
+        "startLine": 80,
+        "startChar": 22,
+        "endLine": 80,
+        "endChar": 32
+      },
+      "revId": "a7878d4c0da444274a9091347a6133c79bf392ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c7061d3_fb8176bb",
         "filename": "src/objects/module.cc",
         "patchSetId": 5
@@ -517,6 +559,24 @@
       "side": 1,
       "message": "The crash I was seeing was apparently an artifact from bad partial builds; it went away after an \u0027autoninja -t clean\u0027 and a rebuild.\n\nI\u0027m wondering though, why is it preferable to no longer have JSModule/SourceTextModule be a struct?  Moving it out of STRUCT_LIST_GENERATOR required manually creating a bunch of boilerplate that had been previously created for us via the various STRUCT macros.",
       "parentUuid": "28ae9562_43135789",
+      "revId": "a7878d4c0da444274a9091347a6133c79bf392ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79920e87_8aeca3f6",
+        "filename": "src/objects/module.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-05-31T01:47:48Z",
+      "side": 1,
+      "message": "We can\u0027t have Module be a Struct because it will not have its own instance type. And we want SourceTextModule be a subclass of Module, so I don\u0027t see how this would work. But maybe it\u0027s possible to reuse some of the STRUCT macros, feel free to try.",
+      "parentUuid": "1a1b2abf_ebee9b5b",
       "revId": "a7878d4c0da444274a9091347a6133c79bf392ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
