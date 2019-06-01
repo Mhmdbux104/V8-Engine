@@ -5606,6 +5606,10 @@ bool v8::V8::InitializeICUDefaultLocation(const char* exec_path,
   return i::InitializeICUDefaultLocation(exec_path, icu_data_file);
 }
 
+bool v8::V8::AddICULocaleData(const char* icu_data_file) {
+  return i::AddICULocaleData(icu_data_file);
+}
+
 void v8::V8::InitializeExternalStartupData(const char* directory_path) {
   i::InitializeExternalStartupData(directory_path);
 }
@@ -7893,6 +7897,13 @@ void Isolate::SetHostInitializeImportMetaObjectCallback(
     HostInitializeImportMetaObjectCallback callback) {
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->SetHostInitializeImportMetaObjectCallback(callback);
+}
+
+void Isolate::SetMissingLocaleDataHandler(MissingLocaleDataCallback that) {
+#ifdef V8_INTL_SUPPORT
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  isolate->SetMissingLocaleDataHandler(that);
+#endif  // V8_INTL_SUPPORT
 }
 
 void Isolate::SetPrepareStackTraceCallback(PrepareStackTraceCallback callback) {

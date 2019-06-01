@@ -1131,7 +1131,6 @@ class Isolate final : private HiddenFactory {
   V8_EXPORT_PRIVATE void set_date_cache(DateCache* date_cache);
 
 #ifdef V8_INTL_SUPPORT
-
   const std::string& default_locale() { return default_locale_; }
 
   void ResetDefaultLocale() { default_locale_.clear(); }
@@ -1151,6 +1150,16 @@ class Isolate final : private HiddenFactory {
                                std::shared_ptr<icu::UMemory> obj);
   void clear_cached_icu_object(ICUObjectCacheType cache_type);
 
+  void SetMissingLocaleDataHandler(
+      v8::Isolate::MissingLocaleDataCallback callback) {
+    missing_locale_data_callback_ = callback;
+  }
+
+  void MissingLocaleData(const char* locale) {
+    if (missing_locale_data_callback_ != nullptr) {
+      missing_locale_data_callback_(locale);
+    }
+  }
 #endif  // V8_INTL_SUPPORT
 
   static const int kProtectorValid = 1;
@@ -1686,8 +1695,9 @@ class Isolate final : private HiddenFactory {
   unibrow::Mapping<unibrow::CanonicalizationRange> jsregexp_canonrange_;
   unibrow::Mapping<unibrow::Ecma262Canonicalize>
       regexp_macro_assembler_canonicalize_;
+  missing_locale
 #endif  // !V8_INTL_SUPPORT
-  RegExpStack* regexp_stack_ = nullptr;
+      RegExpStack* regexp_stack_ = nullptr;
   std::vector<int> regexp_indices_;
   DateCache* date_cache_ = nullptr;
   base::RandomNumberGenerator* random_number_generator_ = nullptr;
@@ -1715,6 +1725,8 @@ class Isolate final : private HiddenFactory {
                      ICUObjectCacheTypeHash>
       icu_object_cache_;
 
+  v8::Isolate::MissingLocaleDataCallback missing_locale_data_callback_ =
+      nullptr;
 #endif  // V8_INTL_SUPPORT
 
   // Whether the isolate has been created for snapshotting.

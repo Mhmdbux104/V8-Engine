@@ -7637,6 +7637,15 @@ class V8_EXPORT Isolate {
       AbortOnUncaughtExceptionCallback callback);
 
   /**
+   * Custom callback used by embedders to aware the event of missing locale
+   * data. The embedder could then decide to locate the missing locale data
+   * from external resources, download, install, and call xxx to install
+   * additional locale data.
+   */
+  typedef void (*MissingLocaleDataCallback)(const char* locale);
+  void SetMissingLocaleDataHandler(MissingLocaleDataCallback that);
+
+  /**
    * This specifies the callback called by the upcoming dynamic
    * import() language feature to load modules.
    */
@@ -8662,6 +8671,14 @@ class V8_EXPORT V8 {
    */
   static bool InitializeICUDefaultLocation(const char* exec_path,
                                            const char* icu_data_file = nullptr);
+
+  /**
+   * Add additional locale data for ICU library bundled with V8. Returns true on
+   * success.
+   *
+   * The location of the data file has to be provided.
+   */
+  static bool AddICULocaleData(const char* icu_data_file = nullptr);
 
   /**
    * Initialize the external startup data. The embedder only needs to

@@ -798,6 +798,10 @@ MaybeLocal<Promise> Shell::HostImportModuleDynamically(
   return MaybeLocal<Promise>();
 }
 
+void Shell::MissingLocaleDataCallback(const char* locale) {
+  printf("MissingLocaleData %s\n", locale);
+}
+
 void Shell::HostInitializeImportMetaObject(Local<Context> context,
                                            Local<Module> module,
                                            Local<Object> meta) {
@@ -2508,6 +2512,7 @@ void SourceGroup::ExecuteInThread() {
       Shell::HostImportModuleDynamically);
   isolate->SetHostInitializeImportMetaObjectCallback(
       Shell::HostInitializeImportMetaObject);
+  isolate->SetMissingLocaleDataHandler(Shell::MissingLocaleDataCallback);
   Shell::SetWaitUntilDone(isolate, false);
   D8Console console(isolate);
   debug::SetConsoleDelegate(isolate, &console);
@@ -2645,6 +2650,7 @@ void Worker::ExecuteInThread() {
       Shell::HostImportModuleDynamically);
   isolate->SetHostInitializeImportMetaObjectCallback(
       Shell::HostInitializeImportMetaObject);
+  isolate->SetMissingLocaleDataHandler(Shell::MissingLocaleDataCallback);
   D8Console console(isolate);
   debug::SetConsoleDelegate(isolate, &console);
   {
@@ -2825,6 +2831,9 @@ bool Shell::SetOptions(int argc, char* argv[]) {
       argv[i] = nullptr;
     } else if (strncmp(argv[i], "--icu-data-file=", 16) == 0) {
       options.icu_data_file = argv[i] + 16;
+      argv[i] = nullptr;
+    } else if (strncmp(argv[i], "--icu-extra-data-file=", 22) == 0) {
+      options.icu_extra_data_file = argv[i] + 22;
       argv[i] = nullptr;
 #ifdef V8_USE_EXTERNAL_STARTUP_DATA
     } else if (strncmp(argv[i], "--natives_blob=", 15) == 0) {
@@ -3432,6 +3441,7 @@ int Shell::Main(int argc, char* argv[]) {
       Shell::HostImportModuleDynamically);
   isolate->SetHostInitializeImportMetaObjectCallback(
       Shell::HostInitializeImportMetaObject);
+  isolate->SetMissingLocaleDataHandler(Shell::MissingLocaleDataCallback);
 
   D8Console console(isolate);
   {
@@ -3489,6 +3499,7 @@ int Shell::Main(int argc, char* argv[]) {
           Shell::HostImportModuleDynamically);
       isolate2->SetHostInitializeImportMetaObjectCallback(
           Shell::HostInitializeImportMetaObject);
+      isolate2->SetMissingLocaleDataHandler(Shell::MissingLocaleDataCallback);
       {
         D8Console console(isolate2);
         Initialize(isolate2);

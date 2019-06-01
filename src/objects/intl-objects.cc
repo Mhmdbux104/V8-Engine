@@ -1231,7 +1231,8 @@ Maybe<Intl::NumberFormatDigitOptions> Intl::SetNumberFormatDigitOptions(
 namespace {
 
 // ecma402/#sec-bestavailablelocale
-std::string BestAvailableLocale(const std::set<std::string>& available_locales,
+std::string BestAvailableLocale(Isolate* isolate,
+                                const std::set<std::string>& available_locales,
                                 const std::string& locale) {
   // 1. Let candidate be locale.
   std::string candidate = locale;
@@ -1243,6 +1244,8 @@ std::string BestAvailableLocale(const std::set<std::string>& available_locales,
     if (available_locales.find(candidate) != available_locales.end()) {
       return candidate;
     }
+
+    isolate->MissingLocaleData(candidate.c_str());
 
     // 2.b. Let pos be the character index of the last occurrence of "-"
     //      (U+002D) within candidate. If that character does not occur, return
@@ -1331,7 +1334,7 @@ ParsedLocale ParseBCP47Locale(const std::string& locale) {
 
 // ecma402/#sec-lookupsupportedlocales
 std::vector<std::string> LookupSupportedLocales(
-    const std::set<std::string>& available_locales,
+    Isolate* isolate, const std::set<std::string>& available_locales,
     const std::vector<std::string>& requested_locales) {
   // 1. Let subset be a new empty List.
   std::vector<std::string> subset;
@@ -1346,7 +1349,7 @@ std::vector<std::string> LookupSupportedLocales(
     // 2. b. Let availableLocale be
     //       BestAvailableLocale(availableLocales, noExtensionsLocale).
     std::string available_locale =
-        BestAvailableLocale(available_locales, no_extension_locale);
+        BestAvailableLocale(isolate, available_locales, no_extension_locale);
 
     // 2. c. If availableLocale is not undefined, append locale to the
     //       end of subset.
@@ -1362,9 +1365,9 @@ std::vector<std::string> LookupSupportedLocales(
 // ECMA 402 9.2.8 BestFitSupportedLocales(availableLocales, requestedLocales)
 // https://tc39.github.io/ecma402/#sec-bestfitsupportedlocales
 std::vector<std::string> BestFitSupportedLocales(
-    const std::set<std::string>& available_locales,
+    Isolate* isolate, const std::set<std::string>& available_locales,
     const std::vector<std::string>& requested_locales) {
-  return LookupSupportedLocales(available_locales, requested_locales);
+  return LookupSupportedLocales(isolate, available_locales, requested_locales);
 }
 
 // ecma262 #sec-createarrayfromlist
@@ -1420,14 +1423,14 @@ MaybeHandle<JSObject> SupportedLocales(
   //       requestedLocales).
   if (matcher == Intl::MatcherOption::kBestFit) {
     supported_locales =
-        BestFitSupportedLocales(available_locales, requested_locales);
+        BestFitSupportedLocales(isolate, available_locales, requested_locales);
   } else {
     // 4. Else,
     //    a. Let supportedLocales be LookupSupportedLocales(availableLocales,
     //       requestedLocales).
     DCHECK_EQ(matcher, Intl::MatcherOption::kLookup);
     supported_locales =
-        LookupSupportedLocales(available_locales, requested_locales);
+        LookupSupportedLocales(isolate, available_locales, requested_locales);
   }
 
   // 5. Return CreateArrayFromList(supportedLocales).
@@ -1613,7 +1616,7 @@ std::string LookupMatcher(Isolate* isolate,
     // 2. b. Let availableLocale be
     //       BestAvailableLocale(availableLocales, noExtensionsLocale).
     std::string available_locale =
-        BestAvailableLocale(available_locales, no_extensions_locale);
+        BestAvailableLocale(isolate, available_locales, no_extensions_locale);
 
     // 2. c. If availableLocale is not undefined, append locale to the
     //       end of subset.

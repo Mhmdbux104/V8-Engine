@@ -101,6 +101,17 @@ bool InitializeICU(const char* icu_data_file) {
 #endif
 }
 
+bool AddICULocaleData(const char* icu_data_file) {
+#if !defined(V8_INTL_SUPPORT)
+  return true;
+#else
+  if (!icu_data_file) return false;
+  // TO BE IMPELENTED
+  UErrorCode err = U_ZERO_ERROR;
+  return err == U_ZERO_ERROR;
+#endif
+}
+
 #undef ICU_UTIL_DATA_FILE
 #undef ICU_UTIL_DATA_STATIC
 
