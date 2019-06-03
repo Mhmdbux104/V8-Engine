@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "73286d81_a7b40693",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2303,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-06-03T11:31:24Z",
+      "side": 1,
+      "message": "This would work for wrappers compiled during module compilation. But for wrappers compiled during instantiation the field would be uninitialized.",
+      "parentUuid": "7afb65fe_d80a0c55",
+      "range": {
+        "startLine": 2303,
+        "startChar": 2,
+        "endLine": 2303,
+        "endChar": 69
+      },
+      "revId": "a87b0e7914e35e4b1bed9bb6b56eeb1a9a827ddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4bfee0ea_0dcca87e",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 6
