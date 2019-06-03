@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "8305a37e_15b05dac",
+        "filename": "src/wasm/function-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-06-03T09:06:24Z",
+      "side": 1,
+      "message": "Could you introduce a tier which is wasm-to-js-wrapper, and a tier which is math-intrinsic? Then you could differentiate these cases.",
+      "parentUuid": "eb7e6fe7_e8db8d73",
+      "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93eb2896_1a330fbc",
         "filename": "src/wasm/function-compiler.h",
         "patchSetId": 5
