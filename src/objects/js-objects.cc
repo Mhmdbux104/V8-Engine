@@ -36,6 +36,7 @@
 #include "src/objects/js-collection.h"
 #ifdef V8_INTL_SUPPORT
 #include "src/objects/js-date-time-format.h"
+#include "src/objects/js-display-names.h"
 #endif  // V8_INTL_SUPPORT
 #include "src/objects/js-generator-inl.h"
 #ifdef V8_INTL_SUPPORT
@@ -2134,6 +2135,8 @@ int JSObject::GetHeaderSize(InstanceType type,
       return JSCollator::kSize;
     case JS_INTL_DATE_TIME_FORMAT_TYPE:
       return JSDateTimeFormat::kSize;
+    case JS_INTL_DISPLAY_NAMES_TYPE:
+      return JSDisplayNames::kSize;
     case JS_INTL_LIST_FORMAT_TYPE:
       return JSListFormat::kSize;
     case JS_INTL_LOCALE_TYPE:
@@ -5126,6 +5129,7 @@ bool CanSubclassHaveInobjectProperties(InstanceType instance_type) {
 #ifdef V8_INTL_SUPPORT
     case JS_INTL_COLLATOR_TYPE:
     case JS_INTL_DATE_TIME_FORMAT_TYPE:
+    case JS_INTL_DISPLAY_NAMES_TYPE:
     case JS_INTL_LIST_FORMAT_TYPE:
     case JS_INTL_LOCALE_TYPE:
     case JS_INTL_NUMBER_FORMAT_TYPE:

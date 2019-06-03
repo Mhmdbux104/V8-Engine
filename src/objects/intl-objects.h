@@ -320,6 +320,9 @@ class Intl {
   static const std::set<std::string>& GetAvailableLocalesForLocale();
 
   static const std::set<std::string>& GetAvailableLocalesForDateFormat();
+
+  // Helper functions
+  static bool IsWellFormedCurrencyCode(const std::string& currency);
 };
 
 }  // namespace internal

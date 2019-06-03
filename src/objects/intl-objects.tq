@@ -7,6 +7,7 @@
 #include 'src/objects/js-plural-rules.h'
 #include 'src/objects/js-relative-time-format.h'
 #include 'src/objects/js-date-time-format.h'
+#include 'src/objects/js-display-names.h'
 #include 'src/objects/js-list-format.h'
 #include 'src/objects/js-locale.h'
 #include 'src/objects/js-segment-iterator.h'
@@ -18,6 +19,10 @@ extern class JSDateTimeFormat extends JSObject {
   icu_date_interval_format: Foreign;  // Managed<icu::DateIntervalFormat>
   bound_format: JSFunction | Undefined;
   flags: Smi;
+}
+
+extern class JSDisplayNames extends JSObject {
+  display_names_internal: Foreign;  // Managed<DisplayNamesInternal>
 }
 
 extern class JSListFormat extends JSObject {
