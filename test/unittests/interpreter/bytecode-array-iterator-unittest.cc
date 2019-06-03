@@ -74,7 +74,7 @@ TEST_F(BytecodeArrayIteratorTest, IteratesBytecodeArray) {
 
   // Test iterator sees the expected output from the builder.
   ast_factory.Internalize(isolate());
-  BytecodeArrayIterator iterator(builder.ToBytecodeArray(isolate()));
+  OnHeapBytecodeArrayIterator iterator(builder.ToBytecodeArray(isolate()));
   const int kPrefixByteSize = 1;
   int offset = 0;
 

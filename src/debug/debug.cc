@@ -286,7 +286,8 @@ void BreakIterator::SetDebugBreak() {
   DCHECK(debug_break_type >= DEBUG_BREAK_SLOT);
   Handle<BytecodeArray> bytecode_array(debug_info_->DebugBytecodeArray(),
                                        isolate());
-  interpreter::BytecodeArrayAccessor(bytecode_array, code_offset())
+  interpreter::OnHeapBytecodeArray on_heap_bytecode_array(bytecode_array);
+  interpreter::BytecodeArrayAccessor(&on_heap_bytecode_array, code_offset())
       .ApplyDebugBreak();
 }
 
@@ -311,8 +312,10 @@ BreakLocation BreakIterator::GetBreakLocation() {
     // bytecode array, and we'll read the actual generator object off the
     // interpreter stack frame in GetGeneratorObjectForSuspendedFrame.
     BytecodeArray bytecode_array = debug_info_->OriginalBytecodeArray();
-    interpreter::BytecodeArrayAccessor accessor(
-        handle(bytecode_array, isolate()), code_offset());
+    interpreter::OnHeapBytecodeArray on_heap_bytecode_array(
+        handle(bytecode_array, isolate()));
+    interpreter::BytecodeArrayAccessor accessor(&on_heap_bytecode_array,
+                                                code_offset());
 
     DCHECK_EQ(accessor.current_bytecode(),
               interpreter::Bytecode::kSuspendGenerator);
@@ -2160,7 +2163,8 @@ void Debug::ClearSideEffectChecks(Handle<DebugInfo> debug_info) {
   Handle<BytecodeArray> debug_bytecode(debug_info->DebugBytecodeArray(),
                                        isolate_);
   Handle<BytecodeArray> original(debug_info->OriginalBytecodeArray(), isolate_);
-  for (interpreter::BytecodeArrayIterator it(debug_bytecode); !it.done();
+
+  for (interpreter::OnHeapBytecodeArrayIterator it(debug_bytecode); !it.done();
        it.Advance()) {
     // Restore from original. This may copy only the scaling prefix, which is
     // correct, since we patch scaling prefixes to debug breaks if exists.
@@ -2283,8 +2287,10 @@ bool Debug::PerformSideEffectCheckAtBytecode(InterpretedFrame* frame) {
   SharedFunctionInfo shared = frame->function().shared();
   BytecodeArray bytecode_array = shared.GetBytecodeArray();
   int offset = frame->GetBytecodeOffset();
-  interpreter::BytecodeArrayAccessor bytecode_accessor(
-      handle(bytecode_array, isolate_), offset);
+  interpreter::OnHeapBytecodeArray on_heap_bytecode_array(
+      handle(bytecode_array, isolate_));
+  interpreter::BytecodeArrayAccessor bytecode_accessor(&on_heap_bytecode_array,
+                                                       offset);
 
   Bytecode bytecode = bytecode_accessor.current_bytecode();
   interpreter::Register reg;

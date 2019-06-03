@@ -13,10 +13,10 @@ namespace v8 {
 namespace internal {
 namespace interpreter {
 
-class V8_EXPORT_PRIVATE BytecodeArrayRandomIterator final
+class V8_EXPORT_PRIVATE BytecodeArrayRandomIterator
     : public BytecodeArrayAccessor {
  public:
-  explicit BytecodeArrayRandomIterator(Handle<BytecodeArray> bytecode_array,
+  explicit BytecodeArrayRandomIterator(AbstractBytecodeArray* bytecode_array,
                                        Zone* zone);
 
   BytecodeArrayRandomIterator& operator++() {
@@ -69,6 +69,16 @@ class V8_EXPORT_PRIVATE BytecodeArrayRandomIterator final
   void UpdateOffsetFromIndex();
 
   DISALLOW_COPY_AND_ASSIGN(BytecodeArrayRandomIterator);
+};
+
+class V8_EXPORT_PRIVATE OnHeapBytecodeArrayRandomIterator final
+    : public OnHeapBytecodeArray,
+      public BytecodeArrayRandomIterator {
+ public:
+  explicit OnHeapBytecodeArrayRandomIterator(
+      Handle<BytecodeArray> bytecode_array, Zone* zone)
+      : OnHeapBytecodeArray(bytecode_array),
+        BytecodeArrayRandomIterator(this, zone) {}
 };
 
 }  // namespace interpreter

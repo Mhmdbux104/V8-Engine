@@ -68,7 +68,7 @@ TEST_F(BytecodeArrayRandomIteratorTest, InvalidBeforeStart) {
 
   ast_factory.Internalize(isolate());
   Handle<BytecodeArray> bytecodeArray = builder.ToBytecodeArray(isolate());
-  BytecodeArrayRandomIterator iterator(bytecodeArray, zone());
+  OnHeapBytecodeArrayRandomIterator iterator(bytecodeArray, zone());
 
   iterator.GoToStart();
   ASSERT_TRUE(iterator.IsValid());
@@ -122,7 +122,7 @@ TEST_F(BytecodeArrayRandomIteratorTest, InvalidAfterEnd) {
 
   ast_factory.Internalize(isolate());
   Handle<BytecodeArray> bytecodeArray = builder.ToBytecodeArray(isolate());
-  BytecodeArrayRandomIterator iterator(bytecodeArray, zone());
+  OnHeapBytecodeArrayRandomIterator iterator(bytecodeArray, zone());
 
   iterator.GoToEnd();
   ASSERT_TRUE(iterator.IsValid());
@@ -176,7 +176,7 @@ TEST_F(BytecodeArrayRandomIteratorTest, AccessesFirst) {
 
   ast_factory.Internalize(isolate());
   Handle<BytecodeArray> bytecodeArray = builder.ToBytecodeArray(isolate());
-  BytecodeArrayRandomIterator iterator(bytecodeArray, zone());
+  OnHeapBytecodeArrayRandomIterator iterator(bytecodeArray, zone());
 
   iterator.GoToStart();
 
@@ -235,7 +235,7 @@ TEST_F(BytecodeArrayRandomIteratorTest, AccessesLast) {
 
   ast_factory.Internalize(isolate());
   Handle<BytecodeArray> bytecodeArray = builder.ToBytecodeArray(isolate());
-  BytecodeArrayRandomIterator iterator(bytecodeArray, zone());
+  OnHeapBytecodeArrayRandomIterator iterator(bytecodeArray, zone());
 
   iterator.GoToEnd();
 
@@ -295,8 +295,8 @@ TEST_F(BytecodeArrayRandomIteratorTest, RandomAccessValid) {
 
   // Test iterator sees the expected output from the builder.
   ast_factory.Internalize(isolate());
-  BytecodeArrayRandomIterator iterator(builder.ToBytecodeArray(isolate()),
-                                       zone());
+  OnHeapBytecodeArrayRandomIterator iterator(builder.ToBytecodeArray(isolate()),
+                                             zone());
   const int kPrefixByteSize = 1;
   int offset = 0;
 
@@ -481,8 +481,8 @@ TEST_F(BytecodeArrayRandomIteratorTest, IteratesBytecodeArray) {
 
   // Test iterator sees the expected output from the builder.
   ast_factory.Internalize(isolate());
-  BytecodeArrayRandomIterator iterator(builder.ToBytecodeArray(isolate()),
-                                       zone());
+  OnHeapBytecodeArrayRandomIterator iterator(builder.ToBytecodeArray(isolate()),
+                                             zone());
   const int kPrefixByteSize = 1;
   int offset = 0;
 
@@ -763,7 +763,7 @@ TEST_F(BytecodeArrayRandomIteratorTest, IteratesBytecodeArrayBackwards) {
   // Test iterator sees the expected output from the builder.
   ast_factory.Internalize(isolate());
   Handle<BytecodeArray> bytecodeArray = builder.ToBytecodeArray(isolate());
-  BytecodeArrayRandomIterator iterator(bytecodeArray, zone());
+  OnHeapBytecodeArrayRandomIterator iterator(bytecodeArray, zone());
   const int kPrefixByteSize = 1;
   int offset = bytecodeArray->length();
 

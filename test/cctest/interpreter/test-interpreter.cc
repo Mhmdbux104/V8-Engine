@@ -1685,7 +1685,7 @@ TEST(InterpreterJumpConstantWith16BitOperand) {
 
   ast_factory.Internalize(isolate);
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
-  BytecodeArrayIterator iterator(bytecode_array);
+  interpreter::OnHeapBytecodeArrayIterator iterator(bytecode_array);
 
   bool found_16bit_constant_jump = false;
   while (!iterator.done()) {
@@ -1730,7 +1730,7 @@ TEST(InterpreterJumpWith32BitOperand) {
   ast_factory.Internalize(isolate);
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
-  BytecodeArrayIterator iterator(bytecode_array);
+  interpreter::OnHeapBytecodeArrayIterator iterator(bytecode_array);
 
   bool found_32bit_jump = false;
   while (!iterator.done()) {

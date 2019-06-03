@@ -15,7 +15,7 @@ namespace internal {
 namespace interpreter {
 
 BytecodeArrayAccessor::BytecodeArrayAccessor(
-    Handle<BytecodeArray> bytecode_array, int initial_offset)
+    AbstractBytecodeArray* bytecode_array, int initial_offset)
     : bytecode_array_(bytecode_array),
       bytecode_offset_(initial_offset),
       operand_scale_(OperandScale::kSingle),
@@ -199,14 +199,12 @@ Runtime::FunctionId BytecodeArrayAccessor::GetIntrinsicIdOperand(
 
 Handle<Object> BytecodeArrayAccessor::GetConstantAtIndex(
     int index, Isolate* isolate) const {
-  return handle(bytecode_array()->constant_pool().get(index), isolate);
+  return bytecode_array()->GetConstantAtIndex(index, isolate);
 }
 
 base::Optional<Smi> BytecodeArrayAccessor::TryGetSmiConstantAtIndex(
     int index) const {
-  Object constant = bytecode_array()->constant_pool().get(index);
-  if (constant.IsSmi()) return Smi::cast(constant);
-  return {};
+  return bytecode_array()->TryGetSmiConstantAtIndex(index);
 }
 
 Handle<Object> BytecodeArrayAccessor::GetConstantForIndexOperand(
@@ -336,6 +334,33 @@ void JumpTableTargetOffsets::iterator::UpdateAndAdvanceToValid() {
   if (maybe_current) {
     current_ = *maybe_current;
   }
+}
+
+int OnHeapBytecodeArray::length() const { return array_->length(); }
+
+uint8_t OnHeapBytecodeArray::get(int index) const { return array_->get(index); }
+
+int OnHeapBytecodeArray::parameter_count() const {
+  return array_->parameter_count();
+}
+
+void OnHeapBytecodeArray::set(int index, uint8_t value) const {
+  return array_->set(index, value);
+}
+
+Address OnHeapBytecodeArray::GetFirstBytecodeAddress() const {
+  return array_->GetFirstBytecodeAddress();
+}
+
+Handle<Object> OnHeapBytecodeArray::GetConstantAtIndex(int index,
+                                                       Isolate* isolate) const {
+  return handle(array_->constant_pool().get(index), isolate);
+}
+
+base::Optional<Smi> OnHeapBytecodeArray::TryGetSmiConstantAtIndex(
+    int index) const {
+  Object constant = array_->constant_pool().get(index);
+  return constant.IsSmi() ? Smi::cast(constant) : base::Optional<Smi>();
 }
 
 }  // namespace interpreter
