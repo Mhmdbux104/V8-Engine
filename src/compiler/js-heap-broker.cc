@@ -128,10 +128,19 @@ class FunctionTemplateInfoData : public HeapObjectData {
 
   void Serialize(JSHeapBroker* broker);
   ObjectData* call_code() const { return call_code_; }
+  bool is_signature_undefined() const { return is_signature_undefined_; }
+  bool accept_any_receiver() const { return accept_any_receiver_; }
+  bool is_simple_api_call() const { return is_simple_api_call_; }
+  KnownReceiversMap& known_receivers() { return known_receivers_; }
 
  private:
   bool serialized_ = false;
   ObjectData* call_code_ = nullptr;
+  bool is_signature_undefined_ = false;
+  bool accept_any_receiver_ = false;
+  bool is_simple_api_call_ = false;
+
+  KnownReceiversMap known_receivers_;
 };
 
 class CallHandlerInfoData : public HeapObjectData {
@@ -154,7 +163,16 @@ class CallHandlerInfoData : public HeapObjectData {
 FunctionTemplateInfoData::FunctionTemplateInfoData(
     JSHeapBroker* broker, ObjectData** storage,
     Handle<FunctionTemplateInfo> object)
-    : HeapObjectData(broker, storage, object) {}
+    : HeapObjectData(broker, storage, object),
+      known_receivers_(broker->zone()) {
+  auto function_template_info = Handle<FunctionTemplateInfo>::cast(object);
+  is_signature_undefined_ =
+      function_template_info->signature().IsUndefined(broker->isolate());
+  accept_any_receiver_ = function_template_info->accept_any_receiver();
+
+  CallOptimization call_optimization(broker->isolate(), object);
+  is_simple_api_call_ = call_optimization.is_simple_api_call();
+}
 
 CallHandlerInfoData::CallHandlerInfoData(JSHeapBroker* broker,
                                          ObjectData** storage,
@@ -1377,6 +1395,10 @@ class SharedFunctionInfoData : public HeapObjectData {
   void SetSerializedForCompilation(JSHeapBroker* broker,
                                    FeedbackVectorRef feedback);
   bool IsSerializedForCompilation(FeedbackVectorRef feedback) const;
+  void SerializeFunctionTemplateInfo(JSHeapBroker* broker);
+  FunctionTemplateInfoData* function_template_info() const {
+    return function_template_info_;
+  }
 #define DECL_ACCESSOR(type, name) \
   type name() const { return name##_; }
   BROKER_SFI_FIELDS(DECL_ACCESSOR)
@@ -1391,6 +1413,7 @@ class SharedFunctionInfoData : public HeapObjectData {
 #define DECL_MEMBER(type, name) type const name##_;
   BROKER_SFI_FIELDS(DECL_MEMBER)
 #undef DECL_MEMBER
+  FunctionTemplateInfoData* function_template_info_;
 };
 
 SharedFunctionInfoData::SharedFunctionInfoData(
@@ -1408,7 +1431,8 @@ SharedFunctionInfoData::SharedFunctionInfoData(
 #define INIT_MEMBER(type, name) , name##_(object->name())
           BROKER_SFI_FIELDS(INIT_MEMBER)
 #undef INIT_MEMBER
-{
+      ,
+      function_template_info_(nullptr) {
   DCHECK_EQ(HasBuiltinId_, builtin_id_ != Builtins::kNoBuiltinId);
   DCHECK_EQ(HasBytecodeArray_, GetBytecodeArray_ != nullptr);
 }
@@ -1418,6 +1442,18 @@ void SharedFunctionInfoData::SetSerializedForCompilation(
   CHECK(serialized_for_compilation_.insert(feedback.object()).second);
   TRACE(broker, "Set function " << this << " with " << feedback
                                 << " as serialized for compilation");
+}
+
+void SharedFunctionInfoData::SerializeFunctionTemplateInfo(
+    JSHeapBroker* broker) {
+  if (function_template_info_) return;
+
+  function_template_info_ =
+      broker
+          ->GetOrCreateData(handle(
+              Handle<SharedFunctionInfo>::cast(object())->function_data(),
+              broker->isolate()))
+          ->AsFunctionTemplateInfo();
 }
 
 bool SharedFunctionInfoData::IsSerializedForCompilation(
@@ -2663,6 +2699,90 @@ BIMODAL_ACCESSOR_C(PropertyCell, PropertyDetails, property_details)
 
 BIMODAL_ACCESSOR(FunctionTemplateInfo, Object, call_code)
 
+bool FunctionTemplateInfoRef::is_signature_undefined() const {
+  if (broker()->mode() == JSHeapBroker::kDisabled) {
+    AllowHandleDereference allow_handle_dereference;
+    AllowHandleAllocation allow_handle_allocation;
+
+    return object()->signature().IsUndefined(broker()->isolate());
+  }
+  return data()->AsFunctionTemplateInfo()->is_signature_undefined();
+}
+
+bool FunctionTemplateInfoRef::is_simple_api_call() const {
+  if (broker()->mode() == JSHeapBroker::kDisabled) {
+    AllowHandleDereference allow_handle_dereference;
+    AllowHandleAllocation allow_handle_allocation;
+
+    CallOptimization call_optimization(broker()->isolate(), object());
+    return call_optimization.is_simple_api_call();
+  }
+  return data()->AsFunctionTemplateInfo()->is_simple_api_call();
+}
+
+BIMODAL_ACCESSOR_C(FunctionTemplateInfo, bool, accept_any_receiver)
+
+base::Optional<JSObjectRef> FunctionTemplateInfoRef::LookupHolderOfExpectedType(
+    MapRef receiver_map, CallOptimization::HolderLookup& out_lookup,
+    bool serialize) {
+  if (broker()->mode() == JSHeapBroker::kDisabled) {
+    AllowHandleDereference allow_handle_dereference;
+    AllowHandleAllocation allow_handle_allocation;
+
+    CallOptimization call_optimization(broker()->isolate(), object());
+    Handle<JSObject> holder = call_optimization.LookupHolderOfExpectedType(
+        receiver_map.object(), &out_lookup);
+    switch (out_lookup) {
+      case CallOptimization::kHolderFound: {
+        return JSObjectRef(broker(), holder);
+      }
+      default: {
+        return base::nullopt;
+      }
+    }
+  }
+
+  FunctionTemplateInfoData* fti_data = data()->AsFunctionTemplateInfo();
+  KnownReceiversMap::iterator lookup_it =
+      fti_data->known_receivers().find(receiver_map);
+  if (lookup_it != fti_data->known_receivers().cend()) {
+    out_lookup = lookup_it->second.lookup;
+    return lookup_it->second.holder;
+  }
+  if (!serialize) {
+    out_lookup = CallOptimization::kHolderNotFound;
+    return base::nullopt;
+  } else {
+    if (!receiver_map.IsJSReceiverMap() ||
+        (receiver_map.is_access_check_needed() && !accept_any_receiver())) {
+      out_lookup = CallOptimization::kHolderNotFound;
+      return base::nullopt;
+    }
+
+    // TODO(mslekova): Remove this temporary logging
+    TRACE_BROKER(broker(), "Serializing holder for target:" << this);
+    CallOptimization call_optimization(broker()->isolate(), object());
+    Handle<JSObject> holder = call_optimization.LookupHolderOfExpectedType(
+        receiver_map.object(), &out_lookup);
+
+    switch (out_lookup) {
+      case CallOptimization::kHolderFound: {
+        JSObjectRef holder_ref(broker(), holder);
+        TRACE_BROKER(broker(), "Lookup result: holder found;" << holder_ref);
+        fti_data->known_receivers().insert(
+            {receiver_map, {out_lookup, holder_ref}});
+        return holder_ref;
+      }
+      default: {
+        TRACE_BROKER(broker(), "Lookup result:" << out_lookup);
+        fti_data->known_receivers().insert(
+            {receiver_map, {out_lookup, base::nullopt}});
+        return base::nullopt;
+      }
+    }
+  }
+}
+
 BIMODAL_ACCESSOR(CallHandlerInfo, Object, data)
 
 BIMODAL_ACCESSOR_C(SharedFunctionInfo, int, builtin_id)
@@ -3136,6 +3256,24 @@ void SharedFunctionInfoRef::SetSerializedForCompilation(
   CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
   data()->AsSharedFunctionInfo()->SetSerializedForCompilation(broker(),
                                                               feedback);
+}
+
+void SharedFunctionInfoRef::SerializeFunctionTemplateInfo() {
+  CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
+
+  data()->AsSharedFunctionInfo()->SerializeFunctionTemplateInfo(broker());
+}
+
+base::Optional<FunctionTemplateInfoRef>
+SharedFunctionInfoRef::function_template_info() const {
+  if (broker()->mode() == JSHeapBroker::kDisabled) {
+    return FunctionTemplateInfoRef(
+        broker(), handle(object()->function_data(), broker()->isolate()));
+  }
+  FunctionTemplateInfoData* function_template_info =
+      data()->AsSharedFunctionInfo()->function_template_info();
+  if (!function_template_info) return base::nullopt;
+  return FunctionTemplateInfoRef(broker(), function_template_info);
 }
 
 bool SharedFunctionInfoRef::IsSerializedForCompilation(

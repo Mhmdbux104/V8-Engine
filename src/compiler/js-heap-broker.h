@@ -10,6 +10,7 @@
 #include "src/common/globals.h"
 #include "src/compiler/refs-map.h"
 #include "src/handles/handles.h"
+#include "src/ic/call-optimization.h"
 #include "src/objects/feedback-vector.h"
 #include "src/objects/function-kind.h"
 #include "src/objects/instance-type.h"
@@ -117,6 +118,12 @@ class V8_EXPORT_PRIVATE ObjectRef {
   Handle<Object> object() const;
 
   bool equals(const ObjectRef& other) const;
+
+  struct compare {
+    size_t operator()(const ObjectRef& lhs, const ObjectRef& rhs) const {
+      return lhs.data_ < rhs.data_;
+    }
+  };
 
   bool IsSmi() const;
   int AsSmi() const;
@@ -430,15 +437,6 @@ class FeedbackVectorRef : public HeapObjectRef {
   void SerializeSlots();
 };
 
-class FunctionTemplateInfoRef : public HeapObjectRef {
- public:
-  using HeapObjectRef::HeapObjectRef;
-  Handle<FunctionTemplateInfo> object() const;
-
-  void Serialize();
-  ObjectRef call_code() const;
-};
-
 class CallHandlerInfoRef : public HeapObjectRef {
  public:
   using HeapObjectRef::HeapObjectRef;
@@ -542,6 +540,35 @@ class V8_EXPORT_PRIVATE MapRef : public HeapObjectRef {
   base::Optional<MapRef> AsElementsKind(ElementsKind kind) const;
 };
 
+struct HolderLookupResult {
+  HolderLookupResult(CallOptimization::HolderLookup lookup_,
+                     base::Optional<JSObjectRef> holder_)
+      : lookup(lookup_), holder(holder_) {}
+  CallOptimization::HolderLookup lookup;
+  base::Optional<JSObjectRef> holder;
+};
+
+// TODO(mslekova): Once we have real-world usage data, we might want to
+// reimplement this as sorted vector instead, to reduce the memory overhead.
+typedef ZoneMap<MapRef, HolderLookupResult, ObjectRef::compare>
+    KnownReceiversMap;
+
+class FunctionTemplateInfoRef : public HeapObjectRef {
+ public:
+  using HeapObjectRef::HeapObjectRef;
+  Handle<FunctionTemplateInfo> object() const;
+
+  void Serialize();
+  ObjectRef call_code() const;
+  bool is_signature_undefined() const;
+  bool accept_any_receiver() const;
+  bool is_simple_api_call() const;
+
+  base::Optional<JSObjectRef> LookupHolderOfExpectedType(
+      MapRef receiver_map, CallOptimization::HolderLookup& out_lookup,
+      bool serialize);
+};
+
 class FixedArrayBaseRef : public HeapObjectRef {
  public:
   using HeapObjectRef::HeapObjectRef;
@@ -627,6 +654,9 @@ class V8_EXPORT_PRIVATE SharedFunctionInfoRef : public HeapObjectRef {
 
   bool IsSerializedForCompilation(FeedbackVectorRef feedback) const;
   void SetSerializedForCompilation(FeedbackVectorRef feedback);
+
+  void SerializeFunctionTemplateInfo();
+  base::Optional<FunctionTemplateInfoRef> function_template_info() const;
 };
 
 class StringRef : public NameRef {
