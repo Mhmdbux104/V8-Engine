@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0fac3a90_257a8eb5",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1322339
+      },
+      "writtenOn": "2019-06-03T21:08:49Z",
+      "side": 1,
+      "message": "I have added the @abstract annotation, Since, I\u0027m unaware of any other mechanism to avoid auto-generation of kSize and generate kHeaderSize instead.\n\nWe need to manually declare kSize so that it includes the in-object fields, in order to ensure that setup in bootstrapper.cc remains correct.\n\nIs there a better way this can be done? or it\u0027s fine to leave it as is for now and put a note in front of it.",
+      "range": {
+        "startLine": 476,
+        "startChar": 0,
+        "endLine": 476,
+        "endChar": 9
+      },
+      "revId": "7cb059eb62bbe1689d00394cf737287eca36bc19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
