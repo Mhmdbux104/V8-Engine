@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e812efc_47ce064d",
+        "filename": "src/codegen/arm64/assembler-arm64-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-06-03T15:49:56Z",
+      "side": 1,
+      "message": "It is not reaching WipeOut in x64 either.\nAlso not reaching target_address_size().\n\nIs this expected? Both target_address_size and WipeOut are being called from the Serializer.",
+      "range": {
+        "startLine": 730,
+        "startChar": 0,
+        "endLine": 730,
+        "endChar": 65
+      },
+      "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
