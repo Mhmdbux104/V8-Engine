@@ -4,4 +4,5 @@ include_rules = [
   "+include/v8-platform.h",
   "-src",
   "+src/base",
+  "+components/crash/core/common/crash_key.h",
 ]
