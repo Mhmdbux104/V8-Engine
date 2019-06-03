@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "90f4d053_9c4a644c",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-06-03T10:59:35Z",
+      "side": 1,
+      "message": "There is a bit in the shared function info that would have to be loaded from the JSFunction.",
+      "parentUuid": "a9e75bd7_020d7b93",
+      "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6c7c08aa_c573dee1",
         "filename": "src/wasm/function-compiler.h",
         "patchSetId": 5
@@ -172,6 +190,24 @@
       "side": 1,
       "message": "Wouldn\u0027t this break the intended meaning of ExecutionTier? I would tend to prefer keeping a separate field for this since it seems orthogonal to the tier, but maybe we can take Clemens\u0027 or Ben\u0027s opinion on this.",
       "parentUuid": "8305a37e_15b05dac",
+      "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0963a2d0_747680b9",
+        "filename": "src/wasm/function-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-06-03T10:59:35Z",
+      "side": 1,
+      "message": "I think we should not use the tier enum to encode wrapper compilation.",
+      "parentUuid": "e23291c7_27456cc4",
       "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
