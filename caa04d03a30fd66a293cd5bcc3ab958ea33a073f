@@ -16,6 +16,24 @@
       "revId": "caa04d03a30fd66a293cd5bcc3ab958ea33a073f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d96c5c9_62821d9f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-03T16:31:55Z",
+      "side": 1,
+      "message": "Yes, sealed elements will be handled the same as smi or object elements. We only need to take care of handling holes. I did revise the commit message. WDYT?",
+      "parentUuid": "3ed8100f_ceb48664",
+      "revId": "caa04d03a30fd66a293cd5bcc3ab958ea33a073f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
