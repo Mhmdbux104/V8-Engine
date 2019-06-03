@@ -297,6 +297,17 @@ void TurboAssembler::Mov(const Register& rd, const Operand& operand,
               reinterpret_cast<Address*>(operand.ImmediateValue()));
           IndirectLoadConstant(rd, x);
           return;
+        } else if (operand.ImmediateRMode() ==
+                   RelocInfo::COMPRESSED_EMBEDDED_OBJECT) {
+          // TODO(solanes): Use the compressed value instead of the uncompressed
+          // with zeroes in the upper bits
+          int64_t zeroed_value =
+              (operand.ImmediateValue() << kTaggedSize) >> kTaggedSize;
+          int64_t mask = 0xFFFF0000;
+          DCHECK_EQ(0, zeroed_value & mask);
+          Handle<HeapObject> x(reinterpret_cast<Address*>(zeroed_value));
+          IndirectLoadConstant(rd, x);
+          return;
         }
       }
     }
