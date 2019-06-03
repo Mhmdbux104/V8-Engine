@@ -74,6 +74,7 @@ bool InitializeICU(const char* icu_data_file) {
 
   if (g_icu_data_ptr) return true;
 
+  printf("InitializeICU('%s')\n", icu_data_file);
   FILE* inf = fopen(icu_data_file, "rb");
   if (!inf) return false;
 
@@ -99,6 +100,28 @@ bool InitializeICU(const char* icu_data_file) {
   return err == U_ZERO_ERROR;
 #endif
 #endif
+}
+
+bool AddICULocaleData(const char* icu_data_file) {
+#if !defined(V8_INTL_SUPPORT)
+  return true;
+#else
+  if (!icu_data_file) return false;
+  // TO BE IMPELENTED
+  UErrorCode err = U_ZERO_ERROR;
+  return err == U_ZERO_ERROR;
+#endif
+}
+
+static MissingLocaleDataCallback g_callback = nullptr;
+void SetMissingLocaleDataHandler(MissingLocaleDataCallback that) {
+  g_callback = that;
+}
+
+void MissingLocaleData(const char* locale) {
+  if (g_callback != nullptr) {
+    g_callback(locale);
+  }
 }
 
 #undef ICU_UTIL_DATA_FILE

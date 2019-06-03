@@ -17,6 +17,7 @@
 #include "src/execution/isolate.h"
 #include "src/handles/global-handles.h"
 #include "src/heap/factory.h"
+#include "src/init/icu_util.h"
 #include "src/objects/js-collator-inl.h"
 #include "src/objects/js-date-time-format-inl.h"
 #include "src/objects/js-locale-inl.h"
@@ -1243,6 +1244,9 @@ std::string BestAvailableLocale(const std::set<std::string>& available_locales,
     if (available_locales.find(candidate) != available_locales.end()) {
       return candidate;
     }
+
+    // Notify the system of the missing locale.
+    MissingLocaleData(candidate.c_str());
 
     // 2.b. Let pos be the character index of the last occurrence of "-"
     //      (U+002D) within candidate. If that character does not occur, return

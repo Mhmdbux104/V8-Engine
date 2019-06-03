@@ -8664,6 +8664,23 @@ class V8_EXPORT V8 {
                                            const char* icu_data_file = nullptr);
 
   /**
+   * Add additional locale data for ICU library bundled with V8. Returns true on
+   * success.
+   *
+   * The location of the data file has to be provided.
+   */
+  static bool AddICULocaleData(const char* icu_data_file = nullptr);
+
+  /**
+   * Custom callback used by embedders to aware the event of missing locale
+   * data. The embedder could then decide to locate the missing locale data
+   * from external resources, download, install, and call AddICULocaleData
+   * to install additional locale data.
+   */
+  typedef void (*MissingLocaleDataCallback)(const char* locale);
+  static void SetMissingLocaleDataHandler(MissingLocaleDataCallback that);
+
+  /**
    * Initialize the external startup data. The embedder only needs to
    * invoke this method when external startup data was enabled in a build.
    *

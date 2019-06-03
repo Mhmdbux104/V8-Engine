@@ -18,6 +18,16 @@ bool InitializeICU(const char* icu_data_file);
 bool InitializeICUDefaultLocation(const char* exec_path,
                                   const char* icu_data_file);
 
+// Call this function to load additional ICU data tables for the current
+// process. This function could be called after ICU is used.
+bool AddICULocaleData(const char* icu_data_file);
+
+// Set up the missing locale data callback.
+typedef void (*MissingLocaleDataCallback)(const char* locale);
+void SetMissingLocaleDataHandler(MissingLocaleDataCallback that);
+
+void MissingLocaleData(const char* locale);
+
 }  // namespace internal
 }  // namespace v8
 
