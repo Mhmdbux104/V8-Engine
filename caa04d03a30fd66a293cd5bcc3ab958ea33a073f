@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ed8100f_ceb48664",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-03T11:30:01Z",
+      "side": 1,
+      "message": "Could you expand this a bit? Looking at the CL, I\u0027m still a bit unsure where the relevant change actually happens. Is the following the only thing that changed for sealed elements kinds?\n\n  if (elements_kind \u003d\u003d HOLEY_SEALED_ELEMENTS) {\n    TNode\u003cObject\u003e target_value \u003d\n        LoadFixedArrayElement(CAST(elements), intptr_key);\n    GotoIf(IsTheHole(target_value), bailout);\n  }\n\nIf so, did we already reach this path for sealed elements kinds prior to this CL? Were we only handling holes incorrectly?",
+      "revId": "caa04d03a30fd66a293cd5bcc3ab958ea33a073f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
