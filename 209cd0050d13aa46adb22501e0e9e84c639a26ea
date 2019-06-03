@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f38337e2_02fb0131",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2735,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-06-03T09:10:55Z",
+      "side": 1,
+      "message": "nit: Is this cast needed here? AFAICT the overload of {Utils::OpenHandle} for a {v8::Message*} argument should already be returning a {i::Handle\u003ci::JSMessageObject\u003e}. We already use this fact in e.g. {Message::GetLineNumber} below. If so, lets drop the explicit cast here and at the other two occurrences below.",
+      "range": {
+        "startLine": 2735,
+        "startChar": 14,
+        "endLine": 2735,
+        "endChar": 49
+      },
+      "revId": "209cd0050d13aa46adb22501e0e9e84c639a26ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
