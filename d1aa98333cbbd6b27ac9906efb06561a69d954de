@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a119aa3d_aca1707e",
+        "filename": "src/ic/stub-cache.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-06-03T09:28:27Z",
+      "side": 1,
+      "message": "Can you create a function that takes the .ptr() and does the \u0027reverse\u0027 of ReadEntryField? i.e\nif (COMPRESS_POINTERS_BOOL) {\n  return CompressTagged(ptr);\n} else {\n  return static_cast\u003cTagged_t\u003e(ptr);\n}\n\nThen WriteEntry gets simplified to calling that new function three times (one for each name, map, and handler).",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 29
+      },
+      "revId": "d1aa98333cbbd6b27ac9906efb06561a69d954de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
