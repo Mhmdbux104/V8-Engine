@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a463b21_cb467b0f",
+        "filename": "src/interpreter/bytecode-array-accessor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-03T07:34:21Z",
+      "side": 1,
+      "message": "This can be const.",
+      "revId": "2d07df0fd618eec3a2e76aa17913eefcfeff7dbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb81650d_0e9a1f4b",
+        "filename": "src/interpreter/bytecode-array-random-iterator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-03T07:34:21Z",
+      "side": 1,
+      "message": "I think explicit isn\u0027t needed.",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 10
+      },
+      "revId": "2d07df0fd618eec3a2e76aa17913eefcfeff7dbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
