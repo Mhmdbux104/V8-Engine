@@ -22,6 +22,30 @@
       "revId": "209cd0050d13aa46adb22501e0e9e84c639a26ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71a6e404_76d7e33a",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2735,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-06-03T16:58:51Z",
+      "side": 1,
+      "message": "You\u0027re right, the casts aren\u0027t needed. Done.",
+      "parentUuid": "f38337e2_02fb0131",
+      "range": {
+        "startLine": 2735,
+        "startChar": 14,
+        "endLine": 2735,
+        "endChar": 49
+      },
+      "revId": "209cd0050d13aa46adb22501e0e9e84c639a26ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
