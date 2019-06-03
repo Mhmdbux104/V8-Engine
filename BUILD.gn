@@ -2042,6 +2042,7 @@ v8_source_set("v8_base_without_compiler") {
     "src/ast/source-range-ast-visitor.h",
     "src/ast/variables.cc",
     "src/ast/variables.h",
+    "src/base/crash-key.h",
     "src/builtins/accessors.cc",
     "src/builtins/accessors.h",
     "src/builtins/builtins-api.cc",
@@ -3253,6 +3254,19 @@ v8_source_set("v8_base_without_compiler") {
     ":v8_version",
     "src/inspector:inspector",
   ]
+
+  if (build_with_chromium) {
+    deps += [
+      "//third_party/crashpad/crashpad/client",
+    ]
+    sources += [
+          "src/base/crash-key.cc",
+    ]
+  } else {
+    sources += [
+          "src/base/crash-key-noop.cc",
+    ]
+  }
 
   public_deps = [
     ":generate_bytecode_builtins_list",
