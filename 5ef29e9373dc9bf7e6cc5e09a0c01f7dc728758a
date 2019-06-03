@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3cddd562_ad59ee0a",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1252,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-03T10:41:11Z",
+      "side": 1,
+      "message": "Any reason not to do this in Torque? Bit confused why this is defined in CSA.",
+      "revId": "5ef29e9373dc9bf7e6cc5e09a0c01f7dc728758a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9cf5c34_d6e5bc4b",
+        "filename": "src/builtins/proxy-is-extensible.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-03T10:41:11Z",
+      "side": 1,
+      "message": "Suggestion: Define a constexpr string and use it here and below.",
+      "revId": "5ef29e9373dc9bf7e6cc5e09a0c01f7dc728758a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19096156_836cdd08",
+        "filename": "src/builtins/proxy-is-extensible.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-03T10:41:11Z",
+      "side": 1,
+      "message": "nit: whitespace, move the empty line above the \u0027// 8\u0027 comment (or remove it, as you prefer)",
+      "revId": "5ef29e9373dc9bf7e6cc5e09a0c01f7dc728758a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b97b6a2_75ed75a2",
+        "filename": "src/builtins/proxy-is-extensible.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-03T10:41:11Z",
+      "side": 1,
+      "message": "Let\u0027s keep the type unless it\u0027s clear from the rhs.",
+      "revId": "5ef29e9373dc9bf7e6cc5e09a0c01f7dc728758a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "884ed75a_bd670070",
+        "filename": "src/builtins/proxy-is-extensible.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-03T10:41:11Z",
+      "side": 1,
+      "message": "What about the addtl logic in JSObject::IsExtensible for the global proxy and when IsAccessCheckNeeded? Just for my understanding, could you explain why it isn\u0027t needed here?",
+      "revId": "5ef29e9373dc9bf7e6cc5e09a0c01f7dc728758a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
