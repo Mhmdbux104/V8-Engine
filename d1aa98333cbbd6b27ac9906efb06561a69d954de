@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "b38b9ba7_823b793e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-03T12:45:01Z",
+      "side": 1,
+      "message": "Nice! Thanks!",
+      "revId": "d1aa98333cbbd6b27ac9906efb06561a69d954de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13fd5fd7_972bc8ca",
+        "filename": "src/ic/stub-cache.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-03T12:45:01Z",
+      "side": 1,
+      "message": "I think you have to include this header file also for non-compress-pointers mode (it contains definitions of Decompress*/Compress* functions).",
+      "revId": "d1aa98333cbbd6b27ac9906efb06561a69d954de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a119aa3d_aca1707e",
         "filename": "src/ic/stub-cache.cc",
         "patchSetId": 3
@@ -19,6 +53,57 @@
         "endLine": 30,
         "endChar": 29
       },
+      "revId": "d1aa98333cbbd6b27ac9906efb06561a69d954de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75fe0391_af4d1427",
+        "filename": "src/ic/stub-cache.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-03T12:45:01Z",
+      "side": 1,
+      "message": "Value could also be a Smi handler, so you have to use DecompressTaggedAny() here. I think [Strong]TaggedValue may help you here.",
+      "revId": "d1aa98333cbbd6b27ac9906efb06561a69d954de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d33f0563_a36f4ed5",
+        "filename": "src/ic/stub-cache.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-03T12:45:01Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "d1aa98333cbbd6b27ac9906efb06561a69d954de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f48cede2_bb1cb643",
+        "filename": "src/ic/stub-cache.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-03T12:45:01Z",
+      "side": 1,
+      "message": "Please consider using StrongTaggedValue and TaggedValues here. The \"nice side effect\" will go away but the rest of the code may look simpler.\n\nFYI: I\u0027m preparing a CL where TaggedImpl\u003c\u003e::operators\u003d\u003d (and !\u003d) will accept both compressed and uncompressed values, so equality checks in StubCache::Get/Set will not have to deal with .ptr().",
       "revId": "d1aa98333cbbd6b27ac9906efb06561a69d954de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
