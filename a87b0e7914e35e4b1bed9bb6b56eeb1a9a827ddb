@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "2b93b296_e437dfc7",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2296,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-06-03T10:35:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "034af8bc_863b0e78",
+      "range": {
+        "startLine": 2296,
+        "startChar": 2,
+        "endLine": 2296,
+        "endChar": 58
+      },
+      "revId": "a87b0e7914e35e4b1bed9bb6b56eeb1a9a827ddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8caa73f_920a5edc",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 6
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "In the compilation unit we do not have access to the Code::Kind anymore.",
       "parentUuid": "f8caa73f_920a5edc",
+      "range": {
+        "startLine": 2303,
+        "startChar": 2,
+        "endLine": 2303,
+        "endChar": 69
+      },
+      "revId": "a87b0e7914e35e4b1bed9bb6b56eeb1a9a827ddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7afb65fe_d80a0c55",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2303,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-06-03T10:35:39Z",
+      "side": 1,
+      "message": "But do you really need access to Code::Kind? You could just set it in the\nif (func_index_ \u003c static_cast\u003cint\u003e(env-\u003emodule-\u003enum_imported_functions)) {...},\nafter ExecuteImportWrapperCompilation. Maybe I\u0027m missing something though.",
+      "parentUuid": "8a67eaee_614b1872",
       "range": {
         "startLine": 2303,
         "startChar": 2,
