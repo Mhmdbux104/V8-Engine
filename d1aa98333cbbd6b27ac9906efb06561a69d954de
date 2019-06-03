@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "dfce3cdf_4bc89e45",
+        "filename": "src/ic/stub-cache.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1190714
+      },
+      "writtenOn": "2019-06-03T13:52:07Z",
+      "side": 1,
+      "message": "I guess with StrongTaggedValue/TaggedValue, this include can go?",
+      "parentUuid": "13fd5fd7_972bc8ca",
+      "revId": "d1aa98333cbbd6b27ac9906efb06561a69d954de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a119aa3d_aca1707e",
         "filename": "src/ic/stub-cache.cc",
         "patchSetId": 3
@@ -76,6 +94,24 @@
     },
     {
       "key": {
+        "uuid": "fa75c9e2_f19a8702",
+        "filename": "src/ic/stub-cache.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1190714
+      },
+      "writtenOn": "2019-06-03T13:52:07Z",
+      "side": 1,
+      "message": "So the idea is that once your CL has landed, I could just do:\n\n  if (primary-\u003ekey \u003d\u003d name \u0026\u0026 primary-\u003emap \u003d\u003d map) {\n      return TaggedValue::ToMaybeObject(primary-\u003evalue);\n  }\n\n?",
+      "parentUuid": "75fe0391_af4d1427",
+      "revId": "d1aa98333cbbd6b27ac9906efb06561a69d954de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d33f0563_a36f4ed5",
         "filename": "src/ic/stub-cache.cc",
         "patchSetId": 3
@@ -104,6 +140,24 @@
       "writtenOn": "2019-06-03T12:45:01Z",
       "side": 1,
       "message": "Please consider using StrongTaggedValue and TaggedValues here. The \"nice side effect\" will go away but the rest of the code may look simpler.\n\nFYI: I\u0027m preparing a CL where TaggedImpl\u003c\u003e::operators\u003d\u003d (and !\u003d) will accept both compressed and uncompressed values, so equality checks in StubCache::Get/Set will not have to deal with .ptr().",
+      "revId": "d1aa98333cbbd6b27ac9906efb06561a69d954de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e647e5f_efc21521",
+        "filename": "src/ic/stub-cache.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1190714
+      },
+      "writtenOn": "2019-06-03T13:52:07Z",
+      "side": 1,
+      "message": "Is it worth me waiting for your CL to land before resubmitting?",
+      "parentUuid": "f48cede2_bb1cb643",
       "revId": "d1aa98333cbbd6b27ac9906efb06561a69d954de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
