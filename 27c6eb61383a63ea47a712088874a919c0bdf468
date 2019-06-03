@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "969540ae_207df6a6",
+        "filename": "src/api/api.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2234,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-03T00:48:41Z",
+      "side": 1,
+      "message": "The cast below already does a (SLOW?)DCHECK, so let\u0027s either make this one here a CHECK or remove it.",
+      "revId": "27c6eb61383a63ea47a712088874a919c0bdf468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70a16800_478f9e1a",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-03T00:48:41Z",
+      "side": 1,
+      "message": "Please move behind SharedFunctionInfo.",
+      "revId": "27c6eb61383a63ea47a712088874a919c0bdf468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33cf7c01_c8a8fdda",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-03T00:48:41Z",
+      "side": 1,
+      "message": "Nit: just write ModuleVerify(isolate) and move it to the function beginning.\n\nBut I think we don\u0027t need ModuleVerify as a method on module. So I would make it a local function here (analogous to PrintModuleFields).\n\nIf you really want it as a method on module, then it should do a dispatch.",
+      "revId": "27c6eb61383a63ea47a712088874a919c0bdf468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f15d212d_e712e78b",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-03T00:48:41Z",
+      "side": 1,
+      "message": "This isn\u0027t needed.",
+      "revId": "27c6eb61383a63ea47a712088874a919c0bdf468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42b9ebd5_9e5d330f",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-03T00:48:41Z",
+      "side": 1,
+      "message": "Please keep sorted.",
+      "revId": "27c6eb61383a63ea47a712088874a919c0bdf468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6fc281a_3dba4136",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-03T00:48:41Z",
+      "side": 1,
+      "message": "NewSourceTextModuleInfo",
+      "range": {
+        "startLine": 764,
+        "startChar": 31,
+        "endLine": 764,
+        "endChar": 44
+      },
+      "revId": "27c6eb61383a63ea47a712088874a919c0bdf468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "993cf7b8_b8ccdc3d",
+        "filename": "src/objects/module.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-03T00:48:41Z",
+      "side": 1,
+      "message": "I don\u0027t think this one is needed.",
+      "revId": "27c6eb61383a63ea47a712088874a919c0bdf468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
