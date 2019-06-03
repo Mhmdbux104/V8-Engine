@@ -442,6 +442,24 @@
     },
     {
       "key": {
+        "uuid": "32823986_a98b15a9",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-03T23:24:37Z",
+      "side": 1,
+      "message": "The immutability flag on a LoadContext operation says basically whether the context slot is immutable (if yes, the load can be done at compile time).",
+      "parentUuid": "d4c8a777_1eb204dd",
+      "revId": "f875c91c4879d3971fe47087d813daf4678e09e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd3d78e9_888c113e",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 10
