@@ -1,0 +1,18 @@
+// Copyright 2018 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+namespace object {
+
+  extern transitioning runtime
+  ObjectIsExtensibleSlow(implicit context: Context)(Object): Object;
+
+  // ES6 section 19.1.2.11 Object.isExtensible ( O )
+  transitioning javascript builtin ObjectIsExtensible(
+      implicit context: Context)(receiver: Object, object: Object): Object {
+    const objectJSReceiver = Cast<JSReceiver>(object) otherwise return False;
+    const objectJSProxy = Cast<JSProxy>(objectJSReceiver)
+        otherwise return ObjectIsExtensibleSlow(object);
+    return proxy::ProxyIsExtensible(objectJSProxy);
+  }
+}  // namespace object
