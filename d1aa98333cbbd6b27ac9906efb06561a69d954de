@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "3a68322c_14691e04",
+        "filename": "src/ic/stub-cache.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-03T18:02:34Z",
+      "side": 1,
+      "message": "True! I guess src/objects/tagged-value-inl.h or even just src/objects/tagged-impl-inl.h should be enough.",
+      "parentUuid": "dfce3cdf_4bc89e45",
+      "revId": "d1aa98333cbbd6b27ac9906efb06561a69d954de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a119aa3d_aca1707e",
         "filename": "src/ic/stub-cache.cc",
         "patchSetId": 3
@@ -112,6 +130,24 @@
     },
     {
       "key": {
+        "uuid": "86882299_1daf3766",
+        "filename": "src/ic/stub-cache.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-03T18:02:34Z",
+      "side": 1,
+      "message": "Yes, almost:\n  return TaggedValue::ToMaybeObject(WITH_ROOT(isolate(), primary-\u003evalue));\n\nTo be honest, these WITH_ROOT* machinery is still under development/rethinking, so take it with a grain of salt.",
+      "parentUuid": "fa75c9e2_f19a8702",
+      "revId": "d1aa98333cbbd6b27ac9906efb06561a69d954de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d33f0563_a36f4ed5",
         "filename": "src/ic/stub-cache.cc",
         "patchSetId": 3
@@ -158,6 +194,24 @@
       "side": 1,
       "message": "Is it worth me waiting for your CL to land before resubmitting?",
       "parentUuid": "f48cede2_bb1cb643",
+      "revId": "d1aa98333cbbd6b27ac9906efb06561a69d954de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0385cdd_7d4e2d90",
+        "filename": "src/ic/stub-cache.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-03T18:02:34Z",
+      "side": 1,
+      "message": "I think it\u0027s worth waiting.",
+      "parentUuid": "0e647e5f_efc21521",
       "revId": "d1aa98333cbbd6b27ac9906efb06561a69d954de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
