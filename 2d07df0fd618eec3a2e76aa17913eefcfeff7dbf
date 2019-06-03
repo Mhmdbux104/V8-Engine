@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "40c2f8f7_ce4bbd04",
+        "filename": "src/interpreter/bytecode-array-accessor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-03T07:45:18Z",
+      "side": 1,
+      "message": "I\u0027m not keen on the name (it\u0027s confusing since BytecodeArray is on-heap). Could this whole abstraction be kept in the BytecodeIterator implementation (i.e. keep the constructors for the iterator accepting a Handle\u003cBytecodeArray\u003e and eventually add an off-heap variant) and then construct the Abstract reader internally. If so, how about just OnHeapBytecodeAccessor or similar.",
+      "revId": "2d07df0fd618eec3a2e76aa17913eefcfeff7dbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4a463b21_cb467b0f",
         "filename": "src/interpreter/bytecode-array-accessor.h",
         "patchSetId": 1
@@ -13,6 +30,24 @@
       "writtenOn": "2019-06-03T07:34:21Z",
       "side": 1,
       "message": "This can be const.",
+      "revId": "2d07df0fd618eec3a2e76aa17913eefcfeff7dbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9d6d128_d6a7a9e4",
+        "filename": "src/interpreter/bytecode-array-accessor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-03T07:45:18Z",
+      "side": 1,
+      "message": "Not with the set() function.",
+      "parentUuid": "4a463b21_cb467b0f",
       "revId": "2d07df0fd618eec3a2e76aa17913eefcfeff7dbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
