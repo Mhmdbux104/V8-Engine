@@ -284,26 +284,6 @@ int CurrencyDigits(const icu::UnicodeString& currency) {
   return U_SUCCESS(status) ? fraction_digits : 2;
 }
 
-bool IsAToZ(char ch) { return IsInRange(AsciiAlphaToLower(ch), 'a', 'z'); }
-
-// ecma402/#sec-iswellformedcurrencycode
-bool IsWellFormedCurrencyCode(const std::string& currency) {
-  // Verifies that the input is a well-formed ISO 4217 currency code.
-  // ecma402/#sec-currency-codes
-  // 2. If the number of elements in normalized is not 3, return false.
-  if (currency.length() != 3) return false;
-  // 1. Let normalized be the result of mapping currency to upper case as
-  //   described in 6.1.
-  //
-  // 3. If normalized contains any character that is not in
-  // the range "A" to "Z" (U+0041 to U+005A), return false.
-  //
-  // 4. Return true.
-  // Don't uppercase to test. It could convert invalid code into a valid one.
-  // For example \u00DFP (Eszett+P) becomes SSP.
-  return (IsAToZ(currency[0]) && IsAToZ(currency[1]) && IsAToZ(currency[2]));
-}
-
 // Parse the 'style' from the skeleton.
 Style StyleFromSkeleton(const icu::UnicodeString& skeleton) {
   // Ex: skeleton as
@@ -964,7 +944,7 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::Initialize(
     currency = currency_cstr.get();
     // 15. a. If the result of IsWellFormedCurrencyCode(currency) is false,
     // throw a RangeError exception.
-    if (!IsWellFormedCurrencyCode(currency)) {
+    if (!Intl::IsWellFormedCurrencyCode(currency)) {
       THROW_NEW_ERROR(
           isolate,
           NewRangeError(MessageTemplate::kInvalid,

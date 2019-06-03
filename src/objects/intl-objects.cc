@@ -691,7 +691,8 @@ char AsciiToLower(char c) {
   return c | (1 << 5);
 }
 
-bool IsLowerAscii(char c) { return c >= 'a' && c < 'z'; }
+bool IsLowerAscii(char c) { return c >= 'a' && c <= 'z'; }
+bool IsAToZ(char ch) { return IsLowerAscii(AsciiToLower(ch)); }
 
 bool IsTwoLetterLanguage(const std::string& locale) {
   // Two letters, both in range 'a'-'z'...
@@ -2004,6 +2005,24 @@ MaybeHandle<String> Intl::FormattedToString(
     THROW_NEW_ERROR(isolate, NewTypeError(MessageTemplate::kIcuError), String);
   }
   return Intl::ToString(isolate, result);
+}
+
+// ecma402/#sec-iswellformedcurrencycode
+bool Intl::IsWellFormedCurrencyCode(const std::string& currency) {
+  // Verifies that the input is a well-formed ISO 4217 currency code.
+  // ecma402/#sec-currency-codes
+  // 2. If the number of elements in normalized is not 3, return false.
+  if (currency.length() != 3) return false;
+  // 1. Let normalized be the result of mapping currency to upper case as
+  //   described in 6.1.
+  //
+  // 3. If normalized contains any character that is not in
+  // the range "A" to "Z" (U+0041 to U+005A), return false.
+  //
+  // 4. Return true.
+  // Don't uppercase to test. It could convert invalid code into a valid one.
+  // For example \u00DFP (Eszett+P) becomes SSP.
+  return (IsAToZ(currency[0]) && IsAToZ(currency[1]) && IsAToZ(currency[2]));
 }
 
 }  // namespace internal
