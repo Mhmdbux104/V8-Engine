@@ -110,6 +110,131 @@
     },
     {
       "key": {
+        "uuid": "39bcc70b_7f0c594d",
+        "filename": "src/objects/module-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-03T01:44:29Z",
+      "side": 1,
+      "message": "This should no longer be necessary.",
+      "revId": "27c6eb61383a63ea47a712088874a919c0bdf468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36201f0b_b2fbf271",
+        "filename": "src/objects/module-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-03T01:44:29Z",
+      "side": 1,
+      "message": "Can\u0027t these Unordered* classes stay local to source-text-module.cc?",
+      "revId": "27c6eb61383a63ea47a712088874a919c0bdf468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b48234c_26a4ddd0",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-03T01:44:29Z",
+      "side": 1,
+      "message": "Nit: empty line here",
+      "revId": "27c6eb61383a63ea47a712088874a919c0bdf468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "782942d5_46103c6c",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-03T01:44:29Z",
+      "side": 1,
+      "message": "I\u0027d prefer this to be done in the subclass Reset. We could have a DCHECK here instead.",
+      "revId": "27c6eb61383a63ea47a712088874a919c0bdf468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f176d024_550d8a32",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-03T01:44:29Z",
+      "side": 1,
+      "message": "else {\n  UNREACHABLE();\n}\n\nWe should print something here for synthetic modules.",
+      "revId": "27c6eb61383a63ea47a712088874a919c0bdf468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49046a24_7ee7f7d0",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-03T01:44:29Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be needed (same below).",
+      "range": {
+        "startLine": 150,
+        "startChar": 7,
+        "endLine": 150,
+        "endChar": 15
+      },
+      "revId": "27c6eb61383a63ea47a712088874a919c0bdf468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f4858a0_c9867522",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-03T01:44:29Z",
+      "side": 1,
+      "message": "See above.",
+      "revId": "27c6eb61383a63ea47a712088874a919c0bdf468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "993cf7b8_b8ccdc3d",
         "filename": "src/objects/module.h",
         "patchSetId": 10
@@ -121,6 +246,57 @@
       "writtenOn": "2019-06-03T00:48:41Z",
       "side": 1,
       "message": "I don\u0027t think this one is needed.",
+      "revId": "27c6eb61383a63ea47a712088874a919c0bdf468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20631eb8_2e7af6e4",
+        "filename": "src/objects/source-text-module.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-03T01:44:29Z",
+      "side": 1,
+      "message": "Please move down to \u0027private:\u0027",
+      "revId": "27c6eb61383a63ea47a712088874a919c0bdf468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4e377f1_3758349a",
+        "filename": "src/objects/source-text-module.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-03T01:44:29Z",
+      "side": 1,
+      "message": "Let\u0027s use kCodeOffset and kSize directly.",
+      "revId": "27c6eb61383a63ea47a712088874a919c0bdf468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dee8753_92566255",
+        "filename": "src/runtime/runtime-module.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-03T01:44:29Z",
+      "side": 1,
+      "message": "How about source-text-module.h instead?",
       "revId": "27c6eb61383a63ea47a712088874a919c0bdf468",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
