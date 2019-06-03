@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "034af8bc_863b0e78",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2296,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-06-03T09:55:03Z",
+      "side": 1,
+      "message": "For Wasm to JS wrappers yes, but this is called from other places as well (see interpreter and C API for example).",
+      "parentUuid": "e8fec5f7_d22e9dd7",
+      "range": {
+        "startLine": 2296,
+        "startChar": 2,
+        "endLine": 2296,
+        "endChar": 58
+      },
+      "revId": "a87b0e7914e35e4b1bed9bb6b56eeb1a9a827ddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f8caa73f_920a5edc",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2019-06-03T09:06:24Z",
       "side": 1,
       "message": "Could you not also set this value in WasmCompilationUnit::ExecuteCompilation?",
+      "range": {
+        "startLine": 2303,
+        "startChar": 2,
+        "endLine": 2303,
+        "endChar": 69
+      },
+      "revId": "a87b0e7914e35e4b1bed9bb6b56eeb1a9a827ddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a67eaee_614b1872",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2303,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-06-03T09:55:03Z",
+      "side": 1,
+      "message": "In the compilation unit we do not have access to the Code::Kind anymore.",
+      "parentUuid": "f8caa73f_920a5edc",
       "range": {
         "startLine": 2303,
         "startChar": 2,
@@ -68,6 +116,30 @@
       "revId": "a87b0e7914e35e4b1bed9bb6b56eeb1a9a827ddb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f9b7591_3e34515f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6127,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-06-03T09:55:03Z",
+      "side": 1,
+      "message": "Indeed, the builder does not seem to use the module here. I can set it to null if you think it is safe to do so.",
+      "parentUuid": "4bfee0ea_0dcca87e",
+      "range": {
+        "startLine": 6127,
+        "startChar": 6,
+        "endLine": 6127,
+        "endChar": 12
+      },
+      "revId": "a87b0e7914e35e4b1bed9bb6b56eeb1a9a827ddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
