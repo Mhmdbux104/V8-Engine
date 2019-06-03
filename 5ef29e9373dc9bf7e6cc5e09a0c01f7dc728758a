@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a27c95d0_73432561",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1252,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-03T21:52:48Z",
+      "side": 1,
+      "message": "I haven\u0027t seen much object builtins ported to Torque so I did hesitate :)",
+      "parentUuid": "3cddd562_ad59ee0a",
+      "revId": "5ef29e9373dc9bf7e6cc5e09a0c01f7dc728758a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9cf5c34_d6e5bc4b",
         "filename": "src/builtins/proxy-is-extensible.tq",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "5ef29e9373dc9bf7e6cc5e09a0c01f7dc728758a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0b87190_4a084189",
+        "filename": "src/builtins/proxy-is-extensible.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-03T21:52:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9cf5c34_d6e5bc4b",
+      "revId": "5ef29e9373dc9bf7e6cc5e09a0c01f7dc728758a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "36c0445a_20679033",
+        "filename": "src/builtins/proxy-is-extensible.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-03T21:52:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19096156_836cdd08",
+      "revId": "5ef29e9373dc9bf7e6cc5e09a0c01f7dc728758a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b97b6a2_75ed75a2",
         "filename": "src/builtins/proxy-is-extensible.tq",
         "patchSetId": 5
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "c24e7814_966c31d3",
+        "filename": "src/builtins/proxy-is-extensible.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-03T21:52:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b97b6a2_75ed75a2",
+      "revId": "5ef29e9373dc9bf7e6cc5e09a0c01f7dc728758a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "884ed75a_bd670070",
         "filename": "src/builtins/proxy-is-extensible.tq",
         "patchSetId": 5
@@ -81,6 +153,24 @@
       "writtenOn": "2019-06-03T10:41:11Z",
       "side": 1,
       "message": "What about the addtl logic in JSObject::IsExtensible for the global proxy and when IsAccessCheckNeeded? Just for my understanding, could you explain why it isn\u0027t needed here?",
+      "revId": "5ef29e9373dc9bf7e6cc5e09a0c01f7dc728758a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4156af16_13ac1385",
+        "filename": "src/builtins/proxy-is-extensible.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-03T21:52:48Z",
+      "side": 1,
+      "message": "Nice catch! I was looking at how Has trap in proxy was handled https://cs.chromium.org/chromium/src/v8/src/builtins/builtins-proxy-gen.cc?rcl\u003dd6158eea40c4b8863977f863a26aeb8f423b17b8\u0026l\u003d403 and thought that it was sufficient. \n\nI am really confused about the JSGlobalProxy (it is not the Proxy object I was thinking) and the code in https://cs.chromium.org/chromium/src/v8/src/objects/js-objects.cc?rcl\u003dd6158eea40c4b8863977f863a26aeb8f423b17b8\u0026l\u003d3721\n\nI attempted to create test case that fail PS but not able to.\n\nThe following code will go through IsJSGlobalProxy path but \n\"\nvar p \u003d new Proxy(this, {});\nconsole.log(Object.isExtensible(p)); \n\"\nbut how to make it return false in\nhttps://cs.chromium.org/chromium/src/v8/src/objects/js-objects.cc?rcl\u003dd6158eea40c4b8863977f863a26aeb8f423b17b8\u0026l\u003d3727\n\nCould you share some light @Maya?",
+      "parentUuid": "884ed75a_bd670070",
       "revId": "5ef29e9373dc9bf7e6cc5e09a0c01f7dc728758a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
