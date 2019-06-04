@@ -93,6 +93,52 @@
       "revId": "33bc309ffa6b04bbfbdec4a17f54a0d64cb0609c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d75ec1b9_d48bd4d9",
+        "filename": "src/compiler/csa-load-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-04T09:32:18Z",
+      "side": 1,
+      "message": "It\u0027s possible to use NodeAuxData from src/compiler/node-aux-data.h for this.",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 1
+      },
+      "revId": "33bc309ffa6b04bbfbdec4a17f54a0d64cb0609c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a25b7a51_9885c58f",
+        "filename": "src/compiler/csa-load-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-04T09:32:18Z",
+      "side": 1,
+      "message": "You can write this:\nif (base::Optional\u003csize_t\u003e offset \u003d ConstantOffsetOf(node)) {",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 15
+      },
+      "revId": "33bc309ffa6b04bbfbdec4a17f54a0d64cb0609c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

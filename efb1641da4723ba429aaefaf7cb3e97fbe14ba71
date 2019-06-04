@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4bd51458_ef8e92ff",
+        "filename": "src/compiler/csa-load-elimination.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-04T09:32:18Z",
+      "side": 1,
+      "message": "But they are handled here, no?",
+      "range": {
+        "startLine": 231,
+        "startChar": 6,
+        "endLine": 231,
+        "endChar": 56
+      },
+      "revId": "efb1641da4723ba429aaefaf7cb3e97fbe14ba71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f771495c_96e68456",
+        "filename": "src/compiler/csa-load-elimination.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-04T09:32:18Z",
+      "side": 1,
+      "message": "For readability, how about a DCHECK that {node} is an EffectPhi?",
+      "revId": "efb1641da4723ba429aaefaf7cb3e97fbe14ba71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61ed5537_1f762aef",
+        "filename": "src/compiler/csa-load-elimination.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-04T09:32:18Z",
+      "side": 1,
+      "message": "This can be written:\nif (visited.insert(current).second) {\nThat\u0027s shorter and more efficient, but I\u0027m not sure if it\u0027s more or less readable.",
+      "range": {
+        "startLine": 273,
+        "startChar": 4,
+        "endLine": 274,
+        "endChar": 30
+      },
+      "revId": "efb1641da4723ba429aaefaf7cb3e97fbe14ba71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
