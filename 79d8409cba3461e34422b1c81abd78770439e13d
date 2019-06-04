@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d95ef07a_63797914",
+        "filename": "src/strings/string-builder-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-04T08:35:09Z",
+      "side": 1,
+      "message": "Any specific reason to pick 16? If so, maybe a named constant would be nice. Fwiw a 64-bit int could overflow the buffer.",
+      "revId": "79d8409cba3461e34422b1c81abd78770439e13d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8118d115_45e0a573",
+        "filename": "src/strings/string-builder-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-04T08:35:09Z",
+      "side": 1,
+      "message": "I\u0027d suggest either CHECKing there\u0027s no overflow (and picking an appropriate buffer size), or handling it in some way.",
+      "revId": "79d8409cba3461e34422b1c81abd78770439e13d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
