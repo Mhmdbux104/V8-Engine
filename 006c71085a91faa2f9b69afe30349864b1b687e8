@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98bf0003_968285eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-04T10:09:02Z",
+      "side": 1,
+      "message": "Please add a short description of the problem (is not 64-bits on windows? does compilation fail?)",
+      "revId": "006c71085a91faa2f9b69afe30349864b1b687e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
