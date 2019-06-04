@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91c5a4ac_ec6f704b",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4288,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-06-04T17:06:07Z",
+      "side": 1,
+      "message": "Would it make sense to move the FLAG_ checks into api.cc where we initially configure the ResourceConstraints?",
+      "range": {
+        "startLine": 4288,
+        "startChar": 8,
+        "endLine": 4288,
+        "endChar": 32
+      },
+      "revId": "327225c7bf4bdab7ea9132adf0513b02ae79183b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
