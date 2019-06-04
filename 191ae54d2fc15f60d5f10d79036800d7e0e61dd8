@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccadc352_53995703",
+        "filename": "src/builtins/object.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-04T07:45:35Z",
+      "side": 1,
+      "message": "2019",
+      "revId": "191ae54d2fc15f60d5f10d79036800d7e0e61dd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87b4aeb7_baa298ce",
+        "filename": "src/builtins/object.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-04T07:45:35Z",
+      "side": 1,
+      "message": "We settled on disambiguating runtime functions by namespaces, instead of Slow I\u0027d suggest\n\n namespace runtime {\n   ... runtime ObjectIsExtensible( ...\n }",
+      "revId": "191ae54d2fc15f60d5f10d79036800d7e0e61dd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c564b6e_4a635e3c",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-04T07:45:35Z",
+      "side": 1,
+      "message": "This is an Object, not JSObject, right?",
+      "revId": "191ae54d2fc15f60d5f10d79036800d7e0e61dd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
