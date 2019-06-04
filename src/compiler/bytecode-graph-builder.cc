@@ -1384,6 +1384,16 @@ Node* BytecodeGraphBuilder::BuildLoadGlobal(Handle<Name> name,
                                             TypeofMode typeof_mode) {
   VectorSlotPair feedback = CreateVectorSlotPair(feedback_slot_index);
   DCHECK(IsLoadGlobalICKind(feedback_vector()->GetKind(feedback.slot())));
+  {
+    Node* effect = environment()->GetEffectDependency();
+    Node* control = environment()->GetControlDependency();
+    JSTypeHintLowering::LoweringResult result =
+        type_hint_lowering().ReduceLoadGlobalOperation(effect, control,
+                                                       feedback.slot());
+    ApplyEarlyReduction(result);
+    if (result.IsExit()) return nullptr;
+    CHECK(!result.Changed());
+  }
   const Operator* op = javascript()->LoadGlobal(name, feedback, typeof_mode);
   return NewNode(op);
 }
@@ -1395,7 +1405,9 @@ void BytecodeGraphBuilder::VisitLdaGlobal() {
   uint32_t feedback_slot_index = bytecode_iterator().GetIndexOperand(1);
   Node* node =
       BuildLoadGlobal(name, feedback_slot_index, TypeofMode::NOT_INSIDE_TYPEOF);
-  environment()->BindAccumulator(node, Environment::kAttachFrameState);
+  if (node != nullptr) {
+    environment()->BindAccumulator(node, Environment::kAttachFrameState);
+  }
 }
 
 void BytecodeGraphBuilder::VisitLdaGlobalInsideTypeof() {
@@ -1405,7 +1417,9 @@ void BytecodeGraphBuilder::VisitLdaGlobalInsideTypeof() {
   uint32_t feedback_slot_index = bytecode_iterator().GetIndexOperand(1);
   Node* node =
       BuildLoadGlobal(name, feedback_slot_index, TypeofMode::INSIDE_TYPEOF);
-  environment()->BindAccumulator(node, Environment::kAttachFrameState);
+  if (node != nullptr) {
+    environment()->BindAccumulator(node, Environment::kAttachFrameState);
+  }
 }
 
 void BytecodeGraphBuilder::VisitStaGlobal() {
@@ -1662,6 +1676,7 @@ void BytecodeGraphBuilder::BuildLdaLookupGlobalSlot(TypeofMode typeof_mode) {
         isolate());
     uint32_t feedback_slot_index = bytecode_iterator().GetIndexOperand(1);
     Node* node = BuildLoadGlobal(name, feedback_slot_index, typeof_mode);
+    if (node == nullptr) return;
     environment()->BindAccumulator(node, Environment::kAttachFrameState);
   }
 
