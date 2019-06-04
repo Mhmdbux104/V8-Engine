@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d67304c6_96ed38d3",
+        "filename": "src/compiler/csa-load-elimination.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-06-04T14:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bd51458_ef8e92ff",
+      "range": {
+        "startLine": 231,
+        "startChar": 6,
+        "endLine": 231,
+        "endChar": 56
+      },
+      "revId": "efb1641da4723ba429aaefaf7cb3e97fbe14ba71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f771495c_96e68456",
         "filename": "src/compiler/csa-load-elimination.cc",
         "patchSetId": 4
@@ -39,6 +63,24 @@
       "revId": "efb1641da4723ba429aaefaf7cb3e97fbe14ba71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ca02c99_f9646286",
+        "filename": "src/compiler/csa-load-elimination.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-06-04T14:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f771495c_96e68456",
+      "revId": "efb1641da4723ba429aaefaf7cb3e97fbe14ba71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "efb1641da4723ba429aaefaf7cb3e97fbe14ba71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cfe1038_ba83b7be",
+        "filename": "src/compiler/csa-load-elimination.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-06-04T14:20:07Z",
+      "side": 1,
+      "message": "I actually like your suggestions better. Given that insert comes from std::map anyways, this shouldn\u0027t be too cryptic to read for most people.",
+      "parentUuid": "61ed5537_1f762aef",
+      "range": {
+        "startLine": 273,
+        "startChar": 4,
+        "endLine": 274,
+        "endChar": 30
+      },
+      "revId": "efb1641da4723ba429aaefaf7cb3e97fbe14ba71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
