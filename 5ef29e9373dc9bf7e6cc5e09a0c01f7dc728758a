@@ -192,6 +192,24 @@
       "revId": "5ef29e9373dc9bf7e6cc5e09a0c01f7dc728758a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fe3f385_242348b1",
+        "filename": "src/builtins/proxy-is-extensible.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-06-04T08:15:59Z",
+      "side": 1,
+      "message": "Unfortunately I can\u0027t say how to trigger the \"return false\" case. From my understanding, if the object is the JSGlobalProxy, then it always has a prototype (the JSGlobalObject), so `iter.IsAtEnd()` should always return false.\n\nStill, maybe Georg could answer this question, so I\u0027m adding him to the review.",
+      "parentUuid": "4156af16_13ac1385",
+      "revId": "5ef29e9373dc9bf7e6cc5e09a0c01f7dc728758a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

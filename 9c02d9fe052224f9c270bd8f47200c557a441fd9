@@ -269,6 +269,30 @@
       "revId": "9c02d9fe052224f9c270bd8f47200c557a441fd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d33ffb40_58a5baed",
+        "filename": "test/mjsunit/es6/proxies-prevent-extensions.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-06-04T08:15:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "54dac896_391d606b",
+      "range": {
+        "startLine": 161,
+        "startChar": 14,
+        "endLine": 161,
+        "endChar": 21
+      },
+      "revId": "9c02d9fe052224f9c270bd8f47200c557a441fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
