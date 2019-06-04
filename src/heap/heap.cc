@@ -207,12 +207,23 @@ size_t Heap::MaxReserved() {
                              max_old_generation_size_);
 }
 
-void Heap::ComputeMaxSpaceSizes(uint64_t physical_memory,
-                                size_t* old_space_size,
-                                size_t* semi_space_size) {
-  // Compute the old space size and cap it.
-  uint64_t old_space =
-      physical_memory / kPhysicalMemoryToOldSpaceRatio * kPointerMultiplier;
+size_t Heap::YoungGenerationSizeFromOldGenerationSize(size_t old_generation) {
+  // Compute the semi space size and cap it.
+  size_t ratio = old_generation <= kOldGenerationLowMemory
+                     ? kOldGenerationToSemiSpaceRatioLowMemory
+                     : kOldGenerationToSemiSpaceRatio;
+  size_t semi_space = old_generation / ratio;
+  semi_space = Min<size_t>(semi_space, kMaxSemiSpaceSize);
+  semi_space = Max<size_t>(semi_space, kMinSemiSpaceSize);
+  semi_space = RoundUp(semi_space, Page::kPageSize);
+  return YoungGenerationSizeFromSemiSpaceSize(semi_space);
+}
+
+size_t Heap::HeapSizeFromPhysicalMemory(uint64_t physical_memory) {
+  // Compute the old generation size and cap it.
+  uint64_t old_generation = physical_memory /
+                            kPhysicalMemoryToOldGenerationRatio *
+                            kPointerMultiplier;
   uint64_t max_size = V8HeapTrait::kMaxSize;
   // Finch experiment: Increase the heap size from 2GB to 4GB for 64-bit
   // systems with physical memory bigger than 16GB.
@@ -222,22 +233,47 @@ void Heap::ComputeMaxSpaceSizes(uint64_t physical_memory,
     DCHECK_EQ(max_size / GB, 2048);
     max_size *= 2;
   }
-  old_space = Min<uint64_t>(old_space, max_size);
-  old_space = Max<uint64_t>(old_space, V8HeapTrait::kMinSize);
-  old_space = RoundUp(old_space, Page::kPageSize);
+  old_generation = Min<uint64_t>(old_generation, max_size);
+  old_generation = Max<uint64_t>(old_generation, V8HeapTrait::kMinSize);
+  old_generation = RoundUp(old_generation, Page::kPageSize);
 
-  // Compute the semi space size and cap it.
-  size_t ratio = physical_memory <= kLowMemory
-                     ? kOldSpaceToSemiSpaceRatioLowMemory
-                     : kOldSpaceToSemiSpaceRatio;
-  uint64_t semi_space = old_space / ratio;
-  semi_space = Min<uint64_t>(semi_space, kMaxSemiSpaceSize);
-  semi_space = Max<uint64_t>(semi_space, kMinSemiSpaceSize);
-  semi_space = RoundUp(semi_space, Page::kPageSize);
+  size_t young_generation = YoungGenerationSizeFromOldGenerationSize(
+      static_cast<size_t>(old_generation));
+  return static_cast<size_t>(old_generation) + young_generation;
+}
 
-  // Write the results back.
-  *old_space_size = static_cast<size_t>(old_space);
-  *semi_space_size = static_cast<size_t>(semi_space);
+void Heap::GenerationSizesFromHeapSize(size_t heap_size,
+                                       size_t* young_generation_size,
+                                       size_t* old_generation_size) {
+  // Set the smallest possible values as the default values.
+  *young_generation_size = kMinSemiSpaceSize;
+  *old_generation_size = V8HeapTrait::kMinSize;
+  // Binary search for the largest old generation size that fits to the given
+  // heap limit considering the correspondingly sized young generation.
+  size_t lower = 0, upper = RoundDown(heap_size, Page::kPageSize);
+  while (lower + Page::kPageSize < upper) {
+    size_t old_generation =
+        RoundDown(lower + (upper - lower) / 2, Page::kPageSize);
+    size_t young_generation =
+        YoungGenerationSizeFromOldGenerationSize(old_generation);
+    if (old_generation + young_generation <= heap_size) {
+      // This size configuration fits into the given heap limit.
+      *young_generation_size = young_generation;
+      *old_generation_size = old_generation;
+      lower = old_generation;
+    } else {
+      upper = old_generation;
+    }
+  }
+}
+
+size_t Heap::YoungGenerationSizeFromSemiSpaceSize(size_t semi_space_size) {
+  return semi_space_size * (2 + kNewLargeObjectSpaceToSemiSpaceRatio);
+}
+
+size_t Heap::SemiSpaceSizeFromYoungGenerationSize(
+    size_t young_generation_size) {
+  return young_generation_size / (2 + kNewLargeObjectSpaceToSemiSpaceRatio);
 }
 
 size_t Heap::Capacity() {
@@ -1288,7 +1324,8 @@ void Heap::CollectAllAvailableGarbage(GarbageCollectionReason gc_reason) {
 
   set_current_gc_flags(kNoGCFlags);
   new_space_->Shrink();
-  new_lo_space_->SetCapacity(new_space_->Capacity());
+  new_lo_space_->SetCapacity(new_space_->Capacity() *
+                             kNewLargeObjectSpaceToSemiSpaceRatio);
   UncommitFromSpace();
   EagerlyFreeExternalMemory();
 
@@ -4276,36 +4313,31 @@ void Heap::IterateBuiltins(RootVisitor* v) {
 // TODO(1236194): Since the heap size is configurable on the command line
 // and through the API, we should gracefully handle the case that the heap
 // size is not big enough to fit all the initial objects.
-void Heap::ConfigureHeap(size_t max_semi_space_size_in_kb,
-                         size_t max_old_generation_size_in_mb,
-                         size_t code_range_size_in_mb) {
+void Heap::ConfigureHeap(const v8::ResourceConstraints& constraints) {
   // Overwrite default configuration.
-  if (max_semi_space_size_in_kb != 0) {
+  if (constraints.max_young_generation_size_in_bytes() > 0) {
     max_semi_space_size_ =
-        RoundUp<Page::kPageSize>(max_semi_space_size_in_kb * KB);
+        RoundUp<Page::kPageSize>(SemiSpaceSizeFromYoungGenerationSize(
+            constraints.max_young_generation_size_in_bytes()));
   }
-  if (max_old_generation_size_in_mb != 0) {
-    max_old_generation_size_ = max_old_generation_size_in_mb * MB;
+  if (constraints.max_old_generation_size_in_bytes() > 0) {
+    max_old_generation_size_ = RoundUp<Page::kPageSize>(
+        constraints.max_old_generation_size_in_bytes());
   }
 
   // If max space size flags are specified overwrite the configuration.
   if (FLAG_max_semi_space_size > 0) {
-    max_semi_space_size_ = static_cast<size_t>(FLAG_max_semi_space_size) * MB;
+    max_semi_space_size_ = RoundUp<Page::kPageSize>(
+        static_cast<size_t>(FLAG_max_semi_space_size) * MB);
   }
   if (FLAG_max_old_space_size > 0) {
-    max_old_generation_size_ =
-        static_cast<size_t>(FLAG_max_old_space_size) * MB;
-  }
-
-  if (Page::kPageSize > MB) {
-    max_semi_space_size_ = RoundUp<Page::kPageSize>(max_semi_space_size_);
-    max_old_generation_size_ =
-        RoundUp<Page::kPageSize>(max_old_generation_size_);
+    max_old_generation_size_ = RoundUp<Page::kPageSize>(
+        static_cast<size_t>(FLAG_max_old_space_size) * MB);
   }
 
   if (FLAG_stress_compaction) {
     // This will cause more frequent GCs when stressing.
-    max_semi_space_size_ = MB;
+    max_semi_space_size_ = kMinSemiSpaceSize;
   }
 
   // The new space size must be a power of two to support single-bit testing
@@ -4316,7 +4348,14 @@ void Heap::ConfigureHeap(size_t max_semi_space_size_in_kb,
   if (max_semi_space_size_ == kMaxSemiSpaceSize) {
     // Start with at least 1*MB semi-space on machines with a lot of memory.
     initial_semispace_size_ =
-        Max(initial_semispace_size_, static_cast<size_t>(1 * MB));
+        Max(initial_semispace_size_,
+            RoundUp<Page::kPageSize>(static_cast<size_t>(1 * MB)));
+  }
+
+  if (constraints.initial_young_generation_size_in_bytes() > 0) {
+    initial_semispace_size_ =
+        RoundUp<Page::kPageSize>(SemiSpaceSizeFromYoungGenerationSize(
+            constraints.initial_young_generation_size_in_bytes()));
   }
 
   if (FLAG_min_semi_space_size > 0) {
@@ -4345,16 +4384,24 @@ void Heap::ConfigureHeap(size_t max_semi_space_size_in_kb,
   // The old generation is paged and needs at least one page for each space.
   int paged_space_count =
       LAST_GROWABLE_PAGED_SPACE - FIRST_GROWABLE_PAGED_SPACE + 1;
-  initial_max_old_generation_size_ = max_old_generation_size_ =
+  max_old_generation_size_ =
       Max(static_cast<size_t>(paged_space_count * Page::kPageSize),
           max_old_generation_size_);
+  initial_old_generation_size_ =
+      Min(max_old_generation_size_, kMaxInitialOldGenerationSize);
+
+  if (constraints.initial_old_generation_size_in_bytes() > 0) {
+    initial_old_generation_size_ = RoundUp<Page::kPageSize>(
+        constraints.initial_old_generation_size_in_bytes());
+    old_generation_size_configured_ = true;
+  }
 
   if (FLAG_initial_old_space_size > 0) {
-    initial_old_generation_size_ = FLAG_initial_old_space_size * MB;
-  } else {
     initial_old_generation_size_ =
-        Min(max_old_generation_size_, kMaxInitialOldGenerationSize);
+        RoundUp<Page::kPageSize>(FLAG_initial_old_space_size * MB);
+    old_generation_size_configured_ = true;
   }
+
   old_generation_allocation_limit_ = initial_old_generation_size_;
 
   // We rely on being able to allocate new arrays in paged spaces.
@@ -4363,11 +4410,10 @@ void Heap::ConfigureHeap(size_t max_semi_space_size_in_kb,
           FixedArray::SizeFor(JSArray::kInitialMaxFastElementArray) +
           AllocationMemento::kSize));
 
-  code_range_size_ = code_range_size_in_mb * MB;
+  code_range_size_ = constraints.code_range_size_in_bytes();
 
   configured_ = true;
 }
-
 
 void Heap::AddToRingBuffer(const char* string) {
   size_t first_part =
@@ -4392,7 +4438,10 @@ void Heap::GetFromRingBuffer(char* buffer) {
   memcpy(buffer + copied, trace_ring_buffer_, ring_buffer_end_);
 }
 
-void Heap::ConfigureHeapDefault() { ConfigureHeap(0, 0, 0); }
+void Heap::ConfigureHeapDefault() {
+  v8::ResourceConstraints constraints;
+  ConfigureHeap(constraints);
+}
 
 void Heap::RecordStats(HeapStats* stats, bool take_snapshot) {
   *stats->start_marker = HeapStats::kStartMarker;
