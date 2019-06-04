@@ -22,6 +22,30 @@
       "revId": "6f276285ebd24cc2bfd38f572000ce80a43841f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfceddef_b47b9318",
+        "filename": "src/wasm/function-compiler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-06-04T13:26:19Z",
+      "side": 1,
+      "message": "The WasmImportCallKind enum would not be sufficient to differentiate between function and wrappers. I created a new one (WasmCompilationResult::Kind), and it also seemed to make sense to add a kInterpreterEntry to it so the WasmCode::Kind now only depends on this enum, not a mix between this enum and the tier.",
+      "parentUuid": "4885207f_dd33df41",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 6
+      },
+      "revId": "6f276285ebd24cc2bfd38f572000ce80a43841f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
