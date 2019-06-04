@@ -44,6 +44,21 @@ Handle<Object> StackTraceFrame::GetFunctionName(Handle<StackTraceFrame> frame) {
   return handle(name, frame->GetIsolate());
 }
 
+Handle<Object> StackTraceFrame::GetMethodName(Handle<StackTraceFrame> frame) {
+  auto name = GetFrameInfo(frame)->method_name();
+  return handle(name, frame->GetIsolate());
+}
+
+Handle<Object> StackTraceFrame::GetTypeName(Handle<StackTraceFrame> frame) {
+  auto name = GetFrameInfo(frame)->type_name();
+  return handle(name, frame->GetIsolate());
+}
+
+Handle<Object> StackTraceFrame::GetEvalOrigin(Handle<StackTraceFrame> frame) {
+  auto origin = GetFrameInfo(frame)->eval_origin();
+  return handle(origin, frame->GetIsolate());
+}
+
 Handle<Object> StackTraceFrame::GetWasmModuleName(
     Handle<StackTraceFrame> frame) {
   auto module = GetFrameInfo(frame)->wasm_module_name();
@@ -60,6 +75,10 @@ bool StackTraceFrame::IsConstructor(Handle<StackTraceFrame> frame) {
 
 bool StackTraceFrame::IsWasm(Handle<StackTraceFrame> frame) {
   return GetFrameInfo(frame)->is_wasm();
+}
+
+bool StackTraceFrame::IsAsmJsWasm(Handle<StackTraceFrame> frame) {
+  return GetFrameInfo(frame)->is_asmjs_wasm();
 }
 
 bool StackTraceFrame::IsUserJavaScript(Handle<StackTraceFrame> frame) {
