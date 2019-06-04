@@ -55,6 +55,23 @@
     },
     {
       "key": {
+        "uuid": "cea2908f_45f8d8ff",
+        "filename": "src/builtins/proxy-is-extensible.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-04T11:13:14Z",
+      "side": 1,
+      "message": "This is the wrong link.",
+      "revId": "5ef29e9373dc9bf7e6cc5e09a0c01f7dc728758a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a9cf5c34_d6e5bc4b",
         "filename": "src/builtins/proxy-is-extensible.tq",
         "patchSetId": 5
@@ -207,6 +224,24 @@
       "side": 1,
       "message": "Unfortunately I can\u0027t say how to trigger the \"return false\" case. From my understanding, if the object is the JSGlobalProxy, then it always has a prototype (the JSGlobalObject), so `iter.IsAtEnd()` should always return false.\n\nStill, maybe Georg could answer this question, so I\u0027m adding him to the review.",
       "parentUuid": "4156af16_13ac1385",
+      "revId": "5ef29e9373dc9bf7e6cc5e09a0c01f7dc728758a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2f52dfa_000829a4",
+        "filename": "src/builtins/proxy-is-extensible.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-04T11:13:14Z",
+      "side": 1,
+      "message": "I\u0027m not sure when this can happen, perhaps when the global object has been detached (user navigated away). In any case, the definition of IsExtensible as simply checking a bit on the map is incorrect. For example, the target might itself be a proxy.",
+      "parentUuid": "3fe3f385_242348b1",
       "revId": "5ef29e9373dc9bf7e6cc5e09a0c01f7dc728758a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
