@@ -22,6 +22,30 @@
       "revId": "6a9ee70e0c67d178a45ae894908d0aa8d37d4adc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdbf4c1d_3ad43b01",
+        "filename": "src/heap/embedder-tracing.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-06-04T13:28:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2590c9d_b61b96f9",
+      "range": {
+        "startLine": 82,
+        "startChar": 8,
+        "endLine": 82,
+        "endChar": 73
+      },
+      "revId": "6a9ee70e0c67d178a45ae894908d0aa8d37d4adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
