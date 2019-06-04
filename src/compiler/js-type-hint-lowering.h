@@ -135,6 +135,8 @@ class JSTypeHintLowering {
                                           Node* control,
                                           FeedbackSlot slot) const;
   // Potential reduction of property access operations.
+  LoweringResult ReduceLoadGlobalOperation(Node* effect, Node* control,
+                                           FeedbackSlot slot) const;
   LoweringResult ReduceLoadNamedOperation(const Operator* op, Node* obj,
                                           Node* effect, Node* control,
                                           FeedbackSlot slot) const;
