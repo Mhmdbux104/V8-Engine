@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24c75cc3_1f7d7dfc",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6169,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-06-04T14:05:55Z",
+      "side": 1,
+      "message": "nit: This is the default, so this assignment is not needed.",
+      "revId": "6fe10b19171c966b4eb421db2460eb843182f4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9c0c6b4_c8b0f143",
+        "filename": "src/wasm/function-compiler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-06-04T14:05:55Z",
+      "side": 1,
+      "message": "mini-nit: int8_t except if there is a reason to use unsigned.",
+      "revId": "6fe10b19171c966b4eb421db2460eb843182f4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa98e547_d30648f6",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-06-04T14:05:55Z",
+      "side": 1,
+      "message": "It seems like import wrappers also get their function index set on {WasmCode}. In that case, you can just iterate the code_vector without referencing results_to_publish:\nfor (WasmCode* code : code_vector) {\n   ... use code-\u003eindex() ...\n\nThat would simplify a few lines in this loop.",
+      "range": {
+        "startLine": 984,
+        "startChar": 4,
+        "endLine": 985,
+        "endChar": 56
+      },
+      "revId": "6fe10b19171c966b4eb421db2460eb843182f4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3a006f7_9b115bf3",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1917,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-06-04T14:05:55Z",
+      "side": 1,
+      "message": "This creates another shared reference, which seems unneccessary. Can you just use \"job_-\u003enative_module_.get()\" directly (below)?",
+      "revId": "6fe10b19171c966b4eb421db2460eb843182f4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b85af157_f0f6a12b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2268,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-06-04T14:05:55Z",
+      "side": 1,
+      "message": "Can we just set \"completes_top_tier_compilation\" here instead of duplicating the code?",
+      "range": {
+        "startLine": 2263,
+        "startChar": 7,
+        "endLine": 2268,
+        "endChar": 27
+      },
+      "revId": "6fe10b19171c966b4eb421db2460eb843182f4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77d4497d_545ef3c9",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1229,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-06-04T14:05:55Z",
+      "side": 1,
+      "message": "why this change?",
+      "range": {
+        "startLine": 1228,
+        "startChar": 0,
+        "endLine": 1229,
+        "endChar": 31
+      },
+      "revId": "6fe10b19171c966b4eb421db2460eb843182f4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ece59677_c3bd9209",
+        "filename": "src/wasm/wasm-import-wrapper-cache.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-06-04T14:05:55Z",
+      "side": 1,
+      "message": "Can you document what the invariant of this method is? And when the ModificationScope needs to be used instead?\nIdeally we would check this invariant in the implementation (via DCHECK).",
+      "revId": "6fe10b19171c966b4eb421db2460eb843182f4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -125,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "185c1da3_8fa23167",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-06-04T14:05:55Z",
+      "side": 1,
+      "message": "Sounds efficient enough that we should do this eventually, to avoid recompiling wrappers for strict/sloppy mismatch.\nNot part of this CL though.\nCan you leave a TODO, Thibaud?",
+      "parentUuid": "90f4d053_9c4a644c",
+      "revId": "0203a9a45e4488131d4e6e642483d03bd6c63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6c7c08aa_c573dee1",
         "filename": "src/wasm/function-compiler.h",
         "patchSetId": 5
