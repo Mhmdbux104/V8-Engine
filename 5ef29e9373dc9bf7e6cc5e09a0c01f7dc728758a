@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "7af9beaf_2cc387ce",
+        "filename": "src/builtins/proxy-is-extensible.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-04T19:41:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cea2908f_45f8d8ff",
+      "revId": "5ef29e9373dc9bf7e6cc5e09a0c01f7dc728758a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9cf5c34_d6e5bc4b",
         "filename": "src/builtins/proxy-is-extensible.tq",
         "patchSetId": 5
@@ -245,6 +263,24 @@
       "revId": "5ef29e9373dc9bf7e6cc5e09a0c01f7dc728758a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf3647ca_6f7279c8",
+        "filename": "src/builtins/proxy-is-extensible.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-04T19:41:52Z",
+      "side": 1,
+      "message": "Thanks for your feedback :) I am able to create a negative test case using target as proxy.",
+      "parentUuid": "f2f52dfa_000829a4",
+      "revId": "5ef29e9373dc9bf7e6cc5e09a0c01f7dc728758a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
