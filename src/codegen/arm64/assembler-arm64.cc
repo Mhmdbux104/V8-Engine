@@ -1509,7 +1509,6 @@ void Assembler::ldr(const CPURegister& rt, const Immediate& imm) {
   DCHECK(rt.Is64Bits());
 
   RecordRelocInfo(imm.rmode(), imm.value());
-  BlockConstPoolFor(1);
   // The load will be patched when the constpool is emitted, patching code
   // expect a load literal with offset 0.
   ldr_pcrel(rt, 0);
