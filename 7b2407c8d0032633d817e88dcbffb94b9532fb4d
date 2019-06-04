@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "32e57700_2caffa9f",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3678,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-04T08:16:02Z",
+      "side": 1,
+      "message": "Documenting offline chat, we should keep in mind that GetMethodName and GetEvalOrigin may be quite slow.",
+      "revId": "7b2407c8d0032633d817e88dcbffb94b9532fb4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2ce2e8d7_5c93fbfe",
         "filename": "src/objects/stack-frame-info.cc",
         "patchSetId": 3
