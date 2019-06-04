@@ -22,6 +22,30 @@
       "revId": "327225c7bf4bdab7ea9132adf0513b02ae79183b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fff60648_7b846e8d",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4288,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-06-04T17:08:33Z",
+      "side": 1,
+      "message": "That would not work if the embedder does not call ConfigureDefaults but still sets the command line flags.",
+      "parentUuid": "91c5a4ac_ec6f704b",
+      "range": {
+        "startLine": 4288,
+        "startChar": 8,
+        "endLine": 4288,
+        "endChar": 32
+      },
+      "revId": "327225c7bf4bdab7ea9132adf0513b02ae79183b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
