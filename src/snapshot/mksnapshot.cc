@@ -14,6 +14,7 @@
 #include "src/flags/flags.h"
 #include "src/sanitizer/msan.h"
 #include "src/snapshot/embedded/embedded-file-writer.h"
+#include "src/snapshot/embedded/embedded-heap-file-writer.h"
 #include "src/snapshot/natives.h"
 #include "src/snapshot/partial-serializer.h"
 #include "src/snapshot/snapshot.h"
@@ -243,6 +244,10 @@ int main(int argc, char** argv) {
     embedded_writer.SetTargetArch(i::FLAG_target_arch);
     embedded_writer.SetTargetOs(i::FLAG_target_os);
 
+#ifdef V8_EMBEDDED_RO_HEAP
+    i::EmbeddedHeapFileWriter embedded_heap_writer;
+#endif
+
     std::unique_ptr<char> embed_script(
         GetExtraCode(argc >= 2 ? argv[1] : nullptr, "embedding"));
     std::unique_ptr<char> warmup_script(
@@ -251,14 +256,14 @@ int main(int argc, char** argv) {
     i::DisableEmbeddedBlobRefcounting();
     v8::StartupData blob;
     {
-      v8::Isolate* isolate = v8::Isolate::Allocate();
+      v8::Isolate* const isolate = v8::Isolate::Allocate();
+      i::Isolate* const i_isolate = reinterpret_cast<i::Isolate*>(isolate);
 
       MaybeSetCounterFunction(isolate);
 
       if (i::FLAG_embedded_builtins) {
         // Set code range such that relative jumps for builtins to
         // builtin calls in the snapshot are possible.
-        i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
         size_t code_range_size =
             i::kMaximalCodeRangeSize == 0
                 ? i::kMaxPCRelativeCodeRangeInMB
@@ -269,6 +274,11 @@ int main(int argc, char** argv) {
         // to be written out if builtins are embedded.
         i_isolate->RegisterEmbeddedFileWriter(&embedded_writer);
       }
+
+#ifdef V8_EMBEDDED_RO_HEAP
+      i_isolate->RegisterEmbeddedHeapFileWriter(&embedded_heap_writer);
+#endif
+
       blob = CreateSnapshotDataBlob(isolate, embed_script.get());
       if (i::FLAG_embedded_builtins) {
         // At this point, the Isolate has been torn down but the embedded blob
@@ -285,6 +295,10 @@ int main(int argc, char** argv) {
     }
 
     delete counter_map_;
+
+#ifdef V8_EMBEDDED_RO_HEAP
+    embedded_heap_writer.WriteFile(i::FLAG_embedded_heap_src);
+#endif
 
     CHECK(blob.data);
     snapshot_writer.WriteSnapshot(blob);

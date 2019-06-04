@@ -75,6 +75,7 @@ class Debug;
 class DeoptimizerData;
 class DescriptorLookupCache;
 class EmbeddedFileWriterInterface;
+class EmbeddedHeapFileWriterInterface;
 class EternalHandles;
 class HandleScopeImplementer;
 class HeapObjectToIndexHashMap;
@@ -91,8 +92,8 @@ class RootVisitor;
 class RuntimeProfiler;
 class SetupIsolateDelegate;
 class Simulator;
-class StartupDeserializer;
 class StandardFrame;
+class StartupDeserializer;
 class StubCache;
 class ThreadManager;
 class ThreadState;
@@ -908,6 +909,10 @@ class Isolate final : private HiddenFactory {
   const IsolateData* isolate_data() const { return &isolate_data_; }
   IsolateData* isolate_data() { return &isolate_data_; }
 
+  EmbeddedHeapFileWriterInterface* embedded_heap_file_writer() {
+    return embedded_heap_file_writer_;
+  }
+
   // Generated code can embed this address to get access to the isolate-specific
   // data (for example, roots, external references, builtins, etc.).
   // The kRootRegister is set to this value.
@@ -1471,6 +1476,11 @@ class Isolate final : private HiddenFactory {
   V8_EXPORT_PRIVATE Handle<JSObject> RunHostInitializeImportMetaObjectCallback(
       Handle<Module> module);
 
+  // TODO(gosczycki): Find a better name.
+  void RegisterEmbeddedHeapFileWriter(EmbeddedHeapFileWriterInterface* writer) {
+    embedded_heap_file_writer_ = writer;
+  }
+
   void RegisterEmbeddedFileWriter(EmbeddedFileWriterInterface* writer) {
     embedded_file_writer_ = writer;
   }
@@ -1849,6 +1859,7 @@ class Isolate final : private HiddenFactory {
 
   std::unique_ptr<TracingCpuProfilerImpl> tracing_cpu_profiler_;
 
+  EmbeddedHeapFileWriterInterface* embedded_heap_file_writer_ = nullptr;
   EmbeddedFileWriterInterface* embedded_file_writer_ = nullptr;
 
   // The top entry of the v8::Context::BackupIncumbentScope stack.

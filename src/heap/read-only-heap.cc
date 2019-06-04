@@ -14,7 +14,12 @@
 #include "src/objects/heap-object-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/smi.h"
+#include "src/snapshot/embedded/embedded-heap-file-writer.h"
 #include "src/snapshot/read-only-deserializer.h"
+
+#define ADD_EXTERN(type, name, default) extern "C" type const name;
+EMBEDDED_HEAP_LABEL_LIST(ADD_EXTERN)
+#undef ADD_EXTERN
 
 namespace v8 {
 namespace internal {
@@ -86,6 +91,10 @@ void ReadOnlyHeap::InitFromIsolate(Isolate* isolate) {
   read_only_space_->Seal(ReadOnlySpace::SealMode::kDoNotDetachFromHeap);
 #endif
   init_complete_ = true;
+  // Run the embedded heap writer, now that the space is sealed.
+  if (isolate->embedded_heap_file_writer() != nullptr) {
+    isolate->embedded_heap_file_writer()->CreateEmbeddedHeap(isolate);
+  }
 }
 
 void ReadOnlyHeap::OnHeapTearDown() {
