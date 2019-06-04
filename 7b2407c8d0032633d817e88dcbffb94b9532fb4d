@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ce2e8d7_5c93fbfe",
+        "filename": "src/objects/stack-frame-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-04T08:00:02Z",
+      "side": 1,
+      "message": "nit: We usually annotate static functions with\n\n // static\n\ncomments, seems we forget that here for StackTraceFrame accessors. Could you please add them?",
+      "revId": "7b2407c8d0032633d817e88dcbffb94b9532fb4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "168f1724_75df5a28",
+        "filename": "src/objects/stack-frame-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-04T08:00:02Z",
+      "side": 1,
+      "message": "Suggestion for a future cleanup: pass in the Isolate explicitly instead of calling GetIsolate() in all of these functions.",
+      "revId": "7b2407c8d0032633d817e88dcbffb94b9532fb4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
