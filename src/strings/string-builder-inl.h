@@ -147,6 +147,18 @@ class IncrementalStringBuilder {
     }
   }
 
+  V8_INLINE void AppendInt(int i) {
+    char buffer[16];
+    SNPrintF(ArrayVector(buffer), "%d", i);
+    AppendCString(buffer);
+  }
+
+  V8_INLINE void AppendUnsigned(unsigned u) {
+    char buffer[16];
+    SNPrintF(ArrayVector(buffer), "%u", u);
+    AppendCString(buffer);
+  }
+
   V8_INLINE bool CurrentPartCanFit(int length) {
     return part_length_ - current_index_ > length;
   }
