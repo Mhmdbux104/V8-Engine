@@ -121,6 +121,24 @@
       "revId": "191ae54d2fc15f60d5f10d79036800d7e0e61dd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4170e6a_ac0a068f",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-05T06:20:11Z",
+      "side": 1,
+      "message": "q: Would it make sense to keep this function generic and let the arg be Object as in the runtime function?",
+      "parentUuid": "e6b378ef_584376db",
+      "revId": "191ae54d2fc15f60d5f10d79036800d7e0e61dd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed8df594_5a23fef0",
+        "filename": "src/builtins/object.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-05T06:20:11Z",
+      "side": 1,
+      "message": "Tiny nits: the parameter name could just be object or jsReceiver, and perhaps a typeswitch would be more natural below? \n\nIn fact, why not move the non-JSReceiver case into here as well and simplify naming / the callsite below? I don\u0027t think the addtl typecheck will be harmful.",
+      "revId": "01981fb6621cc3294c28885ec4b59b4e79561811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "907f1abd_bfadb8ab",
+        "filename": "src/builtins/proxy-is-extensible.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-05T06:20:11Z",
+      "side": 1,
+      "message": "An ObjectIsExtensible may also be slightly nicer here since it doesn\u0027t need the cast.",
+      "revId": "01981fb6621cc3294c28885ec4b59b4e79561811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
