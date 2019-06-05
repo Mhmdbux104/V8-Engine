@@ -46,6 +46,30 @@
       "revId": "c9b7f196433b67f65489125f25f361a3ffb31fb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f6eed21_12427f7a",
+        "filename": "src/compiler/serializer-for-background-compilation.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-06-05T12:35:50Z",
+      "side": 1,
+      "message": "Thanks! Maybe we need to beef up the SerializerTester with some tests dependent on the return value hints.",
+      "parentUuid": "059acdc8_04ee32a4",
+      "range": {
+        "startLine": 351,
+        "startChar": 63,
+        "endLine": 351,
+        "endChar": 77
+      },
+      "revId": "c9b7f196433b67f65489125f25f361a3ffb31fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
