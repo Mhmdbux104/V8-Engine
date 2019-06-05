@@ -34,6 +34,24 @@
       "revId": "b60fd1fa914575a28a6c299aaf6965a37fdb2a84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1345735f_9079bf4f",
+        "filename": "OWNERS",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-06-05T18:04:15Z",
+      "side": 1,
+      "message": "What\u0027s the ETA for this? Currently all reviews with added files in BUILD.gn bottleneck on me...\n\nI\u0027d prefer all of BUILD.gn to be commonly owned. Or a larger group of people with wider gn experience in the team. I could think of at least 4-5.",
+      "parentUuid": "7ca29031_73c4fb60",
+      "revId": "b60fd1fa914575a28a6c299aaf6965a37fdb2a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
