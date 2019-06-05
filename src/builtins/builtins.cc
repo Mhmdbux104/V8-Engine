@@ -320,8 +320,8 @@ class OffHeapTrampolineGenerator {
     // Generate replacement code that simply tail-calls the off-heap code.
     DCHECK(!masm_.has_frame());
     {
-      FrameScope scope(&masm_, StackFrame::NONE);
-      masm_.JumpToInstructionStream(off_heap_entry);
+      FrameScope scope(&masm_, StackFrame::BUILTIN);
+      masm_.Abort(AbortReason::kNoReason);
     }
 
     CodeDesc desc;

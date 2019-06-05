@@ -1641,7 +1641,7 @@ void TurboAssembler::LoadCodeObjectEntry(Register destination,
   //   shorter, branchless instruction sequence. The assumption here is that
   //   targets are usually generated code and not builtin Code objects.
 
-  if (options().isolate_independent_code) {
+  if ((true) || options().isolate_independent_code) {
     DCHECK(root_array_available());
     Label if_code_is_off_heap, out;
 

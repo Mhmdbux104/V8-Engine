@@ -3502,6 +3502,7 @@ TEST(TestCallBuiltinIndirectLoad) {
 
   Node* index = m.SmiConstant(2);
 
+  // TODO(delphick): This needs updating to avoid the trampoline
   m.Return(m.CallStub(Builtins::CallableFor(isolate, Builtins::kStringRepeat),
                       context, str, index));
   AssemblerOptions options = AssemblerOptions::Default(isolate);
