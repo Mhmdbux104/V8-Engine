@@ -16,6 +16,24 @@
       "revId": "b60fd1fa914575a28a6c299aaf6965a37fdb2a84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ca29031_73c4fb60",
+        "filename": "OWNERS",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-06-05T09:13:47Z",
+      "side": 1,
+      "message": "I was planning to split off the filelist into a file owned by COMMON_OWNERS.",
+      "parentUuid": "a247e2d6_c9968802",
+      "revId": "b60fd1fa914575a28a6c299aaf6965a37fdb2a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
