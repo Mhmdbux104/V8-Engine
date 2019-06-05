@@ -917,11 +917,22 @@ namespace test {
   }
 
   @export
-  macro TestLoadEliminationNoWrite(implicit c: Context)() {
+  macro TestLoadEliminationFixedNoWrite(implicit c: Context)() {
     const box = NewSmiBox(123);
     const v1 = box.value;
     const v2 = (box.unrelated == 0) ? box.value : box.value;
     StaticAssert(WordEqual(v1, v2));
+  }
+
+  @export
+  macro TestLoadEliminationVariableNoWrite(implicit context: Context)() {
+    const a = UnsafeCast<FixedArray>(kEmptyFixedArray);
+    const v1 = a.objects[1];
+    const u1 = a.objects[3];
+    const v2 = a.objects[1];
+    const u2 = a.objects[3];
+    StaticAssert(WordEqual(v1, v2));
+    StaticAssert(WordEqual(u1, u2));
   }
 
 }
