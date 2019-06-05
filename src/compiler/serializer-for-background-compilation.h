@@ -343,8 +343,13 @@ class SerializerForBackgroundCompilation {
   // environment, associated with the jump target offset. When serialization
   // eventually reaches that offset, we call IncorporateJumpTargetEnvironment to
   // merge that environment back into whatever is the current environment then.
-  // Note: Since there may be multiple jumps to the same target,
-  // ContributeToJumpTargetEnvironment may actually do a merge as well.
+  // Notes:
+  // - Since there may be multiple jumps to the same target,
+  //   ContributeToJumpTargetEnvironment may actually do a merge as well.
+  // - We don't need to merge closure hints because those never change as we
+  //   progress through the bytecodes.
+  // - We don't need to merge return value hints because those only ever grow as
+  //   we progress through the bytecodes.
   void ContributeToJumpTargetEnvironment(int target_offset);
   void IncorporateJumpTargetEnvironment(int target_offset);
 
