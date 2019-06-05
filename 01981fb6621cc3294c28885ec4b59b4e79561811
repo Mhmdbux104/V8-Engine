@@ -33,6 +33,24 @@
       "revId": "01981fb6621cc3294c28885ec4b59b4e79561811",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a60944c9_a7c4a658",
+        "filename": "src/builtins/proxy-is-extensible.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-05T06:26:50Z",
+      "side": 1,
+      "message": "Oh I just realized Georg asked for the JSReceiver version in a previous comment. I guess it\u0027s a question of taste; the reason I prefer the generic object::ObjectIsExtensible over a JSReceiverIsExtensible is\n\n 1. it seems like cleaner code to me (no need for callers to handle the Object case, no casts required)\n 2. the addtl typecheck for cases in which we already hold a known JSReceiver is unlikely to noticeable, performance-wise.\n\nBut I don\u0027t have a strong opinion. If you and Georg prefer this way, that\u0027s fine for me.",
+      "parentUuid": "907f1abd_bfadb8ab",
+      "revId": "01981fb6621cc3294c28885ec4b59b4e79561811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
