@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccc15f8a_e52d4ce0",
+        "filename": "src/builtins/object.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-05T01:40:36Z",
+      "side": 1,
+      "message": "Could you move the JSReceiver cast to the caller where necessary? Otherwise the name doesn\u0027t quite match the behavior.\n\nIn the context of proxies, note that we actually know the target is a JSReceiver after we passed the revocation check. I think it might make sense (separate from this CL) to change the type of the target field to JSReceiver and change revocation to not touch the target field at all.",
+      "revId": "845eefd791a9c33c1bcc0e597681c48712a09b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6d21943_338bc083",
+        "filename": "src/builtins/proxy-is-extensible.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-05T01:40:36Z",
+      "side": 1,
+      "message": "Yes that looks right.",
+      "revId": "845eefd791a9c33c1bcc0e597681c48712a09b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4eec3b80_9cfea20f",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-05T01:40:36Z",
+      "side": 1,
+      "message": "No need to cast.",
+      "range": {
+        "startLine": 511,
+        "startChar": 31,
+        "endLine": 511,
+        "endChar": 55
+      },
+      "revId": "845eefd791a9c33c1bcc0e597681c48712a09b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
