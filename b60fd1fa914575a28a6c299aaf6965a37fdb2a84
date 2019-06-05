@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a247e2d6_c9968802",
+        "filename": "OWNERS",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-06-05T09:04:29Z",
+      "side": 1,
+      "message": "Can we set BUILD.gn to COMMON_OWNERS? Except me, the other infra team members have no gn experience, while the rest of the V8 team is used to do simple to medium complex gn changes.",
+      "revId": "b60fd1fa914575a28a6c299aaf6965a37fdb2a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
