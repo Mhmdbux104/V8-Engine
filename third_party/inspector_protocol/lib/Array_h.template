@@ -67,6 +67,8 @@ public:
         return result;
     }
 
+    Array<T>& operator=(Array<T>&& other) = delete;
+
 private:
     std::vector<std::unique_ptr<T>> m_vector;
 };
@@ -121,6 +123,8 @@ public:
             result->pushValue(ValueConversions<T>::toValue(item));
         return result;
     }
+
+    ArrayBase<T>& operator=(ArrayBase<T>&& other) = delete;
 
 private:
     std::vector<T> m_vector;

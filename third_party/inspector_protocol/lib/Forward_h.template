@@ -28,13 +28,16 @@ class DispatchResponse;
 class ErrorSupport;
 class FundamentalValue;
 class ListValue;
-template<typename T> class Maybe;
 class Object;
 using Response = DispatchResponse;
 class SerializedValue;
 class StringValue;
 class UberDispatcher;
 class Value;
+template <typename T>
+struct Storage;
+template <typename T>
+using Maybe = typename Storage<T>::Impl;
 
 {% for namespace in config.protocol.namespace %}
 } // namespace {{namespace}}
