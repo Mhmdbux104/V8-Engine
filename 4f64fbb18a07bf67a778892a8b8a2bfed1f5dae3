@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c43daae_d3fab577",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-05T11:41:09Z",
+      "side": 1,
+      "message": "In the previous CL this was in bytes, right? I guess that changed back to MB?",
+      "revId": "4f64fbb18a07bf67a778892a8b8a2bfed1f5dae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
