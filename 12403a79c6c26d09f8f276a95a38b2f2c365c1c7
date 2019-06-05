@@ -16,6 +16,24 @@
       "revId": "12403a79c6c26d09f8f276a95a38b2f2c365c1c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1787e4de_623ad808",
+        "filename": "src/torque/ast.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-06-05T13:10:29Z",
+      "side": 1,
+      "message": "Removed here and below.",
+      "parentUuid": "a21c2227_6c2bfef0",
+      "revId": "12403a79c6c26d09f8f276a95a38b2f2c365c1c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
