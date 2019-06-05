@@ -297,6 +297,12 @@ void TurboAssembler::Mov(const Register& rd, const Operand& operand,
               reinterpret_cast<Address*>(operand.ImmediateValue()));
           IndirectLoadConstant(rd, x);
           return;
+        } else if (operand.ImmediateRMode() ==
+                   RelocInfo::COMPRESSED_EMBEDDED_OBJECT) {
+          Handle<HeapObject> x(
+              reinterpret_cast<Address*>(operand.ImmediateValue()));
+          IndirectLoadConstant(rd, x);
+          return;
         }
       }
     }

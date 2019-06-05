@@ -283,9 +283,10 @@ bool AreConsecutive(const VRegister& reg1, const VRegister& reg2,
   return true;
 }
 
-void Immediate::InitializeHandle(Handle<HeapObject> handle) {
+void Immediate::InitializeHandle(Handle<HeapObject> handle,
+                                 RelocInfo::Mode mode) {
   value_ = static_cast<intptr_t>(handle.address());
-  rmode_ = RelocInfo::FULL_EMBEDDED_OBJECT;
+  rmode_ = mode;
 }
 
 bool Operand::NeedsRelocation(const Assembler* assembler) const {
@@ -1499,9 +1500,6 @@ void Assembler::ldr(const CPURegister& rt, const Operand& operand) {
 }
 
 void Assembler::ldr(const CPURegister& rt, const Immediate& imm) {
-  // Currently we only support 64-bit literals.
-  DCHECK(rt.Is64Bits());
-
   BlockPoolsScope no_pool_before_ldr_pcrel_instr(this);
   RecordRelocInfo(imm.rmode(), imm.value());
   // The load will be patched when the constpool is emitted, patching code
