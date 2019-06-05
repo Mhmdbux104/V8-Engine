@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9d182f88_751bf407",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-06-05T16:18:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08c653eb_5a2dfa45",
+      "range": {
+        "startLine": 7,
+        "startChar": 19,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a17f6756_f077649c",
         "filename": "/COMMIT_MSG",
         "patchSetId": 13
@@ -45,6 +69,30 @@
       "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7982fb6_37cc47b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-06-05T16:18:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a17f6756_f077649c",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 45
+      },
+      "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9b528042_ed0758fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-06-05T16:18:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47b0adcb_7211c394",
+      "range": {
+        "startLine": 11,
+        "startChar": 9,
+        "endLine": 11,
+        "endChar": 29
+      },
+      "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6ab2021_8819a309",
         "filename": "/COMMIT_MSG",
         "patchSetId": 13
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "b1d1b5af_75d9fc4f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-06-05T16:18:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6ab2021_8819a309",
+      "range": {
+        "startLine": 13,
+        "startChar": 54,
+        "endLine": 13,
+        "endChar": 63
+      },
+      "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c46f8bc_5289873d",
         "filename": "src/codegen/arm64/assembler-arm64-inl.h",
         "patchSetId": 13
@@ -108,6 +204,24 @@
       "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "623754cd_9fe624af",
+        "filename": "src/codegen/arm64/assembler-arm64-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-06-05T16:18:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c46f8bc_5289873d",
+      "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -128,6 +242,24 @@
     },
     {
       "key": {
+        "uuid": "b571c3c1_ba3bdb8f",
+        "filename": "src/codegen/arm64/assembler-arm64-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-06-05T16:18:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8791406f_9fb13edf",
+      "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fbd070a7_ca3fd5a0",
         "filename": "src/codegen/arm64/assembler-arm64-inl.h",
         "patchSetId": 13
@@ -142,6 +274,24 @@
       "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0150c5a9_075cfa84",
+        "filename": "src/codegen/arm64/assembler-arm64-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-06-05T16:18:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbd070a7_ca3fd5a0",
+      "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -192,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "b4562a9f_adfd1743",
+        "filename": "src/codegen/arm64/assembler-arm64-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-06-05T16:18:04Z",
+      "side": 1,
+      "message": "We do for CustomSnapshotDataBlobWithIrregexpCodeKeepCode test in serializer. It could very well be that our serializer tests are incomplete for compressed embedded.\nShould we add a serializer test for this? I don\u0027t know if it can be done without calling the DecompressionElimination reducer since it is the only place where we introduce a compressed embedded object.\n\nAdding the compress embedded case here, which makes it so we have parity with x64.",
+      "parentUuid": "d39ad8a4_e91532e6",
+      "range": {
+        "startLine": 730,
+        "startChar": 0,
+        "endLine": 730,
+        "endChar": 65
+      },
+      "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "98659d0a_e0d86d9a",
         "filename": "src/codegen/arm64/assembler-arm64.h",
         "patchSetId": 13
@@ -212,6 +386,30 @@
       "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a967cdd3_40959f6d",
+        "filename": "src/codegen/arm64/assembler-arm64.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-06-05T16:18:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98659d0a_e0d86d9a",
+      "range": {
+        "startLine": 318,
+        "startChar": 5,
+        "endLine": 318,
+        "endChar": 35
+      },
+      "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -238,6 +436,30 @@
     },
     {
       "key": {
+        "uuid": "4070b362_989be3ce",
+        "filename": "src/codegen/arm64/assembler-arm64.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-06-05T16:18:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62d33b0c_4b48283b",
+      "range": {
+        "startLine": 319,
+        "startChar": 35,
+        "endLine": 319,
+        "endChar": 37
+      },
+      "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ae356e8_745494fe",
         "filename": "src/codegen/arm64/assembler-arm64.h",
         "patchSetId": 13
@@ -258,6 +480,30 @@
       "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51bab553_8ac2ed5c",
+        "filename": "src/codegen/arm64/assembler-arm64.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-06-05T16:18:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ae356e8_745494fe",
+      "range": {
+        "startLine": 320,
+        "startChar": 5,
+        "endLine": 320,
+        "endChar": 37
+      },
+      "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -284,6 +530,30 @@
     },
     {
       "key": {
+        "uuid": "38ffed82_d51860b9",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-06-05T16:18:04Z",
+      "side": 1,
+      "message": "Now it is the same as full_embedded, but here it is where I was planning on adding the compressed embedded object to the vector (compressed_embedded_objects_).",
+      "parentUuid": "14ed6a5e_b09b9e1f",
+      "range": {
+        "startLine": 304,
+        "startChar": 10,
+        "endLine": 304,
+        "endChar": 30
+      },
+      "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8cf02c51_ad122acc",
         "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
         "patchSetId": 13
@@ -307,6 +577,30 @@
     },
     {
       "key": {
+        "uuid": "b43d0bd3_6c2a45fe",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2681,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-06-05T16:18:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cf02c51_ad122acc",
+      "range": {
+        "startLine": 2681,
+        "startChar": 15,
+        "endLine": 2681,
+        "endChar": 58
+      },
+      "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4bbe255_9c06a94b",
         "filename": "test/cctest/test-macro-assembler-arm64.cc",
         "patchSetId": 13
@@ -321,6 +615,24 @@
       "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c5c589f_9d6c7de2",
+        "filename": "test/cctest/test-macro-assembler-arm64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-06-05T16:18:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4bbe255_9c06a94b",
+      "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
