@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62050fde_e0b9bb63",
+        "filename": "src/compiler/serializer-for-background-compilation.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-06-05T09:21:14Z",
+      "side": 1,
+      "message": "I\u0027m slightly puzzled. I agree with this statement, but then I don\u0027t see why we remove the\n  return_value_hints_.Add(other-\u003ereturn_value_hints_);\ncall from Merge. I thought it was supposed to ensure exactly this growth, otherwise we lose possible hints for the return value from one of the branches, no?",
+      "range": {
+        "startLine": 351,
+        "startChar": 63,
+        "endLine": 351,
+        "endChar": 77
+      },
+      "revId": "c9b7f196433b67f65489125f25f361a3ffb31fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
