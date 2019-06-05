@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "0ce85b4b_9c052152",
+        "filename": "src/strings/string-builder-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-06-05T09:28:12Z",
+      "side": 1,
+      "message": "I changed it to use IntToCString. Similiar to factory.cc, the buffer size is set to 100. Also, the char[] buffer is now a field on IncrementalStringBuilder and the size is a named constant. \n\nThis change further speeds up the stack serializer micro benchmarks to an overall speedup of ~1.12. (~12% improvement).",
+      "parentUuid": "e7e65b07_22fcd2ba",
+      "revId": "79d8409cba3461e34422b1c81abd78770439e13d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8118d115_45e0a573",
         "filename": "src/strings/string-builder-inl.h",
         "patchSetId": 2
@@ -48,6 +66,24 @@
       "writtenOn": "2019-06-04T08:35:09Z",
       "side": 1,
       "message": "I\u0027d suggest either CHECKing there\u0027s no overflow (and picking an appropriate buffer size), or handling it in some way.",
+      "revId": "79d8409cba3461e34422b1c81abd78770439e13d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "660832aa_6df0c899",
+        "filename": "src/strings/string-builder-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-06-05T09:28:12Z",
+      "side": 1,
+      "message": "See above comment.",
+      "parentUuid": "8118d115_45e0a573",
       "revId": "79d8409cba3461e34422b1c81abd78770439e13d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
