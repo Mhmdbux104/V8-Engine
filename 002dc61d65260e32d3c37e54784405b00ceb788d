@@ -2,6 +2,149 @@
   "comments": [
     {
       "key": {
+        "uuid": "08c653eb_5a2dfa45",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-05T15:01:28Z",
+      "side": 1,
+      "message": "Use ldr_w to load only 32-bits",
+      "range": {
+        "startLine": 7,
+        "startChar": 19,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a17f6756_f077649c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-05T15:01:28Z",
+      "side": 1,
+      "message": "Adds basic support for CompressedHeapConstants to Arm64 by moving to a ldr_w instruction and passing COMPRESSED_EMBEDDED_OBJECT as the RelocInfo.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 45
+      },
+      "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47b0adcb_7211c394",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-05T15:01:28Z",
+      "side": 1,
+      "message": "COMPRESSED_EMBEDDED_OBJECT be actually compressed in the code-stream (they still take up a full 64-bits). Support for this will be added next.",
+      "range": {
+        "startLine": 11,
+        "startChar": 9,
+        "endLine": 11,
+        "endChar": 29
+      },
+      "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6ab2021_8819a309",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-05T15:01:28Z",
+      "side": 1,
+      "message": "RelocInfo::COMPRESSED_EMBEDDED_OBJECT",
+      "range": {
+        "startLine": 13,
+        "startChar": 54,
+        "endLine": 13,
+        "endChar": 63
+      },
+      "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c46f8bc_5289873d",
+        "filename": "src/codegen/arm64/assembler-arm64-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-05T15:01:28Z",
+      "side": 1,
+      "message": "else",
+      "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8791406f_9fb13edf",
+        "filename": "src/codegen/arm64/assembler-arm64-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-05T15:01:28Z",
+      "side": 1,
+      "message": "else",
+      "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbd070a7_ca3fd5a0",
+        "filename": "src/codegen/arm64/assembler-arm64-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-05T15:01:28Z",
+      "side": 1,
+      "message": "This is just the same as the case below. Should we add a Assembler::set_target_compressed_address_at for when we start making this a real 32-bit embedded addresses.",
+      "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7e812efc_47ce064d",
         "filename": "src/codegen/arm64/assembler-arm64-inl.h",
         "patchSetId": 13
@@ -19,6 +162,162 @@
         "endLine": 730,
         "endChar": 65
       },
+      "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d39ad8a4_e91532e6",
+        "filename": "src/codegen/arm64/assembler-arm64-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-05T15:01:28Z",
+      "side": 1,
+      "message": "Do we get IsFullEmbeddedObject here either? Embedded builtins have special logic to avoid pointers that need relocation since they can\u0027t be relocated if they are embedded in the binary.",
+      "parentUuid": "7e812efc_47ce064d",
+      "range": {
+        "startLine": 730,
+        "startChar": 0,
+        "endLine": 730,
+        "endChar": 65
+      },
+      "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98659d0a_e0d86d9a",
+        "filename": "src/codegen/arm64/assembler-arm64.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-05T15:01:28Z",
+      "side": 1,
+      "message": "There is no isolate argument?",
+      "range": {
+        "startLine": 318,
+        "startChar": 5,
+        "endLine": 318,
+        "endChar": 35
+      },
+      "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62d33b0c_4b48283b",
+        "filename": "src/codegen/arm64/assembler-arm64.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-05T15:01:28Z",
+      "side": 1,
+      "message": "this",
+      "range": {
+        "startLine": 319,
+        "startChar": 35,
+        "endLine": 319,
+        "endChar": 37
+      },
+      "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ae356e8_745494fe",
+        "filename": "src/codegen/arm64/assembler-arm64.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-05T15:01:28Z",
+      "side": 1,
+      "message": "but this function will return a ... in the future.",
+      "range": {
+        "startLine": 320,
+        "startChar": 5,
+        "endLine": 320,
+        "endChar": 37
+      },
+      "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14ed6a5e_b09b9e1f",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-05T15:01:28Z",
+      "side": 1,
+      "message": "This is the same as FULL_EMBEDDED. Should we just move this to the above if case.",
+      "range": {
+        "startLine": 304,
+        "startChar": 10,
+        "endLine": 304,
+        "endChar": 30
+      },
+      "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cf02c51_ad122acc",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2681,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-05T15:01:28Z",
+      "side": 1,
+      "message": "address embedded in the code-stream actually be compressed.",
+      "range": {
+        "startLine": 2681,
+        "startChar": 15,
+        "endLine": 2681,
+        "endChar": 58
+      },
+      "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4bbe255_9c06a94b",
+        "filename": "test/cctest/test-macro-assembler-arm64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-05T15:01:28Z",
+      "side": 1,
+      "message": "Why not just call assembler masm (and change the define to masm. instead of masm-\u003e ?",
       "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
