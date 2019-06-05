@@ -333,8 +333,8 @@ namespace array {
   }
 
   transitioning builtin SortCompareDefault(
-      context: Context, comparefn: Object, x: Object, y: Object): Number {
-    assert(comparefn == Undefined);
+      context: Context, _comparefn: Object, x: Object, y: Object): Number {
+    assert(_comparefn == Undefined);
 
     if (TaggedIsSmi(x) && TaggedIsSmi(y)) {
       return SmiLexicographicCompare(UnsafeCast<Smi>(x), UnsafeCast<Smi>(y));
@@ -389,8 +389,8 @@ namespace array {
   }
 
   CanUseSameAccessor<GenericElementsAccessor>(
-      context: Context, receiver: JSReceiver, initialReceiverMap: Object,
-      initialReceiverLength: Number): Boolean {
+      _context: Context, _receiver: JSReceiver, _initialReceiverMap: Object,
+      _initialReceiverLength: Number): Boolean {
     // Do nothing. We are already on the slow path.
     return True;
   }
