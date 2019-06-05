@@ -1875,7 +1875,11 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             this->error(this->pc_, "else already present for if");
             break;
           }
-          if (!TypeCheckFallThru(c)) break;
+          if (V8_LIKELY(control_.back().reachable())) {
+            if (!VALIDATE(TypeCheckFallThru(c))) break;
+          } else {
+            if (!HandleUnreachableFallThru(c)) break;
+          }
           c->kind = kControlIfElse;
           CALL_INTERFACE_IF_PARENT_REACHABLE(Else, c);
           if (c->reachable()) c->end_merge.reached = true;
@@ -1902,7 +1906,11 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             }
           }
 
-          if (!TypeCheckFallThru(c)) break;
+          if (V8_LIKELY(control_.back().reachable())) {
+            if (!VALIDATE(TypeCheckFallThru(c))) break;
+          } else {
+            if (!HandleUnreachableFallThru(c)) break;
+          }
 
           if (control_.size() == 1) {
             // If at the last (implicit) control, check we are at end.
@@ -1917,7 +1925,6 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             control_.clear();
             break;
           }
-
           PopControl(c);
           break;
         }
@@ -1951,12 +1958,20 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           BranchDepthImmediate<validate> imm(this, this->pc_);
           if (!this->Validate(this->pc_, imm, control_.size())) break;
           Control* c = control_at(imm.depth);
-          if (!TypeCheckBranch(c)) break;
-          if (imm.depth == control_.size() - 1) {
-            DoReturn();
-          } else if (control_.back().reachable()) {
-            CALL_INTERFACE(Br, c);
-            c->br_merge()->reached = true;
+          if (V8_LIKELY(control_.back().reachable())) {
+            if (!VALIDATE(TypeCheckBranch(c))) break;
+            if (imm.depth == control_.size() - 1) {
+              DoReturn();
+            } else if (control_.back().reachable()) {
+              CALL_INTERFACE(Br, c);
+              c->br_merge()->reached = true;
+            }
+          } else {
+            // We validate unreachable code.
+            Merge<Value>* merge = c->br_merge();
+            int arity = static_cast<int>(merge->arity);
+            // We pop all values from the stack for type checking.
+            for (int i = 0; i < arity; ++i) Pop(i + 1, (*merge)[i].type);
           }
           len = 1 + imm.length;
           EndControl();
@@ -1968,10 +1983,19 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           if (this->failed()) break;
           if (!this->Validate(this->pc_, imm, control_.size())) break;
           Control* c = control_at(imm.depth);
-          if (!TypeCheckBranch(c)) break;
-          if (control_.back().reachable()) {
+          if (V8_LIKELY(control_.back().reachable())) {
+            if (!TypeCheckBranch(c)) break;
             CALL_INTERFACE(BrIf, cond, imm.depth);
             c->br_merge()->reached = true;
+          } else {
+            Merge<Value>* merge = c->br_merge();
+            int arity = static_cast<int>(merge->arity);
+            // Pop all values from the stack for type checking of existing stack
+            // values.
+            for (int i = 0; i < arity; ++i) Pop(i + 1, (*merge)[i].type);
+            // Push values with the correct type on the stack. This is needed
+            // for future type checking.
+            for (int i = arity - 1; i >= 0; --i) Push((*merge)[i].type);
           }
           len = 1 + imm.length;
           break;
@@ -1982,8 +2006,9 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           auto key = Pop(0, kWasmI32);
           if (this->failed()) break;
           if (!this->Validate(this->pc_, imm, control_.size())) break;
-          uint32_t br_arity = 0;
+          int br_arity = 0;
           std::vector<bool> br_targets(control_.size());
+
           while (iterator.has_next()) {
             const uint32_t i = iterator.cur_index();
             const byte* pos = iterator.pc();
@@ -1999,8 +2024,17 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             br_targets[target] = true;
             // Check that label types match up.
             Control* c = control_at(target);
-            uint32_t arity = c->br_merge()->arity;
+            int arity = c->br_merge()->arity;
             if (i == 0) {
+              if (V8_UNLIKELY(!control_.back().reachable())) {
+                Merge<Value>* merge = c->br_merge();
+                // Pop all values from the stack for type checking of existing
+                // stack values.
+                for (int i = 0; i < arity; ++i) Pop(i + 1, (*merge)[i].type);
+                // Push values with the correct type on the stack. This is
+                // needed for future type checking.
+                for (int i = arity - 1; i >= 0; --i) Push((*merge)[i].type);
+              }
               br_arity = arity;
             } else if (!VALIDATE(br_arity == arity)) {
               this->errorf(pos,
@@ -2008,16 +2042,16 @@ class WasmFullDecoder : public WasmDecoder<validate> {
                            " (previous was %u, this one %u)",
                            i, br_arity, arity);
             }
-            if (!TypeCheckBranch(c)) break;
+            if (!VALIDATE(TypeCheckBranch(c))) break;
           }
           if (this->failed()) break;
 
           if (control_.back().reachable()) {
             CALL_INTERFACE(BrTable, imm, key);
 
-            for (uint32_t depth = control_depth(); depth-- > 0;) {
-              if (!br_targets[depth]) continue;
-              control_at(depth)->br_merge()->reached = true;
+            for (int i = 0, e = control_depth(); i < e; ++i) {
+              if (!br_targets[i]) continue;
+              control_at(i)->br_merge()->reached = true;
             }
           }
 
@@ -2026,8 +2060,19 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           break;
         }
         case kExprReturn: {
-          if (!TypeCheckReturn()) break;
-          DoReturn();
+          if (V8_LIKELY(control_.back().reachable())) {
+            if (!VALIDATE(TypeCheckReturn())) break;
+            DoReturn();
+          } else {
+            // We pop all return values from the stack to check their type.
+            // Since we deal with unreachable code, we do not have to keep the
+            // values.
+            int num_returns = static_cast<int>(this->sig_->return_count());
+            for (int i = 0; i < num_returns; ++i) {
+              Pop(i, this->sig_->GetReturn(i));
+            }
+          }
+
           EndControl();
           break;
         }
@@ -2853,7 +2898,11 @@ class WasmFullDecoder : public WasmDecoder<validate> {
 
   void FallThruTo(Control* c) {
     DCHECK_EQ(c, &control_.back());
-    if (!TypeCheckFallThru(c)) return;
+    if (V8_LIKELY(control_.back().reachable())) {
+      if (!VALIDATE(TypeCheckFallThru(c))) return;
+    } else {
+      if (!HandleUnreachableFallThru(c)) return;
+    }
     if (!c->reachable()) return;
 
     if (!c->is_loop()) CALL_INTERFACE(FallThruTo, c);
@@ -2870,20 +2919,35 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     for (uint32_t i = 0; i < merge->arity; ++i) {
       Value& val = stack_values[i];
       Value& old = (*merge)[i];
-      if (ValueTypes::IsSubType(old.type, val.type)) continue;
-      // If {val.type} is polymorphic, which results from unreachable, make
-      // it more specific by using the merge value's expected type.
-      // If it is not polymorphic, this is a type error.
-      if (!VALIDATE(val.type == kWasmVar)) {
+      if (!VALIDATE(ValueTypes::IsSubType(old.type, val.type))) {
         this->errorf(this->pc_, "type error in merge[%u] (expected %s, got %s)",
                      i, ValueTypes::TypeName(old.type),
                      ValueTypes::TypeName(val.type));
         return false;
       }
-      val.type = old.type;
     }
 
     return true;
+  }
+
+  bool HandleUnreachableFallThru(Control* c) {
+    Merge<Value>& merge = c->end_merge;
+    int arity = static_cast<int>(merge.arity);
+    int available = static_cast<int>(stack_.size()) - c->stack_depth;
+    // Fallthrus must match the arity of the control exactly.
+    if (available > arity) {
+      this->errorf(
+          this->pc_,
+          "expected %u elements on the stack for fallthru to @%d, found %u",
+          arity, startrel(c->pc), available);
+      return false;
+    }
+    // Pop all values from the stack for type checking of existing stack
+    // values.
+    for (int i = 0; i < arity; ++i) Pop(i + 1, merge[i].type);
+    // Push values of the correct type back on the stack.
+    for (int i = arity - 1; i >= 0; --i) Push(merge[i].type);
+    return this->ok();
   }
 
   bool TypeCheckFallThru(Control* c) {
@@ -2893,7 +2957,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     DCHECK_GE(stack_.size(), c->stack_depth);
     uint32_t actual = static_cast<uint32_t>(stack_.size()) - c->stack_depth;
     // Fallthrus must match the arity of the control exactly.
-    if (!InsertUnreachablesIfNecessary(expected, actual) || actual > expected) {
+    if (actual != expected) {
       this->errorf(
           this->pc_,
           "expected %u elements on the stack for fallthru to @%d, found %u",
@@ -2912,7 +2976,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     DCHECK_GE(stack_.size(), control_.back().stack_depth);
     uint32_t actual =
         static_cast<uint32_t>(stack_.size()) - control_.back().stack_depth;
-    if (!InsertUnreachablesIfNecessary(expected, actual)) {
+    if (expected > actual) {
       this->errorf(this->pc_,
                    "expected %u elements on the stack for br to @%d, found %u",
                    expected, startrel(c->pc), actual);
@@ -2922,56 +2986,34 @@ class WasmFullDecoder : public WasmDecoder<validate> {
   }
 
   bool TypeCheckReturn() {
+    int num_returns = static_cast<int>(this->sig_->return_count());
+    // No type checking is needed if there are no returns.
+    if (num_returns == 0) return true;
+
     // Returns must have at least the number of values expected; can have more.
-    uint32_t num_returns = static_cast<uint32_t>(this->sig_->return_count());
-    DCHECK_GE(stack_.size(), control_.back().stack_depth);
-    uint32_t actual =
-        static_cast<uint32_t>(stack_.size()) - control_.back().stack_depth;
-    if (!InsertUnreachablesIfNecessary(num_returns, actual)) {
+    int num_available =
+        static_cast<int>(stack_.size()) - control_.back().stack_depth;
+    if (num_available < num_returns) {
       this->errorf(this->pc_,
                    "expected %u elements on the stack for return, found %u",
-                   num_returns, actual);
+                   num_returns, num_available);
       return false;
     }
 
     // Typecheck the topmost {num_returns} values on the stack.
-    if (num_returns == 0) return true;
     // This line requires num_returns > 0.
     Value* stack_values = &*(stack_.end() - num_returns);
-    for (uint32_t i = 0; i < num_returns; ++i) {
+    for (int i = 0; i < num_returns; ++i) {
       auto& val = stack_values[i];
       ValueType expected_type = this->sig_->GetReturn(i);
-      if (ValueTypes::IsSubType(expected_type, val.type)) continue;
-      // If {val.type} is polymorphic, which results from unreachable,
-      // make it more specific by using the return's expected type.
-      // If it is not polymorphic, this is a type error.
-      if (!VALIDATE(val.type == kWasmVar)) {
+      if (!ValueTypes::IsSubType(expected_type, val.type)) {
         this->errorf(this->pc_,
                      "type error in return[%u] (expected %s, got %s)", i,
                      ValueTypes::TypeName(expected_type),
                      ValueTypes::TypeName(val.type));
         return false;
       }
-      val.type = expected_type;
     }
-    return true;
-  }
-
-  inline bool InsertUnreachablesIfNecessary(uint32_t expected,
-                                            uint32_t actual) {
-    if (V8_LIKELY(actual >= expected)) {
-      return true;  // enough actual values are there.
-    }
-    if (!VALIDATE(control_.back().unreachable())) {
-      // There aren't enough values on the stack.
-      return false;
-    }
-    // A slow path. When the actual number of values on the stack is less
-    // than the expected number of values and the current control is
-    // unreachable, insert unreachable values below the actual values.
-    // This simplifies {TypeCheckMergeValues}.
-    auto pos = stack_.begin() + (stack_.size() - actual);
-    stack_.insert(pos, expected - actual, UnreachableValue(this->pc_));
     return true;
   }
 
