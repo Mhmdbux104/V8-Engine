@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c01eb8a_87dc4bb7",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-06-05T08:30:48Z",
+      "side": 1,
+      "message": "please add a colon after the TODO to match the usual syntax (\"TODO(wasm): ...\").",
+      "revId": "6146a89c92f0c55c38608846dbda1f3cd719348e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
