@@ -139,6 +139,24 @@
       "revId": "191ae54d2fc15f60d5f10d79036800d7e0e61dd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "952544c9_d8cff3c1",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-05T07:47:02Z",
+      "side": 1,
+      "message": "Make it generic",
+      "parentUuid": "c4170e6a_ac0a068f",
+      "revId": "191ae54d2fc15f60d5f10d79036800d7e0e61dd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
