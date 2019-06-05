@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95fe13f0_8d09b800",
+        "filename": "src/codegen/arm64/assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4499,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2019-06-05T12:37:44Z",
+      "side": 1,
+      "message": "Nit: you should also be able to remove this now. You can probably remove BlockConstPoolFor altogether.",
+      "revId": "9f88a0d3fbf8a27243afcf63b0281dac766ee50e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
