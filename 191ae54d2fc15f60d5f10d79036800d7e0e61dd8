@@ -157,6 +157,24 @@
       "revId": "191ae54d2fc15f60d5f10d79036800d7e0e61dd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d2de7f7_d5163080",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-05T07:57:31Z",
+      "side": 1,
+      "message": "Now that it takes an Object, we need to add the IsJSReceiver check again ;)\n\n  Maybe\u003cbool\u003e result \u003d\n      object-\u003eIsJSReceiver()\n          ? JSReceiver::IsExtensible(Handle\u003cJSReceiver\u003e::cast(object))\n          : Just(false);",
+      "parentUuid": "952544c9_d8cff3c1",
+      "revId": "191ae54d2fc15f60d5f10d79036800d7e0e61dd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
