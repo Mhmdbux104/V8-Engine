@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f36a0b2_1edd1d9b",
+        "filename": "src/strings/string-builder-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-05T09:59:03Z",
+      "side": 1,
+      "message": "Suggestion: make this a local in AppendInt, that way we only use the extra stack space when needed (and creating the local is cheap).",
+      "revId": "b647378ff185424c506f3e13a1868f04bf6f4fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
