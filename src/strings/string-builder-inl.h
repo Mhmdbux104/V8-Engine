@@ -147,6 +147,11 @@ class IncrementalStringBuilder {
     }
   }
 
+  V8_INLINE void AppendInt(int i) {
+    Vector<char> buffer(int_to_cstring_buffer_, kIntToCStringBufferSize);
+    AppendCString(IntToCString(i, buffer));
+  }
+
   V8_INLINE bool CurrentPartCanFit(int length) {
     return part_length_ - current_index_ > length;
   }
@@ -280,6 +285,7 @@ class IncrementalStringBuilder {
   static const int kInitialPartLength = 32;
   static const int kMaxPartLength = 16 * 1024;
   static const int kPartLengthGrowthFactor = 2;
+  static const int kIntToCStringBufferSize = 100;
 
   Isolate* isolate_;
   String::Encoding encoding_;
@@ -288,6 +294,7 @@ class IncrementalStringBuilder {
   int current_index_;
   Handle<String> accumulator_;
   Handle<String> current_part_;
+  char int_to_cstring_buffer_[kIntToCStringBufferSize];
 };
 
 template <typename SrcChar, typename DestChar>
