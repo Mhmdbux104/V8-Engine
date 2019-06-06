@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e21312af_c4887346",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3290,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-06-06T15:10:05Z",
+      "side": 1,
+      "message": "what happens if you remove this entirely? CallProperty should do some callable checking itself. The type error message might be wrong though...",
+      "range": {
+        "startLine": 3272,
+        "startChar": 0,
+        "endLine": 3290,
+        "endChar": 40
+      },
+      "revId": "94c47d820a5ec95d8f8ef13fc0232223507c98d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
