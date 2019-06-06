@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06d3f7c2_35767435",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-06-06T14:55:18Z",
+      "side": 1,
+      "message": "nit: add a comment saying something like \"Fast path for ASCII sequences\"",
+      "range": {
+        "startLine": 599,
+        "startChar": 5,
+        "endLine": 599,
+        "endChar": 38
+      },
+      "revId": "cd5af9eb0ad7702380e37ec5143eca44c1b198a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2f1ade0_52de7936",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-06-06T14:55:18Z",
+      "side": 1,
+      "message": "optional: would it make sense to do this at the end of the while loop, so that we catch it for the surrogate pair case as well? Plus, less nesting that way.",
+      "range": {
+        "startLine": 599,
+        "startChar": 5,
+        "endLine": 609,
+        "endChar": 7
+      },
+      "revId": "cd5af9eb0ad7702380e37ec5143eca44c1b198a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
