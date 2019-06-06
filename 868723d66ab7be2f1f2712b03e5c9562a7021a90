@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6b902ca_db8a0d38",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-06-06T15:41:56Z",
+      "side": 1,
+      "message": "Can you add the \u0027[ptr-compr]\u0027 tag? As in\n    [ptr-compr] Revisit ...",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 1
+      },
+      "revId": "868723d66ab7be2f1f2712b03e5c9562a7021a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22caebf6_88d6efc4",
+        "filename": "src/compiler/decompression-elimination.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-06-06T15:41:56Z",
+      "side": 1,
+      "message": "Why this and not Replace?",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 18
+      },
+      "revId": "868723d66ab7be2f1f2712b03e5c9562a7021a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd2877e7_1931c499",
+        "filename": "src/compiler/decompression-elimination.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-06-06T15:41:56Z",
+      "side": 1,
+      "message": "Why do we need this line? Isn\u0027t the input already node from the NewNode?",
+      "range": {
+        "startLine": 136,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 34
+      },
+      "revId": "868723d66ab7be2f1f2712b03e5c9562a7021a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
