@@ -1987,24 +1987,36 @@ bool JSReceiver::HasProxyInPrototype(Isolate* isolate) {
 MaybeHandle<JSObject> JSObject::New(Handle<JSFunction> constructor,
                                     Handle<JSReceiver> new_target,
                                     Handle<AllocationSite> site) {
+  Isolate* isolate = constructor->GetIsolate();
+  Handle<Map> map;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, map, NewDeferred(isolate, constructor, new_target), JSObject);
+  return UndeferNew(isolate, map, site);
+}
+
+// static
+MaybeHandle<Map> JSObject::NewDeferred(Isolate* isolate,
+                                       Handle<JSFunction> constructor,
+                                       Handle<JSReceiver> new_target) {
   // If called through new, new.target can be:
   // - a subclass of constructor,
   // - a proxy wrapper around constructor, or
   // - the constructor itself.
   // If called through Reflect.construct, it's guaranteed to be a constructor.
-  Isolate* const isolate = constructor->GetIsolate();
   DCHECK(constructor->IsConstructor());
   DCHECK(new_target->IsConstructor());
   DCHECK(!constructor->has_initial_map() ||
          constructor->initial_map().instance_type() != JS_FUNCTION_TYPE);
 
-  Handle<Map> initial_map;
-  ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, initial_map,
-      JSFunction::GetDerivedMap(isolate, constructor, new_target), JSObject);
-  Handle<JSObject> result = isolate->factory()->NewJSObjectFromMap(
-      initial_map, AllocationType::kYoung, site);
-  if (initial_map->is_dictionary_map()) {
+  return JSFunction::GetDerivedMap(isolate, constructor, new_target);
+}
+
+// static
+Handle<JSObject> JSObject::UndeferNew(Isolate* isolate, Handle<Map> map,
+                                      Handle<AllocationSite> site) {
+  Handle<JSObject> result =
+      isolate->factory()->NewJSObjectFromMap(map, AllocationType::kYoung, site);
+  if (map->is_dictionary_map()) {
     Handle<NameDictionary> dictionary =
         NameDictionary::New(isolate, NameDictionary::kInitialCapacity);
     result->SetProperties(*dictionary);

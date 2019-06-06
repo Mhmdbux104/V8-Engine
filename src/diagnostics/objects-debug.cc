@@ -1535,6 +1535,7 @@ void JSArrayBuffer::JSArrayBufferVerify(Isolate* isolate) {
 
 void JSArrayBufferView::JSArrayBufferViewVerify(Isolate* isolate) {
   TorqueGeneratedClassVerifiers::JSArrayBufferViewVerify(*this, isolate);
+  CHECK(buffer().IsJSArrayBuffer());
   CHECK_LE(byte_length(), JSArrayBuffer::kMaxByteLength);
   CHECK_LE(byte_offset(), JSArrayBuffer::kMaxByteLength);
 }
@@ -1904,6 +1905,8 @@ void JSDateTimeFormat::JSDateTimeFormatVerify(Isolate* isolate) {
 
 void JSListFormat::JSListFormatVerify(Isolate* isolate) {
   TorqueGeneratedClassVerifiers::JSListFormatVerify(*this, isolate);
+  CHECK(locale().IsString());
+  CHECK(icu_formatter().IsForeign());
   VerifySmiField(kFlagsOffset);
 }
 

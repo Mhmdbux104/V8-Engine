@@ -31,10 +31,20 @@ class ConstructorBuiltinsAssembler : public CodeStubAssembler {
                                        Label* call_runtime);
   Node* EmitCreateEmptyObjectLiteral(Node* context);
 
-  Node* EmitFastNewObject(Node* context, Node* target, Node* new_target);
-
   Node* EmitFastNewObject(Node* context, Node* target, Node* new_target,
-                          Label* call_runtime);
+                          bool is_deferred = false);
+
+  // Does all steps of EmitFastNewObject that are user-visible or could fail,
+  // but does not actually allocate the object, and returns a Map that can be
+  // passed to EmitUndeferFastNewObject to complete initialization.
+  Node* EmitFastNewObjectDeferred(Node* context, Node* target,
+                                  Node* new_target);
+  Node* EmitFastNewObjectDeferred(Node* context, Node* target, Node* new_target,
+                                  Label* call_runtime);
+
+  // Finishes allocating the object given a Map returned from
+  // EmitFastNewObjectDeferred.
+  Node* EmitUndeferFastNewObject(Node* initial_map);
 };
 
 }  // namespace internal

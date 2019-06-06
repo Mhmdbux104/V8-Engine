@@ -153,7 +153,9 @@ TF_BUILTIN(FastNewObject, ConstructorBuiltinsAssembler) {
 
   Label call_runtime(this);
 
-  Node* result = EmitFastNewObject(context, target, new_target, &call_runtime);
+  Node* map =
+      EmitFastNewObjectDeferred(context, target, new_target, &call_runtime);
+  Node* result = EmitUndeferFastNewObject(map);
   Return(result);
 
   BIND(&call_runtime);
@@ -162,26 +164,34 @@ TF_BUILTIN(FastNewObject, ConstructorBuiltinsAssembler) {
 
 Node* ConstructorBuiltinsAssembler::EmitFastNewObject(Node* context,
                                                       Node* target,
-                                                      Node* new_target) {
+                                                      Node* new_target,
+                                                      bool is_deferred) {
   VARIABLE(var_obj, MachineRepresentation::kTagged);
   Label call_runtime(this), end(this);
 
-  Node* result = EmitFastNewObject(context, target, new_target, &call_runtime);
+  Node* map =
+      EmitFastNewObjectDeferred(context, target, new_target, &call_runtime);
+  Node* result = is_deferred ? map : EmitUndeferFastNewObject(map);
   var_obj.Bind(result);
   Goto(&end);
 
   BIND(&call_runtime);
-  var_obj.Bind(CallRuntime(Runtime::kNewObject, context, target, new_target));
+  var_obj.Bind(CallRuntime(
+      is_deferred ? Runtime::kNewObjectDeferred : Runtime::kNewObject, context,
+      target, new_target));
   Goto(&end);
 
   BIND(&end);
   return var_obj.value();
 }
 
-Node* ConstructorBuiltinsAssembler::EmitFastNewObject(Node* context,
-                                                      Node* target,
-                                                      Node* new_target,
-                                                      Label* call_runtime) {
+Node* ConstructorBuiltinsAssembler::EmitFastNewObjectDeferred(
+    Node* context, Node* target, Node* new_target) {
+  return EmitFastNewObject(context, target, new_target, true);
+}
+
+Node* ConstructorBuiltinsAssembler::EmitFastNewObjectDeferred(
+    Node* context, Node* target, Node* new_target, Label* call_runtime) {
   CSA_ASSERT(this, HasInstanceType(target, JS_FUNCTION_TYPE));
   CSA_ASSERT(this, IsJSReceiver(new_target));
 
@@ -204,6 +214,11 @@ Node* ConstructorBuiltinsAssembler::EmitFastNewObject(Node* context,
       LoadObjectField(initial_map, Map::kConstructorOrBackPointerOffset);
   GotoIf(WordNotEqual(target, new_target_constructor), call_runtime);
 
+  return initial_map;
+}
+
+Node* ConstructorBuiltinsAssembler::EmitUndeferFastNewObject(
+    Node* initial_map) {
   VARIABLE(properties, MachineRepresentation::kTagged);
 
   Label instantiate_map(this), allocate_properties(this);

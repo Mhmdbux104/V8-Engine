@@ -369,6 +369,41 @@ Object DisallowCallConstructor(BuiltinArguments args, Isolate* isolate,
 }
 
 /**
+ * Temporary copy of above to try different init order for ListFormat.
+ * TODO(v8:9311): They should all use this version.
+ */
+template <>
+Object DisallowCallConstructor<JSListFormat>(
+    BuiltinArguments args, Isolate* isolate,
+    v8::Isolate::UseCounterFeature feature, const char* method) {
+  isolate->CountUsage(feature);
+
+  // 1. If NewTarget is undefined, throw a TypeError exception.
+  if (args.new_target()->IsUndefined(isolate)) {  // [[Call]]
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate,
+        NewTypeError(MessageTemplate::kConstructorNotFunction,
+                     isolate->factory()->NewStringFromAsciiChecked(method)));
+  }
+  // [[Construct]]
+  Handle<JSFunction> target = args.target();
+  Handle<JSReceiver> new_target = Handle<JSReceiver>::cast(args.new_target());
+
+  Handle<Map> map;
+  // 2. Let result be OrdinaryCreateFromConstructor(NewTarget,
+  //    "%<T>Prototype%").
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, map, JSObject::NewDeferred(isolate, target, new_target));
+
+  Handle<Object> locales = args.atOrUndefined(isolate, 1);
+  Handle<Object> options = args.atOrUndefined(isolate, 2);
+
+  // 3. Return Initialize<T>(t, locales, options).
+  RETURN_RESULT_OR_FAILURE(
+      isolate, JSListFormat::Initialize(isolate, map, locales, options));
+}
+
+/**
  * Common code shared by Collator and V8BreakIterator
  */
 template <class T>

@@ -1422,6 +1422,7 @@ static Local<FunctionTemplate> FunctionTemplateNew(
   i::Handle<i::FunctionTemplateInfo> obj =
       i::Handle<i::FunctionTemplateInfo>::cast(struct_obj);
   InitializeFunctionTemplate(obj);
+  obj->set_length(length);
   obj->set_do_not_cache(do_not_cache);
   int next_serial_number = i::FunctionTemplateInfo::kInvalidSerialNumber;
   if (!do_not_cache) {
@@ -1431,7 +1432,6 @@ static Local<FunctionTemplate> FunctionTemplateNew(
   if (callback != nullptr) {
     Utils::ToLocal(obj)->SetCallHandler(callback, data, side_effect_type);
   }
-  obj->set_length(length);
   obj->set_undetectable(false);
   obj->set_needs_access_check(false);
   obj->set_accept_any_receiver(true);
