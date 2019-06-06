@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "997192a7_11ef1b07",
+        "filename": "src/strings/string-builder-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-06T09:39:49Z",
+      "side": 1,
+      "message": "nit: Could be more meaningful, e.g. kMaxStringLengthForCopy. Perhaps move it into the CanAppendByCopy method?",
+      "revId": "6c95462283530b7577bfd1aa6500e31544dbe584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7a7925f_e1cc7194",
+        "filename": "src/strings/string-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-06T09:39:49Z",
+      "side": 1,
+      "message": "Could you explain the reasoning behind these conditions? E.g.:\n\n - why only for short strings? because of the flat-copy / cons-string perf tradeoff? I\u0027m guessing the limit of 16 is arbitrary?\n - why only one byte, simplicity? WriteToFlat also implements mixed-char copies.\n - likewise for flat, WriteToFlat handles complex source strings too.",
+      "revId": "6c95462283530b7577bfd1aa6500e31544dbe584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
