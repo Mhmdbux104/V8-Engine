@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "08e1a8f7_0656ddbb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-06-06T16:03:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6b902ca_db8a0d38",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 1
+      },
+      "revId": "868723d66ab7be2f1f2712b03e5c9562a7021a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22caebf6_88d6efc4",
         "filename": "src/compiler/decompression-elimination.cc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b0a56d48_9e5e9c1d",
+        "filename": "src/compiler/decompression-elimination.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-06-06T16:03:20Z",
+      "side": 1,
+      "message": "Replace(graph()-\u003eNewNode(op, node)) will simply insert the decompression `op` after `node`. What does *not* happen is that `node` will be revisited by other reducers in the same phase. In particular, we would like CommonOperatorReducer to also get a chance to reduce the phi `node` after the compression has been \"pushed down\" from its value inputs.\n\nMore concretely, let L be a load, D be compressions and P be the phi node, then our concrete situation in the linked bug is as follows:\n\n L\n/ \\\nD D\n\\ /\n P\n\nAfter decompression elimination we get:\n\n L\n/ \\\n\\ /\n P\n |\n D\n\nWhat was missing was a revisitation by CommonOperatorReducer, which can optimize this further by cutting out the redundant phi:\n\n L\n |\n D\n\nNote that simply calling Revisit(node) is not sufficient, since `node` is currently being reduced, possibly for the first time, and GraphReducer will only enqueue a node for revisitation if it has already been reduced.",
+      "parentUuid": "22caebf6_88d6efc4",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 18
+      },
+      "revId": "868723d66ab7be2f1f2712b03e5c9562a7021a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd2877e7_1931c499",
         "filename": "src/compiler/decompression-elimination.cc",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2019-06-06T15:41:56Z",
       "side": 1,
       "message": "Why do we need this line? Isn\u0027t the input already node from the NewNode?",
+      "range": {
+        "startLine": 136,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 34
+      },
+      "revId": "868723d66ab7be2f1f2712b03e5c9562a7021a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7770ff0c_861f69e9",
+        "filename": "src/compiler/decompression-elimination.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-06-06T16:03:20Z",
+      "side": 1,
+      "message": "The initial call to ReplaceWithValue will replace *all* value uses of `node` by `decompress`. But this includes `decompress` which depends on `node`, as we just wired its value input to `node` in the preceding line. Knowing that `decompress`\u0027s unique value input now points to itself, we can fix this by restoring it to `node`.\n\nIt\u0027s a bit mind-bending, I know. Having talked to Tobias it seems that the alternatives are worse, though... If such insertions are common enough, it might be worth adding another helper to NodeProperties though.",
+      "parentUuid": "bd2877e7_1931c499",
       "range": {
         "startLine": 136,
         "startChar": 2,
