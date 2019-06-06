@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e544195_da11b578",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 1940,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-06T12:09:09Z",
+      "side": 1,
+      "message": "I\u0027d rather keep the binding and return apply %RawDownCast to the FastJSSArray.",
+      "range": {
+        "startLine": 1939,
+        "startChar": 2,
+        "endLine": 1940,
+        "endChar": 45
+      },
+      "revId": "311b02340234f250f817125a2aa2fc4925f04a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6e518cd_c4c13d49",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 1947,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-06T12:09:09Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 1947,
+        "startChar": 2,
+        "endLine": 1947,
+        "endChar": 43
+      },
+      "revId": "311b02340234f250f817125a2aa2fc4925f04a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f10953b9_36692ca6",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 1955,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-06T12:09:09Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 1955,
+        "startChar": 2,
+        "endLine": 1955,
+        "endChar": 50
+      },
+      "revId": "311b02340234f250f817125a2aa2fc4925f04a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "360ab810_e1ad63a1",
+        "filename": "src/torque/ast.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-06T12:09:09Z",
+      "side": 1,
+      "message": "This can be hit for example with\nassert(foo() otherwise unreachable);\nThis kind of makes sense. So I guess we should at least have a comment here and perhaps report an error instead of crashing.",
+      "range": {
+        "startLine": 148,
+        "startChar": 64,
+        "endLine": 148,
+        "endChar": 75
+      },
+      "revId": "311b02340234f250f817125a2aa2fc4925f04a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
