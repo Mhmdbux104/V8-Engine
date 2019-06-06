@@ -1562,7 +1562,17 @@ void Generate_ContinueToBuiltinHelper(MacroAssembler* masm,
       kSystemPointerSize;
   __ popq(Operand(rsp, offsetToPC));
   __ Drop(offsetToPC / kSystemPointerSize);
-  __ addq(Operand(rsp, 0), Immediate(Code::kHeaderSize - kHeapObjectTag));
+
+  // Load builtin index stored by the deoptimizer.
+  __ movq(kScratchRegister, Operand(rsp, 0));
+  __ SmiUntag(kScratchRegister, kScratchRegister);
+  // Load instruction start address of the builtin from builtins table.
+  __ movq(kScratchRegister,
+          Operand(kRootRegister, kScratchRegister, times_system_pointer_size,
+                  IsolateData::builtin_entry_table_offset()));
+
+  __ movq(Operand(rsp, 0), kScratchRegister);
+
   __ Ret();
 }
 }  // namespace
