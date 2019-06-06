@@ -284,7 +284,34 @@ MaybeHandle<String> IncrementalStringBuilder::Finish() {
   return accumulator();
 }
 
+// Short, flat, one byte strings can be copied directly to {current_part_}.
+bool IncrementalStringBuilder::CanAppendByCopy(Handle<String> string) {
+  return encoding_ == String::ONE_BYTE_ENCODING &&
+         string->length() <= kStringCopyThreshold &&
+         CurrentPartCanFit(string->length()) && string->IsFlat() &&
+         String::IsOneByteRepresentationUnderneath(*string);
+}
+
+void IncrementalStringBuilder::AppendStringByCopy(Handle<String> string) {
+  DCHECK(CanAppendByCopy(string));
+
+  Handle<SeqOneByteString> part =
+      Handle<SeqOneByteString>::cast(current_part());
+  {
+    DisallowHeapAllocation no_gc;
+    String::WriteToFlat(*string, part->GetChars(no_gc) + current_index_, 0,
+                        string->length());
+  }
+  current_index_ += string->length();
+  if (current_index_ == part_length_) Extend();
+}
+
 void IncrementalStringBuilder::AppendString(Handle<String> string) {
+  if (CanAppendByCopy(string)) {
+    AppendStringByCopy(string);
+    return;
+  }
+
   ShrinkCurrentPart();
   part_length_ = kInitialPartLength;  // Allocate conservatively.
   Extend();  // Attach current part and allocate new part.
