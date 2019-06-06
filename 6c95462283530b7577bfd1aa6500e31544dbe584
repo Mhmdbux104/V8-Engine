@@ -33,6 +33,24 @@
       "revId": "6c95462283530b7577bfd1aa6500e31544dbe584",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44e418f5_226f3157",
+        "filename": "src/strings/string-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-06-06T13:41:41Z",
+      "side": 1,
+      "message": "I guess we can relax this at least by having \n(encoding_ \u003d\u003d String::TWO_BYTE_ENCODING || String::IsOneByteRepresentationUnderneath(*string)) \u0026\u0026 string-\u003elength() \u003c\u003d kStringCopyThreshold \u0026\u0026 CurrentPartCanFit(string-\u003elength()) \u0026\u0026 string-\u003eIsFlat()",
+      "parentUuid": "c7a7925f_e1cc7194",
+      "revId": "6c95462283530b7577bfd1aa6500e31544dbe584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
