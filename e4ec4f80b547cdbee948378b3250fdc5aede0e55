@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f38ccd31_d2f3e683",
+        "filename": "test/cctest/test-assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6447,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2019-06-06T15:40:32Z",
+      "side": 1,
+      "message": "Nit: This comment is obsolete now.",
+      "revId": "e4ec4f80b547cdbee948378b3250fdc5aede0e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
