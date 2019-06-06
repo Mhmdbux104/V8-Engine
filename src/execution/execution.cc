@@ -618,8 +618,7 @@ Object StackGuard::HandleInterrupts() {
   if (CheckAndClearInterrupt(GROW_SHARED_MEMORY)) {
     TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.wasm"),
                  "V8.WasmGrowSharedMemory");
-    isolate_->wasm_engine()->memory_tracker()->UpdateSharedMemoryInstances(
-        isolate_);
+    BackingStore::UpdateSharedWasmMemoryObjects(isolate_);
   }
 
   if (CheckAndClearInterrupt(TERMINATE_EXECUTION)) {
