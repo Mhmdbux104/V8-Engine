@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11f0cd66_5860756c",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-06-06T12:57:27Z",
+      "side": 1,
+      "message": "I see a \"minimumIntegerDigits\" string in heap-symbols.h, so it would be a nice cleanup (separate CL!) to make this use GetNumberOptionBase with isolate-\u003efactory()-\u003eminimumIntegerDigits_string() and avoid the string allocation in Intl::GetNumberOption :-)\nSame below for {min,max}imumFractionDigits.",
+      "range": {
+        "startLine": 1153,
+        "startChar": 47,
+        "endLine": 1153,
+        "endChar": 69
+      },
+      "revId": "3684e8c1392d5c93415d848a6a90c36377b12904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21b7cb40_fd16dbb8",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-06-06T12:57:27Z",
+      "side": 1,
+      "message": "I believe returning a \"const std::vector\" is pointless (it\u0027s passed by value anyway, and copied at the call site), so if you dropped the \"const\" here...",
+      "range": {
+        "startLine": 59,
+        "startChar": 7,
+        "endLine": 59,
+        "endChar": 24
+      },
+      "revId": "3684e8c1392d5c93415d848a6a90c36377b12904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74732e40_fe136bd7",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-06-06T12:57:27Z",
+      "side": 1,
+      "message": "...then you could also drop this and simply \"return items\".",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 55
+      },
+      "revId": "3684e8c1392d5c93415d848a6a90c36377b12904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "defb82b3_cb07e62f",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-06-06T12:57:27Z",
+      "side": 1,
+      "message": "Similar to the cleanup I mentioned above, this should be a std::vector\u003cHandle\u003cString\u003e\u003e. (Not in this CL, but it should yield a bit of performance to clean that up eventually.)",
+      "range": {
+        "startLine": 784,
+        "startChar": 22,
+        "endLine": 784,
+        "endChar": 33
+      },
+      "revId": "3684e8c1392d5c93415d848a6a90c36377b12904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2536d008_370641bb",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-06-06T12:57:27Z",
+      "side": 1,
+      "message": "Why doesn\u0027t this use isolate-\u003efactory()-\u003efractionalSecondDigits_string()?",
+      "range": {
+        "startLine": 1478,
+        "startChar": 28,
+        "endLine": 1478,
+        "endChar": 52
+      },
+      "revId": "3684e8c1392d5c93415d848a6a90c36377b12904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
