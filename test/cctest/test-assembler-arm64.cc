@@ -130,6 +130,8 @@ static void InitializeVM() {
   Simulator simulator(decoder);                                        \
   std::unique_ptr<PrintDisassembler> pdis;                             \
   RegisterDump core;                                                   \
+  HandleScope handle_scope(isolate);                                   \
+  Handle<Code> code;                                                   \
   if (i::FLAG_trace_sim) {                                             \
     pdis.reset(new PrintDisassembler(stdout));                         \
     decoder->PrependVisitor(pdis.get());                               \
@@ -154,17 +156,20 @@ static void InitializeVM() {
   RESET();                                                                     \
   START_AFTER_RESET();
 
-#define RUN()                                                                  \
-  simulator.RunFrom(reinterpret_cast<Instruction*>(buf))
+#define RUN() simulator.RunFrom(reinterpret_cast<Instruction*>(code->entry()))
 
-#define END()                                               \
-  __ Debug("End test.", __LINE__, TRACE_DISABLE | LOG_ALL); \
-  core.Dump(&masm);                                         \
-  __ PopCalleeSavedRegisters();                             \
-  __ Ret();                                                 \
-  {                                                         \
-    CodeDesc desc;                                          \
-    __ GetCode(masm.isolate(), &desc);                      \
+#define END()                                                         \
+  __ Debug("End test.", __LINE__, TRACE_DISABLE | LOG_ALL);           \
+  core.Dump(&masm);                                                   \
+  __ PopCalleeSavedRegisters();                                       \
+  __ Ret();                                                           \
+  {                                                                   \
+    CodeDesc desc;                                                    \
+    __ GetCode(masm.isolate(), &desc);                                \
+    code = Factory::CodeBuilder(                                      \
+               isolate, desc,                                         \
+               Code::STUB) /*.set_self_reference(masm.CodeObject())*/ \
+               .Build();                                              \
   }
 
 #else  // ifdef USE_SIMULATOR.
@@ -201,13 +206,15 @@ static void InitializeVM() {
     test_function();                                 \
   }
 
-#define END()                          \
-  core.Dump(&masm);                    \
-  __ PopCalleeSavedRegisters();        \
-  __ Ret();                            \
-  {                                    \
-    CodeDesc desc;                     \
-    __ GetCode(masm.isolate(), &desc); \
+#define END()                                                       \
+  core.Dump(&masm);                                                 \
+  __ PopCalleeSavedRegisters();                                     \
+  __ Ret();                                                         \
+  Handle<Code> code;                                                \
+  {                                                                 \
+    CodeDesc desc;                                                  \
+    __ GetCode(masm.isolate(), &desc);                              \
+    code = Factory::CodeBuilder(isolate, desc, Code::STUB).Build(); \
   }
 
 #endif  // ifdef USE_SIMULATOR.
@@ -226,6 +233,9 @@ static void InitializeVM() {
 
 #define CHECK_EQUAL_64(expected, result)                                      \
   CHECK(Equal64(expected, &core, result))
+
+#define CHECK_FULL_HEAP_OBJECT_IN_REGISTER(expected, result) \
+  CHECK(Equal64(expected->ptr(), &core, result))
 
 #define CHECK_EQUAL_FP64(expected, result)                                    \
   CHECK(EqualFP64(expected, &core, result))
@@ -6438,10 +6448,10 @@ TEST(ldur_stur) {
 
 namespace {
 
-void LoadLiteral(MacroAssembler* masm, Register reg, uint64_t imm) {
+void LoadObject(MacroAssembler* masm, Register reg, Handle<HeapObject> obj) {
   // Since we do not allow non-relocatable entries in the literal pool, we need
   // to fake a relocation mode that is not NONE here.
-  masm->Ldr(reg, Immediate(imm, RelocInfo::FULL_EMBEDDED_OBJECT));
+  masm->Ldr(reg, Operand(obj));
 }
 
 }  // namespace
@@ -6452,7 +6462,7 @@ TEST(ldr_pcrel_large_offset) {
 
   START();
 
-  LoadLiteral(&masm, x1, 0x1234567890ABCDEFUL);
+  LoadObject(&masm, x1, isolate->factory()->undefined_value());
 
   {
     v8::internal::PatchingAssembler::BlockPoolsScope scope(&masm);
@@ -6462,14 +6472,14 @@ TEST(ldr_pcrel_large_offset) {
     }
   }
 
-  LoadLiteral(&masm, x2, 0x1234567890ABCDEFUL);
+  LoadObject(&masm, x2, isolate->factory()->undefined_value());
 
   END();
 
   RUN();
 
-  CHECK_EQUAL_64(0x1234567890ABCDEFUL, x1);
-  CHECK_EQUAL_64(0x1234567890ABCDEFUL, x2);
+  CHECK_FULL_HEAP_OBJECT_IN_REGISTER(isolate->factory()->undefined_value(), x1);
+  CHECK_FULL_HEAP_OBJECT_IN_REGISTER(isolate->factory()->undefined_value(), x2);
 }
 
 TEST(ldr_literal) {
@@ -6477,13 +6487,13 @@ TEST(ldr_literal) {
   SETUP();
 
   START();
-  LoadLiteral(&masm, x2, 0x1234567890ABCDEFUL);
+  LoadObject(&masm, x2, isolate->factory()->undefined_value());
 
   END();
 
   RUN();
 
-  CHECK_EQUAL_64(0x1234567890ABCDEFUL, x2);
+  CHECK_FULL_HEAP_OBJECT_IN_REGISTER(isolate->factory()->undefined_value(), x2);
 }
 
 #ifdef DEBUG
@@ -6507,8 +6517,8 @@ static void LdrLiteralRangeHelper(size_t range, LiteralPoolEmitOutcome outcome,
   // into code size.
   for (size_t i = 0; i < prepadding; ++i) __ Nop();
 
-  LoadLiteral(&masm, x0, 0x1234567890ABCDEFUL);
-  LoadLiteral(&masm, x1, 0xABCDEF1234567890UL);
+  LoadObject(&masm, x0, isolate->factory()->undefined_value());
+  LoadObject(&masm, x1, isolate->factory()->the_hole_value());
   code_size += 2 * kInstrSize;
   CHECK_CONSTANT_POOL_SIZE(pool_entries * kEntrySize);
 
@@ -6565,18 +6575,18 @@ static void LdrLiteralRangeHelper(size_t range, LiteralPoolEmitOutcome outcome,
   CHECK_CONSTANT_POOL_SIZE(0);
 
   // These loads should be after the pool (and will require a new one).
-  LoadLiteral(&masm, x4, 0x34567890ABCDEF12UL);
-  LoadLiteral(&masm, x5, 0xABCDEF0123456789UL);
+  LoadObject(&masm, x4, isolate->factory()->true_value());
+  LoadObject(&masm, x5, isolate->factory()->false_value());
   CHECK_CONSTANT_POOL_SIZE(pool_entries * kEntrySize);
   END();
 
   RUN();
 
   // Check that the literals loaded correctly.
-  CHECK_EQUAL_64(0x1234567890ABCDEFUL, x0);
-  CHECK_EQUAL_64(0xABCDEF1234567890UL, x1);
-  CHECK_EQUAL_64(0x34567890ABCDEF12UL, x4);
-  CHECK_EQUAL_64(0xABCDEF0123456789UL, x5);
+  CHECK_FULL_HEAP_OBJECT_IN_REGISTER(isolate->factory()->undefined_value(), x0);
+  CHECK_FULL_HEAP_OBJECT_IN_REGISTER(isolate->factory()->the_hole_value(), x1);
+  CHECK_FULL_HEAP_OBJECT_IN_REGISTER(isolate->factory()->true_value(), x4);
+  CHECK_FULL_HEAP_OBJECT_IN_REGISTER(isolate->factory()->false_value(), x5);
 }
 
 TEST(ldr_literal_range_max_dist_emission_1) {
@@ -14476,12 +14486,11 @@ TEST(pool_size) {
 
   __ bind(&exit);
 
-  HandleScope handle_scope(isolate);
   CodeDesc desc;
   masm.GetCode(isolate, &desc);
-  Handle<Code> code = Factory::CodeBuilder(isolate, desc, Code::STUB)
-                          .set_self_reference(masm.CodeObject())
-                          .Build();
+  code = Factory::CodeBuilder(isolate, desc, Code::STUB)
+             .set_self_reference(masm.CodeObject())
+             .Build();
 
   unsigned pool_count = 0;
   int pool_mask = RelocInfo::ModeMask(RelocInfo::CONST_POOL) |
@@ -14680,6 +14689,7 @@ TEST(internal_reference_linked) {
 #undef CHECK_EQUAL_32
 #undef CHECK_EQUAL_FP32
 #undef CHECK_EQUAL_64
+#undef CHECK_FULL_HEAP_OBJECT_IN_REGISTER
 #undef CHECK_EQUAL_FP64
 #undef CHECK_EQUAL_128
 #undef CHECK_CONSTANT_POOL_SIZE
