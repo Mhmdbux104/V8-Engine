@@ -24,16 +24,14 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax
-
 var ab = new ArrayBuffer(8);
 var i_view = new Int32Array(ab);
-i_view[0] = %GetHoleNaNUpper()
+i_view[0] = %GetHoleNaNUpper();
 i_view[1] = %GetHoleNaNLower();
-var doubles = new Float64Array(ab);  // kHoleNaN
-assertTrue(isNaN(doubles[0]));
+var doubles = new Float64Array(ab); // kHoleNaN
 
+assertTrue(isNaN(doubles[0]));
 var prototype = [2.5, 2.5];
 var array = [3.5, 3.5];
 array.__proto__ = prototype;
@@ -44,12 +42,13 @@ function boom(index) {
   return array[index];
 }
 
+%PrepareFunctionForOptimization(boom);
 assertTrue(isNaN(boom(0)));
 assertTrue(isNaN(boom(0)));
-assertTrue(isNaN(boom(0)));
+assertTrue(isNaN(boom(0))); // Test hydrogen
 
-// Test hydrogen
 %OptimizeFunctionOnNextCall(boom);
+
 assertTrue(isNaN(boom(0)));
 assertTrue(isNaN(boom(0)));
 assertTrue(isNaN(boom(0)));

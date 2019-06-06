@@ -24,20 +24,29 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax
-
 // Test that we actually return the right value (-0) when we multiply
 // constant 0 with a negative integer.
+function foo(y) {
+  return 0 * y;
+}
 
-function foo(y) {return 0 * y; }
-assertEquals(1/foo(-42), -Infinity);
-assertEquals(1/foo(-42), -Infinity);
+%PrepareFunctionForOptimization(foo);
+assertEquals(1 / foo(-42), -Infinity);
+assertEquals(1 / foo(-42), -Infinity);
+
 %OptimizeFunctionOnNextCall(foo);
-assertEquals(1/foo(-42), -Infinity);
 
-function bar(x) { return x * 0; }
-assertEquals(Infinity, 1/bar(5));
-assertEquals(Infinity, 1/bar(5));
+assertEquals(1 / foo(-42), -Infinity);
+
+function bar(x) {
+  return x * 0;
+}
+
+%PrepareFunctionForOptimization(bar);
+assertEquals(Infinity, 1 / bar(5));
+assertEquals(Infinity, 1 / bar(5));
+
 %OptimizeFunctionOnNextCall(bar);
-assertEquals(-Infinity, 1/bar(-5));
+
+assertEquals(-Infinity, 1 / bar(-5));

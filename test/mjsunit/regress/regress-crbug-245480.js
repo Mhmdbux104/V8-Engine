@@ -24,9 +24,7 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax --expose-gc --noalways-opt
-
 function isHoley(obj) {
   if (%HasHoleyElements(obj)) return true;
   return false;
@@ -40,21 +38,26 @@ function create_array(arg) {
   return new Array(arg);
 }
 
+%PrepareFunctionForOptimization(create_array);
 obj = create_array(0);
 assertHoley(obj);
 create_array(0);
-%OptimizeFunctionOnNextCall(create_array);
-obj = create_array(10);
-assertHoley(obj);
 
-// The code below would assert in debug or crash in release
+%OptimizeFunctionOnNextCall(create_array);
+
+obj = create_array(10);
+assertHoley(obj); // The code below would assert in debug or crash in release
+
 function f(length) {
-  return new Array(length)
+  return new Array(length);
 }
 
+%PrepareFunctionForOptimization(f);
 f(0);
 f(0);
+
 %OptimizeFunctionOnNextCall(f);
+
 var a = f(10);
 
 function g(a) {

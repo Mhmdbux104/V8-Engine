@@ -24,16 +24,16 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax
-
 function test(i) {
   // Overwrite random parts of the transcendental cache.
-  Math.sin(i / 1779 * Math.PI);
-  // Check whether the first cache line has been accidentally overwritten
+  Math.sin(i / 1779 * Math.PI); // Check whether the first cache line has been accidentally overwritten
   // with incorrect key.
+
   assertEquals(0, Math.sin(0));
 }
+
+%PrepareFunctionForOptimization(test);
 
 for (i = 0; i < 10000; ++i) {
   test(i);

@@ -24,67 +24,62 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Test that we can create object literals of various sizes.
-
 // Flags: --allow-natives-syntax
-
 function testLiteral(size) {
-
   // Build object-literal string.
   var literal = "var o = { ";
 
   for (var i = 0; i < size; i++) {
     if (i > 0) literal += ",";
-    literal += ("a" + i + ":" + i);
+    literal += "a" + i + ":" + i;
   }
-  literal += "}";
 
-  // Create the object literal.
-  eval(literal);
+  literal += "}"; // Create the object literal.
 
-  // Check that the properties have the expected values.
+  eval(literal); // Check that the properties have the expected values.
+
   for (var i = 0; i < size; i++) {
-    assertEquals(i, o["a"+i]);
+    assertEquals(i, o["a" + i]);
   }
 }
+
 function testElementLiteral(size) {
-
   // Build object-literal string.
   var literal = "var o = { ";
 
   for (var i = 0; i < size; i++) {
     if (i > 0) literal += ",";
-    literal += (i + ":'" + i+"'");
+    literal += i + ":'" + i + "'";
   }
-  literal += "}";
 
-  // Create the object literal.
-  eval(literal);
+  literal += "}"; // Create the object literal.
 
-  // Check that the properties have the expected values.
+  eval(literal); // Check that the properties have the expected values.
+
   for (var i = 0; i < size; i++) {
-    assertEquals(i+"", o[i]);
+    assertEquals(i + "", o[i]);
   }
-}
+} // The sizes to test.
 
-// The sizes to test.
-var sizes = [0, 1, 2, 100, 200, 400, 1000];
 
-// Run the test.
+var sizes = [0, 1, 2, 100, 200, 400, 1000]; // Run the test.
+
 for (var i = 0; i < sizes.length; i++) {
   testLiteral(sizes[i]);
   testElementLiteral(sizes[i]);
-}
-
-
-// Large Object dictionary mode literal.
+} // Large Object dictionary mode literal.
 
 
 function TestSlowLiteralOptimized() {
   function f() {
-    return {__proto__:null, bar:"barValue"};
+    return {
+      __proto__: null,
+      bar: "barValue"
+    };
   }
+
+  %PrepareFunctionForOptimization(f);
   let obj = f();
   assertFalse(%HasFastProperties(obj));
   assertEquals(Object.getPrototypeOf(obj), null);
@@ -94,6 +89,7 @@ function TestSlowLiteralOptimized() {
   assertEquals("barValue2", obj.bar);
 
   %OptimizeFunctionOnNextCall(f);
+
   obj = f();
   assertFalse(%HasFastProperties(obj));
   assertEquals(Object.getPrototypeOf(obj), null);
@@ -101,6 +97,8 @@ function TestSlowLiteralOptimized() {
   assertEquals("barValue", obj.bar);
   obj.bar = "barValue2";
   assertEquals("barValue2", obj.bar);
-};
+}
+
+;
 TestSlowLiteralOptimized();
 TestSlowLiteralOptimized();

@@ -24,21 +24,24 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax
-
 function foo(x) {
   var a = x + 1;
   var b = x + 2;
+
   if (x != 0) {
     if (x > 0 & x < 100) {
       return a;
     }
   }
+
   return 0;
 }
 
+%PrepareFunctionForOptimization(foo);
 assertEquals(0, foo(0));
 assertEquals(0, foo(0));
+
 %OptimizeFunctionOnNextCall(foo);
+
 assertEquals(3, foo(2));

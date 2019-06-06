@@ -24,22 +24,17 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax
-
 // Should not take a very long time (n^2 algorithms are bad)
-
-
 function ensureNotNegative(x) {
   return Math.max(0, x | 0);
 }
 
-
+%PrepareFunctionForOptimization(ensureNotNegative);
 ensureNotNegative(1);
 ensureNotNegative(2);
 
 %OptimizeFunctionOnNextCall(ensureNotNegative);
 
 var r = ensureNotNegative(-1);
-
 assertEquals(0, r);

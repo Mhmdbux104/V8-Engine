@@ -1,9 +1,7 @@
 // Copyright 2018 the V8 project authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
 // Flags: --opt --allow-natives-syntax
-
 function f() {
   var s = "äϠ�𝌆";
   var i = s[Symbol.iterator]();
@@ -14,7 +12,10 @@ function f() {
   assertSame(undefined, i.next().value);
 }
 
+%PrepareFunctionForOptimization(f);
 f();
 f();
+
 %OptimizeFunctionOnNextCall(f);
+
 f();

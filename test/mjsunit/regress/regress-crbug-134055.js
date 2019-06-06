@@ -24,18 +24,20 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax
-
 function crash(obj) {
   return obj.foo;
 }
 
+%PrepareFunctionForOptimization(crash);
+
 function base(number_of_properties) {
   var result = new Array();
+
   for (var i = 0; i < number_of_properties; i++) {
     result["property" + i] = "value" + i;
   }
+
   result.foo = number_of_properties;
   return result;
 }
@@ -44,14 +46,14 @@ var a = base(12);
 var b = base(13);
 var c = base(14);
 var d = base(15);
+crash(a); // Premonomorphic.
 
-crash(a);  // Premonomorphic.
 crash(a);
 crash(b);
 crash(c);
-crash(d);  // Polymorphic, degree 4.
-
+crash(d); // Polymorphic, degree 4.
 //Prepare ElementsKind transition map chain.
+
 var x = base(13);
 x[0] = "object";
 x = base(14);
@@ -60,4 +62,5 @@ x = base(15);
 x[0] = "object";
 
 %OptimizeFunctionOnNextCall(crash);
+
 crash(a);

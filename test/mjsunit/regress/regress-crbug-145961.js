@@ -24,7 +24,6 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // This test causes the operands to be passed in as Integer32 registers.
 // Flags: --allow-natives-syntax
 function test() {
@@ -33,7 +32,10 @@ function test() {
   return Math.min(x, x);
 }
 
+%PrepareFunctionForOptimization(test);
 assertEquals(0, test());
 assertEquals(0, test());
+
 %OptimizeFunctionOnNextCall(test);
+
 assertEquals(0, test());

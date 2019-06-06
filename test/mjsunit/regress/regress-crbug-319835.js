@@ -24,28 +24,31 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax
+try {} catch (e) {} // No need to optimize the top level.
 
-try {} catch(e) {}  // No need to optimize the top level.
 
 var size = 0x20000;
 var a = new Float64Array(size);
 var training = new Float64Array(10);
+
 function store(a, index) {
   var offset = 0x20000000;
+
   for (var i = 0; i < 1; i++) {
     a[index + offset] = 0xcc;
   }
 }
 
+%PrepareFunctionForOptimization(store);
 store(training, -0x20000000);
 store(training, -0x20000000 + 1);
 store(training, -0x20000000);
 store(training, -0x20000000 + 1);
-%OptimizeFunctionOnNextCall(store);
 
-// Segfault maybe?
+%OptimizeFunctionOnNextCall(store); // Segfault maybe?
+
+
 for (var i = -0x20000000; i < -0x20000000 + size; i++) {
   store(a, i);
 }

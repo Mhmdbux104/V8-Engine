@@ -24,24 +24,25 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax
-
 // Allocation site for empty double arrays.
 function foo() {
   return new Array();
 }
-var a = foo();
-a[0] = 1.1;
 
-// Emit a TransitionElementsKindStub which transitions from double to object.
-function store(a,x) {
+var a = foo();
+a[0] = 1.1; // Emit a TransitionElementsKindStub which transitions from double to object.
+
+function store(a, x) {
   a[0] = x;
 }
+
+%PrepareFunctionForOptimization(store);
 store([1.1], 'a');
 store([1.1], 1.1);
-%OptimizeFunctionOnNextCall(store);
 
-// Use the TransitionElementsKindStub to transition from double to object.
+%OptimizeFunctionOnNextCall(store); // Use the TransitionElementsKindStub to transition from double to object.
+
+
 var b = foo();
 store(b, 'a');

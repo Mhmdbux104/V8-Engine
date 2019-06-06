@@ -24,9 +24,7 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax
-
 var uint8 = new Uint8Array(1);
 
 function test() {
@@ -34,12 +32,14 @@ function test() {
   assertEquals(0xaa, uint8[0]);
 }
 
+%PrepareFunctionForOptimization(test);
 test();
 test();
-test();
-%OptimizeFunctionOnNextCall(test);
 test();
 
+%OptimizeFunctionOnNextCall(test);
+
+test();
 var uint32 = new Uint32Array(1);
 
 function test2() {
@@ -47,7 +47,10 @@ function test2() {
   assertEquals(0x789ac000, uint32[0]);
 }
 
+%PrepareFunctionForOptimization(test2);
 test2();
 test2();
+
 %OptimizeFunctionOnNextCall(test2);
+
 test2();

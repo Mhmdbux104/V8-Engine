@@ -24,18 +24,20 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax
+function g(f) {
+  return f.call.apply(f.bind, arguments);
+}
 
-function g(f) { return f.call.apply(f.bind, arguments); }
+%PrepareFunctionForOptimization(g);
+var x = new Object();
 
-var x = new Object;
-
-function t() { }
+function t() {}
 
 g(t, x);
 g(t, x);
 g(t, x);
+
 %OptimizeFunctionOnNextCall(g);
 
 function Fake() {}
@@ -50,11 +52,8 @@ Fake.prototype.call = function () {
   fakeCallInvoked = true;
 };
 
-Fake.prototype.bind = function () {
-};
+Fake.prototype.bind = function () {};
 
-var fake = new Fake;
-
+var fake = new Fake();
 g(fake, x);
-
 assertTrue(fakeCallInvoked);

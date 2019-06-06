@@ -24,19 +24,19 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax
-
 // Test that the arguments value is does not escape when it appears as
 // an intermediate value in an expression.
-
-function h() { }
+function h() {}
 
 function f() {
   var a = null;
   h(a = arguments);
 }
 
+%PrepareFunctionForOptimization(f);
 f();
+
 %OptimizeFunctionOnNextCall(f);
+
 f();

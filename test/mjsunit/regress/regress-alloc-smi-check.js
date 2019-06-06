@@ -3,14 +3,16 @@
 // found in the LICENSE file.
 //
 // Flags: --allow-natives-syntax
-
 var x = {};
 
 function f(a) {
   a[200000000] = x;
 }
 
+%PrepareFunctionForOptimization(f);
 f(new Array(100000));
 f([]);
+
 %OptimizeFunctionOnNextCall(f);
+
 f([]);

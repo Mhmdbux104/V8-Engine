@@ -24,9 +24,7 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax
-
 var a = new Array(10);
 
 function test_load_set_smi(a) {
@@ -41,11 +39,16 @@ function test_load_set_smi_2(a) {
   return a[0] = a[0] = 1;
 }
 
+%PrepareFunctionForOptimization(test_load_set_smi_2);
 test_load_set_smi_2(a);
+
 %OptimizeFunctionOnNextCall(test_load_set_smi_2);
+
 test_load_set_smi_2(a);
 test_load_set_smi_2(0);
+
 %DeoptimizeFunction(test_load_set_smi_2);
+
 %ClearFunctionFeedback(test_load_set_smi_2);
 
 var b = new Object();
@@ -62,9 +65,14 @@ function test_load_set_smi_4(b) {
   return b[0] = b[0] = 1;
 }
 
+%PrepareFunctionForOptimization(test_load_set_smi_4);
 test_load_set_smi_4(b);
+
 %OptimizeFunctionOnNextCall(test_load_set_smi_4);
+
 test_load_set_smi_4(b);
 test_load_set_smi_4(0);
+
 %DeoptimizeFunction(test_load_set_smi_4);
+
 %ClearFunctionFeedback(test_load_set_smi_4);

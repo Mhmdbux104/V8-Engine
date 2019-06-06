@@ -24,24 +24,20 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax
-
 // Check that Math.sqrt returns the same value regardless of being
 // optimized or not.
-
 function f(x) {
   return Math.sqrt(x);
 }
 
+%PrepareFunctionForOptimization(f);
 var x = 7.0506280066499245e-233;
-
 var a = f(x);
-
 f(0.1);
 f(0.2);
+
 %OptimizeFunctionOnNextCall(f);
 
 var b = f(x);
-
 assertEquals(a, b);

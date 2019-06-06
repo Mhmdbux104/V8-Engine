@@ -24,20 +24,24 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax
 
 /**
  * @fileoverview Test addition of 0 and undefined.
  */
+function sum(a, b) {
+  return a + b;
+}
 
-function sum(a, b) { return a + b; }
+%PrepareFunctionForOptimization(sum);
 
 function test(x, y, expectNaN) {
   for (var i = 0; i < 5; i++) {
     assertEquals(expectNaN, isNaN(sum(x, y)));
   }
+
   %OptimizeFunctionOnNextCall(sum);
+
   assertEquals(expectNaN, isNaN(sum(x, y)));
 }
 

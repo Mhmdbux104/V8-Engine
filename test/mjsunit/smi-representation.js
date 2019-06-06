@@ -24,12 +24,12 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --track-fields --track-double-fields --allow-natives-syntax
-
 function smi_field() {
   // Assign twice to make the field non-constant.
-  var o = {smi: 1};
+  var o = {
+    smi: 1
+  };
   o.smi = 0;
   return o;
 }
@@ -42,15 +42,20 @@ function check_smi_repr(o, d1, d2) {
   return o;
 }
 
+%PrepareFunctionForOptimization(check_smi_repr);
 var test = smi_field();
 check_smi_repr(smi_field(), 5, 3);
 check_smi_repr(smi_field(), 6, 2);
+
 %OptimizeFunctionOnNextCall(check_smi_repr);
+
 var val = check_smi_repr(smi_field(), 8, 1);
 assertTrue(%HaveSameMap(val, test));
 
 function tagged_smi_field() {
-  var o = {"tag":false};
+  var o = {
+    "tag": false
+  };
   o.tag = 10;
   return o;
 }
@@ -61,9 +66,12 @@ function check_smi_repr_from_tagged(o, o2) {
   return o;
 }
 
+%PrepareFunctionForOptimization(check_smi_repr_from_tagged);
 check_smi_repr_from_tagged(smi_field(), tagged_smi_field());
 check_smi_repr_from_tagged(smi_field(), tagged_smi_field());
+
 %OptimizeFunctionOnNextCall(check_smi_repr_from_tagged);
+
 var val = check_smi_repr_from_tagged(smi_field(), tagged_smi_field());
 assertTrue(%HaveSameMap(val, test));
 var overflow = tagged_smi_field();

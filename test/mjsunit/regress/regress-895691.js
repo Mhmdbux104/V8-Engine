@@ -1,10 +1,8 @@
 // Copyright 2018 the V8 project authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
 // Flags: --allow-natives-syntax
-
-const n = 2**32;
+const n = 2 ** 32;
 const x = new Float32Array();
 
 function f() {
@@ -13,6 +11,9 @@ function f() {
   }
 }
 
+%PrepareFunctionForOptimization(f);
 f();
+
 %OptimizeFunctionOnNextCall(f);
+
 f();

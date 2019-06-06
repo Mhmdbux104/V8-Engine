@@ -24,15 +24,14 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax --expose-gc
-
 function mkbaz(x) {
   function baz() {
     return function () {
       return [x];
-    }
+    };
   }
+
   return baz;
 }
 
@@ -41,13 +40,15 @@ var baz = mkbaz(1);
 function foo() {
   var f = baz();
   return f();
-}
+} // Tenure.
 
-// Tenure.
+
+%PrepareFunctionForOptimization(foo);
 gc();
 gc();
+assertArrayEquals([1], foo());
+assertArrayEquals([1], foo());
 
-assertArrayEquals([1], foo());
-assertArrayEquals([1], foo());
 %OptimizeFunctionOnNextCall(foo);
+
 assertArrayEquals([1], foo());

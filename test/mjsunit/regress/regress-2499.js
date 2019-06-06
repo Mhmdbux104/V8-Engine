@@ -24,17 +24,17 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax
-
 function foo(word, nBits) {
-  return (word[1] >>> nBits) | (word[0] << (32 - nBits));
+  return word[1] >>> nBits | word[0] << 32 - nBits;
 }
 
+%PrepareFunctionForOptimization(foo);
 word = [0x1001, 0];
-
 var expected = foo(word, 1);
 foo(word, 1);
+
 %OptimizeFunctionOnNextCall(foo);
+
 var optimized = foo(word, 1);
-assertEquals(expected, optimized)
+assertEquals(expected, optimized);

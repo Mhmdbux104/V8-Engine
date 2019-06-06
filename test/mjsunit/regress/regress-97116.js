@@ -24,21 +24,24 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --expose-gc --allow-natives-syntax
-
 // Check that we are not flushing code for inlined functions that
 // have a pending lazy deoptimization on the stack.
-
 function deopt() {
-  try { } catch (e) { }  // Avoid inlining.
+  try {} catch (e) {} // Avoid inlining.
+
+
   %DeoptimizeFunction(outer);
-  for (var i = 0; i < 10; i++) gc();  // Force code flushing.
+
+  for (var i = 0; i < 10; i++) gc(); // Force code flushing.
+
 }
 
 function outer(should_deopt) {
   inner(should_deopt);
 }
+
+%PrepareFunctionForOptimization(outer);
 
 function inner(should_deopt) {
   if (should_deopt) deopt();
@@ -46,5 +49,7 @@ function inner(should_deopt) {
 
 outer(false);
 outer(false);
+
 %OptimizeFunctionOnNextCall(outer);
+
 outer(true);

@@ -24,19 +24,18 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax --expose-gc
-
 // Test that a GC inside a constructor frame is correctly handled right
 // after we deoptimize from an inlined constructor to a constructor stub
 // stack frame.
-
 function f(deopt) {
   var x = 1;
+
   if (deopt) {
     x = x + "foo";
     gc();
   }
+
   this.x = x;
 }
 
@@ -44,7 +43,16 @@ function g(deopt) {
   return new f(deopt);
 }
 
-assertEquals({x:1}, g(false));
-assertEquals({x:1}, g(false));
+%PrepareFunctionForOptimization(g);
+assertEquals({
+  x: 1
+}, g(false));
+assertEquals({
+  x: 1
+}, g(false));
+
 %OptimizeFunctionOnNextCall(g);
-assertEquals({x:"1foo"}, g(true));
+
+assertEquals({
+  x: "1foo"
+}, g(true));

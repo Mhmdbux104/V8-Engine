@@ -24,12 +24,9 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Regression test that breaks escape analysis because objects escape over
 // the arguments object.
-
 // Flags: --allow-natives-syntax
-
 function h() {
   g.arguments;
 }
@@ -42,6 +39,11 @@ function f() {
   g({});
 }
 
-f(); f(); f();
+%PrepareFunctionForOptimization(f);
+f();
+f();
+f();
+
 %OptimizeFunctionOnNextCall(f);
+
 f();

@@ -24,21 +24,24 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax
-
 // Test hoisting of function declarations in the optimizing
 // compiler in case of deoptimization.
-
 function h(a, b) {
   var r = a + b;
-  function X() { return 42; }
+
+  function X() {
+    return 42;
+  }
+
   return r + X();
 }
 
-for (var i = 0; i < 5; i++) h(1,2);
+%PrepareFunctionForOptimization(h);
+
+for (var i = 0; i < 5; i++) h(1, 2);
 
 %OptimizeFunctionOnNextCall(h);
 
-assertEquals(45, h(1,2));
+assertEquals(45, h(1, 2));
 assertEquals("foo742", h("foo", 7));

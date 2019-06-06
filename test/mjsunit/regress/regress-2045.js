@@ -24,9 +24,7 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax
-
 function foo() {
   assertEquals(2, arguments.length);
 }
@@ -40,10 +38,15 @@ function baz() {
   return bar(1, 2);
 }
 
-G = {x: 0};
+%PrepareFunctionForOptimization(baz);
+G = {
+  x: 0
+};
 baz();
 baz();
+
 %OptimizeFunctionOnNextCall(baz);
+
 baz();
 delete G.x;
 baz();

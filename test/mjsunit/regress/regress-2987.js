@@ -24,34 +24,39 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax
-
 // This tests that stores on captured objects are correctly tracked even
 // when DCE is enabled. We cannot delete simulations of captured objects
 // that are still needed to replay the environment correctly.
-
 function constructor() {
   this.x = 0;
 }
 
-var deopt = { deopt:false };
+var deopt = {
+  deopt: false
+};
+
 function boogeyman(mode, value) {
   var object = new constructor();
+
   if (mode) {
     object.x = 1;
   } else {
     object.x = 2;
   }
+
   deopt.deopt;
   assertEquals(value, object.x);
 }
 
+%PrepareFunctionForOptimization(boogeyman);
 boogeyman(true, 1);
 boogeyman(true, 1);
 boogeyman(false, 2);
 boogeyman(false, 2);
+
 %OptimizeFunctionOnNextCall(boogeyman);
+
 boogeyman(false, 2);
 delete deopt.deopt;
 boogeyman(false, 2);

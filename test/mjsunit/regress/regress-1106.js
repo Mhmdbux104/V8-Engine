@@ -24,33 +24,44 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax
-
 // Test for issue 1106, where the optimizing compiler broke when accessing
 // a property lying on a prototype of the global object, and that prototype
 // object was in dictionary mode.
-
 x = Object.prototype;
 x.foo = 3;
 x.bar = 4;
 delete x.foo;
 x.foo = 5;
 
-function f() { return foo; }
+function f() {
+  return foo;
+}
 
-for (i=0 ; i < 5; ++i) {
+%PrepareFunctionForOptimization(f);
+
+for (i = 0; i < 5; ++i) {
   assertEquals(5, f());
 }
+
 %OptimizeFunctionOnNextCall(f);
-assertEquals(5, f());
 
-// Test calls on functions defined in the prototype of the global object.
-x.gee = function() { return 42; }
-function g() { return gee(); }
+assertEquals(5, f()); // Test calls on functions defined in the prototype of the global object.
 
-for (i=0 ; i < 5; ++i) {
+x.gee = function () {
+  return 42;
+};
+
+function g() {
+  return gee();
+}
+
+%PrepareFunctionForOptimization(g);
+
+for (i = 0; i < 5; ++i) {
   assertEquals(42, g());
 }
+
 %OptimizeFunctionOnNextCall(g);
+
 assertEquals(42, g());

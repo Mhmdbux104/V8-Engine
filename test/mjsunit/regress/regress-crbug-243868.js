@@ -24,23 +24,21 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax
-
 var non_const_true = true;
 
 function f(o) {
-  return (non_const_true && (o.val == null || false));
-}
+  return non_const_true && (o.val == null || false);
+} // Create an object with a constant function in another realm.
 
-// Create an object with a constant function in another realm.
+
+%PrepareFunctionForOptimization(f);
 var realm = Realm.create();
-var realmObject = Realm.eval(realm, "function g() {}; var o = { val:g }; o;")
+var realmObject = Realm.eval(realm, "function g() {}; var o = { val:g }; o;"); // Make the CompareNil IC in the function monomorphic.
 
-// Make the CompareNil IC in the function monomorphic.
 assertFalse(f(realmObject));
-assertFalse(f(realmObject));
+assertFalse(f(realmObject)); // Optimize the function containing the CompareNil IC.
 
-// Optimize the function containing the CompareNil IC.
 %OptimizeFunctionOnNextCall(f);
+
 assertFalse(f(realmObject));

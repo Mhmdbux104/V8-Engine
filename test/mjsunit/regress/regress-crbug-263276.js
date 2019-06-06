@@ -24,12 +24,9 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax
-
 var array1 = [];
 array1.foo = true;
-
 var array2 = [];
 array2.bar = true;
 
@@ -37,10 +34,15 @@ function bad(array) {
   array[array.length] = 1;
 }
 
+%PrepareFunctionForOptimization(bad);
 bad(array1);
 bad(array1);
-bad(array2);  // Length is now 1.
-bad(array2);  // Length is now 2.
+bad(array2); // Length is now 1.
+
+bad(array2); // Length is now 2.
+
 %OptimizeFunctionOnNextCall(bad);
-bad(array2);  // Length is now 3.
+
+bad(array2); // Length is now 3.
+
 assertEquals(3, array2.length);

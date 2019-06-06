@@ -24,25 +24,26 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax
-
 // Generate closures in that live in new-space.
 function mk() {
-  return function() {};
+  return function () {};
 }
-assertInstanceof(mk(), Function);
-assertInstanceof(mk(), Function);
 
-// Setup constant function using above closures.
+assertInstanceof(mk(), Function);
+assertInstanceof(mk(), Function); // Setup constant function using above closures.
+
 var o = {};
-o.func = mk();
+o.func = mk(); // Optimize object comparison with new-space RHS.
 
-// Optimize object comparison with new-space RHS.
 function cmp(o, f) {
   return f === o.func;
 }
+
+%PrepareFunctionForOptimization(cmp);
 assertTrue(cmp(o, o.func));
 assertTrue(cmp(o, o.func));
+
 %OptimizeFunctionOnNextCall(cmp);
+
 assertTrue(cmp(o, o.func));

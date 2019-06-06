@@ -1,12 +1,10 @@
 // Copyright 2014 the V8 project authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
 // Flags: --allow-natives-syntax --expose-gc
+var global = {};
 
-var global = { };
-
-function do_nothing() { }
+function do_nothing() {}
 
 function f(opt_gc) {
   var x = new Array(3);
@@ -16,8 +14,11 @@ function f(opt_gc) {
   return x;
 }
 
+%PrepareFunctionForOptimization(f);
 gc();
 global = f(gc);
 global = f(do_nothing);
+
 %OptimizeFunctionOnNextCall(f);
+
 global = f(do_nothing);

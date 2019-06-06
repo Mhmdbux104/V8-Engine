@@ -24,19 +24,19 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax
-
 // Currently, the gap resolver doesn't handle moves from a ConstantOperand to a
 // DoubleRegister, but these kind of moves appeared when HConstant::EmitAtUses
 // was changed to allow special double values (-0, NaN, hole). So we should
 // either enhance the gap resolver or make sure that such moves don't happen.
-
 function foo(x) {
- return (x ? NaN : 0.2) + 0.1;
+  return (x ? NaN : 0.2) + 0.1;
 }
 
+%PrepareFunctionForOptimization(foo);
 foo(false);
 foo(false);
+
 %OptimizeFunctionOnNextCall(foo);
+
 foo(false);

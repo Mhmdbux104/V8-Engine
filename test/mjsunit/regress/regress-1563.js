@@ -24,21 +24,20 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax
-
-obj = new Uint8ClampedArray(10);
-
-// Test that undefined gets properly clamped in Crankshafted pixel array
+obj = new Uint8ClampedArray(10); // Test that undefined gets properly clamped in Crankshafted pixel array
 // assignments.
+
 function set_pixel(obj, arg) {
   obj[0] = arg;
 }
 
+%PrepareFunctionForOptimization(set_pixel);
 set_pixel(obj, 1.5);
 set_pixel(obj, NaN);
-%OptimizeFunctionOnNextCall(set_pixel);
-set_pixel(obj, undefined);
-set_pixel(obj, undefined);
 
+%OptimizeFunctionOnNextCall(set_pixel);
+
+set_pixel(obj, undefined);
+set_pixel(obj, undefined);
 assertEquals(0, obj[0]);

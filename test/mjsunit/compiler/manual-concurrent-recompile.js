@@ -24,11 +24,9 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax --expose-gc
 // Flags: --concurrent-recompilation --block-concurrent-recompilation
 // Flags: --opt --no-always-opt
-
 if (!%IsConcurrentRecompilationSupported()) {
   print("Concurrent recompilation is disabled. Skipping this test.");
   quit();
@@ -40,11 +38,15 @@ function f(x) {
   return xxstr.length;
 }
 
+%PrepareFunctionForOptimization(f);
+
 function g(x) {
   var xxx = Math.sqrt(x) | 0;
   var xxxstr = xxx.toString();
   return xxxstr.length;
 }
+
+%PrepareFunctionForOptimization(g);
 
 function k(x) {
   return x * x;
@@ -56,14 +58,18 @@ assertUnoptimized(f);
 assertUnoptimized(g);
 
 %OptimizeFunctionOnNextCall(f, "concurrent");
+
 %OptimizeFunctionOnNextCall(g, "concurrent");
-f(g(3));  // Kick off recompilation.
 
-assertUnoptimized(f, "no sync");  // Not yet optimized since recompilation
-assertUnoptimized(g, "no sync");  // is still blocked.
+f(g(3)); // Kick off recompilation.
 
+assertUnoptimized(f, "no sync"); // Not yet optimized since recompilation
+
+assertUnoptimized(g, "no sync"); // is still blocked.
 // Let concurrent recompilation proceed.
+
 %UnblockConcurrentRecompilation();
 
-assertOptimized(f, "sync");  // Optimized once we sync with the
-assertOptimized(g, "sync");  // background thread.
+assertOptimized(f, "sync"); // Optimized once we sync with the
+
+assertOptimized(g, "sync"); // background thread.

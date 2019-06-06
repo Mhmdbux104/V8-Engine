@@ -24,17 +24,17 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax
-
 function foo(arg) {
   var a = arg();
   return a;
 }
 
+%PrepareFunctionForOptimization(foo);
+foo(Array);
+foo(Array);
 
-foo(Array);
-foo(Array);
-%OptimizeFunctionOnNextCall(foo);
-// Compilation of foo will crash without the bugfix for 244461
+%OptimizeFunctionOnNextCall(foo); // Compilation of foo will crash without the bugfix for 244461
+
+
 foo(Array);

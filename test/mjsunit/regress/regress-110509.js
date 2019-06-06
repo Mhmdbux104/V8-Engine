@@ -24,18 +24,18 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax
-
 // Verify that LRandom preserves rsi correctly.
-
 function foo() {
   Math.random();
   new Function("");
 }
 
+%PrepareFunctionForOptimization(foo);
 foo();
 foo();
 foo();
+
 %OptimizeFunctionOnNextCall(foo);
+
 foo();

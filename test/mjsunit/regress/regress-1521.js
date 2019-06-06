@@ -26,21 +26,29 @@
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 //
 // Flags: --allow-natives-syntax
-
 // Optimized variable access inside through a catch context should work.
 function test(x) {
   try {
     throw new Error();
   } catch (e) {
-    var y = {f: 1};
+    var y = {
+      f: 1
+    };
+
     var f = function () {
       var z = y;
+
       var g = function () {
         if (y.f === z.f) return x;
       };
+
+      %PrepareFunctionForOptimization(g);
+
       %OptimizeFunctionOnNextCall(g);
+
       return g;
-    }
+    };
+
     assertEquals(3, f()());
   }
 }

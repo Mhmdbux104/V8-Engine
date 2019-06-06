@@ -24,25 +24,29 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax --expose-gc --gc-global
-
 function f() {
-  return [,{}];
+  return [, {}];
 }
 
-assertEquals([,{}], f());
-assertEquals([,{}], f());
+%PrepareFunctionForOptimization(f);
+assertEquals([, {}], f());
+assertEquals([, {}], f());
+
 %OptimizeFunctionOnNextCall(f);
-assertEquals([,{}], f());
+
+assertEquals([, {}], f());
 gc();
 
 function g() {
-  return [[,1.5],{}];
+  return [[, 1.5], {}];
 }
 
-assertEquals([[,1.5],{}], g());
-assertEquals([[,1.5],{}], g());
+%PrepareFunctionForOptimization(g);
+assertEquals([[, 1.5], {}], g());
+assertEquals([[, 1.5], {}], g());
+
 %OptimizeFunctionOnNextCall(g);
-assertEquals([[,1.5],{}], g());
+
+assertEquals([[, 1.5], {}], g());
 gc();

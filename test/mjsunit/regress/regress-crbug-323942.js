@@ -24,34 +24,39 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax
+"use strict"; // Function is defined on the prototype chain.
 
-"use strict";
+var holder = {
+  f: function () {
+    return 42;
+  }
+};
+var receiver = {};
+receiver.__proto__ = {};
+receiver.__proto__.__proto__ = holder; // Inline two levels.
 
-// Function is defined on the prototype chain.
-var holder = { f: function() { return 42; } };
-var receiver = { };
-receiver.__proto__ = { };
-receiver.__proto__.__proto__ = holder;
+function h(o) {
+  return o.f.apply(this, arguments);
+}
 
-// Inline two levels.
-function h(o) { return o.f.apply(this, arguments); }
-function g(o) { return h(o); }
+function g(o) {
+  return h(o);
+} // Collect type information for apply call.
 
-// Collect type information for apply call.
+
+%PrepareFunctionForOptimization(g);
 assertEquals(42, g(receiver));
-assertEquals(42, g(receiver));
-
-// Sneakily remove the function from the prototype chain.
+assertEquals(42, g(receiver)); // Sneakily remove the function from the prototype chain.
 // The receiver map does not change.
-receiver.__proto__.__proto__ = {};
 
-// Lookup of o.f during graph creation fails.
+receiver.__proto__.__proto__ = {}; // Lookup of o.f during graph creation fails.
+
 %OptimizeFunctionOnNextCall(g);
 
-assertThrows(function() { g(receiver); });
+assertThrows(function () {
+  g(receiver);
+}); // Put function back.
 
-// Put function back.
 receiver.__proto__.__proto__ = holder;
 assertEquals(42, g(receiver));

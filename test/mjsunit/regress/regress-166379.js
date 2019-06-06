@@ -24,15 +24,17 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax
+function mod(a, b) {
+  return a % b;
+} // Feed integer type info and optimize.
 
-function mod(a, b) { return a % b; }
 
-// Feed integer type info and optimize.
+%PrepareFunctionForOptimization(mod);
 assertEquals(0, mod(4, 2));
 assertEquals(1, mod(3, 2));
-%OptimizeFunctionOnNextCall(mod);
 
-// Surprise mod with overflow.
-assertEquals(-Infinity, 1/mod(-2147483648, -1));
+%OptimizeFunctionOnNextCall(mod); // Surprise mod with overflow.
+
+
+assertEquals(-Infinity, 1 / mod(-2147483648, -1));

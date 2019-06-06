@@ -24,14 +24,24 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax
 // This test requires ASAN.
+function __f_4(a, b) {}
 
-function __f_4(a, b) { }
-function __f_8(n) { return __f_4(arguments[13], arguments[-10]); }
-function __f_6(a) { return __f_8(0, a); }
+function __f_8(n) {
+  return __f_4(arguments[13], arguments[-10]);
+}
+
+%PrepareFunctionForOptimization(__f_8);
+
+function __f_6(a) {
+  return __f_8(0, a);
+}
+
 __f_8(0);
+
 __f_8(0);
+
 %OptimizeFunctionOnNextCall(__f_8);
+
 __f_8(0);

@@ -24,9 +24,7 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax
-
 // Test that the Lithium environment iterator does stop iteration early.
 "use strict";
 
@@ -34,16 +32,18 @@ function f0() {
   return f1('literal', true);
 }
 
+%PrepareFunctionForOptimization(f0);
+
 function f1(x, y) {
   return f2(x, y);
-}
-
-// Because it's strict, f2 has an environment containing only the constants
+} // Because it's strict, f2 has an environment containing only the constants
 // undefined, 'literal', and false.  Bug 1423 would cause environment
 // iteration to stop early.
 //
 // Bug manifests as UNREACHABLE code (due to an unallocated register) in
 // debug builds.
+
+
 function f2(x, y) {
   if (y) {
     if (f3(x, 'other-literal')) {
@@ -61,5 +61,7 @@ function f3(x, y) {
 }
 
 for (var i = 0; i < 5; ++i) f0();
+
 %OptimizeFunctionOnNextCall(f0);
+
 assertEquals(1, f0());

@@ -24,30 +24,33 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax
-
 // The below test function was generated from part of a WebKit layout
 // test library setup routine: fast/canvas/webgl/resources/pnglib.js
-
 function test(crc32) {
   for (var i = 0; i < 256; i++) {
     var c = i;
+
     for (var j = 0; j < 8; j++) {
       if (c & 1) {
-        c = -306674912 ^ ((c >> 1) & 0x7fffffff);
+        c = -306674912 ^ c >> 1 & 0x7fffffff;
       } else {
-        c = (c >> 1) & 0x7fffffff;
+        c = c >> 1 & 0x7fffffff;
       }
     }
+
     crc32[i] = c;
   }
 }
 
+%PrepareFunctionForOptimization(test);
 var a = [0.5];
+
 for (var i = 0; i < 256; ++i) a[i] = i;
 
 test([0.5]);
 test(a);
+
 %OptimizeFunctionOnNextCall(test);
+
 test(a);

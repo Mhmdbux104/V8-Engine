@@ -24,26 +24,24 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax
-
-function bad_func(o,a) {
+function bad_func(o, a) {
   for (var i = 0; i < 1; ++i) {
     o.prop = 0;
     var x = a[0];
   }
 }
 
+%PrepareFunctionForOptimization(bad_func);
 o = new Object();
 a = {};
 a[0] = 1;
 bad_func(o, a);
-
 o = new Object();
-bad_func(o, a);
-
-// Optimize. Before the fix, the elements-load and subsequent fixed-array-length
+bad_func(o, a); // Optimize. Before the fix, the elements-load and subsequent fixed-array-length
 // were hoisted above the map check. This is invalid since not all types
 // necessarily have elements.
+
 %OptimizeFunctionOnNextCall(bad_func);
+
 bad_func(o, "");

@@ -24,9 +24,7 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --expose-gc --allow-natives-syntax
-
 function f() {
   return 23;
 }
@@ -35,32 +33,67 @@ function call(o) {
   return o['']();
 }
 
+%PrepareFunctionForOptimization(call);
+
 function test() {
-  var o1 = %ToFastProperties(Object.create({ foo:1 }, { '': { value:f }}));
-  var o2 = %ToFastProperties(Object.create({ bar:1 }, { '': { value:f }}));
-  var o3 = %ToFastProperties(Object.create({ baz:1 }, { '': { value:f }}));
-  var o4 = %ToFastProperties(Object.create({ qux:1 }, { '': { value:f }}));
-  var o5 = %ToFastProperties(Object.create({ loo:1 }, { '': { value:f }}));
-  // Called twice on o1 to turn monomorphic.
+  var o1 = %ToFastProperties(Object.create({
+    foo: 1
+  }, {
+    '': {
+      value: f
+    }
+  }));
+
+  var o2 = %ToFastProperties(Object.create({
+    bar: 1
+  }, {
+    '': {
+      value: f
+    }
+  }));
+
+  var o3 = %ToFastProperties(Object.create({
+    baz: 1
+  }, {
+    '': {
+      value: f
+    }
+  }));
+
+  var o4 = %ToFastProperties(Object.create({
+    qux: 1
+  }, {
+    '': {
+      value: f
+    }
+  }));
+
+  var o5 = %ToFastProperties(Object.create({
+    loo: 1
+  }, {
+    '': {
+      value: f
+    }
+  })); // Called twice on o1 to turn monomorphic.
+
+
   assertEquals(23, call(o1));
-  assertEquals(23, call(o1));
-  // Called on four other objects to turn megamorphic.
+  assertEquals(23, call(o1)); // Called on four other objects to turn megamorphic.
+
   assertEquals(23, call(o2));
   assertEquals(23, call(o3));
   assertEquals(23, call(o4));
   assertEquals(23, call(o5));
   return o1;
-}
+} // Fill stub cache with entries.
 
-// Fill stub cache with entries.
-test();
 
-// Clear stub cache during GC.
-gc();
+test(); // Clear stub cache during GC.
 
-// Turn IC megamorphic again.
-var oboom = test();
+gc(); // Turn IC megamorphic again.
 
-// Optimize with previously cleared stub cache.
+var oboom = test(); // Optimize with previously cleared stub cache.
+
 %OptimizeFunctionOnNextCall(call);
+
 assertEquals(23, call(oboom));

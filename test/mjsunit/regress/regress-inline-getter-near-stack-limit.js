@@ -3,22 +3,44 @@
 // found in the LICENSE file.
 //
 // Flags: --allow-natives-syntax
-
 function runNearStackLimit(f) {
   function t() {
-    try { t(); } catch(e) { f(); }
-  };
-  try { t(); } catch(e) {}
+    try {
+      t();
+    } catch (e) {
+      f();
+    }
+  }
+
+  ;
+
+  try {
+    t();
+  } catch (e) {}
 }
 
-function g(x) { return x.bar; }
-function f1() { }
-function f2() { }
+function g(x) {
+  return x.bar;
+}
 
-var x = Object.defineProperty({}, "bar", { get: f1 });
+%PrepareFunctionForOptimization(g);
+
+function f1() {}
+
+function f2() {}
+
+var x = Object.defineProperty({}, "bar", {
+  get: f1
+});
 g(x);
 g(x);
-var y = Object.defineProperty({}, "bar", { get: f2 });
+var y = Object.defineProperty({}, "bar", {
+  get: f2
+});
 g(y);
+
 %OptimizeFunctionOnNextCall(g);
-runNearStackLimit(function() { g(y); });
+
+runNearStackLimit(function () {
+  g(y);
+});

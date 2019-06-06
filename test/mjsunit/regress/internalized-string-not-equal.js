@@ -24,17 +24,19 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax
-
 // A bug in r15773, when masks for internalized string and string types
 // were reorganized.
 function equal(o1, o2) {
-  return (o1 == o2);
+  return o1 == o2;
 }
+
+%PrepareFunctionForOptimization(equal);
 var a = "abc";
 var b = "abc";
 equal(a, b);
 equal(a, b);
+
 %OptimizeFunctionOnNextCall(equal);
+
 assertTrue(equal(1.3, 1.3));

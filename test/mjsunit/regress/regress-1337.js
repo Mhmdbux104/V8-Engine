@@ -24,17 +24,27 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax
-
 // Test that the throw is not inlined if object literals cannot be
 // inlined.
-function bar() { throw {}; }
+function bar() {
+  throw {};
+}
 
-function foo() { bar(); }
+function foo() {
+  bar();
+}
+
+%PrepareFunctionForOptimization(foo);
 
 for (var i = 0; i < 5; ++i) {
-    try { foo() } catch (e) { }
+  try {
+    foo();
+  } catch (e) {}
 }
-%OptimizeFunctionOnNextCall(foo)
-try { foo() } catch (e) { }
+
+%OptimizeFunctionOnNextCall(foo);
+
+try {
+  foo();
+} catch (e) {}

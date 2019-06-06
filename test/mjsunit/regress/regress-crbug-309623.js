@@ -24,15 +24,13 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax
-
 var u = new Uint32Array(2);
 u[0] = 1;
 u[1] = 0xEE6B2800;
-
 var a = [0, 1, 2];
-a[0] = 0;  // Kill the COW.
+a[0] = 0; // Kill the COW.
+
 assertTrue(%HasSmiElements(a));
 
 function foo(i) {
@@ -40,7 +38,10 @@ function foo(i) {
   return a[0];
 }
 
+%PrepareFunctionForOptimization(foo);
 assertEquals(u[0], foo(0));
 assertEquals(u[0], foo(0));
+
 %OptimizeFunctionOnNextCall(foo);
+
 assertEquals(u[1], foo(1));

@@ -24,44 +24,48 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax
-
 // Test materialization of the arguments object when deoptimizing a
 // strict mode closure after modifying an argument.
-
 (function () {
   var forceDeopt = 0;
+
   function inner(x) {
     "use strict";
-    x = 2;
-    // Do not remove this %DebugPrint as it makes sure the deopt happens
+
+    x = 2; // Do not remove this %DebugPrint as it makes sure the deopt happens
     // after the assignment and is not hoisted above the assignment.
+
     %DebugPrint(arguments[0]);
+
     forceDeopt + 1;
     return arguments[0];
   }
 
+  %PrepareFunctionForOptimization(inner);
   assertEquals(1, inner(1));
   assertEquals(1, inner(1));
+
   %OptimizeFunctionOnNextCall(inner);
+
   assertEquals(1, inner(1));
   forceDeopt = "not a number";
   assertEquals(1, inner(1));
-})();
-
-
-// Test materialization of the arguments object when deoptimizing an
+})(); // Test materialization of the arguments object when deoptimizing an
 // inlined strict mode closure after modifying an argument.
+
 
 (function () {
   var forceDeopt = 0;
+
   function inner(x) {
     "use strict";
-    x = 2;
-    // Do not remove this %DebugPrint as it makes sure the deopt happens
+
+    x = 2; // Do not remove this %DebugPrint as it makes sure the deopt happens
     // after the assignment and is not hoisted above the assignment.
+
     %DebugPrint(arguments[0]);
+
     forceDeopt + 1;
     return arguments[0];
   }
@@ -70,43 +74,51 @@
     return inner(x);
   }
 
+  %PrepareFunctionForOptimization(outer);
   assertEquals(1, outer(1));
   assertEquals(1, outer(1));
+
   %OptimizeFunctionOnNextCall(outer);
+
   assertEquals(1, outer(1));
   forceDeopt = "not a number";
   assertEquals(1, outer(1));
-})();
-
-
-// Test materialization of the multiple arguments objects when
+})(); // Test materialization of the multiple arguments objects when
 // deoptimizing several inlined closure after modifying an argument.
+
 
 (function () {
   var forceDeopt = 0;
-  function inner(x,y,z) {
+
+  function inner(x, y, z) {
     "use strict";
-    x = 3;
-    // Do not remove this %DebugPrint as it makes sure the deopt happens
+
+    x = 3; // Do not remove this %DebugPrint as it makes sure the deopt happens
     // after the assignment and is not hoisted above the assignment.
+
     %DebugPrint(arguments[0]);
+
     forceDeopt + 1;
     return arguments[0];
   }
 
   function middle(x) {
     "use strict";
+
     x = 2;
-    return inner(10*x, 20*x, 30*x) + arguments[0];
+    return inner(10 * x, 20 * x, 30 * x) + arguments[0];
   }
 
   function outer(x) {
-   return middle(x);
+    return middle(x);
   }
 
+  %PrepareFunctionForOptimization(outer);
   assertEquals(21, outer(1));
   assertEquals(21, outer(1));
+
   %OptimizeFunctionOnNextCall(outer);
+
   assertEquals(21, outer(1));
   forceDeopt = "not a number";
   assertEquals(21, outer(1));

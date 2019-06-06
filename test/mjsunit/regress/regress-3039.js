@@ -24,18 +24,18 @@
 // THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 // Flags: --allow-natives-syntax
-
 function do_div(x, y) {
-  return (x / y) | 0;
-}
+  return x / y | 0;
+} // Preparation.
 
-// Preparation.
+
+%PrepareFunctionForOptimization(do_div);
 assertEquals(17, do_div(51, 3));
 assertEquals(13, do_div(65, 5));
-%OptimizeFunctionOnNextCall(do_div);
-assertEquals(11, do_div(77, 7));
 
-// The actual test. We should not trigger a floating point exception.
+%OptimizeFunctionOnNextCall(do_div);
+
+assertEquals(11, do_div(77, 7)); // The actual test. We should not trigger a floating point exception.
+
 assertEquals(-2147483648, do_div(-2147483648, -1));
