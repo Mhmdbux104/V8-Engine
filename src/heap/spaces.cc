@@ -2934,7 +2934,8 @@ FreeSpace FreeListCategory::PickNodeFromList(size_t minimum_size,
                                              size_t* node_size) {
   DCHECK(page()->CanAllocate());
   FreeSpace node = top();
-  if (node.is_null() || static_cast<size_t>(node.Size()) < minimum_size) {
+  DCHECK(!node.is_null());
+  if (static_cast<size_t>(node.Size()) < minimum_size) {
     *node_size = 0;
     return FreeSpace();
   }
@@ -3053,9 +3054,11 @@ FreeSpace FreeList::FindNodeIn(FreeListCategoryType type, size_t minimum_size,
     node = current->PickNodeFromList(minimum_size, node_size);
     if (!node.is_null()) {
       DCHECK(IsVeryLong() || Available() == SumFreeLists());
+      if (current->is_empty()) {
+        RemoveCategory(current);
+      }
       return node;
     }
-    RemoveCategory(current);
   }
   return node;
 }
@@ -3066,6 +3069,9 @@ FreeSpace FreeList::TryFindNodeIn(FreeListCategoryType type,
   FreeSpace node = categories_[type]->PickNodeFromList(minimum_size, node_size);
   if (!node.is_null()) {
     DCHECK(IsVeryLong() || Available() == SumFreeLists());
+  }
+  if (categories_[type]->is_empty()) {
+    RemoveCategory(categories_[type]);
   }
   return node;
 }
@@ -3080,10 +3086,10 @@ FreeSpace FreeList::SearchForNodeInList(FreeListCategoryType type,
     node = current->SearchForNodeInList(minimum_size, node_size);
     if (!node.is_null()) {
       DCHECK(IsVeryLong() || Available() == SumFreeLists());
+      if (current->is_empty()) {
+        RemoveCategory(current);
+      }
       return node;
-    }
-    if (current->is_empty()) {
-      RemoveCategory(current);
     }
   }
   return node;
