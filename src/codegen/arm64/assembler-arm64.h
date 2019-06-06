@@ -319,8 +319,10 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // Returns the handle for the code object called at 'pc'.
   // This might need to be temporarily encoded as an offset into code_targets_.
   inline Handle<Code> code_target_object_handle_at(Address pc);
-
-  inline Handle<HeapObject> compressed_embedded_object_handle_at(Address pc);
+  // Returns the handle for the heap object referenced at 'pc'.
+  inline uint64_t constant_pool_entry_referenced_from(Address pc);
+  inline void set_constant_pool_entry_referenced_from(Address p, uint64_t data);
+  inline Handle<HeapObject> target_object_handle_at(Address pc);
 
   // Returns the target address for a runtime function for the call encoded
   // at 'pc'.

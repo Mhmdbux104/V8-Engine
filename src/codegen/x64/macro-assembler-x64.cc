@@ -1468,8 +1468,11 @@ void TurboAssembler::Move(Register result, Handle<HeapObject> object,
     }
   }
   if (RelocInfo::IsCompressedEmbeddedObject(rmode)) {
-    int compressed_embedded_object_index = AddCompressedEmbeddedObject(object);
-    movl(result, Immediate(compressed_embedded_object_index, rmode));
+    EmbeddedObjectIndex compressed_embedded_object_index =
+        AddEmbeddedObject(object);
+    DCHECK(is_uint32(compressed_embedded_object_index));
+    movl(result,
+         Immediate(static_cast<int>(compressed_embedded_object_index), rmode));
   } else {
     DCHECK(RelocInfo::IsFullEmbeddedObject(rmode));
     movq(result, Immediate64(object.address(), rmode));
