@@ -284,10 +284,14 @@ class IncrementalStringBuilder {
         Handle<SeqString>::cast(current_part()), current_index_));
   }
 
+  void AppendStringByCopy(Handle<String> string);
+  bool CanAppendByCopy(Handle<String> string);
+
   static const int kInitialPartLength = 32;
   static const int kMaxPartLength = 16 * 1024;
   static const int kPartLengthGrowthFactor = 2;
   static const int kIntToCStringBufferSize = 100;
+  static const int kStringCopyThreshold = 16;
 
   Isolate* isolate_;
   String::Encoding encoding_;
