@@ -6,6 +6,7 @@
 
 #include <sstream>
 
+#include "src/compiler/bytecode-analysis.h"
 #include "src/compiler/js-heap-broker.h"
 #include "src/compiler/vector-slot-pair.h"
 #include "src/handles/handles-inl.h"
@@ -415,9 +416,7 @@ void SerializerForBackgroundCompilation::TraverseBytecode() {
     IncorporateJumpTargetEnvironment(iterator.current_offset());
 
     if (environment()->IsDead()) {
-      if (iterator.current_bytecode() ==
-              interpreter::Bytecode::kResumeGenerator ||
-          handler_matcher.CurrentBytecodeIsExceptionHandlerStart()) {
+      if (handler_matcher.CurrentBytecodeIsExceptionHandlerStart()) {
         environment()->Revive();
       } else {
         continue;  // Skip this bytecode since TF won't generate code for it.
@@ -770,6 +769,19 @@ void SerializerForBackgroundCompilation::ProcessCallVarArgs(
   ProcessCallOrConstruct(callee, base::nullopt, arguments, slot);
 }
 
+BytecodeAnalysis const&
+SerializerForBackgroundCompilation::GetBytecodeAnalysis() {
+  if (bytecode_analysis_.has_value()) return *bytecode_analysis_;
+  // TODO(neis): Unify with the bytecode analysis done in the graph builder
+  // once the latter is brokerized.
+  Handle<BytecodeArray> bytecode_array(
+      environment()->function().shared->GetBytecodeArray(),
+      broker()->isolate());
+  bytecode_analysis_.emplace(bytecode_array, zone(), true);
+  bytecode_analysis_->Analyze(BailoutId::None());
+  return *bytecode_analysis_;
+}
+
 void SerializerForBackgroundCompilation::ContributeToJumpTargetEnvironment(
     int target_offset) {
   auto it = jump_target_environments_.find(target_offset);
@@ -810,6 +822,13 @@ void SerializerForBackgroundCompilation::VisitSwitchOnSmiNoFeedback(
       iterator->GetJumpTableTargetOffsets();
   for (const auto& target : targets) {
     ContributeToJumpTargetEnvironment(target.target_offset);
+  }
+}
+
+void SerializerForBackgroundCompilation::VisitSwitchOnGeneratorState(
+    interpreter::BytecodeArrayIterator* iterator) {
+  for (const auto& target : GetBytecodeAnalysis().resume_jump_targets()) {
+    ContributeToJumpTargetEnvironment(target.target_offset());
   }
 }
 
