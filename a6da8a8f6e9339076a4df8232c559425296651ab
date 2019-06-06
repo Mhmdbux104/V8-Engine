@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b42a293a_b2afbef7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-06-06T11:19:24Z",
+      "side": 1,
+      "message": "For test skips, you can add to the footer a line with:\n\nNotry: true",
+      "revId": "a6da8a8f6e9339076a4df8232c559425296651ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d211e8c0_4f91664b",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-06-06T11:19:24Z",
+      "side": 1,
+      "message": "If this is permanent, rather don\u0027t mention the bug and move this up to the other section that comments:\n# Unsuitable for GC fuzzing because...\nMaybe add specific reason for this case.\n\nWe\u0027ll close the bug as wontfix and don\u0027t wanna have references to closed bugs in the code.",
+      "range": {
+        "startLine": 836,
+        "startChar": 4,
+        "endLine": 836,
+        "endChar": 16
+      },
+      "revId": "a6da8a8f6e9339076a4df8232c559425296651ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
