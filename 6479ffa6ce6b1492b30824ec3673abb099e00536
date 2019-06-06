@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88faa7a6_34d44599",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-06-06T19:12:50Z",
+      "side": 1,
+      "message": "Why do you have to specify std::cout?",
+      "range": {
+        "startLine": 118,
+        "startChar": 43,
+        "endLine": 118,
+        "endChar": 52
+      },
+      "revId": "6479ffa6ce6b1492b30824ec3673abb099e00536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98151e45_d76e77aa",
+        "filename": "src/snapshot/startup-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-06-06T19:12:50Z",
+      "side": 1,
+      "message": "Can you just use FATAL here?",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 26
+      },
+      "revId": "6479ffa6ce6b1492b30824ec3673abb099e00536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
