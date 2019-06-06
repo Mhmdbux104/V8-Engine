@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17ed9131_ccf1d23c",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-06T12:54:07Z",
+      "side": 1,
+      "message": "As discussed offline: How about adding an overload for BitcastTaggedToWord that forwards to BitcastTaggedToWord or that triggers a compile error to ensure BitcastTaggedSignedToWord is used.",
+      "range": {
+        "startLine": 617,
+        "startChar": 2,
+        "endLine": 617,
+        "endChar": 64
+      },
+      "revId": "6e43fe713c7c554b87961ccb1c8b3eac9bbc349c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
