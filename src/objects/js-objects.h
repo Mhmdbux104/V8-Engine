@@ -283,6 +283,17 @@ class JSObject : public JSReceiver {
       Handle<JSFunction> constructor, Handle<JSReceiver> new_target,
       Handle<AllocationSite> site);
 
+  // Does all steps of JSObject::New that are user-visible or could fail,
+  // but does not actually allocate the object, and returns a Map that can be
+  // passed to UndeferNew to complete initialization.
+  V8_EXPORT_PRIVATE static V8_WARN_UNUSED_RESULT MaybeHandle<Map> NewDeferred(
+      Isolate* isolate, Handle<JSFunction> constructor,
+      Handle<JSReceiver> new_target);
+
+  // Finishes allocating the object given a Map returned from NewDeferred.
+  V8_EXPORT_PRIVATE static V8_WARN_UNUSED_RESULT Handle<JSObject> UndeferNew(
+      Isolate* isolate, Handle<Map> map, Handle<AllocationSite> site);
+
   static MaybeHandle<NativeContext> GetFunctionRealm(Handle<JSObject> object);
 
   // 9.1.12 ObjectCreate ( proto [ , internalSlotsList ] )
