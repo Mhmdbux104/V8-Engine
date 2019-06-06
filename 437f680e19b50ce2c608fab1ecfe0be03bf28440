@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22d815c2_358668b3",
+        "filename": "BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-06-06T05:24:27Z",
+      "side": 1,
+      "message": "does templating work when strings are concatenated like this? as opposed to \"$file-tq.cc\"",
+      "range": {
+        "startLine": 1024,
+        "startChar": 41,
+        "endLine": 1024,
+        "endChar": 47
+      },
+      "revId": "437f680e19b50ce2c608fab1ecfe0be03bf28440",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
