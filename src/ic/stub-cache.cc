@@ -9,6 +9,7 @@
 #include "src/heap/heap-inl.h"  // For InYoungGeneration().
 #include "src/ic/ic-inl.h"
 #include "src/logging/counters.h"
+#include "src/objects/tagged-value-inl.h"
 
 namespace v8 {
 namespace internal {
@@ -85,25 +86,32 @@ void StubCache::Set(Name name, Map map, MaybeObject handler) {
   // Compute the primary entry.
   int primary_offset = PrimaryOffset(name, map);
   Entry* primary = entry(primary_, primary_offset);
-  MaybeObject old_handler(primary->value);
+  MaybeObject old_handler(
+      TaggedValue::ToMaybeObject(WITH_ROOT(isolate(), primary->value)));
+  Map undefined_map = ReadOnlyRoots(isolate()).undefined_map();
 
   // If the primary entry has useful data in it, we retire it to the
   // secondary cache before overwriting it.
   if (old_handler != MaybeObject::FromObject(
-                         isolate_->builtins()->builtin(Builtins::kIllegal)) &&
-      primary->map != kNullAddress) {
-    Map old_map = Map::cast(Object(primary->map));
-    int seed = PrimaryOffset(Name::cast(Object(primary->key)), old_map);
-    int secondary_offset =
-        SecondaryOffset(Name::cast(Object(primary->key)), seed);
+                         isolate()->builtins()->builtin(Builtins::kIllegal)) &&
+      primary->map != undefined_map) {
+    Map old_map = Map::cast(
+        StrongTaggedValue::ToObject(WITH_ROOT(isolate(), primary->map)));
+    int seed = PrimaryOffset(Name::cast(StrongTaggedValue::ToObject(
+                                 WITH_ROOT(isolate(), primary->key))),
+                             old_map);
+    int secondary_offset = SecondaryOffset(
+        Name::cast(
+            StrongTaggedValue::ToObject(WITH_ROOT(isolate(), primary->key))),
+        seed);
     Entry* secondary = entry(secondary_, secondary_offset);
     *secondary = *primary;
   }
 
   // Update primary cache.
-  primary->key = name.ptr();
-  primary->value = handler.ptr();
-  primary->map = map.ptr();
+  primary->key = StrongTaggedValue::Create(name);
+  primary->value = TaggedValue::Create(handler);
+  primary->map = StrongTaggedValue::Create(map);
   isolate()->counters()->megamorphic_stub_cache_updates()->Increment();
 }
 
@@ -111,13 +119,13 @@ MaybeObject StubCache::Get(Name name, Map map) {
   DCHECK(CommonStubCacheChecks(this, name, map, MaybeObject()));
   int primary_offset = PrimaryOffset(name, map);
   Entry* primary = entry(primary_, primary_offset);
-  if (primary->key == name.ptr() && primary->map == map.ptr()) {
-    return MaybeObject(primary->value);
+  if (primary->key == name && primary->map == map) {
+    return TaggedValue::ToMaybeObject(WITH_ROOT(isolate(), primary->value));
   }
   int secondary_offset = SecondaryOffset(name, primary_offset);
   Entry* secondary = entry(secondary_, secondary_offset);
-  if (secondary->key == name.ptr() && secondary->map == map.ptr()) {
-    return MaybeObject(secondary->value);
+  if (secondary->key == name && secondary->map == map) {
+    return TaggedValue::ToMaybeObject(WITH_ROOT(isolate(), secondary->value));
   }
   return MaybeObject();
 }
@@ -126,15 +134,16 @@ void StubCache::Clear() {
   MaybeObject empty = MaybeObject::FromObject(
       isolate_->builtins()->builtin(Builtins::kIllegal));
   Name empty_string = ReadOnlyRoots(isolate()).empty_string();
+  Map undefined_map = ReadOnlyRoots(isolate()).undefined_map();
   for (int i = 0; i < kPrimaryTableSize; i++) {
-    primary_[i].key = empty_string.ptr();
-    primary_[i].map = kNullAddress;
-    primary_[i].value = empty.ptr();
+    primary_[i].key = StrongTaggedValue::Create(empty_string);
+    primary_[i].map = StrongTaggedValue::Create(undefined_map);
+    primary_[i].value = TaggedValue::Create(empty);
   }
   for (int j = 0; j < kSecondaryTableSize; j++) {
-    secondary_[j].key = empty_string.ptr();
-    secondary_[j].map = kNullAddress;
-    secondary_[j].value = empty.ptr();
+    secondary_[j].key = StrongTaggedValue::Create(empty_string);
+    secondary_[j].map = StrongTaggedValue::Create(undefined_map);
+    secondary_[j].value = TaggedValue::Create(empty);
   }
 }
 

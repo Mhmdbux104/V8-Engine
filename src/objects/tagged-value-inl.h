@@ -25,11 +25,27 @@ Object StrongTaggedValue::ToObject(WITH_ROOT_PARAM(StrongTaggedValue object)) {
 #endif
 }
 
+StrongTaggedValue StrongTaggedValue::Create(Object o) {
+#ifdef V8_COMPRESS_POINTERS
+  return StrongTaggedValue(CompressTagged(o.ptr()));
+#else
+  return StrongTaggedValue(o.ptr());
+#endif
+}
+
 MaybeObject TaggedValue::ToMaybeObject(WITH_ROOT_PARAM(TaggedValue object)) {
 #ifdef V8_COMPRESS_POINTERS
   return MaybeObject(DecompressTaggedAny(ROOT_VALUE, object.ptr()));
 #else
   return MaybeObject(object.ptr());
+#endif
+}
+
+TaggedValue TaggedValue::Create(MaybeObject o) {
+#ifdef V8_COMPRESS_POINTERS
+  return TaggedValue(CompressTagged(o.ptr()));
+#else
+  return TaggedValue(o.ptr());
 #endif
 }
 
