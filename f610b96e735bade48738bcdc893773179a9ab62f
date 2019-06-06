@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f7d59fc_5e59f5ab",
+        "filename": "test/unittests/wasm/wasm-text-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-06-06T07:28:56Z",
+      "side": 1,
+      "message": "I think you have to annotate PrintWasmText with {V8_EXPORT_PRIVATE} to fix the compile error.",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 17
+      },
+      "revId": "f610b96e735bade48738bcdc893773179a9ab62f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
