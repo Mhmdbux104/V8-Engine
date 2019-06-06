@@ -265,6 +265,11 @@ class Hints {
   void Clear();
   bool IsEmpty() const;
 
+#ifdef ENABLE_SLOW_DCHECKS
+  bool Includes(Hints const& other) const;
+  bool Equals(Hints const& other) const;
+#endif
+
  private:
   ConstantsSet constants_;
   MapsSet maps_;
@@ -343,7 +348,7 @@ class SerializerForBackgroundCompilation {
   // environment, associated with the jump target offset. When serialization
   // eventually reaches that offset, we call IncorporateJumpTargetEnvironment to
   // merge that environment back into whatever is the current environment then.
-  // Note: Since there may be multiple jumps to the same target,
+  // Note:  Since there may be multiple jumps to the same target,
   // ContributeToJumpTargetEnvironment may actually do a merge as well.
   void ContributeToJumpTargetEnvironment(int target_offset);
   void IncorporateJumpTargetEnvironment(int target_offset);
