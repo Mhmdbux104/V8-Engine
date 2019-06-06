@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20d5b6ef_2fedf510",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-06-06T23:20:38Z",
+      "side": 1,
+      "message": "It won\u0027t work with formatters, e.g.:\nconsole.log(\u0027%s world!\u0027, \u0027Hello\u0027);",
+      "revId": "ee733267c07aa4d8d388c17a2491daf255eb2ce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
