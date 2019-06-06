@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a941e50_8bb6e8d7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-06-06T11:14:59Z",
+      "side": 1,
+      "message": "Please add \u0027Bug: v8:9329\u0027 line before this line.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 10
+      },
+      "revId": "fe1f99412cad57efb4f9cc346ab967975e6eca0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f89dec11_dab48cce",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3117,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-06-06T11:14:59Z",
+      "side": 1,
+      "message": "I would move this before line 3110 in the spirit of the current allocation strategy that first tries larger categories before falling back to the actual category.",
+      "range": {
+        "startLine": 3117,
+        "startChar": 2,
+        "endLine": 3117,
+        "endChar": 43
+      },
+      "revId": "fe1f99412cad57efb4f9cc346ab967975e6eca0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13dee083_d5fa20e8",
+        "filename": "test/cctest/heap/test-spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-06-06T11:14:59Z",
+      "side": 1,
+      "message": "Style nit: this should be tiny_obj_page because we use all lower case for variable names (https://google.github.io/styleguide/cppguide.html#Variable_Names)\n\nThe same for all other variables below.",
+      "range": {
+        "startLine": 752,
+        "startChar": 8,
+        "endLine": 752,
+        "endChar": 19
+      },
+      "revId": "fe1f99412cad57efb4f9cc346ab967975e6eca0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "275ceafa_cf7671e6",
+        "filename": "test/cctest/heap/test-spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-06-06T11:14:59Z",
+      "side": 1,
+      "message": "Can you compute this constant based on the category boundaries? Otherwise the test will break when the boundary constants change.",
+      "range": {
+        "startLine": 760,
+        "startChar": 44,
+        "endLine": 760,
+        "endChar": 48
+      },
+      "revId": "fe1f99412cad57efb4f9cc346ab967975e6eca0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d86cf42_389975ce",
+        "filename": "test/cctest/heap/test-spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-06-06T11:14:59Z",
+      "side": 1,
+      "message": "The same as above, it should depend on the tiny category boundary constant.",
+      "range": {
+        "startLine": 786,
+        "startChar": 40,
+        "endLine": 786,
+        "endChar": 43
+      },
+      "revId": "fe1f99412cad57efb4f9cc346ab967975e6eca0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
