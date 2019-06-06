@@ -45,6 +45,30 @@
       "revId": "48c9d62bd7d6d71296b0c70af0d48e47db9d040e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e4dea4c_4a53f05d",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1654,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-06-06T15:26:48Z",
+      "side": 1,
+      "message": "I like this better, it feels less klunky to me, but I\u0027ll defer to Jaro.",
+      "parentUuid": "ca0470f5_9ddedc63",
+      "range": {
+        "startLine": 1652,
+        "startChar": 0,
+        "endLine": 1654,
+        "endChar": 0
+      },
+      "revId": "48c9d62bd7d6d71296b0c70af0d48e47db9d040e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
