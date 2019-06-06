@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "3ecf9527_8ae3b55d",
+        "filename": "src/compiler/decompression-elimination.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-06-06T16:23:00Z",
+      "side": 1,
+      "message": "Thanks for the explanation! Can you add a small version of this to the commit message? As in, something that explains why it must be done in this way and why the bare Replace doesn\u0027t work.",
+      "parentUuid": "b0a56d48_9e5e9c1d",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 18
+      },
+      "revId": "868723d66ab7be2f1f2712b03e5c9562a7021a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd2877e7_1931c499",
         "filename": "src/compiler/decompression-elimination.cc",
         "patchSetId": 1
