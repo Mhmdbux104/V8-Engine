@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7cd71c0e_18b6f7b3",
+        "filename": "third_party/inspector_protocol/encoding/encoding.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2019-06-06T15:21:43Z",
+      "side": 1,
+      "message": "For big endian architectures, this needs to be reverse.",
+      "range": {
+        "startLine": 346,
+        "startChar": 4,
+        "endLine": 347,
+        "endChar": 35
+      },
+      "revId": "9d7c1947f52dcfa6c678f63022c19027bf5536ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff500d2c_ae5cae8b",
+        "filename": "third_party/inspector_protocol/encoding/encoding.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2019-06-06T15:21:43Z",
+      "side": 1,
+      "message": "On BE, we need to swap it like \"(rep[ii] \u003c\u003c 8) | rep[ii + 1]\"",
+      "range": {
+        "startLine": 886,
+        "startChar": 20,
+        "endLine": 886,
+        "endChar": 48
+      },
+      "revId": "9d7c1947f52dcfa6c678f63022c19027bf5536ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
