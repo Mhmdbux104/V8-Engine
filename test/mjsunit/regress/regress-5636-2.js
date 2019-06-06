@@ -7,8 +7,8 @@
 function f(n) {
   "use asm";
   var a = [];
-  function g() { return x }
-  for (var i = 0; i < n; ++i) {
+  function g() {return x;};
+%PrepareFunctionForOptimization(g);for (var i = 0; i < n; ++i) {
     var x = i;
     a[i] = g;
     %OptimizeFunctionOnNextCall(g);

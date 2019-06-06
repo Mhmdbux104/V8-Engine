@@ -9,14 +9,14 @@ function baz(obj, store) {
 }
 function bar(store) {
   baz(Object.prototype, store);
-}
-bar(false);
+};
+%PrepareFunctionForOptimization(bar);bar(false);
 bar(false);
 %OptimizeFunctionOnNextCall(bar);
 bar(true);
 
-function foo() { [].push(); }
-foo();
+function foo() {[].push();};
+%PrepareFunctionForOptimization(foo);foo();
 foo();
 %OptimizeFunctionOnNextCall(foo);
 foo();

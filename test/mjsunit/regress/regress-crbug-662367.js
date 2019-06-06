@@ -9,8 +9,8 @@ var zero = 0;
 (function ConstantFoldZeroDivZero() {
   function f() {
     return 0 / zero;
-  }
-  assertTrue(isNaN(f()));
+  };
+%PrepareFunctionForOptimization(f);assertTrue(isNaN(f()));
   assertTrue(isNaN(f()));
   %OptimizeFunctionOnNextCall(f);
   assertTrue(isNaN(f()));
@@ -19,8 +19,8 @@ var zero = 0;
 (function ConstantFoldMinusZeroDivZero() {
   function f() {
     return -0 / zero;
-  }
-  assertTrue(isNaN(f()));
+  };
+%PrepareFunctionForOptimization(f);assertTrue(isNaN(f()));
   assertTrue(isNaN(f()));
   %OptimizeFunctionOnNextCall(f);
   assertTrue(isNaN(f()));
@@ -29,8 +29,8 @@ var zero = 0;
 (function ConstantFoldNaNDivZero() {
   function f() {
     return NaN / 0;
-  }
-  assertTrue(isNaN(f()));
+  };
+%PrepareFunctionForOptimization(f);assertTrue(isNaN(f()));
   assertTrue(isNaN(f()));
   %OptimizeFunctionOnNextCall(f);
   assertTrue(isNaN(f()));

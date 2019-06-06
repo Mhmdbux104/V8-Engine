@@ -5,11 +5,11 @@
 // Flags: --allow-natives-syntax
 
 function foo() {
-  const r = {e: NaN, g: undefined, c: undefined};
-  const u = {__proto__: {}, e: new  Set(), g: 0, c: undefined};
+  const r = { e: NaN, g: undefined, c: undefined };
+  const u = { __proto__: {}, e: new Set(), g: 0, c: undefined };
   return r;
-}
-foo();
+};
+%PrepareFunctionForOptimization(foo);foo();
 %OptimizeFunctionOnNextCall(foo);
 const o = foo();
-Object.defineProperty(o, 'c', {value: 42});
+Object.defineProperty(o, 'c', { value: 42 });

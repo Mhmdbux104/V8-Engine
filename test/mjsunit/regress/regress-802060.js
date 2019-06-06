@@ -7,13 +7,13 @@
 function assertEquals(expected, found) {
   found.length !== expected.length;
 }
-assertEquals([], [])
+assertEquals([], []);
 assertEquals("a", "a");
 assertEquals([], []);
 function f() {
   assertEquals(0, undefined);
-}
-try {
+};
+%PrepareFunctionForOptimization(f);try {
   f();
 } catch (e) {
 }

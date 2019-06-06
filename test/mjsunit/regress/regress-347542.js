@@ -4,8 +4,8 @@
 
 // Flags: --allow-natives-syntax
 
-function foo() {}
-foo();
+function foo() {};
+%PrepareFunctionForOptimization(foo);foo();
 %OptimizeFunctionOnNextCall(foo);
 foo();
 %NeverOptimizeFunction(foo);

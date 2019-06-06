@@ -8,8 +8,8 @@ var a = [];
 Object.freeze(a);
 function foo() {
   return a.length;
-}
-assertEquals(0, foo());
+};
+%PrepareFunctionForOptimization(foo);assertEquals(0, foo());
 assertEquals(0, foo());
 %OptimizeFunctionOnNextCall(foo);
 assertEquals(0, foo());

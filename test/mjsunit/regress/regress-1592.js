@@ -28,16 +28,16 @@
 // Flags: --allow-natives-syntax
 
 var f = {
-  apply: function(a, b) {}
-};
+  apply: function (a, b) {} };
+
 
 function test(a) {
   f.apply(this, arguments);
 }
 
 // Initialize ICs.
-test(1);
-test(1);
+;
+%PrepareFunctionForOptimization(test);test(1);test(1);
 
 %OptimizeFunctionOnNextCall(test);
 

@@ -8,7 +8,7 @@ var bar = true;
 bar = false;
 function foo() {
   return !bar;
-}
-assertEquals(foo(), true);
+};
+%PrepareFunctionForOptimization(foo);assertEquals(foo(), true);
 %OptimizeFunctionOnNextCall(foo);
 assertEquals(foo(), true);

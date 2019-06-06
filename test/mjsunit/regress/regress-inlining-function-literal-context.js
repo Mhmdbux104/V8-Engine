@@ -31,7 +31,7 @@ function mkbaz(x) {
   function baz() {
     return function () {
       return [x];
-    }
+    };
   }
   return baz;
 }
@@ -44,8 +44,8 @@ function foo() {
 }
 
 // Tenure.
-gc();
-gc();
+;
+%PrepareFunctionForOptimization(foo);gc();gc();
 
 assertArrayEquals([1], foo());
 assertArrayEquals([1], foo());

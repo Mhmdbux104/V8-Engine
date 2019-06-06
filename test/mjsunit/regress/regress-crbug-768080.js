@@ -11,8 +11,8 @@
   }
   function f() {
     return new g();
-  }
-  new C();  // Warm-up!
+  };
+%PrepareFunctionForOptimization(f);new C(); // Warm-up!
   assertThrows(f, TypeError);
   assertThrows(f, TypeError);
   %OptimizeFunctionOnNextCall(f);
@@ -29,8 +29,8 @@
   }
   function f() {
     return new g();
-  }
-  new C();  // Warm-up!
+  };
+%PrepareFunctionForOptimization(f);new C(); // Warm-up!
   assertThrows(f, TypeError);
   assertThrows(f, TypeError);
   %OptimizeFunctionOnNextCall(f);
@@ -43,8 +43,8 @@
   }
   function f() {
     return new g();
-  }
-  assertThrows(f, TypeError);
+  };
+%PrepareFunctionForOptimization(f);assertThrows(f, TypeError);
   assertThrows(f, TypeError);
   %OptimizeFunctionOnNextCall(f);
   assertThrows(f, TypeError);
@@ -56,8 +56,8 @@
   }
   function f() {
     return g();
-  }
-  assertThrows(f, TypeError);
+  };
+%PrepareFunctionForOptimization(f);assertThrows(f, TypeError);
   assertThrows(f, TypeError);
   %OptimizeFunctionOnNextCall(f);
   assertThrows(f, TypeError);

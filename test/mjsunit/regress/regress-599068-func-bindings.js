@@ -28,8 +28,8 @@
 (function f() {
   function assignSloppy() {
     f += "x";
-  }
-  assertDoesNotThrow(assignSloppy);
+  };
+%PrepareFunctionForOptimization(assignSloppy);assertDoesNotThrow(assignSloppy);
   assertDoesNotThrow(assignSloppy);
   %OptimizeFunctionOnNextCall(assignSloppy);
   assertDoesNotThrow(assignSloppy);
@@ -37,8 +37,8 @@
   function assignStrict() {
     'use strict';
     f += "x";
-  }
-  assertThrows(assignStrict, TypeError);
+  };
+%PrepareFunctionForOptimization(assignStrict);assertThrows(assignStrict, TypeError);
   assertThrows(assignStrict, TypeError);
   %OptimizeFunctionOnNextCall(assignStrict);
   assertThrows(assignStrict, TypeError);

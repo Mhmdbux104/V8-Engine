@@ -12,6 +12,6 @@ function f() {
       }
     }
   }
-}
-%OptimizeFunctionOnNextCall(f);
+};
+%PrepareFunctionForOptimization(f);%OptimizeFunctionOnNextCall(f);
 f();

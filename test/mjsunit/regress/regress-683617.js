@@ -10,8 +10,8 @@ function f(deopt) {
   if (deopt) {
     return it.next().value;
   }
-}
-f();
+};
+%PrepareFunctionForOptimization(f);f();
 f();
 %OptimizeFunctionOnNextCall(f);
 assertEquals('n', f(true));

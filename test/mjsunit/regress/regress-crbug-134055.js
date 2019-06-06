@@ -29,8 +29,8 @@
 
 function crash(obj) {
   return obj.foo;
-}
-
+};
+%PrepareFunctionForOptimization(crash);
 function base(number_of_properties) {
   var result = new Array();
   for (var i = 0; i < number_of_properties; i++) {
@@ -45,11 +45,11 @@ var b = base(13);
 var c = base(14);
 var d = base(15);
 
-crash(a);  // Premonomorphic.
+crash(a); // Premonomorphic.
 crash(a);
 crash(b);
 crash(c);
-crash(d);  // Polymorphic, degree 4.
+crash(d); // Polymorphic, degree 4.
 
 //Prepare ElementsKind transition map chain.
 var x = base(13);

@@ -6,7 +6,7 @@
 
 function foo() {
   return Symbol.toPrimitive++;
-}
-assertThrows(foo);
+};
+%PrepareFunctionForOptimization(foo);assertThrows(foo);
 %OptimizeFunctionOnNextCall(foo);
 assertThrows(foo);

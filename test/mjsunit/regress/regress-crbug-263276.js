@@ -35,12 +35,12 @@ array2.bar = true;
 
 function bad(array) {
   array[array.length] = 1;
-}
-
+};
+%PrepareFunctionForOptimization(bad);
 bad(array1);
 bad(array1);
-bad(array2);  // Length is now 1.
-bad(array2);  // Length is now 2.
+bad(array2); // Length is now 1.
+bad(array2); // Length is now 2.
 %OptimizeFunctionOnNextCall(bad);
-bad(array2);  // Length is now 3.
+bad(array2); // Length is now 3.
 assertEquals(3, array2.length);

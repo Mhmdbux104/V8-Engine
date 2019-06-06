@@ -9,8 +9,8 @@ fun.prototype = 42;
 new fun();
 function f() {
   return fun.prototype;
-}
-assertEquals(42, f());
+};
+%PrepareFunctionForOptimization(f);assertEquals(42, f());
 assertEquals(42, f());
 %OptimizeFunctionOnNextCall(f);
 assertEquals(42, f());

@@ -4,10 +4,10 @@
 
 // Flags: --allow-natives-syntax
 
-for (i in [0,0]) {}
+for (i in [0, 0]) {}
 function foo() {
   i = 0;
   return i < 0;
-}
-%OptimizeFunctionOnNextCall(foo);
+};
+%PrepareFunctionForOptimization(foo);%OptimizeFunctionOnNextCall(foo);
 foo();

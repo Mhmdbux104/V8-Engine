@@ -4,8 +4,8 @@
 
 // Flags: --allow-natives-syntax
 
-function f() { return f.x; }
-f.__proto__ = null;
+function f() {return f.x;};
+%PrepareFunctionForOptimization(f);f.__proto__ = null;
 f.prototype = "";
 
 f();

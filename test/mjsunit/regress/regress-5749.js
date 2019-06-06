@@ -5,18 +5,18 @@
 // Flags: --allow-natives-syntax
 
 function f(x) {
-    (x ** 1) === '';
-}
-f();
+  x ** 1 === '';
+};
+%PrepareFunctionForOptimization(f);f();
 f();
 f();
 %OptimizeFunctionOnNextCall(f);
 f();
 
 function g(x) {
-    '' === (x ** 1);
-}
-g();
+  '' === x ** 1;
+};
+%PrepareFunctionForOptimization(g);g();
 g();
 g();
 %OptimizeFunctionOnNextCall(g);

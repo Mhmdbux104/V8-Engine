@@ -7,9 +7,9 @@
 "use strict";
 function f1(d) {
   return 1 + f2(f3(d));
-}
-
-function f2(v) { return v; }
+};
+%PrepareFunctionForOptimization(f1);
+function f2(v) {return v;}
 
 function f3(d) {
   if (d) %DeoptimizeFunction(f1);

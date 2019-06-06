@@ -11,9 +11,9 @@ function deepEquals(a, b) {
     return true;
   }
   if (typeof a != typeof b) return false;
-  if (typeof a == "number");
+  if (typeof a == "number") ;
   if (typeof a !== "object" && typeof a !== "function")
-    return false;
+  return false;
   var objectClass = classOf();
   if (b) return false;
   if (objectClass === "RegExp") {;
@@ -30,7 +30,7 @@ function deepEquals(a, b) {
     return true;
   }
   if (objectClass == "String" || objectClass == "Number" ||
-      objectClass == "Boolean" || objectClass == "Date") {
+  objectClass == "Boolean" || objectClass == "Date") {
     if (a.valueOf()) return false;
   };
 }
@@ -50,7 +50,7 @@ var __v_6 = {};
 var __v_9 = {};
 
 function __f_4() {
-  return function() {};
+  return function () {};
 }
 __v_6 = new Uint8ClampedArray(10);
 
@@ -88,7 +88,7 @@ function __f_6() {
   equals();
   __v_9[0] = -1000000000000;
   equals(__v_6[0]);
-}
-__f_6();
-__f_6(); %OptimizeFunctionOnNextCall(__f_6);
+};
+%PrepareFunctionForOptimization(__f_6);__f_6();
+__f_6();%OptimizeFunctionOnNextCall(__f_6);
 __f_6();

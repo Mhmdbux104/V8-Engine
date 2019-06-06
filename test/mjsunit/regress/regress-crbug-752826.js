@@ -15,8 +15,8 @@ function g() {
 }
 function f() {
   return g(23, 42);
-}
-assertEquals(42, f());
+};
+%PrepareFunctionForOptimization(f);assertEquals(42, f());
 assertEquals(42, f());
 %OptimizeFunctionOnNextCall(f);
 assertEquals(42, f());

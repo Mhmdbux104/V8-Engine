@@ -34,7 +34,7 @@ function CreateFromLiteral() {
 }
 
 function CreateFromObject() {
-  return new Object;
+  return new Object();
 }
 
 function CreateDefault() {
@@ -43,19 +43,19 @@ function CreateDefault() {
 
 function CreateFromConstructor(proto) {
   function C() {}
-  (new C).b = 9;  // Make sure that we can have an in-object property.
+  new C().b = 9; // Make sure that we can have an in-object property.
   C.prototype = proto;
-  return function() { return new C; }
+  return function () {return new C();};
 }
 
 function CreateFromApi(proto) {
-  return function() { return Object.create(proto); }
+  return function () {return Object.create(proto);};
 }
 
 function CreateWithProperty(proto) {
-  function C() { this.a = -100; }
+  function C() {this.a = -100;}
   C.prototype = proto;
-  return function() { return new C; }
+  return function () {return new C();};
 }
 
 var bases = [CreateFromLiteral, CreateFromObject, CreateDefault];
@@ -82,12 +82,12 @@ function TestAllCreates(f) {
           }
           // Create a fresh constructor.
           var c = constructs[k](p);
-          f(function() {
+          f(function () {
             var o = c();
             o.up = o;
             for (var j = 0; j < up; ++j) o.up = Object.getPrototypeOf(o.up);
             return o;
-          })
+          });
         }
       }
     }
@@ -98,15 +98,15 @@ function TestAllCreates(f) {
 // Different ways to make a property read-only.
 
 function ReadonlyByNonwritableDataProperty(o, name) {
-  Object.defineProperty(o, name, {value: -41, writable: false});
+  Object.defineProperty(o, name, { value: -41, writable: false });
 }
 
 function ReadonlyByAccessorPropertyWithoutSetter(o, name) {
-  Object.defineProperty(o, name, {get: function() { return -42; }});
+  Object.defineProperty(o, name, { get: function () {return -42;} });
 }
 
 function ReadonlyByGetter(o, name) {
-  o.__defineGetter__("a", function() { return -43; });
+  o.__defineGetter__("a", function () {return -43;});
 }
 
 function ReadonlyByFreeze(o, name) {
@@ -116,7 +116,7 @@ function ReadonlyByFreeze(o, name) {
 
 function ReadonlyByProto(o, name) {
   var p = Object.create(o.__proto__);
-  Object.defineProperty(p, name, {value: -45, writable: false});
+  Object.defineProperty(p, name, { value: -45, writable: false });
   o.__proto__ = p;
 }
 
@@ -125,24 +125,24 @@ function ReadonlyByProto(o, name) {
 var global = this;
 
 function ReadonlyByProxy(o, name) {
-  if (!global.Proxy) return ReadonlyByFreeze(o, name);  // Dummy.
+  if (!global.Proxy) return ReadonlyByFreeze(o, name); // Dummy.
   var p = new global.Proxy({}, {
-    getPropertyDescriptor: function() {
-      return {value: -46, writable: false, configurable: true};
-    }
-  });
+    getPropertyDescriptor: function () {
+      return { value: -46, writable: false, configurable: true };
+    } });
+
   o.__proto__ = p;
 }
 
 var readonlys = [
-  ReadonlyByNonwritableDataProperty, ReadonlyByAccessorPropertyWithoutSetter,
-  ReadonlyByGetter, ReadonlyByFreeze, ReadonlyByProto // ReadonlyByProxy
-]
+ReadonlyByNonwritableDataProperty, ReadonlyByAccessorPropertyWithoutSetter,
+ReadonlyByGetter, ReadonlyByFreeze, ReadonlyByProto // ReadonlyByProxy
+];
 
 function TestAllReadonlys(f) {
   // Provide various methods to making a property read-only.
   for (var i = 0; i < readonlys.length; ++i) {
-    print("  readonly =", i)
+    print("  readonly =", i);
     f(readonlys[i]);
   }
 }
@@ -152,13 +152,13 @@ function TestAllReadonlys(f) {
 
 function Assign(o, x) {
   o.a = x;
-}
-
+};
+%PrepareFunctionForOptimization(Assign);
 function AssignStrict(o, x) {
   "use strict";
   o.a = x;
-}
-
+};
+%PrepareFunctionForOptimization(AssignStrict);
 function TestAllModes(f) {
   for (var strict = 0; strict < 2; ++strict) {
     print(" strict =", strict);
@@ -167,9 +167,9 @@ function TestAllModes(f) {
 }
 
 function TestAllScenarios(f) {
-  for (var t = 0; t < 100; t = 2*t + 1) {
-    print("t =", t)
-    f(function(strict, create, readonly) {
+  for (var t = 0; t < 100; t = 2 * t + 1) {
+    print("t =", t);
+    f(function (strict, create, readonly) {
       // Make sure that the assignments are monomorphic.
       %DeoptimizeFunction(Assign);
       %DeoptimizeFunction(AssignStrict);
@@ -179,9 +179,9 @@ function TestAllScenarios(f) {
         var o = create();
         assertFalse("a" in o && !("a" in o.__proto__));
         if (strict === 0)
-          Assign(o, i);
-        else
-          AssignStrict(o, i);
+        Assign(o, i);else
+
+        AssignStrict(o, i);
         assertEquals(i, o.a);
       }
       %OptimizeFunctionOnNextCall(Assign);
@@ -191,9 +191,9 @@ function TestAllScenarios(f) {
       readonly(o.up, "a");
       assertTrue("a" in o);
       if (strict === 0)
-        Assign(o, t + 1);
-      else
-        assertThrows(function() { AssignStrict(o, t + 1) }, TypeError);
+      Assign(o, t + 1);else
+
+      assertThrows(function () {AssignStrict(o, t + 1);}, TypeError);
       assertTrue(o.a < 0);
     });
   }
@@ -202,10 +202,10 @@ function TestAllScenarios(f) {
 
 // Runner.
 
-TestAllScenarios(function(scenario) {
-  TestAllModes(function(strict) {
-    TestAllReadonlys(function(readonly) {
-      TestAllCreates(function(create) {
+TestAllScenarios(function (scenario) {
+  TestAllModes(function (strict) {
+    TestAllReadonlys(function (readonly) {
+      TestAllCreates(function (create) {
         scenario(strict, create, readonly);
       });
     });
@@ -215,9 +215,9 @@ TestAllScenarios(function(scenario) {
 
 // Extra test forcing bailout.
 
-function Assign2(o, x) { o.a = x }
-
-(function() {
+function Assign2(o, x) {o.a = x;};
+%PrepareFunctionForOptimization(Assign2);
+(function () {
   var p = CreateFromConstructor(Object.prototype)();
   var c = CreateFromConstructor(p);
   for (var i = 0; i < 3; ++i) {

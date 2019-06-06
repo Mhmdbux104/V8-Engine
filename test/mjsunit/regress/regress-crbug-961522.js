@@ -10,8 +10,8 @@
   }
   function foo() {
     arr.reduce(inlined);
-  }
-  foo();
+  };
+%PrepareFunctionForOptimization(foo);foo();
   %OptimizeFunctionOnNextCall(foo);
   foo();
 })();

@@ -6,7 +6,7 @@
 
 function foo() {
   let val = Promise.resolve().then();
-}
-foo();
+};
+%PrepareFunctionForOptimization(foo);foo();
 %OptimizeFunctionOnNextCall(foo);
 foo();

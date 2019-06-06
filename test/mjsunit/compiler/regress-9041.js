@@ -4,18 +4,18 @@
 
 // Flags: --allow-natives-syntax
 
-(function() {
+(function () {
   class A {}
 
   function foo(a, fn) {
     const C = a.constructor;
     fn(a);
     return a instanceof C;
-  }
-
-  assertTrue(foo(new A, (a) => {}));
-  assertTrue(foo(new A, (a) => {}));
+  };
+%PrepareFunctionForOptimization(foo);
+  assertTrue(foo(new A(), a => {}));
+  assertTrue(foo(new A(), a => {}));
   %OptimizeFunctionOnNextCall(foo);
-  assertTrue(foo(new A, (a) => {}));
-  assertFalse(foo(new A, (a) => { a.__proto__ = {}; }));
+  assertTrue(foo(new A(), a => {}));
+  assertFalse(foo(new A(), a => {a.__proto__ = {};}));
 })();

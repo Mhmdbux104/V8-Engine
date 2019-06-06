@@ -6,9 +6,9 @@
 
 function g(o) {
   return o.x;
-}
-
-Object.defineProperty(g, 'x', {set(v) {}});
+};
+%PrepareFunctionForOptimization(g);
+Object.defineProperty(g, 'x', { set(v) {} });
 
 g.prototype = 1;
 g(g);

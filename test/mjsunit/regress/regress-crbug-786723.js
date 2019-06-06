@@ -10,7 +10,7 @@ function f() {
     o.x = 1;
     return Object.create(o);
   };
-  gc();
+%PrepareFunctionForOptimization(g);;gc();
   o.x = 10;
   %OptimizeFunctionOnNextCall(g);
   g();

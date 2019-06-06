@@ -10,8 +10,8 @@ function f() {
 }
 function g() {
   return f();
-}
-assertThrows(g, TypeError);
+};
+%PrepareFunctionForOptimization(g);assertThrows(g, TypeError);
 assertThrows(g, TypeError);
 %OptimizeFunctionOnNextCall(g);
 assertThrows(g, TypeError);

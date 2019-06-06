@@ -14,14 +14,14 @@ function Outer() {
 }
 function KeepMapAlive(o) {
   return o.o;
-}
-function SetInner(o, i) {
+};
+%PrepareFunctionForOptimization(KeepMapAlive);function SetInner(o, i) {
   o.inner_field = i;
-}
-function Crash(o) {
+};
+%PrepareFunctionForOptimization(SetInner);function Crash(o) {
   return o.inner_field.property;
-}
-
+};
+%PrepareFunctionForOptimization(Crash);
 var inner = new Inner();
 var outer = new Outer();
 

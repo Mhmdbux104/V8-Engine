@@ -6,14 +6,14 @@
 
 function foo() {
   function bar() {
-  }
-  return bar;
+  };
+%PrepareFunctionForOptimization(bar);return bar;
 }
 
 // Mark bar's shared function info for tier-up
 // (but don't optimize).
-var bar = foo();
-%OptimizeFunctionOnNextCall(bar);
+;
+%PrepareFunctionForOptimization(foo);var bar = foo();%OptimizeFunctionOnNextCall(bar);
 
 // Avoid flushing foo (and thereby making bar's shared function info
 // dead) by marking it to be optimized.

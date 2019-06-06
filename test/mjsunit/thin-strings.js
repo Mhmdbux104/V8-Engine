@@ -5,9 +5,9 @@
 // Flags: --allow-natives-syntax
 
 function get_thin_string(a, b) {
-  var str = a + b;  // Make a ConsString.
+  var str = a + b; // Make a ConsString.
   var o = {};
-  o[str];  // Turn it into a ThinString.
+  o[str]; // Turn it into a ThinString.
   return str;
 }
 
@@ -22,18 +22,18 @@ function CheckCS() {
   assertEquals("o", str.substring(1, 2));
   assertEquals("f".charCodeAt(0), str.charCodeAt(0));
   assertEquals("f", str.split(/oo/)[0]);
-}
-CheckCS();
+};
+%PrepareFunctionForOptimization(CheckCS);CheckCS();
 %OptimizeFunctionOnNextCall(CheckCS);
 CheckCS();
 
 function CheckTF() {
-  try {} catch(e) {}  // Turbofan.
+  try {} catch (e) {} // Turbofan.
   assertEquals("o", str.substring(1, 2));
   assertEquals("f".charCodeAt(0), str.charCodeAt(0));
   assertEquals("f", str.split(/oo/)[0]);
-}
-CheckTF();
+};
+%PrepareFunctionForOptimization(CheckTF);CheckTF();
 %OptimizeFunctionOnNextCall(CheckTF);
 CheckTF();
 
@@ -57,8 +57,8 @@ assertEquals("________", s.substring(0, 8));
 function cc1(s) {
   assertEquals(95, s.charCodeAt(0));
   assertEquals(95, s.codePointAt(0));
-}
-cc1(s);
+};
+%PrepareFunctionForOptimization(cc1);cc1(s);
 cc1(s);
 %OptimizeFunctionOnNextCall(cc1);
 cc1(s);
@@ -77,14 +77,14 @@ function get_sliced_thin_string(a, b) {
 }
 
 var t = get_sliced_thin_string("abcdefghijklmnopqrstuvwxyz",
-                               "abcdefghijklmnopqrstuvwxyz");
+"abcdefghijklmnopqrstuvwxyz");
 assertEquals("abcdefghijklmnopqrst", decodeURI(t));
 
 function cc2(s) {
   assertEquals(97, s.charCodeAt(0));
   assertEquals(97, s.codePointAt(0));
-}
-cc2(t);
+};
+%PrepareFunctionForOptimization(cc2);cc2(t);
 cc2(t);
 %OptimizeFunctionOnNextCall(cc2);
 cc2(t);

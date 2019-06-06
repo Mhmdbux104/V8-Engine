@@ -7,8 +7,8 @@
 function f(o) {
   function g() {}
   Object.keys(o).forEach(suite => g());
-}
-assertDoesNotThrow(() => f({}));
-assertDoesNotThrow(() => f({ x:0 }));
+};
+%PrepareFunctionForOptimization(f);assertDoesNotThrow(() => f({}));
+assertDoesNotThrow(() => f({ x: 0 }));
 %OptimizeFunctionOnNextCall(f);
-assertDoesNotThrow(() => f({ x:0 }));
+assertDoesNotThrow(() => f({ x: 0 }));

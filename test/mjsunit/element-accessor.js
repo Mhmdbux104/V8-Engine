@@ -20,8 +20,8 @@
   var set = 0;
 
   Object.defineProperty(o, "3", {
-    get:function() { return 100; },
-    set:function(v) { set = v; }});
+    get: function () {return 100;},
+    set: function (v) {set = v;} });
 
   store(o, 3, 1000);
   assertEquals(1000, set);
@@ -31,22 +31,22 @@
 (function () {
   var o = new Int32Array(1);
   assertThrows(
-      () => Object.defineProperty(o, '0', {get: function() {}}), TypeError);
+  () => Object.defineProperty(o, '0', { get: function () {} }), TypeError);
   assertEquals({
     value: 0,
     writable: true,
     enumerable: true,
-    configurable: false
-  }, Object.getOwnPropertyDescriptor(o, "0"));
+    configurable: false },
+  Object.getOwnPropertyDescriptor(o, "0"));
 })();
 
-(function() {
+(function () {
   function f() {
     var a = new Array();
     a[1] = 1.5;
     return a;
-  }
-
+  };
+%PrepareFunctionForOptimization(f);
   f();
   f();
   %OptimizeFunctionOnNextCall(f);

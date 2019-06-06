@@ -7,8 +7,8 @@
 function bar() {
   var radix = 10;
   return 21 / radix | 0;
-}
-assertEquals(2, bar());
+};
+%PrepareFunctionForOptimization(bar);assertEquals(2, bar());
 assertEquals(2, bar());
 %OptimizeFunctionOnNextCall(bar);
 assertEquals(2, bar());

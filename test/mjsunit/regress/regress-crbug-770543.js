@@ -10,8 +10,8 @@
       Object.getOwnPropertyDescriptor(g, "caller");
     };
     [0].forEach(g);
-  }
-  f();
+  };
+%PrepareFunctionForOptimization(f);f();
   f();
   %OptimizeFunctionOnNextCall(f);
   f();
@@ -23,8 +23,8 @@
   }
   function f() {
     [0].forEach(g);
-  }
-  f();
+  };
+%PrepareFunctionForOptimization(f);f();
   f();
   %OptimizeFunctionOnNextCall(f);
   f();

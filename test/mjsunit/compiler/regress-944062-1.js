@@ -4,19 +4,19 @@
 
 // Flags: --allow-natives-syntax
 
-const array = [42, 2.1];  // non-stable map (PACKED_DOUBLE)
+const array = [42, 2.1]; // non-stable map (PACKED_DOUBLE)
 let b = false;
 
 function f() {
-  if (b) array[100000] = 4.2;  // go to dictionary mode
-  return 42
+  if (b) array[100000] = 4.2; // go to dictionary mode
+  return 42;
 };
 %NeverOptimizeFunction(f);
 
 function includes() {
   return array.includes(f());
-}
-
+};
+%PrepareFunctionForOptimization(includes);
 assertTrue(includes());
 assertTrue(includes());
 %OptimizeFunctionOnNextCall(includes);

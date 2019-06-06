@@ -4,24 +4,24 @@
 
 // Flags: --allow-natives-syntax --expose-gc --turbo-inline-array-builtins
 
-var a = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,0,0];
-var b = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25];
-var c = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25];
+var a = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 0, 0];
+var b = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25];
+var c = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25];
 
 // Unknown field access leads to soft-deopt unrelated to forEach, should still
 // lead to correct result.
-(function() {
+(function () {
   var result = 0;
-  var eagerDeoptInCalled = function(deopt) {
-    var sum = function(v,i,o) {
+  var eagerDeoptInCalled = function (deopt) {
+    var sum = function (v, i, o) {
       result += v;
       if (i == 13 && deopt) {
         a.abc = 25;
       }
-    }
+    };
     a.forEach(sum);
-  }
-  eagerDeoptInCalled();
+  };;
+%PrepareFunctionForOptimization(eagerDeoptInCalled);eagerDeoptInCalled();
   eagerDeoptInCalled();
   %OptimizeFunctionOnNextCall(eagerDeoptInCalled);
   eagerDeoptInCalled();
@@ -31,16 +31,16 @@ var c = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25];
 })();
 
 // Length change detected during loop, must cause properly handled eager deopt.
-(function() {
+(function () {
   var result = 0;
-  var eagerDeoptInCalled = function(deopt) {
-    var sum = function(v,i,o) {
+  var eagerDeoptInCalled = function (deopt) {
+    var sum = function (v, i, o) {
       result += v;
-      a.length = (i == 13 && deopt) ? 25 : 27;
-    }
+      a.length = i == 13 && deopt ? 25 : 27;
+    };
     a.forEach(sum);
-  }
-  eagerDeoptInCalled();
+  };;
+%PrepareFunctionForOptimization(eagerDeoptInCalled);eagerDeoptInCalled();
   eagerDeoptInCalled();
   %OptimizeFunctionOnNextCall(eagerDeoptInCalled);
   eagerDeoptInCalled();
@@ -50,19 +50,19 @@ var c = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25];
 })();
 
 // Escape analyzed array
-(function() {
+(function () {
   var result = 0;
-  var eagerDeoptInCalled = function(deopt) {
-    var a_noescape = [0,1,2,3,4,5];
-    var sum = function(v,i,o) {
+  var eagerDeoptInCalled = function (deopt) {
+    var a_noescape = [0, 1, 2, 3, 4, 5];
+    var sum = function (v, i, o) {
       result += v;
       if (i == 13 && deopt) {
         a_noescape.length = 25;
       }
-    }
+    };
     a_noescape.forEach(sum);
-  }
-  eagerDeoptInCalled();
+  };;
+%PrepareFunctionForOptimization(eagerDeoptInCalled);eagerDeoptInCalled();
   eagerDeoptInCalled();
   %OptimizeFunctionOnNextCall(eagerDeoptInCalled);
   eagerDeoptInCalled();
@@ -74,21 +74,21 @@ var c = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25];
 // Escape analyzed array where sum function isn't inlined, forcing a lazy deopt
 // with GC that relies on the stashed-away return result fro the lazy deopt
 // being properly stored in a place on the stack that gets GC'ed.
-(function() {
+(function () {
   var result = 0;
-  var lazyDeopt = function(deopt) {
-    var b = [1,2,3];
-    var sum = function(v,i,o) {
+  var lazyDeopt = function (deopt) {
+    var b = [1, 2, 3];
+    var sum = function (v, i, o) {
       result += i;
       if (i == 1 && deopt) {
         %DeoptimizeFunction(lazyDeopt);
       }
-      gc(); gc();
+      gc();gc();
     };
     %NeverOptimizeFunction(sum);
     b.forEach(sum);
-  }
-  lazyDeopt();
+  };;
+%PrepareFunctionForOptimization(lazyDeopt);lazyDeopt();
   lazyDeopt();
   %OptimizeFunctionOnNextCall(lazyDeopt);
   lazyDeopt();
@@ -97,18 +97,18 @@ var c = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25];
 })();
 
 // Lazy deopt from runtime call from inlined callback function.
-(function() {
+(function () {
   var result = 0;
-  var lazyDeopt = function(deopt) {
-    var sum = function(v,i,o) {
+  var lazyDeopt = function (deopt) {
+    var sum = function (v, i, o) {
       result += i;
       if (i == 13 && deopt) {
-          %DeoptimizeNow();
+        %DeoptimizeNow();
       }
-    }
+    };
     b.forEach(sum);
-  }
-  lazyDeopt();
+  };;
+%PrepareFunctionForOptimization(lazyDeopt);lazyDeopt();
   lazyDeopt();
   %OptimizeFunctionOnNextCall(lazyDeopt);
   lazyDeopt();
@@ -118,19 +118,19 @@ var c = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25];
 })();
 
 // Lazy deopt from runtime call from non-inline callback function.
-(function() {
+(function () {
   var result = 0;
-  var lazyDeopt = function(deopt) {
-    var sum = function(v,i,o) {
+  var lazyDeopt = function (deopt) {
+    var sum = function (v, i, o) {
       result += i;
       if (i == 13 && deopt) {
-          %DeoptimizeNow();
+        %DeoptimizeNow();
       }
     };
     %NeverOptimizeFunction(sum);
     b.forEach(sum);
-  }
-  lazyDeopt();
+  };;
+%PrepareFunctionForOptimization(lazyDeopt);lazyDeopt();
   lazyDeopt();
   %OptimizeFunctionOnNextCall(lazyDeopt);
   lazyDeopt();
@@ -139,21 +139,21 @@ var c = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25];
   assertEquals(1500, result);
 })();
 
-(function() {
+(function () {
   var result = 0;
-  var lazyDeopt = function(deopt) {
-    var sum = function(v,i,o) {
+  var lazyDeopt = function (deopt) {
+    var sum = function (v, i, o) {
       result += i;
       if (i == 13 && deopt) {
-          %DeoptimizeNow();
-          gc();
-          gc();
-          gc();
+        %DeoptimizeNow();
+        gc();
+        gc();
+        gc();
       }
-    }
+    };
     c.forEach(sum);
-  }
-  lazyDeopt();
+  };;
+%PrepareFunctionForOptimization(lazyDeopt);lazyDeopt();
   lazyDeopt();
   %OptimizeFunctionOnNextCall(lazyDeopt);
   lazyDeopt();
@@ -164,23 +164,23 @@ var c = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25];
 
 // Call to a.forEach is done inside a try-catch block and the callback function
 // being called actually throws.
-(function() {
+(function () {
   var caught = false;
   var result = 0;
-  var lazyDeopt = function(deopt) {
-    var sum = function(v,i,o) {
+  var lazyDeopt = function (deopt) {
+    var sum = function (v, i, o) {
       result += i;
       if (i == 1 && deopt) {
-        throw("a");
+        throw "a";
       }
-    }
+    };
     try {
       c.forEach(sum);
     } catch (e) {
       caught = true;
     }
-  }
-  lazyDeopt();
+  };;
+%PrepareFunctionForOptimization(lazyDeopt);lazyDeopt();
   lazyDeopt();
   %OptimizeFunctionOnNextCall(lazyDeopt);
   lazyDeopt();
@@ -191,14 +191,14 @@ var c = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25];
 
 // Call to a.forEach is done inside a try-catch block and the callback function
 // being called actually throws, but the callback is not inlined.
-(function() {
+(function () {
   var caught = false;
   var result = 0;
-  var lazyDeopt = function(deopt) {
-    var sum = function(v,i,o) {
+  var lazyDeopt = function (deopt) {
+    var sum = function (v, i, o) {
       result += i;
       if (i == 1 && deopt) {
-        throw("a");
+        throw "a";
       }
     };
     %NeverOptimizeFunction(sum);
@@ -207,8 +207,8 @@ var c = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25];
     } catch (e) {
       caught = true;
     }
-  }
-  lazyDeopt();
+  };;
+%PrepareFunctionForOptimization(lazyDeopt);lazyDeopt();
   lazyDeopt();
   %OptimizeFunctionOnNextCall(lazyDeopt);
   lazyDeopt();
@@ -220,9 +220,9 @@ var c = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25];
 // Call to a.forEach is done inside a try-catch block and the callback function
 // being called throws into a deoptimized caller function.
 (function TestThrowIntoDeoptimizedOuter() {
-  var a = [1,2,3,4];
-  var lazyDeopt = function(deopt) {
-    var sum = function(v,i,o) {
+  var a = [1, 2, 3, 4];
+  var lazyDeopt = function (deopt) {
+    var sum = function (v, i, o) {
       result += v;
       if (i == 1 && deopt) {
         %DeoptimizeFunction(lazyDeopt);
@@ -234,12 +234,12 @@ var c = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25];
     try {
       a.forEach(sum);
     } catch (e) {
-      assertEquals("some exception", e)
+      assertEquals("some exception", e);
       result += 100;
     }
     return result;
-  }
-  assertEquals(10, lazyDeopt(false));
+  };;
+%PrepareFunctionForOptimization(lazyDeopt);assertEquals(10, lazyDeopt(false));
   assertEquals(10, lazyDeopt(false));
   assertEquals(103, lazyDeopt(true));
   assertEquals(103, lazyDeopt(true));
@@ -248,12 +248,12 @@ var c = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25];
   assertEquals(103, lazyDeopt(true));
 })();
 
-(function() {
+(function () {
   var re = /Array\.forEach/;
   var lazyDeopt = function foobar(deopt) {
-    var b = [1,2,3];
+    var b = [1, 2, 3];
     var result = 0;
-    var sum = function(v,i,o) {
+    var sum = function (v, i, o) {
       result += v;
       if (i == 1) {
         var e = new Error();
@@ -261,21 +261,21 @@ var c = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25];
         assertTrue(re.exec(e.stack) !== null);
       }
     };
-    var o = [1,2,3];
+    var o = [1, 2, 3];
     b.forEach(sum);
-  }
-  lazyDeopt();
+  };;
+%PrepareFunctionForOptimization(lazyDeopt);lazyDeopt();
   lazyDeopt();
   %OptimizeFunctionOnNextCall(lazyDeopt);
   lazyDeopt();
 })();
 
-(function() {
+(function () {
   var re = /Array\.forEach/;
-  var lazyDeopt = function(deopt) {
-    var b = [1,2,3];
+  var lazyDeopt = function (deopt) {
+    var b = [1, 2, 3];
     var result = 0;
-    var sum = function(v,i,o) {
+    var sum = function (v, i, o) {
       result += v;
       if (i == 1) {
         var e = new Error();
@@ -283,21 +283,21 @@ var c = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25];
       }
     };
     %NeverOptimizeFunction(sum);
-    var o = [1,2,3];
+    var o = [1, 2, 3];
     b.forEach(sum);
-  }
-  lazyDeopt();
+  };;
+%PrepareFunctionForOptimization(lazyDeopt);lazyDeopt();
   lazyDeopt();
   %OptimizeFunctionOnNextCall(lazyDeopt);
   lazyDeopt();
 })();
 
-(function() {
+(function () {
   var re = /Array\.forEach/;
-  var lazyDeopt = function(deopt) {
-    var b = [1,2,3];
+  var lazyDeopt = function (deopt) {
+    var b = [1, 2, 3];
     var result = 0;
-    var sum = function(v,i,o) {
+    var sum = function (v, i, o) {
       result += v;
       if (i == 1) {
         %DeoptimizeNow();
@@ -306,21 +306,21 @@ var c = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25];
         assertTrue(re.exec(e.stack) !== null);
       }
     };
-    var o = [1,2,3];
+    var o = [1, 2, 3];
     b.forEach(sum);
-  }
-  lazyDeopt();
+  };;
+%PrepareFunctionForOptimization(lazyDeopt);lazyDeopt();
   lazyDeopt();
   %OptimizeFunctionOnNextCall(lazyDeopt);
   lazyDeopt();
 })();
 
-(function() {
+(function () {
   var re = /Array\.forEach/;
-  var a = [1,2,3];
+  var a = [1, 2, 3];
   var result = 0;
-  var lazyDeopt = function() {
-    var sum = function(v,i,o) {
+  var lazyDeopt = function () {
+    var sum = function (v, i, o) {
       result += i;
       if (i == 1) {
         %DeoptimizeFunction(lazyDeopt);
@@ -328,8 +328,8 @@ var c = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25];
       }
     };
     a.forEach(sum);
-  }
-  assertThrows(() => lazyDeopt());
+  };;
+%PrepareFunctionForOptimization(lazyDeopt);assertThrows(() => lazyDeopt());
   assertThrows(() => lazyDeopt());
   try {
     lazyDeopt();
@@ -346,30 +346,30 @@ var c = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25];
 
 // Verify holes are skipped.
 (() => {
-  const a = [1, 2, , 3, 4];
+  const a = [1, 2,, 3, 4];
   function withHoles() {
     const callback_values = [];
     a.forEach(v => {
       callback_values.push(v);
     });
     return callback_values;
-  }
-  withHoles();
+  };
+%PrepareFunctionForOptimization(withHoles);withHoles();
   withHoles();
   %OptimizeFunctionOnNextCall(withHoles);
   assertArrayEquals([1, 2, 3, 4], withHoles());
 })();
 
 (() => {
-  const a = [1.5, 2.5, , 3.5, 4.5];
+  const a = [1.5, 2.5,, 3.5, 4.5];
   function withHoles() {
     const callback_values = [];
     a.forEach(v => {
       callback_values.push(v);
     });
     return callback_values;
-  }
-  withHoles();
+  };
+%PrepareFunctionForOptimization(withHoles);withHoles();
   withHoles();
   %OptimizeFunctionOnNextCall(withHoles);
   assertArrayEquals([1.5, 2.5, 3.5, 4.5], withHoles());
@@ -377,14 +377,14 @@ var c = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25];
 
 // Ensure that we handle side-effects between load and call.
 (() => {
-  function side_effect(a, b) { if (b) a.foo = 3; return a; }
+  function side_effect(a, b) {if (b) a.foo = 3;return a;}
   %NeverOptimizeFunction(side_effect);
 
   function unreliable(a, b) {
     let sum = 0;
     return a.forEach(x => sum += x, side_effect(a, b));
-  }
-
+  };
+%PrepareFunctionForOptimization(unreliable);
   let a = [1, 2, 3];
   unreliable(a, false);
   unreliable(a, false);

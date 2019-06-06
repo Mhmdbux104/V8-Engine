@@ -7,11 +7,11 @@
 var expected = undefined;
 
 function foo() {
-  var a = [0,,{}];
+  var a = [0,, {}];
   a.shift();
   assertEquals(expected, a[0]);
-}
-foo();
+};
+%PrepareFunctionForOptimization(foo);foo();
 foo();
 %OptimizeFunctionOnNextCall(foo);
 foo();
@@ -22,11 +22,11 @@ Array.prototype[1] = expected;
 foo();
 
 function bar() {
-  var a = [0,,{}];
+  var a = [0,, {}];
   a.shift();
   assertEquals(expected, a[0]);
-}
-bar();
+};
+%PrepareFunctionForOptimization(bar);bar();
 bar();
 %OptimizeFunctionOnNextCall(bar);
 bar();

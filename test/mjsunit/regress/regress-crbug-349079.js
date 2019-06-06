@@ -16,8 +16,8 @@ function crash() {
   assertEquals(b, Math.max(b++, c++));
   assertEquals(c, Math.min(b++, c++));
   assertEquals(b, Math.max(b++, a++));
-}
-crash();
+};
+%PrepareFunctionForOptimization(crash);crash();
 crash();
 %OptimizeFunctionOnNextCall(crash);
 crash();

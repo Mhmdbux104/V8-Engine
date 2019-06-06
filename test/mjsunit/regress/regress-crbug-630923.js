@@ -10,7 +10,7 @@ function bar(o) {
 }
 function foo() {
   bar(o);
-}
-foo();
+};
+%PrepareFunctionForOptimization(foo);foo();
 %OptimizeFunctionOnNextCall(foo);
 foo();

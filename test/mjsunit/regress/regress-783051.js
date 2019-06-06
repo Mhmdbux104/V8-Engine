@@ -4,7 +4,7 @@
 
 // Flags: --allow-natives-syntax
 
-function f() { return Math.abs([][0]); }
-f();
+function f() {return Math.abs([][0]);};
+%PrepareFunctionForOptimization(f);f();
 %OptimizeFunctionOnNextCall(f);
 f();

@@ -4,21 +4,21 @@
 
 // Flags: --allow-natives-syntax
 
-(function() {
+(function () {
   function foo() {
     var a = foo.bind(this);
     %DeoptimizeNow();
     if (!a) return a;
     return 0;
-  }
-
+  };
+%PrepareFunctionForOptimization(foo);
   assertEquals(0, foo());
   assertEquals(0, foo());
   %OptimizeFunctionOnNextCall(foo);
   assertEquals(0, foo());
 })();
 
-(function() {
+(function () {
   "use strict";
 
   function foo() {
@@ -26,22 +26,22 @@
     %DeoptimizeNow();
     if (!a) return a;
     return 0;
-  }
-
+  };
+%PrepareFunctionForOptimization(foo);
   assertEquals(0, foo());
   assertEquals(0, foo());
   %OptimizeFunctionOnNextCall(foo);
   assertEquals(0, foo());
 })();
 
-(function() {
+(function () {
   function foo() {
     var a = foo.bind(this);
     %DeoptimizeNow();
     if (!a) return a;
     return 0;
-  }
-  foo.prototype = {custom: "prototype"};
+  };
+%PrepareFunctionForOptimization(foo);foo.prototype = { custom: "prototype" };
 
   assertEquals(0, foo());
   assertEquals(0, foo());
@@ -49,7 +49,7 @@
   assertEquals(0, foo());
 })();
 
-(function() {
+(function () {
   "use strict";
 
   function foo() {
@@ -57,8 +57,8 @@
     %DeoptimizeNow();
     if (!a) return a;
     return 0;
-  }
-  foo.prototype = {custom: "prototype"};
+  };
+%PrepareFunctionForOptimization(foo);foo.prototype = { custom: "prototype" };
 
   assertEquals(0, foo());
   assertEquals(0, foo());

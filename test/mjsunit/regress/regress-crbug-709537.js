@@ -6,8 +6,8 @@
 
 function foo() {
   return { 0: {}, x: {} };
-}
-var ref = foo();
+};
+%PrepareFunctionForOptimization(foo);var ref = foo();
 assertEquals(ref, foo());
 assertEquals(ref, foo());
 %OptimizeFunctionOnNextCall(foo);

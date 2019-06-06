@@ -14,6 +14,6 @@ bar([]);
 function foo() {
   var x = -0;
   bar(x + 1);
-}
-%OptimizeFunctionOnNextCall(foo);
+};
+%PrepareFunctionForOptimization(foo);%OptimizeFunctionOnNextCall(foo);
 foo();

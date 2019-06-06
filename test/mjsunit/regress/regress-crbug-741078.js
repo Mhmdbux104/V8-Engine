@@ -4,8 +4,8 @@
 
 // Flags: --allow-natives-syntax --expose-gc
 
-function* gen() {}
-
+function* gen() {};
+%PrepareFunctionForOptimization(gen);
 (function warmup() {
   for (var i = 0; i < 100; ++i) {
     var g = gen();
@@ -13,7 +13,7 @@ function* gen() {}
   }
 })();
 
-gc();   // Ensure no instance alive.
-gen();  // Still has unused fields.
+gc(); // Ensure no instance alive.
+gen(); // Still has unused fields.
 %OptimizeFunctionOnNextCall(gen);
-gen();  // Was shrunk, boom!
+gen(); // Was shrunk, boom!

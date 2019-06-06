@@ -6,8 +6,8 @@
 
 function f(primitive) {
   return primitive.__proto__;
-}
-assertEquals(Symbol.prototype, f(Symbol()));
+};
+%PrepareFunctionForOptimization(f);assertEquals(Symbol.prototype, f(Symbol()));
 assertEquals(Symbol.prototype, f(Symbol()));
 %OptimizeFunctionOnNextCall(f);
 assertEquals(Symbol.prototype, f(Symbol()));

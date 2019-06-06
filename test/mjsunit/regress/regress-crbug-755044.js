@@ -4,12 +4,12 @@
 
 // Flags: --allow-natives-syntax
 
-function foo(f){
+function foo(f) {
   f.caller;
 }
 function bar(f) {
   new foo(f);
-}
-bar(function() {});
+};
+%PrepareFunctionForOptimization(bar);bar(function () {});
 %OptimizeFunctionOnNextCall(bar);
-bar(function() {});
+bar(function () {});

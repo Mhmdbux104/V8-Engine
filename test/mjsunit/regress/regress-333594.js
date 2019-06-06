@@ -33,9 +33,9 @@ var G = a.x;
 var o = { x: {} };
 
 function func() {
-  return {x: G};
-}
-
+  return { x: G };
+};
+%PrepareFunctionForOptimization(func);
 func();
 func();
 %OptimizeFunctionOnNextCall(func);

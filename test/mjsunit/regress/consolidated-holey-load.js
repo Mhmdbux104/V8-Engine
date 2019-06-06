@@ -29,12 +29,12 @@
 
 function foo(array) {
   return array[0];
-}
-
-var a = [1, 2, , 4];  // Holey Smi elements.
-var b = ["abcd", 0];  // Fast elements.
-foo(b);  // Observe fast elements first, or the IC will transition without
-foo(a);  // going polymorphic.
+};
+%PrepareFunctionForOptimization(foo);
+var a = [1, 2,, 4]; // Holey Smi elements.
+var b = ["abcd", 0]; // Fast elements.
+foo(b); // Observe fast elements first, or the IC will transition without
+foo(a); // going polymorphic.
 %OptimizeFunctionOnNextCall(foo);
 var c = [, 0];
-assertEquals(undefined, foo(c));  // Elided hole check will leak the hole.
+assertEquals(undefined, foo(c)); // Elided hole check will leak the hole.

@@ -13,12 +13,12 @@ function bar(expected, found) {
   if (!baz(found, expected)) {
   }
 };
-bar([{}, 6, NaN], [1.8, , NaN]);
+bar([{}, 6, NaN], [1.8,, NaN]);
 function foo() {
-  var a = [1,2,3,4];
+  var a = [1, 2, 3, 4];
   bar(a.length, a.length);
-}
-foo();
+};
+%PrepareFunctionForOptimization(foo);foo();
 foo();
 %OptimizeFunctionOnNextCall(foo);
 foo();

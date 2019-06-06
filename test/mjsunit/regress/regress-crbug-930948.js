@@ -7,8 +7,8 @@
 // This checks that TransitionAndStoreNumberElement silences NaNs.
 function foo() {
   return [undefined].map(Math.asin);
-}
-foo();
+};
+%PrepareFunctionForOptimization(foo);foo();
 foo();
 %OptimizeFunctionOnNextCall(foo);
 foo();
@@ -16,8 +16,8 @@ foo();
 // This checks that TransitionAndStoreElement silences NaNs.
 function bar(b) {
   return [undefined].map(x => b ? Math.asin(x) : "string");
-}
-bar(true);
+};
+%PrepareFunctionForOptimization(bar);bar(true);
 bar(false);
 bar(true);
 bar(false);

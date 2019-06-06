@@ -12,8 +12,8 @@ function CallFunc(a) {
 }
 function CallFuncWithPrototype() {
   CallFunc(prototype);
-}
-CallFunc([]);
+};
+%PrepareFunctionForOptimization(CallFuncWithPrototype);CallFunc([]);
 CallFunc([]);
 %OptimizeFunctionOnNextCall(CallFuncWithPrototype);
 CallFuncWithPrototype();

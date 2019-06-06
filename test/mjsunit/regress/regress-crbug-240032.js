@@ -29,7 +29,7 @@
 
 // Generate closures in that live in new-space.
 function mk() {
-  return function() {};
+  return function () {};
 }
 assertInstanceof(mk(), Function);
 assertInstanceof(mk(), Function);
@@ -41,8 +41,8 @@ o.func = mk();
 // Optimize object comparison with new-space RHS.
 function cmp(o, f) {
   return f === o.func;
-}
-assertTrue(cmp(o, o.func));
+};
+%PrepareFunctionForOptimization(cmp);assertTrue(cmp(o, o.func));
 assertTrue(cmp(o, o.func));
 %OptimizeFunctionOnNextCall(cmp);
 assertTrue(cmp(o, o.func));

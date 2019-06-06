@@ -6,7 +6,7 @@
 
 function foo() {
   return 'x'[0];
-}
-foo();
+};
+%PrepareFunctionForOptimization(foo);foo();
 %OptimizeFunctionOnNextCall(foo);
 assertEquals("x", foo());

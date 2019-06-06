@@ -6,7 +6,7 @@
 
 function f() {
   return 1 >> Boolean.constructor + 1;
-}
-assertEquals(1, f());
+};
+%PrepareFunctionForOptimization(f);assertEquals(1, f());
 %OptimizeFunctionOnNextCall(f);
 assertEquals(1, f());

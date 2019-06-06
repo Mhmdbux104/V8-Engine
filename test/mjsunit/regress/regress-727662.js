@@ -4,7 +4,7 @@
 
 // Flags: --allow-natives-syntax --expose-gc
 
-(function() {
+(function () {
   function thingo(i, b) {
     var s = b ? "ac" : "abcd";
     i = i >>> 0;
@@ -13,8 +13,8 @@
       gc();
       return c;
     }
-  }
-  thingo(0, true);
+  };
+%PrepareFunctionForOptimization(thingo);thingo(0, true);
   thingo(0, true);
   %OptimizeFunctionOnNextCall(thingo);
   thingo(0, true);
