@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b78aea94_1f0f7616",
+        "filename": "test/cctest/heap/test-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1350763
+      },
+      "writtenOn": "2019-06-06T20:09:48Z",
+      "side": 1,
+      "message": "There is no real reason for allocating a FixedArray of size tiny_obj_size rather than of any other size. The only requirement is that this object has the same size as the one allocated line 832 (in order to be sure that it will go in the same spot in memory since it is allocated after that one is collected).\nQuestion: should I use another size then?",
+      "range": {
+        "startLine": 814,
+        "startChar": 25,
+        "endLine": 814,
+        "endChar": 38
+      },
+      "revId": "712c6d32ce2fe43d4e9b2e11330bc9cff4a99b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
