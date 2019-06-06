@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52816403_025e3a3b",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-06-06T08:12:42Z",
+      "side": 1,
+      "message": "why the double walk, and not just a single one inserting zeros?",
+      "range": {
+        "startLine": 598,
+        "startChar": 0,
+        "endLine": 599,
+        "endChar": 51
+      },
+      "revId": "334c20a7391f951698486765f51fa8ce993a3a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
