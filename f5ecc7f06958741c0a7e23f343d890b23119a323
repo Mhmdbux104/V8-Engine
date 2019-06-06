@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c400c242_086af3bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-06T10:04:54Z",
+      "side": 1,
+      "message": "Is this the current state, or after the CL? Possibly easier to read with our usual commit message style.",
+      "revId": "f5ecc7f06958741c0a7e23f343d890b23119a323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19fd5f74_688ede91",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-06T10:04:54Z",
+      "side": 1,
+      "message": "nit: I don\u0027t like the _option suffix much. A suggestion below.",
+      "revId": "f5ecc7f06958741c0a7e23f343d890b23119a323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e89eec5_9160a286",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-06T10:04:54Z",
+      "side": 1,
+      "message": "With this check, do we still need IsAnyWasmFrame?",
+      "revId": "f5ecc7f06958741c0a7e23f343d890b23119a323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fd0fbee_ac4b9be5",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-06T10:04:54Z",
+      "side": 1,
+      "message": "Just a suggestion: \u0027enable_frame_caching\u0027, wdyt?",
+      "revId": "f5ecc7f06958741c0a7e23f343d890b23119a323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33d3406f_adc6e55c",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-06T10:04:54Z",
+      "side": 1,
+      "message": "Would it make sense to just pass in the entire options object by now?",
+      "revId": "f5ecc7f06958741c0a7e23f343d890b23119a323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1118bc68_1db00c2b",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-06T10:04:54Z",
+      "side": 1,
+      "message": "😄 This comment will live on until the end of days.",
+      "revId": "f5ecc7f06958741c0a7e23f343d890b23119a323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "af811734_c31801b9",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1224,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-06T10:04:54Z",
+      "side": 1,
+      "message": "Should this be true?",
+      "revId": "f5ecc7f06958741c0a7e23f343d890b23119a323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8840b9f1_1e0fdd39",
+        "filename": "src/execution/messages.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-06T10:04:54Z",
+      "side": 1,
+      "message": "If we want we could also just define its own dedicated object type with fixed offsets for whatever we need.",
+      "revId": "f5ecc7f06958741c0a7e23f343d890b23119a323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9cdd845_2313efad",
+        "filename": "src/execution/messages.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-06T10:04:54Z",
+      "side": 1,
+      "message": "What slightly worries me is that FrameArray is also a FixedArray. Bugs / confusion between the two might be easy to miss. (I don\u0027t have specific suggestions other than we should be careful.)",
+      "revId": "f5ecc7f06958741c0a7e23f343d890b23119a323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
