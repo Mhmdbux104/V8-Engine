@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "267733a1_40d48bbd",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1574,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-06-06T15:18:50Z",
+      "side": 1,
+      "message": "This is the first time I\u0027ve ever written any x64 assembly, so there\u0027s likely to be a better way of writing this.",
+      "range": {
+        "startLine": 1566,
+        "startChar": 0,
+        "endLine": 1574,
+        "endChar": 45
+      },
+      "revId": "48c9d62bd7d6d71296b0c70af0d48e47db9d040e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca0470f5_9ddedc63",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1654,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-06-06T15:18:50Z",
+      "side": 1,
+      "message": "I made another version of this CL in PS1, which didn\u0027t change this but made the generated code load the index from the Code object stored on the stack if you\u0027d prefer that.",
+      "range": {
+        "startLine": 1652,
+        "startChar": 0,
+        "endLine": 1654,
+        "endChar": 0
+      },
+      "revId": "48c9d62bd7d6d71296b0c70af0d48e47db9d040e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
