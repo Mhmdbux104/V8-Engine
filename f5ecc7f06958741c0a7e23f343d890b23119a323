@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ef5ab7a4_b97a243d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-06-06T18:12:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c400c242_086af3bb",
+      "revId": "f5ecc7f06958741c0a7e23f343d890b23119a323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19fd5f74_688ede91",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 7
@@ -33,6 +51,24 @@
       "revId": "f5ecc7f06958741c0a7e23f343d890b23119a323",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73c3f98f_d22e5393",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-06-06T18:12:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19fd5f74_688ede91",
+      "revId": "f5ecc7f06958741c0a7e23f343d890b23119a323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "045410cf_2bec1ba5",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-06-06T18:12:32Z",
+      "side": 1,
+      "message": "Removed IsAnyWasmFrame.",
+      "parentUuid": "9e89eec5_9160a286",
+      "revId": "f5ecc7f06958741c0a7e23f343d890b23119a323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fd0fbee_ac4b9be5",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 7
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "f9e755d4_8c875948",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-06-06T18:12:32Z",
+      "side": 1,
+      "message": "Done, renamed here and as the argument.",
+      "parentUuid": "9fd0fbee_ac4b9be5",
+      "revId": "f5ecc7f06958741c0a7e23f343d890b23119a323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33d3406f_adc6e55c",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 7
@@ -84,6 +156,24 @@
       "revId": "f5ecc7f06958741c0a7e23f343d890b23119a323",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20a016b0_ec583fde",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-06-06T18:12:32Z",
+      "side": 1,
+      "message": "I am not sure how many options will be left when I am done refactoring. I added an item to my todo list to come back to this once the important parts are done.",
+      "parentUuid": "33d3406f_adc6e55c",
+      "revId": "f5ecc7f06958741c0a7e23f343d890b23119a323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +211,24 @@
     },
     {
       "key": {
+        "uuid": "6c4437cd_a1a32f52",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1224,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-06-06T18:12:32Z",
+      "side": 1,
+      "message": "Good catch!",
+      "parentUuid": "af811734_c31801b9",
+      "revId": "f5ecc7f06958741c0a7e23f343d890b23119a323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8840b9f1_1e0fdd39",
         "filename": "src/execution/messages.cc",
         "patchSetId": 7
@@ -138,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "1a022221_74e91c98",
+        "filename": "src/execution/messages.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-06-06T18:12:32Z",
+      "side": 1,
+      "message": "Ack. I am not quite sure yet what the right solution for the CallSite API is.",
+      "parentUuid": "8840b9f1_1e0fdd39",
+      "revId": "f5ecc7f06958741c0a7e23f343d890b23119a323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e9cdd845_2313efad",
         "filename": "src/execution/messages.cc",
         "patchSetId": 7
@@ -149,6 +275,24 @@
       "writtenOn": "2019-06-06T10:04:54Z",
       "side": 1,
       "message": "What slightly worries me is that FrameArray is also a FixedArray. Bugs / confusion between the two might be easy to miss. (I don\u0027t have specific suggestions other than we should be careful.)",
+      "revId": "f5ecc7f06958741c0a7e23f343d890b23119a323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e270fb7_2d841a1a",
+        "filename": "src/execution/messages.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-06-06T18:12:32Z",
+      "side": 1,
+      "message": "Alternatively we could introduce a new \"StackTrace\" type that either wraps a FixedArray or extends FixedArrayBase. That would give as an instance_type to DCHECK against. wdyt?",
+      "parentUuid": "e9cdd845_2313efad",
       "revId": "f5ecc7f06958741c0a7e23f343d890b23119a323",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
