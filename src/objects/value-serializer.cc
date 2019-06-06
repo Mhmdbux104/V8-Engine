@@ -921,8 +921,10 @@ Maybe<bool> ValueSerializer::WriteWasmMemory(Handle<WasmMemoryObject> object) {
     return Nothing<bool>();
   }
 
-  isolate_->wasm_engine()->memory_tracker()->RegisterWasmMemoryAsShared(
-      object, isolate_);
+  if (FLAG_wasm_grow_shared_memory) {
+    isolate_->wasm_engine()->memory_tracker()->RegisterWasmMemoryAsShared(
+        object, isolate_);
+  }
 
   WriteTag(SerializationTag::kWasmMemoryTransfer);
   WriteZigZag<int32_t>(object->maximum_pages());
@@ -1868,8 +1870,10 @@ MaybeHandle<WasmMemoryObject> ValueDeserializer::ReadWasmMemory() {
   Handle<WasmMemoryObject> result =
       WasmMemoryObject::New(isolate_, buffer, maximum_pages);
 
-  isolate_->wasm_engine()->memory_tracker()->RegisterWasmMemoryAsShared(
-      result, isolate_);
+  if (FLAG_wasm_grow_shared_memory) {
+    isolate_->wasm_engine()->memory_tracker()->RegisterWasmMemoryAsShared(
+        result, isolate_);
+  }
 
   AddObjectWithID(id, result);
   return result;
