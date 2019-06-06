@@ -187,6 +187,30 @@
       "revId": "311b02340234f250f817125a2aa2fc4925f04a8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04a2cf54_fcfb15ee",
+        "filename": "src/torque/ast.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-06T12:56:10Z",
+      "side": 1,
+      "message": "I agree, this would be the best solution.",
+      "parentUuid": "6426e402_83b2dfad",
+      "range": {
+        "startLine": 148,
+        "startChar": 64,
+        "endLine": 148,
+        "endChar": 75
+      },
+      "revId": "311b02340234f250f817125a2aa2fc4925f04a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
