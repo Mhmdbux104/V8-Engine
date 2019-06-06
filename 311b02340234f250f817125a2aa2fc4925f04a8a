@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3070f12d_af79e882",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 1940,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-06-06T12:31:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e544195_da11b578",
+      "range": {
+        "startLine": 1939,
+        "startChar": 2,
+        "endLine": 1940,
+        "endChar": 45
+      },
+      "revId": "311b02340234f250f817125a2aa2fc4925f04a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6e518cd_c4c13d49",
         "filename": "src/builtins/base.tq",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "311b02340234f250f817125a2aa2fc4925f04a8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25653cd3_704cbdc9",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 1947,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-06-06T12:31:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6e518cd_c4c13d49",
+      "range": {
+        "startLine": 1947,
+        "startChar": 2,
+        "endLine": 1947,
+        "endChar": 43
+      },
+      "revId": "311b02340234f250f817125a2aa2fc4925f04a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "10c34d7b_735f8260",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 1955,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-06-06T12:31:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f10953b9_36692ca6",
+      "range": {
+        "startLine": 1955,
+        "startChar": 2,
+        "endLine": 1955,
+        "endChar": 50
+      },
+      "revId": "311b02340234f250f817125a2aa2fc4925f04a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "360ab810_e1ad63a1",
         "filename": "src/torque/ast.h",
         "patchSetId": 7
@@ -82,6 +154,30 @@
       "writtenOn": "2019-06-06T12:09:09Z",
       "side": 1,
       "message": "This can be hit for example with\nassert(foo() otherwise unreachable);\nThis kind of makes sense. So I guess we should at least have a comment here and perhaps report an error instead of crashing.",
+      "range": {
+        "startLine": 148,
+        "startChar": 64,
+        "endLine": 148,
+        "endChar": 75
+      },
+      "revId": "311b02340234f250f817125a2aa2fc4925f04a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6426e402_83b2dfad",
+        "filename": "src/torque/ast.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-06-06T12:31:54Z",
+      "side": 1,
+      "message": "Removed the unreachable and left a TODO.\n\nIMO we should hoist this up into AstNode and make it a general Ast visitor (rename it to \"Visit\"). wdyt?",
+      "parentUuid": "360ab810_e1ad63a1",
       "range": {
         "startLine": 148,
         "startChar": 64,
