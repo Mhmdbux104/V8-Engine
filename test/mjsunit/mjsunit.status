@@ -853,6 +853,12 @@
 }],  # 'endurance_fuzzer'
 
 ##############################################################################
+['num_fuzzer', {
+  # BUG(v8:9314).
+  'compiler/load-elimination-const-field': [SKIP],
+}],  # 'num_fuzzer'
+
+##############################################################################
 ['predictable == True', {
 
   # Skip tests that are known to be non-deterministic.
