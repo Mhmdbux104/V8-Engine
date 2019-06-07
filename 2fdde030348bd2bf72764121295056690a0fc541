@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5aa29b83_ec2cdadf",
+        "filename": "tools/turbolizer/src/graph-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-06-07T11:54:50Z",
+      "side": 1,
+      "message": "By the way, the toggle hide dead seems to be working more as a \"Hide dead nodes\" since it doesn\u0027t bring them back.",
+      "range": {
+        "startLine": 247,
+        "startChar": 45,
+        "endLine": 247,
+        "endChar": 61
+      },
+      "revId": "2fdde030348bd2bf72764121295056690a0fc541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
