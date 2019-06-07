@@ -90,17 +90,36 @@ class V8_EXPORT_PRIVATE JumpTableAssembler : public MacroAssembler {
     }
   }
 
-  static void PatchJumpTableSlot(Address base, uint32_t slot_index,
-                                 Address new_target,
-                                 WasmCode::FlushICache flush_i_cache) {
+  static void InitializeJumpTableSlot(Address base, uint32_t slot_index,
+                                      WasmCode::FlushICache flush_i_cache) {
     Address slot = base + SlotIndexToOffset(slot_index);
     JumpTableAssembler jtasm(slot);
-    jtasm.EmitJumpSlot(new_target);
+    jtasm.InitializeJumpSlot();
     jtasm.NopBytes(kJumpTableSlotSize - jtasm.pc_offset());
     if (flush_i_cache) {
       FlushInstructionCache(slot, kJumpTableSlotSize);
     }
   }
+
+  static void PatchJumpTableSlot(Address base, uint32_t slot_index,
+                                 Address new_target,
+                                 WasmCode::FlushICache flush_i_cache) {
+    Address slot = base + SlotIndexToOffset(slot_index);
+    JumpTableAssembler jtasm(slot);
+    jtasm.PatchJumpSlot(new_target);
+    if (flush_i_cache) {
+      FlushInstructionCache(slot, kJumpTableSlotSize);
+    }
+  }
+
+#if V8_TARGET_ARCH_ARM64
+  // ARM64 only patches data in PatchJumpSlot, so does not need to flush the
+  // instruction cache.
+  static constexpr WasmCode::FlushICache FlushOnPatch =
+      WasmCode::kNoFlushICache;
+#else
+  static constexpr WasmCode::FlushICache FlushOnPatch = WasmCode::kFlushICache;
+#endif
 
  private:
   // Instantiate a {JumpTableAssembler} for patching.
@@ -126,8 +145,8 @@ class V8_EXPORT_PRIVATE JumpTableAssembler : public MacroAssembler {
   static constexpr int kJumpTableSlotSize = 5 * kInstrSize;
   static constexpr int kJumpTableStubSlotSize = 5 * kInstrSize;
 #elif V8_TARGET_ARCH_ARM64
-  static constexpr int kJumpTableLineSize = 3 * kInstrSize;
-  static constexpr int kJumpTableSlotSize = 3 * kInstrSize;
+  static constexpr int kJumpTableLineSize = 6 * kInstrSize;
+  static constexpr int kJumpTableSlotSize = 6 * kInstrSize;
   static constexpr int kJumpTableStubSlotSize = 6 * kInstrSize;
 #elif V8_TARGET_ARCH_S390X
   static constexpr int kJumpTableLineSize = 128;
@@ -169,7 +188,11 @@ class V8_EXPORT_PRIVATE JumpTableAssembler : public MacroAssembler {
 
   void EmitRuntimeStubSlot(Address builtin_target);
 
-  void EmitJumpSlot(Address target);
+  // Emit instructions needed to initialize a jump slot.
+  // This must be patched with an address, before it is used.
+  void InitializeJumpSlot();
+  // Patch an existing jump slot to a new target.
+  void PatchJumpSlot(Address target);
 
   void NopBytes(int bytes);
 };
