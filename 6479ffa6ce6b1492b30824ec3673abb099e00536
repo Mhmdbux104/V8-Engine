@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f74fbd3d_0525ce2f",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-06-07T03:48:40Z",
+      "side": 1,
+      "message": "That\u0027s what the original `PrintStack()` did - printing the stack to stdout. But when it\u0027s going to crash, it seems more reasonable to print to stderr, like what is being done in other places of the serializer, hence the overload.\n\nShould I remove the overload?",
+      "parentUuid": "88faa7a6_34d44599",
+      "range": {
+        "startLine": 118,
+        "startChar": 43,
+        "endLine": 118,
+        "endChar": 52
+      },
+      "revId": "6479ffa6ce6b1492b30824ec3673abb099e00536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "98151e45_d76e77aa",
         "filename": "src/snapshot/startup-serializer.cc",
         "patchSetId": 1
