@@ -1,0 +1,181 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b509031f_bcff3e83",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2407,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-07T11:03:55Z",
+      "side": 1,
+      "message": "Let\u0027s remove these checks in favor of:",
+      "revId": "d22bdb32fe461cc9f9dbc42a8bb1d227a3914216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d0abec4_32e1d676",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2412,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-07T11:03:55Z",
+      "side": 1,
+      "message": "DCHECK_EQ(0, offsetof(StubCache::Entry, key));",
+      "revId": "d22bdb32fe461cc9f9dbc42a8bb1d227a3914216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9286c5c_099d5baa",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2419,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-07T11:03:55Z",
+      "side": 1,
+      "message": "offsetof(StubCache::Entry, map)",
+      "range": {
+        "startLine": 2419,
+        "startChar": 50,
+        "endLine": 2419,
+        "endChar": 65
+      },
+      "revId": "d22bdb32fe461cc9f9dbc42a8bb1d227a3914216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e465eebc_76d26256",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2424,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-07T11:03:55Z",
+      "side": 1,
+      "message": "offsetof(StubCache::Entry, value)",
+      "range": {
+        "startLine": 2424,
+        "startChar": 50,
+        "endLine": 2424,
+        "endChar": 61
+      },
+      "revId": "d22bdb32fe461cc9f9dbc42a8bb1d227a3914216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76e4f46a_aa33d268",
+        "filename": "src/ic/stub-cache.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-07T11:03:55Z",
+      "side": 1,
+      "message": "Why not !primary-\u003emap.IsSmi() ?",
+      "range": {
+        "startLine": 97,
+        "startChar": 6,
+        "endLine": 97,
+        "endChar": 35
+      },
+      "revId": "d22bdb32fe461cc9f9dbc42a8bb1d227a3914216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee81ebcd_64d95708",
+        "filename": "src/ic/stub-cache.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-07T11:03:55Z",
+      "side": 1,
+      "message": "StrongTaggedValue(Smi::zero())",
+      "range": {
+        "startLine": 140,
+        "startChar": 22,
+        "endLine": 140,
+        "endChar": 62
+      },
+      "revId": "d22bdb32fe461cc9f9dbc42a8bb1d227a3914216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "091abd61_607ffde7",
+        "filename": "src/ic/stub-cache.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-07T11:03:55Z",
+      "side": 1,
+      "message": "StrongTaggedValue(Smi::zero())",
+      "revId": "d22bdb32fe461cc9f9dbc42a8bb1d227a3914216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6c66ca4_73665272",
+        "filename": "src/objects/tagged-value.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-07T11:03:55Z",
+      "side": 1,
+      "message": "Could you please make it a constructor instead.",
+      "revId": "d22bdb32fe461cc9f9dbc42a8bb1d227a3914216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a833c196_666dd416",
+        "filename": "src/objects/tagged-value.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-07T11:03:55Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "d22bdb32fe461cc9f9dbc42a8bb1d227a3914216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
