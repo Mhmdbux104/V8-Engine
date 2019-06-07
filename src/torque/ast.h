@@ -75,7 +75,8 @@ namespace torque {
   V(ExternConstDeclaration)               \
   V(NamespaceDeclaration)                 \
   V(ConstDeclaration)                     \
-  V(CppIncludeDeclaration)
+  V(CppIncludeDeclaration)                \
+  V(TorqueImportDeclaration)
 
 #define AST_CALLABLE_NODE_KIND_LIST(V) \
   V(TorqueMacroDeclaration)            \
@@ -1063,6 +1064,13 @@ struct CppIncludeDeclaration : Declaration {
   CppIncludeDeclaration(SourcePosition pos, std::string include_path)
       : Declaration(kKind, pos), include_path(std::move(include_path)) {}
   std::string include_path;
+};
+
+struct TorqueImportDeclaration : Declaration {
+  DEFINE_AST_NODE_LEAF_BOILERPLATE(TorqueImportDeclaration)
+  TorqueImportDeclaration(SourcePosition pos, std::string import_path)
+      : Declaration(kKind, pos), import_path(std::move(import_path)) {}
+  std::string import_path;
 };
 
 #define ENUM_ITEM(name)                     \
