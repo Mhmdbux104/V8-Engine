@@ -501,10 +501,21 @@ Handle<Code> Assembler::code_target_object_handle_at(Address pc) {
   }
 }
 
-Handle<HeapObject> Assembler::compressed_embedded_object_handle_at(Address pc) {
+uint64_t Assembler::constant_pool_entry_referenced_from(Address pc) {
   Instruction* instr = reinterpret_cast<Instruction*>(pc);
-  CHECK(!instr->IsLdrLiteralX());
-  return GetCompressedEmbeddedObject(ReadUnalignedValue<int32_t>(pc));
+  CHECK(instr->IsLdrLiteralX());
+  return Memory<intptr_t>(target_pointer_address_at(pc));
+}
+
+void Assembler::set_constant_pool_entry_referenced_from(Address pc,
+                                                        uint64_t data) {
+  Instruction* instr = reinterpret_cast<Instruction*>(pc);
+  CHECK(instr->IsLdrLiteralX());
+  Memory<uint64_t>(target_pointer_address_at(pc)) = data;
+}
+
+Handle<HeapObject> Assembler::target_object_handle_at(Address pc) {
+  return GetEmbeddedObject(Assembler::constant_pool_entry_referenced_from(pc));
 }
 
 Address Assembler::runtime_entry_at(Address pc) {
@@ -635,8 +646,7 @@ HeapObject RelocInfo::target_object_no_host(Isolate* isolate) {
 
 Handle<HeapObject> RelocInfo::target_object_handle(Assembler* origin) {
   if (IsFullEmbeddedObject(rmode_)) {
-    return Handle<HeapObject>(reinterpret_cast<Address*>(
-        Assembler::target_address_at(pc_, constant_pool_)));
+    return origin->target_object_handle_at(pc_);
   } else {
     DCHECK(IsCodeTarget(rmode_));
     return origin->code_target_object_handle_at(pc_);
