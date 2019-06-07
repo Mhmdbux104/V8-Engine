@@ -299,10 +299,10 @@ bool Operand::NeedsRelocation(const Assembler* assembler) const {
 }
 
 bool ConstPool::AddSharedEntry(SharedEntryMap& entry_map, uint64_t data,
-                               int offset) {
-  auto existing = entry_map.find(data);
+                               RelocInfo::Mode rmode, int offset) {
+  auto existing = entry_map.find(std::make_pair(data, rmode));
   if (existing == entry_map.end()) {
-    entry_map[data] = static_cast<int>(entries_.size());
+    entry_map[std::make_pair(data, rmode)] = static_cast<int>(entries_.size());
     entries_.push_back(std::make_pair(data, std::vector<int>(1, offset)));
     return true;
   }
@@ -327,10 +327,11 @@ bool ConstPool::RecordEntry(intptr_t data, RelocInfo::Mode mode) {
   }
 
   if (RelocInfo::IsShareableRelocMode(mode)) {
-    write_reloc_info = AddSharedEntry(shared_entries_, raw_data, offset);
+    write_reloc_info = AddSharedEntry(shared_entries_, raw_data, mode, offset);
   } else if (mode == RelocInfo::CODE_TARGET && raw_data != 0) {
     // A zero data value is a placeholder and must not be shared.
-    write_reloc_info = AddSharedEntry(handle_to_index_map_, raw_data, offset);
+    write_reloc_info =
+        AddSharedEntry(handle_to_index_map_, raw_data, mode, offset);
   } else {
     entries_.push_back(std::make_pair(raw_data, std::vector<int>(1, offset)));
   }

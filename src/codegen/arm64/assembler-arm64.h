@@ -203,11 +203,12 @@ class ConstPool {
   void EmitGuard();
   void EmitEntries();
 
-  using SharedEntryMap = std::map<uint64_t, int>;
+  using SharedEntryMap = std::map<std::pair<uint64_t, RelocInfo::Mode>, int>;
   // Adds a shared entry to entries_, using 'entry_map' to determine whether we
   // already track this entry. Returns true if this is the first time we add
   // this entry, false otherwise.
-  bool AddSharedEntry(SharedEntryMap& entry_map, uint64_t data, int offset);
+  bool AddSharedEntry(SharedEntryMap& entry_map, uint64_t data,
+                      RelocInfo::Mode rmode, int offset);
 
   Assembler* assm_;
   // Keep track of the first instruction requiring a constant pool entry

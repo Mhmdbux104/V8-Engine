@@ -649,6 +649,15 @@ NativeModule::NativeModule(WasmEngine* engine, const WasmFeatures& enabled,
     WasmCodeRefScope code_ref_scope;
     jump_table_ = CreateEmptyJumpTable(
         JumpTableAssembler::SizeForNumberOfSlots(num_wasm_functions));
+
+    for (unsigned i = 0; i < num_wasm_functions; ++i) {
+      // Initialize jump table.
+      JumpTableAssembler::InitializeJumpTableSlot(
+          jump_table_->instruction_start(), i, WasmCode::kNoFlushICache);
+    }
+
+    FlushInstructionCache(jump_table_->instructions().begin(),
+                          jump_table_->instructions().size());
   }
 }
 
@@ -665,6 +674,15 @@ void NativeModule::ReserveCodeTableForTesting(uint32_t max_functions) {
   // Re-allocate jump table.
   jump_table_ = CreateEmptyJumpTable(
       JumpTableAssembler::SizeForNumberOfSlots(max_functions));
+
+  for (unsigned i = 0; i < max_functions; ++i) {
+    // Initialize jump table.
+    JumpTableAssembler::InitializeJumpTableSlot(
+        jump_table_->instruction_start(), i, WasmCode::kNoFlushICache);
+  }
+
+  FlushInstructionCache(jump_table_->instructions().begin(),
+                        jump_table_->instructions().size());
 }
 
 void NativeModule::LogWasmCodes(Isolate* isolate) {
@@ -985,7 +1003,7 @@ WasmCode* NativeModule::PublishCodeLocked(std::unique_ptr<WasmCode> code) {
     if (update_jump_table) {
       JumpTableAssembler::PatchJumpTableSlot(
           jump_table_->instruction_start(), slot_idx, code->instruction_start(),
-          WasmCode::kFlushICache);
+          JumpTableAssembler::FlushOnPatch);
     }
 
     code->RegisterTrapHandlerData();
