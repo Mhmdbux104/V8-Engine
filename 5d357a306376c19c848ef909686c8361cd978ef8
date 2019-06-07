@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03dfd17c_dcbfe219",
+        "filename": "src/codegen/arm64/assembler-arm64-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2019-06-07T14:26:22Z",
+      "side": 1,
+      "message": "Why intptr_t? The function returns uint64_t.",
+      "revId": "5d357a306376c19c848ef909686c8361cd978ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc85846b_f127cf22",
+        "filename": "src/codegen/arm64/assembler-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2019-06-07T14:26:22Z",
+      "side": 1,
+      "message": "Have you considered making this return an EmbeddedObjectIndex instead? (Similarly for the setter).\n\nIn that case, it would make sense to change the name to mention embedded objects specifically, but I think it might make the switch to 32-bit entries simpler.",
+      "revId": "5d357a306376c19c848ef909686c8361cd978ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da141710_33286b64",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2019-06-07T14:26:22Z",
+      "side": 1,
+      "message": "Nit: an assemblers -\u003e an assembler",
+      "revId": "5d357a306376c19c848ef909686c8361cd978ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
