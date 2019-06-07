@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7596d14_d5d4639f",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1877,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-06-07T13:47:27Z",
+      "side": 1,
+      "message": "This pattern repeats multiple times now. I think it would be better to have this logic inside of TypeCheckFallThru(), and if it is too expensive to inline that whole function, then have a wrapper function.",
+      "revId": "e715f8b692ce14d3c9853bef690ea9a1e21a70fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "944732e4_0ddd255e",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1960,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-06-07T13:47:27Z",
+      "side": 1,
+      "message": "I think this would be clearer if we always call (a perhaps partially-inlined) TypeCheckBranch, and it returns an enum of {kReachable, kUnreachable, or kError}, and in the case of validate\u003d\u003dfalse, it only checks reachability.",
+      "revId": "e715f8b692ce14d3c9853bef690ea9a1e21a70fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a054783_24714536",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2886,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-06-07T13:47:27Z",
+      "side": 1,
+      "message": "AFAICT the {restore_typed_stack} parameter is always a constant at the call site. In that case, I think it would be much clearer to have two different methods.",
+      "revId": "e715f8b692ce14d3c9853bef690ea9a1e21a70fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c20603a_1c8fcf22",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2887,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-06-07T13:47:27Z",
+      "side": 1,
+      "message": "I think this would be clearer without a default value.",
+      "revId": "e715f8b692ce14d3c9853bef690ea9a1e21a70fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85720d8d_9540430b",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2956,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-06-07T13:47:27Z",
+      "side": 1,
+      "message": "I don\u0027t quite understand the reason for this change. It just makes this routine less robust, because now instead of being a no-op when {validate} is false, it will crash (in debug mode--in release mode, who knows). This means it assumes more from the calling context than before, and doesn\u0027t catch any real bugs.",
+      "revId": "e715f8b692ce14d3c9853bef690ea9a1e21a70fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
