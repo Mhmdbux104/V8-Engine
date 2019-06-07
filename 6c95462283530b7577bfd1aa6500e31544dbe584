@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c3464f50_3295da39",
+        "filename": "src/strings/string-builder-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-06-07T05:20:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "997192a7_11ef1b07",
+      "revId": "6c95462283530b7577bfd1aa6500e31544dbe584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c7a7925f_e1cc7194",
         "filename": "src/strings/string-builder.cc",
         "patchSetId": 3
@@ -51,6 +69,24 @@
       "revId": "6c95462283530b7577bfd1aa6500e31544dbe584",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98716bb1_1ed38d63",
+        "filename": "src/strings/string-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-06-07T05:20:02Z",
+      "side": 1,
+      "message": "16 is rather arbitrary, yes. Bumping it up or down did not have much impact on the micro benchmarks.\n\nRelaxed the condition as Yang suggested and updated comments and CL description accordingly.",
+      "parentUuid": "44e418f5_226f3157",
+      "revId": "6c95462283530b7577bfd1aa6500e31544dbe584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
