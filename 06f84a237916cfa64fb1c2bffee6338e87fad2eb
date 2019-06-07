@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb546077_1ccb772e",
+        "filename": "src/codegen/arm64/assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1334495
+      },
+      "writtenOn": "2019-06-07T14:28:07Z",
+      "side": 1,
+      "message": "See comment in header file about this change.",
+      "revId": "06f84a237916cfa64fb1c2bffee6338e87fad2eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a82885c_b830fd29",
+        "filename": "src/codegen/arm64/assembler-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1334495
+      },
+      "writtenOn": "2019-06-07T14:28:07Z",
+      "side": 1,
+      "message": "This change and the matching change in assembler-arm64.cc, look to be fixed in Sigurd\u0027s review: https://chromium-review.googlesource.com/c/v8/v8/+/1645316\n\nThe ConstantPoolKey in that review is a part of RelocInfo::Mode and data, similar to I have done here.\n\nThe wasm-reloc-sharing.js test tests this.",
+      "revId": "06f84a237916cfa64fb1c2bffee6338e87fad2eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
