@@ -522,8 +522,8 @@ extern class PrototypeInfo extends Struct {
   prototype_users: WeakArrayList | Zero;
   registry_slot: Smi;
   validity_cell: Object;
-  @noVerifier object_create_map: Smi | WeakArrayList;
   bit_field: Smi;
+  weak object_create_map: Map | Undefined;
 }
 
 extern class Script extends Struct {
@@ -579,7 +579,14 @@ extern class JSBoundFunction extends JSObject {
   bound_arguments: FixedArray;
 }
 
-type Callable = JSFunction | JSBoundFunction | JSProxy;
+// A function built with InstantiateFunction for the public API.
+type CallableApiObject extends HeapObject;
+
+// A JSProxy with the callable bit set.
+type CallableJSProxy extends JSProxy;
+
+type Callable =
+    JSFunction | JSBoundFunction | CallableJSProxy | CallableApiObject;
 
 extern operator '.length_intptr' macro LoadAndUntagFixedArrayBaseLength(
     FixedArrayBase): intptr;
@@ -1172,7 +1179,7 @@ extern class PromiseReaction extends Struct {
 extern class PromiseReactionJobTask extends Microtask {
   argument: Object;
   context: Context;
-  @noVerifier handler: Callable | Undefined;
+  handler: Callable | Undefined;
   promise_or_capability: JSPromise | PromiseCapability | Undefined;
 }
 
@@ -1282,9 +1289,8 @@ extern class DebugInfo extends Struct {
 
 extern class FeedbackVector extends HeapObject {
   shared_function_info: SharedFunctionInfo;
-  // TODO(v8:9108): currently no support for MaybeObject in Torque
-  @noVerifier optimized_code_weak_or_smi: Object;
   closure_feedback_cell_array: FixedArray;
+  weak optimized_code_weak_or_smi: Code | Smi;
   length: int32;
   invocation_count: int32;
   profiler_ticks: int32;
