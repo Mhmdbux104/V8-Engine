@@ -94,6 +94,7 @@ class DeclarationVisitor {
   static void Visit(SpecializationDeclaration* decl);
   static void Visit(ExternConstDeclaration* decl);
   static void Visit(CppIncludeDeclaration* decl);
+  static void Visit(TorqueImportDeclaration* decl);
 
   static Signature MakeSpecializedSignature(const SpecializationKey& key);
   static Callable* SpecializeImplicit(const SpecializationKey& key);

@@ -284,6 +284,12 @@ void DeclarationVisitor::Visit(CppIncludeDeclaration* decl) {
   GlobalContext::AddCppInclude(decl->include_path);
 }
 
+void DeclarationVisitor::Visit(TorqueImportDeclaration* decl) {
+  if (!SourceFileMap::FileRelativeToV8RootExists(decl->import_path)) {
+    Error("File '", decl->import_path, "' not found.");
+  }
+}
+
 void DeclarationVisitor::DeclareSpecializedTypes(const SpecializationKey& key) {
   size_t i = 0;
   const std::size_t generic_parameter_count =
