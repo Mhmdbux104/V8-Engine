@@ -3319,7 +3319,7 @@ void GenerateClassFieldVerifier(const std::string& class_name,
   // the Object type because it would not check anything beyond what we already
   // checked with VerifyPointer.
   if (f.name_and_type.type != TypeOracle::GetObjectType()) {
-    std::string type_check = f.is_weak ? value + ".IsWeakOrCleared()" : "";
+    std::string type_check = f.is_weak ? value + ".IsCleared()" : "";
     std::string strong_value =
         value + (f.is_weak ? ".GetHeapObjectOrSmi()" : "");
     for (const std::string& runtime_type : field_type->GetRuntimeTypes()) {
