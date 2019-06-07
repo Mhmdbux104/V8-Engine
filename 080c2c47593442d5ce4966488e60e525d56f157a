@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a74a382_93f35bae",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-06-07T12:53:39Z",
+      "side": 1,
+      "message": "We can\u0027t use this builder or its configuration needs to change. This one runs dchecks:\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket.appspot.com/8911312429869571440/+/steps/build/0/steps/lookup_GN_args/0/logs/gn_args/0\n\nWe\u0027d need a second builder. Probably the second builder should get the configuration of this one. And this one should be pure release.",
+      "range": {
+        "startLine": 918,
+        "startChar": 13,
+        "endLine": 918,
+        "endChar": 45
+      },
+      "revId": "080c2c47593442d5ce4966488e60e525d56f157a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
