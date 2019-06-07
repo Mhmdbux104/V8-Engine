@@ -16,6 +16,24 @@
       "revId": "4c4c8c2a6fcd1ae87b70591ea00fc8c2084a85c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "029cf1a3_6db27dea",
+        "filename": "src/builtins/builtins-constructor-gen.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-06-07T16:54:08Z",
+      "side": 1,
+      "message": "Thanks! I didn\u0027t realize this was already available in Torque, and I wasn\u0027t thrilled with these names so I\u0027m happy there\u0027s already a good name for this operation.",
+      "parentUuid": "7a381f44_68b4ce13",
+      "revId": "4c4c8c2a6fcd1ae87b70591ea00fc8c2084a85c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
