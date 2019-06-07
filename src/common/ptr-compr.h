@@ -17,6 +17,12 @@ constexpr size_t kPtrComprHeapReservationSize = size_t{4} * GB;
 constexpr size_t kPtrComprIsolateRootBias = kPtrComprHeapReservationSize / 2;
 constexpr size_t kPtrComprIsolateRootAlignment = size_t{4} * GB;
 
+// Compresses full-pointer representation of a tagged value to on-heap
+// representation.
+constexpr Tagged_t CompressTagged(Address tagged) {
+  return static_cast<Tagged_t>(static_cast<uint32_t>(tagged));
+}
+
 }  // namespace internal
 }  // namespace v8
 

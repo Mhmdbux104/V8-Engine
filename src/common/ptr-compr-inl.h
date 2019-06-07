@@ -13,12 +13,6 @@ namespace v8 {
 namespace internal {
 
 #if V8_TARGET_ARCH_64_BIT
-// Compresses full-pointer representation of a tagged value to on-heap
-// representation.
-V8_INLINE Tagged_t CompressTagged(Address tagged) {
-  return static_cast<Tagged_t>(static_cast<uint32_t>(tagged));
-}
-
 // Calculates isolate root value from any on-heap address.
 template <typename TOnHeapAddress>
 V8_INLINE Address GetIsolateRoot(TOnHeapAddress on_heap_addr);
