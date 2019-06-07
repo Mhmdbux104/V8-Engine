@@ -5,9 +5,10 @@
 #ifndef V8_OBJECTS_TAGGED_VALUE_H_
 #define V8_OBJECTS_TAGGED_VALUE_H_
 
-#include "src/objects/objects.h"
-
 #include "include/v8-internal.h"
+#include "src/common/ptr-compr.h"
+#include "src/objects/maybe-object.h"
+#include "src/objects/objects.h"
 #include "src/objects/tagged-impl.h"
 
 namespace v8 {
@@ -21,6 +22,12 @@ class StrongTaggedValue
  public:
   constexpr StrongTaggedValue() : TaggedImpl() {}
   explicit constexpr StrongTaggedValue(Tagged_t ptr) : TaggedImpl(ptr) {}
+#ifdef V8_COMPRESS_POINTERS
+  explicit constexpr StrongTaggedValue(Object o)
+      : TaggedImpl(CompressTagged(o.ptr())) {}
+#else
+  explicit constexpr StrongTaggedValue(Object o) : TaggedImpl(o.ptr()) {}
+#endif
 
   inline static Object ToObject(WITH_ROOT_PARAM(StrongTaggedValue object));
 };
@@ -32,6 +39,12 @@ class TaggedValue : public TaggedImpl<HeapObjectReferenceType::WEAK, Tagged_t> {
  public:
   constexpr TaggedValue() : TaggedImpl() {}
   explicit constexpr TaggedValue(Tagged_t ptr) : TaggedImpl(ptr) {}
+#ifdef V8_COMPRESS_POINTERS
+  explicit constexpr TaggedValue(MaybeObject o)
+      : TaggedImpl(CompressTagged(o.ptr())) {}
+#else
+  explicit constexpr TaggedValue(MaybeObject o) : TaggedImpl(o.ptr()) {}
+#endif
 
   inline static MaybeObject ToMaybeObject(WITH_ROOT_PARAM(TaggedValue object));
 };
