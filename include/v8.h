@@ -8732,6 +8732,15 @@ class V8_EXPORT V8 {
                                            const char* icu_data_file = nullptr);
 
   /**
+   * Load additional ICU data file to the ICU library bundled with V8. The
+   * embedder should only invoke this method when using the bundled ICU.
+   * Returns true on success.
+   * This function can be called multiple time during initialization stage
+   * after calling InitializeICU or InitializeICUDefaultLocation.
+   */
+  static bool LoadICUDataFile(const char* icu_data_file);
+
+  /**
    * Initialize the external startup data. The embedder only needs to
    * invoke this method when external startup data was enabled in a build.
    *
