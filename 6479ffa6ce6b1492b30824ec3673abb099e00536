@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "26f6a5ff_e1f790b1",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-06-07T07:18:27Z",
+      "side": 1,
+      "message": "I see. That\u0027s fine then. Please also consider my other comment.",
+      "parentUuid": "f74fbd3d_0525ce2f",
+      "range": {
+        "startLine": 118,
+        "startChar": 43,
+        "endLine": 118,
+        "endChar": 52
+      },
+      "revId": "6479ffa6ce6b1492b30824ec3673abb099e00536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "98151e45_d76e77aa",
         "filename": "src/snapshot/startup-serializer.cc",
         "patchSetId": 1
