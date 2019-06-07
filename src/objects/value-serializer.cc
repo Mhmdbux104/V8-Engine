@@ -22,6 +22,7 @@
 #include "src/objects/objects-inl.h"
 #include "src/objects/oddball-inl.h"
 #include "src/objects/ordered-hash-table-inl.h"
+#include "src/objects/property-descriptor.h"
 #include "src/objects/smi.h"
 #include "src/objects/transitions-inl.h"
 #include "src/snapshot/code-serializer.h"
@@ -161,6 +162,7 @@ enum class SerializationTag : uint8_t {
   // A transferred WebAssembly.Memory object. maximumPages:int32_t, then by
   // SharedArrayBuffer tag and its data.
   kWasmMemoryTransfer = 'm',
+  kError = 'e',
 };
 
 namespace {
@@ -519,6 +521,8 @@ Maybe<bool> ValueSerializer::WriteJSReceiver(Handle<JSReceiver> receiver) {
     case JS_TYPED_ARRAY_TYPE:
     case JS_DATA_VIEW_TYPE:
       return WriteJSArrayBufferView(JSArrayBufferView::cast(*receiver));
+    case JS_ERROR_TYPE:
+      return WriteJSError(Handle<JSObject>::cast(receiver));
     case WASM_MODULE_TYPE: {
       auto enabled_features = wasm::WasmFeaturesFromIsolate(isolate_);
       if (!FLAG_wasm_disable_structured_cloning || enabled_features.threads) {
@@ -871,6 +875,68 @@ Maybe<bool> ValueSerializer::WriteJSArrayBufferView(JSArrayBufferView view) {
   WriteVarint(static_cast<uint8_t>(tag));
   WriteVarint(static_cast<uint32_t>(view.byte_offset()));
   WriteVarint(static_cast<uint32_t>(view.byte_length()));
+  return ThrowIfOutOfMemory();
+}
+
+Maybe<bool> ValueSerializer::WriteJSError(Handle<JSObject> error) {
+  ErrorPrototype prototype_to_pass = ErrorPrototype::kError;
+
+  MaybeHandle<String> maybe_message;
+  Handle<Object> stack;
+  MaybeHandle<String> maybe_stack_string;
+  PropertyDescriptor message_desc;
+  Maybe<bool> message_found = JSReceiver::GetOwnPropertyDescriptor(
+      isolate_, error, isolate_->factory()->message_string(), &message_desc);
+  MAYBE_RETURN(message_found, Nothing<bool>());
+
+  if (message_found.FromJust() &&
+      PropertyDescriptor::IsDataDescriptor(&message_desc)) {
+    maybe_message = Object::ToString(isolate_, message_desc.value());
+    if (maybe_message.is_null()) {
+      return Nothing<bool>();
+    }
+  }
+
+  if (!Object::GetProperty(isolate_, error, isolate_->factory()->stack_string())
+           .ToHandle(&stack)) {
+    return Nothing<bool>();
+  }
+  if (stack->IsString()) {
+    maybe_stack_string = Handle<String>::cast(stack);
+  }
+
+  Handle<HeapObject> prototype;
+  if (!JSObject::GetPrototype(isolate_, error).ToHandle(&prototype)) {
+    return Nothing<bool>();
+  }
+
+  if (*prototype == isolate_->eval_error_function()->prototype()) {
+    prototype_to_pass = ErrorPrototype::kEvalError;
+  } else if (*prototype == isolate_->range_error_function()->prototype()) {
+    prototype_to_pass = ErrorPrototype::kRangeError;
+  } else if (*prototype == isolate_->reference_error_function()->prototype()) {
+    prototype_to_pass = ErrorPrototype::kReferenceError;
+  } else if (*prototype == isolate_->syntax_error_function()->prototype()) {
+    prototype_to_pass = ErrorPrototype::kSyntaxError;
+  } else if (*prototype == isolate_->type_error_function()->prototype()) {
+    prototype_to_pass = ErrorPrototype::kTypeError;
+  } else if (*prototype == isolate_->uri_error_function()->prototype()) {
+    prototype_to_pass = ErrorPrototype::kUriError;
+  }
+
+  WriteTag(SerializationTag::kError);
+  WriteVarint(static_cast<uint8_t>(prototype_to_pass));
+  WriteVarint(static_cast<uint8_t>(!maybe_message.is_null()));
+  Handle<String> message;
+  if (maybe_message.ToHandle(&message)) {
+    WriteString(message);
+  }
+  WriteVarint(static_cast<uint8_t>(!maybe_stack_string.is_null()));
+  Handle<String> stack_string;
+  if (maybe_stack_string.ToHandle(&stack_string)) {
+    WriteString(stack_string);
+  }
+
   return ThrowIfOutOfMemory();
 }
 
@@ -1256,6 +1322,8 @@ MaybeHandle<Object> ValueDeserializer::ReadObjectInternal() {
       const bool is_shared = true;
       return ReadJSArrayBuffer(is_shared);
     }
+    case SerializationTag::kError:
+      return ReadJSError();
     case SerializationTag::kWasmModule:
       return ReadWasmModule();
     case SerializationTag::kWasmModuleTransfer:
@@ -1766,6 +1834,76 @@ MaybeHandle<JSArrayBufferView> ValueDeserializer::ReadJSArrayBufferView(
       allocation_);
   AddObjectWithID(id, typed_array);
   return typed_array;
+}
+
+MaybeHandle<Object> ValueDeserializer::ReadJSError() {
+  Handle<Object> message = isolate_->factory()->undefined_value();
+  Handle<Object> stack = isolate_->factory()->undefined_value();
+  Handle<Object> no_caller;
+
+  uint8_t prototype;
+  uint8_t has_message;
+  uint8_t has_stack;
+  if (!ReadVarint<uint8_t>().To(&prototype) ||
+      !ReadVarint<uint8_t>().To(&has_message)) {
+    return MaybeHandle<JSObject>();
+  }
+  if (has_message) {
+    Handle<String> message_string;
+    if (!ReadString().ToHandle(&message_string)) {
+      return MaybeHandle<JSObject>();
+    }
+    message = message_string;
+  }
+  if (!ReadVarint<uint8_t>().To(&has_stack)) {
+    return MaybeHandle<JSObject>();
+  }
+  if (has_stack) {
+    Handle<String> stack_string;
+    if (!ReadString().ToHandle(&stack_string)) {
+      return MaybeHandle<JSObject>();
+    }
+    stack = stack_string;
+  }
+
+  auto constructor = isolate_->error_function();
+  switch (static_cast<ValueSerializer::ErrorPrototype>(prototype)) {
+    case ValueSerializer::ErrorPrototype::kError:
+      break;
+    case ValueSerializer::ErrorPrototype::kEvalError:
+      constructor = isolate_->eval_error_function();
+      break;
+    case ValueSerializer::ErrorPrototype::kRangeError:
+      constructor = isolate_->range_error_function();
+      break;
+    case ValueSerializer::ErrorPrototype::kReferenceError:
+      constructor = isolate_->reference_error_function();
+      break;
+    case ValueSerializer::ErrorPrototype::kSyntaxError:
+      constructor = isolate_->syntax_error_function();
+      break;
+    case ValueSerializer::ErrorPrototype::kTypeError:
+      constructor = isolate_->type_error_function();
+      break;
+    case ValueSerializer::ErrorPrototype::kUriError:
+      constructor = isolate_->uri_error_function();
+      break;
+  }
+
+  Handle<Object> error;
+  if (!ErrorUtils::Construct(isolate_, constructor, constructor, message,
+                             SKIP_NONE, no_caller, false)
+           .ToHandle(&error)) {
+    return MaybeHandle<Object>();
+  }
+
+  if (Object::SetProperty(
+          isolate_, error, isolate_->factory()->stack_trace_symbol(), stack,
+          StoreOrigin::kMaybeKeyed, Just(ShouldThrow::kThrowOnError))
+          .is_null()) {
+    return MaybeHandle<Object>();
+  }
+  return error;
 }
 
 MaybeHandle<JSObject> ValueDeserializer::ReadWasmModuleTransfer() {
