@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "9d0d9e8c_2163a8f2",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3068,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-06-07T06:49:21Z",
+      "side": 1,
+      "message": "nit: store categories_[type] in a local",
+      "range": {
+        "startLine": 3068,
+        "startChar": 6,
+        "endLine": 3068,
+        "endChar": 17
+      },
+      "revId": "712c6d32ce2fe43d4e9b2e11330bc9cff4a99b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a49944b_69edb8c6",
+        "filename": "test/cctest/heap/heap-tester.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-06-07T06:49:21Z",
+      "side": 1,
+      "message": "nit: Not for this CL: We usually use a lexical sort for macros, so this could be fixed.",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 34
+      },
+      "revId": "712c6d32ce2fe43d4e9b2e11330bc9cff4a99b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f679f96_619ba68f",
+        "filename": "test/cctest/heap/test-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-06-07T06:49:21Z",
+      "side": 1,
+      "message": "not for this CL: Would it make sense to think about how we could \"unit test\" such things? E.g., we have our unit tests that set up a full Isolate. We could think about tests that set up an AlwaysAllocateScope() and then operate on the Space/Page/FreeList using the Allocation/Free methods.\n\nIf this is not feasible, maybe at least create another .cc test file and let tests share the constants like tiny object sizes etc.",
+      "range": {
+        "startLine": 797,
+        "startChar": 10,
+        "endLine": 797,
+        "endChar": 40
+      },
+      "revId": "712c6d32ce2fe43d4e9b2e11330bc9cff4a99b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69561143_8a2eb6f3",
+        "filename": "test/cctest/heap/test-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-06-07T06:49:21Z",
+      "side": 1,
+      "message": "nit: constexpr size_t kTinyObjectSize ....?",
+      "range": {
+        "startLine": 806,
+        "startChar": 9,
+        "endLine": 806,
+        "endChar": 22
+      },
+      "revId": "712c6d32ce2fe43d4e9b2e11330bc9cff4a99b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b78aea94_1f0f7616",
         "filename": "test/cctest/heap/test-spaces.cc",
         "patchSetId": 1
@@ -18,6 +110,53 @@
         "startChar": 25,
         "endLine": 814,
         "endChar": 38
+      },
+      "revId": "712c6d32ce2fe43d4e9b2e11330bc9cff4a99b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08703c92_9cb3d75e",
+        "filename": "test/cctest/heap/test-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-06-07T06:49:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b78aea94_1f0f7616",
+      "range": {
+        "startLine": 814,
+        "startChar": 25,
+        "endLine": 814,
+        "endChar": 38
+      },
+      "revId": "712c6d32ce2fe43d4e9b2e11330bc9cff4a99b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa965cf3_b3261049",
+        "filename": "test/cctest/heap/test-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-06-07T06:49:21Z",
+      "side": 1,
+      "message": "nit: CHECK_NULL",
+      "range": {
+        "startLine": 837,
+        "startChar": 2,
+        "endLine": 837,
+        "endChar": 7
       },
       "revId": "712c6d32ce2fe43d4e9b2e11330bc9cff4a99b17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
