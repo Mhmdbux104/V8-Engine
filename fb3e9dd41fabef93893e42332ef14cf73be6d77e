@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51ba2705_938e800d",
+        "filename": "test/unittests/compiler/decompression-elimination-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-06-07T16:11:16Z",
+      "side": 1,
+      "message": "Are these needed? We are checking for something similar that\n    EXPECT_CALL(editor, ReplaceWithValue(phi, expected_decompress, _, _));\nis testing.",
+      "range": {
+        "startLine": 332,
+        "startChar": 0,
+        "endLine": 334,
+        "endChar": 47
+      },
+      "revId": "fb3e9dd41fabef93893e42332ef14cf73be6d77e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
