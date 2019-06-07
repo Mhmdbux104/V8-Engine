@@ -315,17 +315,14 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   inline static Address target_address_at(Address pc, Address constant_pool);
 
   // Read/Modify the code target address in the branch/call instruction at pc.
-  // TODO(solanes): For the moment this does the same thing as
-  // target_address_at, but this function will return a Tagged_t instead of
-  // Address.
-  inline static Address target_compressed_address_at(Address pc,
-                                                     Address constant_pool);
+  inline static Tagged_t target_compressed_address_at(Address pc,
+                                                      Address constant_pool);
   inline static void set_target_address_at(
       Address pc, Address constant_pool, Address target,
       ICacheFlushMode icache_flush_mode = FLUSH_ICACHE_IF_NEEDED);
 
   inline static void set_target_compressed_address_at(
-      Address pc, Address constant_pool, Address target,
+      Address pc, Address constant_pool, Tagged_t target,
       ICacheFlushMode icache_flush_mode = FLUSH_ICACHE_IF_NEEDED);
 
   // Returns the handle for the code object called at 'pc'.

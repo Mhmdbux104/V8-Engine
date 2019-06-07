@@ -495,11 +495,11 @@ Address Assembler::target_address_at(Address pc, Address constant_pool) {
   }
 }
 
-Address Assembler::target_compressed_address_at(Address pc,
-                                                Address constant_pool) {
+Tagged_t Assembler::target_compressed_address_at(Address pc,
+                                                 Address constant_pool) {
   Instruction* instr = reinterpret_cast<Instruction*>(pc);
   DCHECK(instr->IsLdrLiteralW());
-  return Memory<Address>(target_pointer_address_at(pc));
+  return Memory<Tagged_t>(CompressTagged(target_pointer_address_at(pc)));
 }
 
 Handle<Code> Assembler::code_target_object_handle_at(Address pc) {
@@ -516,8 +516,9 @@ Handle<Code> Assembler::code_target_object_handle_at(Address pc) {
 
 Handle<HeapObject> Assembler::compressed_embedded_object_handle_at(Address pc) {
   Instruction* instr = reinterpret_cast<Instruction*>(pc);
-  CHECK(!instr->IsLdrLiteralX());
-  return GetCompressedEmbeddedObject(ReadUnalignedValue<int32_t>(pc));
+  CHECK(instr->IsLdrLiteralW());
+  return GetCompressedEmbeddedObject(
+      target_compressed_address_at(pc, 0 /* unused */));
 }
 
 Address Assembler::runtime_entry_at(Address pc) {
@@ -594,11 +595,11 @@ void Assembler::set_target_address_at(Address pc, Address constant_pool,
 }
 
 void Assembler::set_target_compressed_address_at(
-    Address pc, Address constant_pool, Address target,
+    Address pc, Address constant_pool, Tagged_t target,
     ICacheFlushMode icache_flush_mode) {
   Instruction* instr = reinterpret_cast<Instruction*>(pc);
   DCHECK(instr->IsLdrLiteralW());
-  Memory<Address>(target_pointer_address_at(pc)) = target;
+  Memory<Tagged_t>(target_pointer_address_at(pc)) = target;
 }
 
 int RelocInfo::target_address_size() {
@@ -648,8 +649,13 @@ Address RelocInfo::constant_pool_entry_address() {
 HeapObject RelocInfo::target_object() {
   DCHECK(IsCodeTarget(rmode_) || IsEmbeddedObjectMode(rmode_));
   if (IsCompressedEmbeddedObject(rmode_)) {
-    return HeapObject::cast(
-        Object(Assembler::target_compressed_address_at(pc_, constant_pool_)));
+    CHECK(!host_.is_null());
+    Tagged_t compressed =
+        Assembler::target_compressed_address_at(pc_, constant_pool_);
+    DCHECK(!HAS_SMI_TAG(compressed));
+    Object obj(
+        DecompressTaggedPointer(GetIsolateRoot(host_.ptr()), compressed));
+    return HeapObject::cast(obj);
   } else {
     return HeapObject::cast(
         Object(Assembler::target_address_at(pc_, constant_pool_)));
@@ -658,8 +664,11 @@ HeapObject RelocInfo::target_object() {
 
 HeapObject RelocInfo::target_object_no_host(Isolate* isolate) {
   if (IsCompressedEmbeddedObject(rmode_)) {
-    return HeapObject::cast(
-        Object(Assembler::target_compressed_address_at(pc_, constant_pool_)));
+    Tagged_t compressed =
+        Assembler::target_compressed_address_at(pc_, constant_pool_);
+    DCHECK(!HAS_SMI_TAG(compressed));
+    Object obj(DecompressTaggedPointer(isolate, compressed));
+    return HeapObject::cast(obj);
   } else {
     return target_object();
   }
@@ -670,8 +679,7 @@ Handle<HeapObject> RelocInfo::target_object_handle(Assembler* origin) {
     return Handle<HeapObject>(reinterpret_cast<Address*>(
         Assembler::target_address_at(pc_, constant_pool_)));
   } else if (IsCompressedEmbeddedObject(rmode_)) {
-    return Handle<HeapObject>(reinterpret_cast<Address*>(
-        Assembler::target_compressed_address_at(pc_, constant_pool_)));
+    return origin->compressed_embedded_object_handle_at(pc_);
   } else {
     DCHECK(IsCodeTarget(rmode_));
     return origin->code_target_object_handle_at(pc_);
@@ -684,7 +692,7 @@ void RelocInfo::set_target_object(Heap* heap, HeapObject target,
   DCHECK(IsCodeTarget(rmode_) || IsEmbeddedObjectMode(rmode_));
   if (IsCompressedEmbeddedObject(rmode_)) {
     Assembler::set_target_compressed_address_at(
-        pc_, constant_pool_, target.ptr(), icache_flush_mode);
+        pc_, constant_pool_, CompressTagged(target.ptr()), icache_flush_mode);
   } else {
     Assembler::set_target_address_at(pc_, constant_pool_, target.ptr(),
                                      icache_flush_mode);
@@ -742,8 +750,9 @@ void RelocInfo::WipeOut() {
   if (IsInternalReference(rmode_)) {
     Memory<Address>(pc_) = kNullAddress;
   } else if (IsCompressedEmbeddedObject(rmode_)) {
+    Address smi_address = Smi::FromInt(0).ptr();
     Assembler::set_target_compressed_address_at(pc_, constant_pool_,
-                                                kNullAddress);
+                                                CompressTagged(smi_address));
   } else {
     Assembler::set_target_address_at(pc_, constant_pool_, kNullAddress);
   }

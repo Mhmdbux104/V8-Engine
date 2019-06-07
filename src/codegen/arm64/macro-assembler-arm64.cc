@@ -299,6 +299,12 @@ void TurboAssembler::Mov(const Register& rd, const Operand& operand,
           return;
         } else if (operand.ImmediateRMode() ==
                    RelocInfo::COMPRESSED_EMBEDDED_OBJECT) {
+          // TODO(solanes): how to add the compressed embedded object?
+          // Handle<HeapObject> object(
+          //     reinterpret_cast<Address*>(operand.ImmediateValue()));
+          // int compressed_embedded_object_index =
+          // AddCompressedEmbeddedObject(object); IndirectLoadConstant(rd,
+          // compressed_embedded_object_index);
           Handle<HeapObject> x(
               reinterpret_cast<Address*>(operand.ImmediateValue()));
           IndirectLoadConstant(rd, x);
