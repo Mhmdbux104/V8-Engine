@@ -6,6 +6,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#include <iostream>
+#include <sstream>
 
 #include <algorithm>
 #include <fstream>
@@ -2826,6 +2828,9 @@ bool Shell::SetOptions(int argc, char* argv[]) {
     } else if (strncmp(argv[i], "--icu-data-file=", 16) == 0) {
       options.icu_data_file = argv[i] + 16;
       argv[i] = nullptr;
+    } else if (strncmp(argv[i], "--icu-extra-data-files=", 23) == 0) {
+      options.icu_extra_data_files = argv[i] + 23;
+      argv[i] = nullptr;
 #ifdef V8_USE_EXTERNAL_STARTUP_DATA
     } else if (strncmp(argv[i], "--natives_blob=", 15) == 0) {
       options.natives_blob = argv[i] + 15;
@@ -3326,6 +3331,19 @@ int Shell::Main(int argc, char* argv[]) {
   v8::base::EnsureConsoleOutput();
   if (!SetOptions(argc, argv)) return 1;
   v8::V8::InitializeICUDefaultLocation(argv[0], options.icu_data_file);
+  if (options.icu_extra_data_files) {
+    std::istringstream paths(std::string(options.icu_extra_data_files));
+    std::string path;
+    while (std::getline(paths, path, ',')) {
+      bool success = v8::V8::LoadICUDataFile(path.c_str());
+      if (success) {
+        printf("LoadICUDataFile(%s) success\n", path.c_str());
+      }
+      if (!success) {
+        printf("LoadICUDataFile(%s) failed\n", path.c_str());
+      }
+    }
+  }
 
   v8::platform::InProcessStackDumping in_process_stack_dumping =
       options.disable_in_process_stack_traces
