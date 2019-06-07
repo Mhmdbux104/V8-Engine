@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5e03bca_3e12d934",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3688,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-06-07T10:57:36Z",
+      "side": 0,
+      "message": "Note that the string handling here was also dead code, since due to the explicit ToObject in bytecode we never saw string instance types here.",
+      "revId": "89dd87261c73c13cdbf120c139a264d4205df978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
