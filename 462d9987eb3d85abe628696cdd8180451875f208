@@ -34,6 +34,24 @@
       "revId": "462d9987eb3d85abe628696cdd8180451875f208",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9359a75d_bd66e86b",
+        "filename": "src/profiler/heap-profiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1113672
+      },
+      "writtenOn": "2019-06-08T16:39:30Z",
+      "side": 1,
+      "message": "Thanks Ulan, moved CollectAllAvailableGarbage after the feedback collection.",
+      "parentUuid": "bed5512a_c7290fe6",
+      "revId": "462d9987eb3d85abe628696cdd8180451875f208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
