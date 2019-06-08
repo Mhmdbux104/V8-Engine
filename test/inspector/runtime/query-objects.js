@@ -2,6 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+// Flags: --allow-natives-syntax --expose-gc --opt --no-always-opt
+
 let {session, contextGroup, Protocol} =
   InspectorTest.start('Checks Runtime.queryObjects');
 
@@ -118,6 +120,32 @@ InspectorTest.runAsyncTestSuite([
     session.disconnect();
   },
 
+  async function testQueryObjectsWithFeedbackVector() {
+    let contextGroup = new InspectorTest.ContextGroup();
+    let session = contextGroup.connect();
+    let Protocol = session.Protocol;
+
+    let {result:{result:{objectId}}} = await Protocol.Runtime.evaluate({
+      expression: 'Object.prototype',
+    });
+    let countBefore = await countObjects(session, objectId);
+    await Protocol.Runtime.evaluate({
+      returnByValue: true,
+      expression: `
+        const returnAnArray = () => {
+          [42];
+          {foo: 'bar'};
+          [1,2,3];
+        }
+        %EnsureFeedbackVectorForFunction(returnAnArray);
+        returnAnArray();
+      `
+    });
+    let countAfter = await countObjects(session, objectId);
+    InspectorTest.log('Before/After difference: ' + (countAfter - countBefore));
+    session.disconnect();
+  },
+
   async function testWithObjectGroup() {
     let contextGroup = new InspectorTest.ContextGroup();
     let session = contextGroup.connect();
@@ -173,4 +201,19 @@ async function queryObjects(sesion, prototypeObjectId, name) {
   });
   InspectorTest.log('Dump each object constructor name.');
   InspectorTest.logMessage(value);
+}
+
+async function countObjects(session, prototypeObjectId) {
+  let {result:{objects}} = await session.Protocol.Runtime.queryObjects({
+    prototypeObjectId
+  });
+  let {result:{result:{value}}} = await session.Protocol.Runtime.callFunctionOn({
+    objectId: objects.objectId,
+    functionDeclaration: `function() { return this.length; }`,
+    returnByValue: true
+  });
+  await session.Protocol.Runtime.releaseObject({
+    objectId: objects.objectId,
+  });
+  return value;
 }
