@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2971b2f2_a2f3d947",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2647,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-06-08T17:01:33Z",
+      "side": 1,
+      "message": "Working on the optimization of that independently via http://doc/1uvx1WDSmQJDpfj-BRiAscLju9eilJJBPXhc6BGfSlIk\n\nRegarding the {constructor}: it is the correct one, since {...o} must always produce an Object instance, independent of the source.\n\nAlso note that we\u0027re already hitting the FastAssign case anyways.",
+      "parentUuid": "10df9912_33143764",
+      "revId": "9e2e2526728a5266e90f70c191fbf6cffae28aae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ab2482fa_dc8533a6",
         "filename": "src/ic/ic.cc",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "68236b9c_fc71e5b8",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2682,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-06-08T17:01:33Z",
+      "side": 1,
+      "message": "Right. This way it was a bit more uniform. I\u0027m planning on merging all this custom logic into the regular IC class machinery that we use otherwise, and there receiver_map is always HeapNumber map for Smis.",
+      "parentUuid": "ab2482fa_dc8533a6",
+      "revId": "9e2e2526728a5266e90f70c191fbf6cffae28aae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9611b175_14a9855a",
         "filename": "src/ic/ic.cc",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2019-06-07T11:40:20Z",
       "side": 1,
       "message": "Maybe the code will be nicer if write it like:\n  if (!source-\u003eIsSmi() \u0026\u0026 !nexus.IsMegamorphic()) {\n    Handle\u003cMap\u003e source_map \u003d ...;\n    if (CanFastCloneObject(source_map)) {\n      // fast path\n      return\n    }\n  }\n  // Migrate to slow mode.\n  ...",
+      "revId": "9e2e2526728a5266e90f70c191fbf6cffae28aae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eeca98a1_c8fe02c0",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2685,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-06-08T17:01:33Z",
+      "side": 1,
+      "message": "Good point. Did that!",
+      "parentUuid": "9611b175_14a9855a",
       "revId": "9e2e2526728a5266e90f70c191fbf6cffae28aae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
