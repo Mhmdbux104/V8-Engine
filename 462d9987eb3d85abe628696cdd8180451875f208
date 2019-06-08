@@ -16,6 +16,24 @@
       "revId": "462d9987eb3d85abe628696cdd8180451875f208",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bed5512a_c7290fe6",
+        "filename": "src/profiler/heap-profiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-06-08T09:10:24Z",
+      "side": 1,
+      "message": "Clearing type feedback will change the performance profile of the application: hot functions either will not be optimized or will be optimized for generic case, so they will be slower.\n\nalph@, is that acceptable for QueryObjects?\n\nIf so, I would suggest to call CollectAllAvailableGarbage after clearing the type feedback, so that we also get rid of other objects retained by the type feedback.",
+      "parentUuid": "62d7e303_6936e4b7",
+      "revId": "462d9987eb3d85abe628696cdd8180451875f208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
