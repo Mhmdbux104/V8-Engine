@@ -304,13 +304,9 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
                        Representation representation, Node* value,
                        Label* bailout);
 
-  void EmitFastElementsBoundsCheck(Node* object, Node* elements,
-                                   Node* intptr_index,
-                                   Node* is_jsarray_condition, Label* miss);
   void EmitElementLoad(Node* object, Node* elements_kind,
-                       SloppyTNode<IntPtrT> key, Node* is_jsarray_condition,
-                       Label* if_hole, Label* rebox_double,
-                       Variable* var_double_value,
+                       SloppyTNode<IntPtrT> key, Label* if_hole,
+                       Label* rebox_double, Variable* var_double_value,
                        Label* unimplemented_elements_kind, Label* out_of_bounds,
                        Label* miss, ExitPoint* exit_point,
                        LoadAccessMode access_mode = LoadAccessMode::kLoad);
