@@ -53,55 +53,6 @@ template void StringBuilderConcatHelper<uc16>(String special, uc16* sink,
                                               FixedArray fixed_array,
                                               int array_length);
 
-int StringBuilderConcatLength(int special_length, FixedArray fixed_array,
-                              int array_length, bool* one_byte) {
-  DisallowHeapAllocation no_gc;
-  int position = 0;
-  for (int i = 0; i < array_length; i++) {
-    int increment = 0;
-    Object elt = fixed_array.get(i);
-    if (elt.IsSmi()) {
-      // Smi encoding of position and length.
-      int smi_value = Smi::ToInt(elt);
-      int pos;
-      int len;
-      if (smi_value > 0) {
-        // Position and length encoded in one smi.
-        pos = StringBuilderSubstringPosition::decode(smi_value);
-        len = StringBuilderSubstringLength::decode(smi_value);
-      } else {
-        // Position and length encoded in two smis.
-        len = -smi_value;
-        // Get the position and check that it is a positive smi.
-        i++;
-        if (i >= array_length) return -1;
-        Object next_smi = fixed_array.get(i);
-        if (!next_smi.IsSmi()) return -1;
-        pos = Smi::ToInt(next_smi);
-        if (pos < 0) return -1;
-      }
-      DCHECK_GE(pos, 0);
-      DCHECK_GE(len, 0);
-      if (pos > special_length || len > special_length - pos) return -1;
-      increment = len;
-    } else if (elt.IsString()) {
-      String element = String::cast(elt);
-      int element_length = element.length();
-      increment = element_length;
-      if (*one_byte && !element.IsOneByteRepresentation()) {
-        *one_byte = false;
-      }
-    } else {
-      return -1;
-    }
-    if (increment > String::kMaxLength - position) {
-      return kMaxInt;  // Provoke throw on allocation.
-    }
-    position += increment;
-  }
-  return position;
-}
-
 FixedArrayBuilder::FixedArrayBuilder(Isolate* isolate, int initial_capacity)
     : array_(isolate->factory()->NewFixedArrayWithHoles(initial_capacity)),
       length_(0),
@@ -153,12 +104,6 @@ void FixedArrayBuilder::Add(Smi value) {
 }
 
 int FixedArrayBuilder::capacity() { return array_->length(); }
-
-Handle<JSArray> FixedArrayBuilder::ToJSArray(Handle<JSArray> target_array) {
-  JSArray::SetContent(target_array, array_);
-  target_array->set_length(Smi::FromInt(length_));
-  return target_array;
-}
 
 ReplacementStringBuilder::ReplacementStringBuilder(Heap* heap,
                                                    Handle<String> subject,

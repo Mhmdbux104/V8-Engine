@@ -135,18 +135,6 @@ FixedArrayBase JSObject::elements() const {
   return FixedArrayBase::cast(array);
 }
 
-void JSObject::EnsureCanContainHeapObjectElements(Handle<JSObject> object) {
-  JSObject::ValidateElements(*object);
-  ElementsKind elements_kind = object->map().elements_kind();
-  if (!IsObjectElementsKind(elements_kind)) {
-    if (IsHoleyElementsKind(elements_kind)) {
-      TransitionElementsKind(object, HOLEY_ELEMENTS);
-    } else {
-      TransitionElementsKind(object, PACKED_ELEMENTS);
-    }
-  }
-}
-
 template <typename TSlot>
 void JSObject::EnsureCanContainElements(Handle<JSObject> object, TSlot objects,
                                         uint32_t count,

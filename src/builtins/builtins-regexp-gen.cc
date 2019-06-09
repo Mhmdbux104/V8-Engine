@@ -377,6 +377,7 @@ TNode<HeapObject> RegExpBuiltinsAssembler::RegExpExecInternal(
   GotoIf(UintPtrGreaterThan(int_last_index, int_string_length), &if_failure);
 
   // Since the RegExp has been compiled, data contains a fixed array.
+  // TODO(pwong): Shouldn't we be checking if the regexp data is undefined?
   TNode<FixedArray> data = CAST(LoadObjectField(regexp, JSRegExp::kDataOffset));
   {
     // Dispatch on the type of the RegExp.
@@ -667,7 +668,7 @@ TNode<HeapObject> RegExpBuiltinsAssembler::RegExpExecInternal(
 TNode<RegExpMatchInfo>
 RegExpBuiltinsAssembler::RegExpPrototypeExecBodyWithoutResult(
     TNode<Context> context, TNode<JSReceiver> maybe_regexp,
-    TNode<String> string, Label* if_didnotmatch, const bool is_fastpath) {
+    TNode<String> string, const bool is_fastpath, Label* if_didnotmatch) {
   if (!is_fastpath) {
     ThrowIfNotInstanceType(context, maybe_regexp, JS_REGEXP_TYPE,
                            "RegExp.prototype.exec");
@@ -782,14 +783,6 @@ RegExpBuiltinsAssembler::RegExpPrototypeExecBodyWithoutResult(
   return CAST(var_result.value());
 }
 
-TNode<RegExpMatchInfo>
-RegExpBuiltinsAssembler::RegExpPrototypeExecBodyWithoutResultFast(
-    TNode<Context> context, TNode<JSReceiver> maybe_regexp,
-    TNode<String> string, Label* if_didnotmatch) {
-  return RegExpPrototypeExecBodyWithoutResult(context, maybe_regexp, string,
-                                              if_didnotmatch, true);
-}
-
 // ES#sec-regexp.prototype.exec
 // RegExp.prototype.exec ( string )
 TNode<HeapObject> RegExpBuiltinsAssembler::RegExpPrototypeExecBody(
@@ -799,7 +792,7 @@ TNode<HeapObject> RegExpBuiltinsAssembler::RegExpPrototypeExecBody(
 
   Label if_didnotmatch(this), out(this);
   TNode<RegExpMatchInfo> match_indices = RegExpPrototypeExecBodyWithoutResult(
-      context, maybe_regexp, string, &if_didnotmatch, is_fastpath);
+      context, maybe_regexp, string, is_fastpath, &if_didnotmatch);
 
   // Successful match.
   {
@@ -1789,8 +1782,8 @@ TF_BUILTIN(RegExpPrototypeTest, RegExpBuiltinsAssembler) {
   BIND(&fast_path);
   {
     Label if_didnotmatch(this);
-    RegExpPrototypeExecBodyWithoutResult(context, receiver, string,
-                                         &if_didnotmatch, true);
+    RegExpPrototypeExecBodyWithoutResult(context, receiver, string, true,
+                                         &if_didnotmatch);
     Return(TrueConstant());
 
     BIND(&if_didnotmatch);
@@ -1815,102 +1808,38 @@ TF_BUILTIN(RegExpPrototypeTestFast, RegExpBuiltinsAssembler) {
 
   Label if_didnotmatch(this);
   CSA_ASSERT(this, IsFastRegExpWithOriginalExec(context, regexp));
-  RegExpPrototypeExecBodyWithoutResult(context, regexp, string, &if_didnotmatch,
-                                       true);
+  RegExpPrototypeExecBodyWithoutResult(context, regexp, string, true,
+                                       &if_didnotmatch);
   Return(TrueConstant());
 
   BIND(&if_didnotmatch);
   Return(FalseConstant());
 }
 
-Node* RegExpBuiltinsAssembler::AdvanceStringIndex(Node* const string,
-                                                  Node* const index,
-                                                  Node* const is_unicode,
-                                                  bool is_fastpath) {
-  CSA_ASSERT(this, IsString(string));
-  CSA_ASSERT(this, IsNumberNormalized(index));
-  if (is_fastpath) CSA_ASSERT(this, TaggedIsPositiveSmi(index));
-
-  // Default to last_index + 1.
-  // TODO(pwong): Consider using TrySmiAdd for the fast path to reduce generated
-  // code.
-  Node* const index_plus_one = NumberInc(index);
-  VARIABLE(var_result, MachineRepresentation::kTagged, index_plus_one);
-
-  // Advancing the index has some subtle issues involving the distinction
-  // between Smis and HeapNumbers. There's three cases:
-  // * {index} is a Smi, {index_plus_one} is a Smi. The standard case.
-  // * {index} is a Smi, {index_plus_one} overflows into a HeapNumber.
-  //   In this case we can return the result early, because
-  //   {index_plus_one} > {string}.length.
-  // * {index} is a HeapNumber, {index_plus_one} is a HeapNumber. This can only
-  //   occur when {index} is outside the Smi range since we normalize
-  //   explicitly. Again we can return early.
-  if (is_fastpath) {
-    // Must be in Smi range on the fast path. We control the value of {index}
-    // on all call-sites and can never exceed the length of the string.
-    STATIC_ASSERT(String::kMaxLength + 2 < Smi::kMaxValue);
-    CSA_ASSERT(this, TaggedIsPositiveSmi(index_plus_one));
-  }
-
-  Label if_isunicode(this), out(this);
-  GotoIfNot(is_unicode, &out);
-
-  // Keep this unconditional (even on the fast path) just to be safe.
-  Branch(TaggedIsPositiveSmi(index_plus_one), &if_isunicode, &out);
-
-  BIND(&if_isunicode);
-  {
-    TNode<IntPtrT> const string_length = LoadStringLengthAsWord(string);
-    TNode<IntPtrT> untagged_plus_one = SmiUntag(index_plus_one);
-    GotoIfNot(IntPtrLessThan(untagged_plus_one, string_length), &out);
-
-    Node* const lead = StringCharCodeAt(string, SmiUntag(index));
-    GotoIfNot(Word32Equal(Word32And(lead, Int32Constant(0xFC00)),
-                          Int32Constant(0xD800)),
-              &out);
-
-    Node* const trail = StringCharCodeAt(string, untagged_plus_one);
-    GotoIfNot(Word32Equal(Word32And(trail, Int32Constant(0xFC00)),
-                          Int32Constant(0xDC00)),
-              &out);
-
-    // At a surrogate pair, return index + 2.
-    Node* const index_plus_two = NumberInc(index_plus_one);
-    var_result.Bind(index_plus_two);
-
-    Goto(&out);
-  }
-
-  BIND(&out);
-  return var_result.value();
-}
-
-void RegExpBuiltinsAssembler::RegExpPrototypeMatchBody(Node* const context,
-                                                       Node* const regexp,
+void RegExpBuiltinsAssembler::RegExpPrototypeMatchBody(TNode<Context> context,
+                                                       TNode<Object> regexp,
                                                        TNode<String> string,
                                                        const bool is_fastpath) {
   if (is_fastpath) CSA_ASSERT(this, IsFastRegExp(context, regexp));
 
   Node* const is_global =
-      FlagGetter(CAST(context), CAST(regexp), JSRegExp::kGlobal, is_fastpath);
+      FlagGetter(context, regexp, JSRegExp::kGlobal, is_fastpath);
 
   Label if_isglobal(this), if_isnotglobal(this);
   Branch(is_global, &if_isglobal, &if_isnotglobal);
 
   BIND(&if_isnotglobal);
   {
-    Node* const result =
-        is_fastpath
-            ? RegExpPrototypeExecBody(CAST(context), CAST(regexp), string, true)
-            : RegExpExec(context, regexp, string);
+    Node* const result = is_fastpath ? RegExpPrototypeExecBody(
+                                           context, CAST(regexp), string, true)
+                                     : RegExpExec(context, regexp, string);
     Return(result);
   }
 
   BIND(&if_isglobal);
   {
-    Node* const is_unicode = FlagGetter(CAST(context), CAST(regexp),
-                                        JSRegExp::kUnicode, is_fastpath);
+    TNode<BoolT> is_unicode = ReinterpretCast<BoolT>(
+        FlagGetter(context, regexp, JSRegExp::kUnicode, is_fastpath));
 
     StoreLastIndex(context, regexp, SmiZero(), is_fastpath);
 
@@ -1951,8 +1880,8 @@ void RegExpBuiltinsAssembler::RegExpPrototypeMatchBody(Node* const context,
         // On the fast path, grab the matching string from the raw match index
         // array.
         TNode<RegExpMatchInfo> match_indices =
-            RegExpPrototypeExecBodyWithoutResult(CAST(context), CAST(regexp),
-                                                 string, &if_didnotmatch, true);
+            RegExpPrototypeExecBodyWithoutResult(context, CAST(regexp), string,
+                                                 true, &if_didnotmatch);
 
         Label dosubstring(this), donotsubstring(this);
         Branch(var_atom.value(), &donotsubstring, &dosubstring);
@@ -2004,16 +1933,17 @@ void RegExpBuiltinsAssembler::RegExpPrototypeMatchBody(Node* const context,
         TNode<Smi> const match_length = LoadStringLengthAsSmi(match);
         GotoIfNot(SmiEqual(match_length, SmiZero()), &loop);
 
-        Node* last_index =
-            LoadLastIndex(CAST(context), CAST(regexp), is_fastpath);
+        TNode<Object> last_index = LoadLastIndex(context, regexp, is_fastpath);
+        TNode<Number> new_last_index;
         if (is_fastpath) {
           CSA_ASSERT(this, TaggedIsPositiveSmi(last_index));
+          new_last_index = AdvanceStringIndexFast(context, string,
+                                                  CAST(last_index), is_unicode);
         } else {
-          last_index = ToLength_Inline(context, last_index);
+          new_last_index = AdvanceStringIndexSlow(
+              context, string, ToLength_Inline(context, last_index),
+              is_unicode);
         }
-
-        Node* const new_last_index =
-            AdvanceStringIndex(string, last_index, is_unicode, is_fastpath);
 
         if (is_fastpath) {
           // On the fast path, we can be certain that lastIndex can never be
@@ -2033,7 +1963,7 @@ void RegExpBuiltinsAssembler::RegExpPrototypeMatchBody(Node* const context,
     {
       // Wrap the match in a JSArray.
 
-      Node* const result = array.ToJSArray(CAST(context));
+      Node* const result = array.ToJSArray(context);
       Return(result);
     }
   }
@@ -2050,7 +1980,7 @@ TF_BUILTIN(RegExpPrototypeMatch, RegExpBuiltinsAssembler) {
   ThrowIfNotJSReceiver(context, maybe_receiver,
                        MessageTemplate::kIncompatibleMethodReceiver,
                        "RegExp.prototype.@@match");
-  Node* const receiver = maybe_receiver;
+  TNode<JSReceiver> receiver = CAST(maybe_receiver);
 
   // Convert {maybe_string} to a String.
   TNode<String> const string = ToString_Inline(context, maybe_string);
@@ -2255,7 +2185,7 @@ void RegExpBuiltinsAssembler::RegExpPrototypeSearchBodyFast(
   // Call exec.
   Label if_didnotmatch(this);
   TNode<RegExpMatchInfo> match_indices = RegExpPrototypeExecBodyWithoutResult(
-      CAST(context), CAST(regexp), CAST(string), &if_didnotmatch, true);
+      CAST(context), CAST(regexp), CAST(string), true, &if_didnotmatch);
 
   // Successful match.
   {
@@ -2514,10 +2444,10 @@ void RegExpBuiltinsAssembler::RegExpPrototypeSplitBody(Node* const context,
       GotoIfNot(SmiEqual(match_to, next_search_from), &next);
       GotoIfNot(SmiEqual(match_to, last_matched_until), &next);
 
-      Node* const is_unicode = FastFlagGetter(CAST(regexp), JSRegExp::kUnicode);
-      Node* const new_next_search_from =
-          AdvanceStringIndex(string, next_search_from, is_unicode, true);
-      var_next_search_from = CAST(new_next_search_from);
+      TNode<BoolT> is_unicode = ReinterpretCast<BoolT>(
+          FastFlagGetter(CAST(regexp), JSRegExp::kUnicode));
+      var_next_search_from = AdvanceStringIndexFast(
+          CAST(context), string, next_search_from, is_unicode);
       Goto(&loop);
 
       BIND(&next);
@@ -2796,8 +2726,8 @@ TF_BUILTIN(RegExpStringIteratorPrototypeNext, RegExpStringIteratorAssembler) {
     {
       TNode<RegExpMatchInfo> match_indices =
           RegExpPrototypeExecBodyWithoutResult(context, CAST(iterating_regexp),
-                                               iterating_string, &if_no_match,
-                                               true);
+                                               iterating_string, true,
+                                               &if_no_match);
       var_match = ConstructNewResultFromMatchInfo(
           context, CAST(iterating_regexp), match_indices, iterating_string);
       var_is_fast_regexp = Int32TrueConstant();
@@ -2858,9 +2788,10 @@ TF_BUILTIN(RegExpStringIteratorPrototypeNext, RegExpStringIteratorAssembler) {
         TNode<Smi> this_index = CAST(FastLoadLastIndex(CAST(iterating_regexp)));
         CSA_ASSERT(this, TaggedIsSmi(this_index));
 
-        // 2. Let nextIndex be ! AdvanceStringIndex(S, thisIndex, fullUnicode).
-        TNode<Smi> next_index = CAST(AdvanceStringIndex(
-            iterating_string, this_index, HasUnicodeFlag(flags), true));
+        // 2. Let nextIndex be ! AdvanceStringIndex(context, S, thisIndex,
+        // fullUnicode).
+        TNode<Smi> next_index = AdvanceStringIndexFast(
+            context, iterating_string, this_index, HasUnicodeFlag(flags));
         CSA_ASSERT(this, TaggedIsSmi(next_index));
 
         // 3. Perform ? Set(R, "lastIndex", nextIndex, true).
@@ -2881,9 +2812,10 @@ TF_BUILTIN(RegExpStringIteratorPrototypeNext, RegExpStringIteratorAssembler) {
         TNode<Object> last_index = SlowLoadLastIndex(context, iterating_regexp);
         TNode<Number> this_index = ToLength_Inline(context, last_index);
 
-        // 2. Let nextIndex be ! AdvanceStringIndex(S, thisIndex, fullUnicode).
-        TNode<Object> next_index = CAST(AdvanceStringIndex(
-            iterating_string, this_index, HasUnicodeFlag(flags), false));
+        // 2. Let nextIndex be ! AdvanceStringIndex(context, S, thisIndex,
+        // fullUnicode).
+        TNode<Object> next_index = AdvanceStringIndexSlow(
+            context, iterating_string, this_index, HasUnicodeFlag(flags));
 
         // 3. Perform ? Set(R, "lastIndex", nextIndex, true).
         SlowStoreLastIndex(context, iterating_regexp, next_index);

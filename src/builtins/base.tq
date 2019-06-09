@@ -59,7 +59,7 @@ type bool generates 'TNode<BoolT>' constexpr 'bool';
 type bint generates 'TNode<BInt>' constexpr 'BInt';
 type string constexpr 'const char*';
 
-type NameDictionary extends FixedArray;
+type NameDictionary extends FixedArray generates 'TNode<NameDictionary>';
 
 type RawPtr generates 'TNode<RawPtrT>' constexpr 'void*';
 type Code extends HeapObject generates 'TNode<Code>';
@@ -581,6 +581,8 @@ const REGEXP_LAST_MATCH_INFO_INDEX: constexpr NativeContextSlot
     generates 'Context::REGEXP_LAST_MATCH_INFO_INDEX';
 const INITIAL_STRING_ITERATOR_MAP_INDEX: constexpr NativeContextSlot
     generates 'Context::INITIAL_STRING_ITERATOR_MAP_INDEX';
+const SLOW_OBJECT_WITH_NULL_PROTOTYPE_MAP: constexpr NativeContextSlot
+    generates 'Context::SLOW_OBJECT_WITH_NULL_PROTOTYPE_MAP';
 extern operator '[]' macro LoadContextElement(
     NativeContext, NativeContextSlot): Object;
 extern operator '[]=' macro StoreContextElement(
@@ -1149,7 +1151,49 @@ extern class PromiseResolveThenableJobTask extends Microtask {
   thenable: JSReceiver;
 }
 
+const kJSRegExpDatakIrregexpCaptureCountIndex:
+    constexpr int31 generates 'JSRegExp::kIrregexpCaptureCountIndex';
+const kJSRegExpDatakIrregexpCaptureNameMapIndex:
+    constexpr int31 generates 'JSRegExp::kIrregexpCaptureNameMapIndex';
+
+extern macro SwitchJSRegExpTagType(JSRegExp): never labels IfIrregexp, IfAtom,
+    IfNotCompiled;
+
 extern class JSRegExp extends JSObject {
+  CaptureCount(implicit context: Context)(): Smi {
+    try {
+      SwitchJSRegExpTagType(this) otherwise IfIrregexp, IfAtom, IfNotCompiled;
+    }
+    label IfIrregexp {
+      const data = %RawDownCast<FixedArray>(this.data);
+      return UnsafeCast<Smi>(
+          data.objects[kJSRegExpDatakIrregexpCaptureCountIndex]);
+    }
+    label IfAtom {
+      return 0;
+    }
+    label IfNotCompiled {
+      unreachable;
+    }
+  }
+  // TODO(pwong): Consider loading capture count and named map together (as they
+  // both need to check tag type).
+  // TODO(pwong): Need a "IfUnInitialized" label.
+  CaptureNameMap(implicit context: Context)(): FixedArray {
+    try {
+      SwitchJSRegExpTagType(this) otherwise IfIrregexp, IfNoNamedCaptures,
+          IfNoNamedCaptures;
+    }
+    label IfNoNamedCaptures {
+      return kEmptyFixedArray;
+    }
+    label IfIrregexp {
+      const data = UnsafeCast<FixedArray>(this.data);
+      return Cast<FixedArray>(
+          data.objects[kJSRegExpDatakIrregexpCaptureNameMapIndex])
+          otherwise return kEmptyFixedArray;
+    }
+  }
   data: FixedArray | Undefined;
   source: String | Undefined;
   flags: Smi | Undefined;
@@ -1171,6 +1215,15 @@ macro NewJSIteratorResult(implicit context: Context)(
     done
   };
 }
+
+extern operator '.unicode' macro RegExpBuiltinsAssembler::SlowFlagGetterUnicode(
+    implicit context: Context)(JSRegExp): bool;
+extern operator '.global' macro RegExpBuiltinsAssembler::SlowFlagGetterGlobal(
+    implicit context: Context)(JSRegExp): bool;
+extern operator '.lastIndex' macro RegExpBuiltinsAssembler::SlowLoadLastIndex(
+    implicit context: Context)(JSRegExp): Number;
+extern operator '.lastIndex=' macro RegExpBuiltinsAssembler::SlowStoreLastIndex(
+    implicit context: Context)(JSRegExp, Number): void;
 
 // Note: Although a condition for a FastJSRegExp is having a positive smi
 // lastIndex (see RegExpBuiltinsAssembler::BranchIfFastRegExp), it is possible
@@ -1208,6 +1261,9 @@ const kRegExpMatchInfoNumberOfCapturesIndex:
 macro GetStartOfCaptureIndex(captureIndex: constexpr int31): constexpr int31 {
   return kRegExpMatchInfoFirstCaptureIndex + (captureIndex * 2);
 }
+macro GetStartOfCaptureIndex(captureIndex: intptr): intptr {
+  return kRegExpMatchInfoFirstCaptureIndex + (captureIndex << 1);
+}
 
 @hasSameInstanceTypeAsParent
 extern class RegExpMatchInfo extends FixedArray {
@@ -1219,6 +1275,14 @@ extern class RegExpMatchInfo extends FixedArray {
   GetEndOfCapture(implicit context: Context)(captureIndex: constexpr int31):
       Smi {
     const index: constexpr int31 = GetStartOfCaptureIndex(captureIndex) + 1;
+    return UnsafeCast<Smi>(this.objects[index]);
+  }
+  GetStartOfCapture(implicit context: Context)(captureIndex: intptr): Smi {
+    const index: intptr = GetStartOfCaptureIndex(captureIndex);
+    return UnsafeCast<Smi>(this.objects[index]);
+  }
+  GetEndOfCapture(implicit context: Context)(captureIndex: intptr): Smi {
+    const index: intptr = GetStartOfCaptureIndex(captureIndex) + 1;
     return UnsafeCast<Smi>(this.objects[index]);
   }
   NumberOfCaptures(implicit context: Context)(): Smi {
@@ -1610,6 +1674,7 @@ macro Max(x: Number, y: Number): Number {
   return NumberMax(x, y);
 }
 
+extern macro TrySmiAdd(Smi, Smi): Smi labels Overflow;
 extern macro TryIntPtrAdd(intptr, intptr): intptr labels Overflow;
 extern macro TryIntPtrSub(intptr, intptr): intptr labels Overflow;
 extern macro TryInt32Mul(int32, int32): int32 labels Overflow;
@@ -2310,7 +2375,7 @@ extern operator '.objects[]=' macro StoreFixedArrayElement(
 extern operator '.objects[]=' macro StoreFixedArrayElement(
     FixedArray, intptr, HeapObject): void;
 extern operator '.objects[]=' macro StoreFixedArrayElement(
-    FixedArray, intptr, Object): void;
+    FixedArray, intptr, Tagged): void;
 extern operator '.objects[]=' macro StoreFixedArrayElement(
     FixedArray, constexpr int31, Smi): void;
 extern operator '.objects[]=' macro StoreFixedArrayElement(
@@ -2401,6 +2466,8 @@ extern macro CalculateNewElementsCapacity(intptr): intptr;
 
 extern macro AllocateFixedArrayWithHoles(
     intptr, constexpr AllocationFlags): FixedArray;
+extern macro AllocateFixedArrayWithUndefined(
+    intptr, constexpr AllocationFlags): FixedArray;
 extern macro AllocateFixedDoubleArrayWithHoles(
     intptr, constexpr AllocationFlags): FixedDoubleArray;
 extern macro CopyFixedArrayElements(
@@ -2420,6 +2487,9 @@ extern macro AllocateJSObjectFromMap(Map): JSObject;
 extern macro AllocateJSObjectFromMap(
     Map, FixedArray, FixedArray, constexpr AllocationFlags,
     constexpr SlackTrackingMode): JSObject;
+extern macro AllocateJSObjectFromMap(
+    Map, PropertyArray | NameDictionary): JSObject;
+extern macro AllocateNameDictionary(intptr): NameDictionary;
 
 extern macro LoadDoubleWithHoleCheck(FixedDoubleArray, Smi): float64
     labels IfHole;
@@ -2457,6 +2527,10 @@ macro GetIteratorResultMap(implicit context: Context)(): Map {
 macro GetInitialStringIteratorMap(implicit context: Context)(): Map {
   return UnsafeCast<Map>(
       LoadNativeContext(context)[INITIAL_STRING_ITERATOR_MAP_INDEX]);
+}
+macro GetSlowObjectWithNullPrototypeMap(implicit context: Context)(): Map {
+  return UnsafeCast<Map>(
+      LoadNativeContext(context)[SLOW_OBJECT_WITH_NULL_PROTOTYPE_MAP]);
 }
 macro GetReflectApply(implicit context: Context)(): Callable {
   return UnsafeCast<Callable>(LoadNativeContext(context)[REFLECT_APPLY_INDEX]);
@@ -2698,6 +2772,8 @@ extern macro IsName(HeapObject): bool;
 extern macro IsPrivateSymbol(HeapObject): bool;
 extern macro IsNumber(Object): bool;
 extern macro IsNumberNormalized(Number): bool;
+// TODO(pwong): Consider adding a IsStringNormalized() (if string.length == 0,
+// it is kEmptyString)
 extern macro IsOddball(HeapObject): bool;
 extern macro IsSymbol(HeapObject): bool;
 extern macro IsJSArrayMap(Map): bool;
@@ -2900,6 +2976,8 @@ transitioning builtin FastCreateDataProperty(implicit context: Context)(
   }
   return Undefined;
 }
+
+extern macro Add(NameDictionary, Name, Object) labels Bailout;
 
 @export
 transitioning macro ToStringImpl(context: Context, o: Object): String {
