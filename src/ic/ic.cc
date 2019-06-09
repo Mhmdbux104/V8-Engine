@@ -1176,11 +1176,9 @@ Handle<Object> KeyedLoadIC::LoadElementHandler(Handle<Map> receiver_map,
     return IsAnyHas() ? BUILTIN_CODE(isolate(), KeyedHasIC_SloppyArguments)
                       : BUILTIN_CODE(isolate(), KeyedLoadIC_SloppyArguments);
   }
-  bool is_js_array = instance_type == JS_ARRAY_TYPE;
   if (elements_kind == DICTIONARY_ELEMENTS) {
     TRACE_HANDLER_STATS(isolate(), KeyedLoadIC_LoadElementDH);
-    return LoadHandler::LoadElement(isolate(), elements_kind, false,
-                                    is_js_array, load_mode);
+    return LoadHandler::LoadElement(isolate(), elements_kind, false, load_mode);
   }
   DCHECK(IsFastElementsKind(elements_kind) ||
          IsFrozenOrSealedElementsKind(elements_kind) ||
@@ -1191,8 +1189,7 @@ Handle<Object> KeyedLoadIC::LoadElementHandler(Handle<Map> receiver_map,
       AllowConvertHoleElementToUndefined(isolate(), receiver_map);
   TRACE_HANDLER_STATS(isolate(), KeyedLoadIC_LoadElementDH);
   return LoadHandler::LoadElement(isolate(), elements_kind,
-                                  convert_hole_to_undefined, is_js_array,
-                                  load_mode);
+                                  convert_hole_to_undefined, load_mode);
 }
 
 void KeyedLoadIC::LoadElementPolymorphicHandlers(

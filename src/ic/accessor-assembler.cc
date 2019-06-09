@@ -334,14 +334,12 @@ void AccessorAssembler::HandleLoadICSmiHandlerCase(
     BIND(&if_element);
     Comment("element_load");
     Node* intptr_index = TryToIntptr(p->name, miss);
-    Node* is_jsarray_condition =
-        IsSetWord<LoadHandler::IsJsArrayBits>(handler_word);
     Node* elements_kind =
         DecodeWord32FromWord<LoadHandler::ElementsKindBits>(handler_word);
     Label if_hole(this), unimplemented_elements_kind(this),
         if_oob(this, Label::kDeferred);
-    EmitElementLoad(holder, elements_kind, intptr_index, is_jsarray_condition,
-                    &if_hole, &rebox_double, &var_double_value,
+    EmitElementLoad(holder, elements_kind, intptr_index, &if_hole,
+                    &rebox_double, &var_double_value,
                     &unimplemented_elements_kind, &if_oob, miss, exit_point,
                     access_mode);
 
@@ -1845,34 +1843,11 @@ void AccessorAssembler::StoreNamedField(Node* handler_word, Node* object,
   }
 }
 
-void AccessorAssembler::EmitFastElementsBoundsCheck(Node* object,
-                                                    Node* elements,
-                                                    Node* intptr_index,
-                                                    Node* is_jsarray_condition,
-                                                    Label* miss) {
-  VARIABLE(var_length, MachineType::PointerRepresentation());
-  Comment("Fast elements bounds check");
-  Label if_array(this), length_loaded(this, &var_length);
-  GotoIf(is_jsarray_condition, &if_array);
-  {
-    var_length.Bind(SmiUntag(LoadFixedArrayBaseLength(elements)));
-    Goto(&length_loaded);
-  }
-  BIND(&if_array);
-  {
-    var_length.Bind(SmiUntag(LoadFastJSArrayLength(object)));
-    Goto(&length_loaded);
-  }
-  BIND(&length_loaded);
-  GotoIfNot(UintPtrLessThan(intptr_index, var_length.value()), miss);
-}
-
 void AccessorAssembler::EmitElementLoad(
     Node* object, Node* elements_kind, SloppyTNode<IntPtrT> intptr_index,
-    Node* is_jsarray_condition, Label* if_hole, Label* rebox_double,
-    Variable* var_double_value, Label* unimplemented_elements_kind,
-    Label* out_of_bounds, Label* miss, ExitPoint* exit_point,
-    LoadAccessMode access_mode) {
+    Label* if_hole, Label* rebox_double, Variable* var_double_value,
+    Label* unimplemented_elements_kind, Label* out_of_bounds, Label* miss,
+    ExitPoint* exit_point, LoadAccessMode access_mode) {
   Label if_typed_array(this), if_fast(this), if_fast_packed(this),
       if_fast_holey(this), if_fast_double(this), if_fast_holey_double(this),
       if_nonfast(this), if_dictionary(this);
@@ -1883,8 +1858,10 @@ void AccessorAssembler::EmitElementLoad(
   BIND(&if_fast);
   {
     TNode<FixedArrayBase> elements = LoadJSObjectElements(CAST(object));
-    EmitFastElementsBoundsCheck(object, elements, intptr_index,
-                                is_jsarray_condition, out_of_bounds);
+    TNode<WordT> length = SmiUntag(Select<Smi>(
+        IsJSArray(object), [=]() { return LoadFastJSArrayLength(object); },
+        [=]() { return LoadFixedArrayBaseLength(elements); }));
+    GotoIfNot(UintPtrLessThan(intptr_index, length), miss);
     int32_t kinds[] = {// Handled by if_fast_packed.
                        PACKED_SMI_ELEMENTS, PACKED_ELEMENTS,
                        PACKED_SEALED_ELEMENTS, PACKED_FROZEN_ELEMENTS,
@@ -2139,16 +2116,15 @@ void AccessorAssembler::GenericElementLoad(Node* receiver, Node* receiver_map,
   // checks, strings and string wrappers, proxies) are handled in the runtime.
   GotoIf(IsCustomElementsReceiverInstanceType(instance_type), &if_custom);
   Node* elements_kind = LoadMapElementsKind(receiver_map);
-  Node* is_jsarray_condition = InstanceTypeEqual(instance_type, JS_ARRAY_TYPE);
   VARIABLE(var_double_value, MachineRepresentation::kFloat64);
   Label rebox_double(this, &var_double_value);
 
   // Unimplemented elements kinds fall back to a runtime call.
   Label* unimplemented_elements_kind = slow;
   IncrementCounter(isolate()->counters()->ic_keyed_load_generic_smi(), 1);
-  EmitElementLoad(receiver, elements_kind, index, is_jsarray_condition,
-                  &if_element_hole, &rebox_double, &var_double_value,
-                  unimplemented_elements_kind, &if_oob, slow, &direct_exit);
+  EmitElementLoad(receiver, elements_kind, index, &if_element_hole,
+                  &rebox_double, &var_double_value, unimplemented_elements_kind,
+                  &if_oob, slow, &direct_exit);
 
   BIND(&rebox_double);
   Return(AllocateHeapNumberWithValue(var_double_value.value()));
