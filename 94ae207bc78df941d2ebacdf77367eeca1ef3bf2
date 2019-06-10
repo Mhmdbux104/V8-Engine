@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e13fb082_4413882d",
+        "filename": "test/unittests/compiler/decompression-elimination-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-10T11:52:39Z",
+      "side": 0,
+      "message": "Are these two edge-case tests still covered? It\u0027s difficult for me to see with the diff.",
+      "range": {
+        "startLine": 155,
+        "startChar": 3,
+        "endLine": 155,
+        "endChar": 52
+      },
+      "revId": "94ae207bc78df941d2ebacdf77367eeca1ef3bf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
