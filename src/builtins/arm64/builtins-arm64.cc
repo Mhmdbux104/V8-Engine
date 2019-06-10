@@ -1683,18 +1683,22 @@ void Generate_ContinueToBuiltinHelper(MacroAssembler* masm,
 
   if (java_script_builtin) __ SmiUntag(kJavaScriptCallArgCountRegister);
 
-  // Load builtin object.
+  // Load builtin instruction start address.
   UseScratchRegisterScope temps(masm);
   Register builtin = temps.AcquireX();
-  __ Ldr(builtin,
-         MemOperand(fp, BuiltinContinuationFrameConstants::kBuiltinOffset));
+  __ Ldr(
+      builtin,
+      MemOperand(fp, BuiltinContinuationFrameConstants::kBuiltinIndexOffset));
+
+  __ mov(builtin, Operand(builtin, LSL, kSystemPointerSizeLog2 - kSmiTagSize));
+  __ add(builtin, builtin, Operand(IsolateData::builtin_entry_table_offset()));
 
   // Restore fp, lr.
   __ Mov(sp, fp);
   __ Pop(fp, lr);
 
   // Call builtin.
-  __ JumpCodeObject(builtin);
+  __ Mov(pc, builtin);
 }
 }  // namespace
 
