@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0da8445_e3429066",
+        "filename": "include/inspector_protocol_config.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2019-06-10T18:20:28Z",
+      "side": 1,
+      "message": "This file is an implementation detail, does not have to be in include/.",
+      "revId": "10afbd65108073554d2c9fe31d0d66579f1db63a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
