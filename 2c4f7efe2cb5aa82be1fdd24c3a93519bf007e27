@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b24888a_3521276a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-06-10T17:23:38Z",
+      "side": 1,
+      "message": "Can you please add more details. Does it only affect Array.prototype?",
+      "revId": "2c4f7efe2cb5aa82be1fdd24c3a93519bf007e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
