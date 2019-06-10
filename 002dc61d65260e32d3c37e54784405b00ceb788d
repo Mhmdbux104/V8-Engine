@@ -366,6 +366,30 @@
     },
     {
       "key": {
+        "uuid": "dc2b275f_943875e8",
+        "filename": "src/codegen/arm64/assembler-arm64-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-10T11:34:27Z",
+      "side": 1,
+      "message": "Yup, let\u0027s just add it here, it should be fine to be equivalent to IsFullEmbeddedObject",
+      "parentUuid": "b4562a9f_adfd1743",
+      "range": {
+        "startLine": 730,
+        "startChar": 0,
+        "endLine": 730,
+        "endChar": 65
+      },
+      "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98659d0a_e0d86d9a",
         "filename": "src/codegen/arm64/assembler-arm64.h",
         "patchSetId": 13
@@ -542,6 +566,30 @@
       "side": 1,
       "message": "Now it is the same as full_embedded, but here it is where I was planning on adding the compressed embedded object to the vector (compressed_embedded_objects_).",
       "parentUuid": "14ed6a5e_b09b9e1f",
+      "range": {
+        "startLine": 304,
+        "startChar": 10,
+        "endLine": 304,
+        "endChar": 30
+      },
+      "revId": "002dc61d65260e32d3c37e54784405b00ceb788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "959de6c6_f1c3801e",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-10T11:34:27Z",
+      "side": 1,
+      "message": "Please add a TODO in that case.",
+      "parentUuid": "38ffed82_d51860b9",
       "range": {
         "startLine": 304,
         "startChar": 10,
