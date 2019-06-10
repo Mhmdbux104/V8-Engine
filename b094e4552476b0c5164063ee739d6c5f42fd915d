@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59b23a59_4bf9b43f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3157,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-10T12:01:44Z",
+      "side": 1,
+      "message": "Add \"// static\" above",
+      "revId": "b094e4552476b0c5164063ee739d6c5f42fd915d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
