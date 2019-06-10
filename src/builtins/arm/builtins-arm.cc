@@ -1515,7 +1515,11 @@ void Generate_ContinueToBuiltinHelper(MacroAssembler* masm,
   __ add(sp, sp,
          Operand(BuiltinContinuationFrameConstants::kFixedFrameSizeFromFp));
   __ Pop(lr);
-  __ add(pc, scratch, Operand(Code::kHeaderSize - kHeapObjectTag));
+
+  // Convert Smi(builtin_index) to an offset into builtins_entry table
+  __ mov(scratch, Operand(scratch, LSL, kSystemPointerSizeLog2 - kSmiTagSize));
+  __ add(scratch, scratch, Operand(IsolateData::builtin_entry_table_offset()));
+  __ ldr(pc, MemOperand(kRootRegister, scratch));
 }
 }  // namespace
 
