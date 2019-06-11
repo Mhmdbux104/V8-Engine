@@ -2,6 +2,11 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+namespace runtime {
+  extern transitioning runtime
+  ReflectPreventExtensions(implicit context: Context)(Object): Object;
+}  // namespace runtime
+
 namespace reflect {
 
   const kCalledOnNonObject: constexpr MessageTemplate
@@ -14,4 +19,21 @@ namespace reflect {
         otherwise ThrowTypeError(kCalledOnNonObject, 'Reflect.isExtensible');
     return object::ObjectIsExtensible(objectJSReceiver);
   }
+
+  transitioning macro
+  ReflectPreventExtensions(implicit context: Context)(object: Object): Object {
+    const objectJSReceiver = Cast<JSReceiver>(object)
+        otherwise ThrowTypeError(kCalledOnNonObject, 'Reflect.preventExtensions');
+    const objectJSProxy = Cast<JSProxy>(objectJSReceiver)
+        otherwise return runtime::ReflectPreventExtensions(objectJSReceiver);
+    return proxy::ProxyPreventExtensions(objectJSProxy, False);
+  }
 }  // namespace reflect
+
+namespace reflect_preventextensions {
+  // ES6 section 26.1.12 Reflect.preventExtensions
+  transitioning javascript builtin ReflectPreventExtensions(
+      implicit context: Context)(_receiver: Object, object: Object): Object {
+    return reflect::ReflectPreventExtensions(object);
+  }
+}

@@ -5,6 +5,9 @@
 namespace runtime {
   extern transitioning runtime
   ObjectIsExtensible(implicit context: Context)(Object): Object;
+
+  extern transitioning runtime
+  ObjectPreventExtensions(implicit context: Context)(Object): Object;
 }  // namespace runtime
 
 namespace object {
@@ -15,6 +18,14 @@ namespace object {
         otherwise return runtime::ObjectIsExtensible(objectJSReceiver);
     return proxy::ProxyIsExtensible(objectJSProxy);
   }
+
+  transitioning macro
+  ObjectPreventExtensions(implicit context: Context)(object: Object): Object {
+    const objectJSReceiver = Cast<JSReceiver>(object) otherwise return object;
+    const objectJSProxy = Cast<JSProxy>(objectJSReceiver)
+        otherwise return runtime::ObjectPreventExtensions(objectJSReceiver);
+    return proxy::ProxyPreventExtensions(objectJSProxy, True);
+  }
 }  // namespace object
 
 namespace object_isextensible {
@@ -24,3 +35,11 @@ namespace object_isextensible {
     return object::ObjectIsExtensible(object);
   }
 }  // namespace object-isextensible
+
+namespace object_preventextensions {
+  // ES6 section 19.1.2.11 Object.isExtensible ( O )
+  transitioning javascript builtin ObjectPreventExtensions(
+      implicit context: Context)(_receiver: Object, object: Object): Object {
+    return object::ObjectPreventExtensions(object);
+  }
+}  // namespace object-preventextensions
