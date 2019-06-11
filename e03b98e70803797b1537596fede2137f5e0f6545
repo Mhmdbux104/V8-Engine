@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c7cc7042_27393d72",
+        "filename": "src/api/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1438,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-06-11T16:07:52Z",
+      "side": 1,
+      "message": "Great idea, thanks! I used a Disallow block without an explicit AllowHeapAllocation in the SetCallHandler block, because I think that\u0027s a little clearer that we want to disallow GC until everything is set up, and afterward anything is fine. Does that make sense?",
+      "parentUuid": "712df6fa_e38939f1",
+      "revId": "e03b98e70803797b1537596fede2137f5e0f6545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15412fad_32d06997",
         "filename": "src/builtins/typed-array-createtypedarray.tq",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "a742a19a_0196a152",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-06-11T16:07:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15412fad_32d06997",
+      "revId": "e03b98e70803797b1537596fede2137f5e0f6545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3604b0f3_47cc8bc7",
         "filename": "src/builtins/typed-array-createtypedarray.tq",
         "patchSetId": 5
@@ -50,6 +86,24 @@
       "revId": "e03b98e70803797b1537596fede2137f5e0f6545",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2345b1fe_328f6159",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-06-11T16:07:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3604b0f3_47cc8bc7",
+      "revId": "e03b98e70803797b1537596fede2137f5e0f6545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -175,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "412786d7_39359937",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-06-11T16:07:52Z",
+      "side": 1,
+      "message": "Added a couple of comments; do those help? I agree NewFastJSObject would be a nice name.",
+      "parentUuid": "1c4d7156_156787c9",
+      "revId": "e03b98e70803797b1537596fede2137f5e0f6545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f826fe64_e1148d05",
         "filename": "src/objects/js-list-format.cc",
         "patchSetId": 5
@@ -189,6 +261,24 @@
       "revId": "e03b98e70803797b1537596fede2137f5e0f6545",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ccd6c0f_246b2db4",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-06-11T16:07:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f826fe64_e1148d05",
+      "revId": "e03b98e70803797b1537596fede2137f5e0f6545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "dbead98f_ff91ca8c",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-06-11T16:07:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea3c81fa_4f4036c0",
+      "revId": "e03b98e70803797b1537596fede2137f5e0f6545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a93f7fa0_9ec2791e",
         "filename": "src/objects/js-plural-rules.cc",
         "patchSetId": 5
@@ -223,6 +331,24 @@
       "revId": "e03b98e70803797b1537596fede2137f5e0f6545",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5073ac27_42b73642",
+        "filename": "src/objects/js-plural-rules.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-06-11T16:07:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a93f7fa0_9ec2791e",
+      "revId": "e03b98e70803797b1537596fede2137f5e0f6545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -243,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "24432dd2_8cfe583f",
+        "filename": "src/objects/js-relative-time-format.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-06-11T16:07:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be55e303_9326f563",
+      "revId": "e03b98e70803797b1537596fede2137f5e0f6545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e75663ad_053ebe66",
         "filename": "src/objects/js-segmenter.cc",
         "patchSetId": 5
@@ -257,6 +401,24 @@
       "revId": "e03b98e70803797b1537596fede2137f5e0f6545",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "469b902a_6a519bc3",
+        "filename": "src/objects/js-segmenter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-06-11T16:07:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e75663ad_053ebe66",
+      "revId": "e03b98e70803797b1537596fede2137f5e0f6545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
