@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2003fb21_b5655434",
+        "filename": "src/common/ptr-compr.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-11T08:45:11Z",
+      "side": 1,
+      "message": "Please keep it in -inl.h file and move the [Strong]TaggedValue constructor implementations to their -inl.h file.\n\nIt\u0027s also fine to keep it non-constexpr as the Decompress*() methods are non-constexprs anyway.",
+      "revId": "e3256cc2f6a0f111f2e11c103be8bd9cd29f6543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae99bf99_ff5467d5",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2415,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-11T08:45:11Z",
+      "side": 1,
+      "message": "Just offsetof(StubCache::Entry, map) and remove the DCHECK above.",
+      "range": {
+        "startLine": 2415,
+        "startChar": 50,
+        "endLine": 2415,
+        "endChar": 65
+      },
+      "revId": "e3256cc2f6a0f111f2e11c103be8bd9cd29f6543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15da1a51_bc681fe7",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2421,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-11T08:45:11Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 2421,
+        "startChar": 50,
+        "endLine": 2421,
+        "endChar": 61
+      },
+      "revId": "e3256cc2f6a0f111f2e11c103be8bd9cd29f6543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fb9e078_d6448d93",
+        "filename": "src/objects/tagged-value.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-11T08:45:11Z",
+      "side": 1,
+      "message": "It\u0027s also fine to make it non-\"constexpr\" but \"inline\" - most likely we are not going to define [Strong]TaggedValue constants with such an initializer.",
+      "range": {
+        "startLine": 26,
+        "startChar": 11,
+        "endLine": 26,
+        "endChar": 20
+      },
+      "revId": "e3256cc2f6a0f111f2e11c103be8bd9cd29f6543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
