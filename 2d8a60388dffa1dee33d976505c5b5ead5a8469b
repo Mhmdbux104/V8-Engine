@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de3b7064_b2e09313",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2019-06-11T20:37:24Z",
+      "side": 1,
+      "message": "Well, This CL is not directly relevant to Android Chrome. This is only for a standalone v8 as opposed to v8 as a part of Chrome. \n\n\u003e  Also need to so similar work on Chromium ICU init calls.\n\nAndroid Chrome needs this in its icu_util.cc, but it has to be done in conjunction with Play store + Chrome bundle/apk work.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 32
+      },
+      "revId": "2d8a60388dffa1dee33d976505c5b5ead5a8469b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
