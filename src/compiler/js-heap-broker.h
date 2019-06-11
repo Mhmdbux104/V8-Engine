@@ -227,6 +227,7 @@ class JSObjectRef : public HeapObjectRef {
   ObjectRef RawFastPropertyAt(FieldIndex index) const;
 
   FixedArrayBaseRef elements() const;
+  void SerializeElements();
   void EnsureElementsTenured();
   ElementsKind GetElementsKind() const;
 
@@ -315,10 +316,10 @@ class ContextRef : public HeapObjectRef {
   Handle<Context> object() const;
 
   void SerializeContextChain();
-  ContextRef previous() const;
+  base::Optional<ContextRef> previous(int n = 1) const;
 
   void SerializeSlot(int index);
-  ObjectRef get(int index) const;
+  base::Optional<ObjectRef> get(int index) const;
 };
 
 #define BROKER_COMPULSORY_NATIVE_CONTEXT_FIELDS(V)                    \
