@@ -192,20 +192,12 @@ void AccessorAssembler::HandleLoadCallbackProperty(const LoadICParameters* p,
                              accessor_info);
 }
 
-void AccessorAssembler::HandleLoadAccessor(
+void AccessorAssembler::HandleLoadApiAccessor(
     const LoadICParameters* p, TNode<CallHandlerInfo> call_handler_info,
     TNode<WordT> handler_word, TNode<DataHandler> handler,
     TNode<IntPtrT> handler_kind, ExitPoint* exit_point) {
-  Comment("api_getter");
-  // Context is stored either in data2 or data3 field depending on whether
-  // the access check is enabled for this handler or not.
-  TNode<MaybeObject> maybe_context = Select<MaybeObject>(
-      IsSetWord<LoadHandler::DoAccessCheckOnReceiverBits>(handler_word),
-      [=] { return LoadHandlerDataField(handler, 3); },
-      [=] { return LoadHandlerDataField(handler, 2); });
-
-  CSA_ASSERT(this, IsWeakOrCleared(maybe_context));
-  CSA_CHECK(this, IsNotCleared(maybe_context));
+  Comment("api_accessor_load");
+  TNode<MaybeObject> maybe_context = LoadHandlerDataField(handler, 2);
   TNode<Object> context = GetHeapObjectAssumeWeak(maybe_context);
 
   TNode<Foreign> foreign = CAST(
@@ -215,24 +207,14 @@ void AccessorAssembler::HandleLoadAccessor(
   TNode<Object> data =
       LoadObjectField(call_handler_info, CallHandlerInfo::kDataOffset);
 
-  VARIABLE(api_holder, MachineRepresentation::kTagged, p->receiver);
-  Label load(this);
-  GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kApiGetter)),
-         &load);
+  TNode<JSObject> holder = CAST(Select<HeapObject>(
+      IsSetWord<LoadHandler::HolderIsReceiverBits>(handler_word),
+      [=] { return UncheckedCast<JSObject>(p->receiver); },
+      [=] { return LoadMapPrototype(LoadMap(p->receiver)); }));
 
-  CSA_ASSERT(
-      this,
-      WordEqual(handler_kind,
-                IntPtrConstant(LoadHandler::kApiGetterHolderIsPrototype)));
-
-  api_holder.Bind(LoadMapPrototype(LoadMap(p->receiver)));
-  Goto(&load);
-
-  BIND(&load);
-  Callable callable = CodeFactory::CallApiCallback(isolate());
   TNode<IntPtrT> argc = IntPtrConstant(0);
-  exit_point->Return(CallStub(callable, context, callback, argc, data,
-                              api_holder.value(), p->receiver));
+  exit_point->Return(CallBuiltin(Builtins::kCallApiCallback, context, callback,
+                                 argc, data, holder, p->receiver));
 }
 
 void AccessorAssembler::HandleLoadField(Node* holder, Node* handler_word,
@@ -423,7 +405,7 @@ void AccessorAssembler::HandleLoadICSmiHandlerLoadNamedCase(
       interceptor(this, Label::kDeferred), nonexistent(this),
       accessor(this, Label::kDeferred), global(this, Label::kDeferred),
       module_export(this, Label::kDeferred), proxy(this, Label::kDeferred),
-      native_data_property(this), api_getter(this);
+      native_data_property(this), api_accessor(this);
   GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kField)), &field);
 
   GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kConstant)),
@@ -442,12 +424,8 @@ void AccessorAssembler::HandleLoadICSmiHandlerLoadNamedCase(
       WordEqual(handler_kind, IntPtrConstant(LoadHandler::kNativeDataProperty)),
       &native_data_property);
 
-  GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kApiGetter)),
-         &api_getter);
-
-  GotoIf(WordEqual(handler_kind,
-                   IntPtrConstant(LoadHandler::kApiGetterHolderIsPrototype)),
-         &api_getter);
+  GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kApiAccessor)),
+         &api_accessor);
 
   GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kGlobal)),
          &global);
@@ -518,9 +496,9 @@ void AccessorAssembler::HandleLoadICSmiHandlerLoadNamedCase(
   BIND(&native_data_property);
   HandleLoadCallbackProperty(p, CAST(holder), handler_word, exit_point);
 
-  BIND(&api_getter);
-  HandleLoadAccessor(p, CAST(holder), handler_word, CAST(handler), handler_kind,
-                     exit_point);
+  BIND(&api_accessor);
+  HandleLoadApiAccessor(p, CAST(holder), handler_word, CAST(handler),
+                        handler_kind, exit_point);
 
   BIND(&proxy);
   {
@@ -634,11 +612,7 @@ void AccessorAssembler::HandleLoadICSmiHandlerHasNamedCase(
       WordEqual(handler_kind, IntPtrConstant(LoadHandler::kNativeDataProperty)),
       &return_true);
 
-  GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kApiGetter)),
-         &return_true);
-
-  GotoIf(WordEqual(handler_kind,
-                   IntPtrConstant(LoadHandler::kApiGetterHolderIsPrototype)),
+  GotoIf(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kApiAccessor)),
          &return_true);
 
   Branch(WordEqual(handler_kind, IntPtrConstant(LoadHandler::kGlobal)), &global,
@@ -1413,8 +1387,8 @@ void AccessorAssembler::HandleStoreICProtoHandler(
       miss, ic_mode);
 
   {
-    Label if_add_normal(this), if_store_global_proxy(this), if_api_setter(this),
-        if_accessor(this), if_native_data_property(this);
+    Label if_add_normal(this), if_store_global_proxy(this),
+        if_api_accessor(this), if_accessor(this), if_native_data_property(this);
 
     CSA_ASSERT(this, TaggedIsSmi(smi_handler));
     Node* handler_word = SmiUntag(smi_handler);
@@ -1437,12 +1411,8 @@ void AccessorAssembler::HandleStoreICProtoHandler(
                      IntPtrConstant(StoreHandler::kNativeDataProperty)),
            &if_native_data_property);
 
-    GotoIf(WordEqual(handler_kind, IntPtrConstant(StoreHandler::kApiSetter)),
-           &if_api_setter);
-
-    GotoIf(WordEqual(handler_kind,
-                     IntPtrConstant(StoreHandler::kApiSetterHolderIsPrototype)),
-           &if_api_setter);
+    GotoIf(WordEqual(handler_kind, IntPtrConstant(StoreHandler::kApiAccessor)),
+           &if_api_accessor);
 
     CSA_ASSERT(this,
                WordEqual(handler_kind, IntPtrConstant(StoreHandler::kProxy)));
@@ -1473,49 +1443,28 @@ void AccessorAssembler::HandleStoreICProtoHandler(
     BIND(&if_native_data_property);
     HandleStoreICNativeDataProperty(p, holder, handler_word);
 
-    BIND(&if_api_setter);
+    BIND(&if_api_accessor);
     {
-      Comment("api_setter");
-      CSA_ASSERT(this, TaggedIsNotSmi(handler));
-      Node* call_handler_info = holder;
+      Comment("api_accessor_store");
+      TNode<CallHandlerInfo> call_handler_info = CAST(holder);
+      TNode<MaybeObject> maybe_context = LoadHandlerDataField(handler, 2);
+      TNode<Object> context = GetHeapObjectAssumeWeak(maybe_context);
 
-      // Context is stored either in data2 or data3 field depending on whether
-      // the access check is enabled for this handler or not.
-      TNode<MaybeObject> maybe_context = Select<MaybeObject>(
-          IsSetWord<LoadHandler::DoAccessCheckOnReceiverBits>(handler_word),
-          [=] { return LoadHandlerDataField(handler, 3); },
-          [=] { return LoadHandlerDataField(handler, 2); });
-
-      CSA_ASSERT(this, IsWeakOrCleared(maybe_context));
-      TNode<Object> context = Select<Object>(
-          IsCleared(maybe_context), [=] { return SmiConstant(0); },
-          [=] { return GetHeapObjectAssumeWeak(maybe_context); });
-
-      Node* foreign = LoadObjectField(call_handler_info,
-                                      CallHandlerInfo::kJsCallbackOffset);
-      Node* callback = LoadObjectField(foreign, Foreign::kForeignAddressOffset,
-                                       MachineType::Pointer());
-      Node* data =
+      TNode<Foreign> foreign = CAST(LoadObjectField(
+          call_handler_info, CallHandlerInfo::kJsCallbackOffset));
+      TNode<WordT> callback = TNode<WordT>::UncheckedCast(LoadObjectField(
+          foreign, Foreign::kForeignAddressOffset, MachineType::Pointer()));
+      TNode<Object> data =
           LoadObjectField(call_handler_info, CallHandlerInfo::kDataOffset);
 
-      VARIABLE(api_holder, MachineRepresentation::kTagged, p->receiver);
-      Label store(this);
-      GotoIf(WordEqual(handler_kind, IntPtrConstant(StoreHandler::kApiSetter)),
-             &store);
+      TNode<JSObject> holder = CAST(Select<HeapObject>(
+          IsSetWord<LoadHandler::HolderIsReceiverBits>(handler_word),
+          [=] { return UncheckedCast<JSObject>(p->receiver); },
+          [=] { return LoadMapPrototype(LoadMap(p->receiver)); }));
 
-      CSA_ASSERT(
-          this,
-          WordEqual(handler_kind,
-                    IntPtrConstant(StoreHandler::kApiSetterHolderIsPrototype)));
-
-      api_holder.Bind(LoadMapPrototype(LoadMap(p->receiver)));
-      Goto(&store);
-
-      BIND(&store);
-      Callable callable = CodeFactory::CallApiCallback(isolate());
       TNode<IntPtrT> argc = IntPtrConstant(1);
-      Return(CallStub(callable, context, callback, argc, data,
-                      api_holder.value(), p->receiver, p->value));
+      Return(CallBuiltin(Builtins::kCallApiCallback, context, callback, argc,
+                         data, holder, p->receiver, p->value));
     }
 
     BIND(&if_store_global_proxy);
