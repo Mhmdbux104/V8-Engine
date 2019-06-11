@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "0bf589a5_0873aa9f",
+        "filename": "src/builtins/proxy-prevent-extensions.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-11T17:21:28Z",
+      "side": 1,
+      "message": "this will require to update runtime::ObjectIsExtensible and proxy::ProxyIsExtensible to return Boolean as well. WDYT?",
+      "parentUuid": "9f7e009b_cbaa368b",
+      "revId": "c16ee12fb5341c36d9439cb684edb746283a57b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9a3e49ea_018cd2e4",
         "filename": "src/builtins/proxy-prevent-extensions.tq",
         "patchSetId": 2
@@ -47,6 +65,24 @@
       "writtenOn": "2019-06-11T12:05:14Z",
       "side": 1,
       "message": "This feels weird (-\u003e why does !doThrow mean we call the Reflect version?); I\u0027d either rename the runtime functions to something like ObjectPreventExtensionsThrow / ObjectPreventExtensionsDontThrow or pass kThrow/kDontThrow as a second parameter.",
+      "revId": "c16ee12fb5341c36d9439cb684edb746283a57b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0050848_9465326f",
+        "filename": "src/builtins/proxy-prevent-extensions.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-11T17:21:28Z",
+      "side": 1,
+      "message": "I rename all the functions per your suggestion. Please let me know",
+      "parentUuid": "9a3e49ea_018cd2e4",
       "revId": "c16ee12fb5341c36d9439cb684edb746283a57b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -67,6 +103,24 @@
       "revId": "c16ee12fb5341c36d9439cb684edb746283a57b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d1cbfe6_69334236",
+        "filename": "src/builtins/proxy-prevent-extensions.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-11T17:21:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af7c5365_4ce905cf",
+      "revId": "c16ee12fb5341c36d9439cb684edb746283a57b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
