@@ -1925,7 +1925,8 @@ void TurboAssembler::Call(ExternalReference target) {
   Call(temp);
 }
 
-void TurboAssembler::CallBuiltinPointer(Register builtin_pointer) {
+void TurboAssembler::LoadBuiltinAddress(Register builtin,
+                                        Register builtin_entry) {
   STATIC_ASSERT(kSystemPointerSize == 8);
   STATIC_ASSERT(kSmiTagSize == 1);
   STATIC_ASSERT(kSmiTag == 0);
@@ -1934,14 +1935,17 @@ void TurboAssembler::CallBuiltinPointer(Register builtin_pointer) {
   // Untagging is folded into the indexing operand below.
 #if defined(V8_COMPRESS_POINTERS) || defined(V8_31BIT_SMIS_ON_64BIT_ARCH)
   STATIC_ASSERT(kSmiShiftSize == 0);
-  Lsl(builtin_pointer, builtin_pointer, kSystemPointerSizeLog2 - kSmiShift);
+  Lsl(builtin, builtin, kSystemPointerSizeLog2 - kSmiShift);
 #else
   STATIC_ASSERT(kSmiShiftSize == 31);
-  Asr(builtin_pointer, builtin_pointer, kSmiShift - kSystemPointerSizeLog2);
+  Asr(builtin, builtin, kSmiShift - kSystemPointerSizeLog2);
 #endif
-  Add(builtin_pointer, builtin_pointer,
-      IsolateData::builtin_entry_table_offset());
-  Ldr(builtin_pointer, MemOperand(kRootRegister, builtin_pointer));
+  Add(builtin, builtin, IsolateData::builtin_entry_table_offset());
+  Ldr(builtin_entry, MemOperand(kRootRegister, builtin));
+}
+
+void TurboAssembler::CallBuiltinPointer(Register builtin_pointer) {
+  LoadBuiltinAddress(builtin_pointer, builtin_pointer);
   Call(builtin_pointer);
 }
 
