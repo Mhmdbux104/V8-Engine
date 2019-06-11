@@ -200,6 +200,23 @@ String16 String16::fromUTF8(const char* stringStart, size_t length) {
   return String16(UTF8ToUTF16(stringStart, length));
 }
 
+String16 String16::fromUTF16LE(const UChar* stringStart, size_t length) {
+#ifdef V8_TARGET_BIG_ENDIAN
+  String16Builder builder;
+  const UChar* utf16le_str = stringStart;
+  for (size_t i = 0; i < length; i++) {
+#if V8_HAS_BUILTIN_BSWAP16
+    builder.append(__builtin_bswap16(utf16le_str[i]));
+#else
+    builder.append(utf16le_str[i] << 8 | (utf16le_str[i] >> 8 & 0x00FF));
+#endif
+  }
+  return builder.toString();
+#else
+  return String16(data, length);
+#endif  // V8_TARGET_BIG_ENDIAN
+}
+
 std::string String16::utf8() const {
   return UTF16ToUTF8(m_impl.data(), m_impl.size());
 }

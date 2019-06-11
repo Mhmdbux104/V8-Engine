@@ -68,6 +68,7 @@ class String16 {
   // Convenience methods.
   std::string utf8() const;
   static String16 fromUTF8(const char* stringStart, size_t length);
+  static String16 fromUTF16LE(const UChar* stringStart, size_t length);
 
   std::size_t hash() const {
     if (!hash_code) {
