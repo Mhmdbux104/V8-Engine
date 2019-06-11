@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "f9434c28_0a554237",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3346,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-06-11T17:09:35Z",
+      "side": 1,
+      "message": "I can see that this might\u0027ve been useful for debugging, but I don\u0027t think we want to print anything for success in the usual case.\n\nFor failure, does it even make sense to keep going?",
+      "revId": "a7f3c4ae92fb56a6c5010cea4df4b8f80faf4089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "68728eba_2e9745e8",
         "filename": "src/init/icu_util.cc",
         "patchSetId": 7
@@ -42,6 +59,57 @@
         "endLine": 16,
         "endChar": 17
       },
+      "revId": "a7f3c4ae92fb56a6c5010cea4df4b8f80faf4089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "110c870a_338fd72c",
+        "filename": "src/init/icu_util.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-06-11T17:09:35Z",
+      "side": 1,
+      "message": "Using std::vector for the elements seems unnecessarily complex since they\u0027re always fixed-size. What about\n\nstd::vector\u003cstd::unique_ptr\u003cchar[]\u003e\u003e?",
+      "revId": "a7f3c4ae92fb56a6c5010cea4df4b8f80faf4089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3892ffac_0e539d4a",
+        "filename": "src/init/icu_util.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-06-11T17:09:35Z",
+      "side": 1,
+      "message": "This is my first time seeing this code. Elsewhere in Chromium we don\u0027t tend to free memory on exit, is there something special about this stuff that requires it? Or should this be a base::LazyInstance instead (which takes care of marking it as leaky for LSAN purposes)?",
+      "revId": "a7f3c4ae92fb56a6c5010cea4df4b8f80faf4089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89e48c92_d2117035",
+        "filename": "src/init/icu_util.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-06-11T17:09:35Z",
+      "side": 1,
+      "message": "If you change the type of g_icu_data as suggested above, this\u0027ll become a bit simpler, as you can first allocate the unique_ptr\u003cchar[]\u003e, have it automatically deallocated upon failure, and on success do:\n\ng_icu_data-\u003epush_back(std::move(data))",
       "revId": "a7f3c4ae92fb56a6c5010cea4df4b8f80faf4089",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
