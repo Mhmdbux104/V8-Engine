@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "712df6fa_e38939f1",
+        "filename": "src/api/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1438,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-11T08:40:40Z",
+      "side": 1,
+      "message": "As a suggestion, we could make this explicit by adding a i::DisallowHeapAllocation scope out here and an AllowHeapAllocation scope inside the block with SetCallHandler below. Also elsewhere in other similar spots.",
+      "revId": "e03b98e70803797b1537596fede2137f5e0f6545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15412fad_32d06997",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-11T08:40:40Z",
+      "side": 1,
+      "message": "nit: please add the type.",
+      "revId": "e03b98e70803797b1537596fede2137f5e0f6545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3604b0f3_47cc8bc7",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-11T08:40:40Z",
+      "side": 1,
+      "message": "The cast seems unnecessary, length is already a uintptr.",
+      "revId": "e03b98e70803797b1537596fede2137f5e0f6545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fda75666_171145a6",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-11T08:40:40Z",
+      "side": 1,
+      "message": "Note this is an unconditional runtime call and may be quite slow. Can we avoid it in some cases? Did you perhaps look at typed array construction performance after this patch?",
+      "revId": "e03b98e70803797b1537596fede2137f5e0f6545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "349481da_84b0d9fa",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1538,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-11T08:40:40Z",
+      "side": 1,
+      "message": "q: isn\u0027t this already part of the torque verifier? Also below.",
+      "revId": "e03b98e70803797b1537596fede2137f5e0f6545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62c75514_c62ac407",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1878,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-11T08:40:40Z",
+      "side": 1,
+      "message": "Could these now use USE_TORQUE_VERIFIER?",
+      "revId": "e03b98e70803797b1537596fede2137f5e0f6545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c4d7156_156787c9",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-11T08:40:40Z",
+      "side": 1,
+      "message": "From the naming it isn\u0027t clear to me what the difference between \u0027NewFastOrSlowJSObjectFromMap\u0027 and \u0027NewJSObjectFromMap\u0027 is. When should we use one over the other?\n\nEdit: Oh I see, \u0027NewJSObject\u0027 really means \u0027NewFastJSObject\u0027? Perhaps worth a renaming at some point.",
+      "revId": "e03b98e70803797b1537596fede2137f5e0f6545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f826fe64_e1148d05",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-11T08:40:40Z",
+      "side": 1,
+      "message": "Suggestion: rename to \u0027New\u0027 now that this also contains the allocation.",
+      "revId": "e03b98e70803797b1537596fede2137f5e0f6545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea3c81fa_4f4036c0",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-11T08:40:40Z",
+      "side": 1,
+      "message": "Suggestion: Put these in a block with a DisallowHeapAllocation scope.",
+      "revId": "e03b98e70803797b1537596fede2137f5e0f6545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a93f7fa0_9ec2791e",
+        "filename": "src/objects/js-plural-rules.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-11T08:40:40Z",
+      "side": 1,
+      "message": "\u0027New\u0027",
+      "revId": "e03b98e70803797b1537596fede2137f5e0f6545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be55e303_9326f563",
+        "filename": "src/objects/js-relative-time-format.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-11T08:40:40Z",
+      "side": 1,
+      "message": "\u0027New\u0027",
+      "revId": "e03b98e70803797b1537596fede2137f5e0f6545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e75663ad_053ebe66",
+        "filename": "src/objects/js-segmenter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-11T08:40:40Z",
+      "side": 1,
+      "message": "\u0027New\u0027",
+      "revId": "e03b98e70803797b1537596fede2137f5e0f6545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
