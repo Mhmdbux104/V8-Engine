@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "008630e3_de5115b6",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1113672
+      },
+      "writtenOn": "2019-06-11T03:44:52Z",
+      "side": 1,
+      "message": "@Ulan: I see that clients of FeedbackVector::ClearSlots (e.g. [1]) cast to FeedbackVector and call ClearSlots right away: |FeedbackVector::cast(obj).ClearSlots(isolate)|\n\nI tried doing so in my previous patchset,but some bots became angry at me [2]. Turns out, \nFeedbackVector::ClearSlots assumes existence of metadata on line 382, inside the metadata() getter [3].\n\nI don\u0027t see other clients to check for metadata existance when calling FeedbackVector::ClearSlots - am I using it incorrectly in HeapProfiler? Or is this check I add here necessary?\n\n[1] https://cs.chromium.org/chromium/src/v8/src/debug/debug.cc?type\u003dcs\u0026g\u003d0\u0026l\u003d1233\n[2] https://cr-buildbucket.appspot.com/build/8910987389579479584\n[3] https://cs.chromium.org/chromium/src/v8/src/objects/shared-function-info-inl.h?type\u003dcs\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d404",
+      "range": {
+        "startLine": 377,
+        "startChar": 7,
+        "endLine": 377,
+        "endChar": 27
+      },
+      "revId": "637912b8919b4cbc1bd723c1feb359f8152e9377",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
