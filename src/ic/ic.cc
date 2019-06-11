@@ -824,13 +824,13 @@ Handle<Object> LoadIC::ComputeHandler(LookupIterator* lookup) {
           CallOptimization::HolderLookup holder_lookup;
           call_optimization.LookupHolderOfExpectedType(map, &holder_lookup);
 
-          smi_handler = LoadHandler::LoadApiGetter(
+          smi_handler = LoadHandler::LoadApiAccessor(
               isolate(), holder_lookup == CallOptimization::kHolderIsReceiver);
 
           Handle<Context> context(
               call_optimization.GetAccessorContext(holder->map()), isolate());
 
-          TRACE_HANDLER_STATS(isolate(), LoadIC_LoadApiGetterFromPrototypeDH);
+          TRACE_HANDLER_STATS(isolate(), LoadIC_LoadApiAccessorFromPrototypeDH);
           return LoadHandler::LoadFromPrototype(
               isolate(), map, holder, smi_handler,
               MaybeObjectHandle::Weak(call_optimization.api_call_info()),
@@ -1599,13 +1599,14 @@ MaybeObjectHandle StoreIC::ComputeHandler(LookupIterator* lookup) {
             call_optimization.LookupHolderOfExpectedType(receiver_map(),
                                                          &holder_lookup);
 
-            Handle<Smi> smi_handler = StoreHandler::StoreApiSetter(
+            Handle<Smi> smi_handler = StoreHandler::StoreApiAccessor(
                 isolate(),
                 holder_lookup == CallOptimization::kHolderIsReceiver);
 
             Handle<Context> context(
                 call_optimization.GetAccessorContext(holder->map()), isolate());
-            TRACE_HANDLER_STATS(isolate(), StoreIC_StoreApiSetterOnPrototypeDH);
+            TRACE_HANDLER_STATS(isolate(),
+                                StoreIC_StoreApiAccessorOnPrototypeDH);
             return MaybeObjectHandle(StoreHandler::StoreThroughPrototype(
                 isolate(), receiver_map(), holder, smi_handler,
                 MaybeObjectHandle::Weak(call_optimization.api_call_info()),

@@ -997,7 +997,7 @@ class RuntimeCallTimer final {
   V(LoadIC_HandlerCacheHit_Accessor)              \
   V(LoadIC_LoadAccessorDH)                        \
   V(LoadIC_LoadAccessorFromPrototypeDH)           \
-  V(LoadIC_LoadApiGetterFromPrototypeDH)          \
+  V(LoadIC_LoadApiAccessorFromPrototypeDH)        \
   V(LoadIC_LoadCallback)                          \
   V(LoadIC_LoadConstantDH)                        \
   V(LoadIC_LoadConstantFromPrototypeDH)           \
@@ -1028,7 +1028,7 @@ class RuntimeCallTimer final {
   V(StoreIC_SlowStub)                             \
   V(StoreIC_StoreAccessorDH)                      \
   V(StoreIC_StoreAccessorOnPrototypeDH)           \
-  V(StoreIC_StoreApiSetterOnPrototypeDH)          \
+  V(StoreIC_StoreApiAccessorOnPrototypeDH)        \
   V(StoreIC_StoreFieldDH)                         \
   V(StoreIC_StoreGlobalDH)                        \
   V(StoreIC_StoreGlobalTransitionDH)              \
