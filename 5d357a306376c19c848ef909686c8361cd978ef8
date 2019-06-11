@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "4dc42469_68334040",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-11T11:05:38Z",
+      "side": 1,
+      "message": "One of the goals was to make codegen deterministic, right? Maybe worth a brief mention here.",
+      "revId": "5d357a306376c19c848ef909686c8361cd978ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03dfd17c_dcbfe219",
         "filename": "src/codegen/arm64/assembler-arm64-inl.h",
         "patchSetId": 3
@@ -19,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "f7147851_f1c02a7b",
+        "filename": "src/codegen/arm64/assembler-arm64-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-11T11:05:38Z",
+      "side": 1,
+      "message": "So iiuc this only works during codegen? (Afterwards we don\u0027t maintain the list of embedded objects any more.)\n\nWhat happens if we encounter such embedded objects in GC at runtime? Or is that not possible?",
+      "revId": "5d357a306376c19c848ef909686c8361cd978ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bc85846b_f127cf22",
         "filename": "src/codegen/arm64/assembler-arm64.h",
         "patchSetId": 3
@@ -30,6 +64,23 @@
       "writtenOn": "2019-06-07T14:26:22Z",
       "side": 1,
       "message": "Have you considered making this return an EmbeddedObjectIndex instead? (Similarly for the setter).\n\nIn that case, it would make sense to change the name to mention embedded objects specifically, but I think it might make the switch to 32-bit entries simpler.",
+      "revId": "5d357a306376c19c848ef909686c8361cd978ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec81ce93_8cd45077",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-11T11:05:38Z",
+      "side": 1,
+      "message": "Could we use some type with a clearer size? Either uintptr_t or uint32_t / uint64_t. Wdyt?",
       "revId": "5d357a306376c19c848ef909686c8361cd978ef8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
