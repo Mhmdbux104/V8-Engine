@@ -16,6 +16,24 @@
       "revId": "fa49b03bbd5b5549818ce80e7e3769efe0c81bbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a541987e_f9b940dd",
+        "filename": "src/strings/string-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-06-11T07:28:25Z",
+      "side": 1,
+      "message": "Changed the comment slightly.",
+      "parentUuid": "807ddd07_3f50a90a",
+      "revId": "fa49b03bbd5b5549818ce80e7e3769efe0c81bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
