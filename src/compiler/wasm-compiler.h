@@ -123,6 +123,9 @@ wasm::WasmCode* CompileWasmCapiCallWrapper(wasm::WasmEngine*,
                                            wasm::NativeModule*,
                                            wasm::FunctionSig*, Address address);
 
+V8_EXPORT_PRIVATE MaybeHandle<Code> CompileJSToWasmCapiWrapper(
+    Isolate*, wasm::FunctionSig*, Address);
+
 // Creates a code object calling a wasm function with the given signature,
 // callable from JS.
 V8_EXPORT_PRIVATE MaybeHandle<Code> CompileJSToWasmWrapper(Isolate*,
