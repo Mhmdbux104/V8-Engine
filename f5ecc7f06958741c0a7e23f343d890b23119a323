@@ -125,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "158c3008_991c64d1",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-11T07:55:41Z",
+      "side": 1,
+      "message": "Does that mean it\u0027s possible for both IsUserJavaScript and IsAnyWasmFrame to be true? Maybe for asm js?",
+      "parentUuid": "062323e0_bb902264",
+      "revId": "f5ecc7f06958741c0a7e23f343d890b23119a323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fd0fbee_ac4b9be5",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 7
@@ -311,6 +329,24 @@
       "side": 1,
       "message": "Alternatively we could introduce a new \"StackTrace\" type that either wraps a FixedArray or extends FixedArrayBase. That would give as an instance_type to DCHECK against. wdyt?",
       "parentUuid": "e9cdd845_2313efad",
+      "revId": "f5ecc7f06958741c0a7e23f343d890b23119a323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bcfa728_06f7cd7a",
+        "filename": "src/execution/messages.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-11T07:55:41Z",
+      "side": 1,
+      "message": "Yes, possibly as part of the migration path.. I\u0027ll leave that up to you, we could also wait and see if any problems pop up.",
+      "parentUuid": "0e270fb7_2d841a1a",
       "revId": "f5ecc7f06958741c0a7e23f343d890b23119a323",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
