@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "807ddd07_3f50a90a",
+        "filename": "src/strings/string-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-11T07:23:33Z",
+      "side": 1,
+      "message": "nit: it\u0027s probably more interesting why this is the case (as you explained offline IsOneByteRepresentationUnderneath requires a flat string (weird)).",
+      "revId": "fa49b03bbd5b5549818ce80e7e3769efe0c81bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
