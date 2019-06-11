@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "a524c704_83b0c419",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-06-11T15:07:28Z",
+      "side": 1,
+      "message": "Oops, I meant to call the Torque macro at https://crrev.com/c/v8/v8/+/1646844/5/src/builtins/base.tq#309 , not the runtime method. How do I specify the right one?",
+      "parentUuid": "fda75666_171145a6",
+      "revId": "e03b98e70803797b1537596fede2137f5e0f6545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "349481da_84b0d9fa",
         "filename": "src/diagnostics/objects-debug.cc",
         "patchSetId": 5
@@ -81,6 +99,24 @@
       "writtenOn": "2019-06-11T08:40:40Z",
       "side": 1,
       "message": "q: isn\u0027t this already part of the torque verifier? Also below.",
+      "revId": "e03b98e70803797b1537596fede2137f5e0f6545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d645c4a_eed41791",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1538,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-06-11T15:07:28Z",
+      "side": 1,
+      "message": "Not yet, because of the implicit \"|Undefined\" that is the topic of bug 9311. Once the individual cases are updated to do stricter checking, I plan to make a change that removes the implicit \"|Undefined\" and all of the extra checks here that become redundant as a result.",
+      "parentUuid": "349481da_84b0d9fa",
       "revId": "e03b98e70803797b1537596fede2137f5e0f6545",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
