@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0ec199e0_bb13e019",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1877,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-06-11T16:54:24Z",
+      "side": 1,
+      "message": "I extracted this pattern now into a {CheckAndAdjustStackLayoutForFallThru} function.\n\nI think one achievement of this CL is that {TypeCheckFallThru} really just type-checks, and that it can be ignored in case we are not validating. For the \"unreachable\"-case, though, we have to change the state. That\u0027s why I don\u0027t think it\u0027s good to have this functionality in {TypeCheckFallThrough}, and it\u0027s better to introduce an additional {CheckAndAdjustStackLayoutForFallThru}. I\u0027m very open for a better name.",
+      "parentUuid": "e7596d14_d5d4639f",
+      "revId": "e715f8b692ce14d3c9853bef690ea9a1e21a70fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "944732e4_0ddd255e",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "e715f8b692ce14d3c9853bef690ea9a1e21a70fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54fd819c_86292ca9",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1960,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-06-11T16:54:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "944732e4_0ddd255e",
+      "revId": "e715f8b692ce14d3c9853bef690ea9a1e21a70fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "a1ad1319_13ec5388",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2886,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-06-11T16:54:24Z",
+      "side": 1,
+      "message": "I removed the parameter now. It is just an optimization, and currently I doubt that it has any effect. It\u0027s better to remove it anyways.",
+      "parentUuid": "4a054783_24714536",
+      "revId": "e715f8b692ce14d3c9853bef690ea9a1e21a70fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c20603a_1c8fcf22",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 3
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "88d6b0b5_b5f70ceb",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2887,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-06-11T16:54:24Z",
+      "side": 1,
+      "message": "I removed the default value now, and called the parameter {conditional_branch}. The reason is that for conditional branches, the condition is value \u00270\u0027 on the stack. For unconditional branches and fallthru\u0027s, all stack values on the stack are for the merge.",
+      "parentUuid": "3c20603a_1c8fcf22",
+      "revId": "e715f8b692ce14d3c9853bef690ea9a1e21a70fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85720d8d_9540430b",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 3
@@ -84,6 +156,24 @@
       "revId": "e715f8b692ce14d3c9853bef690ea9a1e21a70fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "313e9647_5e3d64ad",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2956,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-06-11T16:54:24Z",
+      "side": 1,
+      "message": "This is a static_assert now. It indicates that this function should only be called during validation. Thereby we make sure that we do not call this function by accident when we don\u0027t have to validate.",
+      "parentUuid": "85720d8d_9540430b",
+      "revId": "e715f8b692ce14d3c9853bef690ea9a1e21a70fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
