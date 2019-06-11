@@ -18,6 +18,12 @@ bool InitializeICU(const char* icu_data_file);
 bool InitializeICUDefaultLocation(const char* exec_path,
                                   const char* icu_data_file);
 
+// Load additional ICU data file to the ICU library bundled with V8.
+// Returns true on success.
+// This function can be called multiple time during initialization stage
+// after calling InitializeICU or InitializeICUDefaultLocation.
+bool LoadICUDataFile(const char* icu_data_file);
+
 }  // namespace internal
 }  // namespace v8
 

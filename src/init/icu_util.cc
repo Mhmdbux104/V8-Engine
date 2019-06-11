@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/init/icu_util.h"
+#include "src/base/lazy-instance.h"
 
 #if defined(_WIN32)
 #include "src/base/win32-headers.h"
@@ -11,6 +12,8 @@
 #if defined(V8_INTL_SUPPORT)
 #include <stdio.h>
 #include <stdlib.h>
+#include <string>
+#include <vector>
 
 #include "unicode/putil.h"
 #include "unicode/udata.h"
@@ -27,11 +30,11 @@ namespace v8 {
 
 namespace internal {
 
-#if defined(V8_INTL_SUPPORT) && (ICU_UTIL_DATA_IMPL == ICU_UTIL_DATA_FILE)
+#if defined(V8_INTL_SUPPORT)
 namespace {
-char* g_icu_data_ptr = nullptr;
 
-void free_icu_data_ptr() { delete[] g_icu_data_ptr; }
+static base::LazyInstance<std::vector<std::unique_ptr<char[]>>>::type
+    g_icu_data = LAZY_INSTANCE_INITIALIZER;
 
 }  // namespace
 #endif
@@ -62,17 +65,8 @@ bool InitializeICUDefaultLocation(const char* exec_path,
 #endif
 }
 
-bool InitializeICU(const char* icu_data_file) {
-#if !defined(V8_INTL_SUPPORT)
-  return true;
-#else
-#if ICU_UTIL_DATA_IMPL == ICU_UTIL_DATA_STATIC
-  // Use bundled ICU data.
-  return true;
-#elif ICU_UTIL_DATA_IMPL == ICU_UTIL_DATA_FILE
+bool LoadICUDataFile(const char* icu_data_file) {
   if (!icu_data_file) return false;
-
-  if (g_icu_data_ptr) return true;
 
   FILE* inf = fopen(icu_data_file, "rb");
   if (!inf) return false;
@@ -81,22 +75,33 @@ bool InitializeICU(const char* icu_data_file) {
   size_t size = ftell(inf);
   rewind(inf);
 
-  g_icu_data_ptr = new char[size];
-  if (fread(g_icu_data_ptr, 1, size, inf) != size) {
-    delete[] g_icu_data_ptr;
-    g_icu_data_ptr = nullptr;
+  std::unique_ptr<char[]> data(new char[size]);
+  if (fread(data.get(), 1, size, inf) != size) {
     fclose(inf);
     return false;
   }
+
   fclose(inf);
 
-  atexit(free_icu_data_ptr);
-
   UErrorCode err = U_ZERO_ERROR;
-  udata_setCommonData(reinterpret_cast<void*>(g_icu_data_ptr), &err);
+  udata_setCommonData(reinterpret_cast<void*>(data.get()), &err);
+  g_icu_data.Pointer()->push_back(std::move(data));
+  return err == U_ZERO_ERROR;
+}
+
+bool InitializeICU(const char* icu_data_file) {
+#if !defined(V8_INTL_SUPPORT)
+  return true;
+#else
+#if ICU_UTIL_DATA_IMPL == ICU_UTIL_DATA_STATIC
+  // Use bundled ICU data.
+  return true;
+#elif ICU_UTIL_DATA_IMPL == ICU_UTIL_DATA_FILE
+  UErrorCode err = U_ZERO_ERROR;
   // Never try to load ICU data from files.
   udata_setFileAccess(UDATA_ONLY_PACKAGES, &err);
-  return err == U_ZERO_ERROR;
+  if (err != U_ZERO_ERROR) return false;
+  return LoadICUDataFile(icu_data_file);
 #endif
 #endif
 }

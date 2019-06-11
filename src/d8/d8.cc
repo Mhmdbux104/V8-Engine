@@ -6,10 +6,11 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
-
 #include <algorithm>
 #include <fstream>
 #include <iomanip>
+#include <iostream>
+#include <sstream>
 #include <unordered_map>
 #include <utility>
 #include <vector>
@@ -2833,6 +2834,9 @@ bool Shell::SetOptions(int argc, char* argv[]) {
     } else if (strncmp(argv[i], "--icu-locale=", 13) == 0) {
       options.icu_locale = argv[i] + 13;
       argv[i] = nullptr;
+    } else if (strncmp(argv[i], "--icu-extra-data-files=", 23) == 0) {
+      options.icu_extra_data_files = argv[i] + 23;
+      argv[i] = nullptr;
 #ifdef V8_USE_EXTERNAL_STARTUP_DATA
     } else if (strncmp(argv[i], "--natives_blob=", 15) == 0) {
       options.natives_blob = argv[i] + 15;
@@ -3333,7 +3337,19 @@ int Shell::Main(int argc, char* argv[]) {
   v8::base::EnsureConsoleOutput();
   if (!SetOptions(argc, argv)) return 1;
 
-  v8::V8::InitializeICUDefaultLocation(argv[0], options.icu_data_file);
+  if (options.icu_extra_data_files) {
+    std::istringstream paths(std::string(options.icu_extra_data_files));
+    std::string path;
+    while (std::getline(paths, path, ',')) {
+      if (!v8::V8::LoadICUDataFile(path.c_str())) {
+        FATAL("LoadICUDataFile(%s) failed", path.c_str());
+      }
+    }
+  }
+  if (!v8::V8::InitializeICUDefaultLocation(argv[0], options.icu_data_file)) {
+    FATAL("InitializeICUDefaultLocation(%s, %s) failed", argv[0],
+          options.icu_data_file);
+  }
 
 #ifdef V8_INTL_SUPPORT
   if (options.icu_locale != nullptr) {

@@ -5620,6 +5620,10 @@ bool v8::V8::InitializeICUDefaultLocation(const char* exec_path,
   return i::InitializeICUDefaultLocation(exec_path, icu_data_file);
 }
 
+bool v8::V8::LoadICUDataFile(const char* icu_data_file) {
+  return i::LoadICUDataFile(icu_data_file);
+}
+
 void v8::V8::InitializeExternalStartupData(const char* directory_path) {
   i::InitializeExternalStartupData(directory_path);
 }
