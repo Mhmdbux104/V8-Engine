@@ -13,6 +13,7 @@
 #include "src/utils/bit-vector.h"
 #include "src/wasm/decoder.h"
 #include "src/wasm/function-body-decoder.h"
+#include "src/wasm/value-type.h"
 #include "src/wasm/wasm-features.h"
 #include "src/wasm/wasm-limits.h"
 #include "src/wasm/wasm-module.h"
@@ -1991,42 +1992,46 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         }
         case kExprBrTable: {
           BranchTableImmediate<validate> imm(this, this->pc_);
-          BranchTableIterator<validate> iterator(this, imm);
-          auto key = Pop(0, kWasmI32);
-          if (this->failed()) break;
           if (!this->Validate(this->pc_, imm, control_.size())) break;
-          int br_arity = 0;
           std::vector<bool> br_targets(control_.size());
+          int br_arity = 0;
+          std::vector<ValueType> sig;
+          int imm_length = 0;
+          GetBrTableData(imm, br_targets, sig, &br_arity, &imm_length);
+          if (this->failed()) break;
 
-          while (iterator.has_next()) {
-            const uint32_t i = iterator.cur_index();
-            const byte* pos = iterator.pc();
-            uint32_t target = iterator.next();
-            if (!VALIDATE(target < control_.size())) {
-              this->errorf(pos,
-                           "improper branch in br_table target %u (depth %u)",
-                           i, target);
+          auto key = Pop(0, kWasmI32);
+
+          if (V8_LIKELY(control_.back().reachable())) {
+            int available =
+                static_cast<int>(stack_.size()) - control_.back().stack_depth;
+            // Fallthrus must match the arity of the control exactly.
+            if (available < br_arity) {
+              this->errorf(this->pc_,
+                           "expected %u elements on the stack for fallthru to "
+                           "@%d, found %u",
+                           br_arity, startrel(control_.back().pc), available);
               break;
             }
-            // Avoid redundant branch target checks.
-            if (br_targets[target]) continue;
-            br_targets[target] = true;
-            // Check that label types match up.
-            Control* c = control_at(target);
-            int arity = c->br_merge()->arity;
-            if (i == 0) {
-              if (V8_UNLIKELY(!control_.back().reachable())) {
-                TypeCheckUnreachableMerge(*c->br_merge(), true);
+            Value* stack_values = &*(stack_.end() - br_arity);
+            // Typecheck the topmost {merge->arity} values on the stack.
+            for (int i = 0; i < br_arity; ++i) {
+              Value& val = stack_values[i];
+              if (!ValueTypes::IsSubType(sig[i], val.type)) {
+                this->errorf(this->pc_,
+                             "type error in merge[%u] (expected %s, got %s)", i,
+                             ValueTypes::TypeName(sig[i]),
+                             ValueTypes::TypeName(val.type));
+                break;
               }
-              br_arity = arity;
-            } else if (!VALIDATE(br_arity == arity)) {
-              this->errorf(pos,
-                           "inconsistent arity in br_table target %u"
-                           " (previous was %u, this one %u)",
-                           i, br_arity, arity);
             }
-            if (!VALIDATE(TypeCheckBranch(c))) break;
+          } else {
+            // Pop values from the stack, accoring to the expected signature.
+            for (int i = 0; i < br_arity; ++i) {
+              Pop(i + 1, sig[i]);
+            }
           }
+
           if (this->failed()) break;
 
           if (control_.back().reachable()) {
@@ -2038,7 +2043,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             }
           }
 
-          len = 1 + iterator.length();
+          len = 1 + imm_length;
           EndControl();
           break;
         }
@@ -2969,6 +2974,64 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     if (expected == 0) return true;  // Fast path.
 
     return TypeCheckMergeValues(c, &c->end_merge);
+  }
+
+  // Analyzes the immediate of a br_table and determine its arity, its
+  // signature, and its targets.
+  void GetBrTableData(BranchTableImmediate<validate>& imm,
+                      std::vector<bool>& br_targets,
+                      std::vector<ValueType>& sig, int* br_arity,
+                      int* imm_length) {
+    // We handle the first target specifically to initialize data.
+    bool first_target = true;
+    BranchTableIterator<validate> iterator(this, imm);
+    while (iterator.has_next()) {
+      const int index = iterator.cur_index();
+      const byte* pos = iterator.pc();
+      const uint32_t target = iterator.next();
+
+      if (!VALIDATE(target < control_.size())) {
+        this->errorf(pos, "improper branch in br_table target %u (depth %u)",
+                     index, target);
+        return;
+      }
+      // Avoid redundant target checks.
+      if (br_targets[target]) continue;
+      br_targets[target] = true;
+      Merge<Value>* merge = control_at(target)->br_merge();
+      if (first_target) {
+        first_target = false;
+        *br_arity = merge->arity;
+        for (int i = 0; i < *br_arity; ++i) {
+          sig.push_back((*merge)[i].type);
+        }
+        continue;
+      }
+      if (!VALIDATE(*br_arity == static_cast<int>(merge->arity))) {
+        this->errorf(pos,
+                     "inconsistent arity in br_table target %u (previous was "
+                     "%u, this one is %u)",
+                     index, *br_arity, merge->arity);
+        return;
+      }
+      for (int i = 0; i < *br_arity; ++i) {
+        if (this->enabled_.anyref) {
+          // The expected type is the biggest common sub type of all targets.
+          sig[i] = ValueTypes::CommonSubType(sig[i], (*merge)[i].type);
+        } else {
+          // All target must have the same signature.
+          if (sig[i] != (*merge)[i].type) {
+            this->errorf(pos,
+                         "inconsistent type in br_table target %u (previous "
+                         "was %s, this one is %s)",
+                         index, ValueTypes::TypeName(sig[i]),
+                         ValueTypes::TypeName((*merge)[i].type));
+            return;
+          }
+        }
+      }
+    }
+    *imm_length = iterator.length();
   }
 
   bool TypeCheckBranch(Control* c) {
