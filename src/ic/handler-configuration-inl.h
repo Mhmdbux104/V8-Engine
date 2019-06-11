@@ -73,10 +73,10 @@ Handle<Smi> LoadHandler::LoadNativeDataProperty(Isolate* isolate,
   return handle(Smi::FromInt(config), isolate);
 }
 
-Handle<Smi> LoadHandler::LoadApiGetter(Isolate* isolate,
-                                       bool holder_is_receiver) {
-  int config = KindBits::encode(
-      holder_is_receiver ? kApiGetter : kApiGetterHolderIsPrototype);
+Handle<Smi> LoadHandler::LoadApiAccessor(Isolate* isolate,
+                                         bool holder_is_receiver) {
+  int config = KindBits::encode(kApiAccessor) |
+               HolderIsReceiverBits::encode(holder_is_receiver);
   return handle(Smi::FromInt(config), isolate);
 }
 
@@ -183,10 +183,10 @@ Handle<Smi> StoreHandler::StoreAccessor(Isolate* isolate, int descriptor) {
   return handle(Smi::FromInt(config), isolate);
 }
 
-Handle<Smi> StoreHandler::StoreApiSetter(Isolate* isolate,
-                                         bool holder_is_receiver) {
-  int config = KindBits::encode(
-      holder_is_receiver ? kApiSetter : kApiSetterHolderIsPrototype);
+Handle<Smi> StoreHandler::StoreApiAccessor(Isolate* isolate,
+                                           bool holder_is_receiver) {
+  int config = KindBits::encode(kApiAccessor) |
+               HolderIsReceiverBits::encode(holder_is_receiver);
   return handle(Smi::FromInt(config), isolate);
 }
 

@@ -207,10 +207,12 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
                                   TNode<WordT> handler_word,
                                   ExitPoint* exit_point);
 
-  void HandleLoadAccessor(const LoadICParameters* p,
-                          TNode<CallHandlerInfo> call_handler_info,
-                          TNode<WordT> handler_word, TNode<DataHandler> handler,
-                          TNode<IntPtrT> handler_kind, ExitPoint* exit_point);
+  void HandleLoadApiAccessor(const LoadICParameters* p,
+                             TNode<CallHandlerInfo> call_handler_info,
+                             TNode<WordT> handler_word,
+                             TNode<DataHandler> handler,
+                             TNode<IntPtrT> handler_kind,
+                             ExitPoint* exit_point);
 
   void HandleLoadField(Node* holder, Node* handler_word,
                        Variable* var_double_value, Label* rebox_double,

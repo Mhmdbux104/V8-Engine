@@ -40,8 +40,7 @@ class LoadHandler final : public DataHandler {
     kConstant,
     kAccessor,
     kNativeDataProperty,
-    kApiGetter,
-    kApiGetterHolderIsPrototype,
+    kApiAccessor,
     kInterceptor,
     kProxy,
     kNonExistent,
@@ -101,6 +100,15 @@ class LoadHandler final : public DataHandler {
   STATIC_ASSERT(ElementsKindBits::kNext <= kSmiValueSize);
 
   //
+  // Encoding when KindBits contains kApiAccessor.
+  //
+
+  // Defines that the holder for the API callback is the receiver itself,
+  // rather than its (hidden) prototype.
+  class HolderIsReceiverBits
+      : public BitField<bool, LookupOnReceiverBits::kNext, 1> {};
+
+  //
   // Encoding when KindBits contains kModuleExport.
   //
   class ExportsIndexBits
@@ -137,8 +145,8 @@ class LoadHandler final : public DataHandler {
                                                    int descriptor);
 
   // Creates a Smi-handler for calling a native getter on a fast object.
-  static inline Handle<Smi> LoadApiGetter(Isolate* isolate,
-                                          bool holder_is_receiver);
+  static inline Handle<Smi> LoadApiAccessor(Isolate* isolate,
+                                            bool holder_is_receiver);
 
   // Creates a Smi-handler for loading a Module export.
   // |index| is the index to the "value" slot in the Module's "exports"
@@ -199,8 +207,7 @@ class StoreHandler final : public DataHandler {
     kConstField,
     kAccessor,
     kNativeDataProperty,
-    kApiSetter,
-    kApiSetterHolderIsPrototype,
+    kApiAccessor,
     kGlobalProxy,
     kNormal,
     kProxy,
@@ -248,6 +255,15 @@ class StoreHandler final : public DataHandler {
   // Make sure we don't overflow the smi.
   STATIC_ASSERT(FieldIndexBits::kNext <= kSmiValueSize);
 
+  //
+  // Encoding when KindBits contains kApiAccessor.
+  //
+
+  // Defines that the holder for the API callback is the receiver itself,
+  // rather than its (hidden) prototype.
+  class HolderIsReceiverBits
+      : public BitField<bool, LookupOnReceiverBits::kNext, 1> {};
+
   // Creates a Smi-handler for storing a field to fast object.
   static inline Handle<Smi> StoreField(Isolate* isolate, int descriptor,
                                        FieldIndex field_index,
@@ -265,8 +281,8 @@ class StoreHandler final : public DataHandler {
   static inline Handle<Smi> StoreAccessor(Isolate* isolate, int descriptor);
 
   // Creates a Smi-handler for calling a native setter on a fast object.
-  static inline Handle<Smi> StoreApiSetter(Isolate* isolate,
-                                           bool holder_is_receiver);
+  static inline Handle<Smi> StoreApiAccessor(Isolate* isolate,
+                                             bool holder_is_receiver);
 
   static Handle<Object> StoreThroughPrototype(
       Isolate* isolate, Handle<Map> receiver_map, Handle<JSReceiver> holder,
