@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c6a972e_4b9312f3",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-11T08:51:27Z",
+      "side": 1,
+      "message": "ProcessTorqueImportDeclaration?",
+      "range": {
+        "startLine": 784,
+        "startChar": 28,
+        "endLine": 784,
+        "endChar": 54
+      },
+      "revId": "a938d41a5f848befffb7918512ae0a8978509d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
