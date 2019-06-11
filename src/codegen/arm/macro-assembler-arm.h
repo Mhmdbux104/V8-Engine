@@ -300,6 +300,7 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
             bool check_constant_pool = true);
   void Call(Label* target);
 
+  void LoadBuiltinAddress(Register builtin_smi, Register Builtin_entry);
   void CallBuiltinPointer(Register builtin_pointer) override;
 
   void LoadCodeObjectEntry(Register destination, Register code_object) override;
