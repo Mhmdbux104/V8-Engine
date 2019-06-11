@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0039c0ea_99fc43f0",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1575,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-11T13:54:38Z",
+      "side": 1,
+      "message": "As discussed offline: Let\u0027s do this in a separate CL first, together with node splitting.",
+      "range": {
+        "startLine": 1575,
+        "startChar": 4,
+        "endLine": 1575,
+        "endChar": 76
+      },
+      "revId": "7518cd0bad8aa2ced6df83cce4ec70706ad28360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
