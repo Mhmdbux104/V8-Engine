@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6bd5e10_062e779a",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1621,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-06-11T11:35:31Z",
+      "side": 1,
+      "message": "Pass in by pointer if we allow mutation. (Handle\u003ci::Object\u003e* source and *source \u003d below)",
+      "revId": "9c0a73c62b78e8c64b388c3be1c2dfbcb256b124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
