@@ -16,6 +16,24 @@
       "revId": "10afbd65108073554d2c9fe31d0d66579f1db63a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b303413b_a09b8c55",
+        "filename": "include/inspector_protocol_config.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-06-11T13:10:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0da8445_e3429066",
+      "revId": "10afbd65108073554d2c9fe31d0d66579f1db63a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
