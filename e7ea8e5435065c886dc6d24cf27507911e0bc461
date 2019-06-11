@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "1f16c617_5f7b5e15",
+        "filename": "test/js-perf-test/Proxies/proxies.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-11T14:48:31Z",
+      "side": 1,
+      "message": "I think you can just leave it (the teardown arg) undefined in that case.",
+      "parentUuid": "cab9d9a3_86f2ad4a",
+      "revId": "e7ea8e5435065c886dc6d24cf27507911e0bc461",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1db16ac0_9987dbe3",
         "filename": "test/js-perf-test/Proxies/proxies.js",
         "patchSetId": 1
