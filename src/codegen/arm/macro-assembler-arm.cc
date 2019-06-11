@@ -303,7 +303,8 @@ void TurboAssembler::Call(Handle<Code> code, RelocInfo::Mode rmode,
   Call(code.address(), rmode, cond, mode);
 }
 
-void TurboAssembler::CallBuiltinPointer(Register builtin_pointer) {
+void TurboAssembler::LoadBuiltinAddress(Register builtin_pointer,
+                                        Register builtin_entry) {
   STATIC_ASSERT(kSystemPointerSize == 4);
   STATIC_ASSERT(kSmiShiftSize == 0);
   STATIC_ASSERT(kSmiTagSize == 1);
@@ -311,11 +312,15 @@ void TurboAssembler::CallBuiltinPointer(Register builtin_pointer) {
 
   // The builtin_pointer register contains the builtin index as a Smi.
   // Untagging is folded into the indexing operand below.
-  mov(builtin_pointer,
+  mov(builtin_entry,
       Operand(builtin_pointer, LSL, kSystemPointerSizeLog2 - kSmiTagSize));
   add(builtin_pointer, builtin_pointer,
-      Operand(IsolateData::builtin_entry_table_offset()));
-  ldr(builtin_pointer, MemOperand(kRootRegister, builtin_pointer));
+      Operand(IsolateData::builtin_pointer_table_offset()));
+  ldr(builtin_entry, MemOperand(kRootRegister, builtin_pointer));
+}
+
+void TurboAssembler::CallBuiltinPointer(Register builtin_pointer) {
+  LoadBuiltinAddress(builtin_pointer, builtin_pointer);
   Call(builtin_pointer);
 }
 
