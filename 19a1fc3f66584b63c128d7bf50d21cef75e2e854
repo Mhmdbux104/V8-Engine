@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de419778_a6c767d4",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-06-12T11:04:20Z",
+      "side": 1,
+      "message": "I would keep this as ..EmbedderFields as opposed to Slots for consistency.",
+      "range": {
+        "startLine": 31,
+        "startChar": 34,
+        "endLine": 31,
+        "endChar": 62
+      },
+      "revId": "19a1fc3f66584b63c128d7bf50d21cef75e2e854",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
