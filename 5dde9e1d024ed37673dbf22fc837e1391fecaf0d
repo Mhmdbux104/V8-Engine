@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af522e71_c22a7a92",
+        "filename": "src/inspector/string-16.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1280850
+      },
+      "writtenOn": "2019-06-12T17:49:23Z",
+      "side": 1,
+      "message": "maybe call reserveCapacity(length); ?",
+      "range": {
+        "startLine": 205,
+        "startChar": 2,
+        "endLine": 205,
+        "endChar": 26
+      },
+      "revId": "5dde9e1d024ed37673dbf22fc837e1391fecaf0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc0ca440_44e3e046",
+        "filename": "src/inspector/string-16.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1280850
+      },
+      "writtenOn": "2019-06-12T17:49:23Z",
+      "side": 1,
+      "message": "Is this a significant speedup? Do we care?\n\nIf not, maybe leave it out for simplicity.",
+      "range": {
+        "startLine": 209,
+        "startChar": 19,
+        "endLine": 209,
+        "endChar": 36
+      },
+      "revId": "5dde9e1d024ed37673dbf22fc837e1391fecaf0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "325685cb_4f5f6eac",
+        "filename": "src/inspector/string-16.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1280850
+      },
+      "writtenOn": "2019-06-12T17:49:23Z",
+      "side": 1,
+      "message": "I think it may be easier to leave this signature as dealing with bytes.\n\n// Instantiates a String16 by interpreting the payload in stringStart\n// as little endian encoded UTF16.\nstatic String16 fromUTF16LE(const char* stringStart, size_t byte_length);\n\nThis is because once it\u0027s in a uint16_t, it should be a UTF16 value,\nand it\u0027s neither big endian nor little endian. E.g., if I have a lower case lambda character (https://www.fileformat.info/info/unicode/char/03bb/index.htm) in a uint16_t, I\u0027d wish this to be \u003d\u003d 955 regardless of whether I\u0027m on a big endian or little endian machine - only when it\u0027s stored in individual bytes is there a difference. If we pass in a UChar* here I think it is confusing this fact a tad?",
+      "range": {
+        "startLine": 71,
+        "startChar": 18,
+        "endLine": 71,
+        "endChar": 71
+      },
+      "revId": "5dde9e1d024ed37673dbf22fc837e1391fecaf0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5acf33b_41eb2bb7",
+        "filename": "src/inspector/string-util.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1280850
+      },
+      "writtenOn": "2019-06-12T17:49:23Z",
+      "side": 1,
+      "message": "Similar comment here about the function signature.",
+      "range": {
+        "startLine": 77,
+        "startChar": 16,
+        "endLine": 77,
+        "endChar": 27
+      },
+      "revId": "5dde9e1d024ed37673dbf22fc837e1391fecaf0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "131a6452_6b692d40",
+        "filename": "third_party/inspector_protocol/lib/Values_cpp.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1280850
+      },
+      "writtenOn": "2019-06-12T17:49:23Z",
+      "side": 1,
+      "message": "This part of the change needs to go upstream. It\u0027s this project:\n\nhttps://chromium.googlesource.com/deps/inspector_protocol/\n\nThe sequence to get this in is like this:\n\n(1) Get this PR checked in, minus the Values_cpp.template change\n(2) Make similar changes to Chromium; basically, all the StringUtil implementations need to have this new method. One of the StringUtil implementations is base_string_adapter_{h,cc}.template. Unless we want to support big endian for Chromium (I see no need unless you have a need), these methods can just delegate to the fromUTF16 stuff, ignoring the endianess issue.\n(3) Put the Values_cpp.template change into the upstream - maybe together with the base_string_adapter_{h,cc} change mentioned for 2, and roll it into v8 / Chromium.\n\nI can help with (2) / (3). For now, this PR should not include changes to the template, so you\u0027ll need to undo this part before submitting (it is actually great to see what changes we need til then, so feel free to leave it until you have it working to your satisfaction...).",
+      "revId": "5dde9e1d024ed37673dbf22fc837e1391fecaf0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
