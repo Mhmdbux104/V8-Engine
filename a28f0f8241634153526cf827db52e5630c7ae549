@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "d119b7bc_b701f62e",
+        "filename": "src/builtins/object.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-06-12T14:40:35Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be object?\n\u003cedit\u003e\nI think I see what you mean, but then please address the other comment in Runtime_ObjectPreventExtensionsDontThrow, possibly renaming it to Runtime_JSReceiverPreventExtensionsDontThrow?",
+      "range": {
+        "startLine": 30,
+        "startChar": 63,
+        "endLine": 30,
+        "endChar": 79
+      },
+      "revId": "a28f0f8241634153526cf827db52e5630c7ae549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a6fbf3f_34330698",
         "filename": "src/runtime/runtime-object.cc",
         "patchSetId": 4
