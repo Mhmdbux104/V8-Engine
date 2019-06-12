@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f0015a1_294540a7",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1686,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-06-12T08:12:37Z",
+      "side": 1,
+      "message": "index?",
+      "range": {
+        "startLine": 1686,
+        "startChar": 18,
+        "endLine": 1686,
+        "endChar": 21
+      },
+      "revId": "564a24c042133db205e133e966679e8271bd468c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc8182bf_32694433",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-06-12T08:12:37Z",
+      "side": 1,
+      "message": "nit: maybe builtin_index? or even builtin_index_as_smi",
+      "range": {
+        "startLine": 306,
+        "startChar": 49,
+        "endLine": 306,
+        "endChar": 64
+      },
+      "revId": "564a24c042133db205e133e966679e8271bd468c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01556f24_f547d041",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-06-12T08:12:37Z",
+      "side": 1,
+      "message": "CallBuiltinByIndex?",
+      "range": {
+        "startLine": 322,
+        "startChar": 21,
+        "endLine": 322,
+        "endChar": 39
+      },
+      "revId": "564a24c042133db205e133e966679e8271bd468c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0880a4a7_b09d5896",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1947,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-06-12T08:12:37Z",
+      "side": 1,
+      "message": "Doesn\u0027t this have to be a builtin_index now? Looking at the use in CodeGenerator::AssembleArchInstruction: Is it getting a builtin_index there? Was the naming always inconsistent (i.e. builtin_pointer instead of builtin_index?)",
+      "range": {
+        "startLine": 1947,
+        "startChar": 49,
+        "endLine": 1947,
+        "endChar": 64
+      },
+      "revId": "564a24c042133db205e133e966679e8271bd468c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
