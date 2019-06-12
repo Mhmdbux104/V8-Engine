@@ -479,6 +479,7 @@ class SourceProcessor(SourceFileProcessor):
   IGNORE_COPYRIGHTS_DIRECTORIES = [
       "test/test262/local-tests",
       "test/mjsunit/wasm/bulk-memory-spec",
+      "test/mjsunit/wasm/reference-types-spec",
   ]
 
   def EndOfDeclaration(self, line):
