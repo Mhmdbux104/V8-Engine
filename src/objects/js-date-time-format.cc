@@ -1683,6 +1683,7 @@ MaybeHandle<JSArray> JSDateTimeFormat::FormatToParts(
 }
 
 const std::set<std::string>& JSDateTimeFormat::GetAvailableLocales() {
+  printf("JSDateTimeFormat\n");
   return Intl::GetAvailableLocalesForDateFormat();
 }
 

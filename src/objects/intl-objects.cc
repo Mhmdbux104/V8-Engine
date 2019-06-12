@@ -38,6 +38,7 @@
 #include "unicode/numfmt.h"
 #include "unicode/numsys.h"
 #include "unicode/timezone.h"
+#include "unicode/ures.h"
 #include "unicode/ustring.h"
 #include "unicode/uvernum.h"  // U_ICU_VERSION_MAJOR_NUM
 
@@ -507,16 +508,39 @@ bool RemoveLocaleScriptTag(const std::string& icu_locale,
   return true;
 }
 
+bool ValidateResource(const icu::Locale locale, const char* path,
+                      const char* key) {
+  bool result = false;
+  UErrorCode status = U_ZERO_ERROR;
+  UResourceBundle* rb = ures_openDirect(path, locale.getName(), &status);
+  if (rb != nullptr && status == U_ZERO_ERROR) {
+    UResourceBundle* rb2 = ures_getByKey(rb, key, nullptr, &status);
+    result = rb2 != nullptr && (status == U_ZERO_ERROR);
+    if (rb2) ures_close(rb2);
+  }
+  if (rb) ures_close(rb);
+  return result;
+}
+
 }  // namespace
 
 std::set<std::string> Intl::BuildLocaleSet(
-    const icu::Locale* icu_available_locales, int32_t count) {
+    const icu::Locale* icu_available_locales, int32_t count,
+    const char* open_path, const char* validate_key) {
   std::set<std::string> locales;
   for (int32_t i = 0; i < count; ++i) {
     std::string locale =
         Intl::ToLanguageTag(icu_available_locales[i]).FromJust();
-    locales.insert(locale);
+    if (validate_key != nullptr) {
+      if (!ValidateResource(icu_available_locales[i], open_path,
+                            validate_key)) {
+        printf("BAD %s\n", locale.c_str());
+        continue;
+      }
+    }
 
+    printf("GOOD %s\n", locale.c_str());
+    locales.insert(locale);
     std::string shortened_locale;
     if (RemoveLocaleScriptTag(locale, &shortened_locale)) {
       std::replace(shortened_locale.begin(), shortened_locale.end(), '_', '-');
@@ -1916,14 +1940,28 @@ Intl::HourCycle Intl::ToHourCycle(const std::string& hc) {
   return Intl::HourCycle::kUndefined;
 }
 
+namespace {
+
+struct KeyType {
+  static const char* key() { return nullptr; }
+  static const char* path() { return nullptr; }
+};
+struct DateKeyType {
+  static const char* key() { return "calendar"; }
+  static const char* path() { return nullptr; }
+};
+
+}  // namespace
+
 const std::set<std::string>& Intl::GetAvailableLocalesForLocale() {
-  static base::LazyInstance<Intl::AvailableLocales<icu::Locale>>::type
+  static base::LazyInstance<Intl::AvailableLocales<icu::Locale, KeyType>>::type
       available_locales = LAZY_INSTANCE_INITIALIZER;
   return available_locales.Pointer()->Get();
 }
 
 const std::set<std::string>& Intl::GetAvailableLocalesForDateFormat() {
-  static base::LazyInstance<Intl::AvailableLocales<icu::DateFormat>>::type
+  static base::LazyInstance<
+      Intl::AvailableLocales<icu::DateFormat, DateKeyType>>::type
       available_locales = LAZY_INSTANCE_INITIALIZER;
   return available_locales.Pointer()->Get();
 }

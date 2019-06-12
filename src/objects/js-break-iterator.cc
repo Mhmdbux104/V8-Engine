@@ -186,8 +186,19 @@ String JSV8BreakIterator::BreakType(Isolate* isolate,
   return ReadOnlyRoots(isolate).unknown_string();
 }
 
+namespace {
+
+struct KeyType {
+  static const char* key() { return nullptr; }
+  static const char* path() { return nullptr; }
+};
+
+}  // namespace
+
 const std::set<std::string>& JSV8BreakIterator::GetAvailableLocales() {
-  static base::LazyInstance<Intl::AvailableLocales<icu::BreakIterator>>::type
+  printf("JSV8BreakIterator\n");
+  static base::LazyInstance<
+      Intl::AvailableLocales<icu::BreakIterator, KeyType>>::type
       available_locales = LAZY_INSTANCE_INITIALIZER;
   return available_locales.Pointer()->Get();
 }
