@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5390533_8e427327",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2848,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-06-12T07:33:07Z",
+      "side": 1,
+      "message": ". at the end of sentence :)",
+      "revId": "50c568caaea6aa3eb6d41d70c4580864a680366b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
