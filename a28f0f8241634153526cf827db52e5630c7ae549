@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3150066f_6f73cd0b",
+        "filename": "src/builtins/object.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-12T18:08:19Z",
+      "side": 1,
+      "message": "renamed per your suggestion :)",
+      "parentUuid": "d119b7bc_b701f62e",
+      "range": {
+        "startLine": 30,
+        "startChar": 63,
+        "endLine": 30,
+        "endChar": 79
+      },
+      "revId": "a28f0f8241634153526cf827db52e5630c7ae549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a6fbf3f_34330698",
         "filename": "src/runtime/runtime-object.cc",
         "patchSetId": 4
@@ -75,6 +99,24 @@
       "revId": "a28f0f8241634153526cf827db52e5630c7ae549",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d44a0877_e502d65f",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-12T18:08:19Z",
+      "side": 1,
+      "message": "yes you are right. fixed.",
+      "parentUuid": "26d32492_2353d50e",
+      "revId": "a28f0f8241634153526cf827db52e5630c7ae549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
