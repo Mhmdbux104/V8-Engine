@@ -65,6 +65,29 @@
     },
     {
       "key": {
+        "uuid": "f36a24a6_6b5258a2",
+        "filename": "src/ic/stub-cache.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-12T10:25:41Z",
+      "side": 1,
+      "message": "I\u0027m also sorry, I removed these macros. Now the isolate parameter is not optional: https://chromium-review.googlesource.com/c/v8/v8/+/1653121",
+      "range": {
+        "startLine": 90,
+        "startChar": 33,
+        "endLine": 90,
+        "endChar": 42
+      },
+      "revId": "e3256cc2f6a0f111f2e11c103be8bd9cd29f6543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1fb9e078_d6448d93",
         "filename": "src/objects/tagged-value.h",
         "patchSetId": 6
