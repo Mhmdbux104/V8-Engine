@@ -1,0 +1,20 @@
+This directory contains the reference-types proposal tests, converted to JS using
+the reference interpreter using the following shell command:
+
+```
+for f in *.wast; do wasm $f -o $f.js; done
+```
+
+Where `wasm` is the reference interpreter compiled from the bulk memory
+proposal (https://github.com/WebAssembly/reference-types).
+
+This only includes the tests that are different than the spec repo. The
+testsuite repo (https://github.com/WebAssembly/testsuite) has a tool which
+calculates this, see
+https://github.com/WebAssembly/testsuite/tree/master/proposals/reference-types
+
+The contents are copied from the following revisions:
+
+WebAssembly/testsuite: a4a48e88108d555fed8a0a5e7564814468efe1b7
+
+WebAssembly/reference-types: b2d34e0f9b133d386457a72dd800b50af175a34f
