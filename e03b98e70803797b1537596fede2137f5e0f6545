@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "cae2f5f4_3cbc1055",
+        "filename": "src/api/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1438,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-12T05:02:50Z",
+      "side": 1,
+      "message": "What I like about the Disallow+Allow scope version is that it\u0027s more conservative and will trigger e.g. if someone adds a new field and sets it up too late (after L1448). But no strong opinion, fine to land like this from my side.",
+      "parentUuid": "c7cc7042_27393d72",
+      "revId": "e03b98e70803797b1537596fede2137f5e0f6545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15412fad_32d06997",
         "filename": "src/builtins/typed-array-createtypedarray.tq",
         "patchSetId": 5
@@ -195,6 +213,24 @@
     },
     {
       "key": {
+        "uuid": "8f87961b_a3da72b2",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1538,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-12T05:02:50Z",
+      "side": 1,
+      "message": "Ah I see.",
+      "parentUuid": "6d645c4a_eed41791",
+      "revId": "e03b98e70803797b1537596fede2137f5e0f6545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62c75514_c62ac407",
         "filename": "src/diagnostics/objects-debug.cc",
         "patchSetId": 5
@@ -209,6 +245,24 @@
       "revId": "e03b98e70803797b1537596fede2137f5e0f6545",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01f4bdb4_080aea39",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1878,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-12T05:02:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "62c75514_c62ac407",
+      "revId": "e03b98e70803797b1537596fede2137f5e0f6545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -241,6 +295,24 @@
       "side": 1,
       "message": "Added a couple of comments; do those help? I agree NewFastJSObject would be a nice name.",
       "parentUuid": "1c4d7156_156787c9",
+      "revId": "e03b98e70803797b1537596fede2137f5e0f6545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6f3e3cf9_cc0f4b47",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-12T05:02:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "412786d7_39359937",
       "revId": "e03b98e70803797b1537596fede2137f5e0f6545",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
