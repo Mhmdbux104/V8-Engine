@@ -2941,9 +2941,14 @@ Handle<JSArray> Factory::NewJSArray(ElementsKind elements_kind, int length,
                                     int capacity,
                                     ArrayStorageAllocationMode mode,
                                     AllocationType allocation) {
-  Handle<JSArray> array = NewJSArray(elements_kind, allocation);
-  NewJSArrayStorage(array, length, capacity, mode);
-  return array;
+  // Don't hold the elements fixed array past this function, because it might
+  // get left-trimmed later. See chromium:442710.
+  HandleScope inner_scope(isolate());
+
+  Handle<FixedArrayBase> elms =
+      NewJSArrayStorage(elements_kind, length, capacity, mode);
+  return inner_scope.CloseAndEscape(
+      NewJSArrayWithElements(elms, elements_kind, length, allocation));
 }
 
 Handle<JSArray> Factory::NewJSArrayWithElements(Handle<FixedArrayBase> elements,
@@ -2952,6 +2957,7 @@ Handle<JSArray> Factory::NewJSArrayWithElements(Handle<FixedArrayBase> elements,
                                                 AllocationType allocation) {
   DCHECK(length <= elements->length());
   Handle<JSArray> array = NewJSArray(elements_kind, allocation);
+  DisallowHeapAllocation no_gc;
 
   array->set_elements(*elements);
   array->set_length(Smi::FromInt(length));
@@ -2970,9 +2976,20 @@ void Factory::NewJSArrayStorage(Handle<JSArray> array, int length, int capacity,
   }
 
   HandleScope inner_scope(isolate());
+  Handle<FixedArrayBase> elms =
+      NewJSArrayStorage(array->GetElementsKind(), length, capacity, mode);
+
+  array->set_elements(*elms);
+  array->set_length(Smi::FromInt(length));
+}
+
+Handle<FixedArrayBase> Factory::NewJSArrayStorage(
+    ElementsKind elements_kind, int length, int capacity,
+    ArrayStorageAllocationMode mode) {
   Handle<FixedArrayBase> elms;
-  ElementsKind elements_kind = array->GetElementsKind();
-  if (IsDoubleElementsKind(elements_kind)) {
+  if (capacity == 0) {
+    elms = empty_fixed_array();
+  } else if (IsDoubleElementsKind(elements_kind)) {
     if (mode == DONT_INITIALIZE_ARRAY_ELEMENTS) {
       elms = NewFixedDoubleArray(capacity);
     } else {
@@ -2988,9 +3005,7 @@ void Factory::NewJSArrayStorage(Handle<JSArray> array, int length, int capacity,
       elms = NewFixedArrayWithHoles(capacity);
     }
   }
-
-  array->set_elements(*elms);
-  array->set_length(Smi::FromInt(length));
+  return elms;
 }
 
 Handle<JSWeakMap> Factory::NewJSWeakMap() {
