@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07d7b148_9199f00c",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-06-12T13:45:52Z",
+      "side": 1,
+      "message": "Hi Georg, hi Maya,\nThis is a piece of new code to fix a waterfall failure with --concurrent-inlining that Maya discovered. It would make perfect sense to me to draw this out into a follow-on CL. For example, the super-arbitrary use of 1000 to mean \"not too big!\"",
+      "range": {
+        "startLine": 538,
+        "startChar": 6,
+        "endLine": 538,
+        "endChar": 16
+      },
+      "revId": "a02c53d37096aebe6c48009ee9a6dfdc39b52a29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
