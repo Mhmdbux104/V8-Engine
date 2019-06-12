@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a2ba6a88_875846d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-06-12T12:20:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dc42469_68334040",
+      "revId": "5d357a306376c19c848ef909686c8361cd978ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03dfd17c_dcbfe219",
         "filename": "src/codegen/arm64/assembler-arm64-inl.h",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "5d357a306376c19c848ef909686c8361cd978ef8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f6d478d_ccbe8dd7",
+        "filename": "src/codegen/arm64/assembler-arm64-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-06-12T12:20:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03dfd17c_dcbfe219",
+      "revId": "5d357a306376c19c848ef909686c8361cd978ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "e071dda5_c819eea4",
+        "filename": "src/codegen/arm64/assembler-arm64-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-06-12T12:20:14Z",
+      "side": 1,
+      "message": "This should not be possible; it is a bit unfortunate that we even expose target_object_handle* on RelocInfo. A future clean-up could be to remove it from reloc info and only have it on the assemblers.",
+      "parentUuid": "f7147851_f1c02a7b",
+      "revId": "5d357a306376c19c848ef909686c8361cd978ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc85846b_f127cf22",
         "filename": "src/codegen/arm64/assembler-arm64.h",
         "patchSetId": 3
@@ -67,6 +121,24 @@
       "revId": "5d357a306376c19c848ef909686c8361cd978ef8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dd49238_7f1c393c",
+        "filename": "src/codegen/arm64/assembler-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-06-12T12:20:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc85846b_f127cf22",
+      "revId": "5d357a306376c19c848ef909686c8361cd978ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "afd20362_752f046f",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-06-12T12:20:14Z",
+      "side": 1,
+      "message": "I\u0027d like to keep size_t here, as it is really an index into a std::vector. Besides, on any platform we support size_t should be a synonym for uintptr_t.",
+      "parentUuid": "ec81ce93_8cd45077",
+      "revId": "5d357a306376c19c848ef909686c8361cd978ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "da141710_33286b64",
         "filename": "src/codegen/assembler.h",
         "patchSetId": 3
@@ -101,6 +191,24 @@
       "revId": "5d357a306376c19c848ef909686c8361cd978ef8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bdb5f1a_1388a8c8",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-06-12T12:20:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da141710_33286b64",
+      "revId": "5d357a306376c19c848ef909686c8361cd978ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
