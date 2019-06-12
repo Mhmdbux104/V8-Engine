@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a6fbf3f_34330698",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-12T04:55:43Z",
+      "side": 1,
+      "message": "With the rename, this doesn\u0027t make too much sense here any more. It never applies because that part of the logic lives in .tq, right? What about we replace it with\n\n CONVERT_ARG_HANDLE_CHECKED(JSReceiver, object, 0);\n\n? (Also above to keep the two in sync).",
+      "revId": "a28f0f8241634153526cf827db52e5630c7ae549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
