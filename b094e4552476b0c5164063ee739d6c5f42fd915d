@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "ce041602_0fb41d04",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1662,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-06-12T08:56:10Z",
+      "side": 1,
+      "message": "move this bool down",
+      "revId": "b094e4552476b0c5164063ee739d6c5f42fd915d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb883edd_6c803f28",
+        "filename": "src/ast/prettyprinter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1297,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-06-12T08:56:10Z",
+      "side": 1,
+      "message": "NON_PROPERTY rather than default to be more explicit.",
+      "revId": "b094e4552476b0c5164063ee739d6c5f42fd915d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "59b23a59_4bf9b43f",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 3
@@ -13,6 +47,23 @@
       "writtenOn": "2019-06-10T12:01:44Z",
       "side": 1,
       "message": "Add \"// static\" above",
+      "revId": "b094e4552476b0c5164063ee739d6c5f42fd915d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6619853_7d9bbb84",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-06-12T08:56:10Z",
+      "side": 1,
+      "message": "Why not simply || like above?",
       "revId": "b094e4552476b0c5164063ee739d6c5f42fd915d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
