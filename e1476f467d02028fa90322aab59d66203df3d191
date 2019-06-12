@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff977c49_18627da7",
+        "filename": "test/mjsunit/regress/regress-crbug-822284.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-06-12T13:52:35Z",
+      "side": 1,
+      "message": "Aha, we just found a bug in clang-format! (Will fix this up manually.)",
+      "revId": "e1476f467d02028fa90322aab59d66203df3d191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
