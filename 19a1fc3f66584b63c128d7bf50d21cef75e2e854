@@ -22,6 +22,30 @@
       "revId": "19a1fc3f66584b63c128d7bf50d21cef75e2e854",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbf75bbc_25f9fc5a",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-06-12T15:39:13Z",
+      "side": 1,
+      "message": "Good point, thanks!",
+      "parentUuid": "de419778_a6c767d4",
+      "range": {
+        "startLine": 31,
+        "startChar": 34,
+        "endLine": 31,
+        "endChar": 62
+      },
+      "revId": "19a1fc3f66584b63c128d7bf50d21cef75e2e854",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
