@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4ba5593_d1513bed",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-06-12T11:54:39Z",
+      "side": 1,
+      "message": "Please add a comment that these have special Is... methods checking their additional invariants on the C++ side.",
+      "range": {
+        "startLine": 581,
+        "startChar": 0,
+        "endLine": 586,
+        "endChar": 37
+      },
+      "revId": "806ca749a29785c1609d1a506ecdb92c5cbbf70b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d8960d7_7d0e0194",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-06-12T11:54:39Z",
+      "side": 1,
+      "message": "Please leave out this change from this patch set.",
+      "range": {
+        "startLine": 1293,
+        "startChar": 2,
+        "endLine": 1293,
+        "endChar": 46
+      },
+      "revId": "806ca749a29785c1609d1a506ecdb92c5cbbf70b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eefd0b32_611bd0ab",
+        "filename": "src/objects/object-list-macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-06-12T11:54:39Z",
+      "side": 1,
+      "message": "Maybe SPECIALIZED? You could explain that these are logical sub-types of heap objects (sharing the same instance type) that are specializations in terms of additional constraints they satisfy.",
+      "range": {
+        "startLine": 252,
+        "startChar": 20,
+        "endLine": 252,
+        "endChar": 29
+      },
+      "revId": "806ca749a29785c1609d1a506ecdb92c5cbbf70b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e771283a_84ea0757",
+        "filename": "src/objects/objects-body-descriptors-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-06-12T11:54:39Z",
+      "side": 1,
+      "message": "Please leave out this change from this patch set.",
+      "range": {
+        "startLine": 495,
+        "startChar": 4,
+        "endLine": 495,
+        "endChar": 67
+      },
+      "revId": "806ca749a29785c1609d1a506ecdb92c5cbbf70b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
