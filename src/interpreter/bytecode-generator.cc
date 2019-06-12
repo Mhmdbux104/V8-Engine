@@ -3149,6 +3149,20 @@ BytecodeGenerator::AssignmentLhsData::NamedSuperProperty(
 }
 // static
 BytecodeGenerator::AssignmentLhsData
+BytecodeGenerator::AssignmentLhsData::PrivateMethod(Register object,
+                                                    Register key) {
+  return AssignmentLhsData(PRIVATE_METHOD, nullptr, RegisterList(), object, key,
+                           nullptr, nullptr);
+}
+// static
+BytecodeGenerator::AssignmentLhsData
+BytecodeGenerator::AssignmentLhsData::PrivateField(Register object,
+                                                   Register key) {
+  return AssignmentLhsData(PRIVATE_FIELD, nullptr, RegisterList(), object, key,
+                           nullptr, nullptr);
+}
+// static
+BytecodeGenerator::AssignmentLhsData
 BytecodeGenerator::AssignmentLhsData::KeyedSuperProperty(
     RegisterList super_property_args) {
   return AssignmentLhsData(KEYED_SUPER_PROPERTY, nullptr, super_property_args,
@@ -3177,6 +3191,20 @@ BytecodeGenerator::AssignmentLhsData BytecodeGenerator::PrepareAssignmentLhs(
       Register object = VisitForRegisterValue(property->obj());
       Register key = VisitForRegisterValue(property->key());
       return AssignmentLhsData::KeyedProperty(object, key);
+    }
+    case PRIVATE_METHOD: {
+      DCHECK(!property->IsSuperAccess());
+      AccumulatorPreservingScope scope(this, accumulator_preserving_mode);
+      Register object = VisitForRegisterValue(property->obj());
+      Register key = VisitForRegisterValue(property->key());
+      return AssignmentLhsData::PrivateMethod(object, key);
+    }
+    case PRIVATE_FIELD: {
+      DCHECK(!property->IsSuperAccess());
+      AccumulatorPreservingScope scope(this, accumulator_preserving_mode);
+      Register object = VisitForRegisterValue(property->obj());
+      Register key = VisitForRegisterValue(property->key());
+      return AssignmentLhsData::PrivateField(object, key);
     }
     case NAMED_SUPER_PROPERTY: {
       AccumulatorPreservingScope scope(this, accumulator_preserving_mode);
@@ -3705,7 +3733,9 @@ void BytecodeGenerator::BuildAssignment(
                               lhs_data.name());
       break;
     }
-    case KEYED_PROPERTY: {
+    case KEYED_PROPERTY:
+    case PRIVATE_FIELD:
+    case PRIVATE_METHOD: {
       FeedbackSlot slot = feedback_spec()->AddKeyedStoreICSlot(language_mode());
       Register value;
       if (!execution_result()->IsEffect()) {
@@ -3760,7 +3790,9 @@ void BytecodeGenerator::VisitCompoundAssignment(CompoundAssignment* expr) {
                              lhs_data.name());
       break;
     }
-    case KEYED_PROPERTY: {
+    case KEYED_PROPERTY:
+    case PRIVATE_FIELD:
+    case PRIVATE_METHOD: {
       FeedbackSlot slot = feedback_spec()->AddKeyedLoadICSlot();
       builder()
           ->LoadAccumulatorWithRegister(lhs_data.key())
@@ -4221,7 +4253,9 @@ void BytecodeGenerator::VisitPropertyLoad(Register obj, Property* property) {
       BuildLoadNamedProperty(property->obj(), obj, name);
       break;
     }
-    case KEYED_PROPERTY: {
+    case KEYED_PROPERTY:
+    case PRIVATE_FIELD:
+    case PRIVATE_METHOD: {  // TODO(joyee): implement private method access
       VisitForAccumulatorValue(property->key());
       builder()->SetExpressionPosition(property);
       builder()->LoadKeyedProperty(
@@ -4338,7 +4372,8 @@ void BytecodeGenerator::VisitCall(Call* expr) {
   // the semantics of the underlying call type.
   switch (call_type) {
     case Call::NAMED_PROPERTY_CALL:
-    case Call::KEYED_PROPERTY_CALL: {
+    case Call::KEYED_PROPERTY_CALL:
+    case Call::PRIVATE_CALL: {
       Property* property = callee_expr->AsProperty();
       VisitAndPushIntoRegisterList(property->obj(), &args);
       VisitPropertyLoadForRegister(args.last_register(), property, callee);
@@ -4674,6 +4709,7 @@ void BytecodeGenerator::VisitDelete(UnaryOperation* unary) {
     // Delete of an object property is allowed both in sloppy
     // and strict modes.
     Property* property = expr->AsProperty();
+    DCHECK(!property->IsPrivateReference());
     Register object = VisitForRegisterValue(property->obj());
     VisitForAccumulatorValue(property->key());
     builder()->Delete(object, language_mode());
@@ -4745,7 +4781,9 @@ void BytecodeGenerator::VisitCountOperation(CountOperation* expr) {
           feedback_index(GetCachedLoadICSlot(property->obj(), name)));
       break;
     }
-    case KEYED_PROPERTY: {
+    case KEYED_PROPERTY:
+    case PRIVATE_FIELD:
+    case PRIVATE_METHOD: {
       object = VisitForRegisterValue(property->obj());
       // Use visit for accumulator here since we need the key in the accumulator
       // for the LoadKeyedProperty.
@@ -4821,7 +4859,9 @@ void BytecodeGenerator::VisitCountOperation(CountOperation* expr) {
       }
       break;
     }
-    case KEYED_PROPERTY: {
+    case KEYED_PROPERTY:
+    case PRIVATE_FIELD:
+    case PRIVATE_METHOD: {
       FeedbackSlot slot = feedback_spec()->AddKeyedStoreICSlot(language_mode());
       Register value;
       if (!execution_result()->IsEffect()) {
