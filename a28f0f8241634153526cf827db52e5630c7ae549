@@ -34,6 +34,24 @@
       "revId": "a28f0f8241634153526cf827db52e5630c7ae549",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26d32492_2353d50e",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-12T06:49:43Z",
+      "side": 1,
+      "message": "What\u0027s the difference? My impression is CONVERT_ARG_HANDLE_CHECKED just wraps that pattern.",
+      "parentUuid": "d4424511_859773ec",
+      "revId": "a28f0f8241634153526cf827db52e5630c7ae549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
