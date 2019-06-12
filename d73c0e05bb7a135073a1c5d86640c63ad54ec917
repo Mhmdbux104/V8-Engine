@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbf4f4d0_5b34bbfd",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 2757,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-06-12T08:29:39Z",
+      "side": 1,
+      "message": "I don\u0027t think these two are used anywhere (after a quick skim over \"FastArrayMap\")? Please remove.",
+      "range": {
+        "startLine": 2756,
+        "startChar": 0,
+        "endLine": 2757,
+        "endChar": 24
+      },
+      "revId": "d73c0e05bb7a135073a1c5d86640c63ad54ec917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c516f020_d1a08b34",
+        "filename": "test/mjsunit/object-freeze.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-06-12T08:29:39Z",
+      "side": 1,
+      "message": "What is the purpose of this assertion?",
+      "range": {
+        "startLine": 806,
+        "startChar": 2,
+        "endLine": 806,
+        "endChar": 21
+      },
+      "revId": "d73c0e05bb7a135073a1c5d86640c63ad54ec917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe8ed316_62546362",
+        "filename": "test/mjsunit/object-freeze.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-06-12T08:29:39Z",
+      "side": 1,
+      "message": "nit: assertNotSame(a[0], a[1]); should work here.",
+      "range": {
+        "startLine": 871,
+        "startChar": 2,
+        "endLine": 871,
+        "endChar": 28
+      },
+      "revId": "d73c0e05bb7a135073a1c5d86640c63ad54ec917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45bba525_b7e947e2",
+        "filename": "test/mjsunit/object-freeze.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-06-12T08:29:39Z",
+      "side": 1,
+      "message": "I think this should be assertSame.",
+      "range": {
+        "startLine": 876,
+        "startChar": 2,
+        "endLine": 876,
+        "endChar": 14
+      },
+      "revId": "d73c0e05bb7a135073a1c5d86640c63ad54ec917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
