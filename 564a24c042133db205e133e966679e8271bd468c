@@ -25,6 +25,69 @@
     },
     {
       "key": {
+        "uuid": "1d5883c9_4177d583",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1541,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-12T08:48:41Z",
+      "side": 1,
+      "message": "nit - move this to the top of the block of code and say something like:\n\"Replace the builtin index Smi on the stack with the instruction start address of the builtin from the builtins table. The ret below will return to this builtin address\"",
+      "range": {
+        "startLine": 1540,
+        "startChar": 2,
+        "endLine": 1541,
+        "endChar": 18
+      },
+      "revId": "564a24c042133db205e133e966679e8271bd468c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d48d5b5c_a413c12a",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1542,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-12T08:48:41Z",
+      "side": 1,
+      "message": "Please just Smi untag and use the normal shift (this is not performance critical code and this adds a hidden dependency on the structure of Smis).",
+      "range": {
+        "startLine": 1542,
+        "startChar": 42,
+        "endLine": 1542,
+        "endChar": 49
+      },
+      "revId": "564a24c042133db205e133e966679e8271bd468c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39a6a99f_fc7ba199",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1566,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-12T08:48:41Z",
+      "side": 1,
+      "message": "\"Replace the builtin index Smi on the stack with the instruction start address of the builtin from the builtins table, and then Ret to this address.\"",
+      "revId": "564a24c042133db205e133e966679e8271bd468c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bc8182bf_32694433",
         "filename": "src/codegen/arm/macro-assembler-arm.cc",
         "patchSetId": 10
@@ -64,6 +127,29 @@
         "startChar": 21,
         "endLine": 322,
         "endChar": 39
+      },
+      "revId": "564a24c042133db205e133e966679e8271bd468c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "633e1144_64fe2c57",
+        "filename": "src/codegen/arm/macro-assembler-arm.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-12T08:48:41Z",
+      "side": 1,
+      "message": "nit - could you swap these and have them named:\n(Register destination, Register builtin_index)\n\nTo match some other functions and make clear which register is the output one. Same for arm64.",
+      "range": {
+        "startLine": 303,
+        "startChar": 26,
+        "endLine": 303,
+        "endChar": 70
       },
       "revId": "564a24c042133db205e133e966679e8271bd468c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
