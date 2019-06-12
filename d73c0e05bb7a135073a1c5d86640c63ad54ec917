@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c5b7fe74_c9b1474a",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 2757,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-12T17:38:02Z",
+      "side": 1,
+      "message": "nice catch! removed.",
+      "parentUuid": "fbf4f4d0_5b34bbfd",
+      "range": {
+        "startLine": 2756,
+        "startChar": 0,
+        "endLine": 2757,
+        "endChar": 24
+      },
+      "revId": "d73c0e05bb7a135073a1c5d86640c63ad54ec917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c516f020_d1a08b34",
         "filename": "test/mjsunit/object-freeze.js",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "d73c0e05bb7a135073a1c5d86640c63ad54ec917",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "038e1fb6_c6c5c263",
+        "filename": "test/mjsunit/object-freeze.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-12T17:38:02Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "c516f020_d1a08b34",
+      "range": {
+        "startLine": 806,
+        "startChar": 2,
+        "endLine": 806,
+        "endChar": 21
+      },
+      "revId": "d73c0e05bb7a135073a1c5d86640c63ad54ec917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d4dd0717_1a32c464",
+        "filename": "test/mjsunit/object-freeze.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-12T17:38:02Z",
+      "side": 1,
+      "message": "assertNotSame is not working, I did tried in https://cs.chromium.org/chromium/src/v8/test/mjsunit/array-iteration.js?rcl\u003dece78714270f84701fc01bb28653627772bdd1c1\u0026l\u003d271",
+      "parentUuid": "fe8ed316_62546362",
+      "range": {
+        "startLine": 871,
+        "startChar": 2,
+        "endLine": 871,
+        "endChar": 28
+      },
+      "revId": "d73c0e05bb7a135073a1c5d86640c63ad54ec917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45bba525_b7e947e2",
         "filename": "test/mjsunit/object-freeze.js",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "d73c0e05bb7a135073a1c5d86640c63ad54ec917",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3a8c614_685329cc",
+        "filename": "test/mjsunit/object-freeze.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-12T17:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45bba525_b7e947e2",
+      "range": {
+        "startLine": 876,
+        "startChar": 2,
+        "endLine": 876,
+        "endChar": 14
+      },
+      "revId": "d73c0e05bb7a135073a1c5d86640c63ad54ec917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
