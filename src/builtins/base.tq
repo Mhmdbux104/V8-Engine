@@ -565,7 +565,7 @@ extern class SharedFunctionInfo extends HeapObject {
 }
 
 extern class JSBoundFunction extends JSObject {
-  bound_target_function: JSReceiver;
+  bound_target_function: Callable;
   bound_this: Object;
   bound_arguments: FixedArray;
 }
@@ -763,13 +763,13 @@ const UTF32:
 extern class Foreign extends HeapObject { foreign_address: RawPtr; }
 
 extern class InterceptorInfo extends Struct {
-  @noVerifier getter: Foreign | Zero;
-  @noVerifier setter: Foreign | Zero;
-  @noVerifier query: Foreign | Zero;
-  @noVerifier descriptor: Foreign | Zero;
-  @noVerifier deleter: Foreign | Zero;
-  @noVerifier enumerator: Foreign | Zero;
-  @noVerifier definer: Foreign | Zero;
+  getter: Foreign | Zero | Undefined;
+  setter: Foreign | Zero | Undefined;
+  query: Foreign | Zero | Undefined;
+  descriptor: Foreign | Zero | Undefined;
+  deleter: Foreign | Zero | Undefined;
+  enumerator: Foreign | Zero | Undefined;
+  definer: Foreign | Zero | Undefined;
   data: Object;
   flags: Smi;
 }
@@ -805,7 +805,7 @@ extern class JSGeneratorObject extends JSObject {
   context: Context;
   receiver: Object;
   input_or_debug_pos: Object;
-  resume_mode: Smi;
+  resume_mode: Smi | Undefined;
   continuation: Smi;
   parameters_and_registers: FixedArray;
 }
@@ -1302,8 +1302,8 @@ extern class WasmMemoryObject extends JSObject {
 }
 
 extern class WasmGlobalObject extends JSObject {
-  untagged_buffer: JSArrayBuffer;
-  tagged_buffer: FixedArray;
+  untagged_buffer: JSArrayBuffer | Undefined;
+  tagged_buffer: FixedArray | Undefined;
   offset: Smi;
   flags: Smi;
 }
