@@ -16,6 +16,24 @@
       "revId": "f42c14d2696443c2653fc9fab05d78e3a369233f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f03ae78_a3da2e27",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2029,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-06-13T12:27:17Z",
+      "side": 0,
+      "message": "It is necessary to set {control_at(i)-\u003ebr_merge()-\u003ereached} in the line below to {true}. Otherwise a block is considered unreachable although it is reachable from this {br_table}. I don\u0027t think it\u0027s good to set the {reached} flag within {GetBrTableData}. This is a getter function, and it\u0027s surprising if it changes the global state.",
+      "parentUuid": "88327c2c_cf7e3fc4",
+      "revId": "f42c14d2696443c2653fc9fab05d78e3a369233f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

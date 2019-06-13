@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fbac71d0_8be5c77c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-06-13T12:27:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2aacb46_01a16aa0",
+      "revId": "3618717450898184cd376fe53cbdef5ec3ee4616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ab25cb0_ad36c2bd",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2019-06-13T07:36:24Z",
       "side": 1,
       "message": "What about making this method take the BranchTableIterator directly and return a std::vector\u003cValueType\u003e (with return value optimization)? That way it will have a clear purpose: to compute the expected signature of the br_table, and can be named as such.",
+      "revId": "3618717450898184cd376fe53cbdef5ec3ee4616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd204ed6_bc7a5dd1",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3011,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-06-13T12:27:17Z",
+      "side": 1,
+      "message": "I see your point. However, afaict, it does not work. Here are the alternatives I thought of, and why they don\u0027t work:\n1) Do not calculate {br_targets}: Not possible, because we have to mark the branch targets as reachable.\n2) Mark the branch targets as reachable in {GetBrTableData}: Not possible, {GetBrTableData} is a getter and should not change the state.\n3) Calculate the branch targets separately: Then we would have to iterate over the branch targets twice.\n4) Return a std::pair\u003cstd::vector\u003cValueType\u003e, std::vector\u003cbool\u003e\u003e here: this would be ugly.\n5) Return the signature here as return value, and the branch targets by parameters (or vice versa): ugly.\n6) Store the branch targets within the {BrTableIterator}: it could belong there as well as the immediate-length belongs there. However, within BrTableIterator i don\u0027t know the control stack depth. Also, this information would only be needed for validation.\n\nFor now I only renamed the function to {GetBrTableTargetsAndSignature}. If you think that one of the options above is not that bad, or if you can think of another option, please tell me.",
+      "parentUuid": "2ab25cb0_ad36c2bd",
       "revId": "3618717450898184cd376fe53cbdef5ec3ee4616",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "3618717450898184cd376fe53cbdef5ec3ee4616",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67d914dc_3f8fe08f",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3013,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-06-13T12:27:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "480eeed4_0c15cd7f",
+      "revId": "3618717450898184cd376fe53cbdef5ec3ee4616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
