@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "662712e6_e9f4c670",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-13T10:47:38Z",
+      "side": 1,
+      "message": "I\u0027d vote for \u0027LoadBuiltinEntry\u0027 or \u0027LoadBuiltinEntryFromIndex\u0027 to stay consistent with LoadCodeObjectEntry below. Or perhaps rename both to \u0027LoadEntryFromBuiltinIndex\u0027 / \u0027LoadEntryFromCodeObject\u0027.",
+      "revId": "09c7aa488b7f9adcd60e82d9587f05256f3e37ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d74d6da_5ce052b7",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-13T10:47:38Z",
+      "side": 1,
+      "message": "nit: if you\u0027re going to rename this, the comment is outdated. Also in other files.",
+      "revId": "09c7aa488b7f9adcd60e82d9587f05256f3e37ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99df7393_71333386",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-13T10:47:38Z",
+      "side": 1,
+      "message": "imo it\u0027d be more expected to clobber destination instead of the source register.  Also in other files.",
+      "revId": "09c7aa488b7f9adcd60e82d9587f05256f3e37ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e258e01_545eef4a",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-13T10:47:38Z",
+      "side": 1,
+      "message": "The new helper above could be called from here (same in other files).",
+      "revId": "09c7aa488b7f9adcd60e82d9587f05256f3e37ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

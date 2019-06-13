@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "82790e71_826e0b1a",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1542,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-13T10:47:38Z",
+      "side": 1,
+      "message": "Once you use LoadBuiltinAddress, the untagging will be hidden in there anyways, right? Or will this not call LoadBuiltinAddress for some reason?",
+      "parentUuid": "5c8542ac_8ac30e4e",
+      "range": {
+        "startLine": 1542,
+        "startChar": 42,
+        "endLine": 1542,
+        "endChar": 49
+      },
+      "revId": "564a24c042133db205e133e966679e8271bd468c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "39a6a99f_fc7ba199",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 10
@@ -354,6 +378,30 @@
       "side": 1,
       "message": "Yes the naming was always inconsistent: https://chromium-review.googlesource.com/c/v8/v8/+/1378175\n\nI\u0027ll create a new CL that renames this.",
       "parentUuid": "0880a4a7_b09d5896",
+      "range": {
+        "startLine": 1947,
+        "startChar": 49,
+        "endLine": 1947,
+        "endChar": 64
+      },
+      "revId": "564a24c042133db205e133e966679e8271bd468c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d11f556c_cb8a2c10",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1947,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-13T10:47:38Z",
+      "side": 1,
+      "message": "The builtin_pointer name was intentional and we consistently use it everywhere. It doesn\u0027t mean \u0027a pointer to a builtin Code object\u0027, but rather the torque concept of builtin pointers. That \u0027torque builtin pointers\u0027 use a smi index underneath is somewhat of an implementation detail.\n\nI guess one could argue that macro assembler methods should be named after the detail, not the higher-level concept. ¯\\_(ツ)_/¯",
+      "parentUuid": "121b8fa2_fafc7ee3",
       "range": {
         "startLine": 1947,
         "startChar": 49,
