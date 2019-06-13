@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14348424_53d07785",
+        "filename": "src/inspector/string-16.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1280850
+      },
+      "writtenOn": "2019-06-13T18:31:00Z",
+      "side": 1,
+      "message": "Maybe get rid of this variable and use stringStart directly.\nThe method name and comments already explain well enough what\u0027s going on.",
+      "range": {
+        "startLine": 208,
+        "startChar": 2,
+        "endLine": 208,
+        "endChar": 41
+      },
+      "revId": "0e3fd6acad4844ecde88ec99f38e5be953f992f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a16f6337_0107f171",
+        "filename": "src/inspector/string-16.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1280850
+      },
+      "writtenOn": "2019-06-13T18:31:00Z",
+      "side": 1,
+      "message": "typo: architectures",
+      "range": {
+        "startLine": 73,
+        "startChar": 19,
+        "endLine": 73,
+        "endChar": 32
+      },
+      "revId": "0e3fd6acad4844ecde88ec99f38e5be953f992f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
