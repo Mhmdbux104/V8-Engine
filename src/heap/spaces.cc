@@ -3216,6 +3216,7 @@ void FreeList::PrintCategories(FreeListCategoryType type) {
 
 #ifdef DEBUG
 size_t FreeListCategory::SumFreeList() {
+  //  ReadOnlyRoots roots(page()->heap()->isolate());
   size_t sum = 0;
   FreeSpace cur = top();
   while (!cur.is_null()) {

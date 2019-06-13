@@ -70,10 +70,10 @@ bool CompressedMapWordSlot::contains_value(Address raw_value) const {
          static_cast<uint32_t>(static_cast<Tagged_t>(raw_value));
 }
 
-Object CompressedMapWordSlot::operator*() const {
-  Tagged_t value = *location();
-  return Object(DecompressTaggedPointer(address(), value));
-}
+// Object CompressedMapWordSlot::operator*() const {
+//   Tagged_t value = *location();
+//   return Object(DecompressTaggedPointer(address(), value));
+// }
 
 void CompressedMapWordSlot::store(Object value) const {
   *location() = CompressTagged(value.ptr());

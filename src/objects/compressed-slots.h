@@ -64,7 +64,7 @@ class CompressedMapWordSlot : public SlotBase<CompressedMapWordSlot, Tagged_t> {
   // raw value without decompression.
   inline bool contains_value(Address raw_value) const;
 
-  inline Object operator*() const;
+  inline Object load() const;
   inline void store(Object value) const;
 
   inline Object Relaxed_Load() const;

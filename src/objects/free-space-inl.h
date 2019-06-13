@@ -35,7 +35,7 @@ FreeSpace FreeSpace::next() {
                      map_slot().contains_value(kNullAddress));
 #endif
   DCHECK_LE(kNextOffset + kTaggedSize, relaxed_read_size());
-  return FreeSpace::unchecked_cast(*ObjectSlot(address() + kNextOffset));
+  return FreeSpace::unchecked_cast(RELAXED_READ_FIELD(*this, kNextOffset));
 }
 
 void FreeSpace::set_next(FreeSpace next) {
@@ -48,7 +48,7 @@ void FreeSpace::set_next(FreeSpace next) {
                      map_slot().contains_value(kNullAddress));
 #endif
   DCHECK_LE(kNextOffset + kTaggedSize, relaxed_read_size());
-  ObjectSlot(address() + kNextOffset).Relaxed_Store(next);
+  RELAXED_WRITE_FIELD(*this, kNextOffset, next);
 }
 
 FreeSpace FreeSpace::cast(HeapObject o) {
