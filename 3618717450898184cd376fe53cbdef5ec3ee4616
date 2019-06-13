@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2aacb46_01a16aa0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-06-13T07:36:24Z",
+      "side": 1,
+      "message": "Should we use the term \"greatest lower bound\", since that is more common in type checking literature?",
+      "revId": "3618717450898184cd376fe53cbdef5ec3ee4616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ab25cb0_ad36c2bd",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3011,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-06-13T07:36:24Z",
+      "side": 1,
+      "message": "What about making this method take the BranchTableIterator directly and return a std::vector\u003cValueType\u003e (with return value optimization)? That way it will have a clear purpose: to compute the expected signature of the br_table, and can be named as such.",
+      "revId": "3618717450898184cd376fe53cbdef5ec3ee4616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "480eeed4_0c15cd7f",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3013,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-06-13T07:36:24Z",
+      "side": 1,
+      "message": "Shouldn\u0027t br_arity be equivalent to sig.size()?",
+      "revId": "3618717450898184cd376fe53cbdef5ec3ee4616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

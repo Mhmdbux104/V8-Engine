@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88327c2c_cf7e3fc4",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2029,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-06-13T07:36:24Z",
+      "side": 0,
+      "message": "If you remove this check (which still should be correct, and it doesn\u0027t save much), then you can move the br_targets vector into the helper function.",
+      "revId": "f42c14d2696443c2653fc9fab05d78e3a369233f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
