@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d98187fc_333d009d",
+        "filename": "src/codegen/arm64/assembler-arm64-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-13T09:37:10Z",
+      "side": 1,
+      "message": "Do we have a static assert somewhere that sizeof(EmbeddedObjectIndex) \u003d\u003d sizeof(intptr_t)? If not maybe add one here :)",
+      "revId": "e9a072568b078eafb9299ec4ba6dfe89aa480ad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

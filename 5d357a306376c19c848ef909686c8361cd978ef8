@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "71086980_dc6998ae",
+        "filename": "src/codegen/arm64/assembler-arm64-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-13T09:37:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e071dda5_c819eea4",
+      "revId": "5d357a306376c19c848ef909686c8361cd978ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc85846b_f127cf22",
         "filename": "src/codegen/arm64/assembler-arm64.h",
         "patchSetId": 3
@@ -171,6 +189,24 @@
       "side": 1,
       "message": "I\u0027d like to keep size_t here, as it is really an index into a std::vector. Besides, on any platform we support size_t should be a synonym for uintptr_t.",
       "parentUuid": "ec81ce93_8cd45077",
+      "revId": "5d357a306376c19c848ef909686c8361cd978ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a21d11be_c72ceedc",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-13T09:37:10Z",
+      "side": 1,
+      "message": "I see. Could we check that it\u0027s equal to uintptr_t somewhere, since we store it directly into a ptr-sized spot in the constant pool?",
+      "parentUuid": "afd20362_752f046f",
       "revId": "5d357a306376c19c848ef909686c8361cd978ef8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
