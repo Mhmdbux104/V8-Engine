@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd4ed627_38a0a4f4",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2940,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-06-13T08:22:07Z",
+      "side": 1,
+      "message": "Comment doesn\u0027t seem to match the condition below (i.e. greater than)",
+      "revId": "d297e5151f1397dcaee513e72eb12356065016dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9fa5afb_e8aee3ad",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2954,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-06-13T08:22:07Z",
+      "side": 1,
+      "message": "Ok, this is a tricky situation, but now in this iteration I think it\u0027s a little clearer to me how make this a little clearer. This function has only one call site, which is directly above, and the same for the unreachable version of this function below. My personal preference would be to inline them both into TypecheckFallThru() above. Then, no static asserts are necessary, as it is directly inlined into the (one) place where the validate flag is checked.",
+      "revId": "d297e5151f1397dcaee513e72eb12356065016dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
