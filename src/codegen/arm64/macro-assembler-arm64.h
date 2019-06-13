@@ -852,6 +852,8 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   // Generate an indirect call (for when a direct call's range is not adequate).
   void IndirectCall(Address target, RelocInfo::Mode rmode);
 
+  // Load the builtin given by the Smi in |builtin_index| into |destination|.
+  void LoadBuiltinAddress(Register destination, Register builtin_index);
   void CallBuiltinPointer(Register builtin_pointer) override;
 
   void LoadCodeObjectEntry(Register destination, Register code_object) override;
