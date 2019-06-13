@@ -22,6 +22,30 @@
       "revId": "d12adb68064a068466188f09433334f08d5141f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7faaede3_fde30604",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2753,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-06-13T08:55:28Z",
+      "side": 1,
+      "message": "Oops, sorry, I was confused by the diff view. No problems here!",
+      "parentUuid": "de742421_e95af89c",
+      "range": {
+        "startLine": 2753,
+        "startChar": 6,
+        "endLine": 2753,
+        "endChar": 13
+      },
+      "revId": "d12adb68064a068466188f09433334f08d5141f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
