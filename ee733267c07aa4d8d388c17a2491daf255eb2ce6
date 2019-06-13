@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "debc4ded_425b2fc4",
+        "filename": "src/inspector/string-16.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-06-13T18:35:23Z",
+      "side": 1,
+      "message": "nit: m_impl +\u003d other.m_impl;",
+      "revId": "ee733267c07aa4d8d388c17a2491daf255eb2ce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "20d5b6ef_2fedf510",
         "filename": "src/inspector/v8-console-message.cc",
         "patchSetId": 4
@@ -13,6 +30,23 @@
       "writtenOn": "2019-06-06T23:20:38Z",
       "side": 1,
       "message": "It won\u0027t work with formatters, e.g.:\nconsole.log(\u0027%s world!\u0027, \u0027Hello\u0027);",
+      "revId": "ee733267c07aa4d8d388c17a2491daf255eb2ce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13f36b26_b17740fe",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-06-13T18:35:23Z",
+      "side": 1,
+      "message": "nit: move it after 429 and change to:\nif (i) message-\u003em_message +\u003d \" \";\n\nI also wonder if implicit const char* -\u003e String16 conversion would work here.",
       "revId": "ee733267c07aa4d8d388c17a2491daf255eb2ce6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
