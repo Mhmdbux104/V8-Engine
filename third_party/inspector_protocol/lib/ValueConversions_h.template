@@ -31,6 +31,11 @@ struct ValueConversions {
     {
         return value->toValue();
     }
+
+    static std::unique_ptr<protocol::Value> toValue(const T& value)
+    {
+        return value.toValue();
+    }
 };
 
 template<>
@@ -49,6 +54,75 @@ struct ValueConversions<bool> {
         return FundamentalValue::create(value);
     }
 };
+
+template<typename T>
+struct ValueConversions<std::vector<std::unique_ptr<T>>> {
+    static std::unique_ptr<std::vector<std::unique_ptr<T>>> fromValue(protocol::Value* value, ErrorSupport* errors) {
+        protocol::ListValue* array = ListValue::cast(value);
+        if (!array) {
+            errors->addError("array expected");
+            return nullptr;
+        }
+        errors->push();
+        std::unique_ptr<std::vector<std::unique_ptr<T>>> result(
+            new std::vector<std::unique_ptr<T>>());
+        for (size_t i = 0; i < array->size(); ++i) {
+            errors->setName(StringUtil::fromInteger(i));
+            auto item = ValueConversions<T>::fromValue(array->at(i), errors);
+            result->emplace_back(std::move(item));
+        }
+        errors->pop();
+        if (errors->hasErrors())
+            return nullptr;
+        return result;
+    }
+
+    static std::unique_ptr<protocol::ListValue> toValue(std::vector<std::unique_ptr<T>>* v)
+    {
+        std::unique_ptr<protocol::ListValue> result = ListValue::create();
+        for (auto& item : *v)
+            result->pushValue(ValueConversions<T>::toValue(item.get()));
+        return result;
+    }
+
+};
+
+template<typename T>
+struct ValueConversions<std::vector<T>> {
+    static std::unique_ptr<std::vector<T>> fromValue(protocol::Value* value, ErrorSupport* errors) {
+        protocol::ListValue* array = ListValue::cast(value);
+        if (!array) {
+            errors->addError("array expected");
+            return nullptr;
+        }
+        errors->push();
+        std::unique_ptr<std::vector<T>> result(new std::vector<T>());
+        for (size_t i = 0; i < array->size(); ++i) {
+            errors->setName(StringUtil::fromInteger(i));
+            auto item = ValueConversions<T>::fromValue(array->at(i), errors);
+            result->emplace_back(std::move(item));
+        }
+        errors->pop();
+        if (errors->hasErrors())
+            return nullptr;
+        return result;
+    }
+
+    static std::unique_ptr<protocol::ListValue> toValue(std::vector<T>* v)
+    {
+        return toValue(*v);
+    }
+
+    static std::unique_ptr<protocol::ListValue> toValue(const std::vector<T>& v)
+    {
+        std::unique_ptr<protocol::ListValue> result = ListValue::create();
+        for (auto& item : v)
+            result->pushValue(ValueConversions<T>::toValue(item));
+        return result;
+    }
+};
+
+
 
 template<>
 struct ValueConversions<int> {
@@ -145,6 +219,11 @@ struct ValueConversions<Value> {
         return value->clone();
     }
 
+    static std::unique_ptr<protocol::Value> toValue(const Value& value)
+    {
+        return value.clone();
+    }
+
     static std::unique_ptr<protocol::Value> toValue(const std::unique_ptr<Value>& value)
     {
         return value->clone();
@@ -166,6 +245,11 @@ struct ValueConversions<DictionaryValue> {
         return value->clone();
     }
 
+    static std::unique_ptr<protocol::Value> toValue(const DictionaryValue& value)
+    {
+        return value.clone();
+    }
+
     static std::unique_ptr<protocol::Value> toValue(const std::unique_ptr<DictionaryValue>& value)
     {
         return value->clone();
@@ -185,6 +269,11 @@ struct ValueConversions<ListValue> {
     static std::unique_ptr<protocol::Value> toValue(ListValue* value)
     {
         return value->clone();
+    }
+
+    static std::unique_ptr<protocol::Value> toValue(const ListValue& value)
+    {
+        return value.clone();
     }
 
     static std::unique_ptr<protocol::Value> toValue(const std::unique_ptr<ListValue>& value)
