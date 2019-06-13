@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17e21e7a_c0e05181",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-06-13T13:52:29Z",
+      "side": 1,
+      "message": "This can be shortcut to base::nullopt.",
+      "range": {
+        "startLine": 512,
+        "startChar": 11,
+        "endLine": 512,
+        "endChar": 41
+      },
+      "revId": "5e10fc11da3ff06436ea4ec965406173d6f1cf68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d88d0704_9894e3b0",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1882,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-06-13T13:52:29Z",
+      "side": 1,
+      "message": "nullopt again here",
+      "range": {
+        "startLine": 1882,
+        "startChar": 15,
+        "endLine": 1882,
+        "endChar": 36
+      },
+      "revId": "5e10fc11da3ff06436ea4ec965406173d6f1cf68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b25058e_3e38888d",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-06-13T13:52:29Z",
+      "side": 1,
+      "message": "nit: Can we add before the return a\n  CHECK_LT(current_context_index(), ephemeral_hints_.size());\nthe same way we do in the other getters?",
+      "range": {
+        "startLine": 185,
+        "startChar": 4,
+        "endLine": 185,
+        "endChar": 10
+      },
+      "revId": "5e10fc11da3ff06436ea4ec965406173d6f1cf68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09391e87_f089c429",
+        "filename": "src/compiler/serializer-for-background-compilation.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-06-13T13:52:29Z",
+      "side": 1,
+      "message": "Could we call this MONSANTO_LIST then? :D",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 29
+      },
+      "revId": "5e10fc11da3ff06436ea4ec965406173d6f1cf68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2decb6c_9def117f",
+        "filename": "src/compiler/serializer-for-background-compilation.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-06-13T13:52:29Z",
+      "side": 1,
+      "message": "Nice addition! :)\nThis name could be slightly more descriptive, e.g. ContextProcessingMode or ContextSlotMode, even though in this case \"slot\" is pretty unambiguous. I don\u0027t hold on this strongly though.",
+      "range": {
+        "startLine": 390,
+        "startChar": 7,
+        "endLine": 390,
+        "endChar": 15
+      },
+      "revId": "5e10fc11da3ff06436ea4ec965406173d6f1cf68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
