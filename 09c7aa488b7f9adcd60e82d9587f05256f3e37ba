@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8d6ffbf7_2abcfa5a",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-06-13T11:24:08Z",
+      "side": 1,
+      "message": "I\u0027ll go with LoadEntryFromBuiltinIndex. I\u0027d rather put the LoadEntryFromCodeObject in its own change since it would affect ports I\u0027m not changing with this CL and it might give the impression I\u0027d fixed them when I\u0027m going to break them.",
+      "parentUuid": "662712e6_e9f4c670",
+      "revId": "09c7aa488b7f9adcd60e82d9587f05256f3e37ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d74d6da_5ce052b7",
         "filename": "src/codegen/arm/macro-assembler-arm.cc",
         "patchSetId": 13
@@ -33,6 +51,24 @@
       "revId": "09c7aa488b7f9adcd60e82d9587f05256f3e37ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c44e852_bbff14c4",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-06-13T11:24:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d74d6da_5ce052b7",
+      "revId": "09c7aa488b7f9adcd60e82d9587f05256f3e37ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "8d23d352_44877bbb",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-06-13T11:24:08Z",
+      "side": 1,
+      "message": "The problem is that when you\u0027re moving the result into pc. That would clobber pc with an intermediate value and then bad things happen as I originally wrote it that way.",
+      "parentUuid": "99df7393_71333386",
+      "revId": "09c7aa488b7f9adcd60e82d9587f05256f3e37ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e258e01_545eef4a",
         "filename": "src/codegen/arm/macro-assembler-arm.cc",
         "patchSetId": 13
@@ -67,6 +121,24 @@
       "revId": "09c7aa488b7f9adcd60e82d9587f05256f3e37ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2567a6ca_5cd09ec1",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-06-13T11:24:08Z",
+      "side": 1,
+      "message": "This isn\u0027t a Smi:(",
+      "parentUuid": "0e258e01_545eef4a",
+      "revId": "09c7aa488b7f9adcd60e82d9587f05256f3e37ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

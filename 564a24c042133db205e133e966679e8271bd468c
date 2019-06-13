@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "33027139_bcefb926",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1542,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-06-13T11:24:08Z",
+      "side": 1,
+      "message": "For some reason I thought this one was going directly to a memory address without going via a register, so LoadBuiltinAddress wouldn\u0027t work. (Which is why I didn\u0027t implement LoadBuiltinAddress on x64 or ia32 - unfortunately can\u0027t use this for x64 as that calls the Operand directly rather than going via a register).\n\nThat change would be much better.",
+      "parentUuid": "82790e71_826e0b1a",
+      "range": {
+        "startLine": 1542,
+        "startChar": 42,
+        "endLine": 1542,
+        "endChar": 49
+      },
+      "revId": "564a24c042133db205e133e966679e8271bd468c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39a6a99f_fc7ba199",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 10
