@@ -208,7 +208,7 @@ std::unique_ptr<DictionaryValue> parseMap(
     } else if (tokenizer->TokenTag() == cbor::CBORTokenTag::STRING16) {
       span<uint8_t> key_span = tokenizer->GetString16WireRep();
       if (key_span.size() & 1) return nullptr;  // UTF16 is 2 byte multiple.
-      key = StringUtil::fromUTF16(
+      key = StringUtil::fromUTF16LE(
           reinterpret_cast<const uint16_t*>(key_span.data()),
           key_span.size() / 2);
       tokenizer->Next();
