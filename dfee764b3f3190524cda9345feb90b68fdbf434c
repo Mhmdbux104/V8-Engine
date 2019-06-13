@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43360a00_58642926",
+        "filename": "test/mjsunit/frozen-array-reduce.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-06-13T06:32:55Z",
+      "side": 1,
+      "message": "nit: For new files we use the smaller copyright header:\n\n// Copyright 2019 the V8 project authors. All rights reserved.\n// Use of this source code is governed by a BSD-style license that can be\n// found in the LICENSE file.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 71
+      },
+      "revId": "dfee764b3f3190524cda9345feb90b68fdbf434c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84531fdb_09d23baf",
+        "filename": "test/mjsunit/frozen-array-reduce.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-06-13T06:32:55Z",
+      "side": 1,
+      "message": "unused?",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 19
+      },
+      "revId": "dfee764b3f3190524cda9345feb90b68fdbf434c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af52c523_f66da81f",
+        "filename": "test/mjsunit/frozen-array-reduce.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-06-13T06:32:55Z",
+      "side": 1,
+      "message": "Please add \"assertOptimized(g)\" or assertUnoptimized(..) here and below where appropriate.",
+      "revId": "dfee764b3f3190524cda9345feb90b68fdbf434c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
