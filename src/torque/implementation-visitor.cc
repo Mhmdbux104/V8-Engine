@@ -3343,7 +3343,8 @@ void GenerateClassFieldVerifier(const std::string& class_name,
     // TODO(1240798): If Factory::InitializeJSObjectFromMap is updated to use
     // correct initial values based on the type of the field, then make this
     // check stricter too.
-    if (class_type.IsSubtypeOf(TypeOracle::GetJSObjectType())) {
+    if (class_type.IsSubtypeOf(TypeOracle::GetJSObjectType()) &&
+        &class_type != TypeOracle::GetJSObjectType()) {
       type_check += " || " + strong_value + ".IsUndefined(isolate)";
     }
     cc_contents << "    CHECK(" << type_check << ");\n";
