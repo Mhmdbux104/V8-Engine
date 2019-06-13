@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "33d6d28e_7c5615e1",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-13T11:40:29Z",
+      "side": 1,
+      "message": "I agree we shouldn\u0027t clobber the input register. I don\u0027t think we should pass pc to this function directly, instead just jump to the target afterwards.",
+      "parentUuid": "8d23d352_44877bbb",
+      "revId": "09c7aa488b7f9adcd60e82d9587f05256f3e37ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e258e01_545eef4a",
         "filename": "src/codegen/arm/macro-assembler-arm.cc",
         "patchSetId": 13
