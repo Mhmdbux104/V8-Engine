@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1015b08f_ed4e7ffa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-06-13T17:51:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d00b7ed4_5e07a0ce",
+      "revId": "d6b4ef54d658d6c6138db0d97e9d02b4f07a31c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1479de82_6cc858f4",
         "filename": "test/wasm-api-tests/callbacks.cc",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "d6b4ef54d658d6c6138db0d97e9d02b4f07a31c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59b5b3c4_d999b0c9",
+        "filename": "test/wasm-api-tests/callbacks.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-06-13T17:51:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1479de82_6cc858f4",
+      "range": {
+        "startLine": 183,
+        "startChar": 12,
+        "endLine": 183,
+        "endChar": 14
+      },
+      "revId": "d6b4ef54d658d6c6138db0d97e9d02b4f07a31c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
