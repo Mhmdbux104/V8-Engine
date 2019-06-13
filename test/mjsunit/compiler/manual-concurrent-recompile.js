@@ -50,6 +50,9 @@ function k(x) {
   return x * x;
 }
 
+%PrepareFunctionForOptimization(f);
+%PrepareFunctionForOptimization(g);
+
 f(g(1));
 f(g(2));
 assertUnoptimized(f);
