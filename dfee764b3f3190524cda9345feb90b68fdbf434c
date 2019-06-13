@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c9eb4324_6bcd2d16",
+        "filename": "test/mjsunit/frozen-array-reduce.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-13T18:27:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43360a00_58642926",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 71
+      },
+      "revId": "dfee764b3f3190524cda9345feb90b68fdbf434c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84531fdb_09d23baf",
         "filename": "test/mjsunit/frozen-array-reduce.js",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "3f5c8e80_3858be89",
+        "filename": "test/mjsunit/frozen-array-reduce.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-13T18:27:02Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "84531fdb_09d23baf",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 19
+      },
+      "revId": "dfee764b3f3190524cda9345feb90b68fdbf434c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "af52c523_f66da81f",
         "filename": "test/mjsunit/frozen-array-reduce.js",
         "patchSetId": 4
@@ -62,6 +110,24 @@
       "revId": "dfee764b3f3190524cda9345feb90b68fdbf434c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e516bd87_a3b08b20",
+        "filename": "test/mjsunit/frozen-array-reduce.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-13T18:27:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af52c523_f66da81f",
+      "revId": "dfee764b3f3190524cda9345feb90b68fdbf434c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
