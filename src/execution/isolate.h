@@ -899,6 +899,12 @@ class Isolate final : private HiddenFactory {
     DCHECK_NOT_NULL(logger_);
     return logger_;
   }
+
+  void set_host_call_resolver(HostCallResolver resolver) {
+    host_call_resolver_ = resolver;
+  }
+  void* ResolveHostCall(Handle<String> module, Handle<String> function);
+
   StackGuard* stack_guard() { return &stack_guard_; }
   Heap* heap() { return &heap_; }
   static Isolate* FromHeap(Heap* heap) {
@@ -1663,6 +1669,7 @@ class Isolate final : private HiddenFactory {
   std::shared_ptr<Counters> async_counters_;
   base::RecursiveMutex break_access_;
   Logger* logger_ = nullptr;
+  HostCallResolver host_call_resolver_ = nullptr;
   StackGuard stack_guard_;
   StubCache* load_stub_cache_ = nullptr;
   StubCache* store_stub_cache_ = nullptr;
