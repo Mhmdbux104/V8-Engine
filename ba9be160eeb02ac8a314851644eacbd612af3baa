@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fcba8f8b_5d6144e9",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2048,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-06-13T14:50:20Z",
+      "side": 1,
+      "message": "Toon, I thought this wasn\u0027t a frequent case, so not worth adding the support in handlers. If you think it might be important, I will update the handler to also check if the length property is writable.",
+      "revId": "ba9be160eeb02ac8a314851644eacbd612af3baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
