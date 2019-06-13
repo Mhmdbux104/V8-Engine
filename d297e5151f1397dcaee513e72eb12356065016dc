@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e34509cd_3bd31277",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2940,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-06-13T11:08:23Z",
+      "side": 1,
+      "message": "It\u0027s the correct comment, but easy to misunderstand. Missing values will be filled up later to match the arity exactly. However, we cannot handle the case where more values are available than needed.",
+      "parentUuid": "dd4ed627_38a0a4f4",
+      "revId": "d297e5151f1397dcaee513e72eb12356065016dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9fa5afb_e8aee3ad",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "d297e5151f1397dcaee513e72eb12356065016dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afbf141f_ac44b7c3",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2954,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-06-13T11:08:23Z",
+      "side": 1,
+      "message": "One design goal for me was to hide the call to {TypeCheckReachableFallThru} behind the {VALIDATE} macro. I guess this is not obvious, so I just inlined the two functions now and guard the \"reachable\"-case behind the {validate}-flag.",
+      "parentUuid": "b9fa5afb_e8aee3ad",
+      "revId": "d297e5151f1397dcaee513e72eb12356065016dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
