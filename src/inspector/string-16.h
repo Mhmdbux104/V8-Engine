@@ -69,6 +69,10 @@ class String16 {
   std::string utf8() const;
   static String16 fromUTF8(const char* stringStart, size_t length);
 
+  // Instantiates a String16 in native endianness from UTF16 LE.
+  // On Big endian architecutres, byte order needs to be flipped.
+  static String16 fromUTF16LE(const UChar* stringStart, size_t length);
+
   std::size_t hash() const {
     if (!hash_code) {
       for (char c : m_impl) hash_code = 31 * hash_code + c;
