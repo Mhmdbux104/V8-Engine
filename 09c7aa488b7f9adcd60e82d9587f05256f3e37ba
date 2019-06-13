@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "9671c2d7_65cb04b7",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-13T14:34:55Z",
+      "side": 1,
+      "message": "Ack, let\u0027s not do too much in one CL.",
+      "parentUuid": "8d6ffbf7_2abcfa5a",
+      "revId": "09c7aa488b7f9adcd60e82d9587f05256f3e37ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d74d6da_5ce052b7",
         "filename": "src/codegen/arm/macro-assembler-arm.cc",
         "patchSetId": 13
@@ -125,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "b4667b37_409f26be",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-13T14:34:55Z",
+      "side": 1,
+      "message": "\u003e instead just jump to the target afterwards\n\nSgtm. Apparently, setting the pc register manually will also mess with call/return predictions.\n\nWith this use-case gone, do we still need to pass both a src and dst register to this function? Or do all uses have src \u003d\u003d dst now?",
+      "parentUuid": "33d6d28e_7c5615e1",
+      "revId": "09c7aa488b7f9adcd60e82d9587f05256f3e37ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0e258e01_545eef4a",
         "filename": "src/codegen/arm/macro-assembler-arm.cc",
         "patchSetId": 13
@@ -154,6 +190,24 @@
       "side": 1,
       "message": "This isn\u0027t a Smi:(",
       "parentUuid": "0e258e01_545eef4a",
+      "revId": "09c7aa488b7f9adcd60e82d9587f05256f3e37ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c104a335_a4846e64",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-13T14:34:55Z",
+      "side": 1,
+      "message": "Right :[ Could be a nice target for refactoring though if we make smi-untagging optional.",
+      "parentUuid": "2567a6ca_5cd09ec1",
       "revId": "09c7aa488b7f9adcd60e82d9587f05256f3e37ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

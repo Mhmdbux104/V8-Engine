@@ -191,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "22d0c36b_32ffbfd7",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1542,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-13T14:34:55Z",
+      "side": 1,
+      "message": "I\u0027d prefer for the platforms to stay as similar as possible. I didn\u0027t understand from your comment, could ia32 use LoadBuiltinAddress? If so that sounds like the way to go. \n\nOn x64, if we want to preserve the direct Operand call we could do something similar to ExternalReferenceAsOperand.",
+      "parentUuid": "33027139_bcefb926",
+      "range": {
+        "startLine": 1542,
+        "startChar": 42,
+        "endLine": 1542,
+        "endChar": 49
+      },
+      "revId": "564a24c042133db205e133e966679e8271bd468c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "39a6a99f_fc7ba199",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 10
