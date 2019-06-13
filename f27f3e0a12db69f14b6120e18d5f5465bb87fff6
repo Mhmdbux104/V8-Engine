@@ -22,6 +22,30 @@
       "revId": "f27f3e0a12db69f14b6120e18d5f5465bb87fff6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a95ea1de_3cc06ed6",
+        "filename": "test/mjsunit/compiler/manual-concurrent-recompile.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-06-13T15:42:44Z",
+      "side": 1,
+      "message": "oh i assumed i\u0027d get a conflict, but i see it\u0027s above.",
+      "parentUuid": "b283de06_211fad3a",
+      "range": {
+        "startLine": 53,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 11
+      },
+      "revId": "f27f3e0a12db69f14b6120e18d5f5465bb87fff6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
