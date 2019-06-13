@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c524bc3c_80c7ae2e",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3347,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-06-13T21:19:09Z",
+      "side": 1,
+      "message": "Will remove this block entirely when merging with https://crrev.com/c/v8/v8/+/1654980 , but this allows for accurate test coverage of the JSObject change in the meantime.",
+      "revId": "a49b550cfb4365727373990cfbb54eb68ec982f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
