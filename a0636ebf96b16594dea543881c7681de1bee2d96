@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2c7321f_42046302",
+        "filename": "test/mjsunit/wasm/reference-types-spec/README",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-06-13T03:41:56Z",
+      "side": 1,
+      "message": "reference types proposal",
+      "revId": "a0636ebf96b16594dea543881c7681de1bee2d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
