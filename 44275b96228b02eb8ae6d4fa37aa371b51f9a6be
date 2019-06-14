@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5a3f06b_72abb8ed",
+        "filename": "test/torque/test-torque.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-14T09:22:22Z",
+      "side": 1,
+      "message": "I think this would be nice:\n\n  macro VerifiedUnreachable(): never {\n    StaticAssert(false);\n    unreachable;\n  }\n\nThen you could write:\n\n  Cast\u003cSmi\u003e(x) otherwise VerifiedUnreachable();\n  return -1;",
+      "range": {
+        "startLine": 961,
+        "startChar": 8,
+        "endLine": 968,
+        "endChar": 9
+      },
+      "revId": "44275b96228b02eb8ae6d4fa37aa371b51f9a6be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
