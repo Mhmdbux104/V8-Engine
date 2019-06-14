@@ -933,11 +933,11 @@ def Main(argv):
                       'confidence level is reached. The value is interpreted '
                       'as the number of standard deviations from the mean that '
                       'all values must lie within. Typical values are 1, 2 and '
-                      '3 and correspond to 68%, 95% and 99.7% probability that '
-                      'the measured value is within 0.1% of the true value. '
-                      'Larger values result in more retries and thus longer '
-                      'runtime, but also provide more reliable results. Also '
-                      'see --max-total-duration flag.')
+                      '3 and correspond to 68%%, 95%% and 99.7%% probability '
+                      'that the measured value is within 0.1%% of the true '
+                      'value. Larger values result in more retries and thus '
+                      'longer runtime, but also provide more reliable results. '
+                      'Also see --max-total-duration flag.')
   parser.add_argument('--max-total-duration', type=int, default=7140,  # 1h 59m
                       help='Max total duration in seconds allowed for retries '
                       'across all tests. This is especially useful in '
