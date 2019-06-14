@@ -45,6 +45,30 @@
       "revId": "7be466886d02b1008dd062e99b84cc7a64f587b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd317cb6_75bff2d6",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-14T08:35:33Z",
+      "side": 1,
+      "message": "That\u0027d be a bigger refactoring, since NamingConventionError is not available outside of torque-parser.cc. I opted for a non-member function now.",
+      "parentUuid": "f51236fe_42f36aa2",
+      "range": {
+        "startLine": 406,
+        "startChar": 0,
+        "endLine": 413,
+        "endChar": 5
+      },
+      "revId": "7be466886d02b1008dd062e99b84cc7a64f587b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
