@@ -161,6 +161,24 @@
     },
     {
       "key": {
+        "uuid": "adbb1bee_6f2f877a",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-06-14T10:40:51Z",
+      "side": 1,
+      "message": "It turns out I learned ARM assembly language before the BX instruction was added so I thought all memory/register to PC moves were done via MOV/LDR instructions.\n\n(BTW the original code used add(pc, ...))\n\nI\u0027ve converted all of this to use src\u003d\u003ddst with just have a single register and now use BX.",
+      "parentUuid": "b4667b37_409f26be",
+      "revId": "09c7aa488b7f9adcd60e82d9587f05256f3e37ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e258e01_545eef4a",
         "filename": "src/codegen/arm/macro-assembler-arm.cc",
         "patchSetId": 13

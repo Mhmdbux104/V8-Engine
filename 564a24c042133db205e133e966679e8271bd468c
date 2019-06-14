@@ -215,6 +215,30 @@
     },
     {
       "key": {
+        "uuid": "d951bc56_4c4a2ecd",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1542,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-06-14T10:40:51Z",
+      "side": 1,
+      "message": "Sorry I wasn\u0027t clear. I have have created that function (now renamed to LoadEntryFromBuiltinIndex) for ia32 and used it here.\n\nI\u0027ve now added EntryFromBuiltinIndexAsOperand for x64.",
+      "parentUuid": "22d0c36b_32ffbfd7",
+      "range": {
+        "startLine": 1542,
+        "startChar": 42,
+        "endLine": 1542,
+        "endChar": 49
+      },
+      "revId": "564a24c042133db205e133e966679e8271bd468c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39a6a99f_fc7ba199",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 10
