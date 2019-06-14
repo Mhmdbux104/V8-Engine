@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43296ad3_b41f775c",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1067,
+      "author": {
+        "id": 1337511
+      },
+      "writtenOn": "2019-06-14T14:19:28Z",
+      "side": 1,
+      "message": "This looks inconsistent. Is there something special about WordShl when handling UintPtrT making Unsigned(WordSar(...)) right to use here?",
+      "revId": "60eaeeb215e19ead8496a1575f98f8bca0f60df3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
