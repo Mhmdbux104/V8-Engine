@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14805ac0_8b2b8875",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-06-14T08:58:50Z",
+      "side": 1,
+      "message": "This should better never be undefined. From inspecting the code, for some reason we did not initialize the field.\nPlease add initialization code\n  generator-\u003eset_resume_mode(JSGeneratorObject::ResumeMode::kNext);\nin\nruntime-generator.cc:66\nand \nNode* resume_mode \u003d SmiConstant(JSGeneratorObject::ResumeMode::kNext);  StoreObjectFieldNoWriteBarrier(result, JSGeneratorObject::kResumeMode,\n                                 resume_mode);\nin\nbuiltins-object-gen.cc:~1340",
+      "range": {
+        "startLine": 808,
+        "startChar": 19,
+        "endLine": 808,
+        "endChar": 31
+      },
+      "revId": "66fa5538efad639a25f9324aa2dea3e221b39a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a9d0edd_b289a13d",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1342,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-06-14T08:58:50Z",
+      "side": 1,
+      "message": "See my comment above about the missing intialization of resume_mode.",
+      "range": {
+        "startLine": 1341,
+        "startChar": 2,
+        "endLine": 1342,
+        "endChar": 44
+      },
+      "revId": "66fa5538efad639a25f9324aa2dea3e221b39a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2f57649_4058d4e4",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1343,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-06-14T08:58:50Z",
+      "side": 1,
+      "message": "Great catch! This shows that your work on the verifiers is totally worth it!",
+      "revId": "66fa5538efad639a25f9324aa2dea3e221b39a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
