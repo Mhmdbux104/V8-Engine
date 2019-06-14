@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9e9b8b33_52ba7cf6",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-06-14T17:11:48Z",
+      "side": 1,
+      "message": "Sounds good, thanks for the suggestion! Implemented this in patch set 2 (separate from the big rename in patch set 3, so you can actually see what\u0027s going on).",
+      "parentUuid": "3251db7b_493601d6",
+      "range": {
+        "startLine": 604,
+        "startChar": 20,
+        "endLine": 604,
+        "endChar": 29
+      },
+      "revId": "a49b550cfb4365727373990cfbb54eb68ec982f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c44b2965_20b96716",
         "filename": "src/builtins/base.tq",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "a49b550cfb4365727373990cfbb54eb68ec982f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8ccdf3c_726e973c",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-06-14T17:11:48Z",
+      "side": 1,
+      "message": "Right, renamed to match the existing function Object::IsTheHole().",
+      "parentUuid": "c44b2965_20b96716",
+      "range": {
+        "startLine": 1093,
+        "startChar": 5,
+        "endLine": 1093,
+        "endChar": 13
+      },
+      "revId": "a49b550cfb4365727373990cfbb54eb68ec982f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
