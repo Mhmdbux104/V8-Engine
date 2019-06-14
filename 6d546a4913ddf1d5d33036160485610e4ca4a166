@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76267516_326fbdfc",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-06-14T06:26:39Z",
+      "side": 1,
+      "message": "nit: Usually we add to builders that are not going to run tests (e.g. just build) this suffix. Then we can later easier add a triggered builder that runs tests. Now it would have the same name.",
+      "range": {
+        "startLine": 933,
+        "startChar": 59,
+        "endLine": 933,
+        "endChar": 69
+      },
+      "revId": "6d546a4913ddf1d5d33036160485610e4ca4a166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
