@@ -366,8 +366,7 @@ void JSObject::RawFastDoublePropertyAsBitsAtPut(FieldIndex index,
   // compression.
   DCHECK_EQ(kDoubleSize, kTaggedSize);
   Address field_addr = FIELD_ADDR(*this, index.offset());
-  base::Relaxed_Store(reinterpret_cast<base::AtomicWord*>(field_addr),
-                      static_cast<base::AtomicWord>(bits));
+  WriteField<uint64_t>(field_addr, bits);
 }
 
 void JSObject::FastPropertyAtPut(FieldIndex index, Object value) {
