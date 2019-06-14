@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d70fa37_eadbc2f9",
+        "filename": "src/inspector/injected-script.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-06-14T20:06:58Z",
+      "side": 1,
+      "message": "nit: you can iterate with:\nfor (auto* column : *columns)",
+      "revId": "cef826c3edce004217b31dbbb7b717315b03076f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
