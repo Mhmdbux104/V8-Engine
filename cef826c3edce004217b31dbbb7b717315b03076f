@@ -16,6 +16,24 @@
       "revId": "cef826c3edce004217b31dbbb7b717315b03076f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df0755d1_a3671ab2",
+        "filename": "src/inspector/injected-script.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1280850
+      },
+      "writtenOn": "2019-06-14T23:58:17Z",
+      "side": 1,
+      "message": "I redid this one a bunch. Though I have no good idea what the code does. PTAL!",
+      "parentUuid": "4d70fa37_eadbc2f9",
+      "revId": "cef826c3edce004217b31dbbb7b717315b03076f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
