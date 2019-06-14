@@ -318,7 +318,7 @@ domain Debugger
       Location actualLocation
 
   # Sets instrumentation breakpoint.
-  command setInstrumentationBreakpoint
+  experimental command setInstrumentationBreakpoint
     parameters
       # Instrumentation name.
       enum instrumentation
