@@ -3290,8 +3290,10 @@ void GenerateClassFieldVerifier(const std::string& class_name,
   if (!f.generate_verify) return;
   const Type* field_type = f.name_and_type.type;
 
-  // We only verify tagged types, not raw numbers or pointers.
-  if (!field_type->IsSubtypeOf(TypeOracle::GetTaggedType())) return;
+  // We only verify tagged types, not raw numbers or pointers. Note that this
+  // must check against GetObjectType not GetTaggedType, because Uninitialized
+  // is a Tagged but should not be verified.
+  if (!field_type->IsSubtypeOf(TypeOracle::GetObjectType())) return;
 
   if (f.index) {
     if ((*f.index)->name_and_type.type != TypeOracle::GetSmiType()) {
@@ -3343,7 +3345,8 @@ void GenerateClassFieldVerifier(const std::string& class_name,
     // TODO(1240798): If Factory::InitializeJSObjectFromMap is updated to use
     // correct initial values based on the type of the field, then make this
     // check stricter too.
-    if (class_type.IsSubtypeOf(TypeOracle::GetJSObjectType())) {
+    if (class_type.IsSubtypeOf(TypeOracle::GetJSObjectType()) &&
+        &class_type != TypeOracle::GetJSObjectType()) {
       type_check += " || " + strong_value + ".IsUndefined(isolate)";
     }
     cc_contents << "    CHECK(" << type_check << ");\n";

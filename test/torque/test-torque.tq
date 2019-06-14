@@ -867,7 +867,7 @@ namespace test {
   struct TestIterator {
     Next(): Object labels NoMore {
       if (this.count-- == 0) goto NoMore;
-      return Hole;
+      return TheHole;
     }
     count: Smi;
   }
