@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "acdb2fbd_baee0ac2",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3202,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-14T07:53:33Z",
+      "side": 1,
+      "message": "Do we need the separate PRIVATE_FIELD type at all? It seems to be identical to KEYED_PROPERTY now even after your followup CL. Could we remove that and just keep PRIVATE_METHOD seperate?",
+      "range": {
+        "startLine": 3202,
+        "startChar": 9,
+        "endLine": 3202,
+        "endChar": 22
+      },
+      "revId": "b550851d7e054c692afe27b0244cdeb184c30180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0743ccb0_6362ecb0",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4258,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-14T07:53:33Z",
+      "side": 1,
+      "message": "Please make this case UNREACHABLE until you have implemented it",
+      "range": {
+        "startLine": 4258,
+        "startChar": 4,
+        "endLine": 4258,
+        "endChar": 25
+      },
+      "revId": "b550851d7e054c692afe27b0244cdeb184c30180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
