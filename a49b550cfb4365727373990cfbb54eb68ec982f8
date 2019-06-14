@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "3251db7b_493601d6",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-14T08:55:18Z",
+      "side": 1,
+      "message": "I guess this could be\nFreeSpace | Unititialized\nWhere Uninitialized is some not-yet existing, tagged but inaccessible type for garbage values. Something like:\ntype Uninitialized extends Tagged;",
+      "range": {
+        "startLine": 604,
+        "startChar": 20,
+        "endLine": 604,
+        "endChar": 29
+      },
+      "revId": "a49b550cfb4365727373990cfbb54eb68ec982f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c44b2965_20b96716",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-14T08:55:18Z",
+      "side": 1,
+      "message": "I see: You renamed it to match the IsTheHole function in C++?\nHow about also renaming the constant to TheHole to maintain the convention that Oddball constants and types are the same.",
+      "range": {
+        "startLine": 1093,
+        "startChar": 5,
+        "endLine": 1093,
+        "endChar": 13
+      },
+      "revId": "a49b550cfb4365727373990cfbb54eb68ec982f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c524bc3c_80c7ae2e",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 1
