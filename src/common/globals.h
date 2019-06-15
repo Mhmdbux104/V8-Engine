@@ -1174,6 +1174,8 @@ enum InitializationFlag : uint8_t { kNeedsInitialization, kCreatedInitialized };
 
 enum MaybeAssignedFlag : uint8_t { kNotAssigned, kMaybeAssigned };
 
+enum RequiresBrandCheckFlag : uint8_t { kNoBrandCheck, kRequiresBrandCheck };
+
 enum ParseErrorType { kSyntaxError = 0, kReferenceError = 1 };
 
 enum class InterpreterPushArgsMode : unsigned {
