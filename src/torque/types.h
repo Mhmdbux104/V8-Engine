@@ -606,8 +606,6 @@ class VisitResult {
   base::Optional<StackRange> stack_range_;
 };
 
-using NameValueMap = std::map<std::string, VisitResult>;
-
 VisitResult ProjectStructField(VisitResult structure,
                                const std::string& fieldname);
 
