@@ -729,6 +729,7 @@ MemoryChunk* MemoryChunk::Initialize(Heap* heap, Address base, size_t size,
   for (int i = kFirstCategory; i < kNumberOfCategories; i++) {
     chunk->categories_[i] = nullptr;
   }
+  chunk->freelists_length_ = 0;
 
   chunk->AllocateMarkingBitmap();
   if (owner->identity() == RO_SPACE) {
@@ -835,12 +836,14 @@ void Page::AllocateFreeListCategories() {
     categories_[i] = new FreeListCategory(
         reinterpret_cast<PagedSpace*>(owner())->free_list(), this);
   }
+  freelists_length_ = 0;
 }
 
 void Page::InitializeFreeListCategories() {
   for (int i = kFirstCategory; i < kNumberOfCategories; i++) {
     categories_[i]->Initialize(static_cast<FreeListCategoryType>(i));
   }
+  freelists_length_ = 0;
 }
 
 void Page::ReleaseFreeListCategories() {
@@ -850,6 +853,7 @@ void Page::ReleaseFreeListCategories() {
       categories_[i] = nullptr;
     }
   }
+  freelists_length_ = 0;
 }
 
 Page* Page::ConvertNewToOld(Page* old_page) {
@@ -1027,6 +1031,7 @@ void MemoryChunk::SetYoungGenerationPageFlags(bool is_marking) {
 void Page::ResetAllocationStatistics() {
   allocated_bytes_ = area_size();
   wasted_memory_ = 0;
+  ResetFreeListsLength();
 }
 
 void Page::AllocateLocalTracker() {
@@ -3037,6 +3042,7 @@ size_t FreeList::Free(Address start, size_t size_in_bytes, FreeMode mode) {
   page->free_list_category(type)->Free(start, size_in_bytes, mode);
   DCHECK_EQ(page->AvailableInFreeList(),
             page->AvailableInFreeListFromAllocatedBytes());
+  page->IncreaseFreeListsLength();
   return 0;
 }
 
@@ -3128,6 +3134,7 @@ FreeSpace FreeList::Allocate(size_t size_in_bytes, size_t* node_size) {
 
   if (!node.is_null()) {
     Page::FromHeapObject(node)->IncreaseAllocatedBytes(*node_size);
+    Page::FromHeapObject(node)->DecreaseFreeListsLength();
   }
 
   DCHECK(IsVeryLong() || Available() == SumFreeLists());

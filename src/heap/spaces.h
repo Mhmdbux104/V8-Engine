@@ -420,6 +420,7 @@ class MemoryChunk {
       + kSystemPointerSize * 2  // base::ListNode
       + kSystemPointerSize * kNumberOfCategories
       // FreeListCategory categories_[kNumberOfCategories]
+      + kIntSize * 2        // int freelists_length_ (8-byte aligned)
       + kSystemPointerSize  // LocalArrayBufferTracker* local_tracker_
       + kIntptrSize  // std::atomic<intptr_t> young_generation_live_byte_count_
       + kSystemPointerSize   // Bitmap* young_generation_bitmap_
@@ -561,6 +562,11 @@ class MemoryChunk {
   Address area_start() { return area_start_; }
   Address area_end() { return area_end_; }
   size_t area_size() { return static_cast<size_t>(area_end() - area_start()); }
+
+  void DecreaseFreeListsLength() { freelists_length_--; }
+  void IncreaseFreeListsLength() { freelists_length_++; }
+  void ResetFreeListsLength() { freelists_length_ = 0; }
+  int freelists_length() { return freelists_length_; }
 
   // Approximate amount of physical memory committed for this chunk.
   V8_EXPORT_PRIVATE size_t CommittedPhysicalMemory();
@@ -819,6 +825,9 @@ class MemoryChunk {
   base::ListNode<MemoryChunk> list_node_;
 
   FreeListCategory* categories_[kNumberOfCategories];
+
+  // |freelists_length_|: Total blocks in this free lists of this page.
+  int freelists_length_;
 
   LocalArrayBufferTracker* local_tracker_;
 
