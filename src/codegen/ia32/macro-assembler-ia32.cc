@@ -1909,45 +1909,31 @@ void TurboAssembler::CallBuiltinByIndex(Register builtin_index) {
 
 void TurboAssembler::LoadCodeObjectEntry(Register destination,
                                          Register code_object) {
-  // Code objects are called differently depending on whether we are generating
-  // builtin code (which will later be embedded into the binary) or compiling
-  // user JS code at runtime.
-  // * Builtin code runs in --jitless mode and thus must not call into on-heap
-  //   Code targets. Instead, we dispatch through the builtins entry table.
-  // * Codegen at runtime does not have this restriction and we can use the
-  //   shorter, branchless instruction sequence. The assumption here is that
-  //   targets are usually generated code and not builtin Code objects.
+  DCHECK(root_array_available());
+  Label if_code_is_off_heap, out;
 
-  if (options().isolate_independent_code) {
-    DCHECK(root_array_available());
-    Label if_code_is_off_heap, out;
+  // Check whether the Code object is an off-heap trampoline. If so, call its
+  // (off-heap) entry point directly without going through the (on-heap)
+  // trampoline.  Otherwise, just call the Code object as always.
+  test(FieldOperand(code_object, Code::kFlagsOffset),
+       Immediate(Code::IsOffHeapTrampoline::kMask));
+  j(not_equal, &if_code_is_off_heap);
 
-    // Check whether the Code object is an off-heap trampoline. If so, call its
-    // (off-heap) entry point directly without going through the (on-heap)
-    // trampoline.  Otherwise, just call the Code object as always.
-    test(FieldOperand(code_object, Code::kFlagsOffset),
-         Immediate(Code::IsOffHeapTrampoline::kMask));
-    j(not_equal, &if_code_is_off_heap);
+  // Not an off-heap trampoline, the entry point is at
+  // Code::raw_instruction_start().
+  Move(destination, code_object);
+  add(destination, Immediate(Code::kHeaderSize - kHeapObjectTag));
+  jmp(&out);
 
-    // Not an off-heap trampoline, the entry point is at
-    // Code::raw_instruction_start().
-    Move(destination, code_object);
-    add(destination, Immediate(Code::kHeaderSize - kHeapObjectTag));
-    jmp(&out);
+  // An off-heap trampoline, the entry point is loaded from the builtin entry
+  // table.
+  bind(&if_code_is_off_heap);
+  mov(destination, FieldOperand(code_object, Code::kBuiltinIndexOffset));
+  mov(destination,
+      Operand(kRootRegister, destination, times_system_pointer_size,
+              IsolateData::builtin_entry_table_offset()));
 
-    // An off-heap trampoline, the entry point is loaded from the builtin entry
-    // table.
-    bind(&if_code_is_off_heap);
-    mov(destination, FieldOperand(code_object, Code::kBuiltinIndexOffset));
-    mov(destination,
-        Operand(kRootRegister, destination, times_system_pointer_size,
-                IsolateData::builtin_entry_table_offset()));
-
-    bind(&out);
-  } else {
-    Move(destination, code_object);
-    add(destination, Immediate(Code::kHeaderSize - kHeapObjectTag));
-  }
+  bind(&out);
 }
 
 void TurboAssembler::CallCodeObject(Register code_object) {
