@@ -8,7 +8,7 @@ function f() {
   for (i = 0; i < 2; i++)
     var x = i, // var x that's assigned on each iteration
         y = y||(()=>x), // single arrow function that returns x
-        z = (%OptimizeFunctionOnNextCall(y), y()); // optimize y on first iteration
+        z = (%PrepareFunctionForOptimization(y), %OptimizeFunctionOnNextCall(y), y()); // optimize y on first iteration
   return y()
 };
 assertEquals(1, f())

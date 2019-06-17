@@ -72,7 +72,6 @@ function test() {
   assertEquals(Infinity, itrunc(Math.PI / 4));
   assertEquals(-Infinity, itrunc(-Math.sqrt(2) / 2));
   assertEquals(-Infinity, itrunc({valueOf: function() { return "-0.1"; }}));
-  %OptimizeFunctionOnNextCall(itrunc);
 
   testTrunc(100, 100);
   testTrunc(-199, -199);

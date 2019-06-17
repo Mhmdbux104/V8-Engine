@@ -14,6 +14,9 @@ function foo() {
 let g1 = foo();
 let g2 = foo();
 
+%PrepareFunctionForOptimization(g1);
+%PrepareFunctionForOptimization(g2);
+
 g1({ f : 1});
 g1({ f : 2});
 g2({ f : 2});
