@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a25a2b60_1c82fee4",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3750,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-17T09:23:57Z",
+      "side": 1,
+      "message": "This isn\u0027t a TODO. Do you mean we need to implement private method support here or that it will never be writable? Please either update the comment or remove the TODO (for all below)",
+      "range": {
+        "startLine": 3750,
+        "startChar": 22,
+        "endLine": 3750,
+        "endChar": 38
+      },
+      "revId": "68fac495de94610d5a5db0239da6cdd327051728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
