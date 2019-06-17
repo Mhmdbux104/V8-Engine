@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "19bd2c9b_bd9f82e6",
+        "filename": "src/interpreter/bytecode-array-accessor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-17T13:23:38Z",
+      "side": 1,
+      "message": "\u003e To keep this internal, I would have to allocate the reader on the C++ heap or in a zone. Is that what you are suggesting?\n\nYes\n\n\u003e - With C++ heap allocation we have to be careful to always call\n  the destructor of the accessor. The off-heap case would have to have\n  some interesting ownership transfer.\n\nI\u0027m pretty sure we always call the accessor\u0027s destructors currently (they all seem to be stack or member allocated on non-zone objects AFAICT). Could you outline the interesting ownership transfer? I was envisaging the BytecodeIterator has a std::unique_ptr\u003cAbstractReader\u003e, and the off-heap abstract reader class wouldn\u0027t take ownership of the off-heap bytecode array, it would just access it.",
+      "parentUuid": "4a786d9d_67da36dd",
+      "revId": "2d07df0fd618eec3a2e76aa17913eefcfeff7dbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4a463b21_cb467b0f",
         "filename": "src/interpreter/bytecode-array-accessor.h",
         "patchSetId": 1
@@ -120,6 +138,24 @@
       "side": 1,
       "message": "Then the set method shouldn\u0027t be marked const.",
       "parentUuid": "7c66d1f4_a4eca03d",
+      "revId": "2d07df0fd618eec3a2e76aa17913eefcfeff7dbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4646847d_ae9e1ce6",
+        "filename": "src/interpreter/bytecode-array-accessor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-17T13:23:38Z",
+      "side": 1,
+      "message": "I agree, set shouldn\u0027t be marked const.",
+      "parentUuid": "43865ed3_00309cd7",
       "revId": "2d07df0fd618eec3a2e76aa17913eefcfeff7dbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
