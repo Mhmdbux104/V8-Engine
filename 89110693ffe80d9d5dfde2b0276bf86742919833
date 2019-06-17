@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "819323de_31e66da2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-06-17T15:10:54Z",
+      "side": 1,
+      "message": "Indeed, thanks.",
+      "parentUuid": "08f42428_41628e55",
+      "revId": "89110693ffe80d9d5dfde2b0276bf86742919833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "638d06f3_844f8026",
         "filename": "src/compiler/csa-load-elimination.cc",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "89110693ffe80d9d5dfde2b0276bf86742919833",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ae721b5_26a64300",
+        "filename": "src/compiler/csa-load-elimination.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-06-17T15:10:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "638d06f3_844f8026",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 3
+      },
+      "revId": "89110693ffe80d9d5dfde2b0276bf86742919833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "95327485_eb1130e2",
+        "filename": "src/compiler/csa-load-elimination.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-06-17T15:10:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4092765_24f8fe6b",
+      "range": {
+        "startLine": 100,
+        "startChar": 9,
+        "endLine": 101,
+        "endChar": 46
+      },
+      "revId": "89110693ffe80d9d5dfde2b0276bf86742919833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2053ceed_f19a5da8",
         "filename": "test/torque/test-torque.tq",
         "patchSetId": 1
@@ -85,6 +151,30 @@
       "revId": "89110693ffe80d9d5dfde2b0276bf86742919833",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0618b54_7a31894e",
+        "filename": "test/torque/test-torque.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-06-17T15:10:54Z",
+      "side": 1,
+      "message": "Indeed, I just removed the \"NoWrite\" suffix because there is not counterpart to justify it anyways. Also, we currently can\u0027t add a write here, because our analysis would invariably detect it as aliasing with the reads.",
+      "parentUuid": "2053ceed_f19a5da8",
+      "range": {
+        "startLine": 935,
+        "startChar": 8,
+        "endLine": 935,
+        "endChar": 35
+      },
+      "revId": "89110693ffe80d9d5dfde2b0276bf86742919833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
