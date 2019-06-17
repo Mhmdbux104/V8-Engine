@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "66a34442_8b7e5eeb",
+        "filename": "src/builtins/proxy-prevent-extensions.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-17T18:22:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8674095e_ebd6c3e8",
+      "revId": "c16ee12fb5341c36d9439cb684edb746283a57b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a3e49ea_018cd2e4",
         "filename": "src/builtins/proxy-prevent-extensions.tq",
         "patchSetId": 2
