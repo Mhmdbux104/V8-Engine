@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "5e37de6d_dcefb299",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 1305,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-17T09:04:29Z",
+      "side": 1,
+      "message": "q: are there plans to fix the init order?",
+      "revId": "374906da88f78d6482e72f895eb60b786691e7e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c40bb171_734822e8",
         "filename": "src/heap/factory.cc",
         "patchSetId": 7
@@ -19,6 +36,23 @@
         "endLine": 2971,
         "endChar": 36
       },
+      "revId": "374906da88f78d6482e72f895eb60b786691e7e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59ba21f5_c77f2075",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1247,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-17T09:04:29Z",
+      "side": 1,
+      "message": "nit: Since we\u0027re touching this code maybe we could fix up the comment (which I find pretty hard to read currently). Should it be:\n\n    // The current ECMA 402 spec mandates recording (Min|Max)imumFractionDigits\n    // unconditionally while the unified number proposal eventually will only\n    // record either (Min|Max)imumFractionDigits or\n    // (Min|Max)imumSignificantDigits. Since LocalizedNumberFormatter can only\n    // remember one set, and during 2019-1-17 ECMA402 meeting that the committee\n    // decide not to take a PR to address that prior to the unified number\n    // proposal, we have to add these two 5 bits int into flags to remember the\n    // (Min|Max)imumFractionDigits while (Min|Max)imumSignaficantDigits is\n    // present.",
       "revId": "374906da88f78d6482e72f895eb60b786691e7e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
