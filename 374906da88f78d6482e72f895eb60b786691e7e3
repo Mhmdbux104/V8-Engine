@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c40bb171_734822e8",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2971,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-06-17T08:52:54Z",
+      "side": 1,
+      "message": "suggestion: It seems that this is the last remaining call-site of {NewJSArray(ElementsKind, AllocationType)}. Could we inline it here? Removing this function would also remove this source for a half-initialized (i.e. no length and no elements) arrays. WDYT?",
+      "range": {
+        "startLine": 2971,
+        "startChar": 26,
+        "endLine": 2971,
+        "endChar": 36
+      },
+      "revId": "374906da88f78d6482e72f895eb60b786691e7e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
