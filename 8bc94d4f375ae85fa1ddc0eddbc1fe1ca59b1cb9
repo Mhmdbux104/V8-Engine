@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b4af1e7_8b40bcd8",
+        "filename": "src/objects/descriptor-array-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-06-17T15:22:56Z",
+      "side": 1,
+      "message": "Delete code :)",
+      "revId": "8bc94d4f375ae85fa1ddc0eddbc1fe1ca59b1cb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
