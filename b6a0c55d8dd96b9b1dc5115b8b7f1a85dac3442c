@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "375d4af3_07433d67",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-06-17T09:16:00Z",
+      "side": 1,
+      "message": "nit: Empty newline after opening namespace for readability.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 19
+      },
+      "revId": "b6a0c55d8dd96b9b1dc5115b8b7f1a85dac3442c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "456ddba0_03e0a14e",
+        "filename": "src/inspector/DEPS",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-06-17T09:16:00Z",
+      "side": 1,
+      "message": "nit: Lets keep this alpha-sorted.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 23
+      },
+      "revId": "b6a0c55d8dd96b9b1dc5115b8b7f1a85dac3442c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
