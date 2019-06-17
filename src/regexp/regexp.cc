@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "src/regexp/jsregexp.h"
+#include "src/regexp/regexp.h"
 
 #include "src/codegen/compilation-cache.h"
 #include "src/heap/heap-inl.h"
@@ -24,9 +24,10 @@ V8_WARN_UNUSED_RESULT
 static inline MaybeHandle<Object> ThrowRegExpException(
     Isolate* isolate, Handle<JSRegExp> re, Handle<String> pattern,
     Handle<String> error_text) {
-  THROW_NEW_ERROR(isolate, NewSyntaxError(MessageTemplate::kMalformedRegExp,
-                                          pattern, error_text),
-                  Object);
+  THROW_NEW_ERROR(
+      isolate,
+      NewSyntaxError(MessageTemplate::kMalformedRegExp, pattern, error_text),
+      Object);
 }
 
 inline void ThrowRegExpException(Isolate* isolate, Handle<JSRegExp> re,
@@ -35,11 +36,8 @@ inline void ThrowRegExpException(Isolate* isolate, Handle<JSRegExp> re,
                            error_text));
 }
 
-
-ContainedInLattice AddRange(ContainedInLattice containment,
-                            const int* ranges,
-                            int ranges_length,
-                            Interval new_range) {
+ContainedInLattice AddRange(ContainedInLattice containment, const int* ranges,
+                            int ranges_length, Interval new_range) {
   DCHECK_EQ(1, ranges_length & 1);
   DCHECK_EQ(String::kMaxCodePoint + 1, ranges[ranges_length - 1]);
   if (containment == kLatticeUnknown) return containment;
@@ -154,7 +152,6 @@ MaybeHandle<Object> RegExpImpl::Exec(Isolate* isolate, Handle<JSRegExp> regexp,
   }
 }
 
-
 // RegExp Atom implementation: Simple string search using indexOf.
 
 void RegExpImpl::AtomCompile(Isolate* isolate, Handle<JSRegExp> re,
@@ -215,7 +212,7 @@ int RegExpImpl::AtomExecRaw(Isolate* isolate, Handle<JSRegExp> regexp,
       return i / 2;  // Return number of matches.
     } else {
       output[i] = index;
-      output[i+1] = index + needle_len;
+      output[i + 1] = index + needle_len;
       index += needle_len;
     }
   }
@@ -240,7 +237,6 @@ Handle<Object> RegExpImpl::AtomExec(Isolate* isolate, Handle<JSRegExp> re,
                      output_registers[1]);
   return last_match_info;
 }
-
 
 // Irregexp implementation.
 
@@ -549,6 +545,30 @@ Handle<RegExpMatchInfo> RegExpImpl::SetLastMatchInfo(
 void RegExpImpl::DotPrintForTesting(const char* label, RegExpNode* node,
                                     bool ignore_case) {
   DotPrinter::DotPrint(label, node, ignore_case);
+}
+
+// static
+RegExpImpl::CheckStackGuardStateFunction
+RegExpImpl::GetCheckStackGuardStateFunction() {
+#if V8_TARGET_ARCH_X64
+  return RegExpMacroAssemblerX64::CheckStackGuardState;
+#elif V8_TARGET_ARCH_IA32
+  return RegExpMacroAssemblerIA32::CheckStackGuardState;
+#elif V8_TARGET_ARCH_ARM64
+  return RegExpMacroAssemblerARM64::CheckStackGuardState;
+#elif V8_TARGET_ARCH_ARM
+  return RegExpMacroAssemblerARM::CheckStackGuardState;
+#elif V8_TARGET_ARCH_PPC
+  return RegExpMacroAssemblerPPC::CheckStackGuardState;
+#elif V8_TARGET_ARCH_MIPS
+  return RegExpMacroAssemblerMIPS::CheckStackGuardState;
+#elif V8_TARGET_ARCH_MIPS64
+  return RegExpMacroAssemblerMIPS::CheckStackGuardState;
+#elif V8_TARGET_ARCH_S390
+  return RegExpMacroAssemblerS390::CheckStackGuardState;
+#else
+#error Unknown architecture
+#endif
 }
 
 namespace {

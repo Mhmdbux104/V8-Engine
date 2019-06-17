@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef V8_REGEXP_JSREGEXP_H_
-#define V8_REGEXP_JSREGEXP_H_
+#ifndef V8_REGEXP_REGEXP_H_
+#define V8_REGEXP_REGEXP_H_
 
 #include "src/objects/js-regexp.h"
 
@@ -51,7 +51,7 @@ struct RegExpCompileData {
 class RegExpImpl final : public AllStatic {
  public:
   // Whether the irregexp engine generates native code or interpreter bytecode.
-  static bool UsesNativeRegExp() { return !FLAG_regexp_interpret_all; }
+  static bool GeneratesNativeCode() { return !FLAG_regexp_interpret_all; }
 
   // Parses the RegExp pattern and prepares the JSRegExp object with
   // generic data and choice of implementation - as well as what
@@ -67,7 +67,18 @@ class RegExpImpl final : public AllStatic {
       Isolate* isolate, Handle<JSRegExp> regexp, Handle<String> subject,
       int index, Handle<RegExpMatchInfo> last_match_info);
 
-  enum IrregexpResult { RE_FAILURE = 0, RE_SUCCESS = 1, RE_EXCEPTION = -1 };
+  enum class InternalIrregexpResult {
+    RE_FAILURE = 0,
+    RE_SUCCESS = 1,
+    RE_EXCEPTION = -1,
+    RE_RETRY = -2,
+  };
+
+  enum IrregexpResult {
+    RE_FAILURE = InternalIrregexpResult::RE_FAILURE,
+    RE_SUCCESS = InternalIrregexpResult::RE_SUCCESS,
+    RE_EXCEPTION = InternalIrregexpResult::RE_EXCEPTION,
+  };
 
   // Prepare a RegExp for being executed one or more times (using
   // IrregexpExecOnce) on the subject.
@@ -84,6 +95,10 @@ class RegExpImpl final : public AllStatic {
   static Handle<RegExpMatchInfo> SetLastMatchInfo(
       Isolate* isolate, Handle<RegExpMatchInfo> last_match_info,
       Handle<String> subject, int capture_count, int32_t* match);
+
+  // Exposed through external references.
+  typedef int (*CheckStackGuardStateFunction)(Address*, Address, Address);
+  static CheckStackGuardStateFunction GetCheckStackGuardStateFunction();
 
   V8_EXPORT_PRIVATE static bool CompileForTesting(Isolate* isolate, Zone* zone,
                                                   RegExpCompileData* input,
@@ -164,6 +179,9 @@ class RegExpImpl final : public AllStatic {
   friend class RegExpGlobalCache;
 };
 
+// TODO(jgruber): Remove once the public part of RegExpImpl has been renamed.
+using RegExp = RegExpImpl;
+
 // Uses a special global mode of irregexp-generated code to perform a global
 // search and return multiple results at once. As such, this is essentially an
 // iterator over multiple results (retrieved batch-wise in advance).
@@ -230,4 +248,4 @@ class RegExpResultsCache final : public AllStatic {
 }  // namespace internal
 }  // namespace v8
 
-#endif  // V8_REGEXP_JSREGEXP_H_
+#endif  // V8_REGEXP_REGEXP_H_

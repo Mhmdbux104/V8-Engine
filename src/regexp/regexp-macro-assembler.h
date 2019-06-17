@@ -206,7 +206,12 @@ class NativeRegExpMacroAssembler: public RegExpMacroAssembler {
   // FAILURE: Matching failed.
   // SUCCESS: Matching succeeded, and the output array has been filled with
   //        capture positions.
-  enum Result { RETRY = -2, EXCEPTION = -1, FAILURE = 0, SUCCESS = 1 };
+  enum Result {
+    RE_FAILURE = InternalIrregexpResult::RE_FAILURE,
+    RE_SUCCESS = InternalIrregexpResult::RE_SUCCESS,
+    RE_EXCEPTION = InternalIrregexpResult::RE_EXCEPTION,
+    RE_RETRY = InternalIrregexpResult::RE_RETRY,
+  };
 
   NativeRegExpMacroAssembler(Isolate* isolate, Zone* zone);
   ~NativeRegExpMacroAssembler() override;
