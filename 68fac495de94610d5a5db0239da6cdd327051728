@@ -22,6 +22,30 @@
       "revId": "68fac495de94610d5a5db0239da6cdd327051728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95030414_0db88359",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3750,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2019-06-17T13:43:40Z",
+      "side": 1,
+      "message": "I meant that when the access is implemented, we need to throw TypeErrors here. I have updated the comments.",
+      "parentUuid": "a25a2b60_1c82fee4",
+      "range": {
+        "startLine": 3750,
+        "startChar": 22,
+        "endLine": 3750,
+        "endChar": 38
+      },
+      "revId": "68fac495de94610d5a5db0239da6cdd327051728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
