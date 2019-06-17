@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08f42428_41628e55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-17T14:46:23Z",
+      "side": 1,
+      "message": "It also adds support for picking up information from stores.",
+      "revId": "89110693ffe80d9d5dfde2b0276bf86742919833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "638d06f3_844f8026",
+        "filename": "src/compiler/csa-load-elimination.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-17T14:46:23Z",
+      "side": 1,
+      "message": "How about:\n\n  if (a !\u003d b) {\n    if (b-\u003eopcode() \u003d\u003d IrOpcode::kAllocate) std::swap(a, b);\n    if (a-\u003eopcode() \u003d\u003d IrOpcode::kAllocate) {\n      switch (b-\u003eopcode()) {\n        case IrOpcode::kAllocate:\n        case IrOpcode::kHeapConstant:\n        case IrOpcode::kParameter:\n          return false;\n        default:\n          break;\n      }\n    } \n  }",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 3
+      },
+      "revId": "89110693ffe80d9d5dfde2b0276bf86742919833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4092765_24f8fe6b",
+        "filename": "src/compiler/csa-load-elimination.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-17T14:46:23Z",
+      "side": 1,
+      "message": "It should be straightforward to safely handle overlapping accesses here.",
+      "range": {
+        "startLine": 100,
+        "startChar": 9,
+        "endLine": 101,
+        "endChar": 46
+      },
+      "revId": "89110693ffe80d9d5dfde2b0276bf86742919833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2053ceed_f19a5da8",
+        "filename": "test/torque/test-torque.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-17T14:46:23Z",
+      "side": 1,
+      "message": "It\u0027s still not testing writes, no?",
+      "range": {
+        "startLine": 935,
+        "startChar": 8,
+        "endLine": 935,
+        "endChar": 35
+      },
+      "revId": "89110693ffe80d9d5dfde2b0276bf86742919833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
