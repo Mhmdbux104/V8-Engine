@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "428cb7e9_302b65ae",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-06-17T14:40:04Z",
+      "side": 1,
+      "message": "Any reason why we don\u0027t just always use Relaxed_Store?",
+      "revId": "6971e00034dcd3c7b9b027abaa8eb7a4182bf711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
