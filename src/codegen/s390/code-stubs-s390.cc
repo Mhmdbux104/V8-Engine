@@ -16,8 +16,8 @@
 #include "src/ic/stub-cache.h"
 #include "src/init/bootstrapper.h"
 #include "src/objects/api-callbacks.h"
-#include "src/regexp/jsregexp.h"
 #include "src/regexp/regexp-macro-assembler.h"
+#include "src/regexp/regexp.h"
 #include "src/runtime/runtime.h"
 
 namespace v8 {
