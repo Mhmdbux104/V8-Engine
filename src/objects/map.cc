@@ -2024,6 +2024,8 @@ Handle<Map> Map::CopyForPreventExtensions(
     if (FLAG_enable_sealed_frozen_elements_kind &&
         !old_map_is_dictionary_elements_kind) {
       switch (map->elements_kind()) {
+        case PACKED_SMI_ELEMENTS:
+        case PACKED_DOUBLE_ELEMENTS:
         case PACKED_ELEMENTS:
           if (attrs_to_add == SEALED) {
             new_kind = PACKED_SEALED_ELEMENTS;
@@ -2036,6 +2038,8 @@ Handle<Map> Map::CopyForPreventExtensions(
             new_kind = PACKED_FROZEN_ELEMENTS;
           }
           break;
+        case HOLEY_SMI_ELEMENTS:
+        case HOLEY_DOUBLE_ELEMENTS:
         case HOLEY_ELEMENTS:
           if (attrs_to_add == SEALED) {
             new_kind = HOLEY_SEALED_ELEMENTS;
