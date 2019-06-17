@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5fa0938_7c0c3ac4",
+        "filename": "src/objects/instance-type.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-06-17T09:01:35Z",
+      "side": 1,
+      "message": "Clang format seems to insist on this strange indent.",
+      "range": {
+        "startLine": 186,
+        "startChar": 2,
+        "endLine": 186,
+        "endChar": 7
+      },
+      "revId": "7707e94e7156693911b3ac4d45946e862bd9a9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
