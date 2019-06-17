@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c39bbb33_e232e1c0",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 1305,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-06-17T09:24:21Z",
+      "side": 1,
+      "message": "As far as I can see, only one of the buffers is initialized for a given WasmGlobalObject in WasmGlobalObject::New, while the other holds a sentinel value (the undefined value) to indicate that the buffer is not used. One could change the wasm code to use a sentinel value of the right type, but I guess if we want that, I should be done in a different CL.",
+      "parentUuid": "5e37de6d_dcefb299",
+      "revId": "374906da88f78d6482e72f895eb60b786691e7e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c40bb171_734822e8",
         "filename": "src/heap/factory.cc",
         "patchSetId": 7
