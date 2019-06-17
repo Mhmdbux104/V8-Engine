@@ -9,7 +9,9 @@
 #include "include/v8-inspector.h"
 #include "include/v8.h"
 #include "src/inspector/protocol/Runtime.h"
+#include "src/inspector/string-16.h"
 
+using v8_inspector::String16;
 using v8_inspector::StringBuffer;
 using v8_inspector::StringView;
 using v8_inspector::V8ContextInfo;
@@ -62,4 +64,27 @@ TEST(WrapInsideWrapOnInterrupt) {
                                strlen(object_group));
   isolate->RequestInterrupt(&WrapOnInterrupt, session.get());
   session->wrapObject(env.local(), v8::Null(isolate), object_group_view, false);
+}
+
+TEST(String16EndianTest) {
+  auto swap = [](uint16_t c) {
+    return static_cast<uint16_t>((c >> 8) | (c << 8));
+  };
+
+  const size_t length = 10;
+  const uint16_t* utf16le = reinterpret_cast<const uint16_t*>(
+      "\x1F\x04\x40\x04\x38\x04\x32\x04\x35\x04\x42\x04\x20\x00\x3C\x04\x38\x04"
+      "\x40\x04");
+
+  String16 str = String16::fromUTF16LE(utf16le, 10);
+
+  CHECK_EQ(str.length(), length);
+  for (size_t i = 0; i < length; i++) {
+#ifdef V8_TARGET_BIG_ENDIAN
+    CHECK_EQ(str[i], swap(utf16le[i]));
+#else
+    CHECK_EQ(str[i], utf16le[i]);
+#endif
+    USE(swap);
+  }
 }
