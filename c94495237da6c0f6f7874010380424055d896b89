@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf626e96_44823161",
+        "filename": "test/cctest/test-inspector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1280850
+      },
+      "writtenOn": "2019-06-17T17:23:20Z",
+      "side": 1,
+      "message": "I think it would be neat if I could understand what this is.\n\nI like this example: \n{\u0027H\u0027, \u0027e\u0027, \u0027l\u0027, \u0027l\u0027, \u0027o\u0027, \u0027,\u0027, \u0027 \u0027, 0xd83c, 0xdf0e, \u0027.\u0027}\n\n0xd93c / 0xdf0e is the utf16 encoding for 🌎.\n\nThis means that if you create a String16 from this, and then call utf8() on the string, you should get \"Hello, 🌎.\" out, and it should be possible to just do EXPECT_EQ(\"Hello, 🌎.\", ...) on that result, regardless of whether it\u0027s on a little endian or big endian machine. Of course it could be that the utf8 routine also needs work. But a roundtrip test like this would be more readable I think, and boost confidence, since we wouldn\u0027t be repeating the swap in the test either.",
+      "range": {
+        "startLine": 76,
+        "startChar": 6,
+        "endLine": 77,
+        "endChar": 16
+      },
+      "revId": "c94495237da6c0f6f7874010380424055d896b89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
