@@ -22,6 +22,30 @@
       "revId": "1020e408b71b4e2b23fe05e3c94bcfdf023e631e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6c449c2_0923305b",
+        "filename": "src/ic/stub-cache.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1190714
+      },
+      "writtenOn": "2019-06-17T16:54:55Z",
+      "side": 1,
+      "message": "Do you mean I should be able to directly compare old_handler with isolate()-\u003ebuiltins()-\u003ebuiltin(Builtins::kIllegal) now? \n\nBecause\n ../../src/objects/tagged-impl.h:41:3: note: \u0027operator bool\u0027 has been explicitly marked deleted here\n   operator bool() const \u003d delete;\n\nprevents that.",
+      "parentUuid": "a805ca9e_07d11685",
+      "range": {
+        "startLine": 93,
+        "startChar": 21,
+        "endLine": 93,
+        "endChar": 45
+      },
+      "revId": "1020e408b71b4e2b23fe05e3c94bcfdf023e631e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
