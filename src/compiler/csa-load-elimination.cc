@@ -43,6 +43,8 @@ Reduction CsaLoadElimination::Reduce(Node* node) {
   switch (node->opcode()) {
     case IrOpcode::kLoadFromObject:
       return ReduceLoadFromObject(node, ObjectAccessOf(node->op()));
+    case IrOpcode::kStoreToObject:
+      return ReduceStoreToObject(node, ObjectAccessOf(node->op()));
     case IrOpcode::kDebugBreak:
     case IrOpcode::kDebugAbort:
       // Avoid changing optimizations in the presence of debug instructions
@@ -61,15 +63,47 @@ Reduction CsaLoadElimination::Reduce(Node* node) {
   return NoChange();
 }
 
-namespace {
+namespace CsaLoadEliminationHelpers {
 
-bool CsaLoadEliminationIsCompatible(MachineRepresentation r1,
-                                    MachineRepresentation r2) {
+bool IsCompatible(MachineRepresentation r1, MachineRepresentation r2) {
   if (r1 == r2) return true;
   return IsAnyCompressedTagged(r1) && IsAnyCompressedTagged(r2);
 }
 
-}  // namespace
+bool ObjectMayAlias(Node* a, Node* b) {
+  if (a != b) {
+    if (b->opcode() == IrOpcode::kAllocate) {
+      switch (a->opcode()) {
+        case IrOpcode::kAllocate:
+        case IrOpcode::kHeapConstant:
+        case IrOpcode::kParameter:
+          return false;
+        default:
+          break;
+      }
+    } else if (a->opcode() == IrOpcode::kAllocate) {
+      switch (b->opcode()) {
+        case IrOpcode::kHeapConstant:
+        case IrOpcode::kParameter:
+          return false;
+        default:
+          break;
+      }
+    }
+  }
+  return true;
+}
+
+bool OffsetMayAlias(Node* offset1, Node* offset2) {
+  IntPtrMatcher matcher1(offset1);
+  IntPtrMatcher matcher2(offset2);
+  return !matcher1.HasValue() || !matcher2.HasValue() ||
+         matcher1.Value() == matcher2.Value();
+}
+
+}  // namespace CsaLoadEliminationHelpers
+
+namespace Helpers = CsaLoadEliminationHelpers;
 
 void CsaLoadElimination::AbstractState::Merge(AbstractState const* that,
                                               Zone* zone) {
@@ -79,6 +113,22 @@ void CsaLoadElimination::AbstractState::Merge(AbstractState const* that,
       field_infos_.Set(entry.first, empty_info);
     }
   }
+}
+
+CsaLoadElimination::AbstractState const*
+CsaLoadElimination::AbstractState::KillField(Node* kill_object,
+                                             Node* kill_offset,
+                                             Zone* zone) const {
+  FieldInfo empty_info;
+  AbstractState* that = new (zone) AbstractState(*this);
+  for (std::pair<Field, FieldInfo> entry : that->field_infos_) {
+    Field field = entry.first;
+    if (Helpers::OffsetMayAlias(kill_offset, field.second) &&
+        Helpers::ObjectMayAlias(kill_object, field.first)) {
+      that->field_infos_.Set(field, empty_info);
+    }
+  }
+  return that;
 }
 
 CsaLoadElimination::AbstractState const*
@@ -125,14 +175,29 @@ Reduction CsaLoadElimination::ReduceLoadFromObject(Node* node,
     // Make sure we don't reuse values that were recorded with a different
     // representation or resurrect dead {replacement} nodes.
     Node* replacement = lookup_result.value;
-    if (CsaLoadEliminationIsCompatible(representation,
-                                       lookup_result.representation) &&
+    if (Helpers::IsCompatible(representation, lookup_result.representation) &&
         !replacement->IsDead()) {
       ReplaceWithValue(node, replacement, effect);
       return Replace(replacement);
     }
   }
   FieldInfo info(node, representation);
+  state = state->AddField(object, offset, info, zone());
+
+  return UpdateState(node, state);
+}
+
+Reduction CsaLoadElimination::ReduceStoreToObject(Node* node,
+                                                  ObjectAccess const& access) {
+  Node* object = NodeProperties::GetValueInput(node, 0);
+  Node* offset = NodeProperties::GetValueInput(node, 1);
+  Node* value = NodeProperties::GetValueInput(node, 2);
+  Node* effect = NodeProperties::GetEffectInput(node);
+  AbstractState const* state = node_states_.Get(effect);
+  if (state == nullptr) return NoChange();
+
+  FieldInfo info(value, access.machine_type.representation());
+  state = state->KillField(object, offset, zone());
   state = state->AddField(object, offset, info, zone());
 
   return UpdateState(node, state);
