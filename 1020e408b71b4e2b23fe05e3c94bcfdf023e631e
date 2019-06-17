@@ -46,6 +46,30 @@
       "revId": "1020e408b71b4e2b23fe05e3c94bcfdf023e631e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbb45871_8b782997",
+        "filename": "src/ic/stub-cache.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-17T17:45:44Z",
+      "side": 1,
+      "message": "Strange. But ok, lgtm.",
+      "parentUuid": "e6c449c2_0923305b",
+      "range": {
+        "startLine": 93,
+        "startChar": 21,
+        "endLine": 93,
+        "endChar": 45
+      },
+      "revId": "1020e408b71b4e2b23fe05e3c94bcfdf023e631e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
