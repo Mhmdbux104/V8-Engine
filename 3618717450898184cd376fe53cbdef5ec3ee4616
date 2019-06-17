@@ -37,6 +37,23 @@
     },
     {
       "key": {
+        "uuid": "6c28432c_4c87d746",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1993,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-06-17T08:57:25Z",
+      "side": 1,
+      "message": "On further examination, I think you should extract out the entire body of this BrTable validation into a single function that accepts a BranchTableImmediate as an argument. Then we don\u0027t have to deal with datastructures split across the function boundary.",
+      "revId": "3618717450898184cd376fe53cbdef5ec3ee4616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2ab25cb0_ad36c2bd",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 3

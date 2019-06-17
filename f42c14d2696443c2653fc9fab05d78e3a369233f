@@ -34,6 +34,24 @@
       "revId": "f42c14d2696443c2653fc9fab05d78e3a369233f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "482b7398_3c7282c2",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2029,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-06-17T08:57:25Z",
+      "side": 0,
+      "message": "AFAICT br_targets is just an optimization to avoid redundant checking of the same branch target. As such, this check just avoids setting reached to {true} multiple times. But see above comment. I think you should extract the whole thing to a single function, so that none of these intermediate data structures has to flow across a function boundary.",
+      "parentUuid": "8f03ae78_a3da2e27",
+      "revId": "f42c14d2696443c2653fc9fab05d78e3a369233f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
