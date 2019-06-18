@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc6c98c2_46fd6200",
+        "filename": "src/interpreter/bytecode-array-accessor.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-18T20:51:34Z",
+      "side": 1,
+      "message": "Does this need to be a protected inner class? I was hoping the whole class could live in the .cc file. It looks like it\u0027s only exposed for the subclass constructors, which could instead just call the Handle\u003cBytecodeArray\u003e superclass constructor instead, WDYT?",
+      "revId": "35b493e583b073a7a6e8196320a50436b11c8f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
