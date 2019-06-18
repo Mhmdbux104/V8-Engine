@@ -151,15 +151,42 @@ bool String::IsOneByteRepresentation() const {
   uint32_t type = map().instance_type();
   return (type & kStringEncodingMask) == kOneByteStringTag;
 }
+bool String::IsOneByteRepresentation(Isolate* isolate) const {
+  uint32_t type = map(isolate).instance_type();
+  return (type & kStringEncodingMask) == kOneByteStringTag;
+}
 
 bool String::IsTwoByteRepresentation() const {
   uint32_t type = map().instance_type();
   return (type & kStringEncodingMask) == kTwoByteStringTag;
 }
 
+bool String::IsTwoByteRepresentation(Isolate* isolate) const {
+  uint32_t type = map(isolate).instance_type();
+  return (type & kStringEncodingMask) == kTwoByteStringTag;
+}
+
 bool String::IsOneByteRepresentationUnderneath(String string) {
   while (true) {
     uint32_t type = string.map().instance_type();
+    STATIC_ASSERT(kIsIndirectStringTag != 0);
+    STATIC_ASSERT((kIsIndirectStringMask & kStringEncodingMask) == 0);
+    DCHECK(string.IsFlat());
+    switch (type & (kIsIndirectStringMask | kStringEncodingMask)) {
+      case kOneByteStringTag:
+        return true;
+      case kTwoByteStringTag:
+        return false;
+      default:  // Cons, sliced, thin, strings need to go deeper.
+        string = string.GetUnderlying();
+    }
+  }
+}
+
+bool String::IsOneByteRepresentationUnderneath(Isolate* isolate,
+                                               String string) {
+  while (true) {
+    uint32_t type = string.map(isolate).instance_type();
     STATIC_ASSERT(kIsIndirectStringTag != 0);
     STATIC_ASSERT((kIsIndirectStringMask & kStringEncodingMask) == 0);
     DCHECK(string.IsFlat());

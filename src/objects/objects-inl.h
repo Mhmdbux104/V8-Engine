@@ -69,25 +69,44 @@ int PropertyDetails::field_width_in_words() const {
 bool HeapObject::IsSloppyArgumentsElements() const {
   return IsFixedArrayExact();
 }
+bool HeapObject::IsSloppyArgumentsElements(Isolate* isolate) const {
+  return IsFixedArrayExact(isolate);
+}
 
 bool HeapObject::IsJSSloppyArgumentsObject() const {
   return IsJSArgumentsObject();
+}
+bool HeapObject::IsJSSloppyArgumentsObject(Isolate* isolate) const {
+  return IsJSArgumentsObject(isolate);
 }
 
 bool HeapObject::IsJSGeneratorObject() const {
   return map().instance_type() == JS_GENERATOR_OBJECT_TYPE ||
          IsJSAsyncFunctionObject() || IsJSAsyncGeneratorObject();
 }
+bool HeapObject::IsJSGeneratorObject(Isolate* isolate) const {
+  return map(isolate).instance_type() == JS_GENERATOR_OBJECT_TYPE ||
+         IsJSAsyncFunctionObject(isolate) || IsJSAsyncGeneratorObject(isolate);
+}
 
 bool HeapObject::IsDataHandler() const {
   return IsLoadHandler() || IsStoreHandler();
 }
+bool HeapObject::IsDataHandler(Isolate* isolate) const {
+  return IsLoadHandler(isolate) || IsStoreHandler(isolate);
+}
 
 bool HeapObject::IsClassBoilerplate() const { return IsFixedArrayExact(); }
+bool HeapObject::IsClassBoilerplate(Isolate* isolate) const {
+  return IsFixedArrayExact(isolate);
+}
 
-#define IS_TYPE_FUNCTION_DEF(type_)                               \
-  bool Object::Is##type_() const {                                \
-    return IsHeapObject() && HeapObject::cast(*this).Is##type_(); \
+#define IS_TYPE_FUNCTION_DEF(type_)                                      \
+  bool Object::Is##type_() const {                                       \
+    return IsHeapObject() && HeapObject::cast(*this).Is##type_();        \
+  }                                                                      \
+  bool Object::Is##type_(Isolate* isolate) const {                       \
+    return IsHeapObject() && HeapObject::cast(*this).Is##type_(isolate); \
   }
 HEAP_OBJECT_TYPE_LIST(IS_TYPE_FUNCTION_DEF)
 #undef IS_TYPE_FUNCTION_DEF
@@ -145,16 +164,29 @@ bool HeapObject::IsNullOrUndefined() const {
 bool HeapObject::IsUniqueName() const {
   return IsInternalizedString() || IsSymbol();
 }
+bool HeapObject::IsUniqueName(Isolate* isolate) const {
+  return IsInternalizedString(isolate) || IsSymbol(isolate);
+}
 
 bool HeapObject::IsFunction() const {
   STATIC_ASSERT(LAST_FUNCTION_TYPE == LAST_TYPE);
   return map().instance_type() >= FIRST_FUNCTION_TYPE;
 }
+bool HeapObject::IsFunction(Isolate* isolate) const {
+  STATIC_ASSERT(LAST_FUNCTION_TYPE == LAST_TYPE);
+  return map(isolate).instance_type() >= FIRST_FUNCTION_TYPE;
+}
 
 bool HeapObject::IsCallable() const { return map().is_callable(); }
+bool HeapObject::IsCallable(Isolate* isolate) const {
+  return map(isolate).is_callable();
+}
 
 bool HeapObject::IsCallableJSProxy() const {
   return IsCallable() && IsJSProxy();
+}
+bool HeapObject::IsCallableJSProxy(Isolate* isolate) const {
+  return IsCallable(isolate) && IsJSProxy(isolate);
 }
 
 bool HeapObject::IsCallableApiObject() const {
@@ -162,35 +194,65 @@ bool HeapObject::IsCallableApiObject() const {
   return IsCallable() &&
          (type == JS_API_OBJECT_TYPE || type == JS_SPECIAL_API_OBJECT_TYPE);
 }
+bool HeapObject::IsCallableApiObject(Isolate* isolate) const {
+  InstanceType type = map(isolate).instance_type();
+  return IsCallable(isolate) &&
+         (type == JS_API_OBJECT_TYPE || type == JS_SPECIAL_API_OBJECT_TYPE);
+}
 
 bool HeapObject::IsConstructor() const { return map().is_constructor(); }
+bool HeapObject::IsConstructor(Isolate* isolate) const {
+  return map(isolate).is_constructor();
+}
 
 bool HeapObject::IsModuleInfo() const {
   return map() == GetReadOnlyRoots().module_info_map();
 }
+bool HeapObject::IsModuleInfo(Isolate* isolate) const {
+  return map(isolate) == ReadOnlyRoots(isolate).module_info_map();
+}
 
 bool HeapObject::IsTemplateInfo() const {
   return IsObjectTemplateInfo() || IsFunctionTemplateInfo();
+}
+bool HeapObject::IsTemplateInfo(Isolate* isolate) const {
+  return IsObjectTemplateInfo(isolate) || IsFunctionTemplateInfo(isolate);
 }
 
 bool HeapObject::IsConsString() const {
   if (!IsString()) return false;
   return StringShape(String::cast(*this)).IsCons();
 }
+bool HeapObject::IsConsString(Isolate* isolate) const {
+  if (!IsString(isolate)) return false;
+  return StringShape(String::cast(*this).map(isolate)).IsCons();
+}
 
 bool HeapObject::IsThinString() const {
   if (!IsString()) return false;
   return StringShape(String::cast(*this)).IsThin();
+}
+bool HeapObject::IsThinString(Isolate* isolate) const {
+  if (!IsString(isolate)) return false;
+  return StringShape(String::cast(*this).map(isolate)).IsThin();
 }
 
 bool HeapObject::IsSlicedString() const {
   if (!IsString()) return false;
   return StringShape(String::cast(*this)).IsSliced();
 }
+bool HeapObject::IsSlicedString(Isolate* isolate) const {
+  if (!IsString(isolate)) return false;
+  return StringShape(String::cast(*this).map(isolate)).IsSliced();
+}
 
 bool HeapObject::IsSeqString() const {
   if (!IsString()) return false;
   return StringShape(String::cast(*this)).IsSequential();
+}
+bool HeapObject::IsSeqString(Isolate* isolate) const {
+  if (!IsString(isolate)) return false;
+  return StringShape(String::cast(*this).map(isolate)).IsSequential();
 }
 
 bool HeapObject::IsSeqOneByteString() const {
@@ -198,16 +260,30 @@ bool HeapObject::IsSeqOneByteString() const {
   return StringShape(String::cast(*this)).IsSequential() &&
          String::cast(*this).IsOneByteRepresentation();
 }
+bool HeapObject::IsSeqOneByteString(Isolate* isolate) const {
+  if (!IsString(isolate)) return false;
+  return StringShape(String::cast(*this).map(isolate)).IsSequential() &&
+         String::cast(*this).IsOneByteRepresentation(isolate);
+}
 
 bool HeapObject::IsSeqTwoByteString() const {
   if (!IsString()) return false;
   return StringShape(String::cast(*this)).IsSequential() &&
          String::cast(*this).IsTwoByteRepresentation();
 }
+bool HeapObject::IsSeqTwoByteString(Isolate* isolate) const {
+  if (!IsString(isolate)) return false;
+  return StringShape(String::cast(*this).map(isolate)).IsSequential() &&
+         String::cast(*this).IsTwoByteRepresentation(isolate);
+}
 
 bool HeapObject::IsExternalString() const {
   if (!IsString()) return false;
   return StringShape(String::cast(*this)).IsExternal();
+}
+bool HeapObject::IsExternalString(Isolate* isolate) const {
+  if (!IsString(isolate)) return false;
+  return StringShape(String::cast(*this).map(isolate)).IsExternal();
 }
 
 bool HeapObject::IsExternalOneByteString() const {
@@ -215,46 +291,103 @@ bool HeapObject::IsExternalOneByteString() const {
   return StringShape(String::cast(*this)).IsExternal() &&
          String::cast(*this).IsOneByteRepresentation();
 }
+bool HeapObject::IsExternalOneByteString(Isolate* isolate) const {
+  if (!IsString(isolate)) return false;
+  return StringShape(String::cast(*this).map(isolate)).IsExternal() &&
+         String::cast(*this).IsOneByteRepresentation(isolate);
+}
 
 bool HeapObject::IsExternalTwoByteString() const {
   if (!IsString()) return false;
   return StringShape(String::cast(*this)).IsExternal() &&
          String::cast(*this).IsTwoByteRepresentation();
 }
+bool HeapObject::IsExternalTwoByteString(Isolate* isolate) const {
+  if (!IsString(isolate)) return false;
+  return StringShape(String::cast(*this).map(isolate)).IsExternal() &&
+         String::cast(*this).IsTwoByteRepresentation(isolate);
+}
 
 bool Object::IsNumber() const { return IsSmi() || IsHeapNumber(); }
+bool Object::IsNumber(Isolate* isolate) const {
+  return IsSmi() || IsHeapNumber(isolate);
+}
 
 bool Object::IsNumeric() const { return IsNumber() || IsBigInt(); }
+bool Object::IsNumeric(Isolate* isolate) const {
+  return IsNumber(isolate) || IsBigInt(isolate);
+}
 
 bool HeapObject::IsFiller() const {
   InstanceType instance_type = map().instance_type();
+  return instance_type == FREE_SPACE_TYPE || instance_type == FILLER_TYPE;
+}
+bool HeapObject::IsFiller(Isolate* isolate) const {
+  InstanceType instance_type = map(isolate).instance_type();
   return instance_type == FREE_SPACE_TYPE || instance_type == FILLER_TYPE;
 }
 
 bool HeapObject::IsJSWeakCollection() const {
   return IsJSWeakMap() || IsJSWeakSet();
 }
+bool HeapObject::IsJSWeakCollection(Isolate* isolate) const {
+  return IsJSWeakMap(isolate) || IsJSWeakSet(isolate);
+}
 
 bool HeapObject::IsJSCollection() const { return IsJSMap() || IsJSSet(); }
+bool HeapObject::IsJSCollection(Isolate* isolate) const {
+  return IsJSMap(isolate) || IsJSSet(isolate);
+}
 
 bool HeapObject::IsPromiseReactionJobTask() const {
   return IsPromiseFulfillReactionJobTask() || IsPromiseRejectReactionJobTask();
 }
+bool HeapObject::IsPromiseReactionJobTask(Isolate* isolate) const {
+  return IsPromiseFulfillReactionJobTask(isolate) ||
+         IsPromiseRejectReactionJobTask(isolate);
+}
 
 bool HeapObject::IsFrameArray() const { return IsFixedArrayExact(); }
+bool HeapObject::IsFrameArray(Isolate* isolate) const {
+  return IsFixedArrayExact(isolate);
+}
 
 bool HeapObject::IsArrayList() const {
   return map() == GetReadOnlyRoots().array_list_map() ||
          *this == GetReadOnlyRoots().empty_fixed_array();
 }
+bool HeapObject::IsArrayList(Isolate* isolate) const {
+  return map(isolate) == ReadOnlyRoots(isolate).array_list_map() ||
+         *this == ReadOnlyRoots(isolate).empty_fixed_array();
+}
 
 bool HeapObject::IsRegExpMatchInfo() const { return IsFixedArrayExact(); }
+bool HeapObject::IsRegExpMatchInfo(Isolate* isolate) const {
+  return IsFixedArrayExact(isolate);
+}
 
 bool Object::IsLayoutDescriptor() const { return IsSmi() || IsByteArray(); }
+bool Object::IsLayoutDescriptor(Isolate* isolate) const {
+  return IsSmi() || IsByteArray(isolate);
+}
 
 bool HeapObject::IsDeoptimizationData() const {
   // Must be a fixed array.
   if (!IsFixedArrayExact()) return false;
+
+  // There's no sure way to detect the difference between a fixed array and
+  // a deoptimization data array.  Since this is used for asserts we can
+  // check that the length is zero or else the fixed size plus a multiple of
+  // the entry size.
+  int length = FixedArray::cast(*this).length();
+  if (length == 0) return true;
+
+  length -= DeoptimizationData::kFirstDeoptEntryIndex;
+  return length >= 0 && length % DeoptimizationData::kDeoptEntrySize == 0;
+}
+bool HeapObject::IsDeoptimizationData(Isolate* isolate) const {
+  // Must be a fixed array.
+  if (!IsFixedArrayExact(isolate)) return false;
 
   // There's no sure way to detect the difference between a fixed array and
   // a deoptimization data array.  Since this is used for asserts we can
@@ -273,9 +406,22 @@ bool HeapObject::IsHandlerTable() const {
   // a handler table array.
   return true;
 }
+bool HeapObject::IsHandlerTable(Isolate* isolate) const {
+  if (!IsFixedArrayExact(isolate)) return false;
+  // There's actually no way to see the difference between a fixed array and
+  // a handler table array.
+  return true;
+}
 
 bool HeapObject::IsTemplateList() const {
   if (!IsFixedArrayExact()) return false;
+  // There's actually no way to see the difference between a fixed array and
+  // a template list.
+  if (FixedArray::cast(*this).length() < 1) return false;
+  return true;
+}
+bool HeapObject::IsTemplateList(Isolate* isolate) const {
+  if (!IsFixedArrayExact(isolate)) return false;
   // There's actually no way to see the difference between a fixed array and
   // a template list.
   if (FixedArray::cast(*this).length() < 1) return false;
@@ -288,62 +434,120 @@ bool HeapObject::IsDependentCode() const {
   // and a dependent codes array.
   return true;
 }
+bool HeapObject::IsDependentCode(Isolate* isolate) const {
+  if (!IsWeakFixedArray(isolate)) return false;
+  // There's actually no way to see the difference between a weak fixed array
+  // and a dependent codes array.
+  return true;
+}
 
 bool HeapObject::IsAbstractCode() const {
   return IsBytecodeArray() || IsCode();
+}
+bool HeapObject::IsAbstractCode(Isolate* isolate) const {
+  return IsBytecodeArray(isolate) || IsCode(isolate);
 }
 
 bool HeapObject::IsStringWrapper() const {
   return IsJSValue() && JSValue::cast(*this).value().IsString();
 }
+bool HeapObject::IsStringWrapper(Isolate* isolate) const {
+  return IsJSValue(isolate) && JSValue::cast(*this).value().IsString(isolate);
+}
 
 bool HeapObject::IsBooleanWrapper() const {
   return IsJSValue() && JSValue::cast(*this).value().IsBoolean();
+}
+bool HeapObject::IsBooleanWrapper(Isolate* isolate) const {
+  return IsJSValue(isolate) && JSValue::cast(*this).value().IsBoolean(isolate);
 }
 
 bool HeapObject::IsScriptWrapper() const {
   return IsJSValue() && JSValue::cast(*this).value().IsScript();
 }
+bool HeapObject::IsScriptWrapper(Isolate* isolate) const {
+  return IsJSValue(isolate) && JSValue::cast(*this).value().IsScript(isolate);
+}
 
 bool HeapObject::IsNumberWrapper() const {
   return IsJSValue() && JSValue::cast(*this).value().IsNumber();
+}
+bool HeapObject::IsNumberWrapper(Isolate* isolate) const {
+  return IsJSValue(isolate) && JSValue::cast(*this).value().IsNumber(isolate);
 }
 
 bool HeapObject::IsBigIntWrapper() const {
   return IsJSValue() && JSValue::cast(*this).value().IsBigInt();
 }
+bool HeapObject::IsBigIntWrapper(Isolate* isolate) const {
+  return IsJSValue(isolate) && JSValue::cast(*this).value().IsBigInt(isolate);
+}
 
 bool HeapObject::IsSymbolWrapper() const {
   return IsJSValue() && JSValue::cast(*this).value().IsSymbol();
+}
+bool HeapObject::IsSymbolWrapper(Isolate* isolate) const {
+  return IsJSValue(isolate) && JSValue::cast(*this).value().IsSymbol(isolate);
 }
 
 bool HeapObject::IsJSArrayBufferView() const {
   return IsJSDataView() || IsJSTypedArray();
 }
+bool HeapObject::IsJSArrayBufferView(Isolate* isolate) const {
+  return IsJSDataView(isolate) || IsJSTypedArray(isolate);
+}
 
 bool HeapObject::IsJSCollectionIterator() const {
   return IsJSMapIterator() || IsJSSetIterator();
 }
+bool HeapObject::IsJSCollectionIterator(Isolate* isolate) const {
+  return IsJSMapIterator(isolate) || IsJSSetIterator(isolate);
+}
 
 bool HeapObject::IsStringSet() const { return IsHashTable(); }
+bool HeapObject::IsStringSet(Isolate* isolate) const {
+  return IsHashTable(isolate);
+}
 
 bool HeapObject::IsObjectHashSet() const { return IsHashTable(); }
+bool HeapObject::IsObjectHashSet(Isolate* isolate) const {
+  return IsHashTable(isolate);
+}
 
 bool HeapObject::IsCompilationCacheTable() const { return IsHashTable(); }
+bool HeapObject::IsCompilationCacheTable(Isolate* isolate) const {
+  return IsHashTable(isolate);
+}
 
 bool HeapObject::IsMapCache() const { return IsHashTable(); }
+bool HeapObject::IsMapCache(Isolate* isolate) const {
+  return IsHashTable(isolate);
+}
 
 bool HeapObject::IsObjectHashTable() const { return IsHashTable(); }
+bool HeapObject::IsObjectHashTable(Isolate* isolate) const {
+  return IsHashTable(isolate);
+}
 
 bool Object::IsHashTableBase() const { return IsHashTable(); }
+bool Object::IsHashTableBase(Isolate* isolate) const {
+  return IsHashTable(isolate);
+}
 
 bool Object::IsSmallOrderedHashTable() const {
   return IsSmallOrderedHashSet() || IsSmallOrderedHashMap() ||
          IsSmallOrderedNameDictionary();
 }
+bool Object::IsSmallOrderedHashTable(Isolate* isolate) const {
+  return IsSmallOrderedHashSet(isolate) || IsSmallOrderedHashMap(isolate) ||
+         IsSmallOrderedNameDictionary(isolate);
+}
 
 bool Object::IsPrimitive() const {
   return IsSmi() || HeapObject::cast(*this).map().IsPrimitiveMap();
+}
+bool Object::IsPrimitive(Isolate* isolate) const {
+  return IsSmi() || HeapObject::cast(*this).map(isolate).IsPrimitiveMap();
 }
 
 // static
@@ -354,8 +558,19 @@ Maybe<bool> Object::IsArray(Handle<Object> object) {
   if (!heap_object->IsJSProxy()) return Just(false);
   return JSProxy::IsArray(Handle<JSProxy>::cast(object));
 }
+// static
+Maybe<bool> Object::IsArray(Isolate* isolate, Handle<Object> object) {
+  if (object->IsSmi()) return Just(false);
+  Handle<HeapObject> heap_object = Handle<HeapObject>::cast(object);
+  if (heap_object->IsJSArray(isolate)) return Just(true);
+  if (!heap_object->IsJSProxy(isolate)) return Just(false);
+  return JSProxy::IsArray(Handle<JSProxy>::cast(object));
+}
 
 bool HeapObject::IsUndetectable() const { return map().is_undetectable(); }
+bool HeapObject::IsUndetectable(Isolate* isolate) const {
+  return map(isolate).is_undetectable();
+}
 
 bool HeapObject::IsAccessCheckNeeded() const {
   if (IsJSGlobalProxy()) {
@@ -364,6 +579,14 @@ bool HeapObject::IsAccessCheckNeeded() const {
     return proxy.IsDetachedFrom(global);
   }
   return map().is_access_check_needed();
+}
+bool HeapObject::IsAccessCheckNeeded(Isolate* isolate) const {
+  if (IsJSGlobalProxy(isolate)) {
+    const JSGlobalProxy proxy = JSGlobalProxy::cast(*this);
+    JSGlobalObject global = isolate->context().global_object();
+    return proxy.IsDetachedFrom(global);
+  }
+  return map(isolate).is_access_check_needed();
 }
 
 bool HeapObject::IsStruct() const {
@@ -390,10 +613,37 @@ bool HeapObject::IsStruct() const {
   }
 }
 
-#define MAKE_STRUCT_PREDICATE(NAME, Name, name)                  \
-  bool Object::Is##Name() const {                                \
-    return IsHeapObject() && HeapObject::cast(*this).Is##Name(); \
-  }                                                              \
+bool HeapObject::IsStruct(Isolate* isolate) const {
+  switch (map(isolate).instance_type()) {
+#define MAKE_STRUCT_CASE(TYPE, Name, name) \
+  case TYPE:                               \
+    return true;
+    STRUCT_LIST(MAKE_STRUCT_CASE)
+#undef MAKE_STRUCT_CASE
+    // It is hard to include ALLOCATION_SITE_TYPE in STRUCT_LIST because
+    // that macro is used for many things and AllocationSite needs a few
+    // special cases.
+    case ALLOCATION_SITE_TYPE:
+      return true;
+    case LOAD_HANDLER_TYPE:
+    case STORE_HANDLER_TYPE:
+      return true;
+    case FEEDBACK_CELL_TYPE:
+      return true;
+    case CALL_HANDLER_INFO_TYPE:
+      return true;
+    default:
+      return false;
+  }
+}
+
+#define MAKE_STRUCT_PREDICATE(NAME, Name, name)                         \
+  bool Object::Is##Name() const {                                       \
+    return IsHeapObject() && HeapObject::cast(*this).Is##Name();        \
+  }                                                                     \
+  bool Object::Is##Name(Isolate* isolate) const {                       \
+    return IsHeapObject() && HeapObject::cast(*this).Is##Name(isolate); \
+  }                                                                     \
   TYPE_CHECKER(Name)
 STRUCT_LIST(MAKE_STRUCT_PREDICATE)
 #undef MAKE_STRUCT_PREDICATE
@@ -656,6 +906,9 @@ ReadOnlyRoots HeapObject::GetReadOnlyRoots() const {
 }
 
 Map HeapObject::map() const { return map_word().ToMap(); }
+Map HeapObject::map(Isolate* isolate) const {
+  return map_word(isolate).ToMap();
+}
 
 void HeapObject::set_map(Map value) {
   if (!value.is_null()) {
@@ -714,6 +967,10 @@ ObjectSlot HeapObject::map_slot() const {
 }
 
 MapWord HeapObject::map_word() const { return MapField::Relaxed_Load(*this); }
+
+MapWord HeapObject::map_word(Isolate* isolate) const {
+  return MapField::Relaxed_Load(isolate, *this);
+}
 
 void HeapObject::set_map_word(MapWord map_word) {
   MapField::Relaxed_Store(*this, map_word);

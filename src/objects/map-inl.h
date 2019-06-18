@@ -785,6 +785,13 @@ bool HeapObject::IsNormalizedMapCache() const {
   }
   return true;
 }
+bool HeapObject::IsNormalizedMapCache(Isolate* isolate) const {
+  if (!IsWeakFixedArray(isolate)) return false;
+  if (WeakFixedArray::cast(*this).length() != NormalizedMapCache::kEntries) {
+    return false;
+  }
+  return true;
+}
 
 }  // namespace internal
 }  // namespace v8

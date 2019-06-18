@@ -238,9 +238,12 @@
     return instance_type == forinstancetype;            \
   }
 
-#define TYPE_CHECKER(type, ...)                                  \
-  bool HeapObject::Is##type() const {                            \
-    return InstanceTypeChecker::Is##type(map().instance_type()); \
+#define TYPE_CHECKER(type, ...)                                         \
+  bool HeapObject::Is##type() const {                                   \
+    return InstanceTypeChecker::Is##type(map().instance_type());        \
+  }                                                                     \
+  bool HeapObject::Is##type(Isolate* isolate) const {                   \
+    return InstanceTypeChecker::Is##type(map(isolate).instance_type()); \
   }
 
 #define RELAXED_INT16_ACCESSORS(holder, name, offset) \

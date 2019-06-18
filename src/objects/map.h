@@ -991,6 +991,7 @@ class NormalizedMapCache : public WeakFixedArray {
 
  private:
   friend bool HeapObject::IsNormalizedMapCache() const;
+  friend bool HeapObject::IsNormalizedMapCache(Isolate* isolate) const;
 
   static const int kEntries = 64;
 
