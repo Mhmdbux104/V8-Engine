@@ -4,8 +4,6 @@
 
 #include "src/regexp/regexp-compiler.h"
 
-#include <algorithm>
-
 #include "src/execution/isolate.h"
 #include "src/regexp/regexp.h"
 #include "src/strings/unicode-inl.h"
