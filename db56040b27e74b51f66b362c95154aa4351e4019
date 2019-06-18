@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b488307_95d11691",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3028,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-06-18T17:26:40Z",
+      "side": 1,
+      "message": "This is 16-bit access instead of 32-bit.",
+      "revId": "db56040b27e74b51f66b362c95154aa4351e4019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1831ee0_74af4510",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3018,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-06-18T17:26:40Z",
+      "side": 1,
+      "message": "Same here, it\u0027s 16-bit instead of 32-bit. You need to use cmpl() on x64.",
+      "revId": "db56040b27e74b51f66b362c95154aa4351e4019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
