@@ -2879,7 +2879,7 @@ void Assembler::movd(Register dst, XMMRegister src) {
   emit_optional_rex_32(src, dst);
   emit(0x0F);
   emit(0x7E);
-  emit_sse_operand(src, dst);
+  emit_sse_operand(dst, src);
 }
 
 void Assembler::movq(XMMRegister dst, Register src) {
