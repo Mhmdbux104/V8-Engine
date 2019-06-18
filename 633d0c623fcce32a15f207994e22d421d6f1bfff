@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccd67aea_e2c7f1b6",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5680,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-06-18T08:58:24Z",
+      "side": 1,
+      "message": "This seems to be bunch of repeated boilerplate. Perhaps it would make sense to extract this to a separate function.\n\nThen this could become something like\n\nNode* resolve \u003d effect \u003d CreateClosureFromBuiltinSharedFunctionInfo(\n    native_context().promise_capability_default_resolve_shared_fun(), \n    promise_context, effect, control);\n\nNo?",
+      "range": {
+        "startLine": 5671,
+        "startChar": 0,
+        "endLine": 5680,
+        "endChar": 59
+      },
+      "revId": "633d0c623fcce32a15f207994e22d421d6f1bfff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
