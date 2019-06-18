@@ -22,6 +22,30 @@
       "revId": "633d0c623fcce32a15f207994e22d421d6f1bfff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33b1db3c_c8dc172d",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5680,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-06-18T09:34:36Z",
+      "side": 1,
+      "message": "Great idea, done!",
+      "parentUuid": "ccd67aea_e2c7f1b6",
+      "range": {
+        "startLine": 5671,
+        "startChar": 0,
+        "endLine": 5680,
+        "endChar": 59
+      },
+      "revId": "633d0c623fcce32a15f207994e22d421d6f1bfff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
