@@ -12,6 +12,7 @@
 #include "src/heap/heap-inl.h"
 #include "src/heap/incremental-marking.h"
 #include "src/heap/objects-visiting-inl.h"
+#include "src/heap/read-only-heap.h"
 #include "src/heap/remembered-set.h"
 #include "src/objects/js-collection-inl.h"
 #include "src/objects/js-weak-refs-inl.h"
@@ -23,6 +24,7 @@ namespace internal {
 
 template <typename ConcreteState, AccessMode access_mode>
 bool MarkingStateBase<ConcreteState, access_mode>::GreyToBlack(HeapObject obj) {
+  if (ReadOnlyHeap::Contains(obj)) return false;
   MemoryChunk* p = MemoryChunk::FromHeapObject(obj);
   MarkBit markbit = MarkBitFrom(p, obj.address());
   if (!Marking::GreyToBlack<access_mode>(markbit)) return false;
@@ -32,12 +34,14 @@ bool MarkingStateBase<ConcreteState, access_mode>::GreyToBlack(HeapObject obj) {
 
 template <typename ConcreteState, AccessMode access_mode>
 bool MarkingStateBase<ConcreteState, access_mode>::WhiteToGrey(HeapObject obj) {
+  if (ReadOnlyHeap::Contains(obj)) return false;
   return Marking::WhiteToGrey<access_mode>(MarkBitFrom(obj));
 }
 
 template <typename ConcreteState, AccessMode access_mode>
 bool MarkingStateBase<ConcreteState, access_mode>::WhiteToBlack(
     HeapObject obj) {
+  if (ReadOnlyHeap::Contains(obj)) return true;
   return WhiteToGrey(obj) && GreyToBlack(obj);
 }
 

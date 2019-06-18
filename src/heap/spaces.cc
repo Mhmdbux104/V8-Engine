@@ -1387,11 +1387,11 @@ void MemoryChunk::ReleaseAllocatedMemoryNeededForWritableChunk() {
   if (local_tracker_ != nullptr) ReleaseLocalTracker();
   if (young_generation_bitmap_ != nullptr) ReleaseYoungGenerationBitmap();
   if (code_object_registry_ != nullptr) delete code_object_registry_;
+  if (marking_bitmap_ != nullptr) ReleaseMarkingBitmap();
 }
 
 void MemoryChunk::ReleaseAllAllocatedMemory() {
   ReleaseAllocatedMemoryNeededForWritableChunk();
-  if (marking_bitmap_ != nullptr) ReleaseMarkingBitmap();
   if (!IsLargePage()) {
     Page* page = static_cast<Page*>(this);
     page->ReleaseFreeListCategories();
