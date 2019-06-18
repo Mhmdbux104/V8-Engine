@@ -722,6 +722,9 @@ class OrderedNameDictionary
   static HeapObject GetEmpty(ReadOnlyRoots ro_roots);
   static inline RootIndex GetMapRootIndex();
 
+  static Handle<FixedArray> IterationIndices(
+      Isolate* isolate, Handle<OrderedNameDictionary> table);
+
   static const int kValueOffset = 1;
   static const int kPropertyDetailsOffset = 2;
   static const int kPrefixSize = 1;
@@ -768,6 +771,9 @@ class V8_EXPORT_PRIVATE OrderedNameDictionaryHandler
   static int NumberOfElements(HeapObject table);
   static int Capacity(HeapObject table);
 
+  static Handle<FixedArray> IterationIndices(Isolate* isolate,
+                                             Handle<HeapObject> table);
+
   static const int kNotFound = -1;
 
  protected:
@@ -801,6 +807,9 @@ class SmallOrderedNameDictionary
 
   // Set the details for entry.
   inline void DetailsAtPut(int entry, PropertyDetails value);
+
+  static Handle<FixedArray> IterationIndices(
+      Isolate* isolate, Handle<SmallOrderedNameDictionary> table);
 
   inline void SetHash(int hash);
   inline int Hash();

@@ -1992,6 +1992,73 @@ TEST(SmallOrderedNameDictionaryDeleteEntry) {
   CHECK_EQ(0, dict->NumberOfDeletedElements());
 }
 
+TEST(SmallOrderedNameDictionaryIterationIndices) {
+  LocalContext context;
+  Isolate* isolate = GetIsolateFrom(&context);
+  Factory* factory = isolate->factory();
+  HandleScope scope(isolate);
+
+  Handle<SmallOrderedNameDictionary> dict =
+      factory->NewSmallOrderedNameDictionary();
+  Verify(isolate, dict);
+
+  Handle<String> value = factory->InternalizeUtf8String("bar");
+  PropertyDetails details = PropertyDetails::Empty();
+
+  char buf[10];
+  Handle<String> key;
+  for (int i = 0; i < SmallOrderedNameDictionary::kMaxCapacity; i++) {
+    CHECK_LT(0, snprintf(buf, sizeof(buf), "foo%d", i));
+    key = factory->InternalizeUtf8String(buf);
+    dict = SmallOrderedNameDictionary::Add(isolate, dict, key, value, details)
+               .ToHandleChecked();
+    DCHECK(key->IsUniqueName());
+    Verify(isolate, dict);
+  }
+
+  Handle<FixedArray> result =
+      SmallOrderedNameDictionary::IterationIndices(isolate, dict);
+  CHECK_EQ(result->length(), dict->NumberOfElements());
+  Verify(isolate, dict);
+  for (int i = 0; i < result->length(); i++) {
+    CHECK_LT(0, snprintf(buf, sizeof(buf), "foo%d", i));
+    key = factory->InternalizeUtf8String(buf);
+    CHECK(key->Equals(String::cast(result->get(i))));
+  }
+}
+
+TEST(OrderedNameDictionaryIterationIndices) {
+  LocalContext context;
+  Isolate* isolate = GetIsolateFrom(&context);
+  Factory* factory = isolate->factory();
+  HandleScope scope(isolate);
+
+  Handle<OrderedNameDictionary> dict = factory->NewOrderedNameDictionary();
+  Verify(isolate, dict);
+
+  Handle<String> value = factory->InternalizeUtf8String("bar");
+  PropertyDetails details = PropertyDetails::Empty();
+
+  char buf[10];
+  Handle<String> key;
+  for (int i = 0; i < 1024; i++) {
+    CHECK_LT(0, snprintf(buf, sizeof(buf), "foo%d", i));
+    key = factory->InternalizeUtf8String(buf);
+    dict = OrderedNameDictionary::Add(isolate, dict, key, value, details);
+    DCHECK(key->IsUniqueName());
+    Verify(isolate, dict);
+  }
+
+  Handle<FixedArray> result =
+      OrderedNameDictionary::IterationIndices(isolate, dict);
+  CHECK_EQ(result->length(), dict->NumberOfElements());
+  Verify(isolate, dict);
+  for (int i = 0; i < result->length(); i++) {
+    CHECK_LT(0, snprintf(buf, sizeof(buf), "foo%d", i));
+    key = factory->InternalizeUtf8String(buf);
+    CHECK(key->Equals(String::cast(result->get(i))));
+  }
+}
 }  // namespace test_orderedhashtable
 }  // namespace internal
 }  // namespace v8
