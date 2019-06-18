@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0ecb2778_8fa90181",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3028,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2019-06-18T17:36:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b488307_95d11691",
+      "revId": "db56040b27e74b51f66b362c95154aa4351e4019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1831ee0_74af4510",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 8
@@ -33,6 +51,24 @@
       "revId": "db56040b27e74b51f66b362c95154aa4351e4019",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "804a22b3_95765a1b",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3018,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2019-06-18T17:36:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1831ee0_74af4510",
+      "revId": "db56040b27e74b51f66b362c95154aa4351e4019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
