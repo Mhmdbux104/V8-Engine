@@ -22,6 +22,30 @@
       "revId": "3c98069ac9c789b37337707a9ecf36f062b385af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86538337_e8dff8a0",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-18T11:48:53Z",
+      "side": 0,
+      "message": "Ah good point, yeah I think we can. Will do :)",
+      "parentUuid": "e6a83d00_418af94f",
+      "range": {
+        "startLine": 24,
+        "startChar": 21,
+        "endLine": 24,
+        "endChar": 35
+      },
+      "revId": "3c98069ac9c789b37337707a9ecf36f062b385af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
