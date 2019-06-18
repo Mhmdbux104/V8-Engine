@@ -5580,6 +5580,7 @@ Node* JSCallReducer::CreateArtificialFrameState(
 Reduction JSCallReducer::ReducePromiseConstructor(Node* node) {
   DCHECK_EQ(IrOpcode::kJSConstruct, node->opcode());
   ConstructParameters const& p = ConstructParametersOf(node->op());
+  DisallowHeapAccessIf no_heap_access(FLAG_concurrent_inlining);
   int arity = static_cast<int>(p.arity() - 2);
   // We only inline when we have the executor.
   if (arity < 1) return NoChange();
@@ -5665,22 +5666,34 @@ Reduction JSCallReducer::ReducePromiseConstructor(Node* node) {
       promise_context, jsgraph()->TrueConstant(), effect, control);
 
   // Allocate the closure for the resolve case.
-  SharedFunctionInfoRef resolve_shared =
-      native_context().promise_capability_default_resolve_shared_fun();
-  Node* resolve = effect = graph()->NewNode(
-      javascript()->CreateClosure(
-          resolve_shared.object(), factory()->many_closures_cell(),
-          handle(resolve_shared.object()->GetCode(), isolate())),
-      promise_context, effect, control);
+  Node* resolve;
+  {
+    SharedFunctionInfoRef resolve_shared =
+        native_context().promise_capability_default_resolve_shared_fun();
+    DCHECK(resolve_shared.HasBuiltinId());
+    Callable const callable = Builtins::CallableFor(
+        isolate(), static_cast<Builtins::Name>(resolve_shared.builtin_id()));
+    resolve = effect =
+        graph()->NewNode(javascript()->CreateClosure(
+                             resolve_shared.object(),
+                             factory()->many_closures_cell(), callable.code()),
+                         promise_context, effect, control);
+  }
 
   // Allocate the closure for the reject case.
-  SharedFunctionInfoRef reject_shared =
-      native_context().promise_capability_default_reject_shared_fun();
-  Node* reject = effect = graph()->NewNode(
-      javascript()->CreateClosure(
-          reject_shared.object(), factory()->many_closures_cell(),
-          handle(reject_shared.object()->GetCode(), isolate())),
-      promise_context, effect, control);
+  Node* reject;
+  {
+    SharedFunctionInfoRef reject_shared =
+        native_context().promise_capability_default_reject_shared_fun();
+    DCHECK(reject_shared.HasBuiltinId());
+    Callable const callable = Builtins::CallableFor(
+        isolate(), static_cast<Builtins::Name>(reject_shared.builtin_id()));
+    reject = effect =
+        graph()->NewNode(javascript()->CreateClosure(
+                             reject_shared.object(),
+                             factory()->many_closures_cell(), callable.code()),
+                         promise_context, effect, control);
+  }
 
   const std::vector<Node*> checkpoint_parameters_continuation(
       {jsgraph()->UndefinedConstant() /* receiver */, promise, reject});
@@ -5879,6 +5892,7 @@ Reduction JSCallReducer::ReducePromisePrototypeCatch(Node* node) {
 Reduction JSCallReducer::ReducePromisePrototypeFinally(Node* node) {
   DCHECK_EQ(IrOpcode::kJSCall, node->opcode());
   CallParameters const& p = CallParametersOf(node->op());
+  DisallowHeapAccessIf no_heap_access(FLAG_concurrent_inlining);
   int arity = static_cast<int>(p.arity() - 2);
   Node* receiver = NodeProperties::GetValueInput(node, 1);
   Node* on_finally = arity >= 1 ? NodeProperties::GetValueInput(node, 2)
@@ -5941,22 +5955,32 @@ Reduction JSCallReducer::ReducePromisePrototypeFinally(Node* node) {
         context, constructor, etrue, if_true);
 
     // Allocate the closure for the reject case.
-    SharedFunctionInfoRef catch_finally =
-        native_context().promise_catch_finally_shared_fun();
-    catch_true = etrue = graph()->NewNode(
-        javascript()->CreateClosure(
-            catch_finally.object(), factory()->many_closures_cell(),
-            handle(catch_finally.object()->GetCode(), isolate())),
-        context, etrue, if_true);
+    {
+      SharedFunctionInfoRef catch_finally =
+          native_context().promise_catch_finally_shared_fun();
+      DCHECK(catch_finally.HasBuiltinId());
+      Callable const callable = Builtins::CallableFor(
+          isolate(), static_cast<Builtins::Name>(catch_finally.builtin_id()));
+      catch_true = etrue = graph()->NewNode(
+          javascript()->CreateClosure(catch_finally.object(),
+                                      factory()->many_closures_cell(),
+                                      callable.code()),
+          context, etrue, if_true);
+    }
 
     // Allocate the closure for the fulfill case.
-    SharedFunctionInfoRef then_finally =
-        native_context().promise_then_finally_shared_fun();
-    then_true = etrue = graph()->NewNode(
-        javascript()->CreateClosure(
-            then_finally.object(), factory()->many_closures_cell(),
-            handle(then_finally.object()->GetCode(), isolate())),
-        context, etrue, if_true);
+    {
+      SharedFunctionInfoRef then_finally =
+          native_context().promise_then_finally_shared_fun();
+      DCHECK(then_finally.HasBuiltinId());
+      Callable const callable = Builtins::CallableFor(
+          isolate(), static_cast<Builtins::Name>(then_finally.builtin_id()));
+      then_true = etrue = graph()->NewNode(
+          javascript()->CreateClosure(then_finally.object(),
+                                      factory()->many_closures_cell(),
+                                      callable.code()),
+          context, etrue, if_true);
+    }
   }
 
   Node* if_false = graph()->NewNode(common()->IfFalse(), branch);
