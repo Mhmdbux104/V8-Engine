@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "517c9054_2047136f",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-06-18T15:52:48Z",
+      "side": 1,
+      "message": "Sorry for being late: Since we have accurate counters, we can remove all the *VeryLongFreeList* logic?",
+      "range": {
+        "startLine": 198,
+        "startChar": 6,
+        "endLine": 198,
+        "endChar": 23
+      },
+      "revId": "031b753a4b88d87aac3f14217c0ece1229455979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
