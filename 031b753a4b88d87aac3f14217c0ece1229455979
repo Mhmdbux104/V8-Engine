@@ -70,6 +70,30 @@
       "revId": "031b753a4b88d87aac3f14217c0ece1229455979",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a5dd9b1_146e9c4b",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1350763
+      },
+      "writtenOn": "2019-06-18T16:24:21Z",
+      "side": 1,
+      "message": "Failed the end of my last sentence: I meant \"... but I don\u0027t see any relationship between `Available()`/`SumFreeLists()` and IsVeryLong()...\". My guess is that at some point `SumFreeLists()` was not computing the length of the free list if it was VeryLong (because it would be VeryNotEfficient), but this was removed at some point (guessing).\nIn any case, when removing IsVeryLong() from the DCHECK, `./gm.py x64.optdebug.check` runs without errors. \nLet me know if that changes something to your previous \"Ugh, nevermind; that one probably has to stay.\" ;)",
+      "parentUuid": "3bcef25d_decedbb2",
+      "range": {
+        "startLine": 198,
+        "startChar": 6,
+        "endLine": 198,
+        "endChar": 23
+      },
+      "revId": "031b753a4b88d87aac3f14217c0ece1229455979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
