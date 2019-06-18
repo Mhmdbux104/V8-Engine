@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cbe2496a_68dc014e",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-06-18T10:15:33Z",
+      "side": 1,
+      "message": "Just initialize this to kNoBrandCheck and the ContextSlotIndex can update it if necessary",
+      "revId": "2f86ca66d49d07b437961f4fcd3051970ea37580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
