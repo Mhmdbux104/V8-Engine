@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6a83d00_418af94f",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-06-18T11:46:33Z",
+      "side": 0,
+      "message": "Should you add these files back to jumbo now that the explicit instantiations are gone?",
+      "range": {
+        "startLine": 24,
+        "startChar": 21,
+        "endLine": 24,
+        "endChar": 35
+      },
+      "revId": "3c98069ac9c789b37337707a9ecf36f062b385af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
