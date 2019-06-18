@@ -4,6 +4,9 @@
 
 #include "src/regexp/regexp-macro-assembler.h"
 
+#if ENABLE_CONTROL_FLOW_INTEGRITY
+#include "src/execution/arm64/pointer-auth-utils-arm64.h"
+#endif
 #include "src/codegen/assembler.h"
 #include "src/execution/isolate-inl.h"
 #include "src/execution/simulator.h"
@@ -134,9 +137,14 @@ int NativeRegExpMacroAssembler::CheckStackGuardState(
     Address* return_address, Code re_code, Address* subject,
     const byte** input_start, const byte** input_end) {
   DisallowHeapAllocation no_gc;
+#if ENABLE_CONTROL_FLOW_INTEGRITY
+  Address old_pc = AuthenticatePC(return_address, 0);
+#else
+  Address old_pc = *return_address;
+#endif
+  DCHECK_LE(re_code.raw_instruction_start(), old_pc);
+  DCHECK_LE(old_pc, re_code.raw_instruction_end());
 
-  DCHECK(re_code.raw_instruction_start() <= *return_address);
-  DCHECK(*return_address <= re_code.raw_instruction_end());
   int return_value = 0;
   // Prepare for possible GC.
   HandleScope handles(isolate);
@@ -165,9 +173,14 @@ int NativeRegExpMacroAssembler::CheckStackGuardState(
   }
 
   if (*code_handle != re_code) {  // Return address no longer valid
-    intptr_t delta = code_handle->address() - re_code.address();
     // Overwrite the return address on the stack.
-    *return_address += delta;
+    intptr_t delta = code_handle->address() - re_code.address();
+    Address new_pc = old_pc + delta;
+#if ENABLE_CONTROL_FLOW_INTEGRITY
+    RELOCATE_PC(return_address, new_pc, 0);
+#else
+    *return_address = new_pc;
+#endif
   }
 
   // If we continue, we need to update the subject string addresses.

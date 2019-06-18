@@ -26,6 +26,10 @@
 #include "src/objects/smi.h"
 #include "src/tracing/trace-event.h"
 
+#if ENABLE_CONTROL_FLOW_INTEGRITY
+#include "src/execution/arm64/pointer-auth-utils-arm64.h"
+#endif
+
 // Has to be the last include (doesn't have include guards)
 #include "src/objects/object-macros.h"
 
@@ -62,6 +66,9 @@ class FrameWriter {
   }
 
   void PushCallerPc(intptr_t pc) {
+#if ENABLE_CONTROL_FLOW_INTEGRITY
+    pc = SIGN_PC_WITH_SP(pc, output_address(top_offset_));
+#endif
     top_offset_ -= kPCOnStackSize;
     frame_->SetCallerPc(top_offset_, pc);
     DebugPrintOutputValue(pc, "caller's pc\n");
@@ -252,7 +259,12 @@ class ActivationsFinder : public ThreadVisitor {
           int trampoline_pc = safepoint.trampoline_pc();
           DCHECK_IMPLIES(code == topmost_, safe_to_deopt_);
           // Replace the current pc on the stack with the trampoline.
-          it.frame()->set_pc(code.raw_instruction_start() + trampoline_pc);
+          Address pc = code.raw_instruction_start() + trampoline_pc;
+#if ENABLE_CONTROL_FLOW_INTEGRITY
+          uint64_t stack_ptr = reinterpret_cast<uint64_t>(it.frame()->sp());
+          pc = SIGN_PC_WITH_SP(pc, stack_ptr);
+#endif
+          it.frame()->set_pc(pc);
         }
       }
     }
@@ -653,6 +665,11 @@ void Deoptimizer::DoComputeOutputFrames() {
     caller_fp_ = Memory<intptr_t>(fp_address);
     caller_pc_ =
         Memory<intptr_t>(fp_address + CommonFrameConstants::kCallerPCOffset);
+#if ENABLE_CONTROL_FLOW_INTEGRITY
+    Address sp = stack_fp_ + StandardFrameConstants::kCallerSPOffset;
+    caller_pc_ = AuthenticatePCWithSP(static_cast<uint64_t>(caller_pc_),
+                                      reinterpret_cast<uint64_t>(sp));
+#endif
     input_frame_context_ = Memory<intptr_t>(
         fp_address + CommonFrameConstants::kContextOrFrameTypeOffset);
 
@@ -1016,8 +1033,14 @@ void Deoptimizer::DoComputeInterpretedFrame(TranslatedFrame* translated_frame,
               !goto_catch_handler
           ? builtins->builtin(Builtins::kInterpreterEnterBytecodeAdvance)
           : builtins->builtin(Builtins::kInterpreterEnterBytecodeDispatch);
-  output_frame->SetPc(
-      static_cast<intptr_t>(dispatch_builtin.InstructionStart()));
+  Address pc = dispatch_builtin.InstructionStart();
+#if ENABLE_CONTROL_FLOW_INTEGRITY
+  // For non-topmost frames, the PC is signed in PushCallerPc.
+  if (is_topmost) {
+    pc = SIGN_PC_WITH_SP(pc, output_frame->GetTop());
+  }
+#endif
+  output_frame->SetPc(static_cast<intptr_t>(pc));
 
   // Update constant pool.
   if (FLAG_enable_embedded_constant_pool) {
@@ -1290,8 +1313,14 @@ void Deoptimizer::DoComputeConstructStubFrame(TranslatedFrame* translated_frame,
       bailout_id == BailoutId::ConstructStubCreate()
           ? isolate_->heap()->construct_stub_create_deopt_pc_offset().value()
           : isolate_->heap()->construct_stub_invoke_deopt_pc_offset().value();
-  intptr_t pc_value = static_cast<intptr_t>(start + pc_offset);
-  output_frame->SetPc(pc_value);
+  Address pc = start + pc_offset;
+#if ENABLE_CONTROL_FLOW_INTEGRITY
+  // For non-topmost frames, the PC is signed in PushCallerPc.
+  if (is_topmost) {
+    pc = SIGN_PC_WITH_SP(pc, output_frame->GetTop());
+  }
+#endif
+  output_frame->SetPc(static_cast<intptr_t>(pc));
 
   // Update constant pool.
   if (FLAG_enable_embedded_constant_pool) {
@@ -1711,8 +1740,14 @@ void Deoptimizer::DoComputeBuiltinContinuation(
 
   Code continue_to_builtin = isolate()->builtins()->builtin(
       TrampolineForBuiltinContinuation(mode, must_handle_result));
-  output_frame->SetPc(
-      static_cast<intptr_t>(continue_to_builtin.InstructionStart()));
+  Address pc = continue_to_builtin.InstructionStart();
+#if ENABLE_CONTROL_FLOW_INTEGRITY
+  // For non-topmost frames, the PC is signed in PushCallerPc.
+  if (is_topmost) {
+    pc = SIGN_PC_WITH_SP(pc, output_frame->GetTop());
+  }
+#endif
+  output_frame->SetPc(static_cast<intptr_t>(pc));
 
   Code continuation =
       isolate()->builtins()->builtin(Builtins::kNotifyDeoptimized);

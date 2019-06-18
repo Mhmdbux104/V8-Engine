@@ -10,6 +10,10 @@
 #include "src/objects/code.h"
 #include "src/objects/objects.h"
 
+#if ENABLE_CONTROL_FLOW_INTEGRITY
+#include "src/execution/arm64/pointer-auth-utils-arm64.h"
+#endif
+
 namespace v8 {
 namespace internal {
 namespace wasm {
@@ -207,7 +211,8 @@ class StackFrame {
   Address sp() const { return state_.sp; }
   Address fp() const { return state_.fp; }
   Address callee_pc() const {
-    return state_.callee_pc_address ? *state_.callee_pc_address : kNullAddress;
+    return state_.callee_pc_address ? ReadPC(state_.callee_pc_address)
+                                    : kNullAddress;
   }
   Address caller_sp() const { return GetCallerStackPointer(); }
 
@@ -216,7 +221,7 @@ class StackFrame {
   // up one word and become unaligned.
   Address UnpaddedFP() const;
 
-  Address pc() const { return *pc_address(); }
+  Address pc() const { return ReadPC(pc_address()); }
   void set_pc(Address pc) { *pc_address() = pc; }
 
   Address constant_pool() const { return *constant_pool_address(); }
@@ -255,6 +260,14 @@ class StackFrame {
   // profiler's stashed return address.
   static void SetReturnAddressLocationResolver(
       ReturnAddressLocationResolver resolver);
+
+  static inline Address ReadPC(Address* pc_address) {
+#if ENABLE_CONTROL_FLOW_INTEGRITY
+    return AuthenticatePC(pc_address, kPointerSize);
+#else
+    return *pc_address;
+#endif
+  }
 
   // Resolves pc_address through the resolution address function if one is set.
   static inline Address* ResolveReturnAddressLocation(Address* pc_address);

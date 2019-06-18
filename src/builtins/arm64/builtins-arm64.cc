@@ -1193,6 +1193,9 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
   // the frame (that is done below).
   __ Bind(&push_stack_frame);
   FrameScope frame_scope(masm, StackFrame::MANUAL);
+#ifdef ENABLE_CONTROL_FLOW_INTEGRITY
+  __ Paciasp();
+#endif
   __ Push(lr, fp, cp, closure);
   __ Add(fp, sp, StandardFrameConstants::kFixedFrameSizeFromFp);
 
@@ -1694,6 +1697,9 @@ void Generate_ContinueToBuiltinHelper(MacroAssembler* masm,
   // Restore fp, lr.
   __ Mov(sp, fp);
   __ Pop(fp, lr);
+#ifdef ENABLE_CONTROL_FLOW_INTEGRITY
+  __ Autiasp();
+#endif
 
   __ LoadEntryFromBuiltinIndex(builtin);
   __ Jump(builtin);
@@ -2080,6 +2086,9 @@ void Builtins::Generate_ReflectConstruct(MacroAssembler* masm) {
 namespace {
 
 void EnterArgumentsAdaptorFrame(MacroAssembler* masm) {
+#ifdef ENABLE_CONTROL_FLOW_INTEGRITY
+  __ Paciasp();
+#endif
   __ Push(lr, fp);
   __ Mov(x11, StackFrame::TypeToMarker(StackFrame::ARGUMENTS_ADAPTOR));
   __ Push(x11, x1);  // x1: function
@@ -2097,6 +2106,9 @@ void LeaveArgumentsAdaptorFrame(MacroAssembler* masm) {
   __ Ldr(x10, MemOperand(fp, ArgumentsAdaptorFrameConstants::kLengthOffset));
   __ Mov(sp, fp);
   __ Pop(fp, lr);
+#ifdef ENABLE_CONTROL_FLOW_INTEGRITY
+  __ Autiasp();
+#endif
 
   // Drop actual parameters and receiver.
   __ SmiUntag(x10);
@@ -3725,9 +3737,15 @@ void Builtins::Generate_DirectCEntry(MacroAssembler* masm) {
   // DirectCEntry places the return address on the stack (updated by the GC),
   // making the call GC safe. The irregexp backend relies on this.
 
+#ifdef ENABLE_CONTROL_FLOW_INTEGRITY
+  __ Paciasp();
+#endif
   __ Poke(lr, 0);  // Store the return address.
   __ Blr(x10);     // Call the C++ function.
   __ Peek(lr, 0);  // Return to calling code.
+#ifdef ENABLE_CONTROL_FLOW_INTEGRITY
+  __ Autiasp();
+#endif
   __ AssertFPCRState();
   __ Ret();
 }
