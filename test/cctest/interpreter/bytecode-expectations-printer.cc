@@ -320,7 +320,7 @@ void BytecodeExpectationsPrinter::PrintBytecodeSequence(
 
   SourcePositionTableIterator source_iterator(
       bytecode_array->SourcePositionTable());
-  BytecodeArrayIterator bytecode_iterator(bytecode_array);
+  OnHeapBytecodeArrayIterator bytecode_iterator(bytecode_array);
   for (; !bytecode_iterator.done(); bytecode_iterator.Advance()) {
     stream << kIndent;
     PrintSourcePosition(stream, source_iterator,
