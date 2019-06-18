@@ -609,7 +609,7 @@ TEST_F(BytecodeArrayBuilderTest, ForwardJumps) {
   Handle<BytecodeArray> array = builder.ToBytecodeArray(isolate());
   DCHECK_EQ(array->length(), 48 + kFarJumpDistance - 22 + 1);
 
-  BytecodeArrayIterator iterator(array);
+  OnHeapBytecodeArrayIterator iterator(array);
 
   // Ignore JumpIfNull operation.
   iterator.Advance();
@@ -722,7 +722,7 @@ TEST_F(BytecodeArrayBuilderTest, BackwardJumps) {
   builder.Return();
 
   Handle<BytecodeArray> array = builder.ToBytecodeArray(isolate());
-  BytecodeArrayIterator iterator(array);
+  OnHeapBytecodeArrayIterator iterator(array);
   // Ignore the JumpIfNull to the end
   iterator.Advance();
   // Ignore the JumpIfNull to after the first JumpLoop
@@ -771,7 +771,7 @@ TEST_F(BytecodeArrayBuilderTest, SmallSwitch) {
   builder.Return();
 
   Handle<BytecodeArray> array = builder.ToBytecodeArray(isolate());
-  BytecodeArrayIterator iterator(array);
+  OnHeapBytecodeArrayIterator iterator(array);
 
   CHECK_EQ(iterator.current_bytecode(), Bytecode::kLdaSmi);
   iterator.Advance();
@@ -819,7 +819,7 @@ TEST_F(BytecodeArrayBuilderTest, WideSwitch) {
   builder.Return();
 
   Handle<BytecodeArray> array = builder.ToBytecodeArray(isolate());
-  BytecodeArrayIterator iterator(array);
+  OnHeapBytecodeArrayIterator iterator(array);
 
   CHECK_EQ(iterator.current_bytecode(), Bytecode::kLdaSmi);
   iterator.Advance();

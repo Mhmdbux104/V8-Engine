@@ -387,6 +387,7 @@ class BytecodeGraphBuilder {
   JSTypeHintLowering const type_hint_lowering_;
   const FrameStateFunctionInfo* const frame_state_function_info_;
   SourcePositionTableIterator source_position_iterator_;
+  interpreter::OnHeapBytecodeArray on_heap_bytecode_array_;
   interpreter::BytecodeArrayIterator bytecode_iterator_;
   BytecodeAnalysis bytecode_analysis_;
   Environment* environment_;
@@ -962,7 +963,8 @@ BytecodeGraphBuilder::BytecodeGraphBuilder(
           shared_info)),
       source_position_iterator_(
           handle(bytecode_array->SourcePositionTableIfCollected(), isolate())),
-      bytecode_iterator_(bytecode_array),
+      on_heap_bytecode_array_(bytecode_array),
+      bytecode_iterator_(&on_heap_bytecode_array_),
       bytecode_analysis_(
           bytecode_array, local_zone,
           flags & BytecodeGraphBuilderFlag::kAnalyzeEnvironmentLiveness),

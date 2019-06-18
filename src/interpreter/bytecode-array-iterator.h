@@ -11,16 +11,23 @@ namespace v8 {
 namespace internal {
 namespace interpreter {
 
-class V8_EXPORT_PRIVATE BytecodeArrayIterator final
-    : public BytecodeArrayAccessor {
+class V8_EXPORT_PRIVATE BytecodeArrayIterator : public BytecodeArrayAccessor {
  public:
-  explicit BytecodeArrayIterator(Handle<BytecodeArray> bytecode_array);
+  explicit BytecodeArrayIterator(AbstractBytecodeArray* array);
 
   void Advance();
   bool done() const;
 
  private:
   DISALLOW_COPY_AND_ASSIGN(BytecodeArrayIterator);
+};
+
+class V8_EXPORT_PRIVATE OnHeapBytecodeArrayIterator final
+    : public OnHeapBytecodeArray,
+      public BytecodeArrayIterator {
+ public:
+  explicit OnHeapBytecodeArrayIterator(Handle<BytecodeArray> bytecode_array)
+      : OnHeapBytecodeArray(bytecode_array), BytecodeArrayIterator(this) {}
 };
 
 }  // namespace interpreter

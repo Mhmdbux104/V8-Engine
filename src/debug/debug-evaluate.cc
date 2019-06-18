@@ -850,8 +850,8 @@ DebugInfo::SideEffectState DebugEvaluate::FunctionGetSideEffectState(
       bytecode_array->Print();
     }
     bool requires_runtime_checks = false;
-    for (interpreter::BytecodeArrayIterator it(bytecode_array); !it.done();
-         it.Advance()) {
+    for (interpreter::OnHeapBytecodeArrayIterator it(bytecode_array);
+         !it.done(); it.Advance()) {
       interpreter::Bytecode bytecode = it.current_bytecode();
 
       if (interpreter::Bytecodes::IsCallRuntime(bytecode)) {
@@ -1057,7 +1057,7 @@ void DebugEvaluate::VerifyTransitiveBuiltins(Isolate* isolate) {
 // static
 void DebugEvaluate::ApplySideEffectChecks(
     Handle<BytecodeArray> bytecode_array) {
-  for (interpreter::BytecodeArrayIterator it(bytecode_array); !it.done();
+  for (interpreter::OnHeapBytecodeArrayIterator it(bytecode_array); !it.done();
        it.Advance()) {
     interpreter::Bytecode bytecode = it.current_bytecode();
     if (BytecodeRequiresRuntimeCheck(bytecode)) it.ApplyDebugBreak();

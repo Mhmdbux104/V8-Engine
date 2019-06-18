@@ -15,7 +15,7 @@ namespace internal {
 namespace interpreter {
 
 BytecodeArrayAccessor::BytecodeArrayAccessor(
-    Handle<BytecodeArray> bytecode_array, int initial_offset)
+    AbstractBytecodeArray* bytecode_array, int initial_offset)
     : bytecode_array_(bytecode_array),
       bytecode_offset_(initial_offset),
       operand_scale_(OperandScale::kSingle),
@@ -199,15 +199,15 @@ Runtime::FunctionId BytecodeArrayAccessor::GetIntrinsicIdOperand(
 
 Handle<Object> BytecodeArrayAccessor::GetConstantAtIndex(
     int index, Isolate* isolate) const {
-  return handle(bytecode_array()->constant_pool().get(index), isolate);
+  return bytecode_array()->GetConstantAtIndex(index, isolate);
 }
 
 bool BytecodeArrayAccessor::IsConstantAtIndexSmi(int index) const {
-  return bytecode_array()->constant_pool().get(index).IsSmi();
+  return bytecode_array()->IsConstantAtIndexSmi(index);
 }
 
 Smi BytecodeArrayAccessor::GetConstantAtIndexAsSmi(int index) const {
-  return Smi::cast(bytecode_array()->constant_pool().get(index));
+  return bytecode_array()->GetConstantAtIndexAsSmi(index);
 }
 
 Handle<Object> BytecodeArrayAccessor::GetConstantForIndexOperand(
@@ -335,6 +335,35 @@ void JumpTableTargetOffsets::iterator::UpdateAndAdvanceToValid() {
     DCHECK(accessor_->IsConstantAtIndexSmi(table_offset_));
     current_ = accessor_->GetConstantAtIndexAsSmi(table_offset_);
   }
+}
+
+int OnHeapBytecodeArray::length() const { return array_->length(); }
+
+uint8_t OnHeapBytecodeArray::get(int index) const { return array_->get(index); }
+
+int OnHeapBytecodeArray::parameter_count() const {
+  return array_->parameter_count();
+}
+
+void OnHeapBytecodeArray::set(int index, uint8_t value) {
+  return array_->set(index, value);
+}
+
+Address OnHeapBytecodeArray::GetFirstBytecodeAddress() const {
+  return array_->GetFirstBytecodeAddress();
+}
+
+Handle<Object> OnHeapBytecodeArray::GetConstantAtIndex(int index,
+                                                       Isolate* isolate) const {
+  return handle(array_->constant_pool().get(index), isolate);
+}
+
+bool OnHeapBytecodeArray::IsConstantAtIndexSmi(int index) const {
+  return array_->constant_pool().get(index).IsSmi();
+}
+
+Smi OnHeapBytecodeArray::GetConstantAtIndexAsSmi(int index) const {
+  return Smi::cast(array_->constant_pool().get(index));
 }
 
 }  // namespace interpreter

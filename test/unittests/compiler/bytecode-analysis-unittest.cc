@@ -62,7 +62,7 @@ class BytecodeAnalysisTest : public TestWithIsolateAndZone {
     BytecodeAnalysis analysis(bytecode, zone(), true);
     analysis.Analyze(BailoutId::None());
 
-    interpreter::BytecodeArrayIterator iterator(bytecode);
+    interpreter::OnHeapBytecodeArrayIterator iterator(bytecode);
     for (auto liveness : expected_liveness) {
       std::stringstream ss;
       ss << std::setw(4) << iterator.current_offset() << " : ";
