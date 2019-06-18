@@ -22,6 +22,30 @@
       "revId": "c94495237da6c0f6f7874010380424055d896b89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bb471ca_1fa6a15f",
+        "filename": "test/cctest/test-inspector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-06-18T04:00:18Z",
+      "side": 1,
+      "message": "+1 to Johannes suggestion. However I think you cannot use 16-bit values like 0xd83c for wire data just because of the issue we\u0027re fixing here.  0x3c, 0xd8, ... should work though ;-)",
+      "parentUuid": "cf626e96_44823161",
+      "range": {
+        "startLine": 76,
+        "startChar": 6,
+        "endLine": 77,
+        "endChar": 16
+      },
+      "revId": "c94495237da6c0f6f7874010380424055d896b89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
