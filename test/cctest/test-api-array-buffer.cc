@@ -251,7 +251,6 @@ THREADED_TEST(ArrayBuffer_DetachingApi) {
   CHECK_EQ(1, static_cast<int>(dv->ByteOffset()));
   CHECK_EQ(1023, static_cast<int>(dv->ByteLength()));
 
-  ScopedArrayBufferContents contents(buffer->Externalize());
   buffer->Detach();
   CHECK_EQ(0, static_cast<int>(buffer->ByteLength()));
   CheckIsDetached(u8a);
@@ -289,7 +288,6 @@ THREADED_TEST(ArrayBuffer_DetachingScript) {
 
   v8::Local<v8::DataView> dv = v8::Local<v8::DataView>::Cast(CompileRun("dv"));
 
-  ScopedArrayBufferContents contents(ab->Externalize());
   ab->Detach();
   CHECK_EQ(0, static_cast<int>(ab->ByteLength()));
   CHECK_EQ(0, v8_run_int32value(v8_compile("ab.byteLength")));
@@ -506,7 +504,7 @@ THREADED_TEST(SkipArrayBufferBackingStoreDuringGC) {
   CcTest::CollectAllGarbage();
 
   // Should not move the pointer
-  CHECK_EQ(ab->GetContents().Data(), store_ptr);
+  CHECK_EQ(ab->GetBackingStore()->Data(), store_ptr);
 }
 
 THREADED_TEST(SkipArrayBufferDuringScavenge) {
@@ -531,5 +529,5 @@ THREADED_TEST(SkipArrayBufferDuringScavenge) {
   CcTest::CollectGarbage(i::NEW_SPACE);  // in old gen now
 
   // Use `ab` to silence compiler warning
-  CHECK_EQ(ab->GetContents().Data(), store_ptr);
+  CHECK_EQ(ab->GetBackingStore()->Data(), store_ptr);
 }
