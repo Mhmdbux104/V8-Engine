@@ -46,6 +46,30 @@
       "revId": "031b753a4b88d87aac3f14217c0ece1229455979",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bcef25d_decedbb2",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-06-18T16:06:21Z",
+      "side": 1,
+      "message": "Ugh, nevermind; that one probably has to stay.",
+      "parentUuid": "dd7a5e99_d68887e4",
+      "range": {
+        "startLine": 198,
+        "startChar": 6,
+        "endLine": 198,
+        "endChar": 23
+      },
+      "revId": "031b753a4b88d87aac3f14217c0ece1229455979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
