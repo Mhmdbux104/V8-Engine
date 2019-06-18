@@ -16,6 +16,24 @@
       "revId": "907f8c4728510ae430e114616c70ea37e97ab48a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85dc8f51_4b784bfe",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2278,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-06-18T14:06:25Z",
+      "side": 1,
+      "message": "this code is not well-exercised! (Actually it looks like node bots did)\nGood spot.",
+      "parentUuid": "3f4afec8_29f73833",
+      "revId": "907f8c4728510ae430e114616c70ea37e97ab48a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
