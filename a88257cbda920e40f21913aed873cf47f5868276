@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7023f8c5_0b6da87a",
+        "filename": "test/cctest/test-inspector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1280850
+      },
+      "writtenOn": "2019-06-18T19:20:03Z",
+      "side": 1,
+      "message": "I think you can actually put the 🌎 character straight into the code, as is,\nsince source code is UTF8.",
+      "revId": "a88257cbda920e40f21913aed873cf47f5868276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46d4a8e3_5b4fd102",
+        "filename": "test/cctest/test-inspector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1280850
+      },
+      "writtenOn": "2019-06-18T19:20:03Z",
+      "side": 1,
+      "message": "I think this can be strlen(utf8) instead of 12.",
+      "range": {
+        "startLine": 77,
+        "startChar": 47,
+        "endLine": 77,
+        "endChar": 49
+      },
+      "revId": "a88257cbda920e40f21913aed873cf47f5868276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
