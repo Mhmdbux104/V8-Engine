@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "19897140_d808e540",
+        "filename": "src/interpreter/bytecode-array-accessor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-18T07:32:52Z",
+      "side": 1,
+      "message": "I wasn\u0027t envisaging the OffheapBytecodeIterator owning the OffHeapBytecodeArray, it seems a bit strange to me for the iterator to own the underlying data. I thought the pipeline would own both.",
+      "parentUuid": "b6f1b48b_a5bcacfd",
+      "revId": "2d07df0fd618eec3a2e76aa17913eefcfeff7dbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4a463b21_cb467b0f",
         "filename": "src/interpreter/bytecode-array-accessor.h",
         "patchSetId": 1
