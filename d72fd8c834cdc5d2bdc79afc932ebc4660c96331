@@ -22,6 +22,30 @@
       "revId": "d72fd8c834cdc5d2bdc79afc932ebc4660c96331",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a96db2e9_7fc1d6f0",
+        "filename": "test/cctest/test-api-typed-array.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-06-18T16:41:12Z",
+      "side": 1,
+      "message": "Excellent catch. Changed to \u003c\u003d in the above on-heap test.",
+      "parentUuid": "ccdd6800_7b432d68",
+      "range": {
+        "startLine": 623,
+        "startChar": 20,
+        "endLine": 623,
+        "endChar": 23
+      },
+      "revId": "d72fd8c834cdc5d2bdc79afc932ebc4660c96331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
