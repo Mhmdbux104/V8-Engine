@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c90f779_1e3e8985",
+        "filename": "src/compiler/escape-analysis.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-18T10:41:06Z",
+      "side": 1,
+      "message": "This is just a drive-by cleanup, not a bugfix. This way, it\u0027s more obvious that SetEscaped is triggered when needed.",
+      "revId": "d76918dc07a42a4b9a9bb8e17e516295ab973c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
