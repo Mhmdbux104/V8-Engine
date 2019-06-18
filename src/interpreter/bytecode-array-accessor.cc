@@ -15,13 +15,18 @@ namespace internal {
 namespace interpreter {
 
 BytecodeArrayAccessor::BytecodeArrayAccessor(
-    Handle<BytecodeArray> bytecode_array, int initial_offset)
+    AbstractBytecodeArray* bytecode_array, int initial_offset)
     : bytecode_array_(bytecode_array),
       bytecode_offset_(initial_offset),
       operand_scale_(OperandScale::kSingle),
       prefix_offset_(0) {
   UpdateOperandScale();
 }
+
+BytecodeArrayAccessor::BytecodeArrayAccessor(
+    Handle<BytecodeArray> bytecode_array, int initial_offset)
+    : BytecodeArrayAccessor(new OnHeapBytecodeArray(bytecode_array),
+                            initial_offset) {}
 
 void BytecodeArrayAccessor::SetOffset(int offset) {
   bytecode_offset_ = offset;
@@ -33,12 +38,12 @@ void BytecodeArrayAccessor::ApplyDebugBreak() {
   // scaling prefix, which we can patch with the matching debug-break
   // variant.
   interpreter::Bytecode bytecode =
-      interpreter::Bytecodes::FromByte(bytecode_array_->get(bytecode_offset_));
+      interpreter::Bytecodes::FromByte(bytecode_array()->get(bytecode_offset_));
   if (interpreter::Bytecodes::IsDebugBreak(bytecode)) return;
   interpreter::Bytecode debugbreak =
       interpreter::Bytecodes::GetDebugBreak(bytecode);
-  bytecode_array_->set(bytecode_offset_,
-                       interpreter::Bytecodes::ToByte(debugbreak));
+  bytecode_array()->set(bytecode_offset_,
+                        interpreter::Bytecodes::ToByte(debugbreak));
 }
 
 void BytecodeArrayAccessor::UpdateOperandScale() {
@@ -199,15 +204,15 @@ Runtime::FunctionId BytecodeArrayAccessor::GetIntrinsicIdOperand(
 
 Handle<Object> BytecodeArrayAccessor::GetConstantAtIndex(
     int index, Isolate* isolate) const {
-  return handle(bytecode_array()->constant_pool().get(index), isolate);
+  return bytecode_array()->GetConstantAtIndex(index, isolate);
 }
 
 bool BytecodeArrayAccessor::IsConstantAtIndexSmi(int index) const {
-  return bytecode_array()->constant_pool().get(index).IsSmi();
+  return bytecode_array()->IsConstantAtIndexSmi(index);
 }
 
 Smi BytecodeArrayAccessor::GetConstantAtIndexAsSmi(int index) const {
-  return Smi::cast(bytecode_array()->constant_pool().get(index));
+  return bytecode_array()->GetConstantAtIndexAsSmi(index);
 }
 
 Handle<Object> BytecodeArrayAccessor::GetConstantForIndexOperand(
@@ -335,6 +340,42 @@ void JumpTableTargetOffsets::iterator::UpdateAndAdvanceToValid() {
     DCHECK(accessor_->IsConstantAtIndexSmi(table_offset_));
     current_ = accessor_->GetConstantAtIndexAsSmi(table_offset_);
   }
+}
+
+int BytecodeArrayAccessor::OnHeapBytecodeArray::length() const {
+  return array_->length();
+}
+
+uint8_t BytecodeArrayAccessor::OnHeapBytecodeArray::get(int index) const {
+  return array_->get(index);
+}
+
+int BytecodeArrayAccessor::OnHeapBytecodeArray::parameter_count() const {
+  return array_->parameter_count();
+}
+
+void BytecodeArrayAccessor::OnHeapBytecodeArray::set(int index, uint8_t value) {
+  return array_->set(index, value);
+}
+
+Address BytecodeArrayAccessor::OnHeapBytecodeArray::GetFirstBytecodeAddress()
+    const {
+  return array_->GetFirstBytecodeAddress();
+}
+
+Handle<Object> BytecodeArrayAccessor::OnHeapBytecodeArray::GetConstantAtIndex(
+    int index, Isolate* isolate) const {
+  return handle(array_->constant_pool().get(index), isolate);
+}
+
+bool BytecodeArrayAccessor::OnHeapBytecodeArray::IsConstantAtIndexSmi(
+    int index) const {
+  return array_->constant_pool().get(index).IsSmi();
+}
+
+Smi BytecodeArrayAccessor::OnHeapBytecodeArray::GetConstantAtIndexAsSmi(
+    int index) const {
+  return Smi::cast(array_->constant_pool().get(index));
 }
 
 }  // namespace interpreter

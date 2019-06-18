@@ -11,8 +11,12 @@ namespace internal {
 namespace interpreter {
 
 BytecodeArrayIterator::BytecodeArrayIterator(
-    Handle<BytecodeArray> bytecode_array)
+    AbstractBytecodeArray* bytecode_array)
     : BytecodeArrayAccessor(bytecode_array, 0) {}
+
+BytecodeArrayIterator::BytecodeArrayIterator(
+    Handle<BytecodeArray> bytecode_array)
+    : BytecodeArrayIterator(new OnHeapBytecodeArray(bytecode_array)) {}
 
 void BytecodeArrayIterator::Advance() {
   SetOffset(current_offset() + current_bytecode_size());

@@ -11,7 +11,7 @@ namespace internal {
 namespace interpreter {
 
 BytecodeArrayRandomIterator::BytecodeArrayRandomIterator(
-    Handle<BytecodeArray> bytecode_array, Zone* zone)
+    AbstractBytecodeArray* bytecode_array, Zone* zone)
     : BytecodeArrayAccessor(bytecode_array, 0), offsets_(zone) {
   // Run forwards through the bytecode array to determine the offset of each
   // bytecode.
@@ -21,6 +21,11 @@ BytecodeArrayRandomIterator::BytecodeArrayRandomIterator(
   }
   GoToStart();
 }
+
+BytecodeArrayRandomIterator::BytecodeArrayRandomIterator(
+    Handle<BytecodeArray> bytecode_array, Zone* zone)
+    : BytecodeArrayRandomIterator(new OnHeapBytecodeArray(bytecode_array),
+                                  zone) {}
 
 bool BytecodeArrayRandomIterator::IsValid() const {
   return current_index_ >= 0 &&

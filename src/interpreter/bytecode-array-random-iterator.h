@@ -16,6 +16,8 @@ namespace interpreter {
 class V8_EXPORT_PRIVATE BytecodeArrayRandomIterator final
     : public BytecodeArrayAccessor {
  public:
+  explicit BytecodeArrayRandomIterator(AbstractBytecodeArray* bytecode_array,
+                                       Zone* zone);
   explicit BytecodeArrayRandomIterator(Handle<BytecodeArray> bytecode_array,
                                        Zone* zone);
 

@@ -65,8 +65,27 @@ class V8_EXPORT_PRIVATE JumpTableTargetOffsets final {
   int case_value_base_;
 };
 
+class V8_EXPORT_PRIVATE AbstractBytecodeArray {
+ public:
+  virtual int length() const = 0;
+  virtual int parameter_count() const = 0;
+  virtual uint8_t get(int index) const = 0;
+  virtual void set(int index, uint8_t value) = 0;
+  virtual Address GetFirstBytecodeAddress() const = 0;
+
+  virtual Handle<Object> GetConstantAtIndex(int index,
+                                            Isolate* isolate) const = 0;
+  virtual bool IsConstantAtIndexSmi(int index) const = 0;
+  virtual Smi GetConstantAtIndexAsSmi(int index) const = 0;
+
+  virtual ~AbstractBytecodeArray() = default;
+};
+
 class V8_EXPORT_PRIVATE BytecodeArrayAccessor {
  public:
+  BytecodeArrayAccessor(AbstractBytecodeArray* bytecode_array,
+                        int initial_offset);
+
   BytecodeArrayAccessor(Handle<BytecodeArray> bytecode_array,
                         int initial_offset);
 
@@ -79,8 +98,8 @@ class V8_EXPORT_PRIVATE BytecodeArrayAccessor {
   int current_offset() const { return bytecode_offset_; }
   OperandScale current_operand_scale() const { return operand_scale_; }
   int current_prefix_offset() const { return prefix_offset_; }
-  const Handle<BytecodeArray>& bytecode_array() const {
-    return bytecode_array_;
+  AbstractBytecodeArray* bytecode_array() const {
+    return bytecode_array_.get();
   }
 
   uint32_t GetFlagOperand(int operand_index) const;
@@ -117,6 +136,27 @@ class V8_EXPORT_PRIVATE BytecodeArrayAccessor {
 
   std::ostream& PrintTo(std::ostream& os) const;
 
+ protected:
+  class V8_EXPORT_PRIVATE OnHeapBytecodeArray : public AbstractBytecodeArray {
+   public:
+    explicit OnHeapBytecodeArray(Handle<BytecodeArray> bytecode_array)
+        : array_(bytecode_array) {}
+
+    int length() const override;
+    int parameter_count() const override;
+    uint8_t get(int index) const override;
+    void set(int index, uint8_t value) override;
+    Address GetFirstBytecodeAddress() const override;
+
+    Handle<Object> GetConstantAtIndex(int index,
+                                      Isolate* isolate) const override;
+    bool IsConstantAtIndexSmi(int index) const override;
+    Smi GetConstantAtIndexAsSmi(int index) const override;
+
+   private:
+    Handle<BytecodeArray> array_;
+  };
+
  private:
   bool OffsetInBounds() const;
 
@@ -126,7 +166,7 @@ class V8_EXPORT_PRIVATE BytecodeArrayAccessor {
 
   void UpdateOperandScale();
 
-  Handle<BytecodeArray> bytecode_array_;
+  std::unique_ptr<AbstractBytecodeArray> bytecode_array_;
   int bytecode_offset_;
   OperandScale operand_scale_;
   int prefix_offset_;
