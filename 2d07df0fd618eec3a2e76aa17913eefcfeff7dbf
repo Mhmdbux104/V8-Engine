@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "b6f1b48b_a5bcacfd",
+        "filename": "src/interpreter/bytecode-array-accessor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-06-18T07:28:38Z",
+      "side": 1,
+      "message": "Right, what I meant is that when creating the BytecodeIterator with the off-heap reader, we would pass ownership of the reader to BytecodeIterator.\n\nI am imagining:\n\nOffHeapBytecodeArray* array \u003d new OffHeapBytecodeArray(bytecode_ref);\nBytecodeIterator it(array); // Here, the iterator takes ownership of\n                            // {array}.\n\nIn any case, I will likely wrap this in OffHeapBytecodeIterator, so that all this is transparent.\n\nThanks!",
+      "parentUuid": "19bd2c9b_bd9f82e6",
+      "revId": "2d07df0fd618eec3a2e76aa17913eefcfeff7dbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4a463b21_cb467b0f",
         "filename": "src/interpreter/bytecode-array-accessor.h",
         "patchSetId": 1
