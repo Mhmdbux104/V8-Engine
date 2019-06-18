@@ -11,6 +11,7 @@
 #include "src/heap/concurrent-marking.h"
 #include "src/heap/marking.h"
 #include "src/heap/objects-visiting.h"
+#include "src/heap/read-only-heap.h"
 #include "src/heap/spaces.h"
 #include "src/heap/sweeper.h"
 #include "src/heap/worklist.h"
@@ -33,36 +34,44 @@ template <typename ConcreteState, AccessMode access_mode>
 class MarkingStateBase {
  public:
   V8_INLINE MarkBit MarkBitFrom(HeapObject obj) {
+    DCHECK(!ReadOnlyHeap::Contains(obj));
     return MarkBitFrom(MemoryChunk::FromHeapObject(obj), obj.ptr());
   }
 
   // {addr} may be tagged or aligned.
   V8_INLINE MarkBit MarkBitFrom(MemoryChunk* p, Address addr) {
+    DCHECK(!p->InReadOnlySpace());
     return static_cast<ConcreteState*>(this)->bitmap(p)->MarkBitFromIndex(
         p->AddressToMarkbitIndex(addr));
   }
 
   Marking::ObjectColor Color(HeapObject obj) {
+    if (ReadOnlyHeap::Contains(obj)) return Marking::BLACK_OBJECT;
     return Marking::Color(MarkBitFrom(obj));
   }
 
   V8_INLINE bool IsImpossible(HeapObject obj) {
+    if (ReadOnlyHeap::Contains(obj)) return false;
     return Marking::IsImpossible<access_mode>(MarkBitFrom(obj));
   }
 
   V8_INLINE bool IsBlack(HeapObject obj) {
+    if (ReadOnlyHeap::Contains(obj)) return true;
     return Marking::IsBlack<access_mode>(MarkBitFrom(obj));
   }
 
   V8_INLINE bool IsWhite(HeapObject obj) {
+    if (ReadOnlyHeap::Contains(obj)) return false;
     return Marking::IsWhite<access_mode>(MarkBitFrom(obj));
   }
 
   V8_INLINE bool IsGrey(HeapObject obj) {
+    if (ReadOnlyHeap::Contains(obj)) return false;
     return Marking::IsGrey<access_mode>(MarkBitFrom(obj));
   }
 
   V8_INLINE bool IsBlackOrGrey(HeapObject obj) {
+    if (ReadOnlyHeap::Contains(obj)) return true;
     return Marking::IsBlackOrGrey<access_mode>(MarkBitFrom(obj));
   }
 
