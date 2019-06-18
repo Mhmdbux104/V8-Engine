@@ -346,7 +346,10 @@ int Code::relocation_size() const {
   return unchecked_relocation_info().length();
 }
 
-Address Code::entry() const { return raw_instruction_start(); }
+Address Code::entry() const {
+  DCHECK_EQ(builtin_index(), -1);
+  return raw_instruction_start();
+}
 
 bool Code::contains(Address inner_pointer) {
   if (is_off_heap_trampoline()) {
