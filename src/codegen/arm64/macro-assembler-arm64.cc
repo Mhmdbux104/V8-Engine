@@ -2016,18 +2016,22 @@ void TurboAssembler::StoreReturnAddressAndCall(Register target) {
   // GC, since the callee function will return to it.
 
   UseScratchRegisterScope temps(this);
-  Register scratch1 = temps.AcquireX();
+  temps.Exclude(x16, x17);
 
   Label return_location;
-  Adr(scratch1, &return_location);
-  Poke(scratch1, 0);
+  Adr(x17, &return_location);
+#ifdef ENABLE_CONTROL_FLOW_INTEGRITY
+  Add(x16, sp, kPointerSize);
+  Pacia1716();
+#endif
+  Poke(x17, 0);
 
   if (emit_debug_code()) {
-    // Verify that the slot below fp[kSPOffset]-8 points to the return location.
-    Register scratch2 = temps.AcquireX();
-    Ldr(scratch2, MemOperand(fp, ExitFrameConstants::kSPOffset));
-    Ldr(scratch2, MemOperand(scratch2, -static_cast<int64_t>(kXRegSize)));
-    Cmp(scratch2, scratch1);
+    // Verify that the slot below fp[kSPOffset]-8 points to the signed return
+    // location.
+    Ldr(x16, MemOperand(fp, ExitFrameConstants::kSPOffset));
+    Ldr(x16, MemOperand(x16, -static_cast<int64_t>(kXRegSize)));
+    Cmp(x16, x17);
     Check(eq, AbortReason::kReturnAddressNotFoundInFrame);
   }
 
@@ -2112,8 +2116,7 @@ void TurboAssembler::PrepareForTailCall(const ParameterCount& callee_args_count,
 
   // Restore caller's frame pointer and return address now as they will be
   // overwritten by the copying loop.
-  Ldr(lr, MemOperand(fp, StandardFrameConstants::kCallerPCOffset));
-  Ldr(fp, MemOperand(fp, StandardFrameConstants::kCallerFPOffset));
+  RestoreFPAndLR();
 
   // Now copy callee arguments to the caller frame going backwards to avoid
   // callee arguments corruption (source and destination areas could overlap).
@@ -2366,6 +2369,9 @@ void TurboAssembler::TruncateDoubleToI(Isolate* isolate, Zone* zone,
   TryConvertDoubleToInt64(result, double_input, &done);
 
   // If we fell through then inline version didn't succeed - call stub instead.
+#ifdef ENABLE_CONTROL_FLOW_INTEGRITY
+  Paciasp();
+#endif
   Push(lr, double_input);
 
   // DoubleToI preserves any registers it needs to clobber.
@@ -2378,6 +2384,9 @@ void TurboAssembler::TruncateDoubleToI(Isolate* isolate, Zone* zone,
 
   DCHECK_EQ(xzr.SizeInBytes(), double_input.SizeInBytes());
   Pop(xzr, lr);  // xzr to drop the double input on the stack.
+#ifdef ENABLE_CONTROL_FLOW_INTEGRITY
+  Autiasp();
+#endif
 
   Bind(&done);
   // Keep our invariant that the upper 32 bits are zero.
@@ -2385,6 +2394,9 @@ void TurboAssembler::TruncateDoubleToI(Isolate* isolate, Zone* zone,
 }
 
 void TurboAssembler::Prologue() {
+#ifdef ENABLE_CONTROL_FLOW_INTEGRITY
+  Paciasp();
+#endif
   Push(lr, fp, cp, x1);
   Add(fp, sp, StandardFrameConstants::kFixedFrameSizeFromFp);
 }
@@ -2395,6 +2407,9 @@ void TurboAssembler::EnterFrame(StackFrame::Type type) {
   if (type == StackFrame::INTERNAL) {
     Register type_reg = temps.AcquireX();
     Mov(type_reg, StackFrame::TypeToMarker(type));
+#ifdef ENABLE_CONTROL_FLOW_INTEGRITY
+    Paciasp();
+#endif
     // type_reg pushed twice for alignment.
     Push(lr, fp, type_reg, type_reg);
     const int kFrameSize =
@@ -2409,6 +2424,9 @@ void TurboAssembler::EnterFrame(StackFrame::Type type) {
              type == StackFrame::WASM_EXIT) {
     Register type_reg = temps.AcquireX();
     Mov(type_reg, StackFrame::TypeToMarker(type));
+#ifdef ENABLE_CONTROL_FLOW_INTEGRITY
+    Paciasp();
+#endif
     Push(lr, fp);
     Mov(fp, sp);
     Push(type_reg, padreg);
@@ -2421,6 +2439,9 @@ void TurboAssembler::EnterFrame(StackFrame::Type type) {
     Register type_reg = temps.AcquireX();
     Mov(type_reg, StackFrame::TypeToMarker(type));
 
+#ifdef ENABLE_CONTROL_FLOW_INTEGRITY
+    Paciasp();
+#endif
     // Users of this frame type push a context pointer after the type field,
     // so do it here to keep the stack pointer aligned.
     Push(lr, fp, type_reg, cp);
@@ -2441,6 +2462,9 @@ void TurboAssembler::LeaveFrame(StackFrame::Type type) {
   // the caller frame pointer and return address.
   Mov(sp, fp);
   Pop(fp, lr);
+#ifdef ENABLE_CONTROL_FLOW_INTEGRITY
+  Autiasp();
+#endif
 }
 
 void MacroAssembler::ExitFramePreserveFPRegs() {
@@ -2470,6 +2494,9 @@ void MacroAssembler::EnterExitFrame(bool save_doubles, const Register& scratch,
          frame_type == StackFrame::BUILTIN_EXIT);
 
   // Set up the new stack frame.
+#ifdef ENABLE_CONTROL_FLOW_INTEGRITY
+  Paciasp();
+#endif
   Push(lr, fp);
   Mov(fp, sp);
   Mov(scratch, StackFrame::TypeToMarker(frame_type));
@@ -2554,6 +2581,9 @@ void MacroAssembler::LeaveExitFrame(bool restore_doubles,
   //         fp[...]: The rest of the frame.
   Mov(sp, fp);
   Pop(fp, lr);
+#ifdef ENABLE_CONTROL_FLOW_INTEGRITY
+  Autiasp();
+#endif
 }
 
 void MacroAssembler::LoadGlobalProxy(Register dst) {
@@ -3015,11 +3045,17 @@ void MacroAssembler::RecordWrite(Register object, Operand offset,
 
   // Record the actual write.
   if (lr_status == kLRHasNotBeenSaved) {
+#ifdef ENABLE_CONTROL_FLOW_INTEGRITY
+    Paciasp();
+#endif
     Push(padreg, lr);
   }
   CallRecordWriteStub(object, offset, remembered_set_action, fp_mode);
   if (lr_status == kLRHasNotBeenSaved) {
     Pop(lr, padreg);
+#ifdef ENABLE_CONTROL_FLOW_INTEGRITY
+    Autiasp();
+#endif
   }
 
   Bind(&done);
@@ -3366,6 +3402,28 @@ void TurboAssembler::ComputeCodeStartAddress(const Register& rd) {
 
 void TurboAssembler::ResetSpeculationPoisonRegister() {
   Mov(kSpeculationPoisonRegister, -1);
+}
+
+void TurboAssembler::RestoreFPAndLR() {
+#ifdef ENABLE_CONTROL_FLOW_INTEGRITY
+  // Make sure we can use x16 and x17.
+  UseScratchRegisterScope temps(this);
+  temps.Exclude(x16, x17);
+  // We can load the return address directly into x17.
+  CPURegister target = x17;
+#else
+  CPURegister target = lr;
+#endif
+
+  Ldr(target, MemOperand(fp, StandardFrameConstants::kCallerPCOffset));
+
+#ifdef ENABLE_CONTROL_FLOW_INTEGRITY
+  Add(x16, fp, StandardFrameConstants::kCallerSPOffset);
+  Autia1716();
+  Mov(lr, x17);
+#endif
+
+  Ldr(fp, MemOperand(fp, StandardFrameConstants::kCallerFPOffset));
 }
 
 }  // namespace internal

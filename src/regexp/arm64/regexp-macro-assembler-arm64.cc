@@ -718,6 +718,10 @@ Handle<HeapObject> RegExpMacroAssemblerARM64::GetCode(Handle<String> source) {
   DCHECK_EQ(11, kCalleeSaved.Count());
   registers_to_retain.Combine(lr);
 
+#ifdef ENABLE_CONTROL_FLOW_INTEGRITY
+  DCHECK(registers_to_retain.IncludesAliasOf(lr));
+  __ Paciasp();
+#endif
   __ PushCPURegList(registers_to_retain);
   __ PushCPURegList(argument_registers);
 
@@ -1011,6 +1015,9 @@ Handle<HeapObject> RegExpMacroAssemblerARM64::GetCode(Handle<String> source) {
 
   // Restore registers.
   __ PopCPURegList(registers_to_retain);
+#ifdef ENABLE_CONTROL_FLOW_INTEGRITY
+  __ Autiasp();
+#endif
 
   __ Ret();
 
@@ -1560,14 +1567,20 @@ void RegExpMacroAssemblerARM64::CallIf(Label* to, Condition condition) {
 
 
 void RegExpMacroAssemblerARM64::RestoreLinkRegister() {
-  __ Pop(lr, xzr);
+  __ Pop(padreg, lr);
+#ifdef ENABLE_CONTROL_FLOW_INTEGRITY
+  __ Autiasp();
+#endif
   __ Add(lr, lr, Operand(masm_->CodeObject()));
 }
 
 
 void RegExpMacroAssemblerARM64::SaveLinkRegister() {
   __ Sub(lr, lr, Operand(masm_->CodeObject()));
-  __ Push(xzr, lr);
+#ifdef ENABLE_CONTROL_FLOW_INTEGRITY
+  __ Paciasp();
+#endif
+  __ Push(lr, padreg);
 }
 
 

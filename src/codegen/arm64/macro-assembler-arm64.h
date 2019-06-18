@@ -1260,6 +1260,10 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
                            const MemOperand& field_operand);
   void DecompressAnyTagged(const Register& destination, const Register& source);
 
+  // Restore FP and LR from the values stored in the current frame. This will
+  // authenticate the LR when pointer authentication is enabled.
+  void RestoreFPAndLR();
+
  protected:
   // The actual Push and Pop implementations. These don't generate any code
   // other than that required for the push or pop. This allows

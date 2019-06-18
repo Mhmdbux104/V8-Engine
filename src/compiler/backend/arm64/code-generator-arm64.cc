@@ -291,6 +291,9 @@ class OutOfLineRecordWrite final : public OutOfLineCode {
         frame()->DidAllocateDoubleRegisters() ? kSaveFPRegs : kDontSaveFPRegs;
     if (must_save_lr_) {
       // We need to save and restore lr if the frame was elided.
+#ifdef ENABLE_CONTROL_FLOW_INTEGRITY
+      __ Paciasp();
+#endif
       __ Push(lr, padreg);
       unwinding_info_writer_->MarkLinkRegisterOnTopOfStack(__ pc_offset(), sp);
     }
@@ -308,6 +311,9 @@ class OutOfLineRecordWrite final : public OutOfLineCode {
     }
     if (must_save_lr_) {
       __ Pop(padreg, lr);
+#ifdef ENABLE_CONTROL_FLOW_INTEGRITY
+      __ Autiasp();
+#endif
       unwinding_info_writer_->MarkPopLinkRegisterFromTopOfStack(__ pc_offset());
     }
   }
@@ -467,14 +473,16 @@ void EmitWordLoadPoisoningIfNeeded(CodeGenerator* codegen,
 void CodeGenerator::AssembleDeconstructFrame() {
   __ Mov(sp, fp);
   __ Pop(fp, lr);
+#ifdef ENABLE_CONTROL_FLOW_INTEGRITY
+  __ Autiasp();
+#endif
 
   unwinding_info_writer_.MarkFrameDeconstructed(__ pc_offset());
 }
 
 void CodeGenerator::AssemblePrepareTailCall() {
   if (frame_access_state()->has_frame()) {
-    __ Ldr(lr, MemOperand(fp, StandardFrameConstants::kCallerPCOffset));
-    __ Ldr(fp, MemOperand(fp, StandardFrameConstants::kCallerFPOffset));
+    __ RestoreFPAndLR();
   }
   frame_access_state()->SetFrameAccessToSP();
 }
@@ -2455,6 +2463,9 @@ void CodeGenerator::AssembleConstructFrame() {
     if (call_descriptor->IsJSFunctionCall()) {
       __ Prologue();
     } else {
+#ifdef ENABLE_CONTROL_FLOW_INTEGRITY
+      __ Paciasp();
+#endif
       __ Push(lr, fp);
       __ Mov(fp, sp);
     }
@@ -2595,6 +2606,9 @@ void CodeGenerator::AssembleConstructFrame() {
   // TODO(palfia): TF save list is not in sync with
   // CPURegList::GetCalleeSaved(): x30 is missing.
   // DCHECK(saves.list() == CPURegList::GetCalleeSaved().list());
+#ifdef ENABLE_CONTROL_FLOW_INTEGRITY
+  if (saves.IncludesAliasOf(lr)) __ Paciasp();
+#endif
   __ PushCPURegList(saves);
 
   if (returns != 0) {
@@ -2615,6 +2629,9 @@ void CodeGenerator::AssembleReturn(InstructionOperand* pop) {
   CPURegList saves = CPURegList(CPURegister::kRegister, kXRegSizeInBits,
                                 call_descriptor->CalleeSavedRegisters());
   __ PopCPURegList(saves);
+#ifdef ENABLE_CONTROL_FLOW_INTEGRITY
+  if (saves.IncludesAliasOf(lr)) __ Autiasp();
+#endif
 
   // Restore fp registers.
   CPURegList saves_fp = CPURegList(CPURegister::kVRegister, kDRegSizeInBits,
