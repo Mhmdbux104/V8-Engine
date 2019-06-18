@@ -22,6 +22,30 @@
       "revId": "031b753a4b88d87aac3f14217c0ece1229455979",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd7a5e99_d68887e4",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1350763
+      },
+      "writtenOn": "2019-06-18T15:58:07Z",
+      "side": 1,
+      "message": "I didn\u0027t remove the kVeryLongFreeList thing because the function FreeList::IsVeryLong() is still there. Should I eradicate this function? It is used only in a few `DCHECK(IsVeryLong() || Available() \u003d\u003d SumFreeLists());`, but I don\u0027t see any relationship between `Available()` and `SumFreeLists()`; am I missing something?",
+      "parentUuid": "517c9054_2047136f",
+      "range": {
+        "startLine": 198,
+        "startChar": 6,
+        "endLine": 198,
+        "endChar": 23
+      },
+      "revId": "031b753a4b88d87aac3f14217c0ece1229455979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
