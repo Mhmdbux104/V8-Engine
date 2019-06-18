@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "1e582143_0f6cb705",
+        "filename": "src/interpreter/bytecode-array-accessor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-06-18T09:11:07Z",
+      "side": 1,
+      "message": "Well, that also sounds weird because it would own the reader for the on-heap case but not for the off-heap case.\n\nNote that I am not talking about the ownership of the data, only about the ownership of the reader. The data is never owned by the iterator.",
+      "parentUuid": "19897140_d808e540",
+      "revId": "2d07df0fd618eec3a2e76aa17913eefcfeff7dbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4a463b21_cb467b0f",
         "filename": "src/interpreter/bytecode-array-accessor.h",
         "patchSetId": 1
