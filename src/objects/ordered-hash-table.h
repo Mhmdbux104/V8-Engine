@@ -697,6 +697,9 @@ class OrderedNameDictionary
   V8_EXPORT_PRIVATE static Handle<OrderedNameDictionary> DeleteEntry(
       Isolate* isolate, Handle<OrderedNameDictionary> table, int entry);
 
+  V8_EXPORT_PRIVATE static Handle<FixedArray> IterationIndices(
+      Isolate* isolate, Handle<OrderedNameDictionary> table);
+
   static Handle<OrderedNameDictionary> Allocate(
       Isolate* isolate, int capacity,
       AllocationType allocation = AllocationType::kYoung);
@@ -768,6 +771,9 @@ class V8_EXPORT_PRIVATE OrderedNameDictionaryHandler
   static int NumberOfElements(HeapObject table);
   static int Capacity(HeapObject table);
 
+  static Handle<FixedArray> IterationIndices(Isolate* isolate,
+                                             Handle<HeapObject> table);
+
   static const int kNotFound = -1;
 
  protected:
@@ -792,6 +798,9 @@ class SmallOrderedNameDictionary
 
   V8_EXPORT_PRIVATE static Handle<SmallOrderedNameDictionary> DeleteEntry(
       Isolate* isolate, Handle<SmallOrderedNameDictionary> table, int entry);
+
+  V8_EXPORT_PRIVATE static Handle<FixedArray> IterationIndices(
+      Isolate* isolate, Handle<SmallOrderedNameDictionary> table);
 
   // Set the value for entry.
   inline void ValueAtPut(int entry, Object value);

@@ -345,6 +345,26 @@ V8_EXPORT_PRIVATE int OrderedHashTable<OrderedNameDictionary, 3>::FindEntry(
   return kNotFound;
 }
 
+Handle<FixedArray> OrderedNameDictionary::IterationIndices(
+    Isolate* isolate, Handle<OrderedNameDictionary> table) {
+  int nof = table->NumberOfElements();
+  int nod = table->NumberOfDeletedElements();
+  Handle<FixedArray> result = isolate->factory()->NewFixedArray(nof);
+
+  {
+    DisallowHeapAllocation no_gc;
+    int index = 0;
+    for (int entry = 0; entry < (nof + nod); ++entry) {
+      Object key = table->KeyAt(entry);
+      if (!key.IsTheHole(isolate)) {
+        result->set(index++, key);
+      }
+    }
+
+    return result;
+  }
+}
+
 Handle<OrderedNameDictionary> OrderedNameDictionary::Add(
     Isolate* isolate, Handle<OrderedNameDictionary> table, Handle<Name> key,
     Handle<Object> value, PropertyDetails details) {
@@ -646,6 +666,26 @@ SmallOrderedHashTable<SmallOrderedNameDictionary>::FindEntry(Isolate* isolate,
   }
 
   return kNotFound;
+}
+
+Handle<FixedArray> SmallOrderedNameDictionary::IterationIndices(
+    Isolate* isolate, Handle<SmallOrderedNameDictionary> table) {
+  int nof = table->NumberOfElements();
+  int nod = table->NumberOfDeletedElements();
+  Handle<FixedArray> result = isolate->factory()->NewFixedArray(nof);
+
+  {
+    DisallowHeapAllocation no_gc;
+    int index = 0;
+    for (int entry = 0; entry < (nof + nod); ++entry) {
+      Object key = table->KeyAt(entry);
+      if (!key.IsTheHole(isolate)) {
+        result->set(index++, key);
+      }
+    }
+
+    return result;
+  }
 }
 
 MaybeHandle<SmallOrderedNameDictionary> SmallOrderedNameDictionary::Add(
@@ -1198,6 +1238,17 @@ int OrderedNameDictionaryHandler::Capacity(HeapObject table) {
   }
 
   return OrderedNameDictionary::cast(table).Capacity();
+}
+
+Handle<FixedArray> OrderedNameDictionaryHandler::IterationIndices(
+    Isolate* isolate, Handle<HeapObject> table) {
+  if (table->IsSmallOrderedNameDictionary()) {
+    return SmallOrderedNameDictionary::IterationIndices(
+        isolate, Handle<SmallOrderedNameDictionary>::cast(table));
+  }
+
+  return OrderedNameDictionary::IterationIndices(
+      isolate, Handle<OrderedNameDictionary>::cast(table));
 }
 
 Handle<HeapObject> OrderedNameDictionaryHandler::Shrink(
