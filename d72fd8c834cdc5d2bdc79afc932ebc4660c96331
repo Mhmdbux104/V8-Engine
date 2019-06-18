@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccdd6800_7b432d68",
+        "filename": "test/cctest/test-api-typed-array.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-06-18T15:51:39Z",
+      "side": 1,
+      "message": "question: Why this \"+1\" here? I feel one of these two tests should also cover the boundary length of exactly {JSTypedArray::kMaxSizeInHeap / elem_size}. Or is there something I am missing.",
+      "range": {
+        "startLine": 623,
+        "startChar": 20,
+        "endLine": 623,
+        "endChar": 23
+      },
+      "revId": "d72fd8c834cdc5d2bdc79afc932ebc4660c96331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
