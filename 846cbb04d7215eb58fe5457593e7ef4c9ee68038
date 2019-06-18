@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46dfcc6d_be0e6a42",
+        "filename": "src/codegen/arm64/assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4421,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-06-18T13:05:57Z",
+      "side": 1,
+      "message": "This is necessary to not trigger a recursive pool check here.",
+      "range": {
+        "startLine": 4421,
+        "startChar": 46,
+        "endLine": 4421,
+        "endChar": 71
+      },
+      "revId": "846cbb04d7215eb58fe5457593e7ef4c9ee68038",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26ee4550_0aeb2097",
+        "filename": "src/codegen/constant-pool.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-06-18T13:05:57Z",
+      "side": 1,
+      "message": "This is a drive by cleanup.",
+      "revId": "846cbb04d7215eb58fe5457593e7ef4c9ee68038",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
