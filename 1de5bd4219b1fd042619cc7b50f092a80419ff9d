@@ -22,6 +22,63 @@
       "revId": "1de5bd4219b1fd042619cc7b50f092a80419ff9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2515fdc6_5c81876b",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2058,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-06-19T23:47:24Z",
+      "side": 1,
+      "message": "Could you move this down to where the rest of the unimplemented stubs are? Possibly around line 2491?",
+      "revId": "1de5bd4219b1fd042619cc7b50f092a80419ff9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "389fc596_435d3ae8",
+        "filename": "src/compiler/machine-operator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-06-19T23:47:24Z",
+      "side": 1,
+      "message": "Move this down with the rest of the Integer operations to be consistent with the ordering across files.",
+      "range": {
+        "startLine": 471,
+        "startChar": 0,
+        "endLine": 471,
+        "endChar": 31
+      },
+      "revId": "1de5bd4219b1fd042619cc7b50f092a80419ff9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9206161_44ad3e5c",
+        "filename": "src/wasm/wasm-opcodes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-06-19T23:47:24Z",
+      "side": 1,
+      "message": "Same here, move to be with Integer operations to be consistent across files.",
+      "revId": "1de5bd4219b1fd042619cc7b50f092a80419ff9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
