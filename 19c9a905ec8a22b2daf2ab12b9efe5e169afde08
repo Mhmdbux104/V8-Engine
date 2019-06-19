@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e4c025a_569a1101",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1190714
+      },
+      "writtenOn": "2019-06-19T13:07:08Z",
+      "side": 1,
+      "message": "Is this correct? It looks like GetIsolateFromWritableObject can be called from other sites, not just NeverReadOnlySpaceObject::GetIsolate? So we should still be doing the chunk-\u003eInReadOnlySpace() check?",
+      "revId": "19c9a905ec8a22b2daf2ab12b9efe5e169afde08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
