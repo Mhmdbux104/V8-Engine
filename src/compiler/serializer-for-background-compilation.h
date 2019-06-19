@@ -325,7 +325,7 @@ class SerializerForBackgroundCompilation {
   void ProcessReceiverMapForApiCall(FunctionTemplateInfoRef& target,
                                     Handle<Map> receiver);
   void ProcessBuiltinCall(Handle<SharedFunctionInfo> target,
-                          const HintsVector& arguments);
+                          const HintsVector& arguments, FeedbackSlot slot);
 
   void ProcessJump(interpreter::BytecodeArrayIterator* iterator);
 
@@ -336,6 +336,8 @@ class SerializerForBackgroundCompilation {
   void ProcessNamedPropertyAccess(Hints const& receiver, NameRef const& name,
                                   FeedbackSlot slot, AccessMode mode);
   void ProcessMapHintsForPromises(Hints const& receiver_hints);
+  void ProcessHintsForPromiseInternalResolve(Hints const& resolution_hints,
+                                             FeedbackSlot slot);
 
   GlobalAccessFeedback const* ProcessFeedbackForGlobalAccess(FeedbackSlot slot);
   NamedAccessFeedback const* ProcessFeedbackMapsForNamedAccess(

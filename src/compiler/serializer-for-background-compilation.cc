@@ -757,7 +757,7 @@ void SerializerForBackgroundCompilation::ProcessCallOrConstruct(
       ProcessApiCall(shared, arguments);
       DCHECK(!shared->IsInlineable());
     } else if (shared->HasBuiltinId()) {
-      ProcessBuiltinCall(shared, arguments);
+      ProcessBuiltinCall(shared, arguments, slot);
       DCHECK(!shared->IsInlineable());
     }
 
@@ -774,7 +774,7 @@ void SerializerForBackgroundCompilation::ProcessCallOrConstruct(
       ProcessApiCall(shared, arguments);
       DCHECK(!shared->IsInlineable());
     } else if (shared->HasBuiltinId()) {
-      ProcessBuiltinCall(shared, arguments);
+      ProcessBuiltinCall(shared, arguments, slot);
       DCHECK(!shared->IsInlineable());
     }
 
@@ -859,7 +859,8 @@ void SerializerForBackgroundCompilation::ProcessReceiverMapForApiCall(
 }
 
 void SerializerForBackgroundCompilation::ProcessBuiltinCall(
-    Handle<SharedFunctionInfo> target, const HintsVector& arguments) {
+    Handle<SharedFunctionInfo> target, const HintsVector& arguments,
+    FeedbackSlot slot) {
   DCHECK(target->HasBuiltinId());
   const int builtin_id = target->builtin_id();
   switch (builtin_id) {
@@ -900,8 +901,45 @@ void SerializerForBackgroundCompilation::ProcessBuiltinCall(
       ProcessMapHintsForPromises(receiver_hints);
       break;
     }
+    case Builtins::kPromiseInternalResolve: {
+      TRACE_BROKER(broker(),
+                   "Serializing data for builtin PromiseInternalResolve");
+      // For JSCallReducer::ReducePromiseInternalResolve and
+      // JSNativeContextSpecialization::ReduceJSResolvePromise.
+      if (arguments.size() >= 3) {
+        Hints const& resolution_hints = arguments[2];
+        ProcessHintsForPromiseInternalResolve(resolution_hints, slot);
+      }
+      break;
+    }
     default:
       break;
+  }
+}
+
+void SerializerForBackgroundCompilation::ProcessHintsForPromiseInternalResolve(
+    Hints const& resolution_hints, FeedbackSlot slot) {
+  MapHandles maps;
+  // Gather all maps.
+  for (auto hint : resolution_hints.constants()) {
+    if (!hint->IsJSReceiver()) continue;
+    Handle<JSReceiver> receiver(Handle<JSReceiver>::cast(hint));
+    maps.push_back(handle(receiver->map(), broker()->isolate()));
+  }
+  for (auto map_hint : resolution_hints.maps()) {
+    maps.push_back(map_hint);
+  }
+
+  FeedbackSource source(environment()->function().feedback_vector, slot);
+  if (maps.size() > 0) {
+    Handle<Name> name =
+        Handle<Name>::cast(broker()->isolate()->factory()->then_string());
+    const NamedAccessFeedback* feedback = ProcessFeedbackMapsForNamedAccess(
+        maps, AccessMode::kLoad, NameRef(broker(), name));
+    broker()->SetFeedback(source, feedback);
+  } else {
+    broker()->SetFeedback(source,
+                          new (broker()->zone()) InsufficientFeedback());
   }
 }
 
