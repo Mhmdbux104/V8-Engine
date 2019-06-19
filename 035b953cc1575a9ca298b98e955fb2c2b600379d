@@ -1,0 +1,276 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90cf2775_58c67d87",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-19T13:19:25Z",
+      "side": 1,
+      "message": "Can\u0027t we now pass depth as argument to previous()?",
+      "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3f75ec7_4ccd74ba",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-19T13:19:25Z",
+      "side": 1,
+      "message": "Interesting, this first condition was always true before.",
+      "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dff3a024_bc9939fd",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-19T13:19:25Z",
+      "side": 1,
+      "message": "See above.",
+      "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49429ce8_1b99ac73",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-19T13:19:25Z",
+      "side": 1,
+      "message": "In similar cases we have used nullptr at the *Data level, and base::Optional at the *Ref level. Let\u0027s stay consistent and do the same here.\n\nAlso, maybe we should do the logging here instead of at the various call sites.",
+      "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1e3cf52_35fe19ed",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-19T13:19:25Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e96ee1f_836a4354",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1918,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-19T13:19:25Z",
+      "side": 1,
+      "message": "Let\u0027s make the off-heap part look more similar to the on-heap part, and also avoid creating a Ref each iteration where we only need a Data.\nSomething like this (I\u0027m already making the suggested change from base::Optional to pointer here):\n\nObjectData* previous \u003d nullptr;\nfor (int i \u003d 0; i \u003c n; i++) {\n  previous \u003d this-\u003edata()-\u003eAsContext()-\u003eprevious();\n  if (previous \u003d\u003d nullptr) return nullptr;\n}\nreturn ContextRef(broker(), previous);",
+      "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd89b6aa_834eaf23",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1921,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-19T13:19:25Z",
+      "side": 1,
+      "message": "Oh please remove this old comment by me, it\u0027s not useful anymore.",
+      "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69fb73f4_f3c06eb2",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1931,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-19T13:19:25Z",
+      "side": 1,
+      "message": "Nit: when you explicitly check has_value(), you can use *optional_slot instead of optional_slot.value() to avoid another implicit check.",
+      "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49ac8fb5_2e8d14cd",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2479,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-19T13:19:25Z",
+      "side": 1,
+      "message": "Please add\nCHECK_EQ(broker()-\u003emode(), JSHeapBroker::kSerializing);\nlike in similar functions.",
+      "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89091761_a5f09b29",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-19T13:19:25Z",
+      "side": 1,
+      "message": "Oh. Now the \"EphemeralHints\" in the name doesn\u0027t match ephemeral_hints_ anymore. If we really don\u0027t want to clear the context hints (I don\u0027t remember exactly why, was it because of runtime calls?), then we shouldn\u0027t have the context hints inside ephemeral_hints_.",
+      "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c9601dc_5f343c13",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-19T13:19:25Z",
+      "side": 1,
+      "message": "current_context_hints().Add(...)",
+      "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4340fca_f2bf5d2b",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-19T13:19:25Z",
+      "side": 1,
+      "message": "Hmm, this reads the heap so it may not work / will fail allow-scopes check. Actually the operator\u003c\u003c above for Hints also read the heap. How can that work? Fine with me to discuss this separately.",
+      "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4c5b464_bc4b81dd",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-19T13:19:25Z",
+      "side": 1,
+      "message": "This belongs into the conditional below.",
+      "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2517e407_9ea2897b",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-19T13:19:25Z",
+      "side": 1,
+      "message": "It\u0027s fine with me to have that in a separate CL but please make such a CL :)\nActually this could be done as a \u0027bool serialize\u0027 argument to ContextRef::previous(). We have similar functions elsewhere.",
+      "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73baea7e_0a4b0c1d",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-19T13:19:25Z",
+      "side": 1,
+      "message": "Seeing this code makes me wonder if previous() shouldn\u0027t just handle the 0 case.",
+      "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4035ccc5_d82dc445",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-19T13:19:25Z",
+      "side": 1,
+      "message": "Maybe remaining_depth or remaining_distance would be a clearer name for local_depth.\n\nAlso it seems that this line can be moved into the then-branch below, because it won\u0027t be needed otherwise. On the other hand, once we have a previous() that serializes, this line will replace the SerializeContextChain call and needs to be done unconditionally.",
+      "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
