@@ -22,6 +22,30 @@
       "revId": "15ea19dbcac3252a2dbf25671bb475b0adc0df12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b13f53b7_13f2e985",
+        "filename": "src/objects/js-segment-iterator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-06-19T15:00:59Z",
+      "side": 1,
+      "message": "Sorry about that, and thanks for fixing it. I\u0027ve re-checked that the rest of the moved logic in this CL is all properly handlified.",
+      "parentUuid": "26c002dc_9a55a4f4",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 66
+      },
+      "revId": "15ea19dbcac3252a2dbf25671bb475b0adc0df12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
