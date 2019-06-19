@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ad23c39a_71a0f281",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-19T09:16:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5c737b11_d544f409",
+      "revId": "50081332a5976e5613bb96cc7a97bbed5e386264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64fba1cc_a63f67b9",
         "filename": "src/builtins/proxy-get-property.tq",
         "patchSetId": 11
@@ -30,6 +48,24 @@
       "writtenOn": "2019-06-19T06:05:18Z",
       "side": 1,
       "message": "nit: personally I find the\n\n if (handler \u003d\u003d Null) ...\n\npattern more readable than the typeswitch. We could avoid the awkward `handlerJSReceiver` name by not creating the `handler` var and referring to `proxy.handler` instead; and load elimination should optimize the repeated loads, right? Wdyt?",
+      "revId": "50081332a5976e5613bb96cc7a97bbed5e386264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a6463e3_8035b8e8",
+        "filename": "src/builtins/proxy-get-property.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-19T09:16:34Z",
+      "side": 1,
+      "message": "I did this to get rid of the UnsafeCast and have it type-safe instead.\nOne could also write\n\nconst handler \u003d Cast\u003cJSReceiver\u003e(proxy.handler) otherwise\n                                   ThrowTypeError(kProxyRevoked, \u0027get\u0027);\n\nBut this wouldn\u0027t be as efficient since a JSReceiver test is a bit slower than a Null check.",
+      "parentUuid": "64fba1cc_a63f67b9",
       "revId": "50081332a5976e5613bb96cc7a97bbed5e386264",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "7a5be1aa_8ce9fc09",
+        "filename": "src/builtins/proxy-set-property.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-19T09:16:34Z",
+      "side": 1,
+      "message": "No good reason, we have a mixture between UnsafeCast and Cast otherwise unreachable in the code-base. It\u0027s unclear to me where is the threshold regarding scariness and performance-criticallity when a release-mode check is justified",
+      "parentUuid": "29edafb1_01303859",
+      "revId": "50081332a5976e5613bb96cc7a97bbed5e386264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7612098e_ec5e31b9",
         "filename": "src/builtins/proxy.tq",
         "patchSetId": 11
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "ab7f782e_c48b4984",
+        "filename": "src/builtins/proxy.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-19T09:16:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7612098e_ec5e31b9",
+      "revId": "50081332a5976e5613bb96cc7a97bbed5e386264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f672d899_1a77d3c0",
         "filename": "src/compiler/code-assembler.h",
         "patchSetId": 11
@@ -81,6 +153,24 @@
       "writtenOn": "2019-06-19T06:05:18Z",
       "side": 1,
       "message": "q: What was the rationale for changing these types? Some of them don\u0027t match the names anymore, e.g. \u0027...ToInt32\u0027 returns Uint32T and \u0027...ToWord32\u0027 returns Uint32T. Should we update the function names or would that cause problems elsewhere?",
+      "revId": "50081332a5976e5613bb96cc7a97bbed5e386264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d3bb87d_258f2398",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-19T09:16:34Z",
+      "side": 1,
+      "message": "They\u0027re exported with the uint types to Torque at the moment. This is the conflict of two design considerations: \n- Have word types separate from unsigned types to express that we are not interested in the number value of a bunch of bits.\n- Do not make the type system too complex by having this distinction.",
+      "parentUuid": "f672d899_1a77d3c0",
       "revId": "50081332a5976e5613bb96cc7a97bbed5e386264",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
