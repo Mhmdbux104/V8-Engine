@@ -52,6 +52,24 @@
       "revId": "19c9a905ec8a22b2daf2ab12b9efe5e169afde08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b1dde607_8fe73007",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-19T13:37:52Z",
+      "side": 1,
+      "message": "Good point! Thanks!",
+      "parentUuid": "e2b2c303_25d6cf9c",
+      "revId": "19c9a905ec8a22b2daf2ab12b9efe5e169afde08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
