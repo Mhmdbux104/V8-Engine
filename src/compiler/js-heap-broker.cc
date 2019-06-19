@@ -527,17 +527,21 @@ class ContextData : public HeapObjectData {
               Handle<Context> object);
   void SerializeContextChain(JSHeapBroker* broker);
 
-  ContextData* previous() const {
-    CHECK(serialized_context_chain_);
-    return previous_;
+  base::Optional<ContextData*> previous() const {
+    if (serialized_context_chain_) {
+      return previous_;
+    }
+    return base::Optional<ContextData*>();
   }
 
   void SerializeSlot(JSHeapBroker* broker, int index);
 
-  ObjectData* GetSlot(int index) {
+  base::Optional<ObjectData*> GetSlot(int index) {
     auto search = slots_.find(index);
-    CHECK(search != slots_.end());
-    return search->second;
+    if (search != slots_.end()) {
+      return search->second;
+    }
+    return base::Optional<ObjectData*>();
   }
 
   void SerializeScopeInfo(JSHeapBroker* broker);
@@ -571,7 +575,7 @@ void ContextData::SerializeContextChain(JSHeapBroker* broker) {
 
 void ContextData::SerializeSlot(JSHeapBroker* broker, int index) {
   TraceScope tracer(broker, this, "ContextData::SerializeSlot");
-  TRACE(broker, "Serializing script context slot " << index);
+  TRACE(broker, "Serializing context slot " << index);
   Handle<Context> context = Handle<Context>::cast(object());
   CHECK(index >= 0 && index < context->length());
   ObjectData* odata = broker->GetOrCreateData(context->get(index));
@@ -1891,25 +1895,42 @@ bool ObjectRef::equals(const ObjectRef& other) const {
 
 Isolate* ObjectRef::isolate() const { return broker()->isolate(); }
 
-ContextRef ContextRef::previous() const {
+base::Optional<ContextRef> ContextRef::previous(int n) const {
+  DCHECK_GE(n, 1);
   if (broker()->mode() == JSHeapBroker::kDisabled) {
     AllowHandleAllocation handle_allocation;
     AllowHandleDereference handle_dereference;
-    return ContextRef(broker(),
-                      handle(object()->previous(), broker()->isolate()));
+    Object previous;
+    for (int i = 0; i < n; i++) {
+      previous = object()->previous();
+    }
+    return ContextRef(broker(), handle(previous, broker()->isolate()));
   }
-  return ContextRef(broker(), data()->AsContext()->previous());
+  ContextRef current = *this;
+  for (int i = 0; i < n; i++) {
+    base::Optional<ContextData*> previous =
+        current.data()->AsContext()->previous();
+    if (!previous.has_value()) {
+      return base::Optional<ContextRef>();
+    }
+    current = ContextRef(broker(), previous.value());
+  }
+  return current;
 }
 
 // Not needed for TypedLowering.
-ObjectRef ContextRef::get(int index) const {
+base::Optional<ObjectRef> ContextRef::get(int index) const {
   if (broker()->mode() == JSHeapBroker::kDisabled) {
     AllowHandleAllocation handle_allocation;
     AllowHandleDereference handle_dereference;
     Handle<Object> value(object()->get(index), broker()->isolate());
     return ObjectRef(broker(), value);
   }
-  return ObjectRef(broker(), data()->AsContext()->GetSlot(index));
+  auto optional_slot = data()->AsContext()->GetSlot(index);
+  if (optional_slot.has_value()) {
+    return ObjectRef(broker(), optional_slot.value());
+  }
+  return base::Optional<ObjectRef>();
 }
 
 JSHeapBroker::JSHeapBroker(Isolate* isolate, Zone* broker_zone,
@@ -2454,6 +2475,10 @@ bool AllocationSiteRef::IsFastLiteral() const {
   return data()->AsAllocationSite()->IsFastLiteral();
 }
 
+void JSObjectRef::SerializeElements() {
+  data()->AsJSObject()->SerializeElements(broker());
+}
+
 void JSObjectRef::EnsureElementsTenured() {
   if (broker()->mode() == JSHeapBroker::kDisabled) {
     AllowHandleAllocation allow_handle_allocation;
@@ -2895,7 +2920,7 @@ MapRef NativeContextRef::GetFunctionMapFromIndex(int index) const {
   DCHECK_GE(index, Context::FIRST_FUNCTION_MAP_INDEX);
   DCHECK_LE(index, Context::LAST_FUNCTION_MAP_INDEX);
   if (broker()->mode() == JSHeapBroker::kDisabled) {
-    return get(index).AsMap();
+    return get(index).value().AsMap();
   }
   return MapRef(broker(), data()->AsNativeContext()->function_maps().at(
                               index - Context::FIRST_FUNCTION_MAP_INDEX));
