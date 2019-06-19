@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c737b11_d544f409",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-19T06:05:18Z",
+      "side": 1,
+      "message": "I\u0027d also remove this if we do the same in CheckHasTrapResult below. (See also one of the following comments).",
+      "revId": "50081332a5976e5613bb96cc7a97bbed5e386264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64fba1cc_a63f67b9",
+        "filename": "src/builtins/proxy-get-property.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-19T06:05:18Z",
+      "side": 1,
+      "message": "nit: personally I find the\n\n if (handler \u003d\u003d Null) ...\n\npattern more readable than the typeswitch. We could avoid the awkward `handlerJSReceiver` name by not creating the `handler` var and referring to `proxy.handler` instead; and load elimination should optimize the repeated loads, right? Wdyt?",
+      "revId": "50081332a5976e5613bb96cc7a97bbed5e386264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29edafb1_01303859",
+        "filename": "src/builtins/proxy-set-property.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-19T06:05:18Z",
+      "side": 1,
+      "message": "q: why not UnsafeCast?",
+      "revId": "50081332a5976e5613bb96cc7a97bbed5e386264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7612098e_ec5e31b9",
+        "filename": "src/builtins/proxy.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-19T06:05:18Z",
+      "side": 1,
+      "message": "Suggestion: keep this in sync with CheckHasTrapResult, i.e. let it return void and move `return trap_result` to the call sites.",
+      "revId": "50081332a5976e5613bb96cc7a97bbed5e386264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f672d899_1a77d3c0",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-19T06:05:18Z",
+      "side": 1,
+      "message": "q: What was the rationale for changing these types? Some of them don\u0027t match the names anymore, e.g. \u0027...ToInt32\u0027 returns Uint32T and \u0027...ToWord32\u0027 returns Uint32T. Should we update the function names or would that cause problems elsewhere?",
+      "revId": "50081332a5976e5613bb96cc7a97bbed5e386264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
