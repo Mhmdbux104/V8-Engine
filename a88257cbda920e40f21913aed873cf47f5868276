@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "e32b4371_0bda23dd",
+        "filename": "test/cctest/test-inspector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1280850
+      },
+      "writtenOn": "2019-06-19T22:00:48Z",
+      "side": 1,
+      "message": "Interesting. I\u0027ve had trouble in the past when LANG isn\u0027t set. The gist of it is that this should fix it:\n\nexport LANG\u003den_US.UTF-8\n\nIf I have it set to this, then vim can display the globe character fine. If I set it to \"foo\", it\u0027s garbage on the screen. This appears to have more detail on the issue:\nhttps://perlgeek.de/en/article/set-up-a-clean-utf8-environment",
+      "parentUuid": "8f0047bc_1c3bda13",
+      "revId": "a88257cbda920e40f21913aed873cf47f5868276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "46d4a8e3_5b4fd102",
         "filename": "test/cctest/test-inspector.cc",
         "patchSetId": 8
