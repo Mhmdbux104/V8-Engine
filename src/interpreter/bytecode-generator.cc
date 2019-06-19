@@ -2201,6 +2201,36 @@ void BytecodeGenerator::VisitInitializeClassMembersStatement(
   }
 }
 
+// throw %NewTypeError(kInvalidPrivateMethodWrite)
+void BytecodeGenerator::BuildInvalidPrivateMethodWrite(
+    const AstRawString* name) {
+  RegisterAllocationScope register_scope(this);
+  RegisterList args = register_allocator()->NewRegisterList(2);
+  builder()
+      ->LoadLiteral(Smi::FromEnum(MessageTemplate::kInvalidPrivateMethodWrite))
+      .StoreAccumulatorInRegister(args[0])
+      .LoadLiteral(name)
+      .StoreAccumulatorInRegister(args[1])
+      .CallRuntime(Runtime::kNewTypeError, args)
+      .Throw();
+}
+
+void BytecodeGenerator::BuildPrivateBrandCheck(Register receiver,
+                                               Property* property) {
+  Variable* private_name = property->key()->AsVariableProxy()->var();
+  DCHECK_NOT_NULL(private_name);
+  DCHECK(private_name->requires_brand_check());
+
+  ClassScope* scope = private_name->scope()->AsClassScope();
+  Variable* brand = scope->brand();
+  DCHECK_NOT_NULL(brand);
+
+  BuildVariableLoadForAccumulatorValue(brand, HoleCheckMode::kElided);
+  builder()->SetExpressionPosition(property);
+  builder()->LoadKeyedProperty(
+      receiver, feedback_index(feedback_spec()->AddKeyedLoadICSlot()));
+}
+
 void BytecodeGenerator::BuildPrivateBrandInitialization(Register receiver) {
   RegisterList brand_args = register_allocator()->NewRegisterList(2);
   Variable* brand = info()->scope()->outer_scope()->AsClassScope()->brand();
@@ -3746,9 +3776,9 @@ void BytecodeGenerator::BuildAssignment(
                        lhs_data.super_property_args());
       break;
     }
-    case PRIVATE_METHOD:
-      // TODO(joyee): Throw TypeError because private methods are not writable.
-      UNREACHABLE();
+    case PRIVATE_METHOD: {
+      BuildInvalidPrivateMethodWrite(lhs_data.name());
+    }
   }
 }
 
@@ -3795,8 +3825,7 @@ void BytecodeGenerator::VisitCompoundAssignment(CompoundAssignment* expr) {
       break;
     }
     case PRIVATE_METHOD:
-      // TODO(joyee): Throw TypeError because private methods are not writable.
-      UNREACHABLE();
+      BuildInvalidPrivateMethodWrite(lhs_data.name());
   }
   BinaryOperation* binop = expr->AsCompoundAssignment()->binary_operation();
   FeedbackSlot slot = feedback_spec()->AddBinaryOpICSlot();
@@ -4242,6 +4271,10 @@ void BytecodeGenerator::VisitPropertyLoad(Register obj, Property* property) {
       break;
     }
     case KEYED_PROPERTY: {
+      // Private fields are handled as KEYED_PROPERTY as well.
+      // In the case of private fields, property->key() is a variable proxy
+      // bound to the private symbol stored in a context slot,
+      // which is used to store the field in the object.
       VisitForAccumulatorValue(property->key());
       builder()->SetExpressionPosition(property);
       builder()->LoadKeyedProperty(
@@ -4255,7 +4288,12 @@ void BytecodeGenerator::VisitPropertyLoad(Register obj, Property* property) {
       VisitKeyedSuperPropertyLoad(property, Register::invalid_value());
       break;
     case PRIVATE_METHOD:
-      UNREACHABLE();  // TODO(joyee): implement private method access.
+      // In the case of private methods, property->key() is a variable proxy
+      // bound to the function stored in a context slot.
+      // Perform the brand check, and load the method.
+      BuildPrivateBrandCheck(obj, property);
+      VisitForAccumulatorValue(property->key());
+      break;
   }
 }
 
@@ -4806,8 +4844,8 @@ void BytecodeGenerator::VisitCountOperation(CountOperation* expr) {
       break;
     }
     case PRIVATE_METHOD: {
-      // TODO(joyee): Throw TypeError because private methods are not writable.
-      UNREACHABLE();
+      BuildInvalidPrivateMethodWrite(
+          property->key()->AsVariableProxy()->raw_name());
     }
   }
 
@@ -4876,8 +4914,8 @@ void BytecodeGenerator::VisitCountOperation(CountOperation* expr) {
       break;
     }
     case PRIVATE_METHOD: {
-      // TODO(joyee): Throw TypeError because private methods are not writable.
-      UNREACHABLE();
+      BuildInvalidPrivateMethodWrite(
+          property->key()->AsVariableProxy()->raw_name());
     }
   }
 
