@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6b695e5_b1a71eaa",
+        "filename": "src/diagnostics/gdb-jit.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1944,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-19T07:26:54Z",
+      "side": 1,
+      "message": "Just realized a problem with this code if start_it points after end_it. Will fix in the next PS.",
+      "revId": "a424d22cbf1b984e044fdc7a091b059fb42d3981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
