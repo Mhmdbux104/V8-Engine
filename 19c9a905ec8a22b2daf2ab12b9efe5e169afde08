@@ -16,6 +16,24 @@
       "revId": "19c9a905ec8a22b2daf2ab12b9efe5e169afde08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "958701d4_151a87cf",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-19T13:14:17Z",
+      "side": 1,
+      "message": "It\u0027s correct. When pointer compression is enabled then both readonly and writable pages will be allocated in the same 4Gb virtual address space and the isolate computation via GetIsolateRoot() will always return correct isolate. The readonly pages will be mmapped at the same statically known offset inside the V8 heap address space.",
+      "parentUuid": "7e4c025a_569a1101",
+      "revId": "19c9a905ec8a22b2daf2ab12b9efe5e169afde08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
