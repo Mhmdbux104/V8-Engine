@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26c002dc_9a55a4f4",
+        "filename": "src/objects/js-segment-iterator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-06-19T14:28:18Z",
+      "side": 1,
+      "message": "FYI: Moving this line introduced a crash fixed by https://chromium-review.googlesource.com/c/v8/v8/+/1667409 since now the unicode_string raw_pointer is set and read with an intervening allocation causing it to become invalid.",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 66
+      },
+      "revId": "15ea19dbcac3252a2dbf25671bb475b0adc0df12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
