@@ -4,6 +4,7 @@
 
 #include "src/heap/heap.h"
 
+#include <iostream>
 #include <unordered_map>
 #include <unordered_set>
 
@@ -215,8 +216,14 @@ size_t Heap::ComputeMaxOldGenerationSize(uint64_t physical_memory) {
   size_t computed_size = static_cast<size_t>(physical_memory / i::MB /
                                              old_space_physical_memory_factor *
                                              kPointerMultiplier);
-  return Max(Min(computed_size, HeapController::kMaxSize),
-             HeapController::kMinSize);
+  size_t max_size_in_mb = HeapController::kMaxSize;
+
+  if (FLAG_huge_max_old_generation_size) {
+    DCHECK_LE(max_size_in_mb, 4096);
+    max_size_in_mb = 4096;  // 4GB
+  }
+
+  return Max(Min(computed_size, max_size_in_mb), HeapController::kMinSize);
 }
 
 size_t Heap::Capacity() {
@@ -5923,16 +5930,18 @@ bool Heap::PageFlagsAreConsistent(HeapObject object) {
       heap_internals::MemoryChunk::FromHeapObject(object);
 
   // Slim chunk flags consistency.
-  CHECK_EQ(chunk->InYoungGeneration(), slim_chunk->InYoungGeneration());
+#ifndef V8_SINGLE_GENERATION
+// CHECK_EQ(chunk->InYoungGeneration(), slim_chunk->InYoungGeneration());
+// Generation consistency. Force to rebuild
+// CHECK_EQ(identity == NEW_SPACE || identity == NEW_LO_SPACE,
+//          slim_chunk->InYoungGeneration());
+#endif
   CHECK_EQ(chunk->IsFlagSet(MemoryChunk::INCREMENTAL_MARKING),
            slim_chunk->IsMarking());
 
   Space* chunk_owner = chunk->owner();
-  AllocationSpace identity = chunk_owner->identity();
 
-  // Generation consistency.
-  CHECK_EQ(identity == NEW_SPACE || identity == NEW_LO_SPACE,
-           slim_chunk->InYoungGeneration());
+  AllocationSpace identity = chunk_owner->identity();
 
   // Marking consistency.
   if (identity != RO_SPACE ||

@@ -541,7 +541,11 @@ DEFINE_BOOL(turbo_loop_variable, true, "Turbofan loop variable optimization")
 DEFINE_BOOL(turbo_loop_rotation, true, "Turbofan loop rotation")
 DEFINE_BOOL(turbo_cf_optimization, true, "optimize control flow in TurboFan")
 DEFINE_BOOL(turbo_escape, true, "enable escape analysis")
+#ifdef V8_SINGLE_GENERATION
+DEFINE_BOOL(turbo_allocation_folding, false, "Turbofan allocation folding")
+#else
 DEFINE_BOOL(turbo_allocation_folding, true, "Turbofan allocation folding")
+#endif
 DEFINE_BOOL(turbo_instruction_scheduling, false,
             "enable instruction scheduling in TurboFan")
 DEFINE_BOOL(turbo_stress_instruction_scheduling, false,
@@ -715,6 +719,9 @@ DEFINE_BOOL(experimental_new_space_growth_heuristic, false,
             "Grow the new space based on the percentage of survivors instead "
             "of their absolute value.")
 DEFINE_SIZE_T(max_old_space_size, 0, "max size of the old space (in Mbytes)")
+DEFINE_BOOL(huge_max_old_generation_size, true,
+            "Increase max size of the old space to 4 GB for x64 systems with"
+            "the physical memory bigger than 16 GB")
 DEFINE_SIZE_T(initial_old_space_size, 0, "initial old space size (in Mbytes)")
 DEFINE_BOOL(gc_global, false, "always perform global GCs")
 DEFINE_INT(random_gc_interval, 0,
@@ -749,9 +756,15 @@ DEFINE_BOOL(trace_fragmentation_verbose, false,
 DEFINE_BOOL(trace_evacuation, false, "report evacuation statistics")
 DEFINE_BOOL(trace_mutator_utilization, false,
             "print mutator utilization, allocation speed, gc speed")
+#ifdef V8_SINGLE_GENERATION
+DEFINE_BOOL(incremental_marking, false, "use incremental marking")
+DEFINE_BOOL(incremental_marking_wrappers, false,
+            "use incremental marking for marking wrappers")
+#else
 DEFINE_BOOL(incremental_marking, true, "use incremental marking")
 DEFINE_BOOL(incremental_marking_wrappers, true,
             "use incremental marking for marking wrappers")
+#endif
 DEFINE_BOOL(trace_unmapper, false, "Trace the unmapping")
 DEFINE_BOOL(parallel_scavenge, true, "parallel scavenge")
 DEFINE_BOOL(trace_parallel_scavenge, false, "trace parallel scavenge")
@@ -946,8 +959,12 @@ DEFINE_BOOL(test_small_max_function_context_stub_size, false,
             "by making the maximum size smaller")
 
 // builtins-ia32.cc
+#ifdef V8_SINGLE_GENERATION
+DEFINE_BOOL(inline_new, false, "use fast inline allocation")
+DEFINE_NEG_IMPLICATION(inline_new, turbo_allocation_folding)
+#else
 DEFINE_BOOL(inline_new, true, "use fast inline allocation")
-
+#endif
 // codegen-ia32.cc / codegen-arm.cc
 DEFINE_BOOL(trace, false, "trace function calls")
 

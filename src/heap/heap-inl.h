@@ -6,6 +6,7 @@
 #define V8_HEAP_HEAP_INL_H_
 
 #include <cmath>
+#include <iostream>
 
 // Clients of this interface shouldn't depend on lots of heap internals.
 // Do not include anything from src/heap other than src/heap/heap.h and its
@@ -43,6 +44,7 @@
 namespace v8 {
 namespace internal {
 
+static size_t totalSize = 0;
 AllocationSpace AllocationResult::RetrySpace() {
   DCHECK(IsRetry());
   return static_cast<AllocationSpace>(Smi::ToInt(object_));
@@ -178,6 +180,22 @@ AllocationResult Heap::AllocateRaw(int size_in_bytes, AllocationType type,
 
   HeapObject object;
   AllocationResult allocation;
+#ifdef V8_SINGLE_GENERATION
+  // Not much difference between redirect or not of large object
+  if (type == AllocationType::kOld && !large_object) {
+    totalSize += size_in_bytes;
+  }
+
+  if (type == AllocationType::kYoung) {
+    type = AllocationType::kOld;
+    if (!large_object) {
+      totalSize += size_in_bytes;
+    }
+  }
+  // std::cout<<"Old space stat "<<old_space_->top()<<"
+  // "<<old_space_->limit()<<" "<<old_space_->area_size_<<" "<<totalSize<<"
+  // "<<max_old_generation_size_<<std::endl;
+#endif
 
   if (AllocationType::kYoung == type) {
     if (large_object) {

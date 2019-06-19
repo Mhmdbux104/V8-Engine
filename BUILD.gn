@@ -371,6 +371,9 @@ config("features") {
     # everything we need.
     defines += [ "V8_JITLESS_MODE" ]
   }
+  if (v8_single_generation) {
+    defines += [ "V8_SINGLE_GENERATION" ]
+  }
   if (v8_enable_gdbjit) {
     defines += [ "ENABLE_GDB_JIT_INTERFACE" ]
   }

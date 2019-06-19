@@ -291,7 +291,9 @@ bool Heap::CreateInitialMaps() {
   }
   set_undefined_value(Oddball::cast(obj));
   Oddball::cast(obj)->set_kind(Oddball::kUndefined);
+#ifndef V8_SINGLE_GENERATION
   DCHECK(!InYoungGeneration(roots.undefined_value()));
+#endif
   {
     AllocationResult allocation =
         Allocate(roots.the_hole_map(), AllocationType::kReadOnly);
@@ -627,8 +629,9 @@ bool Heap::CreateInitialMaps() {
 
   TYPED_ARRAYS(ALLOCATE_EMPTY_FIXED_TYPED_ARRAY)
 #undef ALLOCATE_EMPTY_FIXED_TYPED_ARRAY
-
+#ifndef V8_SINGLE_GENERATION
   DCHECK(!InYoungGeneration(roots.empty_fixed_array()));
+#endif
 
   roots.bigint_map()->SetConstructorFunctionIndex(
       Context::BIGINT_FUNCTION_INDEX);
