@@ -168,10 +168,12 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   bool allow_macro_instructions() const { return allow_macro_instructions_; }
 #endif
 
-  // We should not use near calls or jumps for calls to external references,
-  // since the code spaces are not guaranteed to be close to each other.
+  // We should not use near calls or jumps for calls to external references /
+  // wasm functions / wasm stub calls, since the code spaces are not guaranteed
+  // to be close to each other.
   bool CanUseNearCallOrJump(RelocInfo::Mode rmode) {
-    return rmode != RelocInfo::EXTERNAL_REFERENCE;
+    return rmode != RelocInfo::EXTERNAL_REFERENCE &&
+           rmode != RelocInfo::WASM_CALL && rmode != RelocInfo::WASM_STUB_CALL;
   }
 
   static bool IsNearCallOffset(int64_t offset);
@@ -1945,7 +1947,7 @@ class InstructionAccurateScope {
     tasm_->EndBlockVeneerPool();
 #ifdef DEBUG
     if (start_.is_bound()) {
-      DCHECK(tasm_->SizeOfCodeGeneratedSince(&start_) == size_);
+      DCHECK_EQ(tasm_->SizeOfCodeGeneratedSince(&start_), size_);
     }
     tasm_->set_allow_macro_instructions(previous_allow_macro_instructions_);
 #endif
