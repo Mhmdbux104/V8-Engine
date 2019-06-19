@@ -532,7 +532,7 @@ class StackFrameCacheHelper : public AllStatic {
  public:
   static MaybeHandle<StackTraceFrame> LookupCachedFrame(
       Isolate* isolate, Handle<AbstractCode> code, int code_offset) {
-    if (FLAG_optimize_for_size) return MaybeHandle<StackTraceFrame>();
+    // if (FLAG_optimize_for_size) return MaybeHandle<StackTraceFrame>();
 
     const auto maybe_cache = handle(code->stack_frame_cache(), isolate);
     if (!maybe_cache->IsSimpleNumberDictionary())
@@ -550,7 +550,7 @@ class StackFrameCacheHelper : public AllStatic {
                                        Handle<AbstractCode> code,
                                        int code_offset,
                                        Handle<StackTraceFrame> frame) {
-    if (FLAG_optimize_for_size) return;
+    // if (FLAG_optimize_for_size) return;
 
     const auto maybe_cache = handle(code->stack_frame_cache(), isolate);
     const auto cache = maybe_cache->IsSimpleNumberDictionary()
