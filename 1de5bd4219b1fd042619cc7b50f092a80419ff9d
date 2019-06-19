@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d629c315_432e74df",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2896,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-06-19T23:40:08Z",
+      "side": 1,
+      "message": "I think the DCHECKs here are appropriate when there is an AVX instruction that should be used instead (vmovq)\n\nSince SIMD doesn\u0027t use AVX on x64 (yet!), this DCHECK could fail.",
+      "range": {
+        "startLine": 2896,
+        "startChar": 0,
+        "endLine": 2896,
+        "endChar": 26
+      },
+      "revId": "1de5bd4219b1fd042619cc7b50f092a80419ff9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
