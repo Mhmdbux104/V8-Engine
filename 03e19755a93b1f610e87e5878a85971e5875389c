@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14b448f6_3e566ab1",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2205,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-19T08:12:03Z",
+      "side": 1,
+      "message": "nit - BuildThrowPrivateMethodWriteError (and drop the comment).",
+      "revId": "03e19755a93b1f610e87e5878a85971e5875389c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e36fbab_0787b614",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2218,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-19T08:12:03Z",
+      "side": 1,
+      "message": "I think you could just inline this in the one place it\u0027s used and add a comment stating that this is the brand check",
+      "revId": "03e19755a93b1f610e87e5878a85971e5875389c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a1da9c2_4edc6a20",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2221,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-19T08:12:03Z",
+      "side": 1,
+      "message": "Drop this DCHECK (we would crash immediately after in a clear way anyway)",
+      "revId": "03e19755a93b1f610e87e5878a85971e5875389c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebec4a67_4268949f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2226,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-19T08:12:03Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "03e19755a93b1f610e87e5878a85971e5875389c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bd8f041_ca1e3d92",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4280,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-19T08:12:03Z",
+      "side": 1,
+      "message": "I don\u0027t think this comment is necessary here. If we want it I think it should live where the keyed property AST node is created in the parser.",
+      "revId": "03e19755a93b1f610e87e5878a85971e5875389c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a98e7577_188ea5e1",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4295,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-19T08:12:03Z",
+      "side": 1,
+      "message": "Nit - move this down after the brand check (when we are loading the variable)",
+      "revId": "03e19755a93b1f610e87e5878a85971e5875389c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
