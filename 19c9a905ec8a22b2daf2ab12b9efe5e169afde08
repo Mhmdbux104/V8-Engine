@@ -34,6 +34,24 @@
       "revId": "19c9a905ec8a22b2daf2ab12b9efe5e169afde08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2b2c303_25d6cf9c",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1190714
+      },
+      "writtenOn": "2019-06-19T13:18:16Z",
+      "side": 1,
+      "message": "Ah! Then I think the problem is that other code is relying on this function to find out if an object is read only. See for example https://cs.chromium.org/chromium/src/v8/src/objects/string.cc?sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d152 \n\nI guess those uses should be changed to a proper check.",
+      "parentUuid": "958701d4_151a87cf",
+      "revId": "19c9a905ec8a22b2daf2ab12b9efe5e169afde08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
