@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "d4bdc335_98a3c47f",
+        "filename": "src/builtins/proxy-set-property.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-19T15:10:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a5be1aa_8ce9fc09",
+      "revId": "50081332a5976e5613bb96cc7a97bbed5e386264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7612098e_ec5e31b9",
         "filename": "src/builtins/proxy.tq",
         "patchSetId": 11
@@ -171,6 +189,24 @@
       "side": 1,
       "message": "They\u0027re exported with the uint types to Torque at the moment. This is the conflict of two design considerations: \n- Have word types separate from unsigned types to express that we are not interested in the number value of a bunch of bits.\n- Do not make the type system too complex by having this distinction.",
       "parentUuid": "f672d899_1a77d3c0",
+      "revId": "50081332a5976e5613bb96cc7a97bbed5e386264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2a6531b_8276616f",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-19T15:10:12Z",
+      "side": 1,
+      "message": "In this CL, I\u0027m just aligning the Torque definitions with the types here. Fixing the ambiguity is out-of-scope for this CL I think. But I\u0027m happy to do something about it in a follow-up CL.",
+      "parentUuid": "1d3bb87d_258f2398",
       "revId": "50081332a5976e5613bb96cc7a97bbed5e386264",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
