@@ -16,6 +16,24 @@
       "revId": "35b493e583b073a7a6e8196320a50436b11c8f5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e52aafa_843bced9",
+        "filename": "src/interpreter/bytecode-array-accessor.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-06-19T05:42:40Z",
+      "side": 1,
+      "message": "I had it originally that way, but did not like the duplication of code in one of the subclass constructor.\n\nMoving this to .cc and using the other superclass constructor sounds good, too.",
+      "parentUuid": "dc6c98c2_46fd6200",
+      "revId": "35b493e583b073a7a6e8196320a50436b11c8f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
