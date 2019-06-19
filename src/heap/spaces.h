@@ -638,6 +638,9 @@ class MemoryChunk {
   bool IsLargePage() const { return (flags_ & LARGE_PAGE) != 0; }
 
   bool InYoungGeneration() const {
+#ifdef V8_SINGLE_GENRATION
+    DCHECK(false);
+#endif
     return (flags_ & kIsInYoungGenerationMask) != 0;
   }
   bool InNewSpace() const { return InYoungGeneration() && !IsLargePage(); }
@@ -2390,6 +2393,7 @@ class V8_EXPORT_PRIVATE PagedSpace
 
   Executability executable_;
 
+ public:
   size_t area_size_;
 
   // Accounting information for this space.

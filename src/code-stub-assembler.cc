@@ -4224,17 +4224,19 @@ TNode<FixedArray> CodeStubAssembler::ExtractToFixedArray(
     var_result.Bind(to_elements);
 
 #ifdef DEBUG
-    TNode<IntPtrT> object_word = BitcastTaggedToWord(to_elements);
-    TNode<IntPtrT> object_page = PageFromAddress(object_word);
-    TNode<IntPtrT> page_flags =
-        UncheckedCast<IntPtrT>(Load(MachineType::IntPtr(), object_page,
-                                    IntPtrConstant(Page::kFlagsOffset)));
-    CSA_ASSERT(
-        this,
-        WordNotEqual(
-            WordAnd(page_flags,
-                    IntPtrConstant(MemoryChunk::kIsInYoungGenerationMask)),
-            IntPtrConstant(0)));
+// #ifndef V8_SINGLE_GENERATION
+//     TNode<IntPtrT> object_word = BitcastTaggedToWord(to_elements);
+//     TNode<IntPtrT> object_page = PageFromAddress(object_word);
+//     TNode<IntPtrT> page_flags =
+//         UncheckedCast<IntPtrT>(Load(MachineType::IntPtr(), object_page,
+//                                     IntPtrConstant(Page::kFlagsOffset)));
+//     CSA_ASSERT(
+//         this,
+//         WordNotEqual(
+//             WordAnd(page_flags,
+//                     IntPtrConstant(MemoryChunk::kIsInYoungGenerationMask)),
+//             IntPtrConstant(0)));
+// #endif
 #endif
 
     if (convert_holes == HoleConversionMode::kDontConvert &&

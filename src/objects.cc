@@ -6695,15 +6695,19 @@ void HashTable<Derived, Shape>::Rehash(ReadOnlyRoots roots) {
 template <typename Derived, typename Shape>
 Handle<Derived> HashTable<Derived, Shape>::EnsureCapacity(
     Isolate* isolate, Handle<Derived> table, int n, AllocationType allocation) {
+  int new_nof = table->NumberOfElements() + n;
   if (table->HasSufficientCapacityToAdd(n)) return table;
+#ifdef V8_SINGLE_GENERATION
+  bool should_pretenure = true;
+#else
 
   int capacity = table->Capacity();
-  int new_nof = table->NumberOfElements() + n;
 
   const int kMinCapacityForPretenure = 256;
   bool should_pretenure = allocation == AllocationType::kOld ||
                           ((capacity > kMinCapacityForPretenure) &&
                            !Heap::InYoungGeneration(*table));
+#endif
   Handle<Derived> new_table = HashTable::New(
       isolate, new_nof,
       should_pretenure ? AllocationType::kOld : AllocationType::kYoung);
@@ -6735,24 +6739,28 @@ template <typename Derived, typename Shape>
 Handle<Derived> HashTable<Derived, Shape>::Shrink(Isolate* isolate,
                                                   Handle<Derived> table,
                                                   int additionalCapacity) {
-  int capacity = table->Capacity();
   int nof = table->NumberOfElements();
+  int at_least_room_for = nof + additionalCapacity;
+  int new_capacity = ComputeCapacity(at_least_room_for);
 
+  int capacity = table->Capacity();
   // Shrink to fit the number of elements if only a quarter of the
   // capacity is filled with elements.
   if (nof > (capacity >> 2)) return table;
+
   // Allocate a new dictionary with room for at least the current number of
   // elements + {additionalCapacity}. The allocation method will make sure that
   // there is extra room in the dictionary for additions. Don't go lower than
   // room for {kMinShrinkCapacity} elements.
-  int at_least_room_for = nof + additionalCapacity;
-  int new_capacity = ComputeCapacity(at_least_room_for);
   if (new_capacity < Derived::kMinShrinkCapacity) return table;
   if (new_capacity == capacity) return table;
-
+#ifdef V8_SINGLE_GENERATION
+  bool pretenure = true;
+#else
   const int kMinCapacityForPretenure = 256;
   bool pretenure = (at_least_room_for > kMinCapacityForPretenure) &&
                    !Heap::InYoungGeneration(*table);
+#endif
   Handle<Derived> new_table =
       HashTable::New(isolate, new_capacity,
                      pretenure ? AllocationType::kOld : AllocationType::kYoung,
