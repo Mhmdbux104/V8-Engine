@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8f0047bc_1c3bda13",
+        "filename": "test/cctest/test-inspector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2019-06-19T11:54:34Z",
+      "side": 1,
+      "message": "I tried. It doesn\u0027t display correctly in my vim terminal though.",
+      "parentUuid": "7023f8c5_0b6da87a",
+      "revId": "a88257cbda920e40f21913aed873cf47f5868276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "46d4a8e3_5b4fd102",
         "filename": "test/cctest/test-inspector.cc",
         "patchSetId": 8
@@ -39,6 +57,30 @@
       "revId": "a88257cbda920e40f21913aed873cf47f5868276",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f42e5ad_2393706a",
+        "filename": "test/cctest/test-inspector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2019-06-19T11:54:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46d4a8e3_5b4fd102",
+      "range": {
+        "startLine": 77,
+        "startChar": 47,
+        "endLine": 77,
+        "endChar": 49
+      },
+      "revId": "a88257cbda920e40f21913aed873cf47f5868276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
