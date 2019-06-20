@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "64ce798b_1f7cb10e",
+        "filename": "test/cctest/test-inspector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2019-06-20T14:25:44Z",
+      "side": 1,
+      "message": "Thank you so much for the tip! I tried everything on the article. It turns out that everything on terminal works. But once I starts `screen`, then it doesn\u0027t work anymore. It doesn\u0027t work either with \"-U\" nor `C-a :utf8 on`.",
+      "parentUuid": "e32b4371_0bda23dd",
+      "revId": "a88257cbda920e40f21913aed873cf47f5868276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "46d4a8e3_5b4fd102",
         "filename": "test/cctest/test-inspector.cc",
         "patchSetId": 8
