@@ -22,6 +22,30 @@
       "revId": "43959766a03c6232c1e52f4b1c7981437d5be841",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd805570_01788d70",
+        "filename": "src/objects/js-plural-rules.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2019-06-20T23:48:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a7cb34e_c7751382",
+      "range": {
+        "startLine": 298,
+        "startChar": 44,
+        "endLine": 298,
+        "endChar": 47
+      },
+      "revId": "43959766a03c6232c1e52f4b1c7981437d5be841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
