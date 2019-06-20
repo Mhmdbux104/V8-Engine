@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c2b3583_b6acf05a",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2019-06-20T19:24:22Z",
+      "side": 1,
+      "message": "as with the above, please add a comment indicating the structure of the data following this tag",
+      "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "711ff428_1406d7a8",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2019-06-20T19:24:22Z",
+      "side": 1,
+      "message": "This doesn\u0027t look equivalent to what\u0027s in the whatwg/html PR. In that case the internal [[Message]] field is accessed. I don\u0027t see such an internal field in the ECMAScript standard (help me out if I\u0027m missing it); this accesses an own property descriptor (and unusually, explicitly demands that it be a data property, rather than the usual behavior of just invoking the Get algorithm).",
+      "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "019d3415_21d915d5",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2019-06-20T19:24:22Z",
+      "side": 1,
+      "message": "The usual way of writing this is:\n\nif (!Object::ToString(isolate_, message_desc.value()).ToHandle(\u0026message)) {\n  return Nothing\u003cbool\u003e();\n}\n\nmuch like you do below with stack",
+      "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3738066f_1366e843",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2019-06-20T19:24:22Z",
+      "side": 1,
+      "message": "Why is this one just checked for its type being a string, but message is coerced to string?",
+      "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "718af149_36aa019b",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2019-06-20T19:24:22Z",
+      "side": 1,
+      "message": "Using MaybeHandle like this for non-exception cases is surprising in v8::internal (I\u0027m not a V8 reviewer, though). I think it would be more usual to return immediately when a Nothing is seen, and to use ordinary Handle\u003c\u003e for values, even ones that could be empty for non-exception reasons.",
+      "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd43cb2d_f6b708e6",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1858,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2019-06-20T19:24:22Z",
+      "side": 1,
+      "message": "If you want to stay with this boolean representation, it might be worthwhile to add a ReadBoolean() function that just reads a single byte and checks for 0 or 1, rather than be permissive and accept input that should never occur.\n\nI\u0027d also suggest considering a tag-based representation of the associated data if it\u0027s reasonably likely that more data will be added in the future, because as it stands in that situation you\u0027ll need to bump the global format version number to make this work. A tag-based approach might be more flexible without explicit version handling, something like:\n\ne \u003c- error object tag\np \u003c- builtin prototype by number tag\n4 \u003c- SyntaxError (from enum)\ns \u003c- stack string tag\n\"\\u0005Hello \u003c- one-byte string \"Hello\" (as ReadString expects)\n. \u003c- end of error object tag",
+      "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e762710e_9b358ee4",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1870,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2019-06-20T19:24:22Z",
+      "side": 1,
+      "message": "Suggest being defensive and check that this is in the expected range, and abort if not? Anything else is malformed and elsewhere we just abort if we see something not valid.",
+      "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "691ce35d_34078888",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1900,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2019-06-20T19:24:22Z",
+      "side": 1,
+      "message": "Are we sure we want SetProperty here as opposed to JSReceiver::CreateDataProperty?",
+      "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e618fbb3_9bb211a5",
+        "filename": "src/objects/value-serializer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2019-06-20T19:24:22Z",
+      "side": 1,
+      "message": "Move this to the .cc file; it\u0027s not needed as part of the interface. And make sure to label it with the scary comment that these enumerators must never change or things will stop being unserializable.",
+      "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
