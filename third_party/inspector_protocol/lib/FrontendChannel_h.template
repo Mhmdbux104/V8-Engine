@@ -14,12 +14,9 @@ namespace {{namespace}} {
 class {{config.lib.export_macro}} Serializable {
 public:
     ProtocolMessage serialize(bool binary) {
-      if (binary)
-        return StringUtil::binaryToMessage(serializeToBinary());
-      else
-        return StringUtil::jsonToMessage(serializeToJSON());
+      DCHECK(binary);
+      return StringUtil::binaryToMessage(serializeToBinary());
     }
-    virtual String serializeToJSON() = 0;
     virtual std::vector<uint8_t> serializeToBinary() = 0;
     virtual ~Serializable() = default;
 };
