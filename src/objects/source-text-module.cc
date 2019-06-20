@@ -451,6 +451,8 @@ bool SourceTextModule::FinishInstantiate(
         }));
 
     if (requested_module->status() == kInstantiating) {
+      // SyntheticModules go straight to kInstantiated so this must be a
+      // SourceTextModule
       DCHECK(requested_module->IsSourceTextModule());
       module->set_dfs_ancestor_index(
           std::min(module->dfs_ancestor_index(),
@@ -613,6 +615,8 @@ MaybeHandle<Object> SourceTextModule::Evaluate(
         }));
 
     if (requested_module->status() == kEvaluating) {
+      // SyntheticModules go straight to kEvaluated so this must be a
+      // SourceTextModule
       DCHECK(requested_module->IsSourceTextModule());
       module->set_dfs_ancestor_index(
           std::min(module->dfs_ancestor_index(),
