@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f65664d_d7732206",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2406,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-20T15:48:35Z",
+      "side": 1,
+      "message": "Can we move AccessorsTable from ast and just have it defined in BytecodeGenerator (since this is the only place it\u0027s used) and hide this vector in the AccessorTable structure?",
+      "range": {
+        "startLine": 2406,
+        "startChar": 1,
+        "endLine": 2406,
+        "endChar": 15
+      },
+      "revId": "f8b004369fc859237d5e3f43e0a23f03daf84d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
