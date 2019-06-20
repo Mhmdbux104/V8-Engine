@@ -2892,6 +2892,16 @@ void Assembler::movq(XMMRegister dst, Register src) {
   emit_sse_operand(dst, src);
 }
 
+void Assembler::movq(XMMRegister dst, Operand src) {
+  DCHECK(!IsEnabled(AVX));
+  EnsureSpace ensure_space(this);
+  emit(0x66);
+  emit_rex_64(dst, src);
+  emit(0x0F);
+  emit(0x6E);
+  emit_sse_operand(dst, src);
+}
+
 void Assembler::movq(Register dst, XMMRegister src) {
   DCHECK(!IsEnabled(AVX));
   EnsureSpace ensure_space(this);
