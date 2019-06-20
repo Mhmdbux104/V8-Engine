@@ -102,7 +102,8 @@ void Module::Reset(Isolate* isolate, Handle<Module> module) {
   if (module->IsSourceTextModule()) {
     SourceTextModule::Reset(isolate, Handle<SourceTextModule>::cast(module));
   } else {
-    UNREACHABLE();
+    DCHECK(module->IsSyntheticModule());
+    SyntheticModule::Reset(isolate, Handle<SyntheticModule>::cast(module));
   }
 
   DCHECK_EQ(module->status(), kUninstantiated);
@@ -125,7 +126,10 @@ MaybeHandle<Cell> Module::ResolveExport(Isolate* isolate, Handle<Module> module,
         isolate, Handle<SourceTextModule>::cast(module), module_specifier,
         export_name, loc, must_resolve, resolve_set);
   } else {
-    UNREACHABLE();
+    DCHECK(module->IsSyntheticModule());
+    return SyntheticModule::ResolveExport(
+        isolate, Handle<SyntheticModule>::cast(module), module_specifier,
+        export_name, loc, must_resolve, resolve_set);
   }
 }
 
@@ -141,8 +145,6 @@ bool Module::Instantiate(Isolate* isolate, Handle<Module> module,
           ->script()
           .GetNameOrSourceURL()
           .Print(os);
-    } else {
-      UNREACHABLE();
     }
 #ifndef OBJECT_PRINT
     os << "\n";
@@ -183,7 +185,9 @@ bool Module::PrepareInstantiate(Isolate* isolate, Handle<Module> module,
     return SourceTextModule::PrepareInstantiate(
         isolate, Handle<SourceTextModule>::cast(module), context, callback);
   } else {
-    UNREACHABLE();
+    DCHECK(module->IsSyntheticModule());
+    return SyntheticModule::PrepareInstantiate(
+        isolate, Handle<SyntheticModule>::cast(module), context, callback);
   }
 }
 
@@ -200,7 +204,9 @@ bool Module::FinishInstantiate(Isolate* isolate, Handle<Module> module,
         isolate, Handle<SourceTextModule>::cast(module), stack, dfs_index,
         zone);
   } else {
-    UNREACHABLE();
+    DCHECK(module->IsSyntheticModule());
+    return SyntheticModule::FinishInstantiate(
+        isolate, Handle<SyntheticModule>::cast(module));
   }
 }
 
@@ -214,8 +220,6 @@ MaybeHandle<Object> Module::Evaluate(Isolate* isolate, Handle<Module> module) {
           ->script()
           .GetNameOrSourceURL()
           .Print(os);
-    } else {
-      UNREACHABLE();
     }
 #ifndef OBJECT_PRINT
     os << "\n";
@@ -263,7 +267,9 @@ MaybeHandle<Object> Module::Evaluate(
     return SourceTextModule::Evaluate(
         isolate, Handle<SourceTextModule>::cast(module), stack, dfs_index);
   } else {
-    UNREACHABLE();
+    DCHECK(module->IsSyntheticModule());
+    return SyntheticModule::Evaluate(isolate,
+                                     Handle<SyntheticModule>::cast(module));
   }
 }
 

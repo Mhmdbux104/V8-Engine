@@ -420,6 +420,9 @@ void HeapObject::HeapObjectVerify(Isolate* isolate) {
     case SOURCE_TEXT_MODULE_TYPE:
       SourceTextModule::cast(*this).SourceTextModuleVerify(isolate);
       break;
+    case SYNTHETIC_MODULE_TYPE:
+      SyntheticModule::cast(*this).SyntheticModuleVerify(isolate);
+      break;
     case CODE_DATA_CONTAINER_TYPE:
       CodeDataContainer::cast(*this).CodeDataContainerVerify(isolate);
       break;
@@ -1589,6 +1592,14 @@ void SourceTextModule::SourceTextModuleVerify(Isolate* isolate) {
   CHECK_EQ(requested_modules().length(), info().module_requests().length());
 
   CHECK(import_meta().IsTheHole(isolate) || import_meta().IsJSObject());
+}
+
+void SyntheticModule::SyntheticModuleVerify(Isolate* isolate) {
+  ModuleVerify(*this, isolate);
+
+  CHECK(IsSyntheticModule());
+
+  VerifyPointer(isolate, export_names());
 }
 
 void PrototypeInfo::PrototypeInfoVerify(Isolate* isolate) {
