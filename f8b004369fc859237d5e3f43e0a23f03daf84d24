@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3831d5ed_4b87b6c1",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2406,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-06-20T16:01:52Z",
+      "side": 1,
+      "message": "Done. Cool, that removes the duplication across getters/setters.",
+      "parentUuid": "5f65664d_d7732206",
+      "range": {
+        "startLine": 2406,
+        "startChar": 1,
+        "endLine": 2406,
+        "endChar": 15
+      },
+      "revId": "f8b004369fc859237d5e3f43e0a23f03daf84d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33c174cf_b6c77063",
         "filename": "test/mjsunit/regress/regress-9383.js",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "f8b004369fc859237d5e3f43e0a23f03daf84d24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a7bf875_87c288b2",
+        "filename": "test/mjsunit/regress/regress-9383.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-06-20T16:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33c174cf_b6c77063",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 54
+      },
+      "revId": "f8b004369fc859237d5e3f43e0a23f03daf84d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
