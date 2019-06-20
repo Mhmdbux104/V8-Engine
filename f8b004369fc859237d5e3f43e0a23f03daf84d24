@@ -22,6 +22,29 @@
       "revId": "f8b004369fc859237d5e3f43e0a23f03daf84d24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33c174cf_b6c77063",
+        "filename": "test/mjsunit/regress/regress-9383.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-20T15:50:00Z",
+      "side": 1,
+      "message": "I think we can drop this, it shouldn\u0027t be flaky once your change lands (I realize it would be flaky rather than fail outright without your change, but I don\u0027t think we need to specify this)",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 54
+      },
+      "revId": "f8b004369fc859237d5e3f43e0a23f03daf84d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
