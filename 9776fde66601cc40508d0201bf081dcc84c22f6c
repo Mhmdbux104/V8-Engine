@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a44d4106_d23b76d0",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2403,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-20T16:25:22Z",
+      "side": 1,
+      "message": "Please pull this out of the function and have it at the top near the other helper classes please.",
+      "range": {
+        "startLine": 2403,
+        "startChar": 2,
+        "endLine": 2403,
+        "endChar": 21
+      },
+      "revId": "9776fde66601cc40508d0201bf081dcc84c22f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa9ce364_f503fa2a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2424,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-20T16:25:22Z",
+      "side": 1,
+      "message": "private, and add a function to return the std::vector\u0027s iterator for ordered traversal",
+      "range": {
+        "startLine": 2423,
+        "startChar": 4,
+        "endLine": 2424,
+        "endChar": 26
+      },
+      "revId": "9776fde66601cc40508d0201bf081dcc84c22f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
