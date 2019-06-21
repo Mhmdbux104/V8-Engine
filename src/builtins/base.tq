@@ -242,13 +242,14 @@ extern class DescriptorArray extends HeapObject {
   // desriptors : DescriptorEntry[number_of_all_descriptors]
 }
 
+// Helper to determine map of Struct derivatives from Torque-generated CSA.
+extern macro GetStructMap(constexpr InstanceType): Map;
+
 // These intrinsics should never be called from Torque code. They're used
 // internally by the 'new' operator and only declared here because it's simpler
 // than building the definition from C++.
 intrinsic %GetAllocationBaseSize<Class: type>(map: Map): intptr;
 intrinsic %Allocate<Class: type>(size: intptr): Class;
-intrinsic %AllocateInternalClass<Class: type>(slotCount: constexpr intptr):
-    Class;
 
 intrinsic %AddIndexedFieldSizeToObjectSize<T: type>(
     baseSize: intptr, indexSize: T, fieldSize: int32): intptr {
