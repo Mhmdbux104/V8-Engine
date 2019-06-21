@@ -38,8 +38,10 @@ Handle<Object> Oddball::ToNumber(Isolate* isolate, Handle<Oddball> input) {
   return Handle<Object>(input->to_number(), isolate);
 }
 
-bool HeapObject::IsBoolean() const {
-  return IsOddball() &&
+ISOLATELESS_GETTER(HeapObject, IsBoolean, bool)
+
+bool HeapObject::IsBoolean(Isolate* isolate) const {
+  return IsOddball(isolate) &&
          ((Oddball::cast(*this).kind() & Oddball::kNotBooleanMask) == 0);
 }
 
