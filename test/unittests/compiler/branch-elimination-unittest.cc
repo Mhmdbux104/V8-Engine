@@ -159,6 +159,53 @@ TEST_F(BranchEliminationTest, BranchAfterDiamond) {
   EXPECT_THAT(branch2, IsBranch(condition, merge1));
 }
 
+TEST_F(BranchEliminationTest, BranchMultipleDiamonds) {
+  // { var a = x ? 1 : 2; var b = x ? 3 : 4; var c = x ? a : b;  return c}
+  // should be reduced to
+  // {if (x) {a = 1; b = 3; c = a;} else {a = 2; b = 4; c = b;}
+  Node* condition = Parameter(0);
+
+  Node* branch1 =
+      graph()->NewNode(common()->Branch(), condition, graph()->start());
+  Node* if_true1 = graph()->NewNode(common()->IfTrue(), branch1);
+  Node* if_false1 = graph()->NewNode(common()->IfFalse(), branch1);
+  Node* merge1 = graph()->NewNode(common()->Merge(2), if_true1, if_false1);
+  Node* phi1 =
+      graph()->NewNode(common()->Phi(MachineRepresentation::kWord32, 2),
+                       Int32Constant(1), Int32Constant(2), merge1);
+
+  Node* branch2 = graph()->NewNode(common()->Branch(), condition, merge1);
+  Node* if_true2 = graph()->NewNode(common()->IfTrue(), branch2);
+  Node* if_false2 = graph()->NewNode(common()->IfFalse(), branch2);
+  Node* merge2 = graph()->NewNode(common()->Merge(2), if_true2, if_false2);
+  Node* phi2 =
+      graph()->NewNode(common()->Phi(MachineRepresentation::kWord32, 2),
+                       Int32Constant(3), Int32Constant(4), merge2);
+
+  Node* branch3 = graph()->NewNode(common()->Branch(), condition, merge2);
+  Node* if_true3 = graph()->NewNode(common()->IfTrue(), branch3);
+  Node* if_false3 = graph()->NewNode(common()->IfFalse(), branch3);
+  Node* merge3 = graph()->NewNode(common()->Merge(2), if_true3, if_false3);
+  Node* phi3 = graph()->NewNode(
+      common()->Phi(MachineRepresentation::kWord32, 2), phi1, phi2, merge3);
+
+  Node* zero = graph()->NewNode(common()->Int32Constant(0));
+  Node* ret = graph()->NewNode(common()->Return(), zero, phi3, graph()->start(),
+                               merge2);
+  graph()->SetEnd(graph()->NewNode(common()->End(1), ret));
+
+  Reduce();
+
+  // The first branch should not be rewritten, the control flow from the second
+  // and third branch should be mereged into the first.
+  EXPECT_THAT(branch1, IsBranch(condition, graph()->start()));
+  EXPECT_THAT(phi1, IsPhi(MachineRepresentation::kWord32, IsInt32Constant(1),
+                          IsInt32Constant(2), merge1));
+  EXPECT_THAT(phi2, IsPhi(MachineRepresentation::kWord32, IsInt32Constant(3),
+                          IsInt32Constant(4), merge1));
+  EXPECT_THAT(phi3, IsPhi(MachineRepresentation::kWord32, phi1, phi2, merge1));
+}
+
 
 TEST_F(BranchEliminationTest, BranchInsideLoopSame) {
   // if (x) while (x) { return 2; } else { return 1; }
