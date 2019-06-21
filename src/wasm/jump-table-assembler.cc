@@ -17,15 +17,17 @@ namespace wasm {
 void JumpTableAssembler::EmitLazyCompileJumpSlot(uint32_t func_index,
                                                  Address lazy_compile_target) {
   // Use a push, because mov to an extended register takes 6 bytes.
-  pushq(Immediate(func_index));       // max 5 bytes
-  EmitJumpSlot(lazy_compile_target);  // always 5 bytes
+  pushq(Immediate(func_index));        // max 5 bytes
+  PatchJumpSlot(lazy_compile_target);  // always 5 bytes
 }
 
 void JumpTableAssembler::EmitRuntimeStubSlot(Address builtin_target) {
   JumpToInstructionStream(builtin_target);
 }
 
-void JumpTableAssembler::EmitJumpSlot(Address target) {
+void JumpTableAssembler::InitializeJumpSlot() {}
+
+void JumpTableAssembler::PatchJumpSlot(Address target) {
   // On x64, all code is allocated within a single code section, so we can use
   // relative jumps.
   static_assert(kMaxWasmCodeMemory <= size_t{2} * GB, "can use relative jump");
@@ -50,7 +52,9 @@ void JumpTableAssembler::EmitRuntimeStubSlot(Address builtin_target) {
   JumpToInstructionStream(builtin_target);
 }
 
-void JumpTableAssembler::EmitJumpSlot(Address target) {
+void JumpTableAssembler::InitializeJumpSlot() {}
+
+void JumpTableAssembler::PatchJumpSlot(Address target) {
   jmp(target, RelocInfo::NONE);
 }
 
@@ -66,12 +70,12 @@ void JumpTableAssembler::EmitLazyCompileJumpSlot(uint32_t func_index,
   // This generates [movw, movt] on ARMv7 and later, [ldr, constant pool marker,
   // constant] on ARMv6.
   Move32BitImmediate(kWasmCompileLazyFuncIndexRegister, Operand(func_index));
-  // EmitJumpSlot emits either [b], [movw, movt, mov] (ARMv7+), or [ldr,
+  // PatchJumpSlot emits either [b], [movw, movt, mov] (ARMv7+), or [ldr,
   // constant].
   // In total, this is <=5 instructions on all architectures.
   // TODO(arm): Optimize this for code size; lazy compile is not performance
   // critical, as it's only executed once per function.
-  EmitJumpSlot(lazy_compile_target);
+  PatchJumpSlot(lazy_compile_target);
 }
 
 void JumpTableAssembler::EmitRuntimeStubSlot(Address builtin_target) {
@@ -79,7 +83,9 @@ void JumpTableAssembler::EmitRuntimeStubSlot(Address builtin_target) {
   CheckConstPool(true, false);  // force emit of const pool
 }
 
-void JumpTableAssembler::EmitJumpSlot(Address target) {
+void JumpTableAssembler::InitializeJumpSlot() {}
+
+void JumpTableAssembler::PatchJumpSlot(Address target) {
   // Note that {Move32BitImmediate} emits [ldr, constant] for the relocation
   // mode used below, we need this to allow concurrent patching of this slot.
   Move32BitImmediate(pc, Operand(target, RelocInfo::WASM_CALL));
@@ -97,8 +103,14 @@ void JumpTableAssembler::NopBytes(int bytes) {
 #elif V8_TARGET_ARCH_ARM64
 void JumpTableAssembler::EmitLazyCompileJumpSlot(uint32_t func_index,
                                                  Address lazy_compile_target) {
-  Mov(kWasmCompileLazyFuncIndexRegister.W(), func_index);  // max. 2 instr
-  Jump(lazy_compile_target, RelocInfo::NONE);  // 1 instr
+  InstructionAccurateScope accurate(this, kJumpTableSlotSize / kInstrSize);
+  // Emit the lower 16 bits.
+  movz(kWasmCompileLazyFuncIndexRegister.W(), func_index & 0xFFFF, 0);
+  // Emit the upper 16 bits.
+  movk(kWasmCompileLazyFuncIndexRegister.W(), func_index >> 16, 16);
+  ldr_pcrel(x16, 2);
+  br(x16);
+  dc64(lazy_compile_target);
 }
 
 void JumpTableAssembler::EmitRuntimeStubSlot(Address builtin_target) {
@@ -106,14 +118,29 @@ void JumpTableAssembler::EmitRuntimeStubSlot(Address builtin_target) {
   ForceConstantPoolEmissionWithoutJump();
 }
 
-void JumpTableAssembler::EmitJumpSlot(Address target) {
-  // TODO(wasm): Currently this is guaranteed to be a {near_call} and hence is
-  // patchable concurrently. Once {kMaxWasmCodeMemory} is raised on ARM64, make
-  // sure concurrent patching is still supported.
-  DCHECK(TurboAssembler::IsNearCallOffset(
-      (reinterpret_cast<byte*>(target) - pc_) / kInstrSize));
+void JumpTableAssembler::InitializeJumpSlot() {
+  InstructionAccurateScope accurate(this, kJumpTableSlotSize / kInstrSize);
+  // These nops are here to ensure that the size and placement of instructions
+  // in this jump table entry match that of EmitLazyCompileJumpSlot.
+  nop();
+  nop();
 
-  Jump(target, RelocInfo::NONE);
+  ldr_pcrel(x16, 2);
+  br(x16);
+
+  // The jump table is allocated with kCodeAlignment alignment.
+  static_assert(kCodeAlignment >= 8, "Expected at least 64-bits alignment");
+  // The data has to be 8-byte aligned to be an atomic write.
+  DCHECK_EQ(reinterpret_cast<Address>(pc()) % 8, 0);
+  dc64(0);
+}
+
+void JumpTableAssembler::PatchJumpSlot(Address target) {
+  constexpr int kAddrOffset = 4 * kInstrSize;
+  // Patch the 64-bit target address in the jump table slot.
+  PatchingAssembler patching_assembler(
+      AssemblerOptions{}, reinterpret_cast<byte*>(pc()) + kAddrOffset, 2);
+  patching_assembler.dc64(target);
 }
 
 void JumpTableAssembler::NopBytes(int bytes) {
@@ -138,7 +165,9 @@ void JumpTableAssembler::EmitRuntimeStubSlot(Address builtin_target) {
   JumpToInstructionStream(builtin_target);
 }
 
-void JumpTableAssembler::EmitJumpSlot(Address target) {
+void JumpTableAssembler::InitializeJumpSlot() {}
+
+void JumpTableAssembler::PatchJumpSlot(Address target) {
   mov(r1, Operand(target));
   b(r1);
 }
@@ -164,7 +193,9 @@ void JumpTableAssembler::EmitRuntimeStubSlot(Address builtin_target) {
   JumpToInstructionStream(builtin_target);
 }
 
-void JumpTableAssembler::EmitJumpSlot(Address target) {
+void JumpTableAssembler::InitializeJumpSlot() {}
+
+void JumpTableAssembler::PatchJumpSlot(Address target) {
   Jump(target, RelocInfo::NONE);
 }
 
@@ -191,7 +222,9 @@ void JumpTableAssembler::EmitRuntimeStubSlot(Address builtin_target) {
   JumpToInstructionStream(builtin_target);
 }
 
-void JumpTableAssembler::EmitJumpSlot(Address target) {
+void JumpTableAssembler::InitializeJumpSlot() {}
+
+void JumpTableAssembler::PatchJumpSlot(Address target) {
   mov(r0, Operand(target));
   mtctr(r0);
   bctr();
@@ -215,7 +248,9 @@ void JumpTableAssembler::EmitRuntimeStubSlot(Address builtin_target) {
   UNIMPLEMENTED();
 }
 
-void JumpTableAssembler::EmitJumpSlot(Address target) { UNIMPLEMENTED(); }
+void JumpTableAssembler::InitializeJumpSlot() { UNIMPLEMENTED(); }
+
+void JumpTableAssembler::PatchJumpSlot(Address target) { UNIMPLEMENTED(); }
 
 void JumpTableAssembler::NopBytes(int bytes) {
   DCHECK_LE(0, bytes);
