@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60979b7a_b3bd4167",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-21T13:25:27Z",
+      "side": 1,
+      "message": "Once we swtich all dictionaries to ordered dictionaries then these IterationIndices() will not be needed.",
+      "revId": "029527710b105df0930c15c3bec22030b942ec31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d7d9b78_18c4db1a",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-21T13:25:27Z",
+      "side": 1,
+      "message": "Both functions seems to be the same. How about adding one template implementation?",
+      "revId": "029527710b105df0930c15c3bec22030b942ec31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
