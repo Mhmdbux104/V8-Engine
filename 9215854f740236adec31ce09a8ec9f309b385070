@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16b49422_8e16b553",
+        "filename": "tools/windbg.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-06-21T10:25:55Z",
+      "side": 1,
+      "message": "nit: this was correct without \"of\" (since \u0027count\u0027 is a variable, e.g. if count\u003d3 this should read \"prints 3 objects\", not \"prints 3 of objects\").",
+      "range": {
+        "startLine": 23,
+        "startChar": 30,
+        "endLine": 23,
+        "endChar": 33
+      },
+      "revId": "9215854f740236adec31ce09a8ec9f309b385070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
