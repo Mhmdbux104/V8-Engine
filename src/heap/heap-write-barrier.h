@@ -41,6 +41,12 @@ void MarkingBarrierForDescriptorArray(Heap* heap, HeapObject host,
                                       HeapObject descriptor_array,
                                       int number_of_own_descriptors);
 
+// Computes isolate from any read only or writable heap object. The resulting
+// value is intended to be used only as a hoisted computation of isolate root
+// inside trivial accessors for optmizing value decompression.
+// When pointer compression is disabled this function always returns nullptr.
+inline Isolate* GetIsolateForPtrCompr(HeapObject object);
+
 inline Heap* GetHeapFromWritableObject(HeapObject object);
 inline Isolate* GetIsolateFromWritableObject(HeapObject object);
 

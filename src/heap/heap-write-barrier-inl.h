@@ -237,6 +237,14 @@ inline Heap* GetHeapFromWritableObject(HeapObject object) {
 #endif  // V8_COMPRESS_POINTERS
 }
 
+inline Isolate* GetIsolateForPtrCompr(HeapObject object) {
+#ifdef V8_COMPRESS_POINTERS
+  return Isolate::FromRoot(GetIsolateRoot(object.ptr()));
+#else
+  return nullptr;
+#endif  // V8_COMPRESS_POINTERS
+}
+
 inline Isolate* GetIsolateFromWritableObject(HeapObject object) {
 #ifdef V8_COMPRESS_POINTERS
   Isolate* isolate = Isolate::FromRoot(GetIsolateRoot(object.ptr()));
