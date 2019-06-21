@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "80de7264_b0bcccd4",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-06-21T14:36:33Z",
+      "side": 1,
+      "message": "Well, in general we\u0027ve historically treated macros that are called implicitly by Torque desuguring as intrinsics. I could imagine a world where the linter would flag unused extern macros, but in this case GetStructMap is unused in Torque code, but definitely used by the Torque compiler.",
+      "parentUuid": "41d896ca_891e5604",
+      "revId": "55359f484cec4ef4a56fc537c380a7b639388dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "146ab670_41251dbc",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 5
@@ -504,6 +522,29 @@
       "revId": "55359f484cec4ef4a56fc537c380a7b639388dd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e9453cd0_4eeeebb4",
+        "filename": "tools/v8heapconst.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-06-21T14:36:33Z",
+      "side": 1,
+      "message": "Oh, boy, this is crazy fragile. Is there any way to generate this list and the dependent definitions below. This seems like exactly the type of the thing we need to automate with Torque.",
+      "range": {
+        "startLine": 82,
+        "startChar": 8,
+        "endLine": 82,
+        "endChar": 21
+      },
+      "revId": "55359f484cec4ef4a56fc537c380a7b639388dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
