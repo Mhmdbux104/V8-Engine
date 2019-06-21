@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d85a8d5d_9dad1aa0",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2001,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-06-21T15:12:05Z",
+      "side": 1,
+      "message": "Isn\u0027t {first_iteration} identical to {index \u003d\u003d 0}?",
+      "revId": "2a7f59fc0ad603133e93291360719babbcc672c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3f550d7_c79299da",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2556,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-06-21T15:12:05Z",
+      "side": 1,
+      "message": "Since the size of the vector is known here, we should reserve the correct size before pushing values. Alternatively, construct the vector with the right size (constructing as \"std::vector\u003cValueType\u003e(br_arity, kWasmStmt)\"), and assign in the loop below.",
+      "revId": "2a7f59fc0ad603133e93291360719babbcc672c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65bb0a1b_518624d5",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2565,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-06-21T15:12:05Z",
+      "side": 1,
+      "message": "Non-const reference arguments are disallowed by the style guide. Just make it a pointer.",
+      "revId": "2a7f59fc0ad603133e93291360719babbcc672c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c36211bc_240992ca",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2598,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-06-21T15:12:05Z",
+      "side": 1,
+      "message": "Same here, but here it can be a const reference.",
+      "revId": "2a7f59fc0ad603133e93291360719babbcc672c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7127a1a9_51ed2db4",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-06-21T15:12:05Z",
+      "side": 1,
+      "message": "Can we draw the lattice somewhere above, where {ValueType} is defined?",
+      "revId": "2a7f59fc0ad603133e93291360719babbcc672c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
