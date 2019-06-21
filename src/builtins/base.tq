@@ -18,6 +18,7 @@
 #include 'src/objects/objects.h'
 #include 'src/objects/source-text-module.h'
 #include 'src/objects/stack-frame-info.h'
+#include 'src/objects/synthetic-module.h'
 #include 'src/objects/template-objects.h'
 
 type void;
@@ -471,6 +472,8 @@ extern class SourceTextModule extends Module {
   dfs_index: Smi;
   dfs_ancestor_index: Smi;
 }
+
+extern class SyntheticModule extends Module { export_names: FixedArray; }
 
 @abstract
 extern class JSModuleNamespace extends JSObject {
