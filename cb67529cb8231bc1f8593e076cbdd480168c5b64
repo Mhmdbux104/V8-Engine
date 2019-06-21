@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5d3d567_e4421a2d",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-06-21T10:50:38Z",
+      "side": 1,
+      "message": "nit: removed_country",
+      "range": {
+        "startLine": 525,
+        "startChar": 18,
+        "endLine": 525,
+        "endChar": 32
+      },
+      "revId": "cb67529cb8231bc1f8593e076cbdd480168c5b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34dd548d_04cfd4a6",
+        "filename": "src/objects/js-plural-rules.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-06-21T10:50:38Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the two checks be swapped, such that the success check happens after the locales-\u003enext(..., success) call?",
+      "range": {
+        "startLine": 303,
+        "startChar": 11,
+        "endLine": 303,
+        "endChar": 28
+      },
+      "revId": "cb67529cb8231bc1f8593e076cbdd480168c5b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d33c1b1_b2655d66",
+        "filename": "src/objects/js-plural-rules.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-06-21T10:50:38Z",
+      "side": 1,
+      "message": "nit: why is this needed?",
+      "range": {
+        "startLine": 312,
+        "startChar": 2,
+        "endLine": 312,
+        "endChar": 43
+      },
+      "revId": "cb67529cb8231bc1f8593e076cbdd480168c5b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea4e6ec9_b48ecbe3",
+        "filename": "src/objects/js-plural-rules.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-06-21T10:50:38Z",
+      "side": 1,
+      "message": "nit: set_",
+      "range": {
+        "startLine": 316,
+        "startChar": 24,
+        "endLine": 316,
+        "endChar": 27
+      },
+      "revId": "cb67529cb8231bc1f8593e076cbdd480168c5b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
