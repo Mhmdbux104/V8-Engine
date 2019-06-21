@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0029134e_1092cb2b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-06-21T14:07:23Z",
+      "side": 1,
+      "message": "Because {Table 0} is a name, and names start with upper case letter.",
+      "parentUuid": "0aec7a8b_a84e58bf",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 17
+      },
+      "revId": "cf75d2ccca2b3ac8e367ff4ba3d22ceb38bdc160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55fa0819_d7a274e2",
         "filename": "src/wasm/module-instantiate.cc",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "cf75d2ccca2b3ac8e367ff4ba3d22ceb38bdc160",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88242c64_a86857c3",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1603,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-06-21T14:07:23Z",
+      "side": 1,
+      "message": "It can actually happen, if there is an imported table.",
+      "parentUuid": "55fa0819_d7a274e2",
+      "revId": "cf75d2ccca2b3ac8e367ff4ba3d22ceb38bdc160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
