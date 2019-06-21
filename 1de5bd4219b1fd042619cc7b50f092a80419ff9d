@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9f334ac9_e81d41c2",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2896,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-06-21T09:26:00Z",
+      "side": 1,
+      "message": "Afaik, we still support processors without AVX. You can test it by running d8 with --no-enable-avx. From what I see, this code here is not guarded from being call without AVX support.\nHere you can see such a guard:\nhttps://cs.chromium.org/chromium/src/v8/src/codegen/x64/macro-assembler-x64.cc?dr\u0026q\u003dmacro-assembler-x64\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d758.\n\nI don\u0027t know where we test code without AVX support. I think also the functions further up have a problem in that case. Maybe this will only hit us once simd gets enabled by default.",
+      "parentUuid": "d629c315_432e74df",
+      "range": {
+        "startLine": 2896,
+        "startChar": 0,
+        "endLine": 2896,
+        "endChar": 26
+      },
+      "revId": "1de5bd4219b1fd042619cc7b50f092a80419ff9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2515fdc6_5c81876b",
         "filename": "src/compiler/backend/instruction-selector.cc",
         "patchSetId": 4
