@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41d896ca_891e5604",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-21T13:31:31Z",
+      "side": 1,
+      "message": "Why not just\nextern macro GetStructMap(constexpr InstantanceType): Map;",
+      "revId": "55359f484cec4ef4a56fc537c380a7b639388dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "146ab670_41251dbc",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1369,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-21T13:31:31Z",
+      "side": 1,
+      "message": "I think this comment is out-of-date.",
+      "range": {
+        "startLine": 1368,
+        "startChar": 2,
+        "endLine": 1369,
+        "endChar": 17
+      },
+      "revId": "55359f484cec4ef4a56fc537c380a7b639388dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a528c56_4f3b9805",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2951,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-21T13:31:31Z",
+      "side": 1,
+      "message": "This should be TORQUE_DEFINED_INSTANCE_TYPES, no?",
+      "range": {
+        "startLine": 2951,
+        "startChar": 23,
+        "endLine": 2951,
+        "endChar": 49
+      },
+      "revId": "55359f484cec4ef4a56fc537c380a7b639388dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d961ff82_a280a568",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2961,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-21T13:31:31Z",
+      "side": 1,
+      "message": "How about TORQUE_STRUCT_LIST_GENERATOR?",
+      "range": {
+        "startLine": 2961,
+        "startChar": 23,
+        "endLine": 2961,
+        "endChar": 50
+      },
+      "revId": "55359f484cec4ef4a56fc537c380a7b639388dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9145af76_3b1f9088",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3133,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-21T13:31:31Z",
+      "side": 1,
+      "message": "I think the IsExtern check should be inside of ShouldlGeneratePrint().",
+      "range": {
+        "startLine": 3133,
+        "startChar": 35,
+        "endLine": 3133,
+        "endChar": 54
+      },
+      "revId": "55359f484cec4ef4a56fc537c380a7b639388dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7db7a08_c1ce1a2f",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3368,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-21T13:31:31Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 3368,
+        "startChar": 10,
+        "endLine": 3368,
+        "endChar": 66
+      },
+      "revId": "55359f484cec4ef4a56fc537c380a7b639388dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c50d5b9c_c3f56b4a",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3421,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-21T13:31:31Z",
+      "side": 1,
+      "message": "and here.",
+      "range": {
+        "startLine": 3421,
+        "startChar": 10,
+        "endLine": 3421,
+        "endChar": 66
+      },
+      "revId": "55359f484cec4ef4a56fc537c380a7b639388dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3132d44b_16222cef",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3530,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-21T13:31:31Z",
+      "side": 1,
+      "message": "and here",
+      "range": {
+        "startLine": 3530,
+        "startChar": 10,
+        "endLine": 3530,
+        "endChar": 59
+      },
+      "revId": "55359f484cec4ef4a56fc537c380a7b639388dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71de233d_1e713b61",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3542,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-21T13:31:31Z",
+      "side": 1,
+      "message": "and here.",
+      "range": {
+        "startLine": 3542,
+        "startChar": 10,
+        "endLine": 3542,
+        "endChar": 59
+      },
+      "revId": "55359f484cec4ef4a56fc537c380a7b639388dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17b4117d_d47882bd",
+        "filename": "src/torque/type-visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-21T13:31:31Z",
+      "side": 1,
+      "message": "Extending a sub-class is unfaithful concerning the InstanceType ranges. For example, if we extend Microtask, it would be wrong.",
+      "range": {
+        "startLine": 161,
+        "startChar": 25,
+        "endLine": 161,
+        "endChar": 70
+      },
+      "revId": "55359f484cec4ef4a56fc537c380a7b639388dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc99029f_bd1f9474",
+        "filename": "src/torque/types.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-21T13:31:31Z",
+      "side": 1,
+      "message": "also here.",
+      "range": {
+        "startLine": 352,
+        "startChar": 6,
+        "endLine": 352,
+        "endChar": 50
+      },
+      "revId": "55359f484cec4ef4a56fc537c380a7b639388dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
