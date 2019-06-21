@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a3bcc72_118e717f",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1781,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-06-21T13:47:06Z",
+      "side": 1,
+      "message": "This is a copy of the TODO three lines up, so it should be removed IMO.",
+      "revId": "3f4611a6972ce09f881572bbd5a9f6a38fa3df83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
