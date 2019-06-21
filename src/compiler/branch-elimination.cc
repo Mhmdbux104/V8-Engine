@@ -87,6 +87,10 @@ Reduction BranchElimination::ReduceBranch(Node* node) {
     }
     return Replace(dead());
   }
+
+  if (control_input->opcode() == IrOpcode::kMerge)
+    if (TryToMergeDiamonds(control_input, node)) return Replace(dead());
+
   return TakeConditionsFromFirstControl(node);
 }
 
@@ -206,6 +210,162 @@ Reduction BranchElimination::TakeConditionsFromFirstControl(Node* node) {
   Node* input = NodeProperties::GetControlInput(node, 0);
   if (!reduced_.Get(input)) return NoChange();
   return UpdateConditions(node, node_conditions_.Get(input));
+}
+
+static void replacePhiInputWithIncomingValue(Node* phi_user, int index,
+                                             Node* phi, Node* first_control,
+                                             Node* first_merge) {
+  CHECK(NodeProperties::IsPhi(phi));
+  DCHECK_EQ(NodeProperties::GetControlInput(phi), first_merge);
+
+  int predecessor_count = phi->InputCount() - 1;
+  for (int i = 0; i != predecessor_count; ++i) {
+    if (first_merge->InputAt(i) == first_control) {
+      if (phi->opcode() == IrOpcode::kPhi)
+        NodeProperties::ReplaceValueInput(
+            phi_user, phi->InputAt(i),
+            index - NodeProperties::FirstValueIndex(phi_user));
+      else if (phi->opcode() == IrOpcode::kEffectPhi)
+        NodeProperties::ReplaceEffectInput(
+            phi_user, phi->InputAt(i),
+            index - NodeProperties::FirstEffectIndex(phi_user));
+      else
+        UNREACHABLE();
+    }
+  }
+}
+
+// For all nodes controled by the second_control, if a phi from the
+// first_merge is used as their input, then replace the input phi with its
+// incoming value from the first_control directly.
+static void replaceAllPhiInput(Node* second_control, Node* first_control,
+                               Node* first_merge) {
+  for (Node* use : second_control->uses()) {
+    for (int index = 0; index != use->InputCount(); ++index) {
+      Node* input_phi = use->InputAt(index);
+      if (!NodeProperties::IsPhi(input_phi)) continue;
+      if (NodeProperties::GetControlInput(input_phi) == first_merge)
+        replacePhiInputWithIncomingValue(use, index, input_phi, first_control,
+                                         first_merge);
+    }
+  }
+}
+
+bool BranchElimination::TryToMergeDiamonds(Node* first_merge,
+                                           Node* second_branch) {
+  // In a subsequent two diamond patterns, if two branches are for the same
+  // comparison, merge two diamonds into one. For example, if first_branch and
+  // second_branch is for the same comparison, merge the double diamond into a
+  // single diamond.
+  //
+  //    first_branch                           first_branch
+  //     /          \                          /          \
+  //    /            \                        /            \
+  // first_true  first_false               first_true  first_false
+  //    \           /                         \           /
+  //     \         /                           \         /
+  //      first_merge             to           first_merge
+  //          |
+  //     second_branch
+  //     /          \
+  //    /            \
+  // second_true  second_false
+  //    \           /
+  //     \         /
+  //      second_merge
+
+  DCHECK_EQ(first_merge->opcode(), IrOpcode::kMerge);
+  DCHECK_EQ(second_branch->opcode(), IrOpcode::kBranch);
+  DCHECK_EQ(NodeProperties::GetControlInput(second_branch, 0), first_merge);
+
+  Node* first_true;
+  Node* first_false;
+  Node* second_true;
+  Node* second_false;
+  Node* second_merge;
+
+  // Try to find the first diamond.
+  Node::Inputs inputs = first_merge->inputs();
+  if (inputs.count() != 2) return false;
+
+  auto input_it = inputs.begin();
+  Node* input1 = *input_it;
+  Node* input2 = *(++input_it);
+
+  if (input1->opcode() == IrOpcode::kIfTrue &&
+      input2->opcode() == IrOpcode::kIfFalse) {
+    first_true = input1;
+    first_false = input2;
+  } else if (input2->opcode() == IrOpcode::kIfTrue &&
+             input1->opcode() == IrOpcode::kIfFalse) {
+    first_true = input2;
+    first_false = input1;
+  } else {
+    return false;
+  }
+
+  Node* first_branch = nullptr;
+  if (first_true != first_false &&
+      NodeProperties::GetControlInput(first_true) ==
+          NodeProperties::GetControlInput(first_false))
+    first_branch = NodeProperties::GetControlInput(first_true);
+
+  // Check if two branches are the same.
+  if (!first_branch || first_branch->InputAt(0) != second_branch->InputAt(0))
+    return false;
+
+  // Try to find the second diamond.
+  for (Node* use : second_branch->uses()) {
+    if (use->opcode() == IrOpcode::kIfTrue)
+      second_true = use;
+    else if (use->opcode() == IrOpcode::kIfFalse)
+      second_false = use;
+    else
+      UNREACHABLE();
+  }
+
+  second_merge = nullptr;
+  for (Node* use : second_true->uses()) {
+    if (!NodeProperties::IsControl(use)) continue;
+    DCHECK_EQ(nullptr, second_merge);
+    second_merge = use;
+  }
+
+  if (!second_merge || (second_merge)->opcode() != IrOpcode::kMerge)
+    return false;
+
+  for (Node* use : (second_false)->uses()) {
+    if (!NodeProperties::IsControl(use)) continue;
+    if ((second_merge) != use) return false;
+  }
+
+  // Check if there is any unsafe node which prevent {first|second}_{true|false}
+  // controls from being combined.
+  for (Node* use : first_merge->uses()) {
+    if (NodeProperties::IsControl(use)) continue;
+    bool isPhi = NodeProperties::IsPhi(use);
+    for (Node* use_merge : use->uses()) {
+      // If there is any node which uses a node from the first_merge but don't
+      // have a control input specifically, don't merge. This could be used in
+      // the second_{true|false}.
+      if ((use_merge)->op()->ControlInputCount() < 1) {
+        return false;
+      } else if (!isPhi) {
+        // If there is any non-phi node which is controlled by first_merge
+        // and used in nodes controlled by the second_{true|false}.
+        Node* control = NodeProperties::GetControlInput(use_merge);
+        if (control == second_true || control == second_false) return false;
+      }
+    }
+  }
+
+  replaceAllPhiInput(second_true, first_true, first_merge);
+  replaceAllPhiInput(second_false, first_false, first_merge);
+
+  Replace(second_true, first_true);
+  Replace(second_false, first_false);
+  Replace(second_merge, first_merge);
+  return true;
 }
 
 Reduction BranchElimination::UpdateConditions(
