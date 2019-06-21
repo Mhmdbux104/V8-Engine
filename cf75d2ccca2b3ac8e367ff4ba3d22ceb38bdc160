@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0aec7a8b_a84e58bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-06-21T14:02:09Z",
+      "side": 1,
+      "message": "nit: I am wondering why you capitalize Table here (and in other CLs).",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 17
+      },
+      "revId": "cf75d2ccca2b3ac8e367ff4ba3d22ceb38bdc160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55fa0819_d7a274e2",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1603,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-06-21T14:02:09Z",
+      "side": 1,
+      "message": "Is it actually possible that the indirect function table is already initialized here? Or can we make this a DCHECK?",
+      "revId": "cf75d2ccca2b3ac8e367ff4ba3d22ceb38bdc160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
