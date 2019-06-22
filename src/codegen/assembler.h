@@ -36,6 +36,7 @@
 #define V8_CODEGEN_ASSEMBLER_H_
 
 #include <forward_list>
+#include <unordered_map>
 
 #include "src/base/memory.h"
 #include "src/codegen/code-comments.h"
@@ -334,6 +335,22 @@ class V8_EXPORT_PRIVATE AssemblerBase : public Malloced {
   // assembler adds the object into this vector using AddEmbeddedObject, and
   // may then refer to the heap object using the handle's index in this vector.
   std::vector<Handle<HeapObject>> embedded_objects_;
+  struct HandleLocationHasher {
+    V8_INLINE size_t operator()(Handle<HeapObject> handle) const {
+      return base::hash_combine(handle.location());
+    }
+  };
+
+  struct HandleLocationEqual {
+    V8_INLINE bool operator()(Handle<HeapObject> lhs,
+                              Handle<HeapObject> rhs) const {
+      return lhs.location() == rhs.location();
+    }
+  };
+
+  std::unordered_map<Handle<HeapObject>, EmbeddedObjectIndex,
+                     HandleLocationHasher, HandleLocationEqual>
+      embedded_objects_map_;
 
   const AssemblerOptions options_;
   uint64_t enabled_cpu_features_;
