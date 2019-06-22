@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e73ef038_bbd3db03",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-06-22T20:09:26Z",
+      "side": 1,
+      "message": "nit: There is {Handle::hash} for location-based hashing already.",
+      "range": {
+        "startLine": 342,
+        "startChar": 9,
+        "endLine": 342,
+        "endChar": 29
+      },
+      "revId": "e38702522ab189f16a43164975014e7ba0feb27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ec7b744_f7a5fa64",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-06-22T20:09:26Z",
+      "side": 1,
+      "message": "nit: There is {Handle::equal_to} for location-based equality already.",
+      "range": {
+        "startLine": 347,
+        "startChar": 9,
+        "endLine": 347,
+        "endChar": 28
+      },
+      "revId": "e38702522ab189f16a43164975014e7ba0feb27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
