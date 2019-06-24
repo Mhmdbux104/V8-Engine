@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "aa6af89b_3b59ecd0",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2896,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-06-24T18:47:22Z",
+      "side": 1,
+      "message": "./out/x64.debug/cctest --no-enable-avx test-run-wasm-siomd/RunWasm_I64x2Splat_turbofan\n./out/x64.debug/cctest --enable-avx test-run-wasm-siomd/RunWasm_I64x2Splat_turbofan\n\nboth these test passes. Maybe I\u0027m running the test wrong?",
+      "parentUuid": "9f334ac9_e81d41c2",
+      "range": {
+        "startLine": 2896,
+        "startChar": 0,
+        "endLine": 2896,
+        "endChar": 26
+      },
+      "revId": "1de5bd4219b1fd042619cc7b50f092a80419ff9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2515fdc6_5c81876b",
         "filename": "src/compiler/backend/instruction-selector.cc",
         "patchSetId": 4
