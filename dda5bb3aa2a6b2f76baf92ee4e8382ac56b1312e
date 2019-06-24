@@ -36,6 +36,46 @@
     },
     {
       "key": {
+        "uuid": "09bbc6ad_ce4f7120",
+        "filename": "src/interpreter/bytecode-array-iterator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-24T20:31:09Z",
+      "side": 1,
+      "message": "Why not std::unique_ptr\u003cAbstractBytecodeArray\u003e to make ownership clear? If so we could drop the comment.",
+      "range": {
+        "startLine": 19,
+        "startChar": 33,
+        "endLine": 19,
+        "endChar": 55
+      },
+      "revId": "dda5bb3aa2a6b2f76baf92ee4e8382ac56b1312e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "983e4645_4e622786",
+        "filename": "src/interpreter/bytecode-array-random-iterator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-06-24T20:31:09Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "dda5bb3aa2a6b2f76baf92ee4e8382ac56b1312e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12ae49c7_15a81040",
         "filename": "src/interpreter/bytecode-array-random-iterator.h",
         "patchSetId": 3
