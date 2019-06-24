@@ -34,6 +34,24 @@
       "revId": "c61683e0204c05f6522cb6a6eb28d7721df30e5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efa6405e_153eab8b",
+        "filename": "test/cctest/test-inspector.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-06-24T16:14:23Z",
+      "side": 1,
+      "message": "char16_t uses the native host encoding. That\u0027s what you want to use for the expected string in the test.\n\nI meant something like:\n\n  const char16_t* expected \u003d u\"Hello, \\U0001F30D.\";\n  const uint16_t* utf16le \u003d reinterpret_cast\u003cconst uint16_t*\u003e(\n      \"H\\0e\\0l\\0l\\0o\\0,\\0 \\0\\x3c\\xd8\\x0e\\xdf.\\0\");  // Same text in UTF16LE\n                                                    // encoding\n\n  String16 utf16_str \u003d String16::fromUTF16LE(utf16le, 10);\n  String16 expected_str \u003d expected;\n\n  EXPECT_EQ(expected_str, utf16_str);",
+      "parentUuid": "f637a413_5a051376",
+      "revId": "c61683e0204c05f6522cb6a6eb28d7721df30e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
