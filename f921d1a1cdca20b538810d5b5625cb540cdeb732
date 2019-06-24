@@ -34,6 +34,24 @@
       "revId": "f921d1a1cdca20b538810d5b5625cb540cdeb732",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a828c48_fbf02eee",
+        "filename": "tools/clusterfuzz/v8_foozzie.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-06-24T13:23:23Z",
+      "side": 1,
+      "message": "I am sorry, I totally misunderstood this. I wanted to pass these for clusterfuzz testing. I don\u0027t think it is required for correctness testing on all configurations. I think we already have coverage for correctness testing. I removed these for now. Thanks for the explanation!",
+      "parentUuid": "e4bf54bd_24b0e489",
+      "revId": "f921d1a1cdca20b538810d5b5625cb540cdeb732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
