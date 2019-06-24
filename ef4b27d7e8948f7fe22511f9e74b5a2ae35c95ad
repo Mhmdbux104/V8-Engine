@@ -46,6 +46,30 @@
       "revId": "ef4b27d7e8948f7fe22511f9e74b5a2ae35c95ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ea6a67b_b1d056e3",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-06-24T10:49:55Z",
+      "side": 1,
+      "message": "Since mutator_speed \u003d 1 is consistent with gc_speed \u003d 0, we will get low allocation rate.\nSo this lgtm.",
+      "parentUuid": "cb34b501_e88815da",
+      "range": {
+        "startLine": 967,
+        "startChar": 9,
+        "endLine": 967,
+        "endChar": 33
+      },
+      "revId": "ef4b27d7e8948f7fe22511f9e74b5a2ae35c95ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
