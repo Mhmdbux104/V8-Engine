@@ -83,6 +83,8 @@ class V8_EXPORT_PRIVATE AbstractBytecodeArray {
 
 class V8_EXPORT_PRIVATE BytecodeArrayAccessor {
  public:
+  // This method will take ownership of {bytecode_array}; {bytecode_array}
+  // must be allocated on C++ heap.
   BytecodeArrayAccessor(AbstractBytecodeArray* bytecode_array,
                         int initial_offset);
 

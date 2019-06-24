@@ -16,6 +16,8 @@ namespace interpreter {
 class V8_EXPORT_PRIVATE BytecodeArrayRandomIterator final
     : public BytecodeArrayAccessor {
  public:
+  // This method will take ownership of {bytecode_array}; {bytecode_array}
+  // must be allocated on C++ heap.
   explicit BytecodeArrayRandomIterator(AbstractBytecodeArray* bytecode_array,
                                        Zone* zone);
   explicit BytecodeArrayRandomIterator(Handle<BytecodeArray> bytecode_array,

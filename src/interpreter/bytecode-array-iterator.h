@@ -14,7 +14,10 @@ namespace interpreter {
 class V8_EXPORT_PRIVATE BytecodeArrayIterator final
     : public BytecodeArrayAccessor {
  public:
+  // This method will take ownership of {bytecode_array}; {bytecode_array}
+  // must be allocated on C++ heap.
   explicit BytecodeArrayIterator(AbstractBytecodeArray* array);
+
   explicit BytecodeArrayIterator(Handle<BytecodeArray> array);
 
   void Advance();
