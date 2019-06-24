@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52b0bdab_11041193",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1025,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-24T13:36:51Z",
+      "side": 1,
+      "message": "I\u0027d like to understand this first, could you remind me why builtins in arm nosnapshot builds don\u0027t have CODE_TARGET or RELATIVE_CODE_TARGET relocs? Do we perhaps enter this branch? https://cs.chromium.org/chromium/src/v8/src/codegen/arm/macro-assembler-arm.cc?l\u003d284\u0026rcl\u003daca1824289e3e04cd18c3813739ffb0cd56034da",
+      "revId": "69081763aed8eb759a80ef7090a7bfe153688935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
