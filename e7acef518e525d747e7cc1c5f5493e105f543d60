@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40d94537_70403f0e",
+        "filename": "src/compiler/common-operator-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-06-24T10:53:03Z",
+      "side": 1,
+      "message": "As discussed offline, this comment is incorrect. I understand that in the example, the Return\u0027s effect input is a non-effect-phi node that uses the Phi as value input (so it does not really dominate the branches).",
+      "range": {
+        "startLine": 339,
+        "startChar": 0,
+        "endLine": 342,
+        "endChar": 49
+      },
+      "revId": "e7acef518e525d747e7cc1c5f5493e105f543d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
