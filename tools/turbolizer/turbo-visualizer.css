@@ -701,3 +701,31 @@ text {
   width: 4ex;
   display: inline-block;
 }
+
+[data-instruction-kind="gap"] + span + span {
+  background-color: #FAEEEE;
+}
+
+[data-instruction-kind="arch"] + span + span {
+  background-color: #EEFFEE;
+}
+
+[data-instruction-kind="condition"] + span + span {
+  background-color: #FFFFEE;
+}
+
+[data-instruction-kind="gap"] {
+  background-color: #FAEEEE;
+}
+
+[data-instruction-kind="arch"] {
+  background-color: #EEFFEE;
+}
+
+[data-instruction-kind="condition"] {
+  background-color: #FFFFEE;
+}
+
+[data-instruction-kind].selected {
+  background-color: yellow;
+}
