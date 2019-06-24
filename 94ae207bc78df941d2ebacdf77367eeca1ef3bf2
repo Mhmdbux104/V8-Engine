@@ -22,6 +22,30 @@
       "revId": "94ae207bc78df941d2ebacdf77367eeca1ef3bf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50437528_24ed06a3",
+        "filename": "test/unittests/compiler/decompression-elimination-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-06-24T10:36:22Z",
+      "side": 0,
+      "message": "They are. It will become clear with the swap to std::pair on the arrays",
+      "parentUuid": "e13fb082_4413882d",
+      "range": {
+        "startLine": 155,
+        "startChar": 3,
+        "endLine": 155,
+        "endChar": 52
+      },
+      "revId": "94ae207bc78df941d2ebacdf77367eeca1ef3bf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
