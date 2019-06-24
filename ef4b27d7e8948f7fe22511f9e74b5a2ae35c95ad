@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e37c512_35ecaf22",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-06-24T10:36:05Z",
+      "side": 1,
+      "message": "Just to confirm, if this is 0, then ComputeMutatorUtilizationImpl will use predefined 200KB/sec.\n\nCan that result in high allocation rate for the embedder and prevent memory reducer from kicking in?",
+      "range": {
+        "startLine": 967,
+        "startChar": 9,
+        "endLine": 967,
+        "endChar": 33
+      },
+      "revId": "ef4b27d7e8948f7fe22511f9e74b5a2ae35c95ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
