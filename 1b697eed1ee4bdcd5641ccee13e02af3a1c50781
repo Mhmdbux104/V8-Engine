@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02b9b1e8_5483a5e3",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-24T13:11:30Z",
+      "side": 1,
+      "message": "Suddenly, this seems to be an unused code.",
+      "revId": "1b697eed1ee4bdcd5641ccee13e02af3a1c50781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b770bad_11b9b713",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-24T13:11:30Z",
+      "side": 1,
+      "message": "Maybe\nif (old_map.is_identical_to(new_map)) {\n  if (!new_map-\u003eis_dictionary_map()) {\n    new_map \u003d Map::PrepareForDataProperty(...);\n    // Update the property details if the representation was None.\n    if (constness() !\u003d ...) {\n       ...\n    }\n  }\n  return;\n}",
+      "revId": "1b697eed1ee4bdcd5641ccee13e02af3a1c50781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
