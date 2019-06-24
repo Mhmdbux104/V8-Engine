@@ -16,6 +16,24 @@
       "revId": "f921d1a1cdca20b538810d5b5625cb540cdeb732",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4bf54bd_24b0e489",
+        "filename": "tools/clusterfuzz/v8_foozzie.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-06-24T12:10:10Z",
+      "side": 1,
+      "message": "This is added with 35% probability to any second run in any experiment. Not sure if it makes sense everywhere. You could also split existing experiments like this one:\nhttps://cs.chromium.org/chromium/src/v8/tools/clusterfuzz/v8_fuzz_config.py?l\u003d14\ni.e. add another experiement \u0027ignition\u0027 vs. \u0027ignition_turbo_no_lazy_feedback\u0027 and adjust the probabilities accordingly.\n\nThe way you did it now works as well, but: You might get the flag assigned twice in those experiments where the second run already has the flag defined. Also: The list here is fragile in regards to bisection. The RNG only uses one seed and if somebody ever removes an item from the list above, the bisection might get confused.\n\nNote, this is for correctness comparisons only. If you want to pass the flags for other clusterfuzz testing, I have to add it manually.",
+      "parentUuid": "68454db1_da37dc30",
+      "revId": "f921d1a1cdca20b538810d5b5625cb540cdeb732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
