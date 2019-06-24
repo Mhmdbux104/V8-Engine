@@ -46,6 +46,30 @@
       "revId": "6e91f1b102426940074d1d7e7a1dd7a97d45a250",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8a115e98_34523a2d",
+        "filename": "src/heap/heap-write-barrier.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-06-24T10:37:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4076101f_63f95428",
+      "range": {
+        "startLine": 48,
+        "startChar": 16,
+        "endLine": 48,
+        "endChar": 37
+      },
+      "revId": "6e91f1b102426940074d1d7e7a1dd7a97d45a250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
