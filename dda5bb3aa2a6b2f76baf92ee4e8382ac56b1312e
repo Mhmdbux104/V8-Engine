@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "678ab5a6_3850d440",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1355,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-24T12:27:54Z",
+      "side": 1,
+      "message": "How about doing bytecodes_.reserve(length) first (also below for constant pool).",
+      "revId": "dda5bb3aa2a6b2f76baf92ee4e8382ac56b1312e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5b6dd27_fb8f2a48",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2717,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-24T12:27:54Z",
+      "side": 1,
+      "message": "I think this can do\n  CHECK_EQ(broker()-\u003emode(), JSHeapBroker::kSerializing);",
+      "revId": "dda5bb3aa2a6b2f76baf92ee4e8382ac56b1312e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12ae49c7_15a81040",
+        "filename": "src/interpreter/bytecode-array-random-iterator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-24T12:27:54Z",
+      "side": 1,
+      "message": "Nit: Add newline in between, like in the two other files",
+      "revId": "dda5bb3aa2a6b2f76baf92ee4e8382ac56b1312e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
