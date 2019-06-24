@@ -91,6 +91,7 @@ LookupIterator LookupIterator::ForTransitionHandler(
     // This map is not a valid transition handler, so full lookup is required.
     return LookupIterator(isolate, receiver, name);
   }
+  DCHECK(!transition_map->is_deprecated());
 
   PropertyDetails details = PropertyDetails::Empty();
   bool has_property;
@@ -117,6 +118,7 @@ LookupIterator LookupIterator::ForTransitionHandler(
         Map::PrepareForDataProperty(isolate, transition_map, descriptor_number,
                                     PropertyConstness::kConst, value);
     // Reload information; this is no-op if nothing changed.
+    DCHECK(!new_map->is_dictionary_map());
     it.property_details_ =
         new_map->instance_descriptors().GetDetails(descriptor_number);
     it.transition_ = new_map;
@@ -474,7 +476,6 @@ void LookupIterator::PrepareForDataProperty(Handle<Object> value) {
                                   value, property_details_);
     return;
   }
-  if (!holder_obj->HasFastProperties()) return;
 
   PropertyConstness new_constness = PropertyConstness::kConst;
   if (constness() == PropertyConstness::kConst) {
@@ -486,8 +487,12 @@ void LookupIterator::PrepareForDataProperty(Handle<Object> value) {
   }
 
   Handle<Map> old_map(holder_obj->map(), isolate_);
-  Handle<Map> new_map = Map::PrepareForDataProperty(
-      isolate(), old_map, descriptor_number(), new_constness, value);
+
+  Handle<Map> new_map = Map::Update(isolate_, old_map);
+  if (!new_map->is_dictionary_map()) {
+    new_map = Map::PrepareForDataProperty(
+        isolate(), new_map, descriptor_number(), new_constness, value);
+  }
 
   if (old_map.is_identical_to(new_map)) {
     // Update the property details if the representation was None.
