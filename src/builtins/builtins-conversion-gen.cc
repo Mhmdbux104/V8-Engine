@@ -424,13 +424,13 @@ TF_BUILTIN(ToObject, CodeStubAssembler) {
       native_context, constructor_function_index_var.value());
   Node* initial_map =
       LoadObjectField(constructor, JSFunction::kPrototypeOrInitialMapOffset);
-  Node* js_value = Allocate(JSValue::kSize);
+  Node* js_value = Allocate(JSPrimitiveWrapper::kSize);
   StoreMapNoWriteBarrier(js_value, initial_map);
-  StoreObjectFieldRoot(js_value, JSValue::kPropertiesOrHashOffset,
+  StoreObjectFieldRoot(js_value, JSPrimitiveWrapper::kPropertiesOrHashOffset,
                        RootIndex::kEmptyFixedArray);
   StoreObjectFieldRoot(js_value, JSObject::kElementsOffset,
                        RootIndex::kEmptyFixedArray);
-  StoreObjectField(js_value, JSValue::kValueOffset, object);
+  StoreObjectField(js_value, JSPrimitiveWrapper::kValueOffset, object);
   Return(js_value);
 
   BIND(&if_noconstructor);
