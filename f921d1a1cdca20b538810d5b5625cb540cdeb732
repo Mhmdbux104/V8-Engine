@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68454db1_da37dc30",
+        "filename": "tools/clusterfuzz/v8_foozzie.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-06-24T10:37:57Z",
+      "side": 1,
+      "message": "Michael, is this the right way to fuzz with --no-lazy-feedback-allocation with 35% chance as discussed in this bug: crbug.com/v8/9342.",
+      "revId": "f921d1a1cdca20b538810d5b5625cb540cdeb732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
