@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "393b764d_2e18271a",
+        "filename": "tools/turbolizer/src/sequence-view.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-06-24T14:28:05Z",
+      "side": 1,
+      "message": "Perhaps move this into a utility in utils.ts that is used to escape html content?",
+      "range": {
+        "startLine": 145,
+        "startChar": 41,
+        "endLine": 145,
+        "endChar": 42
+      },
+      "revId": "c60a6d66359922d73a9112e11a6fda10310d7ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
