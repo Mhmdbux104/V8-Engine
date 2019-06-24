@@ -22,6 +22,30 @@
       "revId": "ef4b27d7e8948f7fe22511f9e74b5a2ae35c95ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb34b501_e88815da",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-06-24T10:41:12Z",
+      "side": 1,
+      "message": "The MU computation results in the following:\n  [1:0x3304747fb000]    10267 ms: Embedder mutator utilization \u003d 1.000 (mutator_speed\u003d1, gc_speed\u003d0)\n\nIf we keep the conservative speed we have:\n  [1:0x334e8c8af000]     8723 ms: Embedder mutator utilization \u003d 1.000 (mutator_speed\u003d1, gc_speed\u003d131072)\n\nI found the “gc_speed\u003d0” easier to reason about. Want me to change it back?",
+      "parentUuid": "0e37c512_35ecaf22",
+      "range": {
+        "startLine": 967,
+        "startChar": 9,
+        "endLine": 967,
+        "endChar": 33
+      },
+      "revId": "ef4b27d7e8948f7fe22511f9e74b5a2ae35c95ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
