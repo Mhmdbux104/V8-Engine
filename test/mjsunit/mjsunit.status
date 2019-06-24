@@ -241,6 +241,13 @@
 
   # BUG(v8:9260)
   'tools/profviz': [SKIP],
+<<<<<<< HEAD   (24c684 Version 7.6.303.16)
+=======
+
+  # Test doesn't work on 32-bit architectures (it would require a
+  # regexp pattern with too many captures).
+  'regress/regress-976627': [FAIL, ['arch == x64 or arch == arm64', PASS]],
+>>>>>>> CHANGE (4c1569 [regexp] Allow JSRegExpResult allocations in large object sp)
 }],  # ALWAYS
 
 ['novfp3 == True', {
