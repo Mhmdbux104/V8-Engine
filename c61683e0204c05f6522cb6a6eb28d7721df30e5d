@@ -52,6 +52,24 @@
       "revId": "c61683e0204c05f6522cb6a6eb28d7721df30e5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af8dcd7c_73b947da",
+        "filename": "test/cctest/test-inspector.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2019-06-24T17:00:42Z",
+      "side": 1,
+      "message": "Got u. Thanks for the tip! I can submit another CL to fix that up. @Johannes Henkel, wdyt? Do you need to also test for `fromUTF8`?",
+      "parentUuid": "efa6405e_153eab8b",
+      "revId": "c61683e0204c05f6522cb6a6eb28d7721df30e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
