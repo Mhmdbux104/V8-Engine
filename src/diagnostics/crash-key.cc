@@ -33,7 +33,9 @@ static CrashKeyInstance crash_keys[] = {
 };
 
 void AddCrashKey(int id, const char* name, uintptr_t value) {
-  static int current = 0;
+  static std::atomic<int> last{-1};
+  int current = last++;
+
   if (current > kMaxCrashKeysCount) {
     return;
   }
