@@ -16,6 +16,24 @@
       "revId": "69081763aed8eb759a80ef7090a7bfe153688935",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a501667_9d8c3ac7",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1025,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-06-24T13:59:14Z",
+      "side": 1,
+      "message": "Looks like it. The end result is that code.unchecked_relocation_info().length() \u003d\u003d 0 at this point, so the RelocIterator is done() right after construction.\n\nI agree that this patch effectively disables the sanity check, which doesn\u0027t seem right. If it\u0027s intentional that ARM builtins don\u0027t have RelocInfo, then maybe ARM should be included in the #ifdef list in line 1046?",
+      "parentUuid": "52b0bdab_11041193",
+      "revId": "69081763aed8eb759a80ef7090a7bfe153688935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
