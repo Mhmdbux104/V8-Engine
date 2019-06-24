@@ -965,7 +965,7 @@ double GCTracer::EmbedderSpeedInBytesPerMillisecond() const {
   if (recorded_embedder_speed_ != 0.0) {
     return recorded_embedder_speed_;
   }
-  return kConservativeSpeedInBytesPerMillisecond;
+  return 0;
 }
 
 double GCTracer::ScavengeSpeedInBytesPerMillisecond(
