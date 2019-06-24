@@ -22,6 +22,30 @@
       "revId": "6e91f1b102426940074d1d7e7a1dd7a97d45a250",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4076101f_63f95428",
+        "filename": "src/heap/heap-write-barrier.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-24T10:15:25Z",
+      "side": 1,
+      "message": "Only because the other Get[Isolate/Heap] functions are defined here. I think it makes sense to keep them together.\n\nHow about landing this first: https://chromium-review.googlesource.com/c/v8/v8/+/1672935 ?",
+      "parentUuid": "7cc7d757_10a7b65c",
+      "range": {
+        "startLine": 48,
+        "startChar": 16,
+        "endLine": 48,
+        "endChar": 37
+      },
+      "revId": "6e91f1b102426940074d1d7e7a1dd7a97d45a250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
