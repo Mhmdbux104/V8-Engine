@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb1c4369_0c80171a",
+        "filename": "test/cctest/test-inspector.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-06-24T10:46:24Z",
+      "side": 1,
+      "message": "nit: you can create a char16_t[] literal with u\"Hello, ...\" syntax.",
+      "revId": "c61683e0204c05f6522cb6a6eb28d7721df30e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
