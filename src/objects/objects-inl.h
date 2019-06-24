@@ -298,27 +298,33 @@ bool HeapObject::IsAbstractCode() const {
 }
 
 bool HeapObject::IsStringWrapper() const {
-  return IsJSValue() && JSValue::cast(*this).value().IsString();
+  return IsJSPrimitiveWrapper() &&
+         JSPrimitiveWrapper::cast(*this).value().IsString();
 }
 
 bool HeapObject::IsBooleanWrapper() const {
-  return IsJSValue() && JSValue::cast(*this).value().IsBoolean();
+  return IsJSPrimitiveWrapper() &&
+         JSPrimitiveWrapper::cast(*this).value().IsBoolean();
 }
 
 bool HeapObject::IsScriptWrapper() const {
-  return IsJSValue() && JSValue::cast(*this).value().IsScript();
+  return IsJSPrimitiveWrapper() &&
+         JSPrimitiveWrapper::cast(*this).value().IsScript();
 }
 
 bool HeapObject::IsNumberWrapper() const {
-  return IsJSValue() && JSValue::cast(*this).value().IsNumber();
+  return IsJSPrimitiveWrapper() &&
+         JSPrimitiveWrapper::cast(*this).value().IsNumber();
 }
 
 bool HeapObject::IsBigIntWrapper() const {
-  return IsJSValue() && JSValue::cast(*this).value().IsBigInt();
+  return IsJSPrimitiveWrapper() &&
+         JSPrimitiveWrapper::cast(*this).value().IsBigInt();
 }
 
 bool HeapObject::IsSymbolWrapper() const {
-  return IsJSValue() && JSValue::cast(*this).value().IsSymbol();
+  return IsJSPrimitiveWrapper() &&
+         JSPrimitiveWrapper::cast(*this).value().IsSymbol();
 }
 
 bool HeapObject::IsJSArrayBufferView() const {

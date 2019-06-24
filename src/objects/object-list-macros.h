@@ -160,7 +160,7 @@ class ZoneForwardList;
   V(JSSloppyArgumentsObject)                   \
   V(JSStringIterator)                          \
   V(JSTypedArray)                              \
-  V(JSValue)                                   \
+  V(JSPrimitiveWrapper)                        \
   V(JSWeakRef)                                 \
   V(JSWeakCollection)                          \
   V(JSFinalizationGroup)                       \

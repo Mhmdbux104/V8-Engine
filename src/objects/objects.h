@@ -61,7 +61,7 @@
 //         - JSGeneratorObject
 //         - JSGlobalObject
 //         - JSGlobalProxy
-//         - JSValue
+//         - JSPrimitiveWrapper
 //           - JSDate
 //         - JSMessageObject
 //         - JSModuleNamespace

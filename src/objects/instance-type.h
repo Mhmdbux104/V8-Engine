@@ -440,7 +440,7 @@ V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
   V(JSSet, JS_SET_TYPE)                                                      \
   V(JSStringIterator, JS_STRING_ITERATOR_TYPE)                               \
   V(JSTypedArray, JS_TYPED_ARRAY_TYPE)                                       \
-  V(JSValue, JS_VALUE_TYPE)                                                  \
+  V(JSPrimitiveWrapper, JS_VALUE_TYPE)                                       \
   V(JSFinalizationGroup, JS_FINALIZATION_GROUP_TYPE)                         \
   V(JSFinalizationGroupCleanupIterator,                                      \
     JS_FINALIZATION_GROUP_CLEANUP_ITERATOR_TYPE)                             \
