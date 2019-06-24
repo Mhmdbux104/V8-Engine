@@ -1012,6 +1012,7 @@ void DebugEvaluate::VerifyTransitiveBuiltins(Isolate* isolate) {
   // TODO(yangguo): also check runtime calls.
   bool failed = false;
   bool sanity_check = false;
+  int num_rinfo = 0;
   for (int i = 0; i < Builtins::builtin_count; i++) {
     Builtins::Name caller = static_cast<Builtins::Name>(i);
     DebugInfo::SideEffectState state = BuiltinGetSideEffectState(caller);
@@ -1021,6 +1022,7 @@ void DebugEvaluate::VerifyTransitiveBuiltins(Isolate* isolate) {
                RelocInfo::ModeMask(RelocInfo::RELATIVE_CODE_TARGET);
 
     for (RelocIterator it(code, mode); !it.done(); it.next()) {
+      num_rinfo++;
       RelocInfo* rinfo = it.rinfo();
       DCHECK(RelocInfo::IsCodeTargetMode(rinfo->rmode()));
       Code callee_code = isolate->heap()->GcSafeFindCodeForInnerPointer(
@@ -1049,7 +1051,7 @@ void DebugEvaluate::VerifyTransitiveBuiltins(Isolate* isolate) {
   // TODO(mips): Add PC relative code to MIPS64.
   USE(sanity_check);
 #else
-  CHECK(sanity_check);
+  if (num_rinfo > 0) CHECK(sanity_check);
 #endif
 }
 #endif  // DEBUG
