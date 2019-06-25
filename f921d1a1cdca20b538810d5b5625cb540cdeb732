@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a06205b8_cbe81bc2",
+        "filename": "tools/clusterfuzz/v8_foozzie.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-06-25T08:58:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e510fe1a_7dec4cb4",
+      "revId": "f921d1a1cdca20b538810d5b5625cb540cdeb732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68454db1_da37dc30",
         "filename": "tools/clusterfuzz/v8_foozzie.py",
         "patchSetId": 2
@@ -69,6 +87,24 @@
       "revId": "f921d1a1cdca20b538810d5b5625cb540cdeb732",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87ffec06_a3470ace",
+        "filename": "tools/clusterfuzz/v8_foozzie.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-06-25T08:58:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a828c48_fbf02eee",
+      "revId": "f921d1a1cdca20b538810d5b5625cb540cdeb732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
