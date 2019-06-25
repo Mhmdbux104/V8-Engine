@@ -22,6 +22,30 @@
       "revId": "cc21e58d307a43df796d641be799fb1875a8349c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc4fde73_9e1d0967",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-25T10:14:06Z",
+      "side": 0,
+      "message": "There are ~50 usages left.",
+      "parentUuid": "4fa4e1c0_221365c8",
+      "range": {
+        "startLine": 577,
+        "startChar": 36,
+        "endLine": 577,
+        "endChar": 46
+      },
+      "revId": "cc21e58d307a43df796d641be799fb1875a8349c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
