@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5abf1e5b_dffee8bc",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2544,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-06-25T09:15:57Z",
+      "side": 1,
+      "message": "this \"inline\" keyword is redundant (this function is implicitly inline since it\u0027s defined within the declaration or the class).",
+      "range": {
+        "startLine": 2544,
+        "startChar": 2,
+        "endLine": 2544,
+        "endChar": 8
+      },
+      "revId": "d29b85bfa7852b86edd81cd3090c1c5169b56f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30d9cc74_fc6a27d9",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-06-25T09:15:57Z",
+      "side": 1,
+      "message": "typo: lattice",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 14
+      },
+      "revId": "d29b85bfa7852b86edd81cd3090c1c5169b56f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
