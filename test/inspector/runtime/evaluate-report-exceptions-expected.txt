@@ -1,0 +1,39 @@
+Tests Runtime.evaluate reports exceptions when reportExceptions is true.
+> evaluate without reportExceptions
+result: caught exception
+> evaluate without reportExceptions
+{
+    method : Runtime.exceptionThrown
+    params : {
+        exceptionDetails : {
+            columnNumber : 0
+            exception : {
+                type : string
+                value : reported exception
+            }
+            exceptionId : <exceptionId>
+            executionContextId : <executionContextId>
+            lineNumber : 0
+            stackTrace : {
+                callFrames : [
+                    [0] : {
+                        columnNumber : 0
+                        functionName : 
+                        lineNumber : 0
+                        scriptId : <scriptId>
+                        url : 
+                    }
+                ]
+            }
+            text : Uncaught reported exception
+        }
+        timestamp : <timestamp>
+    }
+}
+result: reported exception
+> evaluate with both reportExceptions and silent
+{
+    error : {
+        code : -32602
+        message : silent and reportExceptions can't be both true
+    }
