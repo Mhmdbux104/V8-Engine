@@ -46,6 +46,30 @@
       "revId": "7dd31268e3dd24e37b41051917df09e26f0e938f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "593dbb43_42c8a36e",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1469,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-06-25T14:24:12Z",
+      "side": 1,
+      "message": "As discussed offline, I start the timer later now, during PrepareAndStartCompile. This excludes decoding and anything else that happens before actually starting compilation. Thanks for suggesting that!",
+      "parentUuid": "f1cb2c53_ed309073",
+      "range": {
+        "startLine": 1469,
+        "startChar": 15,
+        "endLine": 1469,
+        "endChar": 17
+      },
+      "revId": "7dd31268e3dd24e37b41051917df09e26f0e938f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
