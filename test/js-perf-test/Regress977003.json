@@ -1,0 +1,25 @@
+{
+  "owners": ["ftang@chromium.org"],
+  "name": "Regress977003",
+  "run_count": 3,
+  "run_count_arm": 1,
+  "run_count_arm64": 1,
+  "timeout": 120,
+  "timeout_arm64": 240,
+  "units": "score",
+  "total": true,
+  "resources": ["base.js"],
+  "tests": [
+    {
+      "name": "Regress977003",
+      "path": ["Regress977003"],
+      "main": "run.js",
+      "resources": [ "regression977003.js" ],
+      "results_regexp": "^%s\\-Regress977003\\(Score\\): (.+)$",
+      "flags": [],
+      "tests": [
+        {"name": "Regress977003"}
+      ]
+    }
+  ]
+}
