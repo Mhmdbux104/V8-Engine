@@ -52,6 +52,24 @@
       "revId": "b60f1f60aa8a63f3ca629d8f8a2bb2d9cbd9d351",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "473be7e2_596b9d68",
+        "filename": "test/message/fail/import-blah-module.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-06-25T11:02:14Z",
+      "side": 1,
+      "message": "ughhhh .mjs didn\u0027t work, that was pointless. renaming back to .js",
+      "parentUuid": "524f7393_88922ca1",
+      "revId": "b60f1f60aa8a63f3ca629d8f8a2bb2d9cbd9d351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
