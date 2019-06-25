@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8992a160_067e6dae",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2544,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-06-25T12:02:48Z",
+      "side": 1,
+      "message": "This looks like a merge error (it adds back the \"inline\" keyword).",
+      "revId": "1db949d33ecd2cfd1fac7baf30d92e15cf32c2b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
