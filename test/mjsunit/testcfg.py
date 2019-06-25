@@ -43,7 +43,6 @@ except NameError:  # Python 3
 FILES_PATTERN = re.compile(r"//\s+Files:(.*)")
 ENV_PATTERN = re.compile(r"//\s+Environment Variables:(.*)")
 SELF_SCRIPT_PATTERN = re.compile(r"//\s+Env: TEST_FILE_NAME")
-MODULE_PATTERN = re.compile(r"^// MODULE$", flags=re.MULTILINE)
 NO_HARNESS_PATTERN = re.compile(r"^// NO HARNESS$", flags=re.MULTILINE)
 
 
@@ -114,15 +113,10 @@ class TestCase(testcase.D8TestCase):
     if self.suite.framework_name == 'num_fuzzer':
       mjsunit_files.append(os.path.join(self.suite.root, "mjsunit_numfuzz.js"))
 
-    files_suffix = []
-    if MODULE_PATTERN.search(source):
-      files_suffix.append("--module")
-    files_suffix.append(testfilename)
-
     self._source_files = files
     self._source_flags = self._parse_source_flags(source)
     self._mjsunit_files = mjsunit_files
-    self._files_suffix = files_suffix
+    self._files_suffix = [testfilename]
     self._env = self._parse_source_env(source)
 
   def _parse_source_env(self, source):
