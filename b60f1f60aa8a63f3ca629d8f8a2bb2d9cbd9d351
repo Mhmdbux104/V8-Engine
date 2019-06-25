@@ -70,6 +70,24 @@
       "revId": "b60f1f60aa8a63f3ca629d8f8a2bb2d9cbd9d351",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b008fc3e_c7fdc43f",
+        "filename": "test/message/fail/import-blah-module.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-06-25T11:38:32Z",
+      "side": 1,
+      "message": "https://bugs.chromium.org/p/v8/issues/detail?id\u003d9395\n\nFix by tmrts@ in flight: https://chromium-review.googlesource.com/c/v8/v8/+/1675961",
+      "parentUuid": "473be7e2_596b9d68",
+      "revId": "b60f1f60aa8a63f3ca629d8f8a2bb2d9cbd9d351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
