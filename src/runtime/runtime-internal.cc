@@ -297,6 +297,19 @@ RUNTIME_FUNCTION(Runtime_AllocateInYoungGeneration) {
                                               AllocationType::kYoung);
 }
 
+// This differs from AllocateInYoungGeneration in that it disallows LO-space
+// allocations.
+RUNTIME_FUNCTION(Runtime_AllocateRegularInYoungGeneration) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  CONVERT_SMI_ARG_CHECKED(size, 0);
+  CHECK(IsAligned(size, kTaggedSize));
+  CHECK_GT(size, 0);
+  CHECK(size <= kMaxRegularHeapObjectSize);
+  return *isolate->factory()->NewFillerObject(size, false,
+                                              AllocationType::kYoung);
+}
+
 RUNTIME_FUNCTION(Runtime_AllocateInOldGeneration) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());

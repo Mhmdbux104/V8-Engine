@@ -815,6 +815,14 @@ TF_BUILTIN(AllocateInYoungGeneration, CodeStubAssembler) {
                   SmiFromIntPtr(requested_size));
 }
 
+TF_BUILTIN(AllocateRegularInYoungGeneration, CodeStubAssembler) {
+  TNode<IntPtrT> requested_size =
+      UncheckedCast<IntPtrT>(Parameter(Descriptor::kRequestedSize));
+
+  TailCallRuntime(Runtime::kAllocateRegularInYoungGeneration,
+                  NoContextConstant(), SmiFromIntPtr(requested_size));
+}
+
 TF_BUILTIN(AllocateInOldGeneration, CodeStubAssembler) {
   TNode<IntPtrT> requested_size =
       UncheckedCast<IntPtrT>(Parameter(Descriptor::kRequestedSize));

@@ -204,6 +204,7 @@ namespace internal {
   F(AccessCheck, 1, 1)                               \
   F(AllocateByteArray, 1, 1)                         \
   F(AllocateInYoungGeneration, 1, 1)                 \
+  F(AllocateRegularInYoungGeneration, 1, 1)          \
   F(AllocateInOldGeneration, 2, 1)                   \
   F(AllocateSeqOneByteString, 1, 1)                  \
   F(AllocateSeqTwoByteString, 1, 1)                  \
