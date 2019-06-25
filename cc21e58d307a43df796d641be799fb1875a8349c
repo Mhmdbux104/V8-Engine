@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4fa4e1c0_221365c8",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-06-25T08:13:22Z",
+      "side": 0,
+      "message": "how close are we to getting rid of this macro entirely?",
+      "range": {
+        "startLine": 577,
+        "startChar": 36,
+        "endLine": 577,
+        "endChar": 46
+      },
+      "revId": "cc21e58d307a43df796d641be799fb1875a8349c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
