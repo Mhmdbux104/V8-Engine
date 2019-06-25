@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf3833ca_fcbb14a6",
+        "filename": "test/message/fail/import-blah-script.out",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-25T09:48:28Z",
+      "side": 1,
+      "message": "Here we are parsing an expression, not a statement, so the message is a little misleading. I think in this case we should print the same error as for import-blah-module.mjs. But I can see that this is not so easy to achieve.",
+      "revId": "422e46f8f2b682481d3d3ae17b40d2b90da9cc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
