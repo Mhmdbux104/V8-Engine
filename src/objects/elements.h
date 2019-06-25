@@ -22,7 +22,8 @@ class ElementsAccessor {
   virtual ~ElementsAccessor() = default;
 
   // Returns a shared ElementsAccessor for the specified ElementsKind.
-  static ElementsAccessor* ForKind(ElementsKind elements_kind) {
+  V8_EXPORT_PRIVATE static ElementsAccessor* ForKind(
+      ElementsKind elements_kind) {
     DCHECK_LT(static_cast<int>(elements_kind), kElementsKindCount);
     return elements_accessors_[elements_kind];
   }
