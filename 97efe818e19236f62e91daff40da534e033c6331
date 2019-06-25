@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "543874b9_ba829894",
+        "filename": "include/v8.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1331,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-06-25T22:55:49Z",
+      "side": 1,
+      "message": "We had this here in the initial design thinking it might be needed for that reason, but didn\u0027t end up using it and just switched it back to void.  I\u0027ve pulled that update into this review.",
+      "parentUuid": "87984d41_5cf1ed8f",
+      "revId": "97efe818e19236f62e91daff40da534e033c6331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4141d65_c1cb8f1e",
         "filename": "src/diagnostics/objects-debug.cc",
         "patchSetId": 12
@@ -33,6 +51,24 @@
       "revId": "97efe818e19236f62e91daff40da534e033c6331",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15313bc6_3af8082b",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1587,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-06-25T22:55:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4141d65_c1cb8f1e",
+      "revId": "97efe818e19236f62e91daff40da534e033c6331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "cddd88fa_b3ba34f9",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1763,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-06-25T22:55:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bec9a34_621c2a52",
+      "range": {
+        "startLine": 1763,
+        "startChar": 19,
+        "endLine": 1763,
+        "endChar": 37
+      },
+      "revId": "97efe818e19236f62e91daff40da534e033c6331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da31d626_e3b096c6",
         "filename": "src/diagnostics/objects-printer.cc",
         "patchSetId": 12
@@ -73,6 +133,24 @@
       "revId": "97efe818e19236f62e91daff40da534e033c6331",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03595ab4_383ce809",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1768,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-06-25T22:55:49Z",
+      "side": 1,
+      "message": "I tried this out but hit issues with the generated file objects-printer-tq.cc not containing the right #include to define the module classes.  If I have time later I\u0027ll see if I can figure out how this is working for the other types in that file, but for now I\u0027ll leave things as-is.",
+      "parentUuid": "da31d626_e3b096c6",
+      "revId": "97efe818e19236f62e91daff40da534e033c6331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "d2d26d5b_2358cc92",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3077,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-06-25T22:55:49Z",
+      "side": 1,
+      "message": "I\u0027ve added it.",
+      "parentUuid": "d64dbff9_b279d967",
+      "revId": "97efe818e19236f62e91daff40da534e033c6331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ada1ea5_19dc2943",
         "filename": "src/heap/factory.h",
         "patchSetId": 12
@@ -107,6 +203,24 @@
       "revId": "97efe818e19236f62e91daff40da534e033c6331",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "665217c0_b3966717",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-06-25T22:55:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ada1ea5_19dc2943",
+      "revId": "97efe818e19236f62e91daff40da534e033c6331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -127,6 +241,24 @@
     },
     {
       "key": {
+        "uuid": "3a59cd6b_ba996f99",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-06-25T22:55:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4af9c5b2_ee1fd9b0",
+      "revId": "97efe818e19236f62e91daff40da534e033c6331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bafd2577_e6e78f6e",
         "filename": "src/objects/synthetic-module.cc",
         "patchSetId": 12
@@ -141,6 +273,24 @@
       "revId": "97efe818e19236f62e91daff40da534e033c6331",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58821721_e8f22a3b",
+        "filename": "src/objects/synthetic-module.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-06-25T22:55:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bafd2577_e6e78f6e",
+      "revId": "97efe818e19236f62e91daff40da534e033c6331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -161,6 +311,24 @@
     },
     {
       "key": {
+        "uuid": "926d5dd6_e2940b1a",
+        "filename": "src/objects/synthetic-module.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-06-25T22:55:49Z",
+      "side": 1,
+      "message": "Nice catch.",
+      "parentUuid": "fc2e739d_f0d33a0d",
+      "revId": "97efe818e19236f62e91daff40da534e033c6331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b33fcb00_ec4bd35a",
         "filename": "src/objects/synthetic-module.cc",
         "patchSetId": 12
@@ -175,6 +343,24 @@
       "revId": "97efe818e19236f62e91daff40da534e033c6331",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d89f2224_86acf36a",
+        "filename": "src/objects/synthetic-module.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-06-25T22:55:49Z",
+      "side": 1,
+      "message": "Added comment prohibiting duplicates above CreateSyntheticModule declaration in v8.h",
+      "parentUuid": "b33fcb00_ec4bd35a",
+      "revId": "97efe818e19236f62e91daff40da534e033c6331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -195,6 +381,24 @@
     },
     {
       "key": {
+        "uuid": "899763ed_41daadc9",
+        "filename": "src/objects/synthetic-module.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-06-25T22:55:49Z",
+      "side": 1,
+      "message": "I removed SyntheticModule::Reset.  One change here is that since the exports ObjectHashTable is now being cleared in Module::Reset, I\u0027m passing 0 for the at_least_space_for parameter since we don\u0027t have the real length unless we want to dig into the subtype for regular_exports().length()/export_names().length().  I think this is OK because my understanding is that after the module is Reset, we won\u0027t be inserting anything in this table anyway.",
+      "parentUuid": "633842bc_78d8130e",
+      "revId": "97efe818e19236f62e91daff40da534e033c6331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d734459_b2222ab8",
         "filename": "src/objects/synthetic-module.h",
         "patchSetId": 12
@@ -212,6 +416,24 @@
     },
     {
       "key": {
+        "uuid": "9e90c55a_82c39140",
+        "filename": "src/objects/synthetic-module.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-06-25T22:55:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d734459_b2222ab8",
+      "revId": "97efe818e19236f62e91daff40da534e033c6331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "130e74e1_9e16a1fe",
         "filename": "src/objects/synthetic-module.h",
         "patchSetId": 12
@@ -226,6 +448,24 @@
       "revId": "97efe818e19236f62e91daff40da534e033c6331",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59883898_81ed63c6",
+        "filename": "src/objects/synthetic-module.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-06-25T22:55:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "130e74e1_9e16a1fe",
+      "revId": "97efe818e19236f62e91daff40da534e033c6331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

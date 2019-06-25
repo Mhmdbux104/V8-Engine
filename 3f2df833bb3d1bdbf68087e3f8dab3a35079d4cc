@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "175bff91_10de7bb9",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-06-25T22:55:49Z",
+      "side": 0,
+      "message": "Added a field to SyntheticModule for an embedder-provided name.",
+      "parentUuid": "c79157c8_d4abac87",
+      "revId": "3f2df833bb3d1bdbf68087e3f8dab3a35079d4cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "443ddc2e_908a3599",
         "filename": "src/objects/module.cc",
         "patchSetId": 12
@@ -33,6 +51,24 @@
       "revId": "3f2df833bb3d1bdbf68087e3f8dab3a35079d4cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94a855cf_57ef22a7",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-06-25T22:55:49Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "443ddc2e_908a3599",
+      "revId": "3f2df833bb3d1bdbf68087e3f8dab3a35079d4cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
