@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b53e1c8_dc098167",
+        "filename": "src/objects/elements.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-25T14:46:35Z",
+      "side": 1,
+      "message": "This is because JSObject::GetElementsAccessor() now lives in -inl.h.",
+      "revId": "624a44d9c70520034669c8124e79bfca9c42230a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
