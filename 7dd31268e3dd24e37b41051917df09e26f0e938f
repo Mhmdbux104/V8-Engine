@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8818408b_c44affae",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1469,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-06-25T13:54:23Z",
+      "side": 1,
+      "message": "I think we should either measure the time from the creation of the CompilationState until the call of the {CompilationStateCallback}, or we measure the \"whole\" async compilation from the creation of the AsyncCompileJob until we resolve the compilation promise. At the moment this CL is a mix of both, which I think is not good.",
+      "range": {
+        "startLine": 1469,
+        "startChar": 15,
+        "endLine": 1469,
+        "endChar": 17
+      },
+      "revId": "7dd31268e3dd24e37b41051917df09e26f0e938f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
