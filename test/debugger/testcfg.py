@@ -9,7 +9,6 @@ from testrunner.local import testsuite
 from testrunner.objects import testcase
 
 FILES_PATTERN = re.compile(r"//\s+Files:(.*)")
-MODULE_PATTERN = re.compile(r"^// MODULE$", flags=re.MULTILINE)
 
 
 class TestLoader(testsuite.JSTestLoader):
@@ -51,8 +50,6 @@ class TestCase(testcase.D8TestCase):
     files.append(os.path.join(self.suite.root, "test-api.js"))
     files.extend([os.path.normpath(os.path.join(self.suite.root, '..', '..', f))
                   for f in files_list])
-    if MODULE_PATTERN.search(source):
-      files.append("--module")
     files.append(os.path.join(self.suite.root, self.path + self._get_suffix()))
     return files
 
