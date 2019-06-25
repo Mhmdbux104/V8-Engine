@@ -1271,7 +1271,9 @@ AsyncCompileJob::AsyncCompileJob(
       wasm_lazy_compilation_(FLAG_wasm_lazy_compilation),
       bytes_copy_(std::move(bytes_copy)),
       wire_bytes_(bytes_copy_.get(), bytes_copy_.get() + length),
-      resolver_(std::move(resolver)) {
+      resolver_(std::move(resolver)),
+      start_time_(base::TimeTicks::IsHighResolution() ? base::TimeTicks::Now()
+                                                      : base::TimeTicks{}) {
   v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
   v8::Platform* platform = V8::GetCurrentPlatform();
   foreground_task_runner_ = platform->GetForegroundTaskRunner(v8_isolate);
@@ -1429,6 +1431,7 @@ void AsyncCompileJob::FinishCompile() {
     // TODO(wasm): compiling wrappers should be made async.
     CompileWrappers();
   }
+
   FinishModule();
 }
 
@@ -1468,6 +1471,20 @@ class AsyncCompileJob::CompilationStateCallback {
     switch (event) {
       case CompilationEvent::kFinishedBaselineCompilation:
         DCHECK(!last_event_.has_value());
+        // Sample compilation time (if a high-resolution clock is available;
+        // otherwise {job_->start_time_} will be Null).
+        if (!job_->start_time_.IsNull()) {
+          int64_t duration =
+              (base::TimeTicks::Now() - job_->start_time_).InMicroseconds();
+          auto* comp_state = Impl(job_->native_module_->compilation_state());
+          auto* counters = comp_state->counters();
+          TimedHistogram* histogram =
+              job_->stream_
+                  ? counters->wasm_async_compile_wasm_module_time()
+                  : counters->wasm_streaming_compile_wasm_module_time();
+          histogram->AddSample(static_cast<int>(duration));
+        }
+
         if (job_->DecrementAndCheckFinisherCount()) {
           job_->DoSync<CompileFinished>();
         }
