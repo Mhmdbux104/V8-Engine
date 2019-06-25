@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cfc68fe5_c7b4c60d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-06-25T17:36:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f19e005_81799446",
+      "revId": "ca6d12a5a77fdffdb93a8b7fe7fba485541127c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee6e9d2c_4fd76d08",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "e30884d6_6066abc2",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-06-25T17:36:19Z",
+      "side": 1,
+      "message": "Yes, it seems fine.",
+      "parentUuid": "ee6e9d2c_4fd76d08",
+      "revId": "ca6d12a5a77fdffdb93a8b7fe7fba485541127c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5d0dc2d_aa8afcb9",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 3
@@ -47,6 +83,30 @@
       "writtenOn": "2019-06-25T13:44:18Z",
       "side": 1,
       "message": "Can you do a small investigation (time-boxed) where we actually really use isolate here? It looks like this CL introduces the first use of {isolate} here. I wonder how many uses of isolate could actually be replaced by something else...\n\nIf we don\u0027t need the isolate anywhere, we could think about moving the whole task to a worker and off the main thread.",
+      "range": {
+        "startLine": 1832,
+        "startChar": 33,
+        "endLine": 1832,
+        "endChar": 47
+      },
+      "revId": "ca6d12a5a77fdffdb93a8b7fe7fba485541127c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea88325f_310ba950",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1832,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-06-25T17:36:19Z",
+      "side": 1,
+      "message": "I found one use of the isolate in particular that seems hard to replace. In {BuildJSToWasmWrapper} there is a call to {UndefinedConstant} which allocates a handle through the isolate. And now I am wondering if there is a risk that this handle is accessed by the background compile task... Any thought?",
+      "parentUuid": "e5d0dc2d_aa8afcb9",
       "range": {
         "startLine": 1832,
         "startChar": 33,
@@ -79,6 +139,30 @@
       "revId": "ca6d12a5a77fdffdb93a8b7fe7fba485541127c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70721181_d18b0c02",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2265,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-06-25T17:36:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86e7d18f_9a890ce7",
+      "range": {
+        "startLine": 2265,
+        "startChar": 33,
+        "endLine": 2265,
+        "endChar": 54
+      },
+      "revId": "ca6d12a5a77fdffdb93a8b7fe7fba485541127c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
