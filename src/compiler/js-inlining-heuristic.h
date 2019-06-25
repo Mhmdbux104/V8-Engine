@@ -52,7 +52,7 @@ class JSInliningHeuristic final : public AdvancedReducer {
     // inlining based on SharedFunctionInfo. This should be unified and the
     // above array should be switched to SharedFunctionInfo instead. Currently
     // we use {num_functions == 1 && functions[0].is_null()} as an indicator.
-    base::Optional<SharedFunctionInfoRef> shared_info;
+    base::Optional<SharedFunctionInfoRef> shared_infos[kMaxCallPolymorphism];
     int num_functions;
     Node* node = nullptr;     // The call site at which to inline.
     CallFrequency frequency;  // Relative frequency of this call site.
