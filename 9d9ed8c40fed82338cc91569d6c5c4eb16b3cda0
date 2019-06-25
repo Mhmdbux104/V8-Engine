@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8da35586_b3a90965",
+        "filename": "src/builtins/object.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-25T16:34:56Z",
+      "side": 1,
+      "message": "Change to objectJSReceiver but I don\u0027t think it matter though.",
+      "parentUuid": "d90c544b_1fc37557",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 17
+      },
+      "revId": "9d9ed8c40fed82338cc91569d6c5c4eb16b3cda0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d9eb768_40a4f620",
         "filename": "src/builtins/proxy-set-prototype-of.tq",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "9d9ed8c40fed82338cc91569d6c5c4eb16b3cda0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf188c4e_42740656",
+        "filename": "src/builtins/proxy-set-prototype-of.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-25T16:34:56Z",
+      "side": 1,
+      "message": "yes, added comment",
+      "parentUuid": "3d9eb768_40a4f620",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 18
+      },
+      "revId": "9d9ed8c40fed82338cc91569d6c5c4eb16b3cda0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
