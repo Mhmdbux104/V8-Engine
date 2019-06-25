@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87984d41_5cf1ed8f",
+        "filename": "include/v8.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1331,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-25T14:53:55Z",
+      "side": 1,
+      "message": "I suppose you want this to have thrown an exception when it returns an empty MaybeLocal?",
+      "revId": "97efe818e19236f62e91daff40da534e033c6331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bec9a34_621c2a52",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1763,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-25T14:53:55Z",
+      "side": 1,
+      "message": "SyntheticModule",
+      "range": {
+        "startLine": 1763,
+        "startChar": 19,
+        "endLine": 1763,
+        "endChar": 37
+      },
+      "revId": "97efe818e19236f62e91daff40da534e033c6331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d64dbff9_b279d967",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3077,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-25T14:53:55Z",
+      "side": 1,
+      "message": "Is that a big extension of this CL? If not, please add it here.",
+      "revId": "97efe818e19236f62e91daff40da534e033c6331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
