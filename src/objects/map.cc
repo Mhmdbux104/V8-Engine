@@ -1363,6 +1363,13 @@ int Map::NumberOfEnumerableProperties() const {
   return result;
 }
 
+bool Map::AllOwnDescriptorsAreEnumerable() const {
+  // Conservatively return false because we don't want to check if it is a
+  // dictionary map and do more complex computations.
+  if (NumberOfOwnDescriptors() == 0) return false;
+  return NumberOfEnumerableProperties() == NumberOfOwnDescriptors();
+}
+
 int Map::NextFreePropertyIndex() const {
   int number_of_own_descriptors = NumberOfOwnDescriptors();
   DescriptorArray descs = instance_descriptors();

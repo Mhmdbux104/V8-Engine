@@ -395,7 +395,17 @@ MaybeHandle<FixedArray> GetOwnKeysWithElements(Isolate* isolate,
 
 MaybeHandle<FixedArray> FastKeyAccumulator::GetKeys(
     GetKeysConversion keys_conversion) {
-  if (filter_ == ENUMERABLE_STRINGS) {
+  // We want to use fast path even when the filter_ is SKIP_SYMBOLS if all the
+  // properties on the receiver are enumerable properties. It is Ok to use the
+  // fast path here since GetKeysFast bails out to the slow path when there are
+  // elenents on the receiver. Handling this as a fast path here avoids passing
+  // wrong filter just to force a fast path. For example, GetOwnPropertyNames
+  // should return non-enumerable properties as well, but it would be nice to
+  // use the fast path if all properties on the receiver are enumerable
+  // properties.
+  if (filter_ == ENUMERABLE_STRINGS ||
+      (filter_ == SKIP_SYMBOLS &&
+       receiver_->map().AllOwnDescriptorsAreEnumerable())) {
     Handle<FixedArray> keys;
     if (GetKeysFast(keys_conversion).ToHandle(&keys)) {
       return keys;

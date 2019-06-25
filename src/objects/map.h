@@ -768,6 +768,10 @@ class Map : public HeapObject {
   // Returns the number of enumerable properties.
   int NumberOfEnumerableProperties() const;
 
+  // Returns true if all own descriptors are enumerable for non-dictionary
+  // maps. For dictionary mode objects it conservatively returns false
+  bool AllOwnDescriptorsAreEnumerable() const;
+
   DECL_CAST(Map)
 
   static inline int SlackForArraySize(int old_size, int size_limit);
