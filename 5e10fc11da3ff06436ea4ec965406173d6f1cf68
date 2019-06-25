@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "209a4b18_87129239",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-06-25T12:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17e21e7a_c0e05181",
+      "range": {
+        "startLine": 512,
+        "startChar": 11,
+        "endLine": 512,
+        "endChar": 41
+      },
+      "revId": "5e10fc11da3ff06436ea4ec965406173d6f1cf68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d88d0704_9894e3b0",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 13
@@ -45,6 +69,30 @@
       "revId": "5e10fc11da3ff06436ea4ec965406173d6f1cf68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48350a4a_5ef5c3f0",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1882,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-06-25T12:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d88d0704_9894e3b0",
+      "range": {
+        "startLine": 1882,
+        "startChar": 15,
+        "endLine": 1882,
+        "endChar": 36
+      },
+      "revId": "5e10fc11da3ff06436ea4ec965406173d6f1cf68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d8e7c004_1a438f3a",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-06-25T12:33:58Z",
+      "side": 1,
+      "message": "Good idea! However, I removed current_context_hints from the ephemeral_hints_ member and made it a stand-alone Hints member, so I don\u0027t need the CHECK now.",
+      "parentUuid": "8b25058e_3e38888d",
+      "range": {
+        "startLine": 185,
+        "startChar": 4,
+        "endLine": 185,
+        "endChar": 10
+      },
+      "revId": "5e10fc11da3ff06436ea4ec965406173d6f1cf68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09391e87_f089c429",
         "filename": "src/compiler/serializer-for-background-compilation.h",
         "patchSetId": 13
@@ -82,6 +154,30 @@
       "writtenOn": "2019-06-13T13:52:29Z",
       "side": 1,
       "message": "Could we call this MONSANTO_LIST then? :D",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 29
+      },
+      "revId": "5e10fc11da3ff06436ea4ec965406173d6f1cf68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2813dca1_4d7e1aea",
+        "filename": "src/compiler/serializer-for-background-compilation.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-06-25T12:33:58Z",
+      "side": 1,
+      "message": "LOL...! I\u0027ll leave that one for you...*they may be watching* ;)",
+      "parentUuid": "09391e87_f089c429",
       "range": {
         "startLine": 40,
         "startChar": 8,
@@ -114,6 +210,30 @@
       "revId": "5e10fc11da3ff06436ea4ec965406173d6f1cf68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c579bdef_d43d1be1",
+        "filename": "src/compiler/serializer-for-background-compilation.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-06-25T12:33:58Z",
+      "side": 1,
+      "message": "Cool, I went with ContextProcessingMode.",
+      "parentUuid": "a2decb6c_9def117f",
+      "range": {
+        "startLine": 390,
+        "startChar": 7,
+        "endLine": 390,
+        "endChar": 15
+      },
+      "revId": "5e10fc11da3ff06436ea4ec965406173d6f1cf68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

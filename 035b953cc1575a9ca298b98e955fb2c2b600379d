@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "48b5d4d4_cc86a563",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-06-25T12:33:58Z",
+      "side": 1,
+      "message": "Indeed, I\u0027ve passed depth but as discussed, we now take depth as a pointer and indicate how close we got.",
+      "parentUuid": "90cf2775_58c67d87",
+      "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3f75ec7_4ccd74ba",
         "filename": "src/compiler/js-context-specialization.cc",
         "patchSetId": 14
@@ -33,6 +51,24 @@
       "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1aab679_1387c0dd",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-06-25T12:33:58Z",
+      "side": 1,
+      "message": "Right. But now it might really not be true, because even if we serialized the context we may not have serialized this particular slot.",
+      "parentUuid": "f3f75ec7_4ccd74ba",
+      "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "f1f9970e_7de80783",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-06-25T12:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dff3a024_bc9939fd",
+      "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "49429ce8_1b99ac73",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 14
@@ -67,6 +121,24 @@
       "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "220d929e_9b7ee5f4",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-06-25T12:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49429ce8_1b99ac73",
+      "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "51b77670_1d08fee0",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-06-25T12:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1e3cf52_35fe19ed",
+      "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e96ee1f_836a4354",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 14
@@ -101,6 +191,24 @@
       "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9ee01bc_be3ecbff",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1918,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-06-25T12:33:58Z",
+      "side": 1,
+      "message": "Done, thanks, but the ContextRef should return base::Optional (unlike the *Data classes), so I made some adjustments. I also saw a bug in my on-heap version, where\n\n Object previous;\n for (int i \u003d 0; i \u003c n; i++) {\n   previous \u003d object()-\u003eprevious();\n }\n\nthis code won\u0027t walk up the chain due to the use of object() in the loop. So I fixed that too, have a quick look.",
+      "parentUuid": "5e96ee1f_836a4354",
+      "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "7b9882a9_69e9bb9c",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1921,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-06-25T12:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd89b6aa_834eaf23",
+      "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69fb73f4_f3c06eb2",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 14
@@ -135,6 +261,24 @@
       "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2038fcc2_3c028385",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1931,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-06-25T12:33:58Z",
+      "side": 1,
+      "message": "Thanks, I switched to using an ObjectData pointer here as per your advice.",
+      "parentUuid": "69fb73f4_f3c06eb2",
+      "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "cd54baa1_adeb3717",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2479,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-06-25T12:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49ac8fb5_2e8d14cd",
+      "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89091761_a5f09b29",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 14
@@ -169,6 +331,24 @@
       "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c61f972d_4b7034ab",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-06-25T12:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89091761_a5f09b29",
+      "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "dec2400a_c061b075",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-06-25T12:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c9601dc_5f343c13",
+      "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4340fca_f2bf5d2b",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 14
@@ -203,6 +401,24 @@
       "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "320bb4b3_36d61551",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-06-25T12:33:58Z",
+      "side": 1,
+      "message": "But at serialization time we are allowed to read the heap, right? It\u0027s all about reading the heap and harvesting it\u0027s information. I\u0027ll leave this for now...",
+      "parentUuid": "d4340fca_f2bf5d2b",
+      "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -223,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "e8601f48_93c3dd93",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-06-25T12:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4c5b464_bc4b81dd",
+      "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2517e407_9ea2897b",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 14
@@ -237,6 +471,24 @@
       "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d4ab1a9_f2ba32e1",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-06-25T12:33:58Z",
+      "side": 1,
+      "message": "I will make that CL, and address the TODO, thanks.",
+      "parentUuid": "2517e407_9ea2897b",
+      "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -257,6 +509,24 @@
     },
     {
       "key": {
+        "uuid": "4118893b_776adaf0",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-06-25T12:33:58Z",
+      "side": 1,
+      "message": "Indeed, I made it do so.",
+      "parentUuid": "73baea7e_0a4b0c1d",
+      "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4035ccc5_d82dc445",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 14
@@ -271,6 +541,24 @@
       "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed552a39_cccd5a28",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-06-25T12:33:58Z",
+      "side": 1,
+      "message": "Done on suggestions 1 and 2, with 3 deferred to the promised follow-on CL to address the TODO.",
+      "parentUuid": "4035ccc5_d82dc445",
+      "revId": "035b953cc1575a9ca298b98e955fb2c2b600379d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
