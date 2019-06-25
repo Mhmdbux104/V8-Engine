@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c79157c8_d4abac87",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-25T16:48:47Z",
+      "side": 0,
+      "message": "Please print something here. Perhaps the embedder should provide a string when creating the module?",
+      "revId": "3f2df833bb3d1bdbf68087e3f8dab3a35079d4cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "443ddc2e_908a3599",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-25T16:48:47Z",
+      "side": 0,
+      "message": "Same here.",
+      "revId": "3f2df833bb3d1bdbf68087e3f8dab3a35079d4cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

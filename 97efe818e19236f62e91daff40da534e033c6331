@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "e4141d65_c1cb8f1e",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1587,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-25T16:48:47Z",
+      "side": 1,
+      "message": "This could check that each element in export_names is a String. (Just a suggestion.)",
+      "revId": "97efe818e19236f62e91daff40da534e033c6331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8bec9a34_621c2a52",
         "filename": "src/diagnostics/objects-printer.cc",
         "patchSetId": 12
@@ -42,6 +59,23 @@
     },
     {
       "key": {
+        "uuid": "da31d626_e3b096c6",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1768,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-25T16:48:47Z",
+      "side": 1,
+      "message": "BTW, Torque can generate the Print functions too (search for @generatePrint). I\u0027m not familiar with it though.",
+      "revId": "97efe818e19236f62e91daff40da534e033c6331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d64dbff9_b279d967",
         "filename": "src/heap/factory.cc",
         "patchSetId": 12
@@ -53,6 +87,142 @@
       "writtenOn": "2019-06-25T14:53:55Z",
       "side": 1,
       "message": "Is that a big extension of this CL? If not, please add it here.",
+      "revId": "97efe818e19236f62e91daff40da534e033c6331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ada1ea5_19dc2943",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-25T16:48:47Z",
+      "side": 1,
+      "message": "No need for i::",
+      "revId": "97efe818e19236f62e91daff40da534e033c6331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4af9c5b2_ee1fd9b0",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-25T16:48:47Z",
+      "side": 1,
+      "message": "There\u0027s a SLOW_DCHECK inside the cast already, so I\u0027d say either remove this DCHECK or make it a CHECK. (Same elsewhere)",
+      "revId": "97efe818e19236f62e91daff40da534e033c6331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bafd2577_e6e78f6e",
+        "filename": "src/objects/synthetic-module.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-25T16:48:47Z",
+      "side": 1,
+      "message": "Please assign the lookup result to a variable and make the DCHECK a CHECK to catch lookups of invalid names.",
+      "revId": "97efe818e19236f62e91daff40da534e033c6331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc2e739d_f0d33a0d",
+        "filename": "src/objects/synthetic-module.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-25T16:48:47Z",
+      "side": 1,
+      "message": "The proposal\u0027s SetSyntheticModuleExport allows changing the value at any time so I don\u0027t think we can have such a DCHECK.",
+      "revId": "97efe818e19236f62e91daff40da534e033c6331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b33fcb00_ec4bd35a",
+        "filename": "src/objects/synthetic-module.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-25T16:48:47Z",
+      "side": 1,
+      "message": "Please make this a CHECK and add a comment to the API saying that there must be no duplicate names.",
+      "revId": "97efe818e19236f62e91daff40da534e033c6331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "633842bc_78d8130e",
+        "filename": "src/objects/synthetic-module.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-25T16:48:47Z",
+      "side": 1,
+      "message": "There\u0027s no need to touch export_names here.\n\nI\u0027m wondering if we shouldn\u0027t get rid of Reset for synthetic modules entirely.",
+      "revId": "97efe818e19236f62e91daff40da534e033c6331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d734459_b2222ab8",
+        "filename": "src/objects/synthetic-module.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-25T16:48:47Z",
+      "side": 1,
+      "message": "\"can define their own module types\" doesn\u0027t sound right to me.",
+      "revId": "97efe818e19236f62e91daff40da534e033c6331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "130e74e1_9e16a1fe",
+        "filename": "src/objects/synthetic-module.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-25T16:48:47Z",
+      "side": 1,
+      "message": "Please move to \u0027private:\u0027 section.",
       "revId": "97efe818e19236f62e91daff40da534e033c6331",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
