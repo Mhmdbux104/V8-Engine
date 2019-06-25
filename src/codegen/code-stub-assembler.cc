@@ -1174,7 +1174,7 @@ TNode<HeapObject> CodeStubAssembler::AllocateRaw(TNode<IntPtrT> size_in_bytes,
           CallRuntime(Runtime::kAllocateInOldGeneration, NoContextConstant(),
                       SmiTag(size_in_bytes), runtime_flags);
     } else {
-      result = CallRuntime(Runtime::kAllocateInYoungGeneration,
+      result = CallRuntime(Runtime::kAllocateRegularInYoungGeneration,
                            NoContextConstant(), SmiTag(size_in_bytes));
     }
     Goto(&out);
