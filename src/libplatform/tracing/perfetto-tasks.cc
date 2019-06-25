@@ -22,14 +22,14 @@ double PerfettoTaskRunner::DefaultTimeFunction() {
 }
 
 void PerfettoTaskRunner::PostTask(std::function<void()> f) {
-  runner_.PostTask(base::make_unique<TracingTask>(std::move(f)));
+  runner_.PostTask(std::make_unique<TracingTask>(std::move(f)));
 }
 
 void PerfettoTaskRunner::PostDelayedTask(std::function<void()> f,
                                          uint32_t delay_ms) {
   double delay_in_seconds =
       delay_ms / static_cast<double>(base::Time::kMillisecondsPerSecond);
-  runner_.PostDelayedTask(base::make_unique<TracingTask>(std::move(f)),
+  runner_.PostDelayedTask(std::make_unique<TracingTask>(std::move(f)),
                           delay_in_seconds);
 }
 
@@ -42,7 +42,7 @@ void PerfettoTaskRunner::FinishImmediateTasks() {
   base::Semaphore semaphore(0);
   // PostTask has guaranteed ordering so this will be the last task executed.
   runner_.PostTask(
-      base::make_unique<TracingTask>([&semaphore] { semaphore.Signal(); }));
+      std::make_unique<TracingTask>([&semaphore] { semaphore.Signal(); }));
 
   semaphore.Wait();
 }

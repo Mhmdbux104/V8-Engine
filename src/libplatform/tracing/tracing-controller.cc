@@ -277,14 +277,14 @@ const char* TracingController::GetCategoryGroupName(
 
 void TracingController::StartTracing(TraceConfig* trace_config) {
 #ifdef V8_USE_PERFETTO
-  perfetto_tracing_controller_ = base::make_unique<PerfettoTracingController>();
+  perfetto_tracing_controller_ = std::make_unique<PerfettoTracingController>();
 
   if (listener_for_testing_) {
     perfetto_tracing_controller_->AddTraceEventListener(listener_for_testing_);
   }
   DCHECK_NOT_NULL(output_stream_);
   DCHECK(output_stream_->good());
-  json_listener_ = base::make_unique<JSONTraceEventListener>(output_stream_);
+  json_listener_ = std::make_unique<JSONTraceEventListener>(output_stream_);
   perfetto_tracing_controller_->AddTraceEventListener(json_listener_.get());
   ::perfetto::TraceConfig perfetto_trace_config;
 

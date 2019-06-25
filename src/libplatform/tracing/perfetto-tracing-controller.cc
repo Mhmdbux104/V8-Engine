@@ -25,12 +25,12 @@ PerfettoTracingController::PerfettoTracingController()
 void PerfettoTracingController::StartTracing(
     const ::perfetto::TraceConfig& trace_config) {
   DCHECK(!task_runner_);
-  task_runner_ = base::make_unique<PerfettoTaskRunner>();
+  task_runner_ = std::make_unique<PerfettoTaskRunner>();
   // The Perfetto service expects calls on the task runner thread which is why
   // the setup below occurs in posted tasks.
   task_runner_->PostTask([&trace_config, this] {
     std::unique_ptr<::perfetto::SharedMemory::Factory> shmem_factory =
-        base::make_unique<PerfettoSharedMemoryFactory>();
+        std::make_unique<PerfettoSharedMemoryFactory>();
 
     service_ = ::perfetto::TracingService::CreateInstance(
         std::move(shmem_factory), task_runner_.get());
@@ -41,9 +41,9 @@ void PerfettoTracingController::StartTracing(
     // trace event. Eventually we will delete TraceWriters when threads die, but
     // for now we just leak all TraceWriters.
     service_->SetSMBScrapingEnabled(true);
-    producer_ = base::make_unique<PerfettoProducer>(this);
+    producer_ = std::make_unique<PerfettoProducer>(this);
     consumer_ =
-        base::make_unique<PerfettoConsumer>(&consumer_finished_semaphore_);
+        std::make_unique<PerfettoConsumer>(&consumer_finished_semaphore_);
 
     for (TraceEventListener* listener : listeners_) {
       consumer_->AddTraceEventListener(listener);

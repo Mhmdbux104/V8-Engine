@@ -20,7 +20,7 @@ PerfettoSharedMemory::PerfettoSharedMemory(size_t size)
 
 std::unique_ptr<::perfetto::SharedMemory>
 PerfettoSharedMemoryFactory::CreateSharedMemory(size_t size) {
-  return base::make_unique<PerfettoSharedMemory>(size);
+  return std::make_unique<PerfettoSharedMemory>(size);
 }
 
 }  // namespace tracing

@@ -284,7 +284,7 @@ Response InjectedScript::getProperties(
   int sessionId = m_sessionId;
   v8::TryCatch tryCatch(isolate);
 
-  *properties = v8::base::make_unique<Array<PropertyDescriptor>>();
+  *properties = std::make_unique<Array<PropertyDescriptor>>();
   std::vector<PropertyMirror> mirrors;
   PropertyAccumulator accumulator(&mirrors);
   if (!ValueMirror::getProperties(context, object, ownProperties,
@@ -362,10 +362,8 @@ Response InjectedScript::getInternalAndPrivateProperties(
         internalProperties,
     std::unique_ptr<protocol::Array<PrivatePropertyDescriptor>>*
         privateProperties) {
-  *internalProperties =
-      v8::base::make_unique<Array<InternalPropertyDescriptor>>();
-  *privateProperties =
-      v8::base::make_unique<Array<PrivatePropertyDescriptor>>();
+  *internalProperties = std::make_unique<Array<InternalPropertyDescriptor>>();
+  *privateProperties = std::make_unique<Array<PrivatePropertyDescriptor>>();
 
   if (!value->IsObject()) return Response::OK();
 
@@ -506,7 +504,7 @@ std::unique_ptr<protocol::Runtime::RemoteObject> InjectedScript::wrapTable(
       ObjectPreview* columnPreview = column->getValuePreview(nullptr);
       if (!columnPreview) continue;
 
-      auto filtered = v8::base::make_unique<Array<PropertyPreview>>();
+      auto filtered = std::make_unique<Array<PropertyPreview>>();
       for (const std::unique_ptr<PropertyPreview>& property :
            *columnPreview->getProperties()) {
         if (selectedColumns.find(property->getName()) !=
