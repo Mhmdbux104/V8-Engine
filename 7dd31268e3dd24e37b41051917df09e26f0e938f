@@ -22,6 +22,30 @@
       "revId": "7dd31268e3dd24e37b41051917df09e26f0e938f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1cb2c53_ed309073",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1469,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-06-25T14:02:22Z",
+      "side": 1,
+      "message": "The problem with resolving the promise is that that happens in a foreground task, so we might measure unrelated delay if we include this (see {DoSync} a few lines below).\nThe idea was to measure exactly what the counter sais: asynchronous compilation time. Compilation is done when the \u0027kFinishedBaselineCompilation\u0027 event is triggered.",
+      "parentUuid": "8818408b_c44affae",
+      "range": {
+        "startLine": 1469,
+        "startChar": 15,
+        "endLine": 1469,
+        "endChar": 17
+      },
+      "revId": "7dd31268e3dd24e37b41051917df09e26f0e938f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
