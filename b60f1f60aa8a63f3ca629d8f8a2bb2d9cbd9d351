@@ -34,6 +34,24 @@
       "revId": "b60f1f60aa8a63f3ca629d8f8a2bb2d9cbd9d351",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "524f7393_88922ca1",
+        "filename": "test/message/fail/import-blah-module.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-06-25T10:50:54Z",
+      "side": 1,
+      "message": "Did you make sure the test is still included in test runs? Now that I think more about it, IIRC the test runner filters *.js files only. If that\u0027s still true, we should fix that (but it\u0027s fine if this doesn\u0027t happen as part of this CL).",
+      "parentUuid": "cbb2d48b_872d4e6e",
+      "revId": "b60f1f60aa8a63f3ca629d8f8a2bb2d9cbd9d351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
