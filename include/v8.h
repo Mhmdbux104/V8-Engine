@@ -1326,6 +1326,23 @@ class V8_EXPORT Module {
    * kEvaluated or kErrored.
    */
   Local<UnboundModuleScript> GetUnboundModuleScript();
+
+  // Callback defined in the embedder
+  typedef void (*SyntheticModuleEvaluationSteps)(Local<Context> context,
+                                                 Local<Module> module);
+
+  // Creates a new SyntheticModule with the specified export names, where
+  // evaluation_steps will be executed upon module evaluation.
+  // export_names may not contain duplicates.
+  // module_name is used solely for logging/debugging and doesn't affect module
+  // behavior.
+  static Local<Module> CreateSyntheticModule(
+      Isolate* isolate, Local<String> module_name,
+      const std::vector<Local<String>>& export_names,
+      SyntheticModuleEvaluationSteps evaluation_steps);
+
+  void SetSyntheticModuleExport(Local<String> export_name,
+                                Local<Value> export_value);
 };
 
 /**
