@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6209deb7_b1717057",
+        "filename": "test/message/fail/import-blah-module.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-06-25T09:23:10Z",
+      "side": 1,
+      "message": "TIL about // MODULE. Any chance we can just use .mjs to denote modules instead? (d8 already recognizes .mjs as modules.)",
+      "revId": "b60f1f60aa8a63f3ca629d8f8a2bb2d9cbd9d351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
