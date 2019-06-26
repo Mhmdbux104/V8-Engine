@@ -1215,6 +1215,9 @@ DEFINE_STRING(target_arch, nullptr,
               "The mksnapshot target arch. (mksnapshot only)")
 DEFINE_STRING(target_os, nullptr, "The mksnapshot target os. (mksnapshot only)")
 
+// invoke dynamic library
+DEFINE_STRING(extlib_path, nullptr, "Invoke external library.")
+
 //
 // Minor mark compact collector flags.
 //
