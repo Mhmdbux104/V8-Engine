@@ -1137,6 +1137,174 @@ Vector<const int> CharacterRange::GetWordBounds() {
   return Vector<const int>(kWordRanges, kWordRangeCount - 1);
 }
 
+#ifdef V8_INTL_SUPPORT
+/**
+
+bool IsSpecialLower(uc32 ch) {
+  if (!u_islower(ch)) return false;
+  icu::UnicodeSet test(ch, ch);
+  test.closeOver(USET_CASE_INSENSITIVE);
+  test.remove(ch);
+  test.remove(u_toupper(ch));
+
+  UErrorCode status = U_ZERO_ERROR;
+  icu::UnicodeSet lower("[\\p{Ll}]", status);
+  CHECK(U_SUCCESS(status));
+  test.removeAll(lower);
+  return !test.isEmpty();
+}
+
+bool IsSpecialUpper(uc32 ch) {
+  if (!u_isupper(ch)) return false;
+  icu::UnicodeSet test(ch, ch);
+  test.closeOver(USET_CASE_INSENSITIVE);
+  UErrorCode status = U_ZERO_ERROR;
+  icu::UnicodeSet upper("[\\p{Lu}]", status);
+  CHECK(U_SUCCESS(status));
+  test.removeAll(upper);
+  for (int32_t j = 0; j < test.getRangeCount(); j++) {
+    UChar32 start = test.getRangeStart(j);
+    UChar32 end = test.getRangeEnd(j);
+    while (start <= end) {
+      if (ch !=  u_toupper(start++)) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+void PrintSpecial() {
+  icu::UnicodeSet special_lower;
+  icu::UnicodeSet special_upper;
+  for (uc32 i = 0x80; i < kLeadSurrogateStart; i++) {
+    if (IsSpecialLower(i)) special_lower.add(i, i);
+    if (IsSpecialUpper(i)) special_upper.add(i, i);
+  }
+
+  for (uc32 i = kTrailSurrogateEnd + 1; i < 0x010000; i++) {
+    if (IsSpecialLower(i)) special_lower.add(i, i);
+    if (IsSpecialUpper(i)) special_upper.add(i, i);
+  }
+
+  printf("icu::UnicodeSet SpecialUpperCasesSet() {\n");
+  printf("  icu::UnicodeSet set;\n");
+  for (int32_t j = 0; j < special_upper.getRangeCount(); j++) {
+    printf("  set.add(0x%04x, 0x%04x);\n",
+           special_upper.getRangeStart(j), special_upper.getRangeEnd(j));
+  }
+  printf("  set.freeze();\n");
+  printf("  return set;\n");
+  printf("}\n");
+
+  printf("icu::UnicodeSet SpecialLowerCasesSet() {\n");
+  printf("  icu::UnicodeSet set;\n");
+  for (int32_t j = 0; j < special_lower.getRangeCount(); j++) {
+    printf("  set.add(0x%04x, 0x%04x);\n",
+           special_lower.getRangeStart(j), special_lower.getRangeEnd(j));
+  }
+  printf("  set.freeze();\n");
+  printf("  return set;\n");
+  printf("}\n");
+}
+
+*/
+
+// Set of characters which, x:
+// 1. x is a uppercase character, and
+// 2. Some characters in the case equivalent set defined by Unicode standard
+//    has uppercase that is not x.
+// Ex: U+212B Å Angstrom Sign
+// The the case equivalent set defined by Unicode standard for U+212B is
+// U+212B Å Angstrom Sign
+// U+00C5 Å Latin Capital Letter A with Ring Above
+// U+00E5 å Latin Small Letter A with Ring Above
+// Uppercase of U+00E5 å is U+00C5 Å.
+// Therefore, by definition of ECMA262 in the non-Unicode mode, we cannot use
+// icu::UnicodeSet closeOver.
+// In that case, we just ignore x since x is already added to ranges.
+icu::UnicodeSet SpecialUpperCasesSet() {
+  icu::UnicodeSet set;
+  set.add(0x03f4, 0x03f4);
+  set.add(0x1e9e, 0x1e9e);
+  set.add(0x2126, 0x2126);
+  set.add(0x212a, 0x212b);
+  set.freeze();
+  return set;
+}
+
+// Set of characters which, x:
+// 1. x is lower case
+// 2. In the case equivalent set defined by Unicode standard, there are
+//    other upper case character which is not the uppercase of x.
+// Ex: U+00E5 å Latin Small Letter A with Ring Above
+// The the case equivalent set defined by Unicode standard for U+00E5 is
+// U+212B Å Angstrom Sign
+// U+00C5 Å Latin Capital Letter A with Ring Above
+// U+00E5 å Latin Small Letter A with Ring Above
+// Uppercase of U+212B is still U+212B, therefore by the definition of ECMA262
+// in the non-Unicode mode, we should only add U+00C5 to range.
+// In that case, we only add uppercase of x and ignore other characters in the
+// closeOver set.
+icu::UnicodeSet SpecialLowerCasesSet() {
+  icu::UnicodeSet set;
+  set.add(0x00df, 0x00df);
+  set.add(0x00e5, 0x00e5);
+  set.add(0x0149, 0x0149);
+  set.add(0x01c6, 0x01c6);
+  set.add(0x01c9, 0x01c9);
+  set.add(0x01cc, 0x01cc);
+  set.add(0x01f0, 0x01f0);
+  set.add(0x01f3, 0x01f3);
+  set.add(0x0390, 0x0390);
+  set.add(0x03b0, 0x03b0);
+  set.add(0x03b8, 0x03b9);
+  set.add(0x03c9, 0x03c9);
+  set.add(0x03d1, 0x03d1);
+  set.add(0x0587, 0x0587);
+  set.add(0x1e96, 0x1e9a);
+  set.add(0x1f50, 0x1f50);
+  set.add(0x1f52, 0x1f52);
+  set.add(0x1f54, 0x1f54);
+  set.add(0x1f56, 0x1f56);
+  set.add(0x1f80, 0x1f87);
+  set.add(0x1f90, 0x1f97);
+  set.add(0x1fa0, 0x1fa7);
+  set.add(0x1fb2, 0x1fb4);
+  set.add(0x1fb6, 0x1fb7);
+  set.add(0x1fbe, 0x1fbe);
+  set.add(0x1fc2, 0x1fc4);
+  set.add(0x1fc6, 0x1fc7);
+  set.add(0x1fd2, 0x1fd3);
+  set.add(0x1fd6, 0x1fd7);
+  set.add(0x1fe2, 0x1fe4);
+  set.add(0x1fe6, 0x1fe7);
+  set.add(0x1ff2, 0x1ff4);
+  set.add(0x1ff6, 0x1ff7);
+  set.add(0xfb00, 0xfb06);
+  set.add(0xfb13, 0xfb17);
+  set.freeze();
+  return set;
+}
+
+struct SpecialUpperCases {
+  SpecialUpperCases() : set(SpecialUpperCasesSet()) {}
+  const icu::UnicodeSet set;
+};
+
+struct SpecialLowerCases {
+ public:
+  SpecialLowerCases() : set(SpecialLowerCasesSet()) {}
+  const icu::UnicodeSet set;
+};
+
+static base::LazyInstance<SpecialUpperCases>::type special_upper_cases =
+    LAZY_INSTANCE_INITIALIZER;
+
+static base::LazyInstance<SpecialLowerCases>::type special_lower_cases =
+    LAZY_INSTANCE_INITIALIZER;
+#endif  // V8_INTL_SUPPORT
+
 // static
 void CharacterRange::AddCaseEquivalents(Isolate* isolate, Zone* zone,
                                         ZoneList<CharacterRange>* ranges,
@@ -1144,7 +1312,6 @@ void CharacterRange::AddCaseEquivalents(Isolate* isolate, Zone* zone,
   CharacterRange::Canonicalize(ranges);
   int range_count = ranges->length();
 #ifdef V8_INTL_SUPPORT
-  icu::UnicodeSet already_added;
   icu::UnicodeSet others;
   for (int i = 0; i < range_count; i++) {
     CharacterRange range = ranges->at(i);
@@ -1157,38 +1324,61 @@ void CharacterRange::AddCaseEquivalents(Isolate* isolate, Zone* zone,
       if (bottom > String::kMaxOneByteCharCode) continue;
       if (top > String::kMaxOneByteCharCode) top = String::kMaxOneByteCharCode;
     }
-    already_added.add(bottom, top);
-    icu::Locale locale = icu::Locale::getRoot();
-    while (bottom <= top) {
-      icu::UnicodeString upper(bottom);
-      upper.toUpper(locale);
-      icu::UnicodeSet expanded(bottom, bottom);
-      expanded.closeOver(USET_CASE_INSENSITIVE);
-      for (int32_t i = 0; i < expanded.getRangeCount(); i++) {
-        UChar32 start = expanded.getRangeStart(i);
-        UChar32 end = expanded.getRangeEnd(i);
-        while (start <= end) {
-          icu::UnicodeString upper2(start);
-          upper2.toUpper(locale);
-          // Only add if the upper case are the same.
-          if (upper[0] == upper2[0]) {
-            // #sec-runtime-semantics-canonicalize-ch
-            // 3.g. If the numeric value of ch ≥ 128 and the numeric value of
-            // cu < 128, return ch.
-            if (bottom >= 128 && start < 128) {
-              others.add(bottom);
-            } else {
-              // 3.h. 3.h. 3.h. Return cu.
-              others.add(start);
-            }
-          }
-          start++;
-        }
-      }
-      bottom++;
+    others.add(bottom, top);
+  }
+
+  icu::UnicodeSet already_added(others);  // already added to ranges.
+
+  icu::UnicodeSet ascii_a_to_z('A', 'Z');  // ranges in ascii a-zA-Z
+  ascii_a_to_z.add('a', 'z');
+  icu::UnicodeSet in_ascii_a_to_z(others);
+  in_ascii_a_to_z.retainAll(ascii_a_to_z);
+
+  icu::UnicodeSet in_special_lower(others);  // ranges cover speical lower.
+  in_special_lower.retainAll(special_lower_cases.Pointer()->set);
+
+  // Remove the following three sets of character from applying closeOver()
+  // 1. ASCII A-Z a-z.
+  others.removeAll(ascii_a_to_z);
+
+  // 2. Special lowercase characters, such as
+  // U+00E5 å Latin Small Letter A with Ring Above.
+  others.removeAll(special_lower_cases.Pointer()->set);
+
+  // 3. Special uppercase characters, such as
+  // U+212B Å Angstrom Sign
+  others.removeAll(special_upper_cases.Pointer()->set);
+
+  // Close Over by case insensitive.
+  others.closeOver(USET_CASE_INSENSITIVE);
+
+  // U+017F will produce 'S'- Remove all ASCII A-Z from the result.
+  others.removeAll(ascii_a_to_z);
+
+  // Add all the ASCII A-Z a-z cases by special ASCII rule.
+  for (int32_t i = 0; i < in_ascii_a_to_z.getRangeCount(); i++) {
+    UChar32 start = in_ascii_a_to_z.getRangeStart(i);
+    UChar32 end = in_ascii_a_to_z.getRangeEnd(i);
+    if (start & 0x0020) {
+      others.add(start & 0x005F, end & 0x005F);
+    } else {
+      others.add(start | 0x0020, end | 0x0020);
     }
   }
+
+  // For all the special lowercase characterss: Only add it's uppercase.
+  for (int32_t i = 0; i < in_special_lower.getRangeCount(); i++) {
+    UChar32 start = in_special_lower.getRangeStart(i);
+    UChar32 end = in_special_lower.getRangeEnd(i);
+    while (start <= end) {
+      others.add(u_toupper(start++));
+    }
+  }
+
+  // Remove all characters which already in the ranges.
   others.removeAll(already_added);
+
+  // Add others to the ranges
   for (int32_t i = 0; i < others.getRangeCount(); i++) {
     UChar32 start = others.getRangeStart(i);
     UChar32 end = others.getRangeEnd(i);
