@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ecd2ac8a_74c3ccaf",
+        "filename": "include/v8.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-06-26T17:35:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7626a15a_8da373ed",
+      "revId": "04dd5be3095c52b5dad736bfb5a8925499ad2b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d73a230_3a7a0850",
         "filename": "include/v8.h",
         "patchSetId": 13
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "f7f026f5_0bc093b4",
+        "filename": "include/v8.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1336,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-06-26T17:35:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d73a230_3a7a0850",
+      "range": {
+        "startLine": 1336,
+        "startChar": 18,
+        "endLine": 1336,
+        "endChar": 21
+      },
+      "revId": "04dd5be3095c52b5dad736bfb5a8925499ad2b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff2d719a_52ef8532",
         "filename": "src/heap/factory.cc",
         "patchSetId": 13
@@ -56,6 +98,24 @@
       "revId": "04dd5be3095c52b5dad736bfb5a8925499ad2b5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25a8c034_b91ee229",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3094,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-06-26T17:35:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff2d719a_52ef8532",
+      "revId": "04dd5be3095c52b5dad736bfb5a8925499ad2b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "29ae25cb_557be7fc",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-06-26T17:35:44Z",
+      "side": 1,
+      "message": "This also requires lifting the initialization of the local requested_modules out of the \u0027if\u0027 statement, because it needs to be before the Reset() call since Reset replaces module-\u003erequested_modules().  I\u0027ve made the change but can switch it back if you\u0027d prefer the old way.",
+      "parentUuid": "69bdc797_006e2720",
+      "revId": "04dd5be3095c52b5dad736bfb5a8925499ad2b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ad00581_5fc11213",
         "filename": "src/objects/module.cc",
         "patchSetId": 13
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "3b831e42_ba51c0ae",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-06-26T17:35:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ad00581_5fc11213",
+      "revId": "04dd5be3095c52b5dad736bfb5a8925499ad2b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4e2d999_66ce52fc",
         "filename": "src/objects/module.cc",
         "patchSetId": 13
@@ -107,6 +203,24 @@
       "revId": "04dd5be3095c52b5dad736bfb5a8925499ad2b5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b22e6e85_764bad64",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-06-26T17:35:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4e2d999_66ce52fc",
+      "revId": "04dd5be3095c52b5dad736bfb5a8925499ad2b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
