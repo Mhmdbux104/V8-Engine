@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d00ab28_2bd96833",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-06-26T09:45:47Z",
+      "side": 1,
+      "message": "As far as I see in the implementation of TryPrototypeChainLookup, the if_slow and if_proxy cases are mutually exclusive. And since GetPropertyWithReceiver is actually used only for proxies, my suspicion is that now it\u0027s call on line 1008 becomes dead code. \n\nIs the plan to use this builtin for objects other than proxies? If not, then it can be simplified and instead of the runtime call, we could just add \"Unreachable();\" and keep Runtime_GetPropertyWithReceiver only to be used by accessor-assembler.cc. Or even there we could change the code to use ReturnCallStub with this new builtin and remove the runtime function.\n\nI could be missing some other use case, so please don\u0027t take my word for granted! Igor, WDYT?",
+      "range": {
+        "startLine": 992,
+        "startChar": 66,
+        "endLine": 993,
+        "endChar": 35
+      },
+      "revId": "90ec7398175ad9de226cb4b25f36cb51cd3bdc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "915271ab_3c90802b",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-06-26T09:45:47Z",
+      "side": 1,
+      "message": "Nit: You could use Branch instead and remove the following CSA_ASSERT.",
+      "range": {
+        "startLine": 997,
+        "startChar": 2,
+        "endLine": 997,
+        "endChar": 8
+      },
+      "revId": "90ec7398175ad9de226cb4b25f36cb51cd3bdc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
