@@ -154,6 +154,24 @@
     },
     {
       "key": {
+        "uuid": "ec452cf5_35427cfd",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-26T18:17:55Z",
+      "side": 1,
+      "message": "Oh I had thought that field doesn\u0027t get touched. Too bad. Feel free to move the Reset inside again, as you prefer.",
+      "parentUuid": "29ae25cb_557be7fc",
+      "revId": "04dd5be3095c52b5dad736bfb5a8925499ad2b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ad00581_5fc11213",
         "filename": "src/objects/module.cc",
         "patchSetId": 13

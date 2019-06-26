@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dee666c3_a1acedb3",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3094,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-26T18:17:55Z",
+      "side": 1,
+      "message": "Nit: move up to the others.",
+      "revId": "c4f579c6c1c70b1aa8813c2169e35e792084c646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87d1dd74_b45af790",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-26T18:17:55Z",
+      "side": 1,
+      "message": "Let\u0027s remove the initialization. That way we\u0027d get UBSAN warnings if we forget to set the actual value.",
+      "revId": "c4f579c6c1c70b1aa8813c2169e35e792084c646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
