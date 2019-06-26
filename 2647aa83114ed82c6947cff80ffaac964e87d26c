@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ac27d51_e32e6670",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2887,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-06-26T20:14:30Z",
+      "side": 1,
+      "message": "I still understand why this isn\u0027t hit when we use it for SIMD when AVX is enabled, but I don\u0027t want to hold you up any longer. Let\u0027s see how it lands.",
+      "range": {
+        "startLine": 2887,
+        "startChar": 0,
+        "endLine": 2887,
+        "endChar": 26
+      },
+      "revId": "2647aa83114ed82c6947cff80ffaac964e87d26c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
