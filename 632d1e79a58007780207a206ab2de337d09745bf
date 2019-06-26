@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46eaacfd_3a8b86e3",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-06-26T08:04:25Z",
+      "side": 1,
+      "message": "should this constructor be private then?",
+      "range": {
+        "startLine": 694,
+        "startChar": 15,
+        "endLine": 694,
+        "endChar": 38
+      },
+      "revId": "632d1e79a58007780207a206ab2de337d09745bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
