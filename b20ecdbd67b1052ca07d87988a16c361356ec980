@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "044f97ab_e09f09ad",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-26T11:46:24Z",
+      "side": 0,
+      "message": "This is being handled by TaggedField\u003c\u003e::store().",
+      "revId": "b20ecdbd67b1052ca07d87988a16c361356ec980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
