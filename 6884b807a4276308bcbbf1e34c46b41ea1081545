@@ -53,6 +53,29 @@
     },
     {
       "key": {
+        "uuid": "5df62f2b_c7025412",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-06-26T11:47:04Z",
+      "side": 1,
+      "message": "I fear that this will actually invoke the whole stack trace serialization machinery (although not 100% sure).\n\nThe way it works is, that a structured stack trace is stored on {Error} objects when such a new {Error} object is created. The first time the {stack} property is accessed, the structured stack trace is serialized into a string.\n\nIf you only want to check if the stack trace has already been serialized, you have to access the underlying symbol directly:\n\nhttps://cs.chromium.org/chromium/src/v8/src/builtins/accessors.cc?q\u003daccessors.cc\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d776-779\n\nIgnore this comment if triggering serialization is indeed the intended behavior.",
+      "range": {
+        "startLine": 900,
+        "startChar": 7,
+        "endLine": 900,
+        "endChar": 80
+      },
+      "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3738066f_1366e843",
         "filename": "src/objects/value-serializer.cc",
         "patchSetId": 4
@@ -121,6 +144,29 @@
     },
     {
       "key": {
+        "uuid": "6806d721_e17c59ec",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1896,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-06-26T11:47:04Z",
+      "side": 1,
+      "message": "This will actually trigger stack trace collection, meaning {stack_trace_symbol} of {error} will contain the **current** JavaScript stack. Even though the {stack} property will be overwritten in the next step, this is a comparably expensive operation: A whole stack trace is collected and most of the structured stack trace objects are allocated.",
+      "range": {
+        "startLine": 1894,
+        "startChar": 7,
+        "endLine": 1896,
+        "endChar": 28
+      },
+      "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "691ce35d_34078888",
         "filename": "src/objects/value-serializer.cc",
         "patchSetId": 4
@@ -132,6 +178,24 @@
       "writtenOn": "2019-06-20T19:24:22Z",
       "side": 1,
       "message": "Are we sure we want SetProperty here as opposed to JSReceiver::CreateDataProperty?",
+      "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca1ea608_d1d2cba8",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1900,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-06-26T11:47:04Z",
+      "side": 1,
+      "message": "This works as ErrorUtils::Construct creates error objects where {stack} is a magic accessor. As described above, this accessor lazily serializes stack traces and stores the serialized version back into {stack_trace_symbol}. Overwriting the value of {stack_trace_symbol} works, as the acessor will simply return the value (as long as its not a FixedArray).",
+      "parentUuid": "691ce35d_34078888",
       "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
