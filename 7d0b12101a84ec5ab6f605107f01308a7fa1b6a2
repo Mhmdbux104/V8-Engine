@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbc1560e_d7b9f0ff",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1484,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-06-26T15:36:37Z",
+      "side": 0,
+      "message": "Note: the \"InMilliseconds\" here was a mistake. The new code switches to microseconds as specified in the counter definition.",
+      "revId": "7d0b12101a84ec5ab6f605107f01308a7fa1b6a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
