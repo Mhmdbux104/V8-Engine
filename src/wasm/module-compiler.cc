@@ -13,6 +13,7 @@
 #include "src/base/optional.h"
 #include "src/base/platform/mutex.h"
 #include "src/base/platform/semaphore.h"
+#include "src/base/platform/time.h"
 #include "src/base/template-utils.h"
 #include "src/base/utils/random-number-generator.h"
 #include "src/compiler/wasm-compiler.h"
@@ -1469,21 +1470,6 @@ class AsyncCompileJob::CompilationStateCallback {
     switch (event) {
       case CompilationEvent::kFinishedBaselineCompilation:
         DCHECK(!last_event_.has_value());
-        // Sample compilation time (if a high-resolution clock is available;
-        // otherwise {job_->compile_start_time_} will be Null).
-        DCHECK_EQ(base::TimeTicks::IsHighResolution(),
-                  !job_->compile_start_time_.IsNull());
-        if (!job_->compile_start_time_.IsNull()) {
-          auto duration = base::TimeTicks::Now() - job_->compile_start_time_;
-          auto* comp_state = Impl(job_->native_module_->compilation_state());
-          auto* counters = comp_state->counters();
-          TimedHistogram* histogram =
-              job_->stream_
-                  ? counters->wasm_async_compile_wasm_module_time()
-                  : counters->wasm_streaming_compile_wasm_module_time();
-          histogram->AddSample(static_cast<int>(duration.InMilliseconds()));
-        }
-
         if (job_->DecrementAndCheckFinisherCount()) {
           job_->DoSync<CompileFinished>();
         }
@@ -1515,6 +1501,39 @@ class AsyncCompileJob::CompilationStateCallback {
   // synchronize, so no explicit synchronization (currently) needed here.
   base::Optional<CompilationEvent> last_event_;
 #endif
+};
+
+class CompilationTimeCallback {
+ public:
+  explicit CompilationTimeCallback(std::shared_ptr<Counters> async_counters,
+                                   bool is_streaming)
+      : async_counters_(std::move(async_counters)),
+        is_streaming_(is_streaming) {}
+
+  void operator()(CompilationEvent event) {
+    DCHECK(base::TimeTicks::IsHighResolution());
+    if (event == CompilationEvent::kFinishedBaselineCompilation) {
+      auto now = base::TimeTicks::Now();
+      auto duration = now - start_time_;
+      // Reset {start_time_} to measure tier-up time.
+      start_time_ = now;
+      TimedHistogram* histogram =
+          is_streaming_
+              ? async_counters_->wasm_async_compile_wasm_module_time()
+              : async_counters_->wasm_streaming_compile_wasm_module_time();
+      histogram->AddSample(static_cast<int>(duration.InMicroseconds()));
+    }
+    if (event == CompilationEvent::kFinishedTopTierCompilation) {
+      auto duration = base::TimeTicks::Now() - start_time_;
+      TimedHistogram* histogram = async_counters_->wasm_tier_up_module_time();
+      histogram->AddSample(static_cast<int>(duration.InMicroseconds()));
+    }
+  }
+
+ private:
+  base::TimeTicks start_time_;
+  const std::shared_ptr<Counters> async_counters_;
+  const bool is_streaming_;
 };
 
 // A closure to run a compilation step (either as foreground or background
@@ -1748,11 +1767,10 @@ class AsyncCompileJob::PrepareAndStartCompile : public CompileStep {
     CompilationStateImpl* compilation_state =
         Impl(job->native_module_->compilation_state());
     compilation_state->AddCallback(CompilationStateCallback{job});
-
-    // Record current time as start time of asynchronous compilation.
-    DCHECK(job->compile_start_time_.IsNull());
     if (base::TimeTicks::IsHighResolution()) {
-      job->compile_start_time_ = base::TimeTicks::Now();
+      bool is_streaming = job->stream_ != nullptr;
+      compilation_state->AddCallback(CompilationTimeCallback{
+          job->isolate_->async_counters(), is_streaming});
     }
 
     if (start_compilation_) {
