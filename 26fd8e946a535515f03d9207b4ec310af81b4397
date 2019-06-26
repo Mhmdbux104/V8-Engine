@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b443e13d_b80986dc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-26T09:21:22Z",
+      "side": 1,
+      "message": "Please extend this commit message to explain CL contents (at the moment it doesn\u0027t mention that it changes the v8_enable_embedded_builtins default value).",
+      "revId": "26fd8e946a535515f03d9207b4ec310af81b4397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
