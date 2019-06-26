@@ -33,6 +33,23 @@
       "revId": "c4f579c6c1c70b1aa8813c2169e35e792084c646",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3aec82f_fec916be",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 23714,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-26T18:32:57Z",
+      "side": 1,
+      "message": "This was a little hard to read. Could you first give a name to the result of CreateAndInstantiateSyntheticName and then convert that?",
+      "revId": "c4f579c6c1c70b1aa8813c2169e35e792084c646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
