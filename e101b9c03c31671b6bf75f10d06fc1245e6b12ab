@@ -16,6 +16,24 @@
       "revId": "e101b9c03c31671b6bf75f10d06fc1245e6b12ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d85df87e_f9d114fc",
+        "filename": "test/mjsunit/testcfg.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-06-26T08:47:53Z",
+      "side": 0,
+      "message": "master:\n\u003e\u003e\u003e 16634 base tests produced 16199 (97%) non-filtered tests\n\u003e\u003e\u003e 16199 tests ran\n\nthis branch:\n\u003e\u003e\u003e 16634 base tests produced 16199 (97%) non-filtered tests\n\u003e\u003e\u003e 16199 tests ran",
+      "parentUuid": "45fb2a4f_38ba241b",
+      "revId": "e101b9c03c31671b6bf75f10d06fc1245e6b12ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
