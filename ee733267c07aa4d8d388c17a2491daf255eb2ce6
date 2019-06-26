@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6aca263f_b8d41040",
+        "filename": "src/inspector/string-16.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1302767
+      },
+      "writtenOn": "2019-06-26T18:25:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "debc4ded_425b2fc4",
+      "revId": "ee733267c07aa4d8d388c17a2491daf255eb2ce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20d5b6ef_2fedf510",
         "filename": "src/inspector/v8-console-message.cc",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "c6c82c25_16f8a3d2",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1302767
+      },
+      "writtenOn": "2019-06-26T18:25:10Z",
+      "side": 1,
+      "message": "(gist of offline discussion) I think it\u0027s fine to just print the unformatted raw arguments to stderr. In fact, console.log() supports a whole lot of funny formatters, like changing the color/font of the text, which is not feasible in the terminal: https://coderwall.com/p/fskzdw/colorful-console-log",
+      "parentUuid": "20d5b6ef_2fedf510",
+      "revId": "ee733267c07aa4d8d388c17a2491daf255eb2ce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13f36b26_b17740fe",
         "filename": "src/inspector/v8-console-message.cc",
         "patchSetId": 4
@@ -50,6 +86,24 @@
       "revId": "ee733267c07aa4d8d388c17a2491daf255eb2ce6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddc548da_02213856",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1302767
+      },
+      "writtenOn": "2019-06-26T18:25:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13f36b26_b17740fe",
+      "revId": "ee733267c07aa4d8d388c17a2491daf255eb2ce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
