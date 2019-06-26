@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "616d81d9_a3ea3bd1",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-06-26T04:58:58Z",
+      "side": 1,
+      "message": "Thanks for the great explanation!",
+      "range": {
+        "startLine": 527,
+        "startChar": 0,
+        "endLine": 544,
+        "endChar": 24
+      },
+      "revId": "94838a57de2ce4429d564460e7ee939f0222831b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0c447c1_bc772b55",
+        "filename": "src/execution/arm64/pointer-auth-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-06-26T04:58:58Z",
+      "side": 1,
+      "message": "Could we possibly have a link to the algorithm description in a comment?",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 76
+      },
+      "revId": "94838a57de2ce4429d564460e7ee939f0222831b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
