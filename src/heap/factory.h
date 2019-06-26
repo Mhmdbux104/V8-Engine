@@ -63,6 +63,7 @@ class SourceTextModule;
 class SourceTextModuleInfo;
 class StackFrameInfo;
 class StackTraceFrame;
+class SyntheticModule;
 class StoreHandler;
 class TemplateObjectDescription;
 class UncompiledDataWithoutPreparseData;
@@ -690,6 +691,9 @@ class V8_EXPORT_PRIVATE Factory {
   Handle<JSModuleNamespace> NewJSModuleNamespace();
 
   Handle<SourceTextModule> NewSourceTextModule(Handle<SharedFunctionInfo> code);
+  Handle<SyntheticModule> NewSyntheticModule(
+      Handle<String> module_name, Handle<FixedArray> export_names,
+      v8::Module::SyntheticModuleEvaluationSteps evaluation_steps);
 
   Handle<JSArrayBuffer> NewJSArrayBuffer(
       SharedFlag shared, AllocationType allocation = AllocationType::kYoung);
