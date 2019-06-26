@@ -234,7 +234,8 @@ void V8RuntimeAgentImpl::evaluate(
     Maybe<int> executionContextId, Maybe<bool> returnByValue,
     Maybe<bool> generatePreview, Maybe<bool> userGesture,
     Maybe<bool> awaitPromise, Maybe<bool> throwOnSideEffect,
-    Maybe<double> timeout, std::unique_ptr<EvaluateCallback> callback) {
+    Maybe<double> timeout, Maybe<bool> reportExceptions,
+    std::unique_ptr<EvaluateCallback> callback) {
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("devtools.timeline"),
                "EvaluateScript");
   int contextId = 0;
@@ -252,7 +253,16 @@ void V8RuntimeAgentImpl::evaluate(
     return;
   }
 
-  if (silent.fromMaybe(false)) scope.ignoreExceptionsAndMuteConsole();
+  if (silent.fromMaybe(false)) {
+    if (reportExceptions.fromMaybe(false)) {
+      callback->sendFailure(Response::InvalidParams(
+          "silent and reportExceptions can't be both true"));
+      return;
+    }
+    scope.ignoreExceptionsAndMuteConsole();
+  } else if (reportExceptions.fromMaybe(false)) {
+    scope.tryCatch().SetVerbose(true);
+  }
   if (userGesture.fromMaybe(false)) scope.pretendUserGesture();
 
   if (includeCommandLineAPI.fromMaybe(false)) scope.installCommandLineAPI();

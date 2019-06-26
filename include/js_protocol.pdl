@@ -1229,6 +1229,7 @@ domain Runtime
       optional boolean includeCommandLineAPI
       # In silent mode exceptions thrown during evaluation are not reported and do not pause
       # execution. Overrides `setPauseOnException` state.
+      # Mutually exclusive with `reportExceptions`.
       optional boolean silent
       # Specifies in which execution context to perform evaluation. If the parameter is omitted the
       # evaluation will be performed in the context of the inspected page.
@@ -1246,6 +1247,9 @@ domain Runtime
       experimental optional boolean throwOnSideEffect
       # Terminate execution after timing out (number of milliseconds).
       experimental optional TimeDelta timeout
+      # Report any exceptions produced by the code being evaluated to the error listeners.
+      # Mutually exclusive with `silent`.
+      experimental optional boolean reportExceptions
     returns
       # Evaluation result.
       RemoteObject result
