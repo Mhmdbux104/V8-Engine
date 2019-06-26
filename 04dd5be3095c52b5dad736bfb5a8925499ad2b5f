@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff2d719a_52ef8532",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3094,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-26T07:49:04Z",
+      "side": 1,
+      "message": "The NewForeign call can get evaluated after module is deferenced, i.e. after the raw pointer is obtained. Since NewForeign allocates, that raw pointer may no longer be valid when NewForeign returns.\n\nYou\u0027ll have to split this into two parts.",
+      "revId": "04dd5be3095c52b5dad736bfb5a8925499ad2b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
