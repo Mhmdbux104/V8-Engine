@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f3bc2db_7ad62762",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-06-26T09:25:07Z",
+      "side": 0,
+      "message": "Oops.",
+      "range": {
+        "startLine": 476,
+        "startChar": 3,
+        "endLine": 477,
+        "endChar": 47
+      },
+      "revId": "cc21e58d307a43df796d641be799fb1875a8349c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
