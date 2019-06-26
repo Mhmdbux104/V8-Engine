@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7f0e4d62_0ae5b69a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-26T18:18:23Z",
+      "side": 1,
+      "message": "I thought it will auto-align, no?",
+      "parentUuid": "12f22b86_860b1649",
+      "revId": "90ec7398175ad9de226cb4b25f36cb51cd3bdc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dc822cc3_e67e2d5f",
         "filename": "src/builtins/builtins-internal-gen.cc",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "90ec7398175ad9de226cb4b25f36cb51cd3bdc99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdec49f0_e9acb884",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-26T18:18:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc822cc3_e67e2d5f",
+      "revId": "90ec7398175ad9de226cb4b25f36cb51cd3bdc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -83,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "5938be59_ba38fcca",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-26T18:18:23Z",
+      "side": 1,
+      "message": "@Maya, @Igor: I agree with Igor that we should not remove any cases here. \n\nI think we can use GetPropertyWithReceiver stub in many places, not just in Proxy (Igor already pointed out that we might able to tailcall from GetProperty. ReflectGet is another one).\n\nAdded TODO in accessor-assembler.cc",
+      "parentUuid": "e4bc2d14_68c4d1a0",
+      "range": {
+        "startLine": 992,
+        "startChar": 66,
+        "endLine": 993,
+        "endChar": 35
+      },
+      "revId": "90ec7398175ad9de226cb4b25f36cb51cd3bdc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "915271ab_3c90802b",
         "filename": "src/builtins/builtins-internal-gen.cc",
         "patchSetId": 6
@@ -130,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "d06d8116_6e022601",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-26T18:18:23Z",
+      "side": 1,
+      "message": "I also like to keep it as-is :)",
+      "parentUuid": "b7699bd6_0a158327",
+      "range": {
+        "startLine": 997,
+        "startChar": 2,
+        "endLine": 997,
+        "endChar": 8
+      },
+      "revId": "90ec7398175ad9de226cb4b25f36cb51cd3bdc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4cb2b633_9bf12208",
         "filename": "src/builtins/builtins-internal-gen.cc",
         "patchSetId": 6
@@ -153,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "795b2c70_14157097",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-26T18:18:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cb2b633_9bf12208",
+      "range": {
+        "startLine": 1020,
+        "startChar": 30,
+        "endLine": 1020,
+        "endChar": 74
+      },
+      "revId": "90ec7398175ad9de226cb4b25f36cb51cd3bdc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1870513_5780a6d7",
         "filename": "src/builtins/proxy-get-property.tq",
         "patchSetId": 6
@@ -167,6 +275,24 @@
       "revId": "90ec7398175ad9de226cb4b25f36cb51cd3bdc99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2ca601d_5b304500",
+        "filename": "src/builtins/proxy-get-property.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-26T18:18:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1870513_5780a6d7",
+      "revId": "90ec7398175ad9de226cb4b25f36cb51cd3bdc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -187,6 +313,24 @@
     },
     {
       "key": {
+        "uuid": "f8077630_f5456b84",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 9874,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-26T18:18:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c609d1f_9a627539",
+      "revId": "90ec7398175ad9de226cb4b25f36cb51cd3bdc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34ddee8d_2d007da1",
         "filename": "src/codegen/code-stub-assembler.h",
         "patchSetId": 6
@@ -204,6 +348,24 @@
     },
     {
       "key": {
+        "uuid": "1ec4ef0f_7bc34151",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2998,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-26T18:18:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34ddee8d_2d007da1",
+      "revId": "90ec7398175ad9de226cb4b25f36cb51cd3bdc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32feb3ae_7c0e39c9",
         "filename": "src/codegen/code-stub-assembler.h",
         "patchSetId": 6
@@ -218,6 +380,24 @@
       "revId": "90ec7398175ad9de226cb4b25f36cb51cd3bdc99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65786bf4_6cf737d7",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 3000,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-26T18:18:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32feb3ae_7c0e39c9",
+      "revId": "90ec7398175ad9de226cb4b25f36cb51cd3bdc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
