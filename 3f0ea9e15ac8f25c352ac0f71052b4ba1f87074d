@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "6a511f5e_e87672b4",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1147,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2019-06-26T22:50:13Z",
+      "side": 1,
+      "message": "Perhaps, this is different from what Yang has in mind, but below is an example where the code is generated at build time. \n\nhttps://cs.chromium.org/chromium/src/components/url_formatter/top_domains/BUILD.gn?rcl\u003d3045ace98a13f0b9e682385a1eca7c4a36c3a626\u0026l\u003d21 : lines 21 ~ 50 : two targets \n\nOne of targets in the above BUILD.gn is listed as dependency in this file\n\nhttps://cs.chromium.org/chromium/src/components/url_formatter/BUILD.gn?rcl\u003d0a89851bb04e87065a9451bbe1acc5a964a8f1d0\u0026l\u003d35\n\nAnd, the generated cc file (https://cs.chromium.org/chromium/src/components/url_formatter/top_domains/BUILD.gn?rcl\u003d0a89851bb04e87065a9451bbe1acc5a964a8f1d0\u0026l\u003d47 ) is included in another source file\n( https://cs.chromium.org/chromium/src/components/url_formatter/idn_spoof_checker.cc?rcl\u003d0a89851bb04e87065a9451bbe1acc5a964a8f1d0\u0026l\u003d79 ).",
+      "parentUuid": "28ac1afc_66a7f255",
+      "range": {
+        "startLine": 1141,
+        "startChar": 0,
+        "endLine": 1147,
+        "endChar": 3
+      },
+      "revId": "3f0ea9e15ac8f25c352ac0f71052b4ba1f87074d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5c1a02dc_1c6fdcb9",
         "filename": "src/regexp/regexp-compiler-tonode.cc",
         "patchSetId": 7
@@ -108,6 +132,30 @@
       "side": 1,
       "message": "I believe this is the non-tailoring version of toupper and won\u0027t change depend on the default locale and purely \"according to UnicodeData.txt\".",
       "parentUuid": "5c1a02dc_1c6fdcb9",
+      "range": {
+        "startLine": 1174,
+        "startChar": 17,
+        "endLine": 1174,
+        "endChar": 26
+      },
+      "revId": "3f0ea9e15ac8f25c352ac0f71052b4ba1f87074d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23a87bc8_cce2c9cf",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1174,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2019-06-26T22:50:13Z",
+      "side": 1,
+      "message": "Perhaps, we\u0027d better file a ICU doc update bug. As I mentioned in my earlier comment, the API doc is not super-clear leading to Yang\u0027s question.",
+      "parentUuid": "6a501523_db25cf37",
       "range": {
         "startLine": 1174,
         "startChar": 17,
