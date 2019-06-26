@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a341967_d62cc14e",
+        "filename": "src/wasm/function-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-06-26T20:23:24Z",
+      "side": 1,
+      "message": "nit: Can be marked \"const\" I think",
+      "range": {
+        "startLine": 115,
+        "startChar": 17,
+        "endLine": 115,
+        "endChar": 20
+      },
+      "revId": "07c0bbf1abe8f811ea0e4bff0ab2f820704f924f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48ca45f4_1319ab80",
+        "filename": "src/wasm/function-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-06-26T20:23:24Z",
+      "side": 1,
+      "message": "nit: Likewise.",
+      "range": {
+        "startLine": 116,
+        "startChar": 19,
+        "endLine": 116,
+        "endChar": 22
+      },
+      "revId": "07c0bbf1abe8f811ea0e4bff0ab2f820704f924f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "458c2137_f79aa6fc",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1896,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-06-26T20:23:24Z",
+      "side": 1,
+      "message": "nit: Now that step #5 is gone, should we renumber this one from #6 to #5 instead?",
+      "range": {
+        "startLine": 1896,
+        "startChar": 17,
+        "endLine": 1896,
+        "endChar": 20
+      },
+      "revId": "07c0bbf1abe8f811ea0e4bff0ab2f820704f924f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
