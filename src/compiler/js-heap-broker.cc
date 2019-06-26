@@ -528,7 +528,7 @@ class ContextData : public HeapObjectData {
  public:
   ContextData(JSHeapBroker* broker, ObjectData** storage,
               Handle<Context> object);
-  void SerializeContextChain(JSHeapBroker* broker);
+  void SerializeContextChain(JSHeapBroker* broker, int depth = -1);
 
   ContextData* previous() const {
     return previous_;
@@ -557,15 +557,17 @@ ContextData::ContextData(JSHeapBroker* broker, ObjectData** storage,
                          Handle<Context> object)
     : HeapObjectData(broker, storage, object), slots_(broker->zone()) {}
 
-void ContextData::SerializeContextChain(JSHeapBroker* broker) {
-  if (previous_ != nullptr) return;
+void ContextData::SerializeContextChain(JSHeapBroker* broker, int depth) {
+  if (depth == 0) return;
 
   Handle<Context> context = Handle<Context>::cast(object());
   // Context::previous DCHECK-fails when called on the native context.
   if (!context->IsNativeContext()) {
-    TraceScope tracer(broker, this, "ContextData::SerializeContextChain");
-    previous_ = broker->GetOrCreateData(context->previous())->AsContext();
-    previous_->SerializeContextChain(broker);
+    if (previous_ == nullptr) {
+      TraceScope tracer(broker, this, "ContextData::SerializeContextChain");
+      previous_ = broker->GetOrCreateData(context->previous())->AsContext();
+    }
+    previous_->SerializeContextChain(broker, depth > 0 ? depth - 1 : depth);
   }
 }
 
@@ -3380,10 +3382,10 @@ void SourceTextModuleRef::Serialize() {
   data()->AsSourceTextModule()->Serialize(broker());
 }
 
-void ContextRef::SerializeContextChain() {
+void ContextRef::SerializeContextChain(int depth) {
   if (broker()->mode() == JSHeapBroker::kDisabled) return;
   CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
-  data()->AsContext()->SerializeContextChain(broker());
+  data()->AsContext()->SerializeContextChain(broker(), depth);
 }
 
 void ContextRef::SerializeSlot(int index) {

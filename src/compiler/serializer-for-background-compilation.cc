@@ -641,8 +641,7 @@ void SerializerForBackgroundCompilation::ProcessContextAccess(
     if (x->IsContext()) {
       // Walk this context to the given depth and serialize the slot found.
       ContextRef context_ref(broker(), x);
-      // TODO(mvstanton): Add a depth parameter to SerializeContextChain.
-      context_ref.SerializeContextChain();
+      context_ref.SerializeContextChain(depth);
       if (mode != kIgnoreSlot) {
         size_t remaining_depth = depth;
         context_ref = context_ref.previous(&remaining_depth);
@@ -655,8 +654,7 @@ void SerializerForBackgroundCompilation::ProcessContextAccess(
   for (auto x : context_hints.virtual_contexts()) {
     if (x.distance <= static_cast<unsigned int>(depth)) {
       ContextRef context_ref(broker(), x.context);
-      // TODO(mvstanton): Add a depth parameter to SerializeContextChain.
-      context_ref.SerializeContextChain();
+      context_ref.SerializeContextChain(depth);
       if (mode != kIgnoreSlot) {
         size_t remaining_depth = depth - x.distance;
         context_ref = context_ref.previous(&remaining_depth);

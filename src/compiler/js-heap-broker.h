@@ -317,7 +317,8 @@ class ContextRef : public HeapObjectRef {
   using HeapObjectRef::HeapObjectRef;
   Handle<Context> object() const;
 
-  void SerializeContextChain();
+  // {depth} can save memory by only serializing to the required depth.
+  void SerializeContextChain(int depth = -1);
 
   // {previous} decrements n by 1 for each previous link successfully
   // followed. If depth != 0 on function return, then it only got
