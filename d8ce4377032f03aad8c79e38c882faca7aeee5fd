@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55c4c57f_982bef44",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-26T13:41:12Z",
+      "side": 1,
+      "message": "The default argument is for the call in JSHeapCopyReducer? Let\u0027s try to eliminate both.",
+      "revId": "d8ce4377032f03aad8c79e38c882faca7aeee5fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "875834de_1ce8b34c",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-26T13:41:12Z",
+      "side": 1,
+      "message": "We should never hit the native context case now that we have a limit (modulo the negative case in my earlier comment). Let\u0027s turn this into a CHECK(!context-\u003eIsNativeContext()) and remove the comment.",
+      "revId": "d8ce4377032f03aad8c79e38c882faca7aeee5fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eaf8b1ef_96f2bd33",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-26T13:41:12Z",
+      "side": 1,
+      "message": "Then 0 here for clarity.",
+      "range": {
+        "startLine": 570,
+        "startChar": 69,
+        "endLine": 570,
+        "endChar": 74
+      },
+      "revId": "d8ce4377032f03aad8c79e38c882faca7aeee5fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6da87a51_c9e613b8",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-26T13:41:12Z",
+      "side": 1,
+      "message": "Did you consider letting {previous} do the serialization?",
+      "revId": "d8ce4377032f03aad8c79e38c882faca7aeee5fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
