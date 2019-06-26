@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ac296a4_b1daf387",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1523,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-06-26T14:18:05Z",
+      "side": 1,
+      "message": "To refactor even further, can we call \"Set(that.sig_id(), that.target(), that.object_ref())\"?",
+      "revId": "08c80bc3ff41de4be100c989356305f66ce8d4d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
