@@ -41,8 +41,9 @@ JSInliningHeuristic::Candidate JSInliningHeuristic::CollectFunctions(
 
   HeapObjectMatcher m(callee);
   if (m.HasValue() && m.Ref(broker()).IsJSFunction()) {
-    out.functions[0] = m.Ref(broker()).AsJSFunction();
-    JSFunctionRef function = out.functions[0].value();
+    JSFunctionRef function = m.Ref(broker()).AsJSFunction();
+    out.functions[0] = function;
+    out.shared_infos[0] = function.shared();
     if (function.IsSerializedForCompilation()) {
       out.bytecode[0] = function.shared().GetBytecodeArray();
     }
@@ -57,15 +58,26 @@ JSInliningHeuristic::Candidate JSInliningHeuristic::CollectFunctions(
     }
     for (int n = 0; n < value_input_count; ++n) {
       HeapObjectMatcher m(callee->InputAt(n));
-      if (!m.HasValue() || !m.Ref(broker()).IsJSFunction()) {
-        out.num_functions = 0;
-        return out;
-      }
-
-      out.functions[n] = m.Ref(broker()).AsJSFunction();
-      JSFunctionRef function = out.functions[n].value();
-      if (function.IsSerializedForCompilation()) {
-        out.bytecode[n] = function.shared().GetBytecodeArray();
+      if (m.IsJSCreateClosure()) {
+        CreateClosureParameters const& p = CreateClosureParametersOf(m.op());
+        DCHECK(!out.functions[n].has_value());
+        SharedFunctionInfoRef shared_info =
+            SharedFunctionInfoRef(broker(), p.shared_info());
+        out.shared_infos[n] = shared_info;
+        if (shared_info.HasBytecodeArray()) {
+          out.bytecode[n] = shared_info.GetBytecodeArray();
+        }
+      } else {
+        if (!m.HasValue() || !m.Ref(broker()).IsJSFunction()) {
+          out.num_functions = 0;
+          return out;
+        }
+        JSFunctionRef function = m.Ref(broker()).AsJSFunction();
+        out.functions[n] = function;
+        out.shared_infos[n] = function.shared();
+        if (function.IsSerializedForCompilation()) {
+          out.bytecode[n] = function.shared().GetBytecodeArray();
+        }
       }
     }
     out.num_functions = value_input_count;
@@ -74,8 +86,9 @@ JSInliningHeuristic::Candidate JSInliningHeuristic::CollectFunctions(
   if (m.IsJSCreateClosure()) {
     CreateClosureParameters const& p = CreateClosureParametersOf(m.op());
     DCHECK(!out.functions[0].has_value());
-    out.shared_info = SharedFunctionInfoRef(broker(), p.shared_info());
-    SharedFunctionInfoRef shared_info = out.shared_info.value();
+    SharedFunctionInfoRef shared_info =
+        SharedFunctionInfoRef(broker(), p.shared_info());
+    out.shared_infos[0] = shared_info;
     if (shared_info.HasBytecodeArray()) {
       out.bytecode[0] = shared_info.GetBytecodeArray();
     }
@@ -113,18 +126,15 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
   FrameStateInfo const& frame_info = FrameStateInfoOf(frame_state->op());
   Handle<SharedFunctionInfo> frame_shared_info;
   for (int i = 0; i < candidate.num_functions; ++i) {
-    if (!candidate.bytecode[i].has_value()) {
+    if (!candidate.bytecode[i].has_value() ||
+        !candidate.shared_infos[i].has_value()) {
       // We're already missing critical data which wouldn't allow us to
       // continue the inlining checks. Log a warning and continue.
       if (candidate.functions[i].has_value()) {
-        TRACE_BROKER(broker(),
-                     "Missing bytecode array trying to inline JSFunction "
-                         << *candidate.functions[i]);
-      } else {
         TRACE_BROKER(
             broker(),
-            "Missing bytecode array trying to inline SharedFunctionInfo "
-                << *candidate.shared_info);
+            "Missing bytecode array or SFI trying to inline JSFunction "
+                << *candidate.functions[i]);
       }
       // Those functions that don't have their bytecode serialized probably
       // don't have the SFI either, so we exit the loop early.
@@ -132,9 +142,7 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
       continue;
     }
 
-    SharedFunctionInfoRef shared = candidate.functions[i].has_value()
-                                       ? candidate.functions[i].value().shared()
-                                       : candidate.shared_info.value();
+    SharedFunctionInfoRef shared = candidate.shared_infos[i].value();
     candidate.can_inline_function[i] = shared.IsInlineable();
     // Do not allow direct recursion i.e. f() -> f(). We still allow indirect
     // recurion like f() -> g() -> f(). The indirect recursion is helpful in
@@ -593,14 +601,29 @@ void JSInliningHeuristic::CreateOrReuseDispatch(Node* node, Node* callee,
   Node* fallthrough_control = NodeProperties::GetControlInput(node);
   int const num_calls = candidate.num_functions;
 
+  HeapObjectMatcher m(callee);
+  Node* sfi_node = nullptr;
+  if (m.HasValue() && m.Ref(broker()).IsJSFunction()) {
+    JSFunctionRef callee_function = m.Ref(broker()).AsJSFunction();
+    SharedFunctionInfoRef callee_sfi = callee_function.shared();
+    sfi_node = jsgraph()->Constant(callee_sfi);
+  } else if (m.IsJSCreateClosure()) {
+    CreateClosureParameters const& p = CreateClosureParametersOf(m.op());
+    SharedFunctionInfoRef callee_sfi =
+        SharedFunctionInfoRef(broker(), p.shared_info());
+    sfi_node = jsgraph()->Constant(callee_sfi);
+  } else {
+    sfi_node = jsgraph()->Constant(0);
+  }
+
   // Create the appropriate control flow to dispatch to the cloned calls.
   for (int i = 0; i < num_calls; ++i) {
     // TODO(2206): Make comparison be based on underlying SharedFunctionInfo
     // instead of the target JSFunction reference directly.
-    Node* target = jsgraph()->Constant(candidate.functions[i].value());
     if (i != (num_calls - 1)) {
-      Node* check =
-          graph()->NewNode(simplified()->ReferenceEqual(), callee, target);
+      Node* target_sfi = jsgraph()->Constant(candidate.shared_infos[i].value());
+      Node* check = graph()->NewNode(simplified()->ReferenceEqual(), sfi_node,
+                                     target_sfi);
       Node* branch =
           graph()->NewNode(common()->Branch(), check, fallthrough_control);
       fallthrough_control = graph()->NewNode(common()->IfFalse(), branch);
@@ -609,6 +632,7 @@ void JSInliningHeuristic::CreateOrReuseDispatch(Node* node, Node* callee,
       if_successes[i] = fallthrough_control;
     }
 
+    Node* target = jsgraph()->Constant(candidate.functions[i].value());
     // Clone the calls for each branch.
     // The first input to the call is the actual target (which we specialize
     // to the known {target}); the last input is the control dependency.
@@ -740,10 +764,7 @@ void JSInliningHeuristic::PrintCandidates() {
        << candidate.node->op()->mnemonic()
        << ", frequency: " << candidate.frequency << std::endl;
     for (int i = 0; i < candidate.num_functions; ++i) {
-      SharedFunctionInfoRef shared =
-          candidate.functions[i].has_value()
-              ? candidate.functions[i].value().shared()
-              : candidate.shared_info.value();
+      SharedFunctionInfoRef shared = candidate.shared_infos[i].value();
       PrintF("  - size:%d, name: %s\n", candidate.bytecode[i].value().length(),
              shared.object()->DebugName().ToCString().get());
     }
