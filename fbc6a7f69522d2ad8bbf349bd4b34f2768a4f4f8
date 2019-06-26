@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc0074b1_ad47030a",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-26T08:42:45Z",
+      "side": 1,
+      "message": "Suggestion: assert IsValidPositiveSmi(requested_size) here and the other alloc wrapper builtins.",
+      "revId": "fbc6a7f69522d2ad8bbf349bd4b34f2768a4f4f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbe74454_a8b4e9d2",
+        "filename": "src/compiler/memory-optimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-26T08:42:45Z",
+      "side": 1,
+      "message": "Doesn\u0027t the same check make sense here? There will be way fewer use-cases, but we still shouldn\u0027t alloc in LO space unless the AllowLargeObjects flag is passed.",
+      "revId": "fbc6a7f69522d2ad8bbf349bd4b34f2768a4f4f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
