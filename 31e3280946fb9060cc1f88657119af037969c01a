@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3cf9502b_f84da994",
+        "filename": "src/builtins/object.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-26T16:59:00Z",
+      "side": 1,
+      "message": "My bad here, changed it to _status (Similar to ObjectPreventExtensionsThrow)",
+      "parentUuid": "15fc760a_af5d5c4c",
+      "revId": "31e3280946fb9060cc1f88657119af037969c01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c52011a9_aaba28a9",
         "filename": "src/builtins/object.tq",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "31e3280946fb9060cc1f88657119af037969c01a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49ad74fb_969ae3a8",
+        "filename": "src/builtins/object.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-26T16:59:00Z",
+      "side": 1,
+      "message": "yes, will do in a following CL :)",
+      "parentUuid": "c52011a9_aaba28a9",
+      "revId": "31e3280946fb9060cc1f88657119af037969c01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "bc0a37fd_b612a264",
+        "filename": "src/builtins/proxy-set-prototype-of.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-26T16:59:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b117b5b4_aecf935c",
+      "revId": "31e3280946fb9060cc1f88657119af037969c01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bea107b_48e3006c",
         "filename": "src/builtins/proxy-set-prototype-of.tq",
         "patchSetId": 3
@@ -88,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "7154fa67_07c1bb87",
+        "filename": "src/builtins/proxy-set-prototype-of.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-26T16:59:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bea107b_48e3006c",
+      "revId": "31e3280946fb9060cc1f88657119af037969c01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a14b50e7_0346dd84",
         "filename": "src/builtins/proxy-set-prototype-of.tq",
         "patchSetId": 3
@@ -99,6 +171,24 @@
       "writtenOn": "2019-06-26T10:42:02Z",
       "side": 1,
       "message": "q: Should we pass in handler here and assert(handler \u003d\u003d Null)?",
+      "revId": "31e3280946fb9060cc1f88657119af037969c01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f979d58_c34a00bf",
+        "filename": "src/builtins/proxy-set-prototype-of.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-26T16:59:00Z",
+      "side": 1,
+      "message": "will do if you have strong opinion. Basically, we know that handler can only be JSReceiver or Null (revoked proxy).",
+      "parentUuid": "a14b50e7_0346dd84",
       "revId": "31e3280946fb9060cc1f88657119af037969c01a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
