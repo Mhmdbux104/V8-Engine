@@ -192,6 +192,24 @@
       "revId": "31e3280946fb9060cc1f88657119af037969c01a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5a3ba44_bc6ad00e",
+        "filename": "src/builtins/proxy-set-prototype-of.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-26T17:16:01Z",
+      "side": 1,
+      "message": "one the second thought, I think we should do it :)",
+      "parentUuid": "7f979d58_c34a00bf",
+      "revId": "31e3280946fb9060cc1f88657119af037969c01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
