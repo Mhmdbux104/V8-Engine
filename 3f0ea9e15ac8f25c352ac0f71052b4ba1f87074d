@@ -45,6 +45,47 @@
       "revId": "3f0ea9e15ac8f25c352ac0f71052b4ba1f87074d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1af7e512_7d400a6d",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1174,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2019-06-26T18:22:22Z",
+      "side": 1,
+      "message": "u_toupper is locale-agnostic / simple 1-to-1 uppercasing. The API doc is a bit confusing. \n\n\"They\" in the following refers to the full case mapping as opposed to a simple case mapping. \n\nThis function only returns the simple, single-code point case mapping. Full case mappings should be used whenever possible because they produce better results by working on whole strings. They take into account the string context and the language and can map to a result string with a different length as appropriate.",
+      "parentUuid": "5c1a02dc_1c6fdcb9",
+      "range": {
+        "startLine": 1174,
+        "startChar": 17,
+        "endLine": 1174,
+        "endChar": 26
+      },
+      "revId": "3f0ea9e15ac8f25c352ac0f71052b4ba1f87074d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36e948a4_2d23ad1c",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1356,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2019-06-26T18:22:22Z",
+      "side": 1,
+      "message": "Does freezing |others| help here a bit in terms of iteration performance below ?",
+      "revId": "3f0ea9e15ac8f25c352ac0f71052b4ba1f87074d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
