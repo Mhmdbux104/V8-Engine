@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15fc760a_af5d5c4c",
+        "filename": "src/builtins/object.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-26T10:42:02Z",
+      "side": 1,
+      "message": "q: Why assign the result to a variable at all? Could we just remove this line?",
+      "revId": "31e3280946fb9060cc1f88657119af037969c01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c52011a9_aaba28a9",
+        "filename": "src/builtins/object.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-26T10:42:02Z",
+      "side": 1,
+      "message": "nit: Seems like an opportunity to address the TODO in string-startswith.tq (\u003d move RequireObjectCoercible into base.tq and use that here). If you like, I\u0027d be happy to review that in a separate CL :)",
+      "revId": "31e3280946fb9060cc1f88657119af037969c01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a43a8484_70cdb8d9",
+        "filename": "src/builtins/proxy-set-prototype-of.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-26T10:42:02Z",
+      "side": 1,
+      "message": "I realize this is very confusing (I keep having to double-check myself), but a spec \u0027Object\u0027 actually corresponds to a V8 \u0027JSReceiver\u0027. So we actually need to assert(proto \u003d\u003d Null || Is\u003cJSReceiver\u003e(proto)).",
+      "revId": "31e3280946fb9060cc1f88657119af037969c01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bea107b_48e3006c",
+        "filename": "src/builtins/proxy-set-prototype-of.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-26T10:42:02Z",
+      "side": 1,
+      "message": "Again, BranchIfToBooleanIsTrue generates slightly better code.",
+      "revId": "31e3280946fb9060cc1f88657119af037969c01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a14b50e7_0346dd84",
+        "filename": "src/builtins/proxy-set-prototype-of.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-26T10:42:02Z",
+      "side": 1,
+      "message": "q: Should we pass in handler here and assert(handler \u003d\u003d Null)?",
+      "revId": "31e3280946fb9060cc1f88657119af037969c01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
