@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "b117b5b4_aecf935c",
+        "filename": "src/builtins/proxy-set-prototype-of.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-06-26T11:07:32Z",
+      "side": 1,
+      "message": "My omission, +1 to what Jakob suggests.",
+      "parentUuid": "a43a8484_70cdb8d9",
+      "revId": "31e3280946fb9060cc1f88657119af037969c01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7bea107b_48e3006c",
         "filename": "src/builtins/proxy-set-prototype-of.tq",
         "patchSetId": 3
