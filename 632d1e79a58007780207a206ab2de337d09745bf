@@ -22,6 +22,30 @@
       "revId": "632d1e79a58007780207a206ab2de337d09745bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3c9580b_f1ba0f7b",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-26T09:47:09Z",
+      "side": 1,
+      "message": "It\u0027s totally legitimate to use that constructor for \"real\" isolate.",
+      "parentUuid": "46eaacfd_3a8b86e3",
+      "range": {
+        "startLine": 694,
+        "startChar": 15,
+        "endLine": 694,
+        "endChar": 38
+      },
+      "revId": "632d1e79a58007780207a206ab2de337d09745bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
