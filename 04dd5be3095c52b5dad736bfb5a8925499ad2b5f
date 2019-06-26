@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "7626a15a_8da373ed",
+        "filename": "include/v8.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-26T12:43:05Z",
+      "side": 1,
+      "message": "Maybe mention that this is responsible for setting the exported values.",
+      "revId": "04dd5be3095c52b5dad736bfb5a8925499ad2b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d73a230_3a7a0850",
+        "filename": "include/v8.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1336,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-26T12:43:05Z",
+      "side": 1,
+      "message": "Nit: must",
+      "range": {
+        "startLine": 1336,
+        "startChar": 18,
+        "endLine": 1336,
+        "endChar": 21
+      },
+      "revId": "04dd5be3095c52b5dad736bfb5a8925499ad2b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ff2d719a_52ef8532",
         "filename": "src/heap/factory.cc",
         "patchSetId": 13
@@ -13,6 +53,57 @@
       "writtenOn": "2019-06-26T07:49:04Z",
       "side": 1,
       "message": "The NewForeign call can get evaluated after module is deferenced, i.e. after the raw pointer is obtained. Since NewForeign allocates, that raw pointer may no longer be valid when NewForeign returns.\n\nYou\u0027ll have to split this into two parts.",
+      "revId": "04dd5be3095c52b5dad736bfb5a8925499ad2b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69bdc797_006e2720",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-26T12:43:05Z",
+      "side": 1,
+      "message": "Please move this out of the conditional to before line 74 and change the else-branch to\n\nDCHECK(module-\u003eIsSyntheticModule());\n// Nothing else to do here.",
+      "revId": "04dd5be3095c52b5dad736bfb5a8925499ad2b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ad00581_5fc11213",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-26T12:43:05Z",
+      "side": 1,
+      "message": "Please add an empty else branch with\n\nDCHECK(module-\u003eIsSyntheticModule());\n// Nothing to do here.",
+      "revId": "04dd5be3095c52b5dad736bfb5a8925499ad2b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4e2d999_66ce52fc",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-26T12:43:05Z",
+      "side": 1,
+      "message": "\u003e One change here is that since the exports ObjectHashTable is now being cleared in Module::Reset, I\u0027m passing 0 for the at_least_space_for parameter since we don\u0027t have the real length unless we want to dig into the subtype for regular_exports().length()/export_names().length().  I think this is OK because my understanding is that after the module is Reset, we won\u0027t be inserting anything in this table anyway.\n\nWe might be inserting when the module gets instantiated next time. The only way instantiation could fail for synthetic modules is via stack overflow (RangeError exception thrown by STACK_CHECK). Next time there could be enough stack space.\n\nSo I\u0027d like to keep the value for the initial size, i.e. please add two branches for getting the at_least_space_for value.",
       "revId": "04dd5be3095c52b5dad736bfb5a8925499ad2b5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

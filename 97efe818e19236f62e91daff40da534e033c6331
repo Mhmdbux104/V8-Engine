@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "58c01f62_b3f2c371",
+        "filename": "include/v8.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1331,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-26T12:43:05Z",
+      "side": 1,
+      "message": "If the function can throw (and from looking at the proposal it certainly can) then let\u0027s have a return value that indicates that. bool is fine with me.",
+      "parentUuid": "543874b9_ba829894",
+      "revId": "97efe818e19236f62e91daff40da534e033c6331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4141d65_c1cb8f1e",
         "filename": "src/diagnostics/objects-debug.cc",
         "patchSetId": 12
