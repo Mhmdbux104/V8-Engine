@@ -260,6 +260,8 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   const AstRawString* FindVariableDeclaredIn(Scope* scope,
                                              VariableMode mode_limit);
 
+  void SetMaybeAssigned(Variable* var);
+
   // ---------------------------------------------------------------------------
   // Scope-specific info.
 
