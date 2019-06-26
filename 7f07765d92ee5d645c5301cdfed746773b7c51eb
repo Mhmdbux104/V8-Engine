@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7cce2d4f_503f2135",
+        "filename": "src/interpreter/bytecode-array-accessor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-06-26T08:47:12Z",
+      "side": 1,
+      "message": "It looks like because of some bots we should stick to C++11, so please switch to base::make_unique here.",
+      "range": {
+        "startLine": 69,
+        "startChar": 10,
+        "endLine": 69,
+        "endChar": 26
+      },
+      "revId": "7f07765d92ee5d645c5301cdfed746773b7c51eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
