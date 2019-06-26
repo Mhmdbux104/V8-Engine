@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "12f22b86_860b1649",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-26T12:55:57Z",
+      "side": 1,
+      "message": "Please keep the comment text width within 72 characters.",
+      "revId": "90ec7398175ad9de226cb4b25f36cb51cd3bdc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc822cc3_e67e2d5f",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-26T12:55:57Z",
+      "side": 1,
+      "message": "And please fix this in a follow-up CL. Hopefully the performance impact will be suitable but the builtin code size will reduce noticably.\n\n// TODO(duongn): consider tailcalling to GetPropertyWithReceiver(object, object, key, ..., OnNonExistent::kReturnUndefined).",
+      "revId": "90ec7398175ad9de226cb4b25f36cb51cd3bdc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3d00ab28_2bd96833",
         "filename": "src/builtins/builtins-internal-gen.cc",
         "patchSetId": 6
@@ -13,6 +47,30 @@
       "writtenOn": "2019-06-26T09:45:47Z",
       "side": 1,
       "message": "As far as I see in the implementation of TryPrototypeChainLookup, the if_slow and if_proxy cases are mutually exclusive. And since GetPropertyWithReceiver is actually used only for proxies, my suspicion is that now it\u0027s call on line 1008 becomes dead code. \n\nIs the plan to use this builtin for objects other than proxies? If not, then it can be simplified and instead of the runtime call, we could just add \"Unreachable();\" and keep Runtime_GetPropertyWithReceiver only to be used by accessor-assembler.cc. Or even there we could change the code to use ReturnCallStub with this new builtin and remove the runtime function.\n\nI could be missing some other use case, so please don\u0027t take my word for granted! Igor, WDYT?",
+      "range": {
+        "startLine": 992,
+        "startChar": 66,
+        "endLine": 993,
+        "endChar": 35
+      },
+      "revId": "90ec7398175ad9de226cb4b25f36cb51cd3bdc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4bc2d14_68c4d1a0",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-26T12:55:57Z",
+      "side": 1,
+      "message": "I don\u0027t agree here. We continue lookup from proxy.target object which can be anything again including unsupported receivers or another proxy.\n\nRegarding Runtime_GetPropertyWithReceiver in accessor-assembler.cc it seems that we call it in a \"bailout\" case - when name is an index and this case is also not handled here. Anyway it\u0027s worth adding a TODO here and there to use GetPropertyWithReceiver builtin in accessor-assembler.cc once |lookup_element_in_holder| supports elements.",
+      "parentUuid": "3d00ab28_2bd96833",
       "range": {
         "startLine": 992,
         "startChar": 66,
@@ -42,6 +100,121 @@
         "endLine": 997,
         "endChar": 8
       },
+      "revId": "90ec7398175ad9de226cb4b25f36cb51cd3bdc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7699bd6_0a158327",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-26T12:55:57Z",
+      "side": 1,
+      "message": "This code looks good to me.",
+      "parentUuid": "915271ab_3c90802b",
+      "range": {
+        "startLine": 997,
+        "startChar": 2,
+        "endLine": 997,
+        "endChar": 8
+      },
+      "revId": "90ec7398175ad9de226cb4b25f36cb51cd3bdc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cb2b633_9bf12208",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-26T12:55:57Z",
+      "side": 1,
+      "message": "on_non_existent",
+      "range": {
+        "startLine": 1020,
+        "startChar": 30,
+        "endLine": 1020,
+        "endChar": 74
+      },
+      "revId": "90ec7398175ad9de226cb4b25f36cb51cd3bdc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1870513_5780a6d7",
+        "filename": "src/builtins/proxy-get-property.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-26T12:55:57Z",
+      "side": 1,
+      "message": "I guess you are fixing this TODO.",
+      "revId": "90ec7398175ad9de226cb4b25f36cb51cd3bdc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c609d1f_9a627539",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 9874,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-26T12:55:57Z",
+      "side": 1,
+      "message": "|if_proxy| must always be specified.",
+      "revId": "90ec7398175ad9de226cb4b25f36cb51cd3bdc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34ddee8d_2d007da1",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2998,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-26T12:55:57Z",
+      "side": 1,
+      "message": "|if_proxy| must always be specified.",
+      "revId": "90ec7398175ad9de226cb4b25f36cb51cd3bdc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32feb3ae_7c0e39c9",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 3000,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-26T12:55:57Z",
+      "side": 1,
+      "message": "Please inline and remove this version.",
       "revId": "90ec7398175ad9de226cb4b25f36cb51cd3bdc99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
