@@ -253,6 +253,9 @@ void V8RuntimeAgentImpl::evaluate(
   }
 
   if (silent.fromMaybe(false)) scope.ignoreExceptionsAndMuteConsole();
+  else
+    scope.tryCatch().SetVerbose(true);
+
   if (userGesture.fromMaybe(false)) scope.pretendUserGesture();
 
   if (includeCommandLineAPI.fromMaybe(false)) scope.installCommandLineAPI();
