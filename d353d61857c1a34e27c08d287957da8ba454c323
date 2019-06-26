@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12aad448_4f7f7cc0",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2886,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-06-26T09:41:18Z",
+      "side": 0,
+      "message": "I asked around a bit. This DCHECK is not what it seemed to be. Afaict, this DCHECK protects from mixing up AVX and non-AVX instructions, because the switching between the two instruction sets is slow. When you want to emit AVX instructions, you first have to open a {CpuFeatureScope scope(this, AVX);}. As long as this scope is open, you cannot emit a non-AVX instruction like the movq here.\n\nIn that sense, sorry about the noise, please add the DCHECKs again.",
+      "revId": "d353d61857c1a34e27c08d287957da8ba454c323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
