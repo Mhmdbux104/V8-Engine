@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1a7bc498_ea6dcb63",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1832,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-06-26T20:36:23Z",
+      "side": 1,
+      "message": "The {UndefinedConstant} in particular doesn\u0027t seem to allocate a new handle, since it uses {Factory::undefined_value} which uses a trick where the location in the root-set itself it used as the location for the handle. This location won\u0027t be removed or relocated since it is not tied to any {HandleScope}. So this particular use of the Isolate is safe AFAICT.\n\nThat being said, I do agree with the general hesitation of having too many places where the background task could access the Isolate or Handles. So +1 to any removal/replacement we can easily do in that regard as Andreas suggested.",
+      "parentUuid": "ea88325f_310ba950",
+      "range": {
+        "startLine": 1832,
+        "startChar": 33,
+        "endLine": 1832,
+        "endChar": 47
+      },
+      "revId": "ca6d12a5a77fdffdb93a8b7fe7fba485541127c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "86e7d18f_9a890ce7",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 3
