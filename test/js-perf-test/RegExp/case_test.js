@@ -20,10 +20,15 @@ function GlobalConstCaseInsensitiveNonLatin1RegExpTest() {
   icre2.test("βκςΑφabcdeβκEFGαοςερκ");
 }
 
+function SlashWGlobalCaseInsensitiveRegExpMatch() {
+  "abcſABCβκς".match(new RegExp("[\\W]", "gi"));
+}
+
 benchmarks = [ [ConstCaseInsensitiveTest, () => {}],
                [ConstCaseInsensitiveNonLatin1Test, () => {}],
                [GlobalConstCaseInsensitiveRegExpTest, () => {}],
                [GlobalConstCaseInsensitiveNonLatin1RegExpTest, () => {}],
+               [SlashWGlobalCaseInsensitiveRegExpMatch, () => {}],
              ];
 
 createBenchmarkSuite("CaseInsensitiveTest");
