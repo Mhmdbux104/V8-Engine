@@ -16,6 +16,24 @@
       "revId": "4a4f1e3fec2832a0a4fb1dd064b6a937d26a7a3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a4ceb6a_30c3a852",
+        "filename": "src/inspector/v8-stack-trace-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1280850
+      },
+      "writtenOn": "2019-06-26T00:47:10Z",
+      "side": 1,
+      "message": "Thank you! I simplified it a bit, so maybe now it\u0027s ok.\nIt\u0027s part of the interface, so maybe I should leave the old one as is.",
+      "parentUuid": "358f759c_d718a304",
+      "revId": "4a4f1e3fec2832a0a4fb1dd064b6a937d26a7a3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
