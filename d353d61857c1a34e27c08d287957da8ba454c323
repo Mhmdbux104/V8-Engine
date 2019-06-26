@@ -16,6 +16,24 @@
       "revId": "d353d61857c1a34e27c08d287957da8ba454c323",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a5a8c7f_f3e183ff",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2886,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-06-26T17:34:36Z",
+      "side": 0,
+      "message": "That makes sense, thanks for the explanations, I added a comment to the DCHECKS in movq to clarify this.",
+      "parentUuid": "12aad448_4f7f7cc0",
+      "revId": "d353d61857c1a34e27c08d287957da8ba454c323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
