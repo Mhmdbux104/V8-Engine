@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b13ddc3d_41f907c1",
+        "filename": "test/inspector/runtime/evaluate-report-exceptions.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-06-26T05:48:58Z",
+      "side": 1,
+      "message": "This should be \"with\"?",
+      "range": {
+        "startLine": 19,
+        "startChar": 39,
+        "endLine": 19,
+        "endChar": 46
+      },
+      "revId": "304391645f0faa116997a9411617f4b03d859a03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
