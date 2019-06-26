@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4bcb5e49_3286d1a5",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1147,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-06-26T08:19:16Z",
+      "side": 1,
+      "message": "We could make this a build step that produces a file that we link into the final binary, similar to run_mksnapshot or run_torque :)",
+      "range": {
+        "startLine": 1141,
+        "startChar": 0,
+        "endLine": 1147,
+        "endChar": 3
+      },
+      "revId": "3f0ea9e15ac8f25c352ac0f71052b4ba1f87074d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c1a02dc_1c6fdcb9",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1174,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-06-26T08:19:16Z",
+      "side": 1,
+      "message": "This seems to depend on locale [0]. Do we risk running into issues if this script is run by a Turkish developer?\n\n\n[0] http://icu-project.org/apiref/icu4c/uchar_8h.html#a83d2b12f13e3caf02851e3dddcab3332",
+      "range": {
+        "startLine": 1174,
+        "startChar": 17,
+        "endLine": 1174,
+        "endChar": 26
+      },
+      "revId": "3f0ea9e15ac8f25c352ac0f71052b4ba1f87074d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
