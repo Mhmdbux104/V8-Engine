@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e359c705_478ee62e",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-06-26T08:01:51Z",
+      "side": 1,
+      "message": "Probably just bikeshedding, but if Isolatefull is to become normal, then maybe this just wants to be \"DEFINE_GETTER\" (where Isolateless/Isolatefull/both is an implementation detail).",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 23
+      },
+      "revId": "45b1a7bf85e8baf4c373661bd11450882a80eafd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
