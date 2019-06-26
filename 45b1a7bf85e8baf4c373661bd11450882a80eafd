@@ -22,6 +22,30 @@
       "revId": "45b1a7bf85e8baf4c373661bd11450882a80eafd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ca9f050_eb940cde",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-26T08:47:59Z",
+      "side": 1,
+      "message": "Good point! Done",
+      "parentUuid": "e359c705_478ee62e",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 23
+      },
+      "revId": "45b1a7bf85e8baf4c373661bd11450882a80eafd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
