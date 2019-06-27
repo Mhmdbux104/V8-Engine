@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "3c5d2de2_c4b8bc50",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1147,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2019-06-27T02:03:03Z",
+      "side": 1,
+      "message": "ok, I will look into this.",
+      "parentUuid": "6a511f5e_e87672b4",
+      "range": {
+        "startLine": 1141,
+        "startChar": 0,
+        "endLine": 1147,
+        "endChar": 3
+      },
+      "revId": "3f0ea9e15ac8f25c352ac0f71052b4ba1f87074d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5c1a02dc_1c6fdcb9",
         "filename": "src/regexp/regexp-compiler-tonode.cc",
         "patchSetId": 7
@@ -179,6 +203,24 @@
       "writtenOn": "2019-06-26T18:22:22Z",
       "side": 1,
       "message": "Does freezing |others| help here a bit in terms of iteration performance below ?",
+      "revId": "3f0ea9e15ac8f25c352ac0f71052b4ba1f87074d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a84e7105_a47a5261",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1356,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2019-06-27T02:03:03Z",
+      "side": 1,
+      "message": "neglect-able after I reduce the algorithm from O(n) to O(1) of using UnicodeSet / UnicodeString.",
+      "parentUuid": "36e948a4_2d23ad1c",
       "revId": "3f0ea9e15ac8f25c352ac0f71052b4ba1f87074d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
