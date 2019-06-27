@@ -22,6 +22,30 @@
       "revId": "81001a306cad0d57c41bc3ad4e79e51ab7dc747a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50326fd5_2b71d203",
+        "filename": "src/objects/free-space-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-06-27T15:24:30Z",
+      "side": 1,
+      "message": "FreeSpace is a HeapObject.",
+      "parentUuid": "3e19d02f_973cce69",
+      "range": {
+        "startLine": 31,
+        "startChar": 18,
+        "endLine": 31,
+        "endChar": 24
+      },
+      "revId": "81001a306cad0d57c41bc3ad4e79e51ab7dc747a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
