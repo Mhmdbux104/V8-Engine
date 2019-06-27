@@ -46,6 +46,30 @@
       "revId": "81001a306cad0d57c41bc3ad4e79e51ab7dc747a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62340f21_549a3bd0",
+        "filename": "src/objects/free-space-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-27T20:53:30Z",
+      "side": 1,
+      "message": "Ok, I tried and with HeapObject it doesn\u0027t work.\nCurrently we use kNullAddress as an empty FreeSpace object which doesn\u0027t pass through the IsHeapObject() check after decompression.\nI think in a follow-up CL we may consider using different sentinel for null FreeSpace object.",
+      "parentUuid": "50326fd5_2b71d203",
+      "range": {
+        "startLine": 31,
+        "startChar": 18,
+        "endLine": 31,
+        "endChar": 24
+      },
+      "revId": "81001a306cad0d57c41bc3ad4e79e51ab7dc747a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
