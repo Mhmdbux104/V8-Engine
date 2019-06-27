@@ -858,6 +858,9 @@ class MapData : public HeapObjectData {
     return is_map_of_current_global_proxy_;
   }
 
+  bool can_reduce_regexp() const { return can_reduce_regexp_; }
+  void set_can_reduce_regexp(bool value) { can_reduce_regexp_ = value; }
+
   // Extra information.
 
   void SerializeElementsKindGeneralizations(JSHeapBroker* broker);
@@ -913,6 +916,7 @@ class MapData : public HeapObjectData {
   bool const supports_fast_array_iteration_;
   bool const supports_fast_array_resize_;
   bool const is_map_of_current_global_proxy_;
+  bool can_reduce_regexp_ = false;
 
   bool serialized_elements_kind_generalizations_ = false;
   ZoneVector<MapData*> elements_kind_generalizations_;
@@ -2004,7 +2008,8 @@ JSHeapBroker::JSHeapBroker(Isolate* isolate, Zone* broker_zone,
                 RefsMap(kMinimalRefsBucketCount, AddressMatcher(), zone())),
       array_and_object_prototypes_(zone()),
       tracing_enabled_(tracing_enabled),
-      feedback_(zone()) {
+      feedback_(zone()),
+      processed_ais_for_exec_(zone()) {
   // Note that this initialization of the refs_ pointer with the minimal
   // initial capacity is redundant in the normal use case (concurrent
   // compilation enabled, standard objects to be serialized), as the map
@@ -2422,6 +2427,16 @@ bool MapRef::IsMapOfCurrentGlobalProxy() const {
     return object()->IsMapOfGlobalProxy(broker()->isolate()->native_context());
   }
   return data()->AsMap()->IsMapOfCurrentGlobalProxy();
+}
+
+bool MapRef::can_reduce_regexp() const {
+  CHECK(broker()->mode() != JSHeapBroker::kDisabled);
+  return data()->AsMap()->can_reduce_regexp();
+}
+
+void MapRef::set_can_reduce_regexp(bool value) {
+  CHECK(broker()->mode() == JSHeapBroker::kSerializing);
+  data()->AsMap()->set_can_reduce_regexp(value);
 }
 
 int JSFunctionRef::InitialMapInstanceSizeWithMinSlack() const {
@@ -3873,6 +3888,26 @@ base::Optional<NameRef> JSHeapBroker::GetNameFeedback(
   Name raw_name = nexus.GetName();
   if (raw_name.is_null()) return base::nullopt;
   return NameRef(this, handle(raw_name, isolate()));
+}
+
+base::Optional<PropertyAccessInfo> JSHeapBroker::GetProcessedAccessInfoForExec(
+    MapRef map) {
+  auto access_info = processed_ais_for_exec_.find(map);
+  if (access_info == processed_ais_for_exec_.end()) {
+    printf("Not found!\n");
+    return base::nullopt;
+  }
+  return access_info->second;
+}
+
+bool JSHeapBroker::StoreProcessedAccessInfoForExec(MapRef map,
+                                                   PropertyAccessInfo info) {
+  auto access_info = processed_ais_for_exec_.find(map);
+  if (access_info != processed_ais_for_exec_.end()) {
+    return false;
+  }
+  processed_ais_for_exec_.insert(std::make_pair(map, info));
+  return true;
 }
 
 ElementAccessFeedback const* ProcessedFeedback::AsElementAccess() const {
