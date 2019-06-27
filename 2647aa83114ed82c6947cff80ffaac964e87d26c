@@ -22,6 +22,30 @@
       "revId": "2647aa83114ed82c6947cff80ffaac964e87d26c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23d6f47e_9cbdf8d5",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2887,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-06-27T07:45:03Z",
+      "side": 1,
+      "message": "In a nutshell, this DCHECK only fails if it is executed within a {CpuFeatureScope scope(this, AVX);}. It does not matter at all if AVX is enabled or not.",
+      "parentUuid": "4ac27d51_e32e6670",
+      "range": {
+        "startLine": 2887,
+        "startChar": 0,
+        "endLine": 2887,
+        "endChar": 26
+      },
+      "revId": "2647aa83114ed82c6947cff80ffaac964e87d26c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
