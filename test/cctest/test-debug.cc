@@ -569,6 +569,39 @@ TEST(BreakPointBuiltin) {
   CheckDebuggerUnloaded();
 }
 
+TEST(BreakPointWeakMapIntrinsics) {
+  LocalContext env;
+  v8::HandleScope scope(env->GetIsolate());
+
+  DebugEventCounter delegate;
+  v8::debug::SetDebugDelegate(env->GetIsolate(), &delegate);
+
+  v8::Local<v8::Function> builtin;
+
+  // === Test that using debug::WeakMap functions won't trigger breakpoints ===
+  v8::Local<v8::Function> weakmap_get =
+      CompileRun("WeakMap.prototype.get").As<v8::Function>();
+  SetBreakPoint(weakmap_get, 0);
+  v8::Local<v8::Function> weakmap_set =
+      CompileRun("WeakMap.prototype.set").As<v8::Function>();
+  SetBreakPoint(weakmap_set, 0);
+
+  // Run with breakpoint.
+  break_point_hit_count = 0;
+  CompileRun("var w = new WeakMap(); w.set(w, 1); w.get(w);");
+  CHECK_EQ(2, break_point_hit_count);
+
+  break_point_hit_count = 0;
+  v8::Local<v8::debug::WeakMap> weakmap =
+      v8::debug::WeakMap::New(env->GetIsolate());
+  CHECK(!weakmap->Set(env.local(), weakmap, v8_num(1)).IsEmpty());
+  CHECK(!weakmap->Get(env.local(), weakmap).IsEmpty());
+  CHECK_EQ(0, break_point_hit_count);
+
+  v8::debug::SetDebugDelegate(env->GetIsolate(), nullptr);
+  CheckDebuggerUnloaded();
+}
+
 TEST(BreakPointJSBuiltin) {
   LocalContext env;
   v8::HandleScope scope(env->GetIsolate());
