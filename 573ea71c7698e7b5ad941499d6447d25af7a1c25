@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e1bf980_c10365a4",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7008,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-27T16:57:04Z",
+      "side": 1,
+      "message": "Please move to the top.",
+      "revId": "573ea71c7698e7b5ad941499d6447d25af7a1c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fdac83a_3a426eaf",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7035,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-27T16:57:04Z",
+      "side": 1,
+      "message": "precomputed",
+      "range": {
+        "startLine": 7035,
+        "startChar": 18,
+        "endLine": 7035,
+        "endChar": 27
+      },
+      "revId": "573ea71c7698e7b5ad941499d6447d25af7a1c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8052c3a3_933646d4",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7038,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-27T16:57:04Z",
+      "side": 1,
+      "message": "How about calling this simply (Property)AccessForExec",
+      "range": {
+        "startLine": 7038,
+        "startChar": 20,
+        "endLine": 7038,
+        "endChar": 49
+      },
+      "revId": "573ea71c7698e7b5ad941499d6447d25af7a1c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54c14f5a_404a8123",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7043,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-27T16:57:04Z",
+      "side": 1,
+      "message": "Hmm I\u0027m not sure we want to continue in that case, let\u0027s discuss.",
+      "revId": "573ea71c7698e7b5ad941499d6447d25af7a1c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34d804ea_45d8cf9b",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7050,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-27T16:57:04Z",
+      "side": 1,
+      "message": "empty()\n\nBut this code is redundant, FinalizePropertyAccessInfoAsOne takes care of it already.",
+      "range": {
+        "startLine": 7050,
+        "startChar": 19,
+        "endLine": 7050,
+        "endChar": 31
+      },
+      "revId": "573ea71c7698e7b5ad941499d6447d25af7a1c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe74c98b_a2effd20",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7083,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-27T16:57:04Z",
+      "side": 1,
+      "message": "Actually I thought we would keep this code also for the concurrent case, just brokerized. We already have something like FastPropertyAt on JSObjectRef.",
+      "revId": "573ea71c7698e7b5ad941499d6447d25af7a1c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f363c3fd_37637e03",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-27T16:57:04Z",
+      "side": 1,
+      "message": "This can be removed (also in many other places).",
+      "revId": "573ea71c7698e7b5ad941499d6447d25af7a1c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
