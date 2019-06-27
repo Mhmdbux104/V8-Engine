@@ -6,9 +6,7 @@
 
 //#include "Values.h"
 
-{% if config.encoding_lib.header %}
 #include "{{config.encoding_lib.header}}"
-{% endif %}
 
 {% for namespace in config.protocol.namespace %}
 namespace {{namespace}} {
@@ -68,7 +66,6 @@ void escapeStringForJSONInternal(const Char* str, unsigned len,
 // to this constant.
 static constexpr int kStackLimitValues = 1000;
 
-{% if config.encoding_lib.namespace %}
 using {{"::".join(config.encoding_lib.namespace)}}::Error;
 using {{"::".join(config.encoding_lib.namespace)}}::Status;
 using {{"::".join(config.encoding_lib.namespace)}}::span;
@@ -90,7 +87,6 @@ using {{"::".join(config.encoding_lib.namespace + ['cbor'])}}::EncodeTrue;
 using {{"::".join(config.encoding_lib.namespace + ['cbor'])}}::EnvelopeEncoder;
 using {{"::".join(config.encoding_lib.namespace + ['cbor'])}}::InitialByteForEnvelope;
 }  // namespace cbor
-{% endif %}
 
 // Below are three parsing routines for CBOR, which cover enough
 // to roundtrip JSON messages.
