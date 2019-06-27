@@ -376,6 +376,8 @@ v8_source_set("cctest_sources") {
     "../..:v8_libplatform",
     "../..:wasm_module_runner",
     "//build/win:default_exe_manifest",
+    "//third_party/inspector_protocol:encoding",
+    "//third_party/inspector_protocol:bindings",
   ]
 
   defines = []
