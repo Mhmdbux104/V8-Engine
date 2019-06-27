@@ -133,8 +133,7 @@ class JSRegExp : public JSObject {
   static constexpr int kLastIndexOffset = kSize;
 
   // Indices in the data array.
-  static const int kTagIndex = 0;
-  static const int kSourceIndex = kTagIndex + 1;
+  static const int kSourceIndex = 0;
   static const int kFlagsIndex = kSourceIndex + 1;
   static const int kDataIndex = kFlagsIndex + 1;
   // The data fields are used in different ways depending on the

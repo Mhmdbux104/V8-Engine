@@ -1191,6 +1191,7 @@ extern class PromiseResolveThenableJobTask extends Microtask {
 }
 
 extern class JSRegExp extends JSObject {
+  tag: Smi;
   data: FixedArray | Undefined;
   source: String | Undefined;
   flags: Smi | Undefined;

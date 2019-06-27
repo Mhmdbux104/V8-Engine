@@ -1767,8 +1767,9 @@ Node* JSCreateLowering::AllocateLiteralRegExp(Node* effect, Node* control,
   MapRef boilerplate_map = boilerplate.map();
 
   // Sanity check that JSRegExp object layout hasn't changed.
-  STATIC_ASSERT(static_cast<int>(JSRegExp::kDataOffset) ==
+  STATIC_ASSERT(static_cast<int>(JSRegExp::kTagOffset) ==
                 static_cast<int>(JSObject::kHeaderSize));
+  STATIC_ASSERT(JSRegExp::kDataOffset == JSRegExp::kTagOffset + kTaggedSize);
   STATIC_ASSERT(JSRegExp::kSourceOffset == JSRegExp::kDataOffset + kTaggedSize);
   STATIC_ASSERT(JSRegExp::kFlagsOffset ==
                 JSRegExp::kSourceOffset + kTaggedSize);
@@ -1787,6 +1788,7 @@ Node* JSCreateLowering::AllocateLiteralRegExp(Node* effect, Node* control,
                 boilerplate.raw_properties_or_hash());
   builder.Store(AccessBuilder::ForJSObjectElements(), boilerplate.elements());
 
+  builder.Store(AccessBuilder::ForJSRegExpTag(), boilerplate.tag());
   builder.Store(AccessBuilder::ForJSRegExpData(), boilerplate.data());
   builder.Store(AccessBuilder::ForJSRegExpSource(), boilerplate.source());
   builder.Store(AccessBuilder::ForJSRegExpFlags(), boilerplate.flags());

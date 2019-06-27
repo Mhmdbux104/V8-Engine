@@ -158,6 +158,9 @@ class V8_EXPORT_PRIVATE AccessBuilder final
   // Provides access to JSIteratorResult::value() field.
   static FieldAccess ForJSIteratorResultValue();
 
+  // Provides access to JSRegExp::TypeTag() field.
+  static FieldAccess ForJSRegExpTag();
+
   // Provides access to JSRegExp::data() field.
   static FieldAccess ForJSRegExpData();
 

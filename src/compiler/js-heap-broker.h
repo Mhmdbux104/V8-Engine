@@ -291,6 +291,7 @@ class JSRegExpRef : public JSObjectRef {
   Handle<JSRegExp> object() const;
 
   ObjectRef raw_properties_or_hash() const;
+  ObjectRef tag() const;
   ObjectRef data() const;
   ObjectRef source() const;
   ObjectRef flags() const;

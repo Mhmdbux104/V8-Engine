@@ -1686,7 +1686,6 @@ class CodeData : public HeapObjectData {
  public:
   CodeData(JSHeapBroker* broker, ObjectData** storage, Handle<Code> object)
       : HeapObjectData(broker, storage, object) {}
-};
 
 #define DEFINE_IS_AND_AS(Name)                                            \
   bool ObjectData::Is##Name() const {                                     \
@@ -3325,6 +3324,11 @@ void FeedbackVectorRef::SerializeSlots() {
 bool NameRef::IsUniqueName() const {
   // Must match Name::IsUniqueName.
   return IsInternalizedString() || IsSymbol();
+}
+
+ObjectRef JSRegExpRef::tag() const {
+  IF_BROKER_DISABLED_ACCESS_HANDLE(JSRegExp, Object, TypeTag);
+  return ObjectRef(broker(), ObjectRef::data()->AsJSRegExp()->tag());
 }
 
 ObjectRef JSRegExpRef::data() const {

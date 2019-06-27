@@ -229,7 +229,7 @@ TNode<JSRegExpResult> RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
     TNode<FixedArray> data =
         CAST(LoadObjectField(regexp, JSRegExp::kDataOffset));
     CSA_ASSERT(this,
-               SmiEqual(CAST(LoadFixedArrayElement(data, JSRegExp::kTagIndex)),
+               SmiEqual(CAST(LoadObjectField(regexp, JSRegExp::kTagOffset)),
                         SmiConstant(JSRegExp::IRREGEXP)));
 
     // The names fixed array associates names at even indices with a capture
@@ -369,8 +369,8 @@ TNode<HeapObject> RegExpBuiltinsAssembler::RegExpExecInternal(
     // Dispatch on the type of the RegExp.
     {
       Label next(this), unreachable(this, Label::kDeferred);
-      TNode<Int32T> tag = LoadAndUntagToWord32FixedArrayElement(
-          data, IntPtrConstant(JSRegExp::kTagIndex));
+      TNode<Int32T> tag =
+          LoadAndUntagToWord32ObjectField(regexp, JSRegExp::kTagOffset);
 
       int32_t values[] = {
           JSRegExp::IRREGEXP, JSRegExp::ATOM, JSRegExp::NOT_COMPILED,
@@ -1918,7 +1918,7 @@ void RegExpBuiltinsAssembler::RegExpPrototypeMatchBody(TNode<Context> context,
       TNode<JSRegExp> maybe_atom_regexp = CAST(regexp);
       TNode<FixedArray> data =
           CAST(LoadObjectField(maybe_atom_regexp, JSRegExp::kDataOffset));
-      GotoIfNot(SmiEqual(CAST(LoadFixedArrayElement(data, JSRegExp::kTagIndex)),
+      GotoIfNot(SmiEqual(CAST(LoadObjectField<Smi>(data, JSRegExp::kTagOffset)),
                          SmiConstant(JSRegExp::ATOM)),
                 &loop);
       var_search_string =
