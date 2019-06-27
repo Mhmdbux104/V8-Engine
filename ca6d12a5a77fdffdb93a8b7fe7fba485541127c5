@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "54fe31fa_2f7fa3b2",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1832,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-06-27T15:17:33Z",
+      "side": 1,
+      "message": "{Prepare} only uses the isolate once and I replaced it with something else (see latest patch set), so {Prepare} is not needed anymore and everything is done in the background in {Execute}.\nThe isolate is still used in a few places when initializing the job though. I am not sure how to replace these, but at least they do not seem to create handles.",
+      "parentUuid": "1a7bc498_ea6dcb63",
+      "range": {
+        "startLine": 1832,
+        "startChar": 33,
+        "endLine": 1832,
+        "endChar": 47
+      },
+      "revId": "ca6d12a5a77fdffdb93a8b7fe7fba485541127c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "86e7d18f_9a890ce7",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 3
