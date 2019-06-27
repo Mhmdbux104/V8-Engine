@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42bb9c71_2694d35f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-06-27T19:01:36Z",
+      "side": 1,
+      "message": "Has this design question been handled? If so please update the CL description to match what the CL actually does.",
+      "revId": "9f7f6d9d4529bda5b067d337cf089257f2435414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d2b5f1e_d3274f1c",
+        "filename": "include/v8.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1331,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-06-27T19:01:36Z",
+      "side": 1,
+      "message": "Please change this comment\u0027s style to match the others in this file:\n\n/**\n *\n */",
+      "revId": "9f7f6d9d4529bda5b067d337cf089257f2435414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c404b3c9_f7b7d47b",
+        "filename": "include/v8.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1335,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-06-27T19:01:36Z",
+      "side": 1,
+      "message": "Same comment-formatting thing as above.",
+      "revId": "9f7f6d9d4529bda5b067d337cf089257f2435414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "060f6f95_8f2282fe",
+        "filename": "include/v8.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1345,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-06-27T19:01:36Z",
+      "side": 1,
+      "message": "Please add a comment to this function. In particular, what does it do if it\u0027s not called on a SyntheticModule?\n\nWhich makes me wonder, did you consider exposing an IsSynthetic() helper on this class?",
+      "revId": "9f7f6d9d4529bda5b067d337cf089257f2435414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2df7a3d_3b0b20fd",
+        "filename": "src/api/api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2358,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-06-27T19:01:36Z",
+      "side": 1,
+      "message": "What if this is called on a non-synthetic module?",
+      "revId": "9f7f6d9d4529bda5b067d337cf089257f2435414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7528b822_cc262c65",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-06-27T19:01:36Z",
+      "side": 1,
+      "message": "Nit: might as well sort this alphabetically",
+      "revId": "9f7f6d9d4529bda5b067d337cf089257f2435414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
