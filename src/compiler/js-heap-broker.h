@@ -512,6 +512,9 @@ class V8_EXPORT_PRIVATE MapRef : public HeapObjectRef {
   bool supports_fast_array_resize() const;
   bool IsMapOfCurrentGlobalProxy() const;
 
+  bool can_reduce_regexp() const;
+  void set_can_reduce_regexp(bool value);
+
   OddballType oddball_type() const;
 
 #define DEF_TESTER(Type, ...) bool Is##Type##Map() const;
