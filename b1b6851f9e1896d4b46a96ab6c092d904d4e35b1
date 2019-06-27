@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5838b6a_1aabdc4c",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-27T10:40:39Z",
+      "side": 1,
+      "message": "This is not enough - there are also other cases in FastKeyAccumulator::GetKeysFast() which could cause taking the slow path with wrong filter value (for example IsCustomElementsReceiverMap() case).\n\nProbably it\u0027s better to just use SKIP_SYMBOLS and accept the potential regression until we fix v8:9401 for real.",
+      "revId": "b1b6851f9e1896d4b46a96ab6c092d904d4e35b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
