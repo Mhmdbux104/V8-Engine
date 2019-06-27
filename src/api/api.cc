@@ -9567,6 +9567,7 @@ v8::MaybeLocal<v8::Value> debug::WeakMap::Get(v8::Local<v8::Context> context,
   auto self = Utils::OpenHandle(this);
   Local<Value> result;
   i::Handle<i::Object> argv[] = {Utils::OpenHandle(*key)};
+  i::DisableBreak no_break(isolate->debug());
   has_pending_exception =
       !ToLocal<Value>(i::Execution::Call(isolate, isolate->weakmap_get(), self,
                                          arraysize(argv), argv),
@@ -9583,6 +9584,7 @@ v8::MaybeLocal<debug::WeakMap> debug::WeakMap::Set(
   i::Handle<i::Object> result;
   i::Handle<i::Object> argv[] = {Utils::OpenHandle(*key),
                                  Utils::OpenHandle(*value)};
+  i::DisableBreak no_break(isolate->debug());
   has_pending_exception = !i::Execution::Call(isolate, isolate->weakmap_set(),
                                               self, arraysize(argv), argv)
                                .ToHandle(&result);
