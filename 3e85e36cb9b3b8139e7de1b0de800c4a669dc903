@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "ecc59b81_6e7f066d",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3778,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-27T23:06:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42931c34_a6cc4254",
+      "revId": "3e85e36cb9b3b8139e7de1b0de800c4a669dc903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99bd107d_36eb90c4",
         "filename": "src/objects/js-objects.cc",
         "patchSetId": 8
@@ -50,6 +68,24 @@
       "revId": "3e85e36cb9b3b8139e7de1b0de800c4a669dc903",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac518cee_ccbf699f",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3781,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-27T23:06:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99bd107d_36eb90c4",
+      "revId": "3e85e36cb9b3b8139e7de1b0de800c4a669dc903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -84,6 +120,24 @@
       "revId": "3e85e36cb9b3b8139e7de1b0de800c4a669dc903",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e9cd4da_ae2908c1",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3832,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-27T23:06:09Z",
+      "side": 1,
+      "message": "updated comment",
+      "parentUuid": "c4481d66_c5caba08",
+      "revId": "3e85e36cb9b3b8139e7de1b0de800c4a669dc903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
