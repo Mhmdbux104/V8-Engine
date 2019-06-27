@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19deb2c8_4580e5a0",
+        "filename": "src/builtins/proxy-set-prototype-of.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-27T05:14:39Z",
+      "side": 1,
+      "message": "One more suggestion here: IMO we should add BranchIfToBooleanIsFalse in CSA (the implementation would just call BranchIfToBooleanIsTrue, swapping the labels), and use that here to avoid awkward structuring.\n\nI\u0027m okay with doing this as a follow-up, but if you decide to do so please at least put lines 59-62 in an `else {}` block until then.",
+      "revId": "0c2dd8df98fc7d1bb52e61d580d74b0827df1efd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

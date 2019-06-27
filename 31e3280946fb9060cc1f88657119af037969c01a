@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "acfed0c9_d27dfab1",
+        "filename": "src/builtins/object.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-06-27T05:14:39Z",
+      "side": 1,
+      "message": "Well, same question with _status: why do we create a variable at all instead of just calling \n\n proxy::ProxySetPrototypeOf(objectJSProxy, proto, True);\n\nwithout assigning the result? Does Torque complain otherwise?",
+      "parentUuid": "3cf9502b_f84da994",
+      "revId": "31e3280946fb9060cc1f88657119af037969c01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c52011a9_aaba28a9",
         "filename": "src/builtins/object.tq",
         "patchSetId": 3
