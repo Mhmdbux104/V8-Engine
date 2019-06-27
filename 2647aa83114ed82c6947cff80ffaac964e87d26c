@@ -94,6 +94,30 @@
       "revId": "2647aa83114ed82c6947cff80ffaac964e87d26c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de50ccf1_796a1574",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2887,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-06-27T23:07:02Z",
+      "side": 1,
+      "message": "I understand that, I\u0027m just saying that there\u0027s nothing to prevent this movq from being used, it\u0027s just the DCHECK that should be hit.",
+      "parentUuid": "bb4e0cde_b0780f7c",
+      "range": {
+        "startLine": 2887,
+        "startChar": 0,
+        "endLine": 2887,
+        "endChar": 26
+      },
+      "revId": "2647aa83114ed82c6947cff80ffaac964e87d26c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
