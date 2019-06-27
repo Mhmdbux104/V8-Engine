@@ -16,6 +16,24 @@
       "revId": "0c2dd8df98fc7d1bb52e61d580d74b0827df1efd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff51a396_8983056f",
+        "filename": "src/builtins/proxy-set-prototype-of.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-27T06:14:26Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "19deb2c8_4580e5a0",
+      "revId": "0c2dd8df98fc7d1bb52e61d580d74b0827df1efd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
