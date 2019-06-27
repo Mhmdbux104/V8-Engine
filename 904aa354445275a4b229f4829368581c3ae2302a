@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39543793_843ce211",
+        "filename": "src/api/api.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2359,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-06-27T20:56:45Z",
+      "side": 1,
+      "message": "Please move this above the ::cast() to make that appear safer, and use Utils::ApiCheck (which allows you to give an error message as well).",
+      "revId": "904aa354445275a4b229f4829368581c3ae2302a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
