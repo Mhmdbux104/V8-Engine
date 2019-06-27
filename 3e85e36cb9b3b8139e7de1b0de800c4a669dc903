@@ -106,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "f0ff62d6_986bf78c",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3816,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-27T23:57:24Z",
+      "side": 1,
+      "message": "there are several places that check !new_element_dictionary.is_null(). Do you have any suggestion for this?",
+      "parentUuid": "4670bd9c_a0e20658",
+      "revId": "3e85e36cb9b3b8139e7de1b0de800c4a669dc903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c4481d66_c5caba08",
         "filename": "src/objects/js-objects.cc",
         "patchSetId": 8
