@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bd27a54d_9c998eb6",
+        "filename": "src/wasm/function-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-06-27T16:10:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a341967_d62cc14e",
+      "range": {
+        "startLine": 115,
+        "startChar": 17,
+        "endLine": 115,
+        "endChar": 20
+      },
+      "revId": "07c0bbf1abe8f811ea0e4bff0ab2f820704f924f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48ca45f4_1319ab80",
         "filename": "src/wasm/function-compiler.h",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "eeecf5d5_a088d577",
+        "filename": "src/wasm/function-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-06-27T16:10:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48ca45f4_1319ab80",
+      "range": {
+        "startLine": 116,
+        "startChar": 19,
+        "endLine": 116,
+        "endChar": 22
+      },
+      "revId": "07c0bbf1abe8f811ea0e4bff0ab2f820704f924f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "458c2137_f79aa6fc",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "07c0bbf1abe8f811ea0e4bff0ab2f820704f924f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40ee33d6_2a2cd405",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1896,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-06-27T16:10:32Z",
+      "side": 1,
+      "message": "Actually #4 seems to be missing too so I guess this one should be #4.",
+      "parentUuid": "458c2137_f79aa6fc",
+      "range": {
+        "startLine": 1896,
+        "startChar": 17,
+        "endLine": 1896,
+        "endChar": 20
+      },
+      "revId": "07c0bbf1abe8f811ea0e4bff0ab2f820704f924f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
