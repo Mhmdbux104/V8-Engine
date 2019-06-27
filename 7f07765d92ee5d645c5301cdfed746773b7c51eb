@@ -22,6 +22,30 @@
       "revId": "7f07765d92ee5d645c5301cdfed746773b7c51eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d86b03b7_3421e972",
+        "filename": "src/interpreter/bytecode-array-accessor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-06-27T07:06:01Z",
+      "side": 1,
+      "message": "Ha, thanks for pointing me to the right direction.",
+      "parentUuid": "7cce2d4f_503f2135",
+      "range": {
+        "startLine": 69,
+        "startChar": 10,
+        "endLine": 69,
+        "endChar": 26
+      },
+      "revId": "7f07765d92ee5d645c5301cdfed746773b7c51eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
