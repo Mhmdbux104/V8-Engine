@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "015d4d22_8bb872a2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-06-27T20:36:11Z",
+      "side": 1,
+      "message": "We\u0027re keeping with the original design at this point, so I\u0027ve just removed this section.",
+      "parentUuid": "42bb9c71_2694d35f",
+      "revId": "9f7f6d9d4529bda5b067d337cf089257f2435414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d2b5f1e_d3274f1c",
         "filename": "include/v8.h",
         "patchSetId": 15
@@ -33,6 +51,24 @@
       "revId": "9f7f6d9d4529bda5b067d337cf089257f2435414",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7e6e04f_1588a459",
+        "filename": "include/v8.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1331,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-06-27T20:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d2b5f1e_d3274f1c",
+      "revId": "9f7f6d9d4529bda5b067d337cf089257f2435414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "011cf1dd_75130eb6",
+        "filename": "include/v8.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1335,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-06-27T20:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c404b3c9_f7b7d47b",
+      "revId": "9f7f6d9d4529bda5b067d337cf089257f2435414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "060f6f95_8f2282fe",
         "filename": "include/v8.h",
         "patchSetId": 15
@@ -67,6 +121,24 @@
       "revId": "9f7f6d9d4529bda5b067d337cf089257f2435414",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1651325_55afb40a",
+        "filename": "include/v8.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1345,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-06-27T20:36:11Z",
+      "side": 1,
+      "message": "Added a comment including the statement that this must only be called on modules created via CreateSyntheticModule.  I\u0027ve also added a CHECK in the v8::Module::SetSyntheticModuleExport implementation in api.cc to enforce this invariant.\n\nIn practice we haven\u0027t seen a need for an externally exposed IsSynthetic() because the class instance that creates a corresponding module and thus has context about the module type is also the one makes who makes these calls.  E.g. there is a blink::JSModuleScript that corresponds to each SourceTextModuleRecord, and a blink::SyntheticModuleScript corresponding to each SyntheticModule.  A blink::SyntheticModuleScript instantiates and owns its corresponding v8::Module via CreateSyntheticModule and thus knows that it is safe to use with SetSyntheticModuleExport() without needing to check anything.",
+      "parentUuid": "060f6f95_8f2282fe",
+      "revId": "9f7f6d9d4529bda5b067d337cf089257f2435414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "e061adf5_92ddc4fe",
+        "filename": "src/api/api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2358,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-06-27T20:36:11Z",
+      "side": 1,
+      "message": "It should failfast; I added a CHECK to enforce this.",
+      "parentUuid": "f2df7a3d_3b0b20fd",
+      "revId": "9f7f6d9d4529bda5b067d337cf089257f2435414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7528b822_cc262c65",
         "filename": "src/heap/factory.h",
         "patchSetId": 15
@@ -101,6 +191,24 @@
       "revId": "9f7f6d9d4529bda5b067d337cf089257f2435414",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b335ad9_9b19c44e",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-06-27T20:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7528b822_cc262c65",
+      "revId": "9f7f6d9d4529bda5b067d337cf089257f2435414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
