@@ -70,6 +70,30 @@
       "revId": "2647aa83114ed82c6947cff80ffaac964e87d26c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb4e0cde_b0780f7c",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2887,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-06-27T19:29:39Z",
+      "side": 1,
+      "message": "Not {movq} is gated by the CpuFeatureScope, but the AVX instructions. The DCHECK here only means that if you use AVX instructions, you cannot use this {movq} at the same time.",
+      "parentUuid": "d7865457_6559be07",
+      "range": {
+        "startLine": 2887,
+        "startChar": 0,
+        "endLine": 2887,
+        "endChar": 26
+      },
+      "revId": "2647aa83114ed82c6947cff80ffaac964e87d26c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
