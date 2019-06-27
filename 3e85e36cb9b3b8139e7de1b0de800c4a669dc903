@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e3d7206_c6988388",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-27T10:17:38Z",
+      "side": 1,
+      "message": "Please format the comment and make the first line short enough",
+      "revId": "3e85e36cb9b3b8139e7de1b0de800c4a669dc903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42931c34_a6cc4254",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3778,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-27T10:17:38Z",
+      "side": 1,
+      "message": "Please\n{",
+      "revId": "3e85e36cb9b3b8139e7de1b0de800c4a669dc903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99bd107d_36eb90c4",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3781,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-27T10:17:38Z",
+      "side": 1,
+      "message": "}\nto ensure that we will not accidentally use outdated elements kind value below.",
+      "revId": "3e85e36cb9b3b8139e7de1b0de800c4a669dc903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4670bd9c_a0e20658",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3816,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-27T10:17:38Z",
+      "side": 1,
+      "message": "When FLAG_enable_sealed_frozen_elements_kind is on then in some cases we may create this dictionary but then not use it.\n\nI think the code below requires a better integration with this logic.",
+      "revId": "3e85e36cb9b3b8139e7de1b0de800c4a669dc903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4481d66_c5caba08",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3832,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-27T10:17:38Z",
+      "side": 1,
+      "message": "Please explain why are we doing this.",
+      "revId": "3e85e36cb9b3b8139e7de1b0de800c4a669dc903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
