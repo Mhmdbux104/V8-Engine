@@ -138,6 +138,9 @@ MaybeHandle<Cell> Module::ResolveExport(Isolate* isolate, Handle<Module> module,
                                         Handle<String> export_name,
                                         MessageLocation loc, bool must_resolve,
                                         Module::ResolveSet* resolve_set) {
+  DCHECK_GE(module->status(), kPreInstantiating);
+  DCHECK_NE(module->status(), kEvaluating);
+
   if (module->IsSourceTextModule()) {
     return SourceTextModule::ResolveExport(
         isolate, Handle<SourceTextModule>::cast(module), module_specifier,
@@ -145,7 +148,7 @@ MaybeHandle<Cell> Module::ResolveExport(Isolate* isolate, Handle<Module> module,
   } else {
     return SyntheticModule::ResolveExport(
         isolate, Handle<SyntheticModule>::cast(module), module_specifier,
-        export_name, loc, must_resolve, resolve_set);
+        export_name, loc, must_resolve);
   }
 }
 
@@ -226,7 +229,8 @@ bool Module::FinishInstantiate(Isolate* isolate, Handle<Module> module,
   }
 }
 
-MaybeHandle<Object> Module::Evaluate(Isolate* isolate, Handle<Module> module) {
+MaybeHandle<Object> Module::Evaluate(Isolate* isolate, Handle<Module> module,
+                                     Handle<Context> context) {
 #ifdef DEBUG
   if (FLAG_trace_module_status) {
     StdoutStream os;
@@ -255,7 +259,8 @@ MaybeHandle<Object> Module::Evaluate(Isolate* isolate, Handle<Module> module) {
   ZoneForwardList<Handle<SourceTextModule>> stack(&zone);
   unsigned dfs_index = 0;
   Handle<Object> result;
-  if (!Evaluate(isolate, module, &stack, &dfs_index).ToHandle(&result)) {
+  if (!Evaluate(isolate, module, context, &stack, &dfs_index)
+           .ToHandle(&result)) {
     for (auto& descendant : stack) {
       DCHECK_EQ(descendant->status(), kEvaluating);
       descendant->RecordError(isolate);
@@ -269,7 +274,7 @@ MaybeHandle<Object> Module::Evaluate(Isolate* isolate, Handle<Module> module) {
 }
 
 MaybeHandle<Object> Module::Evaluate(
-    Isolate* isolate, Handle<Module> module,
+    Isolate* isolate, Handle<Module> module, Handle<Context> context,
     ZoneForwardList<Handle<SourceTextModule>>* stack, unsigned* dfs_index) {
   if (module->status() == kErrored) {
     isolate->Throw(module->GetException());
@@ -282,11 +287,12 @@ MaybeHandle<Object> Module::Evaluate(
   STACK_CHECK(isolate, MaybeHandle<Object>());
 
   if (module->IsSourceTextModule()) {
-    return SourceTextModule::Evaluate(
-        isolate, Handle<SourceTextModule>::cast(module), stack, dfs_index);
+    return SourceTextModule::Evaluate(isolate,
+                                      Handle<SourceTextModule>::cast(module),
+                                      context, stack, dfs_index);
   } else {
-    return SyntheticModule::Evaluate(isolate,
-                                     Handle<SyntheticModule>::cast(module));
+    return SyntheticModule::Evaluate(
+        isolate, Handle<SyntheticModule>::cast(module), context);
   }
 }
 

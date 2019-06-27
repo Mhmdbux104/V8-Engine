@@ -173,8 +173,6 @@ MaybeHandle<Cell> SourceTextModule::ResolveExport(
     Isolate* isolate, Handle<SourceTextModule> module,
     Handle<String> module_specifier, Handle<String> export_name,
     MessageLocation loc, bool must_resolve, Module::ResolveSet* resolve_set) {
-  DCHECK_GE(module->status(), kPreInstantiating);
-  DCHECK_NE(module->status(), kEvaluating);
   Handle<Object> object(module->exports().Lookup(export_name), isolate);
   if (object->IsCell()) {
     // Already resolved (e.g. because it's a local export).
@@ -583,7 +581,7 @@ Handle<JSModuleNamespace> SourceTextModule::GetModuleNamespace(
 }
 
 MaybeHandle<Object> SourceTextModule::Evaluate(
-    Isolate* isolate, Handle<SourceTextModule> module,
+    Isolate* isolate, Handle<SourceTextModule> module, Handle<Context> context,
     ZoneForwardList<Handle<SourceTextModule>>* stack, unsigned* dfs_index) {
   Handle<JSGeneratorObject> generator(JSGeneratorObject::cast(module->code()),
                                       isolate);
@@ -601,7 +599,8 @@ MaybeHandle<Object> SourceTextModule::Evaluate(
     Handle<Module> requested_module(Module::cast(requested_modules->get(i)),
                                     isolate);
     RETURN_ON_EXCEPTION(
-        isolate, Module::Evaluate(isolate, requested_module, stack, dfs_index),
+        isolate,
+        Module::Evaluate(isolate, requested_module, context, stack, dfs_index),
         Object);
 
     DCHECK_GE(requested_module->status(), kEvaluating);

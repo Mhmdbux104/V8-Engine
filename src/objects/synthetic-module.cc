@@ -34,8 +34,19 @@ void SyntheticModule::SetExport(Isolate* isolate,
 MaybeHandle<Cell> SyntheticModule::ResolveExport(
     Isolate* isolate, Handle<SyntheticModule> module,
     Handle<String> module_specifier, Handle<String> export_name,
-    MessageLocation loc, bool must_resolve, ResolveSet* resolve_set) {
-  UNREACHABLE();  // TODO(SyntheticModules) implement
+    MessageLocation loc, bool must_resolve) {
+  Handle<Object> object(module->exports().Lookup(export_name), isolate);
+  if (object->IsCell()) {
+    return Handle<Cell>::cast(object);
+  }
+
+  if (must_resolve)
+    return isolate->Throw<Cell>(isolate->factory()->NewSyntaxError(
+                                    MessageTemplate::kModuleExportUndefined,
+                                    export_name, module_specifier),
+                                &loc);
+
+  return MaybeHandle<Cell>();
 }
 
 // Implements Synthetic Module Record's Instantiate concrete method :
@@ -72,8 +83,19 @@ bool SyntheticModule::FinishInstantiate(Isolate* isolate,
 // Implements Synthetic Module Record's Evaluate concrete method:
 // https://heycam.github.io/webidl/#smr-evaluate
 MaybeHandle<Object> SyntheticModule::Evaluate(Isolate* isolate,
-                                              Handle<SyntheticModule> module) {
-  UNREACHABLE();  // TODO(SyntheticModules) implement
+                                              Handle<SyntheticModule> module,
+                                              Handle<Context> context) {
+  module->SetStatus(kEvaluating);
+
+  v8::Module::SyntheticModuleEvaluationSteps evaluation_steps =
+      FUNCTION_CAST<v8::Module::SyntheticModuleEvaluationSteps>(
+          module->evaluation_steps().foreign_address());
+  if (!evaluation_steps(Utils::ToLocal(context),
+                        Utils::ToLocal(Handle<Module>::cast(module))))
+    return MaybeHandle<Object>();
+
+  module->SetStatus(kEvaluated);
+  return isolate->factory()->undefined_value();
 }
 
 }  // namespace internal

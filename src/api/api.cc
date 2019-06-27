@@ -2319,8 +2319,10 @@ MaybeLocal<Value> Module::Evaluate(Local<Context> context) {
   // It's an API error to call Evaluate before Instantiate.
   CHECK_GE(self->status(), i::Module::kInstantiated);
 
+  i::Handle<i::Context> i_context = Utils::OpenHandle(*context);
   Local<Value> result;
-  has_pending_exception = !ToLocal(i::Module::Evaluate(isolate, self), &result);
+  has_pending_exception =
+      !ToLocal(i::Module::Evaluate(isolate, self, i_context), &result);
   RETURN_ON_FAILED_EXECUTION(Value);
   RETURN_ESCAPED(result);
 }

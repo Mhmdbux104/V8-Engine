@@ -73,7 +73,7 @@ class Module : public HeapObject {
 
   // Implementation of spec operation ModuleEvaluation.
   static V8_WARN_UNUSED_RESULT MaybeHandle<Object> Evaluate(
-      Isolate* isolate, Handle<Module> module);
+      Isolate* isolate, Handle<Module> module, Handle<Context> context);
 
   // Get the namespace object for [module].  If it doesn't exist yet, it is
   // created.
@@ -113,7 +113,7 @@ class Module : public HeapObject {
       Zone* zone);
 
   static V8_WARN_UNUSED_RESULT MaybeHandle<Object> Evaluate(
-      Isolate* isolate, Handle<Module> module,
+      Isolate* isolate, Handle<Module> module, Handle<Context> context,
       ZoneForwardList<Handle<SourceTextModule>>* stack, unsigned* dfs_index);
 
   // Set module's status back to kUninstantiated and reset other internal state.
