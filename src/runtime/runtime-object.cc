@@ -239,7 +239,23 @@ RUNTIME_FUNCTION(Runtime_ObjectGetOwnPropertyNamesTryFast) {
 
   int nod = map->NumberOfOwnDescriptors();
   Handle<FixedArray> keys;
-  if (nod != 0 && map->NumberOfEnumerableProperties() == nod) {
+
+  // We don't have a quick way to check if all elements are enumerable, so
+  // use the slow path if there are elements on the receiver. Passing
+  // ENUMERABLE_STRINGS as a filter triggers a fast path in
+  // KeyAccumulator::GetKeys.
+  // TODO(v8:9401): We should extend the fast path of KeyAccumulator::GetKeys to
+  // also use fast path even when filter = SKIP_SYMBOLS. That way we need not
+  // pass the wrong filter, which would lead to incorrect behaviour if this
+  // check is incorrect.
+  bool has_empty_elements =
+      !receiver->IsJSObject() ||
+      (Handle<JSObject>::cast(receiver)->elements() ==
+           ReadOnlyRoots(isolate).empty_fixed_array() ||
+       Handle<JSObject>::cast(receiver)->elements() ==
+           ReadOnlyRoots(isolate).empty_slow_element_dictionary());
+  if (nod != 0 && map->NumberOfEnumerableProperties() == nod &&
+      has_empty_elements) {
     ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
         isolate, keys,
         KeyAccumulator::GetKeys(receiver, KeyCollectionMode::kOwnOnly,
