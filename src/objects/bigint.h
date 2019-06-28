@@ -45,6 +45,10 @@ class BigIntBase : public HeapObject {
     return bit_cast<BigIntBase>(o);
   }
 
+  static constexpr int SizeWithDigits(int digits) {
+    return (kDigitsOffset + digits * kDigitSize);
+  }
+
   // The maximum kMaxLengthBits that the current implementation supports
   // would be kMaxInt - kSystemPointerSize * kBitsPerByte - 1.
   // Since we want a platform independent limit, choose a nice round number
