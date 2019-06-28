@@ -176,7 +176,7 @@ class InstanceBuilder {
                                Handle<String> import_name,
                                Handle<Object> value);
 
-  // Initialize imported tables of type anyfunc.
+  // Initialize imported tables of type funcref.
   bool InitializeImportedIndirectFunctionTable(
       Handle<WasmInstanceObject> instance, int import_index,
       Handle<WasmTableObject> table_object);
@@ -731,7 +731,7 @@ void InstanceBuilder::WriteGlobalValue(const WasmGlobal& global,
       break;
     }
     case kWasmAnyRef:
-    case kWasmAnyFunc:
+    case kWasmFuncRef:
     case kWasmExceptRef: {
       tagged_globals_->set(global.offset, *value->GetRef());
       break;
@@ -978,7 +978,7 @@ bool InstanceBuilder::ProcessImportedTable(Handle<WasmInstanceObject> instance,
   }
 
   // The indirect function table only exists for table 0.
-  if (table.type == kWasmAnyFunc && table_index == 0 &&
+  if (table.type == kWasmFuncRef && table_index == 0 &&
       !InitializeImportedIndirectFunctionTable(instance, import_index,
                                                table_object)) {
     return false;
@@ -1145,11 +1145,11 @@ bool InstanceBuilder::ProcessImportedGlobal(Handle<WasmInstanceObject> instance,
   if (ValueTypes::IsReferenceType(global.type)) {
     // There shouldn't be any null-ref globals.
     DCHECK_NE(ValueType::kWasmNullRef, global.type);
-    if (global.type == ValueType::kWasmAnyFunc) {
+    if (global.type == ValueType::kWasmFuncRef) {
       if (!value->IsNull(isolate_) &&
           !WasmExportedFunction::IsWasmExportedFunction(*value)) {
         ReportLinkError(
-            "imported anyfunc global must be null or an exported function",
+            "imported funcref global must be null or an exported function",
             import_index, module_name, import_name);
         return false;
       }
@@ -1414,7 +1414,7 @@ Handle<JSArrayBuffer> InstanceBuilder::AllocateMemory(uint32_t initial_pages,
 bool InstanceBuilder::NeedsWrappers() const {
   if (module_->num_exported_functions > 0) return true;
   for (auto& table : module_->tables) {
-    if (table.type == kWasmAnyFunc) return true;
+    if (table.type == kWasmFuncRef) return true;
   }
   return false;
 }
@@ -1600,7 +1600,7 @@ void InstanceBuilder::InitializeIndirectFunctionTable(
 
   const WasmTable& table = module_->tables[0];
 
-  if (!instance->has_indirect_function_table() && table.type == kWasmAnyFunc) {
+  if (!instance->has_indirect_function_table() && table.type == kWasmFuncRef) {
     WasmInstanceObject::EnsureIndirectFunctionTableWithMinimumSize(
         instance, table.initial_size);
   }
@@ -1624,7 +1624,7 @@ bool LoadElemSegmentImpl(Isolate* isolate, Handle<WasmInstanceObject> instance,
     int entry_index = static_cast<int>(dst + i);
 
     if (func_index == WasmElemSegment::kNullIndex) {
-      if (table_object->type() == kWasmAnyFunc) {
+      if (table_object->type() == kWasmFuncRef) {
         IndirectFunctionTableEntry(instance, entry_index).clear();
       }
       WasmTableObject::Set(isolate, table_object, entry_index,
@@ -1638,7 +1638,7 @@ bool LoadElemSegmentImpl(Isolate* isolate, Handle<WasmInstanceObject> instance,
     // update the dispatch table if the first table of the instance is changed.
     // For all other tables, function calls do not use a dispatch table at
     // the moment.
-    if (elem_segment.table_index == 0 && table_object->type() == kWasmAnyFunc) {
+    if (elem_segment.table_index == 0 && table_object->type() == kWasmFuncRef) {
       uint32_t sig_id = module->signature_ids[function->sig_index];
       IndirectFunctionTableEntry(instance, entry_index)
           .Set(sig_id, instance, func_index);
@@ -1706,7 +1706,7 @@ void InstanceBuilder::LoadTableSegments(Handle<WasmInstanceObject> instance) {
 
   int table_count = static_cast<int>(module_->tables.size());
   for (int index = 0; index < table_count; ++index) {
-    if (module_->tables[index].type == kWasmAnyFunc) {
+    if (module_->tables[index].type == kWasmFuncRef) {
       auto table_object = handle(
           WasmTableObject::cast(instance->tables().get(index)), isolate_);
 
