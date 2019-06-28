@@ -45,6 +45,29 @@
       "revId": "ca39b7639972c5bc77f8c25d4acb5dbce6972a0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9efea601_d73aedbe",
+        "filename": "third_party/inspector_protocol/inspector_protocol.gypi",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-06-28T09:22:47Z",
+      "side": 0,
+      "message": "Quick question: who are we maintaining gyp files for? For Node.js we have the arrangement of no longer maintaining gyp. They do it when rolling V8, and we have our own GN port for CI testing.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "ca39b7639972c5bc77f8c25d4acb5dbce6972a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
