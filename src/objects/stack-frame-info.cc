@@ -28,8 +28,8 @@ int StackTraceFrame::GetScriptId(Handle<StackTraceFrame> frame) {
 }
 
 // static
-int StackTraceFrame::GetPromiseAllIndex(Handle<StackTraceFrame> frame) {
-  return GetFrameInfo(frame)->promise_all_index();
+int StackTraceFrame::GetPromiseCombinatorIndex(Handle<StackTraceFrame> frame) {
+  return GetFrameInfo(frame)->promise_combinator_index();
 }
 
 // static
@@ -114,6 +114,11 @@ bool StackTraceFrame::IsAsync(Handle<StackTraceFrame> frame) {
 // static
 bool StackTraceFrame::IsPromiseAll(Handle<StackTraceFrame> frame) {
   return GetFrameInfo(frame)->is_promise_all();
+}
+
+// static
+bool StackTraceFrame::IsPromiseAllSettled(Handle<StackTraceFrame> frame) {
+  return GetFrameInfo(frame)->is_promise_all_settled();
 }
 
 // static

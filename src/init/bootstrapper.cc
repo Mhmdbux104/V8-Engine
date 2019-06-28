@@ -4223,6 +4223,7 @@ void Genesis::InitializeCallSiteBuiltins() {
       {"isEval", Builtins::kCallSitePrototypeIsEval},
       {"isNative", Builtins::kCallSitePrototypeIsNative},
       {"isPromiseAll", Builtins::kCallSitePrototypeIsPromiseAll},
+      {"isPromiseAllSettled", Builtins::kCallSitePrototypeIsPromiseAllSettled},
       {"isToplevel", Builtins::kCallSitePrototypeIsToplevel},
       {"toString", Builtins::kCallSitePrototypeToString}};
 
@@ -4377,8 +4378,11 @@ void Genesis::InitializeGlobal_harmony_weak_refs() {
 
 void Genesis::InitializeGlobal_harmony_promise_all_settled() {
   if (!FLAG_harmony_promise_all_settled) return;
-  SimpleInstallFunction(isolate(), isolate()->promise_function(), "allSettled",
-                        Builtins::kPromiseAllSettled, 1, true);
+  Handle<JSFunction> promise_all_settled = SimpleInstallFunction(
+      isolate(), isolate()->promise_function(), "allSettled",
+      Builtins::kPromiseAllSettled, 1, true);
+  native_context()->set_promise_all_settled(*promise_all_settled);
+
   Factory* factory = isolate()->factory();
   {
     Handle<SharedFunctionInfo> info = SimpleCreateSharedFunctionInfo(

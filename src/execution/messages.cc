@@ -342,6 +342,7 @@ void JSStackFrame::FromFrameArray(Isolate* isolate, Handle<FrameArray> array,
   is_strict_ = (flags & FrameArray::kIsStrict) != 0;
   is_async_ = (flags & FrameArray::kIsAsync) != 0;
   is_promise_all_ = (flags & FrameArray::kIsPromiseAll) != 0;
+  is_promise_all_settled_ = (flags & FrameArray::kIsPromiseAllSettled) != 0;
 }
 
 JSStackFrame::JSStackFrame(Isolate* isolate, Handle<Object> receiver,
@@ -504,7 +505,7 @@ int JSStackFrame::GetColumnNumber() {
 }
 
 int JSStackFrame::GetPromiseIndex() const {
-  return is_promise_all_ ? offset_ : kNone;
+  return (is_promise_all_ || is_promise_all_settled_) ? offset_ : kNone;
 }
 
 bool JSStackFrame::IsNative() {
@@ -643,6 +644,7 @@ void JSStackFrame::ToString(IncrementalStringBuilder& builder) {
   const bool is_toplevel = IsToplevel();
   const bool is_async = IsAsync();
   const bool is_promise_all = IsPromiseAll();
+  const bool is_promise_all_settled = IsPromiseAllSettled();
   const bool is_constructor = IsConstructor();
   const bool is_method_call = !(is_toplevel || is_constructor);
 
@@ -653,6 +655,12 @@ void JSStackFrame::ToString(IncrementalStringBuilder& builder) {
     // For `Promise.all(iterable)` frames we interpret the {offset_}
     // as the element index into `iterable` where the error occurred.
     builder.AppendCString("Promise.all (index ");
+    builder.AppendInt(offset_);
+    builder.AppendCString(")");
+    return;
+  }
+  if (is_promise_all_settled) {
+    builder.AppendCString("Promise.allSettled (index ");
     builder.AppendInt(offset_);
     builder.AppendCString(")");
     return;

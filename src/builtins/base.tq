@@ -873,7 +873,7 @@ extern class CallableTask extends Microtask {
 extern class StackFrameInfo extends Struct {
   line_number: Smi;
   column_number: Smi;
-  promise_all_index: Smi;
+  promise_combinator_index: Smi;
   script_id: Smi;
   script_name: String | Null | Undefined;
   script_name_or_source_url: String | Null | Undefined;

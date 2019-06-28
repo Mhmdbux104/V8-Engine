@@ -21,7 +21,7 @@ class StackFrameInfo : public Struct {
   DECL_INT_ACCESSORS(line_number)
   DECL_INT_ACCESSORS(column_number)
   DECL_INT_ACCESSORS(script_id)
-  DECL_INT_ACCESSORS(promise_all_index)
+  DECL_INT_ACCESSORS(promise_combinator_index)
   DECL_ACCESSORS(script_name, Object)
   DECL_ACCESSORS(script_name_or_source_url, Object)
   DECL_ACCESSORS(function_name, Object)
@@ -37,6 +37,7 @@ class StackFrameInfo : public Struct {
   DECL_BOOLEAN_ACCESSORS(is_toplevel)
   DECL_BOOLEAN_ACCESSORS(is_async)
   DECL_BOOLEAN_ACCESSORS(is_promise_all)
+  DECL_BOOLEAN_ACCESSORS(is_promise_all_settled)
   DECL_INT_ACCESSORS(flag)
 
   DECL_CAST(StackFrameInfo)
@@ -58,6 +59,7 @@ class StackFrameInfo : public Struct {
   static const int kIsToplevelBit = 5;
   static const int kIsAsyncBit = 6;
   static const int kIsPromiseAllBit = 7;
+  static const int kIsPromiseAllSettledBit = 8;
 
   OBJECT_CONSTRUCTORS(StackFrameInfo, Struct);
 };
@@ -87,7 +89,7 @@ class StackTraceFrame : public Struct {
   static int GetLineNumber(Handle<StackTraceFrame> frame);
   static int GetColumnNumber(Handle<StackTraceFrame> frame);
   static int GetScriptId(Handle<StackTraceFrame> frame);
-  static int GetPromiseAllIndex(Handle<StackTraceFrame> frame);
+  static int GetPromiseCombinatorIndex(Handle<StackTraceFrame> frame);
 
   static Handle<Object> GetFileName(Handle<StackTraceFrame> frame);
   static Handle<Object> GetScriptNameOrSourceUrl(Handle<StackTraceFrame> frame);
@@ -105,6 +107,7 @@ class StackTraceFrame : public Struct {
   static bool IsToplevel(Handle<StackTraceFrame> frame);
   static bool IsAsync(Handle<StackTraceFrame> frame);
   static bool IsPromiseAll(Handle<StackTraceFrame> frame);
+  static bool IsPromiseAllSettled(Handle<StackTraceFrame> frame);
 
  private:
   OBJECT_CONSTRUCTORS(StackTraceFrame, Struct);
