@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35f48e6f_07afdbfd",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1350763
+      },
+      "writtenOn": "2019-06-28T16:09:59Z",
+      "side": 0,
+      "message": "I\u0027m not super familiar with C++ --\u003e is it ok to remove this `default` as I did?",
+      "range": {
+        "startLine": 208,
+        "startChar": 14,
+        "endLine": 208,
+        "endChar": 23
+      },
+      "revId": "e8f8f15f533e8474177c89fc90030053eaeb62b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
