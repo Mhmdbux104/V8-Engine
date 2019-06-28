@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61c74732_42114de7",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-28T14:02:03Z",
+      "side": 1,
+      "message": "I think the condition we need here is that in a valid schedule of the graph, no node except for phi nodes should be scheduled in the block corresponding to first_merge. However, I don\u0027t think this can be computed without actually doing the scheduling, and I don\u0027t see how this check achieves it. Note that the control-dependencies of effect chain nodes are not necessarily accurate as a scheduling-position and could point to a too-early control node (the start node for example).",
+      "range": {
+        "startLine": 342,
+        "startChar": 2,
+        "endLine": 359,
+        "endChar": 5
+      },
+      "revId": "f771dd951edf163f2896644b46e07f8b35e0e170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
