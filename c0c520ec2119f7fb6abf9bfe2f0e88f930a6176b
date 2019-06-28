@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3601da1_498a404c",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1098,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-06-28T23:37:43Z",
+      "side": 1,
+      "message": "Some spec tests fail without this.\n\nhttps://github.com/WebAssembly/spec/search?q\u003danyfunc\u0026unscoped_q\u003danyfunc",
+      "range": {
+        "startLine": 1098,
+        "startChar": 0,
+        "endLine": 1098,
+        "endChar": 59
+      },
+      "revId": "c0c520ec2119f7fb6abf9bfe2f0e88f930a6176b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
