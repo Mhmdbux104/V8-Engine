@@ -65,6 +65,29 @@
     },
     {
       "key": {
+        "uuid": "cb9e0286_2b2d1125",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7042,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-06-28T09:25:25Z",
+      "side": 1,
+      "message": "Also, you should instead print a MapRef surrounding the map to avoid an assertion for dereferencing the map handle (I ran into this).",
+      "range": {
+        "startLine": 7042,
+        "startChar": 74,
+        "endLine": 7042,
+        "endChar": 77
+      },
+      "revId": "573ea71c7698e7b5ad941499d6447d25af7a1c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "54c14f5a_404a8123",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 5
