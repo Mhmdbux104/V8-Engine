@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6ea8b19d_c8d19afa",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2325,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-06-28T21:50:55Z",
+      "side": 1,
+      "message": "I unfortunately can\u0027t remember why we pass a context to Evaluate, and the original CL (https://codereview.chromium.org/2347933002/) doesn\u0027t shed any light on this either.\n\nMy best guess would be that this was a cargo-culting of the Local\u003cContext\u003e argument to v8::Script::Run(), which had it for the purpose of changing its return value from Local to MaybeLocal.\n\nSo I guess this raises the question, what\u0027s the proper Context to pass to the evaluation_steps callback? Is there a reason you\u0027re worried about passing this one?",
+      "parentUuid": "865ad38b_6b9cb561",
+      "revId": "3a25d496f67b4d19b8e6f6fe4496051e0fce6be0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ec2073cb_fe62d0ae",
         "filename": "src/objects/synthetic-module.cc",
         "patchSetId": 1
