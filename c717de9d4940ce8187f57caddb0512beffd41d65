@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72206832_2f4dea88",
+        "filename": "src/compiler/access-builder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-28T13:40:15Z",
+      "side": 1,
+      "message": "Please either remove the 64 from the name or explain it, or both.",
+      "revId": "c717de9d4940ce8187f57caddb0512beffd41d65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4586830d_080bc061",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7144,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-28T13:40:15Z",
+      "side": 1,
+      "message": "This comment is somewhat arbitrarily here and at the end but not at the two NoChange returns above. Let\u0027s just remove these comments, we don\u0027t have them elsewhere either.",
+      "revId": "c717de9d4940ce8187f57caddb0512beffd41d65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe9b233a_458265e1",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7155,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-28T13:40:15Z",
+      "side": 1,
+      "message": "This cast can be undefined behavior. Let\u0027s add \"matcher.IsInteger()\" as condition (and use int for bits_value).",
+      "revId": "c717de9d4940ce8187f57caddb0512beffd41d65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2b35fc8_a5f60f16",
+        "filename": "src/compiler/js-call-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-28T13:40:15Z",
+      "side": 1,
+      "message": "Please move up to the Reduce* functions.",
+      "revId": "c717de9d4940ce8187f57caddb0512beffd41d65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0264f964_6f2949f2",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1442,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-28T13:40:15Z",
+      "side": 1,
+      "message": "That sounds wrong.",
+      "revId": "c717de9d4940ce8187f57caddb0512beffd41d65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
