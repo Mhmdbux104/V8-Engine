@@ -22,6 +22,30 @@
       "revId": "f771dd951edf163f2896644b46e07f8b35e0e170",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6ce3053_108311b2",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1325085
+      },
+      "writtenOn": "2019-06-28T18:04:52Z",
+      "side": 1,
+      "message": "Thank you very much for the comments. Looks like my basic assumption seems to be wrong. \nI simply assumed that the scheduler works based on the use/def relations of control nodes and effect chain. So, I checked if there is any non-phi which is controlled by the first_merge and used either in second_{true|false}. In such case, I do not move nodes from second{true|false} to first_{true|false}.\n\nFrom your comment, there could be a case where a node which is not controlled by first_merge could be scheduled in first_merge later? If that\u0027s the case, this CL could unsafely move a node from second_true to first_true across first_merge which might break the use/def dependency. Please correct me I miss something?  \n\nLet me look at the scheduler to fully understand the case. Meanwhile, it will be greatly appreciated if you can share an example case in which this CL mess up schedule points. \n\nIf a valid schedule is required to do this, would it make sense to perform this after compute schedule?",
+      "parentUuid": "61c74732_42114de7",
+      "range": {
+        "startLine": 342,
+        "startChar": 2,
+        "endLine": 359,
+        "endChar": 5
+      },
+      "revId": "f771dd951edf163f2896644b46e07f8b35e0e170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
