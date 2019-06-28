@@ -638,15 +638,27 @@ static void Generate_JSEntryTrampolineHelper(MacroAssembler* masm,
     // Copy arguments to the stack in a loop.
     // Register rbx points to array of pointers to handle locations.
     // Push the values of these handles.
-    Label loop, entry;
+    Label loop, entry, smi_handle, location_handle, cont;
     __ Set(rcx, 0);  // Set loop variable to 0.
     __ jmp(&entry, Label::kNear);
     __ bind(&loop);
     __ movq(kScratchRegister, Operand(rbx, rcx, times_system_pointer_size, 0));
-    __ Push(Operand(kScratchRegister, 0));  // dereference handle
-    __ addq(rcx, Immediate(1));
+
+    // Handle containing value location is tagged as Smi.
+    __ JumpIfSmi(kScratchRegister, &location_handle, Label::kNear);
+    // Compute Smi value and push it to the stack.
+    __ subq(kScratchRegister, Immediate(kHeapObjectTag));
+    __ Push(kScratchRegister);  // push Smi value
+    __ jmp(&cont, Label::kNear);
+
+    __ bind(&location_handle);
+    // Dereference handle and push the value to the stack.
+    __ Push(Operand(kScratchRegister, 0));
+
+    __ bind(&cont);
+    __ addl(rcx, Immediate(1));
     __ bind(&entry);
-    __ cmpq(rcx, rax);
+    __ cmpl(rcx, rax);
     __ j(not_equal, &loop, Label::kNear);
 
     // Invoke the builtin code.

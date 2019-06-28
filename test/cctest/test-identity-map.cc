@@ -711,7 +711,9 @@ TEST(CanonicalHandleScope) {
   for (int i = 0; i < 100; i++) {
     Handle<Object> new_smi = Handle<Object>(Smi::FromInt(i), isolate);
     Handle<Object> old_smi = smi_handles[i];
-    CHECK_EQ(new_smi.location(), old_smi.location());
+    CHECK(new_smi.is_smi());
+    CHECK(old_smi.is_smi());
+    CHECK_EQ(new_smi.address(), old_smi.address());
   }
   // Check that no new handles have been allocated.
   CHECK_EQ(next_handle, isolate->handle_scope_data()->next);

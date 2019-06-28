@@ -48,7 +48,7 @@ inline v8::internal::Handle<v8::internal::Object> FromCData(
 template <class From, class To>
 inline Local<To> Utils::Convert(v8::internal::Handle<From> obj) {
   DCHECK(obj.is_null() || (obj->IsSmi() || !obj->IsTheHole()));
-  return Local<To>(reinterpret_cast<To*>(obj.location()));
+  return Local<To>(obj.address());
 }
 
 // Implementations of ToLocal
@@ -110,17 +110,14 @@ MAKE_TO_LOCAL(ScriptOrModuleToLocal, Script, ScriptOrModule)
 
 // Implementations of OpenHandle
 
-#define MAKE_OPEN_HANDLE(From, To)                                    \
-  v8::internal::Handle<v8::internal::To> Utils::OpenHandle(           \
-      const v8::From* that, bool allow_empty_handle) {                \
-    DCHECK(allow_empty_handle || that != nullptr);                    \
-    DCHECK(that == nullptr ||                                         \
-           v8::internal::Object(                                      \
-               *reinterpret_cast<const v8::internal::Address*>(that)) \
-               .Is##To());                                            \
-    return v8::internal::Handle<v8::internal::To>(                    \
-        reinterpret_cast<v8::internal::Address*>(                     \
-            const_cast<v8::From*>(that)));                            \
+#define MAKE_OPEN_HANDLE(From, To)                                            \
+  v8::internal::Handle<v8::internal::To> Utils::OpenHandle(                   \
+      const v8::From* that, bool allow_empty_handle) {                        \
+    v8::Local<const v8::From> that_local(that);                               \
+    DCHECK_IMPLIES(!allow_empty_handle, !that_local.IsEmpty());               \
+    DCHECK_IMPLIES(!that_local.IsEmpty(),                                     \
+                   v8::internal::Object(that_local.GetRawTagged()).Is##To()); \
+    return v8::internal::Handle<v8::internal::To>(that_local.val_);           \
   }
 
 OPEN_HANDLE_LIST(MAKE_OPEN_HANDLE)

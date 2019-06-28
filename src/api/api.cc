@@ -1008,25 +1008,25 @@ void ResourceConstraints::set_max_semi_space_size_in_kb(size_t limit_in_kb) {
       i::Heap::YoungGenerationSizeFromSemiSpaceSize(limit_in_kb * i::KB));
 }
 
-i::Address* V8::GlobalizeReference(i::Isolate* isolate, i::Address* obj) {
+i::Address* V8::GlobalizeReference(i::Isolate* isolate, i::Address obj) {
   LOG_API(isolate, Persistent, New);
-  i::Handle<i::Object> result = isolate->global_handles()->Create(*obj);
+  i::Handle<i::Object> result = isolate->global_handles()->Create(obj);
 #ifdef VERIFY_HEAP
   if (i::FLAG_verify_heap) {
-    i::Object(*obj).ObjectVerify(isolate);
+    i::Object(obj).ObjectVerify(isolate);
   }
 #endif  // VERIFY_HEAP
   return result.location();
 }
 
-i::Address* V8::GlobalizeTracedReference(i::Isolate* isolate, i::Address* obj,
+i::Address* V8::GlobalizeTracedReference(i::Isolate* isolate, i::Address obj,
                                          internal::Address* slot) {
   LOG_API(isolate, TracedGlobal, New);
   i::Handle<i::Object> result =
-      isolate->global_handles()->CreateTraced(*obj, slot);
+      isolate->global_handles()->CreateTraced(obj, slot);
 #ifdef VERIFY_HEAP
   if (i::FLAG_verify_heap) {
-    i::Object(*obj).ObjectVerify(isolate);
+    i::Object(obj).ObjectVerify(isolate);
   }
 #endif  // VERIFY_HEAP
   return result.location();
@@ -1151,16 +1151,17 @@ EscapableHandleScope::EscapableHandleScope(Isolate* v8_isolate) {
   Initialize(v8_isolate);
 }
 
-i::Address* EscapableHandleScope::Escape(i::Address* escape_value) {
+i::Address EscapableHandleScope::Escape(i::Address handle_value) {
+  DCHECK(!i::Internals::HasSmiHandleTag(handle_value));
   i::Heap* heap = reinterpret_cast<i::Isolate*>(GetIsolate())->heap();
   Utils::ApiCheck(i::Object(*escape_slot_).IsTheHole(heap->isolate()),
                   "EscapableHandleScope::Escape", "Escape value set twice");
-  if (escape_value == nullptr) {
+  if (handle_value == i::kNullAddress) {
     *escape_slot_ = i::ReadOnlyRoots(heap).undefined_value().ptr();
-    return nullptr;
+    return handle_value;
   }
-  *escape_slot_ = *escape_value;
-  return escape_slot_;
+  *escape_slot_ = *i::Internals::LocationFromHandleValue(handle_value);
+  return i::Internals::HandleValueFromLocation(escape_slot_);
 }
 
 void* EscapableHandleScope::operator new(size_t) { base::OS::Abort(); }

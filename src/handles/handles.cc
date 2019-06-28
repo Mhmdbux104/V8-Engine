@@ -29,14 +29,14 @@ ASSERT_TRIVIALLY_COPYABLE(MaybeHandle<Object>);
 
 #ifdef DEBUG
 bool HandleBase::IsDereferenceAllowed(DereferenceCheckMode mode) const {
-  DCHECK_NOT_NULL(location_);
-  Object object(*location_);
+  DCHECK(!is_null());
+  Object object(GetRawTagged());
   if (object.IsSmi()) return true;
   HeapObject heap_object = HeapObject::cast(object);
   if (IsReadOnlyHeapObject(heap_object)) return true;
   Isolate* isolate = GetIsolateFromWritableObject(heap_object);
   RootIndex root_index;
-  if (isolate->roots_table().IsRootHandleLocation(location_, &root_index) &&
+  if (isolate->roots_table().IsRootHandleLocation(AsLocation(), &root_index) &&
       RootsTable::IsImmortalImmovable(root_index)) {
     return true;
   }
@@ -47,7 +47,7 @@ bool HandleBase::IsDereferenceAllowed(DereferenceCheckMode mode) const {
     if (heap_object.IsCell()) return true;
     if (heap_object.IsMap()) return true;
     if (heap_object.IsInternalizedString()) return true;
-    return !isolate->IsDeferredHandle(location_);
+    return !isolate->IsDeferredHandle(AsLocation());
   }
   return true;
 }

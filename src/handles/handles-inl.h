@@ -13,7 +13,20 @@ namespace v8 {
 namespace internal {
 
 HandleBase::HandleBase(Address object, Isolate* isolate)
-    : location_(HandleScope::GetHandle(isolate, object)) {}
+    : HandleBase(FromObject(object, isolate)) {
+  DCHECK_EQ(object, GetRawTagged());
+}
+
+// static
+HandleBase HandleBase::FromObject(Address object, Isolate* isolate) {
+  if (HAS_SMI_TAG(object)) {
+    HandleBase h{object | kValueTagSmi};
+    DCHECK(h.is_smi());
+    return h;
+  } else {
+    return FromLocation(HandleScope::GetHandle(isolate, object));
+  }
+}
 
 // Allocate a new handle for the object, do not canonicalize.
 
@@ -25,8 +38,8 @@ Handle<T> Handle<T>::New(T object, Isolate* isolate) {
 template <typename T>
 template <typename S>
 const Handle<T> Handle<T>::cast(Handle<S> that) {
-  T::cast(*FullObjectSlot(that.location()));
-  return Handle<T>(that.location_);
+  T::cast(Object(that.GetRawTagged()));
+  return Handle<T>(that.value_);
 }
 
 template <typename T>

@@ -298,7 +298,7 @@ class ObjectDescriptor {
                                      ClassBoilerplate::kFullComputedEntrySize)
             : factory->empty_fixed_array();
 
-    temp_handle_ = handle(Smi::kZero, isolate);
+    temp_handle_ = handle(ReadOnlyRoots(isolate).undefined_value(), isolate);
   }
 
   void AddConstant(Isolate* isolate, Handle<Name> name, Handle<Object> value,
@@ -329,7 +329,7 @@ class ObjectDescriptor {
       AddToDictionaryTemplate(isolate, properties_dictionary_template_, name,
                               value_index, value_kind, value);
     } else {
-      *temp_handle_.location() = value.ptr();
+      temp_handle_.StoreIntoLocation(value);
       AddToDescriptorArrayTemplate(isolate, descriptor_array_template_, name,
                                    value_kind, temp_handle_);
     }

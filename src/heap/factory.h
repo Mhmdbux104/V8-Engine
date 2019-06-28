@@ -950,6 +950,7 @@ class V8_EXPORT_PRIVATE Factory {
     // using this handle.
     CodeBuilder& set_self_reference(Handle<Object> self_reference) {
       DCHECK(!self_reference.is_null());
+      DCHECK(self_reference.is_location());
       self_reference_ = self_reference;
       return *this;
     }

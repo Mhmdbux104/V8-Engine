@@ -181,10 +181,9 @@ class ConsoleCallArguments;
 template <class T>
 class Local {
  public:
-  V8_INLINE Local() : val_(nullptr) {}
+  V8_INLINE Local() : val_(internal::kNullAddress) {}
   template <class S>
-  V8_INLINE Local(Local<S> that)
-      : val_(reinterpret_cast<T*>(*that)) {
+  V8_INLINE Local(Local<S> that) : val_(that.val_) {
     /**
      * This check fails when trying to convert between incompatible
      * handles. For example, converting from a Local<String> to a
@@ -196,16 +195,16 @@ class Local {
   /**
    * Returns true if the handle is empty.
    */
-  V8_INLINE bool IsEmpty() const { return val_ == nullptr; }
+  V8_INLINE bool IsEmpty() const { return val_ == internal::kNullAddress; }
 
   /**
    * Sets the handle to be empty. IsEmpty() will then return true.
    */
-  V8_INLINE void Clear() { val_ = nullptr; }
+  V8_INLINE void Clear() { val_ = internal::kNullAddress; }
 
-  V8_INLINE T* operator->() const { return val_; }
+  V8_INLINE T* operator->() const { return **this; }
 
-  V8_INLINE T* operator*() const { return val_; }
+  V8_INLINE T* operator*() const { return reinterpret_cast<T*>(val_); }
 
   /**
    * Checks whether two handles are the same.
@@ -215,20 +214,17 @@ class Local {
    */
   template <class S>
   V8_INLINE bool operator==(const Local<S>& that) const {
-    internal::Address* a = reinterpret_cast<internal::Address*>(this->val_);
-    internal::Address* b = reinterpret_cast<internal::Address*>(that.val_);
-    if (a == nullptr) return b == nullptr;
-    if (b == nullptr) return false;
-    return *a == *b;
+    if (this->val_ == that.val_) return true;
+    if (this->IsEmpty() || that.IsEmpty()) return false;
+    return this->GetRawTagged() == that.GetRawTagged();
   }
 
   template <class S> V8_INLINE bool operator==(
       const PersistentBase<S>& that) const {
-    internal::Address* a = reinterpret_cast<internal::Address*>(this->val_);
+    if (this->IsEmpty()) return that.IsEmpty();
+    if (that.IsEmpty()) return false;
     internal::Address* b = reinterpret_cast<internal::Address*>(that.val_);
-    if (a == nullptr) return b == nullptr;
-    if (b == nullptr) return false;
-    return *a == *b;
+    return GetRawTagged() == *b;
   }
 
   /**
@@ -282,6 +278,32 @@ class Local {
   V8_INLINE static Local<T> New(Isolate* isolate, const TracedGlobal<T>& that);
 
  private:
+  using I = internal::Internals;
+
+  V8_INLINE bool is_smi() const { return I::HasSmiHandleTag(val_); }
+
+  V8_INLINE bool is_location() const { return I::HasLocationHandleTag(val_); }
+
+  V8_INLINE static Local<T> FromLocation(internal::Address* location) {
+    return Local<T>(I::HandleValueFromLocation(location));
+  }
+
+  V8_INLINE internal::Address GetRawTagged() const {
+    if (is_smi()) {
+      return AsSmi();
+    } else {
+      return *AsLocation();
+    }
+  }
+
+  V8_INLINE internal::Address AsSmi() const {
+    return I::SmiFromHandleValue(val_);
+  }
+
+  V8_INLINE internal::Address* AsLocation() const {
+    return I::LocationFromHandleValue(val_);
+  }
+
   friend class Utils;
   template<class F> friend class Eternal;
   template<class F> friend class PersistentBase;
@@ -311,9 +333,11 @@ class Local {
   template <class F>
   friend class TracedGlobal;
 
-  explicit V8_INLINE Local(T* that) : val_(that) {}
+  explicit V8_INLINE Local(internal::Address that) : val_(that) {}
+  explicit V8_INLINE Local(T* that)
+      : val_(reinterpret_cast<internal::Address>(that)) {}
   V8_INLINE static Local<T> New(Isolate* isolate, T* that);
-  T* val_;
+  internal::Address val_;
 };
 
 
@@ -337,14 +361,13 @@ using Handle = Local<T>;
 template <class T>
 class MaybeLocal {
  public:
-  V8_INLINE MaybeLocal() : val_(nullptr) {}
+  V8_INLINE MaybeLocal() : val_(internal::kNullAddress) {}
   template <class S>
-  V8_INLINE MaybeLocal(Local<S> that)
-      : val_(reinterpret_cast<T*>(*that)) {
+  V8_INLINE MaybeLocal(Local<S> that) : val_(that.val_) {
     TYPE_CHECK(T, S);
   }
 
-  V8_INLINE bool IsEmpty() const { return val_ == nullptr; }
+  V8_INLINE bool IsEmpty() const { return val_ == internal::kNullAddress; }
 
   /**
    * Converts this MaybeLocal<> to a Local<>. If this MaybeLocal<> is empty,
@@ -352,7 +375,7 @@ class MaybeLocal {
    */
   template <class S>
   V8_WARN_UNUSED_RESULT V8_INLINE bool ToLocal(Local<S>* out) const {
-    out->val_ = IsEmpty() ? nullptr : this->val_;
+    out->val_ = IsEmpty() ? internal::kNullAddress : this->val_;
     return !IsEmpty();
   }
 
@@ -372,7 +395,7 @@ class MaybeLocal {
   }
 
  private:
-  T* val_;
+  internal::Address val_;
 };
 
 /**
@@ -1012,9 +1035,14 @@ class V8_EXPORT EscapableHandleScope : public HandleScope {
    */
   template <class T>
   V8_INLINE Local<T> Escape(Local<T> value) {
-    internal::Address* slot =
-        Escape(reinterpret_cast<internal::Address*>(*value));
-    return Local<T>(reinterpret_cast<T*>(slot));
+    internal::Address handle_value =
+        reinterpret_cast<internal::Address>(*value);
+    if (internal::Internals::HasSmiHandleTag(handle_value)) {
+      *escape_slot_ = internal::Internals::SmiFromHandleValue(handle_value);
+      return Local<T>(handle_value);
+    }
+    handle_value = Escape(handle_value);
+    return Local<T>(handle_value);
   }
 
   template <class T>
@@ -1033,7 +1061,7 @@ class V8_EXPORT EscapableHandleScope : public HandleScope {
   void operator delete(void*, size_t);
   void operator delete[](void*, size_t);
 
-  internal::Address* Escape(internal::Address* escape_value);
+  internal::Address Escape(internal::Address handle_value);
   internal::Address* escape_slot_;
 };
 
@@ -8815,9 +8843,9 @@ class V8_EXPORT V8 {
   V8();
 
   static internal::Address* GlobalizeReference(internal::Isolate* isolate,
-                                               internal::Address* handle);
+                                               internal::Address object);
   static internal::Address* GlobalizeTracedReference(internal::Isolate* isolate,
-                                                     internal::Address* handle,
+                                                     internal::Address object,
                                                      internal::Address* slot);
   static void MoveGlobalReference(internal::Address** from,
                                   internal::Address** to);
@@ -9715,7 +9743,9 @@ class V8_EXPORT Unwinder {
 
 template <class T>
 Local<T> Local<T>::New(Isolate* isolate, Local<T> that) {
-  return New(isolate, that.val_);
+  // Smi case is not handled in New().
+  if (that.is_smi()) return that;
+  return New(isolate, *that);
 }
 
 template <class T>
@@ -9756,7 +9786,7 @@ Local<T> Eternal<T>::Get(Isolate* isolate) const {
 
 template <class T>
 Local<T> MaybeLocal<T>::ToLocalChecked() {
-  if (V8_UNLIKELY(val_ == nullptr)) V8::ToLocalEmpty();
+  if (V8_UNLIKELY(IsEmpty())) V8::ToLocalEmpty();
   return Local<T>(val_);
 }
 
@@ -9776,9 +9806,8 @@ template <class T>
 T* PersistentBase<T>::New(Isolate* isolate, T* that) {
   if (that == nullptr) return nullptr;
   internal::Address* p = reinterpret_cast<internal::Address*>(that);
-  return reinterpret_cast<T*>(
-      V8::GlobalizeReference(reinterpret_cast<internal::Isolate*>(isolate),
-                             p));
+  return reinterpret_cast<T*>(V8::GlobalizeReference(
+      reinterpret_cast<internal::Isolate*>(isolate), *p));
 }
 
 
@@ -9816,7 +9845,12 @@ void PersistentBase<T>::Reset(Isolate* isolate, const Local<S>& other) {
   TYPE_CHECK(T, S);
   Reset();
   if (other.IsEmpty()) return;
-  this->val_ = New(isolate, other.val_);
+  if (other.is_smi()) {
+    internal::Address tmp_storage = other.GetRawTagged();
+    this->val_ = New(isolate, reinterpret_cast<S*>(&tmp_storage));
+  } else {
+    this->val_ = New(isolate, *other);
+  }
 }
 
 
@@ -9909,7 +9943,7 @@ T* TracedGlobal<T>::New(Isolate* isolate, T* that, T** slot) {
   if (that == nullptr) return nullptr;
   internal::Address* p = reinterpret_cast<internal::Address*>(that);
   return reinterpret_cast<T*>(V8::GlobalizeTracedReference(
-      reinterpret_cast<internal::Isolate*>(isolate), p,
+      reinterpret_cast<internal::Isolate*>(isolate), *p,
       reinterpret_cast<internal::Address*>(slot)));
 }
 
@@ -9926,7 +9960,12 @@ void TracedGlobal<T>::Reset(Isolate* isolate, const Local<S>& other) {
   TYPE_CHECK(T, S);
   Reset();
   if (other.IsEmpty()) return;
-  this->val_ = New(isolate, other.val_, &val_);
+  if (other.is_smi()) {
+    internal::Address tmp_storage = other.GetRawTagged();
+    this->val_ = New(isolate, reinterpret_cast<S*>(&tmp_storage), &val_);
+  } else {
+    this->val_ = New(isolate, *other, &val_);
+  }
 }
 
 template <class T>
@@ -10013,7 +10052,7 @@ void ReturnValue<T>::Set(const Local<S> handle) {
   if (V8_UNLIKELY(handle.IsEmpty())) {
     *value_ = GetDefaultValue();
   } else {
-    *value_ = *reinterpret_cast<internal::Address*>(*handle);
+    *value_ = handle.GetRawTagged();
   }
 }
 
@@ -10392,6 +10431,7 @@ bool Value::IsUndefined() const {
 bool Value::QuickIsUndefined() const {
   typedef internal::Address A;
   typedef internal::Internals I;
+  if (I::HasSmiHandleTag(reinterpret_cast<A>(this))) return false;
   A obj = *reinterpret_cast<const A*>(this);
   if (!I::HasHeapObjectTag(obj)) return false;
   if (I::GetInstanceType(obj) != I::kOddballType) return false;
@@ -10410,6 +10450,7 @@ bool Value::IsNull() const {
 bool Value::QuickIsNull() const {
   typedef internal::Address A;
   typedef internal::Internals I;
+  if (I::HasSmiHandleTag(reinterpret_cast<A>(this))) return false;
   A obj = *reinterpret_cast<const A*>(this);
   if (!I::HasHeapObjectTag(obj)) return false;
   if (I::GetInstanceType(obj) != I::kOddballType) return false;
@@ -10427,6 +10468,7 @@ bool Value::IsNullOrUndefined() const {
 bool Value::QuickIsNullOrUndefined() const {
   typedef internal::Address A;
   typedef internal::Internals I;
+  if (I::HasSmiHandleTag(reinterpret_cast<A>(this))) return false;
   A obj = *reinterpret_cast<const A*>(this);
   if (!I::HasHeapObjectTag(obj)) return false;
   if (I::GetInstanceType(obj) != I::kOddballType) return false;
@@ -10445,6 +10487,7 @@ bool Value::IsString() const {
 bool Value::QuickIsString() const {
   typedef internal::Address A;
   typedef internal::Internals I;
+  if (I::HasSmiHandleTag(reinterpret_cast<A>(this))) return false;
   A obj = *reinterpret_cast<const A*>(this);
   if (!I::HasHeapObjectTag(obj)) return false;
   return (I::GetInstanceType(obj) < I::kFirstNonstringType);

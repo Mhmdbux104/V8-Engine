@@ -29,47 +29,45 @@ class MaybeHandle final {
   // Ex. Handle<JSArray> can be passed when MaybeHandle<Object> is expected.
   template <typename S, typename = typename std::enable_if<
                             std::is_convertible<S*, T*>::value>::type>
-  V8_INLINE MaybeHandle(Handle<S> handle) : location_(handle.location_) {}
+  V8_INLINE MaybeHandle(Handle<S> handle) : value_(handle.value_) {}
 
   // Constructor for handling automatic up casting.
   // Ex. MaybeHandle<JSArray> can be passed when Handle<Object> is expected.
   template <typename S, typename = typename std::enable_if<
                             std::is_convertible<S*, T*>::value>::type>
   V8_INLINE MaybeHandle(MaybeHandle<S> maybe_handle)
-      : location_(maybe_handle.location_) {}
+      : value_(maybe_handle.value_) {}
 
   V8_INLINE MaybeHandle(T object, Isolate* isolate);
 
-  V8_INLINE void Assert() const { DCHECK_NOT_NULL(location_); }
-  V8_INLINE void Check() const { CHECK_NOT_NULL(location_); }
+  V8_INLINE void Assert() const { DCHECK(!is_null()); }
+  V8_INLINE void Check() const { CHECK(!is_null()); }
 
   V8_INLINE Handle<T> ToHandleChecked() const {
     Check();
-    return Handle<T>(location_);
+    return Handle<T>(value_);
   }
 
   // Convert to a Handle with a type that can be upcasted to.
   template <typename S>
   V8_INLINE bool ToHandle(Handle<S>* out) const {
-    if (location_ == nullptr) {
+    if (is_null()) {
       *out = Handle<T>::null();
       return false;
     } else {
-      *out = Handle<T>(location_);
+      *out = Handle<T>(value_);
       return true;
     }
   }
 
   // Returns the raw address where this handle is stored. This should only be
   // used for hashing handles; do not ever try to dereference it.
-  V8_INLINE Address address() const {
-    return reinterpret_cast<Address>(location_);
-  }
+  V8_INLINE Address address() const { return value_; }
 
-  bool is_null() const { return location_ == nullptr; }
+  bool is_null() const { return value_ == kNullAddress; }
 
  protected:
-  Address* location_ = nullptr;
+  Address value_ = kNullAddress;
 
   // MaybeHandles of different classes are allowed to access each
   // other's location_.

@@ -202,11 +202,15 @@ class Internals {
 #endif
   }
 
-  V8_INLINE static bool HasHeapObjectTag(const internal::Address value) {
+  V8_INLINE static bool HasSmiTag(internal::Address value) {
+    return (value & kSmiTagMask) == static_cast<Address>(kSmiTag);
+  }
+
+  V8_INLINE static bool HasHeapObjectTag(internal::Address value) {
     return (value & kHeapObjectTagMask) == static_cast<Address>(kHeapObjectTag);
   }
 
-  V8_INLINE static int SmiValue(const internal::Address value) {
+  V8_INLINE static int SmiValue(internal::Address value) {
     return PlatformSmiTagging::SmiToInt(value);
   }
 
@@ -340,6 +344,41 @@ class Internals {
            static_cast<internal::Address>(static_cast<intptr_t>(value));
   }
 #endif  // V8_COMPRESS_POINTERS
+
+  //
+  // Handle location tagging.
+  // Handles that represent Smi values are tagged with kHeapObjectTag.
+  // Handles that represent memory location are tagged with kSmiTag.
+  //
+  V8_INLINE static bool HasSmiHandleTag(internal::Address value) {
+    return (value & kSmiTagMask) == static_cast<Address>(kHeapObjectTag);
+  }
+
+  V8_INLINE static bool HasLocationHandleTag(internal::Address value) {
+    return (value & kSmiTagMask) == static_cast<Address>(kSmiTag);
+  }
+
+  V8_INLINE static Address HandleValueFromSmi(internal::Address smi) {
+    // DCHECK(HasSmiTag(smi));
+    return smi + kHeapObjectTag;
+  }
+
+  V8_INLINE static Address SmiFromHandleValue(internal::Address handle) {
+    // DCHECK(HasSmiHandleTag(smi));
+    return handle - kHeapObjectTag;
+  }
+
+  V8_INLINE static Address HandleValueFromLocation(void* location) {
+    Address location_value = reinterpret_cast<Address>(location);
+    // DCHECK(!HasSmiTag(smi));
+    return location_value;
+  }
+
+  template <typename T = Address>
+  V8_INLINE static T* LocationFromHandleValue(internal::Address handle) {
+    // DCHECK(HasLocationHandleTag(smi));
+    return reinterpret_cast<T*>(handle);
+  }
 };
 
 // Only perform cast check for types derived from v8::Data since

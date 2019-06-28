@@ -34,34 +34,47 @@ class WasmExportedFunctionData;
 
 // ----------------------------------------------------------------------------
 // Base class for Handle instantiations.  Don't use directly.
+// Holds either an address of a full word allocated in handle scope/roots or
+// a Smi value.
 class HandleBase {
  public:
-  V8_INLINE explicit HandleBase(Address* location) : location_(location) {}
+  V8_INLINE explicit HandleBase(Address value) : value_(value) {}
+
+  V8_INLINE explicit HandleBase(Address* location)
+      : HandleBase(FromLocation(location)) {}
+
   V8_INLINE explicit HandleBase(Address object, Isolate* isolate);
 
   // Check if this handle refers to the exact same object as the other handle.
   V8_INLINE bool is_identical_to(const HandleBase that) const {
     // Dereferencing deferred handles to check object equality is safe.
-    SLOW_DCHECK((this->location_ == nullptr ||
-                 this->IsDereferenceAllowed(NO_DEFERRED_CHECK)) &&
-                (that.location_ == nullptr ||
-                 that.IsDereferenceAllowed(NO_DEFERRED_CHECK)));
-    if (this->location_ == that.location_) return true;
-    if (this->location_ == nullptr || that.location_ == nullptr) return false;
-    return *this->location_ == *that.location_;
+    SLOW_DCHECK(
+        (this->is_null() || this->IsDereferenceAllowed(NO_DEFERRED_CHECK)) &&
+        (that.is_null() || that.IsDereferenceAllowed(NO_DEFERRED_CHECK)));
+    if (this->value_ == that.value_) return true;
+    if (this->is_null() || that.is_null()) return false;
+    if (!this->is_location() || !that.is_location()) return false;
+    return *this->AsLocation() == *that.AsLocation();
   }
 
-  V8_INLINE bool is_null() const { return location_ == nullptr; }
+  V8_INLINE bool is_null() const { return value_ == kNullAddress; }
+
+  V8_INLINE bool is_smi() const {
+    return (value_ & kValueTagMask) == kValueTagSmi;
+  }
+
+  V8_INLINE bool is_location() const {
+    return (value_ & kValueTagMask) == kValueTagAddress;
+  }
 
   // Returns the raw address where this handle is stored. This should only be
   // used for hashing handles; do not ever try to dereference it.
-  V8_INLINE Address address() const { return bit_cast<Address>(location_); }
+  V8_INLINE Address address() const { return value_; }
 
   // Returns the address to where the raw pointer is stored.
   V8_INLINE Address* location() const {
-    SLOW_DCHECK(location_ == nullptr ||
-                IsDereferenceAllowed(INCLUDE_DEFERRED_CHECK));
-    return location_;
+    SLOW_DCHECK(is_null() || IsDereferenceAllowed(INCLUDE_DEFERRED_CHECK));
+    return AsLocation();
   }
 
  protected:
@@ -75,10 +88,41 @@ class HandleBase {
   }
 #endif  // DEBUG
 
-  // This uses type Address* as opposed to a pointer type to a typed
-  // wrapper class, because it doesn't point to instances of such a
-  // wrapper class. Design overview: https://goo.gl/Ph4CGz
-  Address* location_;
+  V8_INLINE static HandleBase FromLocation(Address* location) {
+    HandleBase h{reinterpret_cast<Address>(location)};
+    DCHECK(h.is_location());
+    return h;
+  }
+  V8_INLINE static HandleBase FromObject(Address object, Isolate* isolate);
+
+  V8_INLINE Address GetRawTagged() const {
+    if (is_smi()) {
+      return AsSmi();
+    } else {
+      return *AsLocation();
+    }
+  }
+
+  V8_INLINE Address AsSmi() const {
+    DCHECK(is_smi());
+    return value_ - kValueTagSmi;
+  }
+
+  V8_INLINE Address* AsLocation() const {
+    DCHECK(is_location());
+    return reinterpret_cast<Address*>(value_);
+  }
+
+  // Use reverse-Smi tagging for location value.
+  static constexpr Address kValueTagMask = 1;
+  static constexpr Address kValueTagAddress = 0;
+  static constexpr Address kValueTagSmi = 1;
+
+  // Ensure it's compatible with current Smi tagging.
+  STATIC_ASSERT(kSmiTag == 0);
+  STATIC_ASSERT(kSmiTagMask == 1);
+
+  Address value_;
 };
 
 // ----------------------------------------------------------------------------
@@ -117,6 +161,13 @@ class Handle final : public HandleBase {
     // definition of type XXX.
   }
 
+  V8_INLINE explicit Handle(Address value) : HandleBase(value) {
+    // This static type check also fails for forward class declarations.
+    static_assert(std::is_convertible<T*, Object*>::value,
+                  "static type violation");
+    // TODO(jkummerow): Runtime type check here as a SLOW_DCHECK?
+  }
+
   V8_INLINE explicit Handle(Address* location) : HandleBase(location) {
     // This static type check also fails for forward class declarations.
     static_assert(std::is_convertible<T*, Object*>::value,
@@ -141,7 +192,13 @@ class Handle final : public HandleBase {
     // unchecked_cast because we rather trust Handle<T> to contain a T than
     // include all the respective -inl.h headers for SLOW_DCHECKs.
     SLOW_DCHECK(IsDereferenceAllowed(INCLUDE_DEFERRED_CHECK));
-    return T::unchecked_cast(Object(*location()));
+    return T::unchecked_cast(Object(GetRawTagged()));
+  }
+
+  template <typename S, typename = typename std::enable_if<
+                            std::is_convertible<S*, T*>::value>::type>
+  V8_INLINE void StoreIntoLocation(S value) {
+    *AsLocation() = value.ptr();
   }
 
   template <typename S>
