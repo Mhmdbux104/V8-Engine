@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3722161_e5e7360e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-28T08:45:48Z",
+      "side": 1,
+      "message": "Please 72 chars too.",
+      "revId": "3016748ff23be0fb073dfb1cfeaef1458fc8c48c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "576d681f_ea90aa4a",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3835,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-28T08:45:48Z",
+      "side": 1,
+      "message": "I guess it\u0027s because Map::MigrateToMap doesn\u0027t handle properties\u0027 attributes reconfiguring and elements kind change in one go. Right?",
+      "revId": "3016748ff23be0fb073dfb1cfeaef1458fc8c48c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ec44750_532c5ea8",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3836,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-28T08:45:48Z",
+      "side": 1,
+      "message": "I see two potential options here:\n1) we don\u0027t have to create |new_element_dictionary| if we are going to do JSObject::TransitionElementsKind() below.\n2) move dictionary creation down \n\nBut I need to think more.",
+      "revId": "3016748ff23be0fb073dfb1cfeaef1458fc8c48c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f86f2d7_0b84b382",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3839,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-28T08:45:48Z",
+      "side": 1,
+      "message": "We don\u0027t need this - Map::Update() doesn\u0027t change the elements kind. It just finds/creates an up-to-date map if the old_map is deprecated.",
+      "revId": "3016748ff23be0fb073dfb1cfeaef1458fc8c48c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46ef8c8f_95241202",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3889,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-28T08:45:48Z",
+      "side": 1,
+      "message": "Another issue with the old code which may cause heap verifier to complain - we updated the elements kind in the map but the elements backing store may still be the fast one.",
+      "revId": "3016748ff23be0fb073dfb1cfeaef1458fc8c48c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46605052_547af492",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3908,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-28T08:45:48Z",
+      "side": 1,
+      "message": "Ensure we didn\u0027t create unused elements dictionary:\n  DCHECK(new_element_dictionary.is_null());",
+      "revId": "3016748ff23be0fb073dfb1cfeaef1458fc8c48c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
