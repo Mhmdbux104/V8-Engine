@@ -46,6 +46,30 @@
       "revId": "9bbb46578e63d4477d065955ce4327f27e684dc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dbfb277_b4ad8dc0",
+        "filename": "BUILD.gn",
+        "patchSetId": 14
+      },
+      "lineNbr": 3923,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-06-28T08:03:05Z",
+      "side": 1,
+      "message": "Something like here: https://chromium.googlesource.com/v8/node-ci/+/refs/heads/master/gn/node/BUILD.gn#355\n\ne.g.\n\noutput_file \u003d \"$target_gen_dir/src/regexp/special-case-inl.h\"\noutputs \u003d [ output_file ]\n\nand down below\n\n rebase_path(output_file, root_build_dir)",
+      "parentUuid": "6aff6fc9_e9840677",
+      "range": {
+        "startLine": 3923,
+        "startChar": 4,
+        "endLine": 3923,
+        "endChar": 51
+      },
+      "revId": "9bbb46578e63d4477d065955ce4327f27e684dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
