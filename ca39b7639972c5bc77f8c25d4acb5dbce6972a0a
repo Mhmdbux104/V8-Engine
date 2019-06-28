@@ -92,6 +92,30 @@
       "revId": "ca39b7639972c5bc77f8c25d4acb5dbce6972a0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fcc4989_0cf1d8b7",
+        "filename": "third_party/inspector_protocol/inspector_protocol.gypi",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-06-28T09:35:40Z",
+      "side": 0,
+      "message": "sgtm. let\u0027s remove it.",
+      "parentUuid": "24948fee_a1fb184d",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "ca39b7639972c5bc77f8c25d4acb5dbce6972a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
