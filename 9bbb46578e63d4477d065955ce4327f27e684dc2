@@ -22,6 +22,30 @@
       "revId": "9bbb46578e63d4477d065955ce4327f27e684dc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6aff6fc9_e9840677",
+        "filename": "BUILD.gn",
+        "patchSetId": 14
+      },
+      "lineNbr": 3923,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2019-06-28T07:53:12Z",
+      "side": 1,
+      "message": "about\"introduce a variable\" - not quite sure what do you mean, could you show me an example?\n\nabout .h and .cc. Sure I will do that tomorrow.",
+      "parentUuid": "1aaaeb48_abf33999",
+      "range": {
+        "startLine": 3923,
+        "startChar": 4,
+        "endLine": 3923,
+        "endChar": 51
+      },
+      "revId": "9bbb46578e63d4477d065955ce4327f27e684dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
