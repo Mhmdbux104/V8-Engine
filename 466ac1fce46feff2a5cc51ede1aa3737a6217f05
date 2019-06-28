@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "feed3901_5b361501",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2470,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-06-28T08:18:01Z",
+      "side": 1,
+      "message": "nit: whitespace",
+      "revId": "466ac1fce46feff2a5cc51ede1aa3737a6217f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
