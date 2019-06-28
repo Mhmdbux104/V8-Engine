@@ -1027,7 +1027,7 @@ void SerializerForBackgroundCompilation::ProcessCallOrConstruct(
       ProcessApiCall(shared, arguments);
       DCHECK(!shared->IsInlineable());
     } else if (shared->HasBuiltinId()) {
-      ProcessBuiltinCall(shared, arguments);
+      ProcessBuiltinCall(shared, arguments, slot);
       DCHECK(!shared->IsInlineable());
     }
 
@@ -1045,7 +1045,7 @@ void SerializerForBackgroundCompilation::ProcessCallOrConstruct(
       ProcessApiCall(shared, arguments);
       DCHECK(!shared->IsInlineable());
     } else if (shared->HasBuiltinId()) {
-      ProcessBuiltinCall(shared, arguments);
+      ProcessBuiltinCall(shared, arguments, slot);
       DCHECK(!shared->IsInlineable());
     }
 
@@ -1130,7 +1130,8 @@ void SerializerForBackgroundCompilation::ProcessReceiverMapForApiCall(
 }
 
 void SerializerForBackgroundCompilation::ProcessBuiltinCall(
-    Handle<SharedFunctionInfo> target, const HintsVector& arguments) {
+    Handle<SharedFunctionInfo> target, const HintsVector& arguments,
+    FeedbackSlot slot) {
   DCHECK(target->HasBuiltinId());
   const int builtin_id = target->builtin_id();
   const char* name = Builtins::name(builtin_id);
@@ -1154,8 +1155,46 @@ void SerializerForBackgroundCompilation::ProcessBuiltinCall(
       ProcessMapHintsForPromises(arguments[0]);
       break;
     }
+    case Builtins::kPromiseInternalResolve: {
+      TRACE_BROKER(broker(),
+                   "Serializing data for builtin PromiseInternalResolve");
+      // For JSCallReducer::ReducePromiseInternalResolve and
+      // JSNativeContextSpecialization::ReduceJSResolvePromise.
+      if (arguments.size() >= 3) {
+        Hints const& resolution_hints = arguments[2];
+        ProcessHintsForPromiseInternalResolve(resolution_hints, slot);
+      }
+      break;
+    }
     default:
       break;
+  }
+}
+
+void SerializerForBackgroundCompilation::ProcessHintsForPromiseInternalResolve(
+    Hints const& resolution_hints, FeedbackSlot slot) {
+  MapHandles maps;
+  // Gather all maps.
+  for (auto hint : resolution_hints.constants()) {
+    if (!hint->IsJSReceiver()) continue;
+    Handle<JSReceiver> receiver(Handle<JSReceiver>::cast(hint));
+    maps.push_back(handle(receiver->map(), broker()->isolate()));
+  }
+  for (auto map_hint : resolution_hints.maps()) {
+    maps.push_back(map_hint);
+  }
+
+  if (maps.size() > 0) {
+    NameRef name(broker(), Handle<Name>::cast(
+                               broker()->isolate()->factory()->then_string()));
+    for (Handle<Map> map : maps) {
+      MapRef map_ref(broker(), map);
+      AccessInfoFactory access_info_factory(broker(), dependencies(),
+                                            broker()->zone());
+      PropertyAccessInfo info(access_info_factory.ComputePropertyAccessInfo(
+          map, name.object(), AccessMode::kLoad));
+      broker()->StoreProcessedAccessInfoForThen(map_ref, info);
+    }
   }
 }
 
