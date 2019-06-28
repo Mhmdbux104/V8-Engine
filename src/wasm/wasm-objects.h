@@ -44,6 +44,7 @@ class WasmExportedFunction;
 class WasmInstanceObject;
 class WasmJSFunction;
 class WasmModuleObject;
+class WasmIndirectFunctionTable;
 
 template <class CppType>
 class Managed;
@@ -61,7 +62,8 @@ class Managed;
 // - target = entrypoint to Wasm code or import wrapper code
 class IndirectFunctionTableEntry {
  public:
-  inline IndirectFunctionTableEntry(Handle<WasmInstanceObject>, int index);
+  inline IndirectFunctionTableEntry(Handle<WasmInstanceObject>, int table_index,
+                                    int entry_index);
 
   void clear();
   V8_EXPORT_PRIVATE void Set(int sig_id,
@@ -77,6 +79,7 @@ class IndirectFunctionTableEntry {
 
  private:
   Handle<WasmInstanceObject> const instance_;
+  Handle<WasmIndirectFunctionTable> const table_;
   int const index_;
 };
 
@@ -609,7 +612,7 @@ class WasmInstanceObject : public JSObject {
   // {WasmJSFunction} is instance-independent and just wraps a JS callable.
   static void ImportWasmJSFunctionIntoTable(Isolate* isolate,
                                             Handle<WasmInstanceObject> instance,
-                                            int table_index,
+                                            int table_index, int entry_index,
                                             Handle<WasmJSFunction> js_function);
 
   OBJECT_CONSTRUCTORS(WasmInstanceObject, JSObject);
