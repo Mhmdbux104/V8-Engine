@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5514c915_fe961d67",
+        "filename": "tools/testrunner/outproc/message.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-06-28T07:36:56Z",
+      "side": 1,
+      "message": "If I read this correctly, then env.basename will contain a path in this version, while it only contained a base-name in the previous version. Could you try changing this in a follow-up CL and see if it fixes the android bot?",
+      "range": {
+        "startLine": 46,
+        "startChar": 18,
+        "endLine": 46,
+        "endChar": 27
+      },
+      "revId": "5c2c5ce133d8edbda47f524058e1fc7e55ada517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
