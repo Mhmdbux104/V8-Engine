@@ -220,7 +220,7 @@ auto valtype(const byte_t*& pos) -> own<wasm::ValType*> {
       return ValType::make(F32);
     case i::wasm::kLocalF64:
       return ValType::make(F64);
-    case i::wasm::kLocalAnyFunc:
+    case i::wasm::kLocalFuncRef:
       return ValType::make(FUNCREF);
     case i::wasm::kLocalAnyRef:
       return ValType::make(ANYREF);
@@ -1691,7 +1691,7 @@ void PushArgs(i::wasm::FunctionSig* sig, const Val args[],
         packer->Push(args[i].f64());
         break;
       case i::wasm::kWasmAnyRef:
-      case i::wasm::kWasmAnyFunc:
+      case i::wasm::kWasmFuncRef:
       case i::wasm::kWasmExceptRef:
         // TODO(jkummerow): Implement these.
         UNIMPLEMENTED();
@@ -1721,7 +1721,7 @@ void PopArgs(i::wasm::FunctionSig* sig, Val results[],
         results[i] = Val(packer->Pop<double>());
         break;
       case i::wasm::kWasmAnyRef:
-      case i::wasm::kWasmAnyFunc:
+      case i::wasm::kWasmFuncRef:
       case i::wasm::kWasmExceptRef:
         // TODO(jkummerow): Implement these.
         UNIMPLEMENTED();
@@ -2005,7 +2005,7 @@ auto Table::make(Store* store_abs, const TableType* type, const Ref* ref)
   i::wasm::ValueType i_type;
   switch (type->element()->kind()) {
     case FUNCREF:
-      i_type = i::wasm::kWasmAnyFunc;
+      i_type = i::wasm::kWasmFuncRef;
       break;
     case ANYREF:
       if (enabled_features.anyref) {
