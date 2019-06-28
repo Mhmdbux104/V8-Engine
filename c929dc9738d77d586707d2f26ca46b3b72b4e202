@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85a9f2ae_32c03289",
+        "filename": "tools/gcmole/BUILD.gn",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1280850
+      },
+      "writtenOn": "2019-06-28T08:39:25Z",
+      "side": 1,
+      "message": "Since the generated protocol headers depend on bindings.h, we need to include our third_party dir into this data rule, otherwise the header cannot be found and the gcmole run fails.",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 4
+      },
+      "revId": "c929dc9738d77d586707d2f26ca46b3b72b4e202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

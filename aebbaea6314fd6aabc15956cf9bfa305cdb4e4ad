@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ed2768c_55231d7f",
+        "filename": "src/inspector/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1280850
+      },
+      "writtenOn": "2019-06-28T08:39:25Z",
+      "side": 1,
+      "message": "This is the new library, for supporting the bindings. Higher level than encoding.\n\nThus far the library only has the protocol::Maybe implementation but I\u0027ll try to put more into there.",
+      "range": {
+        "startLine": 101,
+        "startChar": 4,
+        "endLine": 101,
+        "endChar": 51
+      },
+      "revId": "aebbaea6314fd6aabc15956cf9bfa305cdb4e4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c424b6e3_8def094d",
+        "filename": "test/unittests/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1280850
+      },
+      "writtenOn": "2019-06-28T08:39:25Z",
+      "side": 1,
+      "message": "Only a smoke test thus far but should become more interesting soon.\nIt is really nice to be able to run this as part of the v8 waterfall,\nsince our upstream project (inspector_protocol) is too small to\njustify / maintain our own waterfall.",
+      "range": {
+        "startLine": 304,
+        "startChar": 4,
+        "endLine": 304,
+        "endChar": 57
+      },
+      "revId": "aebbaea6314fd6aabc15956cf9bfa305cdb4e4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

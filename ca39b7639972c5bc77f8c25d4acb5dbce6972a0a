@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9950fa8d_2c1db10e",
+        "filename": "src/inspector/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1280850
+      },
+      "writtenOn": "2019-06-28T08:39:25Z",
+      "side": 0,
+      "message": "This is no longer needed because code_generator.py now uses the inspector_protocol_dir, that is, the location of the appropriate third_party/inspector_protocol package, to compute the names of the inspector_protocol headers (encoding.h and binding.h).\n\nThis is more robust since the computed paths are relative to the root directory, e.g. third_party/inspector_protocol/encoding/encoding.h and v8/third_party/inspector_protocol/encoding/encoding.h.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 43
+      },
+      "revId": "ca39b7639972c5bc77f8c25d4acb5dbce6972a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7d54d9a3_10e303db",
+        "filename": "src/inspector/inspector_protocol_config.json",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1280850
+      },
+      "writtenOn": "2019-06-28T08:39:25Z",
+      "side": 0,
+      "message": "This is now directly computed by code_generator.py.",
+      "range": {
+        "startLine": 50,
+        "startChar": 9,
+        "endLine": 50,
+        "endChar": 40
+      },
+      "revId": "ca39b7639972c5bc77f8c25d4acb5dbce6972a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
