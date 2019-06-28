@@ -65,6 +65,9 @@ class IndirectFunctionTableEntry {
   inline IndirectFunctionTableEntry(Handle<WasmInstanceObject>, int table_index,
                                     int entry_index);
 
+  inline IndirectFunctionTableEntry(Handle<WasmIndirectFunctionTable> table,
+                                    int entry_index);
+
   void clear();
   V8_EXPORT_PRIVATE void Set(int sig_id,
                              Handle<WasmInstanceObject> target_instance,
@@ -555,9 +558,8 @@ class WasmInstanceObject : public JSObject {
   V8_EXPORT_PRIVATE const wasm::WasmModule* module();
 
   V8_EXPORT_PRIVATE static bool EnsureIndirectFunctionTableWithMinimumSize(
-      Handle<WasmInstanceObject> instance, uint32_t minimum_size);
-
-  bool has_indirect_function_table();
+      Handle<WasmInstanceObject> instance, int table_index,
+      uint32_t minimum_size);
 
   V8_EXPORT_PRIVATE void SetRawMemory(byte* mem_start, size_t mem_size);
 
@@ -570,6 +572,10 @@ class WasmInstanceObject : public JSObject {
       Isolate*, Handle<WasmModuleObject>);
 
   Address GetCallTarget(uint32_t func_index);
+
+  static int IndirectFunctionTableSize(Isolate* isolate,
+                                       Handle<WasmInstanceObject> instance,
+                                       uint32_t table_index);
 
   // Copies table entries. Returns {false} if the ranges are out-of-bounds.
   static bool CopyTableEntries(Isolate* isolate,
@@ -736,6 +742,8 @@ class WasmIndirectFunctionTable : public Struct {
   DECL_ACCESSORS(refs, FixedArray)
 
   static Handle<WasmIndirectFunctionTable> New(Isolate* isolate, uint32_t size);
+  static void Resize(Isolate* isolate, Handle<WasmIndirectFunctionTable> table,
+                     uint32_t new_size);
 
   DECL_CAST(WasmIndirectFunctionTable)
 
