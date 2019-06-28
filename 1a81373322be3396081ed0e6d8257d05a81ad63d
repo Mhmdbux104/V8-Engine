@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c2bd71a_ce4afaff",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3845,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-06-28T21:13:40Z",
+      "side": 1,
+      "message": "Just object-\u003emap(), we don\u0027t need handle here.",
+      "range": {
+        "startLine": 3845,
+        "startChar": 12,
+        "endLine": 3845,
+        "endChar": 19
+      },
+      "revId": "1a81373322be3396081ed0e6d8257d05a81ad63d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
