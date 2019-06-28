@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03136662_f8a1f645",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1376,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-28T14:52:35Z",
+      "side": 1,
+      "message": "I\u0027d prefer to keep size_t as return type here and do a cast the other way in the on-heap branch of BytecodeArrayRef::source_positions_size()",
+      "revId": "4143956a4b0a34c3b2df7ad34dc03c5a9edfd983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
