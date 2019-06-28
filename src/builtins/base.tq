@@ -3035,3 +3035,16 @@ macro VerifiedUnreachable(): never {
   StaticAssert(false);
   unreachable;
 }
+
+builtin CheckNumberInRange(implicit context: Context)(
+    value: Number, min: Number, max: Number): Number {
+  if (min <= value && value <= max) {
+    return value;
+  } else {
+    Print('Range type check failed!');
+    Print(value);
+    Print(min);
+    Print(max);
+    unreachable;
+  }
+}

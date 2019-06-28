@@ -462,6 +462,7 @@
   V(FindOrderedHashMapEntryForInt32Key) \
   V(PoisonIndex)                        \
   V(RuntimeAbort)                       \
+  V(CheckType)                          \
   V(DateNow)
 
 #define SIMPLIFIED_OP_LIST(V)                 \
