@@ -6,7 +6,7 @@
 
 load('test/mjsunit/wasm/wasm-module-builder.js');
 
-(function testAnyFuncIdentityFunction() {
+(function testFuncRefIdentityFunction() {
   print(arguments.callee.name);
   const builder = new WasmModuleBuilder();
   builder.addFunction('main', kSig_a_a)
@@ -21,7 +21,7 @@ load('test/mjsunit/wasm/wasm-module-builder.js');
       instance.exports.main, instance.exports.main(instance.exports.main));
 })();
 
-(function testPassAnyFuncToImportedFunction() {
+(function testPassFuncRefToImportedFunction() {
   print(arguments.callee.name);
   const builder = new WasmModuleBuilder();
   const sig_index = builder.addType(kSig_v_a);
@@ -39,7 +39,7 @@ load('test/mjsunit/wasm/wasm-module-builder.js');
   main(main);
 })();
 
-(function testPassAnyFuncWithGCWithLocals() {
+(function testPassFuncRefWithGCWithLocals() {
   print(arguments.callee.name);
   const builder = new WasmModuleBuilder();
   const ref_sig = builder.addType(kSig_v_a);
@@ -48,7 +48,7 @@ load('test/mjsunit/wasm/wasm-module-builder.js');
   const gc_index = builder.addImport('q', 'gc', void_sig);
   // First call the gc, then check if the object still exists.
   builder.addFunction('main', ref_sig)
-      .addLocals({anyfunc_count: 10})
+      .addLocals({funcref_count: 10})
       .addBody([
         kExprGetLocal,     0,
         kExprSetLocal,     1,  // Set local
@@ -86,7 +86,7 @@ load('test/mjsunit/wasm/wasm-module-builder.js');
   main(main);
 })();
 
-(function testPassAnyFuncWithGC() {
+(function testPassFuncRefWithGC() {
   print(arguments.callee.name);
   const builder = new WasmModuleBuilder();
   const ref_sig = builder.addType(kSig_v_a);
@@ -111,11 +111,11 @@ load('test/mjsunit/wasm/wasm-module-builder.js');
   main(main);
 })();
 
-(function testPassAnyFuncWithGCInWrapper() {
+(function testPassFuncRefWithGCInWrapper() {
   print(arguments.callee.name);
   const builder = new WasmModuleBuilder();
   const kSig_a_iai =
-      makeSig([kWasmI32, kWasmAnyFunc, kWasmI32], [kWasmAnyFunc]);
+      makeSig([kWasmI32, kWasmFuncRef, kWasmI32], [kWasmFuncRef]);
   const sig_index = builder.addType(kSig_a_iai);
   builder.addFunction('main', sig_index)
       .addBody([kExprGetLocal, 1])
@@ -134,12 +134,12 @@ load('test/mjsunit/wasm/wasm-module-builder.js');
   assertSame(main, result);
 })();
 
-(function testAnyFuncDefaultValue() {
+(function testFuncRefDefaultValue() {
   print(arguments.callee.name);
   const builder = new WasmModuleBuilder();
   const sig_index = builder.addType(kSig_a_v);
   builder.addFunction('main', sig_index)
-      .addLocals({anyfunc_count: 1})
+      .addLocals({funcref_count: 1})
       .addBody([kExprGetLocal, 0])
       .exportFunc();
 
@@ -147,7 +147,7 @@ load('test/mjsunit/wasm/wasm-module-builder.js');
   assertEquals(null, main());
 })();
 
-(function testAssignNullRefToAnyFuncLocal() {
+(function testAssignNullRefToFuncRefLocal() {
   print(arguments.callee.name);
   const builder = new WasmModuleBuilder();
   const sig_index = builder.addType(kSig_a_a);
@@ -159,7 +159,7 @@ load('test/mjsunit/wasm/wasm-module-builder.js');
   assertEquals(null, main(main));
 })();
 
-(function testImplicitReturnNullRefAsAnyFunc() {
+(function testImplicitReturnNullRefAsFuncRef() {
   print(arguments.callee.name);
   const builder = new WasmModuleBuilder();
   const sig_index = builder.addType(kSig_a_v);
@@ -169,7 +169,7 @@ load('test/mjsunit/wasm/wasm-module-builder.js');
   assertEquals(null, main());
 })();
 
-(function testExplicitReturnNullRefAsAnyFunc() {
+(function testExplicitReturnNullRefAsFuncRef() {
   print(arguments.callee.name);
   const builder = new WasmModuleBuilder();
   const sig_index = builder.addType(kSig_a_v);
@@ -181,12 +181,12 @@ load('test/mjsunit/wasm/wasm-module-builder.js');
   assertEquals(null, main());
 })();
 
-(function testImplicitReturnAnyFuncAsAnyRef() {
+(function testImplicitReturnFuncRefAsAnyRef() {
   print(arguments.callee.name);
   const builder = new WasmModuleBuilder();
   const sig_index = builder.addType(kSig_r_v);
   builder.addFunction('main', sig_index)
-      .addLocals({anyfunc_count: 1})
+      .addLocals({funcref_count: 1})
       .addBody([kExprGetLocal, 0])
       .exportFunc();
 
@@ -194,12 +194,12 @@ load('test/mjsunit/wasm/wasm-module-builder.js');
   assertEquals(null, main());
 })();
 
-(function testExplicitReturnAnyFuncAsAnyRef() {
+(function testExplicitReturnFuncRefAsAnyRef() {
   print(arguments.callee.name);
   const builder = new WasmModuleBuilder();
   const sig_index = builder.addType(kSig_r_v);
   builder.addFunction('main', sig_index)
-      .addLocals({anyfunc_count: 1})
+      .addLocals({funcref_count: 1})
       .addBody([kExprGetLocal, 0, kExprReturn])
       .exportFunc();
 

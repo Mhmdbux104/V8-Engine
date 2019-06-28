@@ -16,7 +16,7 @@ function dummy_func(val) {
 
 let kSig_i_ri = makeSig([kWasmAnyRef, kWasmI32], [kWasmI32]);
 let kSig_r_i = makeSig([kWasmI32], [kWasmAnyRef]);
-let kSig_i_ai = makeSig([kWasmAnyFunc, kWasmI32], [kWasmI32]);
+let kSig_i_ai = makeSig([kWasmFuncRef, kWasmI32], [kWasmI32]);
 
 function testGrowInternalAnyRefTable(table_index) {
   print(arguments.callee.name, table_index);
@@ -66,13 +66,13 @@ testGrowInternalAnyRefTable(0);
 testGrowInternalAnyRefTable(7);
 testGrowInternalAnyRefTable(9);
 
-function testGrowInternalAnyFuncTable(table_index) {
+function testGrowInternalFuncRefTable(table_index) {
   print(arguments.callee.name, table_index);
 
   const builder = new WasmModuleBuilder();
   let size = 5;
   for (let i = 0; i < 10; ++i) {
-    builder.addTable(kWasmAnyFunc, size).index;
+    builder.addTable(kWasmFuncRef, size).index;
   }
   builder.addFunction('grow', kSig_i_ai)
     .addBody([kExprGetLocal, 0,
@@ -107,9 +107,9 @@ function testGrowInternalAnyFuncTable(table_index) {
   assertTraps(kTrapFuncSigMismatch, () => instance.exports.call(size));
 }
 
-testGrowInternalAnyFuncTable(0);
-testGrowInternalAnyFuncTable(7);
-testGrowInternalAnyFuncTable(9);
+testGrowInternalFuncRefTable(0);
+testGrowInternalFuncRefTable(7);
+testGrowInternalFuncRefTable(9);
 
 (function testGrowImportedTable() {
   print(arguments.callee.name);
@@ -159,9 +159,9 @@ testGrowInternalAnyFuncTable(9);
   const import_ref = builder.addImportedTable(
     "imp", "table_ref", initial, maximum, kWasmAnyRef);
   const import_func = builder.addImportedTable(
-    "imp", "table_func", initial, maximum, kWasmAnyFunc);
+    "imp", "table_func", initial, maximum, kWasmFuncRef);
   const internal_ref = builder.addTable(kWasmAnyRef, initial, maximum).index;
-  const internal_func = builder.addTable(kWasmAnyFunc, initial, maximum).index;
+  const internal_func = builder.addTable(kWasmFuncRef, initial, maximum).index;
 
   builder.addFunction('grow_imported_ref', kSig_i_ri)
   .addBody([kExprGetLocal, 0,
@@ -206,7 +206,7 @@ testGrowInternalAnyFuncTable(9);
   const table_ref = new WebAssembly.Table(
     { element: "anyref", initial: initial, maximum: maximum });
   const table_func = new WebAssembly.Table(
-    {element: "anyfunc", initial: initial, maximum: maximum});
+    {element: "funcref", initial: initial, maximum: maximum});
 
   const instance = builder.instantiate(
     {imp: {table_ref: table_ref, table_func: table_func}});

@@ -550,7 +550,7 @@ namespace internal {
   F(WasmTableFill, 4, 1)                                      \
   F(WasmIndirectCallCheckSignatureAndGetTargetInstance, 3, 1) \
   F(WasmIndirectCallGetTargetAddress, 2, 1)                   \
-  F(WasmIsValidAnyFuncValue, 1, 1)                            \
+  F(WasmIsValidFuncRefValue, 1, 1)                            \
   F(WasmCompileLazy, 2, 1)
 
 #define FOR_EACH_INTRINSIC_RETURN_PAIR_IMPL(F, I) \

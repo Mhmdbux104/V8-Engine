@@ -7,7 +7,7 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
 (function testTableGetNonExportedFunction() {
   print(arguments.callee.name);
   const builder = new WasmModuleBuilder();
-  const table = builder.addTable(kWasmAnyFunc, 20).exportAs("table");
+  const table = builder.addTable(kWasmFuncRef, 20).exportAs("table");
   const f1 = builder.addFunction('f', kSig_i_v).addBody([kExprI32Const, 11]);
   const f2 = builder.addFunction('f', kSig_i_v).addBody([kExprI32Const, 22]);
   const offset = 3;
@@ -22,7 +22,7 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
 (function testTableGetExportedFunction() {
   print(arguments.callee.name);
   const builder = new WasmModuleBuilder();
-  const table = builder.addTable(kWasmAnyFunc, 20).exportAs("table");
+  const table = builder.addTable(kWasmFuncRef, 20).exportAs("table");
   const f1 = builder.addFunction('f', kSig_i_v).addBody([kExprI32Const, 11]);
   const f2 = builder.addFunction('f', kSig_i_v).addBody([kExprI32Const, 22])
                     .exportAs("f2");
@@ -38,7 +38,7 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
 (function testTableGetOverlappingSegments() {
   print(arguments.callee.name);
   const builder = new WasmModuleBuilder();
-  const table = builder.addTable(kWasmAnyFunc, 20).exportAs("table");
+  const table = builder.addTable(kWasmFuncRef, 20).exportAs("table");
   const f1 = builder.addFunction('f', kSig_i_v).addBody([kExprI32Const, 11]);
   const f2 = builder.addFunction('f', kSig_i_v).addBody([kExprI32Const, 22]);
   const offset = 3;
@@ -54,7 +54,7 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
 (function testTableGetUniqueWrapperExportedFunction() {
   print(arguments.callee.name);
   const builder = new WasmModuleBuilder();
-  const table = builder.addTable(kWasmAnyFunc, 20).exportAs("table");
+  const table = builder.addTable(kWasmFuncRef, 20).exportAs("table");
   const f1 = builder.addFunction('f', kSig_i_v).addBody([kExprI32Const, 11]).exportAs("f1");
   const f2 = builder.addFunction('f', kSig_i_v).addBody([kExprI32Const, 22]);
   const offset = 3;
@@ -74,7 +74,7 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
 (function testTableGetUniqueWrapperNonExportedFunction() {
   print(arguments.callee.name);
   const builder = new WasmModuleBuilder();
-  const table = builder.addTable(kWasmAnyFunc, 20).exportAs("table");
+  const table = builder.addTable(kWasmFuncRef, 20).exportAs("table");
   const f1 = builder.addFunction('f', kSig_i_v).addBody([kExprI32Const, 11]);
   const f2 = builder.addFunction('f', kSig_i_v).addBody([kExprI32Const, 22]);
   const offset = 3;
@@ -93,7 +93,7 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
 (function testTableGetEmptyValue() {
   print(arguments.callee.name);
   const builder = new WasmModuleBuilder();
-  const table = builder.addTable(kWasmAnyFunc, 20).exportAs("table");
+  const table = builder.addTable(kWasmFuncRef, 20).exportAs("table");
   const f1 = builder.addFunction('f', kSig_i_v).addBody([kExprI32Const, 11]);
   const f2 = builder.addFunction('f', kSig_i_v).addBody([kExprI32Const, 22]);
   const offset = 3;
@@ -107,7 +107,7 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
   print(arguments.callee.name);
   const builder = new WasmModuleBuilder();
   const size = 20;
-  const table = builder.addTable(kWasmAnyFunc, size).exportAs("table");
+  const table = builder.addTable(kWasmFuncRef, size).exportAs("table");
   const f1 = builder.addFunction('f', kSig_i_v).addBody([kExprI32Const, 11]);
   const f2 = builder.addFunction('f', kSig_i_v).addBody([kExprI32Const, 22]);
   const offset = 3;
@@ -121,7 +121,7 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
   print(arguments.callee.name);
   const builder = new WasmModuleBuilder();
   const size = 20;
-  const table = builder.addTable(kWasmAnyFunc, size).exportAs("table");
+  const table = builder.addTable(kWasmFuncRef, size).exportAs("table");
   const import1 = builder.addImport("q", "fun", kSig_i_ii);
   const f1 = builder.addFunction('f', kSig_i_v).addBody([kExprI32Const, 11]);
   const offset = 3;
