@@ -192,6 +192,14 @@ BUILTIN(CallSitePrototypeIsPromiseAll) {
   return isolate->heap()->ToBoolean(it.Frame()->IsPromiseAll());
 }
 
+BUILTIN(CallSitePrototypeIsPromiseAllSettled) {
+  HandleScope scope(isolate);
+  CHECK_CALLSITE(recv, "isPromiseAllSettled");
+  FrameArrayIterator it(isolate, GetFrameArray(isolate, recv),
+                        GetFrameIndex(isolate, recv));
+  return isolate->heap()->ToBoolean(it.Frame()->IsPromiseAllSettled());
+}
+
 BUILTIN(CallSitePrototypeIsToplevel) {
   HandleScope scope(isolate);
   CHECK_CALLSITE(recv, "isToplevel");

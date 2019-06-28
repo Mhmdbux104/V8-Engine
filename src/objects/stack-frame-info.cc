@@ -33,6 +33,11 @@ int StackTraceFrame::GetPromiseAllIndex(Handle<StackTraceFrame> frame) {
 }
 
 // static
+int StackTraceFrame::GetPromiseAllSettledIndex(Handle<StackTraceFrame> frame) {
+  return GetFrameInfo(frame)->promise_all_settled_index();
+}
+
+// static
 Handle<Object> StackTraceFrame::GetFileName(Handle<StackTraceFrame> frame) {
   auto name = GetFrameInfo(frame)->script_name();
   return handle(name, frame->GetIsolate());
@@ -114,6 +119,11 @@ bool StackTraceFrame::IsAsync(Handle<StackTraceFrame> frame) {
 // static
 bool StackTraceFrame::IsPromiseAll(Handle<StackTraceFrame> frame) {
   return GetFrameInfo(frame)->is_promise_all();
+}
+
+// static
+bool StackTraceFrame::IsPromiseAllSettled(Handle<StackTraceFrame> frame) {
+  return GetFrameInfo(frame)->is_promise_all_settled();
 }
 
 // static

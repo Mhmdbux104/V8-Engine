@@ -418,6 +418,7 @@ namespace internal {
   CPP(CallSitePrototypeIsEval)                                                 \
   CPP(CallSitePrototypeIsNative)                                               \
   CPP(CallSitePrototypeIsPromiseAll)                                           \
+  CPP(CallSitePrototypeIsPromiseAllSettled)                                    \
   CPP(CallSitePrototypeIsToplevel)                                             \
   CPP(CallSitePrototypeToString)                                               \
                                                                                \

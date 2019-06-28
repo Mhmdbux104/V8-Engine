@@ -3749,6 +3749,8 @@ Handle<StackFrameInfo> Factory::NewStackFrameInfo(
   info->set_is_async(it.Frame()->IsAsync());
   info->set_is_promise_all(it.Frame()->IsPromiseAll());
   info->set_promise_all_index(it.Frame()->GetPromiseIndex());
+  info->set_is_promise_all_settled(it.Frame()->IsPromiseAllSettled());
+  info->set_promise_all_settled_index(it.Frame()->GetPromiseIndex());
 
   return info;
 }
