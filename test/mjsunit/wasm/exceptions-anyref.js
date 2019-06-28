@@ -100,14 +100,14 @@ load("test/mjsunit/wasm/exceptions-utils.js");
 })();
 
 // Test throwing/catching a function reference type value.
-(function TestThrowCatchAnyFunc() {
+(function TestThrowCatchFuncRef() {
   print(arguments.callee.name);
   let builder = new WasmModuleBuilder();
   let except = builder.addException(kSig_v_a);
   builder.addFunction("throw_catch_local", kSig_r_v)
-      .addLocals({anyfunc_count: 1})
+      .addLocals({funcref_count: 1})
       .addBody([
-        kExprTry, kWasmAnyFunc,
+        kExprTry, kWasmFuncRef,
           kExprGetLocal, 0,
           kExprThrow, except,
         kExprCatch,

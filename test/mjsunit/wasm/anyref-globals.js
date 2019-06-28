@@ -10,26 +10,26 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
   print(arguments.callee.name);
   let builder = new WasmModuleBuilder();
   const g_nullref = builder.addGlobal(kWasmAnyRef, true).index;
-  const g_nullfunc = builder.addGlobal(kWasmAnyFunc, true).index;
+  const g_nullfunc = builder.addGlobal(kWasmFuncRef, true).index;
   builder.addFunction("get_anyref_global", kSig_r_v)
     .addBody([kExprGetGlobal, g_nullref])
     .exportAs("get_anyref_global");
-  builder.addFunction("get_anyfunc_global", kSig_a_v)
+  builder.addFunction("get_funcref_global", kSig_a_v)
     .addBody([kExprGetGlobal, g_nullfunc])
-    .exportAs("get_anyfunc_global");
+    .exportAs("get_funcref_global");
 
   const instance = builder.instantiate();
   assertEquals(null, instance.exports.get_anyref_global());
-  assertEquals(null, instance.exports.get_anyfunc_global());
+  assertEquals(null, instance.exports.get_funcref_global());
 })();
 
 (function TestDefaultValueSecondGlobal() {
   print(arguments.callee.name);
   let builder = new WasmModuleBuilder();
   const g_setref = builder.addGlobal(kWasmAnyRef, true);
-  const g_setfunc = builder.addGlobal(kWasmAnyFunc, true);
+  const g_setfunc = builder.addGlobal(kWasmFuncRef, true);
   const g_nullref = builder.addGlobal(kWasmAnyRef, true);
-  const g_nullfunc = builder.addGlobal(kWasmAnyFunc, true);
+  const g_nullfunc = builder.addGlobal(kWasmFuncRef, true);
   builder.addFunction("get_anyref_global", kSig_r_r)
     .addBody([
       kExprGetLocal, 0,
@@ -37,17 +37,17 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
       kExprGetGlobal, g_nullref.index
     ])
     .exportAs("get_anyref_global");
-  builder.addFunction("get_anyfunc_global", kSig_a_a)
+  builder.addFunction("get_funcref_global", kSig_a_a)
     .addBody([
       kExprGetLocal, 0,
       kExprSetGlobal, g_setfunc.index,
       kExprGetGlobal, g_nullfunc.index
     ])
-    .exportAs("get_anyfunc_global");
+    .exportAs("get_funcref_global");
 
   const instance = builder.instantiate();
   assertEquals(null, instance.exports.get_anyref_global({}));
-  assertEquals(null, instance.exports.get_anyfunc_global(
+  assertEquals(null, instance.exports.get_funcref_global(
     instance.exports.get_anyref_global));
 })();
 
@@ -71,12 +71,12 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
   assertSame(test_value, instance.exports.main(test_value));
 })();
 
-(function TestAnyFuncGlobalChangeValue() {
+(function TestFuncRefGlobalChangeValue() {
   print(arguments.callee.name);
   let builder = new WasmModuleBuilder();
   // Dummy global for offset.
-  builder.addGlobal(kWasmAnyFunc, true);
-  const g = builder.addGlobal(kWasmAnyFunc, true);
+  builder.addGlobal(kWasmFuncRef, true);
+  const g = builder.addGlobal(kWasmFuncRef, true);
   builder.addFunction("main", kSig_a_a)
     .addBody([
       kExprGetLocal, 0,
@@ -172,11 +172,11 @@ function dummy_func() {
   return builder.instantiate().exports.dummy;
 }
 
-(function TestImportedAnyFunc() {
+(function TestImportedFuncRef() {
   print(arguments.callee.name);
 
   let builder = new WasmModuleBuilder();
-  const g = builder.addImportedGlobal('m', 'val', kWasmAnyFunc);
+  const g = builder.addImportedGlobal('m', 'val', kWasmFuncRef);
   builder.addFunction('main', kSig_a_v)
     .addBody([kExprGetGlobal, g])
     .exportAs('main');
@@ -200,9 +200,9 @@ function dummy_func() {
   assertSame(null, default_init.valueOf());
 })();
 
-(function TestAnyFuncGlobalObjectDefaultValue() {
+(function TestFuncRefGlobalObjectDefaultValue() {
   print(arguments.callee.name);
-  let default_init = new WebAssembly.Global({ value: 'anyfunc', mutable: true });
+  let default_init = new WebAssembly.Global({ value: 'funcref', mutable: true });
   assertSame(null, default_init.value);
   assertSame(null, default_init.valueOf());
 })();
@@ -223,19 +223,19 @@ function dummy_func() {
   TestGlobal(print);
 })();
 
-(function TestAnyFuncGlobalObject() {
+(function TestFuncRefGlobalObject() {
   print(arguments.callee.name);
 
   const dummy = dummy_func();
-  const global = new WebAssembly.Global({ value: 'anyfunc' }, dummy);
+  const global = new WebAssembly.Global({ value: 'funcref' }, dummy);
   assertSame(dummy, global.value);
   assertSame(dummy, global.valueOf());
 
-  const global_null = new WebAssembly.Global({ value: 'anyfunc' }, null);
+  const global_null = new WebAssembly.Global({ value: 'funcref' }, null);
   assertSame(null, global_null.value);
   assertSame(null, global_null.valueOf());
 
-  assertThrows(() => new WebAssembly.Global({ value: 'anyfunc' }, {}), TypeError);
+  assertThrows(() => new WebAssembly.Global({ value: 'funcref' }, {}), TypeError);
 })();
 
 (function TestAnyRefGlobalObjectSetValue() {
@@ -257,9 +257,9 @@ function dummy_func() {
 })();
 
 
-(function TestAnyFuncGlobalObjectSetValue() {
+(function TestFuncRefGlobalObjectSetValue() {
   print(arguments.callee.name);
-  let global = new WebAssembly.Global({ value: 'anyfunc', mutable: true });
+  let global = new WebAssembly.Global({ value: 'funcref', mutable: true });
 
   const dummy = dummy_func();
   global.value = dummy;
@@ -277,13 +277,13 @@ function dummy_func() {
   print(arguments.callee.name);
   let builder = new WasmModuleBuilder();
   const g1 = builder.addGlobal(kWasmAnyRef, true).exportAs("global1");
-  const g2 = builder.addGlobal(kWasmAnyFunc, true).exportAs("global2");
+  const g2 = builder.addGlobal(kWasmFuncRef, true).exportAs("global2");
   builder.addGlobal(kWasmI32, true); // Dummy.
   builder.addGlobal(kWasmAnyRef, true); // Dummy.
   const g3 = builder.addGlobal(kWasmAnyRef, true).exportAs("global3");
-  const g4 = builder.addGlobal(kWasmAnyFunc, true).exportAs("global4");
+  const g4 = builder.addGlobal(kWasmFuncRef, true).exportAs("global4");
   builder.addFunction("main",
-    makeSig([kWasmAnyRef, kWasmAnyFunc, kWasmAnyRef, kWasmAnyFunc], []))
+    makeSig([kWasmAnyRef, kWasmFuncRef, kWasmAnyRef, kWasmFuncRef], []))
     .addBody([
       kExprGetLocal, 0,
       kExprSetGlobal, g1.index,
@@ -329,16 +329,16 @@ function dummy_func() {
   Test(print);
 })();
 
-(function TestImportMutableAnyFuncGlobal() {
+(function TestImportMutableFuncRefGlobal() {
   print(arguments.callee.name);
   function Test(obj) {
     let builder = new WasmModuleBuilder();
-    const g = builder.addImportedGlobal('m', 'val', kWasmAnyFunc, true);
+    const g = builder.addImportedGlobal('m', 'val', kWasmFuncRef, true);
     builder.addFunction('main', kSig_a_v)
       .addBody([kExprGetGlobal, g])
       .exportAs('main');
 
-    const global = new WebAssembly.Global({ value: 'anyfunc', mutable: 'true' }, obj);
+    const global = new WebAssembly.Global({ value: 'funcref', mutable: 'true' }, obj);
     const instance = builder.instantiate({ m: { val: global } });
     assertSame(obj, instance.exports.main());
   }
@@ -442,15 +442,15 @@ function dummy_func() {
   assertSame(bar3, instance2.exports.get_global3());
 })();
 
-(function TestImportMutableAnyFuncGlobalFromOtherInstance() {
+(function TestImportMutableFuncRefGlobalFromOtherInstance() {
   print(arguments.callee.name);
 
   // Create an instance which exports globals.
   let builder1 = new WasmModuleBuilder();
-  const g3 = builder1.addGlobal(kWasmAnyFunc, true).exportAs("e3");
+  const g3 = builder1.addGlobal(kWasmFuncRef, true).exportAs("e3");
   builder1.addGlobal(kWasmI32, true).exportAs("e1"); // Dummy.
-  builder1.addGlobal(kWasmAnyFunc, true).exportAs("e4"); // Dummy.
-  const g2 = builder1.addGlobal(kWasmAnyFunc, true).exportAs("e2");
+  builder1.addGlobal(kWasmFuncRef, true).exportAs("e4"); // Dummy.
+  const g2 = builder1.addGlobal(kWasmFuncRef, true).exportAs("e2");
 
   builder1.addFunction("set_globals", kSig_v_aa)
     .addBody([
@@ -478,9 +478,9 @@ function dummy_func() {
   // Create an instance which imports the globals of the other instance.
   let builder2 = new WasmModuleBuilder();
   const i1 = builder2.addImportedGlobal('exports', 'e1', kWasmI32, true);
-  const i2 = builder2.addImportedGlobal('exports', 'e2', kWasmAnyFunc, true);
-  const i3 = builder2.addImportedGlobal('exports', 'e3', kWasmAnyFunc, true);
-  const i4 = builder2.addImportedGlobal('exports', 'e4', kWasmAnyFunc, true);
+  const i2 = builder2.addImportedGlobal('exports', 'e2', kWasmFuncRef, true);
+  const i3 = builder2.addImportedGlobal('exports', 'e3', kWasmFuncRef, true);
+  const i4 = builder2.addImportedGlobal('exports', 'e4', kWasmFuncRef, true);
 
   builder2.addExportOfKind("reexport1", kExternalGlobal, i1);
   builder2.addExportOfKind("reexport2", kExternalGlobal, i2);
@@ -529,12 +529,12 @@ function dummy_func() {
   assertEquals(obj3, instance2.exports.reexport3.value);
 })();
 
-(function TestImportImmutableAnyFuncGlobalAsAnyRef() {
+(function TestImportImmutableFuncRefGlobalAsAnyRef() {
   print(arguments.callee.name);
   let builder1 = new WasmModuleBuilder();
-  const g3 = builder1.addGlobal(kWasmAnyFunc, true).exportAs("e3");
+  const g3 = builder1.addGlobal(kWasmFuncRef, true).exportAs("e3");
   builder1.addGlobal(kWasmAnyRef, false).exportAs("e1"); // Dummy.
-  builder1.addGlobal(kWasmAnyFunc, false).exportAs("e2"); // Dummy.
+  builder1.addGlobal(kWasmFuncRef, false).exportAs("e2"); // Dummy.
   const instance1 = builder1.instantiate();
 
   let builder2 = new WasmModuleBuilder();
@@ -543,12 +543,12 @@ function dummy_func() {
   builder2.instantiate(instance1);
 })();
 
-(function TestImportMutableAnyFuncGlobalAsAnyRefFails() {
+(function TestImportMutableFuncRefGlobalAsAnyRefFails() {
   print(arguments.callee.name);
   let builder1 = new WasmModuleBuilder();
-  const g3 = builder1.addGlobal(kWasmAnyFunc, true).exportAs("e3");
+  const g3 = builder1.addGlobal(kWasmFuncRef, true).exportAs("e3");
   builder1.addGlobal(kWasmAnyRef, true).exportAs("e1"); // Dummy.
-  builder1.addGlobal(kWasmAnyFunc, true).exportAs("e2"); // Dummy.
+  builder1.addGlobal(kWasmFuncRef, true).exportAs("e2"); // Dummy.
   const instance1 = builder1.instantiate();
 
   let builder2 = new WasmModuleBuilder();
@@ -561,13 +561,13 @@ function dummy_func() {
   print(arguments.callee.name);
   let builder = new WasmModuleBuilder();
   const g_ref = builder.addGlobal(kWasmAnyRef, true);
-  const g_func = builder.addGlobal(kWasmAnyFunc, true);
+  const g_func = builder.addGlobal(kWasmFuncRef, true);
   const f_ref = builder.addFunction('get_anyref_global', kSig_r_v)
                     .addBody([kExprGetGlobal, g_ref.index])
                     .exportAs('get_anyref_global');
-  const f_func = builder.addFunction('get_anyfunc_global', kSig_a_v)
+  const f_func = builder.addFunction('get_funcref_global', kSig_a_v)
                      .addBody([kExprGetGlobal, g_func.index])
-                     .exportAs('get_anyfunc_global');
+                     .exportAs('get_funcref_global');
 
   g_ref.function_index = f_ref.index;
   g_func.function_index = f_func.index;
@@ -576,8 +576,8 @@ function dummy_func() {
   assertEquals(
       instance.exports.get_anyref_global, instance.exports.get_anyref_global());
   assertEquals(
-      instance.exports.get_anyfunc_global,
-      instance.exports.get_anyfunc_global());
+      instance.exports.get_funcref_global,
+      instance.exports.get_funcref_global());
 })();
 
 (function TestRefFuncGlobalInitWithImport() {
@@ -586,8 +586,8 @@ function dummy_func() {
   const sig_index = builder.addType(kSig_i_v);
   const import_wasm = builder.addImport('m', 'wasm', sig_index);
   const import_js = builder.addImport('m', 'js', sig_index);
-  const g_wasm = builder.addGlobal(kWasmAnyFunc, true);
-  const g_js = builder.addGlobal(kWasmAnyFunc, true);
+  const g_wasm = builder.addGlobal(kWasmFuncRef, true);
+  const g_js = builder.addGlobal(kWasmFuncRef, true);
   g_wasm.function_index = import_wasm;
   g_js.function_index = import_js;
   builder.addFunction('get_global_wasm', kSig_a_v)

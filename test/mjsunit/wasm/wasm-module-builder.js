@@ -75,7 +75,7 @@ let kFunctionNamesCode = 1;
 let kLocalNamesCode = 2;
 
 let kWasmFunctionTypeForm = 0x60;
-let kWasmAnyFunctionTypeForm = 0x70;
+let kWasmFunctionRefTypeForm = 0x70;
 
 let kHasMaximumFlag = 1;
 let kSharedHasMaximumFlag = 3;
@@ -99,7 +99,7 @@ let kWasmF32 = 0x7d;
 let kWasmF64 = 0x7c;
 let kWasmS128 = 0x7b;
 let kWasmAnyRef = 0x6f;
-let kWasmAnyFunc = 0x70;
+let kWasmFuncRef = 0x70;
 let kWasmExceptRef = 0x68;
 
 let kExternalFunction = 0;
@@ -149,17 +149,17 @@ let kSig_f_f = makeSig([kWasmF32], [kWasmF32]);
 let kSig_f_d = makeSig([kWasmF64], [kWasmF32]);
 let kSig_d_d = makeSig([kWasmF64], [kWasmF64]);
 let kSig_r_r = makeSig([kWasmAnyRef], [kWasmAnyRef]);
-let kSig_a_a = makeSig([kWasmAnyFunc], [kWasmAnyFunc]);
+let kSig_a_a = makeSig([kWasmFuncRef], [kWasmFuncRef]);
 let kSig_e_e = makeSig([kWasmExceptRef], [kWasmExceptRef]);
 let kSig_i_r = makeSig([kWasmAnyRef], [kWasmI32]);
 let kSig_v_r = makeSig([kWasmAnyRef], []);
-let kSig_v_a = makeSig([kWasmAnyFunc], []);
+let kSig_v_a = makeSig([kWasmFuncRef], []);
 let kSig_v_e = makeSig([kWasmExceptRef], []);
 let kSig_v_rr = makeSig([kWasmAnyRef, kWasmAnyRef], []);
-let kSig_v_aa = makeSig([kWasmAnyFunc, kWasmAnyFunc], []);
+let kSig_v_aa = makeSig([kWasmFuncRef, kWasmFuncRef], []);
 let kSig_r_v = makeSig([], [kWasmAnyRef]);
-let kSig_a_v = makeSig([], [kWasmAnyFunc]);
-let kSig_a_i = makeSig([kWasmI32], [kWasmAnyFunc]);
+let kSig_a_v = makeSig([], [kWasmFuncRef]);
+let kSig_a_i = makeSig([kWasmI32], [kWasmFuncRef]);
 let kSig_e_v = makeSig([], [kWasmExceptRef]);
 
 function makeSig(params, results) {
@@ -795,8 +795,8 @@ class WasmModuleBuilder {
   }
 
   addTable(type, initial_size, max_size = undefined) {
-    if (type != kWasmAnyRef && type != kWasmAnyFunc) {
-      throw new Error('Tables must be of type kWasmAnyRef or kWasmAnyFunc');
+    if (type != kWasmAnyRef && type != kWasmFuncRef) {
+      throw new Error('Tables must be of type kWasmAnyRef or kWasmFuncRef');
     }
     let table = new WasmTableBuilder(this, type, initial_size, max_size);
     table.index = this.tables.length + this.num_imported_tables;
@@ -851,7 +851,7 @@ class WasmModuleBuilder {
       throw new Error('Imported tables must be declared before local ones');
     }
     let o = {module: module, name: name, kind: kExternalTable, initial: initial,
-             maximum: maximum, type: type || kWasmAnyFunctionTypeForm};
+             maximum: maximum, type: type || kWasmFunctionRefTypeForm};
     this.imports.push(o);
     return this.num_imported_tables++;
   }
@@ -914,7 +914,7 @@ class WasmModuleBuilder {
         throw new Error('invalid table (entries have to be numbers): ' + array);
     }
     if (this.tables.length == 0) {
-      this.addTable(kWasmAnyFunc, 0);
+      this.addTable(kWasmFuncRef, 0);
     }
     // Adjust the table to the correct size.
     let table = this.tables[0];
@@ -931,7 +931,7 @@ class WasmModuleBuilder {
     if (this.tables.length != 0) {
       throw new Error("The table bounds of table '0' have already been set.");
     }
-    this.addTable(kWasmAnyFunc, min, max);
+    this.addTable(kWasmFuncRef, min, max);
     return this;
   }
 
@@ -1078,7 +1078,7 @@ class WasmModuleBuilder {
               f64_view[0] = global.init;
               section.emit_bytes(f64_bytes_view);
               break;
-            case kWasmAnyFunc:
+            case kWasmFuncRef:
             case kWasmAnyRef:
               if (global.function_index !== undefined) {
                 section.emit_u8(kExprRefFunc);
@@ -1171,7 +1171,7 @@ class WasmModuleBuilder {
           } else {
             // Passive segment.
             section.emit_u8(kPassive);  // flags
-            section.emit_u8(kWasmAnyFunc);
+            section.emit_u8(kWasmFuncRef);
             section.emit_u32v(init.array.length);
             for (let index of init.array) {
               if (index === null) {
@@ -1259,8 +1259,8 @@ class WasmModuleBuilder {
             if (l.anyref_count > 0) {
               local_decls.push({count: l.anyref_count, type: kWasmAnyRef});
             }
-            if (l.anyfunc_count > 0) {
-              local_decls.push({count: l.anyfunc_count, type: kWasmAnyFunc});
+            if (l.funcref_count > 0) {
+              local_decls.push({count: l.funcref_count, type: kWasmFuncRef});
             }
             if (l.except_count > 0) {
               local_decls.push({count: l.except_count, type: kWasmExceptRef});

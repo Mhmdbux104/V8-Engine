@@ -185,7 +185,7 @@ function getMemoryFill(mem) {
 })();
 
 (function TestLazyElementSegmentBoundsCheck() {
-  const table = new WebAssembly.Table({initial: 3, element: 'anyfunc'});
+  const table = new WebAssembly.Table({initial: 3, element: 'funcref'});
   const builder = new WasmModuleBuilder();
   builder.addImportedTable('m', 'table', 1);
   const f = builder.addFunction('f', kSig_i_v).addBody([kExprI32Const, 42]);
@@ -209,7 +209,7 @@ function getMemoryFill(mem) {
 })();
 
 (function TestLazyDataAndElementSegments() {
-  const table = new WebAssembly.Table({initial: 1, element: 'anyfunc'});
+  const table = new WebAssembly.Table({initial: 1, element: 'funcref'});
   const memory = new WebAssembly.Memory({initial: 1});
   const view = new Uint8Array(memory.buffer);
   const builder = new WasmModuleBuilder();

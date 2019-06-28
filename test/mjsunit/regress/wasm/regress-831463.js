@@ -14,7 +14,7 @@ builder.addFunction('call', kSig_i_v)
     ])
     .exportAs('call');
 builder.addImportedTable('imp', 'table');
-const table = new WebAssembly.Table({element: 'anyfunc', initial: 1});
+const table = new WebAssembly.Table({element: 'funcref', initial: 1});
 const instance = builder.instantiate({imp: {table: table}});
 assertThrows(
     () => instance.exports.call(), WebAssembly.RuntimeError,

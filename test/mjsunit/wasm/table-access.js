@@ -24,10 +24,10 @@ function addTableWithAccessors(builder, type, size, name) {
 
 const builder = new WasmModuleBuilder();
 
-addTableWithAccessors(builder, kWasmAnyFunc, 10, 'table_func1');
+addTableWithAccessors(builder, kWasmFuncRef, 10, 'table_func1');
 addTableWithAccessors(builder, kWasmAnyRef, 20, 'table_ref1');
 addTableWithAccessors(builder, kWasmAnyRef, 9, 'table_ref2');
-addTableWithAccessors(builder, kWasmAnyFunc, 12, 'table_func2');
+addTableWithAccessors(builder, kWasmFuncRef, 12, 'table_func2');
 
 let exports = builder.instantiate().exports;
 const dummy_ref = {foo : 1, bar : 3};
@@ -102,8 +102,8 @@ const dummy_func = exports.set_table_func1;
   const value3 = 13;
 
   const builder = new WasmModuleBuilder();
-  const t1 = builder.addTable(kWasmAnyFunc, 10).index;
-  const t2 = builder.addTable(kWasmAnyFunc, 12).index;
+  const t1 = builder.addTable(kWasmFuncRef, 10).index;
+  const t2 = builder.addTable(kWasmFuncRef, 12).index;
 
   const f1 = builder.addFunction('f', kSig_i_v).addBody([kExprI32Const, value1]);
   const f2 = builder.addFunction('f', kSig_i_v).addBody([kExprI32Const, value2]);
@@ -133,7 +133,7 @@ const dummy_func = exports.set_table_func1;
   const expected = 54;
   const index = 3;
   const builder = new WasmModuleBuilder();
-  const table_index = builder.addTable(kWasmAnyFunc, 15, 15).index;
+  const table_index = builder.addTable(kWasmFuncRef, 15, 15).index;
   const sig_index = builder.addType(kSig_i_v);
   const function_index = builder.addFunction('hidden', sig_index)
                              .addBody([kExprI32Const, expected])

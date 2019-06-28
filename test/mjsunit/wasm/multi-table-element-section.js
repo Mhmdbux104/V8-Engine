@@ -25,7 +25,7 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
 
   const instance_for_import = (function () {
     const builder_for_import = new WasmModuleBuilder();
-    const t1 = builder_for_import.addTable(kWasmAnyFunc, 15, 15)
+    const t1 = builder_for_import.addTable(kWasmFuncRef, 15, 15)
       .exportAs("table").index;
     const f1 = builder_for_import.addFunction('f1', kSig_i_v)
       .addBody([kExprI32Const, value1]).index;
@@ -44,8 +44,8 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
 
   const t2 = builder.addImportedTable("exports", "table", 15, 15);
   builder.addExportOfKind("table2", kExternalTable, t2);
-  const t3 = builder.addTable(kWasmAnyFunc, 10).exportAs("table3").index;
-  const t4 = builder.addTable(kWasmAnyFunc, 12).exportAs("table4").index;
+  const t3 = builder.addTable(kWasmFuncRef, 10).exportAs("table3").index;
+  const t4 = builder.addTable(kWasmFuncRef, 12).exportAs("table4").index;
 
   const f3 = builder.addFunction('f3', kSig_i_v)
     .addBody([kExprI32Const, value3]).index;
@@ -79,7 +79,7 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
   assertEquals(value3, table4.get(offset4 + 2)());
 })();
 
-(function TestAnyRefTableWithAnyFuncInit() {
+(function TestAnyRefTableWithFuncRefInit() {
   print(arguments.callee.name);
   let builder = new WasmModuleBuilder();
   const table = builder.addTable(kWasmAnyRef, 5).index;

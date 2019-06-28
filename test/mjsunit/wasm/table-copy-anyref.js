@@ -13,7 +13,7 @@ let table = new WebAssembly.Table(
 
 let builder = new WasmModuleBuilder();
 builder.addImportedTable('m', 'table', kTableSize, kTableSize, kWasmAnyRef);
-builder.addTable(kWasmAnyFunc, 1000);
+builder.addTable(kWasmFuncRef, 1000);
 
 builder.addFunction('copy', kSig_v_iii)
     .addBody([

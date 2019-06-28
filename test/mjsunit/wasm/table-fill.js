@@ -15,7 +15,7 @@ function dummy_func(val) {
 }
 
 let kSig_v_iri = makeSig([kWasmI32, kWasmAnyRef, kWasmI32], []);
-let kSig_v_iai = makeSig([kWasmI32, kWasmAnyFunc, kWasmI32], []);
+let kSig_v_iai = makeSig([kWasmI32, kWasmFuncRef, kWasmI32], []);
 let kSig_r_i = makeSig([kWasmI32], [kWasmAnyRef]);
 
 const builder = new WasmModuleBuilder();
@@ -24,9 +24,9 @@ const maximum = size;
 const import_ref =
     builder.addImportedTable('imp', 'table_ref', size, maximum, kWasmAnyRef);
 const import_func =
-    builder.addImportedTable('imp', 'table_func', size, maximum, kWasmAnyFunc);
+    builder.addImportedTable('imp', 'table_func', size, maximum, kWasmFuncRef);
 const internal_ref = builder.addTable(kWasmAnyRef, size, maximum).index;
-const internal_func = builder.addTable(kWasmAnyFunc, size, maximum).index;
+const internal_func = builder.addTable(kWasmFuncRef, size, maximum).index;
 
 // Add fill and get functions for the anyref tables.
 for (index of [import_ref, internal_ref]) {
@@ -42,7 +42,7 @@ for (index of [import_ref, internal_ref]) {
       .exportFunc();
 }
 
-// Add fill and call functions for the anyfunc tables.
+// Add fill and call functions for the funcref tables.
 const sig_index = builder.addType(kSig_i_v);
 for (index of [import_func, internal_func]) {
   builder.addFunction(`fill${index}`, kSig_v_iai)
@@ -60,7 +60,7 @@ for (index of [import_func, internal_func]) {
 const table_ref =
     new WebAssembly.Table({element: 'anyref', initial: size, maximum: maximum});
 const table_func = new WebAssembly.Table(
-    {element: 'anyfunc', initial: size, maximum: maximum});
+    {element: 'funcref', initial: size, maximum: maximum});
 
 const instance =
     builder.instantiate({imp: {table_ref: table_ref, table_func: table_func}});
@@ -126,7 +126,7 @@ function checkAnyRefTable(getter, start, count, value) {
       () => instance.exports[`fill${internal_ref}`](start, value, 0));
 })();
 
-function checkAnyFuncTable(call, start, count, value) {
+function checkFuncRefTable(call, start, count, value) {
   for (i = 0; i < count; ++i) {
     if (value) {
       assertEquals(value, call(start + i));
@@ -139,26 +139,26 @@ function checkAnyFuncTable(call, start, count, value) {
 (function testAnyRefTableIsUninitialized() {
   print(arguments.callee.name);
   // Check that the table is uninitialized.
-  checkAnyFuncTable(instance.exports[`call${import_func}`], 0, size);
-  checkAnyFuncTable(instance.exports[`call${internal_func}`], 0, size);
+  checkFuncRefTable(instance.exports[`call${import_func}`], 0, size);
+  checkFuncRefTable(instance.exports[`call${internal_func}`], 0, size);
 })();
 
-(function testAnyFuncTableFill() {
+(function testFuncRefTableFill() {
   print(arguments.callee.name);
   // Fill and check the result.
   let start = 1;
   let value = 44;
   let count = 3;
   instance.exports[`fill${import_func}`](start, dummy_func(value), count);
-  checkAnyFuncTable(
+  checkFuncRefTable(
       instance.exports[`call${import_func}`], start, count, value);
   value = 21;
   instance.exports[`fill${internal_func}`](start, dummy_func(value), count);
-  checkAnyFuncTable(
+  checkFuncRefTable(
       instance.exports[`call${internal_func}`], start, count, value);
 })();
 
-(function testAnyFuncTableFillOOB() {
+(function testFuncRefTableFillOOB() {
   print(arguments.callee.name);
   // Fill table out-of-bounds, check if the table got filled as much as
   // possible.
@@ -170,7 +170,7 @@ function checkAnyFuncTable(call, start, count, value) {
       kTrapTableOutOfBounds,
       () => instance.exports[`fill${import_func}`](
           start, dummy_func(value), count));
-  checkAnyFuncTable(
+  checkFuncRefTable(
       instance.exports[`call${import_func}`], start, size - start, value);
 
   value = 46;
@@ -178,11 +178,11 @@ function checkAnyFuncTable(call, start, count, value) {
       kTrapTableOutOfBounds,
       () => instance.exports[`fill${internal_func}`](
           start, dummy_func(value), count));
-  checkAnyFuncTable(
+  checkFuncRefTable(
       instance.exports[`call${internal_func}`], start, size - start, value);
 })();
 
-(function testAnyFuncTableFillOOBCountZero() {
+(function testFuncRefTableFillOOBCountZero() {
   print(arguments.callee.name);
   // Fill 0 elements at an oob position. This should trap.
   let start = size + 32;

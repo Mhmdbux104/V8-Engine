@@ -8,11 +8,11 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
 
 let kSig_r_i = makeSig([kWasmI32], [kWasmAnyRef]);
 
-(function TestMergeOfAnyFuncIntoAnyRef() {
+(function TestMergeOfFuncRefIntoAnyRef() {
   print(arguments.callee.name);
   let builder = new WasmModuleBuilder();
   builder.addFunction("merge", kSig_r_i)
-      .addLocals({anyref_count: 1, anyfunc_count: 1})
+      .addLocals({anyref_count: 1, funcref_count: 1})
       .addBody([
         kExprGetLocal, 0,
         kExprI32Eqz,
@@ -27,11 +27,11 @@ let kSig_r_i = makeSig([kWasmI32], [kWasmAnyRef]);
   assertEquals(null, instance.exports.merge(1));
 })();
 
-(function TestMergeOfAnyFuncIntoNullRef() {
+(function TestMergeOfFuncRefIntoNullRef() {
   print(arguments.callee.name);
   let builder = new WasmModuleBuilder();
   builder.addFunction("merge", kSig_r_i)
-      .addLocals({anyfunc_count: 1})
+      .addLocals({funcref_count: 1})
       .addBody([
         kExprGetLocal, 0,
         kExprI32Eqz,

@@ -21,7 +21,7 @@ namespace wasm {
 //
 //                       AnyRef
 //                       /    \
-//                 AnyFunc    ExceptRef
+//                 FuncRef    ExceptRef
 //                       \    /
 // I32  I64  F32  F64    NullRef
 //   \    \    \    \    /
@@ -34,7 +34,7 @@ enum ValueType : uint8_t {
   kWasmF64,
   kWasmS128,
   kWasmAnyRef,
-  kWasmAnyFunc,
+  kWasmFuncRef,
   kWasmNullRef,
   kWasmExceptRef,
   kWasmBottom,
@@ -191,9 +191,9 @@ class V8_EXPORT_PRIVATE ValueTypes {
   static inline bool IsSubType(ValueType actual, ValueType expected) {
     return (expected == actual) ||
            (expected == kWasmAnyRef && actual == kWasmNullRef) ||
-           (expected == kWasmAnyRef && actual == kWasmAnyFunc) ||
+           (expected == kWasmAnyRef && actual == kWasmFuncRef) ||
            (expected == kWasmAnyRef && actual == kWasmExceptRef) ||
-           (expected == kWasmAnyFunc && actual == kWasmNullRef) ||
+           (expected == kWasmFuncRef && actual == kWasmNullRef) ||
            // TODO(mstarzinger): For now we treat "null_ref" as a sub-type of
            // "except_ref", which is correct but might change. See here:
            // https://github.com/WebAssembly/exception-handling/issues/55
@@ -201,7 +201,7 @@ class V8_EXPORT_PRIVATE ValueTypes {
   }
 
   static inline bool IsReferenceType(ValueType type) {
-    return type == kWasmAnyRef || type == kWasmAnyFunc ||
+    return type == kWasmAnyRef || type == kWasmFuncRef ||
            type == kWasmExceptRef;
   }
 
@@ -231,7 +231,7 @@ class V8_EXPORT_PRIVATE ValueTypes {
       case kWasmS128:
         return 16;
       case kWasmAnyRef:
-      case kWasmAnyFunc:
+      case kWasmFuncRef:
       case kWasmExceptRef:
         return kSystemPointerSize;
       default:
@@ -270,8 +270,8 @@ class V8_EXPORT_PRIVATE ValueTypes {
         return kLocalS128;
       case kWasmAnyRef:
         return kLocalAnyRef;
-      case kWasmAnyFunc:
-        return kLocalAnyFunc;
+      case kWasmFuncRef:
+        return kLocalFuncRef;
       case kWasmExceptRef:
         return kLocalExceptRef;
       case kWasmStmt:
@@ -292,7 +292,7 @@ class V8_EXPORT_PRIVATE ValueTypes {
       case kWasmF64:
         return MachineType::Float64();
       case kWasmAnyRef:
-      case kWasmAnyFunc:
+      case kWasmFuncRef:
       case kWasmExceptRef:
         return MachineType::TaggedPointer();
       case kWasmS128:
@@ -315,7 +315,7 @@ class V8_EXPORT_PRIVATE ValueTypes {
       case kWasmF64:
         return MachineRepresentation::kFloat64;
       case kWasmAnyRef:
-      case kWasmAnyFunc:
+      case kWasmFuncRef:
       case kWasmNullRef:
       case kWasmExceptRef:
         return MachineRepresentation::kTaggedPointer;
@@ -361,7 +361,7 @@ class V8_EXPORT_PRIVATE ValueTypes {
         return 'd';
       case kWasmAnyRef:
         return 'r';
-      case kWasmAnyFunc:
+      case kWasmFuncRef:
         return 'a';
       case kWasmS128:
         return 's';
@@ -386,8 +386,8 @@ class V8_EXPORT_PRIVATE ValueTypes {
         return "f64";
       case kWasmAnyRef:
         return "anyref";
-      case kWasmAnyFunc:
-        return "anyfunc";
+      case kWasmFuncRef:
+        return "funcref";
       case kWasmNullRef:
         return "nullref";
       case kWasmExceptRef:

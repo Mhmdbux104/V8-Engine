@@ -10,9 +10,9 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
   print(arguments.callee.name);
 
   const builder = new WasmModuleBuilder();
-  const placeholder = builder.addTable(kWasmAnyFunc, 3).index;
-  const table1 = builder.addTable(kWasmAnyFunc, 3).index;
-  const table2 = builder.addTable(kWasmAnyFunc, 5).index;
+  const placeholder = builder.addTable(kWasmFuncRef, 3).index;
+  const table1 = builder.addTable(kWasmFuncRef, 3).index;
+  const table2 = builder.addTable(kWasmFuncRef, 5).index;
   const sig_index = builder.addType(kSig_i_v);
   const other_sig = builder.addType(kSig_i_i);
 
@@ -103,9 +103,9 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
 
   const table_size = 10;
   const placeholder = new WebAssembly.Table(
-    { initial: table_size, maximum: table_size, element: "anyfunc" });
+    { initial: table_size, maximum: table_size, element: "funcref" });
   const table = new WebAssembly.Table(
-    { initial: table_size, maximum: table_size, element: "anyfunc" });
+    { initial: table_size, maximum: table_size, element: "funcref" });
 
   const builder = new WasmModuleBuilder();
   builder.addImportedTable("m", "placeholder", table_size, table_size);
@@ -181,12 +181,12 @@ function js_div(a, b) { return (a / b) | 0; }
   let m = new WebAssembly.Module(builder.toBuffer());
 
   let table = new WebAssembly.Table({
-    element: "anyfunc",
+    element: "funcref",
     initial: kTableSize,
     maximum: kTableSize
   });
   let placeholder = new WebAssembly.Table({
-    element: "anyfunc",
+    element: "funcref",
     initial: kTableSize,
     maximum: kTableSize
   });
