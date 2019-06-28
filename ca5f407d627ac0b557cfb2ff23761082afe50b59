@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd549e34_2ff80ccd",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1148,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-28T18:13:41Z",
+      "side": 1,
+      "message": "This doesn\u0027t look very useful and I can\u0027t find a callsite.",
+      "revId": "ca5f407d627ac0b557cfb2ff23761082afe50b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
