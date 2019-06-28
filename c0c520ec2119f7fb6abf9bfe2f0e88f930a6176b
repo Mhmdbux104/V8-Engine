@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "22a42096_4d64a962",
+        "filename": "src/wasm/wasm-constants.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-06-28T23:51:55Z",
+      "side": 1,
+      "message": "nit: it seems these are ordered in reverse (except for kLocalVoid) so, it might be better to keep them that way.",
+      "revId": "c0c520ec2119f7fb6abf9bfe2f0e88f930a6176b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b3601da1_498a404c",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 4
@@ -19,6 +36,64 @@
         "endLine": 1098,
         "endChar": 59
       },
+      "revId": "c0c520ec2119f7fb6abf9bfe2f0e88f930a6176b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66f6503a_6eb6d52d",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1098,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-06-28T23:51:55Z",
+      "side": 1,
+      "message": "I don\u0027t think we changed to \"funcref\" for the JS string, see http://webassembly.github.io/spec/js-api/index.html#tables.",
+      "parentUuid": "b3601da1_498a404c",
+      "range": {
+        "startLine": 1098,
+        "startChar": 0,
+        "endLine": 1098,
+        "endChar": 59
+      },
+      "revId": "c0c520ec2119f7fb6abf9bfe2f0e88f930a6176b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fccb586b_dcd7a7ef",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-06-28T23:51:55Z",
+      "side": 1,
+      "message": "Looks like this one stays as \"anyfunc\" too: https://github.com/WebAssembly/js-types/blob/master/proposals/js-types/Overview.md#type-representation",
+      "revId": "c0c520ec2119f7fb6abf9bfe2f0e88f930a6176b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc0c670b_b0843dd4",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1691,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-06-28T23:51:55Z",
+      "side": 1,
+      "message": "here too",
       "revId": "c0c520ec2119f7fb6abf9bfe2f0e88f930a6176b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
