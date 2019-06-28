@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "153dff3c_45d4e9e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-28T19:12:59Z",
+      "side": 1,
+      "message": "hopefully it is good now :)",
+      "parentUuid": "b3722161_e5e7360e",
+      "revId": "3016748ff23be0fb073dfb1cfeaef1458fc8c48c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "576d681f_ea90aa4a",
         "filename": "src/objects/js-objects.cc",
         "patchSetId": 10
@@ -33,6 +51,24 @@
       "revId": "3016748ff23be0fb073dfb1cfeaef1458fc8c48c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e337a70_f8cca884",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3835,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-28T19:12:59Z",
+      "side": 1,
+      "message": "yes, basically :)",
+      "parentUuid": "576d681f_ea90aa4a",
+      "revId": "3016748ff23be0fb073dfb1cfeaef1458fc8c48c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "a5133d71_e6e3c77b",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3836,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-28T19:12:59Z",
+      "side": 1,
+      "message": "I\u0027m using option 2) and only create it if we are not transition to sealed/frozen elements kind.",
+      "parentUuid": "2ec44750_532c5ea8",
+      "revId": "3016748ff23be0fb073dfb1cfeaef1458fc8c48c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f86f2d7_0b84b382",
         "filename": "src/objects/js-objects.cc",
         "patchSetId": 10
@@ -67,6 +121,24 @@
       "revId": "3016748ff23be0fb073dfb1cfeaef1458fc8c48c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "931a1c55_396c534a",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3839,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-28T19:12:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f86f2d7_0b84b382",
+      "revId": "3016748ff23be0fb073dfb1cfeaef1458fc8c48c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "b8e21b46_e253b428",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3889,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-28T19:12:59Z",
+      "side": 1,
+      "message": "It will change the backing store in line 3924\n\nif (!new_element_dictionary.is_null()) {\n    object-\u003eset_elements(*new_element_dictionary);\n  } \n\n,isn\u0027t it?",
+      "parentUuid": "46ef8c8f_95241202",
+      "revId": "3016748ff23be0fb073dfb1cfeaef1458fc8c48c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "46605052_547af492",
         "filename": "src/objects/js-objects.cc",
         "patchSetId": 10
@@ -101,6 +191,24 @@
       "revId": "3016748ff23be0fb073dfb1cfeaef1458fc8c48c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05c2f976_e41d6a55",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3908,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-06-28T19:12:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46605052_547af492",
+      "revId": "3016748ff23be0fb073dfb1cfeaef1458fc8c48c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
