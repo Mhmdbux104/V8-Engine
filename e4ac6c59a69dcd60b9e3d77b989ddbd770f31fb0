@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e9bc090_bdcba023",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 3047,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-06-28T08:47:22Z",
+      "side": 1,
+      "message": "@tebbi: What\u0027s the preferred way of printing a formatted string from Torque?",
+      "revId": "e4ac6c59a69dcd60b9e3d77b989ddbd770f31fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b738c99_2c9a42fd",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-06-28T08:47:22Z",
+      "side": 1,
+      "message": "Currently tied this to the debug build to make the try bots more meaningful. Once we are happy with this CL I can add another patch set that sets the default to false and potentially explicitly enable it in certain build bots.",
+      "revId": "e4ac6c59a69dcd60b9e3d77b989ddbd770f31fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
