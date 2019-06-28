@@ -334,6 +334,7 @@ class SymbolWrapper;
 class Undetectable;
 class UniqueName;
 class WasmCapiFunctionData;
+class WasmIndirectFunctionTable;
 class WasmExceptionObject;
 class WasmExceptionTag;
 class WasmExportedFunctionData;
