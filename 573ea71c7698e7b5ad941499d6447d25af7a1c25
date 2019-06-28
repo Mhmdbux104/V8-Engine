@@ -122,6 +122,29 @@
     },
     {
       "key": {
+        "uuid": "3f70252d_06d01268",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3897,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-06-28T08:53:34Z",
+      "side": 1,
+      "message": "Probably replace printf with HEAP_BROKER_MISSING(...);",
+      "range": {
+        "startLine": 3897,
+        "startChar": 22,
+        "endLine": 3897,
+        "endChar": 23
+      },
+      "revId": "573ea71c7698e7b5ad941499d6447d25af7a1c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f363c3fd_37637e03",
         "filename": "src/compiler/js-heap-broker.h",
         "patchSetId": 5
@@ -133,6 +156,29 @@
       "writtenOn": "2019-06-27T16:57:04Z",
       "side": 1,
       "message": "This can be removed (also in many other places).",
+      "revId": "573ea71c7698e7b5ad941499d6447d25af7a1c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "082a6ba4_5ae3cdbc",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-06-28T08:53:34Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ll follow the same pattern for \"then\"",
+      "range": {
+        "startLine": 1003,
+        "startChar": 23,
+        "endLine": 1003,
+        "endChar": 46
+      },
       "revId": "573ea71c7698e7b5ad941499d6447d25af7a1c25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
