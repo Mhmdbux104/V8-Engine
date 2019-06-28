@@ -70,6 +70,40 @@
     },
     {
       "key": {
+        "uuid": "1692345e_efd82284",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-28T14:24:32Z",
+      "side": 1,
+      "message": "Please move up to the Check* ops. Or could it be part of your SIMPLIFIED_BIGINT_UNOP?",
+      "revId": "c717de9d4940ce8187f57caddb0512beffd41d65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d774e0b3_dc163f77",
+        "filename": "src/compiler/operation-typer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-06-28T14:24:32Z",
+      "side": 1,
+      "message": "This looks wrong (as mentioned already for similar code in the verifier). We shouldn\u0027t need to type this operator at all.",
+      "revId": "c717de9d4940ce8187f57caddb0512beffd41d65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0264f964_6f2949f2",
         "filename": "src/compiler/verifier.cc",
         "patchSetId": 4
