@@ -199,6 +199,7 @@ class V8_EXPORT_PRIVATE JSCallReducer final : public AdvancedReducer {
   Node* CreateClosureFromBuiltinSharedFunctionInfo(SharedFunctionInfoRef shared,
                                                    Node* context, Node* effect,
                                                    Node* control);
+  Reduction ReduceBigIntAsUintN(Node* node);
 
   // Returns the updated {to} node, and updates control and effect along the
   // way.
