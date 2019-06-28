@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83e8a763_b735ec40",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 3042,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-28T09:57:45Z",
+      "side": 1,
+      "message": "Perhaps\n  return undefined;\nis better since it\u0027s unused.",
+      "range": {
+        "startLine": 3042,
+        "startChar": 4,
+        "endLine": 3042,
+        "endChar": 17
+      },
+      "revId": "7c8e9c31a628dc0aade1375e0077332c2de76690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5348099d_ece23b50",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1430,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-28T09:57:45Z",
+      "side": 1,
+      "message": "I think calling it\n\n  AddTypeAssertionsReducer\n\nis a bit more clear.",
+      "range": {
+        "startLine": 1430,
+        "startChar": 4,
+        "endLine": 1430,
+        "endChar": 26
+      },
+      "revId": "7c8e9c31a628dc0aade1375e0077332c2de76690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "816c00e1_8256d7cc",
+        "filename": "src/compiler/type-assertions-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-06-28T09:57:45Z",
+      "side": 1,
+      "message": "This reducer might be run several times, leading to too many CheckType nodes being created. We might protect against this by setting a bit for each node that\u0027s reduced.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 56
+      },
+      "revId": "7c8e9c31a628dc0aade1375e0077332c2de76690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
