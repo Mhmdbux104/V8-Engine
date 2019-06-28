@@ -68,6 +68,30 @@
       "revId": "ca39b7639972c5bc77f8c25d4acb5dbce6972a0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24948fee_a1fb184d",
+        "filename": "third_party/inspector_protocol/inspector_protocol.gypi",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1280850
+      },
+      "writtenOn": "2019-06-28T09:34:43Z",
+      "side": 0,
+      "message": "I do not know, chances are high it\u0027s a leftover.\n\nWould be very happy to remove this file. I think I should do it in a separate PR.",
+      "parentUuid": "9efea601_d73aedbe",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "ca39b7639972c5bc77f8c25d4acb5dbce6972a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
