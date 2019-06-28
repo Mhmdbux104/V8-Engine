@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1aaaeb48_abf33999",
+        "filename": "BUILD.gn",
+        "patchSetId": 14
+      },
+      "lineNbr": 3923,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-06-28T06:39:12Z",
+      "side": 1,
+      "message": "Let\u0027s introduce a variable for this to avoid repetition below.\n\nAlso, I prefer for this to be split apart into a .h file and a .cc file. The .cc file is generated, and the .h file is checked in. This would be consistent with the other generated files that we have. WDYT?",
+      "range": {
+        "startLine": 3923,
+        "startChar": 4,
+        "endLine": 3923,
+        "endChar": 51
+      },
+      "revId": "9bbb46578e63d4477d065955ce4327f27e684dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
