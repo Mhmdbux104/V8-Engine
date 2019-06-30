@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ce75d80_21af536b",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-06-30T18:17:47Z",
+      "side": 1,
+      "message": "Would it make more sense to add a line to the block of FLAG_trace_gc_verbose so that we do not need to properly terminate Heap?\n\nd8 may work like this but in Chrome we do not have graceful termination for the main thread which means we would not be able to use this flag on actual webpages.",
+      "range": {
+        "startLine": 210,
+        "startChar": 4,
+        "endLine": 210,
+        "endChar": 16
+      },
+      "revId": "37307852d560961678e90cb3461cec5117f4b11b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f46cdae7_86175dd0",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1901,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-06-30T18:17:47Z",
+      "side": 1,
+      "message": "Why not count in a static variable in FreeList and read that out when necessary? That would avoid the dependency on Heap from FreeList.",
+      "range": {
+        "startLine": 1901,
+        "startChar": 6,
+        "endLine": 1901,
+        "endChar": 30
+      },
+      "revId": "37307852d560961678e90cb3461cec5117f4b11b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b10249e8_8eef5614",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3104,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-06-30T18:17:47Z",
+      "side": 1,
+      "message": "Can you run a tsan trybot? This should break as free list allocation may happen on multiple threads.",
+      "range": {
+        "startLine": 3104,
+        "startChar": 11,
+        "endLine": 3104,
+        "endChar": 30
+      },
+      "revId": "37307852d560961678e90cb3461cec5117f4b11b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
