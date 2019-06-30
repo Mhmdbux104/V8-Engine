@@ -2140,10 +2140,27 @@ Handle<WasmCapiFunction> WasmCapiFunction::New(
   fun_data->set_call_target(call_target);
   fun_data->set_embedder_data(embedder_data);
   fun_data->set_serialized_signature(*serialized_signature);
-  // TODO(jkummerow): Install a JavaScript wrapper. For now, calling
-  // these functions directly is unsupported; they can only be called
-  // from Wasm code.
-  fun_data->set_wrapper_code(isolate->builtins()->builtin(Builtins::kIllegal));
+
+  // Reconstruct signature.
+  // TODO(jkummerow): Unify with "SignatureHelper" in c-api.cc.
+  int total_count = serialized_signature->length() - 1;
+  std::unique_ptr<wasm::ValueType[]> reps(new wasm::ValueType[total_count]);
+  int result_count;
+  static const wasm::ValueType kMarker = wasm::kWasmStmt;
+  for (int i = 0, j = 0; i <= total_count; i++) {
+    if (serialized_signature->get(i) == kMarker) {
+      result_count = i;
+      continue;
+    }
+    reps[j++] = serialized_signature->get(i);
+  }
+  int param_count = total_count - result_count;
+  wasm::FunctionSig sig(result_count, param_count, reps.get());
+
+  MaybeHandle<Code> wrapper_code =
+      compiler::CompileJSToWasmCapiWrapper(isolate, &sig, call_target);
+  fun_data->set_wrapper_code(*wrapper_code.ToHandleChecked());
+
   Handle<SharedFunctionInfo> shared =
       isolate->factory()->NewSharedFunctionInfoForWasmCapiFunction(fun_data);
   return Handle<WasmCapiFunction>::cast(

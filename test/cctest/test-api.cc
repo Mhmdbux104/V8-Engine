@@ -30,6 +30,7 @@
 #include <map>
 #include <memory>
 #include <string>
+#include <vector>
 
 #include "test/cctest/test-api.h"
 
@@ -12578,6 +12579,30 @@ THREADED_TEST(NewTargetHandler) {
         context->Global()
             ->Get(context.local(), v8_str("Array"))
             .ToLocalChecked());
+}
+
+TEST(FunctionNewForWasm) {
+  v8::Isolate* isolate = CcTest::isolate();
+  v8::HandleScope scope(isolate);
+
+  LocalContext context;
+
+  Local<Function> func =
+      Function::NewForWasm(
+          context.local(),
+          std::vector<v8::WasmValue::Kind>({v8::WasmValue::Kind::I32}),
+          std::vector<v8::WasmValue::Kind>({v8::WasmValue::Kind::I32}),
+          [](Local<Context> context, const v8::WasmValue params[],
+             v8::WasmValue returns[]) {
+            returns[0] = v8::WasmValue::i32(params[0].i32() + 42);
+          })
+          .ToLocalChecked();
+
+  Local<Value> v =
+      func->Call(context.local(), v8::Undefined(isolate), 0, nullptr)
+          .ToLocalChecked();
+
+  CHECK(v->StrictEquals(v8::Number::New(isolate, 42)));
 }
 
 THREADED_TEST(ObjectProtoToString) {

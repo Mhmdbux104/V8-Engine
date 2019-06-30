@@ -124,6 +124,9 @@ wasm::WasmCode* CompileWasmCapiCallWrapper(wasm::WasmEngine*,
                                            wasm::NativeModule*,
                                            wasm::FunctionSig*, Address address);
 
+V8_EXPORT_PRIVATE MaybeHandle<Code> CompileJSToWasmCapiWrapper(
+    Isolate*, wasm::FunctionSig*, Address);
+
 // Returns an OptimizedCompilationJob object for a JS to Wasm wrapper.
 std::unique_ptr<OptimizedCompilationJob> NewJSToWasmCompilationJob(
     Isolate* isolate, wasm::FunctionSig* sig, bool is_import);
