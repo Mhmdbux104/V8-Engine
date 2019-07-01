@@ -3325,11 +3325,19 @@ Node* WasmGraphBuilder::CurrentMemoryPages() {
   return result;
 }
 
-Node* WasmGraphBuilder::BuildLoadBuiltinFromInstance(int builtin_index) {
+Node* WasmGraphBuilder::BuildLoadBuiltinFromInstance(int builtin_index,
+                                                     JSGraph* jsgraph) {
   DCHECK(Builtins::IsBuiltinId(builtin_index));
-  Node* isolate_root = LOAD_INSTANCE_FIELD(IsolateRoot, MachineType::Pointer());
-  return LOAD_TAGGED_POINTER(isolate_root,
-                             IsolateData::builtin_slot_offset(builtin_index));
+  if (instance_node_.is_set()) {
+    Node* isolate_root =
+        LOAD_INSTANCE_FIELD(IsolateRoot, MachineType::Pointer());
+    return LOAD_TAGGED_POINTER(isolate_root,
+                               IsolateData::builtin_slot_offset(builtin_index));
+  } else {
+    Handle<Code> code =
+        jsgraph->isolate()->builtins()->builtin_handle(builtin_index);
+    return jsgraph->HeapConstant(code);
+  }
 }
 
 // Only call this function for code which is not reused across instantiations,
@@ -5075,7 +5083,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
         (stub_mode_ == StubCallMode::kCallWasmRuntimeStub)
             ? mcgraph()->RelocatableIntPtrConstant(
                   wasm::WasmCode::kWasmToNumber, RelocInfo::WASM_STUB_CALL)
-            : BuildLoadBuiltinFromInstance(Builtins::kToNumber);
+            : BuildLoadBuiltinFromInstance(Builtins::kToNumber, jsgraph());
 
     Node* result = SetEffect(
         graph()->NewNode(mcgraph()->common()->Call(call_descriptor), stub_code,
@@ -5105,10 +5113,8 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     SetControl(is_heap_object.if_true);
     Node* orig_effect = Effect();
 
-    Node* undefined_node = LOAD_INSTANCE_FIELD(
-        UndefinedValue, MachineType::TypeCompressedTaggedPointer());
-    Node* check_undefined =
-        graph()->NewNode(machine->WordEqual(), value, undefined_node);
+    Node* check_undefined = graph()->NewNode(machine->WordEqual(), value,
+                                             jsgraph()->UndefinedConstant());
     Node* effect_tagged = Effect();
 
     Diamond is_undefined(graph(), common, check_undefined, BranchHint::kFalse);
@@ -5175,7 +5181,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
         (stub_mode_ == StubCallMode::kCallWasmRuntimeStub)
             ? mcgraph()->RelocatableIntPtrConstant(
                   wasm::WasmCode::kWasmI64ToBigInt, RelocInfo::WASM_STUB_CALL)
-            : BuildLoadBuiltinFromInstance(Builtins::kI64ToBigInt);
+            : BuildLoadBuiltinFromInstance(Builtins::kI64ToBigInt, jsgraph());
 
     return SetEffect(
         SetControl(graph()->NewNode(mcgraph()->common()->Call(call_descriptor),
@@ -5197,7 +5203,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
         (stub_mode_ == StubCallMode::kCallWasmRuntimeStub)
             ? mcgraph()->RelocatableIntPtrConstant(
                   wasm::WasmCode::kWasmBigIntToI64, RelocInfo::WASM_STUB_CALL)
-            : BuildLoadBuiltinFromInstance(Builtins::kBigIntToI64);
+            : BuildLoadBuiltinFromInstance(Builtins::kBigIntToI64, jsgraph());
 
     return SetEffect(SetControl(
         graph()->NewNode(mcgraph()->common()->Call(call_descriptor), target,
@@ -5421,6 +5427,115 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     Node* jsval = sig_->return_count() == 0 ? jsgraph()->UndefinedConstant()
                                             : ToJS(rets[0], sig_->GetReturn());
     Return(jsval);
+  }
+
+  void BuildJSToWasmCapiWrapper(Address address) {
+    const int wasm_count = static_cast<int>(sig_->parameter_count());
+
+    // Build the start and the JS parameter nodes.
+    SetEffect(SetControl(Start(wasm_count + 5)));
+
+    // Create the js_context parameter.
+    Node* js_context = graph()->NewNode(
+        mcgraph()->common()->Parameter(
+            Linkage::GetJSCallContextParamIndex(wasm_count + 1), "%context"),
+        graph()->start());
+
+    if (!wasm::IsJSCompatibleSignature(sig_, enabled_features_.bigint)) {
+      // Throw a TypeError. Use the js_context of the calling javascript
+      // function (passed as a parameter), such that the generated code is
+      // js_context independent.
+      BuildCallToRuntimeWithContext(Runtime::kWasmThrowTypeError, js_context,
+                                    nullptr, 0, effect_, Control());
+      Return(jsgraph()->UndefinedConstant());
+      return;
+    }
+
+    // Convert JS parameters to wasm format on stack.
+    int param_bytes = 0;
+    for (wasm::ValueType type : sig_->parameters()) {
+      param_bytes += wasm::ValueTypes::MemSize(type);
+    }
+    int return_bytes = 0;
+    for (wasm::ValueType type : sig_->returns()) {
+      return_bytes += wasm::ValueTypes::MemSize(type);
+    }
+
+    int stack_slot_bytes = std::max(param_bytes, return_bytes);
+    Node* values = stack_slot_bytes == 0
+                       ? mcgraph()->IntPtrConstant(0)
+                       : graph()->NewNode(mcgraph()->machine()->StackSlot(
+                             stack_slot_bytes, kDoubleAlignment));
+
+    int offset = 0;
+    for (int i = 0; i < wasm_count; i += 1) {
+      Node* param = Param(i);
+      Node* wasm_param = FromJS(param, js_context, sig_->GetParam(i));
+      wasm::ValueType type = sig_->GetParam(i);
+      SetEffect(graph()->NewNode(GetSafeStoreOperator(offset, type), values,
+                                 Int32Constant(offset), wasm_param, Effect(),
+                                 Control()));
+      offset += wasm::ValueTypes::ElementSizeInBytes(type);
+    }
+
+    // The function is passed as the last parameter, after JS arguments.
+    // Node* function_node = Param(wasm_count + 1);
+    Node* function_node =
+        graph()->NewNode(jsgraph()->common()->Parameter(
+                             Linkage::kJSCallClosureParamIndex, "%closure"),
+                         graph()->start());
+    Node* shared = LOAD_RAW(
+        function_node,
+        wasm::ObjectAccess::SharedFunctionInfoOffsetInTaggedJSFunction(),
+        MachineType::TypeCompressedTagged());
+    Node* sfi_data = LOAD_RAW(
+        shared, SharedFunctionInfo::kFunctionDataOffset - kHeapObjectTag,
+        MachineType::TypeCompressedTagged());
+    Node* host_data = LOAD_RAW(
+        sfi_data, WasmCapiFunctionData::kEmbedderDataOffset - kHeapObjectTag,
+        MachineType::TypeCompressedTagged());
+
+    // TODO(jkummerow): Load the address from the {host_data}, and cache
+    // wrappers per signature.
+    const ExternalReference ref = ExternalReference::Create(address);
+    Node* function =
+        graph()->NewNode(mcgraph()->common()->ExternalConstant(ref));
+
+    // Parameters: void* data, Address arguments.
+    MachineType host_sig_types[] = {
+        MachineType::Pointer(), MachineType::Pointer(), MachineType::Pointer()};
+    MachineSignature host_sig(1, 2, host_sig_types);
+    // TODO(jkummerow): Set/unset the "thread-in-wasm" flag before and after
+    // the C call, using {BuildModifyThreadInWasmFlag}.
+    // TODO(jkummerow): This is currently not safe for stack walking. Add
+    // test coverage for that, and fix it!
+    Node* return_value = BuildCCall(&host_sig, function, host_data, values);
+
+    // cond return_value == nullptr
+    Node* exception_branch =
+        graph()->NewNode(mcgraph()->common()->Branch(BranchHint::kTrue),
+                         graph()->NewNode(mcgraph()->machine()->WordEqual(),
+                                          return_value, IntPtrConstant(0)),
+                         Control());
+
+    // if return_value != nullptr
+    SetControl(
+        graph()->NewNode(mcgraph()->common()->IfFalse(), exception_branch));
+    // FIXME: rethrow error
+    Return(jsgraph()->UndefinedConstant());
+
+    // if return_value == nullptr
+    SetControl(
+        graph()->NewNode(mcgraph()->common()->IfTrue(), exception_branch));
+    if (sig_->return_count() == 0) {
+      Return(jsgraph()->Int32Constant(0));
+    } else {
+      // Return returns[0]
+      Node* ret = SetEffect(
+          graph()->NewNode(GetSafeLoadOperator(0, sig_->GetReturn()), values,
+                           Int32Constant(0), Effect(), Control()));
+      Return(ToJS(ret, sig_->GetReturn()));
+    }
   }
 
   bool BuildWasmImportCallWrapper(WasmImportCallKind kind) {
@@ -5941,6 +6056,62 @@ std::unique_ptr<OptimizedCompilationJob> NewJSToWasmCompilationJob(
   return Pipeline::NewWasmHeapStubCompilationJob(
       isolate, incoming, std::move(zone), graph, Code::JS_TO_WASM_FUNCTION,
       std::move(debug_name), WasmAssemblerOptions());
+}
+
+MaybeHandle<Code> CompileJSToWasmCapiWrapper(Isolate* isolate,
+                                             wasm::FunctionSig* sig,
+                                             Address address) {
+  TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.wasm"),
+               "CompileJSToWasmCapiWrapper");
+  //----------------------------------------------------------------------------
+  // Create the Graph.
+  //----------------------------------------------------------------------------
+  std::unique_ptr<Zone> zone =
+      base::make_unique<Zone>(isolate->allocator(), ZONE_NAME);
+  Graph* graph = new (zone.get()) Graph(zone.get());
+  CommonOperatorBuilder common(zone.get());
+  MachineOperatorBuilder machine(
+      zone.get(), MachineType::PointerRepresentation(),
+      InstructionSelector::SupportedMachineOperatorFlags(),
+      InstructionSelector::AlignmentRequirements());
+  JSGraph jsgraph(isolate, graph, &common, nullptr, nullptr, &machine);
+
+  WasmWrapperGraphBuilder builder(zone.get(), &jsgraph, sig, nullptr,
+                                  StubCallMode::kCallCodeObject,
+                                  wasm::WasmFeaturesFromIsolate(isolate));
+
+  Node* control = nullptr;
+  Node* effect = nullptr;
+  builder.set_control_ptr(&control);
+  builder.set_effect_ptr(&effect);
+  builder.BuildJSToWasmCapiWrapper(address);
+
+  //----------------------------------------------------------------------------
+  // Run the compilation pipeline.
+  //----------------------------------------------------------------------------
+  static constexpr size_t kMaxNameLen = 128;
+  auto debug_name = std::unique_ptr<char[]>(new char[kMaxNameLen]);
+  memcpy(debug_name.get(), "js_to_wasm:", 12);
+  AppendSignature(debug_name.get(), kMaxNameLen, sig);
+
+  int params = static_cast<int>(sig->parameter_count());
+  CallDescriptor* incoming = Linkage::GetJSCallDescriptor(
+      zone.get(), false, params + 1, CallDescriptor::kNoFlags);
+
+  // Run the compilation job synchronously.
+  std::unique_ptr<OptimizedCompilationJob> job(
+      Pipeline::NewWasmHeapStubCompilationJob(
+          isolate, incoming, std::move(zone), graph, Code::JS_TO_WASM_FUNCTION,
+          std::move(debug_name), WasmAssemblerOptions()));
+
+  if (job->PrepareJob(isolate) == CompilationJob::FAILED ||
+      job->ExecuteJob() == CompilationJob::FAILED ||
+      job->FinalizeJob(isolate) == CompilationJob::FAILED) {
+    return {};
+  }
+  Handle<Code> code = job->compilation_info()->code();
+
+  return code;
 }
 
 WasmImportCallKind GetWasmImportCallKind(Handle<JSReceiver> target,
