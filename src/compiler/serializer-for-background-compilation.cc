@@ -1154,6 +1154,15 @@ void SerializerForBackgroundCompilation::ProcessBuiltinCall(
       ProcessMapHintsForPromises(arguments[0]);
       break;
     }
+    case Builtins::kRegExpPrototypeTest: {
+      TRACE_BROKER(broker(),
+                   "Serializing data for builtin RegExpPrototypeTest");
+      // For JSCallReducer::ReduceRegExpPrototypeTest.
+      CHECK_GE(arguments.size(), 1);
+      Hints const& regexp_hints = arguments[0];
+      ProcessMapHintsForRegExp(regexp_hints);
+      break;
+    }
     default:
       break;
   }
@@ -1171,6 +1180,60 @@ void SerializerForBackgroundCompilation::ProcessMapHintsForPromises(
   for (auto map : receiver_hints.maps()) {
     if (!map->IsJSPromiseMap()) continue;
     MapRef(broker(), map).SerializePrototype();
+  }
+}
+
+void SerializerForBackgroundCompilation::ProcessMapHintsForRegExp(
+    Hints const& regexp_hints) {
+  std::vector<Handle<Map>> regexp_maps;
+  std::vector<MapRef> regexp_maprefs;
+  for (auto hint : regexp_hints.constants()) {
+    if (!hint->IsJSRegExp()) continue;
+    Handle<JSReceiver> regexp(Handle<JSReceiver>::cast(hint));
+    regexp_maps.push_back(handle(regexp->map(), broker()->isolate()));
+    regexp_maprefs.push_back(MapRef(broker(), regexp_maps.back()));
+  }
+  for (auto map : regexp_hints.maps()) {
+    if (!map->IsJSRegExp()) continue;
+    regexp_maps.push_back(map);
+    regexp_maprefs.push_back(MapRef(broker(), map));
+  }
+
+  ZoneVector<PropertyAccessInfo> access_infos(broker()->zone());
+  AccessInfoFactory access_info_factory(broker(), dependencies(),
+                                        broker()->zone());
+  Factory* factory = broker()->isolate()->factory();
+  access_info_factory.ComputePropertyAccessInfos(
+      MapHandles(regexp_maps.begin(), regexp_maps.end()),
+      factory->exec_string(), AccessMode::kLoad, &access_infos);
+
+  // Bailout if we don't have any maps to deduce the access infos from.
+  if (access_infos.size() == 0) {
+    return;
+  }
+
+  PropertyAccessInfo ai_exec =
+      access_info_factory.FinalizePropertyAccessInfosAsOne(access_infos,
+                                                           AccessMode::kLoad);
+  // TODO(mslekova): Check the return value and maybe merge the lists.
+  for (auto ref : regexp_maprefs) {
+    broker()->AccessInfoForExec(ref);
+  }
+
+  if (ai_exec.IsDataConstant()) {
+    Handle<JSObject> holder;
+    // Do not reduce if the exec method is not on the prototype chain.
+    if (!ai_exec.holder().ToHandle(&holder)) return;
+
+    // Protect the exec method change in the holder.
+    MapRef holder_map(broker(), handle(holder->map(), broker()->isolate()));
+    Handle<DescriptorArray> descriptors(
+        holder_map.object()->instance_descriptors(), broker()->isolate());
+    int descriptor_index = descriptors->Search(
+        *(broker()->isolate()->factory()->exec_string()), *holder_map.object());
+    CHECK_NE(descriptor_index, DescriptorArray::kNotFound);
+    holder_map.SerializeOwnDescriptors();
+    dependencies()->DependOnFieldType(holder_map, descriptor_index);
   }
 }
 
