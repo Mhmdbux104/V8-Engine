@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "043f8e50_9b4362f4",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2325,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-07-01T20:30:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6f6d9f3_87a5ad88",
+      "revId": "3a25d496f67b4d19b8e6f6fe4496051e0fce6be0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec2073cb_fe62d0ae",
         "filename": "src/objects/synthetic-module.cc",
         "patchSetId": 1
@@ -69,6 +87,24 @@
       "revId": "3a25d496f67b4d19b8e6f6fe4496051e0fce6be0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c61c682_acf3bbec",
+        "filename": "src/objects/synthetic-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-07-01T20:30:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec2073cb_fe62d0ae",
+      "revId": "3a25d496f67b4d19b8e6f6fe4496051e0fce6be0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -89,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "1271c678_a41498c8",
+        "filename": "src/objects/synthetic-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-07-01T20:30:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3681f9da_e63f7c69",
+      "revId": "3a25d496f67b4d19b8e6f6fe4496051e0fce6be0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fed58b2_d547924b",
         "filename": "src/objects/synthetic-module.cc",
         "patchSetId": 1
@@ -103,6 +157,24 @@
       "revId": "3a25d496f67b4d19b8e6f6fe4496051e0fce6be0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3d548f1_c99eaa51",
+        "filename": "src/objects/synthetic-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-07-01T20:30:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fed58b2_d547924b",
+      "revId": "3a25d496f67b4d19b8e6f6fe4496051e0fce6be0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -170,6 +242,24 @@
       "writtenOn": "2019-06-28T18:03:13Z",
       "side": 1,
       "message": "Please add some more tests:\n- one where evaluation throws\n- one that actually sets an export\u0027s value\n- one where there is a source text module importing from a synthetic module, both a success and an error case",
+      "revId": "3a25d496f67b4d19b8e6f6fe4496051e0fce6be0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cb69d94_c9353b13",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 23793,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-07-01T20:30:41Z",
+      "side": 1,
+      "message": "I\u0027m running into a problem when trying to add tests for the cases where the CallbackSteps fail.   In the failure case, Module::Evaluate expects the Isolate to have a pending_exception; see this DCHECK at https://cs.chromium.org/chromium/src/v8/src/objects/module.cc?rcl\u003d4b4a8fe875bfeae648c37c9cdcb32ce940a79b88\u0026l\u003d263: \n\nDCHECK_EQ(module-\u003eGetException(), isolate-\u003epending_exception());\n\nI thought that the right way to set this up would be to have the CallbackSteps function return false after throwing an exception in this manner:\n  context-\u003eGetIsolate()-\u003eThrowException(\n      v8_str(\"exception text\"));\n\nHowever this doesn\u0027t work: v8::Isolate::ThrowException() calls v8::internal::Isolate::ScheduleThrow(), which calls Throw() but then clears out the pending_exception that was just created:\n\nvoid Isolate::ScheduleThrow(Object exception) {\n  // When scheduling a throw we first throw the exception to get the\n  // error reporting if it is uncaught before rescheduling it.\n  Throw(exception);\n  PropagatePendingExceptionToExternalTryCatch();\n  if (has_pending_exception()) {\n    thread_local_top()-\u003escheduled_exception_ \u003d pending_exception();\n    thread_local_top()-\u003eexternal_caught_exception_ \u003d false;\n    clear_pending_exception();\n  }\n}\n\nI\u0027m still digging around the code trying to make sense of why it\u0027s done that way, but meanwhile I don\u0027t see another way for the test-api.cc unit tests (or the embedder) to throw an exception using the v8.h public APIs such that isolate-\u003epending_exception() will be set.  Am I just missing something?  I\u0027m not sure how to make this work without making another public API on v8::Isolate for calling v8::internal::Isolate::Throw() directly, or changing Module::Evaluate() and Module::RecordError()\u0027s expectations about where to look for the exception.",
+      "parentUuid": "7d15cb84_432592be",
       "revId": "3a25d496f67b4d19b8e6f6fe4496051e0fce6be0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
