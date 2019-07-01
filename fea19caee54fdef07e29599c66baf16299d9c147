@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "087b7e8f_8a6d9e75",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-07-01T13:21:52Z",
+      "side": 0,
+      "message": "why remove this?",
+      "range": {
+        "startLine": 481,
+        "startChar": 15,
+        "endLine": 481,
+        "endChar": 37
+      },
+      "revId": "fea19caee54fdef07e29599c66baf16299d9c147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
