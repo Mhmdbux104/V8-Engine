@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "c6f6d9f3_87a5ad88",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2325,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-01T17:29:45Z",
+      "side": 1,
+      "message": "Yeah it was analogous to Script::Run. I don\u0027t really understand why it uses that the way it uses it (it\u0027s several places, also its isolate). Anyway, I see no reason to allow passing a non-current native context to the callback, so let\u0027s just use the current native context. Dan, that means undoing the addition of the context argument in several places and in SyntheticModule::Evaluate passing isolate-\u003enative_context().",
+      "parentUuid": "6ea8b19d_c8d19afa",
+      "revId": "3a25d496f67b4d19b8e6f6fe4496051e0fce6be0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ec2073cb_fe62d0ae",
         "filename": "src/objects/synthetic-module.cc",
         "patchSetId": 1
