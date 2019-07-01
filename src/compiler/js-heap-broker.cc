@@ -2004,7 +2004,8 @@ JSHeapBroker::JSHeapBroker(Isolate* isolate, Zone* broker_zone,
                 RefsMap(kMinimalRefsBucketCount, AddressMatcher(), zone())),
       array_and_object_prototypes_(zone()),
       tracing_enabled_(tracing_enabled),
-      feedback_(zone()) {
+      feedback_(zone()),
+      processed_ais_for_then_(zone()) {
   // Note that this initialization of the refs_ pointer with the minimal
   // initial capacity is redundant in the normal use case (concurrent
   // compilation enabled, standard objects to be serialized), as the map
@@ -3873,6 +3874,27 @@ base::Optional<NameRef> JSHeapBroker::GetNameFeedback(
   Name raw_name = nexus.GetName();
   if (raw_name.is_null()) return base::nullopt;
   return NameRef(this, handle(raw_name, isolate()));
+}
+
+base::Optional<PropertyAccessInfo> JSHeapBroker::GetProcessedAccessInfoForThen(
+    MapRef map) {
+  auto access_info = processed_ais_for_then_.find(map);
+  if (access_info == processed_ais_for_then_.end()) {
+    return base::nullopt;
+  }
+  TRACE(this, "Found PropertyAccessInfo for 'then' property on map " << map);
+  return access_info->second;
+}
+
+bool JSHeapBroker::StoreProcessedAccessInfoForThen(MapRef map,
+                                                   PropertyAccessInfo info) {
+  auto access_info = processed_ais_for_then_.find(map);
+  if (access_info != processed_ais_for_then_.end()) {
+    return false;
+  }
+  TRACE(this, "Storing PropertyAccessInfo for 'then' property on map " << map);
+  processed_ais_for_then_.insert(std::make_pair(map, info));
+  return true;
 }
 
 ElementAccessFeedback const* ProcessedFeedback::AsElementAccess() const {
