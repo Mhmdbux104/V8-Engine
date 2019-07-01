@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b1dd0b7b_68482ade",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-07-01T20:18:07Z",
+      "side": 1,
+      "message": "Feedback vectors with these characteristics aren\u0027t necessarily zombies. There isn\u0027t a one-to-one correspondance between feedback vectors and JSFunctions - i.e. all JSFunctions related to the same SharedFunctionInfo in a given native context share a feedback vector (with each of them pointing to the same cell storying the shared feedback vector. \n\nAs such, it\u0027s possible for one JSFunction (A) to never be compiled, but another JSFunction (B) for the same SharedFunctionInfo is compiled, allocates a feedback vector, and then the bytecode is flushed from the SharedFunctionInfo. In this case, the first time the GC runs we will see:\nshared.is_compiled() \u003d false\nraw_feedback_cell().value().IsFeedbackVector() \u003d true \nand code.builtin_index() \u003d\u003d Builtins::kCompileLazy for function A, while function B has the code.builtin_index() !\u003d Builtins::kCompileLazy.\n\nIn this situation, the feedback vector would be queued to be reset due to the condition passing for function B, and since both A and B share the same feedback vector cell, clearing this feedback vector would clear it for them both.\n\nIf you find other situations where this happens that would be interesting. I think we should fix the underlying issue though as it might be difficult to make the feedback vector access thread-safe without regressing the performance of writing / reading the feedback cell on the main thread.",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 54
+      },
+      "revId": "b1435a4628c533cdba81f9bff6076506098e38ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0c059b9_378fa1b7",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-07-01T20:18:07Z",
+      "side": 1,
+      "message": "This function is run on the concurrent_marker thread and so has to be lock-free thread safe (e.g., using sequentially consistent acquire reads and release writes to avoid data races between the main thread writing values into these cells while the concurrent marker thread is trying to read them). You can see the failures on the TSAN bot for the current change.",
+      "range": {
+        "startLine": 713,
+        "startChar": 9,
+        "endLine": 713,
+        "endChar": 56
+      },
+      "revId": "b1435a4628c533cdba81f9bff6076506098e38ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
