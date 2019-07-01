@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9e14f305_2f9a14ee",
+        "filename": "src/compiler/access-builder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1345175
+      },
+      "writtenOn": "2019-07-01T08:55:47Z",
+      "side": 1,
+      "message": "Changed it so that the digit size has to be passed as an argument. Please check it out.",
+      "parentUuid": "72206832_2f4dea88",
+      "revId": "c717de9d4940ce8187f57caddb0512beffd41d65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4586830d_080bc061",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "c717de9d4940ce8187f57caddb0512beffd41d65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58b36e88_6c442b61",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7144,
+      "author": {
+        "id": 1345175
+      },
+      "writtenOn": "2019-07-01T08:55:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4586830d_080bc061",
+      "revId": "c717de9d4940ce8187f57caddb0512beffd41d65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "0dc3ae1b_ebfe151d",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7155,
+      "author": {
+        "id": 1345175
+      },
+      "writtenOn": "2019-07-01T08:55:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe9b233a_458265e1",
+      "revId": "c717de9d4940ce8187f57caddb0512beffd41d65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2b35fc8_a5f60f16",
         "filename": "src/compiler/js-call-reducer.h",
         "patchSetId": 4
@@ -67,6 +121,24 @@
       "revId": "c717de9d4940ce8187f57caddb0512beffd41d65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16d666da_4089aa1e",
+        "filename": "src/compiler/js-call-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1345175
+      },
+      "writtenOn": "2019-07-01T08:55:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2b35fc8_a5f60f16",
+      "revId": "c717de9d4940ce8187f57caddb0512beffd41d65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "38db3e87_040f16be",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1345175
+      },
+      "writtenOn": "2019-07-01T08:55:47Z",
+      "side": 1,
+      "message": "Moved it to SIMPLIFIED_BIGINT_UNOP_LIST.",
+      "parentUuid": "1692345e_efd82284",
+      "revId": "c717de9d4940ce8187f57caddb0512beffd41d65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d774e0b3_dc163f77",
         "filename": "src/compiler/operation-typer.cc",
         "patchSetId": 4
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "9881688d_420ac6c4",
+        "filename": "src/compiler/operation-typer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1345175
+      },
+      "writtenOn": "2019-07-01T08:55:47Z",
+      "side": 1,
+      "message": "Moved ChangeUint64ToBigInt and TruncateBigIntToUint64 from SIMPLIFIED_BIGINT_UNOP to SIMPLIFIED_CHANGE_OP. Now typing is no longer necessary for those.",
+      "parentUuid": "d774e0b3_dc163f77",
+      "revId": "c717de9d4940ce8187f57caddb0512beffd41d65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0264f964_6f2949f2",
         "filename": "src/compiler/verifier.cc",
         "patchSetId": 4
@@ -115,6 +223,24 @@
       "writtenOn": "2019-06-28T13:40:15Z",
       "side": 1,
       "message": "That sounds wrong.",
+      "revId": "c717de9d4940ce8187f57caddb0512beffd41d65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e1aedff_c963364c",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1442,
+      "author": {
+        "id": 1345175
+      },
+      "writtenOn": "2019-07-01T08:55:47Z",
+      "side": 1,
+      "message": "Both cases are reached during execution. Although we could remove the checks here, input and output must be of BigInt type (regardless of representation) in both cases, so I don\u0027t see why we shouldn\u0027t check that here. I do not recognize a policy of whether kTruncate... and kChange... operators are checked here, as some of them are, some are not and some others have comments that they should be checked. Please let me know if there is a general rule here.",
+      "parentUuid": "0264f964_6f2949f2",
       "revId": "c717de9d4940ce8187f57caddb0512beffd41d65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
