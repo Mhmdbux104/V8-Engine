@@ -16,6 +16,24 @@
       "revId": "ca5f407d627ac0b557cfb2ff23761082afe50b59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a89f56a_7a8b8b28",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1148,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-07-01T06:06:50Z",
+      "side": 1,
+      "message": "Oops, left over from a previous approach. Good catch, thanks.",
+      "parentUuid": "dd549e34_2ff80ccd",
+      "revId": "ca5f407d627ac0b557cfb2ff23761082afe50b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
