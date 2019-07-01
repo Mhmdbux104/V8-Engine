@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa54a837_81cfd6d9",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-07-01T12:11:08Z",
+      "side": 1,
+      "message": "nit: alpha-sort please",
+      "range": {
+        "startLine": 337,
+        "startChar": 6,
+        "endLine": 337,
+        "endChar": 31
+      },
+      "revId": "710ffbb5d9d8d2c31561a7cbe96f2b9164d1e107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a9e3e56_ca05d889",
+        "filename": "src/objects/instance-type.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-07-01T12:11:08Z",
+      "side": 1,
+      "message": "nit: please keep the structs section alpha-sorted. You can fix ARRAY_BOILERPLATE_DESCRIPTION_TYPE while you\u0027re at it :-)",
+      "range": {
+        "startLine": 169,
+        "startChar": 2,
+        "endLine": 169,
+        "endChar": 35
+      },
+      "revId": "710ffbb5d9d8d2c31561a7cbe96f2b9164d1e107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6062387b_8d12c600",
+        "filename": "src/objects/objects-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-07-01T12:11:08Z",
+      "side": 1,
+      "message": "nit: please keep the structs section alpha-sorted (fix ARRAY_BOILER... while you\u0027re here)",
+      "range": {
+        "startLine": 108,
+        "startChar": 4,
+        "endLine": 108,
+        "endChar": 37
+      },
+      "revId": "710ffbb5d9d8d2c31561a7cbe96f2b9164d1e107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e240be4_b4dc7e12",
+        "filename": "src/objects/objects-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-07-01T12:11:08Z",
+      "side": 1,
+      "message": "again",
+      "range": {
+        "startLine": 337,
+        "startChar": 7,
+        "endLine": 337,
+        "endChar": 40
+      },
+      "revId": "710ffbb5d9d8d2c31561a7cbe96f2b9164d1e107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
