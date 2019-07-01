@@ -707,16 +707,22 @@ bool JSFunction::NeedsResetDueToFlushedBytecode() {
 
   SharedFunctionInfo shared = SharedFunctionInfo::cast(maybe_shared);
   Code code = Code::cast(maybe_code);
+
   return !shared.is_compiled() &&
-         code.builtin_index() != Builtins::kCompileLazy;
+         ((code.builtin_index() != Builtins::kCompileLazy) ||
+          raw_feedback_cell().value().IsFeedbackVector());
 }
 
 void JSFunction::ResetIfBytecodeFlushed() {
   if (FLAG_flush_bytecode && NeedsResetDueToFlushedBytecode()) {
     // Bytecode was flushed and function is now uncompiled, reset JSFunction
     // by setting code to CompileLazy and clearing the feedback vector.
-    set_code(GetIsolate()->builtins()->builtin(i::Builtins::kCompileLazy));
-    raw_feedback_cell().reset();
+    if (code().builtin_index() != Builtins::kCompileLazy) {
+      set_code(GetIsolate()->builtins()->builtin(i::Builtins::kCompileLazy));
+    }
+    if (raw_feedback_cell().value().IsFeedbackVector()) {
+      raw_feedback_cell().reset();
+    }
   }
 }
 
