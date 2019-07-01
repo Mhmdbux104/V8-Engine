@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "efa0a076_068d90f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1247538
+      },
+      "writtenOn": "2019-07-01T22:54:16Z",
+      "side": 1,
+      "message": "Yes, I can confirm that we did get this situation for the only JSFunction referring to particular SharedFunctionInfo. There were no other JSFunctions using the same SFI.\n\nCould you please point me to code paths that may reset both the JSFunction::code and SFI::function_data to uncompiled state during bytecode flush (probably in assembly code)?",
+      "parentUuid": "b1dd0b7b_68482ade",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 54
+      },
+      "revId": "b1435a4628c533cdba81f9bff6076506098e38ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c0c059b9_378fa1b7",
         "filename": "src/objects/js-objects-inl.h",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-07-01T20:18:07Z",
       "side": 1,
       "message": "This function is run on the concurrent_marker thread and so has to be lock-free thread safe (e.g., using sequentially consistent acquire reads and release writes to avoid data races between the main thread writing values into these cells while the concurrent marker thread is trying to read them). You can see the failures on the TSAN bot for the current change.",
+      "range": {
+        "startLine": 713,
+        "startChar": 9,
+        "endLine": 713,
+        "endChar": 56
+      },
+      "revId": "b1435a4628c533cdba81f9bff6076506098e38ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e914d5d6_ced15094",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1247538
+      },
+      "writtenOn": "2019-07-01T22:54:16Z",
+      "side": 1,
+      "message": "Thank you, that\u0027s my bad, I should have noticed lock free access to fields rather than using getters. \n\nDid I understand correctly, that you suggest to fix the inconsistency rather than using more lock-free checks here?",
+      "parentUuid": "c0c059b9_378fa1b7",
       "range": {
         "startLine": 713,
         "startChar": 9,
