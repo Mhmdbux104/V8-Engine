@@ -141,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "c0af47f1_5e73c24a",
+        "filename": "src/objects/synthetic-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2019-07-01T17:56:06Z",
+      "side": 1,
+      "message": "But embedders could still use the value when they call Module::Evaluate() right? I don\u0027t have an explicit use-case or anything like that, but it would be nice to not have this artificial limit.",
+      "parentUuid": "76538526_64717b85",
+      "revId": "3a25d496f67b4d19b8e6f6fe4496051e0fce6be0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7d15cb84_432592be",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 1
