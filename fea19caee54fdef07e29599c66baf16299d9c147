@@ -22,6 +22,30 @@
       "revId": "fea19caee54fdef07e29599c66baf16299d9c147",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "410d7c96_218c2ab4",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-07-01T16:55:05Z",
+      "side": 0,
+      "message": "In order to be able to customize this at \"callsite\".\nIn case of array literal we don\u0027t have to create a value handle before checking the type, but in case of object literal we create a handle anyway.",
+      "parentUuid": "087b7e8f_8a6d9e75",
+      "range": {
+        "startLine": 481,
+        "startChar": 15,
+        "endLine": 481,
+        "endChar": 37
+      },
+      "revId": "fea19caee54fdef07e29599c66baf16299d9c147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

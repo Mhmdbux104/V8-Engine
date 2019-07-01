@@ -22,6 +22,30 @@
       "revId": "bdb5a822155bd68da0534b13d4688f3586938d36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6ce603c_4376c0a0",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-07-01T16:55:05Z",
+      "side": 1,
+      "message": "The elements array is already copied and we need a handle only (!) when we are going to deal with array/object literal values in the ifs below. \nMicrobenchmark I used seems to like this change. Let\u0027s see what do the other bots think.",
+      "parentUuid": "fe79f254_7730e1f1",
+      "range": {
+        "startLine": 474,
+        "startChar": 6,
+        "endLine": 474,
+        "endChar": 62
+      },
+      "revId": "bdb5a822155bd68da0534b13d4688f3586938d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
