@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "69f6052d_57a44dca",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 3042,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-07-01T09:00:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83e8a763_b735ec40",
+      "range": {
+        "startLine": 3042,
+        "startChar": 4,
+        "endLine": 3042,
+        "endChar": 17
+      },
+      "revId": "7c8e9c31a628dc0aade1375e0077332c2de76690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5348099d_ece23b50",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b8c096d6_a1834efc",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1430,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-07-01T09:00:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5348099d_ece23b50",
+      "range": {
+        "startLine": 1430,
+        "startChar": 4,
+        "endLine": 1430,
+        "endChar": 26
+      },
+      "revId": "7c8e9c31a628dc0aade1375e0077332c2de76690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "816c00e1_8256d7cc",
         "filename": "src/compiler/type-assertions-reducer.cc",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2019-06-28T09:57:45Z",
       "side": 1,
       "message": "This reducer might be run several times, leading to too many CheckType nodes being created. We might protect against this by setting a bit for each node that\u0027s reduced.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 56
+      },
+      "revId": "7c8e9c31a628dc0aade1375e0077332c2de76690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a10c33c7_1509fa30",
+        "filename": "src/compiler/type-assertions-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-07-01T09:00:16Z",
+      "side": 1,
+      "message": "At the moment we run it in a dedicated phase, so this is not an issue. If we decided to run it at other points between Typer and SimplifiedLowering, we\u0027d have to maintain the bit across several phases. The simplest solution would be to accept some runtime overhead and simply look for a CheckType node in the reduced node\u0027s value uses. In the current setup (TypeAssertions being a dedicated phase) I don\u0027t think it\u0027s worth adding this check, though.",
+      "parentUuid": "816c00e1_8256d7cc",
       "range": {
         "startLine": 28,
         "startChar": 0,
