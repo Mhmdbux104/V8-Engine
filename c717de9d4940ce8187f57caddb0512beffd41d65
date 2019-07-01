@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "2b330c59_f398c53f",
+        "filename": "src/compiler/access-builder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-01T14:51:36Z",
+      "side": 1,
+      "message": "Hmm I\u0027d rather not have an argument that is expected to have only one value. You can keep the old name but please add a comment.",
+      "parentUuid": "9e14f305_2f9a14ee",
+      "revId": "c717de9d4940ce8187f57caddb0512beffd41d65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4586830d_080bc061",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 4
@@ -241,6 +259,24 @@
       "side": 1,
       "message": "Both cases are reached during execution. Although we could remove the checks here, input and output must be of BigInt type (regardless of representation) in both cases, so I don\u0027t see why we shouldn\u0027t check that here. I do not recognize a policy of whether kTruncate... and kChange... operators are checked here, as some of them are, some are not and some others have comments that they should be checked. Please let me know if there is a general rule here.",
       "parentUuid": "0264f964_6f2949f2",
+      "revId": "c717de9d4940ce8187f57caddb0512beffd41d65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ec641ed_d8244f58",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1442,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-01T14:51:36Z",
+      "side": 1,
+      "message": "Let\u0027s land it with this but discuss it again when I\u0027m back.",
+      "parentUuid": "2e1aedff_c963364c",
       "revId": "c717de9d4940ce8187f57caddb0512beffd41d65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
