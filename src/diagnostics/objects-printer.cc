@@ -28,6 +28,7 @@
 #include "src/objects/js-array-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/snapshot/embedded/embedded-data.h"
+#include "src/wasm/wasm-objects.h"
 #ifdef V8_INTL_SUPPORT
 #include "src/objects/js-break-iterator-inl.h"
 #include "src/objects/js-collator-inl.h"
@@ -2068,6 +2069,18 @@ void WasmCapiFunctionData::WasmCapiFunctionDataPrint(
   os << "\n - embedder_data: " << embedder_data();
   os << "\n - wrapper_code: " << Brief(wrapper_code());
   os << "\n - serialized_signature: " << Brief(serialized_signature());
+  os << "\n";
+}
+
+void WasmIndirectFunctionTable::WasmIndirectFunctionTablePrint(
+    std::ostream& os) {
+  PrintHeader(os, "WasmIndirectFunctionTable");
+  os << "\n - size: " << size();
+  os << "\n - sig_ids: " << static_cast<void*>(sig_ids());
+  os << "\n - targets: " << static_cast<void*>(targets());
+  os << "\n - managed_native_allocations: "
+     << Brief(managed_native_allocations());
+  os << "\n - refs: " << Brief(refs());
   os << "\n";
 }
 
