@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5a0096c_ef3a7ed1",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 7042,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-01T20:44:35Z",
+      "side": 1,
+      "message": "Nit: I\u0027d write \"access info for property \u0027exec\u0027 on map \"",
+      "range": {
+        "startLine": 7042,
+        "startChar": 39,
+        "endLine": 7042,
+        "endChar": 74
+      },
+      "revId": "dd916b435d5abe20c8c9315b01ac1e22fc0ec883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb8a7143_86b98fbe",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 7068,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-01T20:44:35Z",
+      "side": 1,
+      "message": "We can\u0027t use RawFastPropertyAt, we really need FastPropertyAt. I thought we have it already. I think I have a wip CL that adds it. Will have to wait until next week though.\n\nRawFastPropertyAt is wrong at least because in the off-heap case the code assumes that it\u0027s not an unboxed double field.",
+      "revId": "dd916b435d5abe20c8c9315b01ac1e22fc0ec883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73a2ba79_227fb04b",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 7083,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-01T20:44:35Z",
+      "side": 1,
+      "message": "If this is still needed here, then it\u0027s also still needed in the concurrent case. I\u0027m a bit confused at the moment, it\u0027s possible we need to generalize ComputePropertyAccessInfo to distinguish between dependencies for presence vs absence of a property.",
+      "revId": "dd916b435d5abe20c8c9315b01ac1e22fc0ec883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

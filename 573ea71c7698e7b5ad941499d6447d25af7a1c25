@@ -231,6 +231,24 @@
     },
     {
       "key": {
+        "uuid": "1f506658_c9de710d",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7043,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-01T20:44:35Z",
+      "side": 1,
+      "message": "If we want to stick with the existing behavior, then we should give up optimization at this point. But I\u0027m wondering if a different behavior wouldn\u0027t make sense as well. Let\u0027s discuss next week. For this CL let\u0027s stick with the existing behavior.",
+      "parentUuid": "2cf795e4_8586271c",
+      "revId": "573ea71c7698e7b5ad941499d6447d25af7a1c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "34d804ea_45d8cf9b",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 5
@@ -266,6 +284,30 @@
       "side": 1,
       "message": "From my experience, FinalizePropertyAccessInfoAsOne crashed in this case - when it called MergePropertyAccessInfos, the following condition failed:\n  CHECK(!result-\u003eempty());",
       "parentUuid": "34d804ea_45d8cf9b",
+      "range": {
+        "startLine": 7050,
+        "startChar": 19,
+        "endLine": 7050,
+        "endChar": 31
+      },
+      "revId": "573ea71c7698e7b5ad941499d6447d25af7a1c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cedd3c93_2dbc6d25",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7050,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-01T20:44:35Z",
+      "side": 1,
+      "message": "You\u0027re right, I had missed that.",
+      "parentUuid": "09dfff9d_6a52d3f7",
       "range": {
         "startLine": 7050,
         "startChar": 19,
