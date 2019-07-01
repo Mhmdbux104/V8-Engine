@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "aafafb78_8f25f0a9",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7008,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-01T16:07:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e1bf980_c10365a4",
+      "revId": "573ea71c7698e7b5ad941499d6447d25af7a1c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6fdac83a_3a426eaf",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 5
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "7bbe301a_092a9991",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7035,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-01T16:07:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fdac83a_3a426eaf",
+      "range": {
+        "startLine": 7035,
+        "startChar": 18,
+        "endLine": 7035,
+        "endChar": 27
+      },
+      "revId": "573ea71c7698e7b5ad941499d6447d25af7a1c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8052c3a3_933646d4",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 5
@@ -53,6 +95,30 @@
       "writtenOn": "2019-06-27T16:57:04Z",
       "side": 1,
       "message": "How about calling this simply (Property)AccessForExec",
+      "range": {
+        "startLine": 7038,
+        "startChar": 20,
+        "endLine": 7038,
+        "endChar": 49
+      },
+      "revId": "573ea71c7698e7b5ad941499d6447d25af7a1c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e8a783d_6d7cee3c",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7038,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-01T16:07:38Z",
+      "side": 1,
+      "message": "What about AccessInfoForExec?",
+      "parentUuid": "8052c3a3_933646d4",
       "range": {
         "startLine": 7038,
         "startChar": 20,
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "31e25ed4_dbcc3913",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7042,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-01T16:07:38Z",
+      "side": 1,
+      "message": "Good point, thanks!",
+      "parentUuid": "cb9e0286_2b2d1125",
+      "range": {
+        "startLine": 7042,
+        "startChar": 74,
+        "endLine": 7042,
+        "endChar": 77
+      },
+      "revId": "573ea71c7698e7b5ad941499d6447d25af7a1c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54c14f5a_404a8123",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 5
@@ -99,6 +189,24 @@
       "writtenOn": "2019-06-27T16:57:04Z",
       "side": 1,
       "message": "Hmm I\u0027m not sure we want to continue in that case, let\u0027s discuss.",
+      "revId": "573ea71c7698e7b5ad941499d6447d25af7a1c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8abd1a7_bf6dbb0e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7043,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-01T16:07:38Z",
+      "side": 1,
+      "message": "Good point. What if we bail out of compilation, i.e.\n  return inference.NoChange();\n?",
+      "parentUuid": "54c14f5a_404a8123",
       "revId": "573ea71c7698e7b5ad941499d6447d25af7a1c25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -128,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "09dfff9d_6a52d3f7",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7050,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-01T16:07:38Z",
+      "side": 1,
+      "message": "From my experience, FinalizePropertyAccessInfoAsOne crashed in this case - when it called MergePropertyAccessInfos, the following condition failed:\n  CHECK(!result-\u003eempty());",
+      "parentUuid": "34d804ea_45d8cf9b",
+      "range": {
+        "startLine": 7050,
+        "startChar": 19,
+        "endLine": 7050,
+        "endChar": 31
+      },
+      "revId": "573ea71c7698e7b5ad941499d6447d25af7a1c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fe74c98b_a2effd20",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 5
@@ -142,6 +274,24 @@
       "revId": "573ea71c7698e7b5ad941499d6447d25af7a1c25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8b4c862_7c95bd51",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7083,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-01T16:07:38Z",
+      "side": 1,
+      "message": "Good point, didn\u0027t know about that. Fixed.",
+      "parentUuid": "fe74c98b_a2effd20",
+      "revId": "573ea71c7698e7b5ad941499d6447d25af7a1c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -168,6 +318,30 @@
     },
     {
       "key": {
+        "uuid": "27d0e4a0_628ee092",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3897,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-01T16:07:38Z",
+      "side": 1,
+      "message": "There\u0027s already a *MISSING log at the call site, so this was just a leftover from testing. Thanks for spotting it!",
+      "parentUuid": "3f70252d_06d01268",
+      "range": {
+        "startLine": 3897,
+        "startChar": 22,
+        "endLine": 3897,
+        "endChar": 23
+      },
+      "revId": "573ea71c7698e7b5ad941499d6447d25af7a1c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f363c3fd_37637e03",
         "filename": "src/compiler/js-heap-broker.h",
         "patchSetId": 5
@@ -182,6 +356,24 @@
       "revId": "573ea71c7698e7b5ad941499d6447d25af7a1c25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5e249e5_d54d5f6f",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-01T16:07:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f363c3fd_37637e03",
+      "revId": "573ea71c7698e7b5ad941499d6447d25af7a1c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -205,6 +397,30 @@
       "revId": "573ea71c7698e7b5ad941499d6447d25af7a1c25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e1dfa49_9da10d66",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-01T16:07:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "082a6ba4_5ae3cdbc",
+      "range": {
+        "startLine": 1003,
+        "startChar": 23,
+        "endLine": 1003,
+        "endChar": 46
+      },
+      "revId": "573ea71c7698e7b5ad941499d6447d25af7a1c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
