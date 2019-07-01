@@ -639,6 +639,8 @@ const REGEXP_LAST_MATCH_INFO_INDEX: constexpr NativeContextSlot
     generates 'Context::REGEXP_LAST_MATCH_INFO_INDEX';
 const INITIAL_STRING_ITERATOR_MAP_INDEX: constexpr NativeContextSlot
     generates 'Context::INITIAL_STRING_ITERATOR_MAP_INDEX';
+const EXTRAS_EXPORTS_OBJECT_INDEX: constexpr NativeContextSlot
+    generates 'Context::EXTRAS_EXPORTS_OBJECT_INDEX';
 extern operator '[]' macro LoadContextElement(
     NativeContext, NativeContextSlot): Object;
 extern operator '[]=' macro StoreContextElement(
@@ -1625,6 +1627,7 @@ extern operator '>>>' macro WordShr(uintptr, uintptr): uintptr;
 extern operator '&' macro WordAnd(uintptr, uintptr): uintptr;
 extern operator '|' macro WordOr(uintptr, uintptr): uintptr;
 
+extern operator '+' macro Uint32Add(uint32, uint32): uint32;
 extern operator '+' macro Int32Add(int32, int32): int32;
 extern operator '+' macro ConstexprUint32Add(
     constexpr uint32, constexpr int32): constexpr uint32;
@@ -1658,6 +1661,8 @@ extern operator '==' macro Word32Equal(bool, bool): bool;
 extern operator '!=' macro Word32NotEqual(bool, bool): bool;
 
 extern operator '+' macro Float64Add(float64, float64): float64;
+extern operator '-' macro Float64Sub(float64, float64): float64;
+extern operator '/' macro Float64Div(float64, float64): float64;
 
 extern operator '+' macro NumberAdd(Number, Number): Number;
 extern operator '-' macro NumberSub(Number, Number): Number;
@@ -2529,6 +2534,10 @@ macro GetReflectApply(implicit context: Context)(): Callable {
 macro GetRegExpLastMatchInfo(implicit context: Context)(): RegExpMatchInfo {
   return %RawDownCast<RegExpMatchInfo>(
       LoadNativeContext(context)[REGEXP_LAST_MATCH_INFO_INDEX]);
+}
+macro GetExtrasBindingObject(implicit context: Context)(): JSReceiver {
+  return UnsafeCast<JSReceiver>(
+      LoadNativeContext(context)[EXTRAS_EXPORTS_OBJECT_INDEX]);
 }
 
 extern transitioning macro Call(Context, Callable, Object): Object;

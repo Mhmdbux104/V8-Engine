@@ -7374,6 +7374,7 @@ class V8_EXPORT Isolate {
           add_histogram_sample_callback(nullptr),
           array_buffer_allocator(nullptr),
           external_references(nullptr),
+          dynamic_function_table(nullptr),
           allow_atomics_wait(true),
           only_terminate_in_safe_scope(false) {}
 
@@ -7422,6 +7423,8 @@ class V8_EXPORT Isolate {
      * entire lifetime of the isolate.
      */
     const intptr_t* external_references;
+
+    const intptr_t* dynamic_function_table;
 
     /**
      * Whether calling Atomics.wait (a function that may block) is allowed in
