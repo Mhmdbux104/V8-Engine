@@ -699,6 +699,7 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
   const Operator* StringCodePointAt(UnicodeEncoding encoding);
   const Operator* StringFromSingleCharCode();
   const Operator* StringFromSingleCodePoint(UnicodeEncoding encoding);
+  const Operator* StringFromUTF16EncodedAt();
   const Operator* StringIndexOf();
   const Operator* StringLength();
   const Operator* StringToLowerCaseIntl();

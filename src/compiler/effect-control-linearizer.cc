@@ -158,6 +158,7 @@ class EffectControlLinearizer {
   Node* LowerStringFromSingleCodePoint(Node* node);
   Node* LowerStringIndexOf(Node* node);
   Node* LowerStringSubstring(Node* node);
+  Node* LowerStringFromUTF16EncodedAt(Node* node);
   Node* LowerStringLength(Node* node);
   Node* LowerStringEqual(Node* node);
   Node* LowerStringLessThan(Node* node);
@@ -1114,6 +1115,9 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
       break;
     case IrOpcode::kStringIndexOf:
       result = LowerStringIndexOf(node);
+      break;
+    case IrOpcode::kStringFromUTF16EncodedAt:
+      result = LowerStringFromUTF16EncodedAt(node);
       break;
     case IrOpcode::kStringLength:
       result = LowerStringLength(node);
@@ -3758,6 +3762,7 @@ Node* EffectControlLinearizer::LowerStringCodePointAt(
   Node* receiver = node->InputAt(0);
   Node* position = node->InputAt(1);
 
+  DCHECK_EQ(encoding, UnicodeEncoding::UTF32);
   Builtins::Name builtin = encoding == UnicodeEncoding::UTF16
                                ? Builtins::kStringCodePointAtUTF16
                                : Builtins::kStringCodePointAtUTF32;
@@ -3911,6 +3916,7 @@ Node* EffectControlLinearizer::LowerStringToUpperCaseIntl(Node* node) {
 #endif  // V8_INTL_SUPPORT
 
 Node* EffectControlLinearizer::LowerStringFromSingleCodePoint(Node* node) {
+  DCHECK_EQ(UnicodeEncodingOf(node->op()), UnicodeEncoding::UTF32);
   Node* value = node->InputAt(0);
   Node* code = value;
 
@@ -4057,6 +4063,21 @@ Node* EffectControlLinearizer::LowerStringIndexOf(Node* node) {
       callable.descriptor().GetStackParameterCount(), flags, properties);
   return __ Call(call_descriptor, __ HeapConstant(callable.code()), subject,
                  search_string, position, __ NoContextConstant());
+}
+
+Node* EffectControlLinearizer::LowerStringFromUTF16EncodedAt(Node* node) {
+  Node* string = node->InputAt(0);
+  Node* index = node->InputAt(1);
+
+  Callable callable =
+      Builtins::CallableFor(isolate(), Builtins::kStringFromUTF16EncodedAt);
+  Operator::Properties properties = Operator::kEliminatable;
+  CallDescriptor::Flags flags = CallDescriptor::kNoFlags;
+  auto call_descriptor = Linkage::GetStubCallDescriptor(
+      graph()->zone(), callable.descriptor(),
+      callable.descriptor().GetStackParameterCount(), flags, properties);
+  return __ Call(call_descriptor, __ HeapConstant(callable.code()), string,
+                 index, __ NoContextConstant());
 }
 
 Node* EffectControlLinearizer::LowerStringLength(Node* node) {

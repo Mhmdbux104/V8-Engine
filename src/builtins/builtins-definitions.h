@@ -105,6 +105,7 @@ namespace internal {
   TFC(StringCharAt, StringAt)                                                  \
   TFC(StringCodePointAtUTF16, StringAt)                                        \
   TFC(StringCodePointAtUTF32, StringAt)                                        \
+  TFC(StringFromUTF16EncodedAt, StringAtAsString)                              \
   TFC(StringEqual, Compare)                                                    \
   TFC(StringGreaterThan, Compare)                                              \
   TFC(StringGreaterThanOrEqual, Compare)                                       \
