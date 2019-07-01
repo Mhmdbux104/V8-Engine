@@ -213,6 +213,24 @@
     },
     {
       "key": {
+        "uuid": "2cf795e4_8586271c",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7043,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-01T19:07:02Z",
+      "side": 1,
+      "message": "Just to test my instincts here, I think that is the right thing to do. If you have some maps you know you\u0027ll see in this code, but are missing AccessInfo for it, then you can\u0027t really get a single \"synthesis\" AccessInfo that handles all cases.",
+      "parentUuid": "c8abd1a7_bf6dbb0e",
+      "revId": "573ea71c7698e7b5ad941499d6447d25af7a1c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "34d804ea_45d8cf9b",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 5
