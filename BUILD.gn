@@ -160,6 +160,8 @@ declare_args() {
   # This default is used by cctests. Projects using V8 will want to override.
   v8_extra_library_files = [ "//test/cctest/test-extra.js" ]
 
+  v8_torque_extras_library_files = []
+
   v8_enable_gdbjit =
       ((v8_current_cpu == "x86" || v8_current_cpu == "x64") &&
        (is_linux || is_mac)) || (v8_current_cpu == "ppc64" && is_linux)
@@ -994,6 +996,8 @@ torque_files = [
   "third_party/v8/builtins/array-sort.tq",
 ]
 
+torque_files += v8_torque_extras_library_files
+
 if (!v8_enable_i18n_support) {
   torque_files -= [ "src/objects/intl-objects.tq" ]
 }
@@ -1489,6 +1493,8 @@ v8_source_set("v8_initializers") {
     "src/builtins/builtins-data-view-gen.h",
     "src/builtins/builtins-date-gen.cc",
     "src/builtins/builtins-debug-gen.cc",
+    "src/builtins/builtins-dynamic-ccall-gen.cc",
+    "src/builtins/builtins-dynamic-ccall-gen.h",
     "src/builtins/builtins-function-gen.cc",
     "src/builtins/builtins-generator-gen.cc",
     "src/builtins/builtins-global-gen.cc",

@@ -7871,6 +7871,7 @@ void Isolate::Initialize(Isolate* isolate,
 
   i_isolate->set_api_external_references(params.external_references);
   i_isolate->set_allow_atomics_wait(params.allow_atomics_wait);
+  i_isolate->set_dynamic_function_table(params.dynamic_function_table);
 
   i_isolate->heap()->ConfigureHeap(params.constraints);
   if (params.constraints.stack_limit() != nullptr) {

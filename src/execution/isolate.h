@@ -946,6 +946,12 @@ class Isolate final : private HiddenFactory {
     return isolate_data()->external_reference_table();
   }
 
+  void set_dynamic_function_table(const intptr_t* table) {
+    DCHECK(table != nullptr);
+    *isolate_data()->dynamic_function_table_address() =
+        reinterpret_cast<Address>(table);
+  }
+
   Address* builtin_entry_table() { return isolate_data_.builtin_entry_table(); }
   V8_INLINE Address* builtins_table() { return isolate_data_.builtins(); }
 

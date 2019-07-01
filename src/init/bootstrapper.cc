@@ -4999,6 +4999,17 @@ bool Genesis::InstallExtraNatives() {
     if (!Bootstrapper::CompileExtraBuiltin(isolate(), i)) return false;
   }
 
+  SimpleInstallFunction(isolate(), extras_binding, "SetDynamicFunctionTable",
+                        Builtins::kSetDynamicFunctionTable, 0, false);
+
+  Handle<JSObject> webgpu_extras = factory()->NewJSObjectWithNullProto();
+  SimpleInstallFunction(isolate(), webgpu_extras, "GPURenderPassEncoderDraw",
+                        Builtins::kGPURenderPassEncoderDraw, 0, false);
+  SimpleInstallFunction(isolate(), webgpu_extras,
+                        "GPURenderPassEncoderSetBindGroup",
+                        Builtins::kGPURenderPassEncoderSetBindGroup, 0, false);
+  InstallConstant(isolate(), extras_binding, "WebGPUExtras", webgpu_extras);
+
   return true;
 }
 
