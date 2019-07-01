@@ -42,6 +42,9 @@ class V8_EXPORT_PRIVATE AccessBuilder final
   // Provides access to BigInt's bit field.
   static FieldAccess ForBigIntBitfield();
 
+  // Provides access to BigInt's least significant digit.
+  static FieldAccess ForBigIntLeastSignificantDigit(int digitSizeInBits);
+
   // Provides access to JSObject::properties() field.
   static FieldAccess ForJSObjectPropertiesOrHash();
 
