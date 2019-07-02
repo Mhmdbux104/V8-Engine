@@ -25,6 +25,63 @@
     },
     {
       "key": {
+        "uuid": "d4a21c40_c844fed7",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-02T16:06:19Z",
+      "side": 1,
+      "message": "The name \"ProcessedAccessInfo\" doesn\u0027t make sense, \"PrecomputedAccessInfo\" would make sense, or simply \"AccessInfo\".",
+      "range": {
+        "startLine": 967,
+        "startChar": 37,
+        "endLine": 967,
+        "endChar": 66
+      },
+      "revId": "1f7382b03f0eda4d0ab56be62ad5744c72c25eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efe2ed51_201b33e4",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-02T16:06:19Z",
+      "side": 1,
+      "message": "Please make this always the first line. Sometimes DCHECKs access the heap.",
+      "revId": "1f7382b03f0eda4d0ab56be62ad5744c72c25eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e53d389c_71177fa5",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-02T16:06:19Z",
+      "side": 1,
+      "message": "Please make this CHECK_EQ(reg_count, 3) and move it up.",
+      "revId": "1f7382b03f0eda4d0ab56be62ad5744c72c25eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ec0195b8_7c941692",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 6
@@ -41,6 +98,104 @@
         "startChar": 7,
         "endLine": 603,
         "endChar": 11
+      },
+      "revId": "1f7382b03f0eda4d0ab56be62ad5744c72c25eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc4573b3_820f5577",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-02T16:06:19Z",
+      "side": 1,
+      "message": "I don\u0027t see a reason for clearing those hints.",
+      "parentUuid": "ec0195b8_7c941692",
+      "range": {
+        "startLine": 603,
+        "startChar": 7,
+        "endLine": 603,
+        "endChar": 11
+      },
+      "revId": "1f7382b03f0eda4d0ab56be62ad5744c72c25eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b9c4ab6_b3f1adfd",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1189,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-02T16:06:19Z",
+      "side": 1,
+      "message": "This is redundant (see the TRACE_BROKER further up). No braces needed then in either case.",
+      "revId": "1f7382b03f0eda4d0ab56be62ad5744c72c25eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a981b2a_0dd3e709",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-02T16:06:19Z",
+      "side": 1,
+      "message": "In other serialization code I have defined a closure processMap that takes a Map handle and then called that in each loop.",
+      "revId": "1f7382b03f0eda4d0ab56be62ad5744c72c25eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45083362_1b406608",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1216,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-02T16:06:19Z",
+      "side": 1,
+      "message": "Let\u0027s remove this conditional for readability. It doesn\u0027t really save us anything.",
+      "revId": "1f7382b03f0eda4d0ab56be62ad5744c72c25eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce8e815d_2c0a622c",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-02T16:06:19Z",
+      "side": 1,
+      "message": "The cast shouldn\u0027t be needed.",
+      "range": {
+        "startLine": 1217,
+        "startChar": 27,
+        "endLine": 1217,
+        "endChar": 45
       },
       "revId": "1f7382b03f0eda4d0ab56be62ad5744c72c25eee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -65,6 +220,23 @@
         "endLine": 1291,
         "endChar": 26
       },
+      "revId": "1f7382b03f0eda4d0ab56be62ad5744c72c25eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50b33138_992d25a9",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1296,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-02T16:06:19Z",
+      "side": 1,
+      "message": "Can\u0027t we leave this function as it was except for changing resize to reserve?",
       "revId": "1f7382b03f0eda4d0ab56be62ad5744c72c25eee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
