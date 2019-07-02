@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "acdda009_fedc0290",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-07-02T12:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c81145cf_7cd4d82d",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 34
+      },
+      "revId": "d41522023ae94fa05f5fe6917903787a13460cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4e5bc26_95c2877a",
         "filename": "src/diagnostics/objects-printer.cc",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "d41522023ae94fa05f5fe6917903787a13460cdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "411e3062_def278f0",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-07-02T12:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4e5bc26_95c2877a",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 34
+      },
+      "revId": "d41522023ae94fa05f5fe6917903787a13460cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "22bd0f3b_168c354f",
+        "filename": "src/heap/objects-visiting.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-07-02T12:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6df64ce_2820a6cb",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "d41522023ae94fa05f5fe6917903787a13460cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ae30084_03ad4c78",
         "filename": "src/objects/objects-body-descriptors-inl.h",
         "patchSetId": 7
@@ -91,6 +163,30 @@
       "revId": "d41522023ae94fa05f5fe6917903787a13460cdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4724846d_a2ad9713",
+        "filename": "src/objects/objects-body-descriptors-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-07-02T12:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ae30084_03ad4c78",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 34
+      },
+      "revId": "d41522023ae94fa05f5fe6917903787a13460cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "1281991c_e094d049",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-07-02T12:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21b2461b_805b3a3e",
+      "range": {
+        "startLine": 1210,
+        "startChar": 2,
+        "endLine": 1210,
+        "endChar": 72
+      },
+      "revId": "d41522023ae94fa05f5fe6917903787a13460cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "840782a7_ad0031b5",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 7
@@ -137,6 +257,30 @@
       "revId": "d41522023ae94fa05f5fe6917903787a13460cdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acf5f8b5_d81b091c",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1213,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-07-02T12:08:01Z",
+      "side": 1,
+      "message": "Unfortunately it is not possible here, because {result} is passed in as a parameter. I marked {managed_native_allocations} as optional in the definition of WasmIndirectFunctionTable now, so that it can be initialized with {undefined}. I tested it by triggering a GC here.",
+      "parentUuid": "840782a7_ad0031b5",
+      "range": {
+        "startLine": 1212,
+        "startChar": 0,
+        "endLine": 1213,
+        "endChar": 71
+      },
+      "revId": "d41522023ae94fa05f5fe6917903787a13460cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
