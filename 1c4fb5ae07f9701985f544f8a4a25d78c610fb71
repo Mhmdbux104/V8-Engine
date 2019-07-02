@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "a2190fe2_d3cc5956",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1113309
+      },
+      "writtenOn": "2019-07-02T13:40:08Z",
+      "side": 1,
+      "message": "I will try ConsoleDelegate and see if it can work with the requirements.",
+      "parentUuid": "87d4e73f_0371e4da",
+      "range": {
+        "startLine": 14,
+        "startChar": 3,
+        "endLine": 14,
+        "endChar": 70
+      },
+      "revId": "1c4fb5ae07f9701985f544f8a4a25d78c610fb71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6c0bff5a_f117d8ae",
         "filename": "/COMMIT_MSG",
         "patchSetId": 10
@@ -59,6 +83,30 @@
       "writtenOn": "2019-06-26T06:55:54Z",
       "side": 1,
       "message": "This can already be achieved via devtools protocol.",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 15,
+        "endChar": 65
+      },
+      "revId": "1c4fb5ae07f9701985f544f8a4a25d78c610fb71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2891969_b800f6d7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1113309
+      },
+      "writtenOn": "2019-07-02T13:40:08Z",
+      "side": 1,
+      "message": "you mean debug interface? I need to check if V8 will operate in interpreter mode when debugging enabled.",
+      "parentUuid": "6c0bff5a_f117d8ae",
       "range": {
         "startLine": 15,
         "startChar": 3,
