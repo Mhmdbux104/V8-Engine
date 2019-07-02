@@ -39,6 +39,24 @@
       "revId": "25f80be1110350754d4eae0e1ed1e93379c8b391",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0cd83693_ff8d5aa7",
+        "filename": "src/builtins/string.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-07-02T10:45:54Z",
+      "side": 1,
+      "message": "Shame on it! Besides, the trybot incarnation of the formatter seems to want it another way.",
+      "parentUuid": "a8246039_02aceb9b",
+      "revId": "25f80be1110350754d4eae0e1ed1e93379c8b391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
