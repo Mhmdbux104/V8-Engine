@@ -263,6 +263,24 @@
       "revId": "3a25d496f67b4d19b8e6f6fe4496051e0fce6be0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae991653_9e7bcfc4",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 23793,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-02T08:19:48Z",
+      "side": 1,
+      "message": "The distinction between scheduled and pending exceptions is one of the great mysteries of history.\n\nI think all you have to do is call Isolate::PromoteScheduledException before line 96 in SyntheticModule::Evaluate.",
+      "parentUuid": "0cb69d94_c9353b13",
+      "revId": "3a25d496f67b4d19b8e6f6fe4496051e0fce6be0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
