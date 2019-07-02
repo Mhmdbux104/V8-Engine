@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "50b4f7f3_db273062",
+        "filename": "src/api/api.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-07-02T13:14:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "367d142d_cbac70a6",
+      "range": {
+        "startLine": 129,
+        "startChar": 38,
+        "endLine": 129,
+        "endChar": 45
+      },
+      "revId": "f22881441b4443062552664cb5745cf67c2152d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5546bb52_48b10302",
         "filename": "src/api/api.cc",
         "patchSetId": 47
@@ -36,6 +60,30 @@
       "writtenOn": "2019-07-02T12:55:02Z",
       "side": 1,
       "message": "Probably? Will this work now?",
+      "range": {
+        "startLine": 7225,
+        "startChar": 23,
+        "endLine": 7225,
+        "endChar": 31
+      },
+      "revId": "f22881441b4443062552664cb5745cf67c2152d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fa3e8e2_9957f614",
+        "filename": "src/api/api.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 7225,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-07-02T13:14:52Z",
+      "side": 1,
+      "message": "Indeed. Good catch. I updated the implementation (which already takes the lock) to check the whether the backing store has been registered before (under the lock, properly).",
+      "parentUuid": "5546bb52_48b10302",
       "range": {
         "startLine": 7225,
         "startChar": 23,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "da28efab_07f23b50",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-07-02T13:14:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "446ede40_b7f3123a",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 16
+      },
+      "revId": "f22881441b4443062552664cb5745cf67c2152d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a68cc082_38f2a627",
         "filename": "test/cctest/test-backing-store.cc",
         "patchSetId": 47
@@ -91,6 +163,30 @@
       "revId": "f22881441b4443062552664cb5745cf67c2152d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6769295c_725fa4e2",
+        "filename": "test/cctest/test-backing-store.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-07-02T13:14:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a68cc082_38f2a627",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 12
+      },
+      "revId": "f22881441b4443062552664cb5745cf67c2152d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
