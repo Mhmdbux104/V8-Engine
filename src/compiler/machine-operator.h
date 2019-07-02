@@ -493,6 +493,9 @@ class V8_EXPORT_PRIVATE MachineOperatorBuilder final
   const Operator* I64x2Splat();
   const Operator* I64x2ExtractLane(int32_t);
   const Operator* I64x2ReplaceLane(int32_t);
+  const Operator* I64x2Shl(int32_t);
+  const Operator* I64x2ShrS(int32_t);
+  const Operator* I64x2ShrU(int32_t);
 
   const Operator* I32x4Splat();
   const Operator* I32x4ExtractLane(int32_t);

@@ -145,6 +145,9 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kX64F32x4Lt:
     case kX64F32x4Le:
     case kX64I64x2Splat:
+    case kX64I64x2Shl:
+    case kX64I64x2ShrS:
+    case kX64I64x2ShrU:
     case kX64I32x4Splat:
     case kX64I64x2ExtractLane:
     case kX64I64x2ReplaceLane:
