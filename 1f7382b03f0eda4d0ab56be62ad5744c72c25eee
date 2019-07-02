@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "b07730db_61e1f195",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-02T18:37:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4a21c40_c844fed7",
+      "range": {
+        "startLine": 967,
+        "startChar": 37,
+        "endLine": 967,
+        "endChar": 66
+      },
+      "revId": "1f7382b03f0eda4d0ab56be62ad5744c72c25eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "efe2ed51_201b33e4",
         "filename": "src/compiler/js-native-context-specialization.cc",
         "patchSetId": 6
@@ -65,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "48ff9f4b_eec4442b",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-02T18:37:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efe2ed51_201b33e4",
+      "revId": "1f7382b03f0eda4d0ab56be62ad5744c72c25eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e53d389c_71177fa5",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 6
@@ -79,6 +121,24 @@
       "revId": "1f7382b03f0eda4d0ab56be62ad5744c72c25eee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc854441_64d4b27d",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-02T18:37:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e53d389c_71177fa5",
+      "revId": "1f7382b03f0eda4d0ab56be62ad5744c72c25eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -129,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "8bd37f5f_a4b61638",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-02T18:37:06Z",
+      "side": 1,
+      "message": "Okay, looks like it doesn\u0027t. I\u0027ll remove the TODO.",
+      "parentUuid": "cc4573b3_820f5577",
+      "range": {
+        "startLine": 603,
+        "startChar": 7,
+        "endLine": 603,
+        "endChar": 11
+      },
+      "revId": "1f7382b03f0eda4d0ab56be62ad5744c72c25eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b9c4ab6_b3f1adfd",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 6
@@ -143,6 +227,24 @@
       "revId": "1f7382b03f0eda4d0ab56be62ad5744c72c25eee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49228c17_1f929d11",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1189,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-02T18:37:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b9c4ab6_b3f1adfd",
+      "revId": "1f7382b03f0eda4d0ab56be62ad5744c72c25eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +265,24 @@
     },
     {
       "key": {
+        "uuid": "62e7c336_cd1c80a6",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-02T18:37:06Z",
+      "side": 1,
+      "message": "Cool, I\u0027ll do that.",
+      "parentUuid": "3a981b2a_0dd3e709",
+      "revId": "1f7382b03f0eda4d0ab56be62ad5744c72c25eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45083362_1b406608",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 6
@@ -177,6 +297,24 @@
       "revId": "1f7382b03f0eda4d0ab56be62ad5744c72c25eee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcc7e706_78d2ef33",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1216,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-02T18:37:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45083362_1b406608",
+      "revId": "1f7382b03f0eda4d0ab56be62ad5744c72c25eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -203,6 +341,30 @@
     },
     {
       "key": {
+        "uuid": "0e355cfa_1992a56f",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-02T18:37:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce8e815d_2c0a622c",
+      "range": {
+        "startLine": 1217,
+        "startChar": 27,
+        "endLine": 1217,
+        "endChar": 45
+      },
+      "revId": "1f7382b03f0eda4d0ab56be62ad5744c72c25eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c955663_a731ad57",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 6
@@ -226,6 +388,30 @@
     },
     {
       "key": {
+        "uuid": "b8311614_d664f7a0",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1291,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-02T18:37:06Z",
+      "side": 1,
+      "message": "I\u0027ll just remove the resize() call and then we don\u0027t need first_index...",
+      "parentUuid": "1c955663_a731ad57",
+      "range": {
+        "startLine": 1291,
+        "startChar": 15,
+        "endLine": 1291,
+        "endChar": 26
+      },
+      "revId": "1f7382b03f0eda4d0ab56be62ad5744c72c25eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50b33138_992d25a9",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 6
@@ -240,6 +426,24 @@
       "revId": "1f7382b03f0eda4d0ab56be62ad5744c72c25eee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec0ad8ec_b27af56e",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1296,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-02T18:37:06Z",
+      "side": 1,
+      "message": "No, but I\u0027ll follow your spoken advice to just eliminate the resize() call completely, as the complexity in here is not worth whatever small efficiency we gain.",
+      "parentUuid": "50b33138_992d25a9",
+      "revId": "1f7382b03f0eda4d0ab56be62ad5744c72c25eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
