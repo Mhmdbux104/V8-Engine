@@ -935,6 +935,20 @@ Node* BytecodeGraphBuilder::Environment::Checkpoint(
   return result;
 }
 
+SourcePositionTableIteratorInitializer BuildSourceIterator(
+    BytecodeArrayRef bytecode_array, Isolate* isolate) {
+  if (FLAG_concurrent_inlining) {
+    return SourcePositionTableIteratorInitializer(
+        Vector<const byte>(bytecode_array.source_positions_address(),
+                           bytecode_array.source_positions_size()));
+  } else {
+    // Without concurrent inlining, we need to use a handle to the source
+    // position table because the table may be moved by GC allocations.
+    return SourcePositionTableIteratorInitializer(handle(
+        bytecode_array.object()->SourcePositionTableIfCollected(), isolate));
+  }
+}
+
 BytecodeGraphBuilder::BytecodeGraphBuilder(
     JSHeapBroker* broker, Zone* local_zone, BytecodeArrayRef bytecode_array,
     Handle<SharedFunctionInfo> shared_info,
@@ -958,8 +972,7 @@ BytecodeGraphBuilder::BytecodeGraphBuilder(
           bytecode_array.parameter_count(), bytecode_array.register_count(),
           shared_info)),
       source_position_iterator_(
-          handle(bytecode_array.object()->SourcePositionTableIfCollected(),
-                 isolate())),
+          BuildSourceIterator(bytecode_array, jsgraph->isolate())),
       bytecode_iterator_(
           base::make_unique<OffHeapBytecodeArray>(bytecode_array)),
       bytecode_analysis_(
