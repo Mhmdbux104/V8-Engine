@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c81145cf_7cd4d82d",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-02T09:51:28Z",
+      "side": 1,
+      "message": "nit: I think this include is already fulfilled by \"wasm-objects-inl.h\" in line 69 below. Lets drop this include.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 34
+      },
+      "revId": "d41522023ae94fa05f5fe6917903787a13460cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4e5bc26_95c2877a",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-02T09:51:28Z",
+      "side": 1,
+      "message": "nit: I think this include is already fulfilled by \"wasm-objects-inl.h\" in line 69 below. Lets drop this include.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 34
+      },
+      "revId": "d41522023ae94fa05f5fe6917903787a13460cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6df64ce_2820a6cb",
+        "filename": "src/heap/objects-visiting.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-02T09:51:28Z",
+      "side": 1,
+      "message": "Not a fan of this include. Why is this needed here? In this header the TYPED_VISITOR_ID_LIST should only be used to generate forward declarations. I think we should drop this include.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "d41522023ae94fa05f5fe6917903787a13460cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ae30084_03ad4c78",
+        "filename": "src/objects/objects-body-descriptors-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-02T09:51:28Z",
+      "side": 1,
+      "message": "nit: We generally let \"foo-inl.h\" fulfill the dependency on \"foo.h\" throughout the code. So I suggest to drop this include since \"wasm-objects-inl.h\" is already included one line above.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 34
+      },
+      "revId": "d41522023ae94fa05f5fe6917903787a13460cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21b2461b_805b3a3e",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-02T09:51:28Z",
+      "side": 1,
+      "message": "suggestion: Lets move this allocation up two lines. That way the GC won\u0027t have the chance to see a half-initialized {WasmInidirectFunctionTable} object while the fixed array is being allocated.",
+      "range": {
+        "startLine": 1210,
+        "startChar": 2,
+        "endLine": 1210,
+        "endChar": 72
+      },
+      "revId": "d41522023ae94fa05f5fe6917903787a13460cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "840782a7_ad0031b5",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1213,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-02T09:51:28Z",
+      "side": 1,
+      "message": "suggestion: Likewise.",
+      "range": {
+        "startLine": 1212,
+        "startChar": 0,
+        "endLine": 1213,
+        "endChar": 71
+      },
+      "revId": "d41522023ae94fa05f5fe6917903787a13460cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
