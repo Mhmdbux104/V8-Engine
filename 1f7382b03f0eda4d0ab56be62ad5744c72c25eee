@@ -22,6 +22,52 @@
       "revId": "1f7382b03f0eda4d0ab56be62ad5744c72c25eee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec0195b8_7c941692",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-02T15:08:31Z",
+      "side": 1,
+      "message": "Maybe that\u0027s what you meant, but what is the semantic of this intrinsic? Does it wipe the registers?",
+      "range": {
+        "startLine": 603,
+        "startChar": 7,
+        "endLine": 603,
+        "endChar": 11
+      },
+      "revId": "1f7382b03f0eda4d0ab56be62ad5744c72c25eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c955663_a731ad57",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1291,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-02T15:08:31Z",
+      "side": 1,
+      "message": "Nit: This looks too similar to first.index(). What about renaming it to something like dst_reg_base and the current reg_base to src_reg_base?",
+      "range": {
+        "startLine": 1291,
+        "startChar": 15,
+        "endLine": 1291,
+        "endChar": 26
+      },
+      "revId": "1f7382b03f0eda4d0ab56be62ad5744c72c25eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
