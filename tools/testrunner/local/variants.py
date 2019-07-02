@@ -26,7 +26,9 @@ ALL_VARIANT_FLAGS = {
   "stress_js_bg_compile_wasm_code_gc": [["--stress-background-compile",
                                          "--wasm-code-gc",
                                          "--stress-wasm-code-gc"]],
-  "stress_incremental_marking":  [["--stress-incremental-marking"]],
+  "stress_incremental_marking": [["--stress-incremental-marking"]],
+  "stress_lazy_source_positions":
+    [["--enable-lazy-source-positions --stress-lazy-source-positions"]],
   # Trigger stress sampling allocation profiler with sample interval = 2^14
   "stress_sampling": [["--stress-sampling-allocation-profiler=16384"]],
   "trusted": [["--no-untrusted-code-mitigations"]],
