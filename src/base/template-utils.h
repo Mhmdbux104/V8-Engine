@@ -33,6 +33,28 @@ template <class Function, std::size_t FirstIndex, std::size_t... Indexes>
 struct make_array_helper<Function, FirstIndex, Indexes...>
     : make_array_helper<Function, FirstIndex - 1, FirstIndex, Indexes...> {};
 
+// Same with FunctionGenerator template.
+template <template <std::size_t> class FunctionGenerator,
+          std::size_t... Indexes>
+struct make_array_helper2;
+
+template <template <std::size_t> class FunctionGenerator,
+          std::size_t... Indexes>
+struct make_array_helper2<FunctionGenerator, 0, Indexes...> {
+  constexpr static std::array<decltype(FunctionGenerator<0>::get()),
+                              sizeof...(Indexes) + 1>
+  make_array() {
+    return {
+        {FunctionGenerator<0>::get(), FunctionGenerator<Indexes>::get()...}};
+  }
+};
+
+template <template <std::size_t> class FunctionGenerator,
+          std::size_t FirstIndex, std::size_t... Indexes>
+struct make_array_helper2<FunctionGenerator, FirstIndex, Indexes...>
+    : make_array_helper2<FunctionGenerator, FirstIndex - 1, FirstIndex,
+                         Indexes...> {};
+
 }  // namespace detail
 
 // base::make_array: Create an array of fixed length, initialized by a function.
@@ -46,6 +68,12 @@ constexpr std::array<typename std::result_of<Function(size_t)>::type, Size>
 make_array(Function f) {
   static_assert(Size > 0, "Can only create non-empty arrays");
   return detail::make_array_helper<Function, Size - 1>::make_array(f);
+}
+
+template <std::size_t Size, template <std::size_t> class FunctionGenerator>
+constexpr std::array<decltype(FunctionGenerator<0>::get()), Size> make_array() {
+  static_assert(Size > 0, "Can only create non-empty arrays");
+  return detail::make_array_helper2<FunctionGenerator, Size - 1>::make_array();
 }
 
 // base::make_unique<T>: Construct an object of type T and wrap it in a

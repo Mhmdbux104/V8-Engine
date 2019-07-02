@@ -2853,6 +2853,8 @@ v8_source_set("v8_base_without_compiler") {
     "src/utils/vector.h",
     "src/utils/version.cc",
     "src/utils/version.h",
+    "src/validator/validator-x64.cc",
+    "src/validator/validator.h",
     "src/wasm/baseline/liftoff-assembler-defs.h",
     "src/wasm/baseline/liftoff-assembler.cc",
     "src/wasm/baseline/liftoff-assembler.h",

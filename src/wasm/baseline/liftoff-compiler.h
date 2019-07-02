@@ -55,6 +55,8 @@ WasmCompilationResult ExecuteLiftoffCompilation(
     AccountingAllocator*, CompilationEnv*, const FunctionBody&, int func_index,
     Counters*, WasmFeatures* detected_features);
 
+void PrintLiftoffTimings();
+
 }  // namespace wasm
 }  // namespace internal
 }  // namespace v8

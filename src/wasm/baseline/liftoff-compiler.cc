@@ -17,6 +17,7 @@
 #include "src/tracing/trace-event.h"
 #include "src/utils/ostreams.h"
 #include "src/utils/utils.h"
+#include "src/validator/validator.h"
 #include "src/wasm/baseline/liftoff-assembler.h"
 #include "src/wasm/function-body-decoder-impl.h"
 #include "src/wasm/function-compiler.h"
@@ -2086,7 +2087,63 @@ class LiftoffCompiler {
   DISALLOW_IMPLICIT_CONSTRUCTORS(LiftoffCompiler);
 };
 
+class Timings {
+ public:
+  Timings() { timings_.reserve(512 * 1024); }
+
+  void emplace_back(int func_index, size_t size, int64_t compile_micros,
+                    int64_t validate_micros) {
+    base::MutexGuard guard(&mutex_);
+    timings_.push_back({func_index, size, compile_micros, validate_micros});
+  }
+
+  void Print() {
+    base::MutexGuard guard(&mutex_);
+    std::sort(timings_.begin(), timings_.end(),
+              [](const Entry& a, const Entry& b) { return a.size < b.size; });
+    printf("\n%zu timings:\n", timings_.size());
+    int64_t total_compile_micros = 0;
+    int64_t total_validate_micros = 0;
+    auto it = timings_.begin();
+    while (it != timings_.end()) {
+      total_compile_micros += it->compile_micros;
+      total_validate_micros += it->validate_micros;
+      int64_t this_compile_micros = it->compile_micros;
+      int64_t this_validate_micros = it->validate_micros;
+      int64_t this_total = 1;
+      size_t this_size = it->size;
+      ++it;
+      while (it != timings_.end() && it->size == this_size) {
+        ++this_total;
+        this_compile_micros += it->compile_micros;
+        this_validate_micros += it->validate_micros;
+        ++it;
+      }
+      printf("%zu\t%ld\t%.2f\t%.2f\n", this_size, this_total,
+             1. * this_compile_micros / this_total,
+             .1 * this_validate_micros / this_total);
+    }
+    printf("\nTotal compile micros: %zu\nTotal validate micros: %zu\n",
+           total_compile_micros, total_validate_micros);
+  }
+
+ private:
+  struct Entry {
+    int func_index;
+    size_t size;
+    int64_t compile_micros;
+    int64_t validate_micros;
+  };
+
+  base::Mutex mutex_;
+  std::vector<Entry> timings_;
+};
+
+base::LeakyObject<Timings> timings;
+
 }  // namespace
+
+void PrintLiftoffTimings() { timings.get()->Print(); }
 
 WasmCompilationResult ExecuteLiftoffCompilation(AccountingAllocator* allocator,
                                                 CompilationEnv* env,
@@ -2102,6 +2159,7 @@ WasmCompilationResult ExecuteLiftoffCompilation(AccountingAllocator* allocator,
   Zone zone(allocator, "LiftoffCompilationZone");
   const WasmModule* module = env ? env->module : nullptr;
   auto call_descriptor = compiler::GetWasmCallDescriptor(&zone, func_body.sig);
+  base::TimeTicks compile_start = base::TimeTicks::Now();
   base::Optional<TimedHistogramScope> liftoff_compile_time_scope(
       base::in_place, counters->liftoff_compile_time());
   std::unique_ptr<wasm::WasmInstructionBuffer> instruction_buffer =
@@ -2112,6 +2170,7 @@ WasmCompilationResult ExecuteLiftoffCompilation(AccountingAllocator* allocator,
   decoder.Decode();
   liftoff_compile_time_scope.reset();
   LiftoffCompiler* compiler = &decoder.interface();
+  base::TimeTicks compile_end = base::TimeTicks::Now();
   if (decoder.failed()) compiler->OnFirstError(&decoder);
 
   // Check that the histogram for the bailout reasons has the correct size.
@@ -2138,6 +2197,26 @@ WasmCompilationResult ExecuteLiftoffCompilation(AccountingAllocator* allocator,
   result.frame_slot_count = compiler->GetTotalFrameSlotCount();
   result.tagged_parameter_slots = call_descriptor->GetTaggedParameterSlots();
   result.result_tier = ExecutionTier::kLiftoff;
+
+  int instruction_size = std::min({result.code_desc.instr_size,
+                                   result.code_desc.constant_pool_offset,
+                                   result.code_desc.safepoint_table_offset
+                                       ? result.code_desc.safepoint_table_offset
+                                       : result.code_desc.instr_size,
+                                   result.code_desc.handler_table_offset});
+  CHECK_LT(0, instruction_size);
+  base::TimeTicks validate_start = base::TimeTicks::Now();
+
+  for (int i = 0; i < 10; ++i) {
+    AssemblyValidator validator{{result.code_desc.buffer, instruction_size}};
+    CHECK(validator.Validate());
+  }
+
+  base::TimeTicks validate_end = base::TimeTicks::Now();
+
+  timings.get()->emplace_back(func_index, func_body.end - func_body.start,
+                              (compile_end - compile_start).InMicroseconds(),
+                              (validate_end - validate_start).InMicroseconds());
 
   DCHECK(result.succeeded());
   return result;
