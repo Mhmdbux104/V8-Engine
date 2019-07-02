@@ -5965,6 +5965,14 @@ WasmImportCallKind GetWasmImportCallKind(Handle<JSReceiver> target,
     }
     return WasmImportCallKind::kWasmToWasm;
   }
+  if (WasmJSFunction::IsWasmJSFunction(*target)) {
+    auto js_function = WasmJSFunction::cast(*target);
+    if (!js_function.MatchesSignature(expected_sig)) {
+      return WasmImportCallKind::kLinkError;
+    }
+    // TODO(7742): Implement proper handling of this case.
+    UNIMPLEMENTED();
+  }
   if (WasmCapiFunction::IsWasmCapiFunction(*target)) {
     WasmCapiFunction capi_function = WasmCapiFunction::cast(*target);
     if (!capi_function.IsSignatureEqual(expected_sig)) {
