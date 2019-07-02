@@ -231,6 +231,24 @@
     },
     {
       "key": {
+        "uuid": "12f53b3f_e77fc4c3",
+        "filename": "src/objects/synthetic-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-02T08:24:44Z",
+      "side": 1,
+      "message": "Yes, although they need to know/check that the module hasn\u0027t been evaluated before already.\n\nAs an aside, note that in the current ES wording, Evaluate() of a source text module always returns undefined in the success case, unlike our implementation.",
+      "parentUuid": "c0af47f1_5e73c24a",
+      "revId": "3a25d496f67b4d19b8e6f6fe4496051e0fce6be0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7d15cb84_432592be",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 1
