@@ -217,6 +217,19 @@ SourcePositionTableIterator::SourcePositionTableIterator(
 #endif  // DEBUG
 }
 
+SourcePositionTableIterator::SourcePositionTableIterator(
+    const SourcePositionTableIteratorInitializer& initializer,
+    IterationFilter filter)
+    : raw_table_(initializer.raw_table()),
+      table_(initializer.byte_array()),
+      filter_(filter) {
+  Advance();
+#ifdef DEBUG
+  // We can enable allocation because the underlying vector does not move.
+  no_gc.Release();
+#endif  // DEBUG
+}
+
 void SourcePositionTableIterator::Advance() {
   Vector<const byte> bytes =
       table_.is_null() ? raw_table_ : VectorFromByteArray(*table_);

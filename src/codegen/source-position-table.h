@@ -67,6 +67,21 @@ class V8_EXPORT_PRIVATE SourcePositionTableBuilder {
   PositionTableEntry previous_;  // Previously written entry, to compute delta.
 };
 
+class V8_EXPORT_PRIVATE SourcePositionTableIteratorInitializer {
+ public:
+  explicit SourcePositionTableIteratorInitializer(Vector<const byte> bytes)
+      : raw_table_(bytes) {}
+  explicit SourcePositionTableIteratorInitializer(Handle<ByteArray> table)
+      : table_(table) {}
+
+  Handle<ByteArray> byte_array() const { return table_; }
+  Vector<const byte> raw_table() const { return raw_table_; }
+
+ private:
+  Vector<const byte> raw_table_;
+  Handle<ByteArray> table_;
+};
+
 class V8_EXPORT_PRIVATE SourcePositionTableIterator {
  public:
   enum IterationFilter { kJavaScriptOnly = 0, kExternalOnly = 1, kAll = 2 };
@@ -96,6 +111,11 @@ class V8_EXPORT_PRIVATE SourcePositionTableIterator {
   // collected heap, allows allocation during its lifetime.
   explicit SourcePositionTableIterator(
       Vector<const byte> bytes, IterationFilter filter = kJavaScriptOnly);
+
+  // We also expose a way to make this decision at runtime.
+  explicit SourcePositionTableIterator(
+      const SourcePositionTableIteratorInitializer& initializer,
+      IterationFilter filter = kJavaScriptOnly);
 
   void Advance();
 
