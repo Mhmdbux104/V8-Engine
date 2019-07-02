@@ -4711,6 +4711,143 @@ MaybeLocal<Value> Object::CallAsConstructor(Local<Context> context, int argc,
   RETURN_ESCAPED(result);
 }
 
+class WasmCapiData {
+  i::Isolate* isolate_;
+  int result_arity_;
+  WasmCapiCallback callback_;
+
+ public:
+  WasmCapiData(i::Isolate* isolate, int arity, WasmCapiCallback callback)
+      : isolate_(isolate), result_arity_(arity), callback_(callback) {}
+
+  inline i::Isolate* isolate() const { return isolate_; }
+  inline int result_arity() const { return result_arity_; }
+  inline WasmCapiCallback callback() const { return callback_; }
+};
+
+class WasmRefImpl {
+ public:
+  WasmRefImpl(i::Isolate* isolate, i::Handle<i::JSReceiver> obj) {
+    val_ = isolate->global_handles()->Create(*obj);
+  }
+
+  ~WasmRefImpl() { i::GlobalHandles::Destroy(location()); }
+
+  i::Handle<i::JSReceiver> v8_object() const {
+    return i::Handle<i::JSReceiver>::cast(val_);
+  }
+
+ private:
+  inline i::Address* location() const {
+    return reinterpret_cast<i::Address*>(val_.address());
+  }
+
+  i::Handle<i::JSReceiver> val_;
+};
+
+WasmRef::~WasmRef() { delete reinterpret_cast<WasmRefImpl*>(this); }
+
+void WasmRef::operator delete(void* p) {}
+
+i::Address WasmCapiTranslate(void* data, i::Address argv) {
+  i::Address sfi_addr = reinterpret_cast<i::Address>(data);
+  i::Handle<i::WasmCapiFunctionData> sfi =
+      i::Handle<i::WasmCapiFunctionData>(&sfi_addr);
+  WasmCapiData* self = reinterpret_cast<WasmCapiData*>(sfi->embedder_data());
+
+  int result_arity = self->result_arity();
+  int param_arity = sfi->serialized_signature().length() - 1 - result_arity;
+
+  std::vector<WasmValue> params(param_arity);
+  std::vector<WasmValue> results(result_arity);
+
+  i::Isolate* isolate = self->isolate();
+
+  i::Address p = argv;
+  for (int i = 0; i < param_arity; i += 1) {
+    i::wasm::ValueType type =
+        sfi->serialized_signature().get(i + result_arity + 1);
+    switch (type) {
+      case i::wasm::kWasmI32:
+        params[i] = WasmValue(base::ReadUnalignedValue<int32_t>(p));
+        break;
+      case i::wasm::kWasmI64:
+        params[i] = WasmValue(base::ReadUnalignedValue<int64_t>(p));
+        break;
+      case i::wasm::kWasmF32:
+        params[i] = WasmValue(base::ReadUnalignedValue<float>(p));
+        break;
+      case i::wasm::kWasmF64:
+        params[i] = WasmValue(base::ReadUnalignedValue<double>(p));
+        break;
+      case i::wasm::kWasmAnyRef:
+      case i::wasm::kWasmAnyFunc: {
+        i::Address raw = base::ReadUnalignedValue<i::Address>(p);
+        if (raw == i::kNullAddress) {
+          params[i] = WasmValue(nullptr);
+        } else {
+          i::JSReceiver raw_obj = i::JSReceiver::cast(i::Object(raw));
+          i::Handle<i::JSReceiver> obj(raw_obj, raw_obj.GetIsolate());
+          params[i] = WasmValue(
+              reinterpret_cast<WasmRef*>(new WasmRefImpl(isolate, obj)));
+        }
+        break;
+      }
+      default:
+        UNREACHABLE();
+    }
+    p += i::wasm::ValueTypes::ElementSizeInBytes(type);
+  }
+
+  i::HandleScope handle_scope(isolate);
+  self->callback()(reinterpret_cast<Isolate*>(isolate), params.data(),
+                   results.data());
+
+  if (isolate->has_scheduled_exception()) {
+    isolate->PromoteScheduledException();
+  }
+  if (isolate->has_pending_exception()) {
+    i::Object ex = isolate->pending_exception();
+    isolate->clear_pending_exception();
+    return ex.ptr();
+  }
+
+  p = argv;
+  for (int i = 0; i < result_arity; i += 1) {
+    i::wasm::ValueType type = sfi->serialized_signature().get(i);
+    switch (type) {
+      case i::wasm::kWasmI32:
+        base::WriteUnalignedValue<uint32_t>(p, results[i].i32());
+        break;
+      case i::wasm::kWasmI64:
+        base::WriteUnalignedValue<uint64_t>(p, results[i].i64());
+        break;
+      case i::wasm::kWasmF32:
+        base::WriteUnalignedValue<float>(p, results[i].f32());
+        break;
+      case i::wasm::kWasmF64:
+        base::WriteUnalignedValue<double>(p, results[i].f64());
+        break;
+      case i::wasm::kWasmAnyRef:
+      case i::wasm::kWasmAnyFunc:
+        if (results[i].ref() == nullptr) {
+          base::WriteUnalignedValue<i::Address>(p, i::kNullAddress);
+        } else {
+          base::WriteUnalignedValue<i::Address>(
+              p, reinterpret_cast<WasmRefImpl*>(results[i].ref())
+                     ->v8_object()
+                     ->ptr());
+        }
+        break;
+      default:
+        UNREACHABLE();
+    }
+    p += i::wasm::ValueTypes::ElementSizeInBytes(type);
+  }
+
+  return i::kNullAddress;
+}
+
 MaybeLocal<Function> Function::New(Local<Context> context,
                                    FunctionCallback callback, Local<Value> data,
                                    int length, ConstructorBehavior behavior,
@@ -4723,6 +4860,54 @@ MaybeLocal<Function> Function::New(Local<Context> context,
                           true, Local<Private>(), side_effect_type);
   if (behavior == ConstructorBehavior::kThrow) templ->RemovePrototype();
   return templ->GetFunction(context);
+}
+
+i::wasm::ValueType ConvertType(WasmValue::Kind kind) {
+  switch (kind) {
+    case WasmValue::Kind::I32:
+      return i::wasm::kWasmI32;
+    case WasmValue::Kind::I64:
+      return i::wasm::kWasmI64;
+    case WasmValue::Kind::F32:
+      return i::wasm::kWasmF32;
+    case WasmValue::Kind::F64:
+      return i::wasm::kWasmF64;
+    case WasmValue::Kind::AnyRef:
+      return i::wasm::kWasmAnyRef;
+    case WasmValue::Kind::FuncRef:
+      return i::wasm::kWasmAnyFunc;
+    default:
+      UNREACHABLE();
+  }
+}
+
+MaybeLocal<Function> Function::NewForWasm(Local<Context> context,
+                                          std::vector<WasmValue::Kind> params,
+                                          std::vector<WasmValue::Kind> results,
+                                          WasmCapiCallback callback) {
+  auto isolate = reinterpret_cast<i::Isolate*>(context->GetIsolate());
+  ENTER_V8(isolate, context, Function, Call, MaybeLocal<Function>(),
+           InternalEscapableScope);
+  int sig_size = static_cast<int>(params.size() + results.size() + 1);
+  // results in order, marker, params in order
+  i::Handle<i::PodArray<i::wasm::ValueType>> sig =
+      i::PodArray<i::wasm::ValueType>::New(isolate, sig_size,
+                                           i::AllocationType::kOld);
+  int index = 0;
+  for (WasmValue::Kind kind : results) {
+    sig->set(index++, ConvertType(kind));
+  }
+  i::wasm::ValueType marker = i::wasm::kWasmStmt;
+  sig->set(index++, marker);
+  for (WasmValue::Kind kind : params) {
+    sig->set(index++, ConvertType(kind));
+  }
+  WasmCapiData* data =
+      new WasmCapiData(isolate, static_cast<int>(results.size()), callback);
+  i::Handle<i::WasmCapiFunction> function = i::WasmCapiFunction::New(
+      isolate, reinterpret_cast<i::Address>(&WasmCapiTranslate), data, sig);
+  RETURN_ON_FAILED_EXECUTION(Function);
+  RETURN_ESCAPED(Utils::ToLocal(i::Handle<i::JSFunction>::cast(function)));
 }
 
 MaybeLocal<Object> Function::NewInstance(Local<Context> context, int argc,

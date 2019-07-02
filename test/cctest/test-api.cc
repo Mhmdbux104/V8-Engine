@@ -30,6 +30,7 @@
 #include <map>
 #include <memory>
 #include <string>
+#include <vector>
 
 #include "test/cctest/test-api.h"
 
@@ -12578,6 +12579,62 @@ THREADED_TEST(NewTargetHandler) {
         context->Global()
             ->Get(context.local(), v8_str("Array"))
             .ToLocalChecked());
+}
+
+TEST(FunctionNewForWasm) {
+  v8::Isolate* isolate = CcTest::isolate();
+  v8::HandleScope scope(isolate);
+
+  LocalContext context;
+
+  Local<Function> func =
+      Function::NewForWasm(
+          context.local(),
+          std::vector<v8::WasmValue::Kind>(
+              {v8::WasmValue::Kind::I32, v8::WasmValue::Kind::I32}),
+          std::vector<v8::WasmValue::Kind>({v8::WasmValue::Kind::I32}),
+          [](v8::Isolate* isolate, const v8::WasmValue params[],
+             v8::WasmValue returns[]) {
+            returns[0] = v8::WasmValue::i32(params[0].i32() + params[1].i32());
+          })
+          .ToLocalChecked();
+
+  CHECK(func->Get(context.local(), v8_str("length"))
+            .ToLocalChecked()
+            ->StrictEquals(v8::Number::New(isolate, 2)));
+
+  Local<Value> args[] = {
+      v8::Number::New(isolate, 5),
+      v8::Number::New(isolate, 6),
+  };
+  Local<Value> v = func->Call(context.local(), v8::Undefined(isolate), 2, args)
+                       .ToLocalChecked();
+
+  CHECK(v->StrictEquals(v8::Number::New(isolate, 11)));
+}
+
+TEST(FunctionNewForWasmThrow) {
+  v8::Isolate* isolate = CcTest::isolate();
+  v8::HandleScope scope(isolate);
+
+  LocalContext context;
+
+  Local<Function> func =
+      Function::NewForWasm(
+          context.local(),
+          std::vector<v8::WasmValue::Kind>({v8::WasmValue::Kind::I32}),
+          std::vector<v8::WasmValue::Kind>({v8::WasmValue::Kind::I32}),
+          [](v8::Isolate* isolate, const v8::WasmValue params[],
+             v8::WasmValue returns[]) {
+            isolate->ThrowException(v8::Number::New(isolate, 42));
+          })
+          .ToLocalChecked();
+
+  v8::TryCatch try_catch(isolate);
+  CHECK(func->Call(context.local(), v8::Undefined(isolate), 0, nullptr)
+            .IsEmpty());
+  CHECK(try_catch.HasCaught());
+  CHECK(try_catch.Exception()->StrictEquals(v8::Number::New(isolate, 42)));
 }
 
 THREADED_TEST(ObjectProtoToString) {
