@@ -299,6 +299,24 @@
       "revId": "3a25d496f67b4d19b8e6f6fe4496051e0fce6be0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bd93420_8dcd984b",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 23793,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-07-02T19:53:08Z",
+      "side": 1,
+      "message": "That worked -- thanks!\n\nI\u0027ve added the additional requested tests.",
+      "parentUuid": "ae991653_9e7bcfc4",
+      "revId": "3a25d496f67b4d19b8e6f6fe4496051e0fce6be0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
