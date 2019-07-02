@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "41043f5c_3ae39f4c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-02T14:50:30Z",
+      "side": 1,
+      "message": "Nit: is",
+      "range": {
+        "startLine": 11,
+        "startChar": 27,
+        "endLine": 11,
+        "endChar": 30
+      },
+      "revId": "4c5b6e283137eaa1ae9d41f404bb2bdde08503ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b9870435_ff95c752",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 1
