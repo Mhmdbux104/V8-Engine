@@ -537,6 +537,9 @@
   'built-ins/Atomics/wait/cannot-suspend-throws': [SKIP],
   'built-ins/Atomics/wait/undefined-index-defaults-to-zero': [SKIP],
 
+  # https://crbug.com/980085
+  'intl402/RelativeTimeFormat/prototype/format/en-us-numeric-auto': [SKIP],
+
   ##################### DELIBERATE INCOMPATIBILITIES #####################
 
   # https://github.com/tc39/ecma262/pull/889

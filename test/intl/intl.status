@@ -39,6 +39,9 @@
 
   # Slow tests.
   'regress-903566': [PASS, SLOW],
+
+  # https://crbug.com/980085
+  'relative-time-format/format-en': [SKIP],
 }],  # ALWAYS
 
 ['variant == no_wasm_traps', {
