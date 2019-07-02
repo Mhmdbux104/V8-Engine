@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8246039_02aceb9b",
+        "filename": "src/builtins/string.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-07-02T09:38:39Z",
+      "side": 1,
+      "message": "The Torque formatter did this :-(",
+      "revId": "25f80be1110350754d4eae0e1ed1e93379c8b391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
