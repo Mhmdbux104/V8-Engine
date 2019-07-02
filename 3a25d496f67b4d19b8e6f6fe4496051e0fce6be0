@@ -249,6 +249,24 @@
     },
     {
       "key": {
+        "uuid": "3c368a16_103943c7",
+        "filename": "src/objects/synthetic-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2019-07-02T20:36:22Z",
+      "side": 1,
+      "message": "I went ahead and switched it to return a MaybeLocal\u003cValue\u003e, returning an empty MaybeLocal for the failure case.",
+      "parentUuid": "12f53b3f_e77fc4c3",
+      "revId": "3a25d496f67b4d19b8e6f6fe4496051e0fce6be0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d15cb84_432592be",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 1
