@@ -2643,8 +2643,16 @@ class RepresentationSelector {
       }
       case IrOpcode::kSpeculativeBigIntAdd: {
         const auto& p = BigIntOperationParametersOf(node->op());
-        VisitBinop(node, UseInfo::CheckedBigIntAsTaggedPointer(p.feedback()),
-                   MachineRepresentation::kTaggedPointer);
+        if (truncation.IsUsedAsWord64()) {
+          VisitBinop(node, UseInfo::TruncatedBigIntAsWord64(),
+                     MachineRepresentation::kWord64);
+          if (lower()) {
+            ChangeToPureOp(node, lowering->machine()->Int64Add());
+          }
+        } else {
+          VisitBinop(node, UseInfo::CheckedBigIntAsTaggedPointer(p.feedback()),
+                     MachineRepresentation::kTaggedPointer);
+        }
         return;
       }
       case IrOpcode::kStringConcat: {
@@ -3583,7 +3591,7 @@ SimplifiedLowering::SimplifiedLowering(JSGraph* jsgraph, JSHeapBroker* broker,
       poisoning_level_(poisoning_level) {}
 
 void SimplifiedLowering::LowerAllNodes() {
-  RepresentationChanger changer(jsgraph(), jsgraph()->isolate());
+  RepresentationChanger changer(jsgraph(), broker_, jsgraph()->isolate());
   RepresentationSelector selector(jsgraph(), broker_, zone_, &changer,
                                   source_positions_, node_origins_);
   selector.Run(this);

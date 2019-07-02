@@ -137,9 +137,12 @@ bool IsWord(MachineRepresentation rep) {
 
 }  // namespace
 
-RepresentationChanger::RepresentationChanger(JSGraph* jsgraph, Isolate* isolate)
+RepresentationChanger::RepresentationChanger(JSGraph* jsgraph,
+                                             JSHeapBroker* broker,
+                                             Isolate* isolate)
     : cache_(TypeCache::Get()),
       jsgraph_(jsgraph),
+      broker_(broker),
       isolate_(isolate),
       testing_type_errors_(false),
       type_error_(false) {}
@@ -1278,6 +1281,14 @@ Node* RepresentationChanger::GetWord64RepresentationFor(
       }
       break;
     }
+    case IrOpcode::kHeapConstant: {
+      HeapObjectMatcher m(node);
+      if (m.HasValue() && m.Ref(broker_).IsBigInt()) {
+        auto bigint = m.Ref(broker_).AsBigInt();
+        return jsgraph()->Int64Constant(bigint.AsInt64());
+      }
+      break;
+    }
     default:
       break;
   }
@@ -1360,6 +1371,11 @@ Node* RepresentationChanger::GetWord64RepresentationFor(
     if (IsAnyCompressed(output_rep)) {
       node = InsertChangeCompressedToTagged(node);
     }
+    op = simplified()->TruncateBigIntToUint64();
+  } else if ((IsAnyTagged(output_rep) || IsAnyCompressed(output_rep)) &&
+             use_info.type_check() == TypeCheckKind::kBigInt) {
+    node = GetTaggedPointerRepresentationFor(node, output_rep, output_type,
+                                             use_node, use_info);
     op = simplified()->TruncateBigIntToUint64();
   } else if (CanBeTaggedPointer(output_rep)) {
     if (output_type.Is(cache_->kInt64)) {
