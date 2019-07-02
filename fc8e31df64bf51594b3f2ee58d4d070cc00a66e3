@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91f0a1ac_3b604307",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2100,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-07-02T20:30:46Z",
+      "side": 1,
+      "message": "Thanks for writing the test, but could we keep the existing test in addition to the one added here? As I mentioned in the bug, this used to catch failure cases for the Scalar lowering pass so I think there\u0027s use in having it here. We decided to just run all the tests on all architectures/passes when the lowering tests were merged with the regular SIMD tests.",
+      "revId": "fc8e31df64bf51594b3f2ee58d4d070cc00a66e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
