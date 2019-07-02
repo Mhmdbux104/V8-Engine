@@ -281,6 +281,30 @@
       "revId": "d41522023ae94fa05f5fe6917903787a13460cdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe8fc75a_38e54a51",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1213,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-02T15:39:12Z",
+      "side": 1,
+      "message": "Ack. Works as well. Thanks for testing.",
+      "parentUuid": "acf5f8b5_d81b091c",
+      "range": {
+        "startLine": 1212,
+        "startChar": 0,
+        "endLine": 1213,
+        "endChar": 71
+      },
+      "revId": "d41522023ae94fa05f5fe6917903787a13460cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
