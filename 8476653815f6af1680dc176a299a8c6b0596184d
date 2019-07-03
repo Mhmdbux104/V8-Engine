@@ -25,6 +25,75 @@
     },
     {
       "key": {
+        "uuid": "9326b757_9b9252cf",
+        "filename": "test/wasm-api-tests/callbacks.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-07-03T10:57:14Z",
+      "side": 1,
+      "message": "Why do you check {result} for {nullptr} here but dereference it in the next line?\n\nUpdate: I slipped over {result} vs. {results} here. What result other than {nullprt} could it be? Could you return some other token as the expexted behavior?",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 22
+      },
+      "revId": "8476653815f6af1680dc176a299a8c6b0596184d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c637a24_aef13ea9",
+        "filename": "test/wasm-api-tests/finalize.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-07-03T10:57:14Z",
+      "side": 1,
+      "message": "Since this definition is within an anonymous namespace, {static} here is not necessary. Or is there a reason for it that I don\u0027t see?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 6
+      },
+      "revId": "8476653815f6af1680dc176a299a8c6b0596184d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9282ba6_06a5278a",
+        "filename": "test/wasm-api-tests/finalize.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-07-03T10:57:14Z",
+      "side": 1,
+      "message": "Why is this the expected value?\n\nUpdate: I see now where this is coming from. Maybe you can think of a ways to make this test more obvious to understand. Part of my problem might has been that I was not familiar with {set_host_info}.",
+      "range": {
+        "startLine": 60,
+        "startChar": 31,
+        "endLine": 60,
+        "endChar": 68
+      },
+      "revId": "8476653815f6af1680dc176a299a8c6b0596184d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e4ac653f_4fd1a8d8",
         "filename": "test/wasm-api-tests/wasm-api-test.h",
         "patchSetId": 2
@@ -36,6 +105,30 @@
       "writtenOn": "2019-07-03T08:52:27Z",
       "side": 1,
       "message": "The code in this file is almost entirely moved over from callbacks.cc, with the following exceptions:\n- \"using ::wasm::Foreign\" is new\n- \"Compile()\" was split out of \"Instantiate()\"\n- \"Shutdown()\" and \"module()\" are new",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "8476653815f6af1680dc176a299a8c6b0596184d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f1575ce_251b5cb8",
+        "filename": "test/wasm-api-tests/wasm-api-test.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-07-03T10:57:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e4ac653f_4fd1a8d8",
       "range": {
         "startLine": 1,
         "startChar": 0,
