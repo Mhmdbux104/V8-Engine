@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "470d64bd_40fbbf36",
+        "filename": "src/wasm/wasm-module-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-07-03T14:12:43Z",
+      "side": 1,
+      "message": "I just saw that {AddGlobal} does not return the actual global index but only the global index if no imported globals existed. If you think that we will ever use the wasm-module-builder for slightly more sophisticated tests, then we should fix this.",
+      "range": {
+        "startLine": 234,
+        "startChar": 2,
+        "endLine": 234,
+        "endChar": 10
+      },
+      "revId": "b721e1cbf11da9616bd38dee31341f52fd5585cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09ebb7e1_7e411532",
+        "filename": "src/wasm/wasm-module-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-07-03T14:12:43Z",
+      "side": 1,
+      "message": "Personally I would prefer not to have a default parameter here. There are not many callers anyways.",
+      "range": {
+        "startLine": 237,
+        "startChar": 42,
+        "endLine": 237,
+        "endChar": 50
+      },
+      "revId": "b721e1cbf11da9616bd38dee31341f52fd5585cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "613b9759_6811ac7e",
+        "filename": "src/wasm/wasm-module-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-07-03T14:12:43Z",
+      "side": 1,
+      "message": "Since {AddGlobal} returns the index, I think this function should do the same.",
+      "range": {
+        "startLine": 244,
+        "startChar": 2,
+        "endLine": 244,
+        "endChar": 6
+      },
+      "revId": "b721e1cbf11da9616bd38dee31341f52fd5585cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93aaf405_aacbe2af",
+        "filename": "test/wasm-api-tests/callbacks.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-07-03T14:12:43Z",
+      "side": 1,
+      "message": "Is this function really needed?",
+      "revId": "b721e1cbf11da9616bd38dee31341f52fd5585cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77a291ac_0b49f34f",
+        "filename": "test/wasm-api-tests/globals.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-07-03T14:12:43Z",
+      "side": 1,
+      "message": "These functions should return the actual global index.",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 28
+      },
+      "revId": "b721e1cbf11da9616bd38dee31341f52fd5585cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a989442_299a7238",
+        "filename": "test/wasm-api-tests/globals.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-07-03T14:12:43Z",
+      "side": 1,
+      "message": "Here we should actually use the index returned above by the {AddGlobal} functions.",
+      "range": {
+        "startLine": 37,
+        "startChar": 33,
+        "endLine": 37,
+        "endChar": 34
+      },
+      "revId": "b721e1cbf11da9616bd38dee31341f52fd5585cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8de1b4e2_e3f21f76",
+        "filename": "test/wasm-api-tests/globals.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-07-03T14:12:43Z",
+      "side": 1,
+      "message": "Interesting way to get all the exports. Originally I was surprised, but maybe it makes sense...",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 15
+      },
+      "revId": "b721e1cbf11da9616bd38dee31341f52fd5585cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
