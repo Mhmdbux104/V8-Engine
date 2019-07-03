@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc1e18ba_6430e61d",
+        "filename": "include/v8.h",
+        "patchSetId": 50
+      },
+      "lineNbr": 4786,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-07-03T11:15:55Z",
+      "side": 1,
+      "message": "Does this have to be inline, or can this be in api.cc? Having it inline would break the ABI every time we change this implementation.",
+      "range": {
+        "startLine": 4786,
+        "startChar": 25,
+        "endLine": 4786,
+        "endChar": 54
+      },
+      "revId": "e379bd3933809ea6f827a91dbbcecbb4b2a60771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81be6d57_789cea3a",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-07-03T11:15:55Z",
+      "side": 1,
+      "message": "I don\u0027t think this can happen. I think we should be able to DCHECK that backing_store is a valid backing store which we previously deserialized.",
+      "range": {
+        "startLine": 299,
+        "startChar": 23,
+        "endLine": 299,
+        "endChar": 33
+      },
+      "revId": "e379bd3933809ea6f827a91dbbcecbb4b2a60771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
