@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "4e0718e9_89650fa5",
+        "filename": "test/wasm-api-tests/callbacks.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-07-03T11:33:58Z",
+      "side": 1,
+      "message": "It could be a trap (see declaration on line 112). I can\u0027t change the behavior because that\u0027s part of the Wasm C API, but I can rename the variable to \"trap\" to make this clearer.",
+      "parentUuid": "9326b757_9b9252cf",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 22
+      },
+      "revId": "8476653815f6af1680dc176a299a8c6b0596184d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c637a24_aef13ea9",
         "filename": "test/wasm-api-tests/finalize.cc",
         "patchSetId": 2
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "8f10e1df_c6b33182",
+        "filename": "test/wasm-api-tests/finalize.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-07-03T11:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c637a24_aef13ea9",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 6
+      },
+      "revId": "8476653815f6af1680dc176a299a8c6b0596184d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9282ba6_06a5278a",
         "filename": "test/wasm-api-tests/finalize.cc",
         "patchSetId": 2
@@ -91,6 +139,30 @@
       "revId": "8476653815f6af1680dc176a299a8c6b0596184d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efe2e2b7_376f15d2",
+        "filename": "test/wasm-api-tests/finalize.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-07-03T11:33:58Z",
+      "side": 1,
+      "message": "I added an explaining comment. Good enough?",
+      "parentUuid": "d9282ba6_06a5278a",
+      "range": {
+        "startLine": 60,
+        "startChar": 31,
+        "endLine": 60,
+        "endChar": 68
+      },
+      "revId": "8476653815f6af1680dc176a299a8c6b0596184d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
