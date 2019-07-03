@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cc542204_908983bd",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-07-03T09:23:32Z",
+      "side": 1,
+      "message": "Right, this only the GC\u0027s estimate of external memory.",
+      "parentUuid": "73dd369f_945b5752",
+      "revId": "822184fb36fd301da35ec0fb6dc7ffac1fd4bb06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "18d660a7_dd4f4ea3",
         "filename": "src/objects/backing-store.cc",
         "patchSetId": 49
@@ -30,6 +48,24 @@
       "writtenOn": "2019-07-03T08:00:29Z",
       "side": 1,
       "message": "A couple of things here - \n\n1. Because AddSharedWasmMemoryObject is called during the creation of every shared wasm memory object, and this is a linked list, we will have duplicated every time a memory is importer/exported even in the same isolate and is not shared across threads. Is that intended? \n\n2. I would be more comfortable here if scope_lock applies to the portion above that creates the entry as well, I\u0027m unsure about how to reason about this when two threads are racing to create a new shared memory object.",
+      "revId": "822184fb36fd301da35ec0fb6dc7ffac1fd4bb06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7493ee3f_c81d5810",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-07-03T09:23:32Z",
+      "side": 1,
+      "message": "1. The invariant is that every (shared) memory object needs to be registered with its backing store. Since this only happens in the construction of the shared memory object itself, there should be no duplicates.\n\n2. The mutex protects the global store registry, and by extension, all the lists hanging off shared backing stores. Handles, and especially global handles, are isolate-specific, so the creation of an entry does not touch anything shared across isolates, which means the lock would not be unnecessary. Two threads cannot race to create a shared memory object--they each create their own. The race would be on inserting the entry into the list, which is what the mutex protects.",
+      "parentUuid": "18d660a7_dd4f4ea3",
       "revId": "822184fb36fd301da35ec0fb6dc7ffac1fd4bb06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "557c1436_b01053ff",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-07-03T09:23:32Z",
+      "side": 1,
+      "message": "An interrupt is not triggered on the isolate that calls this method, only on the other isolates that have memory objects that are attached to this backing store. I suppose it would be possible to also a trigger an interrupt on this isolate to update memory objects in this isolate too, but I think that would make it possible to observe a stale length within this isolate after the grow operation completes, but before the interrupt is handled.\n\nThis way ensures that all memory objects in this isolate are updated before this method returns, while the interrupts ensure the other isolates will eventually see the update.",
+      "parentUuid": "b4a2f394_c238663d",
+      "revId": "822184fb36fd301da35ec0fb6dc7ffac1fd4bb06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ff781fa9_3b51ce03",
         "filename": "src/objects/backing-store.cc",
         "patchSetId": 49
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "141272da_879ce91c",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-07-03T09:23:32Z",
+      "side": 1,
+      "message": "The length in the backing store has already been updated before broadcasting the update, so by the time this method is called to handle an interrupt, new objects in other isolates would be created with the new length.",
+      "parentUuid": "ff781fa9_3b51ce03",
+      "revId": "822184fb36fd301da35ec0fb6dc7ffac1fd4bb06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2f37437f_4e6877e6",
         "filename": "src/wasm/module-instantiate.cc",
         "patchSetId": 49
@@ -81,6 +153,24 @@
       "writtenOn": "2019-07-03T08:00:29Z",
       "side": 1,
       "message": "As the range error is the same for both shared/unshared memory the error description should just be wasm memory.",
+      "revId": "822184fb36fd301da35ec0fb6dc7ffac1fd4bb06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc48a69f_85c9ef61",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 1385,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-07-03T09:23:32Z",
+      "side": 1,
+      "message": "Good catch. Done.",
+      "parentUuid": "2f37437f_4e6877e6",
       "revId": "822184fb36fd301da35ec0fb6dc7ffac1fd4bb06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
