@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7239efe_13600b67",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1206,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-03T15:50:48Z",
+      "side": 1,
+      "message": "Why do we need to serialize prototype?",
+      "revId": "8a8d8e86eb8ffc5d87397b1e97843dbaea5c1de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb71cfdc_bbcc0501",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1209,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-03T15:50:48Z",
+      "side": 1,
+      "message": "Sorry Michael, I only realize this now: we shouldn\u0027t compute the access info if we already have one. How about replacing SetAccessInfoForThen with CreateAccessInfoForThen which only takes the map.\n\nSince it\u0027s specifically an access info for _loading_, I\u0027d also like to make that clear in the name. So how about Get-/CreateAccessInfoForLoadingThen?",
+      "revId": "8a8d8e86eb8ffc5d87397b1e97843dbaea5c1de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
