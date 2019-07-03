@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c19a74c2_2a4a6682",
+        "filename": "tools/mb/mb.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-07-03T13:49:09Z",
+      "side": 1,
+      "message": "I don\u0027t think this code is executed in V8-land...",
+      "range": {
+        "startLine": 406,
+        "startChar": 30,
+        "endLine": 406,
+        "endChar": 32
+      },
+      "revId": "1449e89722605cf8fb6c20ef4f8c56d3df67f13c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
