@@ -441,7 +441,17 @@ class FeedbackVectorRef : public HeapObjectRef {
 
   ObjectRef get(FeedbackSlot slot) const;
 
+  // Template objects may not be created at compilation time. This method
+  // wraps the retrieval of the template object and creates it if
+  // necessary.
+  JSArrayRef GetOrCreateTemplateObject(Handle<Object> description,
+                                       SharedFunctionInfoRef shared_info,
+                                       FeedbackSlot slot);
+
   void SerializeSlots();
+
+ private:
+  void set(FeedbackSlot slot, ObjectRef object);
 };
 
 class CallHandlerInfoRef : public HeapObjectRef {

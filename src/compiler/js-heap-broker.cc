@@ -26,6 +26,7 @@
 #include "src/objects/js-regexp-inl.h"
 #include "src/objects/module-inl.h"
 #include "src/objects/objects-inl.h"
+#include "src/objects/template-objects-inl.h"
 #include "src/objects/templates.h"
 #include "src/utils/boxed-float.h"
 #include "src/utils/utils.h"
@@ -1139,6 +1140,7 @@ FeedbackCellData::FeedbackCellData(JSHeapBroker* broker, ObjectData** storage,
 class FeedbackVectorData : public HeapObjectData {
  public:
   const ZoneVector<ObjectData*>& feedback() { return feedback_; }
+  ZoneVector<ObjectData*>& writeable_feedback() { return feedback_; }
 
   FeedbackVectorData(JSHeapBroker* broker, ObjectData** storage,
                      Handle<FeedbackVector> object);
@@ -2490,6 +2492,34 @@ ObjectRef FeedbackVectorRef::get(FeedbackSlot slot) const {
   }
   int i = FeedbackVector::GetIndex(slot);
   return ObjectRef(broker(), data()->AsFeedbackVector()->feedback().at(i));
+}
+
+JSArrayRef FeedbackVectorRef::GetOrCreateTemplateObject(
+    Handle<Object> description, SharedFunctionInfoRef shared_info,
+    FeedbackSlot slot) {
+  ObjectRef value = get(slot);
+  if (value.IsSmi()) {
+    Handle<TemplateObjectDescription> template_object_description =
+        Handle<TemplateObjectDescription>::cast(description);
+    Handle<JSArray> cached_value = TemplateObjectDescription::GetTemplateObject(
+        broker()->isolate(), broker()->native_context().object(),
+        template_object_description, shared_info.object(), slot.ToInt());
+    JSArrayRef cached_value_ref(broker(), cached_value);
+    set(slot, cached_value_ref);
+    return cached_value_ref;
+  }
+  CHECK(value.IsJSArray());
+  return value.AsJSArray();
+}
+
+void FeedbackVectorRef::set(FeedbackSlot slot, ObjectRef object) {
+  int i = FeedbackVector::GetIndex(slot);
+  Handle<FeedbackVector>::cast(this->object())->set(i, *object.object());
+  if (broker()->mode() == JSHeapBroker::kDisabled) {
+    return;
+  }
+  ObjectData* slot_value = broker()->GetOrCreateData(object.object());
+  data()->AsFeedbackVector()->writeable_feedback()[i] = slot_value;
 }
 
 double JSObjectRef::RawFastDoublePropertyAt(FieldIndex index) const {

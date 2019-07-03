@@ -537,6 +537,20 @@ void SerializerForBackgroundCompilation::VisitGetSuperConstructor(
   }
 }
 
+void SerializerForBackgroundCompilation::VisitGetTemplateObject(
+    BytecodeArrayIterator* iterator) {
+  Handle<Object> description =
+      iterator->GetConstantForIndexOperand(0, broker()->isolate());
+  FeedbackSlot slot = iterator->GetSlotOperand(1);
+  FeedbackVectorRef feedback_vector(
+      broker(), environment()->function().feedback_vector());
+  SharedFunctionInfoRef shared(broker(), environment()->function().shared());
+  JSArrayRef cached_value_ref =
+      feedback_vector.GetOrCreateTemplateObject(description, shared, slot);
+  environment()->accumulator_hints().Clear();
+  environment()->accumulator_hints().AddConstant(cached_value_ref.object());
+}
+
 void SerializerForBackgroundCompilation::VisitLdaTrue(
     BytecodeArrayIterator* iterator) {
   environment()->accumulator_hints().Clear();
