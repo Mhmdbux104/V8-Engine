@@ -49,6 +49,29 @@
     },
     {
       "key": {
+        "uuid": "c79338e4_af326a6e",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-07-03T14:49:55Z",
+      "side": 1,
+      "message": "Although the bit patterns are the same, could we consistently use AsUint64 to express intention?",
+      "range": {
+        "startLine": 521,
+        "startChar": 10,
+        "endLine": 521,
+        "endChar": 17
+      },
+      "revId": "4c5b6e283137eaa1ae9d41f404bb2bdde08503ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b9870435_ff95c752",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 1
@@ -128,6 +151,29 @@
       "revId": "4c5b6e283137eaa1ae9d41f404bb2bdde08503ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e10ede3_22755dc7",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1376,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-07-03T14:49:55Z",
+      "side": 1,
+      "message": "At this point, it should always be the case that use_info.truncation().IsUsedAsWord64() and we need to check that here as well.\n\nAlso do this in the case above.",
+      "range": {
+        "startLine": 1376,
+        "startChar": 13,
+        "endLine": 1376,
+        "endChar": 60
+      },
+      "revId": "4c5b6e283137eaa1ae9d41f404bb2bdde08503ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
