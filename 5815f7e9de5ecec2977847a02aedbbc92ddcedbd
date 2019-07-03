@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a2bccec_101f4faf",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-03T13:40:31Z",
+      "side": 1,
+      "message": "Maybe as a follow-up CL, but it shouldn\u0027t be hard to add GetKind to the FeedbackVectorRef.",
+      "range": {
+        "startLine": 1380,
+        "startChar": 53,
+        "endLine": 1380,
+        "endChar": 60
+      },
+      "revId": "5815f7e9de5ecec2977847a02aedbbc92ddcedbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ee7031d_8d6ed481",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1469,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-03T13:40:31Z",
+      "side": 1,
+      "message": "I believe you could create a Constant from a Ref as well, so this is redundant.",
+      "range": {
+        "startLine": 1469,
+        "startChar": 55,
+        "endLine": 1469,
+        "endChar": 61
+      },
+      "revId": "5815f7e9de5ecec2977847a02aedbbc92ddcedbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88f94148_9140b941",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2502,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-03T13:40:31Z",
+      "side": 1,
+      "message": "This Handle allocations looks like we need to check for the broker mode at the beginning of this function, e.g. that it\u0027s !\u003d Serialized.",
+      "range": {
+        "startLine": 2502,
+        "startChar": 4,
+        "endLine": 2502,
+        "endChar": 10
+      },
+      "revId": "5815f7e9de5ecec2977847a02aedbbc92ddcedbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "476ed5cd_6ce14dc1",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2518,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-03T13:40:31Z",
+      "side": 1,
+      "message": "When is this a valid case?",
+      "range": {
+        "startLine": 2518,
+        "startChar": 2,
+        "endLine": 2518,
+        "endChar": 4
+      },
+      "revId": "5815f7e9de5ecec2977847a02aedbbc92ddcedbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
