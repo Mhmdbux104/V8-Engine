@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6ea9392_a591972f",
+        "filename": "test/wasm-api-tests/callbacks.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-07-03T08:52:27Z",
+      "side": 1,
+      "message": "All the changes in this file are just shuffling code around: mostly to the new header file, and a few things within this file to improve locality.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "8476653815f6af1680dc176a299a8c6b0596184d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4ac653f_4fd1a8d8",
+        "filename": "test/wasm-api-tests/wasm-api-test.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-07-03T08:52:27Z",
+      "side": 1,
+      "message": "The code in this file is almost entirely moved over from callbacks.cc, with the following exceptions:\n- \"using ::wasm::Foreign\" is new\n- \"Compile()\" was split out of \"Instantiate()\"\n- \"Shutdown()\" and \"module()\" are new",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "8476653815f6af1680dc176a299a8c6b0596184d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
