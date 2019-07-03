@@ -411,7 +411,8 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
 
   {
     Handle<FixedArray> tables = isolate_->factory()->NewFixedArray(table_count);
-    for (int i = 0; i < table_count; ++i) {
+    // Table 0 is handled specially.
+    for (int i = 1; i < table_count; ++i) {
       const WasmTable& table = module_->tables[i];
       if (table.type == kWasmAnyFunc) {
         Handle<WasmIndirectFunctionTable> table_obj =
