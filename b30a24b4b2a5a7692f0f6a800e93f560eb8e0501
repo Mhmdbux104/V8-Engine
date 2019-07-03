@@ -34,6 +34,24 @@
       "revId": "b30a24b4b2a5a7692f0f6a800e93f560eb8e0501",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19429e96_f0501163",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-generic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-03T10:41:14Z",
+      "side": 1,
+      "message": "Ack, I\u0027m okay with adding this section, I just wonder whether Chrome would want this globally as well. Could you add the link in the comment?",
+      "parentUuid": "aab447cd_3b5f739a",
+      "revId": "b30a24b4b2a5a7692f0f6a800e93f560eb8e0501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
