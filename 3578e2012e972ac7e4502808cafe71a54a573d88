@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "47af91ec_f229de29",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3888,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-03T12:45:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d83ced75_3c596662",
+      "revId": "3578e2012e972ac7e4502808cafe71a54a573d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2eb1b36_2f7d357b",
         "filename": "src/compiler/js-native-context-specialization.cc",
         "patchSetId": 7
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "a70f3252_4fb9687e",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-03T12:45:40Z",
+      "side": 1,
+      "message": "Very elegant, thanks!",
+      "parentUuid": "a2eb1b36_2f7d357b",
+      "revId": "3578e2012e972ac7e4502808cafe71a54a573d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c775d30_0337b5f3",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 7
@@ -50,6 +86,24 @@
       "revId": "3578e2012e972ac7e4502808cafe71a54a573d88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ef48a91_2f4cc564",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-03T12:45:40Z",
+      "side": 1,
+      "message": "Okay, I see, thanks.",
+      "parentUuid": "9c775d30_0337b5f3",
+      "revId": "3578e2012e972ac7e4502808cafe71a54a573d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
