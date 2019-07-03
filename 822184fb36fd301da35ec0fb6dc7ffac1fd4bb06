@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "d5d0add4_0da349f0",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-07-03T22:03:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cc542204_908983bd",
+      "revId": "822184fb36fd301da35ec0fb6dc7ffac1fd4bb06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18d660a7_dd4f4ea3",
         "filename": "src/objects/backing-store.cc",
         "patchSetId": 49
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "1. The invariant is that every (shared) memory object needs to be registered with its backing store. Since this only happens in the construction of the shared memory object itself, there should be no duplicates.\n\n2. The mutex protects the global store registry, and by extension, all the lists hanging off shared backing stores. Handles, and especially global handles, are isolate-specific, so the creation of an entry does not touch anything shared across isolates, which means the lock would not be unnecessary. Two threads cannot race to create a shared memory object--they each create their own. The race would be on inserting the entry into the list, which is what the mutex protects.",
       "parentUuid": "18d660a7_dd4f4ea3",
+      "revId": "822184fb36fd301da35ec0fb6dc7ffac1fd4bb06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21a654af_4397ee1d",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-07-03T22:03:44Z",
+      "side": 1,
+      "message": "Thanks for clarifying.",
+      "parentUuid": "7493ee3f_c81d5810",
       "revId": "822184fb36fd301da35ec0fb6dc7ffac1fd4bb06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -107,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "e89d668b_dcff17d5",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-07-03T22:03:44Z",
+      "side": 1,
+      "message": "I meant trigger, and then immediately a call to HandleInterrupts() would update this instance as well without needing additional updates here. My minor concern with this is that the it\u0027s not intuitive that the broadcast method performs instance updates, and there is the instance update method below does that as well. Sharing this in a helper method that they both use would be okay too.",
+      "parentUuid": "557c1436_b01053ff",
+      "revId": "822184fb36fd301da35ec0fb6dc7ffac1fd4bb06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ff781fa9_3b51ce03",
         "filename": "src/objects/backing-store.cc",
         "patchSetId": 49
@@ -136,6 +190,24 @@
       "side": 1,
       "message": "The length in the backing store has already been updated before broadcasting the update, so by the time this method is called to handle an interrupt, new objects in other isolates would be created with the new length.",
       "parentUuid": "ff781fa9_3b51ce03",
+      "revId": "822184fb36fd301da35ec0fb6dc7ffac1fd4bb06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1a6a2f3_7e3d8899",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-07-03T22:03:44Z",
+      "side": 1,
+      "message": "Oh, of course, that makes sense. Hadn\u0027t thought it through.",
+      "parentUuid": "141272da_879ce91c",
       "revId": "822184fb36fd301da35ec0fb6dc7ffac1fd4bb06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
