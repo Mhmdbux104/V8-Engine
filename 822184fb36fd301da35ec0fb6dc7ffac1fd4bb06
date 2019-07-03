@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73dd369f_945b5752",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-07-03T08:00:29Z",
+      "side": 1,
+      "message": "There are histogram measurements for initial allocations, I\u0027m wondering if there should be more for size adjustments too? These can be added at a later time, just asking to make sure I understand how this is tracked - from what I can see this is only used to calculate memory pressure but doesn\u0027t change any other stats. Is that correct?",
+      "revId": "822184fb36fd301da35ec0fb6dc7ffac1fd4bb06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18d660a7_dd4f4ea3",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-07-03T08:00:29Z",
+      "side": 1,
+      "message": "A couple of things here - \n\n1. Because AddSharedWasmMemoryObject is called during the creation of every shared wasm memory object, and this is a linked list, we will have duplicated every time a memory is importer/exported even in the same isolate and is not shared across threads. Is that intended? \n\n2. I would be more comfortable here if scope_lock applies to the portion above that creates the entry as well, I\u0027m unsure about how to reason about this when two threads are racing to create a new shared memory object.",
+      "revId": "822184fb36fd301da35ec0fb6dc7ffac1fd4bb06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4a2f394_c238663d",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-07-03T08:00:29Z",
+      "side": 1,
+      "message": "If interrupts are handled after being triggered in wasm-objects.cc, then this could be handled in the Update method below without duplicating the code here, or since the memory objects/instances are already updated on this isolate this interrupt can be cleared on this isolate? Otherwise it seems like there would be duplicate updated - I get that it shouldn\u0027t matter when duplicated, so marking this as a nit.",
+      "revId": "822184fb36fd301da35ec0fb6dc7ffac1fd4bb06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff781fa9_3b51ce03",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-07-03T08:00:29Z",
+      "side": 1,
+      "message": "Could you clarify what you mean by relevant memory objects in this case? Are the memory objects from other isolates that may be created with the old size the ones that are not relevant?",
+      "revId": "822184fb36fd301da35ec0fb6dc7ffac1fd4bb06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f37437f_4e6877e6",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 1385,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-07-03T08:00:29Z",
+      "side": 1,
+      "message": "As the range error is the same for both shared/unshared memory the error description should just be wasm memory.",
+      "revId": "822184fb36fd301da35ec0fb6dc7ffac1fd4bb06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
