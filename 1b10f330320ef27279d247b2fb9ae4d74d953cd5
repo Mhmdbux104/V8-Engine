@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "98d1da81_dc22dd9c",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2453,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-07-03T18:35:54Z",
+      "side": 1,
+      "message": "Sounds good.",
+      "parentUuid": "d6332d4e_9fdc055a",
+      "range": {
+        "startLine": 2453,
+        "startChar": 8,
+        "endLine": 2453,
+        "endChar": 9
+      },
+      "revId": "1b10f330320ef27279d247b2fb9ae4d74d953cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4b090b49_872f646c",
         "filename": "src/wasm/wasm-opcodes.cc",
         "patchSetId": 7
@@ -84,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "a87b3420_b2e410d4",
+        "filename": "src/wasm/wasm-opcodes.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-07-03T18:35:54Z",
+      "side": 1,
+      "message": "Oh my bad, thanks for clarifying!",
+      "parentUuid": "52c22a63_f6744072",
+      "revId": "1b10f330320ef27279d247b2fb9ae4d74d953cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c43070c_f37d57bd",
         "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
         "patchSetId": 7
@@ -113,6 +155,24 @@
       "side": 1,
       "message": "What\u0027s the appropriate result for out of range shifts? All zeros? (based on the manual for psllq all zeros seems to be the case).",
       "parentUuid": "1c43070c_f37d57bd",
+      "revId": "1b10f330320ef27279d247b2fb9ae4d74d953cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fedc4f0_84abcc6b",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-07-03T18:35:54Z",
+      "side": 1,
+      "message": "All zeros is interesting, the other thing I was thinking of is that currently immediates greater than the lane size will be a validation fail - but should they be? With the SIMD instructions we are trying to emulate hardware so maybe deferring to the instruction is the right way to go - i.e. if the immediate is greater than the number of bits then the result should be all 0s because validation failures are expensive. We would also have to Spec this, so that\u0027s why this is more of a note.",
+      "parentUuid": "612d7c3a_49fd174f",
       "revId": "1b10f330320ef27279d247b2fb9ae4d74d953cd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
