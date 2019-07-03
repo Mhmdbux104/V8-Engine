@@ -16,6 +16,24 @@
       "revId": "47c97cfa4e4e53408da1bb3bd6808fd87fb3d764",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a00c8263_374990e7",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5969,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-03T08:58:48Z",
+      "side": 1,
+      "message": "Done. Yes, it is OK because no allocation happens. But I switched it to handlified code, since this is just a cast and doesn\u0027t require any additional handle allocation even when we change it to handlified. I did the same for {WasmExportedFunction} above and {WasmCapiFunction} below. Makes the code safer, good point.",
+      "parentUuid": "ee57c3d6_e0754c91",
+      "revId": "47c97cfa4e4e53408da1bb3bd6808fd87fb3d764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
