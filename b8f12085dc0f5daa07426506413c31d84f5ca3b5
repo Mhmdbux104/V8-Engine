@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ba4858d_b1730b30",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2505,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-07-03T21:20:32Z",
+      "side": 1,
+      "message": "Looks like this is overwriting the src register, the operation should leave the src register untouched, because this register has the input, and overwriting this will lead to incorrect values for any subsequent instructions that may use this register. Looks like pminsq is AVX only, so you may have to use temp registers, or see if there\u0027s a different sequence that would work here.",
+      "revId": "b8f12085dc0f5daa07426506413c31d84f5ca3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "458f9df3_3c2538bf",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2525,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-07-03T21:20:32Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "b8f12085dc0f5daa07426506413c31d84f5ca3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a407b9e7_71fc0b2c",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2542,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-07-03T21:20:32Z",
+      "side": 1,
+      "message": "Here, and below as well.",
+      "revId": "b8f12085dc0f5daa07426506413c31d84f5ca3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
