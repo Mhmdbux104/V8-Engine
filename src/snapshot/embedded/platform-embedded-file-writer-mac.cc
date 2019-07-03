@@ -98,7 +98,13 @@ void PlatformEmbeddedFileWriterMac::DeclareExternalFilename(
   fprintf(fp_, ".file %d \"%s\"\n", fileid, filename);
 }
 
-void PlatformEmbeddedFileWriterMac::FileEpilogue() {}
+void PlatformEmbeddedFileWriterMac::FileEpilogue() {
+  // Omitting this section can imply an executable stack, which is usually
+  // a linker warning/error. C++ compilers add these automatically, but
+  // compiling assembly requires the .note.GNU-stack section to be inserted
+  // manually.
+  fprintf(fp_, ".section .note.GNU-stack,\"\",%%progbits\n");
+}
 
 int PlatformEmbeddedFileWriterMac::IndentedDataDirective(
     DataDirective directive) {
