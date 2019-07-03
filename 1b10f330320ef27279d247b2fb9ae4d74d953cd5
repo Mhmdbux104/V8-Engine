@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "8f1342d0_5d16d880",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2453,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-07-03T20:35:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98d1da81_dc22dd9c",
+      "range": {
+        "startLine": 2453,
+        "startChar": 8,
+        "endLine": 2453,
+        "endChar": 9
+      },
+      "revId": "1b10f330320ef27279d247b2fb9ae4d74d953cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b090b49_872f646c",
         "filename": "src/wasm/wasm-opcodes.cc",
         "patchSetId": 7
@@ -126,6 +150,24 @@
     },
     {
       "key": {
+        "uuid": "63873b74_34c9d587",
+        "filename": "src/wasm/wasm-opcodes.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-07-03T20:35:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a87b3420_b2e410d4",
+      "revId": "1b10f330320ef27279d247b2fb9ae4d74d953cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c43070c_f37d57bd",
         "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
         "patchSetId": 7
@@ -176,6 +218,24 @@
       "revId": "1b10f330320ef27279d247b2fb9ae4d74d953cd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "058ab1b4_2acb054b",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-07-03T20:35:33Z",
+      "side": 1,
+      "message": "Resolving this, this should be spec and discussed, tracking issue is https://github.com/WebAssembly/simd/issues/52",
+      "parentUuid": "5fedc4f0_84abcc6b",
+      "revId": "1b10f330320ef27279d247b2fb9ae4d74d953cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
