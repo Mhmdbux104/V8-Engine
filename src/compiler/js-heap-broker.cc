@@ -512,6 +512,18 @@ class HeapNumberData : public HeapObjectData {
   double const value_;
 };
 
+class BigIntData : public HeapObjectData {
+ public:
+  BigIntData(JSHeapBroker* broker, ObjectData** storage, Handle<BigInt> object)
+      : HeapObjectData(broker, storage, object),
+        as_int64_(object->AsInt64(nullptr)) {}
+
+  int64_t AsInt64() const { return as_int64_; }
+
+ private:
+  int64_t as_int64_;
+};
+
 class MutableHeapNumberData : public HeapObjectData {
  public:
   MutableHeapNumberData(JSHeapBroker* broker, ObjectData** storage,
@@ -3190,6 +3202,11 @@ double HeapNumberRef::value() const {
 double MutableHeapNumberRef::value() const {
   IF_BROKER_DISABLED_ACCESS_HANDLE_C(MutableHeapNumber, value);
   return data()->AsMutableHeapNumber()->value();
+}
+
+int64_t BigIntRef::AsInt64() const {
+  IF_BROKER_DISABLED_ACCESS_HANDLE_C(BigInt, AsInt64);
+  return data()->AsBigInt()->AsInt64();
 }
 
 CellRef SourceTextModuleRef::GetCell(int cell_index) const {
