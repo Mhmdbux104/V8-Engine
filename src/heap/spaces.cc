@@ -726,6 +726,7 @@ MemoryChunk* MemoryChunk::Initialize(Heap* heap, Address base, size_t size,
   chunk->external_backing_store_bytes_
       [ExternalBackingStoreType::kExternalString] = 0;
 
+  chunk->categories_ = new FreeListCategory*[kNumberOfCategories];
   for (int i = kFirstCategory; i < kNumberOfCategories; i++) {
     chunk->categories_[i] = nullptr;
   }
@@ -1416,6 +1417,8 @@ void MemoryChunk::ReleaseAllAllocatedMemory() {
     Page* page = static_cast<Page*>(this);
     page->ReleaseFreeListCategories();
   }
+  delete[] categories_;
+  categories_ = nullptr;
 }
 
 static SlotSet* AllocateAndInitializeSlotSet(size_t size, Address page_start) {
@@ -1741,17 +1744,10 @@ Page* PagedSpace::RemovePageSafe(int size_in_bytes) {
   // categories.
   const int minimum_category =
       static_cast<int>(FreeList::SelectFreeListCategoryType(size_in_bytes));
-  Page* page = free_list()->GetPageForCategoryType(kHuge);
-  if (!page && static_cast<int>(kLarge) >= minimum_category)
-    page = free_list()->GetPageForCategoryType(kLarge);
-  if (!page && static_cast<int>(kMedium) >= minimum_category)
-    page = free_list()->GetPageForCategoryType(kMedium);
-  if (!page && static_cast<int>(kSmall) >= minimum_category)
-    page = free_list()->GetPageForCategoryType(kSmall);
-  if (!page && static_cast<int>(kTiny) >= minimum_category)
-    page = free_list()->GetPageForCategoryType(kTiny);
-  if (!page && static_cast<int>(kTiniest) >= minimum_category)
-    page = free_list()->GetPageForCategoryType(kTiniest);
+  Page* page = free_list()->GetPageForCategoryType(kLastCategory);
+  for (int cat = kLastCategory - 1; !page && cat >= minimum_category; cat--) {
+    page = free_list()->GetPageForCategoryType(cat);
+  }
   if (!page) return nullptr;
   RemovePage(page);
   return page;
@@ -3026,13 +3022,22 @@ void FreeListCategory::Relink() {
   owner()->AddCategory(this);
 }
 
+int kNumberOfCategories;
+size_t* kCategoriesMax;
+
+FreeListCategoryType kLastCategory;
+
 FreeList::FreeList() : wasted_bytes_(0) {
+  DCHECK_NE(kNumberOfCategories, 0);
+  DCHECK_NOT_NULL(kCategoriesMax);
+  categories_ = new FreeListCategory*[kNumberOfCategories];
   for (int i = kFirstCategory; i < kNumberOfCategories; i++) {
     categories_[i] = nullptr;
   }
   Reset();
 }
 
+FreeList::~FreeList() { delete[] categories_; }
 
 void FreeList::Reset() {
   ForAllFreeListCategories(
@@ -3104,7 +3109,7 @@ FreeSpace FreeList::Allocate(size_t size_in_bytes, size_t* node_size) {
   // size of a free list category. This operation is constant time.
   FreeListCategoryType type =
       SelectFastAllocationFreeListCategoryType(size_in_bytes);
-  for (int i = type; i < kHuge && node.is_null(); i++) {
+  for (int i = type; i < kLastCategory && node.is_null(); i++) {
     node = TryFindNodeIn(static_cast<FreeListCategoryType>(i), size_in_bytes,
                          node_size);
   }
@@ -3112,17 +3117,17 @@ FreeSpace FreeList::Allocate(size_t size_in_bytes, size_t* node_size) {
   if (node.is_null()) {
     // Next search the huge list for free list nodes. This takes linear time in
     // the number of huge elements.
-    node = SearchForNodeInList(kHuge, node_size, size_in_bytes);
+    node = SearchForNodeInList(kLastCategory, node_size, size_in_bytes);
   }
 
-  if (node.is_null() && type != kHuge) {
+  if (node.is_null() && type != kLastCategory) {
     // We didn't find anything in the huge list.
     type = SelectFreeListCategoryType(size_in_bytes);
 
-    if (type == kTiniest) {
+    if (type == kFirstCategory) {
       // For this tiniest object, the tiny list hasn't been searched yet.
       // Now searching the tiny list.
-      node = TryFindNodeIn(kTiny, size_in_bytes, node_size);
+      node = TryFindNodeIn(kFirstCategory + 1, size_in_bytes, node_size);
     }
 
     if (node.is_null()) {

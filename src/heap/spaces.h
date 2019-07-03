@@ -119,19 +119,7 @@ class Space;
 #define DCHECK_CODEOBJECT_SIZE(size, code_space) \
   DCHECK((0 < size) && (size <= code_space->AreaSize()))
 
-enum FreeListCategoryType {
-  kTiniest,
-  kTiny,
-  kSmall,
-  kMedium,
-  kLarge,
-  kHuge,
-
-  kFirstCategory = kTiniest,
-  kLastCategory = kHuge,
-  kNumberOfCategories = kLastCategory + 1,
-  kInvalidCategory
-};
+typedef int FreeListCategoryType;
 
 enum FreeMode { kLinkCategory, kDoNotLinkCategory };
 
@@ -142,6 +130,18 @@ enum RememberedSetType {
   OLD_TO_OLD,
   NUMBER_OF_REMEMBERED_SET_TYPES = OLD_TO_OLD + 1
 };
+
+// The number of categories and their boundaries can be adjusted by modifying
+// the variables |kNumberOfCategories| and |_kCategoriesMax_|. No other
+// changes to the code are required.
+extern int kNumberOfCategories;
+extern size_t* kCategoriesMax;
+
+// kLastCategory will be initialized to kNumberOfCategories-1.
+extern FreeListCategoryType kLastCategory;
+
+static const FreeListCategoryType kFirstCategory = 0;
+static const FreeListCategoryType kInvalidCategory = -1;
 
 // A free list category maintains a linked list of free memory blocks.
 class FreeListCategory {
@@ -409,9 +409,8 @@ class MemoryChunk {
       + kSizetSize              // size_t allocated_bytes_
       + kSizetSize              // size_t wasted_memory_
       + kSystemPointerSize * 2  // base::ListNode
-      + kSystemPointerSize * kNumberOfCategories
-      // FreeListCategory categories_[kNumberOfCategories]
-      + kSystemPointerSize  // LocalArrayBufferTracker* local_tracker_
+      + kSystemPointerSize      // FreeListCategory** categories_
+      + kSystemPointerSize      // LocalArrayBufferTracker* local_tracker_
       + kIntptrSize  // std::atomic<intptr_t> young_generation_live_byte_count_
       + kSystemPointerSize   // Bitmap* young_generation_bitmap_
       + kSystemPointerSize;  // CodeObjectRegistry* code_object_registry_
@@ -806,7 +805,7 @@ class MemoryChunk {
 
   base::ListNode<MemoryChunk> list_node_;
 
-  FreeListCategory* categories_[kNumberOfCategories];
+  FreeListCategory** categories_;
 
   LocalArrayBufferTracker* local_tracker_;
 
@@ -1797,41 +1796,43 @@ class AllocationStats {
 //   larger. Empty pages are also added to this list.
 class FreeList {
  public:
+  // This method initializes the number of freelists and their sizes.
+  // It _must_ be called before allocating any freelist.
+  static void ConfigureFreeList() {
+    kNumberOfCategories = 6;
+    kCategoriesMax = new size_t[kNumberOfCategories]{
+        0xa * kTaggedSize,    0x1f * kTaggedSize,
+        0xff * kTaggedSize,   0x7ff * kTaggedSize,
+        0x1fff * kTaggedSize, static_cast<size_t>(Page::kPageSize)};
+
+    kLastCategory = kNumberOfCategories - 1;
+  }
+
   // This method returns how much memory can be allocated after freeing
   // maximum_freed memory.
   static inline size_t GuaranteedAllocatable(size_t maximum_freed) {
-    if (maximum_freed <= kTiniestListMax) {
-      // Since we are not iterating over all list entries, we cannot guarantee
-      // that we can find the maximum freed block in that free list.
+    if (maximum_freed <= kCategoriesMax[0]) {
       return 0;
-    } else if (maximum_freed <= kTinyListMax) {
-      return kTinyAllocationMax;
-    } else if (maximum_freed <= kSmallListMax) {
-      return kSmallAllocationMax;
-    } else if (maximum_freed <= kMediumListMax) {
-      return kMediumAllocationMax;
-    } else if (maximum_freed <= kLargeListMax) {
-      return kLargeAllocationMax;
+    }
+    for (int cat = kFirstCategory + 1; cat < kLastCategory; cat++) {
+      if (maximum_freed <= kCategoriesMax[cat]) {
+        return kCategoriesMax[cat - 1];
+      }
     }
     return maximum_freed;
   }
 
   static FreeListCategoryType SelectFreeListCategoryType(size_t size_in_bytes) {
-    if (size_in_bytes <= kTiniestListMax) {
-      return kTiniest;
-    } else if (size_in_bytes <= kTinyListMax) {
-      return kTiny;
-    } else if (size_in_bytes <= kSmallListMax) {
-      return kSmall;
-    } else if (size_in_bytes <= kMediumListMax) {
-      return kMedium;
-    } else if (size_in_bytes <= kLargeListMax) {
-      return kLarge;
+    for (int cat = kFirstCategory; cat < kLastCategory; cat++) {
+      if (size_in_bytes <= kCategoriesMax[cat]) {
+        return cat;
+      }
     }
-    return kHuge;
+    return kLastCategory;
   }
 
   FreeList();
+  ~FreeList();
 
   // Adds a node on the free list. The block of size {size_in_bytes} starting
   // at {start} is placed on the free list. The return value is the number of
@@ -1931,16 +1932,6 @@ class FreeList {
   // padding and alignment of data and code pages into account.
   static const size_t kMaxBlockSize = Page::kPageSize;
 
-  static const size_t kTiniestListMax = 0xa * kTaggedSize;
-  static const size_t kTinyListMax = 0x1f * kTaggedSize;
-  static const size_t kSmallListMax = 0xff * kTaggedSize;
-  static const size_t kMediumListMax = 0x7ff * kTaggedSize;
-  static const size_t kLargeListMax = 0x1fff * kTaggedSize;
-  static const size_t kTinyAllocationMax = kTiniestListMax;
-  static const size_t kSmallAllocationMax = kTinyListMax;
-  static const size_t kMediumAllocationMax = kSmallListMax;
-  static const size_t kLargeAllocationMax = kMediumListMax;
-
   // Tries to retrieve a node from the first category in a given |type|.
   // Returns nullptr if the category is empty or the top entry is smaller
   // than minimum_size.
@@ -1954,14 +1945,12 @@ class FreeList {
   // The tiny categories are not used for fast allocation.
   FreeListCategoryType SelectFastAllocationFreeListCategoryType(
       size_t size_in_bytes) {
-    if (size_in_bytes <= kSmallAllocationMax) {
-      return kSmall;
-    } else if (size_in_bytes <= kMediumAllocationMax) {
-      return kMedium;
-    } else if (size_in_bytes <= kLargeAllocationMax) {
-      return kLarge;
+    for (int cat = 2; cat < kLastCategory; cat++) {
+      if (size_in_bytes <= kCategoriesMax[cat]) {
+        return cat;
+      }
     }
-    return kHuge;
+    return kLastCategory;
   }
 
   FreeListCategory* top(FreeListCategoryType type) const {
@@ -1969,7 +1958,7 @@ class FreeList {
   }
 
   std::atomic<size_t> wasted_bytes_;
-  FreeListCategory* categories_[kNumberOfCategories];
+  FreeListCategory** categories_;
 
   friend class FreeListCategory;
   friend class heap::HeapTester;
