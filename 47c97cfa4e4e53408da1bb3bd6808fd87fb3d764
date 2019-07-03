@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee57c3d6_e0754c91",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5969,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-07-03T08:48:40Z",
+      "side": 1,
+      "message": "q: Why is it okay here not to use handles? Is it just because there are no allocations here at the moment? Would we notice it if someone added an allocation accidentally?",
+      "revId": "47c97cfa4e4e53408da1bb3bd6808fd87fb3d764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
