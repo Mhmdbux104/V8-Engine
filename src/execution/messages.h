@@ -95,7 +95,8 @@ class StackFrameBase {
   virtual bool IsStrict() const = 0;
 
   MaybeHandle<String> ToString();
-  virtual void ToString(IncrementalStringBuilder& builder) = 0;
+  virtual void ToString(
+      IncrementalStringBuilder& builder) = 0;  // NOLINT(runtime/references)
 
   // Used to signal that the requested field is unknown.
   static const int kNone = -1;
