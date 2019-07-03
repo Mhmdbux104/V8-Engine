@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b9623c5_020da9e4",
+        "filename": "test/cctest/test-assembler-s390.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2019-07-03T13:00:33Z",
+      "side": 1,
+      "message": "__ lgfi(r1, Operand(-1)); would do the same.",
+      "range": {
+        "startLine": 961,
+        "startChar": 2,
+        "endLine": 962,
+        "endChar": 31
+      },
+      "revId": "cc6cae9cd302252cbdb48ae0860f9c207541d395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "934c9f77_0a0e65e8",
+        "filename": "test/cctest/test-assembler-s390.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2019-07-03T13:00:33Z",
+      "side": 1,
+      "message": "lgfi(r1, Operand(0xF000F000));",
+      "range": {
+        "startLine": 985,
+        "startChar": 0,
+        "endLine": 986,
+        "endChar": 31
+      },
+      "revId": "cc6cae9cd302252cbdb48ae0860f9c207541d395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b2e5b40_f8ffad33",
+        "filename": "test/cctest/test-assembler-s390.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2019-07-03T13:00:33Z",
+      "side": 1,
+      "message": "same.",
+      "range": {
+        "startLine": 998,
+        "startChar": 0,
+        "endLine": 999,
+        "endChar": 31
+      },
+      "revId": "cc6cae9cd302252cbdb48ae0860f9c207541d395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
