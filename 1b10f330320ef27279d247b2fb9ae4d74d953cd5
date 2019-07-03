@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d6332d4e_9fdc055a",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2453,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-07-03T18:15:37Z",
+      "side": 1,
+      "message": "This is a note that if we eventually want to implement this in a more performant way we can consider the avx instruction (at the macro assembler level) with this as fallback.",
+      "parentUuid": "d84fa185_579cec69",
+      "range": {
+        "startLine": 2453,
+        "startChar": 8,
+        "endLine": 2453,
+        "endChar": 9
+      },
+      "revId": "1b10f330320ef27279d247b2fb9ae4d74d953cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4b090b49_872f646c",
         "filename": "src/wasm/wasm-opcodes.cc",
         "patchSetId": 7
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "52c22a63_f6744072",
+        "filename": "src/wasm/wasm-opcodes.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-07-03T18:15:37Z",
+      "side": 1,
+      "message": "We cannot do that yet because:\n- below we have CASE_SIGN_OP(SIMDI, Min, \"min\"), also for max, lt, le, gt, ge, shr\n- CASE_SIGN_OP expands to CASE_SIMDI_OP(MinS, \"min_s\")\n- CASE_SIMDI_OP(MinS, \"min_s\") expands to CASE_I32x4_OP CASE_I16x8_OP CASE_I8x16_OP \n\nIf we add I64x2 into SIMDI, we will get a compilation error, because we need min, max, lt, le, gt, ge implemented first. https://crrev.com/c/1684362 will implement some of these, but we still need min and max.",
+      "parentUuid": "4b090b49_872f646c",
+      "revId": "1b10f330320ef27279d247b2fb9ae4d74d953cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c43070c_f37d57bd",
         "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
         "patchSetId": 7
@@ -53,6 +95,24 @@
       "writtenOn": "2019-07-03T18:03:07Z",
       "side": 1,
       "message": "This is consistent with how the other shifts are tested, so more of a note that we should add tests for out of range immediates for shift immediates as well.",
+      "revId": "1b10f330320ef27279d247b2fb9ae4d74d953cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "612d7c3a_49fd174f",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-07-03T18:15:37Z",
+      "side": 1,
+      "message": "What\u0027s the appropriate result for out of range shifts? All zeros? (based on the manual for psllq all zeros seems to be the case).",
+      "parentUuid": "1c43070c_f37d57bd",
       "revId": "1b10f330320ef27279d247b2fb9ae4d74d953cd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
