@@ -757,7 +757,7 @@ HEAP_TEST(AllocateObjTinyFreeList) {
     {
       HandleScope tiny_scope(isolate);
       size_t tiny_obj_size =
-          (FreeList::kTinyListMax - FixedArray::kHeaderSize) / kTaggedSize;
+          (kCategoriesMax[1] - FixedArray::kHeaderSize) / kTaggedSize;
       Handle<FixedArray> tiny_obj = isolate->factory()->NewFixedArray(
           static_cast<int>(tiny_obj_size), AllocationType::kOld);
       // Remember the page of this tiny object.
@@ -785,7 +785,7 @@ HEAP_TEST(AllocateObjTinyFreeList) {
   // Now allocate a tyniest object.
   // It should go at the same place as the previous one.
   size_t tiniest_obj_size =
-      (FreeList::kTiniestListMax - FixedArray::kHeaderSize) / kTaggedSize;
+      (kCategoriesMax[0] - FixedArray::kHeaderSize) / kTaggedSize;
   Handle<FixedArray> tiniest_obj = isolate->factory()->NewFixedArray(
       static_cast<int>(tiniest_obj_size), AllocationType::kOld);
 
@@ -804,8 +804,8 @@ HEAP_TEST(EmptyFreeListCategoriesRemoved) {
 
   // The maximum size for a Tiny FixedArray.
   // (there is no specific reason for using Tiny rather than any other category)
-  constexpr size_t tiny_obj_size =
-      (FreeList::kTinyListMax - FixedArray::kHeaderSize) / kTaggedSize;
+  size_t tiny_obj_size =
+      (kCategoriesMax[1] - FixedArray::kHeaderSize) / kTaggedSize;
 
   Page* tiny_obj_page;
   {
@@ -835,7 +835,7 @@ HEAP_TEST(EmptyFreeListCategoriesRemoved) {
   CHECK_EQ(tiny_obj_page, Page::FromHeapObject(*tiny_obj));
 
   // The Tiny FreeListCategory should now be empty
-  CHECK_NULL(isolate->heap()->old_space()->free_list()->categories_[kTiny]);
+  CHECK_NULL(isolate->heap()->old_space()->free_list()->categories_[1]);
 }
 
 }  // namespace heap
