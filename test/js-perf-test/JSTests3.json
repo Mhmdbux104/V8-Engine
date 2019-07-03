@@ -350,6 +350,44 @@
           ]
         }
       ]
+    },
+    {
+      "name": "BytecodeHandlers_LdaNamedProperty_noIC",
+      "path": ["BytecodeHandlers"],
+      "flags": [ "--no-opt", "--no-use-ic" ],
+      "tests": [
+        {
+          "name": "LdaNamedProperty",
+          "main": "run.js",
+          "resources": [ "LdaNamedProperty.js" ],
+          "test_flags": [ "LdaNamedProperty" ],
+          "results_regexp": "^%s\\-BytecodeHandler\\(Score\\): (.+)$",
+          "tests": [
+            {"name": "Regular-smi"},
+            {"name": "Cons-String"},
+            {"name": "Prototype-Chain"}
+          ]
+        }
+      ]
+    },
+    {
+    "name": "BytecodeHandlers_LdaNamedProperty_noLazyFeedback",
+    "path": ["BytecodeHandlers"],
+    "flags": [ "--no-opt", "--no-lazy-feedback-vector" ],
+    "tests": [
+      {
+        "name": "LdaNamedProperty",
+        "main": "run.js",
+        "resources": [ "LdaNamedProperty.js" ],
+        "test_flags": [ "LdaNamedProperty" ],
+        "results_regexp": "^%s\\-BytecodeHandler\\(Score\\): (.+)$",
+        "tests": [
+          {"name": "Regular-smi"},
+          {"name": "Cons-String"},
+          {"name": "Prototype-Chain"}
+          ]
+        }
+      ]
     }
   ]
 }
