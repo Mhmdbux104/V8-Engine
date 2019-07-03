@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5bb1998_41d51378",
+        "filename": "src/regexp/s390/regexp-macro-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-03T07:09:28Z",
+      "side": 1,
+      "message": "q: This still loads the immediate, right? I\u0027m a bit confused because I associate Load with a memory load. I guess Load with an Operand (vs. MemOperand) will load the immediate?",
+      "revId": "6f6cc112f19af5cec17e80a372c573cc5585bcf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
