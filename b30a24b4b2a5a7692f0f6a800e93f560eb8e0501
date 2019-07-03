@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "416e45d9_59c97e53",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-generic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-03T10:12:38Z",
+      "side": 1,
+      "message": "Do you perhaps have a link to documentation? You mentioned compiler flags to default to a non-executable stack instead of the other way around, do you think we should try to add those Chrome\u0027s (and V8\u0027s) default compiler flags?",
+      "revId": "b30a24b4b2a5a7692f0f6a800e93f560eb8e0501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
