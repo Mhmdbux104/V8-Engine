@@ -394,14 +394,15 @@ class JSObject : public JSReceiver {
                                  PropertyAttributes attributes);
 
   V8_WARN_UNUSED_RESULT static MaybeHandle<Object>
-  SetOwnElementIgnoreAttributes(Handle<JSObject> object, uint32_t index,
-                                Handle<Object> value,
+  SetOwnElementIgnoreAttributes(Isolate* isolate, Handle<JSObject> object,
+                                uint32_t index, Handle<Object> value,
                                 PropertyAttributes attributes);
 
   // Equivalent to one of the above depending on whether |name| can be converted
   // to an array index.
   V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static MaybeHandle<Object>
-  DefinePropertyOrElementIgnoreAttributes(Handle<JSObject> object,
+  DefinePropertyOrElementIgnoreAttributes(Isolate* isolate,
+                                          Handle<JSObject> object,
                                           Handle<Name> name,
                                           Handle<Object> value,
                                           PropertyAttributes attributes = NONE);
