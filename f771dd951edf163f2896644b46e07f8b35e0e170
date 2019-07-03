@@ -46,6 +46,30 @@
       "revId": "f771dd951edf163f2896644b46e07f8b35e0e170",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88794110_da312228",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-07-03T11:36:07Z",
+      "side": 1,
+      "message": "I think Jun\u0027s original criteria of checking whether there are any non-phi dependencies on the first_merge is technically correct, but the general case requires some hairy graph surgery.\n\nHere is a case:\n\nvar v;\n/* first_branch */\nif(cond) {\n  /* first_true */\n  v \u003d 1;\n} else {\n  /* first_false */\n  v \u003d 0;\n}\n/* first_merge */\n\n/* second_branch */\nif(cond) {\n  /* second_true */\n  w \u003d v+1;\n} else {\n  /* second_false */\n  w \u003d v+2;\n}\n/* second_merge */\n\nHere, the computation of {v+1} in {second_true} depends on the phi {v} from the first_merge. It would not be legal to merge these two diamonds without fixing up the computations that depend on the phi {v} from the first merge. This is possible, but is tricky, as I will explain below.\n\nEssentially, you would:\n\n1. replace all uses of first{branch,true,false} with second{branch,true,false}, respectively.\n\n2. for every phi {v} in the first_merge:\n  2a. move {v} to the second_merge\n  2b. rewrite computations that use {v} that would be scheduled into second_true to use the true input to the phi, and those that would be scheduled into second_false to use the false input.\n\nThe last criteria is a transitive property of the graph. To know whether a computation would end up in second_true or second_false, it is enough to know whether the computation transitively depends on only one of the second_branch\u0027s if_true or if_false progression. A full schedule is not necessary. However, this information is not readily available in the graph, and would have to be computed. This set is the intersection of the forward acyclic control edges from second{true,false} (only up to second{merge}) and the forward acyclic data/effect edges from the phi. The only phase I am aware of that computes something similar is the loop analysis phase.",
+      "parentUuid": "d6ce3053_108311b2",
+      "range": {
+        "startLine": 342,
+        "startChar": 2,
+        "endLine": 359,
+        "endChar": 5
+      },
+      "revId": "f771dd951edf163f2896644b46e07f8b35e0e170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
