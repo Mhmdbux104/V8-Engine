@@ -99,8 +99,12 @@ function TickProcessor(
     pairwiseTimedRange,
     onlySummary,
     runtimeTimerFilter,
-    preprocessJson) {
+    preprocessJson,
+    annotateBuiltin,
+    annotateBuiltinSource) {
   this.preprocessJson = preprocessJson;
+  this.annotateBuiltin = annotateBuiltin;
+  this.annotateBuiltinSource = annotateBuiltinSource;
   LogReader.call(this, {
       'shared-library': { parsers: [parseString, parseInt, parseInt, parseInt],
           processor: this.processSharedLibrary },
@@ -202,6 +206,8 @@ function TickProcessor(
         separateBuiltins, separateStubs);
   }
   this.codeTypes_ = {};
+  this.ticksPerAddr_ = {};
+  this.nameOffset_ = {};
   // Count each tick as a time unit.
   this.viewBuilder_ = new ViewBuilder(1);
   this.lastLogFileName_ = null;
@@ -303,6 +309,7 @@ TickProcessor.prototype.processCodeCreation = function(
     var state = parseState(maybe_func[1]);
     this.profile_.addFuncCode(type, name, timestamp, start, size, funcAddr, state);
   } else {
+    this.nameOffset_[name] = start;
     this.profile_.addCode(type, name, timestamp, start, size);
   }
 };
@@ -386,6 +393,7 @@ TickProcessor.prototype.processTick = function(pc,
     }
   }
 
+  this.ticksPerAddr_[pc] = (this.ticksPerAddr_[pc] || 0) + 1;
   this.profile_.recordTick(
       ns_since_start, vmState,
       this.processStack(pc, tos_or_external_callback, stack));
@@ -422,6 +430,29 @@ TickProcessor.prototype.processHeapSampleEnd = function(space, state) {
 
 
 TickProcessor.prototype.printStatistics = function() {
+  if (this.annotateBuiltin) {
+    let seenInstructionsStart = false;
+    let builtinOffset = this.nameOffset_[this.annotateBuiltin];
+    if (!builtinOffset) throw new Error(`Can't find builtin ${this.annotateBuiltin}`)
+
+    for (const line of readFile(this.annotateBuiltinSource).split('\n')) {
+      if (line.startsWith("Instructions")) {
+        seenInstructionsStart = true;
+      }
+      const matches = line.match(/0x([0-9a-f]+)\s+([0-9a-f]+)\s+([0-9a-f]+)\s+(.*)/);
+      if (matches && seenInstructionsStart) {
+        const offset = parseInt(matches[2], 16);
+        const pc = matches[1];
+        const asm = matches[4];
+        const ticks = this.ticksPerAddr_[this.nameOffset_[this.annotateBuiltin] + offset];
+        print(ticks || 0);
+      } else {
+        print(-1);
+      }
+    }
+    return;
+  }
+
   if (this.preprocessJson) {
     this.profile_.writeJson();
     return;
@@ -926,7 +957,11 @@ class ArgumentsProcessor extends BaseArgumentsProcessor {
       '--only-summary': ['onlySummary', true,
           'Print only tick summary, exclude other information'],
       '--preprocess': ['preprocessJson', true,
-          'Preprocess for consumption with web interface']
+          'Preprocess for consumption with web interface'],
+      '--annotate-builtin': ['annotateBuiltin', '',
+          'Specify the builtin name to annotate'],
+      '--annotate-builtin-source': ['annotateBuiltinSource', '',
+          'Specify assembly to annotate with the tick counts']
     };
     dispatch['--js'] = dispatch['-j'];
     dispatch['--gc'] = dispatch['-g'];
@@ -957,6 +992,8 @@ class ArgumentsProcessor extends BaseArgumentsProcessor {
       pairwiseTimedRange: false,
       onlySummary: false,
       runtimeTimerFilter: null,
+      annotateBuiltinSource: '',
+      annotateBuiltin: '',
     };
   }
 }

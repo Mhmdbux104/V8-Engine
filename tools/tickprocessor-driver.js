@@ -78,6 +78,8 @@ var tickProcessor = new TickProcessor(
   params.pairwiseTimedRange,
   params.onlySummary,
   params.runtimeTimerFilter,
-  params.preprocessJson);
+  params.preprocessJson,
+  params.annotateBuiltin,
+  params.annotateBuiltinSource);
 tickProcessor.processLogFile(params.logFileName);
 tickProcessor.printStatistics();
