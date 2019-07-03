@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "d99293c0_c0ca740f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-07-03T14:02:22Z",
+      "side": 1,
+      "message": "\u003e Yes, I can confirm that we did get this situation for the only JSFunction referring to particular SharedFunctionInfo. There were no other JSFunctions using the same SFI.\n\nDid the SFI ever have more than one JSFunction (e.g., previously and the other JSFunctions were collected)? I\u0027m wondering if there is a situation where (in my example above) JSFunction (B) was collected before the GC checked NeedsResetDueToFlushedBytecode, and so JSFunction (A) is left in the zombie state. If it\u0027s never had a different JSFunction then I\u0027m not sure how we would end up in this state, it would be great if you could trace the code and figure out when the JSFunction\u0027s code entry is reset to CompileLazy but the SFI isn\u0027t cleared.\n\n\u003e Could you please point me to code paths that may reset both the JSFunction::code and SFI::function_data to uncompiled state during bytecode flush (probably in assembly code)? \n\nThe only code that resets both is ResetIfBytecodeFlushed, it\u0027s not done in assembly code anywhere. JSFunction::code can be reset by assembly in the following places:\n - CompileLazy builtin [1], however there is a DCHECK that we never set it to CompileLazy here\n - ReplaceClosureCodeWithOptimizedCode [2]\n - FastNewClosure [3] although that should be only when we are allocating the JSFunction in the first place.\n\nThere might be some other cases I don\u0027t know about, try looking for stores to JSFunction::kCodeOffset in CSA or assembly code.\n\n[1] https://cs.chromium.org/chromium/src/v8/src/builtins/builtins-lazy-gen.cc?type\u003dcs\u0026q\u003dJSFunction::kCodeOffset\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d151\n[2] https://cs.chromium.org/chromium/src/v8/src/builtins/x64/builtins-x64.cc?type\u003dcs\u0026q\u003dJSFunction::kCodeOffset\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d847\n[3] https://cs.chromium.org/chromium/src/v8/src/builtins/builtins-constructor-gen.cc?type\u003dcs\u0026q\u003dJSFunction::kCodeOffset\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d145",
+      "parentUuid": "efa0a076_068d90f7",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 54
+      },
+      "revId": "b1435a4628c533cdba81f9bff6076506098e38ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c0c059b9_378fa1b7",
         "filename": "src/objects/js-objects-inl.h",
         "patchSetId": 1
