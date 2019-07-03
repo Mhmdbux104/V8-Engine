@@ -317,6 +317,13 @@ bool JSObject::IsUnboxedDoubleField(Isolate* isolate, FieldIndex index) const {
   return map(isolate).IsUnboxedDoubleField(isolate, index);
 }
 
+Handle<Object> JSObject::FastPropertyAt(Handle<JSObject> object,
+                                        Representation representation,
+                                        FieldIndex index) {
+  Isolate* isolate = object->GetIsolate();
+  return JSObject::FastPropertyAt(isolate, object, representation, index);
+}
+
 // Access fast-case object properties at index. The use of these routines
 // is needed to correctly distinguish between properties stored in-object and
 // properties stored in the properties array.

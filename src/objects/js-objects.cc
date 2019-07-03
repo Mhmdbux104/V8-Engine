@@ -3957,16 +3957,16 @@ Maybe<bool> JSObject::PreventExtensionsWithTransition(
   return Just(true);
 }
 
-Handle<Object> JSObject::FastPropertyAt(Handle<JSObject> object,
+Handle<Object> JSObject::FastPropertyAt(Isolate* isolate,
+                                        Handle<JSObject> object,
                                         Representation representation,
                                         FieldIndex index) {
-  Isolate* isolate = object->GetIsolate();
-  if (object->IsUnboxedDoubleField(index)) {
+  if (object->IsUnboxedDoubleField(isolate, index)) {
     DCHECK(representation.IsDouble());
     double value = object->RawFastDoublePropertyAt(index);
     return isolate->factory()->NewHeapNumber(value);
   }
-  Handle<Object> raw_value(object->RawFastPropertyAt(index), isolate);
+  Handle<Object> raw_value(object->RawFastPropertyAt(isolate, index), isolate);
   return Object::WrapForRead(isolate, raw_value, representation);
 }
 
