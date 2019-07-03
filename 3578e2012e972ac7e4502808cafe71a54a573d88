@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d83ced75_3c596662",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3888,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-03T09:07:25Z",
+      "side": 1,
+      "message": "Let\u0027s return void, as it isn\u0027t used anywhere.\n\nNit: Set... instead of Store... to match the Get...",
+      "revId": "3578e2012e972ac7e4502808cafe71a54a573d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2eb1b36_2f7d357b",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-03T09:07:25Z",
+      "side": 1,
+      "message": "Alternatively, you could return the Invalid access info (instead of empty optional). Then you don\u0027t need the check the return value here and the warning will be moved into GetAccessInfoForThen. Less clutter here then.",
+      "revId": "3578e2012e972ac7e4502808cafe71a54a573d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c775d30_0337b5f3",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-03T09:07:25Z",
+      "side": 1,
+      "message": "What I had in mind was something like the following:\n\nAccessInfoFactory access_info_factory(broker(), dependencies(),\n                                          broker()-\u003ezone());\nNameRef name(broker(), broker()-\u003eisolate()-\u003efactory()-\u003ethen_string());\n\nauto processMap \u003d [](Handle\u003cMap\u003e map) {\n  MapRef map_ref(broker(), map);\n  map_ref.SerializePrototype();\n  broker()-\u003eStoreAccessInfoForThen(map_ref, \n      access_info_factory.ComputePropertyAccessInfo(\n          map, name.object(), AccessMode::kLoad));\n}\n\nNot sure if we need to create the NameRef at all.",
+      "revId": "3578e2012e972ac7e4502808cafe71a54a573d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
