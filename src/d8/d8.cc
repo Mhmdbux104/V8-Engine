@@ -1961,6 +1961,34 @@ Local<Context> Shell::CreateEvaluationContext(Isolate* isolate) {
   Local<Context> context = Context::New(isolate, nullptr, global_template);
   DCHECK(!context.IsEmpty());
   InitializeModuleEmbedderData(context);
+
+  // TODO(devsnek): remove after testing
+  Local<Function> func =
+      Function::NewForWasm(
+          context,
+          // (i32, i32) -> (i32)
+          std::vector<v8::WasmValue::Kind>(
+              {v8::WasmValue::Kind::I32, v8::WasmValue::Kind::I32}),
+          std::vector<v8::WasmValue::Kind>({v8::WasmValue::Kind::I32}),
+          [](Isolate* isolate, const v8::WasmValue params[],
+             v8::WasmValue results[]) {
+            int32_t result = params[0].i32() + params[1].i32();
+            if (result > 10) {
+              isolate->ThrowException(
+                  v8::String::NewFromUtf8(isolate, "number is greater than 10!")
+                      .ToLocalChecked());
+              return;
+            }
+            results[0] = WasmValue(result);
+          })
+          .ToLocalChecked();
+  context->Global()
+      ->Set(context,
+            String::NewFromUtf8(isolate, "add", NewStringType::kNormal)
+                .ToLocalChecked(),
+            func)
+      .FromJust();
+
   if (options.include_arguments) {
     Context::Scope scope(context);
     const std::vector<const char*>& args = options.arguments;
