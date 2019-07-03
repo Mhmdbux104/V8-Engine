@@ -523,8 +523,8 @@ void Heap::PrintFreeListsStats() {
                  "[category: length || total free bytes]\n");
   }
 
-  int categories_lengths[kNumberOfCategories] = {0};
-  size_t categories_sums[kNumberOfCategories] = {0};
+  std::vector<int> categories_lengths(kNumberOfCategories, 0);
+  std::vector<size_t> categories_sums(kNumberOfCategories, 0);
   unsigned int pageCnt = 0;
 
   // This loops computes freelists lengths and sum.
@@ -4531,6 +4531,9 @@ void Heap::ConfigureHeap(const v8::ResourceConstraints& constraints) {
           AllocationMemento::kSize));
 
   code_range_size_ = constraints.code_range_size_in_bytes();
+
+  // Initialize freelists
+  FreeList::ConfigureFreeList();
 
   configured_ = true;
 }
