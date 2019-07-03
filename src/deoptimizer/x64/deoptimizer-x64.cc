@@ -58,6 +58,14 @@ void Deoptimizer::GenerateDeoptimizationEntries(MacroAssembler* masm,
       ExternalReference::Create(IsolateAddressId::kCEntryFPAddress, isolate),
       rbp);
 
+  // __ movq(kScratchRegister, Immediate(0));
+  // __ Store(ExternalReference::stack_is_iterable_address(isolate),
+  //          kScratchRegister);
+
+  __ movq(__ ExternalReferenceAsOperand(
+              ExternalReference::stack_is_iterable_address(isolate)),
+          Immediate(0));
+
   // We use this to keep the value of the fifth argument temporarily.
   // Unfortunately we can't store it directly in r8 (used for passing
   // this on linux), since it is another parameter passing register on windows.
@@ -217,6 +225,10 @@ void Deoptimizer::GenerateDeoptimizationEntries(MacroAssembler* masm,
     }
     __ popq(r);
   }
+
+  __ movq(kScratchRegister, Immediate(1));
+  __ Store(ExternalReference::stack_is_iterable_address(isolate),
+           kScratchRegister);
 
   // Return to the continuation point.
   __ ret(0);
