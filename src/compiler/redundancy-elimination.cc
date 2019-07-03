@@ -33,6 +33,7 @@ Reduction RedundancyElimination::Reduce(Node* node) {
     case IrOpcode::kCheckSmi:
     case IrOpcode::kCheckString:
     case IrOpcode::kCheckSymbol:
+    case IrOpcode::kCheckBigInt:
 #define SIMPLIFIED_CHECKED_OP(Opcode) case IrOpcode::k##Opcode:
       SIMPLIFIED_CHECKED_OP_LIST(SIMPLIFIED_CHECKED_OP)
 #undef SIMPLIFIED_CHECKED_OP
