@@ -16,6 +16,24 @@
       "revId": "b30a24b4b2a5a7692f0f6a800e93f560eb8e0501",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aab447cd_3b5f739a",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-generic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-07-03T10:36:01Z",
+      "side": 1,
+      "message": "Here is a write-up: https://wiki.gentoo.org/wiki/Hardened/GNU_stack_quickstart\n\nThe compiler flag is \"--noexecstack\". Although I\u0027d prefer this solution. If, for some reason, the flag is not properly propagated or removed when compiling embedded.S, it would fail again. Adding this section is reasonable small and will work cross-compiler, with one less compiler flag to worry/think about.",
+      "parentUuid": "416e45d9_59c97e53",
+      "revId": "b30a24b4b2a5a7692f0f6a800e93f560eb8e0501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
