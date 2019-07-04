@@ -474,11 +474,8 @@ void AccessorAssembler::HandleLoadICSmiHandlerLoadNamedCase(
   BIND(&constant);
   {
     Comment("constant_load");
-    TNode<IntPtrT> descriptor =
-        Signed(DecodeWord<LoadHandler::DescriptorBits>(handler_word));
-    Node* value = LoadDescriptorValue(LoadMap(holder), descriptor);
-
-    exit_point->Return(value);
+    //    CSA_CHECK(this, IsTheHole(holder));
+    exit_point->Return(holder);
   }
 
   BIND(&normal);
@@ -842,11 +839,22 @@ void AccessorAssembler::HandleLoadICProtoHandler(
     // For regular holders, having passed the receiver map check and the
     // validity cell check implies that |holder| is alive. However, for global
     // object receivers, |maybe_holder| may be cleared.
-    CSA_ASSERT(this, IsWeakOrCleared(maybe_holder));
-    Node* holder = GetHeapObjectAssumeWeak(maybe_holder, miss);
+    Label is_smi(this), is_heap_object(this);
+    Branch(TaggedIsSmi(maybe_holder), &is_smi, &is_heap_object);
 
-    var_holder->Bind(holder);
-    Goto(&done);
+    BIND(&is_smi);
+    {
+      var_holder->Bind(maybe_holder);
+      Goto(&done);
+    }
+
+    BIND(&is_heap_object);
+    {
+      CSA_ASSERT(this, IsWeakOrCleared(maybe_holder));
+      Node* holder = GetHeapObjectAssumeWeak(maybe_holder, miss);
+      var_holder->Bind(holder);
+      Goto(&done);
+    }
   }
 
   BIND(&done);

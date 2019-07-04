@@ -702,6 +702,10 @@ void Map::UpdateFieldType(Isolate* isolate, int descriptor, Handle<Name> name,
     if (new_constness != details.constness() ||
         !new_representation.Equals(details.representation()) ||
         descriptors.GetFieldType(descriptor) != *new_wrapped_type.object()) {
+      if (new_constness != details.constness() && is_prototype_map()) {
+        JSObject::InvalidatePrototypeChains(*this);
+      }
+
       Descriptor d = Descriptor::DataField(
           name, descriptors.GetFieldIndex(descriptor), details.attributes(),
           new_constness, new_representation, new_wrapped_type);
