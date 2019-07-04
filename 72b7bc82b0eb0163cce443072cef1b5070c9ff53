@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cfd04519_83c188f7",
+        "filename": "mythri.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-07-04T11:10:37Z",
+      "side": 1,
+      "message": "nit: filename",
+      "range": {
+        "startLine": 15,
+        "startChar": 58,
+        "endLine": 15,
+        "endChar": 62
+      },
+      "revId": "72b7bc82b0eb0163cce443072cef1b5070c9ff53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d32e757_c0b257c6",
+        "filename": "mythri.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-07-04T11:10:37Z",
+      "side": 1,
+      "message": "output",
+      "range": {
+        "startLine": 15,
+        "startChar": 66,
+        "endLine": 15,
+        "endChar": 72
+      },
+      "revId": "72b7bc82b0eb0163cce443072cef1b5070c9ff53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
