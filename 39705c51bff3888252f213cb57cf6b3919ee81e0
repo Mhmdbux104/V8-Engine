@@ -1,0 +1,245 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18e28b6f_1cbd93c5",
+        "filename": "test/js-perf-test/BytecodeHandlers/LdaNamedProperty.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-07-04T10:20:08Z",
+      "side": 1,
+      "message": "Could you keep to 80 char lines where possible",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 36
+      },
+      "revId": "39705c51bff3888252f213cb57cf6b3919ee81e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68116baf_40664c8a",
+        "filename": "test/js-perf-test/BytecodeHandlers/LdaNamedProperty.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-07-04T10:20:08Z",
+      "side": 1,
+      "message": "nit - smiValue",
+      "range": {
+        "startLine": 20,
+        "startChar": 9,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "revId": "39705c51bff3888252f213cb57cf6b3919ee81e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af3ad15c_de336a87",
+        "filename": "test/js-perf-test/BytecodeHandlers/LdaNamedProperty.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-07-04T10:20:08Z",
+      "side": 1,
+      "message": "Let\u0027s just call this \u0027o\u0027 to make the test less cluttered.",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 22
+      },
+      "revId": "39705c51bff3888252f213cb57cf6b3919ee81e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaa673b7_c9d5216d",
+        "filename": "test/js-perf-test/BytecodeHandlers/LdaNamedProperty.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-07-04T10:20:08Z",
+      "side": 1,
+      "message": "nit - newline above.",
+      "revId": "39705c51bff3888252f213cb57cf6b3919ee81e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a1ca8af_94ab3578",
+        "filename": "test/js-perf-test/BytecodeHandlers/LdaNamedProperty.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-07-04T10:20:08Z",
+      "side": 1,
+      "message": "Let\u0027s drop this for now and add it to a separate keyed property test.",
+      "range": {
+        "startLine": 39,
+        "startChar": 9,
+        "endLine": 39,
+        "endChar": 19
+      },
+      "revId": "39705c51bff3888252f213cb57cf6b3919ee81e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b5b7414_113ff5d7",
+        "filename": "test/js-perf-test/BytecodeHandlers/LdaNamedProperty.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-07-04T10:20:08Z",
+      "side": 1,
+      "message": "functionOnPrototypeValue",
+      "range": {
+        "startLine": 60,
+        "startChar": 9,
+        "endLine": 60,
+        "endChar": 23
+      },
+      "revId": "39705c51bff3888252f213cb57cf6b3919ee81e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21d322e2_3414ff70",
+        "filename": "test/js-perf-test/BytecodeHandlers/LdaNamedProperty.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-07-04T10:20:08Z",
+      "side": 1,
+      "message": "lets make this three levels long.",
+      "range": {
+        "startLine": 63,
+        "startChar": 52,
+        "endLine": 63,
+        "endChar": 128
+      },
+      "revId": "39705c51bff3888252f213cb57cf6b3919ee81e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d6f56a8_4bea3420",
+        "filename": "test/js-perf-test/BytecodeHandlers/LdaNamedProperty.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-07-04T10:20:08Z",
+      "side": 1,
+      "message": "ditto \u0027o\u0027",
+      "range": {
+        "startLine": 64,
+        "startChar": 8,
+        "endLine": 64,
+        "endChar": 14
+      },
+      "revId": "39705c51bff3888252f213cb57cf6b3919ee81e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68885b01_c3807f63",
+        "filename": "test/js-perf-test/BytecodeHandlers/LdaNamedProperty.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-07-04T10:20:08Z",
+      "side": 1,
+      "message": "nit - newline above",
+      "revId": "39705c51bff3888252f213cb57cf6b3919ee81e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ad7fe00_1843f4ec",
+        "filename": "test/js-perf-test/JSTests3.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-07-04T10:20:08Z",
+      "side": 1,
+      "message": "And here",
+      "range": {
+        "startLine": 355,
+        "startChar": 48,
+        "endLine": 355,
+        "endChar": 53
+      },
+      "revId": "39705c51bff3888252f213cb57cf6b3919ee81e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd4b796a_fa0cc3e4",
+        "filename": "test/js-perf-test/JSTests3.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-07-04T10:20:08Z",
+      "side": 1,
+      "message": "drop this please",
+      "range": {
+        "startLine": 357,
+        "startChar": 29,
+        "endLine": 357,
+        "endChar": 42
+      },
+      "revId": "39705c51bff3888252f213cb57cf6b3919ee81e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
