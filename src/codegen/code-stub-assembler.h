@@ -496,7 +496,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
       return BitcastWordToTaggedSigned(IntPtrOpName(                          \
           BitcastTaggedSignedToWord(a), BitcastTaggedSignedToWord(b)));       \
     } else {                                                                  \
-      DCHECK(SmiValuesAre31Bits());                                           \
+      static_assert(SmiValuesAre31Bits(), "SmiValuesAre31Bits");              \
       if (kSystemPointerSize == kInt64Size) {                                 \
         CSA_ASSERT(this, IsValidSmi(a));                                      \
         CSA_ASSERT(this, IsValidSmi(b));                                      \
@@ -563,7 +563,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
       return IntPtrOpName(BitcastTaggedSignedToWord(a),                        \
                           BitcastTaggedSignedToWord(b));                       \
     } else {                                                                   \
-      DCHECK(SmiValuesAre31Bits());                                            \
+      static_assert(SmiValuesAre31Bits(), "SmiValuesAre31Bits");               \
       if (kSystemPointerSize == kInt64Size) {                                  \
         CSA_ASSERT(this, IsValidSmi(a));                                       \
         CSA_ASSERT(this, IsValidSmi(b));                                       \
