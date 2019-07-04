@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b0c83de_420772a0",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1001,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2019-07-04T18:44:07Z",
+      "side": 1,
+      "message": "Hello, This line is causing compilation errors on older versions of GCC, more specifically on our Power Linux (ubuntu) and AIX envs, the error is:\n\n../../src/compiler/js-heap-broker.h:1004:20:   required from here\n/usr/include/c++/6/bits/stl_pair.h:211:11: error: \u0027std::pair\u003c_T1, _T2\u003e::second\u0027 has incomplete type\n       _T2 second;                /// @c second is a copy of the second object\n           ^~~~~~\nIn file included from ../../src/compiler/types.h:10:0,\n                 from ../../src/compiler/node.h:11,\n                 from ../../src/compiler/node-matchers.h:13,\n                 from ../../src/compiler/node-matchers.cc:5:\n../../src/compiler/js-heap-broker.h:106:7: note: forward declaration of \u0027class v8::internal::compiler::PropertyAccessInfo\u0027\n class PropertyAccessInfo;\n       ^~~~~~~~~~~~~~~~~~\n\n\"PropertyAccessInfo\" is only declared and not defined at this point and depending on the compiler version it might no get compiled. I have tested this scenario with the following code on GCC 6.5 as well as clang 10 and 11 and compilation fails with a similar error message. It compiles fine with V8s default clang compiler:\n\n#include \u003ciostream\u003e\n#include \u003cunordered_map\u003e \nclass noBody;\ntemplate \u003ctypename T\u003e\nclass test1 {\n\n};\ntemplate \u003ctypename T\u003e\nclass test2 :  public std::unordered_map\u003cint, test1\u003cstd::pair\u003cconst int, noBody\u003e \u003e \u003e {};\nint main(){\n   test2\u003cint\u003e t;   \n   return 0;\n}",
+      "revId": "e6fb00029c843c0655160db5fdc271980b2f78f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
