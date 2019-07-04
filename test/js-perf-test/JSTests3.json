@@ -350,6 +350,25 @@
           ]
         }
       ]
+    },
+    {
+      "name": "BytecodeHandlers_LdaNamedProperty_noIC",
+      "path": ["BytecodeHandlers"],
+      "flags": [ "--no-opt", "--no-use-ic" ],
+      "tests": [
+        {
+          "name": "LdaNamedProperty",
+          "main": "run.js",
+          "resources": [ "LdaNamedProperty.js" ],
+          "test_flags": [ "LdaNamedProperty" ],
+          "results_regexp": "^%s\\-BytecodeHandler\\(Score\\): (.+)$",
+          "tests": [
+            {"name": "Regular-Smi"},
+            {"name": "Cons-Keyed-String"},
+            {"name": "Prototype-Chain"}
+          ]
+        }
+      ]
     }
   ]
 }
