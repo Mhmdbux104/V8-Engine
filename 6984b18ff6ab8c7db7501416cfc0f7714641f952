@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3433d92_a6778688",
+        "filename": "src/parsing/expression-scope.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-07-04T11:23:43Z",
+      "side": 1,
+      "message": "Beautiful ......",
+      "revId": "6984b18ff6ab8c7db7501416cfc0f7714641f952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58886bb6_06b9dbd7",
+        "filename": "test/mjsunit/regress/regress-crbug-980422.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-07-04T11:23:43Z",
+      "side": 1,
+      "message": "You could make a non-failing test by using e\u003d()\u003d\u003ef. Either way.",
+      "revId": "6984b18ff6ab8c7db7501416cfc0f7714641f952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
