@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "e5534854_4af2ab3b",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1114080
+      },
+      "writtenOn": "2019-07-04T09:41:34Z",
+      "side": 1,
+      "message": "I\u0027m not sure if I understand your comment.\n\nIn the spec,\n\n 9. Let valueMessageDesc be ? value.[[GetOwnProperty]](\"message\").\n10. Let message be undefined if IsDataDescriptor(valueMessageDesc) is false, and ? ToString(valueMessageDesc.[[Value]]) otherwise.\n\nHere,\n\nA. I call GetOwnPropertyDescriptor, assuming it corresponds to [[GetOwnProperty]].\nB. Set message when both |message_found| and IsDataDescriptor(message_desc) are true.\n\nCan you tell me which step is broken?",
+      "parentUuid": "711ff428_1406d7a8",
+      "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "019d3415_21d915d5",
         "filename": "src/objects/value-serializer.cc",
         "patchSetId": 4
@@ -50,6 +68,24 @@
       "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6946faeb_1ac8916f",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1114080
+      },
+      "writtenOn": "2019-07-04T09:41:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "019d3415_21d915d5",
+      "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +112,30 @@
     },
     {
       "key": {
+        "uuid": "a200ea19_90b6f0d1",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1114080
+      },
+      "writtenOn": "2019-07-04T09:41:34Z",
+      "side": 1,
+      "message": "Yeah, I need the stack string.",
+      "parentUuid": "5df62f2b_c7025412",
+      "range": {
+        "startLine": 900,
+        "startChar": 7,
+        "endLine": 900,
+        "endChar": 80
+      },
+      "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3738066f_1366e843",
         "filename": "src/objects/value-serializer.cc",
         "patchSetId": 4
@@ -87,6 +147,24 @@
       "writtenOn": "2019-06-20T19:24:22Z",
       "side": 1,
       "message": "Why is this one just checked for its type being a string, but message is coerced to string?",
+      "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b5571eb_9592c3f9",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1114080
+      },
+      "writtenOn": "2019-07-04T09:41:34Z",
+      "side": 1,
+      "message": "For message, the reason is it\u0027s specified. Why I specified in that way is, it was what Error constructor[1] was doing.\n\nWhy I don\u0027t call ToString here is, it\u0027s simpler and we don\u0027t need to imitate message.\n\n1: http://www.ecma-international.org/ecma-262/9.0/index.html#sec-error-message",
+      "parentUuid": "3738066f_1366e843",
       "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -110,6 +188,24 @@
     },
     {
       "key": {
+        "uuid": "148f2dfa_09f6b894",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1114080
+      },
+      "writtenOn": "2019-07-04T09:41:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "718af149_36aa019b",
+      "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd43cb2d_f6b708e6",
         "filename": "src/objects/value-serializer.cc",
         "patchSetId": 4
@@ -121,6 +217,24 @@
       "writtenOn": "2019-06-20T19:24:22Z",
       "side": 1,
       "message": "If you want to stay with this boolean representation, it might be worthwhile to add a ReadBoolean() function that just reads a single byte and checks for 0 or 1, rather than be permissive and accept input that should never occur.\n\nI\u0027d also suggest considering a tag-based representation of the associated data if it\u0027s reasonably likely that more data will be added in the future, because as it stands in that situation you\u0027ll need to bump the global format version number to make this work. A tag-based approach might be more flexible without explicit version handling, something like:\n\ne \u003c- error object tag\np \u003c- builtin prototype by number tag\n4 \u003c- SyntaxError (from enum)\ns \u003c- stack string tag\n\"\\u0005Hello \u003c- one-byte string \"Hello\" (as ReadString expects)\n. \u003c- end of error object tag",
+      "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e837121_528cf8d7",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1858,
+      "author": {
+        "id": 1114080
+      },
+      "writtenOn": "2019-07-04T09:41:34Z",
+      "side": 1,
+      "message": "So we need to register 3 more tags to SerializationTag, right? The tag space seems to like a precious resource (up to 256 entries, I guess?), Is it OK for me to use 4 entries?",
+      "parentUuid": "dd43cb2d_f6b708e6",
       "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -144,6 +258,24 @@
     },
     {
       "key": {
+        "uuid": "2dc7314c_9cc6478b",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1870,
+      "author": {
+        "id": 1114080
+      },
+      "writtenOn": "2019-07-04T09:41:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e762710e_9b358ee4",
+      "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6806d721_e17c59ec",
         "filename": "src/objects/value-serializer.cc",
         "patchSetId": 4
@@ -155,6 +287,30 @@
       "writtenOn": "2019-06-26T11:47:04Z",
       "side": 1,
       "message": "This will actually trigger stack trace collection, meaning {stack_trace_symbol} of {error} will contain the **current** JavaScript stack. Even though the {stack} property will be overwritten in the next step, this is a comparably expensive operation: A whole stack trace is collected and most of the structured stack trace objects are allocated.",
+      "range": {
+        "startLine": 1894,
+        "startChar": 7,
+        "endLine": 1896,
+        "endChar": 28
+      },
+      "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3872dcee_c043a86c",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1896,
+      "author": {
+        "id": 1114080
+      },
+      "writtenOn": "2019-07-04T09:41:34Z",
+      "side": 1,
+      "message": "Is there any way to suppress the stack trace collection?",
+      "parentUuid": "6806d721_e17c59ec",
       "range": {
         "startLine": 1894,
         "startChar": 7,
@@ -202,6 +358,24 @@
     },
     {
       "key": {
+        "uuid": "095caac8_7ae79de4",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1900,
+      "author": {
+        "id": 1114080
+      },
+      "writtenOn": "2019-07-04T09:41:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ca1ea608_d1d2cba8",
+      "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e618fbb3_9bb211a5",
         "filename": "src/objects/value-serializer.h",
         "patchSetId": 4
@@ -216,6 +390,24 @@
       "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c41c310_377ff7b4",
+        "filename": "src/objects/value-serializer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1114080
+      },
+      "writtenOn": "2019-07-04T09:41:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e618fbb3_9bb211a5",
+      "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
