@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "84757824_d3c57585",
+        "filename": "src/parsing/expression-scope.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-07-04T12:56:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a3433d92_a6778688",
+      "revId": "6984b18ff6ab8c7db7501416cfc0f7714641f952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "58886bb6_06b9dbd7",
         "filename": "test/mjsunit/regress/regress-crbug-980422.js",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "6984b18ff6ab8c7db7501416cfc0f7714641f952",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "358eaa32_02afb2f4",
+        "filename": "test/mjsunit/regress/regress-crbug-980422.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-07-04T12:56:56Z",
+      "side": 1,
+      "message": "I wanted it to be a failing test, because the first time I implemented it, I got it wrong as I forgot to increment the variable iterator in the inner loop:)",
+      "parentUuid": "58886bb6_06b9dbd7",
+      "revId": "6984b18ff6ab8c7db7501416cfc0f7714641f952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
