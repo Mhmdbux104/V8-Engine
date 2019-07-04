@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e67826d1_68b93da9",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2019-07-04T14:43:27Z",
+      "side": 1,
+      "message": "revert unintended change?",
+      "revId": "7893c9d939e29e3a1dd93ebcfb5799ae7901da2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a51066ca_3063ce25",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2019-07-04T14:43:27Z",
+      "side": 1,
+      "message": "super-nit: I wouldn\u0027t bother DCHECKing this; it\u0027s basically asking \"Does Object::ToString work correctly\".",
+      "revId": "7893c9d939e29e3a1dd93ebcfb5799ae7901da2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

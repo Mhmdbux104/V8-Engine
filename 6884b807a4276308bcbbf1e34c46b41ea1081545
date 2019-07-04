@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "280595b2_89efec42",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2019-07-04T14:43:27Z",
+      "side": 1,
+      "message": "Looks fine at the latest version of the whatwg/html PR. Either I was imagining things or the whatwg/html PR has been updated since I wrote this comment.",
+      "parentUuid": "e5534854_4af2ab3b",
+      "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "019d3415_21d915d5",
         "filename": "src/objects/value-serializer.cc",
         "patchSetId": 4
@@ -171,6 +189,24 @@
     },
     {
       "key": {
+        "uuid": "a214ea1a_3293034d",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2019-07-04T14:43:27Z",
+      "side": 1,
+      "message": "I guess that\u0027s fine if domenic et al are okay with it.\n\nIt just seems a little strange that we have two string properties here, and for the first we are only accessing own data properties but are coercing to string, and for the second we are doing the full [[Get]] but only accepting strings.\n\nAs an author I\u0027d have expected some consistency between the two.",
+      "parentUuid": "8b5571eb_9592c3f9",
+      "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "718af149_36aa019b",
         "filename": "src/objects/value-serializer.cc",
         "patchSetId": 4
@@ -235,6 +271,24 @@
       "side": 1,
       "message": "So we need to register 3 more tags to SerializationTag, right? The tag space seems to like a precious resource (up to 256 entries, I guess?), Is it OK for me to use 4 entries?",
       "parentUuid": "dd43cb2d_f6b708e6",
+      "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbda121c_e5572ccb",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1858,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2019-07-04T14:43:27Z",
+      "side": 1,
+      "message": "You don\u0027t have to use up the SerializationTag space because you only need these to be valid when you\u0027re parsing an error object. Similarly ArrayBufferViewTag doesn\u0027t have to worry about collisions because it\u0027s not a tag for a general value, just while parsing a specific kind of object.",
+      "parentUuid": "9e837121_528cf8d7",
       "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
