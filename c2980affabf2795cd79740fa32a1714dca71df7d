@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1bc522ca_ad7b79c0",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-07-04T11:26:56Z",
+      "side": 1,
+      "message": "What about just adding context() to StoreICParameters?",
+      "revId": "c2980affabf2795cd79740fa32a1714dca71df7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "010107df_146ad9f1",
+        "filename": "src/ic/accessor-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-07-04T11:26:56Z",
+      "side": 1,
+      "message": "Is this class still used beyond as a base for StoreICParameters? Shouldn\u0027t we simply fold it in there if so?",
+      "revId": "c2980affabf2795cd79740fa32a1714dca71df7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "201d7bae_12547366",
+        "filename": "src/ic/accessor-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-07-04T11:26:56Z",
+      "side": 1,
+      "message": "If so, we can probably rename this.",
+      "revId": "c2980affabf2795cd79740fa32a1714dca71df7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
