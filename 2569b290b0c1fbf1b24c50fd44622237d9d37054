@@ -22,6 +22,30 @@
       "revId": "2569b290b0c1fbf1b24c50fd44622237d9d37054",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e499e3e_46e0c176",
+        "filename": "test/js-perf-test/JSTests3.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-07-04T10:50:26Z",
+      "side": 1,
+      "message": "SGTM. Moving it inside.\nIt was outside because we were using different flags.",
+      "parentUuid": "af643a74_fd48305a",
+      "range": {
+        "startLine": 355,
+        "startChar": 15,
+        "endLine": 355,
+        "endChar": 48
+      },
+      "revId": "2569b290b0c1fbf1b24c50fd44622237d9d37054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
