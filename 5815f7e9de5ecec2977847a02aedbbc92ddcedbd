@@ -48,6 +48,93 @@
     },
     {
       "key": {
+        "uuid": "6d53c39e_3b8eaab7",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1469,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-04T08:59:49Z",
+      "side": 1,
+      "message": "Right",
+      "parentUuid": "7ee7031d_8d6ed481",
+      "range": {
+        "startLine": 1469,
+        "startChar": 55,
+        "endLine": 1469,
+        "endChar": 61
+      },
+      "revId": "5815f7e9de5ecec2977847a02aedbbc92ddcedbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2719d83e_2739d312",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2071,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-04T08:59:49Z",
+      "side": 1,
+      "message": "Let\u0027s make this JSArrayRef and use jsgraph()-\u003eConstant(cached_value) below.",
+      "range": {
+        "startLine": 2071,
+        "startChar": 2,
+        "endLine": 2071,
+        "endChar": 17
+      },
+      "revId": "5815f7e9de5ecec2977847a02aedbbc92ddcedbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e1c8849_23f3887a",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2498,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-04T08:59:49Z",
+      "side": 1,
+      "message": "Let\u0027s take this directly as Handle\u003cTemplateObjectDescription\u003e.",
+      "range": {
+        "startLine": 2498,
+        "startChar": 4,
+        "endLine": 2498,
+        "endChar": 30
+      },
+      "revId": "5815f7e9de5ecec2977847a02aedbbc92ddcedbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02cf42e5_04c1858c",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2501,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-04T08:59:49Z",
+      "side": 1,
+      "message": "Please add a comment here saying what a Smi means.",
+      "revId": "5815f7e9de5ecec2977847a02aedbbc92ddcedbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "88f94148_9140b941",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 2
@@ -71,6 +158,23 @@
     },
     {
       "key": {
+        "uuid": "bc171ba6_5971138e",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2508,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-04T08:59:49Z",
+      "side": 1,
+      "message": "This might be the first time that we modify the data that we serialized. Let\u0027s discuss this next week in person.",
+      "revId": "5815f7e9de5ecec2977847a02aedbbc92ddcedbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "476ed5cd_6ce14dc1",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 2
@@ -82,6 +186,30 @@
       "writtenOn": "2019-07-03T13:40:31Z",
       "side": 1,
       "message": "When is this a valid case?",
+      "range": {
+        "startLine": 2518,
+        "startChar": 2,
+        "endLine": 2518,
+        "endChar": 4
+      },
+      "revId": "5815f7e9de5ecec2977847a02aedbbc92ddcedbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b35b8fc9_2f941b9d",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2518,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-04T08:59:49Z",
+      "side": 1,
+      "message": "THis is probably dead code.",
+      "parentUuid": "476ed5cd_6ce14dc1",
       "range": {
         "startLine": 2518,
         "startChar": 2,
