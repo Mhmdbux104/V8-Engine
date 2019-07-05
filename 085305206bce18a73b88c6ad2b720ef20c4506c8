@@ -16,6 +16,24 @@
       "revId": "085305206bce18a73b88c6ad2b720ef20c4506c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ab0dc6c_ea44e8ef",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-07-05T06:58:33Z",
+      "side": 1,
+      "message": "IIUC, these fall under crbug.com/v8/2728, not crbug.com/v8/9229.",
+      "parentUuid": "53ef0929_6f1928c0",
+      "revId": "085305206bce18a73b88c6ad2b720ef20c4506c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
