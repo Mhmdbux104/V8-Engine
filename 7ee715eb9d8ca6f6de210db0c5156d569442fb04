@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ab9fa4c_4f32cf4e",
+        "filename": "src/heap/array-buffer-tracker.h",
+        "patchSetId": 53
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-05T15:53:09Z",
+      "side": 1,
+      "message": "Would a forward declaration of {BackingStore} suffice in this header? AFAIK for std::unique_ptr\u003cT\u003e a forward declaration of T is good enough. Maybe the same holds for std::shared_ptr\u003cT\u003e as well.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 38
+      },
+      "revId": "7ee715eb9d8ca6f6de210db0c5156d569442fb04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b45588c_c96c2ffc",
+        "filename": "src/objects/backing-store.h",
+        "patchSetId": 53
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-05T15:53:09Z",
+      "side": 1,
+      "message": "nit: Lets inherit from {AllStatic} here.",
+      "range": {
+        "startLine": 166,
+        "startChar": 6,
+        "endLine": 166,
+        "endChar": 32
+      },
+      "revId": "7ee715eb9d8ca6f6de210db0c5156d569442fb04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
