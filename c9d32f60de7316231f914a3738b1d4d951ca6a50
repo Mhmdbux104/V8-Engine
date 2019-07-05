@@ -16,6 +16,52 @@
       "revId": "c9d32f60de7316231f914a3738b1d4d951ca6a50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a9a62cc_ac8dc8bc",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1370,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-07-05T11:17:29Z",
+      "side": 1,
+      "message": "Can we merge this case with the other one if we change GetTaggedPointerRepresentationFor to handle both output_type.Is(Type::BigInt()) and use_info.type_check() \u003d\u003d TypeCheckKind::kBigInt.",
+      "range": {
+        "startLine": 1369,
+        "startChar": 4,
+        "endLine": 1370,
+        "endChar": 54
+      },
+      "revId": "c9d32f60de7316231f914a3738b1d4d951ca6a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27dc39ac_d43463a6",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-07-05T11:17:29Z",
+      "side": 1,
+      "message": "nit: sentinel",
+      "range": {
+        "startLine": 188,
+        "startChar": 17,
+        "endLine": 188,
+        "endChar": 25
+      },
+      "revId": "c9d32f60de7316231f914a3738b1d4d951ca6a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
