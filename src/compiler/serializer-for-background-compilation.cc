@@ -14,6 +14,7 @@
 #include "src/objects/code.h"
 #include "src/objects/js-array-inl.h"
 #include "src/objects/shared-function-info-inl.h"
+#include "src/objects/template-objects-inl.h"
 #include "src/zone/zone.h"
 
 namespace v8 {
@@ -535,6 +536,21 @@ void SerializerForBackgroundCompilation::VisitGetSuperConstructor(
       environment()->register_hints(dst).AddConstant(proto.object());
     }
   }
+}
+
+void SerializerForBackgroundCompilation::VisitGetTemplateObject(
+    BytecodeArrayIterator* iterator) {
+  Handle<TemplateObjectDescription> description =
+      Handle<TemplateObjectDescription>::cast(
+          iterator->GetConstantForIndexOperand(0, broker()->isolate()));
+  FeedbackSlot slot = iterator->GetSlotOperand(1);
+  FeedbackVectorRef feedback_vector(
+      broker(), environment()->function().feedback_vector());
+  SharedFunctionInfoRef shared(broker(), environment()->function().shared());
+  JSArrayRef cached_value_ref =
+      feedback_vector.GetOrCreateTemplateObject(description, shared, slot);
+  environment()->accumulator_hints().Clear();
+  environment()->accumulator_hints().AddConstant(cached_value_ref.object());
 }
 
 void SerializerForBackgroundCompilation::VisitLdaTrue(
