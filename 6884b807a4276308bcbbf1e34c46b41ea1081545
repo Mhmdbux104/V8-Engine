@@ -377,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "97e04f01_600becdb",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1896,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-07-05T05:22:48Z",
+      "side": 1,
+      "message": "I would suggest a small refactoring CL we land beforehand, that changes ErrorUtils::Construct to either be split up. Or replace the {suppress_detailed_trace} boolean argument with an enum that has three values for the three cases needed.",
+      "parentUuid": "3872dcee_c043a86c",
+      "range": {
+        "startLine": 1894,
+        "startChar": 7,
+        "endLine": 1896,
+        "endChar": 28
+      },
+      "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "691ce35d_34078888",
         "filename": "src/objects/value-serializer.cc",
         "patchSetId": 4
