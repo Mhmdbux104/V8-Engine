@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5eb85a8b_6dca09c3",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-05T10:34:05Z",
+      "side": 1,
+      "message": "suggestion: Lets make this comment a bit more verbose, because I think this is an important point. I am thinking about explicitly stating how and where it is handled specially. Something along the lines of ...\n\n    // Table 0 is handled specially. See {InitializeIndirectFunctionTable} for\n    // the initilization. All generated and runtime code will use this optimized\n    // shortcut in the instance. Hence it is safe to start with table 1 in the\n    // iteration below.\n\nI am flexible on the phrasing, this is just an example.",
+      "range": {
+        "startLine": 414,
+        "startChar": 4,
+        "endLine": 414,
+        "endChar": 36
+      },
+      "revId": "36e6fe2a51101a0e587b880c8946101b5c268e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
