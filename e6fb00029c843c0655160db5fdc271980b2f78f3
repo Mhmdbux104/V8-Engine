@@ -16,6 +16,24 @@
       "revId": "e6fb00029c843c0655160db5fdc271980b2f78f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbe6d7b4_eb323137",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1001,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-05T11:24:54Z",
+      "side": 1,
+      "message": "Please follow status at bug https://bugs.chromium.org/p/v8/issues/detail?id\u003d9440.",
+      "parentUuid": "5b0c83de_420772a0",
+      "revId": "e6fb00029c843c0655160db5fdc271980b2f78f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
