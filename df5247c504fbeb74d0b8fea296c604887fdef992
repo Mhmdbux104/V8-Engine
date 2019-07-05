@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b048386_bff86278",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2524,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-05T12:27:46Z",
+      "side": 1,
+      "message": "nit: Please capitalize and punctuate comments.",
+      "range": {
+        "startLine": 2524,
+        "startChar": 6,
+        "endLine": 2524,
+        "endChar": 64
+      },
+      "revId": "df5247c504fbeb74d0b8fea296c604887fdef992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82eacb94_303143b1",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2542,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-05T12:27:46Z",
+      "side": 1,
+      "message": "nit: Likewise.",
+      "range": {
+        "startLine": 2542,
+        "startChar": 6,
+        "endLine": 2542,
+        "endChar": 64
+      },
+      "revId": "df5247c504fbeb74d0b8fea296c604887fdef992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1698dea4_e73df7ef",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-05T12:27:46Z",
+      "side": 1,
+      "message": "question: Are the \"Lt\" and \"Le\" opcodes needed here? I understand that the Wasm opcodes do exist, but we seem to map all of them down to their \"Gt\" and \"Ge\" versions when we generate the TurboFan graph.",
+      "range": {
+        "startLine": 766,
+        "startChar": 0,
+        "endLine": 767,
+        "endChar": 33
+      },
+      "revId": "df5247c504fbeb74d0b8fea296c604887fdef992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68135862_7f64144d",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-05T12:27:46Z",
+      "side": 1,
+      "message": "Likewise.",
+      "range": {
+        "startLine": 771,
+        "startChar": 0,
+        "endLine": 772,
+        "endChar": 33
+      },
+      "revId": "df5247c504fbeb74d0b8fea296c604887fdef992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2198258_f9e854bf",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-05T12:27:46Z",
+      "side": 1,
+      "message": "nit: Lets move these up a few lines (to before the ShiftOp tests) so that they sit together with the other BinOp tests.",
+      "range": {
+        "startLine": 872,
+        "startChar": 0,
+        "endLine": 905,
+        "endChar": 1
+      },
+      "revId": "df5247c504fbeb74d0b8fea296c604887fdef992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
