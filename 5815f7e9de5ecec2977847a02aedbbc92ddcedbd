@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c17e7fc6_a57d20ae",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-05T14:36:50Z",
+      "side": 1,
+      "message": "Awesome! I will do that as a follow-up. I am just dipping my toe into the water here, and will get rid of all such \".object()\" nonsense as I go further.",
+      "parentUuid": "0a2bccec_101f4faf",
+      "range": {
+        "startLine": 1380,
+        "startChar": 53,
+        "endLine": 1380,
+        "endChar": 60
+      },
+      "revId": "5815f7e9de5ecec2977847a02aedbbc92ddcedbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ee7031d_8d6ed481",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 2
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "28d9098c_a76571e4",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1469,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-05T14:36:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d53c39e_3b8eaab7",
+      "range": {
+        "startLine": 1469,
+        "startChar": 55,
+        "endLine": 1469,
+        "endChar": 61
+      },
+      "revId": "5815f7e9de5ecec2977847a02aedbbc92ddcedbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2719d83e_2739d312",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 2
@@ -92,6 +140,30 @@
       "revId": "5815f7e9de5ecec2977847a02aedbbc92ddcedbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe8ab5f1_b7011581",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2071,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-05T14:36:50Z",
+      "side": 1,
+      "message": "Done, I had to restructure slightly because we don\u0027t have (or want) a default constructor for JSArrayRef.",
+      "parentUuid": "2719d83e_2739d312",
+      "range": {
+        "startLine": 2071,
+        "startChar": 2,
+        "endLine": 2071,
+        "endChar": 17
+      },
+      "revId": "5815f7e9de5ecec2977847a02aedbbc92ddcedbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -118,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "1a2652d1_c8c3f6d1",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2498,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-05T14:36:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e1c8849_23f3887a",
+      "range": {
+        "startLine": 2498,
+        "startChar": 4,
+        "endLine": 2498,
+        "endChar": 30
+      },
+      "revId": "5815f7e9de5ecec2977847a02aedbbc92ddcedbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02cf42e5_04c1858c",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 2
@@ -132,6 +228,24 @@
       "revId": "5815f7e9de5ecec2977847a02aedbbc92ddcedbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0fad765_e3657b4a",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2501,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-05T14:36:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02cf42e5_04c1858c",
+      "revId": "5815f7e9de5ecec2977847a02aedbbc92ddcedbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -158,6 +272,30 @@
     },
     {
       "key": {
+        "uuid": "0671c299_9ff0494b",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2502,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-05T14:36:50Z",
+      "side": 1,
+      "message": "Good point. I constructed the code such that we\u0027ll turn any Smi into a JSArray at serialization time. So subsequent calls will not come down this path. How about a CHECK() to verify that if we come down this branch we are not in the Serialized state?",
+      "parentUuid": "88f94148_9140b941",
+      "range": {
+        "startLine": 2502,
+        "startChar": 4,
+        "endLine": 2502,
+        "endChar": 10
+      },
+      "revId": "5815f7e9de5ecec2977847a02aedbbc92ddcedbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bc171ba6_5971138e",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 2
@@ -169,6 +307,24 @@
       "writtenOn": "2019-07-04T08:59:49Z",
       "side": 1,
       "message": "This might be the first time that we modify the data that we serialized. Let\u0027s discuss this next week in person.",
+      "revId": "5815f7e9de5ecec2977847a02aedbbc92ddcedbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc0e2d8e_7b8b9e1c",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2508,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-05T14:36:50Z",
+      "side": 1,
+      "message": "Right on...yes, in my comment below I see that not only am i being novel, I\u0027m also introducing a race and I know we\u0027ll find a better way together.",
+      "parentUuid": "bc171ba6_5971138e",
       "revId": "5815f7e9de5ecec2977847a02aedbbc92ddcedbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -210,6 +366,30 @@
       "side": 1,
       "message": "THis is probably dead code.",
       "parentUuid": "476ed5cd_6ce14dc1",
+      "range": {
+        "startLine": 2518,
+        "startChar": 2,
+        "endLine": 2518,
+        "endChar": 4
+      },
+      "revId": "5815f7e9de5ecec2977847a02aedbbc92ddcedbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edee9954_8d949a85",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2518,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-05T14:36:50Z",
+      "side": 1,
+      "message": "Hi Maya - it\u0027s valid because this is called in the bytecode graph builder when we don\u0027t have concurrent inlining on, and we discover that the template wasn\u0027t yet initialized, we\u0027ll come into here and set the template in the feedback vector.\n\nI then want to exit, because when the heap broker is disabled there is no need to update it\u0027s copy of the feedback vector.\n\n\nHi Georg - naw, it really does get hit. However! You\u0027ve made me realize a serious flaw in my attempt to avoid code duplication by doing it this way --\u003e the write to the actual feedback vector above (line 2517) is *racy* in the case we have concurrent inlining turned on.\n\nthat must be a serious no-no, and I\u0027m thinking now that this case needs to be handled when we return to the main thread. Let\u0027s all chat Monday morning to define the right scheme.",
+      "parentUuid": "b35b8fc9_2f941b9d",
       "range": {
         "startLine": 2518,
         "startChar": 2,
