@@ -70,6 +70,30 @@
       "revId": "f771dd951edf163f2896644b46e07f8b35e0e170",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "813a96a0_44883740",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1325085
+      },
+      "writtenOn": "2019-07-05T16:35:38Z",
+      "side": 1,
+      "message": "Thanks Ben for your review!\n\nI agree that this CL is too conservative to handle the case in your comment. I will be very happy to improve this CL for more general cases.  \n\nIn my current implementation, all uses of second_{true|false} are replaced with first_{true|false}, respectively. \nUses of phi from the first_merge are replaced with the phi\u0027s corresponding incoming values only when the uses are directly happen in second_{true|false}.\n\nHowever, as you pointed, it seems better to replace all uses of first_{true|false} with second_{true|false}, respectively. \nWe can also perform the forward analysis to rewrite computations that use phi to corresponding incoming value without being limited only to the case where the control is directly exposed.\n\nMy initial intention for this CL was to propose this optimization with a simplest patch to cover a simple case first, and then improve it with follow-up patches to make the review process easy.\nWould it make sense to take such steps to cover general cases? I\u0027m also okay with a single patch covering more general cases. Please let me know your thought.\nThanks,\nJun",
+      "parentUuid": "88794110_da312228",
+      "range": {
+        "startLine": 342,
+        "startChar": 2,
+        "endLine": 359,
+        "endChar": 5
+      },
+      "revId": "f771dd951edf163f2896644b46e07f8b35e0e170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
