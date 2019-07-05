@@ -6959,11 +6959,11 @@ MaybeHandle<SharedFunctionInfo> CompilationCacheTable::LookupScript(
   return MaybeHandle<SharedFunctionInfo>();
 }
 
-InfoCellPair CompilationCacheTable::LookupEval(
+FunctionCellPair CompilationCacheTable::LookupEval(
     Handle<CompilationCacheTable> table, Handle<String> src,
     Handle<SharedFunctionInfo> outer_info, Handle<Context> native_context,
     LanguageMode language_mode, int position) {
-  InfoCellPair empty_result;
+  FunctionCellPair empty_result;
   Isolate* isolate = native_context->GetIsolate();
   src = String::Flatten(isolate, src);
   StringSharedKey key(src, outer_info, language_mode, position);
@@ -6972,10 +6972,10 @@ InfoCellPair CompilationCacheTable::LookupEval(
   int index = EntryToIndex(entry);
   if (!table->get(index).IsFixedArray()) return empty_result;
   Object obj = table->get(EntryToIndex(entry) + 1);
-  if (obj.IsSharedFunctionInfo()) {
+  if (obj.IsJSFunction()) {
     FeedbackCell feedback_cell =
         SearchLiteralsMap(*table, EntryToIndex(entry) + 2, *native_context);
-    return InfoCellPair(SharedFunctionInfo::cast(obj), feedback_cell);
+    return FunctionCellPair(JSFunction::cast(obj), feedback_cell);
   }
   return empty_result;
 }
@@ -7014,18 +7014,19 @@ Handle<CompilationCacheTable> CompilationCacheTable::PutScript(
 
 Handle<CompilationCacheTable> CompilationCacheTable::PutEval(
     Handle<CompilationCacheTable> cache, Handle<String> src,
-    Handle<SharedFunctionInfo> outer_info, Handle<SharedFunctionInfo> value,
+    Handle<SharedFunctionInfo> outer_info, Handle<JSFunction> js_function,
     Handle<Context> native_context, Handle<FeedbackCell> feedback_cell,
     int position) {
   Isolate* isolate = native_context->GetIsolate();
   src = String::Flatten(isolate, src);
-  StringSharedKey key(src, outer_info, value->language_mode(), position);
+  StringSharedKey key(src, outer_info, js_function->shared().language_mode(),
+                      position);
   {
     Handle<Object> k = key.AsHandle(isolate);
     int entry = cache->FindEntry(isolate, &key);
     if (entry != kNotFound) {
       cache->set(EntryToIndex(entry), *k);
-      cache->set(EntryToIndex(entry) + 1, *value);
+      cache->set(EntryToIndex(entry) + 1, *js_function);
       // AddToFeedbackCellsMap may allocate a new sub-array to live in the
       // entry, but it won't change the cache array. Therefore EntryToIndex
       // and entry remains correct.

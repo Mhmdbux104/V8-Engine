@@ -71,11 +71,12 @@ uint32_t CompilationCacheShape::HashForObject(ReadOnlyRoots roots,
                     Smi::cast(val.get(JSRegExp::kFlagsIndex)));
 }
 
-InfoCellPair::InfoCellPair(SharedFunctionInfo shared,
-                           FeedbackCell feedback_cell)
-    : is_compiled_scope_(!shared.is_null() ? shared.is_compiled_scope()
-                                           : IsCompiledScope()),
-      shared_(shared),
+FunctionCellPair::FunctionCellPair(JSFunction js_function,
+                                   FeedbackCell feedback_cell)
+    : is_compiled_scope_(!js_function.is_null()
+                             ? js_function.shared().is_compiled_scope()
+                             : IsCompiledScope()),
+      js_function_(js_function),
       feedback_cell_(feedback_cell) {}
 
 }  // namespace internal

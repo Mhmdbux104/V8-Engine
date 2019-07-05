@@ -182,22 +182,20 @@ void CompilationCacheScript::Put(Handle<String> source,
                                                  language_mode, function_info));
 }
 
-InfoCellPair CompilationCacheEval::Lookup(Handle<String> source,
-                                          Handle<SharedFunctionInfo> outer_info,
-                                          Handle<Context> native_context,
-                                          LanguageMode language_mode,
-                                          int position) {
+FunctionCellPair CompilationCacheEval::Lookup(
+    Handle<String> source, Handle<SharedFunctionInfo> outer_info,
+    Handle<Context> native_context, LanguageMode language_mode, int position) {
   HandleScope scope(isolate());
   // Make sure not to leak the table into the surrounding handle
   // scope. Otherwise, we risk keeping old tables around even after
   // having cleared the cache.
-  InfoCellPair result;
+  FunctionCellPair result;
   const int generation = 0;
   DCHECK_EQ(generations(), 1);
   Handle<CompilationCacheTable> table = GetTable(generation);
   result = CompilationCacheTable::LookupEval(
       table, source, outer_info, native_context, language_mode, position);
-  if (result.has_shared()) {
+  if (result.has_js_function()) {
     isolate()->counters()->compilation_cache_hits()->Increment();
   } else {
     isolate()->counters()->compilation_cache_misses()->Increment();
@@ -207,14 +205,14 @@ InfoCellPair CompilationCacheEval::Lookup(Handle<String> source,
 
 void CompilationCacheEval::Put(Handle<String> source,
                                Handle<SharedFunctionInfo> outer_info,
-                               Handle<SharedFunctionInfo> function_info,
+                               Handle<JSFunction> js_function,
                                Handle<Context> native_context,
                                Handle<FeedbackCell> feedback_cell,
                                int position) {
   HandleScope scope(isolate());
   Handle<CompilationCacheTable> table = GetFirstTable();
   table =
-      CompilationCacheTable::PutEval(table, source, outer_info, function_info,
+      CompilationCacheTable::PutEval(table, source, outer_info, js_function,
                                      native_context, feedback_cell, position);
   SetFirstTable(table);
 }
@@ -271,12 +269,10 @@ MaybeHandle<SharedFunctionInfo> CompilationCache::LookupScript(
                         resource_options, native_context, language_mode);
 }
 
-InfoCellPair CompilationCache::LookupEval(Handle<String> source,
-                                          Handle<SharedFunctionInfo> outer_info,
-                                          Handle<Context> context,
-                                          LanguageMode language_mode,
-                                          int position) {
-  InfoCellPair result;
+FunctionCellPair CompilationCache::LookupEval(
+    Handle<String> source, Handle<SharedFunctionInfo> outer_info,
+    Handle<Context> context, LanguageMode language_mode, int position) {
+  FunctionCellPair result;
   if (!IsEnabled()) return result;
 
   const char* cache_type;
@@ -294,8 +290,11 @@ InfoCellPair CompilationCache::LookupEval(Handle<String> source,
     cache_type = "eval-contextual";
   }
 
-  if (result.has_shared()) {
-    LOG(isolate(), CompilationCacheEvent("hit", cache_type, result.shared()));
+  if (result.has_js_function()) {
+    LOG(isolate(),
+        CompilationCacheEvent("hit", cache_type,
+                              *(Handle<SharedFunctionInfo>(
+                                  result.js_function().shared(), isolate()))));
   }
 
   return result;
@@ -321,7 +320,7 @@ void CompilationCache::PutScript(Handle<String> source,
 void CompilationCache::PutEval(Handle<String> source,
                                Handle<SharedFunctionInfo> outer_info,
                                Handle<Context> context,
-                               Handle<SharedFunctionInfo> function_info,
+                               Handle<JSFunction> js_function,
                                Handle<FeedbackCell> feedback_cell,
                                int position) {
   if (!IsEnabled()) return;
@@ -329,17 +328,19 @@ void CompilationCache::PutEval(Handle<String> source,
   const char* cache_type;
   HandleScope scope(isolate());
   if (context->IsNativeContext()) {
-    eval_global_.Put(source, outer_info, function_info, context, feedback_cell,
+    eval_global_.Put(source, outer_info, js_function, context, feedback_cell,
                      position);
     cache_type = "eval-global";
   } else {
     DCHECK_NE(position, kNoSourcePosition);
     Handle<Context> native_context(context->native_context(), isolate());
-    eval_contextual_.Put(source, outer_info, function_info, native_context,
+    eval_contextual_.Put(source, outer_info, js_function, native_context,
                          feedback_cell, position);
     cache_type = "eval-contextual";
   }
-  LOG(isolate(), CompilationCacheEvent("put", cache_type, *function_info));
+  LOG(isolate(), CompilationCacheEvent("put", cache_type,
+                                       *(Handle<SharedFunctionInfo>(
+                                           js_function->shared(), isolate()))));
 }
 
 void CompilationCache::PutRegExp(Handle<String> source, JSRegExp::Flags flags,

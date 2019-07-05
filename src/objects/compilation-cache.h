@@ -40,33 +40,33 @@ class CompilationCacheShape : public BaseShape<HashTableKey*> {
   static const int kEntrySize = 3;
 };
 
-class InfoCellPair {
+class FunctionCellPair {
  public:
-  InfoCellPair() {}
-  inline InfoCellPair(SharedFunctionInfo shared, FeedbackCell feedback_cell);
+  FunctionCellPair() {}
+  inline FunctionCellPair(JSFunction js_function, FeedbackCell feedback_cell);
 
   FeedbackCell feedback_cell() const {
     DCHECK(is_compiled_scope_.is_compiled());
     return feedback_cell_;
   }
-  SharedFunctionInfo shared() const {
+  JSFunction js_function() const {
     DCHECK(is_compiled_scope_.is_compiled());
-    return shared_;
+    return js_function_;
   }
 
   bool has_feedback_cell() const {
     return !feedback_cell_.is_null() && is_compiled_scope_.is_compiled();
   }
-  bool has_shared() const {
+  bool has_js_function() const {
     // Only return true if SFI is compiled - the bytecode could have been
     // flushed while it's in the compilation cache, and not yet have been
     // removed form the compilation cache.
-    return !shared_.is_null() && is_compiled_scope_.is_compiled();
+    return !js_function_.is_null() && is_compiled_scope_.is_compiled();
   }
 
  private:
   IsCompiledScope is_compiled_scope_;
-  SharedFunctionInfo shared_;
+  JSFunction js_function_;
   FeedbackCell feedback_cell_;
 };
 
@@ -88,11 +88,11 @@ class CompilationCacheTable
   static MaybeHandle<SharedFunctionInfo> LookupScript(
       Handle<CompilationCacheTable> table, Handle<String> src,
       Handle<Context> native_context, LanguageMode language_mode);
-  static InfoCellPair LookupEval(Handle<CompilationCacheTable> table,
-                                 Handle<String> src,
-                                 Handle<SharedFunctionInfo> shared,
-                                 Handle<Context> native_context,
-                                 LanguageMode language_mode, int position);
+  static FunctionCellPair LookupEval(Handle<CompilationCacheTable> table,
+                                     Handle<String> src,
+                                     Handle<SharedFunctionInfo> shared,
+                                     Handle<Context> native_context,
+                                     LanguageMode language_mode, int position);
   Handle<Object> LookupRegExp(Handle<String> source, JSRegExp::Flags flags);
   static Handle<CompilationCacheTable> PutScript(
       Handle<CompilationCacheTable> cache, Handle<String> src,
@@ -100,7 +100,7 @@ class CompilationCacheTable
       Handle<SharedFunctionInfo> value);
   static Handle<CompilationCacheTable> PutEval(
       Handle<CompilationCacheTable> cache, Handle<String> src,
-      Handle<SharedFunctionInfo> outer_info, Handle<SharedFunctionInfo> value,
+      Handle<SharedFunctionInfo> outer_info, Handle<JSFunction> js_function,
       Handle<Context> native_context, Handle<FeedbackCell> feedback_cell,
       int position);
   static Handle<CompilationCacheTable> PutRegExp(

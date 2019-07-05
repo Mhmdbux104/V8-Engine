@@ -1509,22 +1509,23 @@ MaybeHandle<JSFunction> Compiler::GetFunctionFromEval(
     eval_scope_position = -parameters_end_pos;
   }
   CompilationCache* compilation_cache = isolate->compilation_cache();
-  InfoCellPair eval_result = compilation_cache->LookupEval(
+  FunctionCellPair eval_result = compilation_cache->LookupEval(
       source, outer_info, context, language_mode, eval_scope_position);
   Handle<FeedbackCell> feedback_cell;
   if (eval_result.has_feedback_cell()) {
     feedback_cell = handle(eval_result.feedback_cell(), isolate);
   }
 
+  Handle<JSFunction> result;
   Handle<SharedFunctionInfo> shared_info;
   Handle<Script> script;
   IsCompiledScope is_compiled_scope;
   bool allow_eval_cache;
-  if (eval_result.has_shared()) {
-    shared_info = Handle<SharedFunctionInfo>(eval_result.shared(), isolate);
-    script = Handle<Script>(Script::cast(shared_info->script()), isolate);
+  if (eval_result.has_js_function()) {
+    result = Handle<JSFunction>(eval_result.js_function(), isolate);
+    result->set_context(*context);
+    shared_info = Handle<SharedFunctionInfo>(result->shared(), isolate);
     is_compiled_scope = shared_info->is_compiled_scope();
-    allow_eval_cache = true;
   } else {
     ParseInfo parse_info(isolate);
     script = parse_info.CreateScript(
@@ -1571,22 +1572,14 @@ MaybeHandle<JSFunction> Compiler::GetFunctionFromEval(
   // If caller is strict mode, the result must be in strict mode as well.
   DCHECK(is_sloppy(language_mode) || is_strict(shared_info->language_mode()));
 
-  Handle<JSFunction> result;
-  if (eval_result.has_shared()) {
-    if (eval_result.has_feedback_cell()) {
-      result = isolate->factory()->NewFunctionFromSharedFunctionInfo(
-          shared_info, context, feedback_cell, AllocationType::kYoung);
-    } else {
-      result = isolate->factory()->NewFunctionFromSharedFunctionInfo(
-          shared_info, context, AllocationType::kYoung);
+  if (eval_result.has_js_function()) {
+    if (!eval_result.has_feedback_cell()) {
       JSFunction::InitializeFeedbackCell(result);
-      if (allow_eval_cache) {
-        // Make sure to cache this result.
-        Handle<FeedbackCell> new_feedback_cell(result->raw_feedback_cell(),
-                                               isolate);
-        compilation_cache->PutEval(source, outer_info, context, shared_info,
-                                   new_feedback_cell, eval_scope_position);
-      }
+      // Make sure to cache this result.
+      Handle<FeedbackCell> new_feedback_cell(result->raw_feedback_cell(),
+                                             isolate);
+      compilation_cache->PutEval(source, outer_info, context, result,
+                                 new_feedback_cell, eval_scope_position);
     }
   } else {
     result = isolate->factory()->NewFunctionFromSharedFunctionInfo(
@@ -1597,7 +1590,7 @@ MaybeHandle<JSFunction> Compiler::GetFunctionFromEval(
       // we didn't retrieve from there.
       Handle<FeedbackCell> new_feedback_cell(result->raw_feedback_cell(),
                                              isolate);
-      compilation_cache->PutEval(source, outer_info, context, shared_info,
+      compilation_cache->PutEval(source, outer_info, context, result,
                                  new_feedback_cell, eval_scope_position);
     }
   }
