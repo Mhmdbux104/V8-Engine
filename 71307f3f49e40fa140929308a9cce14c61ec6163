@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "bf56fb7a_67de1cc4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-08T12:32:00Z",
+      "side": 1,
+      "message": "nit: Perhaps a bit more detail, i.e. that EscapeRegExpPattern should convert a regexp instance back to a string representation that can be used to create another regexp instance, that we used to incorrectly escape \u0027/\u0027 even inside character classes, and that we now track whether we are inside a character class and properly escape / do not escape the \u0027/\u0027.\n\nIn general, readers without domain knowledge should ideally have some idea of what\u0027s going on in a CL after reading the commit message :)",
+      "revId": "71307f3f49e40fa140929308a9cce14c61ec6163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c24ab06_25821f1d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-08T12:32:00Z",
+      "side": 1,
+      "message": "Also v8:1982",
+      "revId": "71307f3f49e40fa140929308a9cce14c61ec6163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc06a171_2b5c4c69",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6169,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-08T12:32:00Z",
+      "side": 1,
+      "message": "Perhaps here and below, DCHECK(!in_char_class).",
+      "revId": "71307f3f49e40fa140929308a9cce14c61ec6163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dee7e144_a5c07817",
         "filename": "src/objects/objects.cc",
         "patchSetId": 4
@@ -13,6 +64,40 @@
       "writtenOn": "2019-07-08T12:11:14Z",
       "side": 1,
       "message": "With this patch, I believe we can now get rid of this TODO. Our next step should be making the spec more precise as described in v8:8615.",
+      "revId": "71307f3f49e40fa140929308a9cce14c61ec6163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cdef516_8e539ba5",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6197,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-08T12:32:00Z",
+      "side": 1,
+      "message": "Thought this through and I think it\u0027s correct: in a pattern like /[[]/ we would set in_char_class to true twice, even though the second \u0027[\u0027 is treated as a char literal. But that\u0027s fine.\n\nThe other case, /[]]/ is an empty char class followed by \u0027]\u0027, also treated correctly.",
+      "revId": "71307f3f49e40fa140929308a9cce14c61ec6163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ec42e90_ae552a30",
+        "filename": "test/mozilla/mozilla.status",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-08T12:32:00Z",
+      "side": 1,
+      "message": "Readers won\u0027t know what this means, I\u0027d suggest something like \u0027Expectations  in this test don\u0027t match the spec. See also crbug.com/v8/XXXX.\u0027",
       "revId": "71307f3f49e40fa140929308a9cce14c61ec6163",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
