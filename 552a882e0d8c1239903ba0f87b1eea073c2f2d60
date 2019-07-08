@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1780c5d_f31df9ed",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2019-07-08T20:03:36Z",
+      "side": 1,
+      "message": "nit: A comment noting that using Error.prototype is the default would be kinda nice here. I initially wondered why there wasn\u0027t an else case, and I think a comment would have saved me the trouble.",
+      "revId": "552a882e0d8c1239903ba0f87b1eea073c2f2d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2d35483_093f9f65",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1902,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2019-07-08T20:03:36Z",
+      "side": 1,
+      "message": "nit: put the break inside the braces, like the above case?",
+      "revId": "552a882e0d8c1239903ba0f87b1eea073c2f2d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
