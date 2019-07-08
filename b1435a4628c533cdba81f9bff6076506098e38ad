@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "da7a1931_a8ce6244",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1247538
+      },
+      "writtenOn": "2019-07-08T06:51:02Z",
+      "side": 1,
+      "message": "Thank you for a quick response.\n\n\u003e Did the SFI ever have more than one JSFunction (e.g., previously and the other JSFunctions were collected)?\n\nNo, according to my logs. What did I do to get logs:\n- I added a DebugId field to SFI\u0027s, JSFunctions, FeedbackCells and FeedbackVectors which is filled in construction code with corresponsing auto-incrementing counter value (one counter for each type). This is because Compact phase of GC may move object and ptr() seems to be unrealiable to uniquely identify an object.\n- I logged JSFunction::set_code calls\n- I wrote a custom SharedFunctionInfo::set_function_data accessor which logs every situation when is_compiled() was true and became false after write to kFunctionDataOffset\n- Of course, I logged the creation of all JSFunctions specifying their SFI\u0027s (both in Factory::NewFunction and Factry::NewFunctionFromSharedFunctionInfo)\n- I also logged the JSFunction::EnsureFeedbackVector calls\n- Finally, I logged JSFunctions referring to (maybe) zombie FeedbackVectors\n\nAnd this is what I\u0027ve seen:\n- At some moment, an EnsureFeedbackVector call is logged on a JSFunction with dummy DebugId referring to an SFI, which already has compiled code. As there was no Factory::NewFunction call logged previously, I suppose that this JSFunction object has been created from JIT-code (FastNewClosure?). The code is still kCompileLazy builtin for the moment.\n- EnsureFeedbackVector is immediately followed by set_code() call which sets SFI\u0027s code as closure code. Nothing is surprising so far, as this is normal flow for Compiler::Compile function called from CompilzeLazy runtime.\n- But the next log line for this SFI says that we have a zombie FeedbackVector on some GC (in NeedsResetDueToFlushedBytecode checks). SFI has no compiled code now, but there were no decompiling set_function_data calls logged. JSFunction has kCompileLazy builtin, but there were no JSFunction::set_code calls logged either. So I suppose that there were direct writes to offsets from JIT-optimized code.\n- This SFI appears in logs only in relation to this JSFunction identified by dummy id (which can be ambiguous) and referring to the same feedback cell and vector. \n\nSo this JSFunction appears to be the only closure of this SFI ever created. Both JSFunction::kCodeOffset and SFI::kFunctionDataOffset are likely set by direct writes from JIT assembly code putting an object into an inconsistent state.\n\n\u003e There might be some other cases I don\u0027t know about, try looking for stores to JSFunction::kCodeOffset in CSA or assembly code.\n\nYes, I haven\u0027t found other places either. But I have a trouble putting logs there. As far as I can understand, the code referring to StoreObjectField(kCodeOffset) is just a machine code generator. So it is useless to put directly logging code nearby as it would log a compilation rather than setting kCodeOffset. I also don\u0027t know how to modify machine code generation so that it outputs some debug printout in runtime. Could you suggest a way how to do it?",
+      "parentUuid": "d99293c0_c0ca740f",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 54
+      },
+      "revId": "b1435a4628c533cdba81f9bff6076506098e38ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c0c059b9_378fa1b7",
         "filename": "src/objects/js-objects-inl.h",
         "patchSetId": 1
