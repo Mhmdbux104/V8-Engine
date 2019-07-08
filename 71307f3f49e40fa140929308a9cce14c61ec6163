@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dee7e144_a5c07817",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6187,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-07-08T12:11:14Z",
+      "side": 1,
+      "message": "With this patch, I believe we can now get rid of this TODO. Our next step should be making the spec more precise as described in v8:8615.",
+      "revId": "71307f3f49e40fa140929308a9cce14c61ec6163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
