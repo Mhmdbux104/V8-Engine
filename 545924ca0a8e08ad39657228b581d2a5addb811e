@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab1c3d14_9d01df17",
+        "filename": "test/js-perf-test/BytecodeHandlers/LdaKeyedProperty.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-07-08T15:06:42Z",
+      "side": 1,
+      "message": "why arr.push? potential side-effects mean that we won\u0027t elide the lookup even without inspecting the result.",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 13
+      },
+      "revId": "545924ca0a8e08ad39657228b581d2a5addb811e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
