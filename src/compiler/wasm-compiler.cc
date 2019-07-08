@@ -5966,34 +5966,36 @@ std::unique_ptr<OptimizedCompilationJob> NewJSToWasmCompilationJob(
       std::move(debug_name), WasmAssemblerOptions());
 }
 
-WasmImportCallKind GetWasmImportCallKind(Handle<JSReceiver> target,
+WasmImportCallKind GetWasmImportCallKind(Handle<JSReceiver>* target,
                                          wasm::FunctionSig* expected_sig,
                                          bool has_bigint_feature) {
-  if (WasmExportedFunction::IsWasmExportedFunction(*target)) {
-    auto imported_function = Handle<WasmExportedFunction>::cast(target);
+  if (WasmExportedFunction::IsWasmExportedFunction(**target)) {
+    auto imported_function = Handle<WasmExportedFunction>::cast(*target);
     auto func_index = imported_function->function_index();
     auto module = imported_function->instance().module();
     wasm::FunctionSig* imported_sig = module->functions[func_index].sig;
     if (*imported_sig != *expected_sig) {
       return WasmImportCallKind::kLinkError;
     }
-    if (static_cast<uint32_t>(func_index) < module->num_imported_functions) {
-      // TODO(wasm): this redirects all imported-reexported functions
-      // through the call builtin. Fall through to JS function cases below?
-      return WasmImportCallKind::kUseCallBuiltin;
+    if (static_cast<uint32_t>(func_index) >= module->num_imported_functions) {
+      return WasmImportCallKind::kWasmToWasm;
     }
-    return WasmImportCallKind::kWasmToWasm;
+    Isolate* isolate = (*target)->GetIsolate();
+    // Resolve the short-cut to the underlying callable and continue.
+    Handle<WasmInstanceObject> instance(imported_function->instance(), isolate);
+    ImportedFunctionEntry entry(instance, func_index);
+    *target = handle(entry.callable(), isolate);
   }
-  if (WasmJSFunction::IsWasmJSFunction(*target)) {
-    auto js_function = Handle<WasmJSFunction>::cast(target);
+  if (WasmJSFunction::IsWasmJSFunction(**target)) {
+    auto js_function = Handle<WasmJSFunction>::cast(*target);
     if (!js_function->MatchesSignature(expected_sig)) {
       return WasmImportCallKind::kLinkError;
     }
     // TODO(7742): Implement proper handling of this case.
     UNIMPLEMENTED();
   }
-  if (WasmCapiFunction::IsWasmCapiFunction(*target)) {
-    auto capi_function = Handle<WasmCapiFunction>::cast(target);
+  if (WasmCapiFunction::IsWasmCapiFunction(**target)) {
+    auto capi_function = Handle<WasmCapiFunction>::cast(*target);
     if (!capi_function->IsSignatureEqual(expected_sig)) {
       return WasmImportCallKind::kLinkError;
     }
@@ -6005,8 +6007,8 @@ WasmImportCallKind GetWasmImportCallKind(Handle<JSReceiver> target,
   }
   // For JavaScript calls, determine whether the target has an arity match
   // and whether it has a sloppy receiver.
-  if (target->IsJSFunction()) {
-    Handle<JSFunction> function = Handle<JSFunction>::cast(target);
+  if ((*target)->IsJSFunction()) {
+    Handle<JSFunction> function = Handle<JSFunction>::cast(*target);
     SharedFunctionInfo shared = function->shared();
 
 // Check for math intrinsics.

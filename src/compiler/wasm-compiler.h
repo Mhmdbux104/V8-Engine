@@ -110,8 +110,12 @@ enum class WasmImportCallKind : uint8_t {
 constexpr WasmImportCallKind kDefaultImportCallKind =
     WasmImportCallKind::kJSFunctionArityMatchSloppy;
 
+// Determines what kind of import call wrapper is required for the given JS
+// callable. Note that some callables (e.g. a {WasmExportedFunction} that
+// represents an import or a {WasmJSFunction}) just wrap another callable, in
+// which case the callable will be update to the underlying target.
 V8_EXPORT_PRIVATE WasmImportCallKind
-GetWasmImportCallKind(Handle<JSReceiver> callable, wasm::FunctionSig* sig,
+GetWasmImportCallKind(Handle<JSReceiver>* callable, wasm::FunctionSig* sig,
                       bool has_bigint_feature);
 
 // Compiles an import call wrapper, which allows WASM to call imports.

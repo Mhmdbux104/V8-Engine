@@ -2018,7 +2018,7 @@ void WasmInstanceObject::ImportWasmJSFunctionIntoTable(
     // TODO(mstarzinger): Cache and reuse wrapper code.
     const wasm::WasmFeatures enabled = native_module->enabled_features();
     compiler::WasmImportCallKind kind =
-        compiler::GetWasmImportCallKind(callable, sig, enabled.bigint);
+        compiler::GetWasmImportCallKind(&callable, sig, enabled.bigint);
     DCHECK_NE(compiler::WasmImportCallKind::kLinkError, kind);
     wasm::CompilationEnv env = native_module->CreateCompilationEnv();
     wasm::WasmCompilationResult result = compiler::CompileWasmImportCallWrapper(
