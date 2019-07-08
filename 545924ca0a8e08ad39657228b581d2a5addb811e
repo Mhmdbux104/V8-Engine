@@ -94,6 +94,30 @@
       "revId": "545924ca0a8e08ad39657228b581d2a5addb811e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4628f3e_c4e94742",
+        "filename": "test/js-perf-test/BytecodeHandlers/LdaKeyedProperty.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-07-08T18:42:42Z",
+      "side": 1,
+      "message": "I see the confusion: these benchmarks run --no-opt, there\u0027s no turbofan.",
+      "parentUuid": "6c5acaf6_d74d645d",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 13
+      },
+      "revId": "545924ca0a8e08ad39657228b581d2a5addb811e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
