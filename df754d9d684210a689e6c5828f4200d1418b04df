@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0765c200_69db57d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-07-08T07:52:01Z",
+      "side": 1,
+      "message": "Please add a sentence or two why we do this (serialized errors get an externally provided stack trace and don\u0027t need to capture one) and maybe link to the serialization CL.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 22
+      },
+      "revId": "df754d9d684210a689e6c5828f4200d1418b04df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a41ba1be_880baabd",
+        "filename": "src/execution/messages.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1214,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-07-08T07:52:01Z",
+      "side": 1,
+      "message": "nit: Remove the two comments in case this gets renamed to {kDetailedAndSimple}.",
+      "revId": "df754d9d684210a689e6c5828f4200d1418b04df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01fb878f_cef3a9e5",
+        "filename": "src/execution/messages.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-07-08T07:52:01Z",
+      "side": 1,
+      "message": "Please add a comment that {kNone} is needed for serialization where the stack trace is provided externally and thus, doesn\u0027t need to be collected.\n\nnit: Either rename {kDetailed} to {kDetailedAndSimple} or leave a comment that {kDetailed} also collects a simple stack trace (I\u0027d prefer the first one).",
+      "revId": "df754d9d684210a689e6c5828f4200d1418b04df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
