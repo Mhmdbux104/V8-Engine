@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e143640e_ad3ee906",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-07-08T15:09:27Z",
+      "side": 1,
+      "message": "nit: maybe \"already_found_index\"?",
+      "range": {
+        "startLine": 1161,
+        "startChar": 45,
+        "endLine": 1161,
+        "endChar": 56
+      },
+      "revId": "47fc729b1f719348907d977fe21c05d8d030aa3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "072ac303_0a05a66b",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1171,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-07-08T15:09:27Z",
+      "side": 1,
+      "message": "add a DCHECK that already_found_index \u003d\u003e key-\u003eIsInternalizedString() and that it matches the string\u0027s index?",
+      "range": {
+        "startLine": 1171,
+        "startChar": 8,
+        "endLine": 1171,
+        "endChar": 19
+      },
+      "revId": "47fc729b1f719348907d977fe21c05d8d030aa3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
