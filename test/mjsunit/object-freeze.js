@@ -1351,3 +1351,16 @@ assertTrue(checkUndefined.apply(this, [...arr]));
   assertEquals(a[0], a[1]);
 
 })();
+
+// Empty object.
+(function () {
+  var o = {};
+  Object.seal(o);
+  assertFalse(Object.isExtensible(o));
+  assertTrue(Object.isSealed(o));
+  assertFalse(Object.isFrozen(o));
+  Object.freeze(o);
+  assertFalse(Object.isExtensible(o));
+  assertTrue(Object.isSealed(o));
+  assertTrue(Object.isFrozen(o));
+})();
