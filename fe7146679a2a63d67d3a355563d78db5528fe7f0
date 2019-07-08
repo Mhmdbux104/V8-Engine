@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "3fae763b_77b3b9c5",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4370,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-07-08T09:07:45Z",
+      "side": 1,
+      "message": "CHECK is intended, we need to crash here if something happens that we haven\u0027t explicitly thought of and provisioned for.",
+      "parentUuid": "52d69247_dd853923",
+      "range": {
+        "startLine": 4370,
+        "startChar": 6,
+        "endLine": 4370,
+        "endChar": 26
+      },
+      "revId": "fe7146679a2a63d67d3a355563d78db5528fe7f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44c05b5f_1c2938d0",
         "filename": "src/compiler/representation-change.cc",
         "patchSetId": 6
