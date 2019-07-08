@@ -92,10 +92,10 @@ struct V8_EXPORT_PRIVATE LoopInfo {
   ZoneVector<ResumeJumpTarget> resume_jump_targets_;
 };
 
-class V8_EXPORT_PRIVATE BytecodeAnalysis {
+class V8_EXPORT_PRIVATE BytecodeAnalysis : public ZoneObject {
  public:
   BytecodeAnalysis(Handle<BytecodeArray> bytecode_array, Zone* zone,
-                   bool do_liveness_analysis);
+                   BailoutId osr_bailout_id, bool do_liveness_analysis);
 
   // Analyze the bytecodes to find the loop ranges, loop nesting, loop
   // assignments and liveness, under the assumption that there is an OSR bailout
@@ -103,7 +103,7 @@ class V8_EXPORT_PRIVATE BytecodeAnalysis {
   //
   // No other methods in this class return valid information until this has been
   // called.
-  void Analyze(BailoutId osr_bailout_id);
+  void Analyze();
 
   // Return true if the given offset is a loop header
   bool IsLoopHeader(int offset) const;
@@ -118,10 +118,10 @@ class V8_EXPORT_PRIVATE BytecodeAnalysis {
     return resume_jump_targets_;
   }
 
-  // True if the current analysis has an OSR entry point.
   bool HasOsrEntryPoint() const { return osr_entry_point_ != -1; }
-
   int osr_entry_point() const { return osr_entry_point_; }
+
+  BailoutId osr_bailout_id() const { return osr_bailout_id_; }
 
   // Gets the in-liveness for the bytecode at {offset}.
   const BytecodeLivenessState* GetInLivenessFor(int offset) const;
@@ -153,8 +153,9 @@ class V8_EXPORT_PRIVATE BytecodeAnalysis {
   std::ostream& PrintLivenessTo(std::ostream& os) const;
 
   Handle<BytecodeArray> const bytecode_array_;
-  bool const do_liveness_analysis_;
   Zone* const zone_;
+  BailoutId const osr_bailout_id_;
+  bool const do_liveness_analysis_;
 
   ZoneStack<LoopStackEntry> loop_stack_;
   ZoneVector<int> loop_end_index_queue_;
@@ -164,6 +165,7 @@ class V8_EXPORT_PRIVATE BytecodeAnalysis {
   ZoneMap<int, LoopInfo> header_to_info_;
   int osr_entry_point_;
 
+  // XXX Move into zone
   BytecodeLivenessMap liveness_map_;
 
   DISALLOW_COPY_AND_ASSIGN(BytecodeAnalysis);

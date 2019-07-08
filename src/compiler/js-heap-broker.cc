@@ -13,6 +13,7 @@
 #include "src/ast/modules.h"
 #include "src/codegen/code-factory.h"
 #include "src/compiler/access-info.h"
+#include "src/compiler/bytecode-analysis.h"
 #include "src/compiler/graph-reducer.h"
 #include "src/compiler/per-isolate-compiler-cache.h"
 #include "src/compiler/vector-slot-pair.h"
@@ -2003,6 +2004,7 @@ JSHeapBroker::JSHeapBroker(Isolate* isolate, Zone* broker_zone,
       current_zone_(broker_zone),
       refs_(new (zone())
                 RefsMap(kMinimalRefsBucketCount, AddressMatcher(), zone())),
+      bytecode_analyses_(zone()),
       array_and_object_prototypes_(zone()),
       tracing_enabled_(tracing_enabled),
       feedback_(zone()),
@@ -3907,6 +3909,26 @@ ElementAccessFeedback const* ProcessedFeedback::AsElementAccess() const {
 NamedAccessFeedback const* ProcessedFeedback::AsNamedAccess() const {
   CHECK_EQ(kNamedAccess, kind());
   return static_cast<NamedAccessFeedback const*>(this);
+}
+
+BytecodeAnalysis const& JSHeapBroker::GetBytecodeAnalysis(
+    Handle<BytecodeArray> bytecode_array, BailoutId osr_bailout_id) {
+  ObjectData* data = GetData(bytecode_array);
+  CHECK_NOT_NULL(data);
+
+  auto it = bytecode_analyses_.find(data);
+  if (it != bytecode_analyses_.end()) {
+    CHECK_EQ(it->second->osr_bailout_id(), osr_bailout_id);
+    return *it->second;
+  }
+
+  CHECK_EQ(mode(), JSHeapBroker::kDisabled);
+  BytecodeAnalysis* analysis = new (zone())
+      BytecodeAnalysis(bytecode_array, zone(), osr_bailout_id, true /* XXX */);
+  DCHECK_EQ(analysis->osr_bailout_id(), osr_bailout_id);
+  analysis->Analyze();
+  bytecode_analyses_[data] = analysis;
+  return *analysis;
 }
 
 OffHeapBytecodeArray::OffHeapBytecodeArray(BytecodeArrayRef bytecode_array)
