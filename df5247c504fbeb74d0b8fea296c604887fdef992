@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "88ef9ba7_69944ab8",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2524,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-07-08T00:51:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b048386_bff86278",
+      "range": {
+        "startLine": 2524,
+        "startChar": 6,
+        "endLine": 2524,
+        "endChar": 64
+      },
+      "revId": "df5247c504fbeb74d0b8fea296c604887fdef992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82eacb94_303143b1",
         "filename": "src/compiler/backend/x64/code-generator-x64.cc",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "df5247c504fbeb74d0b8fea296c604887fdef992",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58432d17_afcf4756",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2542,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-07-08T00:51:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82eacb94_303143b1",
+      "range": {
+        "startLine": 2542,
+        "startChar": 6,
+        "endLine": 2542,
+        "endChar": 64
+      },
+      "revId": "df5247c504fbeb74d0b8fea296c604887fdef992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "97679027_bed72e42",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-07-08T00:51:15Z",
+      "side": 1,
+      "message": "You\u0027re right, it doesn\u0027t seem needed, I recall adding it because of compilation errors, but I\u0027m wrong. Maybe the other Lt and Le can be removed also (for cleanup) which I can do in a follow-up. Thanks!",
+      "parentUuid": "1698dea4_e73df7ef",
+      "range": {
+        "startLine": 766,
+        "startChar": 0,
+        "endLine": 767,
+        "endChar": 33
+      },
+      "revId": "df5247c504fbeb74d0b8fea296c604887fdef992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68135862_7f64144d",
         "filename": "src/compiler/opcodes.h",
         "patchSetId": 7
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "629afbde_e5371c57",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-07-08T00:51:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68135862_7f64144d",
+      "range": {
+        "startLine": 771,
+        "startChar": 0,
+        "endLine": 772,
+        "endChar": 33
+      },
+      "revId": "df5247c504fbeb74d0b8fea296c604887fdef992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2198258_f9e854bf",
         "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
         "patchSetId": 7
@@ -114,6 +210,30 @@
       "revId": "df5247c504fbeb74d0b8fea296c604887fdef992",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43a83c27_88dca94e",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-07-08T00:51:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2198258_f9e854bf",
+      "range": {
+        "startLine": 872,
+        "startChar": 0,
+        "endLine": 905,
+        "endChar": 1
+      },
+      "revId": "df5247c504fbeb74d0b8fea296c604887fdef992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
