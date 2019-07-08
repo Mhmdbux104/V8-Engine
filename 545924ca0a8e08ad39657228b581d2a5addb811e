@@ -70,6 +70,30 @@
       "revId": "545924ca0a8e08ad39657228b581d2a5addb811e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c5acaf6_d74d645d",
+        "filename": "test/js-perf-test/BytecodeHandlers/LdaKeyedProperty.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-07-08T16:48:18Z",
+      "side": 1,
+      "message": "\u003e Otherwise you\u0027ll likely be benchmarking arr.push more than the lookup.\n\nMaybe but not entirely as I can clearly see the perf improvement with my CL. But in any case, I\u0027d rather do this than have Turbofan completely remove the lookup.",
+      "parentUuid": "e27554d6_bcdf3d50",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 13
+      },
+      "revId": "545924ca0a8e08ad39657228b581d2a5addb811e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
