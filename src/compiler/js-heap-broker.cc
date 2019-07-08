@@ -26,6 +26,7 @@
 #include "src/objects/js-regexp-inl.h"
 #include "src/objects/module-inl.h"
 #include "src/objects/objects-inl.h"
+#include "src/objects/template-objects-inl.h"
 #include "src/objects/templates.h"
 #include "src/utils/boxed-float.h"
 #include "src/utils/utils.h"
@@ -2490,6 +2491,23 @@ ObjectRef FeedbackVectorRef::get(FeedbackSlot slot) const {
   }
   int i = FeedbackVector::GetIndex(slot);
   return ObjectRef(broker(), data()->AsFeedbackVector()->feedback().at(i));
+}
+
+JSArrayRef FeedbackVectorRef::GetOrCreateTemplateObject(
+    Handle<TemplateObjectDescription> description,
+    SharedFunctionInfoRef shared_info, FeedbackSlot slot) {
+  ObjectRef value = get(slot);
+  // If value is a smi, then we haven't yet initialized the template object.
+  // We can do so here.
+  if (value.IsSmi()) {
+    Handle<JSArray> cached_value = TemplateObjectDescription::GetTemplateObject(
+        broker()->isolate(), broker()->native_context().object(), description,
+        shared_info.object(), slot.ToInt());
+    JSArrayRef cached_value_ref(broker(), cached_value);
+    return cached_value_ref;
+  }
+  CHECK(value.IsJSArray());
+  return value.AsJSArray();
 }
 
 double JSObjectRef::RawFastDoublePropertyAt(FieldIndex index) const {
