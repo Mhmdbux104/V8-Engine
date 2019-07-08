@@ -156,5 +156,58 @@ TEST(DisasmPoisonPolymorphicLoad) {
 #endif  // ENABLE_DISASSEMBLER
 }
 
+TEST(DisasmPoisonMonomorphicLoadFloat64) {
+#ifdef ENABLE_DISASSEMBLER
+  if (i::FLAG_always_opt || !i::FLAG_opt) return;
+
+  i::FLAG_allow_natives_syntax = true;
+  i::FLAG_untrusted_code_mitigations = true;
+
+  CcTest::InitializeVM();
+  v8::HandleScope scope(CcTest::isolate());
+
+  CompileRun(
+      "function mono(o) { return o.x; }"
+      "%PrepareFunctionForOptimization(mono);"
+      "mono({ x : 1.1 });"
+      "mono({ x : 1.1 });"
+      "%OptimizeFunctionOnNextCall(mono);"
+      "mono({ x : 1.1 });");
+
+  // Matches that the property access sequence is instrumented with
+  // poisoning.
+#if defined(V8_COMPRESS_POINTERS)
+  std::vector<std::string> patterns_array = {
+      "ldur <<Map:w[0-9]+>>, \\[<<Obj:x[0-9]+>>, #-1\\]",  // load map
+      "ldr <<ExpMap:w[0-9]+>>, pc",                        // load expected map
+      "cmp <<Map>>, <<ExpMap>>",                           // compare maps
+      "b.ne",                                              // deopt if differ
+      "csel " + kPReg + ", xzr, " + kPReg + ", ne",        // update the poison
+      "csdb",                                              // spec. barrier
+      "ldur w<<F1:[0-9]+>>, \\[<<Obj>>, #11\\]",           // load field
+      "sbfx <<Temp:x[0-9]+>>, x<<F1>>, #0, #1",            // Decompress ref
+      "and <<Temp>>, <<Temp>>, x26",                       // Decompress ref
+      "add x<<F1>>, <<Temp>>, w<<F1>>, sxtw",              // Decompress ref
+      "add <<Addr:x[0-9]+>>, x<<F1>>, #0x[0-9a-f]+",       // addr. calculation
+      "and <<Addr>>, <<Addr>>, " + kPReg,                  // apply the poison
+      "ldr d[0-9]+, \\[<<Addr>>\\]",                       // load Float64
+  };
+#else
+  std::vector<std::string> patterns_array = {
+      "ldur <<Map:x[0-9]+>>, \\[<<Obj:x[0-9]+>>, #-1\\]",  // load map
+      "ldr <<ExpMap:x[0-9]+>>, pc",                        // load expected map
+      "cmp <<Map>>, <<ExpMap>>",                           // compare maps
+      "b.ne",                                              // deopt if differ
+      "csel " + kPReg + ", xzr, " + kPReg + ", ne",        // update the poison
+      "csdb",                                              // spec. barrier
+      "add <<Addr:x[0-9]+>>, <<Obj>>, #0x[0-9a-f]+",       // addr. calculation
+      "and <<Addr>>, <<Addr>>, " + kPReg,                  // apply the poison
+      "ldr d[0-9]+, \\[<<Addr>>\\]",                       // load Float64
+  };
+#endif
+  CHECK(CheckDisassemblyRegexPatterns("mono", patterns_array));
+#endif  // ENABLE_DISASSEMBLER
+}
+
 }  // namespace internal
 }  // namespace v8
