@@ -243,6 +243,24 @@
     },
     {
       "key": {
+        "uuid": "99d3ee93_f147f0f8",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1197619
+      },
+      "writtenOn": "2019-07-08T15:35:53Z",
+      "side": 1,
+      "message": "I am OK with Yutaka\u0027s reasoning here. One day stack will be well-specified and then we can make a good first-principles decision about serializing it like we did with message, but in the meantime simplicity seems like a reasonable principle.",
+      "parentUuid": "35cc9fe4_5fa4f8d8",
+      "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "718af149_36aa019b",
         "filename": "src/objects/value-serializer.cc",
         "patchSetId": 4
