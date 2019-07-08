@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "facde261_90d2c7e2",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-07-08T09:13:24Z",
+      "side": 1,
+      "message": "nit: s/Let\u0027s/Allows/",
+      "range": {
+        "startLine": 443,
+        "startChar": 5,
+        "endLine": 443,
+        "endChar": 10
+      },
+      "revId": "db70dd92305ad0ce3f06e1a1a03d8219c733e7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
