@@ -296,6 +296,30 @@
     },
     {
       "key": {
+        "uuid": "32dff8f8_890943d2",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2502,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-08T09:59:13Z",
+      "side": 1,
+      "message": "SGTM.",
+      "parentUuid": "0671c299_9ff0494b",
+      "range": {
+        "startLine": 2502,
+        "startChar": 4,
+        "endLine": 2502,
+        "endChar": 10
+      },
+      "revId": "5815f7e9de5ecec2977847a02aedbbc92ddcedbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bc171ba6_5971138e",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 2
@@ -390,6 +414,30 @@
       "side": 1,
       "message": "Hi Maya - it\u0027s valid because this is called in the bytecode graph builder when we don\u0027t have concurrent inlining on, and we discover that the template wasn\u0027t yet initialized, we\u0027ll come into here and set the template in the feedback vector.\n\nI then want to exit, because when the heap broker is disabled there is no need to update it\u0027s copy of the feedback vector.\n\n\nHi Georg - naw, it really does get hit. However! You\u0027ve made me realize a serious flaw in my attempt to avoid code duplication by doing it this way --\u003e the write to the actual feedback vector above (line 2517) is *racy* in the case we have concurrent inlining turned on.\n\nthat must be a serious no-no, and I\u0027m thinking now that this case needs to be handled when we return to the main thread. Let\u0027s all chat Monday morning to define the right scheme.",
       "parentUuid": "b35b8fc9_2f941b9d",
+      "range": {
+        "startLine": 2518,
+        "startChar": 2,
+        "endLine": 2518,
+        "endChar": 4
+      },
+      "revId": "5815f7e9de5ecec2977847a02aedbbc92ddcedbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f0a6ec2_3eb71d0a",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2518,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-08T09:59:13Z",
+      "side": 1,
+      "message": "I see, thanks!",
+      "parentUuid": "edee9954_8d949a85",
       "range": {
         "startLine": 2518,
         "startChar": 2,
