@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a88595dc_94010bf2",
+        "filename": "src/torque/ls/message-handler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-07-08T11:06:24Z",
+      "side": 1,
+      "message": "The constructor of Request/Message still takes a non-const l-value reference. But the worse part is that it std::moves from it. Can we turn all of this into pass-by-value and std::move?",
+      "range": {
+        "startLine": 334,
+        "startChar": 24,
+        "endLine": 334,
+        "endChar": 36
+      },
+      "revId": "c6dae4be5b14fcd8ef8cf2b1681a6bbeb9d4f30a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
