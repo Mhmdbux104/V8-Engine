@@ -2006,7 +2006,8 @@ JSHeapBroker::JSHeapBroker(Isolate* isolate, Zone* broker_zone,
       array_and_object_prototypes_(zone()),
       tracing_enabled_(tracing_enabled),
       feedback_(zone()),
-      ais_for_loading_then_(zone()) {
+      ais_for_loading_then_(zone()),
+      processed_ais_for_exec_(zone()) {
   // Note that this initialization of the refs_ pointer with the minimal
   // initial capacity is redundant in the normal use case (concurrent
   // compilation enabled, standard objects to be serialized), as the map
@@ -3897,6 +3898,23 @@ void JSHeapBroker::CreateAccessInfoForLoadingThen(
         std::make_pair(map, access_info_factory.ComputePropertyAccessInfo(
                                 map.object(), then_string, AccessMode::kLoad)));
   }
+}
+
+base::Optional<PropertyAccessInfo> JSHeapBroker::AccessInfoForExec(MapRef map) {
+  auto access_info = processed_ais_for_exec_.find(map);
+  if (access_info == processed_ais_for_exec_.end()) {
+    return base::nullopt;
+  }
+  return access_info->second;
+}
+
+bool JSHeapBroker::StoreAccessInfoForExec(MapRef map, PropertyAccessInfo info) {
+  auto access_info = processed_ais_for_exec_.find(map);
+  if (access_info != processed_ais_for_exec_.end()) {
+    return false;
+  }
+  processed_ais_for_exec_.insert(std::make_pair(map, info));
+  return true;
 }
 
 ElementAccessFeedback const* ProcessedFeedback::AsElementAccess() const {

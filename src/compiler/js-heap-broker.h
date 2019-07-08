@@ -23,6 +23,7 @@ namespace internal {
 namespace compiler {
 
 class ObjectRef;
+
 std::ostream& operator<<(std::ostream& os, const ObjectRef& ref);
 
 struct FeedbackSource {
@@ -115,6 +116,8 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
   PropertyAccessInfo GetAccessInfoForLoadingThen(MapRef map);
   void CreateAccessInfoForLoadingThen(MapRef map,
                                       CompilationDependencies* dependencies);
+  base::Optional<PropertyAccessInfo> AccessInfoForExec(MapRef map);
+  bool StoreAccessInfoForExec(MapRef map, PropertyAccessInfo info);
 
   std::ostream& Trace();
   void IncrementTracingIndentation();
@@ -148,6 +151,7 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
                            ObjectRef::Equal>
       MapToAccessInfos;
   MapToAccessInfos ais_for_loading_then_;
+  MapToAccessInfos processed_ais_for_exec_;
 
   static const size_t kMinimalRefsBucketCount = 8;     // must be power of 2
   static const size_t kInitialRefsBucketCount = 1024;  // must be power of 2
