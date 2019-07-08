@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e1b562a_2a3fd01f",
+        "filename": "src/common/globals.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1173,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-07-08T14:22:52Z",
+      "side": 1,
+      "message": "This is in your CL, but should not be there. Please remove it.",
+      "range": {
+        "startLine": 1173,
+        "startChar": 5,
+        "endLine": 1173,
+        "endChar": 19
+      },
+      "revId": "038972b5b31c2c96487ea68f9e2730ce48484d77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
