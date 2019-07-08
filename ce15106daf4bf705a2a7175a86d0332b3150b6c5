@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65d00490_e6deac63",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-07-08T06:33:35Z",
+      "side": 1,
+      "message": "I\u0027d drop this as it uses a lot of capacity. We only need one builder to run on every revision for the lkgr. As soon as this builder is evaluated as stable you can add it back and remove it below.",
+      "range": {
+        "startLine": 1552,
+        "startChar": 23,
+        "endLine": 1557,
+        "endChar": 3
+      },
+      "revId": "ce15106daf4bf705a2a7175a86d0332b3150b6c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
