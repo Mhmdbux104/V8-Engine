@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "03358758_7f284673",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-07-08T15:28:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50e98169_963092f0",
+      "range": {
+        "startLine": 401,
+        "startChar": 4,
+        "endLine": 401,
+        "endChar": 10
+      },
+      "revId": "8b326b21255645260ad81d32e50748e7e32d8803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc250672_651b21dd",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e38d8747_4b61c0f7",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-07-08T15:28:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc250672_651b21dd",
+      "range": {
+        "startLine": 403,
+        "startChar": 4,
+        "endLine": 403,
+        "endChar": 10
+      },
+      "revId": "8b326b21255645260ad81d32e50748e7e32d8803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3b01764_0fa5df4e",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 6
@@ -68,6 +116,30 @@
       "revId": "8b326b21255645260ad81d32e50748e7e32d8803",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1907a0d_7d6347b3",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-07-08T15:28:01Z",
+      "side": 1,
+      "message": "Great catch",
+      "parentUuid": "b3b01764_0fa5df4e",
+      "range": {
+        "startLine": 578,
+        "startChar": 20,
+        "endLine": 578,
+        "endChar": 30
+      },
+      "revId": "8b326b21255645260ad81d32e50748e7e32d8803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
