@@ -22,6 +22,30 @@
       "revId": "8dbf48d6df79645756d3aabfb96d71c9034157a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8df8bdf_48e2d814",
+        "filename": "test/js-perf-test/BytecodeHandlers/LdaKeyedProperty.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-07-08T13:31:12Z",
+      "side": 1,
+      "message": "It didn\u0027t really matter, I could see a difference. Anyways inlined as requested",
+      "parentUuid": "f6d73c08_1614d54e",
+      "range": {
+        "startLine": 12,
+        "startChar": 9,
+        "endLine": 12,
+        "endChar": 29
+      },
+      "revId": "8dbf48d6df79645756d3aabfb96d71c9034157a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
