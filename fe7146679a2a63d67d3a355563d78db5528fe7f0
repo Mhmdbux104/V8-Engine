@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc3ffcb4_9a5e3c21",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4370,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-07-08T08:32:17Z",
+      "side": 1,
+      "message": "As far as I can see, the only case we should get here is if ptr-compr is on, and then Smis will be 31bit. Please replace the DCHECK with and remove the conditional.\nCHECK(machine()-\u003eIs64() \u0026\u0026 SmiValuesAre31Bits());",
+      "range": {
+        "startLine": 4370,
+        "startChar": 6,
+        "endLine": 4370,
+        "endChar": 26
+      },
+      "revId": "fe7146679a2a63d67d3a355563d78db5528fe7f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44c05b5f_1c2938d0",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1078,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-07-08T08:32:17Z",
+      "side": 1,
+      "message": "Did you look at the performance improvements of adding more special cases like this?",
+      "range": {
+        "startLine": 1078,
+        "startChar": 8,
+        "endLine": 1078,
+        "endChar": 42
+      },
+      "revId": "fe7146679a2a63d67d3a355563d78db5528fe7f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
