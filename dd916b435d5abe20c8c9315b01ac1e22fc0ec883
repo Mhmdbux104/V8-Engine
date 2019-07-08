@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f35bb56e_4f15a8ff",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 7042,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-08T14:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5a0096c_ef3a7ed1",
+      "range": {
+        "startLine": 7042,
+        "startChar": 39,
+        "endLine": 7042,
+        "endChar": 74
+      },
+      "revId": "dd916b435d5abe20c8c9315b01ac1e22fc0ec883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb8a7143_86b98fbe",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 6
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "c3c96016_e0d8dc1c",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 7068,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-08T14:41:17Z",
+      "side": 1,
+      "message": "What is that CL? Left a TODO here.",
+      "parentUuid": "eb8a7143_86b98fbe",
+      "revId": "dd916b435d5abe20c8c9315b01ac1e22fc0ec883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "73a2ba79_227fb04b",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 6
@@ -53,6 +95,24 @@
       "writtenOn": "2019-07-01T20:44:35Z",
       "side": 1,
       "message": "If this is still needed here, then it\u0027s also still needed in the concurrent case. I\u0027m a bit confused at the moment, it\u0027s possible we need to generalize ComputePropertyAccessInfo to distinguish between dependencies for presence vs absence of a property.",
+      "revId": "dd916b435d5abe20c8c9315b01ac1e22fc0ec883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abe4f5ea_66700022",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 7083,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-08T14:41:17Z",
+      "side": 1,
+      "message": "It\u0027s done in SerializerForBackgroundCompilation::ProcessMapHintsForRegExp. Is there more to be done?",
+      "parentUuid": "73a2ba79_227fb04b",
       "revId": "dd916b435d5abe20c8c9315b01ac1e22fc0ec883",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
