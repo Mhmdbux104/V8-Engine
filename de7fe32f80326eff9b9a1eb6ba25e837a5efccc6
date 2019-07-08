@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "5ca04ef4_68218f2d",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-07-08T17:31:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0b31bfe3_08e76be9",
+      "range": {
+        "startLine": 694,
+        "startChar": 2,
+        "endLine": 694,
+        "endChar": 59
+      },
+      "revId": "de7fe32f80326eff9b9a1eb6ba25e837a5efccc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9cf9ccb1_46e29c43",
         "filename": "src/heap/spaces.cc",
         "patchSetId": 4
@@ -69,6 +93,30 @@
       "revId": "de7fe32f80326eff9b9a1eb6ba25e837a5efccc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf231d36_8dd08367",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-07-08T17:31:27Z",
+      "side": 1,
+      "message": "BasicMemoryChunk doesn\u0027t know what it\u0027s identity (if any) will be, so we do this here. In the future this branch would be done in the off-heap ReadOnlySpace.",
+      "parentUuid": "9cf9ccb1_46e29c43",
+      "range": {
+        "startLine": 728,
+        "startChar": 4,
+        "endLine": 732,
+        "endChar": 35
+      },
+      "revId": "de7fe32f80326eff9b9a1eb6ba25e837a5efccc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "6bf594a8_3cc397d6",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-07-08T17:31:27Z",
+      "side": 1,
+      "message": "As discussed off-line this was a bug, which we missed because mmap zeros memory and we never re-use read-only pages.",
+      "parentUuid": "64b8ba3e_8ee93815",
+      "range": {
+        "startLine": 734,
+        "startChar": 61,
+        "endLine": 734,
+        "endChar": 73
+      },
+      "revId": "de7fe32f80326eff9b9a1eb6ba25e837a5efccc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4feb74e1_d53e8d83",
         "filename": "src/heap/spaces.h",
         "patchSetId": 4
@@ -115,6 +187,30 @@
       "revId": "de7fe32f80326eff9b9a1eb6ba25e837a5efccc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "400d8099_d0bc40da",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-07-08T17:31:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4feb74e1_d53e8d83",
+      "range": {
+        "startLine": 305,
+        "startChar": 7,
+        "endLine": 305,
+        "endChar": 64
+      },
+      "revId": "de7fe32f80326eff9b9a1eb6ba25e837a5efccc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
