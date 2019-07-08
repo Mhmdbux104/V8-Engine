@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "052a9d6b_5d408e6a",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-08T17:59:20Z",
+      "side": 1,
+      "message": "Remove the \"k\" prefix. It is used only for constants.",
+      "range": {
+        "startLine": 520,
+        "startChar": 32,
+        "endLine": 520,
+        "endChar": 51
+      },
+      "revId": "1dc4ae6b525de4aec6fe092d69b7095269a5be63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "460b986b_040c81ba",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-08T17:59:20Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 536,
+        "startChar": 42,
+        "endLine": 536,
+        "endChar": 55
+      },
+      "revId": "1dc4ae6b525de4aec6fe092d69b7095269a5be63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
