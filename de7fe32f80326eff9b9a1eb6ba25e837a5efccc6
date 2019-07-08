@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7cb74209_6be9dd89",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-07-08T16:32:31Z",
+      "side": 1,
+      "message": "I am assuming placement new is ok.",
+      "range": {
+        "startLine": 694,
+        "startChar": 2,
+        "endLine": 694,
+        "endChar": 59
+      },
+      "revId": "de7fe32f80326eff9b9a1eb6ba25e837a5efccc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
