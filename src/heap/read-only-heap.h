@@ -80,7 +80,6 @@ class ReadOnlyHeap final {
   bool init_complete_ = false;
   ReadOnlySpace* read_only_space_ = nullptr;
   std::vector<Object> read_only_object_cache_;
-
 #ifdef V8_SHARED_RO_HEAP
 #ifdef DEBUG
   // The checksum of the blob the read-only heap was deserialized from, if any.
