@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87e21fcb_fb9c9816",
+        "filename": "include/v8.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1334,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-07-08T19:53:42Z",
+      "side": 1,
+      "message": "If we\u0027re going to consistently return a MaybeLocal from here, would be nice to update the comment explaining what should be returned. But I\u0027m not sure it really makes sense in the case of a synthetic module, since there\u0027s no \"completion value\" (unlike in the SourceTextModule case).\n\nIs there a use case for returning a Value from this callback? Which Value would it be?",
+      "revId": "cf4b32725b48660d2646322f5101c2135ee2baaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
