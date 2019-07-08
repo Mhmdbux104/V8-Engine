@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1af9f270_0702c95b",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1373,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-08T11:52:35Z",
+      "side": 1,
+      "message": "Is this needed?",
+      "range": {
+        "startLine": 1373,
+        "startChar": 14,
+        "endLine": 1373,
+        "endChar": 45
+      },
+      "revId": "391bc259b1e588a543319b498205897cf58d82c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8132f26c_105dfde1",
+        "filename": "src/compiler/representation-change.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-08T11:52:35Z",
+      "side": 1,
+      "message": "This can be removed.",
+      "revId": "391bc259b1e588a543319b498205897cf58d82c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "637b8f2b_e52823ec",
+        "filename": "test/cctest/compiler/test-representation-change.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-08T11:52:35Z",
+      "side": 1,
+      "message": "I don\u0027t understand why you\u0027re using a (unique) pointer here.",
+      "revId": "391bc259b1e588a543319b498205897cf58d82c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
