@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "842683c2_969602f2",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1114080
+      },
+      "writtenOn": "2019-07-08T13:17:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c2b3583_b6acf05a",
+      "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "711ff428_1406d7a8",
         "filename": "src/objects/value-serializer.cc",
         "patchSetId": 4
@@ -207,6 +225,24 @@
     },
     {
       "key": {
+        "uuid": "35cc9fe4_5fa4f8d8",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1114080
+      },
+      "writtenOn": "2019-07-08T13:17:48Z",
+      "side": 1,
+      "message": "+domenic\n\nWhen Accessors::ErrorStackGetter[1] sees an undefined for |stack_trace_symbol|, it puts undefined to the \"stack\" property. Hence we would see the \"undefined\" string when we serialize \u0026 deserialize the error if we used the same logic with message. That is very confusing to me.\n\nI expect page authors to overwrite the \"message\" property, but I think the \"stack\" property is written mostly by library authors (via prepareStackTrace[2] or directly), so I don\u0027t think the consistency is super important. \n\n\n\n1: https://cs.chromium.org/chromium/src/v8/src/builtins/accessors.cc?q\u003dAccessors::ErrorStackGetter\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d765\n2: https://v8.dev/docs/stack-trace-api",
+      "parentUuid": "a214ea1a_3293034d",
+      "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "718af149_36aa019b",
         "filename": "src/objects/value-serializer.cc",
         "patchSetId": 4
@@ -292,6 +328,24 @@
       "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "630956b2_8f7ebb92",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1858,
+      "author": {
+        "id": 1114080
+      },
+      "writtenOn": "2019-07-08T13:17:48Z",
+      "side": 1,
+      "message": "Thanks, done.",
+      "parentUuid": "dbda121c_e5572ccb",
+      "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -398,6 +452,30 @@
       "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a124269_2a63b562",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1896,
+      "author": {
+        "id": 1114080
+      },
+      "writtenOn": "2019-07-08T13:17:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97e04f01_600becdb",
+      "range": {
+        "startLine": 1894,
+        "startChar": 7,
+        "endLine": 1896,
+        "endChar": 28
+      },
+      "revId": "6884b807a4276308bcbbf1e34c46b41ea1081545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

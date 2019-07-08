@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0ff9f7b4_af5d435f",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1114080
+      },
+      "writtenOn": "2019-07-08T13:17:48Z",
+      "side": 1,
+      "message": "Oops, sorry. fixed.",
+      "parentUuid": "e67826d1_68b93da9",
+      "revId": "7893c9d939e29e3a1dd93ebcfb5799ae7901da2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a51066ca_3063ce25",
         "filename": "src/objects/value-serializer.cc",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "7893c9d939e29e3a1dd93ebcfb5799ae7901da2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dab8bb1b_004f4249",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1114080
+      },
+      "writtenOn": "2019-07-08T13:17:48Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "a51066ca_3063ce25",
+      "revId": "7893c9d939e29e3a1dd93ebcfb5799ae7901da2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
