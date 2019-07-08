@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4724dc52_1c0074e9",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5969,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-07-08T13:55:44Z",
+      "side": 1,
+      "message": "in wasm-compiler.h, the {target} parameter is called {callable}. Please give them the same name.",
+      "range": {
+        "startLine": 5969,
+        "startChar": 61,
+        "endLine": 5969,
+        "endChar": 67
+      },
+      "revId": "2f17e7f428800faa2895537c96a68121152d40f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a9ce0f1_faec8f62",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-07-08T13:55:44Z",
+      "side": 1,
+      "message": "I don\u0027t like it that {callable} is now an out parameter. An out-parameter is surprising for a getter function. Is this really the best solution we can get? What about calling an {UnwrapWasmExportedFunctionIfPossible} function, which unwraps a WasmExportedFunction if possible?",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 21
+      },
+      "revId": "2f17e7f428800faa2895537c96a68121152d40f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
