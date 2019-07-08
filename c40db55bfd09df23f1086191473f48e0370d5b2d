@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7eab1793_9797ec07",
+        "filename": "test/mjsunit/compiler/tagged-template.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-08T12:05:56Z",
+      "side": 1,
+      "message": "Maybe it\u0027s worth checking that we reuse the existing template object as required.",
+      "revId": "c40db55bfd09df23f1086191473f48e0370d5b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
