@@ -140,6 +140,30 @@
       "revId": "7c8e9c31a628dc0aade1375e0077332c2de76690",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "161f15f4_3c4c46c0",
+        "filename": "src/compiler/type-assertions-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-07-08T11:10:04Z",
+      "side": 1,
+      "message": "At first, I thought so too. But ReplaceWithValue can also trigger re-visitations. The sidetable with a bit per node will be good enough for this, and I don\u0027t think we\u0027ll want to run it several times in the pipeline.",
+      "parentUuid": "a10c33c7_1509fa30",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 56
+      },
+      "revId": "7c8e9c31a628dc0aade1375e0077332c2de76690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
