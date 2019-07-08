@@ -22,6 +22,30 @@
       "revId": "c6dae4be5b14fcd8ef8cf2b1681a6bbeb9d4f30a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ed5f0a2_c8d37813",
+        "filename": "src/torque/ls/message-handler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-07-08T14:05:25Z",
+      "side": 1,
+      "message": "Done. HandleMessage uses pass-by-value, and so does the {MessageWriter} callback function (also needed as JsonValues are non-copyable).",
+      "parentUuid": "a88595dc_94010bf2",
+      "range": {
+        "startLine": 334,
+        "startChar": 24,
+        "endLine": 334,
+        "endChar": 36
+      },
+      "revId": "c6dae4be5b14fcd8ef8cf2b1681a6bbeb9d4f30a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
