@@ -53,7 +53,7 @@ JsonValue ReadMessage() {
   return ParseJson(content).value;
 }
 
-void WriteMessage(JsonValue& message) {  // NOLINT(runtime/references)
+void WriteMessage(const JsonValue& message) {
   std::string content = SerializeToString(message);
 
   Logger::Log("[outgoing] ", content, "\n\n");
@@ -330,9 +330,8 @@ void HandleDocumentSymbolRequest(DocumentSymbolRequest request,
 
 }  // namespace
 
-void HandleMessage(JsonValue& raw_message,  // NOLINT(runtime/references)
-                   MessageWriter writer) {
-  Request<bool> request(raw_message);
+void HandleMessage(JsonValue* raw_message, MessageWriter writer) {
+  Request<bool> request(*raw_message);
 
   // We ignore responses for now. They are matched to requests
   // by id and don't have a method set.

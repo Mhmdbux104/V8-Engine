@@ -21,7 +21,7 @@ TEST(LanguageServerMessage, InitializeRequest) {
   request.params();
 
   bool writer_called = false;
-  HandleMessage(request.GetJsonValue(), [&](JsonValue& raw_response) {
+  HandleMessage(&request.GetJsonValue(), [&](JsonValue& raw_response) {
     InitializeResponse response(raw_response);
 
     // Check that the response id matches up with the request id, and that
@@ -41,7 +41,7 @@ TEST(LanguageServerMessage,
   notification.set_method("initialized");
 
   bool writer_called = false;
-  HandleMessage(notification.GetJsonValue(), [&](JsonValue& raw_request) {
+  HandleMessage(&notification.GetJsonValue(), [&](JsonValue& raw_request) {
     RegistrationRequest request(raw_request);
 
     ASSERT_EQ(request.method(), "client/registerCapability");
@@ -69,7 +69,7 @@ TEST(LanguageServerMessage, GotoDefinitionUnkownFile) {
   request.params().textDocument().set_uri("file:///unknown.tq");
 
   bool writer_called = false;
-  HandleMessage(request.GetJsonValue(), [&](JsonValue& raw_response) {
+  HandleMessage(&request.GetJsonValue(), [&](JsonValue& raw_response) {
     GotoDefinitionResponse response(raw_response);
     EXPECT_EQ(response.id(), 42);
     EXPECT_TRUE(response.IsNull("result"));
@@ -97,7 +97,7 @@ TEST(LanguageServerMessage, GotoDefinition) {
   request.params().position().set_character(0);
 
   bool writer_called = false;
-  HandleMessage(request.GetJsonValue(), [&](JsonValue& raw_response) {
+  HandleMessage(&request.GetJsonValue(), [&](JsonValue& raw_response) {
     GotoDefinitionResponse response(raw_response);
     EXPECT_EQ(response.id(), 42);
     EXPECT_TRUE(response.IsNull("result"));
@@ -115,7 +115,7 @@ TEST(LanguageServerMessage, GotoDefinition) {
   request.params().position().set_character(5);
 
   writer_called = false;
-  HandleMessage(request.GetJsonValue(), [&](JsonValue& raw_response) {
+  HandleMessage(&request.GetJsonValue(), [&](JsonValue& raw_response) {
     GotoDefinitionResponse response(raw_response);
     EXPECT_EQ(response.id(), 43);
     ASSERT_FALSE(response.IsNull("result"));
@@ -224,7 +224,7 @@ TEST(LanguageServerMessage, NoSymbolsSendsEmptyResponse) {
   request.params().textDocument().set_uri("file://test.tq");
 
   bool writer_called = false;
-  HandleMessage(request.GetJsonValue(), [&](JsonValue& raw_response) {
+  HandleMessage(&request.GetJsonValue(), [&](JsonValue& raw_response) {
     DocumentSymbolResponse response(raw_response);
     EXPECT_EQ(response.id(), 42);
     EXPECT_EQ(response.result_size(), static_cast<size_t>(0));
