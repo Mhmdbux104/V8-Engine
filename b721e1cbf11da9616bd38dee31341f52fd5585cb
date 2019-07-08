@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "199ac8bc_2f8f0a58",
+        "filename": "src/wasm/wasm-module-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-07-08T11:56:09Z",
+      "side": 1,
+      "message": "I agree that the situation is a bit unfortunate. It\u0027s nontrivial to fix because the AsmJsParser relies on being able to add imports at any time. We can look into addressing that, but it should be a separate change.",
+      "parentUuid": "470d64bd_40fbbf36",
+      "range": {
+        "startLine": 234,
+        "startChar": 2,
+        "endLine": 234,
+        "endChar": 10
+      },
+      "revId": "b721e1cbf11da9616bd38dee31341f52fd5585cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09ebb7e1_7e411532",
         "filename": "src/wasm/wasm-module-builder.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "b721e1cbf11da9616bd38dee31341f52fd5585cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94ab2e60_b91b2096",
+        "filename": "src/wasm/wasm-module-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-07-08T11:56:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09ebb7e1_7e411532",
+      "range": {
+        "startLine": 237,
+        "startChar": 42,
+        "endLine": 237,
+        "endChar": 50
+      },
+      "revId": "b721e1cbf11da9616bd38dee31341f52fd5585cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f74525a5_cbd81a5d",
+        "filename": "src/wasm/wasm-module-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-07-08T11:56:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "613b9759_6811ac7e",
+      "range": {
+        "startLine": 244,
+        "startChar": 2,
+        "endLine": 244,
+        "endChar": 6
+      },
+      "revId": "b721e1cbf11da9616bd38dee31341f52fd5585cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93aaf405_aacbe2af",
         "filename": "test/wasm-api-tests/callbacks.cc",
         "patchSetId": 1
@@ -85,6 +157,24 @@
       "revId": "b721e1cbf11da9616bd38dee31341f52fd5585cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43d40376_9a93740e",
+        "filename": "test/wasm-api-tests/callbacks.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-07-08T11:56:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93aaf405_aacbe2af",
+      "revId": "b721e1cbf11da9616bd38dee31341f52fd5585cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "836d3cff_62074c21",
+        "filename": "test/wasm-api-tests/globals.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-07-08T11:56:09Z",
+      "side": 1,
+      "message": "Done for AddGlobalImport. Returning the actual index is not feasible for AddExportedGlobal (see other comment), but I can return the relative index there and manually adjust for the number of imports. I think for a test that\u0027s good enough.",
+      "parentUuid": "77a291ac_0b49f34f",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 28
+      },
+      "revId": "b721e1cbf11da9616bd38dee31341f52fd5585cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a989442_299a7238",
         "filename": "test/wasm-api-tests/globals.cc",
         "patchSetId": 1
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "b1f89a7f_259e5b5b",
+        "filename": "test/wasm-api-tests/globals.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-07-08T11:56:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a989442_299a7238",
+      "range": {
+        "startLine": 37,
+        "startChar": 33,
+        "endLine": 37,
+        "endChar": 34
+      },
+      "revId": "b721e1cbf11da9616bd38dee31341f52fd5585cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8de1b4e2_e3f21f76",
         "filename": "test/wasm-api-tests/globals.cc",
         "patchSetId": 1
@@ -145,6 +283,30 @@
       "writtenOn": "2019-07-03T14:12:43Z",
       "side": 1,
       "message": "Interesting way to get all the exports. Originally I was surprised, but maybe it makes sense...",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 15
+      },
+      "revId": "b721e1cbf11da9616bd38dee31341f52fd5585cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc7ac063_4e761267",
+        "filename": "test/wasm-api-tests/globals.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-07-08T11:56:09Z",
+      "side": 1,
+      "message": "Going by index is quite barebones, agreed, but it\u0027s the simplest solution. When more flexibility is required, the names of the exports can be used, which are exposed through the module\u0027s type; but for this test that would be over-engineering it.",
+      "parentUuid": "8de1b4e2_e3f21f76",
       "range": {
         "startLine": 102,
         "startChar": 2,
