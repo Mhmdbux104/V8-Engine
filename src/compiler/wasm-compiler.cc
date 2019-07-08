@@ -5991,8 +5991,9 @@ WasmImportCallKind GetWasmImportCallKind(Handle<JSReceiver>* target,
     if (!js_function->MatchesSignature(expected_sig)) {
       return WasmImportCallKind::kLinkError;
     }
-    // TODO(7742): Implement proper handling of this case.
-    UNIMPLEMENTED();
+    Isolate* isolate = (*target)->GetIsolate();
+    // Resolve the short-cut to the underlying callable and continue.
+    *target = handle(js_function->GetCallable(), isolate);
   }
   if (WasmCapiFunction::IsWasmCapiFunction(**target)) {
     auto capi_function = Handle<WasmCapiFunction>::cast(*target);
