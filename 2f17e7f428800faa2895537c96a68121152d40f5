@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2fb87891_46e296fd",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5969,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-08T14:54:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4724dc52_1c0074e9",
+      "range": {
+        "startLine": 5969,
+        "startChar": 61,
+        "endLine": 5969,
+        "endChar": 67
+      },
+      "revId": "2f17e7f428800faa2895537c96a68121152d40f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a9ce0f1_faec8f62",
         "filename": "src/compiler/wasm-compiler.h",
         "patchSetId": 1
@@ -60,6 +84,30 @@
       "side": 1,
       "message": "Ack. I see your point about the out-parameter being confusing. However I\u0027d like to avoid having a separate function for performing the unwrapping, since this would require mirroring the if-cascade and keeping it in sync in both functions. Possible alternatives I see:\n\n1) Rename {GetWasmImportCallKind} somehow to make it more clear that it unwraps.\n2) Return a tuple (WasmImportCallKind, Handle\u003cJSReceiver\u003e) via std::pair or similar.\n3) Both (1) and (2) above.\n\nWDYT?",
       "parentUuid": "8a9ce0f1_faec8f62",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 21
+      },
+      "revId": "2f17e7f428800faa2895537c96a68121152d40f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "683624c2_782158f4",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-08T14:54:15Z",
+      "side": 1,
+      "message": "Done. As discussed offline, went with (3) now.",
+      "parentUuid": "8c0a87c0_a6db4dbe",
       "range": {
         "startLine": 118,
         "startChar": 0,
