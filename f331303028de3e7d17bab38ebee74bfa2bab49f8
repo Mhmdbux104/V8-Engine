@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9be14dcf_63d5bef2",
+        "filename": "src/common/globals.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1173,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-07-08T13:38:45Z",
+      "side": 1,
+      "message": "Diff shows like I am adding this, but this is already on the file: https://cs.chromium.org/chromium/src/v8/src/common/globals.h?l\u003d1173",
+      "range": {
+        "startLine": 1173,
+        "startChar": 0,
+        "endLine": 1173,
+        "endChar": 62
+      },
+      "revId": "f331303028de3e7d17bab38ebee74bfa2bab49f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07e10f04_b9d7c833",
+        "filename": "src/common/globals.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1173,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-07-08T13:38:45Z",
+      "side": 1,
+      "message": "Diff shows like I am adding this, but this is already on the file: https://cs.chromium.org/chromium/src/v8/src/common/globals.h?l\u003d1173",
+      "range": {
+        "startLine": 1173,
+        "startChar": 0,
+        "endLine": 1173,
+        "endChar": 62
+      },
+      "revId": "f331303028de3e7d17bab38ebee74bfa2bab49f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
