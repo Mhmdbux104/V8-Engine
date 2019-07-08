@@ -22,6 +22,99 @@
       "revId": "de7fe32f80326eff9b9a1eb6ba25e837a5efccc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b31bfe3_08e76be9",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-08T16:49:59Z",
+      "side": 1,
+      "message": "Yep, it should be ok. It would be nice to do the same for the MemoryChunk in future",
+      "parentUuid": "7cb74209_6be9dd89",
+      "range": {
+        "startLine": 694,
+        "startChar": 2,
+        "endLine": 694,
+        "endChar": 59
+      },
+      "revId": "de7fe32f80326eff9b9a1eb6ba25e837a5efccc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cf9ccb1_46e29c43",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-08T16:49:59Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be in BasicMemoryChunk?",
+      "range": {
+        "startLine": 728,
+        "startChar": 4,
+        "endLine": 732,
+        "endChar": 35
+      },
+      "revId": "de7fe32f80326eff9b9a1eb6ba25e837a5efccc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64b8ba3e_8ee93815",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-08T16:49:59Z",
+      "side": 1,
+      "message": "We never query live_bytes_ for a read-only memory chunk?",
+      "range": {
+        "startLine": 734,
+        "startChar": 61,
+        "endLine": 734,
+        "endChar": 73
+      },
+      "revId": "de7fe32f80326eff9b9a1eb6ba25e837a5efccc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4feb74e1_d53e8d83",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-08T16:49:59Z",
+      "side": 1,
+      "message": "The header_sentinel is in the BasicMemoryChunk.",
+      "range": {
+        "startLine": 305,
+        "startChar": 7,
+        "endLine": 305,
+        "endChar": 64
+      },
+      "revId": "de7fe32f80326eff9b9a1eb6ba25e837a5efccc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
