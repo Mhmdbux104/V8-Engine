@@ -126,6 +126,9 @@
   # no_i18n build has an old ICU data and Georgian is treated as unicameral.
   'ecma/String/15.5.4.12-3': [FAIL, ['no_i18n == True', PASS]],
 
+  # RegExp("[/]") and RegExp("[\/]") equal /[/]/ and not /[\\/]/
+  'js1_5/Regress/regress-248444': [FAIL],
+
   ##################### SKIPPED TESTS #####################
 
   # This test checks that we behave properly in an out-of-memory
