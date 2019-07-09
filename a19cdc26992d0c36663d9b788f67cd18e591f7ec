@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9d07286_a0a19535",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2526,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-07-09T05:32:22Z",
+      "side": 1,
+      "message": "You should just be able to do movq(kScratchDoubleReg, Immediate(0x8000000000000000)) here instead of the Set+Movq combo.",
+      "revId": "a19cdc26992d0c36663d9b788f67cd18e591f7ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e57ccd8_b8779d59",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2544,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-07-09T05:32:22Z",
+      "side": 1,
+      "message": "Same here as well.",
+      "revId": "a19cdc26992d0c36663d9b788f67cd18e591f7ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
