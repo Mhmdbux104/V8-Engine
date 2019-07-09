@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a5e7aca1_67682c00",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-07-09T13:25:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9790d732_be4d1272",
+      "range": {
+        "startLine": 333,
+        "startChar": 2,
+        "endLine": 333,
+        "endChar": 20
+      },
+      "revId": "d08cc62bb1ecd9d8128da454d10e63fb132ce48c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ee90813_28e40d1b",
         "filename": "src/wasm/wasm-module-builder.h",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5c255f10_3fc063a3",
+        "filename": "src/wasm/wasm-module-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-07-09T13:25:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7ee90813_28e40d1b",
+      "range": {
+        "startLine": 249,
+        "startChar": 7,
+        "endLine": 249,
+        "endChar": 16
+      },
+      "revId": "d08cc62bb1ecd9d8128da454d10e63fb132ce48c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bcc9cf38_0f364236",
         "filename": "test/wasm-api-tests/memory.cc",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2019-07-09T12:57:47Z",
       "side": 1,
       "message": "The order of exports matches the order in which they are defined above now.",
+      "range": {
+        "startLine": 39,
+        "startChar": 37,
+        "endLine": 39,
+        "endChar": 38
+      },
+      "revId": "d08cc62bb1ecd9d8128da454d10e63fb132ce48c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f2854f01_f086a577",
+        "filename": "test/wasm-api-tests/memory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-07-09T13:25:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bcc9cf38_0f364236",
       "range": {
         "startLine": 39,
         "startChar": 37,
