@@ -11,6 +11,8 @@
 #include "unicode/uchar.h"
 #include "unicode/uniset.h"
 
+STATIC_ASSERT(V8_INTL_SUPPORT)
+
 namespace v8 {
 namespace internal {
 
