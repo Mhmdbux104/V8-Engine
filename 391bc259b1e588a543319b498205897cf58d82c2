@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b32e0af4_ef11d73c",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1373,
+      "author": {
+        "id": 1345175
+      },
+      "writtenOn": "2019-07-09T09:39:26Z",
+      "side": 1,
+      "message": "As discussed offline: yes.",
+      "parentUuid": "1af9f270_0702c95b",
+      "range": {
+        "startLine": 1373,
+        "startChar": 14,
+        "endLine": 1373,
+        "endChar": 45
+      },
+      "revId": "391bc259b1e588a543319b498205897cf58d82c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8132f26c_105dfde1",
         "filename": "src/compiler/representation-change.h",
         "patchSetId": 9
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "4d278773_0e1d7d93",
+        "filename": "src/compiler/representation-change.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1345175
+      },
+      "writtenOn": "2019-07-09T09:39:26Z",
+      "side": 1,
+      "message": "The isolate_ can be removed and I think it was what you meant.",
+      "parentUuid": "8132f26c_105dfde1",
+      "revId": "391bc259b1e588a543319b498205897cf58d82c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "637b8f2b_e52823ec",
         "filename": "test/cctest/compiler/test-representation-change.cc",
         "patchSetId": 9
@@ -56,6 +98,24 @@
       "revId": "391bc259b1e588a543319b498205897cf58d82c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbff6213_fcbd1d2c",
+        "filename": "test/cctest/compiler/test-representation-change.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1345175
+      },
+      "writtenOn": "2019-07-09T09:39:26Z",
+      "side": 1,
+      "message": "Changed it.",
+      "parentUuid": "637b8f2b_e52823ec",
+      "revId": "391bc259b1e588a543319b498205897cf58d82c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
