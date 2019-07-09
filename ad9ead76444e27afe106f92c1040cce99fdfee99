@@ -16,6 +16,24 @@
       "revId": "ad9ead76444e27afe106f92c1040cce99fdfee99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edeed0a3_18733c70",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-07-09T12:07:07Z",
+      "side": 1,
+      "message": "Sorry. I fixed it in https://crrev.com/c/1692927.",
+      "parentUuid": "c767f0bd_681f1986",
+      "revId": "ad9ead76444e27afe106f92c1040cce99fdfee99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
