@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba0dd624_05ed6187",
+        "filename": "test/wasm-api-tests/reflect.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-09T12:07:42Z",
+      "side": 1,
+      "message": "nit: Should we check EXPECT_EQ(4, params.size()) first?",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 48
+      },
+      "revId": "afc0ff2865ef5ee7997cfd936e7cb344b74dbb78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb50826e_9aaed306",
+        "filename": "test/wasm-api-tests/reflect.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-09T12:07:42Z",
+      "side": 1,
+      "message": "nit: Should we check EXPECT_EQ(2, results.size()) first?",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 49
+      },
+      "revId": "afc0ff2865ef5ee7997cfd936e7cb344b74dbb78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
