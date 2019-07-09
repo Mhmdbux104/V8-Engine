@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ce19221_e2fcb1f1",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2085,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-09T11:27:27Z",
+      "side": 1,
+      "message": "Let\u0027s remove the conditional and only keep the else-branch here.",
+      "revId": "7c0a0f9fb449588eea566d2e072d6eea5ce592e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b5e189e_decf13a6",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1144,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-09T11:27:27Z",
+      "side": 1,
+      "message": "Let\u0027s avoid that.",
+      "revId": "7c0a0f9fb449588eea566d2e072d6eea5ce592e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca7df8f4_cdf4a455",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2521,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-09T11:27:27Z",
+      "side": 1,
+      "message": "This function should be SharedFunctionInfoRef instead of FeedbackVectorRef, because the SFI is the key for the native context\u0027s hash table. Let\u0027s also rename it to GetTemplateObject.\n\nThe code should then branch on FLAG_concurrent_inlining.\nIf no, return result of TemplateObjectDescription::GetTemplateObject (which will look up SFI in native context\u0027s hash table).\nIf yes, look up SFI in SharedFunctionInfoData\u0027s new template_objects_ map. (*)\n\nWe can add a \u0027bool serialize\u0027 for use by the serializer (where we will then ignore the return value). If false (default), then we crash if the lookup (*) failed. If true, then we call TemplateObjectDescription::GetTemplateObject.",
+      "revId": "7c0a0f9fb449588eea566d2e072d6eea5ce592e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
