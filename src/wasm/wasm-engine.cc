@@ -550,7 +550,7 @@ void WasmEngine::DeleteCompileJobsOnIsolate(Isolate* isolate) {
     DCHECK_EQ(1, isolates_.count(isolate));
     for (auto it = async_compile_jobs_.begin();
          it != async_compile_jobs_.end();) {
-      if (it->first->isolate() != isolate) {
+      if (!it->first->context().is_identical_to(isolate->native_context())) {
         ++it;
         continue;
       }
