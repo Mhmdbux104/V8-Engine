@@ -10664,11 +10664,6 @@ void CodeStubAssembler::EmitElementStore(Node* object, Node* key, Node* value,
   if (IsTypedArrayElementsKind(elements_kind)) {
     Label done(this);
 
-    // IntegerIndexedElementSet converts value to a Number/BigInt prior to the
-    // bounds check.
-    value = PrepareValueForWriteToTypedArray(CAST(value), elements_kind,
-                                             CAST(context));
-
     // There must be no allocations between the buffer load and
     // and the actual store to backing store, because GC may decide that
     // the buffer is not alive or move the elements.
@@ -10682,12 +10677,25 @@ void CodeStubAssembler::EmitElementStore(Node* object, Node* key, Node* value,
     TNode<UintPtrT> length = LoadJSTypedArrayLength(CAST(object));
 
     if (store_mode == STORE_IGNORE_OUT_OF_BOUNDS) {
+      // IntegerIndexedElementSet converts value to a Number/BigInt prior to the
+      // bounds check.
+      value = PrepareValueForWriteToTypedArray(CAST(value), elements_kind,
+                                               CAST(context));
       // Skip the store if we write beyond the length or
       // to a property with a negative integer index.
       GotoIfNot(UintPtrLessThan(intptr_key, length), &done);
     } else if (store_mode == STANDARD_STORE) {
       GotoIfNot(UintPtrLessThan(intptr_key, length), bailout);
+
+      // Don't convert value to Number/BigInt before checking if we need to
+      // bailout. The bailout path does the convertion.
+      value = PrepareValueForWriteToTypedArray(CAST(value), elements_kind,
+                                               CAST(context));
     } else {
+      // This is just for the instruction selector, so it knows all the values
+      // are HeapNumbers by this point.
+      value = PrepareValueForWriteToTypedArray(CAST(value), elements_kind,
+                                               CAST(context));
       // This case is produced due to the dispatched call in
       // ElementsTransitionAndStore and StoreFastElement.
       // TODO(jgruber): Avoid generating unsupported combinations to save code
