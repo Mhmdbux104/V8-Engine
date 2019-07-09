@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "69386f4b_8891cffb",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2526,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-07-09T05:59:59Z",
+      "side": 1,
+      "message": "It looks like this cannot be done (compile error), because we don\u0027t have a mov(XMM, Imm) here https://cs.chromium.org/chromium/src/v8/src/codegen/x64/assembler-x64.h?l\u003d2106-2111\u0026rcl\u003d686b68edf9f42c201c2b25bca9f4bef72ff41c0b\n\nAnd https://www.felixcloutier.com/x86/mov doesn\u0027t let you move into xmm registers.\nAnd https://www.felixcloutier.com/x86/movd:movq does not let you move from immediates.\n\nLet me know if you find something that works?",
+      "parentUuid": "b9d07286_a0a19535",
+      "revId": "a19cdc26992d0c36663d9b788f67cd18e591f7ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5e57ccd8_b8779d59",
         "filename": "src/compiler/backend/x64/code-generator-x64.cc",
         "patchSetId": 8
