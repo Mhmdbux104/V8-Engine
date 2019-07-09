@@ -633,6 +633,10 @@ bool ShouldPadArguments(int arg_count) {
 // We rely on this function not causing a GC.  It is called from generated code
 // without having a real stack frame in place.
 void Deoptimizer::DoComputeOutputFrames() {
+  // When we call this function, the return address of the previous frame has
+  // been removed from the stack by GenerateDeoptimizationEntries() so the stack
+  // is not iterable by the SafeStackFrameIterator.
+  DCHECK_EQ(0, isolate()->isolate_data()->stack_is_iterable());
   base::ElapsedTimer timer;
 
   // Determine basic deoptimization information.  The optimized frame is
