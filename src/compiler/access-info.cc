@@ -89,6 +89,19 @@ PropertyAccessInfo PropertyAccessInfo::DataField(
 }
 
 // static
+PropertyAccessInfo PropertyAccessInfo::DataConstantWithHolder(
+    Zone* zone, Handle<Map> receiver_map,
+    ZoneVector<CompilationDependency const*>&& dependencies,
+    FieldIndex field_index, Representation field_representation,
+    Type field_type, MaybeHandle<Map> field_map, MaybeHandle<JSObject> holder,
+    Handle<Object> constant, MaybeHandle<Map> transition_map) {
+  return PropertyAccessInfo(kDataConstant, holder, constant, transition_map,
+                            field_index, field_representation, field_type,
+                            field_map, {{receiver_map}, zone},
+                            std::move(dependencies));
+}
+
+// static
 PropertyAccessInfo PropertyAccessInfo::DataConstant(
     Zone* zone, Handle<Map> receiver_map,
     ZoneVector<CompilationDependency const*>&& dependencies,
@@ -161,6 +174,23 @@ PropertyAccessInfo::PropertyAccessInfo(
     : kind_(kind),
       receiver_maps_(receiver_maps),
       unrecorded_dependencies_(std::move(unrecorded_dependencies)),
+      transition_map_(transition_map),
+      holder_(holder),
+      field_index_(field_index),
+      field_representation_(field_representation),
+      field_type_(field_type),
+      field_map_(field_map) {}
+
+PropertyAccessInfo::PropertyAccessInfo(
+    Kind kind, MaybeHandle<JSObject> holder, Handle<Object> constant,
+    MaybeHandle<Map> transition_map, FieldIndex field_index,
+    Representation field_representation, Type field_type,
+    MaybeHandle<Map> field_map, ZoneVector<Handle<Map>>&& receiver_maps,
+    ZoneVector<CompilationDependency const*>&& unrecorded_dependencies)
+    : kind_(kind),
+      receiver_maps_(receiver_maps),
+      unrecorded_dependencies_(std::move(unrecorded_dependencies)),
+      constant_(constant),
       transition_map_(transition_map),
       holder_(holder),
       field_index_(field_index),
@@ -379,10 +409,20 @@ PropertyAccessInfo AccessInfoFactory::ComputeDataFieldAccessInfo(
       return PropertyAccessInfo::DataField(
           zone(), receiver_map, std::move(unrecorded_dependencies), field_index,
           details_representation, field_type, field_map, holder);
-    case PropertyConstness::kConst:
-      return PropertyAccessInfo::DataConstant(
-          zone(), receiver_map, std::move(unrecorded_dependencies), field_index,
-          details_representation, field_type, field_map, holder);
+    case PropertyConstness::kConst: {
+      if (!holder.is_null()) {
+        Handle<Object> constant = JSObject::FastPropertyAt(
+            holder.ToHandleChecked(), details_representation, field_index);
+        return PropertyAccessInfo::DataConstantWithHolder(
+            zone(), receiver_map, std::move(unrecorded_dependencies),
+            field_index, details_representation, field_type, field_map, holder,
+            constant);
+      } else {
+        return PropertyAccessInfo::DataConstant(
+            zone(), receiver_map, std::move(unrecorded_dependencies),
+            field_index, details_representation, field_type, field_map, holder);
+      }
+    }
   }
   UNREACHABLE();
 }

@@ -86,6 +86,13 @@ class PropertyAccessInfo final {
       FieldIndex field_index, Representation field_representation,
       Type field_type, MaybeHandle<Map> field_map, MaybeHandle<JSObject> holder,
       MaybeHandle<Map> transition_map = MaybeHandle<Map>());
+  static PropertyAccessInfo DataConstantWithHolder(
+      Zone* zone, Handle<Map> receiver_map,
+      ZoneVector<CompilationDependency const*>&& unrecorded_dependencies,
+      FieldIndex field_index, Representation field_representation,
+      Type field_type, MaybeHandle<Map> field_map, MaybeHandle<JSObject> holder,
+      Handle<Object> constant,
+      MaybeHandle<Map> transition_map = MaybeHandle<Map>());
   static PropertyAccessInfo AccessorConstant(Zone* zone,
                                              Handle<Map> receiver_map,
                                              Handle<Object> constant,
@@ -136,6 +143,13 @@ class PropertyAccessInfo final {
                      ZoneVector<Handle<Map>>&& receiver_maps);
   PropertyAccessInfo(Kind kind, MaybeHandle<JSObject> holder,
                      MaybeHandle<Map> transition_map, FieldIndex field_index,
+                     Representation field_representation, Type field_type,
+                     MaybeHandle<Map> field_map,
+                     ZoneVector<Handle<Map>>&& receiver_maps,
+                     ZoneVector<CompilationDependency const*>&& dependencies);
+  PropertyAccessInfo(Kind kind, MaybeHandle<JSObject> holder,
+                     Handle<Object> constant, MaybeHandle<Map> transition_map,
+                     FieldIndex field_index,
                      Representation field_representation, Type field_type,
                      MaybeHandle<Map> field_map,
                      ZoneVector<Handle<Map>>&& receiver_maps,

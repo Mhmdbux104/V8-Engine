@@ -103,6 +103,7 @@ HEAP_BROKER_OBJECT_LIST(FORWARD_DECL)
 class V8_EXPORT_PRIVATE ObjectRef {
  public:
   ObjectRef(JSHeapBroker* broker, Handle<Object> object);
+  ObjectRef(JSHeapBroker* broker, Object object);
   ObjectRef(JSHeapBroker* broker, ObjectData* data)
       : data_(data), broker_(broker) {
     CHECK_NOT_NULL(data_);
