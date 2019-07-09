@@ -10664,11 +10664,6 @@ void CodeStubAssembler::EmitElementStore(Node* object, Node* key, Node* value,
   if (IsTypedArrayElementsKind(elements_kind)) {
     Label done(this);
 
-    // IntegerIndexedElementSet converts value to a Number/BigInt prior to the
-    // bounds check.
-    value = PrepareValueForWriteToTypedArray(CAST(value), elements_kind,
-                                             CAST(context));
-
     // There must be no allocations between the buffer load and
     // and the actual store to backing store, because GC may decide that
     // the buffer is not alive or move the elements.
@@ -10696,6 +10691,11 @@ void CodeStubAssembler::EmitElementStore(Node* object, Node* key, Node* value,
     }
 
     TNode<RawPtrT> backing_store = LoadJSTypedArrayBackingStore(CAST(object));
+    // IntegerIndexedElementSet converts value to a Number/BigInt prior to the
+    // bounds check. This is a user visible operation so we cannot bailout
+    // beyond this point.
+    value = PrepareValueForWriteToTypedArray(CAST(value), elements_kind,
+                                             CAST(context));
     StoreElement(backing_store, elements_kind, intptr_key, value,
                  parameter_mode);
     Goto(&done);
