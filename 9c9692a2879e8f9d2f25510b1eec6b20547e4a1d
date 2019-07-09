@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5bec397a_1b718be5",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-07-09T08:42:12Z",
+      "side": 1,
+      "message": "Is it guaranteed that an imported function is never exported? What about globals? If re-exports are possible, then the index calculation would be wrong here, would it not?",
+      "range": {
+        "startLine": 516,
+        "startChar": 25,
+        "endLine": 517,
+        "endChar": 49
+      },
+      "revId": "9c9692a2879e8f9d2f25510b1eec6b20547e4a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf5828d5_96fad894",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-07-09T08:42:12Z",
+      "side": 1,
+      "message": "If you store {kExternalMemory} in the {kind} field mentioned above, you could just write it here without condition. Getting the correct index with imports could be difficult though...",
+      "range": {
+        "startLine": 521,
+        "startChar": 23,
+        "endLine": 521,
+        "endChar": 38
+      },
+      "revId": "9c9692a2879e8f9d2f25510b1eec6b20547e4a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a607fea4_5041d763",
+        "filename": "src/wasm/wasm-module-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-07-09T08:42:12Z",
+      "side": 1,
+      "message": "This function does not add exported memory, it exports existing memory. Should the name be {ExportMemory}?",
+      "range": {
+        "startLine": 247,
+        "startChar": 7,
+        "endLine": 247,
+        "endChar": 24
+      },
+      "revId": "9c9692a2879e8f9d2f25510b1eec6b20547e4a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "258fc50a_6330f69f",
+        "filename": "src/wasm/wasm-module-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-07-09T08:42:12Z",
+      "side": 1,
+      "message": "Should we just have one struct {WasmExport} with 3 fields, name, index, and kind. Then we could also just have one {exports_} list. If you want, you could even use just one {AddExport} function.",
+      "range": {
+        "startLine": 290,
+        "startChar": 9,
+        "endLine": 290,
+        "endChar": 25
+      },
+      "revId": "9c9692a2879e8f9d2f25510b1eec6b20547e4a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
