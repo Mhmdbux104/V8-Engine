@@ -447,6 +447,30 @@
       "revId": "5815f7e9de5ecec2977847a02aedbbc92ddcedbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f499795b_8bc872bd",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2518,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-09T10:03:27Z",
+      "side": 1,
+      "message": "Scratch my comments about a race condition. I was forgetting that the work happens at serialization time which is on the main thread.\n\nAnd per Georg\u0027s suggestion, I\u0027ve submitted a CL that removes this caching from the bytecode graph builder as fundamentally unnecessary. This simplifies my CL.",
+      "parentUuid": "6f0a6ec2_3eb71d0a",
+      "range": {
+        "startLine": 2518,
+        "startChar": 2,
+        "endLine": 2518,
+        "endChar": 4
+      },
+      "revId": "5815f7e9de5ecec2977847a02aedbbc92ddcedbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
