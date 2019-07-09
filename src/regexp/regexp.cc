@@ -346,7 +346,16 @@ bool RegExpImpl::CompileIrregexp(Isolate* isolate, Handle<JSRegExp> re,
 
   Handle<FixedArray> data =
       Handle<FixedArray>(FixedArray::cast(re->data()), isolate);
-  data->set(JSRegExp::code_index(is_one_byte), compile_data.code);
+  if (FLAG_regexp_interpret_all) {
+    // Bytecode is indentical for both string encodings. Set it for both code
+    // objects to avoid generating it a second time for the other encoding.
+    // TODO(petermarshall, v8:9456): Find a long-term solution for this.
+    DCHECK(compile_data.code.IsFixedArrayBase(isolate));
+    data->set(JSRegExp::kIrregexpLatin1CodeIndex, compile_data.code);
+    data->set(JSRegExp::kIrregexpUC16CodeIndex, compile_data.code);
+  } else {
+    data->set(JSRegExp::code_index(is_one_byte), compile_data.code);
+  }
   SetIrregexpCaptureNameMap(*data, compile_data.capture_name_map);
   int register_max = IrregexpMaxRegisterCount(*data);
   if (compile_data.register_count > register_max) {
