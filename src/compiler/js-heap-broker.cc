@@ -27,6 +27,7 @@
 #include "src/objects/js-regexp-inl.h"
 #include "src/objects/module-inl.h"
 #include "src/objects/objects-inl.h"
+#include "src/objects/template-objects-inl.h"
 #include "src/objects/templates.h"
 #include "src/utils/boxed-float.h"
 #include "src/utils/utils.h"
@@ -1140,6 +1141,7 @@ FeedbackCellData::FeedbackCellData(JSHeapBroker* broker, ObjectData** storage,
 class FeedbackVectorData : public HeapObjectData {
  public:
   const ZoneVector<ObjectData*>& feedback() { return feedback_; }
+  ZoneVector<ObjectData*>& writeable_feedback() { return feedback_; }
 
   FeedbackVectorData(JSHeapBroker* broker, ObjectData** storage,
                      Handle<FeedbackVector> object);
@@ -2492,6 +2494,30 @@ ObjectRef FeedbackVectorRef::get(FeedbackSlot slot) const {
   }
   int i = FeedbackVector::GetIndex(slot);
   return ObjectRef(broker(), data()->AsFeedbackVector()->feedback().at(i));
+}
+
+JSArrayRef FeedbackVectorRef::GetOrCreateTemplateObject(
+    Handle<TemplateObjectDescription> description,
+    SharedFunctionInfoRef shared_info, FeedbackSlot slot) {
+  ObjectRef value = get(slot);
+  // If value is a smi, then we haven't yet initialized the template object.
+  // We can do so here.
+  if (value.IsSmi()) {
+    Handle<JSArray> cached_value = TemplateObjectDescription::GetTemplateObject(
+        broker()->isolate(), broker()->native_context().object(), description,
+        shared_info.object(), slot.ToInt());
+    if (broker()->mode() == JSHeapBroker::kSerializing) {
+      // In serialization mode, we need to cache the reference in our copy of
+      // the vector.
+      int i = FeedbackVector::GetIndex(slot);
+      ObjectData* cached_value_data = broker()->GetOrCreateData(cached_value);
+      data()->AsFeedbackVector()->writeable_feedback()[i] = cached_value_data;
+    }
+    JSArrayRef cached_value_ref(broker(), cached_value);
+    return cached_value_ref;
+  }
+  CHECK(value.IsJSArray());
+  return value.AsJSArray();
 }
 
 double JSObjectRef::RawFastDoublePropertyAt(FieldIndex index) const {
