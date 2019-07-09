@@ -16,6 +16,24 @@
       "revId": "c40db55bfd09df23f1086191473f48e0370d5b2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c0842e3_7afd1379",
+        "filename": "test/mjsunit/compiler/tagged-template.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-09T08:08:18Z",
+      "side": 1,
+      "message": "Right on, I did an assertSame() on the value from the optimized run, and then again from the unoptimized run post-deopt.",
+      "parentUuid": "7eab1793_9797ec07",
+      "revId": "c40db55bfd09df23f1086191473f48e0370d5b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
