@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00d083e5_69cb0e0f",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9845,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-07-09T12:09:44Z",
+      "side": 1,
+      "message": "While you are here, please remove this and the if_objectisnotsmi label and the BIND below. Only receiver can be a Smi, the prototypes can\u0027t:\n  CSA_ASSERT(this, TaggedIsNotSmi(object));",
+      "revId": "cd16d375beeec6c6b4c0ce55d7ec58e57cbbc8ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
