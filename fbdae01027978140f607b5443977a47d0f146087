@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00e1b57d_c99a698a",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-07-09T11:15:31Z",
+      "side": 1,
+      "message": "This can be expressed using one\nCHECK_LT(static_cast\u003cuintptr_t\u003e(type), Type::NUMBER_OF_TYPES)\nas negative signed values are interpreted as large unsigned values in the comparison.",
+      "range": {
+        "startLine": 149,
+        "startChar": 3,
+        "endLine": 150,
+        "endChar": 42
+      },
+      "revId": "fbdae01027978140f607b5443977a47d0f146087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1850ba4f_471dad7b",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-07-09T11:15:31Z",
+      "side": 1,
+      "message": "One byte would be enough, wouldn\u0027t it? Size here is not critical, but maybe leave a comment that this is only 0 or 1.",
+      "range": {
+        "startLine": 126,
+        "startChar": 28,
+        "endLine": 126,
+        "endChar": 46
+      },
+      "revId": "fbdae01027978140f607b5443977a47d0f146087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
