@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "5856a74a_13531548",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2526,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-07-09T06:11:26Z",
+      "side": 1,
+      "message": "Np, thanks!",
+      "parentUuid": "0b3222f0_bfdc1e6d",
+      "revId": "a19cdc26992d0c36663d9b788f67cd18e591f7ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e57ccd8_b8779d59",
         "filename": "src/compiler/backend/x64/code-generator-x64.cc",
         "patchSetId": 8
@@ -69,6 +87,24 @@
       "revId": "a19cdc26992d0c36663d9b788f67cd18e591f7ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76bb647c_167a15e2",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2544,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2019-07-09T06:11:26Z",
+      "side": 1,
+      "message": "Same as previous comment, resolving.",
+      "parentUuid": "5e57ccd8_b8779d59",
+      "revId": "a19cdc26992d0c36663d9b788f67cd18e591f7ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
