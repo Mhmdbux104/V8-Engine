@@ -16,6 +16,47 @@
       "revId": "53f1e8261fee0f2db0992d54db2afe9f83e140f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "040d3a2b_9328a51a",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-07-09T08:43:37Z",
+      "side": 1,
+      "message": "Yes, the DCHECKs here and below serve documentation purposes, making it clear to the reader what situation the \"else\" branch is for. I don\u0027t think the static asserts are useful here; mapping their assertion to the control flow below is too much cognitive overhead to be worth it. \n\nIf you really don\u0027t like the DCHECKs, then the alternative is to replace them with comments. I would prefer to keep them though.",
+      "parentUuid": "cd533c82_10f9dcb0",
+      "revId": "53f1e8261fee0f2db0992d54db2afe9f83e140f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1673cae_63ec0968",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-07-09T08:43:37Z",
+      "side": 1,
+      "message": "See here for another example of the same pattern.",
+      "range": {
+        "startLine": 556,
+        "startChar": 6,
+        "endLine": 556,
+        "endChar": 41
+      },
+      "revId": "53f1e8261fee0f2db0992d54db2afe9f83e140f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
