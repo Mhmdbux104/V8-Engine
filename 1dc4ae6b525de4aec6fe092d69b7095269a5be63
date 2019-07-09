@@ -45,6 +45,121 @@
       "revId": "1dc4ae6b525de4aec6fe092d69b7095269a5be63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "868499bd_40fa14a5",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4984,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-09T08:09:29Z",
+      "side": 1,
+      "message": "This change doesn\u0027t seem to be needed anymore.",
+      "range": {
+        "startLine": 4984,
+        "startChar": 2,
+        "endLine": 4984,
+        "endChar": 54
+      },
+      "revId": "1dc4ae6b525de4aec6fe092d69b7095269a5be63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7983a336_4416ed07",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-09T08:09:29Z",
+      "side": 1,
+      "message": "Nit: let\u0027s move this down to be near \"wasted_bytes\"?",
+      "range": {
+        "startLine": 236,
+        "startChar": 2,
+        "endLine": 236,
+        "endChar": 60
+      },
+      "revId": "1dc4ae6b525de4aec6fe092d69b7095269a5be63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "096285e0_aae0c321",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-09T08:09:29Z",
+      "side": 1,
+      "message": "Nit: use \"\u003d default;\"",
+      "range": {
+        "startLine": 239,
+        "startChar": 22,
+        "endLine": 239,
+        "endChar": 24
+      },
+      "revId": "1dc4ae6b525de4aec6fe092d69b7095269a5be63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8e6a508_5202e4f0",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-09T08:09:29Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 356,
+        "startChar": 31,
+        "endLine": 356,
+        "endChar": 36
+      },
+      "revId": "1dc4ae6b525de4aec6fe092d69b7095269a5be63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c55899bd_943748ed",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-09T08:09:29Z",
+      "side": 1,
+      "message": "There is old code that still uses raw pointers.\nFor new code we prefer std::unique_ptr",
+      "range": {
+        "startLine": 509,
+        "startChar": 3,
+        "endLine": 509,
+        "endChar": 23
+      },
+      "revId": "1dc4ae6b525de4aec6fe092d69b7095269a5be63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
