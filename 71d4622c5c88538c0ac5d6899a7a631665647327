@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29e149a6_e2c8ea16",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2073,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-10T19:47:51Z",
+      "side": 1,
+      "message": "Nit: ObjectRef description(broker(), ....)",
+      "revId": "71d4622c5c88538c0ac5d6899a7a631665647327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "419a8b4f_11f27fee",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2077,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-10T19:47:51Z",
+      "side": 1,
+      "message": "Nit: Let\u0027s just call the array template_object directly and inline the call to jsgraph()-\u003eConstant into line 2078.",
+      "revId": "71d4622c5c88538c0ac5d6899a7a631665647327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b53b3bfe_4e32ae5c",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1479,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-10T19:47:51Z",
+      "side": 1,
+      "message": "Let\u0027s use template_objects_.insert here and CHECK on the second component of the result, thus asserting that there was no entry for slot before.",
+      "revId": "71d4622c5c88538c0ac5d6899a7a631665647327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a7ac8a7_0fb50d84",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3473,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-10T19:47:51Z",
+      "side": 1,
+      "message": "Let\u0027s roughly follow the same pattern we use elsewhere:\n\nif (broker()-\u003emode() \u003d\u003d JSHeapBroker::kDisabled) {\n ... TemplateObjectDescription::GetTemplateObject ...\n return ...\n}\n\n... lookup in serialized data ...\n... if found return ...\n\nCHECK(serialize);\nCHECK(broker()-\u003eSerializingAllowed());\n... TemplateObjectDescription::GetTemplateObject ...\n... insert result into the serialized data ...\n... and return it ...\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\n(No need to look at FLAG_concurrent_inlining explicitly.)\n\nIn particular, if serialize is true we should still first look into the serialized data and see if we already have the object there.",
+      "revId": "71d4622c5c88538c0ac5d6899a7a631665647327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8abe694e_b169f3dd",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3495,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-10T19:47:51Z",
+      "side": 1,
+      "message": "That check is already done by the JSArrayRef (ObjectRef) constructor.",
+      "revId": "71d4622c5c88538c0ac5d6899a7a631665647327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6692d78_44803964",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3508,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-10T19:47:51Z",
+      "side": 1,
+      "message": "Nit: \nHandle\u003cJSArray\u003e template_object \u003d ...;\nreturn JSArrayRef(broker(), template_object);",
+      "revId": "71d4622c5c88538c0ac5d6899a7a631665647327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99d423b2_519ba14e",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-10T19:47:51Z",
+      "side": 1,
+      "message": "Nit: ObjectRef description(broker(), ...)",
+      "revId": "71d4622c5c88538c0ac5d6899a7a631665647327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74150204_42d51b5f",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-10T19:47:51Z",
+      "side": 1,
+      "message": "We should probably add the template object as a hint.",
+      "revId": "71d4622c5c88538c0ac5d6899a7a631665647327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
