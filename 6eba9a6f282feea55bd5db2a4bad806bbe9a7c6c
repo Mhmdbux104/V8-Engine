@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5cfc7902_b32c4e5f",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 3074,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-07-10T12:57:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6607d7d_0ca0f2bf",
+      "revId": "6eba9a6f282feea55bd5db2a4bad806bbe9a7c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d0880ad_c3dca0d9",
         "filename": "src/compiler/add-type-assertions-reducer.cc",
         "patchSetId": 5
@@ -39,6 +57,30 @@
       "revId": "6eba9a6f282feea55bd5db2a4bad806bbe9a7c6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5466d8f8_c4425fed",
+        "filename": "src/compiler/add-type-assertions-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-07-10T12:57:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d0880ad_c3dca0d9",
+      "range": {
+        "startLine": 29,
+        "startChar": 51,
+        "endLine": 29,
+        "endChar": 60
+      },
+      "revId": "6eba9a6f282feea55bd5db2a4bad806bbe9a7c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

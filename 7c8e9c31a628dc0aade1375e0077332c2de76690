@@ -164,6 +164,30 @@
       "revId": "7c8e9c31a628dc0aade1375e0077332c2de76690",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8d4b050_a43e593a",
+        "filename": "src/compiler/type-assertions-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1345174
+      },
+      "writtenOn": "2019-07-10T12:57:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "161f15f4_3c4c46c0",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 56
+      },
+      "revId": "7c8e9c31a628dc0aade1375e0077332c2de76690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
