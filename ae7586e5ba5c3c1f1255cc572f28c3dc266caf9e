@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2403158a_6be662b5",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1668,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-10T08:20:57Z",
+      "side": 1,
+      "message": "FYI: I added a \"const\" for the {len} argument to avoid accidentally changing the pointer itself. \"len +\u003d 2\" for example would not even compile.",
+      "revId": "ae7586e5ba5c3c1f1255cc572f28c3dc266caf9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
