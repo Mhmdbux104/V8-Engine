@@ -1358,12 +1358,9 @@ struct SerializationPhase {
     if (data->info()->is_source_positions_enabled()) {
       flags |= SerializerForBackgroundCompilationFlag::kCollectSourcePositions;
     }
-    if (data->info()->is_osr()) {
-      flags |= SerializerForBackgroundCompilationFlag::kOsr;
-    }
     SerializerForBackgroundCompilation serializer(
         data->broker(), data->dependencies(), temp_zone,
-        data->info()->closure(), flags);
+        data->info()->closure(), flags, data->info()->osr_offset());
     serializer.Run();
   }
 };
