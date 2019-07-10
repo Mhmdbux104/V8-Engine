@@ -9,6 +9,7 @@
 #include "src/base/overflowing-math.h"
 #include "src/codegen/macro-assembler.h"
 #include "src/codegen/optimized-compilation-info.h"
+#include "src/codegen/register.h"
 #include "src/codegen/x64/assembler-x64.h"
 #include "src/compiler/backend/code-generator-impl.h"
 #include "src/compiler/backend/gap-resolver.h"
@@ -1032,6 +1033,16 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       if (COMPRESS_POINTERS_BOOL) {
         __ DecompressTaggedPointer(object, object);
       }
+
+      if (FLAG_trace_write_barrier_refs) {
+        __ PushCallerSaved(kSaveFPRegs);
+        __ movq(arg_reg_1, object);
+        __ movq(arg_reg_2, value);
+        __ PrepareCallCFunction(2);
+        __ CallCFunction(ExternalReference::trace_write_barrier_refs(), 2);
+        __ PopCallerSaved(kSaveFPRegs);
+      }
+
       __ CheckPageFlag(object, scratch0,
                        MemoryChunk::kPointersFromHereAreInterestingMask,
                        not_zero, ool->entry());
