@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "239a64e5_7181abb0",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 8348,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-10T10:22:34Z",
+      "side": 1,
+      "message": "Same question as below: why is this needed? We shouldn\u0027t need to create handles here. Maybe we can even replace this by a SealHandleScope, do explicitly document that we do *not* create handles?",
+      "revId": "a5ad0398d128874406c0fb428f7f20451e4e9c1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75bbe08e_6e5b2fd6",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-10T10:22:34Z",
+      "side": 1,
+      "message": "Why did you add a HandleScope? I can\u0027t spot any handles in this method. It it\u0027s needed, please add a short comment why.",
+      "revId": "a5ad0398d128874406c0fb428f7f20451e4e9c1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
