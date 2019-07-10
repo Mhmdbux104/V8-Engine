@@ -8,9 +8,18 @@
 namespace v8 {
 namespace internal {
 
-InvalidatedSlotsFilter::InvalidatedSlotsFilter(MemoryChunk* chunk) {
+InvalidatedSlotsFilter InvalidatedSlotsFilter::Create(MemoryChunk* chunk) {
+  return InvalidatedSlotsFilter(chunk, chunk->invalidated_slots<OLD_TO_OLD>());
+}
+
+InvalidatedSlotsFilter InvalidatedSlotsFilter::CreateNew(MemoryChunk* chunk) {
+  return InvalidatedSlotsFilter(chunk, chunk->invalidated_slots<OLD_TO_NEW>());
+}
+
+InvalidatedSlotsFilter::InvalidatedSlotsFilter(
+    MemoryChunk* chunk, InvalidatedSlots* invalidated_slots) {
   // Adjust slots_in_free_space_are_valid_ if more spaces are added.
-  DCHECK_IMPLIES(chunk->invalidated_slots() != nullptr,
+  DCHECK_IMPLIES(invalidated_slots != nullptr,
                  chunk->InOldSpace() || chunk->InLargeObjectSpace());
   // The sweeper removes invalid slots and makes free space available for
   // allocation. Slots for new objects can be recorded in the free space.
@@ -18,8 +27,8 @@ InvalidatedSlotsFilter::InvalidatedSlotsFilter(MemoryChunk* chunk) {
   // object space are not swept but have SweepingDone() == true.
   slots_in_free_space_are_valid_ = chunk->SweepingDone() && chunk->InOldSpace();
 
-  InvalidatedSlots* invalidated_slots =
-      chunk->invalidated_slots() ? chunk->invalidated_slots() : &empty_;
+  invalidated_slots = invalidated_slots ? invalidated_slots : &empty_;
+
   iterator_ = invalidated_slots->begin();
   iterator_end_ = invalidated_slots->end();
   sentinel_ = chunk->area_end();
