@@ -156,7 +156,9 @@ class LoopTree : public ZoneObject {
 class V8_EXPORT_PRIVATE LoopFinder {
  public:
   // Build a loop tree for the entire graph.
-  static LoopTree* BuildLoopTree(Graph* graph, Zone* temp_zone);
+  static LoopTree* BuildLoopTree(Graph* graph,
+                                 OptimizedCompilationInfo* compilation_info,
+                                 Zone* temp_zone);
 };
 
 
