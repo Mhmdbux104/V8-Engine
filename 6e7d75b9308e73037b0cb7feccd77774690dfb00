@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e9a5da3_33dfb287",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1526,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-07-10T09:14:51Z",
+      "side": 1,
+      "message": "This isn\u0027t correct. You can\u0027t nuke the outer context of a function that may still be active. Even though we typically don\u0027t read function-\u003econtext() since context is cached on the frame, we may do it in unexpected places. E.g., OSR does it while context specializing. That makes the following code break:\n\nlet count \u003d 4;\n\nfunction g() {\n  const it \u003d count;\n  function f() {\n    if (count--) print(eval(\"for (let i \u003d 0; i \u003c 3; i++) { if (i \u003d\u003d\u003d 2) { %OptimizeOsr(); } }; g(); it; \"));\n  }\n  f();\n}\n\ng();\n\nRunning with --allow-natives-syntax --nolazy-feedback-allocation, this will print 2 2 3 4 with this CL while it prints 1 2 3 4 without the cl.",
+      "revId": "6e7d75b9308e73037b0cb7feccd77774690dfb00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
