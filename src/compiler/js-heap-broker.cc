@@ -2040,7 +2040,8 @@ JSHeapBroker::JSHeapBroker(Isolate* isolate, Zone* broker_zone,
       array_and_object_prototypes_(zone()),
       tracing_enabled_(tracing_enabled),
       feedback_(zone()),
-      ais_for_loading_then_(zone()) {
+      ais_for_loading_then_(zone()),
+      processed_ais_for_exec_(zone()) {
   // Note that this initialization of the refs_ pointer with the minimal
   // initial capacity is redundant in the normal use case (concurrent
   // compilation enabled, standard objects to be serialized), as the map
@@ -2284,6 +2285,9 @@ ObjectData* JSHeapBroker::GetData(Handle<Object> object) const {
   return entry ? entry->value : nullptr;
 }
 
+ObjectData* JSHeapBroker::GetData(Object object) {
+  return GetData(handle(object, isolate()));
+}
 // clang-format off
 ObjectData* JSHeapBroker::GetOrCreateData(Handle<Object> object) {
   CHECK(SerializingAllowed());
@@ -3301,6 +3305,11 @@ ObjectRef::ObjectRef(JSHeapBroker* broker, Handle<Object> object)
   CHECK_WITH_MSG(data_ != nullptr, "Object is not known to the heap broker");
 }
 
+ObjectRef::ObjectRef(JSHeapBroker* broker, Object object) : broker_(broker) {
+  AllowHandleAllocation handle_allocation;
+  *this = ObjectRef(broker, handle(object, broker->isolate()));
+}
+
 namespace {
 OddballType GetOddballType(Isolate* isolate, Map map) {
   if (map.instance_type() != ODDBALL_TYPE) {
@@ -3966,6 +3975,26 @@ void JSHeapBroker::CreateAccessInfoForLoadingThen(
         std::make_pair(map, access_info_factory.ComputePropertyAccessInfo(
                                 map.object(), then_string, AccessMode::kLoad)));
   }
+}
+
+PropertyAccessInfo JSHeapBroker::GetAccessInfoForLoadingExec(MapRef map) {
+  auto access_info = processed_ais_for_exec_.find(map);
+  if (access_info == processed_ais_for_exec_.end()) {
+    TRACE_BROKER_MISSING(this,
+                         "access info for property 'exec' on map " << map);
+    return PropertyAccessInfo::Invalid(zone());
+  }
+  return access_info->second;
+}
+
+bool JSHeapBroker::CreateAccessInfoForLoadingExec(MapRef map,
+                                                  PropertyAccessInfo info) {
+  auto access_info = processed_ais_for_exec_.find(map);
+  if (access_info != processed_ais_for_exec_.end()) {
+    return false;
+  }
+  processed_ais_for_exec_.insert(std::make_pair(map, info));
+  return true;
 }
 
 ElementAccessFeedback const* ProcessedFeedback::AsElementAccess() const {
