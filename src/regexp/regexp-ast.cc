@@ -30,8 +30,9 @@ FOR_EACH_REG_EXP_TREE_TYPE(MAKE_TYPE_CASE)
 
 static Interval ListCaptureRegisters(ZoneList<RegExpTree*>* children) {
   Interval result = Interval::Empty();
-  for (int i = 0; i < children->length(); i++)
+  for (int i = 0; i < children->length(); i++) {
     result = result.Union(children->at(i)->CaptureRegisters());
+  }
   return result;
 }
 
