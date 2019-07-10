@@ -34,6 +34,24 @@
       "revId": "ae7586e5ba5c3c1f1255cc572f28c3dc266caf9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6f57d29_0a0e4863",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1668,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-10T09:27:16Z",
+      "side": 1,
+      "message": "The main difference is that {len} is an int-pointer, so you often do integer arithmetic on the value pointed at. Marking this const helped me find all places where we were assigning to the pointer instead of the pointee. I can certainly undo this change if you prefer that.",
+      "parentUuid": "37d5e2ad_5cb41ba1",
+      "revId": "ae7586e5ba5c3c1f1255cc572f28c3dc266caf9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
