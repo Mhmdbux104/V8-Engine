@@ -16,6 +16,24 @@
       "revId": "ae7586e5ba5c3c1f1255cc572f28c3dc266caf9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37d5e2ad_5cb41ba1",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1668,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-07-10T08:46:18Z",
+      "side": 1,
+      "message": "But this argument is true for more or less any out-parameter. Why is this case special?\n\nI agree that it could be good to mark all out-parameters as const. However, since we will never get there, I think I would prefer to not mark this parameter as const as well.",
+      "parentUuid": "2403158a_6be662b5",
+      "revId": "ae7586e5ba5c3c1f1255cc572f28c3dc266caf9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
