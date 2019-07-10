@@ -4,6 +4,7 @@
 
 #include "src/compiler/control-flow-optimizer.h"
 
+#include "src/codegen/optimized-compilation-info.h"
 #include "src/compiler/common-operator.h"
 #include "src/compiler/graph.h"
 #include "src/compiler/node-matchers.h"
@@ -13,21 +14,22 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
-ControlFlowOptimizer::ControlFlowOptimizer(Graph* graph,
-                                           CommonOperatorBuilder* common,
-                                           MachineOperatorBuilder* machine,
-                                           Zone* zone)
+ControlFlowOptimizer::ControlFlowOptimizer(
+    Graph* graph, CommonOperatorBuilder* common,
+    MachineOperatorBuilder* machine, OptimizedCompilationInfo* compilation_info,
+    Zone* zone)
     : graph_(graph),
       common_(common),
       machine_(machine),
       queue_(zone),
       queued_(graph, 2),
-      zone_(zone) {}
-
+      zone_(zone),
+      compilation_info_(compilation_info) {}
 
 void ControlFlowOptimizer::Optimize() {
   Enqueue(graph()->start());
   while (!queue_.empty()) {
+    compilation_info_->TurbofanTick();
     Node* node = queue_.front();
     queue_.pop();
     if (node->IsDead()) continue;

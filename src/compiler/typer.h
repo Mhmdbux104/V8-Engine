@@ -25,7 +25,8 @@ class V8_EXPORT_PRIVATE Typer {
   };
   using Flags = base::Flags<Flag>;
 
-  Typer(JSHeapBroker* broker, Flags flags, Graph* graph);
+  Typer(JSHeapBroker* broker, Flags flags, Graph* graph,
+        OptimizedCompilationInfo* compilation_info);
   ~Typer();
 
   void Run();
@@ -49,6 +50,7 @@ class V8_EXPORT_PRIVATE Typer {
   TypeCache const* cache_;
   JSHeapBroker* broker_;
   OperationTyper operation_typer_;
+  OptimizedCompilationInfo* const compilation_info_;
 
   Type singleton_false_;
   Type singleton_true_;

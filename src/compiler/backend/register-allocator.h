@@ -243,6 +243,7 @@ class RegisterAllocationData final : public ZoneObject {
                          Zone* allocation_zone, Frame* frame,
                          InstructionSequence* code,
                          RegisterAllocationFlags flags,
+                         OptimizedCompilationInfo* info,
                          const char* debug_name = nullptr);
 
   const ZoneVector<TopLevelLiveRange*>& live_ranges() const {
@@ -333,6 +334,10 @@ class RegisterAllocationData final : public ZoneObject {
 
   void ResetSpillState() { spill_state_.clear(); }
 
+  OptimizedCompilationInfo* optimized_compilation_info() {
+    return compilation_info_;
+  }
+
  private:
   int GetNextLiveRangeId();
 
@@ -359,6 +364,7 @@ class RegisterAllocationData final : public ZoneObject {
   RangesWithPreassignedSlots preassigned_slot_ranges_;
   ZoneVector<ZoneVector<LiveRange*>> spill_state_;
   RegisterAllocationFlags flags_;
+  OptimizedCompilationInfo* const compilation_info_;
 
   DISALLOW_COPY_AND_ASSIGN(RegisterAllocationData);
 };

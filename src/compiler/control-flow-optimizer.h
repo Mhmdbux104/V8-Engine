@@ -22,7 +22,8 @@ class Node;
 class V8_EXPORT_PRIVATE ControlFlowOptimizer final {
  public:
   ControlFlowOptimizer(Graph* graph, CommonOperatorBuilder* common,
-                       MachineOperatorBuilder* machine, Zone* zone);
+                       MachineOperatorBuilder* machine,
+                       OptimizedCompilationInfo* compilation_info, Zone* zone);
 
   void Optimize();
 
@@ -45,6 +46,7 @@ class V8_EXPORT_PRIVATE ControlFlowOptimizer final {
   ZoneQueue<Node*> queue_;
   NodeMarker<bool> queued_;
   Zone* const zone_;
+  OptimizedCompilationInfo* const compilation_info_;
 
   DISALLOW_COPY_AND_ASSIGN(ControlFlowOptimizer);
 };

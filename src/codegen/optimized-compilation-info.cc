@@ -283,5 +283,14 @@ OptimizedCompilationInfo::ToTracedValue() {
   return value;
 }
 
+void OptimizedCompilationInfo::TurbofanTick() {
+  ++turbofan_ticks_;
+  // Magical number to detect performance bugs or compiler divergence.
+  // Selected as being roughly 10x of what's needed frequently.
+  constexpr size_t kMaxTicks = 10000000;
+  USE(kMaxTicks);
+  DCHECK_LT(turbofan_ticks_, kMaxTicks);
+}
+
 }  // namespace internal
 }  // namespace v8

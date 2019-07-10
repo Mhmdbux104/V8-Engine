@@ -5,6 +5,7 @@
 #include "src/compiler/bytecode-graph-builder.h"
 
 #include "src/ast/ast.h"
+#include "src/codegen/optimized-compilation-info.h"
 #include "src/codegen/source-position-table.h"
 #include "src/compiler/access-builder.h"
 #include "src/compiler/bytecode-analysis.h"
@@ -40,7 +41,8 @@ class BytecodeGraphBuilder {
                        CallFrequency const& invocation_frequency,
                        SourcePositionTable* source_positions,
                        Handle<NativeContext> native_context, int inlining_id,
-                       BytecodeGraphBuilderFlags flags);
+                       BytecodeGraphBuilderFlags flags,
+                       OptimizedCompilationInfo* compilation_info);
 
   // Creates a graph by visiting bytecodes.
   void CreateGraph();
@@ -442,6 +444,8 @@ class BytecodeGraphBuilder {
   static int const kCountOperationHintIndex = 0;
   static int const kBinaryOperationSmiHintIndex = 1;
   static int const kUnaryOperationHintIndex = 0;
+
+  OptimizedCompilationInfo* const compilation_info_;
 
   DISALLOW_COPY_AND_ASSIGN(BytecodeGraphBuilder);
 };
@@ -942,7 +946,8 @@ BytecodeGraphBuilder::BytecodeGraphBuilder(
     Handle<FeedbackVector> feedback_vector, BailoutId osr_offset,
     JSGraph* jsgraph, CallFrequency const& invocation_frequency,
     SourcePositionTable* source_positions, Handle<NativeContext> native_context,
-    int inlining_id, BytecodeGraphBuilderFlags flags)
+    int inlining_id, BytecodeGraphBuilderFlags flags,
+    OptimizedCompilationInfo* compilation_info)
     : broker_(broker),
       local_zone_(local_zone),
       jsgraph_(jsgraph),
@@ -983,7 +988,8 @@ BytecodeGraphBuilder::BytecodeGraphBuilder(
       source_positions_(source_positions),
       start_position_(shared_info->StartPosition(), inlining_id),
       shared_info_(shared_info),
-      native_context_(native_context) {}
+      native_context_(native_context),
+      compilation_info_(compilation_info) {}
 
 Node* BytecodeGraphBuilder::GetFunctionClosure() {
   if (!function_closure_.is_set()) {
@@ -1258,6 +1264,7 @@ void BytecodeGraphBuilder::AdvanceToOsrEntryAndPeelLoops() {
 }
 
 void BytecodeGraphBuilder::VisitSingleBytecode() {
+  compilation_info_->TurbofanTick();
   int current_offset = bytecode_iterator().current_offset();
   UpdateSourcePosition(current_offset);
   ExitThenEnterExceptionHandlers(current_offset);
@@ -4021,13 +4028,14 @@ void BuildGraphFromBytecode(JSHeapBroker* broker, Zone* local_zone,
                             CallFrequency const& invocation_frequency,
                             SourcePositionTable* source_positions,
                             Handle<NativeContext> native_context,
-                            int inlining_id, BytecodeGraphBuilderFlags flags) {
+                            int inlining_id, BytecodeGraphBuilderFlags flags,
+                            OptimizedCompilationInfo* compilation_info) {
   BytecodeArrayRef bytecode_array_ref(broker, bytecode_array);
   DCHECK(bytecode_array_ref.IsSerializedForCompilation());
-  BytecodeGraphBuilder builder(broker, local_zone, bytecode_array_ref, shared,
-                               feedback_vector, osr_offset, jsgraph,
-                               invocation_frequency, source_positions,
-                               native_context, inlining_id, flags);
+  BytecodeGraphBuilder builder(
+      broker, local_zone, bytecode_array_ref, shared, feedback_vector,
+      osr_offset, jsgraph, invocation_frequency, source_positions,
+      native_context, inlining_id, flags, compilation_info);
   builder.CreateGraph();
 }
 

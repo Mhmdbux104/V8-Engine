@@ -26,7 +26,8 @@ class V8_EXPORT_PRIVATE SimplifiedLowering final {
   SimplifiedLowering(JSGraph* jsgraph, JSHeapBroker* broker, Zone* zone,
                      SourcePositionTable* source_position,
                      NodeOriginTable* node_origins,
-                     PoisoningMitigationLevel poisoning_level);
+                     PoisoningMitigationLevel poisoning_level,
+                     OptimizedCompilationInfo* compilation_info);
   ~SimplifiedLowering() = default;
 
   void LowerAllNodes();
@@ -66,6 +67,8 @@ class V8_EXPORT_PRIVATE SimplifiedLowering final {
   NodeOriginTable* node_origins_;
 
   PoisoningMitigationLevel poisoning_level_;
+
+  OptimizedCompilationInfo* const compilation_info_;
 
   Node* Float64Round(Node* const node);
   Node* Float64Sign(Node* const node);

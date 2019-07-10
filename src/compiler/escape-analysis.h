@@ -14,6 +14,9 @@
 
 namespace v8 {
 namespace internal {
+
+class OptimizedCompilationInfo;
+
 namespace compiler {
 
 class CommonOperatorBuilder;
@@ -38,7 +41,8 @@ class EffectGraphReducer {
   };
 
   EffectGraphReducer(Graph* graph,
-                     std::function<void(Node*, Reduction*)> reduce, Zone* zone);
+                     std::function<void(Node*, Reduction*)> reduce,
+                     OptimizedCompilationInfo* info, Zone* zone);
 
   void ReduceGraph() { ReduceFrom(graph_->end()); }
 
@@ -56,6 +60,10 @@ class EffectGraphReducer {
 
   bool Complete() { return stack_.empty() && revisit_.empty(); }
 
+  OptimizedCompilationInfo* compilation_info() const {
+    return compilation_info_;
+  }
+
  private:
   struct NodeState {
     Node* node;
@@ -69,6 +77,7 @@ class EffectGraphReducer {
   ZoneStack<Node*> revisit_;
   ZoneStack<NodeState> stack_;
   std::function<void(Node*, Reduction*)> reduce_;
+  OptimizedCompilationInfo* const compilation_info_;
 };
 
 // A variable is an abstract storage location, which is lowered to SSA values
@@ -164,7 +173,7 @@ class EscapeAnalysisResult {
 class V8_EXPORT_PRIVATE EscapeAnalysis final
     : public NON_EXPORTED_BASE(EffectGraphReducer) {
  public:
-  EscapeAnalysis(JSGraph* jsgraph, Zone* zone);
+  EscapeAnalysis(JSGraph* jsgraph, OptimizedCompilationInfo* info, Zone* zone);
 
   EscapeAnalysisResult analysis_result() {
     DCHECK(Complete());
