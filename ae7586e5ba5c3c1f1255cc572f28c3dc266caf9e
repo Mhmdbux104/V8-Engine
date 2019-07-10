@@ -52,6 +52,24 @@
       "revId": "ae7586e5ba5c3c1f1255cc572f28c3dc266caf9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd8bf455_2671e8a2",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1668,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-07-10T09:43:45Z",
+      "side": 1,
+      "message": "Fair enough. I think this is okay, because it will not require const casts.",
+      "parentUuid": "c6f57d29_0a0e4863",
+      "revId": "ae7586e5ba5c3c1f1255cc572f28c3dc266caf9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
