@@ -10664,10 +10664,26 @@ void CodeStubAssembler::EmitElementStore(Node* object, Node* key, Node* value,
   if (IsTypedArrayElementsKind(elements_kind)) {
     Label done(this);
 
-    // IntegerIndexedElementSet converts value to a Number/BigInt prior to the
-    // bounds check.
-    value = PrepareValueForWriteToTypedArray(CAST(value), elements_kind,
-                                             CAST(context));
+    // Bounds check.
+    TNode<UintPtrT> length = LoadJSTypedArrayLength(CAST(object));
+
+    if (store_mode == STORE_IGNORE_OUT_OF_BOUNDS) {
+      // IntegerIndexedElementSet converts value to a Number/BigInt prior to the
+      // bounds check.
+      value = PrepareValueForWriteToTypedArray(CAST(value), elements_kind,
+                                               CAST(context));
+      // Skip the store if we write beyond the length or
+      // to a property with a negative integer index.
+      GotoIfNot(UintPtrLessThan(intptr_key, length), &done);
+    } else {
+      DCHECK_EQ(store_mode, STANDARD_STORE);
+      GotoIfNot(UintPtrLessThan(intptr_key, length), bailout);
+
+      // Don't PrepareValue on the bailout path because it is a user visible
+      // operation. The bailout path does this convertion again.
+      value = PrepareValueForWriteToTypedArray(CAST(value), elements_kind,
+                                               CAST(context));
+    }
 
     // There must be no allocations between the buffer load and
     // and the actual store to backing store, because GC may decide that
@@ -10677,23 +10693,6 @@ void CodeStubAssembler::EmitElementStore(Node* object, Node* key, Node* value,
     // Check if buffer has been detached.
     TNode<JSArrayBuffer> buffer = LoadJSArrayBufferViewBuffer(CAST(object));
     GotoIf(IsDetachedBuffer(buffer), bailout);
-
-    // Bounds check.
-    TNode<UintPtrT> length = LoadJSTypedArrayLength(CAST(object));
-
-    if (store_mode == STORE_IGNORE_OUT_OF_BOUNDS) {
-      // Skip the store if we write beyond the length or
-      // to a property with a negative integer index.
-      GotoIfNot(UintPtrLessThan(intptr_key, length), &done);
-    } else if (store_mode == STANDARD_STORE) {
-      GotoIfNot(UintPtrLessThan(intptr_key, length), bailout);
-    } else {
-      // This case is produced due to the dispatched call in
-      // ElementsTransitionAndStore and StoreFastElement.
-      // TODO(jgruber): Avoid generating unsupported combinations to save code
-      // size.
-      DebugBreak();
-    }
 
     TNode<RawPtrT> backing_store = LoadJSTypedArrayBackingStore(CAST(object));
     StoreElement(backing_store, elements_kind, intptr_key, value,
