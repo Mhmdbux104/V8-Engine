@@ -774,6 +774,8 @@ DEFINE_BOOL(trace_idle_notification_verbose, false,
 DEFINE_BOOL(trace_gc_verbose, false,
             "print more details following each garbage collection")
 DEFINE_IMPLICATION(trace_gc_verbose, trace_gc)
+DEFINE_BOOL(trace_write_barrier_refs, false,
+            "print details on write barrier references")
 DEFINE_BOOL(trace_gc_freelists, false,
             "prints details of each freelist before and after "
             "each major garbage collection")

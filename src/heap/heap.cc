@@ -198,6 +198,18 @@ Heap::Heap()
   // Ensure old_generation_size_ is a multiple of kPageSize.
   DCHECK_EQ(0, max_old_generation_size_ & (Page::kPageSize - 1));
 
+  track_total_writes = track_marking_writes = track_smi_values = 0;
+
+  for (int i = 0; i < 2; i++)
+    for (int j = 0; j < 2; j++)
+      for (int k = 0; k < 2; k++)
+        for (int l = 0; l < 2; l++)
+          for (int m = 0; m < 2; m++) track_writes[i][j][k][l][m] = 0;
+
+  for (int i = 0; i < 2; i++)
+    for (int j = 0; j < 2; j++)
+      for (int k = 0; k < 2; k++) track_smi[i][j][k] = 0;
+
   set_native_contexts_list(Smi::kZero);
   set_allocation_sites_list(Smi::kZero);
   // Put a dummy entry in the remembered pages so we can find the list the
@@ -263,6 +275,70 @@ void Heap::GenerationSizesFromHeapSize(size_t heap_size,
       upper = old_generation;
     }
   }
+}
+
+void Heap::TraceWriteBarrierRefs(Address raw_source, Address raw_dest) {
+  CHECK(FLAG_trace_write_barrier_refs);
+
+  Object source(raw_source);
+  Object dest(raw_dest);
+
+  CHECK(!source.IsSmi());
+
+  HeapObject heap_source = HeapObject::cast(source);
+
+  Heap* heap = GetHeapFromWritableObject(heap_source);
+  heap->track_total_writes++;
+  bool marking = heap->is_marking_flag_;
+
+  bool object_in_young = InYoungGeneration(heap_source);
+  bool object_is_large = IsLargeObject(heap_source);
+
+  if (marking) heap->track_marking_writes++;
+
+  if (dest.IsSmi()) {
+    heap->track_smi_values++;
+    heap->track_smi[marking][object_in_young][object_is_large]++;
+    return;
+  }
+
+  HeapObject heap_dest = HeapObject::cast(dest);
+  bool value_in_young = InYoungGeneration(heap_dest);
+  bool value_is_large = IsLargeObject(heap_dest);
+
+  heap->track_writes[marking][object_in_young][object_is_large][value_in_young]
+                    [value_is_large]++;
+}
+
+void Heap::PrintWriteBarrierRefs() {
+  PrintF("TraceWriteBarrierRefs:\t%zu\t%zu\t%zu", track_total_writes,
+         track_marking_writes, track_smi_values);
+  track_total_writes = track_marking_writes = track_smi_values = 0;
+
+  // const char *ages[] = { "old", "yng" };
+  // const char *sizes[] = { "rg", "lg" };
+
+  for (int object_age = 0; object_age < 2; object_age++)
+    for (int object_size = 0; object_size < 2; object_size++)
+      for (int value_age = 0; value_age < 2; value_age++)
+        for (int value_size = 0; value_size < 2; value_size++) {
+          size_t& no_marking =
+              track_writes[0][object_age][object_size][value_age][value_size];
+          size_t& during_marking =
+              track_writes[1][object_age][object_size][value_age][value_size];
+          PrintF("\t%zu\t%zu", no_marking, during_marking);
+          no_marking = during_marking = 0;
+        }
+
+  for (int object_age = 0; object_age < 2; object_age++)
+    for (int object_size = 0; object_size < 2; object_size++) {
+      size_t& no_marking = track_smi[0][object_age][object_size];
+      size_t& during_marking = track_smi[1][object_age][object_size];
+      PrintF("\t%zu\t%zu", no_marking, during_marking);
+      no_marking = during_marking = 0;
+    }
+
+  PrintF("\n");
 }
 
 size_t Heap::MinYoungGenerationSize() {
@@ -1116,6 +1192,10 @@ void Heap::GarbageCollectionEpilogue() {
   if (FLAG_code_stats) ReportCodeStatistics("After GC");
   if (FLAG_check_handle_count) CheckHandleCount();
 #endif
+
+  if (FLAG_trace_write_barrier_refs) {
+    PrintWriteBarrierRefs();
+  }
 
   UpdateMaximumCommitted();
 
@@ -5165,6 +5245,10 @@ void Heap::TearDown() {
 #endif
 
   UpdateMaximumCommitted();
+
+  if (FLAG_trace_write_barrier_refs) {
+    PrintWriteBarrierRefs();
+  }
 
   if (FLAG_verify_predictable || FLAG_fuzzer_gc_analysis) {
     PrintAllocationsHash();

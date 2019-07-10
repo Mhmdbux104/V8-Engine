@@ -347,6 +347,16 @@ class Heap {
     return "Unknown collector";
   }
 
+  size_t track_total_writes;
+  size_t track_marking_writes;
+  size_t track_smi_values;
+  size_t track_writes[2][2][2][2][2];
+  size_t track_smi[2][2][2];
+
+  V8_EXPORT_PRIVATE static void TraceWriteBarrierRefs(Address obj,
+                                                      Address value);
+  void PrintWriteBarrierRefs();
+
   // Copy block of memory from src to dst. Size of block should be aligned
   // by pointer size.
   static inline void CopyBlock(Address dst, Address src, int byte_size);
