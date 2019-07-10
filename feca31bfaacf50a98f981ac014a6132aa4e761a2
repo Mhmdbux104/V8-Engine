@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0e1c9f0c_6824966f",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1350763
+      },
+      "writtenOn": "2019-07-10T07:44:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b82de500_6b933be7",
+      "range": {
+        "startLine": 510,
+        "startChar": 11,
+        "endLine": 510,
+        "endChar": 30
+      },
+      "revId": "feca31bfaacf50a98f981ac014a6132aa4e761a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30a26923_59fb27d0",
         "filename": "src/heap/spaces.cc",
         "patchSetId": 14
@@ -39,6 +63,24 @@
       "revId": "feca31bfaacf50a98f981ac014a6132aa4e761a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae0edbba_5693857f",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1350763
+      },
+      "writtenOn": "2019-07-10T07:44:15Z",
+      "side": 1,
+      "message": "Ignored after talking to you about it",
+      "parentUuid": "30a26923_59fb27d0",
+      "revId": "feca31bfaacf50a98f981ac014a6132aa4e761a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "1cb6392a_5e9b9543",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1350763
+      },
+      "writtenOn": "2019-07-10T07:44:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c251ae11_2a000a80",
+      "range": {
+        "startLine": 122,
+        "startChar": 12,
+        "endLine": 122,
+        "endChar": 32
+      },
+      "revId": "feca31bfaacf50a98f981ac014a6132aa4e761a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed45a225_93ae6658",
         "filename": "src/heap/spaces.h",
         "patchSetId": 14
@@ -85,6 +151,30 @@
       "revId": "feca31bfaacf50a98f981ac014a6132aa4e761a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4dc7f62_c017fd3d",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1350763
+      },
+      "writtenOn": "2019-07-10T07:44:15Z",
+      "side": 1,
+      "message": "Ignored, as anonymous namespaces in headers is not supported.",
+      "parentUuid": "ed45a225_93ae6658",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 6
+      },
+      "revId": "feca31bfaacf50a98f981ac014a6132aa4e761a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "6d1e99dc_1c1a86ab",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1350763
+      },
+      "writtenOn": "2019-07-10T07:44:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "654a52a9_48e3f07f",
+      "range": {
+        "startLine": 227,
+        "startChar": 15,
+        "endLine": 227,
+        "endChar": 26
+      },
+      "revId": "feca31bfaacf50a98f981ac014a6132aa4e761a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef552b8e_5564c7c1",
         "filename": "src/heap/spaces.h",
         "patchSetId": 14
@@ -131,6 +245,30 @@
       "revId": "feca31bfaacf50a98f981ac014a6132aa4e761a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e893a294_77d6f813",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1350763
+      },
+      "writtenOn": "2019-07-10T07:44:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef552b8e_5564c7c1",
+      "range": {
+        "startLine": 303,
+        "startChar": 33,
+        "endLine": 303,
+        "endChar": 34
+      },
+      "revId": "feca31bfaacf50a98f981ac014a6132aa4e761a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "9bfbe035_fa07b5b5",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1350763
+      },
+      "writtenOn": "2019-07-10T07:44:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be957ee1_6e3fa20f",
+      "range": {
+        "startLine": 308,
+        "startChar": 9,
+        "endLine": 308,
+        "endChar": 16
+      },
+      "revId": "feca31bfaacf50a98f981ac014a6132aa4e761a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2982257c_79d9827e",
         "filename": "src/heap/spaces.h",
         "patchSetId": 14
@@ -177,6 +339,30 @@
       "revId": "feca31bfaacf50a98f981ac014a6132aa4e761a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7c93585_27dfd573",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1350763
+      },
+      "writtenOn": "2019-07-10T07:44:15Z",
+      "side": 1,
+      "message": "Actually, I don\u0027t think there is a real reason for this to be in FreeList rather than FreeListLegacy. I removed both kMinBlockSize and kMaxBlockSize from FreeList.",
+      "parentUuid": "2982257c_79d9827e",
+      "range": {
+        "startLine": 322,
+        "startChar": 2,
+        "endLine": 322,
+        "endChar": 8
+      },
+      "revId": "feca31bfaacf50a98f981ac014a6132aa4e761a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "44213b5f_2559ac8b",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1350763
+      },
+      "writtenOn": "2019-07-10T07:44:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3f34833_e5b0de71",
+      "range": {
+        "startLine": 346,
+        "startChar": 6,
+        "endLine": 346,
+        "endChar": 16
+      },
+      "revId": "feca31bfaacf50a98f981ac014a6132aa4e761a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94c714ee_f3cecef3",
         "filename": "src/heap/spaces.h",
         "patchSetId": 14
@@ -223,6 +433,30 @@
       "revId": "feca31bfaacf50a98f981ac014a6132aa4e761a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "784ff69c_c8659487",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1350763
+      },
+      "writtenOn": "2019-07-10T07:44:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94c714ee_f3cecef3",
+      "range": {
+        "startLine": 348,
+        "startChar": 53,
+        "endLine": 348,
+        "endChar": 61
+      },
+      "revId": "feca31bfaacf50a98f981ac014a6132aa4e761a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
