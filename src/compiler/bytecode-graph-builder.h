@@ -14,6 +14,7 @@ namespace v8 {
 namespace internal {
 
 class BytecodeArray;
+class OptimizedCompilationInfo;
 class FeedbackVector;
 class SharedFunctionInfo;
 class Zone;
@@ -40,7 +41,8 @@ void BuildGraphFromBytecode(JSHeapBroker* broker, Zone* local_zone,
                             CallFrequency const& invocation_frequency,
                             SourcePositionTable* source_positions,
                             Handle<NativeContext> native_context,
-                            int inlining_id, BytecodeGraphBuilderFlags flags);
+                            int inlining_id, BytecodeGraphBuilderFlags flags,
+                            OptimizedCompilationInfo* compilation_info);
 
 }  // namespace compiler
 }  // namespace internal

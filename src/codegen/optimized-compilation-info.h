@@ -289,6 +289,12 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
 
   std::unique_ptr<v8::tracing::TracedValue> ToTracedValue();
 
+  // A deterministic correlate of time, used to detect performance or
+  // divergence bugs in Turbofan. TurbofanTick() should be called
+  // frequently thoughout the compilation.
+  void TurbofanTick();
+  size_t CurrentTurbofanTicks() const { return turbofan_ticks_; }
+
  private:
   OptimizedCompilationInfo(Code::Kind code_kind, Zone* zone);
   void ConfigureFlags();
@@ -340,6 +346,8 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
 
   Vector<const char> debug_name_;
   std::unique_ptr<char[]> trace_turbo_filename_;
+
+  size_t turbofan_ticks_ = 0;
 
   DISALLOW_COPY_AND_ASSIGN(OptimizedCompilationInfo);
 };

@@ -473,7 +473,7 @@ Reduction JSInliner::ReduceJSCall(Node* node) {
                              shared_info.value().object(),
                              feedback_vector.object(), BailoutId::None(),
                              jsgraph(), frequency, source_positions_,
-                             native_context, inlining_id, flags);
+                             native_context, inlining_id, flags, info_);
     }
 
     // Extract the inlinee start/end nodes.
