@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0754d68_15cc3ecf",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-07-11T07:36:53Z",
+      "side": 1,
+      "message": "How can this happen now?",
+      "revId": "2fe5149bc5c26365fc5035464c4ef6542c1cfe9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8ee4ead_fe22355b",
+        "filename": "src/builtins/proxy-get-property.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-07-11T07:36:53Z",
+      "side": 1,
+      "message": "Every JS call does a stack check by itself, so you shouldn\u0027t need this here?",
+      "revId": "2fe5149bc5c26365fc5035464c4ef6542c1cfe9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
