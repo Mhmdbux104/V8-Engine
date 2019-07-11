@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "70ccb62c_2763f710",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1312654
+      },
+      "writtenOn": "2019-07-11T21:59:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f574c370_392658b8",
+      "revId": "950073f41f75265c219f744f68ae886966c57e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb711cbd_1f53a753",
         "filename": "src/codegen/arm64/macro-assembler-arm64.h",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2019-07-11T06:24:57Z",
       "side": 1,
       "message": "q: export a private function?",
+      "revId": "950073f41f75265c219f744f68ae886966c57e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51770e90_c7ebd8b8",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2001,
+      "author": {
+        "id": 1312654
+      },
+      "writtenOn": "2019-07-11T21:59:43Z",
+      "side": 1,
+      "message": "It is confusing to me too; hopefully Sigurd can clarify.",
+      "parentUuid": "fb711cbd_1f53a753",
       "revId": "950073f41f75265c219f744f68ae886966c57e85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
