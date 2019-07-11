@@ -1,0 +1,448 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce444e0f_c95e5543",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-11T13:00:26Z",
+      "side": 1,
+      "message": "I don\u0027t understand the comment. This code doesn\u0027t care about the representation.",
+      "revId": "8c6f25a17026d7b70206d28d9941ffa22163a56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d0f5e5a_220d131e",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-11T13:00:26Z",
+      "side": 1,
+      "message": "??",
+      "revId": "8c6f25a17026d7b70206d28d9941ffa22163a56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "820a7aa1_989ea30f",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-11T13:00:26Z",
+      "side": 1,
+      "message": "No need for these braces.",
+      "revId": "8c6f25a17026d7b70206d28d9941ffa22163a56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fc7c266_5bca2cc5",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-11T13:00:26Z",
+      "side": 1,
+      "message": "index here has a very different meaning than above. Please make that clearer, e.g. \"Return the value of the property identified by the field {index}...\"",
+      "range": {
+        "startLine": 136,
+        "startChar": 27,
+        "endLine": 136,
+        "endChar": 53
+      },
+      "revId": "8c6f25a17026d7b70206d28d9941ffa22163a56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f775d4d2_ed73de0c",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-11T13:00:26Z",
+      "side": 1,
+      "message": "see comment further down",
+      "range": {
+        "startLine": 137,
+        "startChar": 33,
+        "endLine": 137,
+        "endChar": 70
+      },
+      "revId": "8c6f25a17026d7b70206d28d9941ffa22163a56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20410f5a_04a0d2e0",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-11T13:00:26Z",
+      "side": 1,
+      "message": "??",
+      "revId": "8c6f25a17026d7b70206d28d9941ffa22163a56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d7b96c9_46f7bec1",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3425,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-11T13:00:26Z",
+      "side": 1,
+      "message": "??",
+      "revId": "8c6f25a17026d7b70206d28d9941ffa22163a56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a78c7c61_70d41c67",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 7108,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-11T13:00:26Z",
+      "side": 1,
+      "message": "??",
+      "revId": "8c6f25a17026d7b70206d28d9941ffa22163a56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ac50950_9084a063",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 7142,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-11T13:00:26Z",
+      "side": 1,
+      "message": "This is redundant.",
+      "revId": "8c6f25a17026d7b70206d28d9941ffa22163a56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "149a2293_1787f02c",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 7150,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-11T13:00:26Z",
+      "side": 1,
+      "message": "This is redundant.\n\nPlease see Michael\u0027s changes:\n\n\n  if (!FLAG_concurrent_inlining) {\n    access_info_factory.ComputePropertyAccessInfos(\n        resolution_maps, factory()-\u003ethen_string(), AccessMode::kLoad,\n        \u0026access_infos);\n  } else {\n    // Obtain pre-computed access infos from the broker.\n    for (auto map : resolution_maps) {\n      MapRef map_ref(broker(), map);\n      access_infos.push_back(broker()-\u003eGetAccessInfoForLoadingThen(map_ref));\n    }\n  }\n  PropertyAccessInfo access_info \u003d\n      access_info_factory.FinalizePropertyAccessInfosAsOne(...)",
+      "revId": "8c6f25a17026d7b70206d28d9941ffa22163a56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "881da5b4_174b3523",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 7158,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-11T13:00:26Z",
+      "side": 1,
+      "message": "??\nI think the code base is full of one-line ifs and there\u0027s no consensus that we want to get rid of them. If you want to propose that, it\u0027d be best to discuss it on the mailing list. In any case, this CL is not the place to make such changes.",
+      "revId": "8c6f25a17026d7b70206d28d9941ffa22163a56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67ea5b9b_acca5962",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 7177,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-11T13:00:26Z",
+      "side": 1,
+      "message": "I think we should warn about missing data when GetOwnConstantProperty returns nothing.",
+      "revId": "8c6f25a17026d7b70206d28d9941ffa22163a56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fdd2375_47d861ec",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 7188,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-11T13:00:26Z",
+      "side": 1,
+      "message": "If we can do this in the access info computation, then we don\u0027t need to do it here again. If we can\u0027t do this in the access info computation, then doing it here is not enough because it only covers the non-concurrent case.",
+      "revId": "8c6f25a17026d7b70206d28d9941ffa22163a56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9627555_67a5ce72",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-11T13:00:26Z",
+      "side": 1,
+      "message": "It\u0027s unfortunate that we need the representation here. I don\u0027t have a better idea at the moment though.",
+      "range": {
+        "startLine": 289,
+        "startChar": 0,
+        "endLine": 289,
+        "endChar": 67
+      },
+      "revId": "8c6f25a17026d7b70206d28d9941ffa22163a56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfc83691_6af56c02",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-11T13:00:26Z",
+      "side": 1,
+      "message": "\"keyed properties\" doesn\u0027t make much sense here.",
+      "revId": "8c6f25a17026d7b70206d28d9941ffa22163a56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d175c3f_09527c75",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-11T13:00:26Z",
+      "side": 1,
+      "message": "That\u0027s not true in the constant-field-tracking scenario, that\u0027s why I\u0027d prefer just calling the map own_properties_ and the method GetOwnProperty.",
+      "range": {
+        "startLine": 316,
+        "startChar": 51,
+        "endLine": 317,
+        "endChar": 22
+      },
+      "revId": "8c6f25a17026d7b70206d28d9941ffa22163a56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e06b7c6c_8084d117",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-11T13:00:26Z",
+      "side": 1,
+      "message": "Just take it as Handle\u003cJSObject\u003e in the arguments.",
+      "range": {
+        "startLine": 361,
+        "startChar": 6,
+        "endLine": 361,
+        "endChar": 28
+      },
+      "revId": "8c6f25a17026d7b70206d28d9941ffa22163a56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da352dbb_793535ac",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3294,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-11T13:00:26Z",
+      "side": 1,
+      "message": "This method should be on JSObjectRef, otherwise this might crash. Then you can also remove the conditional above.",
+      "range": {
+        "startLine": 3294,
+        "startChar": 25,
+        "endLine": 3294,
+        "endChar": 45
+      },
+      "revId": "8c6f25a17026d7b70206d28d9941ffa22163a56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "599472a1_9655a946",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 4058,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-11T13:00:26Z",
+      "side": 1,
+      "message": "Can you do the creation inside the function here, just like CreateAccessInfoForLoadingThen does above?",
+      "revId": "8c6f25a17026d7b70206d28d9941ffa22163a56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d90b548e_277f7292",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-11T13:00:26Z",
+      "side": 1,
+      "message": "This seems unused?",
+      "revId": "8c6f25a17026d7b70206d28d9941ffa22163a56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55f42220_c7c5b2d4",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-11T13:00:26Z",
+      "side": 1,
+      "message": "Please leave this out of the CL.",
+      "revId": "8c6f25a17026d7b70206d28d9941ffa22163a56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95f6b090_eaaa0aef",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1196,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-11T13:00:26Z",
+      "side": 1,
+      "message": "Something like that is already being printed.",
+      "revId": "8c6f25a17026d7b70206d28d9941ffa22163a56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8760540f_0c8807b3",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1198,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-11T13:00:26Z",
+      "side": 1,
+      "message": "We don\u0027t have control over the number of arguments.",
+      "revId": "8c6f25a17026d7b70206d28d9941ffa22163a56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14a1f8a8_f4413ba5",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-11T13:00:26Z",
+      "side": 1,
+      "message": "This should never be done in the serializer because we don\u0027t know which maps we will later infer. It\u0027s done in the reducer anyway.",
+      "revId": "8c6f25a17026d7b70206d28d9941ffa22163a56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
