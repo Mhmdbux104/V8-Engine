@@ -239,6 +239,9 @@ NEVER_READ_ONLY_SPACE_IMPL(MutableBigInt)
 MaybeHandle<MutableBigInt> MutableBigInt::New(Isolate* isolate, int length,
                                               AllocationType allocation) {
   if (length > BigInt::kMaxLength) {
+    if (FLAG_correctness_fuzzer_suppressions) {
+      FATAL("Aborting on invalid BigInt length");
+    }
     THROW_NEW_ERROR(isolate, NewRangeError(MessageTemplate::kBigIntTooBig),
                     MutableBigInt);
   }
