@@ -24,7 +24,7 @@ FOOZZIE_EXPERIMENTS = [
 ]
 
 class Config(object):
-  def __init__(self, name, rng=None):
+  def __init__(self, name, rng=None, random_seed=None):
     self.name = name
     self.rng = rng or random.Random()
 
