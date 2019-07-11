@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "360f22fa_a4b14f03",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3058,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-07-11T14:59:28Z",
+      "side": 1,
+      "message": "Is this even used anywhere? I was under the impression that this is just a hack to make C++ enum\u0027s generate the right constants. If not, perhaps we can just remove it.",
+      "range": {
+        "startLine": 3057,
+        "startChar": 4,
+        "endLine": 3058,
+        "endChar": 37
+      },
+      "revId": "8db17397cfb724a4d4bf66c135f2b28fb1f361dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
