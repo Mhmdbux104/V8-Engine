@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65f73d3d_6356cd84",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1503,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-07-11T08:18:43Z",
+      "side": 1,
+      "message": "You want to skip StoreThroughPrototype if it\u0027s on the receiver:\n\n        if (receiver.is_identical_to(holder)) {\n          return MaybeObjectHandle(smi_handler);\n        }",
+      "revId": "63e758906edc0ba9292d529dafc6ac195d810937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

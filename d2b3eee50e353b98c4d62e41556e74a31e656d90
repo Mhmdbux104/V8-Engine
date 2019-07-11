@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c211ce5_83b008d0",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1292,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-07-11T08:18:43Z",
+      "side": 0,
+      "message": "NonMasking will need to be handled with StoreThroughPrototype as well I suppose.",
+      "revId": "d2b3eee50e353b98c4d62e41556e74a31e656d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c40cd73a_64622e05",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1468,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-07-11T08:18:43Z",
+      "side": 0,
+      "message": "I\u0027m unsure whether we want to drop this. This will cause us to create additional unnecessary handlers and may slow down initial direct global variable stores. The same is already true for \"window.x \u003d...\" or \"this.x \u003d ...\" I suppose.",
+      "revId": "d2b3eee50e353b98c4d62e41556e74a31e656d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e80fef97_ceaf0e29",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1531,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-07-11T08:18:43Z",
+      "side": 0,
+      "message": "The old StoreInterceptorStub *only* dealt with having a setter on the receiver, which is what you\u0027d call when doing [[store]]. If the interceptor doesn\u0027t have a setter, we need to do something different. If the interceptor is on the prototype chain, we don\u0027t care about the setter at all, and only care about getter/query to figure out whether the property might be read-only (or might need to be looked up further on the prototype chain).\n\nI suggest having 2 different runtime functions to deal with the interceptor. StorePropertyWithInterceptor should probably stay the way it is since it deals with calling the setter fast on receivers. The new interceptor to deal with interceptors on the prototype chain can be implemented a little more generically; and could even simply be similar to what the slow_stub would do: call SetProperty essentially.\n\nWhat if for the second we simply make slow_stub() also a smi_handler kSlow, and allow that to be inserted in a StoreThroughPrototype as well? That would allow the slow case to learn automatically that the prototype chain has changed. Getting rid of the last custom stubs would allow us to remove the Code case from the IC stub.",
+      "revId": "d2b3eee50e353b98c4d62e41556e74a31e656d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
