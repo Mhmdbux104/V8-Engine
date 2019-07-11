@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "955fcdab_adab8363",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-07-11T17:02:05Z",
+      "side": 1,
+      "message": "The repro is:\nvar symbol \u003d %CreatePrivateSymbol(\"private\");\nvar proxy \u003d new Proxy({}, {});\nvar x \u003d Reflect.get(proxy, \"x\");\n\nThere are some tests in https://cs.chromium.org/chromium/src/v8/test/mjsunit/harmony/private-symbols.js?rcl\u003d2206e55ad023327a744c06084a594944486d0ef8\u0026l\u003d71\n\nDo we still need more?",
+      "parentUuid": "aeaa2102_d05e7340",
+      "revId": "2fe5149bc5c26365fc5035464c4ef6542c1cfe9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b8ee4ead_fe22355b",
         "filename": "src/builtins/proxy-get-property.tq",
         "patchSetId": 6
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "1f2edcdb_6bb1c8c4",
+        "filename": "src/builtins/proxy-get-property.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-07-11T17:02:05Z",
+      "side": 1,
+      "message": "In case of nested proxy, the path is ReflectGet (which is JS) -\u003e GetPropertyWithReceiver -\u003e ProxyGetProperty -\u003e GetPropertyWithReceiver -\u003e ProxyGetProperty -\u003e ... so I think we need to add this.\n\nThe repro is (as in https://cs.chromium.org/chromium/src/v8/test/mjsunit/regress/regress-7716.js?rcl\u003d2206e55ad023327a744c06084a594944486d0ef8\u0026l\u003d20)\nlet proxy \u003d new Proxy(function(){}, {});\nfor (let i \u003d 0; i \u003c LEVEL_OF_NESTED_PROXY; i++) {\n  proxy \u003d new Proxy(proxy, {});\n}\ntry { (Reflect.get(proxy, \"x\")); } catch(_) {}\n\nWith this stack check, it would segfault if LEVEL_OF_NESTED_PROXY \u003d 100000.\n\nPlease let me know.",
+      "parentUuid": "b8ee4ead_fe22355b",
+      "revId": "2fe5149bc5c26365fc5035464c4ef6542c1cfe9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d9cde666_217a8193",
         "filename": "src/builtins/reflect.tq",
         "patchSetId": 6
@@ -65,6 +101,30 @@
       "writtenOn": "2019-07-11T09:11:22Z",
       "side": 1,
       "message": "Is it possible that this throws?",
+      "range": {
+        "startLine": 62,
+        "startChar": 23,
+        "endLine": 62,
+        "endChar": 29
+      },
+      "revId": "2fe5149bc5c26365fc5035464c4ef6542c1cfe9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9fb3b80_687a2475",
+        "filename": "src/builtins/reflect.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-07-11T17:02:05Z",
+      "side": 1,
+      "message": "Looks at ToName builtins in https://cs.chromium.org/chromium/src/v8/src/builtins/builtins-conversion-gen.cc?rcl\u003d2206e55ad023327a744c06084a594944486d0ef8\u0026l\u003d106, I don\u0027t see how it can throw.",
+      "parentUuid": "d9cde666_217a8193",
       "range": {
         "startLine": 62,
         "startChar": 23,
