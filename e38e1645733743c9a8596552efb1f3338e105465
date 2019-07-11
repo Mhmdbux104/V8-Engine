@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59d5a829_04b1ab92",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1141,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-11T16:14:01Z",
+      "side": 1,
+      "message": "Looks like leftover debugging code. I think we should drop this.",
+      "range": {
+        "startLine": 1141,
+        "startChar": 4,
+        "endLine": 1141,
+        "endChar": 60
+      },
+      "revId": "e38e1645733743c9a8596552efb1f3338e105465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
