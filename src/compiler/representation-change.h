@@ -393,6 +393,9 @@ class V8_EXPORT_PRIVATE RepresentationChanger final {
   Node* InsertChangeTaggedToFloat64(Node* node);
   Node* InsertChangeUint32ToFloat64(Node* node);
   Node* InsertChangeCompressedToTagged(Node* node);
+  Node* InsertChangeCompressedSignedToTaggedSigned(Node* node);
+  Node* InsertChangeCompressedPointerToTaggedPointer(Node* node);
+
   Node* InsertConversion(Node* node, const Operator* op, Node* use_node);
   Node* InsertTruncateInt64ToInt32(Node* node);
   Node* InsertUnconditionalDeopt(Node* node, DeoptimizeReason reason);
