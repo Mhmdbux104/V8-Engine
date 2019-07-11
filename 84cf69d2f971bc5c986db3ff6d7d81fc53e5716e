@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "5ff0d482_0b74d16e",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-11T13:36:35Z",
+      "side": 1,
+      "message": "Let\u0027s call this Negate, in line with JSNegate.",
+      "range": {
+        "startLine": 477,
+        "startChar": 21,
+        "endLine": 477,
+        "endChar": 31
+      },
+      "revId": "84cf69d2f971bc5c986db3ff6d7d81fc53e5716e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a216064a_eaa98e08",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-11T13:36:35Z",
+      "side": 1,
+      "message": "DCHECK_EQ",
+      "revId": "84cf69d2f971bc5c986db3ff6d7d81fc53e5716e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c4208113_fcfa25f6",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 1
@@ -19,6 +59,23 @@
         "endLine": 797,
         "endChar": 32
       },
+      "revId": "84cf69d2f971bc5c986db3ff6d7d81fc53e5716e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fab0b0b4_c20acb38",
+        "filename": "src/compiler/simplified-operator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1440,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-11T13:36:35Z",
+      "side": 1,
+      "message": "Why do we have this BigIntOperationHint if it only has a single value and we don\u0027t plan on adding one? (Sorry, I should have brought this up earlier.)",
       "revId": "84cf69d2f971bc5c986db3ff6d7d81fc53e5716e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
