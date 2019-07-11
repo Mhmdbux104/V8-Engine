@@ -27,6 +27,7 @@ namespace compiler {
 // Forward declarations for some compiler data structures.
 class CallDescriptor;
 class Graph;
+class JSGraph;
 class MachineGraph;
 class Node;
 class NodeOriginTable;
@@ -128,6 +129,9 @@ V8_EXPORT_PRIVATE wasm::WasmCompilationResult CompileWasmImportCallWrapper(
 wasm::WasmCode* CompileWasmCapiCallWrapper(wasm::WasmEngine*,
                                            wasm::NativeModule*,
                                            wasm::FunctionSig*, Address address);
+
+V8_EXPORT_PRIVATE MaybeHandle<Code> CompileJSToWasmCapiWrapper(
+    Isolate*, wasm::FunctionSig*);
 
 // Returns an OptimizedCompilationJob object for a JS to Wasm wrapper.
 std::unique_ptr<OptimizedCompilationJob> NewJSToWasmCompilationJob(
@@ -601,7 +605,8 @@ class WasmGraphBuilder {
     return buf;
   }
 
-  Node* BuildLoadBuiltinFromInstance(int builtin_index);
+  Node* BuildLoadBuiltinFromInstance(int builtin_index,
+                                     JSGraph* jsgraph = nullptr);
 
   //-----------------------------------------------------------------------
   // Operations involving the CEntry, a dependency we want to remove
