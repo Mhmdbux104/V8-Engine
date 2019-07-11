@@ -34,6 +34,24 @@
       "revId": "fcdc52cc44a3af88627f9d510da9b1e429014ff7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4cabe5a5_0e5f0f31",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1001934
+      },
+      "writtenOn": "2019-07-11T16:55:32Z",
+      "side": 1,
+      "message": "Thanks, forgot about that. Though the CL description is a bit out of date now. Oh well.\n\nIt\u0027s not super urgent. Just figured the CL is trivial, so just get it stamped and landed.",
+      "parentUuid": "78f966d8_338c7bc3",
+      "revId": "fcdc52cc44a3af88627f9d510da9b1e429014ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
