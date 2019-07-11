@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1eac6db5_2dfbe72c",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1345175
+      },
+      "writtenOn": "2019-07-11T13:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ff0d482_0b74d16e",
+      "range": {
+        "startLine": 477,
+        "startChar": 21,
+        "endLine": 477,
+        "endChar": 31
+      },
+      "revId": "84cf69d2f971bc5c986db3ff6d7d81fc53e5716e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a216064a_eaa98e08",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "84cf69d2f971bc5c986db3ff6d7d81fc53e5716e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6106b52_d74ee978",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1345175
+      },
+      "writtenOn": "2019-07-11T13:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a216064a_eaa98e08",
+      "revId": "84cf69d2f971bc5c986db3ff6d7d81fc53e5716e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "49f49148_aca65855",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1345175
+      },
+      "writtenOn": "2019-07-11T13:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4208113_fcfa25f6",
+      "range": {
+        "startLine": 789,
+        "startChar": 7,
+        "endLine": 797,
+        "endChar": 32
+      },
+      "revId": "84cf69d2f971bc5c986db3ff6d7d81fc53e5716e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fab0b0b4_c20acb38",
         "filename": "src/compiler/simplified-operator.cc",
         "patchSetId": 1
@@ -76,6 +142,24 @@
       "writtenOn": "2019-07-11T13:36:35Z",
       "side": 1,
       "message": "Why do we have this BigIntOperationHint if it only has a single value and we don\u0027t plan on adding one? (Sorry, I should have brought this up earlier.)",
+      "revId": "84cf69d2f971bc5c986db3ff6d7d81fc53e5716e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd0b7809_93e44f3c",
+        "filename": "src/compiler/simplified-operator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1440,
+      "author": {
+        "id": 1345175
+      },
+      "writtenOn": "2019-07-11T13:48:45Z",
+      "side": 1,
+      "message": "Don\u0027t we plan to add more? One could also think about merging NumberOperationHint and BigIntOperationHint to NumericOperationHint.",
+      "parentUuid": "fab0b0b4_c20acb38",
       "revId": "84cf69d2f971bc5c986db3ff6d7d81fc53e5716e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
