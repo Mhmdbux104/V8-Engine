@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4208113_fcfa25f6",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-07-11T10:44:03Z",
+      "side": 1,
+      "message": "Can we have a method that fully handles this case (and is also used in ChangeToPureOp), and the call to which is followed by a return. Then we would\u0027t have to set new_intput_index / new_input and this is easier to read.",
+      "range": {
+        "startLine": 789,
+        "startChar": 7,
+        "endLine": 797,
+        "endChar": 32
+      },
+      "revId": "84cf69d2f971bc5c986db3ff6d7d81fc53e5716e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
