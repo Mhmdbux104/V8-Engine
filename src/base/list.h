@@ -68,6 +68,8 @@ class List {
 
   T* front() { return front_; }
   T* back() { return back_; }
+  void set_front(T* element) { front_ = element; }
+  void set_back(T* element) { back_ = element; }
 
  private:
   void AddFirstElement(T* element) {
