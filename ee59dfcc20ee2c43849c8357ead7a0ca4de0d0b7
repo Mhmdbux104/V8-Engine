@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5538060_15efa363",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2961,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-11T15:13:32Z",
+      "side": 1,
+      "message": "This test triggers the crash in older versions of V8 before bytecode flushing.",
+      "range": {
+        "startLine": 2961,
+        "startChar": 19,
+        "endLine": 2961,
+        "endChar": 52
+      },
+      "revId": "ee59dfcc20ee2c43849c8357ead7a0ca4de0d0b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
