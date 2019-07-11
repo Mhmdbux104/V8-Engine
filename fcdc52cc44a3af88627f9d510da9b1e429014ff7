@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d05fdcd_f082e815",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-11T09:12:33Z",
+      "side": 1,
+      "message": "We can also fix this by using DCHECK_LE, which does not require the cast and is nicer generally.",
+      "revId": "fcdc52cc44a3af88627f9d510da9b1e429014ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
