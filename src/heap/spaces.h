@@ -2190,6 +2190,7 @@ class V8_EXPORT_PRIVATE PagedSpace
   inline size_t RelinkFreeListCategories(Page* page);
 
   Page* first_page() { return reinterpret_cast<Page*>(Space::first_page()); }
+  Page* last_page() { return reinterpret_cast<Page*>(Space::last_page()); }
 
   iterator begin() { return iterator(first_page()); }
   iterator end() { return iterator(nullptr); }
@@ -2856,6 +2857,7 @@ class ReadOnlySpace : public PagedSpace {
 
   bool Contains(Address a) = delete;
   bool Contains(Object o) = delete;
+  void SetMemoryChunkList(const ReadOnlyPage* front, const ReadOnlyPage* back);
 
   V8_EXPORT_PRIVATE void ClearStringPaddingIfNeeded();
 

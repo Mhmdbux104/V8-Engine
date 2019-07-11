@@ -8,6 +8,7 @@
 #include "src/heap/heap.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/slots.h"
+#include "src/snapshot/embedded/embedded-heap-file-writer.h"
 
 namespace v8 {
 namespace internal {
@@ -29,6 +30,11 @@ int RootsSerializer::SerializeInObjectCache(HeapObject heap_object) {
     // This object is not part of the object cache yet. Add it to the cache so
     // we can refer to it via cache index from the delegating snapshot.
     SerializeObject(heap_object);
+
+    if (isolate()->embedded_heap_file_writer() != nullptr) {
+      isolate()->embedded_heap_file_writer()->AddCachedReadOnlyObject(
+          heap_object);
+    }
   }
   return index;
 }

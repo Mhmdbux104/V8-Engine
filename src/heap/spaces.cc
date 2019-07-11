@@ -1383,14 +1383,13 @@ void MemoryChunk::ReleaseAllocatedMemoryNeededForWritableChunk() {
 
   if (local_tracker_ != nullptr) ReleaseLocalTracker();
   if (young_generation_bitmap_ != nullptr) ReleaseYoungGenerationBitmap();
-}
-
-void MemoryChunk::ReleaseAllAllocatedMemory() {
   if (!IsLargePage()) {
     Page* page = static_cast<Page*>(this);
     page->ReleaseFreeListCategories();
   }
+}
 
+void MemoryChunk::ReleaseAllAllocatedMemory() {
   ReleaseAllocatedMemoryNeededForWritableChunk();
   if (marking_bitmap_ != nullptr) ReleaseMarkingBitmap();
 }
@@ -3354,6 +3353,7 @@ ReadOnlySpace::ReadOnlySpace(Heap* heap)
 
 void ReadOnlyPage::MakeHeaderRelocatable() {
   ReleaseAllocatedMemoryNeededForWritableChunk();
+  reservation_.Reset();
   // Detached read-only space needs to have a valid marking bitmap and free list
   // categories. Instruct Lsan to ignore them if required.
   LSAN_IGNORE_OBJECT(categories_);
@@ -3363,6 +3363,18 @@ void ReadOnlyPage::MakeHeaderRelocatable() {
   LSAN_IGNORE_OBJECT(marking_bitmap_);
   heap_ = nullptr;
   owner_ = nullptr;
+}
+
+void ReadOnlySpace::SetMemoryChunkList(const ReadOnlyPage* front,
+                                       const ReadOnlyPage* back) {
+  memory_chunk_list().set_front(const_cast<ReadOnlyPage*>(back));
+  memory_chunk_list().set_back(const_cast<ReadOnlyPage*>(front));
+  for (Page* p : *this) {
+    ReadOnlyPage* page = reinterpret_cast<ReadOnlyPage*>(p);
+    CHECK(page->InReadOnlySpace());
+    CHECK(Page::IsAlignedToPageSize(page->address()));
+    CHECK_NULL(page->owner_);
+  }
 }
 
 void ReadOnlySpace::SetPermissionsForPages(MemoryAllocator* memory_allocator,

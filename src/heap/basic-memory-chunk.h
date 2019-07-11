@@ -205,6 +205,7 @@ class BasicMemoryChunk {
   Address area_end_;
 
   friend class BasicMemoryChunkValidator;
+  friend class EmbeddedHeap;
 };
 
 STATIC_ASSERT(std::is_standard_layout<BasicMemoryChunk>::value);
