@@ -316,7 +316,7 @@
   # These tests sometimes pass (in particular on Windows). They build up
   # a lot of stuff on the stack, which normally causes a stack overflow,
   # but sometimes it makes it through?
-  'js1_5/Regress/regress-98901': [PASS, FAIL],
+  'js1_5/Regress/regress-98901': [SKIP],
 
 
   # Tests that sorting arrays of ints is less than 3 times as fast
