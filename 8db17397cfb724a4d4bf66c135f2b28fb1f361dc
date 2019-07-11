@@ -22,6 +22,30 @@
       "revId": "8db17397cfb724a4d4bf66c135f2b28fb1f361dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b86dedf0_b702d88e",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3058,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-07-11T15:39:14Z",
+      "side": 1,
+      "message": "Yes, they\u0027re used in a few places. Before implementing this fix, iteration 3 failed a CQ dry run (example failure here: https://ci.chromium.org/p/v8/builders/try.triggered/v8_linux64_dbg_ng_triggered/b8908395347660532768 ).",
+      "parentUuid": "360f22fa_a4b14f03",
+      "range": {
+        "startLine": 3057,
+        "startChar": 4,
+        "endLine": 3058,
+        "endChar": 37
+      },
+      "revId": "8db17397cfb724a4d4bf66c135f2b28fb1f361dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
