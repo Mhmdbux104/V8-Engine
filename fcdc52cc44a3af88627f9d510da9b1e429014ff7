@@ -16,6 +16,24 @@
       "revId": "fcdc52cc44a3af88627f9d510da9b1e429014ff7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78f966d8_338c7bc3",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-11T09:15:03Z",
+      "side": 1,
+      "message": "I see that you set auto-submit, so maybe this is urgent. I used gerrit\u0027s awesome inline-edit feature to just fix this as proposed.",
+      "parentUuid": "9d05fdcd_f082e815",
+      "revId": "fcdc52cc44a3af88627f9d510da9b1e429014ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
