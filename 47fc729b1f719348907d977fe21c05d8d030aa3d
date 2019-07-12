@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cfe5d2f7_3cb47a72",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-07-12T15:18:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e143640e_ad3ee906",
+      "range": {
+        "startLine": 1161,
+        "startChar": 45,
+        "endLine": 1161,
+        "endChar": 56
+      },
+      "revId": "47fc729b1f719348907d977fe21c05d8d030aa3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb93cedb_c8ed7515",
         "filename": "src/ic/ic.cc",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "47fc729b1f719348907d977fe21c05d8d030aa3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5015ae2_973357c2",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1163,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-07-12T15:18:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb93cedb_c8ed7515",
+      "revId": "47fc729b1f719348907d977fe21c05d8d030aa3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +124,71 @@
     },
     {
       "key": {
+        "uuid": "df8e6fed_b8d4f745",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1171,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-07-12T15:18:19Z",
+      "side": 1,
+      "message": "We\u0027re no longer passing this through to this function, let me know if you still want this DCHECK",
+      "parentUuid": "072ac303_0a05a66b",
+      "range": {
+        "startLine": 1171,
+        "startChar": 8,
+        "endLine": 1171,
+        "endChar": 19
+      },
+      "revId": "47fc729b1f719348907d977fe21c05d8d030aa3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ef3ac34_ee8e7c5d",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1171,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-07-12T15:18:19Z",
+      "side": 1,
+      "message": "What\u0027s the best way to check this? I don\u0027t see any loops in ic-explorer",
+      "parentUuid": "1d7793da_b5519cf9",
+      "revId": "47fc729b1f719348907d977fe21c05d8d030aa3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1617c069_d0a964db",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1253,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-07-12T15:18:19Z",
+      "side": 1,
+      "message": "Can key be a non internalized string at all?",
+      "range": {
+        "startLine": 1253,
+        "startChar": 7,
+        "endLine": 1253,
+        "endChar": 10
+      },
+      "revId": "47fc729b1f719348907d977fe21c05d8d030aa3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "18eb91e4_b100d0f6",
         "filename": "src/objects/lookup.cc",
         "patchSetId": 2
@@ -93,6 +200,24 @@
       "writtenOn": "2019-07-12T09:49:52Z",
       "side": 1,
       "message": "This was calling ToArrayIndex here for perf reasons (we\u0027ll do AsArrayIndex below after calling ToName which has a fast path for IsString()); but I suppose key-\u003eIsString() is probably compiled away in release mode?",
+      "revId": "47fc729b1f719348907d977fe21c05d8d030aa3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "922d489f_5a7478e2",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-07-12T15:18:19Z",
+      "side": 1,
+      "message": "I guess the non string (Smi) case has one extra check now right? What\u0027s a better way to do this? I can specialize ::PropertyOrElement on the type. Do you think that\u0027s better?",
+      "parentUuid": "18eb91e4_b100d0f6",
       "revId": "47fc729b1f719348907d977fe21c05d8d030aa3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
