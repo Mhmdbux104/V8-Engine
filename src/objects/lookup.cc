@@ -22,7 +22,7 @@ LookupIterator LookupIterator::PropertyOrElement(
     Isolate* isolate, Handle<Object> receiver, Handle<Object> key,
     bool* success, Handle<JSReceiver> holder, Configuration configuration) {
   uint32_t index = 0;
-  if (key->ToArrayIndex(&index)) {
+  if (!key->IsString() && key->ToArrayIndex(&index)) {
     *success = true;
     return LookupIterator(isolate, receiver, index, holder, configuration);
   }
@@ -55,7 +55,7 @@ LookupIterator LookupIterator::PropertyOrElement(Isolate* isolate,
                                                  Configuration configuration) {
   // TODO(mslekova): come up with better way to avoid duplication
   uint32_t index = 0;
-  if (key->ToArrayIndex(&index)) {
+  if (!key->IsString() && key->ToArrayIndex(&index)) {
     *success = true;
     return LookupIterator(isolate, receiver, index, configuration);
   }
