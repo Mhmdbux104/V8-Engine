@@ -1,0 +1,6 @@
+*%(basename)s:7: TypeError: Read of private field #foo from an object which did not contain the field
+    A.prototype.#foo;
+                ^
+TypeError: Read of private field #foo from an object which did not contain the field
+    at new A (*%(basename)s:7:17)
+    at *%(basename)s:11:1

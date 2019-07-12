@@ -869,9 +869,28 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
     {
       CheckForAssociatedProtector(p->name(), slow);
       Label extensible(this);
+      Label private_symbol(this);
       Node* bitfield3 = LoadMapBitField3(receiver_map);
-      GotoIf(IsPrivateSymbol(p->name()), &extensible);
+      GotoIf(IsPrivateSymbol(p->name()), &private_symbol);
       Branch(IsSetWord32<Map::IsExtensibleBit>(bitfield3), &extensible, slow);
+
+      BIND(&private_symbol);
+      {
+        Label throw_invalid_private_field(this);
+        TNode<Symbol> symbol = CAST(p->name());
+        Branch(IsPrivateName(symbol), &throw_invalid_private_field,
+               &extensible);
+
+        BIND(&throw_invalid_private_field);
+        {
+          Node* message =
+              SmiConstant(MessageTemplate::kInvalidPrivateFieldWrite);
+          TNode<String> private_name =
+              LoadObjectField<String>(symbol, Symbol::kNameOffset);
+          exit_point->ReturnCallRuntime(Runtime::kThrowTypeError, p->context(),
+                                        message, private_name);
+        }
+      }
 
       BIND(&extensible);
       if (ShouldCheckPrototype()) {

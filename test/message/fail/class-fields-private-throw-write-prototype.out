@@ -1,0 +1,6 @@
+*%(basename)s:7: TypeError: Write of private field #foo to an object which did not contain the field
+    A.prototype.#foo = 1;
+                     ^
+TypeError: Write of private field #foo to an object which did not contain the field
+    at new A (*%(basename)s:7:22)
+    at *%(basename)s:11:1

@@ -2284,13 +2284,14 @@ void AccessorAssembler::GenericPropertyLoad(Node* receiver, Node* receiver_map,
     VARIABLE(var_holder_map, MachineRepresentation::kTagged);
     VARIABLE(var_holder_instance_type, MachineRepresentation::kWord32);
     Label return_undefined(this);
+    Label private_symbol(this);
     Variable* merged_variables[] = {&var_holder_map, &var_holder_instance_type};
     Label loop(this, arraysize(merged_variables), merged_variables);
 
     var_holder_map.Bind(receiver_map);
     var_holder_instance_type.Bind(instance_type);
     // Private symbols must not be looked up on the prototype chain.
-    GotoIf(IsPrivateSymbol(p->name()), &return_undefined);
+    GotoIf(IsPrivateSymbol(p->name()), &private_symbol);
     Goto(&loop);
     BIND(&loop);
     {
@@ -2319,6 +2320,23 @@ void AccessorAssembler::GenericPropertyLoad(Node* receiver, Node* receiver_map,
 
       BIND(&return_value);
       Return(var_value.value());
+    }
+
+    BIND(&private_symbol);
+    {
+      Label throw_invalid_private_field(this);
+      TNode<Symbol> symbol = CAST(p->name());
+      Branch(IsPrivateName(symbol), &throw_invalid_private_field,
+             &return_undefined);
+
+      BIND(&throw_invalid_private_field);
+      {
+        Node* message = SmiConstant(MessageTemplate::kInvalidPrivateFieldRead);
+        TNode<String> private_name =
+            LoadObjectField<String>(symbol, Symbol::kNameOffset);
+        direct_exit.ReturnCallRuntime(Runtime::kThrowTypeError, p->context(),
+                                      message, private_name);
+      }
     }
 
     BIND(&return_undefined);
