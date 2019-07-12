@@ -142,6 +142,30 @@
       "revId": "545924ca0a8e08ad39657228b581d2a5addb811e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6062938a_b599e228",
+        "filename": "test/js-perf-test/BytecodeHandlers/LdaKeyedProperty.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-07-12T09:48:58Z",
+      "side": 1,
+      "message": "Yeah, I can appreciate that caution. FWIW though, if we ever remove that flag by mistake then *all* these microbenchmarks are screwed.",
+      "parentUuid": "e829cfc2_ff7eebf8",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 13
+      },
+      "revId": "545924ca0a8e08ad39657228b581d2a5addb811e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
