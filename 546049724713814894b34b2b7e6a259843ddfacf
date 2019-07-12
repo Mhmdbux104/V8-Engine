@@ -22,6 +22,30 @@
       "revId": "546049724713814894b34b2b7e6a259843ddfacf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34e711ed_0d92e7a2",
+        "filename": "src/debug/debug-stack-frame-id.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-07-12T09:34:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2d9d91a_ff11b9c2",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 17
+      },
+      "revId": "546049724713814894b34b2b7e6a259843ddfacf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
