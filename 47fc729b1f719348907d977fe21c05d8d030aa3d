@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "fb93cedb_c8ed7515",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1163,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-07-12T09:49:52Z",
+      "side": 1,
+      "message": "These are prechecks that don\u0027t belong in this function I think.\n\nIf we move those out, and just use this function for converting the key; we also shouldn\u0027t pass it in and simply check found_index outside.\n\nHence we should probably do something like:\n\nif (CanCache(receiver) \u0026\u0026 (found_index || ConvertKeyToIndex(...))) {\n}",
+      "revId": "47fc729b1f719348907d977fe21c05d8d030aa3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "072ac303_0a05a66b",
         "filename": "src/ic/ic.cc",
         "patchSetId": 2
@@ -42,6 +59,40 @@
         "endLine": 1171,
         "endChar": 19
       },
+      "revId": "47fc729b1f719348907d977fe21c05d8d030aa3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d7793da_b5519cf9",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1171,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-07-12T09:49:52Z",
+      "side": 1,
+      "message": "Now that we allow the IC to be initialized for element access with string keys, we should make sure that this doesn\u0027t end in a deopt loop. I seem to recall that we didn\u0027t support this case monomorphically because this would cause deopts in Crankshaft times. TF might handle this automatically though.",
+      "revId": "47fc729b1f719348907d977fe21c05d8d030aa3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18eb91e4_b100d0f6",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-07-12T09:49:52Z",
+      "side": 1,
+      "message": "This was calling ToArrayIndex here for perf reasons (we\u0027ll do AsArrayIndex below after calling ToName which has a fast path for IsString()); but I suppose key-\u003eIsString() is probably compiled away in release mode?",
       "revId": "47fc729b1f719348907d977fe21c05d8d030aa3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
