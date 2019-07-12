@@ -69,6 +69,24 @@
       "revId": "950073f41f75265c219f744f68ae886966c57e85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb80dc71_d8b23f31",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2001,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-07-12T07:00:31Z",
+      "side": 1,
+      "message": "This function is used by AcquireW, which will be inlined by users of the class. That means that users of this class need to generate code for AcquireW, for which they need the symbol for AcquireNextAvailable.",
+      "parentUuid": "51770e90_c7ebd8b8",
+      "revId": "950073f41f75265c219f744f68ae886966c57e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
