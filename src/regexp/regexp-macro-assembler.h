@@ -214,6 +214,11 @@ class NativeRegExpMacroAssembler: public RegExpMacroAssembler {
     RETRY = RegExp::kInternalRegExpRetry,
   };
 
+  enum CallFrom {
+    RUNTIME = RegExp::kInternalCallFromRuntime,
+    JS = RegExp::kInternalCallFromJs,
+  };
+
   NativeRegExpMacroAssembler(Isolate* isolate, Zone* zone);
   ~NativeRegExpMacroAssembler() override;
   bool CanReadUnaligned() override;
@@ -235,7 +240,7 @@ class NativeRegExpMacroAssembler: public RegExpMacroAssembler {
       String subject, int start_index, const DisallowHeapAllocation& no_gc);
 
   static int CheckStackGuardState(Isolate* isolate, int start_index,
-                                  bool is_direct_call, Address* return_address,
+                                  int call_from, Address* return_address,
                                   Code re_code, Address* subject,
                                   const byte** input_start,
                                   const byte** input_end);
