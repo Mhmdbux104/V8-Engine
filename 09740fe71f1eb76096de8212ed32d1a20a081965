@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db6fbe82_f02f0a09",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-07-12T10:16:52Z",
+      "side": 1,
+      "message": "ishell@ mentioned that there are more cases where passing the incorrect filter can cause problems and this check isn\u0027t safe enough. Unfortunately he is on vacation and we didn\u0027t have time to discuss what are the other cases prior to his vacation. I initially tried to fix the check in the try_fast path here which does similar checks: https://chromium-review.googlesource.com/c/v8/v8/+/1679499/1/src/runtime/runtime-object.cc#251.\n\nI think it\u0027s safer to wait for him to comeback from vacation or may be Toon knows more about these cases where this check isn\u0027t sufficient.",
+      "revId": "09740fe71f1eb76096de8212ed32d1a20a081965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
