@@ -2051,6 +2051,7 @@ ScriptCompiler::StreamedSource::~StreamedSource() = default;
 Local<Script> UnboundScript::BindToCurrentContext() {
   auto function_info =
       i::Handle<i::SharedFunctionInfo>::cast(Utils::OpenHandle(this));
+  CHECK(!function_info->is_wrapped());
   i::Isolate* isolate = function_info->GetIsolate();
   i::Handle<i::JSFunction> function =
       isolate->factory()->NewFunctionFromSharedFunctionInfo(
@@ -2646,6 +2647,17 @@ ScriptCompiler::CachedData* ScriptCompiler::CreateCodeCacheForFunction(
                                           js_function->GetIsolate());
   CHECK(shared->is_wrapped());
   return i::CodeSerializer::Serialize(shared);
+}
+
+// static
+Local<UnboundScript> ScriptCompiler::GetUnboundScriptForFunction(
+    Local<Function> function) {
+  auto js_function =
+      i::Handle<i::JSFunction>::cast(Utils::OpenHandle(*function));
+  i::Handle<i::SharedFunctionInfo> shared(js_function->shared(),
+                                          js_function->GetIsolate());
+  CHECK(shared->is_wrapped());
+  return ToApiHandle<UnboundScript>(shared);
 }
 
 MaybeLocal<Script> Script::Compile(Local<Context> context, Local<String> source,

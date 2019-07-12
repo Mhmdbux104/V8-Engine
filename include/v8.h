@@ -1724,6 +1724,14 @@ class V8_EXPORT ScriptCompiler {
    */
   static CachedData* CreateCodeCacheForFunction(Local<Function> function);
 
+  /**
+   * Returns the UnboundScript for the specified function that was previously
+   * produced by CompileFunctionInContext. The UnboundScript is useful only
+   * for metadata, and cannot be bound to a context.
+   */
+  static Local<UnboundScript> GetUnboundScriptForFunction(
+      Local<Function> function);
+
  private:
   static V8_WARN_UNUSED_RESULT MaybeLocal<UnboundScript> CompileUnboundInternal(
       Isolate* isolate, Source* source, CompileOptions options,
