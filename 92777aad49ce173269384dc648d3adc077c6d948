@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c11cae6_981da9f8",
+        "filename": "test/wasm-api-tests/threads.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-07-12T11:25:55Z",
+      "side": 1,
+      "message": "This tests only a single thread at the moment. Is this intentional? Can you add a TODO how you expect the number of threads to change?",
+      "range": {
+        "startLine": 18,
+        "startChar": 10,
+        "endLine": 18,
+        "endChar": 21
+      },
+      "revId": "92777aad49ce173269384dc648d3adc077c6d948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
