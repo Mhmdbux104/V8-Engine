@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d0384f8_fa915da8",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1964,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-12T10:59:43Z",
+      "side": 1,
+      "message": "Nit: can you please move the implementation of this and the next function to cc file?",
+      "range": {
+        "startLine": 1964,
+        "startChar": 2,
+        "endLine": 1964,
+        "endChar": 63
+      },
+      "revId": "b7416ef0d064589728ceaffca9d9ebc725150a15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
