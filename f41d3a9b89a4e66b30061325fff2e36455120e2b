@@ -46,6 +46,30 @@
       "revId": "f41d3a9b89a4e66b30061325fff2e36455120e2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f571d795_e0f749f6",
+        "filename": "test/mjsunit/wasm/atomics-stress.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-12T09:31:17Z",
+      "side": 0,
+      "message": "Ack. Haha, nice find. Thanks for digging into this!",
+      "parentUuid": "7dc1099f_38bb8456",
+      "range": {
+        "startLine": 157,
+        "startChar": 39,
+        "endLine": 157,
+        "endChar": 44
+      },
+      "revId": "f41d3a9b89a4e66b30061325fff2e36455120e2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
