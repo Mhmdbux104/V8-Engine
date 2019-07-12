@@ -175,23 +175,12 @@ icu::number::Notation ToICUNotation(Notation notation,
   }
 }
 
-std::map<const std::string, icu::MeasureUnit> CreateUnitMap() {
+std::map<const std::string, icu::MeasureUnit> CreateUnitMap(
+    const std::set<std::string>& sanctioned) {
   UErrorCode status = U_ZERO_ERROR;
   int32_t total = icu::MeasureUnit::getAvailable(nullptr, 0, status);
   CHECK(U_FAILURE(status));
   status = U_ZERO_ERROR;
-  // See the list in ecma402 #sec-issanctionedsimpleunitidentifier
-  std::set<std::string> sanctioned(
-      {"acre",       "bit",         "byte",      "celsius",
-       "centimeter", "day",         "degree",    "fahrenheit",
-       "foot",       "gigabit",     "gigabyte",  "gram",
-       "hectare",    "hour",        "inch",      "kilobit",
-       "kilobyte",   "kilogram",    "kilometer", "megabit",
-       "megabyte",   "meter",       "mile",      "mile-scandinavian",
-       "millimeter", "millisecond", "minute",    "month",
-       "ounce",      "percent",     "petabyte",  "pound",
-       "second",     "stone",       "terabit",   "terabyte",
-       "week",       "yard",        "year"});
   std::vector<icu::MeasureUnit> units(total);
   total = icu::MeasureUnit::getAvailable(units.data(), total, status);
   CHECK(U_SUCCESS(status));
@@ -206,13 +195,13 @@ std::map<const std::string, icu::MeasureUnit> CreateUnitMap() {
 
 class UnitFactory {
  public:
-  UnitFactory() : map_(CreateUnitMap()) {}
+  explicit UnitFactory(std::map<const std::string, icu::MeasureUnit> map)
+      : map_(map) {}
   virtual ~UnitFactory() {}
 
-  // ecma402 #sec-issanctionedsimpleunitidentifier
-  icu::MeasureUnit create(const std::string& unitIdentifier) {
+  icu::MeasureUnit create(const std::string& unit_identifier) {
     // 1. If unitIdentifier is in the following list, return true.
-    auto found = map_.find(unitIdentifier);
+    auto found = map_.find(unit_identifier);
     if (found != map_.end()) {
       return found->second;
     }
@@ -224,9 +213,56 @@ class UnitFactory {
   std::map<const std::string, icu::MeasureUnit> map_;
 };
 
+std::map<const std::string, icu::MeasureUnit> CreateSimpleUnitMap() {
+  // See the list in ecma402 #sec-issanctionedsimpleunitidentifier
+  std::set<std::string> sanctioned(
+      {"acre",       "bit",        "byte",
+       "celsius",    "centimeter", "day",
+       "degree",     "fahrenheit", "fluid-ounce",
+       "foot",       "gallon",     "gigabit",
+       "gigabyte",   "gram",       "hectare",
+       "hour",       "inch",       "kilobit",
+       "kilobyte",   "kilogram",   "kilometer",
+       "liter",      "megabit",    "megabyte",
+       "meter",      "mile",       "mile-scandinavian",
+       "millimeter", "milliliter", "millisecond",
+       "minute",     "month",      "ounce",
+       "percent",    "petabyte",   "pound",
+       "second",     "stone",      "terabit",
+       "terabyte",   "week",       "yard",
+       "year"});
+  return CreateUnitMap(sanctioned);
+}
+
+class SimpleUnitFactory : public UnitFactory {
+ public:
+  SimpleUnitFactory() : UnitFactory(CreateSimpleUnitMap()) {}
+  virtual ~SimpleUnitFactory() {}
+};
+
 // ecma402 #sec-issanctionedsimpleunitidentifier
-icu::MeasureUnit IsSanctionedUnitIdentifier(const std::string& unit) {
-  static base::LazyInstance<UnitFactory>::type factory =
+icu::MeasureUnit IsSanctionedSimpleUnitIdentifier(const std::string& unit) {
+  static base::LazyInstance<SimpleUnitFactory>::type factory =
+      LAZY_INSTANCE_INITIALIZER;
+  return factory.Pointer()->create(unit);
+}
+
+std::map<const std::string, icu::MeasureUnit> CreateCompoundUnitMap() {
+  // See the list in ecma402 #sec-issanctionedcompoundunitidentifier
+  std::set<std::string> sanctioned(
+      {"liter-per-100kilometers", "mile-per-gallon-imperial"});
+  return CreateUnitMap(sanctioned);
+}
+
+class CompoundUnitFactory : public UnitFactory {
+ public:
+  CompoundUnitFactory() : UnitFactory(CreateCompoundUnitMap()) {}
+  virtual ~CompoundUnitFactory() {}
+};
+
+// ecma402 #sec-issanctionedcompoundunitidentifier
+icu::MeasureUnit IsSanctionedCompoundUnitIdentifier(const std::string& unit) {
+  static base::LazyInstance<CompoundUnitFactory>::type factory =
       LAZY_INSTANCE_INITIALIZER;
   return factory.Pointer()->create(unit);
 }
@@ -234,16 +270,24 @@ icu::MeasureUnit IsSanctionedUnitIdentifier(const std::string& unit) {
 // ecma402 #sec-iswellformedunitidentifier
 Maybe<std::pair<icu::MeasureUnit, icu::MeasureUnit>> IsWellFormedUnitIdentifier(
     Isolate* isolate, const std::string& unit) {
-  icu::MeasureUnit result = IsSanctionedUnitIdentifier(unit);
   icu::MeasureUnit none = icu::NoUnit::base();
-  // 1. If the result of IsSanctionedUnitIdentifier(unitIdentifier) is true,
-  // then
+  icu::MeasureUnit result = IsSanctionedSimpleUnitIdentifier(unit);
+  // 1. If the result of IsSanctionedSimpleUnitIdentifier(unitIdentifier) is
+  // true, then
   if (result != none) {
     // a. Return true.
     std::pair<icu::MeasureUnit, icu::MeasureUnit> pair(result, none);
     return Just(pair);
   }
-  // 2. If the substring "-per-" does not occur exactly once in unitIdentifier,
+  result = IsSanctionedCompoundUnitIdentifier(unit);
+  // 2. If the result of IsSanctionedCompoundUnitIdentifier(unitIdentifier) is
+  // true, then
+  if (result != none) {
+    // a. Return true.
+    std::pair<icu::MeasureUnit, icu::MeasureUnit> pair(result, none);
+    return Just(pair);
+  }
+  // 3. If the substring "-per-" does not occur exactly once in unitIdentifier,
   // then
   size_t first_per = unit.find("-per-");
   if (first_per == std::string::npos ||
@@ -251,27 +295,29 @@ Maybe<std::pair<icu::MeasureUnit, icu::MeasureUnit>> IsWellFormedUnitIdentifier(
     // a. Return false.
     return Nothing<std::pair<icu::MeasureUnit, icu::MeasureUnit>>();
   }
-  // 3. Let numerator be the substring of unitIdentifier from the beginning to
+  // 4. Let numerator be the substring of unitIdentifier from the beginning to
   // just before "-per-".
   std::string numerator = unit.substr(0, first_per);
 
-  // 4. If the result of IsSanctionedUnitIdentifier(numerator) is false, then
-  result = IsSanctionedUnitIdentifier(numerator);
+  // 5. If the result of IsSanctionedSimpleUnitIdentifier(numerator) is false,
+  // then
+  result = IsSanctionedSimpleUnitIdentifier(numerator);
   if (result == none) {
     // a. Return false.
     return Nothing<std::pair<icu::MeasureUnit, icu::MeasureUnit>>();
   }
-  // 5. Let denominator be the substring of unitIdentifier from just after
+  // 6. Let denominator be the substring of unitIdentifier from just after
   // "-per-" to the end.
   std::string denominator = unit.substr(first_per + 5);
 
-  // 6. If the result of IsSanctionedUnitIdentifier(denominator) is false, then
-  icu::MeasureUnit den_result = IsSanctionedUnitIdentifier(denominator);
+  // 7. If the result of IsSanctionedSimpleUnitIdentifier(denominator) is false,
+  // then
+  icu::MeasureUnit den_result = IsSanctionedSimpleUnitIdentifier(denominator);
   if (den_result == none) {
     // a. Return false.
     return Nothing<std::pair<icu::MeasureUnit, icu::MeasureUnit>>();
   }
-  // 7. Return true.
+  // 8. Return true.
   std::pair<icu::MeasureUnit, icu::MeasureUnit> pair(result, den_result);
   return Just(pair);
 }
