@@ -118,6 +118,30 @@
       "revId": "545924ca0a8e08ad39657228b581d2a5addb811e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e829cfc2_ff7eebf8",
+        "filename": "test/js-perf-test/BytecodeHandlers/LdaKeyedProperty.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-07-12T09:43:19Z",
+      "side": 1,
+      "message": "Ah okay. I see the flag in the json file. Removed the arr push now but I still feel uneasy about this as some future refactoring could remove the flag by mistake and we\u0027d just elide the lookup. I generally prefer to be extra safe when it comes to microbenchmarks. Anyways done",
+      "parentUuid": "e4628f3e_c4e94742",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 13
+      },
+      "revId": "545924ca0a8e08ad39657228b581d2a5addb811e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
