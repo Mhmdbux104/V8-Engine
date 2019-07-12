@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f866873_facf05bb",
+        "filename": "src/debug/debug-stack-frame-id.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-12T09:16:50Z",
+      "side": 1,
+      "message": "suggestion: For such simple enums I would also be fine with having them in globals.h instead of a separate file. That way \"frames.h\" wouldn\u0027t need to include something from the \"debug\" component. No strong opinion though. Whatever \"debug\" owners prefer.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 80
+      },
+      "revId": "0e93f21c0f8373297b8bb6af6bea316d2d3bfa6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
