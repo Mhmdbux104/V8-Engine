@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "1e8024f0_d28cc666",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-07-12T06:41:10Z",
+      "side": 1,
+      "message": "Do you suggest that these tests in https://cs.chromium.org/chromium/src/v8/test/mjsunit/harmony/private-symbols.js?rcl\u003d2206e55ad023327a744c06084a594944486d0ef8\u0026l\u003d71 is invalid?",
+      "parentUuid": "8731a0b6_7768d2f7",
+      "revId": "2fe5149bc5c26365fc5035464c4ef6542c1cfe9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b8ee4ead_fe22355b",
         "filename": "src/builtins/proxy-get-property.tq",
         "patchSetId": 6
