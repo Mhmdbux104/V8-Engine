@@ -65,6 +65,18 @@ void EncodeInt(std::vector<byte>& bytes,  // NOLINT(runtime/references)
   } while (more);
 }
 
+// Similar to EncodeInt, but writes {value} "as-is", without
+// using variable-length integer encoding.
+template <typename T>
+void EncodeUncompressedInt(std::vector<byte>* bytes, T value) {
+  static const int kIterations = sizeof(T);
+  static const int kLsbMask = 0xff;
+  for (int i = 0; i < kIterations; ++i) {
+    bytes->push_back(value & kLsbMask);
+    value >>= kBitsPerByte;
+  }
+}
+
 // Encode a PositionTableEntry.
 void EncodeEntry(std::vector<byte>& bytes,  // NOLINT(runtime/references)
                  const PositionTableEntry& entry) {
@@ -74,6 +86,17 @@ void EncodeEntry(std::vector<byte>& bytes,  // NOLINT(runtime/references)
   EncodeInt(bytes,
             entry.is_statement ? entry.code_offset : -entry.code_offset - 1);
   EncodeInt(bytes, entry.source_position);
+}
+
+void EncodeUncompressedEntry(std::vector<byte>* bytes,
+                             const PositionTableEntry& entry) {
+  DCHECK_GE(entry.code_offset, 0);
+
+  // Since code_offset is not negative, we use sign to encode {is_statement}.
+  const int code_offset =
+      entry.is_statement ? entry.code_offset : -entry.code_offset - 1;
+  EncodeUncompressedInt(bytes, code_offset);
+  EncodeUncompressedInt(bytes, entry.source_position);
 }
 
 // Helper: Decode an integer.
@@ -96,6 +119,21 @@ T DecodeInt(Vector<const byte> bytes, int* index) {
   return decoded;
 }
 
+template <typename T>
+T DecodeUncompressedInt(Vector<const byte> bytes, int* index) {
+  static const int kIterations = sizeof(T);
+  byte current;
+  T value = 0;
+  int shift = 0;
+
+  for (int i = 0; i < kIterations; ++i) {
+    current = bytes[(*index)++];
+    value |= static_cast<T>(current) << shift;
+    shift += kBitsPerByte;
+  }
+  return value;
+}
+
 void DecodeEntry(Vector<const byte> bytes, int* index,
                  PositionTableEntry* entry) {
   int tmp = DecodeInt<int>(bytes, index);
@@ -107,6 +145,19 @@ void DecodeEntry(Vector<const byte> bytes, int* index,
     entry->code_offset = -(tmp + 1);
   }
   entry->source_position = DecodeInt<int64_t>(bytes, index);
+}
+
+void DecodeUncompressedEntry(Vector<const byte> bytes, int* index,
+                             PositionTableEntry* entry) {
+  int raw_code_offset = DecodeUncompressedInt<int>(bytes, index);
+  if (raw_code_offset >= 0) {
+    entry->is_statement = true;
+    entry->code_offset = raw_code_offset;
+  } else {
+    entry->is_statement = false;
+    entry->code_offset = -(raw_code_offset + 1);
+  }
+  entry->source_position = DecodeUncompressedInt<int64_t>(bytes, index);
 }
 
 Vector<const byte> VectorFromByteArray(ByteArray byte_array) {
@@ -135,21 +186,43 @@ void CheckTableEquals(
 
 SourcePositionTableBuilder::SourcePositionTableBuilder(
     SourcePositionTableBuilder::RecordingMode mode)
-    : mode_(mode), previous_() {}
+    : format_(FLAG_enable_uncompressed_source_position_table
+                  ? SourcePositionTableFormat::kUncompressed
+                  : SourcePositionTableFormat::kCompressed),
+      mode_(mode),
+      previous_() {}
 
 void SourcePositionTableBuilder::AddPosition(size_t code_offset,
                                              SourcePosition source_position,
                                              bool is_statement) {
   if (Omit()) return;
   DCHECK(source_position.IsKnown());
+
   int offset = static_cast<int>(code_offset);
-  AddEntry({offset, source_position.raw(), is_statement});
+  PositionTableEntry entry{offset, source_position.raw(), is_statement};
+
+  if (format_ == SourcePositionTableFormat::kCompressed) {
+    AddCompressedEntry(entry);
+  } else {
+    DCHECK_EQ(format_, SourcePositionTableFormat::kUncompressed);
+    AddUncompressedEntry(entry);
+  }
 }
 
-void SourcePositionTableBuilder::AddEntry(const PositionTableEntry& entry) {
+void SourcePositionTableBuilder::AddCompressedEntry(
+    const PositionTableEntry& entry) {
   PositionTableEntry tmp(entry);
   SubtractFromEntry(tmp, previous_);
   EncodeEntry(bytes_, tmp);
+  previous_ = entry;
+#ifdef ENABLE_SLOW_DCHECKS
+  raw_entries_.push_back(entry);
+#endif
+}
+
+void SourcePositionTableBuilder::AddUncompressedEntry(
+    const PositionTableEntry& entry) {
+  EncodeUncompressedEntry(&bytes_, entry);
   previous_ = entry;
 #ifdef ENABLE_SLOW_DCHECKS
   raw_entries_.push_back(entry);
@@ -196,13 +269,21 @@ OwnedVector<byte> SourcePositionTableBuilder::ToSourcePositionTableVector() {
 
 SourcePositionTableIterator::SourcePositionTableIterator(ByteArray byte_array,
                                                          IterationFilter filter)
-    : raw_table_(VectorFromByteArray(byte_array)), filter_(filter) {
+    : raw_table_(VectorFromByteArray(byte_array)),
+      filter_(filter),
+      format_(FLAG_enable_uncompressed_source_position_table
+                  ? SourcePositionTableFormat::kUncompressed
+                  : SourcePositionTableFormat::kCompressed) {
   Advance();
 }
 
 SourcePositionTableIterator::SourcePositionTableIterator(
     Handle<ByteArray> byte_array, IterationFilter filter)
-    : table_(byte_array), filter_(filter) {
+    : table_(byte_array),
+      filter_(filter),
+      format_(FLAG_enable_uncompressed_source_position_table
+                  ? SourcePositionTableFormat::kUncompressed
+                  : SourcePositionTableFormat::kCompressed) {
   Advance();
 #ifdef DEBUG
   // We can enable allocation because we keep the table in a handle.
@@ -212,7 +293,11 @@ SourcePositionTableIterator::SourcePositionTableIterator(
 
 SourcePositionTableIterator::SourcePositionTableIterator(
     Vector<const byte> bytes, IterationFilter filter)
-    : raw_table_(bytes), filter_(filter) {
+    : raw_table_(bytes),
+      filter_(filter),
+      format_(FLAG_enable_uncompressed_source_position_table
+                  ? SourcePositionTableFormat::kUncompressed
+                  : SourcePositionTableFormat::kCompressed) {
   Advance();
 #ifdef DEBUG
   // We can enable allocation because the underlying vector does not move.
@@ -221,6 +306,16 @@ SourcePositionTableIterator::SourcePositionTableIterator(
 }
 
 void SourcePositionTableIterator::Advance() {
+  if (format_ == SourcePositionTableFormat::kCompressed) {
+    AdvanceCompressed();
+  }
+
+  DCHECK_EQ(format_, SourcePositionTableFormat::kUncompressed);
+  AdvanceUncompressed();
+}
+
+void SourcePositionTableIterator::AdvanceCompressed() {
+  DCHECK_EQ(format_, SourcePositionTableFormat::kCompressed);
   Vector<const byte> bytes =
       table_.is_null() ? raw_table_ : VectorFromByteArray(*table_);
   DCHECK(!done());
@@ -233,6 +328,26 @@ void SourcePositionTableIterator::Advance() {
       PositionTableEntry tmp;
       DecodeEntry(bytes, &index_, &tmp);
       AddAndSetEntry(current_, tmp);
+      SourcePosition p = source_position();
+      filter_satisfied = (filter_ == kAll) ||
+                         (filter_ == kJavaScriptOnly && p.IsJavaScript()) ||
+                         (filter_ == kExternalOnly && p.IsExternal());
+    }
+  }
+}
+
+void SourcePositionTableIterator::AdvanceUncompressed() {
+  DCHECK_EQ(format_, SourcePositionTableFormat::kUncompressed);
+  DCHECK(!done());
+
+  Vector<const byte> bytes =
+      table_.is_null() ? raw_table_ : VectorFromByteArray(*table_);
+  bool filter_satisfied = false;
+  while (!done() && !filter_satisfied) {
+    if (index_ >= bytes.length()) {
+      index_ = kDone;
+    } else {
+      DecodeUncompressedEntry(bytes, &index_, &current_);
       SourcePosition p = source_position();
       filter_satisfied = (filter_ == kAll) ||
                          (filter_ == kJavaScriptOnly && p.IsJavaScript()) ||
