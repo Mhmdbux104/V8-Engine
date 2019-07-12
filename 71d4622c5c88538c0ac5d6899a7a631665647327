@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "46bdce1b_1d8f63fb",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2073,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-12T10:49:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29e149a6_e2c8ea16",
+      "revId": "71d4622c5c88538c0ac5d6899a7a631665647327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "419a8b4f_11f27fee",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 9
@@ -33,6 +51,24 @@
       "revId": "71d4622c5c88538c0ac5d6899a7a631665647327",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21aec88f_3dcb07ab",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2077,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-12T10:49:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "419a8b4f_11f27fee",
+      "revId": "71d4622c5c88538c0ac5d6899a7a631665647327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "b40f4196_73e066d5",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1479,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-12T10:49:10Z",
+      "side": 1,
+      "message": "Excellent idea, done.",
+      "parentUuid": "b53b3bfe_4e32ae5c",
+      "revId": "71d4622c5c88538c0ac5d6899a7a631665647327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a7ac8a7_0fb50d84",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 9
@@ -67,6 +121,24 @@
       "revId": "71d4622c5c88538c0ac5d6899a7a631665647327",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e31e8228_3a2e4d80",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3473,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-12T10:49:10Z",
+      "side": 1,
+      "message": "Excellent structure, thanks!",
+      "parentUuid": "0a7ac8a7_0fb50d84",
+      "revId": "71d4622c5c88538c0ac5d6899a7a631665647327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "04572888_c1c99266",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3495,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-12T10:49:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8abe694e_b169f3dd",
+      "revId": "71d4622c5c88538c0ac5d6899a7a631665647327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6692d78_44803964",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 9
@@ -101,6 +191,24 @@
       "revId": "71d4622c5c88538c0ac5d6899a7a631665647327",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "393cc1ad_419a05bd",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3508,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-12T10:49:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6692d78_44803964",
+      "revId": "71d4622c5c88538c0ac5d6899a7a631665647327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "f5d42a64_6b9f47e2",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-12T10:49:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99d423b2_519ba14e",
+      "revId": "71d4622c5c88538c0ac5d6899a7a631665647327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74150204_42d51b5f",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 9
@@ -135,6 +261,24 @@
       "revId": "71d4622c5c88538c0ac5d6899a7a631665647327",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f5ffe6b_27bbb00f",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-12T10:49:10Z",
+      "side": 1,
+      "message": "Ah, yes I agree. I removed it based on a previous suggestion which I misunderstood! Restored.",
+      "parentUuid": "74150204_42d51b5f",
+      "revId": "71d4622c5c88538c0ac5d6899a7a631665647327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
