@@ -46,6 +46,30 @@
       "revId": "ee59dfcc20ee2c43849c8357ead7a0ca4de0d0b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05e93b44_9f5340a9",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2961,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-12T11:09:13Z",
+      "side": 1,
+      "message": "Bytecode flushing changed builtins to check the type of feedback cell value. That part is not guarded by any flag.\n\nThe test is still useful for older versions of V8.",
+      "parentUuid": "92dff58c_d69d1997",
+      "range": {
+        "startLine": 2961,
+        "startChar": 19,
+        "endLine": 2961,
+        "endChar": 52
+      },
+      "revId": "ee59dfcc20ee2c43849c8357ead7a0ca4de0d0b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
