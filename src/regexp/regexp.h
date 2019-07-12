@@ -61,6 +61,14 @@ class RegExp final : public AllStatic {
       Isolate* isolate, Handle<JSRegExp> re, Handle<String> pattern,
       JSRegExp::Flags flags);
 
+  static constexpr int kInternalCallFromRuntime = 0;
+  static constexpr int kInternalCallFromJs = 1;
+
+  enum IrregexpCallFrom {
+    RUNTIME = kInternalCallFromRuntime,
+    JS = kInternalCallFromJs,
+  };
+
   // See ECMA-262 section 15.10.6.2.
   // This function calls the garbage collector if necessary.
   V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static MaybeHandle<Object> Exec(
