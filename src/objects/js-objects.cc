@@ -2789,7 +2789,9 @@ void MigrateFastToFast(Isolate* isolate, Handle<JSObject> object,
           index, MutableHeapNumber::cast(value).value_as_bits());
       if (i < old_number_of_fields && !old_map->IsUnboxedDoubleField(index)) {
         // Transition from tagged to untagged slot.
-        heap->ClearRecordedSlot(*object, object->RawField(index.offset()));
+        MemoryChunk::FromHeapObject(*object)
+            ->RegisterObjectWithInvalidatedSlots<OLD_TO_NEW>(*object,
+                                                             old_instance_size);
       } else {
 #ifdef DEBUG
         heap->VerifyClearedSlot(*object, object->RawField(index.offset()));
@@ -2809,8 +2811,11 @@ void MigrateFastToFast(Isolate* isolate, Handle<JSObject> object,
 
   if (instance_size_delta > 0) {
     Address address = object->address();
-    heap->CreateFillerObjectAt(address + new_instance_size, instance_size_delta,
-                               ClearRecordedSlots::kYes);
+    heap->CreateFillerObjectAt(address + new_instance_size,
+                               instance_size_delta);
+    MemoryChunk::FromHeapObject(*object)
+        ->RegisterObjectWithInvalidatedSlots<OLD_TO_NEW>(*object,
+                                                         old_instance_size);
   }
 
   // We are storing the new map using release store after creating a filler for
@@ -2895,7 +2900,10 @@ void MigrateFastToSlow(Isolate* isolate, Handle<JSObject> object,
 
   if (instance_size_delta > 0) {
     heap->CreateFillerObjectAt(object->address() + new_instance_size,
-                               instance_size_delta, ClearRecordedSlots::kYes);
+                               instance_size_delta);
+    MemoryChunk::FromHeapObject(*object)
+        ->RegisterObjectWithInvalidatedSlots<OLD_TO_NEW>(*object,
+                                                         old_instance_size);
   }
 
   // We are storing the new map using release store after creating a filler for
@@ -2908,10 +2916,9 @@ void MigrateFastToSlow(Isolate* isolate, Handle<JSObject> object,
   // garbage.
   int inobject_properties = new_map->GetInObjectProperties();
   if (inobject_properties) {
-    Heap* heap = isolate->heap();
-    heap->ClearRecordedSlotRange(
-        object->address() + map->GetInObjectPropertyOffset(0),
-        object->address() + new_instance_size);
+    MemoryChunk::FromHeapObject(*object)
+        ->RegisterObjectWithInvalidatedSlots<OLD_TO_NEW>(*object,
+                                                         old_instance_size);
 
     for (int i = 0; i < inobject_properties; i++) {
       FieldIndex index = FieldIndex::ForPropertyIndex(*new_map, i);
