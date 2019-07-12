@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "455a78e6_3318551e",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 1739,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-12T07:39:19Z",
+      "side": 1,
+      "message": "I think we need only the latter.",
+      "revId": "b2a54254ea0f2c9204a1b1ecb2ba51a1dd79b03c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "822f8cbe_550403d0",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-12T07:39:19Z",
+      "side": 1,
+      "message": "assertions",
+      "range": {
+        "startLine": 322,
+        "startChar": 35,
+        "endLine": 322,
+        "endChar": 40
+      },
+      "revId": "b2a54254ea0f2c9204a1b1ecb2ba51a1dd79b03c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
