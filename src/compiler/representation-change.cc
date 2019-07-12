@@ -463,7 +463,11 @@ Node* RepresentationChanger::GetTaggedPointerRepresentationFor(
     op = simplified()->CheckedTaggedToTaggedPointer(use_info.feedback());
   } else if ((IsAnyTagged(output_rep) || IsAnyCompressed(output_rep)) &&
              use_info.type_check() == TypeCheckKind::kBigInt) {
-    if (IsAnyCompressed(output_rep)) {
+    if (output_rep == MachineRepresentation::kCompressedSigned) {
+      node = InsertChangeCompressedSignedToTaggedSigned(node);
+    } else if (output_rep == MachineRepresentation::kCompressedPointer) {
+      node = InsertChangeCompressedPointerToTaggedPointer(node);
+    } else if (output_rep == MachineRepresentation::kCompressed) {
       node = InsertChangeCompressedToTagged(node);
     }
     op = simplified()->CheckBigInt(use_info.feedback());
@@ -1369,7 +1373,11 @@ Node* RepresentationChanger::GetWord64RepresentationFor(
     }
   } else if ((IsAnyTagged(output_rep) || IsAnyCompressed(output_rep)) &&
              output_type.Is(Type::BigInt())) {
-    if (IsAnyCompressed(output_rep)) {
+    if (output_rep == MachineRepresentation::kCompressedSigned) {
+      node = InsertChangeCompressedSignedToTaggedSigned(node);
+    } else if (output_rep == MachineRepresentation::kCompressedPointer) {
+      node = InsertChangeCompressedPointerToTaggedPointer(node);
+    } else if (output_rep == MachineRepresentation::kCompressed) {
       node = InsertChangeCompressedToTagged(node);
     }
     op = simplified()->TruncateBigIntToUint64();
@@ -1709,6 +1717,18 @@ Node* RepresentationChanger::InsertTruncateInt64ToInt32(Node* node) {
 Node* RepresentationChanger::InsertChangeCompressedToTagged(Node* node) {
   return jsgraph()->graph()->NewNode(machine()->ChangeCompressedToTagged(),
                                      node);
+}
+
+Node* RepresentationChanger::InsertChangeCompressedSignedToTaggedSigned(
+    Node* node) {
+  return jsgraph()->graph()->NewNode(
+      machine()->ChangeCompressedSignedToTaggedSigned(), node);
+}
+
+Node* RepresentationChanger::InsertChangeCompressedPointerToTaggedPointer(
+    Node* node) {
+  return jsgraph()->graph()->NewNode(
+      machine()->ChangeCompressedPointerToTaggedPointer(), node);
 }
 
 }  // namespace compiler
