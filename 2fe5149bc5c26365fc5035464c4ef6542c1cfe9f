@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "31485910_cb2df1d7",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-07-12T06:49:35Z",
+      "side": 1,
+      "message": "My gut feeling is yes, but I\u0027ll defer to Toon and Maya here.",
+      "parentUuid": "1e8024f0_d28cc666",
+      "revId": "2fe5149bc5c26365fc5035464c4ef6542c1cfe9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b8ee4ead_fe22355b",
         "filename": "src/builtins/proxy-get-property.tq",
         "patchSetId": 6
