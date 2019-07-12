@@ -5,5 +5,7 @@
 specific_include_rules = {
   "external-reference.cc": [
     "+src/regexp/regexp-macro-assembler-arch.h",
+    # to call IrregexpInterpreter::NativeMatch from Builtin
+    "+src/regexp/regexp-interpreter.h",
   ],
 }
