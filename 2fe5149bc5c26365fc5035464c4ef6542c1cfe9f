@@ -127,6 +127,24 @@
     },
     {
       "key": {
+        "uuid": "1014248d_af2d919c",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-07-12T12:38:57Z",
+      "side": 1,
+      "message": "Private fields use private symbols and they can be installed and accessed on proxies like this:\n\n  class A {\n    constructor(arg) {\n      return arg;\n    }\n  }\n\n  class C extends A {\n    #x \u003d 1;\n\n    constructor(arg) {\n      super(arg);\n    }\n\n    getX(arg) {\n      return arg.#x;\n    }\n  }\n\n  let leaker \u003d new Proxy({}, {});\n  let c \u003d new C(leaker);\n  assertEquals(1, C.prototype.getX(leaker));\n\nNote, this is possible only with [[Get]], not Reflect.get as you can\u0027t get a reference to the private field itself. It seems like this builtin is shared between the two so you might have to support private fields here?",
+      "parentUuid": "57883351_ac29b3e1",
+      "revId": "2fe5149bc5c26365fc5035464c4ef6542c1cfe9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b8ee4ead_fe22355b",
         "filename": "src/builtins/proxy-get-property.tq",
         "patchSetId": 6
