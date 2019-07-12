@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1dbde59_662a8363",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1666,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-07-12T07:30:45Z",
+      "side": 1,
+      "message": "Can we use kArm64DecompressSigned here? This would ensure we produce the right code comments.",
+      "range": {
+        "startLine": 1666,
+        "startChar": 29,
+        "endLine": 1666,
+        "endChar": 40
+      },
+      "revId": "b8ed6e8360208c0e2a8d86586c57be9611601228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7a3ae49_aa54f3df",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-07-12T07:30:45Z",
+      "side": 1,
+      "message": "I think it should be possible to use kX64DecompressSigned here. This would respect the abstraction you introduced and that ensures that only the assemblers (need to) know how to decompress.",
+      "range": {
+        "startLine": 1277,
+        "startChar": 29,
+        "endLine": 1277,
+        "endChar": 40
+      },
+      "revId": "b8ed6e8360208c0e2a8d86586c57be9611601228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
