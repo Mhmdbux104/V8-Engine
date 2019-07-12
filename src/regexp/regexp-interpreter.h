@@ -21,10 +21,25 @@ class V8_EXPORT_PRIVATE IrregexpInterpreter {
     RETRY = RegExp::kInternalRegExpRetry,
   };
 
+  enum CallFrom {
+    RUNTIME = RegExp::kInternalCallFromRuntime,
+    JS = RegExp::kInternalCallFromJs,
+  };
+
+  static Result Match(Isolate* isolate, ByteArray code_array,
+                      String subject_string, int* registers, int start_position,
+                      CallFrom from);
+
+  // Entry for calls from Runtime
   // The caller is responsible for initializing registers before each call.
   static Result Match(Isolate* isolate, Handle<ByteArray> code_array,
                       Handle<String> subject_string, int* registers,
                       int start_position);
+
+  // Entry for calls from JS
+  // The caller is responsible for initializing registers before each call.
+  static Result NativeMatch(Isolate* isolate, Address bytecode, Address subject,
+                            int* registers, int start_position);
 };
 
 }  // namespace internal
