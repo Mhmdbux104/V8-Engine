@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dc28bf9b_15d41b26",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1666,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-07-12T09:46:29Z",
+      "side": 1,
+      "message": "Done.\nFYI, it\u0027s kArm64LdrDecompressTaggedSigned since we want load and decompress.",
+      "parentUuid": "a1dbde59_662a8363",
+      "range": {
+        "startLine": 1666,
+        "startChar": 29,
+        "endLine": 1666,
+        "endChar": 40
+      },
+      "revId": "b8ed6e8360208c0e2a8d86586c57be9611601228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7a3ae49_aa54f3df",
         "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "b8ed6e8360208c0e2a8d86586c57be9611601228",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "901d22fc_bc76a7ec",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-07-12T09:46:29Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "b7a3ae49_aa54f3df",
+      "range": {
+        "startLine": 1277,
+        "startChar": 29,
+        "endLine": 1277,
+        "endChar": 40
+      },
+      "revId": "b8ed6e8360208c0e2a8d86586c57be9611601228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
