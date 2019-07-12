@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d19fd01_13ee5675",
+        "filename": ".flake8",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-07-12T09:19:39Z",
+      "side": 1,
+      "message": "nit: just use?",
+      "range": {
+        "startLine": 2,
+        "startChar": 29,
+        "endLine": 2,
+        "endChar": 33
+      },
+      "revId": "0269660cbe78f568d038fa37ccb04ef8a6f4c2b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
