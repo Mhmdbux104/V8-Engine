@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b30dcc5_fa536061",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3475,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-12T10:59:38Z",
+      "side": 1,
+      "message": "The array may already exist (remember the low-level cache on native context), so the comment is misleading. I\u0027d just drop it.",
+      "revId": "074e8f2c66a744a604c5d9164e6eedf31db60b4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "877a31db_68212394",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3493,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-12T10:59:38Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "074e8f2c66a744a604c5d9164e6eedf31db60b4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
