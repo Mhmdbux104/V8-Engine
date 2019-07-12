@@ -1216,6 +1216,7 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
                                const MemOperand& field_operand);
   void DecompressTaggedPointer(const Register& destination,
                                const Register& source);
+  void DecompressRegisterAnyTagged(const Register& destination);
   void DecompressAnyTagged(const Register& destination,
                            const MemOperand& field_operand);
   void DecompressAnyTagged(const Register& destination, const Register& source);
