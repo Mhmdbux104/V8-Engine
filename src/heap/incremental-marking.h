@@ -336,6 +336,7 @@ class V8_EXPORT_PRIVATE IncrementalMarking {
   // incremental marking step. It is used for updating
   // bytes_marked_ahead_of_schedule_ with contribution of concurrent marking.
   size_t bytes_marked_concurrently_;
+  size_t step_count_;
 
   // Must use SetState() above to update state_
   State state_;

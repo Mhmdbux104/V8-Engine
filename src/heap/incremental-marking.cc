@@ -58,6 +58,7 @@ IncrementalMarking::IncrementalMarking(
       scheduled_bytes_to_mark_(0),
       schedule_update_time_ms_(0),
       bytes_marked_concurrently_(0),
+      step_count_(0),
       is_compacting_(false),
       should_hurry_(false),
       was_activated_(false),
@@ -297,6 +298,7 @@ void IncrementalMarking::Start(GarbageCollectionReason gc_reason) {
   scheduled_bytes_to_mark_ = 0;
   schedule_update_time_ms_ = start_time_ms_;
   bytes_marked_concurrently_ = 0;
+  step_count_ = 0;
   should_hurry_ = false;
   was_activated_ = true;
 
@@ -1010,16 +1012,21 @@ size_t IncrementalMarking::StepSizeToKeepUpWithAllocations() {
 size_t IncrementalMarking::StepSizeToMakeProgress() {
   const size_t kTargetStepCount = 256;
   const size_t kTargetStepCountAtOOM = 32;
-  const size_t kMaxStepSizeInByte = 256 * KB;
+  // Do smaller marking steps at the beginning to give the concurrent markers
+  // chance to mark most of the heap.
+  const size_t kSmallStepCount = 50;
+  const size_t kSmallStepSizeInBytes = 256 * KB;
   size_t oom_slack = heap()->new_space()->Capacity() + 64 * MB;
 
   if (!heap()->CanExpandOldGeneration(oom_slack)) {
     return heap()->OldGenerationSizeOfObjects() / kTargetStepCountAtOOM;
   }
 
-  return Min(Max(initial_old_generation_size_ / kTargetStepCount,
-                 IncrementalMarking::kMinStepSizeInBytes),
-             kMaxStepSizeInByte);
+  size_t step_size = Max(initial_old_generation_size_ / kTargetStepCount,
+                         IncrementalMarking::kMinStepSizeInBytes);
+
+  return step_count_ >= kSmallStepCount ? step_size
+                                        : Min(step_size, kSmallStepSizeInBytes);
 }
 
 void IncrementalMarking::AddScheduledBytesToMark(size_t bytes_to_mark) {
@@ -1167,6 +1174,7 @@ StepResult IncrementalMarking::V8Step(double max_step_size_in_ms,
         heap_->local_embedder_heap_tracer()->NotifyV8MarkingWorklistWasEmpty();
       }
     }
+    ++step_count_;
   }
   if (FLAG_concurrent_marking) {
     marking_worklist()->ShareWorkIfGlobalPoolIsEmpty();
