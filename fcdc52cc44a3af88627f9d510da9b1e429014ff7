@@ -52,6 +52,24 @@
       "revId": "fcdc52cc44a3af88627f9d510da9b1e429014ff7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0abd0b4c_3f6d0c8e",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-12T09:15:34Z",
+      "side": 1,
+      "message": "Yeah, don\u0027t worry about the CL description. It\u0027s not super important on such a mini-cleanup.\n\nAnyway, this landed now, so feel free to try the roll again!",
+      "parentUuid": "4cabe5a5_0e5f0f31",
+      "revId": "fcdc52cc44a3af88627f9d510da9b1e429014ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
