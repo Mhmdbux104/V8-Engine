@@ -19,6 +19,11 @@
   V(CompactionSpaceDivideSinglePage)                      \
   V(InvalidatedSlotsAfterTrimming)                        \
   V(InvalidatedSlotsAllInvalidatedRanges)                 \
+  V(InvalidatedSlotsCleanupContainsFree)                  \
+  V(InvalidatedSlotsCleanupFullPageAtOnce)                \
+  V(InvalidatedSlotsCleanupFullPageForEachObject)         \
+  V(InvalidatedSlotsCleanupOverlapLeft)                   \
+  V(InvalidatedSlotsCleanupOverlapRight)                  \
   V(InvalidatedSlotsEvacuationCandidate)                  \
   V(InvalidatedSlotsNoInvalidatedRanges)                  \
   V(InvalidatedSlotsResetObjectRegression)                \
