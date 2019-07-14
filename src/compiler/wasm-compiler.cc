@@ -1820,10 +1820,10 @@ Node* WasmGraphBuilder::BuildIntConvertFloat(Node* input,
   tl_d.Chain(Control());
   Node* nan_test = Binop(NeOp(float_ty), input, input);
   Diamond nan_d(graph(), mcgraph()->common(), nan_test, BranchHint::kFalse);
-  nan_d.Nest(tl_d, true);
+  nan_d.Nest(&tl_d, true);
   Node* neg_test = Binop(LtOp(float_ty), input, Zero(this, float_ty));
   Diamond sat_d(graph(), mcgraph()->common(), neg_test, BranchHint::kNone);
-  sat_d.Nest(nan_d, false);
+  sat_d.Nest(&nan_d, false);
   Node* sat_val =
       sat_d.Phi(int_ty.representation(), Min(this, int_ty), Max(this, int_ty));
   Node* nan_val =
@@ -2108,10 +2108,10 @@ Node* WasmGraphBuilder::BuildCcallConvertFloat(Node* input,
   tl_d.Chain(Control());
   Node* nan_test = Binop(NeOp(float_ty), input, input);
   Diamond nan_d(graph(), mcgraph()->common(), nan_test, BranchHint::kFalse);
-  nan_d.Nest(tl_d, true);
+  nan_d.Nest(&tl_d, true);
   Node* neg_test = Binop(LtOp(float_ty), input, Zero(this, float_ty));
   Diamond sat_d(graph(), mcgraph()->common(), neg_test, BranchHint::kNone);
-  sat_d.Nest(nan_d, false);
+  sat_d.Nest(&nan_d, false);
   Node* sat_val =
       sat_d.Phi(int_ty.representation(), Min(this, int_ty), Max(this, int_ty));
   Node* load =
@@ -5159,7 +5159,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     Node* effect_tagged = Effect();
 
     Diamond is_undefined(graph(), common, check_undefined, BranchHint::kFalse);
-    is_undefined.Nest(is_heap_object, true);
+    is_undefined.Nest(&is_heap_object, true);
 
     SetControl(is_undefined.if_false);
     Node* vheap_number = BuildLoadHeapNumberValue(value);

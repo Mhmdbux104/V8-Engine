@@ -37,7 +37,7 @@ TEST_F(DiamondTest, DiamondChainDiamond) {
   Node* p1 = Parameter(1);
   Diamond d0(graph(), common(), p0);
   Diamond d1(graph(), common(), p1);
-  d1.Chain(d0);
+  d1.Chain(&d0);
   EXPECT_THAT(d1.branch, IsBranch(p1, d0.merge));
   EXPECT_THAT(d0.branch, IsBranch(p0, graph()->start()));
 }
@@ -62,7 +62,7 @@ TEST_F(DiamondTest, DiamondChainN) {
                   Diamond(graph(), common(), params[4])};
 
   for (int i = 1; i < 5; i++) {
-    d[i].Chain(d[i - 1]);
+    d[i].Chain(&d[i - 1]);
     EXPECT_THAT(d[i].branch, IsBranch(params[i], d[i - 1].merge));
   }
 }
@@ -74,7 +74,7 @@ TEST_F(DiamondTest, DiamondNested_true) {
   Diamond d0(graph(), common(), p0);
   Diamond d1(graph(), common(), p1);
 
-  d1.Nest(d0, true);
+  d1.Nest(&d0, true);
 
   EXPECT_THAT(d0.branch, IsBranch(p0, graph()->start()));
   EXPECT_THAT(d0.if_true, IsIfTrue(d0.branch));
@@ -94,7 +94,7 @@ TEST_F(DiamondTest, DiamondNested_false) {
   Diamond d0(graph(), common(), p0);
   Diamond d1(graph(), common(), p1);
 
-  d1.Nest(d0, false);
+  d1.Nest(&d0, false);
 
   EXPECT_THAT(d0.branch, IsBranch(p0, graph()->start()));
   EXPECT_THAT(d0.if_true, IsIfTrue(d0.branch));
