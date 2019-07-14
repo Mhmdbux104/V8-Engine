@@ -62,6 +62,76 @@ bool InvalidatedSlotsFilter::IsValid(Address slot) {
   return invalidated_object_.IsValidSlot(invalidated_object_.map(), offset);
 }
 
+void InvalidatedSlotsCleanup::Free(Address free_start, Address free_end) {
+#ifdef DEBUG
+  DCHECK_LT(free_start, free_end);
+  // Free regions should come in increasing order and do not overlap
+  DCHECK_LE(last_free_, free_start);
+  last_free_ = free_start;
+#endif
+
+  if (iterator_ == iterator_end_) return;
+
+  // Ignore invalidated objects before free region
+  while (free_start >= invalidated_end_) {
+    ++iterator_;
+    NextInvalidatedObject();
+  }
+
+  // Loop here: Free region might contain multiple invalidated objects
+  while (free_end > invalidated_start_) {
+    // Case: Free region starts before current invalidated object
+    if (free_start <= invalidated_start_) {
+      if (invalidated_end_ <= free_end) {
+        iterator_ = invalidated_slots_->erase(iterator_);
+
+      } else {
+        invalidated_slots_->erase(iterator_);
+
+        Address new_invalidated_start = std::max(invalidated_start_, free_end);
+        int new_invalidated_size =
+            static_cast<int>(invalidated_end_ - free_end);
+
+        auto insert_result =
+            invalidated_slots_->insert(std::pair<HeapObject, int>(
+                HeapObject::FromAddress(new_invalidated_start),
+                new_invalidated_size));
+        DCHECK(insert_result.second);
+        iterator_ = insert_result.first;
+      }
+
+    } else {
+      // Case: Free region starts within current invalidated object
+      iterator_->second =
+          static_cast<int>(free_start - iterator_->first.address());
+
+      if (free_end < invalidated_end_) {
+        // Free region splits invalidated area
+        int size = static_cast<int>(invalidated_end_ - free_end);
+        auto insert_result =
+            invalidated_slots_->insert(std::pair<HeapObject, int>(
+                HeapObject::FromAddress(free_end), size));
+        DCHECK(insert_result.second);
+        iterator_ = insert_result.first;
+      } else {
+        iterator_++;
+      }
+    }
+
+    NextInvalidatedObject();
+  }
+}
+
+void InvalidatedSlotsCleanup::NextInvalidatedObject() {
+  if (iterator_ != iterator_end_) {
+    invalidated_start_ = iterator_->first.address();
+    invalidated_end_ = invalidated_start_ + iterator_->second;
+  } else {
+    invalidated_start_ = sentinel_;
+    invalidated_end_ = sentinel_;
+  }
+}
+
 }  // namespace internal
 }  // namespace v8
 
