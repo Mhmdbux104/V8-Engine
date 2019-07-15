@@ -82,6 +82,30 @@
     },
     {
       "key": {
+        "uuid": "dbe56b01_a5ef2b53",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1358216
+      },
+      "writtenOn": "2019-07-15T10:49:32Z",
+      "side": 1,
+      "message": "I thought about it, but arm64 \u0026\u0026 apple covers WatchOS, TVOS, iPhoneOS, and iPadOS, whereas V8_OS_IOS is only defined for iPhoneOS.",
+      "parentUuid": "9906bf04_ffe11cd7",
+      "range": {
+        "startLine": 202,
+        "startChar": 12,
+        "endLine": 202,
+        "endChar": 21
+      },
+      "revId": "22ac4acaf772aebfa4d96ee7c4fecf4b4bea5c00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "551bc3bf_17fbe80a",
         "filename": "src/base/platform/platform-posix.cc",
         "patchSetId": 1
