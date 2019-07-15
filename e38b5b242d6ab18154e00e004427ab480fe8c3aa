@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c292211_eccf9eeb",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1198,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-07-15T08:43:26Z",
+      "side": 1,
+      "message": "I think it would be better to not have these ifdefs sprinkled everywhere. What would you think about introducing versions of Pops, Pushes, Peeks and Pokes that would take care of the signing and authentications (in the macroassembler)?",
+      "range": {
+        "startLine": 1196,
+        "startChar": 0,
+        "endLine": 1198,
+        "endChar": 6
+      },
+      "revId": "e38b5b242d6ab18154e00e004427ab480fe8c3aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa7db3c4_a6c204a4",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-07-15T08:43:26Z",
+      "side": 1,
+      "message": "I am not too happy about the ifdefs - could we perhaps factor the helpers out into deoptimizer-arm64.cc (and have the ifdefs there)?\n\nOr perhaps have pointer-authentication.h that would contain the Sign and Authenticate primitives (and compile to identity if ENABLE_CONTROL_FLOW_INTEGRITY is not defined)?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 33
+      },
+      "revId": "e38b5b242d6ab18154e00e004427ab480fe8c3aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bead516_8f3f0e52",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-07-15T08:43:26Z",
+      "side": 1,
+      "message": "I guess this is where the attacker could hijack control flow - could you add a TODO here (together with a bug that tracks this work)?\n\nI think we only ever put a builtin-address here, so it would be fine if we checked this against a (read-only) white-list or if we pass a builtin-id here (and make the builtin-id \u003d\u003e pc table read-only).",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 58
+      },
+      "revId": "e38b5b242d6ab18154e00e004427ab480fe8c3aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "155d6cdb_23b8476d",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-07-15T08:43:26Z",
+      "side": 1,
+      "message": "Just like above, this might need a TODO.",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 46
+      },
+      "revId": "e38b5b242d6ab18154e00e004427ab480fe8c3aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69d8bffb_e9d0c16e",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-07-15T08:43:26Z",
+      "side": 1,
+      "message": "A TODO, please. This is definitely a place where an attacker could hijack CFI.",
+      "range": {
+        "startLine": 493,
+        "startChar": 2,
+        "endLine": 493,
+        "endChar": 44
+      },
+      "revId": "e38b5b242d6ab18154e00e004427ab480fe8c3aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
