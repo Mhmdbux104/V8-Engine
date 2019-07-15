@@ -22,6 +22,30 @@
       "revId": "99c0571b650265a686d912a39c7e1aea380c61a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1fe08db_4843b60c",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-07-15T11:50:57Z",
+      "side": 1,
+      "message": "I\u0027m not *sure* *sure*, but at least it\u0027s shorter and we\u0027re doing this for memory right? :) Clang also uses cmov though, so at least there\u0027s an incentive for CPU manufacturers to make it faster.\n\nAs I said though, it doesn\u0027t matter all that much since we likely won\u0027t be using this path.",
+      "parentUuid": "d85a9ab4_aeeb671e",
+      "range": {
+        "startLine": 327,
+        "startChar": 4,
+        "endLine": 327,
+        "endChar": 9
+      },
+      "revId": "99c0571b650265a686d912a39c7e1aea380c61a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
