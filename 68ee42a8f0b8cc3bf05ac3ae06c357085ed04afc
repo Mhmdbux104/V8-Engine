@@ -46,6 +46,30 @@
       "revId": "68ee42a8f0b8cc3bf05ac3ae06c357085ed04afc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c042a1ce_10b12e75",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1358216
+      },
+      "writtenOn": "2019-07-15T12:53:39Z",
+      "side": 1,
+      "message": "I\u0027m not sure we can. It\u0027s important to fall through to the default #else case.\n\nThe full logic on apple arm64 should be:\n\n  GetPlatformRandomNumberGenerator()-\u003eNextBytes(\u0026raw_addr, sizeof(raw_addr));\n  raw_addr \u003d RoundDown(raw_addr, 1 \u003c\u003c 14);\n  raw_addr \u0026\u003d 0x3FFFF000;\n  raw_addr +\u003d 0x20000000;\n\nI guess I could duplicate that logic from the final #else block if you want, but it seems cleaner this way.\n\nLet me know what you\u0027d like me to do (and whether it should be written on one line like #if defined(__APPLE__) \u0026\u0026 V8_TARGET_ARCH_ARM64)\n\nThanks for your time!",
+      "parentUuid": "b2bdfe86_dd84601a",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 24
+      },
+      "revId": "68ee42a8f0b8cc3bf05ac3ae06c357085ed04afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
