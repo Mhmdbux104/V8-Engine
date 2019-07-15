@@ -39,6 +39,9 @@
 
   # Slow tests.
   'regress-903566': [PASS, SLOW],
+
+  # crbug.com/v8/9475
+  'regress-9475': [FAIL],
 }],  # ALWAYS
 
 ['variant == no_wasm_traps', {
