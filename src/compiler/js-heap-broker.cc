@@ -258,6 +258,12 @@ class JSObjectField {
   uint64_t number_bits_ = 0;
 };
 
+struct FieldIndexHasher {
+  size_t operator()(FieldIndex field_index) const {
+    return field_index.index();
+  }
+};
+
 class JSObjectData : public HeapObjectData {
  public:
   JSObjectData(JSHeapBroker* broker, ObjectData** storage,
@@ -280,6 +286,9 @@ class JSObjectData : public HeapObjectData {
 
   ObjectData* GetOwnConstantElement(JSHeapBroker* broker, uint32_t index,
                                     bool serialize);
+  ObjectData* GetOwnConstantProperty(JSHeapBroker* broker,
+                                     Representation representation,
+                                     FieldIndex field_index, bool serialize);
 
   // This method is only used to assert our invariants.
   bool cow_or_empty_elements_tenured() const;
@@ -304,6 +313,12 @@ class JSObjectData : public HeapObjectData {
   // non-configurable, or (2) are known not to (possibly they don't exist at
   // all). In case (2), the second pair component is nullptr.
   ZoneVector<std::pair<uint32_t, ObjectData*>> own_constant_elements_;
+  // Properties (keyed properties) that either
+  // (1) are known to exist directly on the object as non-writable and
+  // non-configurable, or (2) are known not to (possibly they don't exist at
+  // all). In case (2), the second pair component is nullptr.
+  ZoneUnorderedMap<FieldIndex, ObjectData*, FieldIndexHasher>
+      own_constant_properties_;
 };
 
 void JSObjectData::SerializeObjectCreateMap(JSHeapBroker* broker) {
@@ -339,6 +354,14 @@ base::Optional<ObjectRef> GetOwnElementFromHeap(JSHeapBroker* broker,
   }
   return base::nullopt;
 }
+
+ObjectRef GetOwnPropertyFromHeap(JSHeapBroker* broker, Handle<Object> receiver,
+                                 Representation representation,
+                                 FieldIndex field_index) {
+  Handle<Object> constant = JSObject::FastPropertyAt(
+      Handle<JSObject>::cast(receiver), representation, field_index);
+  return ObjectRef(broker, constant);
+}
 }  // namespace
 
 ObjectData* JSObjectData::GetOwnConstantElement(JSHeapBroker* broker,
@@ -357,6 +380,27 @@ ObjectData* JSObjectData::GetOwnConstantElement(JSHeapBroker* broker,
       GetOwnElementFromHeap(broker, object(), index, true);
   ObjectData* result = element.has_value() ? element->data() : nullptr;
   own_constant_elements_.push_back({index, result});
+  return result;
+}
+
+ObjectData* JSObjectData::GetOwnConstantProperty(JSHeapBroker* broker,
+                                                 Representation representation,
+                                                 FieldIndex field_index,
+                                                 bool serialize) {
+  auto p = own_constant_properties_.find(field_index);
+  if (p != own_constant_properties_.end()) return p->second;
+
+  if (!serialize) {
+    TRACE_MISSING(broker, "knowledge about property with index "
+                              << field_index.property_index() << " on "
+                              << this);
+    return nullptr;
+  }
+
+  base::Optional<ObjectRef> property =
+      GetOwnPropertyFromHeap(broker, object(), representation, field_index);
+  ObjectData* result = property.has_value() ? property->data() : nullptr;
+  own_constant_properties_.insert(std::make_pair(field_index, result));
   return result;
 }
 
@@ -1258,7 +1302,8 @@ JSObjectData::JSObjectData(JSHeapBroker* broker, ObjectData** storage,
                            Handle<JSObject> object)
     : HeapObjectData(broker, storage, object),
       inobject_fields_(broker->zone()),
-      own_constant_elements_(broker->zone()) {}
+      own_constant_elements_(broker->zone()),
+      own_constant_properties_(broker->zone()) {}
 
 FixedArrayData::FixedArrayData(JSHeapBroker* broker, ObjectData** storage,
                                Handle<FixedArray> object)
@@ -2067,7 +2112,8 @@ JSHeapBroker::JSHeapBroker(Isolate* isolate, Zone* broker_zone,
       array_and_object_prototypes_(zone()),
       tracing_enabled_(tracing_enabled),
       feedback_(zone()),
-      ais_for_loading_then_(zone()) {
+      ais_for_loading_then_(zone()),
+      ais_for_loading_exec_(zone()) {
   // Note that this initialization of the refs_ pointer with the minimal
   // initial capacity is redundant in the normal use case (concurrent
   // compilation enabled, standard objects to be serialized), as the map
@@ -2309,6 +2355,10 @@ void JSHeapBroker::SerializeStandardObjects() {
 ObjectData* JSHeapBroker::GetData(Handle<Object> object) const {
   RefsMap::Entry* entry = refs_->Lookup(object.address());
   return entry ? entry->value : nullptr;
+}
+
+ObjectData* JSHeapBroker::GetData(Object object) {
+  return GetData(handle(object, isolate()));
 }
 
 // clang-format off
@@ -3259,6 +3309,21 @@ base::Optional<ObjectRef> ObjectRef::GetOwnConstantElement(
   return ObjectRef(broker(), element);
 }
 
+base::Optional<ObjectRef> ObjectRef::GetOwnConstantProperty(
+    Representation field_representation, FieldIndex index,
+    bool serialize) const {
+  if (broker()->mode() == JSHeapBroker::kDisabled) {
+    if (!IsJSObject()) return base::nullopt;
+    Handle<Object> constant = JSObject::FastPropertyAt(
+        Handle<JSObject>::cast(object()), field_representation, index);
+    return ObjectRef(broker(), constant);
+  }
+  ObjectData* property = data()->AsJSObject()->GetOwnConstantProperty(
+      broker(), field_representation, index, serialize);
+  if (property == nullptr) return base::nullopt;
+  return ObjectRef(broker(), property);
+}
+
 base::Optional<ObjectRef> JSArrayRef::GetOwnCowElement(uint32_t index,
                                                        bool serialize) const {
   if (broker()->mode() == JSHeapBroker::kDisabled) {
@@ -3331,6 +3396,11 @@ ObjectRef::ObjectRef(JSHeapBroker* broker, Handle<Object> object)
       UNREACHABLE();
   }
   CHECK_WITH_MSG(data_ != nullptr, "Object is not known to the heap broker");
+}
+
+ObjectRef::ObjectRef(JSHeapBroker* broker, Object object) : broker_(broker) {
+  AllowHandleAllocation handle_allocation;
+  *this = ObjectRef(broker, handle(object, broker->isolate()));
 }
 
 namespace {
@@ -4038,6 +4108,26 @@ void JSHeapBroker::CreateAccessInfoForLoadingThen(
         std::make_pair(map, access_info_factory.ComputePropertyAccessInfo(
                                 map.object(), then_string, AccessMode::kLoad)));
   }
+}
+
+PropertyAccessInfo JSHeapBroker::GetAccessInfoForLoadingExec(MapRef map) {
+  auto access_info = ais_for_loading_exec_.find(map);
+  if (access_info == ais_for_loading_exec_.end()) {
+    TRACE_BROKER_MISSING(this,
+                         "access info for property 'exec' on map " << map);
+    return PropertyAccessInfo::Invalid(zone());
+  }
+  return access_info->second;
+}
+
+bool JSHeapBroker::CreateAccessInfoForLoadingExec(MapRef map,
+                                                  PropertyAccessInfo info) {
+  auto access_info = ais_for_loading_exec_.find(map);
+  if (access_info != ais_for_loading_exec_.end()) {
+    return false;
+  }
+  ais_for_loading_exec_.insert(std::make_pair(map, info));
+  return true;
 }
 
 ElementAccessFeedback const* ProcessedFeedback::AsElementAccess() const {

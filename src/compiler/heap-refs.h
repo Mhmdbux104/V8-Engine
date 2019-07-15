@@ -104,6 +104,7 @@ HEAP_BROKER_OBJECT_LIST(FORWARD_DECL)
 class V8_EXPORT_PRIVATE ObjectRef {
  public:
   ObjectRef(JSHeapBroker* broker, Handle<Object> object);
+  ObjectRef(JSHeapBroker* broker, Object object);
   ObjectRef(JSHeapBroker* broker, ObjectData* data)
       : data_(data), broker_(broker) {
     CHECK_NOT_NULL(data_);
@@ -133,6 +134,11 @@ class V8_EXPORT_PRIVATE ObjectRef {
   // property of the object that is non-writable and non-configurable.
   base::Optional<ObjectRef> GetOwnConstantElement(uint32_t index,
                                                   bool serialize = false) const;
+  // Return the property at key {index} if {index} is known to be an own data
+  // property of the object that is non-writable and non-configurable.
+  base::Optional<ObjectRef> GetOwnConstantProperty(
+      Representation field_representation, FieldIndex index,
+      bool serialize = false) const;
 
   Isolate* isolate() const;
 
@@ -227,6 +233,8 @@ class JSObjectRef : public HeapObjectRef {
   using HeapObjectRef::HeapObjectRef;
   Handle<JSObject> object() const;
 
+  // ObjectRef FastPropertyAt(Representation representation,
+  //                          FieldIndex index) const;
   uint64_t RawFastDoublePropertyAsBitsAt(FieldIndex index) const;
   double RawFastDoublePropertyAt(FieldIndex index) const;
   ObjectRef RawFastPropertyAt(FieldIndex index) const;
