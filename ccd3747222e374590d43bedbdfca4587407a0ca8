@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "315c3a05_6d66e67c",
+        "filename": "src/compiler/diamond.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-07-15T09:28:34Z",
+      "side": 0,
+      "message": "I think this could be a \nconst Diamond\u0026\nalso below.",
+      "range": {
+        "startLine": 36,
+        "startChar": 13,
+        "endLine": 36,
+        "endChar": 21
+      },
+      "revId": "ccd3747222e374590d43bedbdfca4587407a0ca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
