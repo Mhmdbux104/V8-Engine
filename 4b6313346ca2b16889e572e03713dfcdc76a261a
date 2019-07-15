@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0f205b01_d3d458c5",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-07-15T16:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c23b757a_8550f664",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f821ecd8_f3bb4bf5",
         "filename": "src/builtins/builtins-regexp-gen.cc",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d7510e6_e8d15ab5",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-07-15T16:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f821ecd8_f3bb4bf5",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "9a6a9227_e48b58c4",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-07-15T16:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8fb957a_ff29f6c8",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c610290c_3d44ae42",
         "filename": "src/builtins/builtins-regexp-gen.cc",
         "patchSetId": 4
@@ -67,6 +121,24 @@
       "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "961ad077_b015c868",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-07-15T16:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c610290c_3d44ae42",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "25462663_ad65f6a6",
+        "filename": "src/codegen/DEPS",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-07-15T16:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9339f353_afbc7283",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab8349fb_6012d1c8",
         "filename": "src/codegen/external-reference.cc",
         "patchSetId": 4
@@ -98,6 +188,24 @@
       "writtenOn": "2019-07-15T09:22:26Z",
       "side": 1,
       "message": "nit: The name could be a bit more descriptive (match is confusing because there\u0027s also a \u0027match\u0027 builtin). Perhaps something like re_interpreter_exec? Or for consistency with other external refs, name it re_function_name_as_lower_case.\n\nIn a follow-up refactoring perhaps the \u0027Match\u0027 methods could be renamed.",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e225af5d_cc990750",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-07-15T16:38:19Z",
+      "side": 1,
+      "message": "Renamed to re_native_match.\nSo you suggest to generally rename IrregexpInterpreter::Match to something like IrregexpInterpreter::InterpreterExec?",
+      "parentUuid": "ab8349fb_6012d1c8",
       "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "a5357327_9a779314",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-07-15T16:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8b5193d_1938a8c1",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50e49af5_18b337f0",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 4
@@ -135,6 +261,24 @@
       "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95f9f2cc_42bc6fc6",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-07-15T16:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50e49af5_18b337f0",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "fa036ffb_8d0070e2",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-07-15T16:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdb2bab4_496db346",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d2be6be_d151aaf9",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 4
@@ -169,6 +331,24 @@
       "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbbbdcc5_9c6f3878",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-07-15T16:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d2be6be_d151aaf9",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "cafeb230_c364d6ae",
+        "filename": "src/regexp/regexp-interpreter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-07-15T16:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed0e9bab_dc85b41e",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "163598dc_dac3f945",
         "filename": "src/regexp/regexp-interpreter.h",
         "patchSetId": 4
@@ -203,6 +401,24 @@
       "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0fa6d63_5488dd27",
+        "filename": "src/regexp/regexp-interpreter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-07-15T16:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "163598dc_dac3f945",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -223,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "55d984e4_3528207e",
+        "filename": "src/regexp/regexp-interpreter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-07-15T16:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86ef5ac8_6739e115",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc1f701f_3df5fb6c",
         "filename": "src/regexp/regexp-interpreter.h",
         "patchSetId": 4
@@ -234,6 +468,24 @@
       "writtenOn": "2019-07-15T09:22:26Z",
       "side": 1,
       "message": "Nit: Looking at this now, I\u0027d keep it as just \u0027Match\u0027.",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9ab2718_2550e4fe",
+        "filename": "src/regexp/regexp-interpreter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-07-15T16:38:19Z",
+      "side": 1,
+      "message": "I had to rename this method because creating an external reference to an overloaded method doesn\u0027t work (at least I didn\u0027t find out how).",
+      "parentUuid": "cc1f701f_3df5fb6c",
       "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -257,6 +509,24 @@
     },
     {
       "key": {
+        "uuid": "d0b0f038_cefe316e",
+        "filename": "src/regexp/regexp-macro-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-07-15T16:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c543f1aa_fdb352c1",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f908c46_bea5cbee",
         "filename": "src/regexp/regexp-macro-assembler.cc",
         "patchSetId": 4
@@ -274,6 +544,24 @@
     },
     {
       "key": {
+        "uuid": "570d756c_fa857513",
+        "filename": "src/regexp/regexp-macro-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-07-15T16:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f908c46_bea5cbee",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "352b0d26_55c6f95b",
         "filename": "src/regexp/regexp-macro-assembler.cc",
         "patchSetId": 4
@@ -285,6 +573,24 @@
       "writtenOn": "2019-07-15T09:22:26Z",
       "side": 1,
       "message": "To clarify, we should either mention that this is only called if the stack guard has already been hit, i.e. InterruptRequested should always return true. We could also DCHECK that. Otherwise it\u0027s confusing why we always return EXCEPTION/RETRY from this method.",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06726738_ca7bae47",
+        "filename": "src/regexp/regexp-macro-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-07-15T16:38:19Z",
+      "side": 1,
+      "message": "IMO the second way mentioned (\"The stack guard was used to interrupt execution for another purpose\") already makes this clear or am I misinterpreting it?\nAdded DCHECK",
+      "parentUuid": "352b0d26_55c6f95b",
       "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -308,6 +614,24 @@
     },
     {
       "key": {
+        "uuid": "df1a3537_d1180c66",
+        "filename": "src/regexp/regexp-macro-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-07-15T16:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4052c2b7_e5ed61c2",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d63e79d2_479af3c1",
         "filename": "src/regexp/regexp.h",
         "patchSetId": 4
@@ -325,6 +649,24 @@
     },
     {
       "key": {
+        "uuid": "4c468503_7263c51a",
+        "filename": "src/regexp/regexp.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-07-15T16:38:19Z",
+      "side": 1,
+      "message": "Done\nAlso renamed CallFrom to CallOrigin as you named it in Suggestion2. I think it fits better.",
+      "parentUuid": "d63e79d2_479af3c1",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5af5e60f_e730da53",
         "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
         "patchSetId": 4
@@ -339,6 +681,24 @@
       "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b7b70ce_a42732af",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-07-15T16:38:19Z",
+      "side": 1,
+      "message": "Done for all architectures.",
+      "parentUuid": "5af5e60f_e730da53",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
