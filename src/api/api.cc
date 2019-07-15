@@ -2051,6 +2051,7 @@ ScriptCompiler::StreamedSource::~StreamedSource() = default;
 Local<Script> UnboundScript::BindToCurrentContext() {
   auto function_info =
       i::Handle<i::SharedFunctionInfo>::cast(Utils::OpenHandle(this));
+  CHECK(!function_info->is_wrapped());
   i::Isolate* isolate = function_info->GetIsolate();
   i::Handle<i::JSFunction> function =
       isolate->factory()->NewFunctionFromSharedFunctionInfo(
@@ -4932,6 +4933,15 @@ Local<v8::Value> Function::GetBoundFunction() const {
     return Utils::CallableToLocal(bound_target_function);
   }
   return v8::Undefined(reinterpret_cast<v8::Isolate*>(self->GetIsolate()));
+}
+
+// static
+Local<ScriptOrModule> Function::GetScriptOrModule() const {
+  auto self = i::Handle<i::JSFunction>::cast(Utils::OpenHandle(this));
+  i::Handle<i::SharedFunctionInfo> shared(self->shared(), self->GetIsolate());
+  i::Handle<i::Script> script(i::Script::cast(shared->script()),
+                              self->GetIsolate());
+  return ToApiHandle<ScriptOrModule>(script);
 }
 
 int Name::GetIdentityHash() {
