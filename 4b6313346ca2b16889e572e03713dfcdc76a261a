@@ -1,0 +1,344 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c23b757a_8550f664",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-15T09:22:26Z",
+      "side": 1,
+      "message": "\u0027direct\u0027 may be a bit misleading since the normal jit case is also a direct call. What about e.g. \u0027interpreted\u0027?",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f821ecd8_f3bb4bf5",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-15T09:22:26Z",
+      "side": 1,
+      "message": "\u0027.\u0027",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8fb957a_ff29f6c8",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-15T09:22:26Z",
+      "side": 1,
+      "message": "Let\u0027s update the signature of NativeMatch to match the call:\n\n- explicitly set the size of IrregexpInterpreter::Result to int32_t.\n- arg4 (start_position) as int32_t.",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c610290c_3d44ae42",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-15T09:22:26Z",
+      "side": 1,
+      "message": "This part of the comment doesn\u0027t make sense for the interpreter.",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9339f353_afbc7283",
+        "filename": "src/codegen/DEPS",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-15T09:22:26Z",
+      "side": 1,
+      "message": "nit: like elsewhere, comments should usually be full sentences, capitalize the first word and end with \u0027.\u0027.\n\nnit2: put this before the other entry to alpha-sort the list.",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab8349fb_6012d1c8",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-15T09:22:26Z",
+      "side": 1,
+      "message": "nit: The name could be a bit more descriptive (match is confusing because there\u0027s also a \u0027match\u0027 builtin). Perhaps something like re_interpreter_exec? Or for consistency with other external refs, name it re_function_name_as_lower_case.\n\nIn a follow-up refactoring perhaps the \u0027Match\u0027 methods could be renamed.",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8b5193d_1938a8c1",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-15T09:22:26Z",
+      "side": 1,
+      "message": "necessary",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50e49af5_18b337f0",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-15T09:22:26Z",
+      "side": 1,
+      "message": "nit: End sentences with a \u0027.\u0027. ;)",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdb2bab4_496db346",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-15T09:22:26Z",
+      "side": 1,
+      "message": "Suggestion: Let\u0027s be extra defensive here: DisallowHeapAllocation \u0026 DisallowJavascriptExecution scopes, DCHECK_NOT_NULL for isolate and registers. Perhaps also mention this is called through an external reference from the RegExpExecInternal builtin.",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d2be6be_d151aaf9",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-15T09:22:26Z",
+      "side": 1,
+      "message": "nit: the DCHECK in Match seems enough, we can remove it from here and line 688.",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed0e9bab_dc85b41e",
+        "filename": "src/regexp/regexp-interpreter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-15T09:22:26Z",
+      "side": 1,
+      "message": "Just noticed, since we\u0027re modifying this file could we inherit from AllStatic here?",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "163598dc_dac3f945",
+        "filename": "src/regexp/regexp-interpreter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-15T09:22:26Z",
+      "side": 1,
+      "message": "nit: Add a period \u0027.\u0027 here and below.",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86ef5ac8_6739e115",
+        "filename": "src/regexp/regexp-interpreter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-15T09:22:26Z",
+      "side": 1,
+      "message": "Question: could we do this in C instead of the builtin or did we lose information along the way?",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc1f701f_3df5fb6c",
+        "filename": "src/regexp/regexp-interpreter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-15T09:22:26Z",
+      "side": 1,
+      "message": "Nit: Looking at this now, I\u0027d keep it as just \u0027Match\u0027.",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c543f1aa_fdb352c1",
+        "filename": "src/regexp/regexp-macro-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-15T09:22:26Z",
+      "side": 1,
+      "message": "Nit: Can we use the enum type here? (we\u0027d have to define it with a fixed \u0027int\u0027 size.)",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f908c46_bea5cbee",
+        "filename": "src/regexp/regexp-macro-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-15T09:22:26Z",
+      "side": 1,
+      "message": "nit: move this e.g. to just after line 158 (it\u0027s not used earlier).",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "352b0d26_55c6f95b",
+        "filename": "src/regexp/regexp-macro-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-15T09:22:26Z",
+      "side": 1,
+      "message": "To clarify, we should either mention that this is only called if the stack guard has already been hit, i.e. InterruptRequested should always return true. We could also DCHECK that. Otherwise it\u0027s confusing why we always return EXCEPTION/RETRY from this method.",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4052c2b7_e5ed61c2",
+        "filename": "src/regexp/regexp-macro-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-15T09:22:26Z",
+      "side": 1,
+      "message": "Mentioned elsewhere, let\u0027s just reuse the enum type defined in RegExp here.",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d63e79d2_479af3c1",
+        "filename": "src/regexp/regexp.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-15T09:22:26Z",
+      "side": 1,
+      "message": "Suggestion: Unless we need them, remove these int constants and just specify 0/1 in the enum below. I\u0027d also prefer kCallFromRuntime / kCallFromJs (or just kFromRuntime / kFromJs) as the enum values since they\u0027re easier to read at the callsite. \n\nSuggestion2: Just RegExp::CallOrigin would be enough as a name (we don\u0027t need to \u0027Irregexp\u0027 prefix). \n\nFinally, I don\u0027t think we need the decoupling in interpreter / masm where we redefine an own internal enum. We had this for IrregexpResult below because internally we have a \u0027retry\u0027 result that is not exposed externally, but we don\u0027t need that for CallFrom.",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5af5e60f_e730da53",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-15T09:22:26Z",
+      "side": 1,
+      "message": "Suggestion: Cast to RegExp::IrregexpCallFrom",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
