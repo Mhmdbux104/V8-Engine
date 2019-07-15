@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81cdddae_47f532e0",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-07-15T13:54:38Z",
+      "side": 1,
+      "message": "What about BigInt type check here?",
+      "range": {
+        "startLine": 475,
+        "startChar": 13,
+        "endLine": 475,
+        "endChar": 68
+      },
+      "revId": "9f89fb882058ed887d9a58c3739b38c09d8e8566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
