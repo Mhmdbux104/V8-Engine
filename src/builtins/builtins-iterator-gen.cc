@@ -199,6 +199,59 @@ void IteratorBuiltinsAssembler::IteratorCloseOnException(
   Unreachable();
 }
 
+TNode<Object> IteratorBuiltinsAssembler::IteratorClose(
+    Node* context, const IteratorRecord& iterator, Node* completion) {
+  TVARIABLE(Object, var_result, Cast(completion));
+  Label return_result(this, &var_result, Label::kDeferred),
+      return_completion(this, &var_result),
+      result_not_object(this, &var_result, Label::kDeferred);
+
+  // 1. Assert: Type(iteratorRecord.[[Iterator]]) is Object.
+  CSA_ASSERT(this, IsJSReceiver(iterator.object));
+  // 2. Assert: completion is a Completion Record.
+
+  // 3. Let iterator be iteratorRecord.[[Iterator]].
+  // 4. Let return be ? GetMethod(iterator, "return").
+  Node* method =
+      GetProperty(context, iterator.object, factory()->return_string());
+  GotoIfException(method, &return_completion);
+
+  // 5. If return is undefined, return Completion(completion).
+  GotoIf(Word32Or(IsUndefined(method), IsNull(method)), &return_completion);
+  // 6. Let innerResult be Call(return, iterator).
+  Node* inner_result =
+      CallJS(CodeFactory::Call(isolate()), context, method, iterator.object);
+  // 7. If completion.[[Type]] is throw, return Completion(completion).
+  // GotoIfException(completion, &return_completion);
+  // 8. If innerResult.[[Type]] is throw, return Completion(innerResult).
+  GotoIfException(inner_result, &return_result);
+
+  // 9. If Type(innerResult.[[Value]]) is not Object, throw a TypeError
+  // exception.
+  GotoIfNot(IsJSReceiver(inner_result), &result_not_object);
+
+  // 10. Return Completion(completion).
+  Goto(&return_completion);
+
+  BIND(&result_not_object);
+  {
+    var_result = Cast(inner_result);
+    Node* ret = CallRuntime(Runtime::kThrowIteratorResultNotAnObject, context,
+                            inner_result);
+    GotoIfException(ret, &return_result);
+    Unreachable();
+  }
+
+  BIND(&return_result);
+  {
+    var_result = Cast(inner_result);
+    Goto(&return_completion);
+  }
+
+  BIND(&return_completion);
+  return var_result.value();
+}
+
 TNode<JSArray> IteratorBuiltinsAssembler::IterableToList(
     TNode<Context> context, TNode<Object> iterable, TNode<Object> iterator_fn) {
   // 1. Let iteratorRecord be ? GetIterator(items, method).

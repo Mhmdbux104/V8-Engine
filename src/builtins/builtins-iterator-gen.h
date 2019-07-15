@@ -62,6 +62,8 @@ class IteratorBuiltinsAssembler : public CodeStubAssembler {
                                 Label* if_exception, Variable* exception);
   void IteratorCloseOnException(Node* context, const IteratorRecord& iterator,
                                 TNode<Object> exception);
+  TNode<Object> IteratorClose(Node* context, const IteratorRecord& iterator,
+                              Node* completion);
 
   // #sec-iterabletolist
   // Build a JSArray by iterating over {iterable} using {iterator_fn},
