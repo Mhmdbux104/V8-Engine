@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4837cf3_59b41e1a",
+        "filename": "src/diagnostics/unwinding-info-win64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1177474
+      },
+      "writtenOn": "2019-07-15T11:26:28Z",
+      "side": 1,
+      "message": "Perhaps you meant static_cast?",
+      "range": {
+        "startLine": 32,
+        "startChar": 43,
+        "endLine": 32,
+        "endChar": 53
+      },
+      "revId": "8912c76296b7c9ff379d157f1817dc25b4a5bddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
