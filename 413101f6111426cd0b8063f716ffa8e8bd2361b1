@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66c94724_47e64311",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-15T10:25:08Z",
+      "side": 1,
+      "message": "Use SpaceIterator",
+      "range": {
+        "startLine": 1111,
+        "startChar": 2,
+        "endLine": 1111,
+        "endChar": 51
+      },
+      "revId": "413101f6111426cd0b8063f716ffa8e8bd2361b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "059e1a8d_284404b0",
+        "filename": "src/heap/invalidated-slots-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-15T10:25:08Z",
+      "side": 1,
+      "message": "This case should be unreachable.\n\nOtherwise, we would have an object that is dead but there is another object allocated over the end of the current object. That is not possible because we are currently sweeping the page and new objects cannot be allocated in righ-trimmed areas.",
+      "range": {
+        "startLine": 89,
+        "startChar": 7,
+        "endLine": 100,
+        "endChar": 40
+      },
+      "revId": "413101f6111426cd0b8063f716ffa8e8bd2361b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60d90f65_d565631d",
+        "filename": "src/heap/invalidated-slots-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-15T10:25:08Z",
+      "side": 1,
+      "message": "Maybe add a comment that this case is possible if an object was right-trimmed.",
+      "range": {
+        "startLine": 104,
+        "startChar": 6,
+        "endLine": 104,
+        "endChar": 67
+      },
+      "revId": "413101f6111426cd0b8063f716ffa8e8bd2361b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe96a116_c6d263ab",
+        "filename": "src/heap/invalidated-slots-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-15T10:25:08Z",
+      "side": 1,
+      "message": "Assert that this is not possible.",
+      "range": {
+        "startLine": 109,
+        "startChar": 8,
+        "endLine": 115,
+        "endChar": 40
+      },
+      "revId": "413101f6111426cd0b8063f716ffa8e8bd2361b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
