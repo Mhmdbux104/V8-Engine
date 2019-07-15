@@ -314,6 +314,30 @@
       "revId": "2fe5149bc5c26365fc5035464c4ef6542c1cfe9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d80b77f7_b6e49e4b",
+        "filename": "src/builtins/reflect.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-15T11:18:26Z",
+      "side": 1,
+      "message": "No, thrown JS exceptions don\u0027t need an \u0027otherwise\u0027 in Torque. In fact they don\u0027t need any special handling unless you need to catch/handle them in some way. By default they act just like standard JS exceptions, i.e. look up and jump to the top handler (for example, here it would start looking for a catch or finally block in the calling function).\n\n\u0027otherwise\u0027 is just a Torque-ish for what used to be \u0027passing a label to a macro\u0027 in CSA.",
+      "parentUuid": "e66c0d0e_1fdd4b52",
+      "range": {
+        "startLine": 62,
+        "startChar": 23,
+        "endLine": 62,
+        "endChar": 29
+      },
+      "revId": "2fe5149bc5c26365fc5035464c4ef6542c1cfe9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
