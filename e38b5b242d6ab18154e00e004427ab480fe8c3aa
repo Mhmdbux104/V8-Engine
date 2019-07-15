@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a2749b85_5ddfcd10",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1198,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-07-15T17:25:15Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "6c292211_eccf9eeb",
+      "range": {
+        "startLine": 1196,
+        "startChar": 0,
+        "endLine": 1198,
+        "endChar": 6
+      },
+      "revId": "e38b5b242d6ab18154e00e004427ab480fe8c3aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aa7db3c4_a6c204a4",
         "filename": "src/deoptimizer/deoptimizer.cc",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2019-07-15T08:43:26Z",
       "side": 1,
       "message": "I am not too happy about the ifdefs - could we perhaps factor the helpers out into deoptimizer-arm64.cc (and have the ifdefs there)?\n\nOr perhaps have pointer-authentication.h that would contain the Sign and Authenticate primitives (and compile to identity if ENABLE_CONTROL_FLOW_INTEGRITY is not defined)?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 33
+      },
+      "revId": "e38b5b242d6ab18154e00e004427ab480fe8c3aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaa9bc7a_6505f5c8",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-07-15T17:25:15Z",
+      "side": 1,
+      "message": "+1, we shouldn\u0027t have architecture specific headers in here.",
+      "parentUuid": "aa7db3c4_a6c204a4",
       "range": {
         "startLine": 29,
         "startChar": 0,
@@ -94,6 +142,23 @@
     },
     {
       "key": {
+        "uuid": "dcaafff2_bdd65d6e",
+        "filename": "src/execution/arm64/pointer-auth-utils-arm64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-07-15T17:25:15Z",
+      "side": 1,
+      "message": "Do these need to be macros or could they be an inline function?",
+      "revId": "e38b5b242d6ab18154e00e004427ab480fe8c3aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "69d8bffb_e9d0c16e",
         "filename": "src/execution/frames.cc",
         "patchSetId": 4
@@ -111,6 +176,57 @@
         "endLine": 493,
         "endChar": 44
       },
+      "revId": "e38b5b242d6ab18154e00e004427ab480fe8c3aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50157d24_6f7f0749",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-07-15T17:25:15Z",
+      "side": 1,
+      "message": "Can you move the inlined code to frames-inl.h since it\u0027s more than a simple getter now.",
+      "revId": "e38b5b242d6ab18154e00e004427ab480fe8c3aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e70d5e9_370b2698",
+        "filename": "src/regexp/regexp-macro-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-07-15T17:25:15Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "e38b5b242d6ab18154e00e004427ab480fe8c3aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c8c22b7_390ca573",
+        "filename": "src/regexp/regexp-macro-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-07-15T17:25:15Z",
+      "side": 1,
+      "message": "TODO here too please.",
       "revId": "e38b5b242d6ab18154e00e004427ab480fe8c3aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
