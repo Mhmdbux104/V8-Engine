@@ -248,6 +248,30 @@
       "revId": "2fe5149bc5c26365fc5035464c4ef6542c1cfe9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c576795d_10f17b98",
+        "filename": "src/builtins/reflect.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-15T05:55:22Z",
+      "side": 1,
+      "message": "I think it can; it calls various ToString methods, particularly Builtins::kNonPrimitiveToPrimitive_String which can call into user JS. Most ToX methods are usually suspects for calling into user JS (ToString, ToLength, ...).\n\nMaya why did you ask?",
+      "parentUuid": "354acfc3_cab37b02",
+      "range": {
+        "startLine": 62,
+        "startChar": 23,
+        "endLine": 62,
+        "endChar": 29
+      },
+      "revId": "2fe5149bc5c26365fc5035464c4ef6542c1cfe9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
