@@ -4934,6 +4934,15 @@ Local<v8::Value> Function::GetBoundFunction() const {
   return v8::Undefined(reinterpret_cast<v8::Isolate*>(self->GetIsolate()));
 }
 
+// static
+Local<ScriptOrModule> Function::GetScriptOrModule() const {
+  auto self = i::Handle<i::JSFunction>::cast(Utils::OpenHandle(this));
+  i::Handle<i::SharedFunctionInfo> shared(self->shared(), self->GetIsolate());
+  i::Handle<i::Script> script(i::Script::cast(shared->script()),
+                              self->GetIsolate());
+  return ToApiHandle<ScriptOrModule>(script);
+}
+
 int Name::GetIdentityHash() {
   auto self = Utils::OpenHandle(this);
   return static_cast<int>(self->Hash());

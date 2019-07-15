@@ -4150,6 +4150,11 @@ class V8_EXPORT Function : public Object {
    */
   Local<Value> GetBoundFunction() const;
 
+  /**
+   * Returns the associated ScriptOrModule for this function.
+   */
+  Local<ScriptOrModule> GetScriptOrModule() const;
+
   ScriptOrigin GetScriptOrigin() const;
   V8_INLINE static Function* Cast(Value* obj);
   static const int kLineOffsetNotFound;
