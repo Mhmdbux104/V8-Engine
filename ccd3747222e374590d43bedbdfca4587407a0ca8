@@ -22,6 +22,30 @@
       "revId": "ccd3747222e374590d43bedbdfca4587407a0ca8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a5c74b5_e1b39ec8",
+        "filename": "src/compiler/diamond.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-15T09:52:59Z",
+      "side": 0,
+      "message": "you\u0027re right, thanks",
+      "parentUuid": "315c3a05_6d66e67c",
+      "range": {
+        "startLine": 36,
+        "startChar": 13,
+        "endLine": 36,
+        "endChar": 21
+      },
+      "revId": "ccd3747222e374590d43bedbdfca4587407a0ca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
