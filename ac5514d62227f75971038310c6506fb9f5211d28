@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95c121c1_0a78dc76",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3915,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-15T10:52:38Z",
+      "side": 1,
+      "message": "Nit: Rename to something bytecode array related please, e.g. bytecode_array_data.",
+      "range": {
+        "startLine": 3915,
+        "startChar": 14,
+        "endLine": 3915,
+        "endChar": 18
+      },
+      "revId": "ac5514d62227f75971038310c6506fb9f5211d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
