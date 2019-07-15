@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1af521c_16319953",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-07-15T11:47:52Z",
+      "side": 0,
+      "message": "For the record: This worked because the addition nukes the upper word through SXTW in the source operand.",
+      "range": {
+        "startLine": 1045,
+        "startChar": 11,
+        "endLine": 1045,
+        "endChar": 51
+      },
+      "revId": "91154b3706d09f7c584032ab0c3faf4a93909756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
