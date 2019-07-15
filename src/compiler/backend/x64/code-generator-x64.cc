@@ -1054,6 +1054,9 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       DCHECK_EQ(i.OutputRegister(), i.InputRegister(0));
       __ andq(i.InputRegister(0), kSpeculationPoisonRegister);
       break;
+    case kMFence:
+      __ mfence();
+      break;
     case kLFence:
       __ lfence();
       break;

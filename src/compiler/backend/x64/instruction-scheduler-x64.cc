@@ -343,6 +343,7 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kX64Poke:
       return kHasSideEffect;
 
+    case kMFence:
     case kLFence:
       return kHasSideEffect;
 

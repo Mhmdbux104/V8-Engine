@@ -58,6 +58,7 @@ namespace compiler {
   V(X64Popcnt32)                          \
   V(X64Bswap)                             \
   V(X64Bswap32)                           \
+  V(MFence)                               \
   V(LFence)                               \
   V(SSEFloat32Cmp)                        \
   V(SSEFloat32Add)                        \
