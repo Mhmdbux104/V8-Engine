@@ -6,6 +6,7 @@
 
 #include <sstream>
 
+#include "src/compiler/compilation-dependencies.h"
 #include "src/compiler/js-heap-broker.h"
 #include "src/compiler/vector-slot-pair.h"
 #include "src/handles/handles-inl.h"
@@ -1204,6 +1205,14 @@ void SerializerForBackgroundCompilation::ProcessBuiltinCall(
         ProcessHintsForPromiseResolve(resolution_hints);
       }
       break;
+    case Builtins::kRegExpPrototypeTest: {
+      // For JSCallReducer::ReduceRegExpPrototypeTest.
+      if (arguments.size() >= 1) {
+        Hints const& regexp_hints = arguments[0];
+        ProcessMapHintsForRegExp(regexp_hints);
+      }
+      break;
+    }
     default:
       break;
   }
@@ -1238,6 +1247,49 @@ void SerializerForBackgroundCompilation::ProcessMapHintsForPromises(
   for (auto map : receiver_hints.maps()) {
     if (!map->IsJSPromiseMap()) continue;
     MapRef(broker(), map).SerializePrototype();
+  }
+}
+
+void SerializeAccessInfoForHolder(JSHeapBroker* broker, Handle<JSObject> holder,
+                                  PropertyAccessInfo ai) {
+  // Protecting the exec method change in the holder is done in the
+  // AccessInfo. We only serialize it here.
+  JSObjectRef holder_ref(broker, holder);
+  holder_ref.GetOwnProperty(ai.field_representation(), ai.field_index(), true);
+}
+
+PropertyAccessInfo SerializerForBackgroundCompilation::CreateAccessInfoForMap(
+    MapRef map) {
+  PropertyAccessInfo ai_exec =
+      broker()->CreateAccessInfoForLoadingExec(map, dependencies());
+
+  if (ai_exec.IsDataConstant()) {
+    Handle<JSObject> holder;
+    // The property is on the prototype chain.
+    if (ai_exec.holder().ToHandle(&holder)) {
+      SerializeAccessInfoForHolder(broker(), holder, ai_exec);
+    }
+  }
+  return ai_exec;
+}
+
+void SerializerForBackgroundCompilation::ProcessMapHintsForRegExp(
+    Hints const& regexp_hints) {
+  for (auto hint : regexp_hints.constants()) {
+    if (!hint->IsJSRegExp()) continue;
+    Handle<JSObject> regexp(Handle<JSObject>::cast(hint));
+    PropertyAccessInfo ai_exec =
+        CreateAccessInfoForMap(MapRef(broker(), regexp->map()));
+    Handle<JSObject> holder;
+    // The property is on the object itself.
+    if (ai_exec.IsDataConstant() && !ai_exec.holder().ToHandle(&holder)) {
+      SerializeAccessInfoForHolder(broker(), regexp, ai_exec);
+    }
+  }
+
+  for (auto map : regexp_hints.maps()) {
+    if (!map->IsJSRegExp()) continue;
+    CreateAccessInfoForMap(MapRef(broker(), map));
   }
 }
 
