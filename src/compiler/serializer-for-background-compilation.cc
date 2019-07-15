@@ -6,6 +6,7 @@
 
 #include <sstream>
 
+#include "src/compiler/compilation-dependencies.h"
 #include "src/compiler/js-heap-broker.h"
 #include "src/compiler/vector-slot-pair.h"
 #include "src/handles/handles-inl.h"
@@ -1204,6 +1205,14 @@ void SerializerForBackgroundCompilation::ProcessBuiltinCall(
         ProcessHintsForPromiseResolve(resolution_hints);
       }
       break;
+    case Builtins::kRegExpPrototypeTest: {
+      // For JSCallReducer::ReduceRegExpPrototypeTest.
+      if (arguments.size() >= 1) {
+        Hints const& regexp_hints = arguments[0];
+        ProcessMapHintsForRegExp(regexp_hints);
+      }
+      break;
+    }
     default:
       break;
   }
@@ -1238,6 +1247,51 @@ void SerializerForBackgroundCompilation::ProcessMapHintsForPromises(
   for (auto map : receiver_hints.maps()) {
     if (!map->IsJSPromiseMap()) continue;
     MapRef(broker(), map).SerializePrototype();
+  }
+}
+
+void SerializeAccessInfoForHolder(JSHeapBroker* broker, Handle<JSObject> holder,
+                                  PropertyAccessInfo ai) {
+  // Protecting the exec method change in the holder is done in the
+  // AccessInfo. We only serialize it here.
+  JSObjectRef holder_ref(broker, holder);
+  holder_ref.GetOwnProperty(ai.field_representation(), ai.field_index(), true);
+}
+
+void SerializerForBackgroundCompilation::ProcessMapHintsForRegExp(
+    Hints const& regexp_hints) {
+  std::vector<Handle<Map>> regexp_maps;
+  std::vector<MapRef> regexp_maprefs;
+  for (auto hint : regexp_hints.constants()) {
+    if (!hint->IsJSRegExp()) continue;
+    Handle<JSReceiver> regexp(Handle<JSReceiver>::cast(hint));
+    regexp_maps.push_back(handle(regexp->map(), broker()->isolate()));
+    regexp_maprefs.push_back(MapRef(broker(), regexp_maps.back()));
+  }
+
+  for (auto map : regexp_hints.maps()) {
+    if (!map->IsJSRegExp()) continue;
+    regexp_maps.push_back(map);
+    regexp_maprefs.push_back(MapRef(broker(), map));
+  }
+
+  for (auto ref : regexp_maprefs) {
+    PropertyAccessInfo ai_exec =
+        broker()->CreateAccessInfoForLoadingExec(ref, dependencies());
+
+    if (ai_exec.IsDataConstant()) {
+      Handle<JSObject> holder;
+      // Do not reduce if the exec method is not on the prototype chain.
+      if (!ai_exec.holder().ToHandle(&holder)) {
+        for (auto hint : regexp_hints.constants()) {
+          if (!hint->IsJSRegExp()) continue;
+          Handle<JSObject> regexp(Handle<JSObject>::cast(hint));
+          SerializeAccessInfoForHolder(broker(), regexp, ai_exec);
+        }
+      } else {
+        SerializeAccessInfoForHolder(broker(), holder, ai_exec);
+      }
+    }
   }
 }
 
