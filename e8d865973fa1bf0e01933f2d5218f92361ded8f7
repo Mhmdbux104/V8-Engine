@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd58a00d_c9a64462",
+        "filename": "src/parsing/expression-scope.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-07-15T07:50:53Z",
+      "side": 1,
+      "message": "I\u0027m wondering, rather than trying to guess here based on the next variable, could we add code in ClassifyArrowParameter to save the initializer position as end_position() for all variables that were tracked since the last time ClassifyArrowParameter was called? That should have the same effect as setting the initializer position as the comma for the parameter variables. WDYT?",
+      "range": {
+        "startLine": 700,
+        "startChar": 6,
+        "endLine": 701,
+        "endChar": 76
+      },
+      "revId": "e8d865973fa1bf0e01933f2d5218f92361ded8f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
