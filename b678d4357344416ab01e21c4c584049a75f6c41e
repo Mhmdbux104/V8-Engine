@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e35e5c13_5f2bfb9b",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-07-15T10:36:06Z",
+      "side": 1,
+      "message": "You should be able to check both this and IsJSObjectMap with one branch. You actually need LAST_CUSTOM_ELEMENTS_RECEIVER instead of LAST_SPECIAL_RECEIVER_TYPE (IsCustomElementsReceiverInstanceType). You could simply Check that not being a customelements receiver instance type implies being a JSObject.",
+      "revId": "b678d4357344416ab01e21c4c584049a75f6c41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
