@@ -194,7 +194,8 @@ DebugEvaluate::ContextBuilder::ContextBuilder(Isolate* isolate,
     if (scope_iterator_.HasContext()) {
       context_chain_element.wrapped_context = scope_iterator_.CurrentContext();
     }
-    if (scope_type == ScopeIterator::ScopeTypeLocal) {
+    if (scope_type == ScopeIterator::ScopeTypeLocal &&
+        !scope_iterator_.CanResolveAllVariablesDynamically()) {
       context_chain_element.whitelist = scope_iterator_.GetNonLocals();
     }
     context_chain_.push_back(context_chain_element);

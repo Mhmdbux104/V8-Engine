@@ -455,6 +455,10 @@ bool ScopeIterator::SetVariableValue(Handle<String> name,
 
 Handle<StringSet> ScopeIterator::GetNonLocals() { return non_locals_; }
 
+bool ScopeIterator::CanResolveAllVariablesDynamically() const {
+  return info_->literal()->scope()->inner_scope_calls_eval();
+}
+
 #ifdef DEBUG
 // Debug print of the content of the current scope.
 void ScopeIterator::DebugPrint() {

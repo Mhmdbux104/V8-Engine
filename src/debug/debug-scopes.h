@@ -80,6 +80,11 @@ class ScopeIterator {
   // Populate the set with collected non-local variable names.
   Handle<StringSet> GetNonLocals();
 
+  // Returns whether variable resolution for any variable name will be correct.
+  // This is the case if there is a call to eval, which forces all variables
+  // along the scope chain to be context-allocated.
+  bool CanResolveAllVariablesDynamically() const;
+
   // Similar to JSFunction::GetName return the function's name or it's inferred
   // name.
   Handle<Object> GetFunctionDebugName() const;
