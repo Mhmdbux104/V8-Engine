@@ -441,6 +441,8 @@ class Analysis : public NodeVisitor {
   FOR_EACH_NODE_TYPE(DECLARE_VISIT)
 #undef DECLARE_VISIT
   void VisitLoopChoice(LoopChoiceNode* that) override;
+  void VisitNegativeLookaroundChoice(
+      NegativeLookaroundChoiceNode* that) override;
 
   bool has_failed() { return error_message_ != nullptr; }
   const char* error_message() {

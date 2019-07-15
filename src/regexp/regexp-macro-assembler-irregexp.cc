@@ -206,11 +206,11 @@ void RegExpMacroAssemblerIrregexp::CheckGreedyLoop(
   EmitOrLink(on_tos_equals_current_position);
 }
 
-
 void RegExpMacroAssemblerIrregexp::LoadCurrentCharacter(int cp_offset,
                                                         Label* on_failure,
                                                         bool check_bounds,
-                                                        int characters) {
+                                                        int characters,
+                                                        int eats_at_least) {
   DCHECK_LE(kMinCPOffset, cp_offset);
   DCHECK_GE(kMaxCPOffset, cp_offset);
   int bytecode;
@@ -236,7 +236,6 @@ void RegExpMacroAssemblerIrregexp::LoadCurrentCharacter(int cp_offset,
   Emit(bytecode, cp_offset);
   if (check_bounds) EmitOrLink(on_failure);
 }
-
 
 void RegExpMacroAssemblerIrregexp::CheckCharacterLT(uc16 limit,
                                                     Label* on_less) {
