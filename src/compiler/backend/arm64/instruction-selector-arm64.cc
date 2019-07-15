@@ -540,6 +540,18 @@ void InstructionSelector::VisitAbortCSAAssert(Node* node) {
   Emit(kArchAbortCSAAssert, g.NoOutput(), g.UseFixed(node->InputAt(0), x1));
 }
 
+void EmitLoadWithPoisonIfNecessary(InstructionSelector* selector, Node* node,
+                                   InstructionCode opcode,
+                                   ImmediateMode immediate_mode,
+                                   MachineRepresentation rep,
+                                   Node* output = nullptr) {
+  if (node->opcode() == IrOpcode::kPoisonedLoad) {
+    CHECK_NE(poisoning_level_, PoisoningMitigationLevel::kDontPoison);
+    opcode |= MiscField::encode(kMemoryAccessPoisoned);
+  }
+  EmitLoad(selector, node, opcode, immediate_mode, rep, output);
+}
+
 void EmitLoad(InstructionSelector* selector, Node* node, InstructionCode opcode,
               ImmediateMode immediate_mode, MachineRepresentation rep,
               Node* output = nullptr) {
@@ -644,12 +656,8 @@ void InstructionSelector::VisitLoad(Node* node) {
     case MachineRepresentation::kNone:
       UNREACHABLE();
   }
-  if (node->opcode() == IrOpcode::kPoisonedLoad) {
-    CHECK_NE(poisoning_level_, PoisoningMitigationLevel::kDontPoison);
-    opcode |= MiscField::encode(kMemoryAccessPoisoned);
-  }
 
-  EmitLoad(this, node, opcode, immediate_mode, rep);
+  EmitLoadWithPoisonIfNecessary(this, node, opcode, immediate_mode, rep);
 }
 
 void InstructionSelector::VisitPoisonedLoad(Node* node) { VisitLoad(node); }
@@ -1646,14 +1654,16 @@ void InstructionSelector::VisitChangeTaggedSignedToCompressedSigned(
 void InstructionSelector::VisitChangeCompressedToTagged(Node* node) {
   Arm64OperandGenerator g(this);
   Node* const value = node->InputAt(0);
-  if (value->opcode() == IrOpcode::kLoad && CanCover(node, value)) {
-    // TODO(v8:7703): Make this work with poisoned loads as well.
+  if ((value->opcode() == IrOpcode::kLoad ||
+       value->opcode() == IrOpcode::kPoisonedLoad) &&
+      CanCover(node, value)) {
     DCHECK_EQ(LoadRepresentationOf(value->op()).representation(),
               MachineRepresentation::kCompressed);
     InstructionCode opcode = kArm64LdrDecompressAnyTagged;
     ImmediateMode immediate_mode = kLoadStoreImm32;
     MachineRepresentation rep = MachineRepresentation::kCompressed;
-    EmitLoad(this, value, opcode, immediate_mode, rep, node);
+    EmitLoadWithPoisonIfNecessary(this, value, opcode, immediate_mode, rep,
+                                  node);
   } else {
     Emit(kArm64DecompressAny, g.DefineAsRegister(node), g.UseRegister(value));
   }
@@ -1663,13 +1673,16 @@ void InstructionSelector::VisitChangeCompressedPointerToTaggedPointer(
     Node* node) {
   Arm64OperandGenerator g(this);
   Node* const value = node->InputAt(0);
-  if (value->opcode() == IrOpcode::kLoad && CanCover(node, value)) {
+  if ((value->opcode() == IrOpcode::kLoad ||
+       value->opcode() == IrOpcode::kPoisonedLoad) &&
+      CanCover(node, value)) {
     DCHECK_EQ(LoadRepresentationOf(value->op()).representation(),
               MachineRepresentation::kCompressedPointer);
     InstructionCode opcode = kArm64LdrDecompressTaggedPointer;
     ImmediateMode immediate_mode = kLoadStoreImm32;
     MachineRepresentation rep = MachineRepresentation::kCompressedPointer;
-    EmitLoad(this, value, opcode, immediate_mode, rep, node);
+    EmitLoadWithPoisonIfNecessary(this, value, opcode, immediate_mode, rep,
+                                  node);
   } else {
     Emit(kArm64DecompressPointer, g.DefineAsRegister(node),
          g.UseRegister(value));
