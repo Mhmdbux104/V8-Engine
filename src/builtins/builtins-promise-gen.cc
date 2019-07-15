@@ -725,9 +725,9 @@ Node* PromiseBuiltinsAssembler::InvokeThen(Node* native_context, Node* receiver,
   return var_result.value();
 }
 
-Node* PromiseBuiltinsAssembler::CallResolve(Node* native_context,
-                                            Node* constructor, Node* resolve,
-                                            Node* value, Label* if_exception,
+Node* PromiseBuiltinsAssembler::CallResolve(Node* native_context, Node* resolve,
+                                            Node* constructor, Node* value,
+                                            Label* if_exception,
                                             Variable* var_exception) {
   CSA_ASSERT(this, IsNativeContext(native_context));
   CSA_ASSERT(this, IsConstructor(constructor));
@@ -2164,11 +2164,10 @@ Node* PromiseBuiltinsAssembler::PerformPromiseAll(
 
     BIND(&if_slow);
     {
-      // Let nextPromise be ? Call(constructor, _promiseResolve_, « nextValue
-      // »).
-      Node* const next_promise = CallResolve(
-          native_context, constructor, var_promise_resolve_function.value(),
-          next_value, &close_iterator, var_exception);
+      // Let nextPromise be ? Call(promiseResolve, constructor, « nextValue »).
+      Node* const next_promise =
+          CallResolve(native_context, var_promise_resolve_function.value(),
+                      constructor, next_value, &close_iterator, var_exception);
 
       // Perform ? Invoke(nextPromise, "then", « resolveElement,
       //                  resultCapability.[[Reject]] »).
@@ -2303,7 +2302,8 @@ void PromiseBuiltinsAssembler::Generate_PromiseAll(
                                        receiver, debug_event);
 
   VARIABLE(var_exception, MachineRepresentation::kTagged, TheHoleConstant());
-  Label reject_promise(this, &var_exception, Label::kDeferred);
+  Label reject_promise(this, &var_exception, Label::kDeferred),
+      close_iterator(this, &var_exception, Label::kDeferred);
 
   // Let iterator be GetIterator(iterable).
   // IfAbruptRejectPromise(iterator, promiseCapability).
@@ -2311,20 +2311,32 @@ void PromiseBuiltinsAssembler::Generate_PromiseAll(
       context, iterable, &reject_promise, &var_exception);
 
   // Let result be PerformPromiseAll(iteratorRecord, C, promiseCapability).
+  Node* result = PerformPromiseAll(
+      context, receiver, capability, iterator, create_resolve_element_function,
+      create_reject_element_function, &close_iterator, &var_exception);
+
+  Return(result);
+
   // If result is an abrupt completion, then
   //   If iteratorRecord.[[Done]] is false, let result be
   //       IteratorClose(iterator, result).
-  //    IfAbruptRejectPromise(result, promiseCapability).
-  Node* const result = PerformPromiseAll(
-      context, receiver, capability, iterator, create_resolve_element_function,
-      create_reject_element_function, &reject_promise, &var_exception);
-
-  Return(result);
+  //   IfAbruptRejectPromise(result, promiseCapability).
+  BIND(&close_iterator);
+  {
+    // TODO(mslekova): if iteratorRecord.[[Done]] is false, let result be
+    Node* done =
+        LoadObjectField(iterator.object, JSIteratorResult::kDoneOffset);
+    GotoIf(done, &reject_promise);
+    result =
+        iter_assembler.IteratorClose(context, iterator, var_exception.value());
+    Goto(&reject_promise);
+  }
 
   BIND(&reject_promise);
   {
     // Exception must be bound to a JS value.
     CSA_SLOW_ASSERT(this, IsNotTheHole(var_exception.value()));
+
     Node* const reject =
         LoadObjectField(capability, PromiseCapability::kRejectOffset);
     CallJS(CodeFactory::Call(isolate(), ConvertReceiverMode::kNullOrUndefined),
@@ -2624,7 +2636,7 @@ TF_BUILTIN(PromiseRace, PromiseBuiltinsAssembler) {
       // 3. Let _promiseResolve_ be ? Get(_constructor_, `"resolve"`).
       TNode<Object> resolve =
           GetProperty(native_context, receiver, factory()->resolve_string());
-      GotoIfException(resolve, &reject_promise, &var_exception);
+      GotoIfException(resolve, &close_iterator, &var_exception);
 
       // 4. If IsCallable(_promiseResolve_) is *false*, throw a *TypeError*
       // exception.
@@ -2654,11 +2666,10 @@ TF_BUILTIN(PromiseRace, PromiseBuiltinsAssembler) {
           iter_assembler.IteratorValue(context, next, fast_iterator_result_map,
                                        &reject_promise, &var_exception);
 
-      // Let nextPromise be ? Call(constructor, _promiseResolve_, « nextValue
-      // »).
-      Node* const next_promise = CallResolve(
-          native_context, receiver, var_promise_resolve_function.value(),
-          next_value, &close_iterator, &var_exception);
+      // Let nextPromise be ? Call(promiseResolve, constructor, « nextValue »).
+      Node* const next_promise =
+          CallResolve(native_context, var_promise_resolve_function.value(),
+                      receiver, next_value, &close_iterator, &var_exception);
 
       // Perform ? Invoke(nextPromise, "then", « resolveElement,
       //                  resultCapability.[[Reject]] »).
@@ -2685,11 +2696,18 @@ TF_BUILTIN(PromiseRace, PromiseBuiltinsAssembler) {
     Return(LoadObjectField(capability, PromiseCapability::kPromiseOffset));
   }
 
+  // If result is an abrupt completion, then
+  //   If iteratorRecord.[[Done]] is false, set result to
+  //     IteratorClose(iteratorRecord, result).
+  //   IfAbruptRejectPromise(result, promiseCapability).
   BIND(&close_iterator);
   {
-    CSA_ASSERT(this, IsNotTheHole(var_exception.value()));
-    iter_assembler.IteratorCloseOnException(context, iterator, &reject_promise,
-                                            &var_exception);
+    // TODO(mslekova): if iteratorRecord.[[Done]] is false, let result be
+    Node* done =
+        LoadObjectField(iterator.object, JSIteratorResult::kDoneOffset);
+    GotoIf(done, &reject_promise);
+    iter_assembler.IteratorClose(context, iterator, var_exception.value());
+    Goto(&reject_promise);
   }
 
   BIND(&reject_promise);
