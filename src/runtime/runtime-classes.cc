@@ -738,7 +738,7 @@ RUNTIME_FUNCTION(Runtime_LoadKeyedFromSuper) {
 
   uint32_t index = 0;
 
-  if (key->ToArrayIndex(&index)) {
+  if (!key->IsString() && key->ToArrayIndex(&index)) {
     RETURN_RESULT_OR_FAILURE(
         isolate, LoadElementFromSuper(isolate, receiver, home_object, index));
   }
@@ -808,7 +808,7 @@ static MaybeHandle<Object> StoreKeyedToSuper(Isolate* isolate,
                                              Handle<Object> value) {
   uint32_t index = 0;
 
-  if (key->ToArrayIndex(&index)) {
+  if (!key->IsString() && key->ToArrayIndex(&index)) {
     return StoreElementToSuper(isolate, home_object, receiver, index, value);
   }
   Handle<Name> name;
