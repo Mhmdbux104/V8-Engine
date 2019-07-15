@@ -154,6 +154,7 @@ class StreamTester {
   bool IsPromisePending() { return state_ == CompilationState::kPending; }
 
   void OnBytesReceived(const uint8_t* start, size_t length) {
+    i::SaveAndSwitchContext saved_context(CcTest::i_isolate(), i::Context{});
     stream_->OnBytesReceived(Vector<const uint8_t>(start, length));
   }
 
