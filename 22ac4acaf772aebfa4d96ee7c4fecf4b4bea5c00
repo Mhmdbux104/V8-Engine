@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9906bf04_ffe11cd7",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-07-15T09:40:51Z",
+      "side": 1,
+      "message": "Should we try to limit the case to iphone? (I guess arm64 \u0026\u0026 apple these days only means iphone.)",
+      "range": {
+        "startLine": 202,
+        "startChar": 12,
+        "endLine": 202,
+        "endChar": 21
+      },
+      "revId": "22ac4acaf772aebfa4d96ee7c4fecf4b4bea5c00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84b95bb9_07e84a37",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-07-15T09:40:51Z",
+      "side": 1,
+      "message": "Can we put this in a structure similar to what we have below. If I read this correctly, then we have an outer #ifdef for V8_TARGET_ARCH_xxx and then inner #ifdefs for special cases.",
+      "range": {
+        "startLine": 202,
+        "startChar": 4,
+        "endLine": 202,
+        "endChar": 11
+      },
+      "revId": "22ac4acaf772aebfa4d96ee7c4fecf4b4bea5c00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
