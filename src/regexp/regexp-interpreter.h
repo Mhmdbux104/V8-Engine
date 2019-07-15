@@ -12,7 +12,7 @@
 namespace v8 {
 namespace internal {
 
-class V8_EXPORT_PRIVATE IrregexpInterpreter {
+class V8_EXPORT_PRIVATE IrregexpInterpreter : public AllStatic {
  public:
   enum Result {
     FAILURE = RegExp::kInternalRegExpFailure,
@@ -21,10 +21,20 @@ class V8_EXPORT_PRIVATE IrregexpInterpreter {
     RETRY = RegExp::kInternalRegExpRetry,
   };
 
+  static Result Match(Isolate* isolate, ByteArray code_array,
+                      String subject_string, int* registers, int start_position,
+                      RegExp::CallOrigin from);
+
+  // Entry for calls from Runtime.
   // The caller is responsible for initializing registers before each call.
   static Result Match(Isolate* isolate, Handle<ByteArray> code_array,
                       Handle<String> subject_string, int* registers,
                       int start_position);
+
+  // Entry for calls from JS.
+  static Result NativeMatch(Isolate* isolate, Address bytecode, Address subject,
+                            int* registers, int32_t registers_length,
+                            int32_t start_position);
 };
 
 }  // namespace internal
