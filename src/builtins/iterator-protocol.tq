@@ -1,0 +1,18 @@
+// Copyright 2019 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+extern macro GetIterator(Context, Object, Object, HeapObject): Object;
+
+namespace iterator_protocol {
+  transitioning builtin GetIterator(
+      context: Context, receiver: Object, smiSlot: Smi,
+      feedback: HeapObject): Object {
+    if (IsFeedbackVector(feedback)) {
+      return GetPropertyWithFeedback(
+          receiver, IteratorSymbolConstant(), smiSlot, feedback);
+    } else {
+      return GetProperty(receiver, IteratorSymbolConstant());
+    }
+  }
+}

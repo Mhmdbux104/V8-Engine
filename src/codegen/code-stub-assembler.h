@@ -2846,6 +2846,14 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
     return GetProperty(context, receiver, HeapConstant(name));
   }
 
+  TNode<Object> GetPropertyWithFeedback(SloppyTNode<Context> context,
+                                        TNode<Object> receiver,
+                                        TNode<Object> name, TNode<Smi> smi_slot,
+                                        TNode<Object> feedback_vector) {
+    return CallBuiltin(Builtins::kLoadIC, context, receiver, name, smi_slot,
+                       feedback_vector);
+  }
+
   TNode<Object> GetProperty(SloppyTNode<Context> context,
                             SloppyTNode<Object> receiver,
                             SloppyTNode<Object> name) {

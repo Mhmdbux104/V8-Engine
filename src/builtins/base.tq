@@ -1137,6 +1137,7 @@ extern macro Int32FalseConstant(): bool;
 extern macro EmptyStringConstant(): EmptyString;
 extern macro LengthStringConstant(): String;
 extern macro NanConstant(): NaN;
+extern macro IteratorSymbolConstant(): HeapObject;
 
 const TheHole: TheHole = TheHoleConstant();
 const Null: Null = NullConstant();
@@ -1433,6 +1434,9 @@ extern transitioning macro ToThisValue(implicit context: Context)(
     Object, constexpr PrimitiveType, constexpr string): Object;
 extern transitioning macro GetProperty(implicit context: Context)(
     Object, Object): Object;
+extern transitioning macro GetPropertyWithFeedback(implicit context: Context)(
+    Object, HeapObject, Smi, Object): Object;
+extern transitioning macro IsFeedbackVector(HeapObject): bool;
 extern transitioning builtin SetProperty(implicit context: Context)(
     Object, Object, Object);
 extern transitioning builtin SetPropertyInLiteral(implicit context: Context)(
