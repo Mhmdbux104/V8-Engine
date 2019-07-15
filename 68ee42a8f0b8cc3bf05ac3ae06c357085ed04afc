@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ea76ee7_cac19e1e",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-15T11:55:38Z",
+      "side": 1,
+      "message": "nit: just put this in one line:\n#if defined(__APPLE__) \u0026\u0026 V8_TARGET_ARCH_ARM64",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 24
+      },
+      "revId": "68ee42a8f0b8cc3bf05ac3ae06c357085ed04afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
