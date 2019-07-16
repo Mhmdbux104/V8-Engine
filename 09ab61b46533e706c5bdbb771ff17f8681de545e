@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3012e16_45a770f0",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2294,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-07-16T18:55:30Z",
+      "side": 1,
+      "message": "nit: use \u0027src\u0027 and \u0027dst\u0027 since you\u0027ve defined them.",
+      "range": {
+        "startLine": 2294,
+        "startChar": 17,
+        "endLine": 2294,
+        "endChar": 42
+      },
+      "revId": "09ab61b46533e706c5bdbb771ff17f8681de545e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aeb8c692_7fa8ce93",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2301,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-07-16T18:55:30Z",
+      "side": 1,
+      "message": "This pattern seems to have been copied since the original CLs to add F32x4 to ia32.\n\nIf you look at the code generation for the scalar equivalents (kSSEFloat32Neg) they use DefineSameAsFirst in instruction selection to eliminate having two cases here. That seems like a nice simplification to do here. Then the codegen for this would be identical to the scalar versions. We could keep the opcodes but move these cases to coincide with the scalar ones to eliminate a little duplicate code, and benefit from 128 bit constants when they become available (Benedikt\u0027s TODO).\n\nIt\u0027s a bit of a refactor, as you\u0027d have to break out the Visit methods in instruction selector from the macro for Neg and Abs. I don\u0027t think it adds any code there though. This would apply to both 32 and 64 bit ops.\n\nFor now, this is OK but could you add a TODO to refactor this?",
+      "range": {
+        "startLine": 2301,
+        "startChar": 0,
+        "endLine": 2301,
+        "endChar": 5
+      },
+      "revId": "09ab61b46533e706c5bdbb771ff17f8681de545e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
