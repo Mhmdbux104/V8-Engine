@@ -22,6 +22,30 @@
       "revId": "8912c76296b7c9ff379d157f1817dc25b4a5bddc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "864bce63_098a40d7",
+        "filename": "src/diagnostics/unwinding-info-win64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-07-16T00:49:13Z",
+      "side": 1,
+      "message": "Thanks for the catch.",
+      "parentUuid": "e4837cf3_59b41e1a",
+      "range": {
+        "startLine": 32,
+        "startChar": 43,
+        "endLine": 32,
+        "endChar": 53
+      },
+      "revId": "8912c76296b7c9ff379d157f1817dc25b4a5bddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
