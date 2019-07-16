@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "82b82d63_490d7dff",
+        "filename": "src/diagnostics/ia32/disasm-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1873,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-16T13:36:46Z",
+      "side": 1,
+      "message": "According to Intel manual for mfence: \"Specification of the instruction\u0027s opcode above indicates a ModR/M byte of F0. For this instruction, the processor ignores the r/m field of the ModR/M byte. Thus, MFENCE is encoded by any opcode of the form 0F AE Fx, where x is in the range 0-7.\"\n\nSimilarly for lfence: \"Specification of the instruction\u0027s opcode above indicates a ModR/M byte of E8. For this instruction, the processor ignores the r/m field of the ModR/M byte. Thus, LFENCE is encoded by any opcode of the form 0F AE Ex, where x is in the range 8-F.\"",
+      "parentUuid": "72de06ec_73367b94",
+      "range": {
+        "startLine": 1873,
+        "startChar": 37,
+        "endLine": 1873,
+        "endChar": 53
+      },
+      "revId": "34f150e2e58bb75109472d9fd1f8438ac0108a67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e8d5d556_409fd594",
         "filename": "src/diagnostics/x64/disasm-x64.cc",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "34f150e2e58bb75109472d9fd1f8438ac0108a67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c084fb94_82c34761",
+        "filename": "src/diagnostics/x64/disasm-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2292,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-16T13:36:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8d5d556_409fd594",
+      "revId": "34f150e2e58bb75109472d9fd1f8438ac0108a67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "88a8ede8_a26e6406",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2807,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-16T13:36:46Z",
+      "side": 1,
+      "message": "Done. I think it is fine to refactor this as part of this CL.",
+      "parentUuid": "0ab33129_3099d0e4",
+      "range": {
+        "startLine": 2805,
+        "startChar": 4,
+        "endLine": 2807,
+        "endChar": 5
+      },
+      "revId": "34f150e2e58bb75109472d9fd1f8438ac0108a67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9eacf3cf_c62e8ab9",
         "filename": "test/common/wasm/wasm-macro-gen.h",
         "patchSetId": 2
@@ -79,6 +145,24 @@
       "revId": "34f150e2e58bb75109472d9fd1f8438ac0108a67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2fac438_4321c266",
+        "filename": "test/common/wasm/wasm-macro-gen.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-16T13:36:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9eacf3cf_c62e8ab9",
+      "revId": "34f150e2e58bb75109472d9fd1f8438ac0108a67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
