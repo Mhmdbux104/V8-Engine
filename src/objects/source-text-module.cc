@@ -7,12 +7,14 @@
 #include "src/api/api-inl.h"
 #include "src/ast/modules.h"
 #include "src/builtins/accessors.h"
+#include "src/objects/js-array-inl.h"
 #include "src/objects/js-generator-inl.h"
 #include "src/objects/module-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/shared-function-info.h"
 #include "src/utils/ostreams.h"
 
+#include "src/execution/microtask-queue.h"
 namespace v8 {
 namespace internal {
 
@@ -90,7 +92,7 @@ SharedFunctionInfo SourceTextModule::GetSharedFunctionInfo() const {
       return JSFunction::cast(code()).shared();
     case kInstantiated:
       DCHECK(code().IsJSGeneratorObject());
-      return JSGeneratorObject::cast(code()).function().shared();
+      return JSAsyncGeneratorObject::cast(code()).function().shared();
     case kEvaluating:
     case kEvaluated:
     case kErrored:
@@ -381,7 +383,8 @@ bool SourceTextModule::RunInitializationCode(Isolate* isolate,
     DCHECK(isolate->has_pending_exception());
     return false;
   }
-  DCHECK_EQ(*function, Handle<JSGeneratorObject>::cast(generator)->function());
+  DCHECK_EQ(*function,
+            Handle<JSAsyncGeneratorObject>::cast(generator)->function());
   module->set_code(*generator);
   return true;
 }
@@ -582,11 +585,14 @@ Handle<JSModuleNamespace> SourceTextModule::GetModuleNamespace(
   return Module::GetModuleNamespace(isolate, requested_module);
 }
 
+#if 0
 MaybeHandle<Object> SourceTextModule::Evaluate(
     Isolate* isolate, Handle<SourceTextModule> module,
     ZoneForwardList<Handle<SourceTextModule>>* stack, unsigned* dfs_index) {
-  Handle<JSGeneratorObject> generator(JSGeneratorObject::cast(module->code()),
+  Handle<JSAsyncGeneratorObject> generator(
+      JSAsyncGeneratorObject::cast(module->code()),
                                       isolate);
+  //generator->Print();
   module->set_code(
       generator->function().shared().scope_info().ModuleDescriptorInfo());
   module->SetStatus(kEvaluating);
@@ -630,11 +636,231 @@ MaybeHandle<Object> SourceTextModule::Evaluate(
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, result, Execution::Call(isolate, resume, generator, 0, nullptr),
       Object);
+  result->Print();
+  auto promise = JSPromise::cast(*result);
+  while (promise.status() == Promise::kPending) {
+      MicrotaskQueue* microtask_queue =
+        isolate->native_context()->microtask_queue();
+      if (!microtask_queue->IsRunningMicrotasks()) {
+        microtask_queue->RunMicrotasks(isolate);
+        result->Print();
+      }
+  }
   DCHECK(JSIteratorResult::cast(*result).done().BooleanValue(isolate));
 
   CHECK(MaybeTransitionComponent(isolate, module, stack, kEvaluated));
   return handle(JSIteratorResult::cast(*result).value(), isolate);
 }
+
+#else
+
+namespace {
+
+void FulfillPromise(Isolate* isolate, Handle<JSPromise> promise) {
+  auto object = isolate->factory()->NewJSObjectWithNullProto();
+  MaybeHandle<Object> result = JSPromise::Fulfill(promise, object);
+  Handle<Object> out;
+  result.ToHandle(&out);
+}
+
+void FinishAndFulfill(Isolate* isolate, Handle<SourceTextModule> module,
+                      Handle<JSPromise> evaluation_promise) {
+  SourceTextModule::FinishEvaluating(isolate, module);
+  FulfillPromise(isolate, evaluation_promise);
+}
+
+void EnqueueMicrotask(Isolate* isolate, MicrotaskCallback callback,
+                      void* data) {
+  MicrotaskQueue* microtask_queue =
+      isolate->native_context()->microtask_queue();
+  i::Handle<i::CallbackTask> microtask = isolate->factory()->NewCallbackTask(
+      isolate->factory()->NewForeign(reinterpret_cast<i::Address>(callback)),
+      isolate->factory()->NewForeign(reinterpret_cast<i::Address>(data)));
+  microtask_queue->EnqueueMicrotask(*microtask);
+}
+
+struct FulfillEvaluatePromiseData {
+  FulfillEvaluatePromiseData(Isolate* isolate_,
+                             Handle<SourceTextModule> module_,
+                             Handle<JSPromise> evaluation_promise_,
+                             Handle<JSPromise> dependent_promise_)
+      : isolate(isolate_),
+        module(isolate->global_handles()->Create(*module_)),
+        evaluation_promise(
+            isolate->global_handles()->Create(*evaluation_promise_)),
+        dependent_promise(
+            isolate->global_handles()->Create(*dependent_promise_)) {}
+
+  Isolate* isolate;
+  Handle<SourceTextModule> module;
+  Handle<JSPromise> evaluation_promise;
+  Handle<JSPromise> dependent_promise;
+};
+
+void FulfillEvaluatePromise(void* data) {
+  FulfillEvaluatePromiseData* fulfill_data =
+      static_cast<FulfillEvaluatePromiseData*>(data);
+  if (fulfill_data->dependent_promise->status() == Promise::kPending) {
+    EnqueueMicrotask(fulfill_data->isolate, FulfillEvaluatePromise, data);
+  } else {
+    FinishAndFulfill(fulfill_data->isolate, fulfill_data->module,
+                     fulfill_data->evaluation_promise);
+    delete fulfill_data;
+  }
+}
+
+class ModuleBodyEvaluator {
+ public:
+  ModuleBodyEvaluator(Isolate* isolate, Handle<SourceTextModule> module,
+                      Handle<JSAsyncGeneratorObject> generator)
+      : isolate_(isolate),
+        module_(isolate->global_handles()->Create(*module)),
+        generator_(isolate->global_handles()->Create(*generator)),
+        evaluation_promise_(isolate->global_handles()->Create(
+            *isolate->factory()->NewJSPromise())) {}
+
+  void Evaluate() {
+    Handle<JSFunction> resume(
+        isolate_->native_context()->generator_next_internal(), isolate_);
+    MaybeHandle<Object> maybe_result =
+        Execution::Call(isolate_, resume, generator_, 0, nullptr);
+    Handle<Object> execution_result;
+    CHECK_EQ(maybe_result.ToHandle(&execution_result), true);
+    Handle<JSPromise> result_promise(Handle<JSPromise>::cast(execution_result));
+    /*Handle<Object> argv[] = {evaluation_promise_};
+    MaybeHandle<Object> maybe_then_result = Execution::CallBuiltin(
+        isolate_, isolate_->promise_then(), result_promise,
+        arraysize(argv), argv);*/
+    if (result_promise->status() == Promise::kFulfilled) {
+      FinishAndFulfill(isolate_, module_, evaluation_promise_);
+    } else {
+      FulfillEvaluatePromiseData* fulfill_data = new FulfillEvaluatePromiseData(
+          isolate_, module_, evaluation_promise_, result_promise);
+      EnqueueMicrotask(isolate_, FulfillEvaluatePromise, fulfill_data);
+    }
+  }
+  Handle<JSPromise> GetPromise() { return evaluation_promise_; }
+
+ private:
+  Isolate* isolate_;
+  Handle<SourceTextModule> module_;
+  Handle<JSAsyncGeneratorObject> generator_;
+  Handle<JSPromise> evaluation_promise_;
+};
+
+struct FulfillPromisesData {
+  FulfillPromisesData(
+      Isolate* isolate_, Handle<JSPromise> pending_promise_,
+      std::unique_ptr<ModuleBodyEvaluator>&& module_body_evaluator_)
+      : isolate(isolate_),
+        pending_promise(isolate->global_handles()->Create(*pending_promise_)),
+        module_body_evaluator(std::move(module_body_evaluator_)) {}
+
+  Isolate* isolate;
+  Handle<JSPromise> pending_promise;
+  std::unique_ptr<ModuleBodyEvaluator> module_body_evaluator;
+};
+
+void FulfillPromises(void* data) {
+  FulfillPromisesData* fulfill_data = static_cast<FulfillPromisesData*>(data);
+  if (fulfill_data->pending_promise->status() == Promise::kPending) {
+    EnqueueMicrotask(fulfill_data->isolate, FulfillPromises, data);
+  } else {
+    fulfill_data->module_body_evaluator->Evaluate();
+    delete fulfill_data;
+  }
+}
+
+}  // namespace
+
+void SourceTextModule::FinishEvaluating(Isolate* isolate,
+                                        Handle<SourceTextModule> module) {
+  DCHECK_LE(module->dfs_ancestor_index(), module->dfs_index());
+  if (module->dfs_ancestor_index() == module->dfs_index()) {
+    Handle<FixedArray> requested_modules(module->requested_modules(), isolate);
+    for (int i = 0, length = requested_modules->length(); i < length; ++i) {
+      Handle<SourceTextModule> requested_module(
+          SourceTextModule::cast(requested_modules->get(i)), isolate);
+      FinishEvaluating(isolate, requested_module);
+    }
+  }
+  module->SetStatus(kEvaluated);
+}
+
+MaybeHandle<Object> SourceTextModule::Evaluate(
+    Isolate* isolate, Handle<SourceTextModule> module,
+    ZoneForwardList<Handle<SourceTextModule>>* stack, unsigned* dfs_index) {
+  Handle<JSAsyncGeneratorObject> generator(
+      JSAsyncGeneratorObject::cast(module->code()), isolate);
+  module->set_code(
+      generator->function().shared().scope_info().ModuleDescriptorInfo());
+  module->SetStatus(kEvaluating);
+  module->set_dfs_index(*dfs_index);
+  module->set_dfs_ancestor_index(*dfs_index);
+  stack->push_front(module);
+  (*dfs_index)++;
+
+  // Recursion.
+  Handle<ArrayList> pending_promises = ArrayList::New(isolate, 0);
+  Handle<FixedArray> requested_modules(module->requested_modules(), isolate);
+  for (int i = 0, length = requested_modules->length(); i < length; ++i) {
+    Handle<Module> requested_module(Module::cast(requested_modules->get(i)),
+                                    isolate);
+    Handle<Object> result;
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, result,
+        Module::Evaluate(isolate, requested_module, stack, dfs_index), Object);
+    Handle<JSPromise> promise(
+        isolate->global_handles()->Create(*Handle<JSPromise>::cast(result)));
+    if (promise->status() == Promise::kPending) {
+      pending_promises = ArrayList::Add(isolate, pending_promises, promise);
+    }
+
+    DCHECK_GE(requested_module->status(), kEvaluating);
+    DCHECK_NE(requested_module->status(), kErrored);
+    SLOW_DCHECK(
+        // {requested_module} is evaluating iff it's on the {stack}.
+        (requested_module->status() == kEvaluating) ==
+        std::count_if(stack->begin(), stack->end(), [&](Handle<Module> m) {
+          return *m == *requested_module;
+        }));
+
+    if (requested_module->status() == kEvaluating) {
+      // SyntheticModules go straight to kEvaluated so this must be a
+      // SourceTextModule
+      module->set_dfs_ancestor_index(
+          std::min(module->dfs_ancestor_index(),
+                   Handle<SourceTextModule>::cast(requested_module)
+                       ->dfs_ancestor_index()));
+    }
+  }
+  std::unique_ptr<ModuleBodyEvaluator> module_body_evaluator(
+      new ModuleBodyEvaluator(isolate, module, generator));
+  Handle<JSPromise> evaluation_promise = module_body_evaluator->GetPromise();
+  if (pending_promises->Length()) {
+    Handle<FixedArray> promises_fixed_array =
+        ArrayList::Elements(isolate, pending_promises);
+    Handle<JSArray> promises_array =
+        isolate->factory()->NewJSArray(PACKED_ELEMENTS, 0, 0);
+    JSArray::SetContent(promises_array, promises_fixed_array);
+    Handle<Object> promises_array_object(Object::cast(*promises_array),
+                                         isolate);
+    Handle<Object> receiver(isolate->native_context()->promise_function(),
+                            isolate);
+    Handle<Object> result;
+    Execution::CallBuiltin(isolate, isolate->promise_all(), receiver,
+                           pending_promises->Length(), &promises_array_object)
+        .ToHandle(&result);
+    Handle<JSPromise> pending_promise(JSPromise::cast(*result), isolate);
+    FulfillPromisesData* fulfill_data = new FulfillPromisesData(
+        isolate, pending_promise, std::move(module_body_evaluator));
+    EnqueueMicrotask(isolate, FulfillPromises, fulfill_data);
+  } else {
+    module_body_evaluator->Evaluate();
+  }
+  return evaluation_promise;
+}
+#endif
 
 void SourceTextModule::Reset(Isolate* isolate,
                              Handle<SourceTextModule> module) {

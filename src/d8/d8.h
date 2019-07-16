@@ -468,17 +468,20 @@ class Shell : public i::AllStatic {
   static MaybeLocal<Promise> HostImportModuleDynamically(
       Local<Context> context, Local<ScriptOrModule> referrer,
       Local<String> specifier);
+  static MaybeLocal<Promise> WaitForModulePromiseResolution(
+      Local<Context> context, Local<Module> module,
+      Local<Promise> result_promise);
+  static void ModuleResolutionCallback(const FunctionCallbackInfo<Value>& info);
   static void HostInitializeImportMetaObject(Local<Context> context,
                                              Local<Module> module,
                                              Local<Object> meta);
-
   // Data is of type DynamicImportData*. We use void* here to be able
   // to conform with MicrotaskCallback interface and enqueue this
   // function in the microtask queue.
   static void DoHostImportModuleDynamically(void* data);
+  static void DoModulePromiseResolution(void* data);
   static void AddOSMethods(v8::Isolate* isolate,
                            Local<ObjectTemplate> os_template);
-
   static const char* kPrompt;
   static ShellOptions options;
   static ArrayBuffer::Allocator* array_buffer_allocator;

@@ -765,6 +765,17 @@ MaybeLocal<Module> Shell::FetchModuleTree(Local<Context> context,
 
 namespace {
 
+void WaitForPromiseResolution(Isolate* isolate, Local<Value> result) {
+  DCHECK(result->IsPromise());
+  auto promise = Promise::Cast(*result);
+  while (promise->State() == Promise::kPending) {
+    if (!MicrotasksScope::IsRunningMicrotasks(isolate)) {
+      isolate->RunMicrotasks();
+    }
+    Shell::EmptyMessageQueues(isolate);
+  }
+}
+
 struct DynamicImportData {
   DynamicImportData(Isolate* isolate_, Local<String> referrer_,
                     Local<String> specifier_,
@@ -781,7 +792,38 @@ struct DynamicImportData {
   Global<Promise::Resolver> resolver;
 };
 
+struct ModuleResolutionData {
+  ModuleResolutionData(Isolate* isolate_, Local<Value> module_namespace_,
+                       Local<Promise::Resolver> resolver_)
+      : isolate(isolate_) {
+    module_namespace.Reset(isolate, module_namespace_),
+        resolver.Reset(isolate, resolver_);
+  }
+
+  Isolate* isolate;
+  Global<Value> module_namespace;
+  Global<Promise::Resolver> resolver;
+};
+
 }  // namespace
+
+void Shell::ModuleResolutionCallback(const FunctionCallbackInfo<Value>& info) {
+  ModuleResolutionData* mrd = static_cast<ModuleResolutionData*>(
+      info.Data().As<v8::External>()->Value());
+  Isolate* isolate(mrd->isolate);
+  HandleScope handle_scope(isolate);
+
+  Local<Promise::Resolver> resolver(mrd->resolver.Get(isolate));
+  Local<Value> module_namespace(mrd->module_namespace.Get(isolate));
+
+  PerIsolateData* data = PerIsolateData::Get(isolate);
+  Local<Context> realm = data->realms_[data->realm_current_].Get(isolate);
+  Context::Scope context_scope(realm);
+  TryCatch try_catch(isolate);
+  try_catch.SetVerbose(true);
+
+  resolver->Resolve(realm, module_namespace).ToChecked();
+}
 
 MaybeLocal<Promise> Shell::HostImportModuleDynamically(
     Local<Context> context, Local<ScriptOrModule> referrer,
@@ -863,16 +905,25 @@ void Shell::DoHostImportModuleDynamically(void* import_data) {
     EmptyMessageQueues(isolate);
   }
 
-  Local<Value> module;
-  if (!maybe_result.ToLocal(&module)) {
+  DCHECK(!try_catch.HasCaught());
+
+  Local<Value> result;
+  if (!maybe_result.ToLocal(&result)) {
     DCHECK(try_catch.HasCaught());
     resolver->Reject(realm, try_catch.Exception()).ToChecked();
     return;
   }
 
-  DCHECK(!try_catch.HasCaught());
+  // TODO(joshualitt@chromium.org): handle reject
+  Local<Promise> result_promise(Local<Promise>::Cast(result));
   Local<Value> module_namespace = root_module->GetModuleNamespace();
-  resolver->Resolve(realm, module_namespace).ToChecked();
+  ModuleResolutionData* mrd =
+      new ModuleResolutionData(isolate, module_namespace, resolver);
+  Local<v8::External> edata = External::New(isolate, mrd);
+  Local<Function> callback;
+  CHECK(
+      Function::New(realm, ModuleResolutionCallback, edata).ToLocal(&callback));
+  result_promise->Then(realm, callback).ToLocalChecked();
 }
 
 bool Shell::ExecuteModule(Isolate* isolate, const char* file_name) {
@@ -909,6 +960,7 @@ bool Shell::ExecuteModule(Isolate* isolate, const char* file_name) {
     ReportException(isolate, &try_catch);
     return false;
   }
+  WaitForPromiseResolution(isolate, result);
   DCHECK(!try_catch.HasCaught());
   return true;
 }

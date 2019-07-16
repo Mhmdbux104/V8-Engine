@@ -851,7 +851,7 @@ void Genesis::CreateIteratorMaps(Handle<JSFunction> empty) {
   // that it doesn't show up in Error traces.
   Handle<JSFunction> generator_next_internal =
       SimpleCreateFunction(isolate(), factory()->next_string(),
-                           Builtins::kGeneratorPrototypeNext, 1, false);
+                           Builtins::kAsyncGeneratorPrototypeNext, 1, false);
   generator_next_internal->shared().set_native(false);
   native_context()->set_generator_next_internal(*generator_next_internal);
 

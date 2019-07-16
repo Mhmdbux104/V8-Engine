@@ -2982,7 +2982,7 @@ ParserBase<Impl>::ParseUnaryExpression() {
 
   Token::Value op = peek();
   if (Token::IsUnaryOrCountOp(op)) return ParseUnaryOrPrefixExpression();
-  if (is_async_function() && op == Token::AWAIT) {
+  if (op == Token::AWAIT) {
     return ParseAwaitExpression();
   }
   return ParsePostfixExpression();
@@ -3928,7 +3928,12 @@ void ParserBase<Impl>::ParseFunctionBody(
                                                      kNoSourcePosition));
         expression_scope.ValidateExpression();
       }
-      Expect(closing_token);
+      // Expect(closing_token);
+      if (impl()->peek() == Token::EOS) {
+        Expect(Token::EOS);
+      } else if (impl()->peek() == Token::RBRACE) {
+        Expect(Token::RBRACE);
+      }
     }
   }
 
@@ -4636,7 +4641,7 @@ void ParserBase<Impl>::ParseStatementList(StatementListT* body,
   // all scripts and functions get their own target stack thus avoiding illegal
   // breaks and continues across functions.
   TargetScopeT target_scope(this);
-  while (peek() != end_token) {
+  while (peek() != end_token && peek() != Token::EOS) {
     StatementT stat = ParseStatementListItem();
     if (impl()->IsNull(stat)) return;
     if (stat->IsEmptyStatement()) continue;

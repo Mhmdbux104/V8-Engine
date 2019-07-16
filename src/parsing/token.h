@@ -232,7 +232,9 @@ class V8_EXPORT_PRIVATE Token {
                                           bool is_generator,
                                           bool disallow_await) {
     if (V8_LIKELY(IsInRange(token, IDENTIFIER, ASYNC))) return true;
-    if (token == AWAIT) return !disallow_await;
+    // TODO(joshualitt@chromium.org): pretty sure this needs to check for
+    // top level module.
+    if (token == AWAIT) return true;
     if (token == YIELD) return !is_generator && is_sloppy(language_mode);
     return IsStrictReservedWord(token) && is_sloppy(language_mode);
   }
