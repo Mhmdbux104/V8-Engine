@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "753ba5e3_df48c9af",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3956,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-07-16T10:52:16Z",
+      "side": 1,
+      "message": "Do we have plans to also include use counters in here in the future?",
+      "range": {
+        "startLine": 3956,
+        "startChar": 14,
+        "endLine": 3956,
+        "endChar": 40
+      },
+      "revId": "b67ecd1d2daf68d0207269a8290557320cb42c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
