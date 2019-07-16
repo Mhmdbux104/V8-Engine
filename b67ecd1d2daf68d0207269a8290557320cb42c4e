@@ -22,6 +22,30 @@
       "revId": "b67ecd1d2daf68d0207269a8290557320cb42c4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce27f45f_44ca7933",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3956,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-16T11:09:42Z",
+      "side": 1,
+      "message": "Opened https://crbug.com/v8/9496 to track that. Counters would definitely be helpful. Perhaps a good task for new contributors.",
+      "parentUuid": "753ba5e3_df48c9af",
+      "range": {
+        "startLine": 3956,
+        "startChar": 14,
+        "endLine": 3956,
+        "endChar": 40
+      },
+      "revId": "b67ecd1d2daf68d0207269a8290557320cb42c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
