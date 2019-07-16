@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ed34e94_4f78ee3a",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-16T16:14:55Z",
+      "side": 1,
+      "message": "Please add a TODO here remembering us that we may want to do this only depending on the use of the access info.",
+      "revId": "7b2e425791c60760f7f2f1ca7105dbe55dc84c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d0bed6b_69bf61b5",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-16T16:14:55Z",
+      "side": 1,
+      "message": "Please remove as discussed.",
+      "revId": "7b2e425791c60760f7f2f1ca7105dbe55dc84c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "932bfb3c_9725f358",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 7139,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-16T16:14:55Z",
+      "side": 1,
+      "message": "This can\u0027t happen because regexp_maps is never empty.",
+      "revId": "7b2e425791c60760f7f2f1ca7105dbe55dc84c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23a662db_526fbf2c",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-16T16:14:55Z",
+      "side": 1,
+      "message": "I don\u0027t see why we need this.",
+      "revId": "7b2e425791c60760f7f2f1ca7105dbe55dc84c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fce92e2_e6b78d03",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3320,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-16T16:14:55Z",
+      "side": 1,
+      "message": "This is GetOwnPropertyFromHeap",
+      "revId": "7b2e425791c60760f7f2f1ca7105dbe55dc84c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
