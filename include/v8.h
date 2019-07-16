@@ -310,6 +310,7 @@ class Local {
   friend class ReturnValue;
   template <class F>
   friend class TracedGlobal;
+  friend class ScriptCompiler;
 
   explicit V8_INLINE Local(T* that) : val_(that) {}
   V8_INLINE static Local<T> New(Isolate* isolate, T* that);
@@ -1699,7 +1700,8 @@ class V8_EXPORT ScriptCompiler {
       Local<String> arguments[], size_t context_extension_count,
       Local<Object> context_extensions[],
       CompileOptions options = kNoCompileOptions,
-      NoCacheReason no_cache_reason = kNoCacheNoReason);
+      NoCacheReason no_cache_reason = kNoCacheNoReason,
+      Local<ScriptOrModule>* script_or_module = nullptr);
 
   /**
    * Creates and returns code cache for the specified unbound_script.
