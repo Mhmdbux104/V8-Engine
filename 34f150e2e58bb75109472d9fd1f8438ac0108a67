@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72de06ec_73367b94",
+        "filename": "src/diagnostics/ia32/disasm-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1873,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-16T10:06:25Z",
+      "side": 1,
+      "message": "why this masking? shouldn\u0027t the third byte be exactly 0xF0? (same for lfence below)",
+      "range": {
+        "startLine": 1873,
+        "startChar": 37,
+        "endLine": 1873,
+        "endChar": 53
+      },
+      "revId": "34f150e2e58bb75109472d9fd1f8438ac0108a67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8d5d556_409fd594",
+        "filename": "src/diagnostics/x64/disasm-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2292,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-16T10:06:25Z",
+      "side": 1,
+      "message": "Same here. Also, \"*(data + 2)\" can be written as \"data[2]\".",
+      "revId": "34f150e2e58bb75109472d9fd1f8438ac0108a67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ab33129_3099d0e4",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2807,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-16T10:06:25Z",
+      "side": 1,
+      "message": "uh, would you mind moving this up a bit, it makes this method even harder to read. And add a VALIDATE around it. I would propose:\n\nif (!VALIDATE(sig !\u003d nullptr)) {\n  this-\u003eerror(\"invalid atomic opcode\");\n  return 0;\n}\n... other stuff ...\n\nIf you don\u0027t want to include this in this CL, I can just upload a separate CL. Let me know what you prefer.",
+      "range": {
+        "startLine": 2805,
+        "startChar": 4,
+        "endLine": 2807,
+        "endChar": 5
+      },
+      "revId": "34f150e2e58bb75109472d9fd1f8438ac0108a67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9eacf3cf_c62e8ab9",
+        "filename": "test/common/wasm/wasm-macro-gen.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-16T10:06:25Z",
+      "side": 1,
+      "message": "There is just one fence in wasm, right? Can we just hardcode kExprAtomicFence here instead of the {op} parameter?",
+      "revId": "34f150e2e58bb75109472d9fd1f8438ac0108a67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
