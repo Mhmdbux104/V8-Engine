@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16b5c45e_0e0f7a9d",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1284,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-16T09:02:59Z",
+      "side": 1,
+      "message": "The function name is a bit odd, but perhaps we don\u0027t need a function for this at all since it\u0027s essentially just GetOwnProperty.\nIf you want to keep it, please rename and put into namespace.",
+      "revId": "4d0e90bf720bc905bbbd3c5d550c90a130db3dfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccbaae1c_bc9154d7",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-16T09:02:59Z",
+      "side": 1,
+      "message": "We know that only inside the then-branch.",
+      "revId": "4d0e90bf720bc905bbbd3c5d550c90a130db3dfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92f7aea3_65794245",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1301,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-16T09:02:59Z",
+      "side": 1,
+      "message": "The name is misleading, as the function cares about more than map hints. How about ProcessHintsforRegExpPrototypeTest?",
+      "range": {
+        "startLine": 1301,
+        "startChar": 41,
+        "endLine": 1301,
+        "endChar": 65
+      },
+      "revId": "4d0e90bf720bc905bbbd3c5d550c90a130db3dfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f98d9b0b_b9c0d49d",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1305,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-16T09:02:59Z",
+      "side": 1,
+      "message": "I\u0027d use JSRegExp here.",
+      "range": {
+        "startLine": 1305,
+        "startChar": 11,
+        "endLine": 1305,
+        "endChar": 19
+      },
+      "revId": "4d0e90bf720bc905bbbd3c5d550c90a130db3dfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "799401c7_fc011b1f",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1309,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-16T09:02:59Z",
+      "side": 1,
+      "message": "We know that only inside the then-branch.",
+      "revId": "4d0e90bf720bc905bbbd3c5d550c90a130db3dfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50e73d3d_ae0bee3e",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1316,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-16T09:02:59Z",
+      "side": 1,
+      "message": "This will always \u0027continue\u0027. You mean IsJSRegExpMap().\n\nThat reminds me: we should have a look at the code coverage bot to find paths in the broker/serializer that are untested.",
+      "revId": "4d0e90bf720bc905bbbd3c5d550c90a130db3dfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f0e4c42_ea5b8dfb",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1319,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-16T09:02:59Z",
+      "side": 1,
+      "message": "In both loops we\u0027re missing the serialization of the value when it\u0027s found on the prototype.",
+      "revId": "4d0e90bf720bc905bbbd3c5d550c90a130db3dfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
