@@ -166,6 +166,24 @@
     },
     {
       "key": {
+        "uuid": "b26334fc_5822071d",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1171,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-07-16T07:24:26Z",
+      "side": 1,
+      "message": "By reasoning, writing tests by hand, and looking at generated code? :) Make sure that TF actually does the right kind of conversion.",
+      "parentUuid": "1ef3ac34_ee8e7c5d",
+      "revId": "47fc729b1f719348907d977fe21c05d8d030aa3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1617c069_d0a964db",
         "filename": "src/ic/ic.cc",
         "patchSetId": 2
@@ -177,6 +195,30 @@
       "writtenOn": "2019-07-12T15:18:19Z",
       "side": 1,
       "message": "Can key be a non internalized string at all?",
+      "range": {
+        "startLine": 1253,
+        "startChar": 7,
+        "endLine": 1253,
+        "endChar": 10
+      },
+      "revId": "47fc729b1f719348907d977fe21c05d8d030aa3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb49e8bd_6014f0b5",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1253,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-07-16T07:24:26Z",
+      "side": 1,
+      "message": "Of course?\n\nActually that may very well be the reason why this can deopt and why we didn\u0027t do this. Please verify.\n\n(e.g. something like, for (let i \u003d 0; i \u003c 100000; i++) o[\"1\"+i])",
+      "parentUuid": "1617c069_d0a964db",
       "range": {
         "startLine": 1253,
         "startChar": 7,
@@ -218,6 +260,24 @@
       "side": 1,
       "message": "I guess the non string (Smi) case has one extra check now right? What\u0027s a better way to do this? I can specialize ::PropertyOrElement on the type. Do you think that\u0027s better?",
       "parentUuid": "18eb91e4_b100d0f6",
+      "revId": "47fc729b1f719348907d977fe21c05d8d030aa3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "515ea0e7_c75e675a",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-07-16T07:24:26Z",
+      "side": 1,
+      "message": "I think ToArrayIndex will be inlined and the smi check and branch will be hoisted by Clang. You could use godbolt to figure out if it actually does, but I guess so.",
+      "parentUuid": "922d489f_5a7478e2",
       "revId": "47fc729b1f719348907d977fe21c05d8d030aa3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

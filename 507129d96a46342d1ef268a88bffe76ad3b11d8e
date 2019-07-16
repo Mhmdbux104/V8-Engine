@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9af3fc06_b3d9f119",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1164,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-07-16T07:24:26Z",
+      "side": 1,
+      "message": "What about\n\nif (!receiver-\u003eIsJSReceiver()) return false;\nif (key-\u003eToArrayIndex(index)) return true;\nif (!receiver-\u003eIsJSTypedArray()) return false;\nint32_t signed_index;\nif (!key-\u003eToInt32(\u0026signed_index)) return false;\n*index \u003d bit_cast\u003cuint32_t\u003e(signed_index);\nreturn true;",
+      "revId": "507129d96a46342d1ef268a88bffe76ad3b11d8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
