@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6bc051b_18a26e40",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-16T07:01:06Z",
+      "side": 1,
+      "message": "Note we also do this manually here: https://cs.chromium.org/chromium/src/v8/src/regexp/regexp.cc?l\u003d484\u0026rcl\u003d5bf6b8221240ae424bb2b19713bec7534125b9c5\n\nWe could merge this and that and clear the regs array in ::Match below. Fine in a follow-up though.",
+      "revId": "218c48176c7a0d75e50a01d320f2183d0b0af0c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25d14d80_736828fb",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-16T07:01:06Z",
+      "side": 1,
+      "message": "nit: keep the parameter names synced between here and the header.",
+      "revId": "218c48176c7a0d75e50a01d320f2183d0b0af0c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

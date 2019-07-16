@@ -212,6 +212,24 @@
     },
     {
       "key": {
+        "uuid": "c66c86c2_bfb7aa9d",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-16T07:01:06Z",
+      "side": 1,
+      "message": "Either something like IrregexpInterpreter::Exec, or we pick an entirely new name (instead of \u0027exec\u0027) to disambiguate further between the \u0027exec\u0027 builtin and the function that runs the string matching code. Also rename the analogous methods for jitted code. Low prio though.",
+      "parentUuid": "e225af5d_cc990750",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8b5193d_1938a8c1",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 4
@@ -492,6 +510,24 @@
     },
     {
       "key": {
+        "uuid": "65fccad3_4f14eaaf",
+        "filename": "src/regexp/regexp-interpreter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-16T07:01:06Z",
+      "side": 1,
+      "message": "I guess something like in https://en.cppreference.com/w/cpp/language/overloaded_address would work, but in that case I agree that a different name reduces complexity.\n\nCould we pick something other than \u0027Native\u0027 though? I don\u0027t have a great naming idea, maybe \u0027MatchForCallFromJS\u0027 or something that matches the CallOrigin enum value?",
+      "parentUuid": "d9ab2718_2550e4fe",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c543f1aa_fdb352c1",
         "filename": "src/regexp/regexp-macro-assembler.cc",
         "patchSetId": 4
@@ -594,6 +630,24 @@
       "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "374d5976_3d479fbe",
+        "filename": "src/regexp/regexp-macro-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-16T07:01:06Z",
+      "side": 1,
+      "message": "Ah yeah, I didn\u0027t notice that part. IMO it could still be clearer that we check the stack guard not only here, but also prior to calling this function from generated code, but I\u0027ll leave this up to you.",
+      "parentUuid": "06726738_ca7bae47",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
