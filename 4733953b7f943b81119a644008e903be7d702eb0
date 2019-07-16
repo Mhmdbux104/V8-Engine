@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ed2e789_b29bce8b",
+        "filename": "src/codegen/arm64/assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1193,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2019-07-16T13:37:41Z",
+      "side": 1,
+      "message": "Have you considered alternatives to modifying the assembler? E.g. a helper function that would be called where frames are created (where you already know you are saving FP and LR and don\u0027t need to check every stp)?",
+      "revId": "4733953b7f943b81119a644008e903be7d702eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cfcfbdd_48fff12e",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2019-07-16T13:37:41Z",
+      "side": 1,
+      "message": "This code is specific to JSEntry, but it\u0027s in a function called PushCalleeSavedRegisters, which is unexpected. This works at the moment because this function happens to only be called in JSEntry, but would break if another use of this function is added elsewhere.\n\nIs this possible to do in JSEntry instead? Another idea would be to move the helper function to src/builtins/arm64/builtins-arm64.cc and change its name to reflect the new functionality.",
+      "revId": "4733953b7f943b81119a644008e903be7d702eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8cdd258_e7f02a8c",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2019-07-16T13:37:41Z",
+      "side": 1,
+      "message": "Have you considered splitting parts of this file into separate x64- and arm64-specific files? There\u0027s a lot of ifdefs at the moment.",
+      "revId": "4733953b7f943b81119a644008e903be7d702eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4df63bf_d17de2b1",
+        "filename": "src/diagnostics/unwinding-info-win64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2019-07-16T13:37:41Z",
+      "side": 1,
+      "message": "Why is the cast necessary - isn\u0027t 1 already an int?\n\nThis will be slightly easier to read if you define kMaxInt18 as (1 \u003c\u003c 18) - 1 and then define kMaxFunctionLength as kMaxInt18 / 4.",
+      "revId": "4733953b7f943b81119a644008e903be7d702eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
