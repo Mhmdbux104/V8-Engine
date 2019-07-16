@@ -849,9 +849,12 @@ void Genesis::CreateIteratorMaps(Handle<JSFunction> empty) {
 
   // Internal version of generator_prototype_next, flagged as non-native such
   // that it doesn't show up in Error traces.
+  // Builtins::Name generator_next_builtin = FLAG_top_level_await ?
+  //  Builtins::kAsyncGeneratorPrototypeNext :
+  //  Builtins::kGeneratorPrototypeNext;
   Handle<JSFunction> generator_next_internal =
       SimpleCreateFunction(isolate(), factory()->next_string(),
-                           Builtins::kGeneratorPrototypeNext, 1, false);
+                           Builtins::kAsyncGeneratorPrototypeNext, 1, false);
   generator_next_internal->shared().set_native(false);
   native_context()->set_generator_next_internal(*generator_next_internal);
 

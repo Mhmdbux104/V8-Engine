@@ -80,6 +80,9 @@ class SourceTextModule : public Module {
       SubclassBodyDescriptor<Module::BodyDescriptor,
                              FixedBodyDescriptor<kCodeOffset, kSize, kSize>>;
 
+  static void FinishEvaluating(Isolate* isolate,
+                               Handle<SourceTextModule> module);
+
  private:
   friend class Factory;
   friend class Module;
