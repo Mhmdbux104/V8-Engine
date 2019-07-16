@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccb365b7_34d12c50",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 1183,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-07-16T21:21:32Z",
+      "side": 1,
+      "message": "Can this be Symbol instead of HeapObject?",
+      "range": {
+        "startLine": 1183,
+        "startChar": 39,
+        "endLine": 1183,
+        "endChar": 49
+      },
+      "revId": "05f4ef802557f30112bf7ee13c49646e649c0d43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "701b6d16_e9c3e774",
+        "filename": "src/builtins/iterator-protocol.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-07-16T21:21:32Z",
+      "side": 1,
+      "message": "What is the actual type of this? Is it FeedbackVector|Undefined? In this case, it would be faster to check feedback \u003d\u003d Undefined. With a typeswitch, you would even get the right type in the else case automatically:\ntypeswitch (feedback) {\n  case (Undefined): { ... }\n  case (feedback: FeedbackVector): { ... }\n}\nPutting the Undefined case first makes sure this desugars to an equality check with Undefined.",
+      "range": {
+        "startLine": 9,
+        "startChar": 16,
+        "endLine": 9,
+        "endChar": 26
+      },
+      "revId": "05f4ef802557f30112bf7ee13c49646e649c0d43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
