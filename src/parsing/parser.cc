@@ -571,12 +571,15 @@ FunctionLiteral* Parser::DoParseProgram(Isolate* isolate, ParseInfo* info) {
       var->AllocateTo(VariableLocation::PARAMETER, 0);
 
       PrepareGeneratorVariables();
-      Expression* initial_yield =
-          BuildInitialYield(kNoSourcePosition, kGeneratorFunction);
-      body.Add(
-          factory()->NewExpressionStatement(initial_yield, kNoSourcePosition));
-
-      ParseModuleItemList(&body);
+      if (FLAG_top_level_await) {
+        ParseAndRewriteAsyncGeneratorFunctionBody(
+            kNoSourcePosition, kAsyncGeneratorFunction, &body);
+      } else {
+        Expression* initial_yield =
+            BuildInitialYield(kNoSourcePosition, kGeneratorFunction);
+        body.Add(factory()->NewExpressionStatement(initial_yield,
+                                                   kNoSourcePosition));
+      }
       if (!has_error() &&
           !module()->Validate(this->scope()->AsModuleScope(),
                               pending_error_handler(), zone())) {
@@ -1737,7 +1740,11 @@ void Parser::ParseAndRewriteAsyncGeneratorFunctionBody(
     Expression* initial_yield = BuildInitialYield(pos, kind);
     statements.Add(
         factory()->NewExpressionStatement(initial_yield, kNoSourcePosition));
-    ParseStatementList(&statements, Token::RBRACE);
+    if (scope()->is_module_scope()) {
+      ParseModuleItemList(&statements);
+    } else {
+      ParseStatementList(&statements, Token::RBRACE);
+    }
 
     // Don't create iterator result for async generators, as the resume methods
     // will create it.

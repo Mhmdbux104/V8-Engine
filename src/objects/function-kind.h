@@ -67,17 +67,20 @@ inline bool IsModule(FunctionKind kind) {
 
 inline bool IsAsyncGeneratorFunction(FunctionKind kind) {
   return IsInRange(kind, FunctionKind::kAsyncConciseGeneratorMethod,
-                   FunctionKind::kAsyncGeneratorFunction);
+                   FunctionKind::kAsyncGeneratorFunction) ||
+         IsModule(kind);
 }
 
 inline bool IsGeneratorFunction(FunctionKind kind) {
   return IsInRange(kind, FunctionKind::kAsyncConciseGeneratorMethod,
-                   FunctionKind::kConciseGeneratorMethod);
+                   FunctionKind::kConciseGeneratorMethod) ||
+         IsModule(kind);
 }
 
 inline bool IsAsyncFunction(FunctionKind kind) {
   return IsInRange(kind, FunctionKind::kAsyncArrowFunction,
-                   FunctionKind::kAsyncGeneratorFunction);
+                   FunctionKind::kAsyncGeneratorFunction) ||
+         IsModule(kind);
 }
 
 inline bool IsResumableFunction(FunctionKind kind) {

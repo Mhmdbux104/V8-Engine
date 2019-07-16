@@ -256,15 +256,15 @@ MaybeHandle<Object> Module::Evaluate(Isolate* isolate, Handle<Module> module) {
   unsigned dfs_index = 0;
   Handle<Object> result;
   if (!Evaluate(isolate, module, &stack, &dfs_index).ToHandle(&result)) {
-    for (auto& descendant : stack) {
-      DCHECK_EQ(descendant->status(), kEvaluating);
-      descendant->RecordError(isolate);
-    }
-    DCHECK_EQ(module->GetException(), isolate->pending_exception());
-    return MaybeHandle<Object>();
+    //  for (auto& descendant : stack) {
+    //    DCHECK_EQ(descendant->status(), kEvaluating);
+    //    descendant->RecordError(isolate);
+    //  }
+    //  DCHECK_EQ(module->GetException(), isolate->pending_exception());
+    //  return MaybeHandle<Object>();
   }
-  DCHECK_EQ(module->status(), kEvaluated);
-  DCHECK(stack.empty());
+  // DCHECK_EQ(module->status(), kEvaluated);
+  // DCHECK(stack.empty());
   return result;
 }
 
