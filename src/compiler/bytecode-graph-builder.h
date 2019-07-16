@@ -16,6 +16,7 @@ namespace internal {
 class BytecodeArray;
 class FeedbackVector;
 class SharedFunctionInfo;
+class TickCounter;
 class Zone;
 
 namespace compiler {
@@ -43,7 +44,8 @@ void BuildGraphFromBytecode(JSHeapBroker* broker, Zone* local_zone,
                             CallFrequency const& invocation_frequency,
                             SourcePositionTable* source_positions,
                             Handle<NativeContext> native_context,
-                            int inlining_id, BytecodeGraphBuilderFlags flags);
+                            int inlining_id, BytecodeGraphBuilderFlags flags,
+                            TickCounter* tick_counter);
 
 }  // namespace compiler
 }  // namespace internal
