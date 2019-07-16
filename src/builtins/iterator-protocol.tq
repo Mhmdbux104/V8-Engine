@@ -1,0 +1,17 @@
+// Copyright 2019 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+namespace iterator_protocol {
+  extern builtin LoadIC(Context, Object, Object, Smi, Object): Object;
+  transitioning builtin GetIterator(
+      context: Context, receiver: Object, smiSlot: Smi,
+      feedback: HeapObject): Object {
+    if (IsFeedbackVector(feedback)) {
+      return LoadIC(
+          context, receiver, IteratorSymbolConstant(), smiSlot, feedback);
+    } else {
+      return GetProperty(receiver, IteratorSymbolConstant());
+    }
+  }
+}
