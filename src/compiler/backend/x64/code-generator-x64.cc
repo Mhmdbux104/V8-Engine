@@ -2269,6 +2269,21 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ movq(i.OutputDoubleRegister(), kScratchRegister);
       break;
     }
+    case kX64F64x2Abs: {
+      CpuFeatureScope sse_scope(tasm(), SSE4_1);
+      XMMRegister dst = i.OutputSimd128Register();
+      XMMRegister src = i.InputSimd128Register(0);
+      if (dst == src) {
+        __ pcmpeqq(kScratchDoubleReg, kScratchDoubleReg);
+        __ psrlq(kScratchDoubleReg, 1);
+        __ andpd(i.OutputSimd128Register(), kScratchDoubleReg);
+      } else {
+        __ pcmpeqq(dst, dst);
+        __ psrlq(dst, 1);
+        __ andpd(dst, i.InputSimd128Register(0));
+      }
+      break;
+    }
     case kX64F64x2Eq: {
       DCHECK_EQ(i.OutputSimd128Register(), i.InputSimd128Register(0));
       __ cmpeqpd(i.OutputSimd128Register(), i.InputSimd128Register(1));
