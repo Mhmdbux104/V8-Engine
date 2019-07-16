@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "154d6c1a_756e43cf",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-07-16T09:58:15Z",
+      "side": 1,
+      "message": "Another option is to always let the caller handle handle EXCEPTION and RETRY which essentially moves this logic into RegExpImpl::IrregexpExecRaw for retries and exceptions. Then you don\u0027t have a different contract for this function depending on where you called it from (you can get rid of call_origin completely). I\u0027m also OK with leaving it as-is.",
+      "range": {
+        "startLine": 177,
+        "startChar": 28,
+        "endLine": 177,
+        "endChar": 44
+      },
+      "revId": "218c48176c7a0d75e50a01d320f2183d0b0af0c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d6bc051b_18a26e40",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 6
@@ -30,6 +53,52 @@
       "writtenOn": "2019-07-16T07:01:06Z",
       "side": 1,
       "message": "nit: keep the parameter names synced between here and the header.",
+      "revId": "218c48176c7a0d75e50a01d320f2183d0b0af0c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84ce00fe_dc12c650",
+        "filename": "src/regexp/regexp-interpreter.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-07-16T09:58:15Z",
+      "side": 1,
+      "message": "Can this be private?",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 47
+      },
+      "revId": "218c48176c7a0d75e50a01d320f2183d0b0af0c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6538780_79da050b",
+        "filename": "src/regexp/regexp-interpreter.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-07-16T09:58:15Z",
+      "side": 1,
+      "message": "Please document the difference in return codes between NativeMatch and Match for Exception, Retry etc. e.g. under which circumstances each method will return each code and what the caller should do about that.\n\nI\u0027d also suggest renaming NativeMatch to something like MatchFromJS and then maybe rename Match to MatchFromRuntime to make the distinction clearer (and essentially incorporate the comments into the names).",
+      "range": {
+        "startLine": 35,
+        "startChar": 9,
+        "endLine": 35,
+        "endChar": 15
+      },
       "revId": "218c48176c7a0d75e50a01d320f2183d0b0af0c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
