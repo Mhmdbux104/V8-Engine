@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "809dafac_cf24f0a8",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-16T11:25:58Z",
+      "side": 1,
+      "message": "Ah one more comment: This is likely performance-sensitive since we call here on every backtrack. I think JsHasOverflowed implies InterruptRequested so we could restructure to only run a single check (InterruptRequested) in the common case of no pending interrupts. Fine in a follow-up too.",
+      "revId": "218c48176c7a0d75e50a01d320f2183d0b0af0c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d6bc051b_18a26e40",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 6
