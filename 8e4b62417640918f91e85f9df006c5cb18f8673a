@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6b9b013_5cdaeb15",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2770,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-07-16T15:07:29Z",
+      "side": 1,
+      "message": "This is not strictly required. We could miss to try_polymorphic_name even in the uninitialized state and we would miss to runtime from there. try_polymorphic_name internalizes the name and compares it with the feedback. If the comparison fails it misses to runtime. Doing a check for uninitialized avoids this processing.",
+      "revId": "8e4b62417640918f91e85f9df006c5cb18f8673a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b8190e2_4a595087",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-07-16T15:07:29Z",
+      "side": 1,
+      "message": "I think we shouldn\u0027t predicate this on state !\u003d UNINITIALIZED anymore because we don\u0027t have a premonomorphic state. We would just move from uninitialized -\u003e monomorphic and may not have an opportunity to make the prototype fast soon if we don\u0027t do it here.",
+      "revId": "8e4b62417640918f91e85f9df006c5cb18f8673a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
