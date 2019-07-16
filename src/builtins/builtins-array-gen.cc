@@ -74,8 +74,8 @@ ArrayBuiltinsAssembler::ArrayBuiltinsAssembler(
     }
     // The only way how this can bailout is because of a detached buffer.
     EmitElementStore(a(), k, num_value, source_elements_kind_,
-                     KeyedAccessStoreMode::STANDARD_STORE, &detached,
-                     context());
+                     KeyedAccessStoreMode::STANDARD_STORE, &detached, context(),
+                     nullptr);
     Goto(&done);
 
     BIND(&slow);
