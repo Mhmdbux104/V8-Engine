@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28b2e4cb_ad08e83f",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-07-16T09:44:44Z",
+      "side": 1,
+      "message": "I know this is modelled after --expose-gc, but I think we should only need this one flag. nullptr means that it\u0027s not enabled.",
+      "range": {
+        "startLine": 1004,
+        "startChar": 14,
+        "endLine": 1004,
+        "endChar": 36
+      },
+      "revId": "5b031b00bad9606e0c3f9a2dda30f712955bb3f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
