@@ -22,6 +22,291 @@
       "revId": "e55515270e09f6b11b3d42be39a8d7934ade13cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e3a0a3e_c24801eb",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-16T14:31:01Z",
+      "side": 1,
+      "message": "As discussed offline, it seems possible to move that.",
+      "parentUuid": "e57efddf_9e111d6f",
+      "range": {
+        "startLine": 343,
+        "startChar": 4,
+        "endLine": 343,
+        "endChar": 47
+      },
+      "revId": "e55515270e09f6b11b3d42be39a8d7934ade13cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75ef80d0_5d1283b3",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-16T14:31:01Z",
+      "side": 1,
+      "message": "Let\u0027s move this out of the branch.",
+      "revId": "e55515270e09f6b11b3d42be39a8d7934ade13cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5bd2336_b4405c24",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-16T14:31:01Z",
+      "side": 1,
+      "message": "Please undo.",
+      "revId": "e55515270e09f6b11b3d42be39a8d7934ade13cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57f521dd_02dd60c8",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-16T14:31:01Z",
+      "side": 1,
+      "message": "Passing around raw objects should generally be avoided and I think in this case it\u0027s easy to do so.",
+      "revId": "e55515270e09f6b11b3d42be39a8d7934ade13cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c29f104f_7fc41939",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 7144,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-16T14:31:01Z",
+      "side": 1,
+      "message": "Please undo this white space change.",
+      "revId": "e55515270e09f6b11b3d42be39a8d7934ade13cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02ea22fc_c3d158de",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 7159,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-16T14:31:01Z",
+      "side": 1,
+      "message": "Please add this function to the BROKER_OPTIONAL_NATIVE_CONTEXT_FIELDS list and then take the Ref from the NativeContextRef (but inside the conditional below).",
+      "revId": "e55515270e09f6b11b3d42be39a8d7934ade13cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f6d3ea7_df33e998",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 7166,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-16T14:31:01Z",
+      "side": 1,
+      "message": "We need to give up at this point, i.e. return inference.NoChange(). Also, the \"missing\" warning is already printed by GetOwnProperty. So this whole block should read:\n\nif (!constant.has_value() ||\n    !constant-\u003eequals(native_context_ref.regexp_exec_function())) {\n  return inference.NoChange();\n}",
+      "revId": "e55515270e09f6b11b3d42be39a8d7934ade13cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a125ee8b_0b7fa71b",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 7179,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-16T14:31:01Z",
+      "side": 1,
+      "message": "We don\u0027t need this anymore since it\u0027s done in Compute/FinalizePropertyAccessInfo.",
+      "revId": "e55515270e09f6b11b3d42be39a8d7934ade13cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c4beb06_ee252e4b",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-16T14:31:01Z",
+      "side": 1,
+      "message": "Please add a comment here saying that, for simplicity, this may in theory overlap with inobject_fields_.",
+      "revId": "e55515270e09f6b11b3d42be39a8d7934ade13cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "996bff37_f342c864",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-16T14:31:01Z",
+      "side": 1,
+      "message": "We should somehow either have a CHECK here that ensures that the property exists on the object (not sure what FastPropertyAt does), or we should check it and return an empty Optional if it doesn\u0027t.",
+      "revId": "e55515270e09f6b11b3d42be39a8d7934ade13cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34c21522_ef29e3a7",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-16T14:31:01Z",
+      "side": 1,
+      "message": "ObjectRef (see next comment).",
+      "range": {
+        "startLine": 401,
+        "startChar": 2,
+        "endLine": 401,
+        "endChar": 27
+      },
+      "revId": "e55515270e09f6b11b3d42be39a8d7934ade13cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e92eeab_5288f6df",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-16T14:31:01Z",
+      "side": 1,
+      "message": "This check will always succeed.",
+      "revId": "e55515270e09f6b11b3d42be39a8d7934ade13cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "011205d6_8c59d994",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 4122,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-16T14:31:01Z",
+      "side": 1,
+      "message": "This looks very wrong.\nAfter you fix this, you can change the return type to PropertyAccessInfo const\u0026 so that we don\u0027t copy all the stuff.",
+      "revId": "e55515270e09f6b11b3d42be39a8d7934ade13cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd455377_f27bbf73",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-16T14:31:01Z",
+      "side": 1,
+      "message": "Please undo.",
+      "revId": "e55515270e09f6b11b3d42be39a8d7934ade13cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79253f4d_48c82c24",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1304,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-16T14:31:01Z",
+      "side": 1,
+      "message": "Please keep the check here and the one above in sync, i.e., either have a single if in both functions or two ifs in both functions.",
+      "revId": "e55515270e09f6b11b3d42be39a8d7934ade13cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dac40b3_5d5d987c",
+        "filename": "src/compiler/serializer-for-background-compilation.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-16T14:31:01Z",
+      "side": 1,
+      "message": "That name is way too generic, we\u0027re interested in a particular access. How about CreateAccessInfoForLoadingExec or perhaps ProcessMapForRegExpTest (since it does significantly more than just obtaining the access info).",
+      "revId": "e55515270e09f6b11b3d42be39a8d7934ade13cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
