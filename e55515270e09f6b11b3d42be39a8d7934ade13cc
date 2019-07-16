@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e57efddf_9e111d6f",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-16T11:26:35Z",
+      "side": 1,
+      "message": "This is still here (and not after the if-else statement), because the else case (a tagged pointer for instance) doesn\u0027t need it and even crashes.",
+      "range": {
+        "startLine": 343,
+        "startChar": 4,
+        "endLine": 343,
+        "endChar": 47
+      },
+      "revId": "e55515270e09f6b11b3d42be39a8d7934ade13cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
