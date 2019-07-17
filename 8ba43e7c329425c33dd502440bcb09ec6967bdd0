@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f992d285_4788d68e",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1554,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-17T13:40:12Z",
+      "side": 1,
+      "message": "I think you can simply add this field to BROKER_SFI_FIELDS.",
+      "revId": "8ba43e7c329425c33dd502440bcb09ec6967bdd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
