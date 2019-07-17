@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29f210ff_d3835b1e",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-07-17T13:28:27Z",
+      "side": 1,
+      "message": "nit: I think it would be good to move this to base.tq since it\u0027s a \"global\" builtin",
+      "range": {
+        "startLine": 45,
+        "startChar": 17,
+        "endLine": 45,
+        "endChar": 23
+      },
+      "revId": "13a25e7d77cee37fc05213344a3557ffd8fd5385",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
