@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16226519_b4ecbc9f",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-17T13:41:21Z",
+      "side": 1,
+      "message": "nit: I think we can spare the extra 3 chars for \u0027vector\u0027, also below :)",
+      "revId": "ab4cfd0e3a1002a5c0471627b07166ee3c658a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41d1ae32_d8325109",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-17T13:41:21Z",
+      "side": 1,
+      "message": "Suggestion: For consistency, subject_string_out.",
+      "revId": "ab4cfd0e3a1002a5c0471627b07166ee3c658a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf9d5fb2_055dc2b8",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-17T13:41:21Z",
+      "side": 1,
+      "message": "Keep this as subject_string?",
+      "revId": "ab4cfd0e3a1002a5c0471627b07166ee3c658a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67431184_3bacda41",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-17T13:41:21Z",
+      "side": 1,
+      "message": "Don\u0027t we have the same issue with code_array? If it is moved by one call to HandleInterrupts and we don\u0027t relocate it, the next call will try to create a handle based on a stale pointer, no?",
+      "revId": "ab4cfd0e3a1002a5c0471627b07166ee3c658a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
