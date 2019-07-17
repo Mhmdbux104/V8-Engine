@@ -174,7 +174,8 @@ void RegExpBytecodeGenerator::CheckGreedyLoop(
 void RegExpBytecodeGenerator::LoadCurrentCharacter(int cp_offset,
                                                    Label* on_failure,
                                                    bool check_bounds,
-                                                   int characters) {
+                                                   int characters,
+                                                   int eats_at_least) {
   DCHECK_LE(kMinCPOffset, cp_offset);
   DCHECK_GE(kMaxCPOffset, cp_offset);
   int bytecode;
