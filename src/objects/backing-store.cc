@@ -348,6 +348,18 @@ std::unique_ptr<BackingStore> BackingStore::AllocateWasmMemory(
   return backing_store;
 }
 
+std::unique_ptr<BackingStore> BackingStore::NewEmptyBackingStore() {
+  auto result = new BackingStore(nullptr,                 // start
+                                 0,                       // length
+                                 0,                       // capacity
+                                 SharedFlag::kNotShared,  // shared
+                                 false,                   // is_wasm_memory
+                                 false,                   // free_on_destruct
+                                 false);                  // has_guard_regions
+
+  return std::unique_ptr<BackingStore>(result);
+}
+
 std::unique_ptr<BackingStore> BackingStore::CopyWasmMemory(
     Isolate* isolate, std::shared_ptr<BackingStore> old,
     size_t new_byte_length) {
