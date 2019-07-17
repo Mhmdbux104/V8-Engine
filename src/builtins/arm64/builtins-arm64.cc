@@ -623,7 +623,15 @@ void Generate_JSEntryVariant(MacroAssembler* masm, StackFrame::Type type,
     // will have no effect on the model or real hardware.
     __ EnableInstrumentation();
 
+#if defined(V8_OS_WIN)
+    // Pass in kSystemPointerSize for fp adjustment in current frame for stack
+    // unwinding. 1 pointer is the size of bad_frame_pointer which is pointed
+    // by fp of current JSEntry frame and needed by PushCalleeSavedRegisters
+    // to find the saved caller's fp on stack.
+    __ PushCalleeSavedRegisters(kSystemPointerSize);
+#else
     __ PushCalleeSavedRegisters();
+#endif
 
     // Set up the reserved register for 0.0.
     __ Fmov(fp_zero, 0.0);

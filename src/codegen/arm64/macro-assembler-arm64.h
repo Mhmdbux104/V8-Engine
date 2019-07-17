@@ -1626,7 +1626,11 @@ class V8_EXPORT_PRIVATE MacroAssembler : public TurboAssembler {
   //
   // Note that registers are not checked for invalid values. Use this method
   // only if you know that the GC won't try to examine the values on the stack.
+#if defined(V8_OS_WIN)
+  void PushCalleeSavedRegisters(int fp_offset = kMaxInt);
+#else
   void PushCalleeSavedRegisters();
+#endif
 
   // Restore the callee-saved registers (as defined by AAPCS64).
   //
