@@ -69,6 +69,24 @@
       "revId": "21b80d8f73d4f3de001b746d82dc4d40c3aa03df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd1de86d_d5ba7200",
+        "filename": "src/compiler/schedule.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-07-17T14:13:31Z",
+      "side": 1,
+      "message": "I kinda prefer versions where all the logic is in the loop header, because the function is a bit big to see the bottom.",
+      "parentUuid": "53cbc70e_f44dd0e6",
+      "revId": "21b80d8f73d4f3de001b746d82dc4d40c3aa03df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
