@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9393ef6d_34ed2f06",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-17T13:25:31Z",
+      "side": 1,
+      "message": "Nit: I\u0027d move that into the function.",
+      "revId": "cd73d4406e5b152c572ce7e9681337fde56843d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49b1f814_b4da3d8e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-17T13:25:31Z",
+      "side": 1,
+      "message": "Since this introduces a Call that will get optimized by the JSCallReducer, we basically might have to do all the serialization that we do for that here as well. The only difference is that here we disable speculation (cf. the empty VectorSlotPair above), causing the JSCallReducer to do much less work.\n\nPlease add a TODO somewhere that we revisit this later.",
+      "revId": "cd73d4406e5b152c572ce7e9681337fde56843d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3e54919_0eebfffe",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1325,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-17T13:25:31Z",
+      "side": 1,
+      "message": "We should simply call JSFunctionRef::Serialize in ProcessCallOrConstruct.",
+      "revId": "cd73d4406e5b152c572ce7e9681337fde56843d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
