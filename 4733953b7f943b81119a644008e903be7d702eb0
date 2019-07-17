@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4c29dc0b_4db11684",
+        "filename": "src/codegen/arm64/assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1193,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-07-17T06:03:56Z",
+      "side": 1,
+      "message": "Yes, I\u0027ve looked at the frame setup function, but there are multiple places. Also this follows the same pattern for x64 unwinding to detect `push rbp/mov rbp, rsp` pattern, so I gathered change to this central place.",
+      "parentUuid": "8ed2e789_b29bce8b",
+      "revId": "4733953b7f943b81119a644008e903be7d702eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2cfcfbdd_48fff12e",
         "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "4733953b7f943b81119a644008e903be7d702eb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "710f659e_6da1f15d",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-07-17T06:03:56Z",
+      "side": 1,
+      "message": "Agree that record unwind data in PushCalleeSavedRegisters for JSEntry looks fragile. I don\u0027t prefer moving Push/PopCalleeSavedRegisters to builtins-arm64.cc because these 2 functions seem belong to macro assembler in logic. I add fp_offset parameter to PushCalleeSavedRegisters which lets the caller (JSEntry) to pass in its stack layout and decide recording unwind info or not.",
+      "parentUuid": "2cfcfbdd_48fff12e",
+      "revId": "4733953b7f943b81119a644008e903be7d702eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "10b85fd5_3ea6d066",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-07-17T06:03:56Z",
+      "side": 1,
+      "message": "This is great point. I made changes for arm64 unwinding in this file side-by-side as x64 unwinding. Paolo game the same suggestion, so I clustered most architecture specific code with very little sharing between architectures into a single macro guard. This reduced this usage us architecture macro a lot. I just did similar cleanup to unwinding-info-win64.h. For now, I suggest push both x64 and arm64 implementation in the same file, because exception handling on both architectures share the same unwind mode at high level, and also help people to update both for any change.",
+      "parentUuid": "c8cdd258_e7f02a8c",
+      "revId": "4733953b7f943b81119a644008e903be7d702eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4df63bf_d17de2b1",
         "filename": "src/diagnostics/unwinding-info-win64.h",
         "patchSetId": 4
@@ -67,6 +121,24 @@
       "revId": "4733953b7f943b81119a644008e903be7d702eb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18fd81c4_ca5e4f30",
+        "filename": "src/diagnostics/unwinding-info-win64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-07-17T06:03:56Z",
+      "side": 1,
+      "message": "It looks unnecessary. I was think there could be different between LP64 and LLP64, but since this is Windows specific code, static_cast would be unnecessary. I didn\u0027t extract another kMaxInt18 should (1\u003c\u003c18) - 1 be kMaxInt19 because it is signed? Extract kMaxInt19 might make it easier to make, but it is one time usage, and I\u0027d like to keep the code tight.",
+      "parentUuid": "c4df63bf_d17de2b1",
+      "revId": "4733953b7f943b81119a644008e903be7d702eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
