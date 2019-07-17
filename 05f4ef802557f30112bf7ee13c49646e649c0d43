@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5ba9c279_66543993",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 1183,
+      "author": {
+        "id": 1351064
+      },
+      "writtenOn": "2019-07-17T13:22:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccb365b7_34d12c50",
+      "range": {
+        "startLine": 1183,
+        "startChar": 39,
+        "endLine": 1183,
+        "endChar": 49
+      },
+      "revId": "05f4ef802557f30112bf7ee13c49646e649c0d43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "701b6d16_e9c3e774",
         "filename": "src/builtins/iterator-protocol.tq",
         "patchSetId": 4
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "0ea96156_8be66e55",
+        "filename": "src/builtins/iterator-protocol.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1351064
+      },
+      "writtenOn": "2019-07-17T13:22:02Z",
+      "side": 1,
+      "message": "As discussed offline:\n- now the builtin uses a typeswitch to check \u0027FeedbackVector | Undefined\u0027 type\n- add supporting casts (to undefined from \u0027HeapObject\u0027 \u0026 \u0027Object\u0027) in \u0027base.tq\u0027\n- renamed the builtin to \u0027GetIteratorWithFeedback\u0027 to disambiguate with macros in \u0027iterator.tq\u0027\n- moved this builtin code to \u0027iterator.tq\u0027 so all the torque functionality related to the iterator protocol would be in the same file",
+      "parentUuid": "fb64e032_1bba4dc3",
+      "range": {
+        "startLine": 9,
+        "startChar": 16,
+        "endLine": 9,
+        "endChar": 26
+      },
+      "revId": "05f4ef802557f30112bf7ee13c49646e649c0d43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c37afb8f_77b56ec3",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 4
@@ -86,6 +134,24 @@
       "revId": "05f4ef802557f30112bf7ee13c49646e649c0d43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "464f424c_7f429bf5",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3143,
+      "author": {
+        "id": 1351064
+      },
+      "writtenOn": "2019-07-17T13:22:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c37afb8f_77b56ec3",
+      "revId": "05f4ef802557f30112bf7ee13c49646e649c0d43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
