@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f795acab_a7ed33f3",
+        "filename": "src/compiler/raw-machine-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-07-17T13:43:20Z",
+      "side": 1,
+      "message": "Good point, thanks!",
+      "parentUuid": "cb11a3de_73de018d",
+      "revId": "21b80d8f73d4f3de001b746d82dc4d40c3aa03df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9dcc487c_c18464be",
         "filename": "src/compiler/schedule.cc",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2019-07-17T13:38:10Z",
       "side": 1,
       "message": "How about\n\nbool changed \u003d false;\ndo {\n  ...\n} while (changed);",
+      "revId": "21b80d8f73d4f3de001b746d82dc4d40c3aa03df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53cbc70e_f44dd0e6",
+        "filename": "src/compiler/schedule.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-07-17T13:43:20Z",
+      "side": 1,
+      "message": "I guess:\n\nbool changed;\ndo {\n  changed \u003d false;\n  ...\n} while (changed)\n\nYes, I can do that. Or:\n\nfor(bool changed \u003d true; changed;) {\n  changed \u003d false;\n  ...\n}",
+      "parentUuid": "9dcc487c_c18464be",
       "revId": "21b80d8f73d4f3de001b746d82dc4d40c3aa03df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
