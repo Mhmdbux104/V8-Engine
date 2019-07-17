@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa147d50_8b4cc37d",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-07-17T07:42:04Z",
+      "side": 1,
+      "message": "Could you move that line into this block and keep the old line in the other? This android_arm64 arch is some legacy holdover. Need to remove it.",
+      "range": {
+        "startLine": 765,
+        "startChar": 2,
+        "endLine": 765,
+        "endChar": 19
+      },
+      "revId": "c3bf5ad8942a930a0b81d1c081a66e7e0f038d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
