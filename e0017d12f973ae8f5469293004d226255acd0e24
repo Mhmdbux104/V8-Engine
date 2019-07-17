@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e0225cbe_5129bedc",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-07-17T17:48:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b989aba_c1d77bfb",
+      "revId": "e0017d12f973ae8f5469293004d226255acd0e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd77d91e_cb3247d4",
         "filename": "src/builtins/builtins-proxy-gen.cc",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "e0017d12f973ae8f5469293004d226255acd0e24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "443a5833_f02eb3c8",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-07-17T17:48:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd77d91e_cb3247d4",
+      "revId": "e0017d12f973ae8f5469293004d226255acd0e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "a05bec58_a8a68756",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-07-17T17:48:44Z",
+      "side": 1,
+      "message": "yes, the latest spec (and test262) is more strict than these in the link. \nPlease see https://chromium-review.googlesource.com/c/v8/v8/+/1626474",
+      "parentUuid": "628285b3_ceb2d82c",
+      "range": {
+        "startLine": 453,
+        "startChar": 0,
+        "endLine": 458,
+        "endChar": 24
+      },
+      "revId": "e0017d12f973ae8f5469293004d226255acd0e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f2f028fa_3005f775",
         "filename": "src/builtins/builtins-proxy-gen.cc",
         "patchSetId": 3
@@ -79,6 +139,30 @@
       "revId": "e0017d12f973ae8f5469293004d226255acd0e24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86b1aab2_f657c7f1",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-07-17T17:48:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2f028fa_3005f775",
+      "range": {
+        "startLine": 475,
+        "startChar": 25,
+        "endLine": 475,
+        "endChar": 49
+      },
+      "revId": "e0017d12f973ae8f5469293004d226255acd0e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "95f83936_ae20c797",
+        "filename": "src/builtins/proxy-delete-property.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-07-17T17:48:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b580562_8119c56a",
+      "range": {
+        "startLine": 31,
+        "startChar": 46,
+        "endLine": 31,
+        "endChar": 49
+      },
+      "revId": "e0017d12f973ae8f5469293004d226255acd0e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4994b2c2_727b1000",
         "filename": "src/builtins/proxy-delete-property.tq",
         "patchSetId": 3
@@ -125,6 +233,30 @@
       "revId": "e0017d12f973ae8f5469293004d226255acd0e24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99bc00bf_a6c7482f",
+        "filename": "src/builtins/proxy-delete-property.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-07-17T17:48:44Z",
+      "side": 1,
+      "message": "If you don\u0027t have the strong opinion about this, I would like to keep it as-is. The code in other proxy traps was written in the same style though. Otherwise, let me know.",
+      "parentUuid": "4994b2c2_727b1000",
+      "range": {
+        "startLine": 34,
+        "startChar": 20,
+        "endLine": 34,
+        "endChar": 46
+      },
+      "revId": "e0017d12f973ae8f5469293004d226255acd0e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -151,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "0fa5636d_27ef6304",
+        "filename": "src/builtins/proxy-delete-property.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-07-17T17:48:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41f3248a_1050755c",
+      "range": {
+        "startLine": 43,
+        "startChar": 55,
+        "endLine": 43,
+        "endChar": 71
+      },
+      "revId": "e0017d12f973ae8f5469293004d226255acd0e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bad069f0_7378c4a2",
         "filename": "src/builtins/proxy-delete-property.tq",
         "patchSetId": 3
@@ -174,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "701aaa03_5c9614a2",
+        "filename": "src/builtins/proxy-delete-property.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-07-17T17:48:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bad069f0_7378c4a2",
+      "range": {
+        "startLine": 64,
+        "startChar": 36,
+        "endLine": 64,
+        "endChar": 41
+      },
+      "revId": "e0017d12f973ae8f5469293004d226255acd0e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2b8d622_48f593c6",
         "filename": "src/objects/objects.cc",
         "patchSetId": 3
@@ -194,6 +374,30 @@
       "revId": "e0017d12f973ae8f5469293004d226255acd0e24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a593a8b_298f0bf9",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2984,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-07-17T17:48:44Z",
+      "side": 1,
+      "message": "same here, please see https://chromium-review.googlesource.com/c/v8/v8/+/1626474",
+      "parentUuid": "b2b8d622_48f593c6",
+      "range": {
+        "startLine": 2976,
+        "startChar": 0,
+        "endLine": 2984,
+        "endChar": 5
+      },
+      "revId": "e0017d12f973ae8f5469293004d226255acd0e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
