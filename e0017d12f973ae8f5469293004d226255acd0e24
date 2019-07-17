@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b989aba_c1d77bfb",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-17T05:22:15Z",
+      "side": 1,
+      "message": "Nit: TNode\u003cT\u003e style please in new code.",
+      "revId": "e0017d12f973ae8f5469293004d226255acd0e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd77d91e_cb3247d4",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-17T05:22:15Z",
+      "side": 1,
+      "message": "TVARIABLE",
+      "revId": "e0017d12f973ae8f5469293004d226255acd0e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
