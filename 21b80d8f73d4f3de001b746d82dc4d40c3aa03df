@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb11a3de_73de018d",
+        "filename": "src/compiler/raw-machine-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-17T13:38:10Z",
+      "side": 1,
+      "message": "Do we want to do it here as well?\n\nThis seems to be used only for tests. Should we rename it to ExportForTesting?",
+      "revId": "21b80d8f73d4f3de001b746d82dc4d40c3aa03df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dcc487c_c18464be",
+        "filename": "src/compiler/schedule.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-17T13:38:10Z",
+      "side": 1,
+      "message": "How about\n\nbool changed \u003d false;\ndo {\n  ...\n} while (changed);",
+      "revId": "21b80d8f73d4f3de001b746d82dc4d40c3aa03df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
