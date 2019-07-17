@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb084714_0eceaa55",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-07-17T10:58:58Z",
+      "side": 0,
+      "message": "This prevents us from collecting the function scope introduced for the class member initializers.",
+      "range": {
+        "startLine": 543,
+        "startChar": 8,
+        "endLine": 543,
+        "endChar": 48
+      },
+      "revId": "010d54b0b5a19316554f004fa6283c7a83795cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
