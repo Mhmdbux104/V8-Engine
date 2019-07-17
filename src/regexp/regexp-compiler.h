@@ -440,7 +440,6 @@ class Analysis : public NodeVisitor {
 #define DECLARE_VISIT(Type) void Visit##Type(Type##Node* that) override;
   FOR_EACH_NODE_TYPE(DECLARE_VISIT)
 #undef DECLARE_VISIT
-  void VisitLoopChoice(LoopChoiceNode* that) override;
 
   bool has_failed() { return error_message_ != nullptr; }
   const char* error_message() {
