@@ -31,6 +31,24 @@ struct PositionTableEntry {
   bool is_statement;
 };
 
+// The format used by the SourcePositionTableBuilder is decided by
+// FLAG_enable_uncompressed_source_position_table.
+enum SourcePositionTableFormat {
+  // The compressed format uses a variable-length integer encoding. This format
+  // is very memory efficient but lookups are slow as the table has to be
+  // decoded starting at the front until the specific entry is found.
+  kCompressed = 0,
+
+  // The uncompressed format stores values "as-is". This format allows faster
+  // source position lookup (used for stack trace symbolization) courtesy of
+  // binary-search. Due to increased memory usage, this format should only be
+  // used when lazy source positions are enabled.
+  kUncompressed = 1,
+};
+
+SourcePosition LookupSourcePosition(ByteArray source_position_table,
+                                    int code_offset);
+
 class V8_EXPORT_PRIVATE SourcePositionTableBuilder {
  public:
   enum RecordingMode {
@@ -57,8 +75,10 @@ class V8_EXPORT_PRIVATE SourcePositionTableBuilder {
   inline bool Lazy() const { return mode_ == LAZY_SOURCE_POSITIONS; }
 
  private:
-  void AddEntry(const PositionTableEntry& entry);
+  void AddCompressedEntry(const PositionTableEntry& entry);
+  void AddUncompressedEntry(const PositionTableEntry& entry);
 
+  const SourcePositionTableFormat format_;
   RecordingMode mode_;
   std::vector<byte> bytes_;
 #ifdef ENABLE_SLOW_DCHECKS
@@ -124,11 +144,15 @@ class V8_EXPORT_PRIVATE SourcePositionTableIterator {
  private:
   static const int kDone = -1;
 
+  void AdvanceCompressed();
+  void AdvanceUncompressed();
+
   Vector<const byte> raw_table_;
   Handle<ByteArray> table_;
   int index_ = 0;
   PositionTableEntry current_;
   IterationFilter filter_;
+  SourcePositionTableFormat format_;
   DISALLOW_HEAP_ALLOCATION(no_gc)
 };
 

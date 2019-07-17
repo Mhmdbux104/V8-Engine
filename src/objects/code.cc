@@ -214,15 +214,16 @@ int AbstractCode::SourcePosition(int offset) {
   if (maybe_table.IsException()) return kNoSourcePosition;
 
   ByteArray source_position_table = ByteArray::cast(maybe_table);
-  int position = 0;
+
   // Subtract one because the current PC is one instruction after the call site.
   if (IsCode()) offset--;
-  for (SourcePositionTableIterator iterator(source_position_table);
-       !iterator.done() && iterator.code_offset() <= offset;
-       iterator.Advance()) {
-    position = iterator.source_position().ScriptOffset();
-  }
-  return position;
+
+  // To stay backwards compatible, {SourcePosition::Unknown()} is
+  // converted to a script offset of 0.
+  // TODO(szuend): Properly propagate "no source position available".
+  auto position = LookupSourcePosition(source_position_table, offset);
+  if (!position.IsKnown()) return 0;
+  return position.ScriptOffset();
 }
 
 int AbstractCode::SourceStatementPosition(int offset) {
