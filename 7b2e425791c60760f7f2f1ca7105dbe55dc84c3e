@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ef851984_0587cc55",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-17T07:46:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ed34e94_4f78ee3a",
+      "revId": "7b2e425791c60760f7f2f1ca7105dbe55dc84c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d0bed6b_69bf61b5",
         "filename": "src/compiler/heap-refs.h",
         "patchSetId": 25
@@ -30,6 +48,24 @@
       "writtenOn": "2019-07-16T16:14:55Z",
       "side": 1,
       "message": "Please remove as discussed.",
+      "revId": "7b2e425791c60760f7f2f1ca7105dbe55dc84c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13a6eaa4_2bc47994",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-17T07:46:58Z",
+      "side": 1,
+      "message": "It turned out that this is actually needed. Without it, I get the following error:\n\n../../src/compiler/serializer-for-background-compilation.cc:1300:33: error: no matching constructor for initialization of \u0027v8::internal::compiler::MapRef\u0027\n        ProcessMapForRegExpTest(MapRef(broker(), regexp-\u003emap()));\n                                ^      ~~~~~~~~~~~~~~~~~~~~~~~",
+      "parentUuid": "6d0bed6b_69bf61b5",
       "revId": "7b2e425791c60760f7f2f1ca7105dbe55dc84c3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "fac77b11_cf04df8e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 7139,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-17T07:46:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "932bfb3c_9725f358",
+      "revId": "7b2e425791c60760f7f2f1ca7105dbe55dc84c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23a662db_526fbf2c",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 25
@@ -64,6 +118,24 @@
       "writtenOn": "2019-07-16T16:14:55Z",
       "side": 1,
       "message": "I don\u0027t see why we need this.",
+      "revId": "7b2e425791c60760f7f2f1ca7105dbe55dc84c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52f65d2a_2eaafd18",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-17T07:46:58Z",
+      "side": 1,
+      "message": "Because we\u0027re calling GetOrCreateData on an Object and without it, the following error is triggered:\n\n../../src/compiler/js-heap-broker.cc:3573:43: error: no member named \u0027AsObject\u0027 in \u0027v8::internal::compiler::ObjectData\u0027\n    BROKER_OPTIONAL_NATIVE_CONTEXT_FIELDS(SERIALIZE_MEMBER)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~\n../../src/compiler/heap-refs.h:386:3: note: expanded from macro \u0027BROKER_OPTIONAL_NATIVE_CONTEXT_FIELDS\u0027\n  V(Object, regexp_exec_function) \\\n  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n../../src/compiler/js-heap-broker.cc:3568:55: note: expanded from macro \u0027SERIALIZE_MEMBER\u0027\n  name##_ \u003d broker-\u003eGetOrCreateData(context-\u003ename())-\u003eAs##type();          \\\n            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~  ^\n\u003cscratch space\u003e:113:1: note: expanded from here\nAsObject\n^",
+      "parentUuid": "23a662db_526fbf2c",
       "revId": "7b2e425791c60760f7f2f1ca7105dbe55dc84c3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -84,6 +156,24 @@
       "revId": "7b2e425791c60760f7f2f1ca7105dbe55dc84c3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77bd1fc0_51c01fcb",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3320,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-17T07:46:58Z",
+      "side": 1,
+      "message": "Good point, thanks.",
+      "parentUuid": "6fce92e2_e6b78d03",
+      "revId": "7b2e425791c60760f7f2f1ca7105dbe55dc84c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
