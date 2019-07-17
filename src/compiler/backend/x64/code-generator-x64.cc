@@ -2588,6 +2588,37 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ paddq(left, tmp2);  // left == dst
       break;
     }
+    case kX64I64x2MinS: {
+      CpuFeatureScope sse_scope_4_2(tasm(), SSE4_2);
+      CpuFeatureScope sse_scope_4_1(tasm(), SSE4_1);
+      XMMRegister dst = i.OutputSimd128Register();  // x
+      XMMRegister src =
+          i.InputSimd128Register(1);  // y, also the mask since it's xmm0
+      XMMRegister tmp = i.ToSimd128Register(instr->TempAt(0));
+      DCHECK(src == xmm0);
+
+      // first backup src to tmp, since we will use src as the mask
+      __ movaps(tmp, src);
+      __ pcmpgtq(src, dst);
+      __ blendvpd(tmp, dst);  // implicit use of xmm0 as mask
+      __ movaps(dst, tmp);
+      break;
+    }
+    case kX64I64x2MaxS: {
+      CpuFeatureScope sse_scope_4_2(tasm(), SSE4_2);
+      CpuFeatureScope sse_scope_4_1(tasm(), SSE4_1);
+      XMMRegister dst = i.OutputSimd128Register();
+      XMMRegister src =
+          i.InputSimd128Register(1);  // y, also the mask since it's xmm0
+      XMMRegister tmp = i.ToSimd128Register(instr->TempAt(0));
+      DCHECK(src == xmm0);
+
+      // first backup src to tmp, since we will use src as the mask
+      __ movaps(tmp, src);
+      __ pcmpgtq(src, dst);
+      __ blendvpd(dst, tmp);  // implicit use of xmm0 as mask
+      break;
+    }
     case kX64I64x2Eq: {
       DCHECK_EQ(i.OutputSimd128Register(), i.InputSimd128Register(0));
       CpuFeatureScope sse_scope(tasm(), SSE4_1);
@@ -2623,6 +2654,65 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     }
     case kX64I64x2ShrU: {
       __ psrlq(i.OutputSimd128Register(), i.InputInt8(1));
+      break;
+    }
+    case kX64I64x2MinU: {
+      CpuFeatureScope sse_scope_4_2(tasm(), SSE4_2);
+      CpuFeatureScope sse_scope_4_1(tasm(), SSE4_1);
+      XMMRegister dst = i.OutputSimd128Register();  // x
+      XMMRegister src =
+          i.InputSimd128Register(1);  // y, also the mask since it's xmm0
+      XMMRegister tmp = i.ToSimd128Register(instr->TempAt(0));
+      DCHECK(src == xmm0);
+
+      // first backup src to tmp, since we will use src as the mask
+      __ movaps(tmp, src);
+      // src = xmm0
+      // tmp = xmm1
+      // dst = xmm2
+      // scratch = xmm3
+      __ movaps(kScratchDoubleReg, dst);
+
+      // Sets up a mask to clear the sign bit of the 2 quadwords.
+      __ Set(kScratchRegister, 0x8000000000000000);
+      __ movq(src, kScratchRegister);
+      __ pshufd(src, src, 0x44);  // xmm0
+
+      __ pxor(kScratchDoubleReg, src);
+      __ pxor(src, tmp);
+
+      __ pcmpgtq(src, kScratchDoubleReg);
+      __ blendvpd(tmp, dst);  // implicit use of xmm0 as mask
+      __ movaps(dst, tmp);
+      break;
+    }
+    case kX64I64x2MaxU: {
+      CpuFeatureScope sse_scope_4_2(tasm(), SSE4_2);
+      CpuFeatureScope sse_scope_4_1(tasm(), SSE4_1);
+      XMMRegister dst = i.OutputSimd128Register();  // x
+      XMMRegister src =
+          i.InputSimd128Register(1);  // y, also the mask since it's xmm0
+      XMMRegister tmp = i.ToSimd128Register(instr->TempAt(0));
+      DCHECK(src == xmm0);
+
+      // first backup src to tmp, since we will use src as the mask
+      __ movaps(tmp, src);
+      // src = xmm0
+      // tmp = xmm1
+      // dst = xmm2
+      // scratch = xmm3
+      __ movaps(kScratchDoubleReg, dst);
+
+      // Sets up a mask to clear the sign bit of the 2 quadwords.
+      __ Set(kScratchRegister, 0x8000000000000000);
+      __ movq(src, kScratchRegister);
+      __ pshufd(src, src, 0x44);  // xmm0
+
+      __ pxor(kScratchDoubleReg, src);
+      __ pxor(src, tmp);
+
+      __ pcmpgtq(src, kScratchDoubleReg);
+      __ blendvpd(dst, tmp);  // implicit use of xmm0 as mask
       break;
     }
     case kX64I64x2GtU: {

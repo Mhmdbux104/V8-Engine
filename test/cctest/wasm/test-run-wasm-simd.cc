@@ -1050,6 +1050,7 @@ void RunI64x2BinOpTest(ExecutionTier execution_tier, LowerSimd lower_simd,
     FOR_INT64_INPUTS(y) {
       r.Call(x, y);
       int64_t expected = expected_op(x, y);
+      printf("x=%ld y=%ld expected=%ld\n", x, y, expected);
       for (int i = 0; i < 2; i++) {
         CHECK_EQ(expected, ReadLittleEndianValue<int64_t>(&g[i]));
       }
@@ -1070,6 +1071,24 @@ WASM_SIMD_TEST_NO_LOWERING(I64x2Sub) {
 WASM_SIMD_TEST_NO_LOWERING(I64x2Mul) {
   RunI64x2BinOpTest(execution_tier, lower_simd, kExprI64x2Mul,
                     base::MulWithWraparound);
+}
+
+WASM_SIMD_TEST_NO_LOWERING(I64x2MinS) {
+  RunI64x2BinOpTest(execution_tier, lower_simd, kExprI64x2MinS, Minimum);
+}
+
+WASM_SIMD_TEST_NO_LOWERING(I64x2MaxS) {
+  RunI64x2BinOpTest(execution_tier, lower_simd, kExprI64x2MaxS, Maximum);
+}
+
+WASM_SIMD_TEST_NO_LOWERING(I64x2MinU) {
+  RunI64x2BinOpTest(execution_tier, lower_simd, kExprI64x2MinU,
+                    UnsignedMinimum);
+}
+
+WASM_SIMD_TEST_NO_LOWERING(I64x2MaxU) {
+  RunI64x2BinOpTest(execution_tier, lower_simd, kExprI64x2MaxU,
+                    UnsignedMaximum);
 }
 
 WASM_SIMD_TEST_NO_LOWERING(I64x2Eq) {
