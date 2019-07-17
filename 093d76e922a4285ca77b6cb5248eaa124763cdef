@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8284b59_9443225f",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-17T13:33:37Z",
+      "side": 1,
+      "message": "We should document here and in the Ref class that index (and depth above) can be out-of-bounds in which case we do ....",
+      "revId": "093d76e922a4285ca77b6cb5248eaa124763cdef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b62c59f9_64cd251e",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-17T13:33:37Z",
+      "side": 1,
+      "message": "This if-statement is redundant.",
+      "revId": "093d76e922a4285ca77b6cb5248eaa124763cdef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "169f88dc_6c1c9716",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-17T13:33:37Z",
+      "side": 1,
+      "message": "We should look at the serialize flag only when we can\u0027t find index in slots_.",
+      "revId": "093d76e922a4285ca77b6cb5248eaa124763cdef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1c457df_7e0e3784",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2077,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-17T13:33:37Z",
+      "side": 1,
+      "message": "I think this function also needs to cope with a bogus (too large) depth.",
+      "revId": "093d76e922a4285ca77b6cb5248eaa124763cdef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e3a8148_8cb4a4ce",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2079,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-17T13:33:37Z",
+      "side": 1,
+      "message": "That\u0027s redundant (size_t).",
+      "revId": "093d76e922a4285ca77b6cb5248eaa124763cdef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac9f8553_12dc94e8",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-17T13:33:37Z",
+      "side": 1,
+      "message": "We should print a \"missing\" warning if we don\u0027t have the value.",
+      "revId": "093d76e922a4285ca77b6cb5248eaa124763cdef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbef56c4_3b645f21",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-17T13:33:37Z",
+      "side": 1,
+      "message": "We can\u0027t assume that here.",
+      "revId": "093d76e922a4285ca77b6cb5248eaa124763cdef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3f879fa_72bb02c5",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-17T13:33:37Z",
+      "side": 1,
+      "message": "dito",
+      "revId": "093d76e922a4285ca77b6cb5248eaa124763cdef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
