@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a10eee4_ffecc400",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-07-17T06:57:32Z",
+      "side": 1,
+      "message": "I keep these distinguishing step suffixes for now as we might find a replacement for the chromebooks soon.",
+      "range": {
+        "startLine": 1289,
+        "startChar": 19,
+        "endLine": 1289,
+        "endChar": 25
+      },
+      "revId": "653a94c153daae0492232a4d29d70a2d471098e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
