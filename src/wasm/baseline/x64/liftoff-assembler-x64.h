@@ -29,7 +29,7 @@ static_assert((kLiftoffAssemblerGpCacheRegs &
                Register::ListOf<kScratchRegister, kScratchRegister2>()) == 0,
               "scratch registers must not be used as cache registers");
 
-constexpr DoubleRegister kScratchDoubleReg2 = xmm14;
+constexpr DoubleRegister kScratchDoubleReg2 = xmm1;
 static_assert(kScratchDoubleReg != kScratchDoubleReg2, "collision");
 static_assert(
     (kLiftoffAssemblerFpCacheRegs &

@@ -27,7 +27,7 @@ constexpr RegList kLiftoffAssemblerGpCacheRegs =
     Register::ListOf<rax, rcx, rdx, rbx, rsi, rdi, r9>();
 
 constexpr RegList kLiftoffAssemblerFpCacheRegs =
-    DoubleRegister::ListOf<xmm0, xmm1, xmm2, xmm3, xmm4, xmm5, xmm6, xmm7>();
+    DoubleRegister::ListOf<xmm2, xmm3, xmm4, xmm5, xmm6, xmm7, xmm8, xmm9>();
 
 #elif V8_TARGET_ARCH_MIPS
 

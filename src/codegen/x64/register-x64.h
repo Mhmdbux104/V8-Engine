@@ -213,7 +213,7 @@ constexpr Register kWasmInstanceRegister = rsi;
 // a spare register). The register isn't callee save, and not used by the
 // function calling convention.
 constexpr Register kScratchRegister = r10;
-constexpr XMMRegister kScratchDoubleReg = xmm15;
+constexpr XMMRegister kScratchDoubleReg = xmm0;
 constexpr Register kRootRegister = r13;  // callee save
 
 constexpr Register kOffHeapTrampolineRegister = kScratchRegister;
