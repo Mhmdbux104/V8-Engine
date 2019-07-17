@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a6b5380d_030816da",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1439,
+      "author": {
+        "id": 1351064
+      },
+      "writtenOn": "2019-07-17T09:26:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d36e915c_b9758738",
+      "range": {
+        "startLine": 1439,
+        "startChar": 27,
+        "endLine": 1439,
+        "endChar": 43
+      },
+      "revId": "32ef4e010106851cf520c17690dad4c2cece1c04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93caa677_d771de86",
         "filename": "src/builtins/iterator-protocol.tq",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "32ef4e010106851cf520c17690dad4c2cece1c04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ee98116_69ba13ed",
+        "filename": "src/builtins/iterator-protocol.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1351064
+      },
+      "writtenOn": "2019-07-17T09:26:53Z",
+      "side": 1,
+      "message": "Nope, removed the macro. Also, incorporated suggestion from Simon to given call to LoadIC from the GetIterator builtin and avoid indirection introduced by GetPropertyWithFeedback().",
+      "parentUuid": "93caa677_d771de86",
+      "range": {
+        "startLine": 5,
+        "startChar": 13,
+        "endLine": 5,
+        "endChar": 24
+      },
+      "revId": "32ef4e010106851cf520c17690dad4c2cece1c04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

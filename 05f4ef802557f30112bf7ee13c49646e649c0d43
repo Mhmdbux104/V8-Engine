@@ -45,6 +45,30 @@
       "revId": "05f4ef802557f30112bf7ee13c49646e649c0d43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb64e032_1bba4dc3",
+        "filename": "src/builtins/iterator-protocol.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1351064
+      },
+      "writtenOn": "2019-07-17T09:26:53Z",
+      "side": 1,
+      "message": "The actual type of feedback is FeedbackVector, I would update it accordingly.\nIn the IsFeedbackVector check, I want to call LoadIC builtin if we get the feedback vector populated correctly otherwise load the property without feedback. With the input parameter with FeedbackVector type, I would put the (feedback !\u003d Undefined) check.\nWhat would you recommend - is this undefined check sufficient in this case? would we skip any additional check that IsFeedbackVector performs?",
+      "parentUuid": "701b6d16_e9c3e774",
+      "range": {
+        "startLine": 9,
+        "startChar": 16,
+        "endLine": 9,
+        "endChar": 26
+      },
+      "revId": "05f4ef802557f30112bf7ee13c49646e649c0d43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
