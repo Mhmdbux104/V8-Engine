@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f0e9d23_bba641fc",
+        "filename": "src/regexp/regexp-nodes.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-17T14:20:19Z",
+      "side": 1,
+      "message": "I wonder if we could extend this for Assertion, NegativeLookaroundChoice, and LoopChoice nodes to remove the weird special cases there.",
+      "revId": "c00c896918dd7fbf6a03004c34275f74190d72c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
