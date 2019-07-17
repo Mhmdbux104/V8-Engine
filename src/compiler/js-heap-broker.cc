@@ -1551,6 +1551,7 @@ class SharedFunctionInfoData : public HeapObjectData {
                          Handle<SharedFunctionInfo> object);
 
   int builtin_id() const { return builtin_id_; }
+  int StartPosition() const { return start_position_; }
   BytecodeArrayData* GetBytecodeArray() const { return GetBytecodeArray_; }
   void SetSerializedForCompilation(JSHeapBroker* broker,
                                    FeedbackVectorRef feedback);
@@ -1578,6 +1579,7 @@ class SharedFunctionInfoData : public HeapObjectData {
 
  private:
   int const builtin_id_;
+  int const start_position_;
   BytecodeArrayData* const GetBytecodeArray_;
   ZoneUnorderedSet<Handle<FeedbackVector>, Handle<FeedbackVector>::hash,
                    Handle<FeedbackVector>::equal_to>
@@ -1595,6 +1597,7 @@ SharedFunctionInfoData::SharedFunctionInfoData(
     : HeapObjectData(broker, storage, object),
       builtin_id_(object->HasBuiltinId() ? object->builtin_id()
                                          : Builtins::kNoBuiltinId),
+      start_position_(object->StartPosition()),
       GetBytecodeArray_(
           object->HasBytecodeArray()
               ? broker->GetOrCreateData(object->GetBytecodeArray())
@@ -3111,6 +3114,7 @@ HolderLookupResult FunctionTemplateInfoRef::LookupHolderOfExpectedType(
 BIMODAL_ACCESSOR(CallHandlerInfo, Object, data)
 
 BIMODAL_ACCESSOR_C(SharedFunctionInfo, int, builtin_id)
+BIMODAL_ACCESSOR_C(SharedFunctionInfo, int, StartPosition)
 BIMODAL_ACCESSOR(SharedFunctionInfo, BytecodeArray, GetBytecodeArray)
 #define DEF_SFI_ACCESSOR(type, name) \
   BIMODAL_ACCESSOR_C(SharedFunctionInfo, type, name)
