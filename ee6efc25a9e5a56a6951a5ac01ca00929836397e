@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b47c234e_51fc0819",
+        "filename": "test/mjsunit/es6/large-classes-properties.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-07-17T14:21:19Z",
+      "side": 1,
+      "message": "This was added here: https://chromium-review.googlesource.com/c/v8/v8/+/866854. From the cl, I think this is for testing dictionary properties. We use dictionary mode for \u003e 1024 properties. So I think minimum number is 1025. I am not totally sure what else this test is testing. camillo added this test. Adding Toon who reviewed the cl.\n\nToon, what do you think about dropping this to 1025 to trigger dictionary mode?",
+      "parentUuid": "bee17716_917918ed",
+      "range": {
+        "startLine": 8,
+        "startChar": 17,
+        "endLine": 8,
+        "endChar": 21
+      },
+      "revId": "ee6efc25a9e5a56a6951a5ac01ca00929836397e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c37308bf_094db355",
         "filename": "test/mjsunit/mjsunit.status",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "ee6efc25a9e5a56a6951a5ac01ca00929836397e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "142e6e3c_dd1a75a8",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-07-17T14:21:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c37308bf_094db355",
+      "range": {
+        "startLine": 577,
+        "startChar": 2,
+        "endLine": 577,
+        "endChar": 41
+      },
+      "revId": "ee6efc25a9e5a56a6951a5ac01ca00929836397e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
