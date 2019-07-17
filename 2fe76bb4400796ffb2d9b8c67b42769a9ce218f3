@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8fce5e0b_69c717be",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2592,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-07-17T19:02:33Z",
+      "side": 1,
+      "message": "If a processor supports SSE4.2, it implies support for SSE4.1, and we should reflect that in the assembler so you don\u0027t need multiple scope statements. We do this for SSSE3, and SSE4.1 as well - https://cs.chromium.org/chromium/src/v8/src/codegen/x64/assembler-x64.cc?q\u003dassembler-x64\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d82.",
+      "revId": "2fe76bb4400796ffb2d9b8c67b42769a9ce218f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
