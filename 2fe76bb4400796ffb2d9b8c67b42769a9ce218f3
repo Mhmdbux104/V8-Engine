@@ -34,6 +34,24 @@
       "revId": "2fe76bb4400796ffb2d9b8c67b42769a9ce218f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4268a1e_27af8a25",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2592,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-07-17T19:49:11Z",
+      "side": 1,
+      "message": "We discussed this offline, and decided that as a first pass having the instructions supported, then benchmarking the 64x2 operations on one architecture for now will give us more data on the inclusion of 64x2 operations - we can then add a fall back path for non-SSE4.2 supported CPUs as a follow on. The instruction needing SSE4.2 is pcmpgtq, and will affect  other comparisons as well.",
+      "parentUuid": "fb122cf9_3e9c96ff",
+      "revId": "2fe76bb4400796ffb2d9b8c67b42769a9ce218f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
