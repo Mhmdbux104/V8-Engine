@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "bee17716_917918ed",
+        "filename": "test/mjsunit/es6/large-classes-properties.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-07-17T13:41:11Z",
+      "side": 1,
+      "message": "Do you know based on what this number was chosen? Is it rather random or based on something stated in the spec? Could it be also 1500 or 3000?\n\nIf it\u0027s rather arbitrary I suggest to set it to the lowest meaningful value (that still qualifies as large in this context). And leave setting it to a gigantic value for some future extra test suite with slow running tests.",
+      "range": {
+        "startLine": 8,
+        "startChar": 17,
+        "endLine": 8,
+        "endChar": 21
+      },
+      "revId": "ee6efc25a9e5a56a6951a5ac01ca00929836397e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c37308bf_094db355",
         "filename": "test/mjsunit/mjsunit.status",
         "patchSetId": 3
