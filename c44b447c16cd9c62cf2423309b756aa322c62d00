@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "faf482a5_63750219",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-17T16:17:15Z",
+      "side": 1,
+      "message": "Do we use [SKIP, SLOW] in other entries? Has SKIP any effect if we also specify SLOW?\nHaving this entry in the ALWAYS section make us just skip this test everywhere AFAIK.",
+      "revId": "c44b447c16cd9c62cf2423309b756aa322c62d00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
