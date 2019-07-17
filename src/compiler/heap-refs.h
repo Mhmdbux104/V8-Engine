@@ -104,6 +104,7 @@ HEAP_BROKER_OBJECT_LIST(FORWARD_DECL)
 class V8_EXPORT_PRIVATE ObjectRef {
  public:
   ObjectRef(JSHeapBroker* broker, Handle<Object> object);
+  ObjectRef(JSHeapBroker* broker, Object object);
   ObjectRef(JSHeapBroker* broker, ObjectData* data)
       : data_(data), broker_(broker) {
     CHECK_NOT_NULL(data_);
@@ -230,6 +231,12 @@ class JSObjectRef : public HeapObjectRef {
   uint64_t RawFastDoublePropertyAsBitsAt(FieldIndex index) const;
   double RawFastDoublePropertyAt(FieldIndex index) const;
   ObjectRef RawFastPropertyAt(FieldIndex index) const;
+
+  // Return the value of the property identified by the field {index}
+  // if {index} is known to be an own data property of the object.
+  base::Optional<ObjectRef> GetOwnProperty(Representation field_representation,
+                                           FieldIndex index,
+                                           bool serialize = false) const;
 
   FixedArrayBaseRef elements() const;
   void SerializeElements();
@@ -376,6 +383,7 @@ class ContextRef : public HeapObjectRef {
   V(Map, map_key_iterator_map)                   \
   V(Map, map_key_value_iterator_map)             \
   V(Map, map_value_iterator_map)                 \
+  V(Object, regexp_exec_function)                \
   V(Map, set_key_value_iterator_map)             \
   V(Map, set_value_iterator_map)
 
