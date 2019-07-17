@@ -445,6 +445,7 @@
 
   # OOMing tests
   'regress/regress-500980': [SKIP],
+  'regress/regress-779407': [SKIP],
 
   # BUG(v8:9337).
   'compiler/regress-9017': [SKIP],
@@ -476,9 +477,6 @@
   'unicode-test': [PASS, SLOW],
   'wasm/atomics': [PASS, SLOW],
   'whitespaces': [PASS, SLOW],
-
-  # BUG(v8:7247).
-  'regress/regress-779407': [PASS, SLOW, NO_VARIANTS],
 
   # BUG(v8:9256). Slow with pointer compression.
   'regress/regress-708247': [PASS, ['pointer_compression', SLOW]],
