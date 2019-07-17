@@ -16,6 +16,23 @@
       "revId": "cd34523b9b01f89a9889ff7c18dc96f0426c1f7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "879cb65c_6cbeefef",
+        "filename": "test/wasm-spec-tests/wasm-spec-tests.status",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2019-07-17T18:15:39Z",
+      "side": 1,
+      "message": "Hi Andreas, correct me if I\u0027m wrong but I think this rule is overriding our architecture specific rule on line 55 under \"arch \u003d\u003d ppc or arch \u003d\u003d ppc64\" hence our tests are failing. Same rule exists for MIPS on line 42.",
+      "revId": "cd34523b9b01f89a9889ff7c18dc96f0426c1f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
