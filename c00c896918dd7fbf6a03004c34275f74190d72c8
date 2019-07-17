@@ -16,6 +16,24 @@
       "revId": "c00c896918dd7fbf6a03004c34275f74190d72c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebe7a899_c893e580",
+        "filename": "src/regexp/regexp-nodes.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-07-17T16:12:17Z",
+      "side": 1,
+      "message": "Good point.",
+      "parentUuid": "0f0e9d23_bba641fc",
+      "revId": "c00c896918dd7fbf6a03004c34275f74190d72c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
