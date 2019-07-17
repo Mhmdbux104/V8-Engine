@@ -22,6 +22,30 @@
       "revId": "10f8ecb4d0e699bfbae3ffa0e4d55beac946d64e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8e4b45b_89b7a959",
+        "filename": "tools/callstats.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-07-17T13:37:11Z",
+      "side": 1,
+      "message": "Initially, I\u0027ve modified as little as possible since this code is untested. Now that I\u0027ve verified that it works, I\u0027ve addressed your comment on http://crrev.com/c/1706473, PTAL",
+      "parentUuid": "5085f87a_733c08b6",
+      "range": {
+        "startLine": 552,
+        "startChar": 2,
+        "endLine": 563,
+        "endChar": 55
+      },
+      "revId": "10f8ecb4d0e699bfbae3ffa0e4d55beac946d64e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
