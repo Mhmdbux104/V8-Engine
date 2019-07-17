@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "37bf2c16_741b41f7",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-17T07:52:55Z",
+      "side": 1,
+      "message": "Okay I missed that use. But you can just create a handle at the callsite.\n\nHandle\u003cMap\u003e regexp_map(regexp-\u003emap());\nProcessMapForRegExpTest(MapRef(broker(), regexp_map));",
+      "parentUuid": "13a6eaa4_2bc47994",
+      "revId": "7b2e425791c60760f7f2f1ca7105dbe55dc84c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "932bfb3c_9725f358",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 25
@@ -136,6 +154,24 @@
       "side": 1,
       "message": "Because we\u0027re calling GetOrCreateData on an Object and without it, the following error is triggered:\n\n../../src/compiler/js-heap-broker.cc:3573:43: error: no member named \u0027AsObject\u0027 in \u0027v8::internal::compiler::ObjectData\u0027\n    BROKER_OPTIONAL_NATIVE_CONTEXT_FIELDS(SERIALIZE_MEMBER)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~\n../../src/compiler/heap-refs.h:386:3: note: expanded from macro \u0027BROKER_OPTIONAL_NATIVE_CONTEXT_FIELDS\u0027\n  V(Object, regexp_exec_function) \\\n  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n../../src/compiler/js-heap-broker.cc:3568:55: note: expanded from macro \u0027SERIALIZE_MEMBER\u0027\n  name##_ \u003d broker-\u003eGetOrCreateData(context-\u003ename())-\u003eAs##type();          \\\n            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~  ^\n\u003cscratch space\u003e:113:1: note: expanded from here\nAsObject\n^",
       "parentUuid": "23a662db_526fbf2c",
+      "revId": "7b2e425791c60760f7f2f1ca7105dbe55dc84c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d079f6d9_c0bdc24b",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-17T07:52:55Z",
+      "side": 1,
+      "message": "I see. Make that JSFunction then, we know what it is.\n V(JSFunction, regexp_exec_function)",
+      "parentUuid": "52f65d2a_2eaafd18",
       "revId": "7b2e425791c60760f7f2f1ca7105dbe55dc84c3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
