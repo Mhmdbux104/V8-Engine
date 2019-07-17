@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23a72126_c5e4dc6d",
+        "filename": "test/wasm-spec-tests/testcfg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-17T14:18:49Z",
+      "side": 1,
+      "message": "I think it would be safer to check for \"os.sep.join([\u0027\u0027, \u0027proposals\u0027, proposal[\u0027name\u0027], \u0027\u0027])\" to occur in the path, i.e. the full \u0027/proposals/reference-types/\u0027 on linux.",
+      "revId": "87fc1272e8a89524b91ea5d387ec6007cca719dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1529eb0c_9549eb7e",
+        "filename": "tools/wasm/update-wasm-spec-tests.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-17T14:18:49Z",
+      "side": 1,
+      "message": "nit: this is redundant since the whole tests directory was just created above.",
+      "revId": "87fc1272e8a89524b91ea5d387ec6007cca719dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25e75b7a_bf3da88a",
+        "filename": "tools/wasm/update-wasm-spec-tests.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-17T14:18:49Z",
+      "side": 1,
+      "message": "nit: this is ${TMP_DIR}.",
+      "range": {
+        "startLine": 56,
+        "startChar": 79,
+        "endLine": 56,
+        "endChar": 99
+      },
+      "revId": "87fc1272e8a89524b91ea5d387ec6007cca719dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c33e19d7_e6371129",
+        "filename": "tools/wasm/update-wasm-spec-tests.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-17T14:18:49Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be moved down, such that it lists all tests, including proposals? (Could use \"ls -R tests/\").",
+      "revId": "87fc1272e8a89524b91ea5d387ec6007cca719dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18f8fdb4_c219c063",
+        "filename": "tools/wasm/update-wasm-spec-tests.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-17T14:18:49Z",
+      "side": 1,
+      "message": "WDYT about adding some counting here, and printing something like \"copied XX/YY tests for proposal ZZ\" at the end? That might make it easier to check whether the script works, or to spot errors when it does not work as intended any more.\n\nMaybe even collect such output in a separate file, and print it all nicely at the end of the script, so you get some kind of summary of what the script did.",
+      "revId": "87fc1272e8a89524b91ea5d387ec6007cca719dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3cd8954_70577a80",
+        "filename": "tools/wasm/update-wasm-spec-tests.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-17T14:18:49Z",
+      "side": 1,
+      "message": "Would it make sense to \"echo\" this instead of putting it in a comment? Also, the last line has \"# # \" (i.e., double commented).",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 56
+      },
+      "revId": "87fc1272e8a89524b91ea5d387ec6007cca719dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
