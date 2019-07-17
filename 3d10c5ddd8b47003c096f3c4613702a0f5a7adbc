@@ -46,6 +46,30 @@
       "revId": "3d10c5ddd8b47003c096f3c4613702a0f5a7adbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6053930_82caea27",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-17T11:14:12Z",
+      "side": 1,
+      "message": "To allocate a new {WasmExportedFunction} or {WasmJSFunction} we use {Context::wasm_exported_function_map} everywhere. Allocation of function objects internally works slightly different compared to other objects in that it takes an initial map instead of the constructor function. The reason for this is because there can be multiple different initial maps for the same constructor function. So I think it is fine to remove the {Context::wasm_function_constructor}, I don\u0027t see an immediate need for the field right now and we can easily add it back later if we ever need it.",
+      "parentUuid": "c5c18b6f_8f28a088",
+      "range": {
+        "startLine": 293,
+        "startChar": 47,
+        "endLine": 293,
+        "endChar": 70
+      },
+      "revId": "3d10c5ddd8b47003c096f3c4613702a0f5a7adbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
