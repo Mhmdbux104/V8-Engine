@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b8c301da_7b4190a0",
+        "filename": "test/wasm-spec-tests/testcfg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-17T15:03:03Z",
+      "side": 1,
+      "message": "As discussed offline: I think the additional slashes at both ends add even more safety, but I can also accept it the way it is now.",
+      "parentUuid": "23a72126_c5e4dc6d",
+      "revId": "87fc1272e8a89524b91ea5d387ec6007cca719dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1529eb0c_9549eb7e",
         "filename": "tools/wasm/update-wasm-spec-tests.sh",
         "patchSetId": 2
@@ -165,6 +183,24 @@
       "side": 1,
       "message": "As discussed offline, I will do `ls -R tests` in the end to show the files that will get uploaded.",
       "parentUuid": "18f8fdb4_c219c063",
+      "revId": "87fc1272e8a89524b91ea5d387ec6007cca719dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6af1ec74_28ade488",
+        "filename": "tools/wasm/update-wasm-spec-tests.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-17T15:03:03Z",
+      "side": 1,
+      "message": "Ack, that\u0027s probably good enough.",
+      "parentUuid": "425570ba_96850b7e",
       "revId": "87fc1272e8a89524b91ea5d387ec6007cca719dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
