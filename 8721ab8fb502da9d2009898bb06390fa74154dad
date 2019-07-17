@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b44636d_800dc10a",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1350763
+      },
+      "writtenOn": "2019-07-17T14:45:38Z",
+      "side": 1,
+      "message": "I\u0027ll change back to 0 before submitting. I just want to run the trybots for each strategy first.",
+      "range": {
+        "startLine": 790,
+        "startChar": 32,
+        "endLine": 790,
+        "endChar": 35
+      },
+      "revId": "8721ab8fb502da9d2009898bb06390fa74154dad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
