@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c37308bf_094db355",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-07-17T13:35:29Z",
+      "side": 1,
+      "message": "I think this \u0027skip\u0027 superseeds all the others below that add tsan. The tsan parts there could be removed.",
+      "range": {
+        "startLine": 577,
+        "startChar": 2,
+        "endLine": 577,
+        "endChar": 41
+      },
+      "revId": "ee6efc25a9e5a56a6951a5ac01ca00929836397e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
