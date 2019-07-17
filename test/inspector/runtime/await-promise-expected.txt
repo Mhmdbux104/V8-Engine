@@ -19,20 +19,20 @@ Running test: testRejectedPromise
         exceptionDetails : {
             columnNumber : 0
             exception : {
+                className : Object
+                description : Object
+                objectId : <objectId>
                 type : object
-                value : {
-                    a : 1
-                }
             }
             exceptionId : <exceptionId>
             lineNumber : 0
             text : Uncaught (in promise)
         }
         result : {
+            className : Object
+            description : Object
+            objectId : <objectId>
             type : object
-            value : {
-                a : 1
-            }
         }
     }
 }
