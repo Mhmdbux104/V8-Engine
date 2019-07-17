@@ -22,6 +22,30 @@
       "revId": "0d930bc492c1f61a2834d2bfb54db09bb73666b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c6ff48c_2f461285",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-07-17T11:02:07Z",
+      "side": 1,
+      "message": "Should there be a comment for this?",
+      "parentUuid": "36252b65_27253e2b",
+      "range": {
+        "startLine": 541,
+        "startChar": 18,
+        "endLine": 541,
+        "endChar": 19
+      },
+      "revId": "0d930bc492c1f61a2834d2bfb54db09bb73666b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
