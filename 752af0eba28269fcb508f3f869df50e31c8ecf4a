@@ -16,6 +16,24 @@
       "revId": "752af0eba28269fcb508f3f869df50e31c8ecf4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "711e8247_4271aec6",
+        "filename": "src/compiler/serializer-for-background-compilation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-17T14:30:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "663f7bb2_dd21d16d",
+      "revId": "752af0eba28269fcb508f3f869df50e31c8ecf4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
