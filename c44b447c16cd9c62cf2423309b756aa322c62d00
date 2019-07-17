@@ -70,6 +70,24 @@
       "revId": "c44b447c16cd9c62cf2423309b756aa322c62d00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c5cd712_0d341a4c",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-07-17T16:27:07Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s the better fix.",
+      "parentUuid": "023c61aa_d14cdd34",
+      "revId": "c44b447c16cd9c62cf2423309b756aa322c62d00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
