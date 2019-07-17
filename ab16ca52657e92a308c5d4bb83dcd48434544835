@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0cc503b_6789ccb4",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-17T05:46:57Z",
+      "side": 1,
+      "message": "necessary ;)",
+      "revId": "ab16ca52657e92a308c5d4bb83dcd48434544835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "264c43fe_0d08ac0f",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-17T05:46:57Z",
+      "side": 1,
+      "message": "Why int32_t when registers is type \u0027int*\u0027? We could just do sizeof(registers[0]) to be future proof.",
+      "revId": "ab16ca52657e92a308c5d4bb83dcd48434544835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
