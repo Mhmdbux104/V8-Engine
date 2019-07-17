@@ -22,6 +22,30 @@
       "revId": "3d10c5ddd8b47003c096f3c4613702a0f5a7adbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5c18b6f_8f28a088",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-17T10:46:19Z",
+      "side": 1,
+      "message": "The others are used, this one is not (I didn\u0027t look into why that\u0027s the case). Do you know who has more details? \n\nUnless it will certainly be used in the near future, I think we should remove the field. It can easily be added again if needed.",
+      "parentUuid": "4b4ca1b7_b2c060f3",
+      "range": {
+        "startLine": 293,
+        "startChar": 47,
+        "endLine": 293,
+        "endChar": 70
+      },
+      "revId": "3d10c5ddd8b47003c096f3c4613702a0f5a7adbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
