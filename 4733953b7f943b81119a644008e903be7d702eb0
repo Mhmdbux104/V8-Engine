@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "107b6ffd_c7c9b5cd",
+        "filename": "src/codegen/arm64/assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1193,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2019-07-17T10:34:47Z",
+      "side": 1,
+      "message": "I still think not modifying the assembler\u0027s behaviour would be preferable. Semantically, storing FP and LR as a pair doesn\u0027t necessarily mean we are constructing a frame. In fact, you might not even be storing them on the stack - and I don\u0027t think there\u0027s a simple way to check this here.\n\nThis is probably OK at the moment if we don\u0027t have other uses of stp with FP and LR, but it will be much harder to fix after the fact if we do need to add such uses for some reason and we don\u0027t want to add the unwinding info, or even if the unwinding info needs to be slightly different (like in JSEntry).",
+      "parentUuid": "4c29dc0b_4db11684",
+      "revId": "4733953b7f943b81119a644008e903be7d702eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2cfcfbdd_48fff12e",
         "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
         "patchSetId": 4

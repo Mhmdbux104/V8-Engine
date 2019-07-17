@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4bbb05df_e01b725d",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1630,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2019-07-17T10:34:47Z",
+      "side": 1,
+      "message": "Why not leave the default parameter in both cases? You can use the USE macro if needed on the non-windows path.\n\nCould you also add a comment here to explain what fp_offset is used for?",
+      "revId": "5ee82863127bea91124886f2e9af7584c7a004a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
