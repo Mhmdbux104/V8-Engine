@@ -230,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "a2b8d714_84a933c2",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-07-17T05:38:10Z",
+      "side": 1,
+      "message": "Renamed MatchForCallFromJs now as was suggested in another comment.",
+      "parentUuid": "c66c86c2_bfb7aa9d",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8b5193d_1938a8c1",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 4
@@ -528,6 +546,24 @@
     },
     {
       "key": {
+        "uuid": "96ada5f9_31bd627e",
+        "filename": "src/regexp/regexp-interpreter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-07-17T05:38:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65fccad3_4f14eaaf",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c543f1aa_fdb352c1",
         "filename": "src/regexp/regexp-macro-assembler.cc",
         "patchSetId": 4
@@ -645,6 +681,24 @@
       "side": 1,
       "message": "Ah yeah, I didn\u0027t notice that part. IMO it could still be clearer that we check the stack guard not only here, but also prior to calling this function from generated code, but I\u0027ll leave this up to you.",
       "parentUuid": "06726738_ca7bae47",
+      "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dbcd3a39_80740279",
+        "filename": "src/regexp/regexp-macro-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1356229
+      },
+      "writtenOn": "2019-07-17T05:38:10Z",
+      "side": 1,
+      "message": "Added comment to method:\n// This method may only be called after an interrupt.",
+      "parentUuid": "374d5976_3d479fbe",
       "revId": "4b6313346ca2b16889e572e03713dfcdc76a261a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
