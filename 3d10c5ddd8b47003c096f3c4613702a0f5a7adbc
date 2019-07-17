@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b4ca1b7_b2c060f3",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-07-17T10:23:34Z",
+      "side": 1,
+      "message": "What about all the other wasm constructors here. I don\u0027t really know what\u0027s the reason why these constructors are here on the native context. However, if there is a reason that the other wasm constructors should be here, then the wasm_function_constructor should also be here. This one is part of a proposal we are implementing right now. In the end it will be similar to the other constructors here.",
+      "range": {
+        "startLine": 293,
+        "startChar": 47,
+        "endLine": 293,
+        "endChar": 70
+      },
+      "revId": "3d10c5ddd8b47003c096f3c4613702a0f5a7adbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
