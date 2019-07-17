@@ -52,6 +52,52 @@
       "revId": "2fe76bb4400796ffb2d9b8c67b42769a9ce218f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb672c92_73c38e75",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2673,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-07-17T23:47:59Z",
+      "side": 1,
+      "message": "I think you can materialize this constant in 2 instructions:\n\n__ pcmpeqq scratch, scratch  ; all 1\u0027s, could be pcmpeqb/w/d/q\n__ psllq scratch, 63         ; 0x8000000000000000 in both lanes",
+      "range": {
+        "startLine": 2673,
+        "startChar": 0,
+        "endLine": 2673,
+        "endChar": 32
+      },
+      "revId": "2fe76bb4400796ffb2d9b8c67b42769a9ce218f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cc6b500_fab4a00c",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2676,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-07-17T23:47:59Z",
+      "side": 1,
+      "message": "__ paddq might be a little clearer as to what\u0027s going on here.",
+      "range": {
+        "startLine": 2676,
+        "startChar": 0,
+        "endLine": 2676,
+        "endChar": 28
+      },
+      "revId": "2fe76bb4400796ffb2d9b8c67b42769a9ce218f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
