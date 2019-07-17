@@ -33,6 +33,167 @@
       "revId": "e0017d12f973ae8f5469293004d226255acd0e24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "628285b3_ceb2d82c",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-07-17T05:54:29Z",
+      "side": 1,
+      "message": "Per spec at https://tc39.es/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-delete-p, [[Delete]] only checks for [[Configurable]] but not extensible. Is there a reason that this implementation is more strict then the spec?",
+      "range": {
+        "startLine": 453,
+        "startChar": 0,
+        "endLine": 458,
+        "endChar": 24
+      },
+      "revId": "e0017d12f973ae8f5469293004d226255acd0e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2f028fa_3005f775",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-07-17T05:54:29Z",
+      "side": 1,
+      "message": "Should probably be kCheckProxyDeleteTrapResult.",
+      "range": {
+        "startLine": 475,
+        "startChar": 25,
+        "endLine": 475,
+        "endChar": 49
+      },
+      "revId": "e0017d12f973ae8f5469293004d226255acd0e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b580562_8119c56a",
+        "filename": "src/builtins/proxy-delete-property.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-07-17T05:54:29Z",
+      "side": 1,
+      "message": "nit: deleteProperty",
+      "range": {
+        "startLine": 31,
+        "startChar": 46,
+        "endLine": 31,
+        "endChar": 49
+      },
+      "revId": "e0017d12f973ae8f5469293004d226255acd0e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4994b2c2_727b1000",
+        "filename": "src/builtins/proxy-delete-property.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-07-17T05:54:29Z",
+      "side": 1,
+      "message": "nit: I\u0027m fine with using {return DeleteProperty(target, name, languageMode);} here directly.\n\nSame goes for line 26 where {ThrowTypeError(kProxyRevoked, ...)} could be inlined directly. Assuming that not using a {deferred} block does not cause any performance issues. Then the whole try block could be removed. Your choice though ;-)",
+      "range": {
+        "startLine": 34,
+        "startChar": 20,
+        "endLine": 34,
+        "endChar": 46
+      },
+      "revId": "e0017d12f973ae8f5469293004d226255acd0e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41f3248a_1050755c",
+        "filename": "src/builtins/proxy-delete-property.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-07-17T05:54:29Z",
+      "side": 1,
+      "message": "Does {kTrapName} not work here?",
+      "range": {
+        "startLine": 43,
+        "startChar": 55,
+        "endLine": 43,
+        "endChar": 71
+      },
+      "revId": "e0017d12f973ae8f5469293004d226255acd0e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bad069f0_7378c4a2",
+        "filename": "src/builtins/proxy-delete-property.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-07-17T05:54:29Z",
+      "side": 1,
+      "message": "Should be {kTrapName}?",
+      "range": {
+        "startLine": 64,
+        "startChar": 36,
+        "endLine": 64,
+        "endChar": 41
+      },
+      "revId": "e0017d12f973ae8f5469293004d226255acd0e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2b8d622_48f593c6",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2984,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-07-17T05:54:29Z",
+      "side": 1,
+      "message": "Same question here, step 13. and 14. are not part of the spec.",
+      "range": {
+        "startLine": 2976,
+        "startChar": 0,
+        "endLine": 2984,
+        "endChar": 5
+      },
+      "revId": "e0017d12f973ae8f5469293004d226255acd0e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
