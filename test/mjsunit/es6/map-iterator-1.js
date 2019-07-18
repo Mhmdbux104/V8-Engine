@@ -15,7 +15,7 @@ assertTrue(%SetIteratorProtector());
 
 map[Symbol.iterator] = () => ({next: () => ({done: true})});
 
-assertTrue(%MapIteratorProtector());
+assertFalse(%MapIteratorProtector());
 assertTrue(%SetIteratorProtector());
 assertEquals([], [...map]);
 assertEquals([[1,2], [2,3], [3,4]], [...map.entries()]);
