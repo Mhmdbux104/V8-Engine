@@ -173,6 +173,24 @@
     },
     {
       "key": {
+        "uuid": "59f57f2b_05f08303",
+        "filename": "src/regexp/regexp-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T12:54:02Z",
+      "side": 1,
+      "message": "I\u0027m not sure. I don\u0027t have a specific design in mind, just a general intention of preserving \u0026 ideally improving readability in regexp/. \n\nI\u0027m open for ideas if you have any :) I\u0027d also accept the current impl if you think it\u0027s the best approach.",
+      "parentUuid": "e0aa2287_c1a2c82e",
+      "revId": "dc3b51afd20e5f46db0125ca03057c0b28553d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b014be24_25ee15f2",
         "filename": "src/regexp/regexp-macro-assembler-tracer.cc",
         "patchSetId": 5
