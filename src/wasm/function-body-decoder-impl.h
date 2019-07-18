@@ -2381,7 +2381,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         default: {
           // Deal with special asmjs opcodes.
           if (this->module_ != nullptr &&
-              this->module_->origin == kAsmJsOrigin) {
+              this->module_->origin != kWasmOrigin) {
             FunctionSig* sig = WasmOpcodes::AsmjsSignature(opcode);
             if (sig) {
               BuildSimpleOperator(opcode, sig);
