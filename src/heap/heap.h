@@ -743,7 +743,7 @@ class Heap {
           gc_notify_updated_slot);
 
   V8_EXPORT_PRIVATE void KeepDuringJob(Handle<JSReceiver> target);
-  void ClearKeptObjects();
+  V8_EXPORT_PRIVATE void ClearKeptObjects();
 
   // ===========================================================================
   // Inline allocation. ========================================================
