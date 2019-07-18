@@ -11,9 +11,6 @@
   # need to update to use its testsuite.
   'tests/linking': [FAIL],
 
-  # TODO(ahaas): Needs investigation, I disable the test for now.
-  'tests/conversions': [PASS, ['system == windows and arch == ia32', FAIL]],
-
   # TODO(ahaas): Incorporate recent changes to the bulk-memory-operations
   # proposal.
   'tests/proposals/bulk-memory-operations/elem': [FAIL],
