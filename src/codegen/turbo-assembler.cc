@@ -13,11 +13,14 @@
 namespace v8 {
 namespace internal {
 
-TurboAssemblerBase::TurboAssemblerBase(Isolate* isolate,
-                                       const AssemblerOptions& options,
-                                       CodeObjectRequired create_code_object,
-                                       std::unique_ptr<AssemblerBuffer> buffer)
-    : Assembler(options, std::move(buffer)), isolate_(isolate) {
+TurboAssemblerBase::TurboAssemblerBase(
+    Isolate* isolate, const AssemblerOptions& options,
+    CodeObjectRequired create_code_object,
+    std::unique_ptr<AssemblerBuffer> buffer,
+    const std::unordered_map<int, Handle<Code>>& saved_builtins)
+    : Assembler(options, std::move(buffer)),
+      isolate_(isolate),
+      saved_builtins_(saved_builtins) {
   if (create_code_object == CodeObjectRequired::kYes) {
     code_object_ = Handle<HeapObject>::New(
         ReadOnlyRoots(isolate).self_reference_marker(), isolate);
@@ -113,6 +116,26 @@ bool TurboAssemblerBase::IsAddressableThroughRootRegister(
     Isolate* isolate, const ExternalReference& reference) {
   Address address = reference.address();
   return isolate->root_register_addressable_region().contains(address);
+}
+
+Handle<Code> TurboAssemblerBase::Builtin(int index) const {
+  auto it = saved_builtins_.find(index);
+  if (it != saved_builtins_.end()) {
+    return it->second;
+  } else {
+    return isolate()->builtins()->builtin_handle(index);
+  }
+}
+
+bool TurboAssemblerBase::IsBuiltinHandle(Handle<Code> handle,
+                                         int* builtin_index) const {
+  for (auto& p : saved_builtins_) {
+    if (p.second.equals(handle)) {
+      *builtin_index = p.first;
+      return true;
+    }
+  }
+  return isolate()->builtins()->IsBuiltinHandle(handle, builtin_index);
 }
 
 void TurboAssemblerBase::RecordCommentForOffHeapTrampoline(int builtin_index) {

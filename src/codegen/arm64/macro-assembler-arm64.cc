@@ -2375,7 +2375,7 @@ void TurboAssembler::TruncateDoubleToI(Isolate* isolate, Zone* zone,
   if (stub_mode == StubCallMode::kCallWasmRuntimeStub) {
     Call(wasm::WasmCode::kDoubleToI, RelocInfo::WASM_STUB_CALL);
   } else {
-    Call(BUILTIN_CODE(isolate, DoubleToI), RelocInfo::CODE_TARGET);
+    Call(Builtin(Builtins::kDoubleToI), RelocInfo::CODE_TARGET);
   }
   Ldr(result, MemOperand(sp, 0));
 
@@ -3088,9 +3088,9 @@ void TurboAssembler::Abort(AbortReason reason) {
     // We don't actually want to generate a pile of code for this, so just
     // claim there is a stack frame, without generating one.
     FrameScope scope(this, StackFrame::NONE);
-    Call(BUILTIN_CODE(isolate(), Abort), RelocInfo::CODE_TARGET);
+    Call(Builtin(Builtins::kAbort), RelocInfo::CODE_TARGET);
   } else {
-    Call(BUILTIN_CODE(isolate(), Abort), RelocInfo::CODE_TARGET);
+    Call(Builtin(Builtins::kAbort), RelocInfo::CODE_TARGET);
   }
 
   TmpList()->set_list(old_tmp_list);

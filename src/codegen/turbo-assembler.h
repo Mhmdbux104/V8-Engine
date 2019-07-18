@@ -24,9 +24,11 @@ class V8_EXPORT_PRIVATE TurboAssemblerBase : public Assembler {
       : TurboAssemblerBase(isolate, AssemblerOptions::Default(isolate),
                            create_code_object, std::move(buffer)) {}
 
-  TurboAssemblerBase(Isolate* isolate, const AssemblerOptions& options,
-                     CodeObjectRequired create_code_object,
-                     std::unique_ptr<AssemblerBuffer> buffer = {});
+  TurboAssemblerBase(
+      Isolate* isolate, const AssemblerOptions& options,
+      CodeObjectRequired create_code_object,
+      std::unique_ptr<AssemblerBuffer> buffer = {},
+      const std::unordered_map<int, Handle<Code>>& builtins = {});
 
   Isolate* isolate() const {
     return isolate_;
@@ -98,6 +100,10 @@ class V8_EXPORT_PRIVATE TurboAssemblerBase : public Assembler {
   static bool IsAddressableThroughRootRegister(
       Isolate* isolate, const ExternalReference& reference);
 
+  // Try to get a builtin from {saved_builtin_}, and from the isolate otherwise.
+  Handle<Code> Builtin(int index) const;
+  bool IsBuiltinHandle(Handle<Code> handle, int* builtin_index) const;
+
 #if V8_OS_WIN
   // Minimum page size. We must touch memory once per page when expanding the
   // stack, to avoid access violations.
@@ -125,6 +131,8 @@ class V8_EXPORT_PRIVATE TurboAssemblerBase : public Assembler {
   int maybe_builtin_index_ = Builtins::kNoBuiltinId;
 
   bool has_frame_ = false;
+
+  const std::unordered_map<int, Handle<Code>> saved_builtins_;
 
   DISALLOW_IMPLICIT_CONSTRUCTORS(TurboAssemblerBase);
 };
