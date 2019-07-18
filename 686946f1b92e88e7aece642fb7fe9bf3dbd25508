@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b4815b1_edeac1e4",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1194,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-18T12:53:22Z",
+      "side": 1,
+      "message": "Yep, this is okay. Allocation is allowed here (btw this line does not allocate on the heap, it just creates a persistent handle).",
+      "range": {
+        "startLine": 1194,
+        "startChar": 6,
+        "endLine": 1194,
+        "endChar": 47
+      },
+      "revId": "686946f1b92e88e7aece642fb7fe9bf3dbd25508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37411df4_a9be5906",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1200,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-18T12:53:22Z",
+      "side": 1,
+      "message": "I was expecting that we use finalization_group-\u003enative_context() without keeping a reference to the native context in the task.",
+      "range": {
+        "startLine": 1199,
+        "startChar": 7,
+        "endLine": 1200,
+        "endChar": 16
+      },
+      "revId": "686946f1b92e88e7aece642fb7fe9bf3dbd25508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
