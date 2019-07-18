@@ -22,6 +22,30 @@
       "revId": "9893942c1f053851ce87f469954f2cb512c8ab3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a23bd45_40bbbd8e",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1670,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-18T14:09:15Z",
+      "side": 1,
+      "message": "Thanks! Will start a new CL.",
+      "parentUuid": "cbad3c7b_24cdd2f7",
+      "range": {
+        "startLine": 1669,
+        "startChar": 30,
+        "endLine": 1670,
+        "endChar": 50
+      },
+      "revId": "9893942c1f053851ce87f469954f2cb512c8ab3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
