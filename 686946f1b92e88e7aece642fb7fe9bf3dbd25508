@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "8d9ea693_20435477",
+        "filename": "src/builtins/builtins-weak-refs.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-18T13:18:22Z",
+      "side": 1,
+      "message": "task",
+      "range": {
+        "startLine": 135,
+        "startChar": 66,
+        "endLine": 135,
+        "endChar": 75
+      },
+      "revId": "686946f1b92e88e7aece642fb7fe9bf3dbd25508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7b4815b1_edeac1e4",
         "filename": "src/heap/heap.cc",
         "patchSetId": 19
@@ -41,6 +64,98 @@
         "startChar": 7,
         "endLine": 1200,
         "endChar": 16
+      },
+      "revId": "686946f1b92e88e7aece642fb7fe9bf3dbd25508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d64c7d7_6dad40db",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-18T13:18:22Z",
+      "side": 1,
+      "message": "Let\u0027s post a normal task to be consistent with other GC tasks. Besides idle tasks can be delayed arbitrarily if there is no idle time.",
+      "range": {
+        "startLine": 1212,
+        "startChar": 18,
+        "endLine": 1212,
+        "endChar": 30
+      },
+      "revId": "686946f1b92e88e7aece642fb7fe9bf3dbd25508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8724bc6_be59d928",
+        "filename": "src/objects/cleanup-finalization-group-task.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-18T13:18:22Z",
+      "side": 1,
+      "message": "This leaks if the task is destroyed without running.\n\nTwo ways to solve it:\n1) Add a destructor for the Tasks that conditionally calls GlobalHandles::Destroy.\n2) Use v8::Persistent instead of Handle. This requires casting between v8::Value and JSFinalizationGroup.",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 34
+      },
+      "revId": "686946f1b92e88e7aece642fb7fe9bf3dbd25508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fe4656c_19eb1a66",
+        "filename": "src/objects/js-weak-refs.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-18T13:18:22Z",
+      "side": 1,
+      "message": "Can this be a simple enum?",
+      "range": {
+        "startLine": 63,
+        "startChar": 31,
+        "endLine": 63,
+        "endChar": 42
+      },
+      "revId": "686946f1b92e88e7aece642fb7fe9bf3dbd25508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b982524_800c8057",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 8091,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-18T13:18:22Z",
+      "side": 1,
+      "message": "Should be Nothing",
+      "range": {
+        "startLine": 8091,
+        "startChar": 14,
+        "endLine": 8091,
+        "endChar": 25
       },
       "revId": "686946f1b92e88e7aece642fb7fe9bf3dbd25508",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
