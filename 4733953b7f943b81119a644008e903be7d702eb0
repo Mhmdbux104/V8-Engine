@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "2d5ebd32_8d333201",
+        "filename": "src/codegen/arm64/assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1193,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-07-18T07:06:14Z",
+      "side": 1,
+      "message": "V8 doesn\u0027t generate compliant stack frame for Windows ARM64 unwinding, use \"stp fp, lr, [sp ...]\" works by assuming the code maintains fp chain (except JSEntry). This idea is the same as current implementation for X64 unwinding for V8 generated code. It doesn\u0027t matter if the \"stp fp, lr, [sp ...]\" instruction belong to frame construction/prologue or not, the unwind process will succeed if it still maintains fp chain.  I tried to look at the callsites which generates \"stp fp, lr, [sp ...]\" instruction, and found at least 8 such instances, including \"Builtins::Generate_InterpreterEntryTrampoline\", \"EnterArgumentsAdaptorFrame\", \"TurboAssembler::Prologue\", \"TurboAssembler::EnterFrame\", \"MacroAssembler::EnterExitFrame\" and \"CodeGenerator::AssembleConstructFrame\". Generating unwind info in these places looks more reasonable, but it is also more fragile because any new code could just call \"masm-\u003ePush(fp, lr)\" and ignore generating associated unwind data. Hook the lowest level of generating \"stp\" instruction ensures new occurrences of \"stp fp, lr, [sp ...]\" will be caught and produce unwind data automatically. The ideal case is for V8 to generate Windows compliant code, then we could generate unwind data accurately for individual function. Before that, fp chain can be used to approximate accurate unwinding with edge cases covered, and this is not necessary to be function based.\n\nYes, the Windows unwind opcode requires the store goes to stack, I added check to validate the base register of dst operand is sp.",
+      "parentUuid": "107b6ffd_c7c9b5cd",
+      "revId": "4733953b7f943b81119a644008e903be7d702eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2cfcfbdd_48fff12e",
         "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
         "patchSetId": 4
