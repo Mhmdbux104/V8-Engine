@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "491f3211_08a0ce29",
+        "filename": "test/cctest/wasm/test-run-wasm-bulk-memory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-07-18T07:34:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bdcef24_c0732528",
+      "revId": "930f7e51d08a784773bb0b2cc3d1aec31373ad6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "adf5abe1_56fbb8d2",
         "filename": "test/mjsunit/wasm/table-copy-anyref.js",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "930f7e51d08a784773bb0b2cc3d1aec31373ad6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5412933e_5e9c0a81",
+        "filename": "test/mjsunit/wasm/table-copy-anyref.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-07-18T07:34:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adf5abe1_56fbb8d2",
+      "revId": "930f7e51d08a784773bb0b2cc3d1aec31373ad6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
