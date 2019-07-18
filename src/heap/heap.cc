@@ -56,6 +56,7 @@
 #include "src/interpreter/interpreter.h"
 #include "src/logging/log.h"
 #include "src/numbers/conversions.h"
+#include "src/objects/cleanup-finalization-group-task.h"
 #include "src/objects/data-handler.h"
 #include "src/objects/feedback-vector.h"
 #include "src/objects/free-space-inl.h"
@@ -1179,16 +1180,9 @@ void Heap::GarbageCollectionEpilogue() {
   }
 
   if (FLAG_harmony_weak_refs) {
-    // TODO(marja): (spec): The exact condition on when to schedule the cleanup
-    // task is unclear. This version schedules the cleanup task for a
-    // JSFinalizationGroup whenever the GC has discovered new dirty WeakCells
-    // for it (at that point it might have leftover dirty WeakCells since an
-    // earlier invocation of the cleanup function didn't iterate through
-    // them). See https://github.com/tc39/proposal-weakrefs/issues/34
     HandleScope handle_scope(isolate());
     while (!isolate()->heap()->dirty_js_finalization_groups().IsUndefined(
         isolate())) {
-      // Enqueue one microtask per JSFinalizationGroup.
       Handle<JSFinalizationGroup> finalization_group(
           JSFinalizationGroup::cast(
               isolate()->heap()->dirty_js_finalization_groups()),
@@ -1196,22 +1190,26 @@ void Heap::GarbageCollectionEpilogue() {
       isolate()->heap()->set_dirty_js_finalization_groups(
           finalization_group->next());
       finalization_group->set_next(ReadOnlyRoots(isolate()).undefined_value());
-      Handle<NativeContext> context(finalization_group->native_context(),
-                                    isolate());
-      // GC has no native context, but we use the creation context of the
-      // JSFinalizationGroup for the EnqueueTask operation. This is consitent
-      // with the Promise implementation, assuming the JSFinalizationGroup's
-      // creation context is the "caller's context" in promise functions. An
-      // alternative would be to use the native context of the cleanup
-      // function. This difference shouldn't be observable from JavaScript,
-      // since we enter the native context of the cleanup function before
-      // calling it. TODO(marja): Revisit when the spec clarifies this. See also
-      // https://github.com/tc39/proposal-weakrefs/issues/38 .
-      Handle<FinalizationGroupCleanupJobTask> task =
-          isolate()->factory()->NewFinalizationGroupCleanupJobTask(
-              finalization_group);
-      MicrotaskQueue* microtask_queue = context->microtask_queue();
-      if (microtask_queue) microtask_queue->EnqueueMicrotask(*task);
+
+      // TODO(ulan): Is it ok to allocate here?
+      Handle<JSFinalizationGroup> fg_global_handle =
+          Handle<JSFinalizationGroup>::cast(
+              isolate()->global_handles()->Create(*finalization_group));
+
+      // TODO(ulan): Should native_context_global_handle be a weak
+      // handle?
+      //
+      // TODO(ulan): I can't see to access the native centext here
+      // because this function runs in a CanelableTask. The following
+      // native_context() access SEGFAULTs.
+      Handle<Context> native_context_global_handle = Handle<Context>::cast(
+          isolate()->global_handles()->Create(*isolate()->native_context()));
+
+      auto task = base::make_unique<CleanupFinalizationGroupTask>(
+          isolate(), native_context_global_handle, fg_global_handle);
+      auto taskrunner = V8::GetCurrentPlatform()->GetForegroundTaskRunner(
+          reinterpret_cast<v8::Isolate*>(isolate()));
+      taskrunner->PostIdleTask(std::move(task));
     }
   }
 }
