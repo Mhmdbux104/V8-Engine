@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c46d7cee_7dc38e6c",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-18T05:04:43Z",
+      "side": 1,
+      "message": "{depth}",
+      "range": {
+        "startLine": 329,
+        "startChar": 27,
+        "endLine": 329,
+        "endChar": 28
+      },
+      "revId": "b447ee13048e647552c8739ab6170620b07a3a28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56e5970b_91cf9bb8",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-18T05:04:43Z",
+      "side": 1,
+      "message": "its",
+      "range": {
+        "startLine": 332,
+        "startChar": 27,
+        "endLine": 332,
+        "endChar": 31
+      },
+      "revId": "b447ee13048e647552c8739ab6170620b07a3a28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5406252_787446dd",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-18T05:04:43Z",
+      "side": 1,
+      "message": "\"or wasn\u0027t serialized (unless {serialize} is true)\"",
+      "revId": "b447ee13048e647552c8739ab6170620b07a3a28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e48d707e_7eae0ad9",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-18T05:04:43Z",
+      "side": 1,
+      "message": "Oh, why is this needed now?",
+      "revId": "b447ee13048e647552c8739ab6170620b07a3a28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed5a4803_6356bf55",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-18T05:04:43Z",
+      "side": 1,
+      "message": "What do you think about moving this to line 602 so that we print it even if we end up skipping the store to previous_?",
+      "revId": "b447ee13048e647552c8739ab6170620b07a3a28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31bd436e_68bb12e6",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2092,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-18T05:04:43Z",
+      "side": 1,
+      "message": "As per a comment above I don\u0027t know why this is needed.\nWe need to check for the native context though, like in ContextData::previous.\n\nUnless....\nI\u0027m starting to suspect that the Object-rewrite from last year has changed the behavior such that previous() on the native context now no longer crashes but instead returns Smi 0 (hence the is_null check). In that case we should remove the NativeContext condition and only have the is_null condition.",
+      "range": {
+        "startLine": 2092,
+        "startChar": 26,
+        "endLine": 2092,
+        "endChar": 55
+      },
+      "revId": "b447ee13048e647552c8739ab6170620b07a3a28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f403d1e_26c9f195",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-18T05:04:43Z",
+      "side": 1,
+      "message": "Sorry, I take that back. The warning would be wrong because it fires only in the case the slot doesn\u0027t exist.\nThe right place to warn is in JSContextSpecialization, and we already do it there :)",
+      "revId": "b447ee13048e647552c8739ab6170620b07a3a28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
