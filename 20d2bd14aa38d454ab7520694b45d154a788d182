@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ebd43bd_d7856ece",
+        "filename": "test/cctest/interpreter/generate-bytecode-expectations.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-07-18T15:57:01Z",
+      "side": 1,
+      "message": "Let\u0027s move this to a CheckRebaselinedExpectations helper function.",
+      "range": {
+        "startLine": 588,
+        "startChar": 8,
+        "endLine": 624,
+        "endChar": 9
+      },
+      "revId": "20d2bd14aa38d454ab7520694b45d154a788d182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
