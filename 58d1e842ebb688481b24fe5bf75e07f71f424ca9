@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "870ec95d_c0f4097d",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-18T12:24:25Z",
+      "side": 0,
+      "message": "What was the problem with these? It looks like the explicit implementation does exactly the same as the template should have done.",
+      "revId": "58d1e842ebb688481b24fe5bf75e07f71f424ca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
