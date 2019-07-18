@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2603ca0f_8dbd224b",
+        "filename": "test/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2019-07-18T19:46:10Z",
+      "side": 1,
+      "message": "Why is this line needed?",
+      "revId": "a4669ba16c0a2cc991e7988734096e1b740fd523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
