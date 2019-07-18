@@ -25,8 +25,11 @@ assertEquals([], [...map.keys()]);
 assertEquals([], [...map.values()]);
 assertEquals([], [...iterator]);
 
+assertTrue(%SetIteratorProtector());
+var iterator = set.keys();
+iterator.__proto__[Symbol.iterator] = () => ({next: () => ({done: true})});
 assertFalse(%SetIteratorProtector());
 assertEquals([1,2,3], [...set]);
-assertEquals([[1,1],[2,2],[3,3]], [...set.entries()]);
-assertEquals([1,2,3], [...set.keys()]);
-assertEquals([1,2,3], [...set.values()]);
+assertEquals([], [...set.entries()]);
+assertEquals([], [...set.keys()]);
+assertEquals([], [...set.values()]);
