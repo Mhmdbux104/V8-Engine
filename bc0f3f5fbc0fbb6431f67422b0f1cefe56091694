@@ -22,6 +22,30 @@
       "revId": "bc0f3f5fbc0fbb6431f67422b0f1cefe56091694",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a9a44ca_1897b706",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2043,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-18T14:19:40Z",
+      "side": 1,
+      "message": "Ack, done. Even though I went with std::min(n, 9) ;)",
+      "parentUuid": "39c45559_500e7d0d",
+      "range": {
+        "startLine": 2042,
+        "startChar": 0,
+        "endLine": 2043,
+        "endChar": 27
+      },
+      "revId": "bc0f3f5fbc0fbb6431f67422b0f1cefe56091694",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
