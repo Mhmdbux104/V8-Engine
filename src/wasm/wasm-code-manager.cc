@@ -6,6 +6,8 @@
 
 #include <iomanip>
 
+#include "src/api/api-inl.h"
+#include "src/api/api.h"
 #include "src/base/adapters.h"
 #include "src/base/macros.h"
 #include "src/base/platform/platform.h"
@@ -25,6 +27,7 @@
 #include "src/wasm/function-compiler.h"
 #include "src/wasm/jump-table-assembler.h"
 #include "src/wasm/wasm-import-wrapper-cache.h"
+#include "src/wasm/wasm-module-sourcemap.h"
 #include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-objects-inl.h"
 #include "src/wasm/wasm-objects.h"
@@ -164,6 +167,18 @@ void WasmCode::LogCode(Isolate* isolate) const {
   WireBytesRef name_ref =
       native_module()->module()->LookupFunctionName(wire_bytes, index());
   WasmName name_vec = wire_bytes.GetNameOrNull(name_ref);
+  HandleScope scope(isolate);
+  const std::string& source_map_url = native_module()->module()->source_map_url;
+  v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
+  auto load_source_map = isolate->load_source_map_callback();
+  WasmModule* module_ = const_cast<WasmModule*>(native_module()->module());
+  std::shared_ptr<WasmModuleSourceMap>& source_map = module_->source_map;
+  if (!source_map && !source_map_url.empty() && load_source_map) {
+    Local<v8::String> source_map_str =
+        load_source_map(v8_isolate, source_map_url.c_str());
+    source_map.reset(new WasmModuleSourceMap(isolate, source_map_str));
+  }
+
   if (!name_vec.empty()) {
     HandleScope scope(isolate);
     MaybeHandle<String> maybe_name = isolate->factory()->NewStringFromUtf8(
