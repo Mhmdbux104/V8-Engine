@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "b8913607_cbc68c91",
+        "filename": "test/cctest/interpreter/generate-bytecode-expectations.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-07-18T16:22:01Z",
+      "side": 1,
+      "message": "This is also the same as options.baseline().",
+      "range": {
+        "startLine": 573,
+        "startChar": 10,
+        "endLine": 573,
+        "endChar": 58
+      },
+      "revId": "20d2bd14aa38d454ab7520694b45d154a788d182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12dab375_7c96a5b2",
+        "filename": "test/cctest/interpreter/generate-bytecode-expectations.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-07-18T16:22:01Z",
+      "side": 1,
+      "message": "I think this needs \u003calgorithm\u003e",
+      "range": {
+        "startLine": 609,
+        "startChar": 33,
+        "endLine": 609,
+        "endChar": 41
+      },
+      "revId": "20d2bd14aa38d454ab7520694b45d154a788d182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3d050b0_c7214499",
+        "filename": "test/cctest/interpreter/generate-bytecode-expectations.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-07-18T16:22:01Z",
+      "side": 1,
+      "message": "This returns std::npos when the mismatch happens on the first line. This is technically OK because \u0027start + 1\u0027 is 0, since unsigned overflow is defined.\n\nStart also points to the wrong character if expected[i] happens to equal \u0027\\n\u0027.",
+      "range": {
+        "startLine": 612,
+        "startChar": 29,
+        "endLine": 612,
+        "endChar": 52
+      },
+      "revId": "20d2bd14aa38d454ab7520694b45d154a788d182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9ebd43bd_d7856ece",
         "filename": "test/cctest/interpreter/generate-bytecode-expectations.cc",
         "patchSetId": 3
@@ -18,6 +87,29 @@
         "startChar": 8,
         "endLine": 624,
         "endChar": 9
+      },
+      "revId": "20d2bd14aa38d454ab7520694b45d154a788d182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1fd6335_dbf9b13b",
+        "filename": "test/cctest/interpreter/generate-bytecode-expectations.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1327466
+      },
+      "writtenOn": "2019-07-18T16:22:01Z",
+      "side": 1,
+      "message": "This could be !options.baselines()",
+      "range": {
+        "startLine": 632,
+        "startChar": 6,
+        "endLine": 632,
+        "endChar": 56
       },
       "revId": "20d2bd14aa38d454ab7520694b45d154a788d182",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
