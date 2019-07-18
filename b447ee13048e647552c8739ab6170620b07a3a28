@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "beac5f4b_af642cb1",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-18T06:51:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c46d7cee_7dc38e6c",
+      "range": {
+        "startLine": 329,
+        "startChar": 27,
+        "endLine": 329,
+        "endChar": 28
+      },
+      "revId": "b447ee13048e647552c8739ab6170620b07a3a28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56e5970b_91cf9bb8",
         "filename": "src/compiler/heap-refs.h",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "bb888974_c78be86d",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-18T06:51:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56e5970b_91cf9bb8",
+      "range": {
+        "startLine": 332,
+        "startChar": 27,
+        "endLine": 332,
+        "endChar": 31
+      },
+      "revId": "b447ee13048e647552c8739ab6170620b07a3a28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5406252_787446dd",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 3
@@ -62,6 +110,24 @@
       "revId": "b447ee13048e647552c8739ab6170620b07a3a28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4246f59a_c8a939e2",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-18T06:51:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5406252_787446dd",
+      "revId": "b447ee13048e647552c8739ab6170620b07a3a28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "36c8a2e7_7c83e195",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-18T06:51:24Z",
+      "side": 1,
+      "message": "This is the new way to check for the end of the context chain.",
+      "parentUuid": "e48d707e_7eae0ad9",
+      "revId": "b447ee13048e647552c8739ab6170620b07a3a28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed5a4803_6356bf55",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 3
@@ -96,6 +180,24 @@
       "revId": "b447ee13048e647552c8739ab6170620b07a3a28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "debd0a2d_9b710f9b",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-18T06:51:24Z",
+      "side": 1,
+      "message": "Sure thing, done.",
+      "parentUuid": "ed5a4803_6356bf55",
+      "revId": "b447ee13048e647552c8739ab6170620b07a3a28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -122,6 +224,30 @@
     },
     {
       "key": {
+        "uuid": "7e7f4aff_6bafc655",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2092,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-18T06:51:24Z",
+      "side": 1,
+      "message": "Indeed, that is what happened. All concern around IsNativeContext() is now removed.",
+      "parentUuid": "31bd436e_68bb12e6",
+      "range": {
+        "startLine": 2092,
+        "startChar": 26,
+        "endLine": 2092,
+        "endChar": 55
+      },
+      "revId": "b447ee13048e647552c8739ab6170620b07a3a28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f403d1e_26c9f195",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 3
@@ -136,6 +262,24 @@
       "revId": "b447ee13048e647552c8739ab6170620b07a3a28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0136b63_35f0b6d4",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-07-18T06:51:24Z",
+      "side": 1,
+      "message": "Yes, good point. Indeed, it\u0027s a novel situation because our hints are not necessarily the \"right\" objects, and don\u0027t deserve our condemnation for being \"wrong-shaped.\"",
+      "parentUuid": "5f403d1e_26c9f195",
+      "revId": "b447ee13048e647552c8739ab6170620b07a3a28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
