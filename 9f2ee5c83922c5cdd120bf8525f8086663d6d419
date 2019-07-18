@@ -22,6 +22,30 @@
       "revId": "9f2ee5c83922c5cdd120bf8525f8086663d6d419",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5ed2c43_7c2e74c4",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-18T13:00:06Z",
+      "side": 1,
+      "message": "Good catch, this can be dropped. Done.",
+      "parentUuid": "fd32fa52_a7dc1a10",
+      "range": {
+        "startLine": 112,
+        "startChar": 4,
+        "endLine": 112,
+        "endChar": 51
+      },
+      "revId": "9f2ee5c83922c5cdd120bf8525f8086663d6d419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
