@@ -1626,7 +1626,13 @@ class V8_EXPORT_PRIVATE MacroAssembler : public TurboAssembler {
   //
   // Note that registers are not checked for invalid values. Use this method
   // only if you know that the GC won't try to examine the values on the stack.
-  void PushCalleeSavedRegisters();
+  //
+  // Windows ARM64 relies on fp chain to do stack unwinding, but this function
+  // could break that. To fix unwind information for this case, the caller
+  // can pass in its fp based offset to the last callee saved register then this
+  // function will create the correct unwind info based on that and the offset
+  // where this function saves the caller's fp.
+  void PushCalleeSavedRegisters(int fp_offset = kMaxInt);
 
   // Restore the callee-saved registers (as defined by AAPCS64).
   //
