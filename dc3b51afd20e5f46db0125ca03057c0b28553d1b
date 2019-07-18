@@ -1,0 +1,225 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d49f7ce_95a6c9c6",
+        "filename": "src/regexp/regexp-bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T10:15:38Z",
+      "side": 1,
+      "message": "Please leave a TODO pointing out the possibility to implement the check for eats_at_least here. Have you considered implementing it? We\u0027re currently working on improving regexp interpreter perf so it\u0027d be great to add it there too. Would be fine in a follow-up of course.",
+      "revId": "dc3b51afd20e5f46db0125ca03057c0b28553d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94258e28_2b135f5e",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1400,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T10:15:38Z",
+      "side": 1,
+      "message": "Is predecessor always non-null? If so please DCHECK_NOT_NULL just to clarify.",
+      "revId": "dc3b51afd20e5f46db0125ca03057c0b28553d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "262d76c2_ab7c9faf",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3319,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T10:15:38Z",
+      "side": 1,
+      "message": "q: If reading backwards, it is not possible to call LoadCurrentCharacter (where we\u0027d pass in eats_at_least \u003d 0)?",
+      "revId": "dc3b51afd20e5f46db0125ca03057c0b28553d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4b46679_de3e028e",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3320,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T10:15:38Z",
+      "side": 1,
+      "message": "nit: \" and thus we can use the successor\u0027s eats_at_least_from_not_start value\". (Verbose but otherwise it\u0027s not immediately clear what the comment refers to.)",
+      "revId": "dc3b51afd20e5f46db0125ca03057c0b28553d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7ee3abc_ae53be3a",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3321,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T10:15:38Z",
+      "side": 1,
+      "message": "suggestion: `eats_at_least` instead of `length`",
+      "revId": "dc3b51afd20e5f46db0125ca03057c0b28553d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9110b748_8e5f2ace",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3324,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T10:15:38Z",
+      "side": 1,
+      "message": "nit: Please add EatsAtLeast::Set or similar and use that, assigning to the deref\u0027d pointer feels a bit surprising.",
+      "revId": "dc3b51afd20e5f46db0125ca03057c0b28553d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8e1af0d_39ac10b5",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3337,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T10:15:38Z",
+      "side": 1,
+      "message": "\u0027.. so we must not consider successor nodes for eats_at_least.\u0027 may be slightly clearer. See https://crbug.com/v8/8770#c13 for a bit more context.",
+      "revId": "dc3b51afd20e5f46db0125ca03057c0b28553d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0c0b7e4_8da20880",
+        "filename": "src/regexp/regexp-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T10:15:38Z",
+      "side": 1,
+      "message": "Please update to clarify this now also calculates eats_at_least.",
+      "revId": "dc3b51afd20e5f46db0125ca03057c0b28553d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8731053_d87376d5",
+        "filename": "src/regexp/regexp-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T10:15:38Z",
+      "side": 1,
+      "message": "A general thought about adding eats_at_least here: what slightly worries me is that eats_at_least-related logic is now mixed in with other, unrelated things that Analysis does.\n\nIf possible it\u0027d be great to keep the two easily distinguishable. Maybe auto-gen separate Visit methods for all old Analysis contents (stuff that updates NodeInfo), and new Visit methods for EatsAtLeastInfo. The top-level Visit##Type methods could be created with macro magic to first call the former, then the latter (if !has_failed). Wdyt?",
+      "revId": "dc3b51afd20e5f46db0125ca03057c0b28553d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b014be24_25ee15f2",
+        "filename": "src/regexp/regexp-macro-assembler-tracer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T10:15:38Z",
+      "side": 1,
+      "message": "nit: Please update this.",
+      "revId": "dc3b51afd20e5f46db0125ca03057c0b28553d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76f8a000_72ab1d80",
+        "filename": "src/regexp/regexp-macro-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T10:15:38Z",
+      "side": 1,
+      "message": "Let\u0027s please disambiguate some other way, e.g. by name, making one variant private, or having LCC (non-virtual) forward to LoadCurrentCharacterImpl (virtual). Is this still necessary at all now that all platforms are ported or could we go back to a single LoadCurrentCharacter decl?",
+      "revId": "dc3b51afd20e5f46db0125ca03057c0b28553d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "052b7538_46b3bb72",
+        "filename": "src/regexp/regexp-nodes.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T10:15:38Z",
+      "side": 1,
+      "message": "Is there a \u003c or \u003c\u003d relation between the two? Also might be worth documenting that 0 can mean both \u0027we give up\u0027 and a real possible 0-width success.",
+      "revId": "dc3b51afd20e5f46db0125ca03057c0b28553d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ce5b0c3_ccc26ee9",
+        "filename": "src/regexp/regexp-nodes.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T10:15:38Z",
+      "side": 1,
+      "message": "nit: Please `EatsAtLeastInfo* eats_at_least_info() const`.",
+      "revId": "dc3b51afd20e5f46db0125ca03057c0b28553d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
