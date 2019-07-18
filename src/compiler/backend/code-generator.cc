@@ -1152,10 +1152,10 @@ void CodeGenerator::AddTranslationForOperand(Translation* translation,
     DeoptimizationLiteral literal;
     switch (constant.type()) {
       case Constant::kInt32:
-        if (type.representation() == MachineRepresentation::kTagged) {
-          // When pointers are 4 bytes, we can use int32 constants to represent
-          // Smis.
-          DCHECK_EQ(4, kSystemPointerSize);
+        if (type.representation() == MachineType::RepCompressedTagged()) {
+          // When pointers are 4 bytes or when we have pointer compression
+          // enabled, we can use int32 constants to represent Smis.
+          DCHECK(COMPRESS_POINTERS_BOOL || kSystemPointerSize == 4);
           Smi smi(static_cast<Address>(constant.ToInt32()));
           DCHECK(smi.IsSmi());
           literal = DeoptimizationLiteral(smi.value());
