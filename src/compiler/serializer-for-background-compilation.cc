@@ -1247,6 +1247,14 @@ void SerializerForBackgroundCompilation::ProcessBuiltinCall(
         ProcessHintsForFunctionCall(target_hints);
       }
       break;
+    case Builtins::kFastFunctionPrototypeBind:
+      // TODO(mslekova): Why does this crash?
+      // std::cout << *environment() << std::endl;
+      if (arguments.size() >= 0) {
+        Hints const& receiver_hints = arguments[1];
+        ProcessHintsForFunctionBind(receiver_hints);
+      }
+      break;
     default:
       break;
   }
@@ -1329,6 +1337,22 @@ void SerializerForBackgroundCompilation::ProcessHintsForFunctionCall(
     JSFunctionRef func(broker(), constant);
     func.Serialize();
   }
+}
+
+void SerializerForBackgroundCompilation::ProcessHintsForFunctionBind(
+    Hints const& receiver_hints) {
+  // std::cout << receiver_hints << std::endl;
+  for (auto constant : receiver_hints.constants()) {
+    if (!constant->IsJSFunction()) continue;  // <--- Crashes here.
+    // JSFunctionRef func(broker(), constant);
+    // func.Serialize();
+    // func.map().SerializePrototype();
+  }
+
+  // for (auto map : receiver_hints.maps()) {
+  //   if (!map->IsJSFunctionMap()) continue;
+  //   MapRef(broker(), map).SerializePrototype();
+  // }
 }
 
 void SerializerForBackgroundCompilation::ContributeToJumpTargetEnvironment(
