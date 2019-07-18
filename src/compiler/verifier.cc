@@ -1373,8 +1373,9 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
       // CheckTypeIs(node, to));
       break;
     }
-    case IrOpcode::kChangeTaggedToTaggedSigned:      // Fall through.
-    case IrOpcode::kChangeCompressedToTaggedSigned:  // Fall through.
+    case IrOpcode::kChangeCompressedToCompressedSigned:  // Fall through.
+    case IrOpcode::kChangeTaggedToTaggedSigned:          // Fall through.
+    case IrOpcode::kChangeCompressedToTaggedSigned:      // Fall through.
     case IrOpcode::kChangeTaggedToCompressedSigned:
       break;
     case IrOpcode::kTruncateTaggedToFloat64: {
@@ -1550,6 +1551,7 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
     case IrOpcode::kCheckedTaggedToInt32:
     case IrOpcode::kCheckedTaggedToInt64:
     case IrOpcode::kCheckedTaggedToFloat64:
+    case IrOpcode::kCheckedCompressedToCompressedSigned:
     case IrOpcode::kCheckedTaggedToTaggedSigned:
     case IrOpcode::kCheckedTaggedToTaggedPointer:
     case IrOpcode::kCheckedCompressedToTaggedSigned:
