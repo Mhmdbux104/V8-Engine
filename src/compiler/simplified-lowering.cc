@@ -2863,10 +2863,17 @@ class RepresentationSelector {
                                                         params.feedback()),
                     MachineRepresentation::kWord32);
         } else {
-          VisitUnop(
-              node,
-              UseInfo::CheckedSignedSmallAsTaggedSigned(params.feedback()),
-              MachineRepresentation::kTaggedSigned);
+          if (COMPRESS_POINTERS_BOOL) {
+            VisitUnop(node,
+                      UseInfo::CheckedSignedSmallAsCompressedSigned(
+                          params.feedback()),
+                      MachineRepresentation::kCompressedSigned);
+          } else {
+            VisitUnop(
+                node,
+                UseInfo::CheckedSignedSmallAsTaggedSigned(params.feedback()),
+                MachineRepresentation::kTaggedSigned);
+          }
         }
         if (lower()) DeferReplacement(node, node->InputAt(0));
         return;
