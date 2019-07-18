@@ -419,6 +419,8 @@ struct PreloadState {
   void init() { eats_at_least_ = kEatsAtLeastNotYetInitialized; }
 };
 
+// Analysis performs assertion propagation and computes eats_at_least_ values.
+//
 // Assertion propagation moves information about assertions such as
 // \b to the affected nodes.  For instance, in /.\b./ information must
 // be propagated to the first '.' that whatever follows needs to know
@@ -440,7 +442,6 @@ class Analysis : public NodeVisitor {
 #define DECLARE_VISIT(Type) void Visit##Type(Type##Node* that) override;
   FOR_EACH_NODE_TYPE(DECLARE_VISIT)
 #undef DECLARE_VISIT
-  void VisitLoopChoice(LoopChoiceNode* that) override;
 
   bool has_failed() { return error_message_ != nullptr; }
   const char* error_message() {
