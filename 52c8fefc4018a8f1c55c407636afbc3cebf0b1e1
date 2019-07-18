@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86fc753b_6791b15d",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5743,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-07-18T06:41:02Z",
+      "side": 1,
+      "message": "Would it make sense to forward declare this and have this full definition in a separate file? That would discourage from other embedders of V8 to use this until this becomes more stable.",
+      "range": {
+        "startLine": 5743,
+        "startChar": 16,
+        "endLine": 5743,
+        "endChar": 25
+      },
+      "revId": "52c8fefc4018a8f1c55c407636afbc3cebf0b1e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
