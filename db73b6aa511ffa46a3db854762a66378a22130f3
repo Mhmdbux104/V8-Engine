@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1067afd6_cecdf1d3",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-07-18T09:38:59Z",
+      "side": 1,
+      "message": "I presumed the compiler will figure all of this out, but can do.",
+      "parentUuid": "668ca1e4_e746d81a",
+      "range": {
+        "startLine": 266,
+        "startChar": 8,
+        "endLine": 266,
+        "endChar": 33
+      },
+      "revId": "db73b6aa511ffa46a3db854762a66378a22130f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c90bab0d_fb89728e",
         "filename": "test/mjsunit/regress/regress-9466.js",
         "patchSetId": 3
