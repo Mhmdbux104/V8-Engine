@@ -16,6 +16,24 @@
       "revId": "58d1e842ebb688481b24fe5bf75e07f71f424ca9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa9f81e7_388cde9f",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-07-18T17:47:40Z",
+      "side": 0,
+      "message": "It doesn\u0027t account for instructions with an extra immediate parameter, also pulled it out because I\u0027m experimenting with different shift variants for SIMD and this makes it easier to do so.",
+      "parentUuid": "870ec95d_c0f4097d",
+      "revId": "58d1e842ebb688481b24fe5bf75e07f71f424ca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
