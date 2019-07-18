@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "668ca1e4_e746d81a",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-07-18T09:03:54Z",
+      "side": 1,
+      "message": "Maybe early return if receiver is not a HeapObject, and cast to HeapObject to avoid the Smi check in the remaining Is* calls?",
+      "range": {
+        "startLine": 266,
+        "startChar": 8,
+        "endLine": 266,
+        "endChar": 33
+      },
+      "revId": "db73b6aa511ffa46a3db854762a66378a22130f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c90bab0d_fb89728e",
+        "filename": "test/mjsunit/regress/regress-9466.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-07-18T09:03:54Z",
+      "side": 1,
+      "message": "tiny nit: I know it\u0027s the same thing, but maybe make this more explicitly `constructor \u003d function(){}` to minimise the brain cycles needed when understanding what\u0027s going on here.",
+      "range": {
+        "startLine": 6,
+        "startChar": 15,
+        "endLine": 6,
+        "endChar": 26
+      },
+      "revId": "db73b6aa511ffa46a3db854762a66378a22130f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
