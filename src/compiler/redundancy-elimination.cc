@@ -156,6 +156,7 @@ bool CheckSubsumes(Node const* a, Node const* b) {
         case IrOpcode::kCheckedInt64ToTaggedSigned:
         case IrOpcode::kCheckedTaggedSignedToInt32:
         case IrOpcode::kCheckedTaggedToTaggedPointer:
+        case IrOpcode::kCheckedCompressedToCompressedSigned:
         case IrOpcode::kCheckedTaggedToTaggedSigned:
         case IrOpcode::kCheckedCompressedToTaggedPointer:
         case IrOpcode::kCheckedCompressedToTaggedSigned:

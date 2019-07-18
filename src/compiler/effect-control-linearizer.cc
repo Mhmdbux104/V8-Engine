@@ -67,6 +67,7 @@ class EffectControlLinearizer {
   Node* LowerChangeTaggedToInt32(Node* node);
   Node* LowerChangeTaggedToUint32(Node* node);
   Node* LowerChangeTaggedToInt64(Node* node);
+  Node* LowerChangeCompressedToCompressedSigned(Node* node);
   Node* LowerChangeTaggedToTaggedSigned(Node* node);
   Node* LowerChangeCompressedToTaggedSigned(Node* node);
   Node* LowerChangeTaggedToCompressedSigned(Node* node);
@@ -104,6 +105,7 @@ class EffectControlLinearizer {
   Node* LowerCheckedTaggedToInt32(Node* node, Node* frame_state);
   Node* LowerCheckedTaggedToInt64(Node* node, Node* frame_state);
   Node* LowerCheckedTaggedToFloat64(Node* node, Node* frame_state);
+  Node* LowerCheckedCompressedToCompressedSigned(Node* node, Node* frame_state);
   Node* LowerCheckedTaggedToTaggedSigned(Node* node, Node* frame_state);
   Node* LowerCheckedTaggedToTaggedPointer(Node* node, Node* frame_state);
   Node* LowerBigIntAsUintN(Node* node, Node* frame_state);
@@ -889,6 +891,9 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
     case IrOpcode::kChangeTaggedToFloat64:
       result = LowerChangeTaggedToFloat64(node);
       break;
+    case IrOpcode::kChangeCompressedToCompressedSigned:
+      result = LowerChangeCompressedToCompressedSigned(node);
+      break;
     case IrOpcode::kChangeTaggedToTaggedSigned:
       result = LowerChangeTaggedToTaggedSigned(node);
       break;
@@ -1012,6 +1017,9 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
       break;
     case IrOpcode::kCheckedTaggedToFloat64:
       result = LowerCheckedTaggedToFloat64(node, frame_state);
+      break;
+    case IrOpcode::kCheckedCompressedToCompressedSigned:
+      result = LowerCheckedCompressedToCompressedSigned(node, frame_state);
       break;
     case IrOpcode::kCheckedTaggedToTaggedSigned:
       result = LowerCheckedTaggedToTaggedSigned(node, frame_state);
@@ -1681,6 +1689,29 @@ Node* EffectControlLinearizer::LowerChangeTaggedToInt64(Node* node) {
 
 Node* EffectControlLinearizer::LowerChangeTaggedToFloat64(Node* node) {
   return LowerTruncateTaggedToFloat64(node);
+}
+
+Node* EffectControlLinearizer::LowerChangeCompressedToCompressedSigned(
+    Node* node) {
+  Node* value = node->InputAt(0);
+
+  auto if_not_smi = __ MakeDeferredLabel();
+  auto done = __ MakeLabel(MachineRepresentation::kWord32);
+
+  Node* check = ObjectIsSmi(value);
+  __ GotoIfNot(check, &if_not_smi);
+  __ Goto(&done, value);
+
+  __ Bind(&if_not_smi);
+  STATIC_ASSERT_FIELD_OFFSETS_EQUAL(HeapNumber::kValueOffset,
+                                    Oddball::kToNumberRawOffset);
+  Node* vfalse = __ LoadField(AccessBuilder::ForHeapNumberValue(), value);
+  vfalse = __ ChangeFloat64ToInt32(vfalse);
+  vfalse = ChangeInt32ToCompressedSmi(vfalse);
+  __ Goto(&done, vfalse);
+
+  __ Bind(&done);
+  return done.PhiAt(0);
 }
 
 Node* EffectControlLinearizer::LowerChangeTaggedToTaggedSigned(Node* node) {
@@ -2695,6 +2726,18 @@ Node* EffectControlLinearizer::LowerCheckedTaggedToFloat64(Node* node,
 
   __ Bind(&done);
   return done.PhiAt(0);
+}
+
+Node* EffectControlLinearizer::LowerCheckedCompressedToCompressedSigned(
+    Node* node, Node* frame_state) {
+  Node* value = node->InputAt(0);
+  const CheckParameters& params = CheckParametersOf(node->op());
+
+  Node* check = ObjectIsSmi(value);
+  __ DeoptimizeIfNot(DeoptimizeReason::kNotASmi, params.feedback(), check,
+                     frame_state);
+
+  return value;
 }
 
 Node* EffectControlLinearizer::LowerCheckedTaggedToTaggedSigned(
