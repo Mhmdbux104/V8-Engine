@@ -223,6 +223,13 @@ struct HandleComparator {
   }
 };
 
+struct MaybeHandleComparator {
+  bool operator()(const MaybeObjectHandle& lhs,
+                  const MaybeObjectHandle& rhs) const {
+    return *lhs < *rhs;
+  }
+};
+
 struct VirtualContext {
   unsigned int distance;
   Handle<Context> context;
@@ -247,7 +254,9 @@ class Hints {
  public:
   explicit Hints(Zone* zone);
 
-  const ConstantsSet& constants() const;
+  const ZoneSet<MaybeObjectHandle, MaybeHandleComparator>& maybe_constants()
+      const;
+  ConstantsSet constants() const;
   const MapsSet& maps() const;
   const BlueprintsSet& function_blueprints() const;
   const VirtualContextsSet& virtual_contexts() const;
@@ -269,9 +278,10 @@ class Hints {
 
  private:
   VirtualContextsSet virtual_contexts_;
-  ConstantsSet constants_;
+  ZoneSet<MaybeObjectHandle, MaybeHandleComparator> constants_;
   MapsSet maps_;
   BlueprintsSet function_blueprints_;
+  Zone* zone_;
 };
 
 using HintsVector = ZoneVector<Hints>;
@@ -376,6 +386,7 @@ class SerializerForBackgroundCompilation {
   void ProcessHintsForRegExpTest(Hints const& regexp_hints);
   PropertyAccessInfo ProcessMapForRegExpTest(MapRef map);
   void ProcessHintsForFunctionCall(Hints const& target_hints);
+  void ProcessHintsForFunctionBind(Hints const& receiver_hints);
 
   GlobalAccessFeedback const* ProcessFeedbackForGlobalAccess(FeedbackSlot slot);
   NamedAccessFeedback const* ProcessFeedbackMapsForNamedAccess(
@@ -439,10 +450,14 @@ class SerializerForBackgroundCompilation {
   BailoutId const osr_offset_;
 };
 
+// TODO(mslekova): Only for debug, remove.
+JSHeapBroker* global_broker = nullptr;
+
 void RunSerializerForBackgroundCompilation(
     JSHeapBroker* broker, CompilationDependencies* dependencies, Zone* zone,
     Handle<JSFunction> closure, SerializerForBackgroundCompilationFlags flags,
     BailoutId osr_offset) {
+  global_broker = broker;
   SerializerForBackgroundCompilation serializer(broker, dependencies, zone,
                                                 closure, flags, osr_offset);
   serializer.Run();
@@ -475,7 +490,8 @@ Hints::Hints(Zone* zone)
     : virtual_contexts_(zone),
       constants_(zone),
       maps_(zone),
-      function_blueprints_(zone) {}
+      function_blueprints_(zone),
+      zone_(zone) {}
 
 #ifdef ENABLE_SLOW_DCHECKS
 namespace {
@@ -496,7 +512,21 @@ bool Hints::Equals(Hints const& other) const {
 }
 #endif
 
-const ConstantsSet& Hints::constants() const { return constants_; }
+const ZoneSet<MaybeObjectHandle, MaybeHandleComparator>&
+Hints::maybe_constants() const {
+  return constants_;
+}
+
+ConstantsSet Hints::constants() const {
+  ConstantsSet ret(zone_);
+  for (auto c : maybe_constants()) {
+    HeapObject obj;
+    if (c->GetHeapObjectIfStrong(&obj)) {
+      ret.insert(handle(obj, global_broker->isolate()));
+    }
+  }
+  return ret;
+}
 
 const MapsSet& Hints::maps() const { return maps_; }
 
@@ -513,7 +543,11 @@ void Hints::AddVirtualContext(VirtualContext virtual_context) {
 }
 
 void Hints::AddConstant(Handle<Object> constant) {
-  constants_.insert(constant);
+  // TODO(mslekova): Only for debug, remove.
+  if (!constant->IsSmi())
+    constants_.insert(
+        handle(MaybeObject::MakeWeak(MaybeObject::FromObject(*constant)),
+               global_broker->isolate()));
 }
 
 void Hints::AddMap(Handle<Map> map) { maps_.insert(map); }
@@ -1662,6 +1696,14 @@ void SerializerForBackgroundCompilation::ProcessBuiltinCall(
         ProcessHintsForFunctionCall(target_hints);
       }
       break;
+    case Builtins::kFastFunctionPrototypeBind:
+      // TODO(mslekova): Why does this crash?
+      // std::cout << *environment() << std::endl;
+      if (arguments.size() >= 0) {
+        Hints const& receiver_hints = arguments[1];
+        ProcessHintsForFunctionBind(receiver_hints);
+      }
+      break;
     default:
       break;
   }
@@ -1744,6 +1786,23 @@ void SerializerForBackgroundCompilation::ProcessHintsForFunctionCall(
     JSFunctionRef func(broker(), constant);
     func.Serialize();
   }
+}
+
+void SerializerForBackgroundCompilation::ProcessHintsForFunctionBind(
+    Hints const& receiver_hints) {
+  // std::cout << receiver_hints << std::endl;
+  for (auto constant : receiver_hints.constants()) {
+    USE(constant);
+    // if (!constant->IsJSFunction()) continue;  // <--- Crashes here.
+    // JSFunctionRef func(broker(), constant);
+    // func.Serialize();
+    // func.map().SerializePrototype();
+  }
+
+  // for (auto map : receiver_hints.maps()) {
+  //   if (!map->IsJSFunctionMap()) continue;
+  //   MapRef(broker(), map).SerializePrototype();
+  // }
 }
 
 void SerializerForBackgroundCompilation::ContributeToJumpTargetEnvironment(
