@@ -1289,7 +1289,7 @@ void MacroAssembler::PeekPair(const CPURegister& dst1, const CPURegister& dst2,
   Ldp(dst1, dst2, MemOperand(sp, offset));
 }
 
-void MacroAssembler::PushCalleeSavedRegisters() {
+void MacroAssembler::PushCalleeSavedRegisters(int fp_offset) {
   // Ensure that the macro-assembler doesn't use any scratch registers.
   InstructionAccurateScope scope(this);
 
@@ -1299,6 +1299,19 @@ void MacroAssembler::PushCalleeSavedRegisters() {
   stp(d12, d13, tos);
   stp(d10, d11, tos);
   stp(d8, d9, tos);
+
+#if defined(V8_OS_WIN)
+  // In JSEntry frame, fp points to bad_frame_pointer which is 8 bytes below
+  // x19, x20 pair saved below. Record the offset to the saved caller's fp on
+  // stack, so stack unwinder could go through JSEntry to its caller CEntry
+  // frame correctly. 10 pointers are x19-x28.
+  const int kFramePointerOffset = 10 * kSystemPointerSize;
+  if (xdata_encoder_ && fp_offset != kMaxInt) {
+    xdata_encoder_->onFramePointerAdjustment(kFramePointerOffset + fp_offset);
+  }
+#else
+  USE(fp_offset);
+#endif
 
   stp(x29, x30, tos);
   stp(x27, x28, tos);

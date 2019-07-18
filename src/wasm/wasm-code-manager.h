@@ -610,7 +610,7 @@ class V8_EXPORT_PRIVATE WasmCodeManager final {
   }
 #endif
 
-#if defined(V8_OS_WIN_X64)
+#if defined(V8_OS_WIN_X64) || defined(V8_OS_WIN_ARM64)
   bool CanRegisterUnwindInfoForNonABICompliantCodeRange() const;
 #endif
 
@@ -622,7 +622,7 @@ class V8_EXPORT_PRIVATE WasmCodeManager final {
 
   void SetMaxCommittedMemoryForTesting(size_t limit);
 
-#if defined(V8_OS_WIN_X64)
+#if defined(V8_OS_WIN_X64) || defined(V8_OS_WIN_ARM64)
   void DisableWin64UnwindInfoForTesting() {
     is_win64_unwind_info_disabled_for_testing_ = true;
   }
@@ -654,7 +654,7 @@ class V8_EXPORT_PRIVATE WasmCodeManager final {
 
   size_t max_committed_code_space_;
 
-#if defined(V8_OS_WIN_X64)
+#if defined(V8_OS_WIN_X64) || defined(V8_OS_WIN_ARM64)
   bool is_win64_unwind_info_disabled_for_testing_;
 #endif
 
