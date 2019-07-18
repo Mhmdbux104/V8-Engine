@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6f6f3d7d_5b50e5a7",
+        "filename": "src/regexp/regexp-bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-07-18T22:01:47Z",
+      "side": 1,
+      "message": "Good idea, thanks! I\u0027d be happy to look into that next.",
+      "parentUuid": "6d49f7ce_95a6c9c6",
+      "revId": "dc3b51afd20e5f46db0125ca03057c0b28553d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94258e28_2b135f5e",
         "filename": "src/regexp/regexp-compiler.cc",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "9f61d205_cb08cf72",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1400,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-07-18T22:01:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94258e28_2b135f5e",
+      "revId": "dc3b51afd20e5f46db0125ca03057c0b28553d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "262d76c2_ab7c9faf",
         "filename": "src/regexp/regexp-compiler.cc",
         "patchSetId": 5
@@ -47,6 +83,24 @@
       "writtenOn": "2019-07-18T10:15:38Z",
       "side": 1,
       "message": "q: If reading backwards, it is not possible to call LoadCurrentCharacter (where we\u0027d pass in eats_at_least \u003d 0)?",
+      "revId": "dc3b51afd20e5f46db0125ca03057c0b28553d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5b477f3_244b14cf",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3319,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-07-18T22:01:47Z",
+      "side": 1,
+      "message": "Most callers to LoadCurrentCharacter still don\u0027t pass eats_at_least, so it defaults to the number of characters requested. eats_at_least is only passed by EmitQuickCheck, which we don\u0027t use when going backward.",
+      "parentUuid": "262d76c2_ab7c9faf",
       "revId": "dc3b51afd20e5f46db0125ca03057c0b28553d1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "0109d531_4f4804fb",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3320,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-07-18T22:01:47Z",
+      "side": 1,
+      "message": "Agreed, that\u0027s much clearer. Thanks!",
+      "parentUuid": "a4b46679_de3e028e",
+      "revId": "dc3b51afd20e5f46db0125ca03057c0b28553d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7ee3abc_ae53be3a",
         "filename": "src/regexp/regexp-compiler.cc",
         "patchSetId": 5
@@ -84,6 +156,24 @@
       "revId": "dc3b51afd20e5f46db0125ca03057c0b28553d1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa50c03e_48e1bc61",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3321,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-07-18T22:01:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7ee3abc_ae53be3a",
+      "revId": "dc3b51afd20e5f46db0125ca03057c0b28553d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "158cfc79_264bf881",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3324,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-07-18T22:01:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9110b748_8e5f2ace",
+      "revId": "dc3b51afd20e5f46db0125ca03057c0b28553d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8e1af0d_39ac10b5",
         "filename": "src/regexp/regexp-compiler.cc",
         "patchSetId": 5
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "08824041_f3446817",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3337,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-07-18T22:01:47Z",
+      "side": 1,
+      "message": "Thanks for the additional context!",
+      "parentUuid": "c8e1af0d_39ac10b5",
+      "revId": "dc3b51afd20e5f46db0125ca03057c0b28553d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0c0b7e4_8da20880",
         "filename": "src/regexp/regexp-compiler.h",
         "patchSetId": 5
@@ -135,6 +261,24 @@
       "revId": "dc3b51afd20e5f46db0125ca03057c0b28553d1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcbd7f9f_d33ca4e0",
+        "filename": "src/regexp/regexp-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-07-18T22:01:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0c0b7e4_8da20880",
+      "revId": "dc3b51afd20e5f46db0125ca03057c0b28553d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -191,6 +335,24 @@
     },
     {
       "key": {
+        "uuid": "dd2a7e6c_2a226a43",
+        "filename": "src/regexp/regexp-compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-07-18T22:01:47Z",
+      "side": 1,
+      "message": "I tried (starting in patch set 7) splitting up Analysis so that the Analysis class is limited to graph traversal and a couple of specific actions on TextNode that don\u0027t involve the successor. Anything involving copying data from successors is split into two other classes: AssertionPropagator and EatsAtLeastPropagator. What do you think of that approach?",
+      "parentUuid": "59f57f2b_05f08303",
+      "revId": "dc3b51afd20e5f46db0125ca03057c0b28553d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b014be24_25ee15f2",
         "filename": "src/regexp/regexp-macro-assembler-tracer.cc",
         "patchSetId": 5
@@ -208,6 +370,24 @@
     },
     {
       "key": {
+        "uuid": "38c109b4_6e48a8cf",
+        "filename": "src/regexp/regexp-macro-assembler-tracer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-07-18T22:01:47Z",
+      "side": 1,
+      "message": "Good catch!",
+      "parentUuid": "b014be24_25ee15f2",
+      "revId": "dc3b51afd20e5f46db0125ca03057c0b28553d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76f8a000_72ab1d80",
         "filename": "src/regexp/regexp-macro-assembler.h",
         "patchSetId": 5
@@ -219,6 +399,24 @@
       "writtenOn": "2019-07-18T10:15:38Z",
       "side": 1,
       "message": "Let\u0027s please disambiguate some other way, e.g. by name, making one variant private, or having LCC (non-virtual) forward to LoadCurrentCharacterImpl (virtual). Is this still necessary at all now that all platforms are ported or could we go back to a single LoadCurrentCharacter decl?",
+      "revId": "dc3b51afd20e5f46db0125ca03057c0b28553d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d44e3e6e_fda5c741",
+        "filename": "src/regexp/regexp-macro-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-07-18T22:01:47Z",
+      "side": 1,
+      "message": "We could easily have a single LoadCurrentCharacter decl, but I didn\u0027t know what to do with the optional eats_at_least parameter. I wanted to say \"int eats_at_least \u003d characters\", but that\u0027s not valid C++. So I ended up saying the default value is 0, or -1, or something else other than \"characters\", which seemed slightly misleading if you just read the declaration, and required a small duplication of logic into every platform. This business with multiple declarations was an attempt to solve those issues, though I agree it ended up getting ugly. What do you think about the new implementation introduced in patchset 6?",
+      "parentUuid": "76f8a000_72ab1d80",
       "revId": "dc3b51afd20e5f46db0125ca03057c0b28553d1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -242,6 +440,24 @@
     },
     {
       "key": {
+        "uuid": "9a6bba1a_1ae7d528",
+        "filename": "src/regexp/regexp-nodes.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-07-18T22:01:47Z",
+      "side": 1,
+      "message": "Good point, added some more description here.",
+      "parentUuid": "052b7538_46b3bb72",
+      "revId": "dc3b51afd20e5f46db0125ca03057c0b28553d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ce5b0c3_ccc26ee9",
         "filename": "src/regexp/regexp-nodes.h",
         "patchSetId": 5
@@ -256,6 +472,24 @@
       "revId": "dc3b51afd20e5f46db0125ca03057c0b28553d1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b075cfe4_9cb62544",
+        "filename": "src/regexp/regexp-nodes.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-07-18T22:01:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ce5b0c3_ccc26ee9",
+      "revId": "dc3b51afd20e5f46db0125ca03057c0b28553d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
