@@ -1,0 +1,429 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a0a919c_73ae831d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T13:12:27Z",
+      "side": 1,
+      "message": "nit: typo",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e3cf760_a2e67dfc",
+        "filename": "src/common/globals.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T13:12:27Z",
+      "side": 1,
+      "message": "Suggestion: Add V8_OS_WIN64 and use that in all spots that currently check V8_OS_WIN_X64 || V8_OS_WIN_ARM64.",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ec81883_29d38aef",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T13:12:27Z",
+      "side": 1,
+      "message": "q: Why an array of size 1 here and below? Why runtime_function_count if we only have 1? (Also in the ARM64 section.)",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d07aaff4_be2df683",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T13:12:27Z",
+      "side": 1,
+      "message": "What\u0027s \u00278Op\u0027? Probably worth a comment or rename to 8BitOp.",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ceee03b2_7094260b",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T13:12:27Z",
+      "side": 1,
+      "message": "We\u0027re not at C++14 yet unfortunately (https://google.github.io/styleguide/cppguide.html#C++_Version), binary literals aren\u0027t supported before AFAIK.",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7d6ae77_339a5a24",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T13:12:27Z",
+      "side": 1,
+      "message": "A comment that this corresponds to \u0027.xdata records\u0027 in https://docs.microsoft.com/en-us/cpp/build/arm64-exception-handling?view\u003dvs-2019#xdata-records may be helpful.",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "765e5c79_a7e28e11",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T13:12:27Z",
+      "side": 1,
+      "message": "Also here, do we need the array?",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5d26635_66a31845",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T13:12:27Z",
+      "side": 1,
+      "message": "But we statically only create space for 1 below?",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6efa747f_0e00d3e6",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T13:12:27Z",
+      "side": 1,
+      "message": "nit: requires.",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37218da8_589bc2b7",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T13:12:27Z",
+      "side": 1,
+      "message": "Do the 3 LSB need to be 0? The \u0027\u003e\u003e 3\u0027 seems to imply that.",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1991091a_b23ea0f6",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T13:12:27Z",
+      "side": 1,
+      "message": "available",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "634481e5_99c2d29a",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T13:12:27Z",
+      "side": 1,
+      "message": "Q: what is the +1 for? Also this could be static constexpr.",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13149e05_0a4526ba",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T13:12:27Z",
+      "side": 1,
+      "message": "I feel like this could use more documentation: we reserve only a singleton runtime_function array, yet runtime_function_count can be \u003e 1. Where are the others? Is there a bug here or WAI?",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a485da9e_6c8b7296",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T13:12:27Z",
+      "side": 1,
+      "message": "This seems to be overwritten just below, no?",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d93a6750_ef9a6735",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T13:12:27Z",
+      "side": 1,
+      "message": "Does remaining_size_in_bytes need to be aligned? If so let\u0027s DCHECK.",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43071ecb_705ccc8a",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T13:12:27Z",
+      "side": 1,
+      "message": "Should this check `record-\u003eruntime_function_count \u003c max_runtime_function_count` instead? Just above we set the count to \u0027index + 1\u0027.",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1ecb671_12de9816",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T13:12:27Z",
+      "side": 1,
+      "message": "Let\u0027s please preserve the pack pragmas around relevant data structures, it\u0027s okay to duplicate them for the x64/arm64 case. The way it is now, context is kinda lost.",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d01c7b2_9f19fe74",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T13:12:27Z",
+      "side": 1,
+      "message": "Please add a constant for this and use it in all relevant spots (also when declaring the singleton arrays).",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8880eec5_f4512cd2",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T13:12:27Z",
+      "side": 1,
+      "message": "Please duplicate the comment from above.",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96f12335_1c716512",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T13:12:27Z",
+      "side": 1,
+      "message": "Please comment why 8 and connect it to relevant other code, e.g. through a kDescriptiveNameShiftBits constant.",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48ffc0af_bec68e2a",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T13:12:27Z",
+      "side": 1,
+      "message": "nit: Here and elsewhere, please add a \u0027#endif  // V8_OS_WIN_X64\u0027 annotation to endifs.",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15eabcbf_bdafecae",
+        "filename": "src/diagnostics/unwinding-info-win64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T13:12:27Z",
+      "side": 1,
+      "message": "This will cause confusion with the existing kPageSize (\u003d V8 page size). Let\u0027s rename to kOSPageSize to match kMinExpectedOSPageSize.",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5437aee_052f2c66",
+        "filename": "src/diagnostics/unwinding-info-win64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T13:12:27Z",
+      "side": 1,
+      "message": "Please document this, where does \u0027((1 \u003c\u003c 18) - 1) \u003c\u003c 2\u0027 come from?",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "428a9ff9_47fdad54",
+        "filename": "src/diagnostics/unwinding-info-win64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T13:12:27Z",
+      "side": 1,
+      "message": "Please document: What are func_len / fp_adjustment used for?",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f867b20_d72fc0c2",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-win.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-18T13:12:27Z",
+      "side": 1,
+      "message": "Can this condition be generalized to also work for the x64 case? Is the condition \u0027EmbeddedTargetArch !\u003d current arch\u0027?",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
