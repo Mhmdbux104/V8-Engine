@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ed6769c3_4f2a48ee",
+        "filename": "src/builtins/builtins-proxy-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-07-18T05:39:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a05bec58_a8a68756",
+      "range": {
+        "startLine": 453,
+        "startChar": 0,
+        "endLine": 458,
+        "endChar": 24
+      },
+      "revId": "e0017d12f973ae8f5469293004d226255acd0e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f2f028fa_3005f775",
         "filename": "src/builtins/builtins-proxy-gen.cc",
         "patchSetId": 3
@@ -260,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "82ade129_50d08eea",
+        "filename": "src/builtins/proxy-delete-property.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-07-18T05:39:06Z",
+      "side": 1,
+      "message": "I\u0027m fine with leaving it as-is.",
+      "parentUuid": "99bc00bf_a6c7482f",
+      "range": {
+        "startLine": 34,
+        "startChar": 20,
+        "endLine": 34,
+        "endChar": 46
+      },
+      "revId": "e0017d12f973ae8f5469293004d226255acd0e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41f3248a_1050755c",
         "filename": "src/builtins/proxy-delete-property.tq",
         "patchSetId": 3
@@ -389,6 +437,30 @@
       "side": 1,
       "message": "same here, please see https://chromium-review.googlesource.com/c/v8/v8/+/1626474",
       "parentUuid": "b2b8d622_48f593c6",
+      "range": {
+        "startLine": 2976,
+        "startChar": 0,
+        "endLine": 2984,
+        "endChar": 5
+      },
+      "revId": "e0017d12f973ae8f5469293004d226255acd0e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a816ec8_4685afce",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2984,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-07-18T05:39:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0a593a8b_298f0bf9",
       "range": {
         "startLine": 2976,
         "startChar": 0,
