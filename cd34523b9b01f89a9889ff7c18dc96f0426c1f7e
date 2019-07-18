@@ -33,6 +33,24 @@
       "revId": "cd34523b9b01f89a9889ff7c18dc96f0426c1f7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2997e88d_d4fb1845",
+        "filename": "test/wasm-spec-tests/wasm-spec-tests.status",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-07-18T15:02:31Z",
+      "side": 1,
+      "message": "Sorry, I didn\u0027t know that this would happen. How would I have to do it correctly?\n\nAt the moment I\u0027m working on a fix for this. I will upload the CL hopefully today. If you cannot wait so long, feel free to change this status file until then.",
+      "parentUuid": "879cb65c_6cbeefef",
+      "revId": "cd34523b9b01f89a9889ff7c18dc96f0426c1f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
