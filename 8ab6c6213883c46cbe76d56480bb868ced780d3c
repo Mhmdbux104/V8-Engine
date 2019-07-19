@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce4b2c26_20bfdcaf",
+        "filename": "src/diagnostics/x64/disasm-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1861,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-07-19T16:18:46Z",
+      "side": 1,
+      "message": "We usually add tests (cctest/test-disasm-x64.cc) for each new opcode.",
+      "range": {
+        "startLine": 1861,
+        "startChar": 0,
+        "endLine": 1861,
+        "endChar": 29
+      },
+      "revId": "8ab6c6213883c46cbe76d56480bb868ced780d3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
