@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1f66faa_999f5746",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-19T13:51:13Z",
+      "side": 1,
+      "message": "Didn\u0027t we introduce the has_call_code predicate for that purpose? In ProcessApiCall we only do SerializeCallCode when has_call_code() is true.\n\nI think the right fix then would be to keep the call_code_ assignment as it was and instead remove the if-statement. (And of course to check has_call_code() everwhere before calling SerializeCallCode.)",
+      "revId": "1ea6beea22108da946a9aed48dd0478c54694ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
