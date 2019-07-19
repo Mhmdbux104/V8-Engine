@@ -8,12 +8,15 @@
 
 #include "src/ast/ast.h"
 #include "src/base/small-vector.h"
+#include "src/objects/js-regexp-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/regexp/regexp-bytecodes.h"
 #include "src/regexp/regexp-macro-assembler.h"
 #include "src/regexp/regexp.h"
 #include "src/strings/unicode.h"
 #include "src/utils/utils.h"
+
+#include "src/codegen/code-stub-assembler.h"
 
 #ifdef V8_INTL_SUPPORT
 #include "unicode/uchar.h"
@@ -673,9 +676,8 @@ IrregexpInterpreter::Result RawMatch(Isolate* isolate, ByteArray code_array,
 
 // static
 IrregexpInterpreter::Result IrregexpInterpreter::Match(
-    Isolate* isolate, ByteArray code_array, String subject_string,
-    int* registers, int registers_length, int start_position,
-    RegExp::CallOrigin call_origin) {
+    Isolate* isolate, JSRegExp regexp, String subject_string, int* registers,
+    int registers_length, int start_position, RegExp::CallOrigin call_origin) {
   DCHECK(subject_string.IsFlat());
 
   // Note: Heap allocation *is* allowed in two situations if calling from
@@ -692,17 +694,26 @@ IrregexpInterpreter::Result IrregexpInterpreter::Match(
   // Resetting them ensures that previous matches are cleared.
   memset(registers, -1, sizeof(registers[0]) * registers_length);
 
+  if (regexp.ExecCount() == 0) {
+    regexp.SetExecCount(1);
+  }
+
   uc16 previous_char = '\n';
   String::FlatContent subject_content = subject_string.GetFlatContent(no_gc);
+
   if (subject_content.IsOneByte()) {
     Vector<const uint8_t> subject_vector = subject_content.ToOneByteVector();
     if (start_position != 0) previous_char = subject_vector[start_position - 1];
+    ByteArray code_array =
+        ByteArray::cast(regexp.DataAt(JSRegExp::kIrregexpLatin1CodeIndex));
     return RawMatch(isolate, code_array, subject_string, subject_vector,
                     registers, start_position, previous_char, call_origin);
   } else {
     DCHECK(subject_content.IsTwoByte());
     Vector<const uc16> subject_vector = subject_content.ToUC16Vector();
     if (start_position != 0) previous_char = subject_vector[start_position - 1];
+    ByteArray code_array =
+        ByteArray::cast(regexp.DataAt(JSRegExp::kIrregexpUC16CodeIndex));
     return RawMatch(isolate, code_array, subject_string, subject_vector,
                     registers, start_position, previous_char, call_origin);
   }
@@ -711,7 +722,7 @@ IrregexpInterpreter::Result IrregexpInterpreter::Match(
 // This method is called through an external reference from RegExpExecInternal
 // builtin.
 IrregexpInterpreter::Result IrregexpInterpreter::MatchForCallFromJs(
-    Isolate* isolate, Address code, Address subject, int* registers,
+    Isolate* isolate, Address regexp, Address subject, int* registers,
     int32_t registers_length, int32_t start_position) {
   DCHECK_NOT_NULL(isolate);
   DCHECK_NOT_NULL(registers);
@@ -720,19 +731,17 @@ IrregexpInterpreter::Result IrregexpInterpreter::MatchForCallFromJs(
   DisallowJavascriptExecution no_js(isolate);
 
   String subject_string = String::cast(Object(subject));
-  ByteArray code_array = ByteArray::cast(Object(code));
+  JSRegExp regexp_obj = JSRegExp::cast(Object(regexp));
 
-  return Match(isolate, code_array, subject_string, registers, registers_length,
+  return Match(isolate, regexp_obj, subject_string, registers, registers_length,
                start_position, RegExp::CallOrigin::kFromJs);
 }
 
 IrregexpInterpreter::Result IrregexpInterpreter::MatchForCallFromRuntime(
-    Isolate* isolate, Handle<ByteArray> code_array,
-    Handle<String> subject_string, int* registers, int registers_length,
-    int start_position) {
-  return Match(isolate, *code_array, *subject_string, registers,
-               registers_length, start_position,
-               RegExp::CallOrigin::kFromRuntime);
+    Isolate* isolate, Handle<JSRegExp> regexp, Handle<String> subject_string,
+    int* registers, int registers_length, int start_position) {
+  return Match(isolate, *regexp, *subject_string, registers, registers_length,
+               start_position, RegExp::CallOrigin::kFromRuntime);
 }
 
 }  // namespace internal

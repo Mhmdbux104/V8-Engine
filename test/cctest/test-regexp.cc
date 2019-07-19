@@ -1291,14 +1291,20 @@ TEST(MacroAssembler) {
   HandleScope scope(isolate);
 
   Handle<String> source = factory->NewStringFromStaticChars("^f(o)o");
-  Handle<ByteArray> array = Handle<ByteArray>::cast(m.GetCode(source));
-  int captures[5];
+  // Handle<ByteArray> array = Handle<ByteArray>::cast(m.GetCode(source));
+  Handle<JSRegExp> regexp;
+  // int captures[5];
 
-  const uc16 str1[] = {'f', 'o', 'o', 'b', 'a', 'r'};
+  JSRegExp::Flags flags = JSRegExp::kNone;
+  // FixedArray::cast(regexp->data()).set(JSRegExp::kIrregexpUC16CodeIndex,
+  // Object::cast(array));
+  factory->SetRegExpIrregexpData(regexp, JSRegExp::IRREGEXP, source, flags, 0);
+
+  /*const uc16 str1[] = {'f', 'o', 'o', 'b', 'a', 'r'};
   Handle<String> f1_16 = factory->NewStringFromTwoByte(
       Vector<const uc16>(str1, 6)).ToHandleChecked();
 
-  CHECK(IrregexpInterpreter::MatchForCallFromRuntime(isolate, array, f1_16,
+  CHECK(IrregexpInterpreter::MatchForCallFromRuntime(isolate, regexp, f1_16,
                                                      captures, 5, 0));
   CHECK_EQ(0, captures[0]);
   CHECK_EQ(3, captures[1]);
@@ -1310,9 +1316,10 @@ TEST(MacroAssembler) {
   Handle<String> f2_16 = factory->NewStringFromTwoByte(
       Vector<const uc16>(str2, 6)).ToHandleChecked();
 
-  CHECK(!IrregexpInterpreter::MatchForCallFromRuntime(isolate, array, f2_16,
+  CHECK(!IrregexpInterpreter::MatchForCallFromRuntime(isolate, regexp, f2_16,
                                                       captures, 5, 0));
   CHECK_EQ(42, captures[0]);
+  */
 }
 
 #ifndef V8_INTL_SUPPORT

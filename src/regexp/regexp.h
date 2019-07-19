@@ -46,6 +46,9 @@ struct RegExpCompileData {
 
   // The number of registers used by the generated code.
   int register_count = 0;
+
+  // The number of times the regexp has been executed.
+  int execution_count = 0;
 };
 
 class RegExp final : public AllStatic {

@@ -555,70 +555,83 @@ TNode<HeapObject> RegExpBuiltinsAssembler::RegExpExecInternal(
 
   BIND(&interpreted);
   {
-    TNode<ByteArray> byte_code = CAST(var_code.value());
-    IncrementCounter(isolate()->counters()->regexp_entry_native(), 1);
+    Label not_tiering_up(this);
+    {
+      // Check tier up flag and execution count to see whether to interpret code
+      // or compile.
+      TNode<Smi> exec_counter = CAST(UnsafeLoadFixedArrayElement(
+          data, JSRegExp::kIrregexpExecutionCountIndex));
 
-    // Set up args for the final call into IrregexpInterpreter.
+      GotoIfNot(IsRegexpTierUpFlag(), &not_tiering_up);
+      Branch(SmiAbove(exec_counter, SmiZero()), &runtime, &not_tiering_up);
+    }
+    BIND(&not_tiering_up);
+    {
+      IncrementCounter(isolate()->counters()->regexp_entry_native(), 1);
 
-    MachineType type_int32 = MachineType::Int32();
-    MachineType type_tagged = MachineType::AnyTagged();
-    MachineType type_ptr = MachineType::Pointer();
+      // Set up args for the final call into IrregexpInterpreter.
 
-    // Result: A IrregexpInterpreter::Result return code.
-    MachineType retval_type = type_int32;
+      MachineType type_int32 = MachineType::Int32();
+      MachineType type_tagged = MachineType::AnyTagged();
+      MachineType type_ptr = MachineType::Pointer();
 
-    // Argument 0: Pass current isolate address.
-    MachineType arg0_type = type_ptr;
-    TNode<ExternalReference> arg0 = isolate_address;
+      // Result: A IrregexpInterpreter::Result return code.
+      MachineType retval_type = type_int32;
 
-    // Argument 1: Pattern ByteCode.
-    MachineType arg1_type = type_tagged;
-    TNode<ByteArray> arg1 = byte_code;
+      // Argument 0: Pass current isolate address.
+      MachineType arg0_type = type_ptr;
+      TNode<ExternalReference> arg0 = isolate_address;
 
-    // Argument 2: Original subject string.
-    MachineType arg2_type = type_tagged;
-    TNode<String> arg2 = string;
+      // Argument 1: Pattern ByteCode.
+      MachineType arg1_type = type_tagged;
+      TNode<JSRegExp> arg1 = regexp;
 
-    // Argument 3: Static offsets vector buffer.
-    MachineType arg3_type = type_ptr;
-    TNode<ExternalReference> arg3 = static_offsets_vector_address;
+      // Argument 2: Original subject string.
+      MachineType arg2_type = type_tagged;
+      TNode<String> arg2 = string;
 
-    // Argument 4: Length of static offsets vector buffer.
-    TNode<Smi> capture_count = CAST(UnsafeLoadFixedArrayElement(
-        data, JSRegExp::kIrregexpCaptureCountIndex));
-    TNode<Smi> register_count =
-        SmiShl(SmiAdd(capture_count, SmiConstant(1)), 1);
+      // Argument 3: Static offsets vector buffer.
+      MachineType arg3_type = type_ptr;
+      TNode<ExternalReference> arg3 = static_offsets_vector_address;
 
-    MachineType arg4_type = type_int32;
-    TNode<Int32T> arg4 = SmiToInt32(register_count);
+      // Argument 4: Length of static offsets vector buffer.
+      TNode<Smi> capture_count = CAST(UnsafeLoadFixedArrayElement(
+          data, JSRegExp::kIrregexpCaptureCountIndex));
+      TNode<Smi> register_count =
+          SmiShl(SmiAdd(capture_count, SmiConstant(1)), 1);
 
-    // Argument 5: Previous index.
-    MachineType arg5_type = type_int32;
-    TNode<Int32T> arg5 = TruncateIntPtrToInt32(int_last_index);
+      MachineType arg4_type = type_int32;
+      TNode<Int32T> arg4 = SmiToInt32(register_count);
 
-    TNode<ExternalReference> code_entry = ExternalConstant(
-        ExternalReference::re_match_for_call_from_js(isolate()));
+      // Argument 5: Previous index.
+      MachineType arg5_type = type_int32;
+      TNode<Int32T> arg5 = TruncateIntPtrToInt32(int_last_index);
 
-    TNode<Int32T> result = UncheckedCast<Int32T>(CallCFunction(
-        code_entry, retval_type, std::make_pair(arg0_type, arg0),
-        std::make_pair(arg1_type, arg1), std::make_pair(arg2_type, arg2),
-        std::make_pair(arg3_type, arg3), std::make_pair(arg4_type, arg4),
-        std::make_pair(arg5_type, arg5)));
+      TNode<ExternalReference> code_entry = ExternalConstant(
+          ExternalReference::re_match_for_call_from_js(isolate()));
 
-    TNode<IntPtrT> int_result = ChangeInt32ToIntPtr(result);
-    GotoIf(
-        IntPtrEqual(int_result, IntPtrConstant(RegExp::kInternalRegExpSuccess)),
-        &if_success);
-    GotoIf(
-        IntPtrEqual(int_result, IntPtrConstant(RegExp::kInternalRegExpFailure)),
-        &if_failure);
-    GotoIf(IntPtrEqual(int_result,
-                       IntPtrConstant(RegExp::kInternalRegExpException)),
-           &if_exception);
+      TNode<Int32T> result = UncheckedCast<Int32T>(CallCFunction(
+          code_entry, retval_type, std::make_pair(arg0_type, arg0),
+          std::make_pair(arg1_type, arg1), std::make_pair(arg2_type, arg2),
+          std::make_pair(arg3_type, arg3), std::make_pair(arg4_type, arg4),
+          std::make_pair(arg5_type, arg5)));
 
-    CSA_ASSERT(this, IntPtrEqual(int_result,
-                                 IntPtrConstant(RegExp::kInternalRegExpRetry)));
-    Goto(&runtime);
+      TNode<IntPtrT> int_result = ChangeInt32ToIntPtr(result);
+      GotoIf(IntPtrEqual(int_result,
+                         IntPtrConstant(RegExp::kInternalRegExpSuccess)),
+             &if_success);
+      GotoIf(IntPtrEqual(int_result,
+                         IntPtrConstant(RegExp::kInternalRegExpFailure)),
+             &if_failure);
+      GotoIf(IntPtrEqual(int_result,
+                         IntPtrConstant(RegExp::kInternalRegExpException)),
+             &if_exception);
+
+      CSA_ASSERT(this,
+                 IntPtrEqual(int_result,
+                             IntPtrConstant(RegExp::kInternalRegExpRetry)));
+      Goto(&runtime);
+    }
   }
 
   BIND(&if_success);

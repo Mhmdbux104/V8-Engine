@@ -1464,6 +1464,8 @@ void JSRegExp::JSRegExpVerify(Isolate* isolate) {
       // Code/ByteArray: Compiled code.
       CHECK((one_byte_data.IsSmi() &&
              Smi::ToInt(one_byte_data) == JSRegExp::kUninitializedValue) ||
+            (FLAG_regexp_tier_up &&
+             (one_byte_data.IsCode() || one_byte_data.IsByteArray())) ||
             (is_native ? one_byte_data.IsCode() : one_byte_data.IsByteArray()));
       Object uc16_data = arr.get(JSRegExp::kIrregexpUC16CodeIndex);
       CHECK((uc16_data.IsSmi() &&
@@ -1472,6 +1474,7 @@ void JSRegExp::JSRegExpVerify(Isolate* isolate) {
 
       CHECK(arr.get(JSRegExp::kIrregexpCaptureCountIndex).IsSmi());
       CHECK(arr.get(JSRegExp::kIrregexpMaxRegisterCountIndex).IsSmi());
+      CHECK(arr.get(JSRegExp::kIrregexpExecutionCountIndex).IsSmi());
       break;
     }
     default:

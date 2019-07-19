@@ -66,6 +66,21 @@ Object JSRegExp::CaptureNameMap() {
   return value;
 }
 
+int JSRegExp::ExecCount() {
+  DCHECK(this->data().IsFixedArray());
+  DCHECK_EQ(TypeTag(), IRREGEXP);
+  int value = Smi::ToInt(DataAt(kIrregexpExecutionCountIndex));
+  return value;
+}
+
+void JSRegExp::SetExecCount(int value) {
+  // Negative execution count not allowed.
+  if (value > 0) {
+    FixedArray::cast(data()).set(kIrregexpExecutionCountIndex,
+                                 Smi::FromInt(value));
+  }
+}
+
 Object JSRegExp::DataAt(int index) const {
   DCHECK(TypeTag() != NOT_COMPILED);
   return FixedArray::cast(data()).get(index);
