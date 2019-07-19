@@ -636,6 +636,15 @@ IrregexpInterpreter::Result RawMatch(Isolate* isolate,
         pc += BC_SET_CURRENT_POSITION_FROM_END_LENGTH;
         break;
       }
+      BYTECODE(CHECK_CURRENT_POSITION_FROM_END_GE) {
+        int pos = current + (insn >> BYTECODE_SHIFT);
+        if (pos > subject.length()) {
+          pc = code_base + Load32Aligned(pc + 4);
+        } else {
+          pc += BC_CHECK_CURRENT_POSITION_FROM_END_GE_LENGTH;
+        }
+        break;
+      }
       default:
         UNREACHABLE();
         break;
