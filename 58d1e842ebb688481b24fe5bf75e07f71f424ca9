@@ -34,6 +34,24 @@
       "revId": "58d1e842ebb688481b24fe5bf75e07f71f424ca9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0cc3681_e7225052",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-19T08:55:26Z",
+      "side": 0,
+      "message": "Oh, I see. It would require the argument to be passed as {byte} explicitly. If I ever get bored and want to learn more about templates I might try to fix that :)",
+      "parentUuid": "fa9f81e7_388cde9f",
+      "revId": "58d1e842ebb688481b24fe5bf75e07f71f424ca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
