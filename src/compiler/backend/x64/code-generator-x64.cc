@@ -2269,6 +2269,57 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       }
       break;
     }
+    case kX64F64x2SConvertI64x2: {
+      XMMRegister dst = i.OutputSimd128Register();
+      Register tmp1 = i.TempRegister(0);
+      XMMRegister tmp2 = i.ToSimd128Register(instr->TempAt(1));
+      DCHECK_EQ(dst, i.InputSimd128Register(0));
+
+      __ movq(tmp1, dst);
+      __ Cvtqsi2sd(tmp2, tmp1);
+      __ pshufd(dst, dst, 0x4e);  // swap top and bottom qword
+      __ movq(tmp1, dst);
+      __ Cvtqsi2sd(dst, tmp1);
+      __ movlhps(tmp2, dst);
+      __ movaps(dst, tmp2);
+      break;
+    }
+    case kX64F64x2UConvertI64x2: {
+      XMMRegister dst = i.OutputSimd128Register();
+      Register tmp1 = i.TempRegister(0);
+      XMMRegister tmp2 = i.ToSimd128Register(instr->TempAt(1));
+      XMMRegister tmp3 = i.ToSimd128Register(instr->TempAt(2));
+      DCHECK_EQ(dst, i.InputSimd128Register(0));
+
+      __ Set(tmp1, 0xffffffff);
+      __ movq(tmp3, tmp1);
+      __ pshufd(tmp3, tmp3, 0x44);
+
+      __ pand(tmp3, dst);
+
+      __ Set(tmp1, 0x4330000000000000);
+      __ movq(tmp2, tmp1);
+      __ pshufd(tmp2, tmp2, 0x44);
+
+      __ por(tmp3, tmp2);
+
+      __ psrlq(dst, 32);
+
+      __ Set(tmp1, 0x4530000000000000);
+      __ movq(tmp2, tmp1);
+      __ pshufd(tmp2, tmp2, 0x44);
+
+      __ por(dst, tmp2);
+
+      __ Set(tmp1, 0x4530000000100000);
+      __ movq(tmp2, tmp1);
+      __ pshufd(tmp2, tmp2, 0x44);
+
+      __ subpd(dst, tmp2);
+
+      __ addpd(dst, tmp3);
+      break;
+    }
     case kX64F64x2ExtractLane: {
       CpuFeatureScope sse_scope(tasm(), SSE4_1);
       __ pextrq(kScratchRegister, i.InputSimd128Register(0), i.InputInt8(1));
