@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69a84352_ccff92b5",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2115,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-07-19T15:16:47Z",
+      "side": 1,
+      "message": "Actually how about removing this since the lazy compile case should always cause them to be built[1], and we\u0027ve talked in the past about using the collect_source_positions flag as a special flag that only collects source positiosn (avoiding finalization and other things). \n\n[1] https://cs.chromium.org/chromium/src/v8/src/codegen/unoptimized-compilation-info.cc?gsn\u003dSourcePositionRecordingMode\u0026l\u003d61",
+      "range": {
+        "startLine": 2115,
+        "startChar": 4,
+        "endLine": 2115,
+        "endChar": 50
+      },
+      "revId": "7f82d827fa30783a57b1a2a829c0c59a8ae53576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
