@@ -69,6 +69,24 @@
       "revId": "7c0d22b024df450436a281899c2a18d44be3160a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba32b072_9fdf523a",
+        "filename": "src/compiler/decompression-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-07-19T19:46:27Z",
+      "side": 1,
+      "message": "No, we traverse the graph from the bottom up, visiting inputs as we go [1], so in your example we would visit the Store first, reduce the compress and not be able to eliminate the decompress. Even if not we would lose the optimization of pushing decompresses through phi\u0027s since the compresses would be eliminated before the decompresses were pushed down far enough.\n\nWe could do this in the MemoryOptimizer phase, as we\u0027ve seen, this runs after late lower optimization.\n\n[1] https://cs.chromium.org/chromium/src/v8/src/compiler/graph-reducer.cc?sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d81",
+      "parentUuid": "1e5a97a3_cd6217aa",
+      "revId": "7c0d22b024df450436a281899c2a18d44be3160a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
