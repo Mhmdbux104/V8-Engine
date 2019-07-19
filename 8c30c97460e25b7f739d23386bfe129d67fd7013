@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d7a1aa2a_d8c18980",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-07-19T10:26:01Z",
+      "side": 1,
+      "message": "The difference is that the specialized decompression will save one branch instruction when decompressing.\nThis is separated from the Smi check that happens later.",
+      "parentUuid": "78ba01fc_b345bfde",
+      "revId": "8c30c97460e25b7f739d23386bfe129d67fd7013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25fc5085_9843e07c",
         "filename": "src/compiler/representation-change.cc",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "8c30c97460e25b7f739d23386bfe129d67fd7013",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54a1a3f4_4f1b43ef",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1741,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-07-19T10:26:01Z",
+      "side": 1,
+      "message": "I don\u0027t know. Maybe different coding styles?\nI wasn\u0027t around back then, and the ones I introduced were emulating the Tagged bits.",
+      "parentUuid": "25fc5085_9843e07c",
+      "revId": "8c30c97460e25b7f739d23386bfe129d67fd7013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
