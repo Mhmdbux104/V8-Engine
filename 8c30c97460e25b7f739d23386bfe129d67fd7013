@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78ba01fc_b345bfde",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1345175
+      },
+      "writtenOn": "2019-07-19T07:37:39Z",
+      "side": 1,
+      "message": "Currently, CheckBigInt is doing a Smi check anyway, so there is not much of a difference as long as we do not provide an additional version that doesn\u0027t do that or do I miss something here?",
+      "revId": "8c30c97460e25b7f739d23386bfe129d67fd7013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25fc5085_9843e07c",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1741,
+      "author": {
+        "id": 1345175
+      },
+      "writtenOn": "2019-07-19T07:37:39Z",
+      "side": 1,
+      "message": "Just out of curiousity: Why did you guys decide to add additional InsertOPERATOR functions when there is the need to add more than one operator instead of just using the node \u003d InsertConversion(node, OPERATOR, use_node) that should work just fine. Just bloats the file IMHO.",
+      "revId": "8c30c97460e25b7f739d23386bfe129d67fd7013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
