@@ -16,6 +16,24 @@
       "revId": "8ee7d962bdf9436506f8f02d91edc74e877ed882",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "707f20f1_faffcf71",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1797,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-07-19T07:07:29Z",
+      "side": 1,
+      "message": "Sure - https://chromium-review.googlesource.com/c/v8/v8/+/1710158/1/src/codegen/x64/macro-assembler-x64.cc.",
+      "parentUuid": "76ea10da_4db15544",
+      "revId": "8ee7d962bdf9436506f8f02d91edc74e877ed882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
