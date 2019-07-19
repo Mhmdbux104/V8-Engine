@@ -152,6 +152,26 @@ Reduction DecompressionElimination::ReducePhi(Node* node) {
   return Changed(node);
 }
 
+Reduction DecompressionElimination::ReduceStore(Node* node) {
+  DCHECK(node->opcode() == IrOpcode::kStoreElement ||
+         node->opcode() == IrOpcode::kStoreField);
+
+  // The value index is 1 in StoreField but 2 in StoreElement.
+  int value_index = 1;
+  if (node->opcode() == IrOpcode::kStoreElement) {
+    value_index = 2;
+  }
+
+  Node* input_node = node->InputAt(value_index);
+  IrOpcode::Value input_opcode = input_node->opcode();
+  if (IrOpcode::IsCompressOpcode(input_opcode)) {
+    node->ReplaceInput(value_index, input_node->InputAt(0));
+    return Changed(node);
+  } else {
+    return NoChange();
+  }
+}
+
 Reduction DecompressionElimination::ReduceTypedStateValues(Node* node) {
   DCHECK_EQ(node->opcode(), IrOpcode::kTypedStateValues);
 
@@ -218,6 +238,9 @@ Reduction DecompressionElimination::Reduce(Node* node) {
       return ReduceDecompress(node);
     case IrOpcode::kPhi:
       return ReducePhi(node);
+    case IrOpcode::kStoreField:
+    case IrOpcode::kStoreElement:
+      return ReduceStore(node);
     case IrOpcode::kTypedStateValues:
       return ReduceTypedStateValues(node);
     case IrOpcode::kWord64Equal:
