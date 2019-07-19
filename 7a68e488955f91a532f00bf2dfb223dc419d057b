@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eba12bca_4d169b0f",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1589,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-19T12:57:53Z",
+      "side": 1,
+      "message": "nit: Lets add a \"DCHECK(Builtins::IsBuiltinId(buitin_index))\" as well.",
+      "range": {
+        "startLine": 1589,
+        "startChar": 30,
+        "endLine": 1589,
+        "endChar": 43
+      },
+      "revId": "7a68e488955f91a532f00bf2dfb223dc419d057b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1876182_500d0042",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-19T12:57:53Z",
+      "side": 1,
+      "message": "nit: Lets add a short comment similar to the one in module-compiler.cc that explains that the Isolate cannot be accessed in this case.",
+      "range": {
+        "startLine": 215,
+        "startChar": 8,
+        "endLine": 215,
+        "endChar": 38
+      },
+      "revId": "7a68e488955f91a532f00bf2dfb223dc419d057b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "150e5ef2_2b10eacb",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-19T12:57:53Z",
+      "side": 1,
+      "message": "nit: Could we remove a couple of the #ifdef that are not stricly needed? For example it looks like it should be fine to still call {ExecuteJSToWasmWrapperCompilationUnits} as long as no units have been added. I\u0027d only #ifdef out the absolute minimum for readability. Maybe I am missing something and this is already the minimal set. If that\u0027s the case then please ignore this comment.",
+      "range": {
+        "startLine": 401,
+        "startChar": 7,
+        "endLine": 401,
+        "endChar": 27
+      },
+      "revId": "7a68e488955f91a532f00bf2dfb223dc419d057b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
