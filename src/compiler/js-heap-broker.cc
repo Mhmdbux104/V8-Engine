@@ -215,10 +215,10 @@ void FunctionTemplateInfoData::SerializeCallCode(JSHeapBroker* broker) {
                     "FunctionTemplateInfoData::SerializeCallCode");
   auto function_template_info = Handle<FunctionTemplateInfo>::cast(object());
   DCHECK_NULL(call_code_);
-  call_code_ = broker->GetOrCreateData(function_template_info->call_code())
-                   ->AsCallHandlerInfo();
-
-  if (call_code_->IsCallHandlerInfo()) {
+  ObjectData* data =
+      broker->GetOrCreateData(function_template_info->call_code());
+  if (data->IsCallHandlerInfo()) {
+    call_code_ = data->AsCallHandlerInfo();
     call_code_->Serialize(broker);
   }
 }
