@@ -22,6 +22,30 @@
       "revId": "0269660cbe78f568d038fa37ccb04ef8a6f4c2b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cb0c6b2_6180d089",
+        "filename": ".flake8",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1002666
+      },
+      "writtenOn": "2019-07-19T21:40:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d19fd01_13ee5675",
+      "range": {
+        "startLine": 2,
+        "startChar": 29,
+        "endLine": 2,
+        "endChar": 33
+      },
+      "revId": "0269660cbe78f568d038fa37ccb04ef8a6f4c2b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
