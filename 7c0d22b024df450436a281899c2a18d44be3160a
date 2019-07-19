@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "49a40b9f_ac2a9132",
+        "filename": "src/compiler/decompression-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-07-19T18:06:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90da29e4_8a15e743",
+      "revId": "7c0d22b024df450436a281899c2a18d44be3160a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "853a8c3a_190cfff6",
         "filename": "src/compiler/decompression-elimination.cc",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2019-07-19T16:52:56Z",
       "side": 1,
       "message": "Does this not cause us to no longer be able to eliminate a decompression node immediatly before the compress, since we\u0027ve now eliminated the fompreeenand can\u0027t cancel it out with decompress.",
+      "revId": "7c0d22b024df450436a281899c2a18d44be3160a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e5a97a3_cd6217aa",
+        "filename": "src/compiler/decompression-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-07-19T18:06:02Z",
+      "side": 1,
+      "message": "As I understand it, if we have a case of Decompression -\u003e Compression -\u003e Store the ReduceCompress will be first because of how it traverses the graph.\nHowever, I am trying to think if we could have cases where the decompression is being lowered (through Phis or similar) but the ReduceStore happened first and removed the Compression.\nThe conservative way would be to run this on a later pass, but this is already on LateOptimization. Where could it go?",
+      "parentUuid": "853a8c3a_190cfff6",
       "revId": "7c0d22b024df450436a281899c2a18d44be3160a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
