@@ -74,6 +74,24 @@
     },
     {
       "key": {
+        "uuid": "3499972f_243ac177",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2592,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-07-19T17:09:16Z",
+      "side": 1,
+      "message": "So this is lower level than that, the bits in supported_ determine which features are set as enabled in CPUFeatures, and it is set on initialization, so adding a supported_ |\u003d 1u \u003c\u003c SSE4_1; check in the conditional for SEE 4.2 in assembler-x64.cc will avoid this additional scope statement here because it will imply at initialization that if SSE4.2 is supported, SSE4.1 is also supported, so the DCHECK will not fail for SSE4.1 instructions. Not sure if this is a clear enough explanation, so happy to answer more questions if needed.",
+      "parentUuid": "4e410795_79503ed4",
+      "revId": "2fe76bb4400796ffb2d9b8c67b42769a9ce218f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fb672c92_73c38e75",
         "filename": "src/compiler/backend/x64/code-generator-x64.cc",
         "patchSetId": 4
