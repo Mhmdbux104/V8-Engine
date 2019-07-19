@@ -22,6 +22,30 @@
       "revId": "8ab6c6213883c46cbe76d56480bb868ced780d3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf7d072a_7701de0a",
+        "filename": "src/diagnostics/x64/disasm-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1861,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-07-19T23:39:23Z",
+      "side": 1,
+      "message": "It looks like the test also uses the SSE2_INSTR_LIST macro so these may be automatically added to tests - https://cs.chromium.org/chromium/src/v8/test/cctest/test-disasm-x64.cc?type\u003dcs\u0026q\u003dtest-disasm\u0026g\u003d0\u0026l\u003d490.",
+      "parentUuid": "ce4b2c26_20bfdcaf",
+      "range": {
+        "startLine": 1861,
+        "startChar": 0,
+        "endLine": 1861,
+        "endChar": 29
+      },
+      "revId": "8ab6c6213883c46cbe76d56480bb868ced780d3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
