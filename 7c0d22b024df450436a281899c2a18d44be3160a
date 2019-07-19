@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90da29e4_8a15e743",
+        "filename": "src/compiler/decompression-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-07-19T16:52:56Z",
+      "side": 1,
+      "message": "This could be a ternary operator.",
+      "revId": "7c0d22b024df450436a281899c2a18d44be3160a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "853a8c3a_190cfff6",
+        "filename": "src/compiler/decompression-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-07-19T16:52:56Z",
+      "side": 1,
+      "message": "Does this not cause us to no longer be able to eliminate a decompression node immediatly before the compress, since we\u0027ve now eliminated the fompreeenand can\u0027t cancel it out with decompress.",
+      "revId": "7c0d22b024df450436a281899c2a18d44be3160a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
