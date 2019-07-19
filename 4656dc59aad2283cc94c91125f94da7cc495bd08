@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02ac5bde_a3e1aebb",
+        "filename": "include/v8.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 5390,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-19T15:00:36Z",
+      "side": 1,
+      "message": "Please explain what Nothing, Maybe\u003ctrue\u003e, Maybe\u003cfalse\u003e mean.\nCan this be just bool or enum?",
+      "range": {
+        "startLine": 5390,
+        "startChar": 31,
+        "endLine": 5390,
+        "endChar": 42
+      },
+      "revId": "4656dc59aad2283cc94c91125f94da7cc495bd08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc83bfa8_281126f3",
+        "filename": "include/v8.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 6631,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-19T15:00:36Z",
+      "side": 1,
+      "message": "Please also specify when the cleanup function can be invoked by the host\nand what has to be set up at invocation (e.g. exception handling).",
+      "range": {
+        "startLine": 6631,
+        "startChar": 3,
+        "endLine": 6631,
+        "endChar": 69
+      },
+      "revId": "4656dc59aad2283cc94c91125f94da7cc495bd08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccec5db0_a0739455",
+        "filename": "include/v8.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 6633,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-19T15:00:36Z",
+      "side": 1,
+      "message": "Can we name it \"ScheduleFinalizationGroupCleanupCallback?",
+      "range": {
+        "startLine": 6633,
+        "startChar": 15,
+        "endLine": 6633,
+        "endChar": 51
+      },
+      "revId": "4656dc59aad2283cc94c91125f94da7cc495bd08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f32fb0d_2ee11035",
+        "filename": "include/v8.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 7750,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-19T15:00:36Z",
+      "side": 1,
+      "message": "Can you add a suggestion/recommendation when to call this?",
+      "range": {
+        "startLine": 7750,
+        "startChar": 5,
+        "endLine": 7750,
+        "endChar": 63
+      },
+      "revId": "4656dc59aad2283cc94c91125f94da7cc495bd08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae75726c_7d3eda0a",
+        "filename": "tools/v8heapconst.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-19T15:00:36Z",
+      "side": 1,
+      "message": "Merge leftover",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 21
+      },
+      "revId": "4656dc59aad2283cc94c91125f94da7cc495bd08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f489591f_e5864c66",
+        "filename": "tools/v8heapconst.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-19T15:00:36Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 246,
+        "startChar": 0,
+        "endLine": 246,
+        "endChar": 12
+      },
+      "revId": "4656dc59aad2283cc94c91125f94da7cc495bd08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
