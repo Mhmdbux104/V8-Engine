@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4e7bad69_21accff1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-07-19T00:39:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a0a919c_73ae831d",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e3cf760_a2e67dfc",
         "filename": "src/common/globals.h",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6af9a729_9d02204a",
+        "filename": "src/common/globals.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-07-19T00:39:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e3cf760_a2e67dfc",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "008a9ad3_80dd6fa6",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-07-19T00:39:50Z",
+      "side": 1,
+      "message": "For X64, only 1 runtime_function is needed, but ARM64 may need more than 1. Make it as an array so exception handling table registration and unregistration code could be shared (mostly the same).",
+      "parentUuid": "7ec81883_29d38aef",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d07aaff4_be2df683",
         "filename": "src/diagnostics/unwinding-info-win64.cc",
         "patchSetId": 6
@@ -67,6 +121,24 @@
       "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "895da8e9_a82eabf9",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-07-19T00:39:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d07aaff4_be2df683",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "1be7cdba_67c9fba8",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-07-19T00:39:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ceee03b2_7094260b",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7d6ae77_339a5a24",
         "filename": "src/diagnostics/unwinding-info-win64.cc",
         "patchSetId": 6
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "f9f8a3af_8370e224",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-07-19T00:39:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7d6ae77_339a5a24",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "765e5c79_a7e28e11",
         "filename": "src/diagnostics/unwinding-info-win64.cc",
         "patchSetId": 6
@@ -118,6 +226,24 @@
       "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "818be940_2d2fc2aa",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-07-19T00:39:50Z",
+      "side": 1,
+      "message": "Windows X64 needs 2 unwind_codes but Windows ARM64 needs 1, so make it consistent as array for both cases.",
+      "parentUuid": "765e5c79_a7e28e11",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -155,6 +281,24 @@
     },
     {
       "key": {
+        "uuid": "b5ddad83_64248017",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-07-19T00:39:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6efa747f_0e00d3e6",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37218da8_589bc2b7",
         "filename": "src/diagnostics/unwinding-info-win64.cc",
         "patchSetId": 6
@@ -169,6 +313,24 @@
       "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "246b1fae_04075b0e",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-07-19T00:39:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37218da8_589bc2b7",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -189,6 +351,24 @@
     },
     {
       "key": {
+        "uuid": "6a6d600a_e3d73552",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-07-19T00:39:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1991091a_b23ea0f6",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "634481e5_99c2d29a",
         "filename": "src/diagnostics/unwinding-info-win64.cc",
         "patchSetId": 6
@@ -203,6 +383,24 @@
       "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86098c1c_c0bfb1cf",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-07-19T00:39:50Z",
+      "side": 1,
+      "message": "+1 here means there is already one RUNTIME_FUNCTION structure included in Record struct.",
+      "parentUuid": "634481e5_99c2d29a",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -240,6 +438,24 @@
     },
     {
       "key": {
+        "uuid": "2548cfbe_11b98843",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-07-19T00:39:50Z",
+      "side": 1,
+      "message": "Yes, this one is unnecessary.",
+      "parentUuid": "a485da9e_6c8b7296",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d93a6750_ef9a6735",
         "filename": "src/diagnostics/unwinding-info-win64.cc",
         "patchSetId": 6
@@ -254,6 +470,24 @@
       "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72c784ec_f19155df",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-07-19T00:39:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d93a6750_ef9a6735",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -274,6 +508,24 @@
     },
     {
       "key": {
+        "uuid": "833d04d4_b9acb4ae",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-07-19T00:39:50Z",
+      "side": 1,
+      "message": "`record-\u003eruntime_function_count \u003c max_runtime_function_count` should be always true because the above code will never write data pass the limitation of max_runtime_function_count. Changed the DCHECK to check `remaining_size_in_bytes \u003c\u003d 0` which makes more sense to ensure the whole range is covered.",
+      "parentUuid": "43071ecb_705ccc8a",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1ecb671_12de9816",
         "filename": "src/diagnostics/unwinding-info-win64.cc",
         "patchSetId": 6
@@ -288,6 +540,24 @@
       "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84f3fc4b_ce49208d",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-07-19T00:39:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1ecb671_12de9816",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -308,6 +578,24 @@
     },
     {
       "key": {
+        "uuid": "f072547c_633a02ed",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-07-19T00:39:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d01c7b2_9f19fe74",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8880eec5_f4512cd2",
         "filename": "src/diagnostics/unwinding-info-win64.cc",
         "patchSetId": 6
@@ -322,6 +610,24 @@
       "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63fb89f3_229814dd",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-07-19T00:39:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8880eec5_f4512cd2",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -342,6 +648,24 @@
     },
     {
       "key": {
+        "uuid": "406a1f91_a94724c0",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-07-19T00:39:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96f12335_1c716512",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48ffc0af_bec68e2a",
         "filename": "src/diagnostics/unwinding-info-win64.cc",
         "patchSetId": 6
@@ -356,6 +680,24 @@
       "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fd817af_e359b73b",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-07-19T00:39:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48ffc0af_bec68e2a",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -376,6 +718,24 @@
     },
     {
       "key": {
+        "uuid": "28be664b_588ed02c",
+        "filename": "src/diagnostics/unwinding-info-win64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-07-19T00:39:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15eabcbf_bdafecae",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5437aee_052f2c66",
         "filename": "src/diagnostics/unwinding-info-win64.h",
         "patchSetId": 6
@@ -390,6 +750,24 @@
       "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4725320_668e5646",
+        "filename": "src/diagnostics/unwinding-info-win64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-07-19T00:39:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5437aee_052f2c66",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -410,6 +788,24 @@
     },
     {
       "key": {
+        "uuid": "6feb70a0_befeab34",
+        "filename": "src/diagnostics/unwinding-info-win64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-07-19T00:39:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "428a9ff9_47fdad54",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f867b20_d72fc0c2",
         "filename": "src/snapshot/embedded/platform-embedded-file-writer-win.cc",
         "patchSetId": 6
@@ -424,6 +820,24 @@
       "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7384158a_50812144",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-win.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-07-19T00:39:50Z",
+      "side": 1,
+      "message": "There seems no simulator for x64 and it may not be used as target for cross arch build, so unnecessary to do that check for x64.",
+      "parentUuid": "8f867b20_d72fc0c2",
+      "revId": "9bb9fea176b3ee75883ac6962ee5a91542690cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
