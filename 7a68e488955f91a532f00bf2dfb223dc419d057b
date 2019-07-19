@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5599f082_015c2549",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1589,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-07-19T13:39:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eba12bca_4d169b0f",
+      "range": {
+        "startLine": 1589,
+        "startChar": 30,
+        "endLine": 1589,
+        "endChar": 43
+      },
+      "revId": "7a68e488955f91a532f00bf2dfb223dc419d057b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1876182_500d0042",
         "filename": "src/compiler/backend/x64/code-generator-x64.cc",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "64554ab4_c8035a07",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-07-19T13:39:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1876182_500d0042",
+      "range": {
+        "startLine": 215,
+        "startChar": 8,
+        "endLine": 215,
+        "endChar": 38
+      },
+      "revId": "7a68e488955f91a532f00bf2dfb223dc419d057b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "150e5ef2_2b10eacb",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "7a68e488955f91a532f00bf2dfb223dc419d057b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76e74ad1_9a311ea9",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-07-19T13:39:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "150e5ef2_2b10eacb",
+      "range": {
+        "startLine": 401,
+        "startChar": 7,
+        "endLine": 401,
+        "endChar": 27
+      },
+      "revId": "7a68e488955f91a532f00bf2dfb223dc419d057b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
