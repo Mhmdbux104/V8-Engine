@@ -16,6 +16,24 @@
       "revId": "cbbe0e22ce202b86e84af6c7750b7f4e9ed9eb1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aec7b69f_2f3ae38d",
+        "filename": "ChangeLog",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349675
+      },
+      "writtenOn": "2019-07-19T18:52:48Z",
+      "side": 0,
+      "message": "Did I pick the one wrong? I just went with most current of the merge conflict.",
+      "parentUuid": "ea8ffdb2_7b68d8e4",
+      "revId": "cbbe0e22ce202b86e84af6c7750b7f4e9ed9eb1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
