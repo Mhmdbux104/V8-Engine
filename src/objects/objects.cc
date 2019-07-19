@@ -8056,10 +8056,11 @@ HashTable<NameDictionary, NameDictionaryShape>::Shrink(Isolate* isolate,
                                                        Handle<NameDictionary>,
                                                        int additionalCapacity);
 
-void JSFinalizationGroup::Cleanup(
+Maybe<bool> JSFinalizationGroup::Cleanup(
     Isolate* isolate, Handle<JSFinalizationGroup> finalization_group,
     Handle<Object> cleanup) {
   DCHECK(cleanup->IsCallable());
+  Handle<Context> native_context(finalization_group->native_context(), isolate);
   // It's possible that the cleared_cells list is empty, since
   // FinalizationGroup.unregister() removed all its elements before this task
   // ran. In that case, don't call the cleanup function.
@@ -8068,8 +8069,7 @@ void JSFinalizationGroup::Cleanup(
     Handle<JSFinalizationGroupCleanupIterator> iterator;
     {
       Handle<Map> cleanup_iterator_map(
-          isolate->native_context()
-              ->js_finalization_group_cleanup_iterator_map(),
+          native_context->js_finalization_group_cleanup_iterator_map(),
           isolate);
       iterator = Handle<JSFinalizationGroupCleanupIterator>::cast(
           isolate->factory()->NewJSObjectFromMap(
@@ -8078,22 +8078,23 @@ void JSFinalizationGroup::Cleanup(
       iterator->set_finalization_group(*finalization_group);
     }
 
-    v8::TryCatch try_catch(reinterpret_cast<v8::Isolate*>(isolate));
-    v8::Local<v8::Value> result;
-    MaybeHandle<Object> exception;
-    Handle<Object> args[] = {iterator};
-    bool has_pending_exception = !ToLocal<Value>(
-        Execution::TryCall(
-            isolate, cleanup,
-            handle(ReadOnlyRoots(isolate).undefined_value(), isolate), 1, args,
-            Execution::MessageHandling::kReport, &exception),
-        &result);
-    // TODO(marja): (spec): What if there's an exception?
-    USE(has_pending_exception);
+    Local<Function> cleanup_fun =
+        Utils::CallableToLocal(Handle<JSReceiver>::cast(cleanup));
+    Local<Value> undefined = Utils::ToLocal(
+        handle(ReadOnlyRoots(isolate).undefined_value(), isolate));
+    Local<Value> args[] = {Utils::ToLocal(Handle<Object>::cast(iterator))};
 
+    // We go through the API because we could be running this in an
+    // IdleTask without a native context. The API sets up the correct
+    // context for us.
+    if (cleanup_fun->Call(Utils::ToLocal(native_context), undefined, 1, args)
+            .IsEmpty()) {
+      return Nothing<bool>();
+    }
     // TODO(marja): (spec): Should the iterator be invalidated after the
     // function returns?
   }
+  return Just(true);
 }
 
 MaybeHandle<FixedArray> JSReceiver::GetPrivateEntries(
