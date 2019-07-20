@@ -46,6 +46,30 @@
       "revId": "8ab6c6213883c46cbe76d56480bb868ced780d3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c927f96_2d3214f0",
+        "filename": "src/diagnostics/x64/disasm-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1861,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-07-20T00:31:10Z",
+      "side": 1,
+      "message": "Ah, OK then.",
+      "parentUuid": "bf7d072a_7701de0a",
+      "range": {
+        "startLine": 1861,
+        "startChar": 0,
+        "endLine": 1861,
+        "endChar": 29
+      },
+      "revId": "8ab6c6213883c46cbe76d56480bb868ced780d3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
