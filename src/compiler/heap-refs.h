@@ -787,14 +787,36 @@ class InternalizedStringRef : public StringRef {
 
 class ElementAccessFeedback;
 class NamedAccessFeedback;
+class BinaryOperationFeedback;
+class CompareOperationFeedback;
+class ForInFeedback;
+class CallFeedback;
+class InstanceOfFeedback;
 
 class ProcessedFeedback : public ZoneObject {
  public:
-  enum Kind { kInsufficient, kGlobalAccess, kNamedAccess, kElementAccess };
+  enum Kind {
+    kInsufficient,
+    kGlobalAccess,
+    kNamedAccess,
+    kElementAccess,
+    kCall,
+    kInstanceOf,
+    kBinaryOperation,
+    kCompareOperation,
+    kForIn
+  };
   Kind kind() const { return kind_; }
+
+  bool IsInsufficient() const { return kind() == kInsufficient; }
 
   ElementAccessFeedback const* AsElementAccess() const;
   NamedAccessFeedback const* AsNamedAccess() const;
+  CallFeedback const* AsCall() const;
+  BinaryOperationFeedback const* AsBinaryOperation() const;
+  CompareOperationFeedback const* AsCompareOperation() const;
+  ForInFeedback const* AsForIn() const;
+  InstanceOfFeedback const* AsInstanceOf() const;
 
  protected:
   explicit ProcessedFeedback(Kind kind) : kind_(kind) {}
@@ -897,6 +919,53 @@ class NamedAccessFeedback : public ProcessedFeedback {
  private:
   NameRef const name_;
   ZoneVector<PropertyAccessInfo> const access_infos_;
+};
+
+class CallFeedback : public ProcessedFeedback {
+ public:
+  CallFeedback(float frequency, SpeculationMode mode)
+      : ProcessedFeedback(kCall), frequency_(frequency), mode_(mode) {}
+
+  float frequency() const { return frequency_; }
+  SpeculationMode speculation_mode() const { return mode_; }
+
+ private:
+  float frequency_;
+  SpeculationMode mode_;
+};
+
+template <class T, ProcessedFeedback::Kind K>
+class SimpleHintFeedback : public ProcessedFeedback {
+ public:
+  explicit SimpleHintFeedback(T hint) : ProcessedFeedback(K), hint_(hint) {}
+
+  T hint() const { return hint_; }
+
+ private:
+  T const hint_;
+};
+
+class InstanceOfFeedback
+    : public SimpleHintFeedback<MaybeHandle<JSObject>,
+                                ProcessedFeedback::kInstanceOf> {
+  using SimpleHintFeedback::SimpleHintFeedback;
+};
+
+class BinaryOperationFeedback
+    : public SimpleHintFeedback<BinaryOperationHint,
+                                ProcessedFeedback::kBinaryOperation> {
+  using SimpleHintFeedback::SimpleHintFeedback;
+};
+
+class CompareOperationFeedback
+    : public SimpleHintFeedback<CompareOperationHint,
+                                ProcessedFeedback::kCompareOperation> {
+  using SimpleHintFeedback::SimpleHintFeedback;
+};
+
+class ForInFeedback
+    : public SimpleHintFeedback<ForInHint, ProcessedFeedback::kForIn> {
+  using SimpleHintFeedback::SimpleHintFeedback;
 };
 
 }  // namespace compiler
