@@ -41,8 +41,8 @@ class JSTypeHintLowering {
   enum Flag { kNoFlags = 0u, kBailoutOnUninitialized = 1u << 1 };
   using Flags = base::Flags<Flag>;
 
-  JSTypeHintLowering(JSGraph* jsgraph, Handle<FeedbackVector> feedback_vector,
-                     Flags flags);
+  JSTypeHintLowering(JSHeapBroker* broker, JSGraph* jsgraph,
+                     Handle<FeedbackVector> feedback_vector, Flags flags);
 
   // {LoweringResult} describes the result of lowering. The following outcomes
   // are possible:
@@ -153,10 +153,11 @@ class JSTypeHintLowering {
 
  private:
   friend class JSSpeculativeBinopBuilder;
-  Node* TryBuildSoftDeopt(FeedbackNexus& nexus,  // NOLINT(runtime/references)
-                          Node* effect, Node* control,
+  bool IsUninitialized(FeedbackSlot slot) const;
+  Node* TryBuildSoftDeopt(bool is_uninitialized, Node* effect, Node* control,
                           DeoptimizeReason reson) const;
 
+  JSHeapBroker* broker() const { return broker_; }
   JSGraph* jsgraph() const { return jsgraph_; }
   Isolate* isolate() const;
   Flags flags() const { return flags_; }
@@ -164,6 +165,7 @@ class JSTypeHintLowering {
     return feedback_vector_;
   }
 
+  JSHeapBroker* const broker_;
   JSGraph* jsgraph_;
   Flags const flags_;
   Handle<FeedbackVector> feedback_vector_;

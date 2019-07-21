@@ -1793,6 +1793,10 @@ Reduction JSNativeContextSpecialization::ReducePropertyAccess(
       return ReduceElementAccess(node, key, value,
                                  *processed->AsElementAccess());
     case ProcessedFeedback::kGlobalAccess:
+    case ProcessedFeedback::kCall:
+    case ProcessedFeedback::kBinaryOperation:
+    case ProcessedFeedback::kCompareOperation:
+    case ProcessedFeedback::kForIn:
       UNREACHABLE();
   }
 }

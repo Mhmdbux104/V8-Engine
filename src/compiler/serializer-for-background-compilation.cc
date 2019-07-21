@@ -38,15 +38,6 @@ namespace compiler {
   V(Throw)
 
 #define CLEAR_ACCUMULATOR_LIST(V) \
-  V(Add)                          \
-  V(AddSmi)                       \
-  V(BitwiseAnd)                   \
-  V(BitwiseAndSmi)                \
-  V(BitwiseNot)                   \
-  V(BitwiseOr)                    \
-  V(BitwiseOrSmi)                 \
-  V(BitwiseXor)                   \
-  V(BitwiseXorSmi)                \
   V(CallRuntime)                  \
   V(CloneObject)                  \
   V(CreateArrayFromIterable)      \
@@ -58,43 +49,17 @@ namespace compiler {
   V(CreateRegExpLiteral)          \
   V(CreateRestParameter)          \
   V(CreateUnmappedArguments)      \
-  V(Dec)                          \
   V(DeletePropertySloppy)         \
   V(DeletePropertyStrict)         \
-  V(Div)                          \
-  V(DivSmi)                       \
-  V(Exp)                          \
-  V(ExpSmi)                       \
   V(ForInContinue)                \
   V(ForInEnumerate)               \
-  V(ForInNext)                    \
   V(ForInStep)                    \
-  V(Inc)                          \
   V(LdaLookupSlot)                \
   V(LdaLookupSlotInsideTypeof)    \
   V(LogicalNot)                   \
-  V(Mod)                          \
-  V(ModSmi)                       \
-  V(Mul)                          \
-  V(MulSmi)                       \
-  V(Negate)                       \
   V(SetPendingMessage)            \
-  V(ShiftLeft)                    \
-  V(ShiftLeftSmi)                 \
-  V(ShiftRight)                   \
-  V(ShiftRightLogical)            \
-  V(ShiftRightLogicalSmi)         \
-  V(ShiftRightSmi)                \
   V(StaLookupSlot)                \
-  V(Sub)                          \
-  V(SubSmi)                       \
-  V(TestEqual)                    \
-  V(TestEqualStrict)              \
-  V(TestGreaterThan)              \
-  V(TestGreaterThanOrEqual)       \
   V(TestInstanceOf)               \
-  V(TestLessThan)                 \
-  V(TestLessThanOrEqual)          \
   V(TestNull)                     \
   V(TestReferenceEqual)           \
   V(TestTypeOf)                   \
@@ -147,6 +112,38 @@ namespace compiler {
   V(Illegal)                         \
   V(Wide)
 
+#define BINARY_OP_LIST(V) \
+  V(Add)                  \
+  V(AddSmi)               \
+  V(BitwiseAnd)           \
+  V(BitwiseAndSmi)        \
+  V(BitwiseOr)            \
+  V(BitwiseOrSmi)         \
+  V(BitwiseXor)           \
+  V(BitwiseXorSmi)        \
+  V(Div)                  \
+  V(DivSmi)               \
+  V(Exp)                  \
+  V(ExpSmi)               \
+  V(Mod)                  \
+  V(ModSmi)               \
+  V(Mul)                  \
+  V(MulSmi)               \
+  V(ShiftLeft)            \
+  V(ShiftLeftSmi)         \
+  V(ShiftRight)           \
+  V(ShiftRightSmi)        \
+  V(ShiftRightLogical)    \
+  V(ShiftRightLogicalSmi) \
+  V(Sub)                  \
+  V(SubSmi)
+
+#define UNARY_OP_LIST(V) \
+  V(BitwiseNot)          \
+  V(Dec)                 \
+  V(Inc)                 \
+  V(Negate)
+
 #define SUPPORTED_BYTECODE_LIST(V)    \
   V(CallAnyReceiver)                  \
   V(CallJSRuntime)                    \
@@ -167,6 +164,8 @@ namespace compiler {
   V(CreateEvalContext)                \
   V(CreateFunctionContext)            \
   V(CreateWithContext)                \
+  V(ForInNext)                        \
+  V(ForInPrepare)                     \
   V(GetSuperConstructor)              \
   V(GetTemplateObject)                \
   V(InvokeIntrinsic)                  \
@@ -207,7 +206,15 @@ namespace compiler {
   V(Star)                             \
   V(SwitchOnGeneratorState)           \
   V(SwitchOnSmiNoFeedback)            \
+  V(TestEqual)                        \
+  V(TestEqualStrict)                  \
+  V(TestGreaterThan)                  \
+  V(TestGreaterThanOrEqual)           \
   V(TestIn)                           \
+  V(TestLessThan)                     \
+  V(TestLessThanOrEqual)              \
+  BINARY_OP_LIST(V)                   \
+  UNARY_OP_LIST(V)                    \
   CLEAR_ACCUMULATOR_LIST(V)           \
   CLEAR_ENVIRONMENT_LIST(V)           \
   CONDITIONAL_JUMPS_LIST(V)           \
@@ -383,6 +390,8 @@ class SerializerForBackgroundCompilation {
   ElementAccessFeedback const* ProcessFeedbackMapsForElementAccess(
       const MapHandles& maps, AccessMode mode,
       KeyedAccessMode const& keyed_mode);
+  void ProcessForInFeedback(FeedbackSlot slot);
+  void ProcessFeedbackForBinaryOperation(FeedbackSlot slot);
   void ProcessFeedbackForPropertyAccess(FeedbackSlot slot, AccessMode mode,
                                         base::Optional<NameRef> static_name);
   void ProcessMapForNamedPropertyAccess(MapRef const& map, NameRef const& name);
@@ -401,6 +410,8 @@ class SerializerForBackgroundCompilation {
   void ProcessLdaLookupGlobalSlot(interpreter::BytecodeArrayIterator* iterator);
   void ProcessLdaLookupContextSlot(
       interpreter::BytecodeArrayIterator* iterator);
+
+  void ProcessCompareOp(interpreter::BytecodeArrayIterator* iterator);
 
   // Performs extension lookups for [0, depth) like
   // BytecodeGraphBuilder::CheckContextExtensions().
@@ -1267,6 +1278,20 @@ void SerializerForBackgroundCompilation::VisitCreateCatchContext(
   ProcessCreateContext();
 }
 
+void SerializerForBackgroundCompilation::VisitForInNext(
+    BytecodeArrayIterator* iterator) {
+  FeedbackSlot slot = iterator->GetSlotOperand(3);
+  ProcessForInFeedback(slot);
+  environment()->accumulator_hints().Clear();
+}
+
+void SerializerForBackgroundCompilation::VisitForInPrepare(
+    BytecodeArrayIterator* iterator) {
+  FeedbackSlot slot = iterator->GetSlotOperand(1);
+  ProcessForInFeedback(slot);
+  environment()->accumulator_hints().Clear();
+}
+
 void SerializerForBackgroundCompilation::ProcessCreateContext() {
   Hints& accumulator_hints = environment()->accumulator_hints();
   accumulator_hints.Clear();
@@ -1474,8 +1499,18 @@ base::Optional<HeapObjectRef> GetHeapObjectFeedback(
 void SerializerForBackgroundCompilation::ProcessCallOrConstruct(
     Hints callee, base::Optional<Hints> new_target,
     const HintsVector& arguments, FeedbackSlot slot, bool with_spread) {
-  // TODO(neis): Make this part of ProcessFeedback*?
   if (BailoutOnUninitialized(slot)) return;
+
+  FeedbackSource source(environment()->function().feedback_vector(), slot);
+  if (!broker()->HasFeedback(source)) {
+    FeedbackNexus nexus(environment()->function().feedback_vector(), slot);
+    float frequency = nexus.ComputeCallFrequency();
+    SpeculationMode mode = nexus.GetSpeculationMode();
+    broker()->SetFeedback(source,
+                          new (broker()->zone()) CallFeedback(frequency, mode));
+  } else {
+    CHECK(!broker()->GetFeedback(source)->IsInsufficient());
+  }
 
   // Incorporate feedback into hints.
   base::Optional<HeapObjectRef> feedback = GetHeapObjectFeedback(
@@ -1914,6 +1949,25 @@ void SerializerForBackgroundCompilation::ProcessLdaLookupContextSlot(
   ProcessContextAccess(context_hints, slot_index, depth, kIgnoreSlot);
 }
 
+void SerializerForBackgroundCompilation::ProcessCompareOp(
+    interpreter::BytecodeArrayIterator* iterator) {
+  FeedbackSlot slot = iterator->GetSlotOperand(1);
+  FeedbackSource source(environment()->function().feedback_vector(), slot);
+  if (!broker()->HasFeedback(source)) {
+    FeedbackNexus nexus(source.vector, slot);
+    if (nexus.IsUninitialized()) {
+      broker()->SetFeedback(source,
+                            new (broker()->zone()) InsufficientFeedback());
+    } else {
+      auto feedback = nexus.GetCompareOperationFeedback();
+      CompareOperationFeedback* new_feedback =
+          new (broker()->zone()) CompareOperationFeedback(feedback);
+      broker()->SetFeedback(source, new_feedback);
+    }
+  }
+  environment()->accumulator_hints().Clear();
+}
+
 void SerializerForBackgroundCompilation::VisitLdaLookupContextSlot(
     BytecodeArrayIterator* iterator) {
   ProcessLdaLookupContextSlot(iterator);
@@ -1961,6 +2015,40 @@ SerializerForBackgroundCompilation::ProcessFeedbackMapsForElementAccess(
     }
   }
   return result;
+}
+
+void SerializerForBackgroundCompilation::ProcessForInFeedback(
+    FeedbackSlot slot) {
+  FeedbackSource source(environment()->function().feedback_vector(), slot);
+  if (!broker()->HasFeedback(source)) {
+    FeedbackNexus nexus(source.vector, slot);
+    if (nexus.IsUninitialized()) {
+      broker()->SetFeedback(source,
+                            new (broker()->zone()) InsufficientFeedback());
+    } else {
+      auto feedback = nexus.GetForInFeedback();
+      ForInFeedback* new_feedback =
+          new (broker()->zone()) ForInFeedback(feedback);
+      broker()->SetFeedback(source, new_feedback);
+    }
+  }
+}
+
+void SerializerForBackgroundCompilation::ProcessFeedbackForBinaryOperation(
+    FeedbackSlot slot) {
+  FeedbackSource source(environment()->function().feedback_vector(), slot);
+  if (!broker()->HasFeedback(source)) {
+    FeedbackNexus nexus(source.vector, slot);
+    if (nexus.IsUninitialized()) {
+      broker()->SetFeedback(source,
+                            new (broker()->zone()) InsufficientFeedback());
+    } else {
+      auto feedback = nexus.GetBinaryOperationFeedback();
+      BinaryOperationFeedback* new_feedback =
+          new (broker()->zone()) BinaryOperationFeedback(feedback);
+      broker()->SetFeedback(source, new_feedback);
+    }
+  }
 }
 
 NamedAccessFeedback const*
@@ -2155,6 +2243,36 @@ void SerializerForBackgroundCompilation::VisitStaNamedOwnProperty(
   ProcessNamedPropertyAccess(iterator, AccessMode::kStoreInLiteral);
 }
 
+void SerializerForBackgroundCompilation::VisitTestEqual(
+    BytecodeArrayIterator* iterator) {
+  ProcessCompareOp(iterator);
+}
+
+void SerializerForBackgroundCompilation::VisitTestEqualStrict(
+    BytecodeArrayIterator* iterator) {
+  ProcessCompareOp(iterator);
+}
+
+void SerializerForBackgroundCompilation::VisitTestLessThan(
+    BytecodeArrayIterator* iterator) {
+  ProcessCompareOp(iterator);
+}
+
+void SerializerForBackgroundCompilation::VisitTestGreaterThan(
+    BytecodeArrayIterator* iterator) {
+  ProcessCompareOp(iterator);
+}
+
+void SerializerForBackgroundCompilation::VisitTestLessThanOrEqual(
+    BytecodeArrayIterator* iterator) {
+  ProcessCompareOp(iterator);
+}
+
+void SerializerForBackgroundCompilation::VisitTestGreaterThanOrEqual(
+    BytecodeArrayIterator* iterator) {
+  ProcessCompareOp(iterator);
+}
+
 void SerializerForBackgroundCompilation::VisitTestIn(
     BytecodeArrayIterator* iterator) {
   Hints const& receiver = environment()->accumulator_hints();
@@ -2239,6 +2357,26 @@ UNREACHABLE_BYTECODE_LIST(DEFINE_UNREACHABLE)
 KILL_ENVIRONMENT_LIST(DEFINE_KILL)
 #undef DEFINE_KILL
 
+#define DEFINE_BINARY_OP(name, ...)                     \
+  void SerializerForBackgroundCompilation::Visit##name( \
+      BytecodeArrayIterator* iterator) {                \
+    FeedbackSlot slot = iterator->GetSlotOperand(1);    \
+    ProcessFeedbackForBinaryOperation(slot);            \
+    environment()->accumulator_hints().Clear();         \
+  }
+BINARY_OP_LIST(DEFINE_BINARY_OP)
+#undef DEFINE_BINARY_OP
+
+#define DEFINE_UNARY_OP(name, ...)                      \
+  void SerializerForBackgroundCompilation::Visit##name( \
+      BytecodeArrayIterator* iterator) {                \
+    FeedbackSlot slot = iterator->GetSlotOperand(0);    \
+    ProcessFeedbackForBinaryOperation(slot);            \
+    environment()->accumulator_hints().Clear();         \
+  }
+UNARY_OP_LIST(DEFINE_UNARY_OP)
+#undef DEFINE_UNARY_OP
+
 #undef CLEAR_ENVIRONMENT_LIST
 #undef KILL_ENVIRONMENT_LIST
 #undef CLEAR_ACCUMULATOR_LIST
@@ -2247,6 +2385,8 @@ KILL_ENVIRONMENT_LIST(DEFINE_KILL)
 #undef IGNORED_BYTECODE_LIST
 #undef UNREACHABLE_BYTECODE_LIST
 #undef SUPPORTED_BYTECODE_LIST
+#undef BINARY_OP_LIST
+#undef UNARY_OP_LIST
 
 }  // namespace compiler
 }  // namespace internal

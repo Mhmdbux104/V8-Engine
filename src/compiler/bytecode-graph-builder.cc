@@ -950,7 +950,7 @@ BytecodeGraphBuilder::BytecodeGraphBuilder(
       bytecode_array_(bytecode_array),
       feedback_vector_(feedback_vector),
       type_hint_lowering_(
-          jsgraph, feedback_vector.object(),
+          broker, jsgraph, feedback_vector.object(),
           (flags & BytecodeGraphBuilderFlag::kBailoutOnUninitialized)
               ? JSTypeHintLowering::kBailoutOnUninitialized
               : JSTypeHintLowering::kNoFlags),
@@ -2640,6 +2640,13 @@ void BytecodeGraphBuilder::BuildBinaryOp(const Operator* op) {
 BinaryOperationHint BytecodeGraphBuilder::GetBinaryOperationHint(
     int operand_index) {
   FeedbackSlot slot = bytecode_iterator().GetSlotOperand(operand_index);
+  if (FLAG_concurrent_inlining) {
+    FeedbackSource source(feedback_vector(), slot);
+    ProcessedFeedback const* feedback = broker()->GetFeedback(source);
+    if (feedback->IsInsufficient()) return BinaryOperationHint::kNone;
+    return feedback->AsBinaryOperation()->hint();
+  }
+
   FeedbackNexus nexus(feedback_vector().object(), slot);
   return nexus.GetBinaryOperationFeedback();
 }
@@ -2648,6 +2655,13 @@ BinaryOperationHint BytecodeGraphBuilder::GetBinaryOperationHint(
 // feedback.
 CompareOperationHint BytecodeGraphBuilder::GetCompareOperationHint() {
   FeedbackSlot slot = bytecode_iterator().GetSlotOperand(1);
+  if (FLAG_concurrent_inlining) {
+    FeedbackSource source(feedback_vector(), slot);
+    ProcessedFeedback const* feedback = broker()->GetFeedback(source);
+    if (feedback->IsInsufficient()) return CompareOperationHint::kNone;
+    return feedback->AsCompareOperation()->hint();
+  }
+
   FeedbackNexus nexus(feedback_vector().object(), slot);
   return nexus.GetCompareOperationFeedback();
 }
@@ -2655,8 +2669,18 @@ CompareOperationHint BytecodeGraphBuilder::GetCompareOperationHint() {
 // Helper function to create for-in mode from the recorded type feedback.
 ForInMode BytecodeGraphBuilder::GetForInMode(int operand_index) {
   FeedbackSlot slot = bytecode_iterator().GetSlotOperand(operand_index);
-  FeedbackNexus nexus(feedback_vector().object(), slot);
-  switch (nexus.GetForInFeedback()) {
+  ForInHint hint;
+  if (FLAG_concurrent_inlining) {
+    FeedbackSource source(feedback_vector(), slot);
+    ProcessedFeedback const* feedback = broker()->GetFeedback(source);
+    hint = feedback->IsInsufficient() ? ForInHint::kNone
+                                      : feedback->AsForIn()->hint();
+  } else {
+    FeedbackNexus nexus(feedback_vector().object(), slot);
+    hint = nexus.GetForInFeedback();
+  }
+
+  switch (hint) {
     case ForInHint::kNone:
     case ForInHint::kEnumCacheKeysAndIndices:
       return ForInMode::kUseEnumCacheKeysAndIndices;

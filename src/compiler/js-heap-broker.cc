@@ -3938,6 +3938,9 @@ NamedAccessFeedback::NamedAccessFeedback(
   CHECK(!access_infos.empty());
 }
 
+FeedbackSource::FeedbackSource(FeedbackVectorRef vector_, FeedbackSlot slot_)
+    : vector(vector_.object()), slot(slot_) {}
+
 FeedbackSource::FeedbackSource(FeedbackNexus const& nexus)
     : vector(nexus.vector_handle()), slot(nexus.slot()) {}
 
@@ -4133,6 +4136,26 @@ ElementAccessFeedback const* ProcessedFeedback::AsElementAccess() const {
 NamedAccessFeedback const* ProcessedFeedback::AsNamedAccess() const {
   CHECK_EQ(kNamedAccess, kind());
   return static_cast<NamedAccessFeedback const*>(this);
+}
+
+CallFeedback const* ProcessedFeedback::AsCall() const {
+  CHECK_EQ(kForIn, kind());
+  return static_cast<CallFeedback const*>(this);
+}
+
+BinaryOperationFeedback const* ProcessedFeedback::AsBinaryOperation() const {
+  CHECK_EQ(kBinaryOperation, kind());
+  return static_cast<BinaryOperationFeedback const*>(this);
+}
+
+CompareOperationFeedback const* ProcessedFeedback::AsCompareOperation() const {
+  CHECK_EQ(kCompareOperation, kind());
+  return static_cast<CompareOperationFeedback const*>(this);
+}
+
+ForInFeedback const* ProcessedFeedback::AsForIn() const {
+  CHECK_EQ(kForIn, kind());
+  return static_cast<ForInFeedback const*>(this);
 }
 
 BytecodeAnalysis const& JSHeapBroker::GetBytecodeAnalysis(
