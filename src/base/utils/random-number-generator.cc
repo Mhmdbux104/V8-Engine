@@ -52,6 +52,14 @@ RandomNumberGenerator::RandomNumberGenerator() {
   DCHECK_EQ(0, result);
   SetSeed((static_cast<int64_t>(first_half) << 32) + second_half);
 #else
+#if V8_OS_MACOSX
+  // Despite its prefix suggest it is not RC4 algorithm anymore.
+  // It always succeed while having decent performance and
+  // no file descriptor involved
+  int64_t seed;
+  arc4random_buf(&seed, sizeof(seed));
+  SetSeed(seed);
+#else
   // Gather entropy from /dev/urandom if available.
   FILE* fp = fopen("/dev/urandom", "rb");
   if (fp != nullptr) {
@@ -76,6 +84,7 @@ RandomNumberGenerator::RandomNumberGenerator() {
   seed ^= TimeTicks::HighResolutionNow().ToInternalValue() << 16;
   seed ^= TimeTicks::Now().ToInternalValue() << 8;
   SetSeed(seed);
+#endif
 #endif  // V8_OS_CYGWIN || V8_OS_WIN
 }
 
