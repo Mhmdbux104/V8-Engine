@@ -87,6 +87,24 @@
       "revId": "7c0d22b024df450436a281899c2a18d44be3160a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2ac3e71_06ffff52",
+        "filename": "src/compiler/decompression-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-07-22T10:47:24Z",
+      "side": 1,
+      "message": "Looking into that.\nIf we move it to the next phase, we might lose optimizations such as value numbering.\n\nAlso, in CSA we have less phases (early-opt, memoery-opt, opt, verify-graph) so the question remains where to place in the CSA pipeline too.",
+      "parentUuid": "ba32b072_9fdf523a",
+      "revId": "7c0d22b024df450436a281899c2a18d44be3160a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
