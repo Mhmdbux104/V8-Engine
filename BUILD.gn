@@ -424,6 +424,12 @@ config("features") {
       defines += [ "V8_SNAPSHOT_NATIVE_CODE_COUNTERS" ]
     }
   }
+  if (v8_no_barrier) {
+    defines += [ "V8_NO_BARRIER" ]
+  }
+  if (v8_single_generation) {
+    defines += [ "V8_SINGLE_GENERATION" ]
+  }
   if (v8_use_external_startup_data) {
     defines += [ "V8_USE_EXTERNAL_STARTUP_DATA" ]
   }
