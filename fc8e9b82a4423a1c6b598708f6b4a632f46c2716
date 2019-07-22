@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd5444ff_3ac7bf4f",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-22T14:10:44Z",
+      "side": 1,
+      "message": "As discussed offline, it would probably be enough to skip this on the \u0027tsan isolates\u0027 bot, i.e. put it in the \u0027isolates\u0027 section below (line 806). I think it matches the comment there.",
+      "revId": "fc8e9b82a4423a1c6b598708f6b4a632f46c2716",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
