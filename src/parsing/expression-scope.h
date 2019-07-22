@@ -211,18 +211,21 @@ class ExpressionScope {
     parser_->expression_scope_ = parent_;
   }
 
+ public:
   ExpressionParsingScope<Types>* AsExpressionParsingScope() {
     DCHECK(CanBeExpression());
     return static_cast<ExpressionParsingScope<Types>*>(this);
   }
 
+  bool CanBeExpression() const {
+    return IsInRange(type_, kExpression, kMaybeAsyncArrowParameterDeclaration);
+  }
+
+ protected:
 #ifdef DEBUG
   bool has_error() const { return parser_->has_error(); }
 #endif
 
-  bool CanBeExpression() const {
-    return IsInRange(type_, kExpression, kMaybeAsyncArrowParameterDeclaration);
-  }
   bool CanBeDeclaration() const {
     return IsInRange(type_, kMaybeArrowParameterDeclaration,
                      kLexicalDeclaration);
@@ -496,6 +499,7 @@ class ExpressionParsingScope : public ExpressionScope<Types> {
 
   void ValidatePattern() { Validate(kPatternIndex); }
 
+ public:
   ScopedPtrList<VariableProxy>* variable_list() { return &variable_list_; }
 
  private:
@@ -696,8 +700,11 @@ class ArrowHeadParsingScope : public ExpressionParsingScope<Types> {
 
     int initializer_position = this->parser()->end_position();
     for (auto declaration : *result->declarations()) {
-      declaration->var()->set_initializer_position(initializer_position);
+      if (declaration->var()->initializer_position() < 0) {
+        declaration->var()->set_initializer_position(initializer_position);
+      }
     }
+
     if (uses_this_) result->UsesThis();
     return result;
   }

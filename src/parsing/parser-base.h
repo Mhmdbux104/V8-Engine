@@ -1825,6 +1825,7 @@ ParserBase<Impl>::ParseExpressionCoverGrammar() {
   ExpressionListT list(pointer_buffer());
   ExpressionT expression;
   AccumulationScope accumulation_scope(expression_scope());
+  int variable_index = 0;
   while (true) {
     if (V8_UNLIKELY(peek() == Token::ELLIPSIS)) {
       return ParseArrowParametersWithRest(&list, &accumulation_scope);
@@ -1835,6 +1836,17 @@ ParserBase<Impl>::ParseExpressionCoverGrammar() {
 
     ClassifyArrowParameter(&accumulation_scope, expr_pos, expression);
     list.Add(expression);
+
+    if (expression_scope()->CanBeExpression()) {
+      auto* variable_list =
+          expression_scope()->AsExpressionParsingScope()->variable_list();
+      for (; variable_index < variable_list->length(); ++variable_index) {
+        VariableProxy* v = variable_list->at(variable_index);
+        if (v->initializer_position() < 0) {
+          v->set_initializer_position(peek_position());
+        }
+      }
+    }
 
     if (!Check(Token::COMMA)) break;
 

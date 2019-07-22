@@ -124,9 +124,11 @@ snippet: "
 "
 frame size: 15
 parameter count: 1
-bytecode array length: 238
+bytecode array length: 245
 bytecodes: [
   /*   30 E> */ B(StackCheck),
+                B(LdaTheHole),
+                B(Star), R(1),
                 B(CreateBlockContext), U8(0),
                 B(PushContext), R(6),
                 B(LdaTheHole),
@@ -193,7 +195,9 @@ bytecodes: [
                 B(PushContext), R(6),
                 B(LdaTheHole),
                 B(StaCurrentContextSlot), U8(4),
-  /*  236 E> */ B(CreateClosure), U8(17), U8(7), U8(2),
+                B(Ldar), R(4),
+  /*  236 E> */ B(ThrowReferenceErrorIfHole), U8(17),
+                B(CreateClosure), U8(18), U8(7), U8(2),
                 B(Star), R(7),
                 B(LdaConstant), U8(16),
                 B(Star), R(8),
@@ -205,7 +209,7 @@ bytecodes: [
                 B(CallRuntime), U16(Runtime::kDefineClass), R(8), U8(4),
                 B(Star), R(8),
                 B(Mov), R(9), R(3),
-                B(CreateClosure), U8(18), U8(8), U8(2),
+                B(CreateClosure), U8(19), U8(8), U8(2),
                 B(Star), R(9),
                 B(StaNamedProperty), R(7), U8(7), U8(4),
                 B(PopContext), R(6),
@@ -237,6 +241,7 @@ constant pool: [
   SHARED_FUNCTION_INFO_TYPE,
   SCOPE_INFO_TYPE,
   FIXED_ARRAY_TYPE,
+  ONE_BYTE_INTERNALIZED_STRING_TYPE ["B"],
   SHARED_FUNCTION_INFO_TYPE,
   SHARED_FUNCTION_INFO_TYPE,
 ]
