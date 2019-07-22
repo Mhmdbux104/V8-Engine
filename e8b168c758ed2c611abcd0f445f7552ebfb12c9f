@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a21966f3_33435690",
+        "filename": "src/api/api.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3722,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-22T12:45:20Z",
+      "side": 1,
+      "message": "Why do we create a dummy empty backing store?\n\nThis is confusing if the embedder calls GetBackingStore() twice and compares the results.\nCan we just return null here?",
+      "range": {
+        "startLine": 3722,
+        "startChar": 3,
+        "endLine": 3722,
+        "endChar": 60
+      },
+      "revId": "e8b168c758ed2c611abcd0f445f7552ebfb12c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
