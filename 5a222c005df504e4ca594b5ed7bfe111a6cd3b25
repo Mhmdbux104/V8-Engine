@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95bb919a_2c463a2a",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-22T08:17:32Z",
+      "side": 1,
+      "message": "FROM_END_GE sounds a bit weird (it\u0027s different to FROM_END above, and not clear that GE means `end \u003e\u003d pos`). Maybe just CHECK_CURRENT_POSITION, or CHECK_CURRENT_POSITION_LE_END?",
+      "revId": "5a222c005df504e4ca594b5ed7bfe111a6cd3b25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "084f5ce9_869279b6",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-22T08:17:32Z",
+      "side": 1,
+      "message": "Should we also check \u0027pos \u003c 0\u0027 here similar to other spots? (I assume they check for int overflows, or is there some other special meaning to \u003c 0 that does not apply here?)",
+      "revId": "5a222c005df504e4ca594b5ed7bfe111a6cd3b25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
