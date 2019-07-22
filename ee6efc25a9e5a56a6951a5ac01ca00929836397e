@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "7a222163_fa5b0164",
+        "filename": "test/mjsunit/es6/large-classes-properties.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-07-22T10:22:27Z",
+      "side": 1,
+      "message": "Done. I spoke to Toon and we *think* this test is for testing dictionary mode and it should be safe to drop it to a lower value.",
+      "parentUuid": "b47c234e_51fc0819",
+      "range": {
+        "startLine": 8,
+        "startChar": 17,
+        "endLine": 8,
+        "endChar": 21
+      },
+      "revId": "ee6efc25a9e5a56a6951a5ac01ca00929836397e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c37308bf_094db355",
         "filename": "test/mjsunit/mjsunit.status",
         "patchSetId": 3
