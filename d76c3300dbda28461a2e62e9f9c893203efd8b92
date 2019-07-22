@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "6b131dff_500a51ab",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-22T09:34:25Z",
+      "side": 1,
+      "message": "As discussed offline: The motivation behind the change in logic here is that for async wrapper compilation we might run into the corner-case where the Isolate has been destroyed (and freed) already, while a compilation job is still running. This would cause the {IsBuiltinHandle} check to crash. So while inlining the trampoline does indeed happen automatically in {Call(Handle\u003cCode\u003e)} it is causing use-after-frees in out situation. This was the least hacky solution we could come up with to fix this issue.",
+      "parentUuid": "1290ecb4_ad11b4ae",
+      "revId": "d76c3300dbda28461a2e62e9f9c893203efd8b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "24dc02aa_239ebdda",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 5
