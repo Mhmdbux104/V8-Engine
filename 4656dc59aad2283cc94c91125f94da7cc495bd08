@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0fca1f5d_7c327521",
+        "filename": "include/v8.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 5390,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-07-22T13:38:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02ac5bde_a3e1aebb",
+      "range": {
+        "startLine": 5390,
+        "startChar": 31,
+        "endLine": 5390,
+        "endChar": 42
+      },
+      "revId": "4656dc59aad2283cc94c91125f94da7cc495bd08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc83bfa8_281126f3",
         "filename": "include/v8.h",
         "patchSetId": 26
@@ -45,6 +69,30 @@
       "revId": "4656dc59aad2283cc94c91125f94da7cc495bd08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cca03c1_0b31a6c4",
+        "filename": "include/v8.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 6631,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-07-22T13:38:39Z",
+      "side": 1,
+      "message": "I added more comments to FinalizationGroup::Cleanup() since the caller of that does the exception handling.",
+      "parentUuid": "fc83bfa8_281126f3",
+      "range": {
+        "startLine": 6631,
+        "startChar": 3,
+        "endLine": 6631,
+        "endChar": 69
+      },
+      "revId": "4656dc59aad2283cc94c91125f94da7cc495bd08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "86149248_70f35fa9",
+        "filename": "include/v8.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 6633,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-07-22T13:38:39Z",
+      "side": 1,
+      "message": "I\u0027ve followed the existing convention of following the spec defined names for these, like we already have with HostImportModuleDynamicallyCallback, HostInitializeImportMetaObjectCallback, etc",
+      "parentUuid": "ccec5db0_a0739455",
+      "range": {
+        "startLine": 6633,
+        "startChar": 15,
+        "endLine": 6633,
+        "endChar": 51
+      },
+      "revId": "4656dc59aad2283cc94c91125f94da7cc495bd08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f32fb0d_2ee11035",
         "filename": "include/v8.h",
         "patchSetId": 26
@@ -91,6 +163,30 @@
       "revId": "4656dc59aad2283cc94c91125f94da7cc495bd08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0f36534_266ba9de",
+        "filename": "include/v8.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 7750,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-07-22T13:38:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f32fb0d_2ee11035",
+      "range": {
+        "startLine": 7750,
+        "startChar": 5,
+        "endLine": 7750,
+        "endChar": 63
+      },
+      "revId": "4656dc59aad2283cc94c91125f94da7cc495bd08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "3be10707_2526db82",
+        "filename": "tools/v8heapconst.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-07-22T13:38:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae75726c_7d3eda0a",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 21
+      },
+      "revId": "4656dc59aad2283cc94c91125f94da7cc495bd08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f489591f_e5864c66",
         "filename": "tools/v8heapconst.py",
         "patchSetId": 26
@@ -137,6 +257,30 @@
       "revId": "4656dc59aad2283cc94c91125f94da7cc495bd08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "414387a8_c4665007",
+        "filename": "tools/v8heapconst.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-07-22T13:38:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f489591f_e5864c66",
+      "range": {
+        "startLine": 246,
+        "startChar": 0,
+        "endLine": 246,
+        "endChar": 12
+      },
+      "revId": "4656dc59aad2283cc94c91125f94da7cc495bd08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
