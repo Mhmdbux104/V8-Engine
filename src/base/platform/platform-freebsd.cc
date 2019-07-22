@@ -13,10 +13,12 @@
 #include <sys/time.h>
 #include <sys/types.h>
 #include <sys/ucontext.h>
+#include <sys/user.h>
 
 #include <sys/fcntl.h>  // open
 #include <sys/mman.h>   // mmap & munmap
 #include <sys/stat.h>   // open
+#include <sys/sysctl.h>
 #include <unistd.h>     // getpagesize
 // If you don't have execinfo.h then you need devel/libexecinfo from ports.
 #include <errno.h>
@@ -46,41 +48,45 @@ static unsigned StringToLong(char* buffer) {
 
 std::vector<OS::SharedLibraryAddress> OS::GetSharedLibraryAddresses() {
   std::vector<SharedLibraryAddress> result;
-  static const int MAP_LENGTH = 1024;
-  int fd = open("/proc/self/maps", O_RDONLY);
-  if (fd < 0) return result;
-  while (true) {
-    char addr_buffer[11];
-    addr_buffer[0] = '0';
-    addr_buffer[1] = 'x';
-    addr_buffer[10] = 0;
-    ssize_t bytes_read = read(fd, addr_buffer + 2, 8);
-    if (bytes_read < 8) break;
-    unsigned start = StringToLong(addr_buffer);
-    bytes_read = read(fd, addr_buffer + 2, 1);
-    if (bytes_read < 1) break;
-    if (addr_buffer[2] != '-') break;
-    bytes_read = read(fd, addr_buffer + 2, 8);
-    if (bytes_read < 8) break;
-    unsigned end = StringToLong(addr_buffer);
-    char buffer[MAP_LENGTH];
-    bytes_read = -1;
-    do {
-      bytes_read++;
-      if (bytes_read >= MAP_LENGTH - 1) break;
-      bytes_read = read(fd, buffer + bytes_read, 1);
-      if (bytes_read < 1) break;
-    } while (buffer[bytes_read] != '\n');
-    buffer[bytes_read] = 0;
-    // Ignore mappings that are not executable.
-    if (buffer[3] != 'x') continue;
-    char* start_of_path = index(buffer, '/');
-    // There may be no filename in this line.  Skip to next.
-    if (start_of_path == nullptr) continue;
-    buffer[bytes_read] = 0;
-    result.push_back(SharedLibraryAddress(start_of_path, start, end));
+  int mib[4] = {CTL_KERN, KERN_PROC, KERN_PROC_VMMAP, getpid()};
+  size_t miblen = sizeof(mib) / sizeof(mib[0]);
+  size_t nentries;
+  if (sysctl(mib, miblen, nullptr, &nentries, nullptr, 0) == 0) {
+    nentries = nentries * 4 / 3;
+    std::vector<char> entries(nentries);
+    if (sysctl(mib, miblen, entries.data(), &nentries, nullptr, 0) == 0) {
+      char* start = entries.data();
+      char* end = start + nentries;
+
+      while (start < end) {
+        struct kinfo_vmentry* map =
+            reinterpret_cast<struct kinfo_vmentry*>(start);
+        const size_t ssize = map->kve_structsize;
+        char* path = map->kve_path;
+
+        if (map->kve_structsize == 0) {
+          break;
+        }
+
+        if ((map->kve_protection & KVME_PROT_READ) != 0 &&
+            (map->kve_protection & KVME_PROT_EXEC) != 0 && path[0] != '\0') {
+          char* sep = strrchr(path, '/');
+          char *lib_name;
+          if (sep != nullptr) {
+            lib_name = strdup(++sep);
+          } else {
+            lib_name = strdup(path);
+          }
+          result.push_back(
+              SharedLibraryAddress(lib_name,
+              reinterpret_cast<uintptr_t>(map->kve_start),
+              reinterpret_cast<uintptr_t>(map->kve_end)));
+        }
+
+        start += ssize;
+      }
+    }
   }
-  close(fd);
   return result;
 }
 
