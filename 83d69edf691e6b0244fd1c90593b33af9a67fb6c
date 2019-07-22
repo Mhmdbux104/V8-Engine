@@ -22,6 +22,30 @@
       "revId": "83d69edf691e6b0244fd1c90593b33af9a67fb6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60f4c7cb_b0831a65",
+        "filename": "include/v8.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 6659,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-07-22T14:47:22Z",
+      "side": 1,
+      "message": "\u003e It is not clear what the embedder should do with the context. \n\nThe embedder can get the isolate from the context if required. That\u0027s how I stored the finalization groups in the d8::PerIsolateData. I initially planned on providing just the isolate, but from prior experience adding APIs, it\u0027s been beneficial to provide the context instead. \n\n\u003e That would relieve the embedder from storing and managing the contexts.\n\nThe embedder doesn\u0027t need to store or manage the context. It\u0027s just useful for storing the finalization group as explained earlier.",
+      "parentUuid": "30f16737_7e6551b4",
+      "range": {
+        "startLine": 6659,
+        "startChar": 19,
+        "endLine": 6659,
+        "endChar": 26
+      },
+      "revId": "83d69edf691e6b0244fd1c90593b33af9a67fb6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
