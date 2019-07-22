@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "613486bf_a8e47ca3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-22T17:50:26Z",
+      "side": 1,
+      "message": "Could you please also expand and adjust the description to match the formatting recommended here: https://chris.beams.io/posts/git-commit/ ?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 99
+      },
+      "revId": "1a60712f0fb53e596621978b5e0e8e5f63d526c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "730baffe_3d64911d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-22T17:50:26Z",
+      "side": 1,
+      "message": "Let\u0027s extract the barrier parts into a separate CL to simplify reviewing (there will be other reviewers besides me).",
+      "range": {
+        "startLine": 7,
+        "startChar": 17,
+        "endLine": 7,
+        "endChar": 30
+      },
+      "revId": "1a60712f0fb53e596621978b5e0e8e5f63d526c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f47fa5d_2f92c5ab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-22T17:50:26Z",
+      "side": 1,
+      "message": "Use full sentences.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 173
+      },
+      "revId": "1a60712f0fb53e596621978b5e0e8e5f63d526c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "818bda70_8aaa5d6b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-22T17:50:26Z",
+      "side": 1,
+      "message": "This is not necessary as we assume be default that benchmarks pass. You can mention such details in the email body when sending review request.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 21
+      },
+      "revId": "1a60712f0fb53e596621978b5e0e8e5f63d526c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4511730b_e9d3f394",
+        "filename": "BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-22T17:50:26Z",
+      "side": 1,
+      "message": "For consistency with other flags, let\u0027s name this v8_disable_write_barriers",
+      "range": {
+        "startLine": 427,
+        "startChar": 6,
+        "endLine": 427,
+        "endChar": 19
+      },
+      "revId": "1a60712f0fb53e596621978b5e0e8e5f63d526c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f8bba0e_4652fb48",
+        "filename": "BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-22T17:50:26Z",
+      "side": 1,
+      "message": "V8_DISABLE_WRITE_BARRIER",
+      "range": {
+        "startLine": 428,
+        "startChar": 18,
+        "endLine": 428,
+        "endChar": 31
+      },
+      "revId": "1a60712f0fb53e596621978b5e0e8e5f63d526c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90af477a_0bf233ff",
+        "filename": "BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-22T17:50:26Z",
+      "side": 1,
+      "message": "v8_enable_single_generation",
+      "range": {
+        "startLine": 430,
+        "startChar": 6,
+        "endLine": 430,
+        "endChar": 26
+      },
+      "revId": "1a60712f0fb53e596621978b5e0e8e5f63d526c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88705966_8a01de2f",
+        "filename": "gni/v8.gni",
+        "patchSetId": 13
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-22T17:50:26Z",
+      "side": 1,
+      "message": "For consistency with other flags, let\u0027s set the default values at the beginning of BUILD.gn",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 30
+      },
+      "revId": "1a60712f0fb53e596621978b5e0e8e5f63d526c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe42f5a1_f01393af",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-22T17:50:26Z",
+      "side": 1,
+      "message": "Can you put an early bailout at the beginning of the function instead?\n\n#ifndef V8_NO_BARRIER\nreturn;\n#endif",
+      "range": {
+        "startLine": 530,
+        "startChar": 0,
+        "endLine": 530,
+        "endChar": 21
+      },
+      "revId": "1a60712f0fb53e596621978b5e0e8e5f63d526c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a35774cd_4ba7e5c5",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-22T17:50:26Z",
+      "side": 1,
+      "message": "Move this part into the FLAG_READONLY section above.",
+      "range": {
+        "startLine": 310,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 27
+      },
+      "revId": "1a60712f0fb53e596621978b5e0e8e5f63d526c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0178dcf_5018df63",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-22T17:50:26Z",
+      "side": 1,
+      "message": "Could be \"Incremental marking does not work without write barriers.\"",
+      "range": {
+        "startLine": 332,
+        "startChar": 3,
+        "endLine": 332,
+        "endChar": 64
+      },
+      "revId": "1a60712f0fb53e596621978b5e0e8e5f63d526c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
