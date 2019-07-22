@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "b1744068_68b2d330",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1590,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-22T13:36:04Z",
+      "side": 1,
+      "message": "Ah sorry, I realized that by now, `IsIsolateIndependent(int index)` just returns constant true, irrespective of the value of `FLAG_embedded_builtins`. It should be\n\n DCHECK(FLAG_embedded_builtins)\n\ninstead.",
+      "parentUuid": "fd6ada63_f47fb06b",
+      "revId": "d76c3300dbda28461a2e62e9f9c893203efd8b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1290ecb4_ad11b4ae",
         "filename": "src/compiler/backend/x64/code-generator-x64.cc",
         "patchSetId": 5
@@ -125,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "d0ad0b57_4f953022",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-22T13:36:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "be4a9f4d_af896de8",
+      "revId": "d76c3300dbda28461a2e62e9f9c893203efd8b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24dc02aa_239ebdda",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 5
@@ -157,6 +193,24 @@
       "revId": "d76c3300dbda28461a2e62e9f9c893203efd8b92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6f23814_60657790",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1863,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-22T13:36:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9fb1a307_80caec99",
+      "revId": "d76c3300dbda28461a2e62e9f9c893203efd8b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
