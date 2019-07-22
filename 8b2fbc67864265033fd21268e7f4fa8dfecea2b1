@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "cfcff6e3_548d6f35",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3308,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-22T08:22:25Z",
+      "side": 1,
+      "message": "Oh by the way, this and below could inherit from AllStatic.",
+      "revId": "8b2fbc67864265033fd21268e7f4fa8dfecea2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "77679abe_9165e77c",
         "filename": "src/regexp/regexp-compiler.cc",
         "patchSetId": 8
