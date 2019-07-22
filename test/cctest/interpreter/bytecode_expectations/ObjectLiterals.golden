@@ -7,7 +7,7 @@ wrap: yes
 
 ---
 snippet: "
-  return { };
+  return { 1 };
 "
 frame size: 0
 parameter count: 1
