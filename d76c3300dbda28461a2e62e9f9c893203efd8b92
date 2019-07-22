@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7efcb94e_630b2074",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1589,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-07-22T12:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fbf54a3_9687982b",
+      "revId": "d76c3300dbda28461a2e62e9f9c893203efd8b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b919eb9e_6e2471a9",
         "filename": "src/codegen/x64/macro-assembler-x64.cc",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2019-07-22T06:43:19Z",
       "side": 1,
       "message": "We also need to check \n\n DCHECK(Builtins::IsIsolateIndependent(builtin_index))\n\nhere. Unfortunately, embedded builtins are not yet on by default, so it is possible that builtins are not in the embedded blob (\u003d accessible through EmbeddedData), but normal code objects. If so, the code in this function is invalid.",
+      "revId": "d76c3300dbda28461a2e62e9f9c893203efd8b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd6ada63_f47fb06b",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1590,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-07-22T12:46:57Z",
+      "side": 1,
+      "message": "If embedded builtins is disabled Call(Handle\u003cCode\u003e) is called instead and takes care of this.",
+      "parentUuid": "b919eb9e_6e2471a9",
       "revId": "d76c3300dbda28461a2e62e9f9c893203efd8b92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -100,6 +136,24 @@
       "writtenOn": "2019-07-22T06:43:19Z",
       "side": 1,
       "message": "I\u0027m curious what motivates the change, because I\u0027m not sure there\u0027s a direct connection between inline_offheap_trampolines and kEnableRootsRelativeAddressing. They may have similar conditions, but at least in my mind are two separate switches. You could e.g. have roots-relative addressing without inlining trampolines.",
+      "revId": "d76c3300dbda28461a2e62e9f9c893203efd8b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fb1a307_80caec99",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1863,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2019-07-22T12:46:57Z",
+      "side": 1,
+      "message": "Done. I reverted the condition, but it is now set as a boolean flag in PipelineData so that it can be accessed here whithout the isolate.",
+      "parentUuid": "24dc02aa_239ebdda",
       "revId": "d76c3300dbda28461a2e62e9f9c893203efd8b92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
