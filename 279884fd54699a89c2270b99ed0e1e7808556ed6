@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0be21069_c030eb73",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1424,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-22T14:07:02Z",
+      "side": 1,
+      "message": "nit: read_backward()",
+      "revId": "279884fd54699a89c2270b99ed0e1e7808556ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8998d9eb_6579c371",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1435,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-22T14:07:02Z",
+      "side": 1,
+      "message": "Remind me of the structure here, does eats_at_least for the loop_node contain eats_at_least for the continue_node?",
+      "revId": "279884fd54699a89c2270b99ed0e1e7808556ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a738fd2_8c8f7781",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1583,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-22T14:07:02Z",
+      "side": 1,
+      "message": "q: This is identical in behavior to `\u003d c`, right?",
+      "revId": "279884fd54699a89c2270b99ed0e1e7808556ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9598a5f6_28a4b93d",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1768,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-22T14:07:02Z",
+      "side": 1,
+      "message": "Short comment: what\u0027s a preamble?\n\nAlso please put these in an anonymous namespace.",
+      "revId": "279884fd54699a89c2270b99ed0e1e7808556ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d7dfab2_cf2a2cd2",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1794,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-22T14:07:02Z",
+      "side": 1,
+      "message": "nit: DISALLOW_COPY_AND_ASSIGN, also above.",
+      "revId": "279884fd54699a89c2270b99ed0e1e7808556ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfe59181_2a92c5a2",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3473,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-22T14:07:02Z",
+      "side": 1,
+      "message": "That connection feels a bit too implicit, what if someone in the future uses  SET_REGISTER elsewhere and forgets to update this? Should we introduce an equivalent SET_REGISTER_FOR_LOOP / rename the current action / determine in some other way that we are at a loop entry?\n\nEdit: Just saw the UNREACHABLE() in the default implementation, I guess that\u0027s okay for now although renaming SET_REGISTER would perhaps make related code clearer.",
+      "revId": "279884fd54699a89c2270b99ed0e1e7808556ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f8eb403_0da58d27",
+        "filename": "src/regexp/regexp-nodes.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-22T14:07:02Z",
+      "side": 1,
+      "message": "Short comment: how does this differ from `EatsAtLeast`? Which node kinds does it apply to?",
+      "revId": "279884fd54699a89c2270b99ed0e1e7808556ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5096777_e821a841",
+        "filename": "src/regexp/regexp-nodes.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-22T14:07:02Z",
+      "side": 1,
+      "message": "Nit: `int min_loop_iterations() const` (I know other functions don\u0027t do this but it\u0027d be nice to establish this at least for new code).",
+      "revId": "279884fd54699a89c2270b99ed0e1e7808556ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ada4506_7e8b907d",
+        "filename": "src/regexp/regexp-nodes.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-22T14:07:02Z",
+      "side": 1,
+      "message": "Please add short comments, imo it\u0027s interesting that these are mutated during compilation.",
+      "revId": "279884fd54699a89c2270b99ed0e1e7808556ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
