@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "dc9dc3e0_c87d101d",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3308,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-07-22T21:52:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfcff6e3_548d6f35",
+      "revId": "8b2fbc67864265033fd21268e7f4fa8dfecea2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77679abe_9165e77c",
         "filename": "src/regexp/regexp-compiler.cc",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2019-07-22T07:54:24Z",
       "side": 1,
       "message": "nit: Let\u0027s mention that eats_at_least is not used if reading backwards.\n\nIIUC, this condition is just a performance optimization? If so, should we consider removing it (potentially in a follow-up)?",
+      "revId": "8b2fbc67864265033fd21268e7f4fa8dfecea2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcc31bca_3b7afc48",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3348,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-07-22T21:52:31Z",
+      "side": 1,
+      "message": "Added a comment to that effect, thanks! I was trying to keep this logic consistent with the existing EatsAtLeast logic wherever possible, and TextNode::EatsAtLeast contained `if (read_backward()) return 0;` (line 1375 of the left side in this diff). I don\u0027t know off-hand of anything bad that would happen if we went ahead and computed this node anyway.",
+      "parentUuid": "77679abe_9165e77c",
       "revId": "8b2fbc67864265033fd21268e7f4fa8dfecea2b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "2ab1fe1b_5adb3009",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3384,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-07-22T21:52:31Z",
+      "side": 1,
+      "message": "Good point. I also added lookaround_node and continue_node getter functions on NegativeLookaroundChoiceNode to decrease the number of places where we need to know how they\u0027re stored.",
+      "parentUuid": "aa4aad97_2f0c4c46",
+      "revId": "8b2fbc67864265033fd21268e7f4fa8dfecea2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "195b56fc_f3f63d1e",
         "filename": "src/regexp/regexp-compiler.cc",
         "patchSetId": 8
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "f7b1bdb1_aa0dd593",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3452,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-07-22T21:52:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "195b56fc_f3f63d1e",
+      "revId": "8b2fbc67864265033fd21268e7f4fa8dfecea2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0a93f1b_b6f72f13",
         "filename": "src/regexp/regexp-compiler.cc",
         "patchSetId": 8
@@ -84,6 +156,24 @@
       "revId": "8b2fbc67864265033fd21268e7f4fa8dfecea2b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c6a31ae_b8d478e6",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3497,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-07-22T21:52:31Z",
+      "side": 1,
+      "message": "Yes it is, I\u0027ll add it. Thanks!",
+      "parentUuid": "b0a93f1b_b6f72f13",
+      "revId": "8b2fbc67864265033fd21268e7f4fa8dfecea2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
