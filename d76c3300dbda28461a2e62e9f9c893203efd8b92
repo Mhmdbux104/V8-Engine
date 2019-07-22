@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "4fbf54a3_9687982b",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1589,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-22T09:34:41Z",
+      "side": 1,
+      "message": "Note there\u0027s also CallBuiltinByIndex which is similar but expects the builtin index stored in a register (and loads from the roots at runtime). I have a slight tendency to unify the names somewhat, e.g. by calling this \u0027CallBuiltin\u0027 instead of just \u0027Call\u0027. Wdyt?",
+      "revId": "d76c3300dbda28461a2e62e9f9c893203efd8b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b919eb9e_6e2471a9",
         "filename": "src/codegen/x64/macro-assembler-x64.cc",
         "patchSetId": 5
@@ -47,6 +64,24 @@
       "writtenOn": "2019-07-22T09:34:25Z",
       "side": 1,
       "message": "As discussed offline: The motivation behind the change in logic here is that for async wrapper compilation we might run into the corner-case where the Isolate has been destroyed (and freed) already, while a compilation job is still running. This would cause the {IsBuiltinHandle} check to crash. So while inlining the trampoline does indeed happen automatically in {Call(Handle\u003cCode\u003e)} it is causing use-after-frees in out situation. This was the least hacky solution we could come up with to fix this issue.",
+      "parentUuid": "1290ecb4_ad11b4ae",
+      "revId": "d76c3300dbda28461a2e62e9f9c893203efd8b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be4a9f4d_af896de8",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-22T09:34:41Z",
+      "side": 1,
+      "message": "\u003e Also, doesn\u0027t this happen automatically in Call(Handle\u003cCode\u003e)? Why do we need to change logic here?\n\nJust chatted offline with Michi, the problem here as I understood it is that the Handle no longer exists when this is called so Call(Handle\u003cCode\u003e) won\u0027t work.",
       "parentUuid": "1290ecb4_ad11b4ae",
       "revId": "d76c3300dbda28461a2e62e9f9c893203efd8b92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
