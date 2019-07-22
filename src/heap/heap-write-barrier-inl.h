@@ -212,12 +212,16 @@ inline void MarkingBarrierForDescriptorArray(Heap* heap, HeapObject host,
 
 inline WriteBarrierMode GetWriteBarrierModeForObject(
     HeapObject object, const DisallowHeapAllocation* promise) {
+#ifdef V8_NO_BARRIER
+  return SKIP_WRITE_BARRIER;
+#else
   DCHECK(Heap_PageFlagsAreConsistent(object));
   heap_internals::MemoryChunk* chunk =
       heap_internals::MemoryChunk::FromHeapObject(object);
   if (chunk->IsMarking()) return UPDATE_WRITE_BARRIER;
   if (chunk->InYoungGeneration()) return SKIP_WRITE_BARRIER;
   return UPDATE_WRITE_BARRIER;
+#endif
 }
 
 inline bool ObjectInYoungGeneration(Object object) {
