@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b919eb9e_6e2471a9",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1590,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-22T06:43:19Z",
+      "side": 1,
+      "message": "We also need to check \n\n DCHECK(Builtins::IsIsolateIndependent(builtin_index))\n\nhere. Unfortunately, embedded builtins are not yet on by default, so it is possible that builtins are not in the embedded blob (\u003d accessible through EmbeddedData), but normal code objects. If so, the code in this function is invalid.",
+      "revId": "d76c3300dbda28461a2e62e9f9c893203efd8b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1290ecb4_ad11b4ae",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-22T06:43:19Z",
+      "side": 1,
+      "message": "s/Whith/With.\n\nAlso, doesn\u0027t this happen automatically in Call(Handle\u003cCode\u003e)? Why do we need to change logic here?",
+      "revId": "d76c3300dbda28461a2e62e9f9c893203efd8b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24dc02aa_239ebdda",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1863,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-22T06:43:19Z",
+      "side": 1,
+      "message": "I\u0027m curious what motivates the change, because I\u0027m not sure there\u0027s a direct connection between inline_offheap_trampolines and kEnableRootsRelativeAddressing. They may have similar conditions, but at least in my mind are two separate switches. You could e.g. have roots-relative addressing without inlining trampolines.",
+      "revId": "d76c3300dbda28461a2e62e9f9c893203efd8b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
