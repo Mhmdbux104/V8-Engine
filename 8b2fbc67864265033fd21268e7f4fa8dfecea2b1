@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77679abe_9165e77c",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3348,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-22T07:54:24Z",
+      "side": 1,
+      "message": "nit: Let\u0027s mention that eats_at_least is not used if reading backwards.\n\nIIUC, this condition is just a performance optimization? If so, should we consider removing it (potentially in a follow-up)?",
+      "revId": "8b2fbc67864265033fd21268e7f4fa8dfecea2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa4aad97_2f0c4c46",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3384,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-22T07:54:24Z",
+      "side": 1,
+      "message": "nit: dedicated methods for Lookahead/Continue would be more consistent with VisitLoopChoice.. above.",
+      "revId": "8b2fbc67864265033fd21268e7f4fa8dfecea2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "195b56fc_f3f63d1e",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3452,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-22T07:54:24Z",
+      "side": 1,
+      "message": "Nice trick :) Suggest // Used to call the given static function on each propagator / variadic template argument.",
+      "revId": "8b2fbc67864265033fd21268e7f4fa8dfecea2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0a93f1b_b6f72f13",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3497,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-22T07:54:24Z",
+      "side": 1,
+      "message": "Is `DCHECK_EQ(that-\u003ealternatives()-\u003elength(), 2);` also valid here?",
+      "revId": "8b2fbc67864265033fd21268e7f4fa8dfecea2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
