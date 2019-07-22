@@ -469,8 +469,14 @@ extern class SourceTextModule extends Module {
   requested_modules: FixedArray;
   script: Script;
   import_meta: TheHole | JSObject;
+  raw_async_parent_modules: Object;
+  top_level_capability: JSPromise | Undefined;
   dfs_index: Smi;
   dfs_ancestor_index: Smi;
+  pending_async_dependencies: Smi;
+  flags: int32;
+  @if(TAGGED_SIZE_8_BYTES) optional_padding: uint32;
+  @ifnot(TAGGED_SIZE_8_BYTES) optional_padding: void;
 }
 
 extern class SyntheticModule extends Module {

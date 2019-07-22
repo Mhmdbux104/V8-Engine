@@ -29,8 +29,8 @@ void GeneratorBuiltinsAssembler::GeneratorPrototypeResume(
     CodeStubArguments* args, Node* receiver, Node* value, Node* context,
     JSGeneratorObject::ResumeMode resume_mode, char const* const method_name) {
   // Check if the {receiver} is actually a JSGeneratorObject.
-  ThrowIfNotInstanceType(context, receiver, JS_GENERATOR_OBJECT_TYPE,
-                         method_name);
+  // ThrowIfNotInstanceType(context, receiver, JS_GENERATOR_OBJECT_TYPE,
+  //                       method_name);
 
   // Check if the {receiver} is running or already closed.
   TNode<Smi> receiver_continuation =

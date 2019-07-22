@@ -5770,6 +5770,15 @@ void BytecodeGenerator::BuildGeneratorObjectVariableInitialization() {
       .CallRuntime(function_id, args)
       .StoreAccumulatorInRegister(generator_object());
 
+  /*  if (IsModule(info()->literal()->kind())) {
+      RegisterList args = register_allocator()->NewRegisterList(2);
+      builder()
+          ->MoveRegister(Register::function_closure(), args[0])
+          .MoveRegister(generator_object(), args[1])
+          .CallRuntime(Runtime::kInlineAsyncFunctionEnter, args)
+          .StoreAccumulatorInRegister(generator_object());
+    }*/
+
   if (generator_object_var->location() == VariableLocation::LOCAL) {
     // The generator object register is already set to the variable's local
     // register.
