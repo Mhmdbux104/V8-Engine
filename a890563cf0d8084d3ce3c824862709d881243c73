@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8cf37b65_0f4d277b",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1308,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-22T14:44:32Z",
+      "side": 1,
+      "message": "I think it\u0027s worth mentioning here that fp/lr are aliases of x29 and x30, and that these are what we are trying to find as the \u0027frame\u0027. It\u0027s slightly confusing because `PushCalleeSavedRegisters` doesn\u0027t sound like it will create a frame, and one then has to understand that the (coincidentally) pushed x29,x30 pair is what frame walking code will use.\n\nI\u0027d also suggest inlining this in builtins-arm64.cc / JSEntry to make this a bit less unexpected. \n\nOr alternatively, why not modify the stack layout in JSEntry to explicitly push fp/lr again after the PushCalleeSavedRegisters call, and record the frame pointer offset there. Wdyt, would that work?",
+      "revId": "a890563cf0d8084d3ce3c824862709d881243c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eeb2ffc8_3dd15be8",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-22T14:44:32Z",
+      "side": 1,
+      "message": "nit: divide, unwind_info",
+      "revId": "a890563cf0d8084d3ce3c824862709d881243c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba2d32df_4a2c1723",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-22T14:44:32Z",
+      "side": 1,
+      "message": "Nit: I\u0027d slightly prefer tying this together with other related sites, wdyt about introducing e.g.:\n\n static constexpr int kFunctionLengthShiftSize \u003d 2;\n static constexpr int kFunctionLengthMask \u003d (1 \u003c\u003c kFunctionLengthShiftSize) - 1;\n\nThen this would be \n \n    DCHECK_EQ(remaining_size_in_bytes \u0026 kFunctionLengthMask, 0);\n\n    record-\u003eunwind_info1.unwind_info.FunctionLength \u003d\n        static_cast\u003cuint32_t\u003e(remaining_size_in_bytes \u003e\u003e kFunctionLengthShiftSize);\n\nSimilar for fp_adjustment.",
+      "revId": "a890563cf0d8084d3ce3c824862709d881243c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b77b7363_35464893",
+        "filename": "src/diagnostics/unwinding-info-win64.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-22T14:44:32Z",
+      "side": 1,
+      "message": "first",
+      "revId": "a890563cf0d8084d3ce3c824862709d881243c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f83ef8ec_d9293976",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-win.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-22T14:44:32Z",
+      "side": 1,
+      "message": "BeginAddress",
+      "revId": "a890563cf0d8084d3ce3c824862709d881243c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a967a96b_73ea364e",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-win.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-22T14:44:32Z",
+      "side": 1,
+      "message": "nit: unless the outer block is here for a reason let\u0027s remove it.",
+      "revId": "a890563cf0d8084d3ce3c824862709d881243c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5fccbb7_6d888b41",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-win.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-22T14:44:32Z",
+      "side": 1,
+      "message": "Are fp_offsets/fp_adjustments the same length? If so, please DCHECK.",
+      "revId": "a890563cf0d8084d3ce3c824862709d881243c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b597aea_cf86ff0f",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-win.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-22T14:44:32Z",
+      "side": 1,
+      "message": "Would DeclareSymbolGlobal work?",
+      "revId": "a890563cf0d8084d3ce3c824862709d881243c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
