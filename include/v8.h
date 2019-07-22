@@ -6884,6 +6884,10 @@ typedef void (*WasmStreamingCallback)(const FunctionCallbackInfo<Value>&);
 // --- Callback for checking if WebAssembly threads are enabled ---
 typedef bool (*WasmThreadsEnabledCallback)(Local<Context> context);
 
+// --- Callback for loading source map file for WASM profiling support
+typedef Local<String> (*LoadSourceMapCallback)(Isolate* isolate,
+                                               const char* name);
+
 // --- Garbage Collection Callbacks ---
 
 /**
