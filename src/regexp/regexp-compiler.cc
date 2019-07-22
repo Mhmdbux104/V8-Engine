@@ -1346,7 +1346,9 @@ void AssertionNode::FillInBMInfo(Isolate* isolate, int offset, int budget,
 void NegativeLookaroundChoiceNode::GetQuickCheckDetails(
     QuickCheckDetails* details, RegExpCompiler* compiler, int filled_in,
     bool not_at_start) {
-  RegExpNode* node = continue_node();
+  // Alternative 0 is the negative lookahead, alternative 1 is what comes
+  // afterwards.
+  RegExpNode* node = alternatives_->at(1).node();
   return node->GetQuickCheckDetails(details, compiler, filled_in, not_at_start);
 }
 
@@ -1851,17 +1853,17 @@ RegExpNode* NegativeLookaroundChoiceNode::FilterOneByte(int depth) {
   VisitMarker marker(info());
   // Alternative 0 is the negative lookahead, alternative 1 is what comes
   // afterwards.
-  RegExpNode* node = continue_node();
+  RegExpNode* node = alternatives_->at(1).node();
   RegExpNode* replacement = node->FilterOneByte(depth - 1);
   if (replacement == nullptr) return set_replacement(nullptr);
-  alternatives_->at(kContinueIndex).set_node(replacement);
+  alternatives_->at(1).set_node(replacement);
 
-  RegExpNode* neg_node = lookaround_node();
+  RegExpNode* neg_node = alternatives_->at(0).node();
   RegExpNode* neg_replacement = neg_node->FilterOneByte(depth - 1);
   // If the negative lookahead is always going to fail then
   // we don't need to check it.
   if (neg_replacement == nullptr) return set_replacement(replacement);
-  alternatives_->at(kLookaroundIndex).set_node(neg_replacement);
+  alternatives_->at(0).set_node(neg_replacement);
   return set_replacement(this);
 }
 
@@ -3303,7 +3305,7 @@ namespace {
 //   +-------+  --->  +------------+
 //   | word? |        | check word |
 //   +-------+        +------------+
-class AssertionPropagator : public AllStatic {
+class AssertionPropagator {
  public:
   static void VisitText(TextNode* that) {}
 
@@ -3327,14 +3329,9 @@ class AssertionPropagator : public AllStatic {
     that->info()->AddFromFollowing(that->loop_node()->info());
   }
 
-  static void VisitNegativeLookaroundChoiceLookaroundNode(
-      NegativeLookaroundChoiceNode* that) {
-    VisitChoice(that, NegativeLookaroundChoiceNode::kLookaroundIndex);
-  }
-
-  static void VisitNegativeLookaroundChoiceContinueNode(
-      NegativeLookaroundChoiceNode* that) {
-    VisitChoice(that, NegativeLookaroundChoiceNode::kContinueIndex);
+  static void VisitNegativeLookaroundChoice(NegativeLookaroundChoiceNode* that,
+                                            int i) {
+    VisitChoice(that, i);
   }
 
   static void VisitBackReference(BackReferenceNode* that) {}
@@ -3345,10 +3342,9 @@ class AssertionPropagator : public AllStatic {
 // Propagates information about the minimum size of successful matches from
 // successor nodes to their predecessors. Note that all eats_at_least values
 // are initialized to zero before analysis.
-class EatsAtLeastPropagator : public AllStatic {
+class EatsAtLeastPropagator {
  public:
   static void VisitText(TextNode* that) {
-    // The eats_at_least value is not used if reading backward.
     if (!that->read_backward()) {
       // We are not at the start after this node, and thus we can use the
       // successor's eats_at_least_from_not_start value.
@@ -3385,12 +3381,13 @@ class EatsAtLeastPropagator : public AllStatic {
 
   static void VisitLoopChoiceLoopNode(LoopChoiceNode* that) {}
 
-  static void VisitNegativeLookaroundChoiceLookaroundNode(
-      NegativeLookaroundChoiceNode* that) {}
-
-  static void VisitNegativeLookaroundChoiceContinueNode(
-      NegativeLookaroundChoiceNode* that) {
-    that->set_eats_at_least_info(*that->continue_node()->eats_at_least_info());
+  static void VisitNegativeLookaroundChoice(NegativeLookaroundChoiceNode* that,
+                                            int i) {
+    // Alternative 0 is the negative lookahead, alternative 1 is what comes
+    // afterwards.
+    if (i != 1) return;
+    RegExpNode* node = that->alternatives()->at(1).node();
+    that->set_eats_at_least_info(*node->eats_at_least_info());
   }
 
   static void VisitBackReference(BackReferenceNode* that) {
@@ -3452,8 +3449,6 @@ class Analysis : public NodeVisitor {
     // nothing to do
   }
 
-// Used to call the given static function on each propagator / variadic template
-// argument.
 #define STATIC_FOR_EACH(expr)       \
   do {                              \
     int dummy[] = {((expr), 0)...}; \
@@ -3499,17 +3494,11 @@ class Analysis : public NodeVisitor {
 
   void VisitNegativeLookaroundChoice(
       NegativeLookaroundChoiceNode* that) override {
-    DCHECK_EQ(that->alternatives()->length(), 2);  // Lookaround and continue.
-
-    EnsureAnalyzed(that->lookaround_node());
-    if (has_failed()) return;
-    STATIC_FOR_EACH(
-        Propagators::VisitNegativeLookaroundChoiceLookaroundNode(that));
-
-    EnsureAnalyzed(that->continue_node());
-    if (has_failed()) return;
-    STATIC_FOR_EACH(
-        Propagators::VisitNegativeLookaroundChoiceContinueNode(that));
+    for (int i = 0; i < that->alternatives()->length(); i++) {
+      EnsureAnalyzed(that->alternatives()->at(i).node());
+      if (has_failed()) return;
+      STATIC_FOR_EACH(Propagators::VisitNegativeLookaroundChoice(that, i));
+    }
   }
 
   void VisitBackReference(BackReferenceNode* that) override {

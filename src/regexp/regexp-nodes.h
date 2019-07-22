@@ -633,17 +633,9 @@ class NegativeLookaroundChoiceNode : public ChoiceNode {
                             bool not_at_start) override;
   void FillInBMInfo(Isolate* isolate, int offset, int budget,
                     BoyerMooreLookahead* bm, bool not_at_start) override {
-    continue_node()->FillInBMInfo(isolate, offset, budget - 1, bm,
-                                  not_at_start);
+    alternatives_->at(1).node()->FillInBMInfo(isolate, offset, budget - 1, bm,
+                                              not_at_start);
     if (offset == 0) set_bm_info(not_at_start, bm);
-  }
-  static constexpr int kLookaroundIndex = 0;
-  static constexpr int kContinueIndex = 1;
-  RegExpNode* lookaround_node() {
-    return alternatives()->at(kLookaroundIndex).node();
-  }
-  RegExpNode* continue_node() {
-    return alternatives()->at(kContinueIndex).node();
   }
   // For a negative lookahead we don't emit the quick check for the
   // alternative that is expected to fail.  This is because quick check code
