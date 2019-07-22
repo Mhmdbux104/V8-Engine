@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30f16737_7e6551b4",
+        "filename": "include/v8.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 6659,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-22T14:34:53Z",
+      "side": 1,
+      "message": "It is not clear what the embedder should do with the context. \n\nAlso why don\u0027t we expose the context via the FinalizationGroup::GetContext()? That would relieve the embedder from storing and managing the contexts.",
+      "range": {
+        "startLine": 6659,
+        "startChar": 19,
+        "endLine": 6659,
+        "endChar": 26
+      },
+      "revId": "83d69edf691e6b0244fd1c90593b33af9a67fb6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
