@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6446dea_cd80d020",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-22T09:27:08Z",
+      "side": 1,
+      "message": "please use \"imperative mood\" (as the style guide calls it), see https://chromium.googlesource.com/chromium/src/+/master/docs/contributing.md#uploading-a-change-for-review and the linked https://chris.beams.io/posts/git-commit/#imperative",
+      "revId": "ff50387c2b8c4fa9b041b5ed37493c78c688e8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a53a7a59_cef7e0a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-22T09:27:08Z",
+      "side": 1,
+      "message": "Please make this a full sentence and avoid grammatical errors. Maybe \"a file descriptor free approach\" instead of \"file descriptor\u0027s free approach\", or just say \"Avoid using file descriptors because \u003cREASON\u003e\".",
+      "revId": "ff50387c2b8c4fa9b041b5ed37493c78c688e8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e617f2f7_c6957350",
+        "filename": "src/base/utils/random-number-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-22T09:27:08Z",
+      "side": 1,
+      "message": "Please use \"#elif\" to avoid increasing the nesting level.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 16
+      },
+      "revId": "ff50387c2b8c4fa9b041b5ed37493c78c688e8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32818942_3fa2872a",
+        "filename": "src/base/utils/random-number-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-22T09:27:08Z",
+      "side": 1,
+      "message": "typo: \"suggests\".",
+      "range": {
+        "startLine": 56,
+        "startChar": 24,
+        "endLine": 56,
+        "endChar": 31
+      },
+      "revId": "ff50387c2b8c4fa9b041b5ed37493c78c688e8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfb2586b_9881ee13",
+        "filename": "src/base/utils/random-number-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-22T09:27:08Z",
+      "side": 1,
+      "message": "typo: \"succeeds\"",
+      "range": {
+        "startLine": 57,
+        "startChar": 15,
+        "endLine": 57,
+        "endChar": 22
+      },
+      "revId": "ff50387c2b8c4fa9b041b5ed37493c78c688e8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a772b9fa_0312b6dc",
+        "filename": "src/base/utils/random-number-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-22T09:27:08Z",
+      "side": 1,
+      "message": "Please add a period after this sentence (see style guide: https://google.github.io/styleguide/cppguide.html#Punctuation,_Spelling_and_Grammar).",
+      "revId": "ff50387c2b8c4fa9b041b5ed37493c78c688e8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
