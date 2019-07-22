@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6becc314_de2963fa",
+        "filename": "src/base/platform/platform-freebsd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-22T16:24:08Z",
+      "side": 1,
+      "message": "Can we instead use kinfo_getvmmap and link the libutil?\nOr do you think that additional dependency would break some embedders?",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 12
+      },
+      "revId": "cdd6cae7af6ed559a4dcdf1d720db1b3a33da13c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "244d9355_9f85a7a8",
+        "filename": "src/base/platform/platform-freebsd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-22T16:24:08Z",
+      "side": 1,
+      "message": "I don\u0027t see a reason for this constant.\n\nThe documentation states:\n\"If the amount of data available is greater than the size of the buffer supplied, the call supplies as much data as fits in the buffer provided and returns with the error code ENOMEM.\"\n\nSo the value returned should be sufficient.",
+      "range": {
+        "startLine": 55,
+        "startChar": 26,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "cdd6cae7af6ed559a4dcdf1d720db1b3a33da13c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a23890d_72b00d72",
+        "filename": "src/base/platform/platform-freebsd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-22T16:24:08Z",
+      "side": 1,
+      "message": "Can we also handle the ENOMEM case? In that case the `entries` is filled with data until the limit.",
+      "range": {
+        "startLine": 57,
+        "startChar": 67,
+        "endLine": 57,
+        "endChar": 71
+      },
+      "revId": "cdd6cae7af6ed559a4dcdf1d720db1b3a33da13c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63f40b5e_5cc1389c",
+        "filename": "src/base/platform/platform-freebsd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-22T16:24:08Z",
+      "side": 1,
+      "message": "Can this case happen?",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 9
+      },
+      "revId": "cdd6cae7af6ed559a4dcdf1d720db1b3a33da13c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa07d858_d3991537",
+        "filename": "src/base/platform/platform-freebsd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-22T16:24:08Z",
+      "side": 1,
+      "message": "Please also handle the case when sep \u003d\u003d nullptr",
+      "range": {
+        "startLine": 73,
+        "startChar": 16,
+        "endLine": 73,
+        "endChar": 19
+      },
+      "revId": "cdd6cae7af6ed559a4dcdf1d720db1b3a33da13c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8656f217_ecd9cdb3",
+        "filename": "src/base/platform/platform-freebsd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-22T16:24:08Z",
+      "side": 1,
+      "message": "Did you mean map-\u003ekve_start, map-\u003ekve_end here?",
+      "range": {
+        "startLine": 76,
+        "startChar": 44,
+        "endLine": 77,
+        "endChar": 67
+      },
+      "revId": "cdd6cae7af6ed559a4dcdf1d720db1b3a33da13c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
