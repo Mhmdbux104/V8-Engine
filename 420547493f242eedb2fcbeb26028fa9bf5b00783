@@ -34,6 +34,24 @@
       "revId": "420547493f242eedb2fcbeb26028fa9bf5b00783",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "082b42ec_3b3f31d4",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-07-23T14:23:37Z",
+      "side": 1,
+      "message": "Ack, sgtm",
+      "parentUuid": "62ca26e8_fe52cf73",
+      "revId": "420547493f242eedb2fcbeb26028fa9bf5b00783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
