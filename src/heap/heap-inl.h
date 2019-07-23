@@ -179,7 +179,7 @@ AllocationResult Heap::AllocateRaw(int size_in_bytes, AllocationType type,
   HeapObject object;
   AllocationResult allocation;
 
-  if (AllocationType::kYoung == type) {
+  if (AllocationType::kYoung == type && !FLAG_single_generation) {
     if (large_object) {
       if (FLAG_young_generation_large_objects) {
         allocation = new_lo_space_->AllocateRaw(size_in_bytes);
@@ -193,7 +193,8 @@ AllocationResult Heap::AllocateRaw(int size_in_bytes, AllocationType type,
     } else {
       allocation = new_space_->AllocateRaw(size_in_bytes, alignment);
     }
-  } else if (AllocationType::kOld == type) {
+  } else if (AllocationType::kOld == type ||
+             (AllocationType::kYoung == type && FLAG_single_generation)) {
     if (large_object) {
       allocation = lo_space_->AllocateRaw(size_in_bytes);
     } else {
