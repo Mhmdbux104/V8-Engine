@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0f79f35_c73d0fb3",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 4344,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-23T09:02:35Z",
+      "side": 1,
+      "message": "A few questions for my understanding:\n\n1. We explicitly omit write barriers in CSA in many spots when allocations are guaranteed to be in new space (i.e. before this change). How will those be handled with this change?\n2. This will be a build-time flag only, so V8_ENABLE_SINGLE_GENERATION means the feature is always-on?\n2a. I saw the runtime flag with default value \u003d V8_ENABLE_SINGLE_GENERATION, should we check the runtime flag at this point or the build-time flag? Or should the runtime-flag always equal the build-time flag?\n3. What about CSA::Allocate methods, which pass in different top addresses for new/old space? For example here https://cs.chromium.org/chromium/src/v8/src/codegen/code-stub-assembler.cc?l\u003d1241\u0026rcl\u003d12c0646785a3207f5cdd747038a9cf9910e2bab5",
+      "revId": "6eb1cb155ee776d6fd8134ec8aa4489b3e742691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
