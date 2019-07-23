@@ -52,6 +52,24 @@
       "revId": "6eb1cb155ee776d6fd8134ec8aa4489b3e742691",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d146f1a6_f812446c",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 4344,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-23T11:41:56Z",
+      "side": 1,
+      "message": "I see, thanks. So this is not expected to work out of the box but will have follow-up fixes.\n\n\u003e 2. The flag is build-time only and the runtime flag will be read-only.\n\nSuggestion: Use DEFINE_BOOL_READONLY in flag-definitions.h.\n\n\u003e 3. For now we run with --no-inline-new. Long-term we will have to adjust these places.\n\nAh and this sets the bump pointer alloc limit to 0, got it.",
+      "parentUuid": "f6e05169_a11ed018",
+      "revId": "6eb1cb155ee776d6fd8134ec8aa4489b3e742691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
