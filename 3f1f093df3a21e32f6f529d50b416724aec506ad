@@ -88,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "403256cd_8e37d40f",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-23T12:59:59Z",
+      "side": 1,
+      "message": "There\u0027s nothing unusual here that needs documenting. Size/Length/NumberOf is the largest index plus 1, as usual. The fact that this variable was called \"number of\" but didn\u0027t add the one is the thing that should have needed a comment. It seems now that this was accounted for when doing the comparison but that doesn\u0027t make it any better.",
+      "parentUuid": "ceb0a53a_f79a766d",
+      "revId": "3f1f093df3a21e32f6f529d50b416724aec506ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "09a21cab_9ad7310c",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 1
