@@ -516,6 +516,7 @@ void GlobalBackingStoreRegistry::Purge(Isolate* isolate) {
     auto backing_store = entry.second.lock();
     if (!backing_store) continue;  // skip entries where weak ptr is null
     if (!backing_store->is_wasm_memory()) continue;  // skip non-wasm memory
+    if (!backing_store->is_shared()) continue;       // skip non-shared memory
     SharedWasmMemoryData* shared_data =
         backing_store->get_shared_wasm_memory_data();
     // Remove this isolate from the isolates list.
