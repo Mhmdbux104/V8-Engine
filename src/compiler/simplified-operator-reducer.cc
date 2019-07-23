@@ -143,6 +143,41 @@ Reduction SimplifiedOperatorReducer::Reduce(Node* node) {
       }
       break;
     }
+    case IrOpcode::kChangeTaggedSignedToCompressedSigned: {
+      if (COMPRESS_POINTERS_BOOL) {
+        NodeMatcher m(node->InputAt(0));
+        if (m.IsChangeInt31ToTaggedSigned()) {
+          Node* new_node = graph()->NewNode(
+              simplified()->ChangeInt31ToCompressedSigned(), m.InputAt(0));
+          return Replace(new_node);
+        } else if (m.IsCheckedInt32ToTaggedSigned()) {
+          // We have two cases since IsCheckedInt32ToTaggedSigned has control
+          // and effect edges. Case 1: this is the only use. In this case, we
+          // can just change the op in place.
+          if (m.node()->UseCount() > 0) {
+            NodeProperties::ChangeOp(
+                m.node(), simplified()->CheckedInt32ToCompressedSigned(
+                              CheckParametersOf(m.node()->op()).feedback()));
+            return Replace(m.node());
+          } else {
+            // case 2: We have other nodes. In this case, we need to clone and
+            // create another one.
+            Node* new_node = graph()->CloneNode(m.node());
+            NodeProperties::ChangeOp(
+                new_node, simplified()->CheckedInt32ToCompressedSigned(
+                              CheckParametersOf(m.node()->op()).feedback()));
+            // Update the control flow downwards
+            for (Node* use : node->uses()) {
+              if (use->op()->ControlInputCount() > 0) {
+                NodeProperties::ReplaceControlInput(use, new_node);
+              }
+            }
+            return Replace(new_node);
+          }
+        }
+      }
+      break;
+    }
     case IrOpcode::kCheckedTaggedToInt32:
     case IrOpcode::kCheckedTaggedSignedToInt32: {
       NodeMatcher m(node->InputAt(0));
@@ -265,6 +300,10 @@ Graph* SimplifiedOperatorReducer::graph() const { return jsgraph()->graph(); }
 
 MachineOperatorBuilder* SimplifiedOperatorReducer::machine() const {
   return jsgraph()->machine();
+}
+
+SimplifiedOperatorBuilder* SimplifiedOperatorReducer::simplified() const {
+  return jsgraph()->simplified();
 }
 
 }  // namespace compiler
