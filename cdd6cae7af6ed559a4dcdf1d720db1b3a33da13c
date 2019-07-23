@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "91b84b0c_932d059a",
+        "filename": "src/base/platform/platform-freebsd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-23T15:29:48Z",
+      "side": 1,
+      "message": "Ack, let\u0027s avoid the dependency.",
+      "parentUuid": "8b1338ad_dadd194d",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 12
+      },
+      "revId": "cdd6cae7af6ed559a4dcdf1d720db1b3a33da13c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "244d9355_9f85a7a8",
         "filename": "src/base/platform/platform-freebsd.cc",
         "patchSetId": 2
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "even FreeBSD\u0027s libprocstat ... LLVM sanitizers ... proceeds as is, I wrote similar-ish workflow for radare ... nodejs",
       "parentUuid": "244d9355_9f85a7a8",
+      "range": {
+        "startLine": 55,
+        "startChar": 26,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "cdd6cae7af6ed559a4dcdf1d720db1b3a33da13c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe85e1bb_5aaea72d",
+        "filename": "src/base/platform/platform-freebsd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-23T15:29:48Z",
+      "side": 1,
+      "message": "Oh, sorry, I wanted to cite this part of the documentation:\n\n\" The size of the available data will be\nreturned in the location pointed to by oldlenp.  For some operations, the\namount of space may change often. For these operations, the system\nattempts to round up so that the returned size is large enough for a call\nto return the data shortly thereafter.\"\n\nThe syscall should return nentries that account for potential changes.\nSo overallocating by 4/3 should not be necessary. wdyt?",
+      "parentUuid": "63f63259_55ca8587",
       "range": {
         "startLine": 55,
         "startChar": 26,
@@ -143,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "fa318aa8_d9bb188c",
+        "filename": "src/base/platform/platform-freebsd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-23T15:29:48Z",
+      "side": 1,
+      "message": "I meant can we do the following:\n\nint result \u003d sysctl(mib, miblen, entries.data(), \u0026nentries, nullptr, 0);\n\nif (result \u003d\u003d 0 || (result \u003d\u003d -1 \u0026\u0026 errno \u003d\u003d ENOMEM)) {\n // fill entries.\n}\n\nThat seems better than just returning an empty vector.\n\nAlternatively, we could retry on ENOMEM with larger overallocation factor (e.g. overallocate by 2x).",
+      "parentUuid": "1c859834_07bd1640",
+      "range": {
+        "startLine": 57,
+        "startChar": 67,
+        "endLine": 57,
+        "endChar": 71
+      },
+      "revId": "cdd6cae7af6ed559a4dcdf1d720db1b3a33da13c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "63f40b5e_5cc1389c",
         "filename": "src/base/platform/platform-freebsd.cc",
         "patchSetId": 2
@@ -178,6 +250,30 @@
       "side": 1,
       "message": "In fact kvm_getvmmap does it too.",
       "parentUuid": "63f40b5e_5cc1389c",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 9
+      },
+      "revId": "cdd6cae7af6ed559a4dcdf1d720db1b3a33da13c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebd06572_213131f0",
+        "filename": "src/base/platform/platform-freebsd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-23T15:29:48Z",
+      "side": 1,
+      "message": "Do you know why kvm_getvmmap does it? It seems that kvm_getvmmap does not trust the syscall.\nMaybe the syscall implemenation has a bug and returns invalid results sometimes?\n\nIf there is no known issue, then let\u0027s trust just the syscall and assert that the ssize not zero here?\n\nYou can assert with CHECK_NE(0, ssize) or DCHECK_NE(0, ssize). The former will be enabled in release mode too.\n\nIf the assert fires, we will revisit this.",
+      "parentUuid": "41e74d8e_6c33f1cd",
       "range": {
         "startLine": 67,
         "startChar": 8,
@@ -237,6 +333,30 @@
     },
     {
       "key": {
+        "uuid": "d7f5a826_3f2aa353",
+        "filename": "src/base/platform/platform-freebsd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-23T15:29:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f5ac85f5_ea112afb",
+      "range": {
+        "startLine": 73,
+        "startChar": 16,
+        "endLine": 73,
+        "endChar": 19
+      },
+      "revId": "cdd6cae7af6ed559a4dcdf1d720db1b3a33da13c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8656f217_ecd9cdb3",
         "filename": "src/base/platform/platform-freebsd.cc",
         "patchSetId": 2
@@ -281,6 +401,30 @@
       "revId": "cdd6cae7af6ed559a4dcdf1d720db1b3a33da13c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d8049b3_aab40676",
+        "filename": "src/base/platform/platform-freebsd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-23T15:29:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dccf8696_f4fe926d",
+      "range": {
+        "startLine": 76,
+        "startChar": 44,
+        "endLine": 77,
+        "endChar": 67
+      },
+      "revId": "cdd6cae7af6ed559a4dcdf1d720db1b3a33da13c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
