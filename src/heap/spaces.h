@@ -401,12 +401,12 @@ class NoFreeList final : public FreeList {
 class V8_EXPORT_PRIVATE Space : public Malloced {
  public:
   Space(Heap* heap, AllocationSpace id, FreeList* free_list)
-      : allocation_observers_paused_(false),
-        heap_(heap),
+      : heap_(heap),
         id_(id),
         committed_(0),
         max_committed_(0),
-        free_list_(std::unique_ptr<FreeList>(free_list)) {
+        free_list_(std::unique_ptr<FreeList>(free_list)),
+        allocation_observers_paused_(false) {
     external_backing_store_bytes_ =
         new std::atomic<size_t>[ExternalBackingStoreType::kNumTypes];
     external_backing_store_bytes_[ExternalBackingStoreType::kArrayBuffer] = 0;
@@ -523,17 +523,14 @@ class V8_EXPORT_PRIVATE Space : public Malloced {
 
   void DetachFromHeap() { heap_ = nullptr; }
 
-  std::vector<AllocationObserver*> allocation_observers_;
-
   // The List manages the pages that belong to the given space.
   base::List<MemoryChunk> memory_chunk_list_;
 
   // Tracks off-heap memory used by this space.
   std::atomic<size_t>* external_backing_store_bytes_;
 
-  static const intptr_t kIdOffset = 9 * kSystemPointerSize;
+  static const intptr_t kIdOffset = 5 * kSystemPointerSize;
 
-  bool allocation_observers_paused_;
   Heap* heap_;
   AllocationSpace id_;
 
@@ -542,6 +539,11 @@ class V8_EXPORT_PRIVATE Space : public Malloced {
   size_t max_committed_;
 
   std::unique_ptr<FreeList> free_list_;
+
+  // std::vector and bool have an implementation specific size, so place at the
+  // end of the class so the other members have a consistent layout.
+  std::vector<AllocationObserver*> allocation_observers_;
+  bool allocation_observers_paused_;
 
   DISALLOW_COPY_AND_ASSIGN(Space);
 };
