@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8b1338ad_dadd194d",
+        "filename": "src/base/platform/platform-freebsd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1359388
+      },
+      "writtenOn": "2019-07-23T14:28:59Z",
+      "side": 1,
+      "message": "I usually avoid the dependencies as possible.\nAnyway looking at this https://github.com/freebsd/freebsd/blob/1d6e4247415d264485ee94b59fdbc12e0c566fd0/lib/libutil/kinfo_getvmmap.c#L29",
+      "parentUuid": "6becc314_de2963fa",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 12
+      },
+      "revId": "cdd6cae7af6ed559a4dcdf1d720db1b3a33da13c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "244d9355_9f85a7a8",
         "filename": "src/base/platform/platform-freebsd.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-07-22T16:24:08Z",
       "side": 1,
       "message": "I don\u0027t see a reason for this constant.\n\nThe documentation states:\n\"If the amount of data available is greater than the size of the buffer supplied, the call supplies as much data as fits in the buffer provided and returns with the error code ENOMEM.\"\n\nSo the value returned should be sufficient.",
+      "range": {
+        "startLine": 55,
+        "startChar": 26,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "cdd6cae7af6ed559a4dcdf1d720db1b3a33da13c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63f63259_55ca8587",
+        "filename": "src/base/platform/platform-freebsd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1359388
+      },
+      "writtenOn": "2019-07-23T14:28:59Z",
+      "side": 1,
+      "message": "even FreeBSD\u0027s libprocstat ... LLVM sanitizers ... proceeds as is, I wrote similar-ish workflow for radare ... nodejs",
+      "parentUuid": "244d9355_9f85a7a8",
       "range": {
         "startLine": 55,
         "startChar": 26,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1c859834_07bd1640",
+        "filename": "src/base/platform/platform-freebsd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1359388
+      },
+      "writtenOn": "2019-07-23T14:28:59Z",
+      "side": 1,
+      "message": "in this case sysctl returns -1 and set errno.",
+      "parentUuid": "8a23890d_72b00d72",
+      "range": {
+        "startLine": 57,
+        "startChar": 67,
+        "endLine": 57,
+        "endChar": 71
+      },
+      "revId": "cdd6cae7af6ed559a4dcdf1d720db1b3a33da13c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "63f40b5e_5cc1389c",
         "filename": "src/base/platform/platform-freebsd.cc",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2019-07-22T16:24:08Z",
       "side": 1,
       "message": "Can this case happen?",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 9
+      },
+      "revId": "cdd6cae7af6ed559a4dcdf1d720db1b3a33da13c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41e74d8e_6c33f1cd",
+        "filename": "src/base/platform/platform-freebsd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1359388
+      },
+      "writtenOn": "2019-07-23T14:28:59Z",
+      "side": 1,
+      "message": "In fact kvm_getvmmap does it too.",
+      "parentUuid": "63f40b5e_5cc1389c",
       "range": {
         "startLine": 67,
         "startChar": 8,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "f5ac85f5_ea112afb",
+        "filename": "src/base/platform/platform-freebsd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1359388
+      },
+      "writtenOn": "2019-07-23T14:28:59Z",
+      "side": 1,
+      "message": "sure.",
+      "parentUuid": "aa07d858_d3991537",
+      "range": {
+        "startLine": 73,
+        "startChar": 16,
+        "endLine": 73,
+        "endChar": 19
+      },
+      "revId": "cdd6cae7af6ed559a4dcdf1d720db1b3a33da13c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8656f217_ecd9cdb3",
         "filename": "src/base/platform/platform-freebsd.cc",
         "patchSetId": 2
@@ -128,6 +248,30 @@
       "writtenOn": "2019-07-22T16:24:08Z",
       "side": 1,
       "message": "Did you mean map-\u003ekve_start, map-\u003ekve_end here?",
+      "range": {
+        "startLine": 76,
+        "startChar": 44,
+        "endLine": 77,
+        "endChar": 67
+      },
+      "revId": "cdd6cae7af6ed559a4dcdf1d720db1b3a33da13c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dccf8696_f4fe926d",
+        "filename": "src/base/platform/platform-freebsd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1359388
+      },
+      "writtenOn": "2019-07-23T14:28:59Z",
+      "side": 1,
+      "message": "Yes good catch.",
+      "parentUuid": "8656f217_ecd9cdb3",
       "range": {
         "startLine": 76,
         "startChar": 44,
