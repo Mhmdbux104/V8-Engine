@@ -168,6 +168,30 @@
     },
     {
       "key": {
+        "uuid": "927f1a27_ba9df235",
+        "filename": "src/base/platform/platform-freebsd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-23T16:23:14Z",
+      "side": 1,
+      "message": "I don\u0027t understand why userland code does this if the syscall already ensures that the returned size is large enough for the next call (according to the documentation)?\n\nIs it because userland code does not trust the syscall? If so let\u0027s add a comment.",
+      "parentUuid": "507b53ae_ddaa2abf",
+      "range": {
+        "startLine": 55,
+        "startChar": 26,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "cdd6cae7af6ed559a4dcdf1d720db1b3a33da13c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8a23890d_72b00d72",
         "filename": "src/base/platform/platform-freebsd.cc",
         "patchSetId": 2
@@ -251,6 +275,30 @@
       "side": 1,
       "message": "I really do not know here ... would it be safer it fails if there is ENOMEM ? because the *4 / 3 operation ensure there is enough room, otherwise ENOMEM in this context means no memory.",
       "parentUuid": "fa318aa8_d9bb188c",
+      "range": {
+        "startLine": 57,
+        "startChar": 67,
+        "endLine": 57,
+        "endChar": 71
+      },
+      "revId": "cdd6cae7af6ed559a4dcdf1d720db1b3a33da13c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49a7a01b_c7e38b5c",
+        "filename": "src/base/platform/platform-freebsd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-23T16:23:14Z",
+      "side": 1,
+      "message": "Failing on ENOMEM sounds good.\nIf we don\u0027t fail, then using the returned data to fill then entries seems better (the syscall guarantees that the returned data is valid in the ENOMEM case).",
+      "parentUuid": "365ed007_52bc3f16",
       "range": {
         "startLine": 57,
         "startChar": 67,
