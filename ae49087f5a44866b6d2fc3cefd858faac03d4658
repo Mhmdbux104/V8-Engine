@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "d5a0aa10_6d340e96",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-07-23T15:53:00Z",
+      "side": 1,
+      "message": "Could you just do funtion-\u003eResetIfFlushed() here and avoid the extra logic below?",
+      "revId": "ae49087f5a44866b6d2fc3cefd858faac03d4658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "24cbd448_d36c663a",
         "filename": "src/api/api.cc",
         "patchSetId": 1
