@@ -173,6 +173,14 @@ class ExpressionScope {
     return IsInRange(type_, kParameterDeclaration, kLexicalDeclaration);
   }
 
+  int SetInitializers(int variable_index, int peek_position) {
+    if (CanBeExpression()) {
+      return AsExpressionParsingScope()->SetInitializers(variable_index,
+                                                         peek_position);
+    }
+    return variable_index;
+  }
+
  protected:
   enum ScopeType : uint8_t {
     // Expression or assignment target.
@@ -223,6 +231,7 @@ class ExpressionScope {
   bool CanBeExpression() const {
     return IsInRange(type_, kExpression, kMaybeAsyncArrowParameterDeclaration);
   }
+
   bool CanBeDeclaration() const {
     return IsInRange(type_, kMaybeArrowParameterDeclaration,
                      kLexicalDeclaration);
@@ -485,6 +494,16 @@ class ExpressionParsingScope : public ExpressionScope<Types> {
     variable_list_.at(variable_list_.length() - 1)->set_is_assigned();
   }
 
+  int SetInitializers(int variable_index, int peek_position) {
+    for (; variable_index < variable_list_.length(); ++variable_index) {
+      VariableProxy* v = variable_list_.at(variable_index);
+      if (v->initializer_position() < 0) {
+        v->set_initializer_position(peek_position);
+      }
+    }
+    return variable_index;
+  }
+
  protected:
   bool is_verified() const {
 #ifdef DEBUG
@@ -696,8 +715,11 @@ class ArrowHeadParsingScope : public ExpressionParsingScope<Types> {
 
     int initializer_position = this->parser()->end_position();
     for (auto declaration : *result->declarations()) {
-      declaration->var()->set_initializer_position(initializer_position);
+      if (declaration->var()->initializer_position() < 0) {
+        declaration->var()->set_initializer_position(initializer_position);
+      }
     }
+
     if (uses_this_) result->UsesThis();
     return result;
   }
