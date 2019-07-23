@@ -3287,6 +3287,15 @@ bool ShouldUseCallICFeedback(Node* node) {
 
 base::Optional<HeapObjectRef> GetHeapObjectFeedback(
     JSHeapBroker* broker, const FeedbackNexus& nexus) {
+  DisallowHeapAccessIf no_heap_access(FLAG_concurrent_inlining);
+
+  if (FLAG_concurrent_inlining) {
+    FeedbackSource source(nexus);
+    ProcessedFeedback const* feedback = broker->GetFeedback(source);
+    if (feedback->IsInsufficient()) return base::nullopt;
+    return feedback->AsCall()->feedback();
+  }
+
   HeapObject object;
   if (!nexus.GetFeedback()->GetHeapObject(&object)) return base::nullopt;
   return HeapObjectRef(broker, handle(object, broker->isolate()));
