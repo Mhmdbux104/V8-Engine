@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "afe36d00_348c5b5f",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1435,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-07-23T00:00:14Z",
+      "side": 1,
+      "message": "Yes, that\u0027s correct.",
+      "parentUuid": "8998d9eb_6579c371",
+      "revId": "279884fd54699a89c2270b99ed0e1e7808556ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a738fd2_8c8f7781",
         "filename": "src/regexp/regexp-compiler.cc",
         "patchSetId": 7
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "6c8fc6fb_af8dfd86",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1583,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-07-23T00:00:14Z",
+      "side": 1,
+      "message": "No, this is a fix for an existing bug that happened to start showing up in unit tests due to this change. In case-insensitive matches, when we\u0027re only looking for one-byte results and c is a character that requires two bytes, it\u0027s possible for the chars result set to not include the character we searched for.",
+      "parentUuid": "6a738fd2_8c8f7781",
+      "revId": "279884fd54699a89c2270b99ed0e1e7808556ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9598a5f6_28a4b93d",
         "filename": "src/regexp/regexp-compiler.cc",
         "patchSetId": 7
@@ -64,6 +100,24 @@
       "writtenOn": "2019-07-22T14:07:02Z",
       "side": 1,
       "message": "Short comment: what\u0027s a preamble?\n\nAlso please put these in an anonymous namespace.",
+      "revId": "279884fd54699a89c2270b99ed0e1e7808556ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c840f399_15265aa4",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1768,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-07-23T00:00:14Z",
+      "side": 1,
+      "message": "Yeah, this is a pretty bad name because \"preamble\" isn\u0027t used elsewhere. Maybe instead of entered_via_preamble_ and PreambleMarker, we could have traversed_loop_initialization_node_ and LoopInitializationMarker. In any case, I agree it deserves some more comments about the behavior.",
+      "parentUuid": "9598a5f6_28a4b93d",
       "revId": "279884fd54699a89c2270b99ed0e1e7808556ed6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -98,6 +152,24 @@
       "writtenOn": "2019-07-22T14:07:02Z",
       "side": 1,
       "message": "That connection feels a bit too implicit, what if someone in the future uses  SET_REGISTER elsewhere and forgets to update this? Should we introduce an equivalent SET_REGISTER_FOR_LOOP / rename the current action / determine in some other way that we are at a loop entry?\n\nEdit: Just saw the UNREACHABLE() in the default implementation, I guess that\u0027s okay for now although renaming SET_REGISTER would perhaps make related code clearer.",
+      "revId": "279884fd54699a89c2270b99ed0e1e7808556ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81f7e2d7_1b8d9d07",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3473,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2019-07-23T00:00:14Z",
+      "side": 1,
+      "message": "Agreed, I can rename it to SET_REGISTER_FOR_LOOP. I considered creating a new ActionNode subclass for this case where the successor node is a more specific type than RegExpNode, but that seemed like an awkward mix between enum-based and inheritance-based behavior. I\u0027m not too excited about the current implementation relying on a runtime UNREACHABLE rather than something the compiler can guarantee; I\u0027m open to alternatives.",
+      "parentUuid": "cfe59181_2a92c5a2",
       "revId": "279884fd54699a89c2270b99ed0e1e7808556ed6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
