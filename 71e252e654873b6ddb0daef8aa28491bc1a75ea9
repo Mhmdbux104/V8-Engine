@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e88e43c9_b7c5f5f0",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2664,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-07-23T16:44:01Z",
+      "side": 1,
+      "message": "Turns out the bug was here. Should not kill the out queue upon worker shutdown. (the test where this failed before had no \"onmessage\" function, so the loop above did not really loop, leading the worker to fall out and delete its own out messages.",
+      "revId": "71e252e654873b6ddb0daef8aa28491bc1a75ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
