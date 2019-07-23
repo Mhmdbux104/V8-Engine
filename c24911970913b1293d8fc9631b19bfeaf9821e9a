@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce97fd76_7c235447",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-23T05:39:07Z",
+      "side": 1,
+      "message": "Oh, I assumed `onFramePointerAdjustment` had to be called immediately prior to pushing x29. Is that not the case? If so, just moving fp adjustment logic out here seems good.\n\nJust one final comment on this: we shouldn\u0027t implicitly rely on the PushCalleeSavedRegisters impl here through kFramePointerOffset. I\u0027d suggest moving the constant to macro-assembler-arm64.h and STATIC_ASSERT its value in PushCalleeSavedRegisters there.",
+      "revId": "c24911970913b1293d8fc9631b19bfeaf9821e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
