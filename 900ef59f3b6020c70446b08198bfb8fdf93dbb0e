@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4486176a_c2fe398c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 21
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-07-23T13:55:57Z",
+      "side": 1,
+      "message": "This flag ensures that all allocations are performed in the old generation. This only works when inline allocation and allocation folding are both disabled.",
+      "range": {
+        "startLine": 9,
+        "startChar": 13,
+        "endLine": 9,
+        "endChar": 22
+      },
+      "revId": "900ef59f3b6020c70446b08198bfb8fdf93dbb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec09426f_daaf8352",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2019-07-23T13:55:57Z",
+      "side": 1,
+      "message": "How about moving this logic here?\n\nif (FLAG_single_generation \u0026\u0026 type \u003d\u003d AllocationType::kYoung) type \u003d kOld;",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 0
+      },
+      "revId": "900ef59f3b6020c70446b08198bfb8fdf93dbb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
