@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b02db854_74284d55",
+        "filename": "test/torque/test-torque.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-07-23T14:22:30Z",
+      "side": 1,
+      "message": "Tuple is already a class, perhaps we better use a different name here.",
+      "range": {
+        "startLine": 991,
+        "startChar": 9,
+        "endLine": 991,
+        "endChar": 14
+      },
+      "revId": "9ddd29e2f21799cbc8181f92ce223506a019aec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

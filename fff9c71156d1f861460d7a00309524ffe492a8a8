@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4e96de8_252ff424",
+        "filename": "src/torque/declarable.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-07-23T14:22:30Z",
+      "side": 1,
+      "message": "I\u0027m always confused by this, but I think it\u0027s also ok to pass out a reference ... it\u0027s inconsistent, no strong opinion on my side.",
+      "range": {
+        "startLine": 490,
+        "startChar": 29,
+        "endLine": 490,
+        "endChar": 30
+      },
+      "revId": "fff9c71156d1f861460d7a00309524ffe492a8a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbd6b1ee_de610a60",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3675,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-07-23T14:22:30Z",
+      "side": 1,
+      "message": "How about a comment that this implies top-sort.",
+      "range": {
+        "startLine": 3675,
+        "startChar": 4,
+        "endLine": 3675,
+        "endChar": 57
+      },
+      "revId": "fff9c71156d1f861460d7a00309524ffe492a8a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
