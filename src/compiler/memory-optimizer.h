@@ -142,6 +142,16 @@ class MemoryOptimizer final {
 
   bool NeedsPoisoning(LoadSensitivity load_sensitivity) const;
 
+  // Propagates tenuring from an outer to an inner allocation when both are
+  // inputs to a StoreField. Returns true if the propagation was possible.
+  bool PropagateAllocationTypeOld(Node* const node, const Edge edge,
+                                  const Operator* op);
+
+  // Returns true if the allocation type of the current AllocateRaw node that we
+  // are visiting needs to be updated to old, due to propagation of tenuring
+  // from outer to inner allocations.
+  bool AllocationTypeNeedsUpdate(Node* const user, const Edge edge);
+
   AllocationState const* empty_state() const { return empty_state_; }
   Graph* graph() const;
   Isolate* isolate() const;

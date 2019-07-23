@@ -101,6 +101,12 @@ bool CanAllocate(const Node* node) {
   switch (node->opcode()) {
     case IrOpcode::kBitcastTaggedToWord:
     case IrOpcode::kBitcastWordToTagged:
+    case IrOpcode::kChangeCompressedToTagged:
+    case IrOpcode::kChangeCompressedSignedToTaggedSigned:
+    case IrOpcode::kChangeCompressedPointerToTaggedPointer:
+    case IrOpcode::kChangeTaggedToCompressed:
+    case IrOpcode::kChangeTaggedSignedToCompressedSigned:
+    case IrOpcode::kChangeTaggedPointerToCompressedPointer:
     case IrOpcode::kComment:
     case IrOpcode::kAbortCSAAssert:
     case IrOpcode::kDebugBreak:
@@ -258,6 +264,32 @@ void MemoryOptimizer::VisitNode(Node* node, AllocationState const* state) {
 
 #define __ gasm()->
 
+bool MemoryOptimizer::PropagateAllocationTypeOld(Node* const node,
+                                                 const Edge edge,
+                                                 const Operator* op) {
+  if (node->opcode() == IrOpcode::kStoreField && edge.index() == 0) {
+    Node* const child = node->InputAt(1);
+    if (child->opcode() == IrOpcode::kAllocateRaw &&
+        AllocationTypeOf(child->op()) == AllocationType::kYoung) {
+      NodeProperties::ChangeOp(child, op);
+      return true;
+    }
+  }
+  return false;
+}
+
+bool MemoryOptimizer::AllocationTypeNeedsUpdate(Node* const user,
+                                                const Edge edge) {
+  if (user->opcode() == IrOpcode::kStoreField && edge.index() == 1) {
+    Node* const parent = user->InputAt(0);
+    if (parent->opcode() == IrOpcode::kAllocateRaw &&
+        AllocationTypeOf(parent->op()) == AllocationType::kOld) {
+      return true;
+    }
+  }
+  return false;
+}
+
 void MemoryOptimizer::VisitAllocateRaw(Node* node,
                                        AllocationState const* state) {
   DCHECK_EQ(IrOpcode::kAllocateRaw, node->opcode());
@@ -278,11 +310,19 @@ void MemoryOptimizer::VisitAllocateRaw(Node* node,
   if (allocation_type == AllocationType::kOld) {
     for (Edge const edge : node->use_edges()) {
       Node* const user = edge.from();
-      if (user->opcode() == IrOpcode::kStoreField && edge.index() == 0) {
-        Node* const child = user->InputAt(1);
-        if (child->opcode() == IrOpcode::kAllocateRaw &&
-            AllocationTypeOf(child->op()) == AllocationType::kYoung) {
-          NodeProperties::ChangeOp(child, node->op());
+
+      // In Pointer Compression we might have a Compress node in the middle. In
+      // this case (and a similar one below), we need to check the edges of the
+      // change node in search for the Store.
+      if (COMPRESS_POINTERS_BOOL &&
+          IrOpcode::IsCompressOpcode(user->opcode())) {
+        for (Edge const new_edge : user->use_edges()) {
+          if (PropagateAllocationTypeOld(new_edge.from(), edge, node->op())) {
+            break;
+          }
+        }
+      } else {
+        if (PropagateAllocationTypeOld(user, edge, node->op())) {
           break;
         }
       }
@@ -291,10 +331,18 @@ void MemoryOptimizer::VisitAllocateRaw(Node* node,
     DCHECK_EQ(AllocationType::kYoung, allocation_type);
     for (Edge const edge : node->use_edges()) {
       Node* const user = edge.from();
-      if (user->opcode() == IrOpcode::kStoreField && edge.index() == 1) {
-        Node* const parent = user->InputAt(0);
-        if (parent->opcode() == IrOpcode::kAllocateRaw &&
-            AllocationTypeOf(parent->op()) == AllocationType::kOld) {
+
+      // Handle the pointer compression case as well (see coment above).
+      if (COMPRESS_POINTERS_BOOL &&
+          IrOpcode::IsCompressOpcode(user->opcode())) {
+        for (Edge const new_edge : user->use_edges()) {
+          if (AllocationTypeNeedsUpdate(new_edge.from(), edge)) {
+            allocation_type = AllocationType::kOld;
+            break;
+          }
+        }
+      } else {
+        if (AllocationTypeNeedsUpdate(user, edge)) {
           allocation_type = AllocationType::kOld;
           break;
         }
