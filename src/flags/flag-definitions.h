@@ -307,6 +307,31 @@ DEFINE_IMPLICATION(lite_mode, lazy_feedback_allocation)
 DEFINE_IMPLICATION(lite_mode, enable_lazy_source_positions)
 DEFINE_IMPLICATION(lite_mode, optimize_for_size)
 
+#ifdef V8_ENABLE_SINGLE_GENERATION
+#define V8_GENERATION_BOOL true
+#else
+#define V8_GENERATION_BOOL false
+#endif
+
+DEFINE_BOOL(single_generation, V8_GENERATION_BOOL,
+            "allocate all objects from young generation to old generation")
+
+// Prevent inline allocation into new space
+DEFINE_NEG_IMPLICATION(single_generation, inline_new)
+DEFINE_NEG_IMPLICATION(single_generation, turbo_allocation_folding)
+
+#ifdef V8_DISABLE_WRITE_BARRIER
+#define V8_BARRIER_BOOL true
+#else
+#define V8_BARRIER_BOOL false
+#endif
+
+DEFINE_BOOL(disable_write_barriers, V8_BARRIER_BOOL,
+            "eliminate all write barriers and therefore prevent GC")
+
+// Incremental marking does not work without write barriers
+DEFINE_NEG_IMPLICATION(disable_write_barriers, incremental_marking)
+
 #ifdef V8_ENABLE_FUTURE
 #define FUTURE_BOOL true
 #else
