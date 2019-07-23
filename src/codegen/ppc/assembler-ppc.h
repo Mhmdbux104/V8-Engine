@@ -1097,6 +1097,9 @@ class Assembler : public AssemblerBase {
 
   void EmitRelocations();
 
+  // Record reloc info for current pc_
+  void RecordRelocInfo(RelocInfo::Mode rmode, intptr_t data = 0);
+
  protected:
   int buffer_space() const { return reloc_info_writer.pos() - pc_; }
 
@@ -1107,8 +1110,6 @@ class Assembler : public AssemblerBase {
   // Patch instruction(s) at pos to target target_pos (e.g. branch)
   void target_at_put(int pos, int target_pos, bool* is_branch = nullptr);
 
-  // Record reloc info for current pc_
-  void RecordRelocInfo(RelocInfo::Mode rmode, intptr_t data = 0);
   ConstantPoolEntry::Access ConstantPoolAddEntry(RelocInfo::Mode rmode,
                                                  intptr_t value) {
     bool sharing_ok =

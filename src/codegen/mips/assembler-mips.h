@@ -1502,6 +1502,9 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
 
   inline int UnboundLabelsCount() { return unbound_labels_count_; }
 
+  // Record reloc info for current pc_.
+  void RecordRelocInfo(RelocInfo::Mode rmode, intptr_t data = 0);
+
  protected:
   // Load Scaled Address instruction.
   void lsa(Register rd, Register rt, Register rs, uint8_t sa);
@@ -1529,9 +1532,6 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
 
   // Say if we need to relocate with this mode.
   bool MustUseReg(RelocInfo::Mode rmode);
-
-  // Record reloc info for current pc_.
-  void RecordRelocInfo(RelocInfo::Mode rmode, intptr_t data = 0);
 
   // Read 32-bit immediate from lui, ori pair that is used to load immediate.
   static int32_t GetLuiOriImmediate(Instr instr1, Instr instr2);

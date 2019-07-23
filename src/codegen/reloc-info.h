@@ -83,6 +83,9 @@ class RelocInfo {
     DEOPT_REASON,       // Deoptimization reason index.
     DEOPT_ID,           // Deoptimization inlining id.
 
+    // Used by some backends to signify the first deopt exit.
+    DEOPT_EXIT_START,
+
     // This is not an actual reloc mode, but used to encode a long pc jump that
     // cannot be encoded as part of another record.
     PC_JUMP,

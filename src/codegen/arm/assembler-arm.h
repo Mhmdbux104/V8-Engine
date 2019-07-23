@@ -1130,6 +1130,9 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   V8_INLINE Handle<Code> relative_code_target_object_handle_at(
       Address pc_) const;
 
+  // Record reloc info for current pc_
+  void RecordRelocInfo(RelocInfo::Mode rmode, intptr_t data = 0);
+
  protected:
   int buffer_space() const { return reloc_info_writer.pos() - pc_; }
 
@@ -1271,8 +1274,6 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   void bind_to(Label* L, int pos);
   void next(Label* L);
 
-  // Record reloc info for current pc_
-  void RecordRelocInfo(RelocInfo::Mode rmode, intptr_t data = 0);
   void ConstantPoolAddEntry(int position, RelocInfo::Mode rmode,
                             intptr_t value);
   void AllocateAndInstallRequestedHeapObjects(Isolate* isolate);

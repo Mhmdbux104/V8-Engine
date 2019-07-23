@@ -231,7 +231,10 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
 
   // Record relocation information for current pc_.
   enum ConstantPoolMode { NEEDS_POOL_ENTRY, NO_POOL_ENTRY };
-  void RecordRelocInfo(RelocInfo::Mode rmode, intptr_t data = 0,
+  void RecordRelocInfo(RelocInfo::Mode rmode) {
+    RecordRelocInfo(rmode, 0, NO_POOL_ENTRY);
+  }
+  void RecordRelocInfo(RelocInfo::Mode rmode, intptr_t data,
                        ConstantPoolMode constant_pool_mode = NEEDS_POOL_ENTRY);
 
   // Generate a B immediate instruction with the corresponding relocation info.

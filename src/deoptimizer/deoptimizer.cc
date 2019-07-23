@@ -505,6 +505,20 @@ Deoptimizer::Deoptimizer(Isolate* isolate, JSFunction function,
   unsigned size = ComputeInputFrameSize();
   int parameter_count = function.shared().internal_formal_parameter_count() + 1;
   input_ = new (size) FrameDescription(size, parameter_count);
+
+  if (kSupportsFixedDeoptExitSize) {
+    DCHECK_EQ(bailout_id_, kMaxUInt32);
+    // Calculate bailout id from return address.
+    DCHECK_GT(kDeoptExitSize, 0);
+    int mask = RelocInfo::ModeMask(RelocInfo::DEOPT_EXIT_START);
+    RelocIterator it(compiled_code_, mask);
+    RelocInfo* info = it.rinfo();
+    Address deopt_start = info->pc();
+    it.next();
+    DCHECK(it.done());
+    int offset = static_cast<int>(from_ - kDeoptExitSize - deopt_start);
+    bailout_id_ = offset / kDeoptExitSize;
+  }
 }
 
 Code Deoptimizer::FindOptimizedCode() {
