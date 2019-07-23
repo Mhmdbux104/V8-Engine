@@ -16,6 +16,24 @@
       "revId": "6eb1cb155ee776d6fd8134ec8aa4489b3e742691",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd5907c1_8be60512",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 4344,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-23T11:31:48Z",
+      "side": 1,
+      "message": "The high-level motivation is to make it easier to experiment with different GC implementations by finding all places that make implicit assumptions about generations and write-barriers.\n\nLong-term goal is to allow replacement of V8\u0027s GC with an MMTK GC.\n\n1. We will gradually find and fix such places that skip write-barrier based on the generation. \n2. The flag is build-time only and the runtime flag will be read-only.\n3. For now we run with --no-inline-new. Long-term we will have to adjust these places.",
+      "parentUuid": "a0f79f35_c73d0fb3",
+      "revId": "6eb1cb155ee776d6fd8134ec8aa4489b3e742691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
