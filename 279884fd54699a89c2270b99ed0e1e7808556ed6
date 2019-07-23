@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "2d9aca69_a77f45f7",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1583,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-23T05:27:25Z",
+      "side": 1,
+      "message": "Ah I see, interesting.",
+      "parentUuid": "6c8fc6fb_af8dfd86",
+      "revId": "279884fd54699a89c2270b99ed0e1e7808556ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9598a5f6_28a4b93d",
         "filename": "src/regexp/regexp-compiler.cc",
         "patchSetId": 7
@@ -170,6 +188,24 @@
       "side": 1,
       "message": "Agreed, I can rename it to SET_REGISTER_FOR_LOOP. I considered creating a new ActionNode subclass for this case where the successor node is a more specific type than RegExpNode, but that seemed like an awkward mix between enum-based and inheritance-based behavior. I\u0027m not too excited about the current implementation relying on a runtime UNREACHABLE rather than something the compiler can guarantee; I\u0027m open to alternatives.",
       "parentUuid": "cfe59181_2a92c5a2",
+      "revId": "279884fd54699a89c2270b99ed0e1e7808556ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a80a5f3_adff130f",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3473,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-23T05:27:25Z",
+      "side": 1,
+      "message": "IMO a rename + UNREACHABLE make it clear enough for now, since the main risk is accidental misuse of SET_REGISTER. We could also leave a comment that if needed SET_REGISTER could again be extended to non-loop use cases. Ideally in a separate CL to keep this one simple.",
+      "parentUuid": "81f7e2d7_1b8d9d07",
       "revId": "279884fd54699a89c2270b99ed0e1e7808556ed6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
