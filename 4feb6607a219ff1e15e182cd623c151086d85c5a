@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36cc0d71_3bb353fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-23T14:48:05Z",
+      "side": 1,
+      "message": "Maybe change that now to something like \"Make code and comment match in FastFunctionPrototypeBind\", given that there wasn\u0027t actually an off-by-one error.",
+      "revId": "4feb6607a219ff1e15e182cd623c151086d85c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
