@@ -152,6 +152,20 @@ Reduction SimplifiedOperatorReducer::Reduce(Node* node) {
       }
       break;
     }
+    case IrOpcode::kCheckedTaggedToTaggedPointer: {
+      NodeMatcher m(node->InputAt(0));
+      if (m.IsChangeCompressedPointerToTaggedPointer()) {
+        // Wire control downwards since the Change node doesn't have it.
+        Node* const control = NodeProperties::GetControlInput(node);
+        for (Node* use : node->uses()) {
+          if (NodeProperties::GetControlInput(use) == node) {
+            NodeProperties::ReplaceControlInput(use, control);
+          }
+        }
+        return Replace(m.node());
+      }
+      break;
+    }
     case IrOpcode::kCheckIf: {
       HeapObjectMatcher m(node->InputAt(0));
       if (m.Is(factory()->true_value())) {
