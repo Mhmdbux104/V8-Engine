@@ -81,6 +81,30 @@
       "revId": "07440614e88d06773aad181871ec5b2207f1855b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a46b023b_3b13e139",
+        "filename": "src/d8/d8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-23T12:41:48Z",
+      "side": 1,
+      "message": "Ack. Feel free to use any other name you can come up with. \"condvar_\" does not tell at all what this condition variable is used for. Maybe \"wait_for_data_\"?",
+      "parentUuid": "6fd4e44e_4b3c6cfb",
+      "range": {
+        "startLine": 212,
+        "startChar": 26,
+        "endLine": 212,
+        "endChar": 34
+      },
+      "revId": "07440614e88d06773aad181871ec5b2207f1855b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
