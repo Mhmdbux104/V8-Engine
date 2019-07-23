@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "579f0cb8_f986d78c",
+        "filename": "src/codegen/arm64/assembler-arm64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-23T16:04:39Z",
+      "side": 1,
+      "message": "nit: Empty newline between these two lines for readability.",
+      "range": {
+        "startLine": 803,
+        "startChar": 0,
+        "endLine": 804,
+        "endChar": 25
+      },
+      "revId": "f7b9d1570c8d0821944cf214b930944f410489f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
