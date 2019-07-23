@@ -240,6 +240,30 @@
     },
     {
       "key": {
+        "uuid": "287f7453_a4384118",
+        "filename": "src/base/platform/platform-freebsd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1359388
+      },
+      "writtenOn": "2019-07-23T17:22:28Z",
+      "side": 1,
+      "message": "Your statements are true in general but kinfo_vmentry data is a particular case.\nother examples to show how it is done in other major softwares here compiler sanitizers :\nhttps://github.com/llvm-mirror/compiler-rt/blob/053b12985eac881cfc98171b1c385aa2a2efe60b/lib/sanitizer_common/sanitizer_procmaps_bsd.cc#L75",
+      "parentUuid": "0b58f371_ba0c06d8",
+      "range": {
+        "startLine": 55,
+        "startChar": 26,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "cdd6cae7af6ed559a4dcdf1d720db1b3a33da13c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8a23890d_72b00d72",
         "filename": "src/base/platform/platform-freebsd.cc",
         "patchSetId": 2
