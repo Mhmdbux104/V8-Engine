@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fed6679d_4508a03d",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-23T10:21:31Z",
+      "side": 1,
+      "message": "The source map is not part of the decoded module, and thus should not be stored here. Can we store it as part of the NativeModule instead?",
+      "revId": "17950f7fea2b3ba6e1aeb3c91a3365b9133d2926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
