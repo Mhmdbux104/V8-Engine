@@ -1603,6 +1603,7 @@ class VariableProxy final : public Expression {
 
   V8_INLINE VariableProxy** next() { return &next_unresolved_; }
   VariableProxy* next_unresolved_;
+  int initializer_position_;
 
   friend base::ThreadedListTraits<VariableProxy>;
 };
