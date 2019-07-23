@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01583eea_9dff6cf8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-07-23T09:35:52Z",
+      "side": 1,
+      "message": "Could you give a clearer motivation for this change in the description (that will be useful if someone tries to understand this change a year from now)?",
+      "revId": "e5e72682bbe7fb48d745997ffe7201f09e640a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92ec3f96_3aa5f92b",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1155,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-07-23T09:35:52Z",
+      "side": 1,
+      "message": "Why is there no condition for type.representation() \u003d\u003d MachineRepresentation::kTagged anymore? Do we not support this on non-ptr-compression anymore?",
+      "range": {
+        "startLine": 1155,
+        "startChar": 12,
+        "endLine": 1155,
+        "endChar": 71
+      },
+      "revId": "e5e72682bbe7fb48d745997ffe7201f09e640a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
