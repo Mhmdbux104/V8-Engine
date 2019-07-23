@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e16a5063_fc09dc57",
+        "filename": "src/builtins/builtins-function-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-23T12:50:48Z",
+      "side": 1,
+      "message": "q: Is less than *or equal* correct in this case? Just from reading this code and comment without addtl context, I\u0027d kinda expect nof_descriptors \u003d\u003d min_nof_descriptors on the fast path.",
+      "revId": "3f1f093df3a21e32f6f529d50b416724aec506ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ceb0a53a_f79a766d",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-23T12:50:48Z",
+      "side": 1,
+      "message": "Drive-by: here and in the other file, could you comment what the \u0027+1\u0027 is for?\n\nAlso please add {} in line 557 below.",
+      "revId": "3f1f093df3a21e32f6f529d50b416724aec506ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
