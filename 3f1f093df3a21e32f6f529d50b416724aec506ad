@@ -19,6 +19,40 @@
     },
     {
       "key": {
+        "uuid": "316c03b1_636a6980",
+        "filename": "src/builtins/builtins-function-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-23T12:54:34Z",
+      "side": 1,
+      "message": "Please move that into the block below.",
+      "revId": "3f1f093df3a21e32f6f529d50b416724aec506ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dd8ee6f_463d2099",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1552,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-23T12:54:34Z",
+      "side": 1,
+      "message": "How about requiring a TNode\u003cMap\u003e instead?",
+      "revId": "3f1f093df3a21e32f6f529d50b416724aec506ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ceb0a53a_f79a766d",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 1
@@ -30,6 +64,23 @@
       "writtenOn": "2019-07-23T12:50:48Z",
       "side": 1,
       "message": "Drive-by: here and in the other file, could you comment what the \u0027+1\u0027 is for?\n\nAlso please add {} in line 557 below.",
+      "revId": "3f1f093df3a21e32f6f529d50b416724aec506ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09a21cab_9ad7310c",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-23T12:54:34Z",
+      "side": 1,
+      "message": "{ ... }",
       "revId": "3f1f093df3a21e32f6f529d50b416724aec506ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
