@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "89b64605_c8e4aa20",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-07-23T13:29:15Z",
+      "side": 1,
+      "message": "Updated the current CL description.\n\nAlso, when writing the description I thought: Is it better to solve this instead in the simplified operator reducer? It is as simple as reducing \"CheckedInt32ToTaggedSigned -\u003e ChangeTaggedSignedToCompressSigned\" to \"CheckedInt32ToCompressSigned\".",
+      "parentUuid": "01583eea_9dff6cf8",
+      "revId": "e5e72682bbe7fb48d745997ffe7201f09e640a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92ec3f96_3aa5f92b",
         "filename": "src/compiler/backend/code-generator.cc",
         "patchSetId": 3
@@ -30,6 +48,30 @@
       "writtenOn": "2019-07-23T09:35:52Z",
       "side": 1,
       "message": "Why is there no condition for type.representation() \u003d\u003d MachineRepresentation::kTagged anymore? Do we not support this on non-ptr-compression anymore?",
+      "range": {
+        "startLine": 1155,
+        "startChar": 12,
+        "endLine": 1155,
+        "endChar": 71
+      },
+      "revId": "e5e72682bbe7fb48d745997ffe7201f09e640a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "862b3f89_9f13780e",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1155,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-07-23T13:29:15Z",
+      "side": 1,
+      "message": "Running with pointer compression our tests don\u0027t hit that with MachineRepresentation::kTagged. Do we want to keep that case? If so, I think we should add a new test for that.",
+      "parentUuid": "92ec3f96_3aa5f92b",
       "range": {
         "startLine": 1155,
         "startChar": 12,
