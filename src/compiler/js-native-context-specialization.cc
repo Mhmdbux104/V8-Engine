@@ -400,6 +400,8 @@ Reduction JSNativeContextSpecialization::ReduceJSInstanceOf(Node* node) {
     receiver = Handle<JSObject>::cast(m.Value());
   } else if (p.feedback().IsValid()) {
     FeedbackNexus nexus(p.feedback().vector(), p.feedback().slot());
+    // TODO(mvstanton): with concurrent inlining, use
+    // broker()->GetFeedback(source)->AsInstanceOf()->hint() for receiver.
     if (!nexus.GetConstructorFeedback().ToHandle(&receiver)) return NoChange();
   } else {
     return NoChange();
@@ -1793,6 +1795,11 @@ Reduction JSNativeContextSpecialization::ReducePropertyAccess(
       return ReduceElementAccess(node, key, value,
                                  *processed->AsElementAccess());
     case ProcessedFeedback::kGlobalAccess:
+    case ProcessedFeedback::kCall:
+    case ProcessedFeedback::kInstanceOf:
+    case ProcessedFeedback::kBinaryOperation:
+    case ProcessedFeedback::kCompareOperation:
+    case ProcessedFeedback::kForIn:
       UNREACHABLE();
   }
 }
