@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24cbd448_d36c663a",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-07-23T15:28:16Z",
+      "side": 1,
+      "message": "It seems that all we want to do is to ensure that raw_feedback_cell is undefined. Do we still need to check IsOptimized || IsInterpreted at all?",
+      "range": {
+        "startLine": 823,
+        "startChar": 7,
+        "endLine": 823,
+        "endChar": 42
+      },
+      "revId": "ae49087f5a44866b6d2fc3cefd858faac03d4658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
