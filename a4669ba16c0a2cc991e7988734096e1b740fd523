@@ -16,6 +16,24 @@
       "revId": "a4669ba16c0a2cc991e7988734096e1b740fd523",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "455e6998_db5f4c2e",
+        "filename": "test/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-07-23T09:44:35Z",
+      "side": 1,
+      "message": "Without it, I get \n\nninja: Entering directory `/usr/local/google/home/sigurds/code/v8//out/x64.release\u0027\n0.097 [1/1/1] Regenerating ninja files\nFAILED: build.ninja \n../../buildtools/linux64/gn --root\u003d../.. -q gen .\nERROR at //gni/v8.gni:177:24: No value named \"configs\" in scope \"invoker\"\n    configs +\u003d invoker.configs\n                       ^------\nSee //test/BUILD.gn:149:1: whence it was called.\nv8_header_set(\"common_test_headers\") {\n^-------------------------------------\nSee //BUILD.gn:3960:5: which caused the file to be included.\n    \"test:gn_all\",\n    ^------------\nninja: error: rebuilding \u0027build.ninja\u0027: subcommand failed",
+      "parentUuid": "2603ca0f_8dbd224b",
+      "revId": "a4669ba16c0a2cc991e7988734096e1b740fd523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
