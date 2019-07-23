@@ -46,6 +46,30 @@
       "revId": "b51c4df013591d4e1e7750ed14c9bd144129389a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "286dd16e_bd5eb717",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1322303
+      },
+      "writtenOn": "2019-07-23T20:27:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "537a7a0d_555c31da",
+      "range": {
+        "startLine": 526,
+        "startChar": 1,
+        "endLine": 530,
+        "endChar": 53
+      },
+      "revId": "b51c4df013591d4e1e7750ed14c9bd144129389a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
