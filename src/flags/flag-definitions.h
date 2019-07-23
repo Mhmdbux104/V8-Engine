@@ -1199,7 +1199,7 @@ DEFINE_GENERIC_IMPLICATION(
 #endif
 DEFINE_BOOL_READONLY(embedded_builtins, V8_EMBEDDED_BUILTINS_BOOL,
                      "Embed builtin code into the binary.")
-DEFINE_BOOL(profile_deserialization, false,
+DEFINE_BOOL(profile_deserialization, true,
             "Print the time it takes to deserialize the snapshot.")
 DEFINE_BOOL(serialization_statistics, false,
             "Collect statistics on serialized objects.")

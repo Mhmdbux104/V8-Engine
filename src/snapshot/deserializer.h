@@ -54,6 +54,7 @@ class V8_EXPORT_PRIVATE Deserializer : public SerializerDeserializer {
         deserializing_user_code_(deserializing_user_code),
         can_rehash_(false) {
     allocator()->DecodeReservation(data->Reservations());
+    PrintF("GET MAGIC NUMBER %d", data->GetMagicNumber());
     // We start the indices here at 1, so that we can distinguish between an
     // actual index and a nullptr in a deserialized object requiring fix-up.
     off_heap_backing_stores_.push_back(nullptr);
