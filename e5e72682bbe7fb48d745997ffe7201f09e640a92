@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "75668167_ba16c007",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-07-23T15:12:59Z",
+      "side": 1,
+      "message": "Adding to this, I created a CL that does the equivalent of this one but in simplified operator reducer: https://chromium-review.googlesource.com/c/v8/v8/+/1714878\nI think it is a better and more concise solution. Georg WDYT?",
+      "parentUuid": "89b64605_c8e4aa20",
+      "revId": "e5e72682bbe7fb48d745997ffe7201f09e640a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92ec3f96_3aa5f92b",
         "filename": "src/compiler/backend/code-generator.cc",
         "patchSetId": 3
