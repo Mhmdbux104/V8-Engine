@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "79b92a43_a37ecefe",
+        "filename": "src/builtins/builtins-function-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-23T13:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "237d6fad_ce95240b",
+      "revId": "3f1f093df3a21e32f6f529d50b416724aec506ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "316c03b1_636a6980",
         "filename": "src/builtins/builtins-function-gen.cc",
         "patchSetId": 1
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "745b5a67_30f8de4b",
+        "filename": "src/builtins/builtins-function-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-23T13:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "316c03b1_636a6980",
+      "revId": "3f1f093df3a21e32f6f529d50b416724aec506ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7dd8ee6f_463d2099",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 1
@@ -68,6 +104,24 @@
       "revId": "3f1f093df3a21e32f6f529d50b416724aec506ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08d8f1ed_0979fe3e",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1552,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-23T13:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dd8ee6f_463d2099",
+      "revId": "3f1f093df3a21e32f6f529d50b416724aec506ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -106,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "baf6a170_954de9c9",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-23T13:38:25Z",
+      "side": 1,
+      "message": "I\u0027d agree with Georg, as the indices are normally 0-based and the counts 1-based. WDYT Jakob, should I still add a comment?",
+      "parentUuid": "403256cd_8e37d40f",
+      "revId": "3f1f093df3a21e32f6f529d50b416724aec506ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "09a21cab_9ad7310c",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 1
@@ -120,6 +192,24 @@
       "revId": "3f1f093df3a21e32f6f529d50b416724aec506ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e1033d5_ca601149",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-23T13:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09a21cab_9ad7310c",
+      "revId": "3f1f093df3a21e32f6f529d50b416724aec506ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
