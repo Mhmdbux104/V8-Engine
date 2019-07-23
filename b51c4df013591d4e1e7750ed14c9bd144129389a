@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5da0892b_cd9e8cdc",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-23T18:46:36Z",
+      "side": 1,
+      "message": "Can you please also move these two members after the id?",
+      "range": {
+        "startLine": 526,
+        "startChar": 1,
+        "endLine": 530,
+        "endChar": 53
+      },
+      "revId": "b51c4df013591d4e1e7750ed14c9bd144129389a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
