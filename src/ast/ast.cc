@@ -157,7 +157,8 @@ bool Expression::IsAccessorFunctionDefinition() const {
 VariableProxy::VariableProxy(Variable* var, int start_position)
     : Expression(start_position, kVariableProxy),
       raw_name_(var->raw_name()),
-      next_unresolved_(nullptr) {
+      next_unresolved_(nullptr),
+      initializer_position_(-1) {
   DCHECK(!var->is_this());
   bit_field_ |= IsAssignedField::encode(false) |
                 IsResolvedField::encode(false) |
@@ -179,6 +180,9 @@ void VariableProxy::BindTo(Variable* var) {
   set_is_resolved();
   var->set_is_used();
   if (is_assigned()) var->SetMaybeAssigned();
+  if (initializer_position_ >= 0) {
+    var->set_initializer_position(initializer_position_);
+  }
 }
 
 Assignment::Assignment(NodeType node_type, Token::Value op, Expression* target,

@@ -1567,6 +1567,11 @@ class VariableProxy final : public Expression {
     static VariableProxy** next(VariableProxy* t) { return filter(t->next()); }
   };
 
+  int initializer_position() { return initializer_position_; }
+  void set_initializer_position(int initializer_position) {
+    initializer_position_ = initializer_position;
+  }
+
  private:
   friend class AstNodeFactory;
 
@@ -1576,7 +1581,8 @@ class VariableProxy final : public Expression {
                 int start_position)
       : Expression(start_position, kVariableProxy),
         raw_name_(name),
-        next_unresolved_(nullptr) {
+        next_unresolved_(nullptr),
+        initializer_position_(-1) {
     DCHECK_NE(THIS_VARIABLE, variable_kind);
     bit_field_ |= IsAssignedField::encode(false) |
                   IsResolvedField::encode(false) |
@@ -1603,6 +1609,7 @@ class VariableProxy final : public Expression {
 
   V8_INLINE VariableProxy** next() { return &next_unresolved_; }
   VariableProxy* next_unresolved_;
+  int initializer_position_;
 
   friend base::ThreadedListTraits<VariableProxy>;
 };
