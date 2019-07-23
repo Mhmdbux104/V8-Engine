@@ -264,6 +264,30 @@
     },
     {
       "key": {
+        "uuid": "aeb300cc_e722bce0",
+        "filename": "src/base/platform/platform-freebsd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-23T17:45:29Z",
+      "side": 1,
+      "message": "Ok, let\u0027s take 4/3 as a heuristic that works in practice and document it so.\n\nPlease add a comment in the code:\n\n// Overallocate the buffer by 1/3 to account for concurrent kinfo_vmentry change.\n// 1/3 is an arbitrary constant that works in practice.\nnentries \u003d nentries * 4 / 3;\n\nBTW, I\u0027d also suggest renaming \"nentries\" to \"buffer_size\" and \"entries\" to \"buffer\". I leave that decision up to you.",
+      "parentUuid": "287f7453_a4384118",
+      "range": {
+        "startLine": 55,
+        "startChar": 26,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "cdd6cae7af6ed559a4dcdf1d720db1b3a33da13c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8a23890d_72b00d72",
         "filename": "src/base/platform/platform-freebsd.cc",
         "patchSetId": 2
