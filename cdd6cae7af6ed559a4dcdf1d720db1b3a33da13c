@@ -216,6 +216,30 @@
     },
     {
       "key": {
+        "uuid": "0b58f371_ba0c06d8",
+        "filename": "src/base/platform/platform-freebsd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-23T17:05:41Z",
+      "side": 1,
+      "message": "Let me write down how I understand the code, so that you can correct me:\n\n1) The first call of the sysctl gives us the estimated size of the buffer (nentries).\nThe documentation says the the estimated size is rounded up to be large enough for the second call [1]\n\n2) We increase the estimated size of the buffer by 1/3 and allocate the buffer.\n\n3) The second call of the sysctl fills the buffer or returns ENOMEM if the amount of data increased in the meantime and does not fit the buffer.\n\nMy question is why do we increase the estimated buffer size by 1/3 if sysctl already returns a good estimate that was rounded up?\n\n\n[1]: https://www.freebsd.org/cgi/man.cgi?query\u003dsysctl\u0026sektion\u003d3\u0026apropos\u003d0\u0026manpath\u003dFreeBSD+12.0-RELEASE+and+Ports",
+      "parentUuid": "0c4961e0_a2ed285a",
+      "range": {
+        "startLine": 55,
+        "startChar": 26,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "cdd6cae7af6ed559a4dcdf1d720db1b3a33da13c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8a23890d_72b00d72",
         "filename": "src/base/platform/platform-freebsd.cc",
         "patchSetId": 2
