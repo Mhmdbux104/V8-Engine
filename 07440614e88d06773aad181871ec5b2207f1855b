@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56e2dc21_9fe48f93",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2541,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-23T09:12:20Z",
+      "side": 1,
+      "message": "nit: this check is redundant. I think just doing \"continue\" here is simpler and fast enough.\n\nThinking about the logic a bit more, this would be the simplest way to express it IMO:\n\nwhile (live_ \u0026\u0026 data_.empty()) condvar_.Wait(\u0026mutex);\nif (!live_) return {};\nauto result \u003d ...",
+      "revId": "07440614e88d06773aad181871ec5b2207f1855b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0d228fa_b4222a04",
+        "filename": "src/d8/d8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-23T09:12:20Z",
+      "side": 1,
+      "message": "I would propose to rename this to something like \"data_available_\". This reads nice in both \"data_available_.Wait()\" and \"data_available_.Signal()\".",
+      "range": {
+        "startLine": 212,
+        "startChar": 26,
+        "endLine": 212,
+        "endChar": 34
+      },
+      "revId": "07440614e88d06773aad181871ec5b2207f1855b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
