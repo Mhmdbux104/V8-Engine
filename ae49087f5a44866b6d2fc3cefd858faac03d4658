@@ -22,6 +22,30 @@
       "revId": "ae49087f5a44866b6d2fc3cefd858faac03d4658",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85f7ca21_b6d297e7",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-23T15:33:51Z",
+      "side": 1,
+      "message": "Yes, because we also want to reset all code of all functions that had a feedback vector to Builtins::kCompileLazy.\n\nWithout IsOptimized || IsInterpreted we will miss functions sharing the same feedback vector once the first one of them clears the shared feedback_cell.",
+      "parentUuid": "24cbd448_d36c663a",
+      "range": {
+        "startLine": 823,
+        "startChar": 7,
+        "endLine": 823,
+        "endChar": 42
+      },
+      "revId": "ae49087f5a44866b6d2fc3cefd858faac03d4658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
