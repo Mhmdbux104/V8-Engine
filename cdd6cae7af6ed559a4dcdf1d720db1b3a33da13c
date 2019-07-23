@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "507b53ae_ddaa2abf",
+        "filename": "src/base/platform/platform-freebsd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1359388
+      },
+      "writtenOn": "2019-07-23T16:02:47Z",
+      "side": 1,
+      "message": "Every userland code does this, it is for the kinfo_vmentry entries basically.",
+      "parentUuid": "fe85e1bb_5aaea72d",
+      "range": {
+        "startLine": 55,
+        "startChar": 26,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "cdd6cae7af6ed559a4dcdf1d720db1b3a33da13c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8a23890d_72b00d72",
         "filename": "src/base/platform/platform-freebsd.cc",
         "patchSetId": 2
@@ -215,6 +239,30 @@
     },
     {
       "key": {
+        "uuid": "365ed007_52bc3f16",
+        "filename": "src/base/platform/platform-freebsd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1359388
+      },
+      "writtenOn": "2019-07-23T16:02:47Z",
+      "side": 1,
+      "message": "I really do not know here ... would it be safer it fails if there is ENOMEM ? because the *4 / 3 operation ensure there is enough room, otherwise ENOMEM in this context means no memory.",
+      "parentUuid": "fa318aa8_d9bb188c",
+      "range": {
+        "startLine": 57,
+        "startChar": 67,
+        "endLine": 57,
+        "endChar": 71
+      },
+      "revId": "cdd6cae7af6ed559a4dcdf1d720db1b3a33da13c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "63f40b5e_5cc1389c",
         "filename": "src/base/platform/platform-freebsd.cc",
         "patchSetId": 2
@@ -274,6 +322,30 @@
       "side": 1,
       "message": "Do you know why kvm_getvmmap does it? It seems that kvm_getvmmap does not trust the syscall.\nMaybe the syscall implemenation has a bug and returns invalid results sometimes?\n\nIf there is no known issue, then let\u0027s trust just the syscall and assert that the ssize not zero here?\n\nYou can assert with CHECK_NE(0, ssize) or DCHECK_NE(0, ssize). The former will be enabled in release mode too.\n\nIf the assert fires, we will revisit this.",
       "parentUuid": "41e74d8e_6c33f1cd",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 9
+      },
+      "revId": "cdd6cae7af6ed559a4dcdf1d720db1b3a33da13c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "681d30be_adf24a81",
+        "filename": "src/base/platform/platform-freebsd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1359388
+      },
+      "writtenOn": "2019-07-23T16:02:47Z",
+      "side": 1,
+      "message": "Ok that is an idea why not.",
+      "parentUuid": "ebd06572_213131f0",
       "range": {
         "startLine": 67,
         "startChar": 8,
