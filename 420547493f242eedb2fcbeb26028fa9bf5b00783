@@ -16,6 +16,24 @@
       "revId": "420547493f242eedb2fcbeb26028fa9bf5b00783",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62ca26e8_fe52cf73",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-07-23T14:15:13Z",
+      "side": 1,
+      "message": "I don\u0027t. I think it\u0027s fine to use the umbrella WeakRef bug for now. Updated to reference the umbrella bug",
+      "parentUuid": "b96cbd68_90469a3b",
+      "revId": "420547493f242eedb2fcbeb26028fa9bf5b00783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
