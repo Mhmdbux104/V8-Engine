@@ -143,6 +143,40 @@ Reduction SimplifiedOperatorReducer::Reduce(Node* node) {
       }
       break;
     }
+    case IrOpcode::kChangeTaggedSignedToCompressedSigned: {
+      DCHECK(COMPRESS_POINTERS_BOOL);
+      NodeMatcher m(node->InputAt(0));
+      if (m.IsChangeInt31ToTaggedSigned()) {
+        Node* new_node = graph()->NewNode(
+            simplified()->ChangeInt31ToCompressedSigned(), m.InputAt(0));
+        return Replace(new_node);
+      } else if (m.IsCheckedInt32ToTaggedSigned()) {
+        // Change the op to the compressed version.
+        NodeProperties::ChangeOp(
+            m.node(), simplified()->CheckedInt32ToCompressedSigned(
+                          CheckParametersOf(m.node()->op()).feedback()));
+
+        // For all other uses of the checked node, insert a decompression after
+        // the checked node to maintain consistency. We don't update effect and
+        // control since ChangeCompressedSignedToTaggedSigned doesn't have them.
+        for (int i = 0; i < NodeProperties::FirstControlIndex(m.node()); ++i) {
+          Node* use = m.node()->InputAt(i);
+          if (use != node) {
+            Node* new_node = graph()->NewNode(
+                machine()->ChangeCompressedSignedToTaggedSigned(), m.node());
+
+            for (int j = 0; j < NodeProperties::FirstControlIndex(use); ++j) {
+              if (use->InputAt(j) == m.node()) {
+                use->ReplaceInput(j, new_node);
+              }
+            }
+          }
+        }
+
+        return Replace(m.node());
+      }
+      break;
+    }
     case IrOpcode::kCheckedTaggedToInt32:
     case IrOpcode::kCheckedTaggedSignedToInt32: {
       NodeMatcher m(node->InputAt(0));
@@ -265,6 +299,10 @@ Graph* SimplifiedOperatorReducer::graph() const { return jsgraph()->graph(); }
 
 MachineOperatorBuilder* SimplifiedOperatorReducer::machine() const {
   return jsgraph()->machine();
+}
+
+SimplifiedOperatorBuilder* SimplifiedOperatorReducer::simplified() const {
+  return jsgraph()->simplified();
 }
 
 }  // namespace compiler
