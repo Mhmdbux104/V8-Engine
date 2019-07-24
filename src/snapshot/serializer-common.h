@@ -373,9 +373,9 @@ class Checksum {
     // access payload through an uintptr_t pointer later on; and some
     // architectures, e.g. arm, may generate instructions that expect correct
     // alignment. However, we do not control alignment for external snapshots.
-    // DCHECK(IsAligned(reinterpret_cast<intptr_t>(payload.begin()),
-    //                  kIntptrSize));
-    DCHECK(IsAligned(payload.length(), kIntptrSize));
+#if !defined(V8_SNAPSHOT_COMPRESSION)
+    DCHECK(IsAligned(reinterpret_cast<intptr_t>(payload.begin()), kIntptrSize));
+#endif
     const uintptr_t* cur = reinterpret_cast<const uintptr_t*>(payload.begin());
     const uintptr_t* end = cur + payload.length() / kIntptrSize;
     while (cur < end) {
