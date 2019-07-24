@@ -105,6 +105,24 @@
       "revId": "7c0d22b024df450436a281899c2a18d44be3160a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "510092ca_e5602820",
+        "filename": "src/compiler/decompression-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-07-24T20:06:58Z",
+      "side": 1,
+      "message": "The other option would be to make compressed store nodes act the same as compress nodes, and enable them to eliminate adjacent decompress nodes.",
+      "parentUuid": "c2ac3e71_06ffff52",
+      "revId": "7c0d22b024df450436a281899c2a18d44be3160a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
