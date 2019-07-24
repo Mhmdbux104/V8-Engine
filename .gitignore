@@ -65,6 +65,7 @@
 /third_party/googletest/src
 !/third_party/v8
 !/third_party/wasm-api
+!/third_party/zlib
 /tools/clang
 /tools/gcmole/gcmole-tools
 /tools/gcmole/gcmole-tools.tar.gz
