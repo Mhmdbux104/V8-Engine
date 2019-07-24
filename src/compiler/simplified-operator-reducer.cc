@@ -179,6 +179,17 @@ Reduction SimplifiedOperatorReducer::Reduce(Node* node) {
       }
       break;
     }
+    case IrOpcode::kCheckedTaggedToTaggedPointer: {
+      NodeMatcher m(node->InputAt(0));
+      if (m.IsChangeCompressedPointerToTaggedPointer()) {
+        // We need to wire control and effect since the Change node doesn't have
+        // it.
+        ReplaceWithValue(node, m.node(), NodeProperties::GetEffectInput(node),
+                         NodeProperties::GetControlInput(node));
+        return Changed(node);
+      }
+      break;
+    }
     case IrOpcode::kCheckIf: {
       HeapObjectMatcher m(node->InputAt(0));
       if (m.Is(factory()->true_value())) {
