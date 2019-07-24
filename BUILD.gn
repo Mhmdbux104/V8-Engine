@@ -201,6 +201,15 @@ if (host_cpu == "x64" &&
   v8_generator_toolchain = "//build/toolchain/linux:clang_x64"
 }
 
+# We reuse the snapshot toolchain for building torque and other generators to
+# avoid building v8_libbase on the host more than once. On mips with big endian,
+# the snapshot toolchain is the target toolchain and, hence, can't be used.
+v8_generator_toolchain = v8_snapshot_toolchain
+if (host_cpu == "x64" &&
+    (v8_current_cpu == "mips" || v8_current_cpu == "mips64")) {
+  v8_generator_toolchain = "//build/toolchain/linux:clang_x64"
+}
+
 # Derived defaults.
 if (v8_enable_verify_heap == "") {
   v8_enable_verify_heap = v8_enable_debugging_features
@@ -2835,6 +2844,8 @@ v8_source_set("v8_base_without_compiler") {
     "src/third_party/siphash/halfsiphash.cc",
     "src/third_party/siphash/halfsiphash.h",
     "src/third_party/utf8-decoder/utf8-decoder.h",
+    "src/third_party/zlib/compression_utils.cc",
+    "src/third_party/zlib/compression_utils.h",
     "src/tracing/trace-event.cc",
     "src/tracing/trace-event.h",
     "src/tracing/traced-value.cc",
@@ -3249,6 +3260,7 @@ v8_source_set("v8_base_without_compiler") {
     ":v8_shared_internal_headers",
     ":v8_version",
     "src/inspector:inspector",
+    "//third_party/zlib/",
   ]
 
   public_deps = [
