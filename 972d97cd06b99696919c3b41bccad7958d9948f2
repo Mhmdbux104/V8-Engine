@@ -16,6 +16,24 @@
       "revId": "972d97cd06b99696919c3b41bccad7958d9948f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea276968_676f5ca0",
+        "filename": "src/zone/zone.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-07-24T15:06:46Z",
+      "side": 1,
+      "message": "the data of the vector is allocated into the passed Zone, so the Vector has the same valid lifetime as the Zone. OwnedVector would need malloced data instead. We do this all over the place, I agree it\u0027s not ideal but fixing it would mean we\u0027d need to have something like a (debug-only) is-zone-still-alive check on the Vector.",
+      "parentUuid": "88ead52d_1aa920ce",
+      "revId": "972d97cd06b99696919c3b41bccad7958d9948f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
