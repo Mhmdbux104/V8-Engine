@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0953b6c_ed2c3b2e",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-07-24T14:47:53Z",
+      "side": 1,
+      "message": "Here\u0027s your problem: In a release build, this won\u0027t happen because DCHECKS are macroed out.",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 47
+      },
+      "revId": "aa2c3ac846b3fac6b81c5d563ef89a95a64d54cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
