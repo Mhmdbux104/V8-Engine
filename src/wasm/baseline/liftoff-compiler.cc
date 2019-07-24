@@ -1615,17 +1615,12 @@ class LiftoffCompiler {
     constexpr size_t kInputShift = 1;  // Input 0 is the call target.
     compiler::LinkageLocation param_loc =
         call_descriptor->GetInputLocation(kInputShift);
-    if (param_loc.IsRegister()) {
-      Register reg = Register::from_code(param_loc.AsRegister());
-      __ Move(LiftoffRegister(reg), LiftoffRegister(args[0]),
-              LiftoffAssembler::kWasmIntPtr);
-    } else {
-      DCHECK(param_loc.IsCallerFrameSlot());
-      LiftoffStackSlots stack_slots(&asm_);
-      stack_slots.Add(LiftoffAssembler::VarState(LiftoffAssembler::kWasmIntPtr,
-                                                 LiftoffRegister(args[0])));
-      stack_slots.Construct();
-    }
+    // Runtime calls take their arguments on the stack.
+    DCHECK(param_loc.IsCallerFrameSlot());
+    LiftoffStackSlots stack_slots(&asm_);
+    stack_slots.Add(LiftoffAssembler::VarState(LiftoffAssembler::kWasmIntPtr,
+                                               LiftoffRegister(args[0])));
+    stack_slots.Construct();
 
     // Set context to "no context" for the runtime call.
     __ TurboAssembler::Move(kContextRegister,
