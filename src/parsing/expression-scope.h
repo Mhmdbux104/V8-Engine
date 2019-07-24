@@ -173,6 +173,14 @@ class ExpressionScope {
     return IsInRange(type_, kParameterDeclaration, kLexicalDeclaration);
   }
 
+  int SetInitializers(int variable_index, int peek_position) {
+    if (CanBeExpression()) {
+      return AsExpressionParsingScope()->SetInitializers(variable_index,
+                                                         peek_position);
+    }
+    return variable_index;
+  }
+
  protected:
   enum ScopeType : uint8_t {
     // Expression or assignment target.
@@ -223,6 +231,7 @@ class ExpressionScope {
   bool CanBeExpression() const {
     return IsInRange(type_, kExpression, kMaybeAsyncArrowParameterDeclaration);
   }
+
   bool CanBeDeclaration() const {
     return IsInRange(type_, kMaybeArrowParameterDeclaration,
                      kLexicalDeclaration);
@@ -400,6 +409,7 @@ class ExpressionParsingScope : public ExpressionScope<Types> {
       ParserT* parser, ScopeType type = ExpressionScopeT::kExpression)
       : ExpressionScopeT(parser, type),
         variable_list_(parser->variable_buffer()),
+        initializer_list_(variable_list_.length(), -1),
         has_async_arrow_in_scope_chain_(
             type == ExpressionScopeT::kMaybeAsyncArrowParameterDeclaration ||
             (this->parent() && this->parent()->CanBeExpression() &&
@@ -476,6 +486,7 @@ class ExpressionParsingScope : public ExpressionScope<Types> {
       this->parser()->scope()->AddUnresolved(variable);
     }
     variable_list_.Add(variable);
+    initializer_list_.push_back(-1);
   }
 
   void MarkIdentifierAsAssigned() {
@@ -483,6 +494,19 @@ class ExpressionParsingScope : public ExpressionScope<Types> {
     // guaranteed that there's a variable in the list.
     if (variable_list_.length() == 0) return;
     variable_list_.at(variable_list_.length() - 1)->set_is_assigned();
+  }
+
+  int SetInitializers(int first_variable_index, int position) {
+    if (initializer_list_.empty()) return 0;
+
+    int end = static_cast<int>(initializer_list_.size() - 1);
+    // Loop backwards and abort as soon as we see one that's already set to
+    // avoid a loop on expressions like a,b,c,d,e,f,g (outside of an arrowhead).
+    for (int i = end; i >= first_variable_index && initializer_list_[i] < 0;
+         --i) {
+      initializer_list_[i] = position;
+    }
+    return end;
   }
 
  protected:
@@ -497,6 +521,7 @@ class ExpressionParsingScope : public ExpressionScope<Types> {
   void ValidatePattern() { Validate(kPatternIndex); }
 
   ScopedPtrList<VariableProxy>* variable_list() { return &variable_list_; }
+  const std::vector<int>& initializer_list() { return initializer_list_; }
 
  private:
   friend class AccumulationScope<Types>;
@@ -543,6 +568,7 @@ class ExpressionParsingScope : public ExpressionScope<Types> {
 #endif
 
   ScopedPtrList<VariableProxy> variable_list_;
+  std::vector<int> initializer_list_;
   MessageTemplate messages_[kNumberOfErrors];
   Scanner::Location locations_[kNumberOfErrors];
   bool has_async_arrow_in_scope_chain_;
@@ -683,21 +709,25 @@ class ArrowHeadParsingScope : public ExpressionParsingScope<Types> {
     VariableKind kind = PARAMETER_VARIABLE;
     VariableMode mode =
         has_simple_parameter_list_ ? VariableMode::kVar : VariableMode::kLet;
+    int i = 0;
     for (VariableProxy* proxy : *this->variable_list()) {
       bool was_added;
-      this->parser()->DeclareAndBindVariable(
+      Variable* var = this->parser()->DeclareAndBindVariable(
           proxy, kind, mode, Variable::DefaultInitializationFlag(mode), result,
           &was_added, proxy->position());
       if (!was_added) {
         ExpressionScope<Types>::Report(proxy->location(),
                                        MessageTemplate::kParamDupe);
       }
+      var->set_initializer_position(this->initializer_list()[i++]);
     }
 
-    int initializer_position = this->parser()->end_position();
+#ifdef DEBUG
     for (auto declaration : *result->declarations()) {
-      declaration->var()->set_initializer_position(initializer_position);
+      DCHECK_GE(declaration->var()->initializer_position(), 0);
     }
+#endif  // DEBUG
+
     if (uses_this_) result->UsesThis();
     return result;
   }

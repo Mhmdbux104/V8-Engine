@@ -1092,11 +1092,12 @@ class PreParser : public ParserBase<PreParser> {
     return DeclareVariableName(name, mode, scope, was_added, position, kind);
   }
 
-  void DeclareAndBindVariable(const VariableProxy* proxy, VariableKind kind,
-                              VariableMode mode, InitializationFlag init,
-                              Scope* scope, bool* was_added, int position) {
-    DeclareVariableName(proxy->raw_name(), mode, scope, was_added, position,
-                        kind);
+  Variable* DeclareAndBindVariable(const VariableProxy* proxy,
+                                   VariableKind kind, VariableMode mode,
+                                   InitializationFlag init, Scope* scope,
+                                   bool* was_added, int position) {
+    return DeclareVariableName(proxy->raw_name(), mode, scope, was_added,
+                               position, kind);
     // Don't bother actually binding the proxy.
   }
 
