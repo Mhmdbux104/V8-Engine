@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b5ca35ee_67417989",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-07-24T13:24:07Z",
+      "side": 1,
+      "message": "Done.\n\nCreated an InsertCheckedFloat64ToInt32 and updated the TaggedSigned ones. This one needed to have an InsertConversion because it needs the use_node to wire correctly effect and control. I moved it inside an auxiliary though to have it encapsulated.",
+      "parentUuid": "d3cad78e_936ed186",
+      "range": {
+        "startLine": 686,
+        "startChar": 5,
+        "endLine": 694,
+        "endChar": 77
+      },
+      "revId": "d13f4e814829289ea57d7dceeebbd50592748af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0896a19_f5cb9336",
         "filename": "src/compiler/representation-change.cc",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "d13f4e814829289ea57d7dceeebbd50592748af2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90d2890e_5a6ed171",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-07-24T13:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0896a19_f5cb9336",
+      "range": {
+        "startLine": 714,
+        "startChar": 5,
+        "endLine": 714,
+        "endChar": 9
+      },
+      "revId": "d13f4e814829289ea57d7dceeebbd50592748af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
