@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fdf0055_f52e99d4",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-24T09:47:35Z",
+      "side": 1,
+      "message": "Huh, does this fix \u0027undefined symbol: v8::internal::JSFunction::kLengthDescriptorIndex\u0027?",
+      "revId": "3b93f17a96c31a61b7dd8fdce635a056f8936d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
