@@ -34,6 +34,24 @@
       "revId": "972d97cd06b99696919c3b41bccad7958d9948f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cc1670d9_e5116bf0",
+        "filename": "src/zone/zone.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-24T15:32:14Z",
+      "side": 1,
+      "message": "Oh, true. I saw the {NewArray} call and didn\u0027t realize that it allocates inside the zone. Thanks for clarifying!",
+      "parentUuid": "ea276968_676f5ca0",
+      "revId": "972d97cd06b99696919c3b41bccad7958d9948f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
