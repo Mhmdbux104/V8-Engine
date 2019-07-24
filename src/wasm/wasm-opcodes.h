@@ -266,7 +266,7 @@ bool IsJSCompatibleSignature(const FunctionSig* sig, bool hasBigIntFeature);
   V(S128LoadMem, 0xfd00, s_i)      \
   V(S128StoreMem, 0xfd01, v_is)
 
-#define FOREACH_SIMD_MASK_OPERAND_OPCODE(V) V(S8x16Shuffle, 0xfd03, s_ss)
+#define FOREACH_SIMD_MASK_OPERAND_OPCODE(V) V(S8x16Shuffle, 0xfdc1, s_ss)
 
 #define FOREACH_SIMD_0_OPERAND_OPCODE(V) \
   V(I8x16Splat, 0xfd04, s_i)             \
