@@ -105,6 +105,24 @@
       "revId": "3b93f17a96c31a61b7dd8fdce635a056f8936d0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5880a5f_11f89527",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-24T12:43:01Z",
+      "side": 1,
+      "message": "Offline discussion: this looks like possibly a ThinLTO bug. Maybe related to https://crbug.com/686980?\n\nUsing i::Max as a workaround for now SGTM.",
+      "parentUuid": "f015533f_e9a87f0c",
+      "revId": "3b93f17a96c31a61b7dd8fdce635a056f8936d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
