@@ -51,6 +51,24 @@
       "revId": "3b93f17a96c31a61b7dd8fdce635a056f8936d0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d1a78bd_4e6f6bf9",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-24T10:35:42Z",
+      "side": 1,
+      "message": "That seems kinda coincidental.. Does adding V8_EXPORT_PRIVATE (to kLengthDescriptor and the other one) help?",
+      "parentUuid": "43fdba46_de093b65",
+      "revId": "3b93f17a96c31a61b7dd8fdce635a056f8936d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
