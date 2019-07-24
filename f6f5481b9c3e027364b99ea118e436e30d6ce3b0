@@ -16,6 +16,24 @@
       "revId": "f6f5481b9c3e027364b99ea118e436e30d6ce3b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8591bd09_782374aa",
+        "filename": "src/execution/messages.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-24T09:59:10Z",
+      "side": 1,
+      "message": "Huh, didn\u0027t know \u0027mutable\u0027 existed. No strong opinion either.",
+      "parentUuid": "c8a05289_f65f5379",
+      "revId": "f6f5481b9c3e027364b99ea118e436e30d6ce3b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
