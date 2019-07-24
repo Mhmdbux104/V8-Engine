@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "383ddf24_be3da914",
+        "filename": "src/builtins/builtins-function-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-24T06:38:01Z",
+      "side": 1,
+      "message": "Just wanted to point out this already gives you a TNode\u003cMap\u003e. If we change the type here we don\u0027t need the cast below. \n\nAlso note that \u0027UncheckedCast\u0027 differs from torque UnsafeCast. The former is really unchecked AFAIK so no type checks even in debug mode. Personally I never use it except when type checks are actually impossible.",
+      "revId": "7e8cb538abb5f9179c1ab08114594fb5d7e4a5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
