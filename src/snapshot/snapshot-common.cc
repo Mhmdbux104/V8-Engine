@@ -11,11 +11,14 @@
 #include "src/snapshot/partial-deserializer.h"
 #include "src/snapshot/read-only-deserializer.h"
 #include "src/snapshot/startup-deserializer.h"
+#include "src/third_party/zlib/compression_utils.h"
 #include "src/utils/memcopy.h"
 #include "src/utils/version.h"
 
 namespace v8 {
 namespace internal {
+
+std::string* temp = nullptr;
 
 #ifdef DEBUG
 bool Snapshot::SnapshotIsValid(const v8::StartupData* snapshot_blob) {
@@ -42,9 +45,17 @@ bool Snapshot::Initialize(Isolate* isolate) {
   const v8::StartupData* blob = isolate->snapshot_blob();
   CheckVersion(blob);
   CHECK(VerifyChecksum(blob));
-  Vector<const byte> startup_data = ExtractStartupData(blob);
+  std::string startup_string = ExtractStartupData(blob);
+  DCHECK(IsAligned(startup_string.size(), kPointerAlignment));
+  Vector<const byte> startup_data(
+      reinterpret_cast<const byte*>(startup_string.data()),
+      startup_string.size());
   SnapshotData startup_snapshot_data(startup_data);
-  Vector<const byte> read_only_data = ExtractReadOnlyData(blob);
+  std::string read_only_string = ExtractReadOnlyData(blob);
+  DCHECK(IsAligned(read_only_string.size(), kPointerAlignment));
+  Vector<const byte> read_only_data(
+      reinterpret_cast<const byte*>(read_only_string.data()),
+      read_only_string.size());
   SnapshotData read_only_snapshot_data(read_only_data);
   StartupDeserializer startup_deserializer(&startup_snapshot_data);
   ReadOnlyDeserializer read_only_deserializer(&read_only_snapshot_data);
@@ -71,8 +82,11 @@ MaybeHandle<Context> Snapshot::NewContextFromSnapshot(
 
   const v8::StartupData* blob = isolate->snapshot_blob();
   bool can_rehash = ExtractRehashability(blob);
-  Vector<const byte> context_data =
+  std::string context_string =
       ExtractContextData(blob, static_cast<uint32_t>(context_index));
+  Vector<const byte> context_data(
+      reinterpret_cast<const byte*>(context_string.data()),
+      context_string.size());
   SnapshotData snapshot_data(context_data);
 
   MaybeHandle<Context> maybe_result = PartialDeserializer::DeserializeContext(
@@ -119,17 +133,28 @@ v8::StartupData Snapshot::CreateSnapshotBlob(
     const SnapshotData* startup_snapshot,
     const SnapshotData* read_only_snapshot,
     const std::vector<SnapshotData*>& context_snapshots, bool can_be_rehashed) {
+  std::string startup_string;
+  bool success = GzipCompress(startup_snapshot->RawData(), &startup_string);
+  DCHECK(success);
+  std::string read_only_string;
+  success = GzipCompress(read_only_snapshot->RawData(), &read_only_string);
+  DCHECK(success);
+
   uint32_t num_contexts = static_cast<uint32_t>(context_snapshots.size());
+
+  std::vector<std::string> context_strings(context_snapshots.size());
+  for (uint32_t i = 0; i < num_contexts; i++) {
+    SnapshotData* context_snapshot = context_snapshots[i];
+    success = GzipCompress(context_snapshot->RawData(), &context_strings[i]);
+    DCHECK(success);
+  }
   uint32_t startup_snapshot_offset = StartupSnapshotOffset(num_contexts);
   uint32_t total_length = startup_snapshot_offset;
-  DCHECK(IsAligned(total_length, kPointerAlignment));
-  total_length += static_cast<uint32_t>(startup_snapshot->RawData().length());
-  DCHECK(IsAligned(total_length, kPointerAlignment));
-  total_length += static_cast<uint32_t>(read_only_snapshot->RawData().length());
-  DCHECK(IsAligned(total_length, kPointerAlignment));
-  for (const auto context_snapshot : context_snapshots) {
-    total_length += static_cast<uint32_t>(context_snapshot->RawData().length());
-    DCHECK(IsAligned(total_length, kPointerAlignment));
+  total_length += static_cast<uint32_t>(startup_string.size());
+  total_length += static_cast<uint32_t>(read_only_string.size());
+  for (const auto context_string : context_strings) {
+    total_length += context_string.size();
+    // DCHECK(IsAligned(total_length, kPointerAlignment));
   }
 
   ProfileDeserialization(read_only_snapshot, startup_snapshot,
@@ -149,10 +174,9 @@ v8::StartupData Snapshot::CreateSnapshotBlob(
 
   // Startup snapshot (isolate-specific data).
   uint32_t payload_offset = startup_snapshot_offset;
-  uint32_t payload_length =
-      static_cast<uint32_t>(startup_snapshot->RawData().length());
+  uint32_t payload_length = static_cast<uint32_t>(startup_string.size());
   CopyBytes(data + payload_offset,
-            reinterpret_cast<const char*>(startup_snapshot->RawData().begin()),
+            reinterpret_cast<const char*>(startup_string.data()),
             payload_length);
   if (FLAG_profile_deserialization) {
     PrintF("Snapshot blob consists of:\n%10d bytes in %d chunks for startup\n",
@@ -163,11 +187,10 @@ v8::StartupData Snapshot::CreateSnapshotBlob(
 
   // Read-only.
   SetHeaderValue(data, kReadOnlyOffsetOffset, payload_offset);
-  payload_length = read_only_snapshot->RawData().length();
-  CopyBytes(
-      data + payload_offset,
-      reinterpret_cast<const char*>(read_only_snapshot->RawData().begin()),
-      payload_length);
+  payload_length = read_only_string.size();
+  CopyBytes(data + payload_offset,
+            reinterpret_cast<const char*>(read_only_string.data()),
+            payload_length);
   if (FLAG_profile_deserialization) {
     PrintF("%10d bytes for read-only\n", payload_length);
   }
@@ -176,13 +199,12 @@ v8::StartupData Snapshot::CreateSnapshotBlob(
   // Partial snapshots (context-specific data).
   for (uint32_t i = 0; i < num_contexts; i++) {
     SetHeaderValue(data, ContextSnapshotOffsetOffset(i), payload_offset);
-    SnapshotData* context_snapshot = context_snapshots[i];
-    payload_length = context_snapshot->RawData().length();
-    CopyBytes(
-        data + payload_offset,
-        reinterpret_cast<const char*>(context_snapshot->RawData().begin()),
-        payload_length);
+    payload_length = context_strings[i].size();
+    CopyBytes(data + payload_offset,
+              reinterpret_cast<const char*>(context_strings[i].data()),
+              payload_length);
     if (FLAG_profile_deserialization) {
+      SnapshotData* context_snapshot = context_snapshots[i];
       PrintF("%10d bytes in %d chunks for context #%d\n", payload_length,
              static_cast<uint32_t>(context_snapshot->Reservations().size()), i);
     }
@@ -236,18 +258,21 @@ bool Snapshot::ExtractRehashability(const v8::StartupData* data) {
 }
 
 namespace {
-Vector<const byte> ExtractData(const v8::StartupData* snapshot,
-                               uint32_t start_offset, uint32_t end_offset) {
+std::string ExtractData(const v8::StartupData* snapshot, uint32_t start_offset,
+                        uint32_t end_offset) {
   CHECK_LT(start_offset, end_offset);
   CHECK_LT(end_offset, snapshot->raw_size);
   uint32_t length = end_offset - start_offset;
-  const byte* data =
-      reinterpret_cast<const byte*>(snapshot->data + start_offset);
-  return Vector<const byte>(data, length);
+
+  std::string temp_string(snapshot->data + start_offset, length);
+  std::string output;
+  bool success = GzipUncompress(temp_string, &output);
+  CHECK(success);
+  return output;
 }
 }  // namespace
 
-Vector<const byte> Snapshot::ExtractStartupData(const v8::StartupData* data) {
+std::string Snapshot::ExtractStartupData(const v8::StartupData* data) {
   DCHECK(SnapshotIsValid(data));
 
   uint32_t num_contexts = ExtractNumContexts(data);
@@ -255,15 +280,15 @@ Vector<const byte> Snapshot::ExtractStartupData(const v8::StartupData* data) {
                      GetHeaderValue(data, kReadOnlyOffsetOffset));
 }
 
-Vector<const byte> Snapshot::ExtractReadOnlyData(const v8::StartupData* data) {
+std::string Snapshot::ExtractReadOnlyData(const v8::StartupData* data) {
   DCHECK(SnapshotIsValid(data));
 
   return ExtractData(data, GetHeaderValue(data, kReadOnlyOffsetOffset),
                      GetHeaderValue(data, ContextSnapshotOffsetOffset(0)));
 }
 
-Vector<const byte> Snapshot::ExtractContextData(const v8::StartupData* data,
-                                                uint32_t index) {
+std::string Snapshot::ExtractContextData(const v8::StartupData* data,
+                                         uint32_t index) {
   uint32_t num_contexts = ExtractNumContexts(data);
   CHECK_LT(index, num_contexts);
 
@@ -276,10 +301,12 @@ Vector<const byte> Snapshot::ExtractContextData(const v8::StartupData* data,
     CHECK_LT(next_context_offset, data->raw_size);
   }
 
-  const byte* context_data =
-      reinterpret_cast<const byte*>(data->data + context_offset);
   uint32_t context_length = next_context_offset - context_offset;
-  return Vector<const byte>(context_data, context_length);
+  std::string temp_string(data->data + context_offset, context_length);
+  std::string output;
+  bool success = GzipUncompress(temp_string, &output);
+  CHECK(success);
+  return output;
 }
 
 void Snapshot::CheckVersion(const v8::StartupData* data) {
