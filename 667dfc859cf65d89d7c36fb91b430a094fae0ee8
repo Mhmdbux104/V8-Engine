@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a73baea3_87db6845",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5077,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-24T08:58:26Z",
+      "side": 1,
+      "message": "Is this change intended? This disables caching of the undefined value, right?",
+      "revId": "667dfc859cf65d89d7c36fb91b430a094fae0ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acce5822_474b062e",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1635,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-07-24T08:58:26Z",
+      "side": 1,
+      "message": "At first this looked incorrect, since we need to ensure that register arguments stay in place. On closer inspection, it turns out that our runtime calls always receive the argument (exactly one in Liftoff) via the stack anyway. I will upload a CL to remove the dead code above (handling register arguments).\n\nAnyway, we could add a short comment here, like \"// All cache registers are spilled and there are no register arguments.\".",
+      "revId": "667dfc859cf65d89d7c36fb91b430a094fae0ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
