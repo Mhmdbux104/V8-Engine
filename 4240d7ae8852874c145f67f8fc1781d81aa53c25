@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "3eda4a8e_8602f066",
+        "filename": "src/compiler/simplified-operator-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-07-24T09:00:26Z",
+      "side": 1,
+      "message": "...-\u003eUseCount() \u003d\u003d 1 ?",
+      "range": {
+        "startLine": 157,
+        "startChar": 35,
+        "endLine": 157,
+        "endChar": 38
+      },
+      "revId": "4240d7ae8852874c145f67f8fc1781d81aa53c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "70a58aa7_62bf2bc9",
         "filename": "src/compiler/simplified-operator-reducer.cc",
         "patchSetId": 3
@@ -36,6 +59,23 @@
         "endLine": 163,
         "endChar": 42
       },
+      "revId": "4240d7ae8852874c145f67f8fc1781d81aa53c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ef6daf9_04ff06e8",
+        "filename": "src/compiler/simplified-operator-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-07-24T09:00:26Z",
+      "side": 1,
+      "message": "Is it really necessary to clone the IsCheckedInt32ToTaggedSigned node? Then we have two checked conversions, no? Can\u0027t we just modify the IsCheckedInt32ToTaggedSigned in-place and put additional decompress nodes on all the other value-use edges?",
       "revId": "4240d7ae8852874c145f67f8fc1781d81aa53c25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
