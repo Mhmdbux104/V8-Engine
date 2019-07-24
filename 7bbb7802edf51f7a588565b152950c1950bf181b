@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5557e1bb_172d5190",
+        "filename": "src/codegen/safepoint-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-24T09:11:56Z",
+      "side": 1,
+      "message": "nit: It looks like this field is dead now. Could we remove it?",
+      "range": {
+        "startLine": 212,
+        "startChar": 9,
+        "endLine": 212,
+        "endChar": 29
+      },
+      "revId": "7bbb7802edf51f7a588565b152950c1950bf181b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7d90dab_909c460b",
+        "filename": "src/compiler/backend/code-generator-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-24T09:11:56Z",
+      "side": 1,
+      "message": "nit: It looks like this is used for lazy deopts as well now. Lets update the comment. Also, it might make sense to briefly (just in one sentence) explain the meaning of the {emitted} field, to make sure readers understand that some deopt exits are emitted contiguous at the end of the code.",
+      "range": {
+        "startLine": 179,
+        "startChar": 3,
+        "endLine": 179,
+        "endChar": 28
+      },
+      "revId": "7bbb7802edf51f7a588565b152950c1950bf181b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d55cd6ac_d82f9f4c",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-24T09:11:56Z",
+      "side": 1,
+      "message": "suggestion: Instead of emitting a reloc info for this point, we could also just store the relative offset within the instruction at this point and then safe it into the {DeoptimizationData} that will be attached to the code object later in {GenerateDeoptimizationData}. I don\u0027t think it makes much difference in terms of size or performance, but I have the feeling it is somewhat simpler. WDYT?",
+      "range": {
+        "startLine": 283,
+        "startChar": 8,
+        "endLine": 283,
+        "endChar": 61
+      },
+      "revId": "7bbb7802edf51f7a588565b152950c1950bf181b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "685ecc5d_9c704107",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-24T09:11:56Z",
+      "side": 1,
+      "message": "suggestion: This assumes that the {from_} address always points to the address right after the deopt exit (i.e. the call is the very last instruction in the deopt exit without any padding). For additional safety we could {DCHECK_EQ(0, offset % kDeoptExitSize)} to double-check this assumption after the computation.",
+      "range": {
+        "startLine": 519,
+        "startChar": 34,
+        "endLine": 519,
+        "endChar": 70
+      },
+      "revId": "7bbb7802edf51f7a588565b152950c1950bf181b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
