@@ -16,6 +16,24 @@
       "revId": "17950f7fea2b3ba6e1aeb3c91a3365b9133d2926",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "775e9ba9_6efddb43",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1304487
+      },
+      "writtenOn": "2019-07-24T08:28:09Z",
+      "side": 1,
+      "message": "Considering that WasmModule stands for decoded module, it\u0027s more reasonable to move it to NativeModule. As this move brings little modification of the whole patch, I\u0027d like incorporate this suggestion and others from Yang in next version of CL. Thanks!",
+      "parentUuid": "fed6679d_4508a03d",
+      "revId": "17950f7fea2b3ba6e1aeb3c91a3365b9133d2926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
