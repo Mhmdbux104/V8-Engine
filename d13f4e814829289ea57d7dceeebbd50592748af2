@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3cad78e_936ed186",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-07-24T08:45:06Z",
+      "side": 1,
+      "message": "Please only assign op once for the final insert conversion in the end, and use local variables for the other cases. Also note that there are helpers InsertChangeFloat64ToInt32, InsertChangeFloat64ToInt32 can\u0027t you use these here?\n\nI realize that the GetTaggedSignedRepresentationFor also re-assigns op, this is where you might have gotten it from.",
+      "range": {
+        "startLine": 686,
+        "startChar": 5,
+        "endLine": 694,
+        "endChar": 77
+      },
+      "revId": "d13f4e814829289ea57d7dceeebbd50592748af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0896a19_f5cb9336",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-07-24T08:45:06Z",
+      "side": 1,
+      "message": "Local Variable please",
+      "range": {
+        "startLine": 714,
+        "startChar": 5,
+        "endLine": 714,
+        "endChar": 9
+      },
+      "revId": "d13f4e814829289ea57d7dceeebbd50592748af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
