@@ -16,6 +16,24 @@
       "revId": "eff0553a662c348af6daf95d6d6095611dc595c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fdbfc56_b5383daa",
+        "filename": "src/compiler/simplified-operator-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-07-24T14:10:21Z",
+      "side": 1,
+      "message": "We are not \"undoing\" the compression since we are not compressing in the first place. We are making the decompression explicit. Updated the comment to reflect this.",
+      "parentUuid": "5f38ff6e_f20a0a2f",
+      "revId": "eff0553a662c348af6daf95d6d6095611dc595c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
