@@ -7,7 +7,7 @@ import("../gni/v8.gni")
 
 group("gn_all") {
   testonly = true
-
+  idk = true
   data_deps = [
     ":v8_check_static_initializers",
     "gcmole:v8_run_gcmole",
