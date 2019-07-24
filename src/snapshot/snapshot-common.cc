@@ -11,11 +11,14 @@
 #include "src/snapshot/partial-deserializer.h"
 #include "src/snapshot/read-only-deserializer.h"
 #include "src/snapshot/startup-deserializer.h"
+#include "src/third_party/zlib/compression_utils.h"
 #include "src/utils/memcopy.h"
 #include "src/utils/version.h"
 
 namespace v8 {
 namespace internal {
+
+std::string* temp = nullptr;
 
 #ifdef DEBUG
 bool Snapshot::SnapshotIsValid(const v8::StartupData* snapshot_blob) {
@@ -42,16 +45,28 @@ bool Snapshot::Initialize(Isolate* isolate) {
   const v8::StartupData* blob = isolate->snapshot_blob();
   CheckVersion(blob);
   CHECK(VerifyChecksum(blob));
-  Vector<const byte> startup_data = ExtractStartupData(blob);
+  std::string startup_string = ExtractStartupData(blob);
+  Vector<const byte> startup_data(
+      reinterpret_cast<const byte*>(startup_string.data()),
+      startup_string.size());
   SnapshotData startup_snapshot_data(startup_data);
-  Vector<const byte> read_only_data = ExtractReadOnlyData(blob);
+  std::string read_only_string = ExtractReadOnlyData(blob);
+  Vector<const byte> read_only_data(
+      reinterpret_cast<const byte*>(read_only_string.data()),
+      read_only_string.size());
   SnapshotData read_only_snapshot_data(read_only_data);
+  PrintF("READ ONLY");
   StartupDeserializer startup_deserializer(&startup_snapshot_data);
+  PrintF("DEseralize");
   ReadOnlyDeserializer read_only_deserializer(&read_only_snapshot_data);
+  PrintF("Desalizsaralize 2");
   startup_deserializer.SetRehashability(ExtractRehashability(blob));
+  PrintF("REHASDASD");
   read_only_deserializer.SetRehashability(ExtractRehashability(blob));
+  PrintF("RERAHASDSAAs");
   bool success =
       isolate->InitWithSnapshot(&read_only_deserializer, &startup_deserializer);
+  PrintF("FINISHED DINIT");
   if (FLAG_profile_deserialization) {
     double ms = timer.Elapsed().InMillisecondsF();
     int bytes = startup_data.length();
@@ -119,17 +134,24 @@ v8::StartupData Snapshot::CreateSnapshotBlob(
     const SnapshotData* startup_snapshot,
     const SnapshotData* read_only_snapshot,
     const std::vector<SnapshotData*>& context_snapshots, bool can_be_rehashed) {
+  std::string startup_string;
+  bool success = GzipCompress(startup_snapshot->RawData(), &startup_string);
+  DCHECK(success);
+  std::string read_only_string;
+  success = GzipCompress(read_only_snapshot->RawData(), &read_only_string);
+  DCHECK(success);
+
   uint32_t num_contexts = static_cast<uint32_t>(context_snapshots.size());
   uint32_t startup_snapshot_offset = StartupSnapshotOffset(num_contexts);
   uint32_t total_length = startup_snapshot_offset;
-  DCHECK(IsAligned(total_length, kPointerAlignment));
-  total_length += static_cast<uint32_t>(startup_snapshot->RawData().length());
-  DCHECK(IsAligned(total_length, kPointerAlignment));
-  total_length += static_cast<uint32_t>(read_only_snapshot->RawData().length());
-  DCHECK(IsAligned(total_length, kPointerAlignment));
+  // DCHECK(IsAligned(total_length, kPointerAlignment));
+  total_length += static_cast<uint32_t>(startup_string.size());
+  // DCHECK(IsAligned(total_length, kPointerAlignment));
+  total_length += static_cast<uint32_t>(read_only_string.size());
+  // DCHECK(IsAligned(total_length, kPointerAlignment));
   for (const auto context_snapshot : context_snapshots) {
     total_length += static_cast<uint32_t>(context_snapshot->RawData().length());
-    DCHECK(IsAligned(total_length, kPointerAlignment));
+    // DCHECK(IsAligned(total_length, kPointerAlignment));
   }
 
   ProfileDeserialization(read_only_snapshot, startup_snapshot,
@@ -149,10 +171,9 @@ v8::StartupData Snapshot::CreateSnapshotBlob(
 
   // Startup snapshot (isolate-specific data).
   uint32_t payload_offset = startup_snapshot_offset;
-  uint32_t payload_length =
-      static_cast<uint32_t>(startup_snapshot->RawData().length());
+  uint32_t payload_length = static_cast<uint32_t>(startup_string.size());
   CopyBytes(data + payload_offset,
-            reinterpret_cast<const char*>(startup_snapshot->RawData().begin()),
+            reinterpret_cast<const char*>(startup_string.data()),
             payload_length);
   if (FLAG_profile_deserialization) {
     PrintF("Snapshot blob consists of:\n%10d bytes in %d chunks for startup\n",
@@ -163,11 +184,10 @@ v8::StartupData Snapshot::CreateSnapshotBlob(
 
   // Read-only.
   SetHeaderValue(data, kReadOnlyOffsetOffset, payload_offset);
-  payload_length = read_only_snapshot->RawData().length();
-  CopyBytes(
-      data + payload_offset,
-      reinterpret_cast<const char*>(read_only_snapshot->RawData().begin()),
-      payload_length);
+  payload_length = read_only_string.size();
+  CopyBytes(data + payload_offset,
+            reinterpret_cast<const char*>(read_only_string.data()),
+            payload_length);
   if (FLAG_profile_deserialization) {
     PrintF("%10d bytes for read-only\n", payload_length);
   }
@@ -190,9 +210,13 @@ v8::StartupData Snapshot::CreateSnapshotBlob(
   }
 
   DCHECK_EQ(total_length, payload_offset);
+  PrintF("LENGTH IS %d", total_length);
   v8::StartupData result = {data, static_cast<int>(total_length)};
 
   Checksum checksum(ChecksummedContent(&result));
+  PrintF("CHECKSUMMM");
+  PrintF("%d", checksum.a());
+  PrintF("%d", checksum.b());
   SetHeaderValue(data, kChecksumPartAOffset, checksum.a());
   SetHeaderValue(data, kChecksumPartBOffset, checksum.b());
 
@@ -236,30 +260,43 @@ bool Snapshot::ExtractRehashability(const v8::StartupData* data) {
 }
 
 namespace {
-Vector<const byte> ExtractData(const v8::StartupData* snapshot,
-                               uint32_t start_offset, uint32_t end_offset) {
+// Vector<const byte> ExtractData(const v8::StartupData* snapshot,
+//                                uint32_t start_offset, uint32_t end_offset
+//                               ) {
+//   CHECK_LT(start_offset, end_offset);
+//   CHECK_LT(end_offset, snapshot->raw_size);
+//   uint32_t length = end_offset - start_offset;
+//   const byte* data =
+//       reinterpret_cast<const byte*>(snapshot->data + start_offset);
+//   return Vector<const byte>(data, length);
+// }
+
+std::string ExtractDataGzip(const v8::StartupData* snapshot,
+                            uint32_t start_offset, uint32_t end_offset) {
   CHECK_LT(start_offset, end_offset);
   CHECK_LT(end_offset, snapshot->raw_size);
   uint32_t length = end_offset - start_offset;
-  const byte* data =
-      reinterpret_cast<const byte*>(snapshot->data + start_offset);
-  return Vector<const byte>(data, length);
+
+  std::string temp_string(snapshot->data + start_offset, length);
+  std::string output;
+  DCHECK(GzipUncompress(temp_string, &output));
+  return output;
 }
 }  // namespace
 
-Vector<const byte> Snapshot::ExtractStartupData(const v8::StartupData* data) {
+std::string Snapshot::ExtractStartupData(const v8::StartupData* data) {
   DCHECK(SnapshotIsValid(data));
 
   uint32_t num_contexts = ExtractNumContexts(data);
-  return ExtractData(data, StartupSnapshotOffset(num_contexts),
-                     GetHeaderValue(data, kReadOnlyOffsetOffset));
+  return ExtractDataGzip(data, StartupSnapshotOffset(num_contexts),
+                         GetHeaderValue(data, kReadOnlyOffsetOffset));
 }
 
-Vector<const byte> Snapshot::ExtractReadOnlyData(const v8::StartupData* data) {
+std::string Snapshot::ExtractReadOnlyData(const v8::StartupData* data) {
   DCHECK(SnapshotIsValid(data));
 
-  return ExtractData(data, GetHeaderValue(data, kReadOnlyOffsetOffset),
-                     GetHeaderValue(data, ContextSnapshotOffsetOffset(0)));
+  return ExtractDataGzip(data, GetHeaderValue(data, kReadOnlyOffsetOffset),
+                         GetHeaderValue(data, ContextSnapshotOffsetOffset(0)));
 }
 
 Vector<const byte> Snapshot::ExtractContextData(const v8::StartupData* data,
@@ -313,7 +350,7 @@ SnapshotData::SnapshotData(const Serializer* serializer) {
   uint32_t padded_payload_offset = POINTER_SIZE_ALIGN(payload_offset);
   uint32_t size =
       padded_payload_offset + static_cast<uint32_t>(payload->size());
-  DCHECK(IsAligned(size, kPointerAlignment));
+  // DCHECK(IsAligned(size, kPointerAlignment));
 
   // Allocate backing store and create result data.
   AllocateData(size);

@@ -348,7 +348,12 @@ class SerializedData {
 
   void AllocateData(uint32_t size);
 
-  void SetMagicNumber() { SetHeaderValue(kMagicNumberOffset, kMagicNumber); }
+  void SetMagicNumber() {
+    PrintF("MAGIC NUMBER");
+    PrintF("%d\n", kMagicNumberOffset);
+    PrintF("%d\n", kMagicNumber);
+    SetHeaderValue(kMagicNumberOffset, kMagicNumber);
+  }
 
   byte* data_;
   uint32_t size_;
@@ -375,7 +380,7 @@ class Checksum {
     // alignment. However, we do not control alignment for external snapshots.
     // DCHECK(IsAligned(reinterpret_cast<intptr_t>(payload.begin()),
     //                  kIntptrSize));
-    DCHECK(IsAligned(payload.length(), kIntptrSize));
+    // DCHECK(IsAligned(payload.length(), kIntptrSize));
     const uintptr_t* cur = reinterpret_cast<const uintptr_t*>(payload.begin());
     const uintptr_t* end = cur + payload.length() / kIntptrSize;
     while (cur < end) {
