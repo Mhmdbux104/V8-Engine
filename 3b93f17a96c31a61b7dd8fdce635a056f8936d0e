@@ -123,6 +123,24 @@
       "revId": "3b93f17a96c31a61b7dd8fdce635a056f8936d0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44f8dc90_384fe947",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-07-24T12:43:45Z",
+      "side": 1,
+      "message": "Thanks, filed a new bug: https://bugs.chromium.org/p/chromium/issues/detail?id\u003d987219",
+      "parentUuid": "a5880a5f_11f89527",
+      "revId": "3b93f17a96c31a61b7dd8fdce635a056f8936d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
