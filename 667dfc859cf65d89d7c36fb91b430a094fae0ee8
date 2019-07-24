@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8e82e672_f8dba768",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5077,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-24T09:26:50Z",
+      "side": 1,
+      "message": "Done. Ooops, yeah, totally unintended, it was a leftover of some \"git stash\" dance I did locally. Thanks for catching.",
+      "parentUuid": "a73baea3_87db6845",
+      "revId": "667dfc859cf65d89d7c36fb91b430a094fae0ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "acce5822_474b062e",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "667dfc859cf65d89d7c36fb91b430a094fae0ee8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dc332bc_d727e396",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1635,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-24T09:26:50Z",
+      "side": 1,
+      "message": "Done. Makes sense.\n\nI initially thought that the {pinned} argument was dead anyways, but as per our offline discussion it is used on MIPS which I didn\u0027t check. Also, MIPS only seems to request a temp register when the {offset_reg} is given, which in this concrete case is {no_reg}.",
+      "parentUuid": "acce5822_474b062e",
+      "revId": "667dfc859cf65d89d7c36fb91b430a094fae0ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
