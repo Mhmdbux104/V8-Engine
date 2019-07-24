@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6504cd81_40cb6d7d",
+        "filename": "src/compiler/simplified-operator-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-07-24T11:16:13Z",
+      "side": 1,
+      "message": "I\u0027m confused why you\u0027re looking at the inputs of this node. Your comment is about its uses.",
+      "revId": "cdb0b5d529f9b4042f462b39a0821332ed234a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
