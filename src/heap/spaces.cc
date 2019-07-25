@@ -1800,6 +1800,14 @@ void PagedSpace::SetLinearAllocationArea(Address top, Address limit) {
   }
 }
 
+void PagedSpace::PrintAllocationsOrigins() {
+  PrintIsolate(
+      heap()->isolate(),
+      "Allocations Origins: GeneratedCode:%zu - Runtime:%zu - GC:%zu\n",
+      allocations_origins_[0], allocations_origins_[1],
+      allocations_origins_[2]);
+}
+
 void PagedSpace::DecreaseLimit(Address new_limit) {
   Address old_limit = limit();
   DCHECK_LE(top(), new_limit);
