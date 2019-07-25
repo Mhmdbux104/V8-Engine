@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a31997db_e310dea5",
+        "filename": "src/inspector/injected-script.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2019-07-25T02:28:47Z",
+      "side": 1,
+      "message": "I think we should only ignore wrap mode here, but keep it for the |wrappedValue| used as a \"result\". Otherwise, users will get objectId in result when asked for returnByValue, which is surprising.",
+      "revId": "9d57f3095fc0e613ce93d8e84765f377585528bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
