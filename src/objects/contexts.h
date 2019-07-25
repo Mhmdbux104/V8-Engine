@@ -42,6 +42,8 @@ enum ContextLookupFlags {
     async_function_promise_create)                                      \
   V(IS_ARRAYLIKE, JSFunction, is_arraylike)                             \
   V(GENERATOR_NEXT_INTERNAL, JSFunction, generator_next_internal)       \
+  V(ASYNC_MODULE_EVALUATE_INTERNAL, JSFunction,                         \
+    async_module_evaluate_internal)                                     \
   V(MAKE_ERROR_INDEX, JSFunction, make_error)                           \
   V(MAKE_RANGE_ERROR_INDEX, JSFunction, make_range_error)               \
   V(MAKE_SYNTAX_ERROR_INDEX, JSFunction, make_syntax_error)             \

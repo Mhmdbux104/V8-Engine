@@ -327,7 +327,9 @@ def PresubmitCheck(path):
                 "Only the last character of a rule key can be a wildcard")
         if basename in JS_TEST_PATHS  and '*' not in rule:
           _assert(any(os.path.exists(os.path.join(os.path.dirname(path),
-                                                  *(paths + [rule + ".js"])))
+                                     *(paths + [rule + ".js"]))) or
+                      os.path.exists(os.path.join(os.path.dirname(path),
+                                     *(paths + [rule + ".mjs"])))
                       for paths in JS_TEST_PATHS[basename]),
                   "missing file for %s test %s" % (basename, rule))
     return status["success"]
