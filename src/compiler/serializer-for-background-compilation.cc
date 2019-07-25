@@ -1037,11 +1037,14 @@ void SerializerForBackgroundCompilation::ProcessCallOrConstruct(
 
   environment()->accumulator_hints().Clear();
 
+  // For JSCallReducer::ReduceJSCall and JSCallReducer::ReduceJSConstruct.
   for (auto hint : callee.constants()) {
-    if (!hint->IsJSFunction()) continue;
+    if (!hint->IsJSFunction()) continue;  // XXX
 
     Handle<JSFunction> function = Handle<JSFunction>::cast(hint);
     Handle<SharedFunctionInfo> shared(function->shared(), broker()->isolate());
+
+    JSFunctionRef(broker(), function).Serialize();
 
     if (shared->IsApiFunction()) {
       ProcessApiCall(shared, arguments);
@@ -1058,6 +1061,7 @@ void SerializerForBackgroundCompilation::ProcessCallOrConstruct(
         arguments, with_spread));
   }
 
+  // For JSCallReducer::ReduceJSCall and JSCallReducer::ReduceJSConstruct.
   for (auto hint : callee.function_blueprints()) {
     Handle<SharedFunctionInfo> shared = hint.shared();
 
@@ -1452,14 +1456,18 @@ SerializerForBackgroundCompilation::ProcessFeedbackMapsForNamedAccess(
 
     // TODO(turbofan): We want to take receiver hints into account as well,
     // not only the feedback maps.
+
     // For JSNativeContextSpecialization::InlinePropertySetterCall
     // and InlinePropertyGetterCall.
     if (info.IsAccessorConstant() && !info.constant().is_null()) {
       if (info.constant()->IsJSFunction()) {
+        JSFunctionRef function(broker(), Handle<JSFunction>::cast(info.constant()));
+
+        // For JSCallReducer::ReduceJSCall.
+        function.Serialize();  // XXX Also for bound function?
+
         // For JSCallReducer::ReduceCallApiFunction.
-        Handle<SharedFunctionInfo> sfi(
-            handle(Handle<JSFunction>::cast(info.constant())->shared(),
-                   broker()->isolate()));
+        Handle<SharedFunctionInfo> sfi = function.shared().object();
         if (sfi->IsApiFunction()) {
           FunctionTemplateInfoRef fti_ref(
               broker(), handle(sfi->get_api_func_data(), broker()->isolate()));
