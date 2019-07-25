@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8646d0b1_e37e6405",
+        "filename": "src/codegen/safepoint-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2019-07-25T14:19:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5557e1bb_172d5190",
+      "range": {
+        "startLine": 212,
+        "startChar": 9,
+        "endLine": 212,
+        "endChar": 29
+      },
+      "revId": "7bbb7802edf51f7a588565b152950c1950bf181b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7d90dab_909c460b",
         "filename": "src/compiler/backend/code-generator-impl.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "7bbb7802edf51f7a588565b152950c1950bf181b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d072e66_f5e607fc",
+        "filename": "src/compiler/backend/code-generator-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2019-07-25T14:19:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7d90dab_909c460b",
+      "range": {
+        "startLine": 179,
+        "startChar": 3,
+        "endLine": 179,
+        "endChar": 28
+      },
+      "revId": "7bbb7802edf51f7a588565b152950c1950bf181b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "bc2397e1_7a803352",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2019-07-25T14:19:53Z",
+      "side": 1,
+      "message": "I agree, I think it looks nicer this way, and I can avoid some of the assembler changes - thanks for the suggestion!",
+      "parentUuid": "d55cd6ac_d82f9f4c",
+      "range": {
+        "startLine": 283,
+        "startChar": 8,
+        "endLine": 283,
+        "endChar": 61
+      },
+      "revId": "7bbb7802edf51f7a588565b152950c1950bf181b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "685ecc5d_9c704107",
         "filename": "src/deoptimizer/deoptimizer.cc",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "7bbb7802edf51f7a588565b152950c1950bf181b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0741e5c3_23cfb9cb",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2019-07-25T14:19:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "685ecc5d_9c704107",
+      "range": {
+        "startLine": 519,
+        "startChar": 34,
+        "endLine": 519,
+        "endChar": 70
+      },
+      "revId": "7bbb7802edf51f7a588565b152950c1950bf181b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
