@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f19ae195_23ff56d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-25T10:17:05Z",
+      "side": 1,
+      "message": "If possible, please also add a link to the chromium-side CL here (and vice versa).",
+      "revId": "8a9951395efd0af1333e6f031b5a9fb5ec47a373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0162b0fd_c0138d76",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2218,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-07-25T10:17:05Z",
+      "side": 1,
+      "message": "Nits: Please put this into a separate nested block\n\n {\n   Label next(this);\n   ...\n   BIND(\u0026next);\n }\n\nand perhaps shortly comment the reason for the use counter with a link to the bug.",
+      "revId": "8a9951395efd0af1333e6f031b5a9fb5ec47a373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
