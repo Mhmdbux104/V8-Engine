@@ -26,6 +26,7 @@
 #include "src/objects/field-type.h"
 #include "src/objects/foreign-inl.h"
 #include "src/objects/free-space-inl.h"
+#include "src/objects/function-kind.h"
 #include "src/objects/hash-table-inl.h"
 #include "src/objects/js-array-inl.h"
 #include "src/objects/layout-descriptor.h"
@@ -1065,7 +1066,7 @@ void SharedFunctionInfo::SharedFunctionInfoVerify(Isolate* isolate) {
   if (scope_info().length() > 0) {
     ScopeInfo info = scope_info();
     CHECK(kind() == info.function_kind());
-    CHECK_EQ(kind() == kModule, info.scope_type() == MODULE_SCOPE);
+    CHECK_EQ(v8::internal::IsModule(kind()), info.scope_type() == MODULE_SCOPE);
   }
 
   if (IsApiFunction()) {
@@ -1580,9 +1581,11 @@ void SourceTextModule::SourceTextModuleVerify(Isolate* isolate) {
   CHECK((status() >= kEvaluating && code().IsSourceTextModuleInfo()) ||
         (status() == kInstantiated && code().IsJSGeneratorObject()) ||
         (status() == kInstantiating && code().IsJSFunction()) ||
-        (code().IsSharedFunctionInfo()));
+        (code().IsSharedFunctionInfo()) || (status() == kErrored));
 
-  CHECK_EQ(requested_modules().length(), info().module_requests().length());
+  if (status() != kErrored) {
+    CHECK_EQ(requested_modules().length(), info().module_requests().length());
+  }
 }
 
 void SyntheticModule::SyntheticModuleVerify(Isolate* isolate) {

@@ -575,8 +575,27 @@ FunctionLiteral* Parser::DoParseProgram(Isolate* isolate, ParseInfo* info) {
           BuildInitialYield(kNoSourcePosition, kGeneratorFunction);
       body.Add(
           factory()->NewExpressionStatement(initial_yield, kNoSourcePosition));
-
-      ParseModuleItemList(&body);
+      if (i::FLAG_top_level_await) {
+        {
+          BlockT block = impl()->NullBlock();
+          {
+            StatementListT statements(pointer_buffer());
+            ParseModuleItemList(&statements);
+            block = factory()->NewBlock(true, statements);
+          }
+          if (function_state.suspend_count() > 1) {
+            scope->set_is_async_module();
+            impl()->RewriteAsyncFunctionBody(
+                &body, block,
+                factory()->NewUndefinedLiteral(kNoSourcePosition));
+          } else {
+            body.Add(block);
+          }
+        }
+        scope->set_end_position(end_position());
+      } else {
+        ParseModuleItemList(&body);
+      }
       if (!has_error() &&
           !module()->Validate(this->scope()->AsModuleScope(),
                               pending_error_handler(), zone())) {
