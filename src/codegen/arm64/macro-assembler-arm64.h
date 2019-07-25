@@ -836,6 +836,7 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
 
   void CheckPageFlag(const Register& object, int mask, Condition cc,
                      Label* condition_met);
+  void CheckSemiSpaceRange(Register object, Label* condition_met);
 
   // Test the bits of register defined by bit_pattern, and branch if ANY of
   // those bits are set. May corrupt the status flags.

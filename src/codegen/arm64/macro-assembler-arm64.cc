@@ -2813,6 +2813,16 @@ void TurboAssembler::CheckPageFlag(const Register& object, int mask,
   }
 }
 
+void TurboAssembler::CheckSemiSpaceRange(Register object,
+                                         Label* condition_met) {
+  UseScratchRegisterScope temps(this);
+  Register scratch = temps.AcquireX();
+  int32_t idx = RootRegisterOffsetForRootIndex(RootIndex::kSemiSpaceLimit);
+  Ldr(scratch, MemOperand(kRootRegister, idx));
+  Cmp(object, scratch);
+  B(ge, condition_met);
+}
+
 void MacroAssembler::RecordWriteField(Register object, int offset,
                                       Register value,
                                       LinkRegisterStatus lr_status,

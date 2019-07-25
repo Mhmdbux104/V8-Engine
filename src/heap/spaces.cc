@@ -146,6 +146,7 @@ MemoryAllocator::MemoryAllocator(Isolate* isolate, size_t capacity,
     : isolate_(isolate),
       data_page_allocator_(isolate->page_allocator()),
       code_page_allocator_(nullptr),
+      semi_space_page_allocator_(isolate->semi_space_page_allocator()),
       capacity_(RoundUp(capacity, Page::kPageSize)),
       size_(0),
       size_executable_(0),
@@ -439,9 +440,11 @@ void MemoryAllocator::FreeMemory(v8::PageAllocator* page_allocator,
 
 Address MemoryAllocator::AllocateAlignedMemory(
     size_t reserve_size, size_t commit_size, size_t alignment,
-    Executability executable, void* hint, VirtualMemory* controller) {
-  v8::PageAllocator* page_allocator = this->page_allocator(executable);
+    AllocationSpace identity, Executability executable, void* hint,
+    VirtualMemory* controller) {
   DCHECK(commit_size <= reserve_size);
+  v8::PageAllocator* page_allocator =
+      this->page_allocator(identity, executable);
   VirtualMemory reservation(page_allocator, reserve_size, hint, alignment);
   if (!reservation.IsReserved()) return kNullAddress;
   Address base = reservation.address();
@@ -479,7 +482,7 @@ void MemoryChunk::DiscardUnusedMemory(Address addr, size_t size) {
   if (memory_area.size() != 0) {
     MemoryAllocator* memory_allocator = heap_->memory_allocator();
     v8::PageAllocator* page_allocator =
-        memory_allocator->page_allocator(executable());
+        memory_allocator->page_allocator(owner_identity(), executable());
     CHECK(page_allocator->DiscardSystemPages(
         reinterpret_cast<void*>(memory_area.begin()), memory_area.size()));
   }
@@ -923,9 +926,9 @@ MemoryChunk* MemoryAllocator::AllocateChunk(size_t reserve_area_size,
     size_t commit_size = ::RoundUp(
         MemoryChunkLayout::CodePageGuardStartOffset() + commit_area_size,
         GetCommitPageSize());
-    base =
-        AllocateAlignedMemory(chunk_size, commit_size, MemoryChunk::kAlignment,
-                              executable, address_hint, &reservation);
+    base = AllocateAlignedMemory(chunk_size, commit_size,
+                                 MemoryChunk::kAlignment, owner->identity(),
+                                 executable, address_hint, &reservation);
     if (base == kNullAddress) return nullptr;
     // Update executable memory size.
     size_executable_ += reservation.size();
@@ -945,9 +948,9 @@ MemoryChunk* MemoryAllocator::AllocateChunk(size_t reserve_area_size,
     size_t commit_size = ::RoundUp(
         MemoryChunkLayout::ObjectStartOffsetInDataPage() + commit_area_size,
         GetCommitPageSize());
-    base =
-        AllocateAlignedMemory(chunk_size, commit_size, MemoryChunk::kAlignment,
-                              executable, address_hint, &reservation);
+    base = AllocateAlignedMemory(chunk_size, commit_size,
+                                 MemoryChunk::kAlignment, owner->identity(),
+                                 executable, address_hint, &reservation);
 
     if (base == kNullAddress) return nullptr;
 
@@ -1185,8 +1188,8 @@ void MemoryAllocator::PerformFreeMemory(MemoryChunk* chunk) {
     } else {
       // Only read-only pages can have non-initialized reservation object.
       DCHECK_EQ(RO_SPACE, chunk->owner_identity());
-      FreeMemory(page_allocator(chunk->executable()), chunk->address(),
-                 chunk->size());
+      FreeMemory(page_allocator(chunk->owner_identity(), chunk->executable()),
+                 chunk->address(), chunk->size());
     }
   }
 }
@@ -1245,6 +1248,16 @@ Page* MemoryAllocator::AllocatePage(size_t size, SpaceType* owner,
   }
   if (chunk == nullptr) return nullptr;
   return owner->InitializePage(chunk);
+}
+
+Page* MemoryAllocator::AllocateSemiSpacePage(size_t size, SemiSpace* owner) {
+  MemoryChunk* chunk = AllocateChunk(size, size, NOT_EXECUTABLE, owner);
+  if (chunk == nullptr) return nullptr;
+  return owner->InitializePage(chunk);
+}
+
+void MemoryAllocator::FreeSemiSpace(MemoryChunk* chunk) {
+  Free<MemoryAllocator::FreeMode::kFull>(chunk);
 }
 
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
@@ -2256,8 +2269,7 @@ bool SemiSpace::EnsureCurrentCapacity() {
       // Clear new space flags to avoid this page being treated as a new
       // space page that is potentially being swept.
       current_page->SetFlags(0, Page::kIsInYoungGenerationMask);
-      heap()->memory_allocator()->Free<MemoryAllocator::kPooledAndQueue>(
-          current_page);
+      heap()->memory_allocator()->FreeSemiSpace(current_page);
       current_page = next_current;
     }
 
@@ -2266,10 +2278,8 @@ bool SemiSpace::EnsureCurrentCapacity() {
         heap()->incremental_marking()->non_atomic_marking_state();
     while (actual_pages < expected_pages) {
       actual_pages++;
-      current_page =
-          heap()->memory_allocator()->AllocatePage<MemoryAllocator::kPooled>(
-              MemoryChunkLayout::AllocatableMemoryInDataPage(), this,
-              NOT_EXECUTABLE);
+      current_page = heap()->memory_allocator()->AllocateSemiSpacePage(
+          MemoryChunkLayout::AllocatableMemoryInDataPage(), this);
       if (current_page == nullptr) return false;
       DCHECK_NOT_NULL(current_page);
       memory_chunk_list_.PushBack(current_page);
@@ -2611,10 +2621,8 @@ bool SemiSpace::Commit() {
     // Pages in the new spaces can be moved to the old space by the full
     // collector. Therefore, they must be initialized with the same FreeList as
     // old pages.
-    Page* new_page =
-        heap()->memory_allocator()->AllocatePage<MemoryAllocator::kPooled>(
-            MemoryChunkLayout::AllocatableMemoryInDataPage(), this,
-            NOT_EXECUTABLE);
+    Page* new_page = heap()->memory_allocator()->AllocateSemiSpacePage(
+        MemoryChunkLayout::AllocatableMemoryInDataPage(), this);
     if (new_page == nullptr) {
       if (pages_added) RewindPages(pages_added);
       return false;
@@ -2636,7 +2644,7 @@ bool SemiSpace::Uncommit() {
   while (!memory_chunk_list_.Empty()) {
     MemoryChunk* chunk = memory_chunk_list_.front();
     memory_chunk_list_.Remove(chunk);
-    heap()->memory_allocator()->Free<MemoryAllocator::kPooledAndQueue>(chunk);
+    heap()->memory_allocator()->FreeSemiSpace(chunk);
   }
   current_page_ = nullptr;
   AccountUncommitted(current_capacity_);
@@ -2669,10 +2677,8 @@ bool SemiSpace::GrowTo(size_t new_capacity) {
   IncrementalMarking::NonAtomicMarkingState* marking_state =
       heap()->incremental_marking()->non_atomic_marking_state();
   for (int pages_added = 0; pages_added < delta_pages; pages_added++) {
-    Page* new_page =
-        heap()->memory_allocator()->AllocatePage<MemoryAllocator::kPooled>(
-            MemoryChunkLayout::AllocatableMemoryInDataPage(), this,
-            NOT_EXECUTABLE);
+    Page* new_page = heap()->memory_allocator()->AllocateSemiSpacePage(
+        MemoryChunkLayout::AllocatableMemoryInDataPage(), this);
     if (new_page == nullptr) {
       if (pages_added) RewindPages(pages_added);
       return false;
@@ -2693,7 +2699,7 @@ void SemiSpace::RewindPages(int num_pages) {
   while (num_pages > 0) {
     MemoryChunk* last = last_page();
     memory_chunk_list_.Remove(last);
-    heap()->memory_allocator()->Free<MemoryAllocator::kPooledAndQueue>(last);
+    heap()->memory_allocator()->FreeSemiSpace(last);
     num_pages--;
   }
 }
@@ -3490,7 +3496,7 @@ void ReadOnlySpace::SetPermissionsForPages(MemoryAllocator* memory_allocator,
     // Read only pages don't have valid reservation object so we get proper
     // page allocator manually.
     v8::PageAllocator* page_allocator =
-        memory_allocator->page_allocator(p->executable());
+        memory_allocator->page_allocator(p->owner_identity(), p->executable());
     CHECK(SetPermissions(page_allocator, p->address(), p->size(), access));
   }
 }

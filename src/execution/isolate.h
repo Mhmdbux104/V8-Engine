@@ -525,6 +525,11 @@ class Isolate final : private HiddenFactory {
   // Page allocator that must be used for allocating V8 heap pages.
   v8::PageAllocator* page_allocator();
 
+  // Page allocator that must be used for allocating V8 semi space heap pages.
+  v8::PageAllocator* semi_space_page_allocator();
+
+  base::AddressRegion semi_space_region();
+
   // Returns the PerIsolateThreadData for the current thread (or nullptr if one
   // is not currently set).
   static PerIsolateThreadData* CurrentPerIsolateThreadData() {

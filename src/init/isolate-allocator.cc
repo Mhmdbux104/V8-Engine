@@ -115,6 +115,8 @@ void IsolateAllocator::CommitPagesForIsolate(Address heap_address) {
 
   v8::PageAllocator* platform_page_allocator = GetPlatformPageAllocator();
 
+  size_t young_size = 32 * MB;
+
   // Simplify BoundedPageAllocator's life by configuring it to use same page
   // size as the Heap will use (MemoryChunk::kPageSize).
   size_t page_size = RoundUp(size_t{1} << kPageSizeBits,
@@ -123,7 +125,21 @@ void IsolateAllocator::CommitPagesForIsolate(Address heap_address) {
   page_allocator_instance_ = base::make_unique<base::BoundedPageAllocator>(
       platform_page_allocator, heap_address, kPtrComprHeapReservationSize,
       page_size);
-  page_allocator_ = page_allocator_instance_.get();
+  semi_space_page_allocator_ = page_allocator_ = page_allocator_instance_.get();
+
+  if (FLAG_range_write_barrier) {
+    CHECK(page_allocator_instance_->AllocatePagesAt(
+        heap_address, young_size, PageAllocator::Permission::kNoAccess));
+
+    semi_space_page_allocator_instance_ =
+        base::make_unique<base::BoundedPageAllocator>(
+            platform_page_allocator, heap_address, young_size, page_size);
+    semi_space_page_allocator_ = semi_space_page_allocator_instance_.get();
+    semi_space_region_ = base::AddressRegion(heap_address, young_size);
+
+    // PrintF("semi space = %lx, %lx\n", heap_address,
+    //        heap_address + young_size);
+  }
 
   Address isolate_address = isolate_root - Isolate::isolate_root_bias();
   Address isolate_end = isolate_address + sizeof(Isolate);

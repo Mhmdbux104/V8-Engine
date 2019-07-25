@@ -159,6 +159,8 @@ class StatsCounter;
     "MutableBigInt_AbsoluteSubAndCanonicalize")                               \
   V(new_deoptimizer_function, "Deoptimizer::New()")                           \
   V(orderedhashmap_gethash_raw, "orderedhashmap_gethash_raw")                 \
+  V(out_of_line_barrier, "Heap::OutOfLineWriteBarrier")                       \
+  V(count_barrier, "Heap::CountWriteBarrier")                                 \
   V(printf_function, "printf")                                                \
   V(refill_math_random, "MathRandom::RefillCache")                            \
   V(search_string_raw_one_one, "search_string_raw_one_one")                   \

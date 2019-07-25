@@ -1112,6 +1112,23 @@ void Heap::GarbageCollectionEpilogue() {
   if (FLAG_gc_verbose) Print();
   if (FLAG_code_stats) ReportCodeStatistics("After GC");
   if (FLAG_check_handle_count) CheckHandleCount();
+
+  if (FLAG_semi_space_range) {
+    SemiSpace* semi_spaces[] = {&new_space()->to_space(),
+                                &new_space()->from_space()};
+    base::AddressRegion semi_space_region = isolate()->semi_space_region();
+
+    for (int i = 0; i < 2; i++) {
+      for (Page* page : *semi_spaces[i]) {
+        // PrintF("Young %p\n", page);
+        CHECK(semi_space_region.contains(reinterpret_cast<Address>(page)));
+      }
+    }
+
+    for (Page* page : *old_space()) {
+      CHECK(!semi_space_region.contains(reinterpret_cast<Address>(page)));
+    }
+  }
 #endif
 
   UpdateMaximumCommitted();
@@ -5087,6 +5104,40 @@ void Heap::InitializeHashSeed() {
       0, reinterpret_cast<byte*>(&new_hash_seed), kInt64Size);
 }
 
+void Heap::SetSemiSpaceLimit() {
+  DCHECK_NOT_NULL(isolate_);
+  DCHECK(isolate_ == isolate());
+
+  Address young_end = isolate_->semi_space_region().end();
+  roots_table()[RootIndex::kSemiSpaceLimit] = young_end;
+  roots_table()[RootIndex::kCompressedSemiSpaceLimit] = young_end;
+}
+
+void Heap::SetSemiSpaceLimitToZero() {
+  DCHECK_NOT_NULL(isolate_);
+  DCHECK(isolate_ == isolate());
+
+  roots_table()[RootIndex::kSemiSpaceLimit] = kNullAddress;
+  roots_table()[RootIndex::kCompressedSemiSpaceLimit] = kNullAddress;
+}
+
+void Heap::CountWriteBarrier(Address src) {
+  HeapObject heap_src = HeapObject::FromAddress(src);
+  Heap* heap = GetHeapFromWritableObject(heap_src);
+  heap->write_barrier_++;
+
+  // Address limit = heap->roots_table()[RootIndex::kSemiSpaceLimit];
+}
+
+void Heap::OutOfLineWriteBarrier(Address src) {
+  HeapObject heap_src = HeapObject::FromAddress(src);
+  Heap* heap = GetHeapFromWritableObject(heap_src);
+  heap->out_of_line_barrier_++;
+
+  Address limit = heap->roots_table()[RootIndex::kSemiSpaceLimit];
+  CHECK_IMPLIES(limit != 0, src >= limit);
+}
+
 void Heap::SetStackLimits() {
   DCHECK_NOT_NULL(isolate_);
   DCHECK(isolate_ == isolate());
@@ -5213,6 +5264,9 @@ void Heap::TearDown() {
     Verify();
   }
 #endif
+
+  // PrintF("ALL: %zu\n", write_barrier_);
+  // PrintF("OOL: %zu\n", out_of_line_barrier_);
 
   UpdateMaximumCommitted();
 

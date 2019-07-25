@@ -272,6 +272,8 @@ class Symbol;
 #define SMI_ROOT_LIST(V)                                                       \
   V(Smi, stack_limit, StackLimit)                                              \
   V(Smi, real_stack_limit, RealStackLimit)                                     \
+  V(Smi, semi_space_limit, SemiSpaceLimit)                                     \
+  V(Smi, compressed_semi_space_limit, CompressedSemiSpaceLimit)                \
   V(Smi, last_script_id, LastScriptId)                                         \
   V(Smi, last_debugging_id, LastDebuggingId)                                   \
   /* To distinguish the function templates, so that we can find them in the */ \

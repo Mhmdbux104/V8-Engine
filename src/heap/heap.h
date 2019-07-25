@@ -718,6 +718,12 @@ class Heap {
   // jslimit_/real_jslimit_ variable in the StackGuard.
   void SetStackLimits();
 
+  // Sets upper limit for semi space in reserved heap
+  void SetSemiSpaceLimit();
+  void SetSemiSpaceLimitToZero();
+  static void CountWriteBarrier(Address);
+  static void OutOfLineWriteBarrier(Address);
+
   // The stack limit is thread-dependent. To be able to reproduce the same
   // snapshot blob, we need to reset it before serializing.
   void ClearStackLimits();
@@ -1817,6 +1823,9 @@ class Heap {
   bool old_generation_size_configured_ = false;
   size_t maximum_committed_ = 0;
   size_t old_generation_capacity_after_bootstrap_ = 0;
+
+  size_t out_of_line_barrier_ = 0;
+  size_t write_barrier_ = 0;
 
   // Backing store bytes (array buffers and external strings).
   std::atomic<size_t> backing_store_bytes_{0};

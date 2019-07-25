@@ -1321,6 +1321,7 @@ class MemoryAllocator {
             typename SpaceType>
   EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
   Page* AllocatePage(size_t size, SpaceType* owner, Executability executable);
+  Page* AllocateSemiSpacePage(size_t size, SemiSpace* owner);
 
   LargePage* AllocateLargePage(size_t size, LargeObjectSpace* owner,
                                Executability executable);
@@ -1328,6 +1329,8 @@ class MemoryAllocator {
   template <MemoryAllocator::FreeMode mode = kFull>
   EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
   void Free(MemoryChunk* chunk);
+
+  void FreeSemiSpace(MemoryChunk* chunk);
 
   // Returns allocated spaces in bytes.
   size_t Size() { return size_; }
@@ -1357,8 +1360,9 @@ class MemoryAllocator {
                                                Space* space);
 
   Address AllocateAlignedMemory(size_t reserve_size, size_t commit_size,
-                                size_t alignment, Executability executable,
-                                void* hint, VirtualMemory* controller);
+                                size_t alignment, AllocationSpace identity,
+                                Executability executable, void* hint,
+                                VirtualMemory* controller);
 
   void FreeMemory(v8::PageAllocator* page_allocator, Address addr, size_t size);
 
@@ -1396,13 +1400,21 @@ class MemoryAllocator {
   // Guaranteed to be a valid pointer.
   v8::PageAllocator* data_page_allocator() { return data_page_allocator_; }
 
+  // Page allocator instance for allocating semi space pages.
+  // Guaranteed to be a valid pointer.
+  v8::PageAllocator* semi_space_page_allocator() {
+    return semi_space_page_allocator_;
+  }
+
   // Page allocator instance for allocating executable pages.
   // Guaranteed to be a valid pointer.
   v8::PageAllocator* code_page_allocator() { return code_page_allocator_; }
 
   // Returns page allocator suitable for allocating pages with requested
   // executability.
-  v8::PageAllocator* page_allocator(Executability executable) {
+  v8::PageAllocator* page_allocator(AllocationSpace identity,
+                                    Executability executable) {
+    if (identity == NEW_SPACE) return semi_space_page_allocator_;
     return executable == EXECUTABLE ? code_page_allocator_
                                     : data_page_allocator_;
   }
@@ -1497,6 +1509,8 @@ class MemoryAllocator {
   // on those 64-bit architectures where pc-relative 32-bit displacement
   // can be used for call and jump instructions).
   v8::PageAllocator* code_page_allocator_;
+
+  v8::PageAllocator* semi_space_page_allocator_;
 
   // A part of the |heap_reservation_| that may contain executable code
   // including reserved page with read-write access in the beginning.

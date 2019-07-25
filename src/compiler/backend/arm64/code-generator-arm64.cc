@@ -284,6 +284,13 @@ class OutOfLineRecordWrite final : public OutOfLineCode {
     }
     __ CheckPageFlag(value_, MemoryChunk::kPointersToHereAreInterestingMask, ne,
                      exit());
+
+    if (FLAG_range_write_barrier) {
+      __ CheckPageFlag(object_,
+                       MemoryChunk::kPointersFromHereAreInterestingMask, ne,
+                       exit());
+    }
+
     RememberedSetAction const remembered_set_action =
         mode_ > RecordWriteMode::kValueIsMap ? EMIT_REMEMBERED_SET
                                              : OMIT_REMEMBERED_SET;
@@ -866,8 +873,14 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
           this, object, offset, value, mode, DetermineStubCallMode(),
           &unwinding_info_writer_);
       __ StoreTaggedField(value, MemOperand(object, offset));
-      __ CheckPageFlag(object, MemoryChunk::kPointersFromHereAreInterestingMask,
-                       eq, ool->entry());
+
+      if (FLAG_range_write_barrier) {
+        __ CheckSemiSpaceRange(object, ool->entry());
+      } else {
+        __ CheckPageFlag(object,
+                         MemoryChunk::kPointersFromHereAreInterestingMask, eq,
+                         ool->entry());
+      }
       __ Bind(ool->exit());
       break;
     }

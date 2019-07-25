@@ -2883,6 +2883,14 @@ v8::PageAllocator* Isolate::page_allocator() {
   return isolate_allocator_->page_allocator();
 }
 
+v8::PageAllocator* Isolate::semi_space_page_allocator() {
+  return isolate_allocator_->semi_space_page_allocator();
+}
+
+base::AddressRegion Isolate::semi_space_region() {
+  return isolate_allocator_->semi_space_region();
+}
+
 Isolate::Isolate(std::unique_ptr<i::IsolateAllocator> isolate_allocator)
     : isolate_allocator_(std::move(isolate_allocator)),
       id_(isolate_counter.fetch_add(1, std::memory_order_relaxed)),
@@ -3345,6 +3353,7 @@ bool Isolate::Init(ReadOnlyDeserializer* read_only_deserializer,
 
   // Safe after setting Heap::isolate_, and initializing StackGuard
   heap_.SetStackLimits();
+  heap_.SetSemiSpaceLimit();
 
 #define ASSIGN_ELEMENT(CamelName, hacker_name)                  \
   isolate_addresses_[IsolateAddressId::k##CamelName##Address] = \

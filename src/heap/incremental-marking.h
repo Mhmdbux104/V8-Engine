@@ -320,6 +320,11 @@ class V8_EXPORT_PRIVATE IncrementalMarking {
   void SetState(State s) {
     state_ = s;
     heap_->SetIsMarkingFlag(s >= MARKING);
+
+    if (s >= MARKING)
+      heap_->SetSemiSpaceLimitToZero();
+    else
+      heap_->SetSemiSpaceLimit();
   }
 
   Heap* const heap_;

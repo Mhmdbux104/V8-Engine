@@ -244,6 +244,15 @@ class OutOfLineRecordWrite final : public OutOfLineCode {
         zone_(gen->zone()) {}
 
   void Generate() final {
+    // {
+    //   __ PushCallerSaved(kSaveFPRegs);
+    //   __ movq(arg_reg_1, object_);
+    //   __ movq(arg_reg_2, value_);
+    //   __ PrepareCallCFunction(2);
+    //   __ CallCFunction(ExternalReference::out_of_line_barrier(), 2);
+    //   __ PopCallerSaved(kSaveFPRegs);
+    // }
+
     if (mode_ > RecordWriteMode::kValueIsPointer) {
       __ JumpIfSmi(value_, exit());
     }
@@ -254,6 +263,12 @@ class OutOfLineRecordWrite final : public OutOfLineCode {
                      MemoryChunk::kPointersToHereAreInterestingMask, zero,
                      exit());
     __ leaq(scratch1_, operand_);
+
+    if (FLAG_range_write_barrier) {
+      __ CheckPageFlag(object_, scratch0_,
+                       MemoryChunk::kPointersFromHereAreInterestingMask, zero,
+                       exit());
+    }
 
     RememberedSetAction const remembered_set_action =
         mode_ > RecordWriteMode::kValueIsMap ? EMIT_REMEMBERED_SET
@@ -1041,9 +1056,27 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
           OutOfLineRecordWrite(this, object, operand, value, scratch0, scratch1,
                                mode, DetermineStubCallMode());
       __ StoreTaggedField(operand, value);
-      __ CheckPageFlag(object, scratch0,
-                       MemoryChunk::kPointersFromHereAreInterestingMask,
-                       not_zero, ool->entry());
+
+      // {
+      //   __ PushCallerSaved(kSaveFPRegs);
+      //   __ movq(arg_reg_1, object);
+      //   __ movq(arg_reg_2, value);
+      //   __ PrepareCallCFunction(2);
+      //   __ CallCFunction(ExternalReference::count_barrier(), 2);
+      //   __ PopCallerSaved(kSaveFPRegs);
+      // }
+
+      if (FLAG_range_write_barrier) {
+        int32_t idx =
+            __ RootRegisterOffsetForRootIndex(RootIndex::kSemiSpaceLimit);
+        __ cmpq(object, Operand(kRootRegister, idx));
+        __ j(greater_equal, ool->entry());
+      } else {
+        __ CheckPageFlag(object, scratch0,
+                         MemoryChunk::kPointersFromHereAreInterestingMask,
+                         not_zero, ool->entry());
+      }
+
       __ bind(ool->exit());
       break;
     }

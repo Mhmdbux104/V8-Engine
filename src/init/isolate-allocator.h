@@ -38,6 +38,11 @@ class V8_EXPORT_PRIVATE IsolateAllocator final {
   void* isolate_memory() const { return isolate_memory_; }
 
   v8::PageAllocator* page_allocator() const { return page_allocator_; }
+  v8::PageAllocator* semi_space_page_allocator() const {
+    return semi_space_page_allocator_;
+  }
+
+  base::AddressRegion semi_space_region() const { return semi_space_region_; }
 
   IsolateAllocationMode mode() {
     return reservation_.IsReserved() ? IsolateAllocationMode::kInV8Heap
@@ -53,6 +58,12 @@ class V8_EXPORT_PRIVATE IsolateAllocator final {
   v8::PageAllocator* page_allocator_ = nullptr;
   std::unique_ptr<base::BoundedPageAllocator> page_allocator_instance_;
   VirtualMemory reservation_;
+
+  std::unique_ptr<base::BoundedPageAllocator>
+      semi_space_page_allocator_instance_;
+  v8::PageAllocator* semi_space_page_allocator_ = nullptr;
+
+  base::AddressRegion semi_space_region_;
 
   DISALLOW_COPY_AND_ASSIGN(IsolateAllocator);
 };
