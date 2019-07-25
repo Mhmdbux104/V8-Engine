@@ -165,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "114b7288_7ccb828a",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-25T10:33:04Z",
+      "side": 1,
+      "message": "We can use a simulator for that.\nThe easiest way is to use the script tools/dev/gm.py\n\nFor example:\n1) run: tools/dev/gm.py arm.optdebug d8\n2) add your flags by running: gn args out/arm.optdebug\n3) run: tools/dev/gm.py arm.optdebug d8\n\nIf you want to run all tests:\ntools/dev/gm.py arm.optdebug.check",
+      "parentUuid": "08bb0f2e_e39f95de",
+      "range": {
+        "startLine": 1035,
+        "startChar": 0,
+        "endLine": 1035,
+        "endChar": 33
+      },
+      "revId": "fa85faae160c9132d48c7a0768b300cf8dfdc9db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8889325f_eca14566",
         "filename": "src/flags/flag-definitions.h",
         "patchSetId": 1
