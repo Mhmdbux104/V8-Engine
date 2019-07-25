@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d672dcfd_1cf30677",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3284,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-25T12:36:45Z",
+      "side": 1,
+      "message": "nit: On top of this comment, lets add a {DCHECK(!workers_mutex_.Pointer().TryLock())} as well.",
+      "range": {
+        "startLine": 3284,
+        "startChar": 2,
+        "endLine": 3284,
+        "endChar": 62
+      },
+      "revId": "b298062d76f9c6f775cfeb23dc7da25e3529a404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "288b6a18_669472d4",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3311,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-07-25T12:36:45Z",
+      "side": 1,
+      "message": "nit: Lets also add a {DCHECK(running_workers_.empty())} here while we are holding the mutex, just to double-check our assumptions.",
+      "range": {
+        "startLine": 3310,
+        "startChar": 0,
+        "endLine": 3311,
+        "endChar": 28
+      },
+      "revId": "b298062d76f9c6f775cfeb23dc7da25e3529a404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
