@@ -765,6 +765,17 @@ MaybeLocal<Module> Shell::FetchModuleTree(Local<Context> context,
 
 namespace {
 
+void WaitForPromiseResolution(Isolate* isolate, Local<Value> result) {
+  DCHECK(result->IsPromise());
+  auto promise = Promise::Cast(*result);
+  while (promise->State() == Promise::kPending) {
+    if (!MicrotasksScope::IsRunningMicrotasks(isolate)) {
+      isolate->RunMicrotasks();
+    }
+    Shell::EmptyMessageQueues(isolate);
+  }
+}
+
 struct DynamicImportData {
   DynamicImportData(Isolate* isolate_, Local<String> referrer_,
                     Local<String> specifier_,
@@ -781,7 +792,59 @@ struct DynamicImportData {
   Global<Promise::Resolver> resolver;
 };
 
+struct ModuleResolutionData {
+  ModuleResolutionData(Isolate* isolate_, Local<Value> module_namespace_,
+                       Local<Promise::Resolver> resolver_)
+      : isolate(isolate_) {
+    module_namespace.Reset(isolate, module_namespace_),
+        resolver.Reset(isolate, resolver_);
+  }
+
+  Isolate* isolate;
+  Global<Value> module_namespace;
+  Global<Promise::Resolver> resolver;
+};
+
 }  // namespace
+
+// TODO(joshualitt) codesharing, do these even have to be part of shell?
+void Shell::ModuleResolutionSuccessCallback(
+    const FunctionCallbackInfo<Value>& info) {
+  ModuleResolutionData* mrd = static_cast<ModuleResolutionData*>(
+      info.Data().As<v8::External>()->Value());
+  Isolate* isolate(mrd->isolate);
+  HandleScope handle_scope(isolate);
+
+  Local<Promise::Resolver> resolver(mrd->resolver.Get(isolate));
+  Local<Value> module_namespace(mrd->module_namespace.Get(isolate));
+
+  PerIsolateData* data = PerIsolateData::Get(isolate);
+  Local<Context> realm = data->realms_[data->realm_current_].Get(isolate);
+  Context::Scope context_scope(realm);
+  TryCatch try_catch(isolate);
+  try_catch.SetVerbose(true);
+
+  resolver->Resolve(realm, module_namespace).ToChecked();
+}
+
+void Shell::ModuleResolutionFailureCallback(
+    const FunctionCallbackInfo<Value>& info) {
+  ModuleResolutionData* mrd = static_cast<ModuleResolutionData*>(
+      info.Data().As<v8::External>()->Value());
+  Isolate* isolate(mrd->isolate);
+  HandleScope handle_scope(isolate);
+
+  Local<Promise::Resolver> resolver(mrd->resolver.Get(isolate));
+
+  PerIsolateData* data = PerIsolateData::Get(isolate);
+  Local<Context> realm = data->realms_[data->realm_current_].Get(isolate);
+  Context::Scope context_scope(realm);
+  TryCatch try_catch(isolate);
+  try_catch.SetVerbose(true);
+
+  DCHECK_EQ(info.Length(), 1);
+  resolver->Reject(realm, info[0]).ToChecked();
+}
 
 MaybeLocal<Promise> Shell::HostImportModuleDynamically(
     Local<Context> context, Local<ScriptOrModule> referrer,
@@ -870,9 +933,29 @@ void Shell::DoHostImportModuleDynamically(void* import_data) {
     return;
   }
 
-  DCHECK(!try_catch.HasCaught());
   Local<Value> module_namespace = root_module->GetModuleNamespace();
-  resolver->Resolve(realm, module_namespace).ToChecked();
+  // TODO(joshualitt) how could this not be a promise with top level await?
+  if (i::FLAG_top_level_await && module->IsPromise()) {
+    Local<Promise> result_promise(Local<Promise>::Cast(module));
+    if (result_promise->State() == Promise::kRejected) {
+      resolver->Reject(realm, result_promise->Result()).ToChecked();
+      return;
+    }
+    ModuleResolutionData* mrd =
+        new ModuleResolutionData(isolate, module_namespace, resolver);
+    Local<v8::External> edata = External::New(isolate, mrd);
+    Local<Function> callback_success;
+    CHECK(Function::New(realm, ModuleResolutionSuccessCallback, edata)
+              .ToLocal(&callback_success));
+    Local<Function> callback_failure;
+    CHECK(Function::New(realm, ModuleResolutionFailureCallback, edata)
+              .ToLocal(&callback_failure));
+    result_promise->Then(realm, callback_success, callback_failure)
+        .ToLocalChecked();
+  } else {
+    DCHECK(!try_catch.HasCaught());
+    resolver->Resolve(realm, module_namespace).ToChecked();
+  }
 }
 
 bool Shell::ExecuteModule(Isolate* isolate, const char* file_name) {
@@ -888,7 +971,6 @@ bool Shell::ExecuteModule(Isolate* isolate, const char* file_name) {
   try_catch.SetVerbose(true);
 
   Local<Module> root_module;
-  MaybeLocal<Value> maybe_exception;
 
   if (!FetchModuleTree(realm, absolute_path).ToLocal(&root_module)) {
     CHECK(try_catch.HasCaught());
@@ -908,6 +990,22 @@ bool Shell::ExecuteModule(Isolate* isolate, const char* file_name) {
     // Print errors that happened during execution.
     ReportException(isolate, &try_catch);
     return false;
+  }
+  if (i::FLAG_top_level_await) {
+    DCHECK(result->IsPromise());
+    WaitForPromiseResolution(isolate, result);
+    Local<Promise> result_promise(Local<Promise>::Cast(result));
+    if (result_promise->State() == Promise::kRejected) {
+      if (!try_catch.HasCaught()) {
+        isolate->ThrowException(result_promise->Result());
+      } else {
+        DCHECK_EQ(try_catch.Exception(), result_promise->Result());
+      }
+      ReportException(isolate, &try_catch);
+      return false;
+    }
+  } else {
+    DCHECK(!result->IsPromise());
   }
   DCHECK(!try_catch.HasCaught());
   return true;
