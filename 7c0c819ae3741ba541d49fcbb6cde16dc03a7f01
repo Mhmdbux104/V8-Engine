@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7873b48_2ee9d796",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-07-25T10:58:11Z",
+      "side": 1,
+      "message": "Why is it just this and not also \"buildbucket/luci.v8.ci/V8 Linux64 - pointer compression - builder\"?",
+      "range": {
+        "startLine": 202,
+        "startChar": 2,
+        "endLine": 205,
+        "endChar": 3
+      },
+      "revId": "7c0c819ae3741ba541d49fcbb6cde16dc03a7f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
