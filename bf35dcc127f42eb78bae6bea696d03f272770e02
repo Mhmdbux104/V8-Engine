@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da06a61f_dfbcd6a9",
+        "filename": "src/compiler/decompression-elimination.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2019-07-25T11:32:17Z",
+      "side": 1,
+      "message": "Can we do something better with constants? For example, if they are Int64Constants, can we use ChangeCompressedSignedToTaggedSigned?",
+      "range": {
+        "startLine": 122,
+        "startChar": 32,
+        "endLine": 122,
+        "endChar": 56
+      },
+      "revId": "bf35dcc127f42eb78bae6bea696d03f272770e02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
