@@ -22,6 +22,30 @@
       "revId": "7c0c819ae3741ba541d49fcbb6cde16dc03a7f01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b8caa6f_747303fa",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-07-25T11:01:14Z",
+      "side": 1,
+      "message": "For this one we only added a builder-tester (all in one builder). I don\u0027t recall why. Seems to be a random decision. I might migrate it into separate builder/testers, but that\u0027s orthogonal.",
+      "parentUuid": "c7873b48_2ee9d796",
+      "range": {
+        "startLine": 202,
+        "startChar": 2,
+        "endLine": 205,
+        "endChar": 3
+      },
+      "revId": "7c0c819ae3741ba541d49fcbb6cde16dc03a7f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
