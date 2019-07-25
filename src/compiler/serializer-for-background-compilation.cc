@@ -267,6 +267,13 @@ class Hints {
   bool Equals(Hints const& other) const;
 #endif
 
+  // Apply a given function to each map hint and to each constant hint's map.
+  // The second version passes the corresponding constant hint as well.
+  void ForEachMap(std::function<void(Handle<Map>)> f,
+                  JSHeapBroker* broker) const;
+  void ForEachMap(std::function<void(Handle<Map>, MaybeHandle<HeapObject>)> f,
+                  JSHeapBroker* broker) const;
+
  private:
   VirtualContextsSet virtual_contexts_;
   ConstantsSet constants_;
@@ -1560,6 +1567,30 @@ void SerializerForBackgroundCompilation::ProcessCallVarArgs(
   ProcessCallOrConstruct(callee, base::nullopt, arguments, slot);
 }
 
+void Hints::ForEachMap(std::function<void(Handle<Map>)> f,
+                       JSHeapBroker* broker) const {
+  for (auto hint : constants()) {
+    if (!hint->IsHeapObject()) continue;
+    f(handle(HeapObject::cast(*hint).map(), broker->isolate()));
+  }
+  for (auto hint : maps()) {
+    f(hint);
+  }
+}
+
+void Hints::ForEachMap(
+    std::function<void(Handle<Map>, MaybeHandle<HeapObject>)> f,
+    JSHeapBroker* broker) const {
+  for (auto hint : constants()) {
+    if (!hint->IsHeapObject()) continue;
+    f(handle(HeapObject::cast(*hint).map(), broker->isolate()),
+      Handle<HeapObject>::cast(hint));
+  }
+  for (auto hint : maps()) {
+    f(hint, MaybeHandle<HeapObject>());
+  }
+}
+
 void SerializerForBackgroundCompilation::ProcessApiCall(
     Handle<SharedFunctionInfo> target, const HintsVector& arguments) {
   FunctionTemplateInfoRef target_template_info(
@@ -1577,27 +1608,21 @@ void SerializerForBackgroundCompilation::ProcessApiCall(
 
   CHECK_GE(arguments.size(), 1);
   Hints const& receiver_hints = arguments[0];
-  for (auto hint : receiver_hints.constants()) {
-    if (hint->IsUndefined()) {
-      // The receiver is the global proxy.
-      Handle<JSGlobalProxy> global_proxy =
-          broker()->native_context().global_proxy_object().object();
-      ProcessReceiverMapForApiCall(
-          target_template_info,
-          handle(global_proxy->map(), broker()->isolate()));
-      continue;
-    }
+  receiver_hints.ForEachMap(
+      [&](Handle<Map> map, MaybeHandle<HeapObject> object) {
+        if (map->IsJSReceiverMap()) {
+          ProcessReceiverMapForApiCall(target_template_info, map);
+        }
 
-    if (!hint->IsJSReceiver()) continue;
-    Handle<JSReceiver> receiver(Handle<JSReceiver>::cast(hint));
-
-    ProcessReceiverMapForApiCall(target_template_info,
-                                 handle(receiver->map(), broker()->isolate()));
-  }
-
-  for (auto receiver_map : receiver_hints.maps()) {
-    ProcessReceiverMapForApiCall(target_template_info, receiver_map);
-  }
+        Handle<HeapObject> receiver;
+        if (object.ToHandle(&receiver) && receiver->IsUndefined()) {
+          // The receiver is the global proxy.
+          Handle<Map> global_proxy_map =
+              broker()->native_context().global_proxy_object().map().object();
+          ProcessReceiverMapForApiCall(target_template_info, global_proxy_map);
+        }
+      },
+      broker());
 }
 
 void SerializerForBackgroundCompilation::ProcessReceiverMapForApiCall(
@@ -1694,54 +1719,39 @@ void SerializerForBackgroundCompilation::ProcessBuiltinCall(
 
 void SerializerForBackgroundCompilation::ProcessHintsForObjectIsPrototypeOf(
     Hints const& value_hints) {
-  auto processMap = [&](Handle<Map> map_handle) {
-    MapRef map(broker(), map_handle);
-    while (map.IsJSObjectMap()) {
-      map.SerializePrototype();
-      map = map.prototype().map();
-    }
-  };
-
-  for (auto hint : value_hints.constants()) {
-    if (!hint->IsHeapObject()) continue;
-    Handle<HeapObject> object(Handle<HeapObject>::cast(hint));
-    processMap(handle(object->map(), broker()->isolate()));
-  }
-  for (auto map_hint : value_hints.maps()) {
-    processMap(map_hint);
-  }
+  value_hints.ForEachMap(
+      [&](Handle<Map> map_handle) {
+        MapRef map(broker(), map_handle);
+        while (map.IsJSObjectMap()) {
+          map.SerializePrototype();
+          map = map.prototype().map();
+        }
+      },
+      broker());
 }
 
 void SerializerForBackgroundCompilation::ProcessHintsForPromiseResolve(
     Hints const& resolution_hints) {
-  auto processMap = [&](Handle<Map> map) {
-    broker()->CreateAccessInfoForLoadingThen(MapRef(broker(), map),
-                                             dependencies());
-  };
-
-  for (auto hint : resolution_hints.constants()) {
-    if (!hint->IsJSReceiver()) continue;
-    Handle<JSReceiver> receiver(Handle<JSReceiver>::cast(hint));
-    processMap(handle(receiver->map(), broker()->isolate()));
-  }
-  for (auto map_hint : resolution_hints.maps()) {
-    processMap(map_hint);
-  }
+  resolution_hints.ForEachMap(
+      [&](Handle<Map> map) {
+        if (map->IsJSReceiverMap()) {
+          broker()->CreateAccessInfoForLoadingThen(MapRef(broker(), map),
+                                                   dependencies());
+        }
+      },
+      broker());
 }
 
 void SerializerForBackgroundCompilation::ProcessMapHintsForPromises(
     Hints const& receiver_hints) {
   // We need to serialize the prototypes on each receiver map.
-  for (auto constant : receiver_hints.constants()) {
-    if (!constant->IsJSPromise()) continue;
-    Handle<Map> map(Handle<HeapObject>::cast(constant)->map(),
-                    broker()->isolate());
-    MapRef(broker(), map).SerializePrototype();
-  }
-  for (auto map : receiver_hints.maps()) {
-    if (!map->IsJSPromiseMap()) continue;
-    MapRef(broker(), map).SerializePrototype();
-  }
+  receiver_hints.ForEachMap(
+      [&](Handle<Map> map) {
+        if (map->IsJSPromiseMap()) {
+          MapRef(broker(), map).SerializePrototype();
+        }
+      },
+      broker());
 }
 
 PropertyAccessInfo SerializerForBackgroundCompilation::ProcessMapForRegExpTest(
@@ -1761,33 +1771,34 @@ PropertyAccessInfo SerializerForBackgroundCompilation::ProcessMapForRegExpTest(
 
 void SerializerForBackgroundCompilation::ProcessHintsForRegExpTest(
     Hints const& regexp_hints) {
-  for (auto hint : regexp_hints.constants()) {
-    if (!hint->IsJSRegExp()) continue;
-    Handle<JSRegExp> regexp(Handle<JSRegExp>::cast(hint));
-    Handle<Map> regexp_map(regexp->map(), broker()->isolate());
-    PropertyAccessInfo ai_exec =
-        ProcessMapForRegExpTest(MapRef(broker(), regexp_map));
-    Handle<JSObject> holder;
-    if (ai_exec.IsDataConstant() && !ai_exec.holder().ToHandle(&holder)) {
-      // The property is on the object itself.
-      JSObjectRef holder_ref(broker(), regexp);
-      holder_ref.GetOwnDataProperty(ai_exec.field_representation(),
-                                    ai_exec.field_index(), true);
-    }
-  }
+  regexp_hints.ForEachMap(
+      [&](Handle<Map> map, MaybeHandle<HeapObject> object) {
+        if (!map->IsJSRegExpMap()) return;
 
-  for (auto map : regexp_hints.maps()) {
-    if (!map->IsJSRegExpMap()) continue;
-    ProcessMapForRegExpTest(MapRef(broker(), map));
-  }
+        MapRef regexp_map(broker(), map);
+        ProcessMapForRegExpTest(regexp_map);
+
+        Handle<HeapObject> regexp;
+        if (object.ToHandle(&regexp)) {
+          PropertyAccessInfo ai_exec = ProcessMapForRegExpTest(regexp_map);
+          Handle<JSObject> holder;
+          if (ai_exec.IsDataConstant() && !ai_exec.holder().ToHandle(&holder)) {
+            // The property is on the object itself.
+            JSRegExpRef regexp_ref(broker(), regexp);
+            regexp_ref.GetOwnDataProperty(ai_exec.field_representation(),
+                                          ai_exec.field_index(), true);
+          }
+        }
+      },
+      broker());
 }
 
 void SerializerForBackgroundCompilation::ProcessHintsForFunctionCall(
     Hints const& target_hints) {
   for (auto constant : target_hints.constants()) {
     if (!constant->IsJSFunction()) continue;
-    JSFunctionRef func(broker(), constant);
-    func.Serialize();
+    JSFunctionRef(broker(), constant).Serialize();
+    // TODO(neis): Don't we need JSBoundFunction too?
   }
 }
 
