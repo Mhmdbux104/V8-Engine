@@ -73,7 +73,7 @@ class Module : public HeapObject {
 
   // Implementation of spec operation ModuleEvaluation.
   static V8_WARN_UNUSED_RESULT MaybeHandle<Object> Evaluate(
-      Isolate* isolate, Handle<Module> module);
+      Isolate* isolate, Handle<Module> module, v8::Local<v8::Context> context);
 
   // Get the namespace object for [module].  If it doesn't exist yet, it is
   // created.
@@ -111,7 +111,6 @@ class Module : public HeapObject {
       Isolate* isolate, Handle<Module> module,
       ZoneForwardList<Handle<SourceTextModule>>* stack, unsigned* dfs_index,
       Zone* zone);
-
   static V8_WARN_UNUSED_RESULT MaybeHandle<Object> Evaluate(
       Isolate* isolate, Handle<Module> module,
       ZoneForwardList<Handle<SourceTextModule>>* stack, unsigned* dfs_index);
@@ -124,6 +123,7 @@ class Module : public HeapObject {
   // To set status to kErrored, RecordError should be used.
   void SetStatus(Status status);
   void RecordError(Isolate* isolate);
+  void RecordError(Object error);
 
 #ifdef DEBUG
   // For --trace-module-status.
