@@ -95,24 +95,41 @@ Reduction DecompressionElimination::ReduceDecompress(Node* node) {
 Reduction DecompressionElimination::ReducePhi(Node* node) {
   DCHECK_EQ(node->opcode(), IrOpcode::kPhi);
 
+  // We only care for Phi[kRepTagged].
+  if (PhiRepresentationOf(node->op()) != MachineRepresentation::kTagged) {
+    return NoChange();
+  }
+
   const int value_input_count = node->op()->ValueInputCount();
 
-  // Check if all input are decompress nodes, and if all are the same.
-  bool same_decompresses = true;
+  // Check if all input are either decompress or constant nodes. In the case of
+  // having all decompresses, check if all are the the same.
   IrOpcode::Value first_opcode = node->InputAt(0)->opcode();
+  bool same_decompresses = IrOpcode::IsDecompressOpcode(first_opcode);
+  bool at_least_one_decompress = IrOpcode::IsDecompressOpcode(first_opcode);
   for (int i = 0; i < value_input_count; ++i) {
     Node* input = node->InputAt(i);
     if (IrOpcode::IsDecompressOpcode(input->opcode())) {
       same_decompresses &= first_opcode == input->opcode();
+      at_least_one_decompress = true;
+    } else if (IsReducibleConstantOpcode(input->opcode())) {
+      same_decompresses = false;
     } else {
       return NoChange();
     }
   }
 
-  // By now, we know that all inputs are decompress nodes. If all are the same,
+  // Our goal is to propagate decompresses. If no inputs are decompresses, this
+  // goes against the goal since we will be inserting a decompression after the
+  // Phi.
+  if (!at_least_one_decompress) {
+    return NoChange();
+  }
+
+  // In the case of having all decompresses, if all are the the same
   // we can grab the first one to be used after the Phi. If we have different
-  // Decompress nodes as inputs, we need to use a conservative decompression
-  // after the Phi.
+  // Decompress nodes as inputs or at least one constant, we need to use a
+  // conservative decompression after the Phi.
   const Operator* op;
   if (same_decompresses) {
     op = node->InputAt(0)->op();
@@ -123,8 +140,13 @@ Reduction DecompressionElimination::ReducePhi(Node* node) {
   // Rewire phi's inputs to be the compressed inputs.
   for (int i = 0; i < value_input_count; ++i) {
     Node* input = node->InputAt(i);
-    DCHECK_EQ(input->InputCount(), 1);
-    node->ReplaceInput(i, input->InputAt(0));
+    if (IrOpcode::IsDecompressOpcode(input->opcode())) {
+      DCHECK_EQ(input->InputCount(), 1);
+      node->ReplaceInput(i, input->InputAt(0));
+    } else {
+      DCHECK(IsReducibleConstantOpcode(input->opcode()));
+      node->ReplaceInput(i, GetCompressedConstant(input));
+    }
   }
 
   // Update the MachineRepresentation on the Phi.

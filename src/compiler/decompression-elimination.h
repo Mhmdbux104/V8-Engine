@@ -52,7 +52,8 @@ class V8_EXPORT_PRIVATE DecompressionElimination final
   Reduction ReduceDecompress(Node* node);
 
   // Replaces Phi's input decompressions with their input node, if and only if
-  // all of the Phi's inputs are Decompress nodes.
+  // at least one of the Phi's inputs is a Decompress node, and the rest are
+  // either Decompress nodes or Constant nodes.
   Reduction ReducePhi(Node* node);
 
   // Replaces TypedStateValues's input decompressions with their input node.
