@@ -6,6 +6,7 @@
 
 #include "src/compiler/access-builder.h"
 #include "src/compiler/js-graph.h"
+#include "src/compiler/js-heap-broker.h"
 #include "src/compiler/operator-properties.h"
 #include "src/compiler/simplified-operator.h"
 #include "src/objects/feedback-vector.h"
@@ -77,16 +78,6 @@ class JSSpeculativeBinopBuilder final {
         effect_(effect),
         control_(control),
         slot_(slot) {}
-
-  BinaryOperationHint GetBinaryOperationHint() {
-    FeedbackNexus nexus(feedback_vector(), slot_);
-    return nexus.GetBinaryOperationFeedback();
-  }
-
-  CompareOperationHint GetCompareOperationHint() {
-    FeedbackNexus nexus(feedback_vector(), slot_);
-    return nexus.GetCompareOperationFeedback();
-  }
 
   bool GetBinaryNumberOperationHint(NumberOperationHint* hint) {
     return BinaryOperationHintToNumberOperationHint(GetBinaryOperationHint(),
@@ -239,8 +230,13 @@ class JSSpeculativeBinopBuilder final {
   JSOperatorBuilder* javascript() { return jsgraph()->javascript(); }
   SimplifiedOperatorBuilder* simplified() { return jsgraph()->simplified(); }
   CommonOperatorBuilder* common() { return jsgraph()->common(); }
-  const Handle<FeedbackVector>& feedback_vector() const {
-    return lowering_->feedback_vector();
+
+  BinaryOperationHint GetBinaryOperationHint() {
+    return lowering_->GetBinaryOperationHint(slot_);
+  }
+
+  CompareOperationHint GetCompareOperationHint() {
+    return lowering_->GetCompareOperationHint(slot_);
   }
 
  private:
@@ -253,20 +249,46 @@ class JSSpeculativeBinopBuilder final {
   FeedbackSlot slot_;
 };
 
-JSTypeHintLowering::JSTypeHintLowering(JSGraph* jsgraph,
-                                       Handle<FeedbackVector> feedback_vector,
+JSTypeHintLowering::JSTypeHintLowering(JSHeapBroker* broker, JSGraph* jsgraph,
+                                       FeedbackVectorRef feedback_vector,
                                        Flags flags)
-    : jsgraph_(jsgraph), flags_(flags), feedback_vector_(feedback_vector) {}
+    : broker_(broker),
+      jsgraph_(jsgraph),
+      flags_(flags),
+      feedback_vector_(feedback_vector) {}
 
 Isolate* JSTypeHintLowering::isolate() const { return jsgraph()->isolate(); }
+
+BinaryOperationHint JSTypeHintLowering::GetBinaryOperationHint(
+    FeedbackSlot slot) const {
+  if (FLAG_concurrent_inlining) {
+    FeedbackSource source(feedback_vector(), slot);
+    ProcessedFeedback const* feedback = broker()->GetFeedback(source);
+    if (feedback->IsInsufficient()) return BinaryOperationHint::kNone;
+    return feedback->AsBinaryOperation()->hint();
+  }
+  FeedbackNexus nexus(feedback_vector().object(), slot);
+  return nexus.GetBinaryOperationFeedback();
+}
+
+CompareOperationHint JSTypeHintLowering::GetCompareOperationHint(
+    FeedbackSlot slot) const {
+  if (FLAG_concurrent_inlining) {
+    FeedbackSource source(feedback_vector(), slot);
+    ProcessedFeedback const* feedback = broker()->GetFeedback(source);
+    if (feedback->IsInsufficient()) return CompareOperationHint::kNone;
+    return feedback->AsCompareOperation()->hint();
+  }
+  FeedbackNexus nexus(feedback_vector().object(), slot);
+  return nexus.GetCompareOperationFeedback();
+}
 
 JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceUnaryOperation(
     const Operator* op, Node* operand, Node* effect, Node* control,
     FeedbackSlot slot) const {
-  DCHECK(!slot.IsInvalid());
-  FeedbackNexus nexus(feedback_vector(), slot);
+  bool is_uninitialized = IsUninitialized(slot);
   if (Node* node = TryBuildSoftDeopt(
-          nexus, effect, control,
+          is_uninitialized, effect, control,
           DeoptimizeReason::kInsufficientTypeFeedbackForUnaryOperation)) {
     return LoweringResult::Exit(node);
   }
@@ -309,9 +331,7 @@ JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceUnaryOperation(
                                   control, slot);
       node = b.TryBuildNumberBinop();
       if (!node) {
-        FeedbackNexus nexus(feedback_vector(), slot);
-        if (nexus.GetBinaryOperationFeedback() ==
-            BinaryOperationHint::kBigInt) {
+        if (GetBinaryOperationHint(slot) == BinaryOperationHint::kBigInt) {
           const Operator* op = jsgraph()->simplified()->SpeculativeBigIntNegate(
               BigIntOperationHint::kBigInt);
           node = jsgraph()->graph()->NewNode(op, operand, effect, control);
@@ -335,10 +355,9 @@ JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceBinaryOperation(
     FeedbackSlot slot) const {
   switch (op->opcode()) {
     case IrOpcode::kJSStrictEqual: {
-      DCHECK(!slot.IsInvalid());
-      FeedbackNexus nexus(feedback_vector(), slot);
+      bool is_uninitialized = IsUninitialized(slot);
       if (Node* node = TryBuildSoftDeopt(
-              nexus, effect, control,
+              is_uninitialized, effect, control,
               DeoptimizeReason::kInsufficientTypeFeedbackForCompareOperation)) {
         return LoweringResult::Exit(node);
       }
@@ -351,10 +370,9 @@ JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceBinaryOperation(
     case IrOpcode::kJSGreaterThan:
     case IrOpcode::kJSLessThanOrEqual:
     case IrOpcode::kJSGreaterThanOrEqual: {
-      DCHECK(!slot.IsInvalid());
-      FeedbackNexus nexus(feedback_vector(), slot);
+      bool is_uninitialized = IsUninitialized(slot);
       if (Node* node = TryBuildSoftDeopt(
-              nexus, effect, control,
+              is_uninitialized, effect, control,
               DeoptimizeReason::kInsufficientTypeFeedbackForCompareOperation)) {
         return LoweringResult::Exit(node);
       }
@@ -365,10 +383,9 @@ JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceBinaryOperation(
       break;
     }
     case IrOpcode::kJSInstanceOf: {
-      DCHECK(!slot.IsInvalid());
-      FeedbackNexus nexus(feedback_vector(), slot);
+      bool is_uninitialized = IsUninitialized(slot);
       if (Node* node = TryBuildSoftDeopt(
-              nexus, effect, control,
+              is_uninitialized, effect, control,
               DeoptimizeReason::kInsufficientTypeFeedbackForCompareOperation)) {
         return LoweringResult::Exit(node);
       }
@@ -387,10 +404,9 @@ JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceBinaryOperation(
     case IrOpcode::kJSMultiply:
     case IrOpcode::kJSDivide:
     case IrOpcode::kJSModulus: {
-      DCHECK(!slot.IsInvalid());
-      FeedbackNexus nexus(feedback_vector(), slot);
+      bool is_uninitialized = IsUninitialized(slot);
       if (Node* node = TryBuildSoftDeopt(
-              nexus, effect, control,
+              is_uninitialized, effect, control,
               DeoptimizeReason::kInsufficientTypeFeedbackForBinaryOperation)) {
         return LoweringResult::Exit(node);
       }
@@ -418,10 +434,9 @@ JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceBinaryOperation(
 JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceForInNextOperation(
     Node* receiver, Node* cache_array, Node* cache_type, Node* index,
     Node* effect, Node* control, FeedbackSlot slot) const {
-  DCHECK(!slot.IsInvalid());
-  FeedbackNexus nexus(feedback_vector(), slot);
+  bool is_uninitialized = IsUninitialized(slot);
   if (Node* node = TryBuildSoftDeopt(
-          nexus, effect, control,
+          is_uninitialized, effect, control,
           DeoptimizeReason::kInsufficientTypeFeedbackForForIn)) {
     return LoweringResult::Exit(node);
   }
@@ -432,10 +447,9 @@ JSTypeHintLowering::LoweringResult
 JSTypeHintLowering::ReduceForInPrepareOperation(Node* enumerator, Node* effect,
                                                 Node* control,
                                                 FeedbackSlot slot) const {
-  DCHECK(!slot.IsInvalid());
-  FeedbackNexus nexus(feedback_vector(), slot);
+  bool is_uninitialized = IsUninitialized(slot);
   if (Node* node = TryBuildSoftDeopt(
-          nexus, effect, control,
+          is_uninitialized, effect, control,
           DeoptimizeReason::kInsufficientTypeFeedbackForForIn)) {
     return LoweringResult::Exit(node);
   }
@@ -445,10 +459,9 @@ JSTypeHintLowering::ReduceForInPrepareOperation(Node* enumerator, Node* effect,
 JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceToNumberOperation(
     Node* input, Node* effect, Node* control, FeedbackSlot slot) const {
   DCHECK(!slot.IsInvalid());
-  FeedbackNexus nexus(feedback_vector(), slot);
   NumberOperationHint hint;
-  if (BinaryOperationHintToNumberOperationHint(
-          nexus.GetBinaryOperationFeedback(), &hint)) {
+  if (BinaryOperationHintToNumberOperationHint(GetBinaryOperationHint(slot),
+                                               &hint)) {
     Node* node = jsgraph()->graph()->NewNode(
         jsgraph()->simplified()->SpeculativeToNumber(hint, VectorSlotPair()),
         input, effect, control);
@@ -462,10 +475,9 @@ JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceCallOperation(
     Node* control, FeedbackSlot slot) const {
   DCHECK(op->opcode() == IrOpcode::kJSCall ||
          op->opcode() == IrOpcode::kJSCallWithSpread);
-  DCHECK(!slot.IsInvalid());
-  FeedbackNexus nexus(feedback_vector(), slot);
+  bool is_uninitialized = IsUninitialized(slot);
   if (Node* node = TryBuildSoftDeopt(
-          nexus, effect, control,
+          is_uninitialized, effect, control,
           DeoptimizeReason::kInsufficientTypeFeedbackForCall)) {
     return LoweringResult::Exit(node);
   }
@@ -477,10 +489,9 @@ JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceConstructOperation(
     Node* control, FeedbackSlot slot) const {
   DCHECK(op->opcode() == IrOpcode::kJSConstruct ||
          op->opcode() == IrOpcode::kJSConstructWithSpread);
-  DCHECK(!slot.IsInvalid());
-  FeedbackNexus nexus(feedback_vector(), slot);
+  bool is_uninitialized = IsUninitialized(slot);
   if (Node* node = TryBuildSoftDeopt(
-          nexus, effect, control,
+          is_uninitialized, effect, control,
           DeoptimizeReason::kInsufficientTypeFeedbackForConstruct)) {
     return LoweringResult::Exit(node);
   }
@@ -491,10 +502,9 @@ JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceLoadNamedOperation(
     const Operator* op, Node* receiver, Node* effect, Node* control,
     FeedbackSlot slot) const {
   DCHECK_EQ(IrOpcode::kJSLoadNamed, op->opcode());
-  DCHECK(!slot.IsInvalid());
-  FeedbackNexus nexus(feedback_vector(), slot);
+  bool is_uninitialized = IsUninitialized(slot);
   if (Node* node = TryBuildSoftDeopt(
-          nexus, effect, control,
+          is_uninitialized, effect, control,
           DeoptimizeReason::kInsufficientTypeFeedbackForGenericNamedAccess)) {
     return LoweringResult::Exit(node);
   }
@@ -505,14 +515,28 @@ JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceLoadKeyedOperation(
     const Operator* op, Node* obj, Node* key, Node* effect, Node* control,
     FeedbackSlot slot) const {
   DCHECK_EQ(IrOpcode::kJSLoadProperty, op->opcode());
-  DCHECK(!slot.IsInvalid());
-  FeedbackNexus nexus(feedback_vector(), slot);
+  bool is_uninitialized = IsUninitialized(slot);
   if (Node* node = TryBuildSoftDeopt(
-          nexus, effect, control,
+          is_uninitialized, effect, control,
           DeoptimizeReason::kInsufficientTypeFeedbackForGenericKeyedAccess)) {
     return LoweringResult::Exit(node);
   }
   return LoweringResult::NoChange();
+}
+
+bool JSTypeHintLowering::IsUninitialized(FeedbackSlot slot) const {
+  DCHECK(!slot.IsInvalid());
+  if (FLAG_concurrent_inlining) {
+    FeedbackSource source(feedback_vector(), slot);
+    auto* feedback = broker()->GetFeedback(source);
+    // TODO(mvstanton): handling nullptr is a workaround until
+    // we find a way to express megamorphic feedback.
+    if (feedback == nullptr) return false;
+    return feedback->IsInsufficient();
+  }
+
+  FeedbackNexus nexus(feedback_vector().object(), slot);
+  return nexus.IsUninitialized();
 }
 
 JSTypeHintLowering::LoweringResult
@@ -522,10 +546,9 @@ JSTypeHintLowering::ReduceStoreNamedOperation(const Operator* op, Node* obj,
                                               FeedbackSlot slot) const {
   DCHECK(op->opcode() == IrOpcode::kJSStoreNamed ||
          op->opcode() == IrOpcode::kJSStoreNamedOwn);
-  DCHECK(!slot.IsInvalid());
-  FeedbackNexus nexus(feedback_vector(), slot);
+  bool is_uninitialized = IsUninitialized(slot);
   if (Node* node = TryBuildSoftDeopt(
-          nexus, effect, control,
+          is_uninitialized, effect, control,
           DeoptimizeReason::kInsufficientTypeFeedbackForGenericNamedAccess)) {
     return LoweringResult::Exit(node);
   }
@@ -539,20 +562,19 @@ JSTypeHintLowering::ReduceStoreKeyedOperation(const Operator* op, Node* obj,
                                               FeedbackSlot slot) const {
   DCHECK(op->opcode() == IrOpcode::kJSStoreProperty ||
          op->opcode() == IrOpcode::kJSStoreInArrayLiteral);
-  DCHECK(!slot.IsInvalid());
-  FeedbackNexus nexus(feedback_vector(), slot);
+  bool is_uninitialized = IsUninitialized(slot);
   if (Node* node = TryBuildSoftDeopt(
-          nexus, effect, control,
+          is_uninitialized, effect, control,
           DeoptimizeReason::kInsufficientTypeFeedbackForGenericKeyedAccess)) {
     return LoweringResult::Exit(node);
   }
   return LoweringResult::NoChange();
 }
 
-Node* JSTypeHintLowering::TryBuildSoftDeopt(FeedbackNexus& nexus, Node* effect,
+Node* JSTypeHintLowering::TryBuildSoftDeopt(bool is_uninitialized, Node* effect,
                                             Node* control,
                                             DeoptimizeReason reason) const {
-  if ((flags() & kBailoutOnUninitialized) && nexus.IsUninitialized()) {
+  if ((flags() & kBailoutOnUninitialized) && is_uninitialized) {
     Node* deoptimize = jsgraph()->graph()->NewNode(
         jsgraph()->common()->Deoptimize(DeoptimizeKind::kSoft, reason,
                                         VectorSlotPair()),
