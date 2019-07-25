@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9a0da39_bf0c82a5",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1550,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-07-25T21:21:08Z",
+      "side": 1,
+      "message": "I flipped this #ifndef since there\u0027s another one in this file that also is #ifdef V8_EMBEDDED_BUILTINS (line 1377), so I think this is clearer.",
+      "revId": "b1c78f07982a03b69505d08bef9c1b679157877b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
