@@ -341,7 +341,7 @@ DEFINE_BOOL(allocation_site_pretenuring, true,
 DEFINE_BOOL(page_promotion, true, "promote pages based on utilization")
 DEFINE_INT(page_promotion_threshold, 70,
            "min percentage of live bytes on a page to enable fast evacuation")
-DEFINE_BOOL(range_write_barrier, true, "use new write barrier")
+DEFINE_BOOL(range_write_barrier, false, "use new write barrier")
 DEFINE_NEG_IMPLICATION(range_write_barrier, page_promotion)
 DEFINE_BOOL(trace_pretenuring, false,
             "trace pretenuring decisions of HAllocate instructions")
