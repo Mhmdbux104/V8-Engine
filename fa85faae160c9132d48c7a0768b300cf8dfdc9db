@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "3e989db4_90f0c3be",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1340562
+      },
+      "writtenOn": "2019-07-25T10:27:05Z",
+      "side": 1,
+      "message": "Thanks for the suggestion, modified.",
+      "parentUuid": "850c25f4_4b14bbf3",
+      "range": {
+        "startLine": 198,
+        "startChar": 32,
+        "endLine": 198,
+        "endChar": 57
+      },
+      "revId": "fa85faae160c9132d48c7a0768b300cf8dfdc9db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3b5d93a3_dca18033",
         "filename": "src/codegen/x64/macro-assembler-x64.cc",
         "patchSetId": 1
@@ -117,6 +141,30 @@
     },
     {
       "key": {
+        "uuid": "08bb0f2e_e39f95de",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1340562
+      },
+      "writtenOn": "2019-07-25T10:27:05Z",
+      "side": 1,
+      "message": "Will do, but is there any way to test other architecture on x64 host? \"v8_target_cpu\" seems not acceptable",
+      "parentUuid": "a902d87d_4563aaec",
+      "range": {
+        "startLine": 1035,
+        "startChar": 0,
+        "endLine": 1035,
+        "endChar": 33
+      },
+      "revId": "fa85faae160c9132d48c7a0768b300cf8dfdc9db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8889325f_eca14566",
         "filename": "src/flags/flag-definitions.h",
         "patchSetId": 1
@@ -128,6 +176,30 @@
       "writtenOn": "2019-07-25T07:52:01Z",
       "side": 1,
       "message": "This part is not precise. Disabled write  barrier work if GC is non-incremental and the heap has a single generation.",
+      "range": {
+        "startLine": 317,
+        "startChar": 44,
+        "endLine": 317,
+        "endChar": 68
+      },
+      "revId": "fa85faae160c9132d48c7a0768b300cf8dfdc9db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07d46470_984fd087",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1340562
+      },
+      "writtenOn": "2019-07-25T10:27:05Z",
+      "side": 1,
+      "message": "Changed description",
+      "parentUuid": "8889325f_eca14566",
       "range": {
         "startLine": 317,
         "startChar": 44,
