@@ -941,6 +941,7 @@ torque_files = [
   "src/builtins/extras-utils.tq",
   "src/builtins/frames.tq",
   "src/builtins/growable-fixed-array.tq",
+  "src/builtins/internal.tq",
   "src/builtins/internal-coverage.tq",
   "src/builtins/iterator.tq",
   "src/builtins/math.tq",
