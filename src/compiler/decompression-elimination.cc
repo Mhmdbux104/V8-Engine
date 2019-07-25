@@ -167,6 +167,37 @@ Reduction DecompressionElimination::ReduceTypedStateValues(Node* node) {
   return any_change ? Changed(node) : NoChange();
 }
 
+Reduction DecompressionElimination::ReduceWord64And(Node* node) {
+  DCHECK_EQ(node->opcode(), IrOpcode::kWord64And);
+
+  DCHECK_EQ(node->InputCount(), 2);
+  Node* lhs = node->InputAt(0);
+  Node* rhs = node->InputAt(1);
+
+  bool lhs_is_decompress = IrOpcode::IsDecompressOpcode(lhs->opcode());
+  bool rhs_is_decompress = IrOpcode::IsDecompressOpcode(rhs->opcode());
+  bool lhs_is_constant = IsReducibleConstantOpcode(lhs->opcode());
+  bool rhs_is_constant = IsReducibleConstantOpcode(rhs->opcode());
+
+  if ((lhs_is_decompress && rhs_is_constant) ||
+      (lhs_is_constant && rhs_is_decompress)) {
+    node->ReplaceInput(
+        0, lhs_is_decompress ? lhs->InputAt(0) : GetCompressedConstant(lhs));
+    node->ReplaceInput(
+        1, lhs_is_decompress ? GetCompressedConstant(rhs) : rhs->InputAt(0));
+    NodeProperties::ChangeOp(node, machine()->Word32And());
+
+    // Propagate the same decompress after the Word32And.
+    Node* decompress =
+        graph()->NewNode(lhs_is_decompress ? lhs->op() : rhs->op(), node);
+    ReplaceWithValue(node, decompress);
+    decompress->ReplaceInput(0, node);
+    return Changed(node);
+  }
+
+  return NoChange();
+}
+
 Reduction DecompressionElimination::ReduceWord64Equal(Node* node) {
   DCHECK_EQ(node->opcode(), IrOpcode::kWord64Equal);
 
@@ -220,6 +251,8 @@ Reduction DecompressionElimination::Reduce(Node* node) {
       return ReducePhi(node);
     case IrOpcode::kTypedStateValues:
       return ReduceTypedStateValues(node);
+    case IrOpcode::kWord64And:
+      return ReduceWord64And(node);
     case IrOpcode::kWord64Equal:
       return ReduceWord64Equal(node);
     default:
