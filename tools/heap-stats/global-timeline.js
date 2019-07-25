@@ -99,8 +99,8 @@ class GlobalTimeline extends HTMLElement {
       data.push(ptr_compr_benefit / KB);
       data.push(tooltip);
       data.push(data_set.embedder_fields / KB);
-      data.push(data_set.inobject_smi_fields / KB);
       data.push(data_set.tagged_fields / KB);
+      data.push(data_set.inobject_smi_fields / KB);
       data.push(data_set.other_raw_fields / KB);
       data.push(data_set.unboxed_double_fields / KB);
       data.push(data_set.boxed_double_fields / KB);
