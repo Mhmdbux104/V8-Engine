@@ -226,6 +226,8 @@ class Map : public HeapObject {
   // is equal to the instance size).
   inline int UsedInstanceSize() const;
 
+  inline bool HasOutOfObjectProperties() const;
+
   // Tells how many unused property fields (in-object or out-of object) are
   // available in the instance (only used for JSObject in fast mode).
   inline int UnusedPropertyFields() const;
@@ -490,8 +492,6 @@ class Map : public HeapObject {
 
   FieldCounts GetFieldCounts() const;
   int NumberOfFields() const;
-
-  bool HasOutOfObjectProperties() const;
 
   // Returns true if transition to the given map requires special
   // synchronization with the concurrent marker.
