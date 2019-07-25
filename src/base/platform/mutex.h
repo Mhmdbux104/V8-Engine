@@ -67,6 +67,12 @@ class V8_BASE_EXPORT Mutex final {
     return native_handle_;
   }
 
+  V8_INLINE void AssertHeld() {
+#ifdef DEBUG
+    DCHECK_EQ(1, level_);
+#endif
+  }
+
  private:
   NativeHandle native_handle_;
 #ifdef DEBUG
