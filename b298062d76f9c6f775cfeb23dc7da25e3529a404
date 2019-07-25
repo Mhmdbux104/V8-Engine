@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "720d26ad_92a86d58",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3284,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-07-25T13:07:08Z",
+      "side": 1,
+      "message": "Done. I had the same idea, but I really wanted to assert that the lock was held, but there was no such method. I added one.",
+      "parentUuid": "d672dcfd_1cf30677",
+      "range": {
+        "startLine": 3284,
+        "startChar": 2,
+        "endLine": 3284,
+        "endChar": 62
+      },
+      "revId": "b298062d76f9c6f775cfeb23dc7da25e3529a404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "288b6a18_669472d4",
         "filename": "src/d8/d8.cc",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "b298062d76f9c6f775cfeb23dc7da25e3529a404",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "117615ac_6b95a2d0",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3311,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-07-25T13:07:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "288b6a18_669472d4",
+      "range": {
+        "startLine": 3310,
+        "startChar": 0,
+        "endLine": 3311,
+        "endChar": 28
+      },
+      "revId": "b298062d76f9c6f775cfeb23dc7da25e3529a404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
