@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45d8828c_4d4f901a",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 1490,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-07-25T08:46:06Z",
+      "side": 1,
+      "message": "Should this be FeedbackVector?",
+      "range": {
+        "startLine": 1490,
+        "startChar": 52,
+        "endLine": 1490,
+        "endChar": 58
+      },
+      "revId": "d0f178aee2cf865bbf321200cbbab2317a8d3d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00ece3e2_b9f140a9",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-07-25T08:46:06Z",
+      "side": 1,
+      "message": "nit: How about calling this feedbackSlot, the fact that it\u0027s a Smi is obvious.",
+      "range": {
+        "startLine": 46,
+        "startChar": 42,
+        "endLine": 46,
+        "endChar": 49
+      },
+      "revId": "d0f178aee2cf865bbf321200cbbab2317a8d3d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9c9271b_b157dede",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2849,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-07-25T08:46:06Z",
+      "side": 1,
+      "message": "This seems to be unused at the moment. I\u0027d suggest to add it only when needed.",
+      "range": {
+        "startLine": 2849,
+        "startChar": 16,
+        "endLine": 2849,
+        "endChar": 39
+      },
+      "revId": "d0f178aee2cf865bbf321200cbbab2317a8d3d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "248c5302_d3329212",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-07-25T08:46:06Z",
+      "side": 1,
+      "message": "It\u0027s very unusual to keep collecting feedback in optimized code. How about adding a TODO that the plan is to consume the feedback instead?",
+      "revId": "d0f178aee2cf865bbf321200cbbab2317a8d3d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
