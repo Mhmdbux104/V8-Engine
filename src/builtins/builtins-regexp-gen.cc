@@ -2137,7 +2137,7 @@ void RegExpMatchAllAssembler::Generate(TNode<Context> context,
   TVARIABLE(Int32T, var_global);
   TVARIABLE(Int32T, var_unicode);
   Label create_iterator(this), if_fast_regexp(this),
-      if_slow_regexp(this, Label::kDeferred);
+      if_slow_regexp(this, Label::kDeferred), next(this);
 
   BranchIfFastRegExp(context, receiver, &if_fast_regexp, &if_slow_regexp);
   BIND(&if_fast_regexp);
@@ -2215,6 +2215,11 @@ void RegExpMatchAllAssembler::Generate(TNode<Context> context,
   BIND(&create_iterator);
   {
     // 13. Return ! CreateRegExpStringIterator(matcher, S, global, fullUnicode).
+    GotoIf(var_global.value(), &next);
+    CallRuntime(Runtime::kIncrementUseCounter, context,
+                SmiConstant(v8::Isolate::kRegExpMatchAllWithNonGlobalRegExp));
+    Goto(&next);
+    BIND(&next);
     TNode<Object> iterator =
         CreateRegExpStringIterator(native_context, var_matcher.value(), string,
                                    var_global.value(), var_unicode.value());
