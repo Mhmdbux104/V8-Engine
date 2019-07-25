@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c7f8e72e_9304fab4",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 1490,
+      "author": {
+        "id": 1351064
+      },
+      "writtenOn": "2019-07-25T11:36:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45d8828c_4d4f901a",
+      "range": {
+        "startLine": 1490,
+        "startChar": 52,
+        "endLine": 1490,
+        "endChar": 58
+      },
+      "revId": "d0f178aee2cf865bbf321200cbbab2317a8d3d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00ece3e2_b9f140a9",
         "filename": "src/builtins/iterator.tq",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "d0f178aee2cf865bbf321200cbbab2317a8d3d25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1df289cb_5bff0f74",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1351064
+      },
+      "writtenOn": "2019-07-25T11:36:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00ece3e2_b9f140a9",
+      "range": {
+        "startLine": 46,
+        "startChar": 42,
+        "endLine": 46,
+        "endChar": 49
+      },
+      "revId": "d0f178aee2cf865bbf321200cbbab2317a8d3d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "31728068_e55caf49",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2849,
+      "author": {
+        "id": 1351064
+      },
+      "writtenOn": "2019-07-25T11:36:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9c9271b_b157dede",
+      "range": {
+        "startLine": 2849,
+        "startChar": 16,
+        "endLine": 2849,
+        "endChar": 39
+      },
+      "revId": "d0f178aee2cf865bbf321200cbbab2317a8d3d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "248c5302_d3329212",
         "filename": "src/compiler/js-generic-lowering.cc",
         "patchSetId": 6
@@ -85,6 +157,24 @@
       "revId": "d0f178aee2cf865bbf321200cbbab2317a8d3d25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "270d886d_4c773e0f",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1351064
+      },
+      "writtenOn": "2019-07-25T11:36:36Z",
+      "side": 1,
+      "message": "As discussed offline. Other generic lowerings collect feedback such as LoadNamedProperty.",
+      "parentUuid": "248c5302_d3329212",
+      "revId": "d0f178aee2cf865bbf321200cbbab2317a8d3d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
