@@ -3466,6 +3466,53 @@ UNINITIALIZED_TEST(DetailedSourcePositionAPI_Inlining) {
   isolate->Dispose();
 }
 
+TEST(ExpectedNumberOfSamples) {
+  LocalContext env;
+  i::Isolate* isolate = CcTest::i_isolate();
+  i::HandleScope scope(isolate);
+
+  v8::CpuProfiler* profiler =
+      v8::CpuProfiler::New(env->GetIsolate(), kStandardNaming);
+
+  const auto profile_name = v8_str("");
+  const int interval = 1000;
+  profiler->SetSamplingInterval(interval);
+  profiler->StartProfiling(profile_name, true);
+
+  v8::base::TimeDelta time_delta = v8::base::TimeDelta::FromMilliseconds(1000);
+  base::TimeTicks start = base::TimeTicks::HighResolutionNow();
+  double busy = 0.0;
+  for (int i = 0; base::TimeTicks::HighResolutionNow() < start + time_delta;
+       i++) {
+    busy += i;
+  }
+  USE(busy);
+
+  auto* profile = profiler->StopProfiling(profile_name);
+
+  int64_t start_time = profile->GetStartTime();
+  int64_t end_time = profile->GetEndTime();
+  int64_t elapsed_time = end_time - start_time;
+
+  int64_t number_of_samples = profile->GetSamplesCount();
+  int64_t expected_number_of_samples = elapsed_time / interval;
+
+  double slack = 0.05;
+
+  // auto root = profile->GetTopDownRoot();
+  // PrintF("name: %s hit line count: %d child count: %d\n",
+  //        root->GetFunctionNameStr(), root->GetHitCount(),
+  //        root->GetChildrenCount());
+  // auto child = root->GeCh
+
+  PrintF("Expected %lld samples but got %lld\n", expected_number_of_samples,
+         number_of_samples);
+  CHECK_GE(number_of_samples, expected_number_of_samples * (1 - slack));
+  CHECK_LE(number_of_samples, expected_number_of_samples * (1 + slack));
+
+  profiler->Dispose();
+}
+
 }  // namespace test_cpu_profiler
 }  // namespace internal
 }  // namespace v8

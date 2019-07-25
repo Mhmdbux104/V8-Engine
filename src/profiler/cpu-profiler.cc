@@ -188,10 +188,14 @@ SamplingEventsProcessor::ProcessOneSample() {
 
 void SamplingEventsProcessor::Run() {
   base::MutexGuard guard(&running_mutex_);
+  base::TimeTicks nextSampleTime = base::TimeTicks::HighResolutionNow();
   while (!!base::Relaxed_Load(&running_)) {
-    base::TimeTicks nextSampleTime =
-        base::TimeTicks::HighResolutionNow() + period_;
-    base::TimeTicks now;
+    nextSampleTime += period_;
+    base::TimeTicks now = base::TimeTicks::HighResolutionNow();
+    if (nextSampleTime < now + period_ / 2) {
+      nextSampleTime = now + period_ / 2;
+    }
+
     SampleProcessingResult result;
     // Keep processing existing events until we need to do next sample
     // or the ticks buffer is empty.
