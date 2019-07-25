@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fcc7be70_0fbf285c",
+        "filename": "tools/heap-stats/global-timeline.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-07-25T12:09:23Z",
+      "side": 1,
+      "message": "As discussed offline, let\u0027s make it explicit which fields are counted here.",
+      "range": {
+        "startLine": 66,
+        "startChar": 6,
+        "endLine": 67,
+        "endChar": 54
+      },
+      "revId": "ba8aed3f3db777b0d2dc0a571d247e499c25138b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
